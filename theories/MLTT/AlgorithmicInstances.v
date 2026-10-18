@@ -169,3 +169,4 @@ End InductionPrinciples.
 Arguments AlgoConvInductionConcl PTyEq PTyRedEq PNeEq PNeRedEq PTmEq PTmRedEq : rename.
 Arguments AlgoConvInduction PTyEq PTyRedEq PNeEq PNeRedEq PTmEq PTmRedEq : rename.
 Arguments AlgoTypingInductionConcl {ta conv} PTy PInf PInfRed PCheck : rename.
+Arguments AlgoTypingInduction {ta conv} PTy PInf PInfRed PCheck : rename.

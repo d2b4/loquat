@@ -1,0 +1,95 @@
+(** Soundness of algorithmic conversion and typing of the MLTT core for
+    declarative typing, with the instances of stability under
+    substitution and injectivity of type constructors that the logical
+    relation gives, and examples of the bundled judgments.
+
+    Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
+    Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/Algorithmic/Bundled.v at commit 9ca549d, whose soundness
+    theorems take those instances as arguments.
+
+    System: MLTT. Layer: algorithms.
+    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
+    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
+    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
+    MLTT.AlgorithmicExamples,
+    MLTT.TypingProperties.PropertiesDefinition,
+    MLTT.TypingProperties.DeclarativeInstance,
+    MLTT.TypingProperties.Substitution,
+    MLTT.TypingProperties.TypeConstructors,
+    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvSoundness,
+    MLTT.Algorithmic.TypingSoundness.
+
+    License: MIT. *)
+
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
+  AlgorithmicJudgments AlgorithmicInstances AlgorithmicExamples.
+From Loquat.MLTT.TypingProperties Require Import PropertiesDefinition
+  DeclarativeInstance Substitution TypeConstructors.
+From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
+  TypingSoundness.
+
+Import DeclarativeTypingProperties AlgorithmicTypedConvData
+  AlgorithmicTypingData BundledTypingData.
+
+(** ** Soundness *)
+
+Corollary algo_conv_ty_sound_closed Γ A B :
+  [Γ |-[de] A] -> [Γ |-[de] B] -> [Γ |-[al] A ≅ B] -> [Γ |-[de] A ≅ B].
+Proof. apply algo_conv_sound_ty. Qed.
+
+Corollary algo_conv_tm_sound_closed Γ A t u :
+  [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> [Γ |-[al] t ≅ u : A] ->
+  [Γ |-[de] t ≅ u : A].
+Proof. apply algo_conv_sound_tm. Qed.
+
+Corollary algo_wf_ty_sound_closed Γ A :
+  [|-[de] Γ] -> [Γ |-[al] A] -> [Γ |-[de] A].
+Proof.
+  intros HΓ HA.
+  now eapply algo_typing_sound in HA.
+Qed.
+
+(** An inferred type types the term, and is convertible to any other
+    type of it. *)
+Corollary algo_infer_sound_closed Γ A t :
+  [|-[de] Γ] -> [Γ |-[al] t ▹ A] ->
+  [Γ |-[de] t : A] × (forall T, [Γ |-[de] t : T] -> [Γ |-[de] A ≅ T]).
+Proof.
+  intros HΓ Ht.
+  split.
+  - now eapply algo_typing_sound in Ht.
+  - intros T HT.
+    eapply (algo_infer_unique (ta := al) algo_conv_sound_ty) in HT as [h _].
+    2: eassumption.
+    now apply h.
+Qed.
+
+Corollary algo_check_sound_closed Γ A t :
+  [Γ |-[de] A] -> [Γ |-[al] t ◃ A] -> [Γ |-[de] t : A].
+Proof.
+  intros HA Ht.
+  now eapply algo_typing_sound in Ht.
+Qed.
+
+(** ** Examples of the bundled judgments *)
+
+Example bn_check_app : [ ε |-[ bn ] tApp (tLambda tNat (tRel 0)) tZero ◃ tNat ].
+Proof.
+  split.
+  - constructor.
+  - repeat constructor.
+  - exact check_app.
+Qed.
+
+Example bn_conv_beta :
+  [ ε |-[ bn ] tApp (tLambda tNat (tRel 0)) tZero ≅ tZero : tNat ].
+Proof.
+  split.
+  - constructor.
+  - repeat constructor.
+  - eapply algo_check_sound_closed; [repeat constructor | exact check_app].
+  - repeat constructor.
+  - exact conv_tm_beta.
+Qed.

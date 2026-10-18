@@ -429,8 +429,17 @@ Notes.
   conversion, which reduces both sides to weak-head normal form and
   compares functions by η-expansion, and well-formedness, inference
   and checking over any conversion (`AlgorithmicJudgments.v`,
-  `AlgorithmicInstances.v`, `AlgorithmicExamples.v`). Their soundness
-  and completeness for declarative typing are next. LogRel-Coq's
+  `AlgorithmicInstances.v`, `AlgorithmicExamples.v`). They are sound
+  for declarative typing (`Algorithmic/`): between well-typed sides an
+  algorithmic conversion is a declarative one, and in a well-formed
+  context an inferred type types its term and is convertible to any
+  other of its types, and a checked term has its type
+  (`Soundness.v`, `algo_conv_tm_sound_closed`,
+  `algo_infer_sound_closed`, `algo_check_sound_closed`). As upstream,
+  the proof bundles each algorithmic judgment with its
+  pre-conditions and threads the invariants of each rule through an
+  induction (`BundledConv.v`, `BundledTyping.v`). Completeness is
+  next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt

@@ -345,7 +345,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Fundamental/CasesConv.v` | adapted | The same file, the cases from `FundTmEqRefl` to `FundTmEqEmptyElimCong`, without Σ and identity types; the congruences of the eliminators prove the type of the conversion by `substS` |
 | `MLTT/Fundamental/Fundamental.v` | adapted | The same file, from `Fundamental` to the end, without the Σ and identity cases |
 | `MLTT/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
-| `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj` and `Normalisation`, without the Σ and identity cases |
+| `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `ConvImplies` and `TypingImplies`, without the Σ and identity cases |
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTT/TypingProperties/SubstConsequences.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst`, without `scons2_well_subst` and `typing_subst2` |
 | `MLTT/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -365,6 +365,16 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AlgorithmicJudgments.v` | adapted | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`, without the Σ and identity rules; untyped conversion left out |
 | `MLTT/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
 | `MLTT/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
+| `MLTT/Algorithmic/Bundled.v` | adapted | LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d`, the tags and records of the bundled judgments |
+| `MLTT/Algorithmic/BundledInstances.v` | adapted | The same file, its modules `BundledTypingData` and `BundledIntermediateData` |
+| `MLTT/Algorithmic/ConvInvariants.v` | adapted | The same file, its section `Invariants` up to `neuAppCongAlg_concl`, without the Σ and identity cases |
+| `MLTT/Algorithmic/ConvInvariantsElim.v` | adapted | The same section from `neuNatElimCong_prem0` to `neuConvRed_concl`, without the cases of projections and J |
+| `MLTT/Algorithmic/ConvInvariantsTerm.v` | adapted | The same section from `termConvRed_prem3` to the end, without the Σ and identity cases |
+| `MLTT/Algorithmic/BundledConv.v` | adapted | The same file, its section `BundledConv`, without the Σ and identity cases |
+| `MLTT/Algorithmic/ConvSoundness.v` | adapted | The same file, its section `ConvSoundness` and `bn_conv_sound`; `algo_conv_sound_tm` written here |
+| `MLTT/Algorithmic/BundledTyping.v` | adapted | The same file, its section `BundledTyping`, without the Σ and identity cases |
+| `MLTT/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end |
+| `MLTT/Algorithmic/Soundness.v` | written | The soundness theorems of the same file, with the instances of the logical relation, and examples of the bundled judgments |
 
 ## Audit
 

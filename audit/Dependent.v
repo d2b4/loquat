@@ -131,3 +131,19 @@ Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoConvInduction.
 Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoTypingInduction.
 Print Assumptions Loquat.MLTT.AlgorithmicExamples.conv_tm_red_eta.
 Print Assumptions Loquat.MLTT.AlgorithmicExamples.check_app.
+
+From Loquat.MLTT.Algorithmic Require BundledConv ConvSoundness TypingSoundness
+  Soundness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.BundledConv.algo_conv_discipline.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvSoundness.algo_conv_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvSoundness.bn_conv_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.algo_typing_sound_generic.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.algo_infer_unique.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.bn_typing_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_conv_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_conv_tm_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_wf_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_infer_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_check_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.bn_conv_beta.

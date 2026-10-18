@@ -234,5 +234,15 @@ theories/MLTT/TypingProperties/DeclarativeInstance.v
 theories/MLTT/AlgorithmicJudgments.v
 theories/MLTT/AlgorithmicInstances.v
 theories/MLTT/AlgorithmicExamples.v
+theories/MLTT/Algorithmic/Bundled.v
+theories/MLTT/Algorithmic/BundledInstances.v
+theories/MLTT/Algorithmic/ConvInvariants.v
+theories/MLTT/Algorithmic/ConvInvariantsElim.v
+theories/MLTT/Algorithmic/ConvInvariantsTerm.v
+theories/MLTT/Algorithmic/BundledConv.v
+theories/MLTT/Algorithmic/ConvSoundness.v
+theories/MLTT/Algorithmic/BundledTyping.v
+theories/MLTT/Algorithmic/TypingSoundness.v
+theories/MLTT/Algorithmic/Soundness.v
 audit/Assumptions.v
 audit/Dependent.v
