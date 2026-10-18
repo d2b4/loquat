@@ -174,6 +174,19 @@ no code adapted.
 | `AARA/Sharing.v` | written | Enumeration of the share relation of Hoffmann, Aehlig and Hofmann, POPL 2011 |
 | `AARA/Checker.v` | written | The checker of `STLC/Checker.v`, searching sharings and divisions of the bound |
 
+## Session
+
+Binary session types as classical processes. All files written here on
+2026-10-18, following the papers; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Session/Syntax.v` | written | Wadler, Propositions as Sessions, ICFP 2012 (multiplicative and additive fragment); Caires and Pfenning, CONCUR 2010 |
+| `Session/Typing.v` | written | The typing and cut reductions of Wadler, ICFP 2012, with contexts of endpoints split as in `Linear/Typing.v` |
+| `Session/Contexts.v` | written | The splitting facts of `Linear/Contexts.v`, for contexts that are functions |
+| `Session/Renaming.v` | written | Exchange and weakening for Wadler, ICFP 2012; linearity of the typing |
+| `Session/Safety.v` | written | Preservation by cut reduction (Wadler, ICFP 2012); session fidelity of Caires and Pfenning, CONCUR 2010 |
+
 ## Audit
 
 | File | Kind | Follows |

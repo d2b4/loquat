@@ -113,6 +113,14 @@ only.
 
 ## Communication (not yet read in full)
 
+- **Wadler**, "Propositions as Sessions", ICFP 2012; JFP 24(2-3),
+  2014. Classical processes: binary session types as the propositions
+  of classical linear logic, with deadlock freedom from cut
+  elimination. The `Session/` row follows its multiplicative and
+  additive fragment.
+- **Caires and Pfenning**, "Session Types as Intuitionistic Linear
+  Propositions", CONCUR 2010. The first reading of session types as
+  linear propositions, with session fidelity and deadlock freedom.
 - **Scalas and Yoshida**, "Less is More: Multiparty Session Types
   Revisited", POPL 2019. Reports flaws in the classic multiparty safety
   proofs and gives a revised theory.

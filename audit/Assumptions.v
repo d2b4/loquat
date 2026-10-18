@@ -174,3 +174,12 @@ Print Assumptions Loquat.AARA.Bound.cost_bound.
 Print Assumptions Loquat.AARA.Bound.call_bound.
 Print Assumptions Loquat.AARA.Checker.check_correct.
 Print Assumptions Loquat.AARA.Checker.has_type_dec.
+
+(** * Session *)
+
+From Loquat.Session Require Renaming Safety.
+
+Print Assumptions Loquat.Session.Renaming.typing_ren.
+Print Assumptions Loquat.Session.Renaming.occurs_iff.
+Print Assumptions Loquat.Session.Safety.preservation.
+Print Assumptions Loquat.Session.Safety.comm_safe.

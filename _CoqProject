@@ -87,4 +87,9 @@ theories/AARA/Safety.v
 theories/AARA/Bound.v
 theories/AARA/Sharing.v
 theories/AARA/Checker.v
+theories/Session/Syntax.v
+theories/Session/Typing.v
+theories/Session/Contexts.v
+theories/Session/Renaming.v
+theories/Session/Safety.v
 audit/Assumptions.v

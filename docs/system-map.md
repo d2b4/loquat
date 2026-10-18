@@ -224,13 +224,26 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Binary session types | absent | absent | absent | n/a | n/a | absent | absent |
+| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | absent | absent |
 
 Notes. Bound is deadlock freedom. This section starts with the binary
 case because the multiparty theory is harder to get right: Scalas and
 Yoshida report flaws in the classic multiparty safety proofs, and
 Tirore, Bengtson and Carbone mechanize subject reduction for a revised
 theory (`literature.md`).
+
+- The row follows Wadler's classical processes: session types are the
+  multiplicative and additive propositions of classical linear logic,
+  with `One`, `Bot`, `Tensor`, `Par`, `Plus` and `With`, and processes
+  are typed by one-sided sequents. Forwarding, the exponentials and the
+  quantifiers are left out. Contexts are total functions from channels
+  to optional types, so one renaming lemma covers the weakenings,
+  strengthenings and exchanges that reduction performs
+  (`typing_ren`). Reduction is top-level cut reduction: principal
+  reductions, commuting conversions, and a symmetry rule. Safe is
+  preservation (`preservation`) and communication safety: when both
+  sides of a cut act on its channel, the actions are dual and the cut
+  reduces (`comm_safe`).
 
 ## 6. Dependent types, toward the target
 

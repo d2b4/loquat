@@ -21,6 +21,7 @@ declare -A SYSTEM_IMPORTS=(
     [Fuzz]=""
     [Cost]=""
     [AARA]=""
+    [Session]=""
 )
 
 status=0
