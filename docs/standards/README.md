@@ -1,7 +1,7 @@
 # Coding standards
 
-These rules serve the [vision](../vision.md): closed theorems, recorded
-provenance, independent systems and a portable build. They deliberately
+These rules serve the [vision](../vision.md): closed theorems, independent
+systems, recorded provenance and a passing build. They deliberately
 say little about technique; each system chooses its own, and the
 experiments in `docs/experiments/` compare them.
 `scripts/check_standards.sh` and `scripts/check_assumptions.sh` enforce
