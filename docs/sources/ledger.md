@@ -111,6 +111,9 @@ followed, not adapted.
 | `Graded/Usage.v` | written | The usage relation of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
 | `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
 | `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `Graded/Sigma.v` | written | σ-calculus composition laws, as in `SystemT/Sigma.v` |
+| `Graded/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 
 ## Audit
 

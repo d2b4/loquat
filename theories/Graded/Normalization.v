@@ -1,0 +1,166 @@
+(** Normalization of the graded λ-calculus: every closed well-typed
+    term reduces to a value under call-by-value, for every semiring of
+    grades.
+
+    Source: Written here, by Tait's method (Intensional Interpretations
+    of Functionals of Finite Type I, JSL 32(2), 1967), in the
+    arrangement of Software Foundations volume 2, chapter Norm (Pierce
+    et al.), as in `SystemT/Normalization.v`. Grades do not affect
+    reduction, so they play no part in the relation.
+
+    System: Graded. Layer: semantic metatheory.
+    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Sigma,
+    Graded.Typing, Graded.Substitution, Graded.Safety,
+    Graded.Determinism, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List Relations.
+From Loquat.Graded Require Import
+  Semiring Syntax Sigma Typing Substitution Safety Determinism.
+Import ListNotations.
+
+Section Normalization.
+Context {R : semiring}.
+Implicit Types (t u v : @tm R) (sigma : nat -> @tm R).
+
+Definition halts t : Prop := exists v, steps t v /\ value v.
+
+(** * The logical relation *)
+
+(** [Red A t]: [t] is a closed term of type [A] that reduces to a
+    value; at function type it sends related arguments to related
+    results, and at box type the boxed value is related. *)
+Fixpoint Red (A : @ty R) t : Prop :=
+  has_type [] t A /\
+  match A with
+  | TUnit => halts t
+  | TArr r A1 A2 => halts t /\ forall u, Red A1 u -> Red A2 (app t r u)
+  | TBox r A1 => exists v, steps t (box r v) /\ value v /\ Red A1 v
+  end.
+
+Lemma Red_typed A t : Red A t -> has_type [] t A.
+Proof. destruct A; simpl; tauto. Qed.
+
+Lemma Red_halts A t : Red A t -> halts t.
+Proof.
+  destruct A as [| r A1 A2 | r A1]; simpl; [tauto | tauto |].
+  intros [_ [v [Hv [Hval _]]]]. exists (box r v). split; [| now constructor].
+  exact Hv.
+Qed.
+
+(** * Closure of the relation under reduction *)
+
+Lemma Red_step_forward A : forall t t', step t t' -> Red A t -> Red A t'.
+Proof.
+  induction A as [| r A1 _ A2 IH | r A1 _]; intros t t' Hs [Ht Hr];
+    (split; [eapply preservation; eauto |]).
+  - destruct Hr as [v [Hv Hval]]. exists v. eauto using steps_step_value.
+  - destruct Hr as [[v [Hv Hval]] Hr].
+    split; [exists v; eauto using steps_step_value |].
+    intros u Hu. apply (IH (app t r u)); [now constructor | exact (Hr u Hu)].
+  - destruct Hr as [v [Hv [Hval HR]]]. exists v.
+    eauto using steps_step_value, value.
+Qed.
+
+Lemma Red_step_backward A : forall t t',
+  has_type [] t A -> step t t' -> Red A t' -> Red A t.
+Proof.
+  induction A as [| r A1 _ A2 IH | r A1 _]; intros t t' Ht Hs [Ht' Hr];
+    (split; [exact Ht |]).
+  - destruct Hr as [v [Hv Hval]]. exists v. eauto using steps_step.
+  - destruct Hr as [[v [Hv Hval]] Hr].
+    split; [exists v; eauto using steps_step |].
+    intros u Hu. apply (IH (app t r u) (app t' r u)).
+    + econstructor; eauto using Red_typed.
+    + now constructor.
+    + exact (Hr u Hu).
+  - destruct Hr as [v [Hv HR]]. eauto using steps_step.
+Qed.
+
+Lemma Red_steps_forward A t t' : steps t t' -> Red A t -> Red A t'.
+Proof. induction 1; eauto using Red_step_forward. Qed.
+
+Lemma Red_steps_backward A t t' :
+  steps t t' -> has_type [] t A -> Red A t' -> Red A t.
+Proof.
+  induction 1; intros Ht HR; auto.
+  eapply Red_step_backward; eauto using preservation.
+Qed.
+
+Lemma Red_value A t : Red A t -> exists v, steps t v /\ value v /\ Red A v.
+Proof.
+  intros HR. destruct (Red_halts _ _ HR) as [v [Hv Hval]].
+  eauto using Red_steps_forward.
+Qed.
+
+(** * The fundamental lemma *)
+
+Definition Red_subst (G : ctx) sigma : Prop :=
+  (forall x A, nth_error G x = Some A -> Red A (sigma x)) /\
+  (forall x tau, subst tau (sigma x) = sigma x).
+
+Lemma Red_subst_typed G t A sigma :
+  has_type G t A -> Red_subst G sigma -> has_type [] (subst sigma t) A.
+Proof.
+  intros Ht [HR _]. eapply typing_subst; [exact Ht |].
+  intros x B Hx. eapply Red_typed; eauto.
+Qed.
+
+Lemma Red_subst_cons G sigma v A :
+  Red_subst G sigma -> Red A v -> Red_subst (A :: G) (scons v sigma).
+Proof.
+  intros [HR Hc] Hv. split.
+  - intros [|x] B Hx; simpl in *; [injection Hx as <-; exact Hv | auto].
+  - intros [|x] tau; simpl; [eapply closed_subst, Red_typed, Hv | apply Hc].
+Qed.
+
+Ltac cong F :=
+  apply (steps_cong F); [intros ? ? ?; eauto using step, value |].
+Ltac typed G t :=
+  apply (Red_subst_typed G t); [econstructor; eassumption |].
+
+Lemma fundamental G t A : has_type G t A ->
+  forall sigma, Red_subst G sigma -> Red A (subst sigma t).
+Proof.
+  induction 1 as [G x A Hx | G r A B t Ht IH | G r A B t u Ht IHt Hu IHu
+                 | G | G r A t Ht IH | G r A C t u Ht IHt Hu IHu];
+    intros sigma Hsig; simpl.
+  - now apply (proj1 Hsig).
+  - split; [typed G (lam r A t); exact Hsig |].
+    split; [eexists; split; constructor |].
+    intros u Hu. destruct (Red_value _ _ Hu) as [v [Huv [Hv HRv]]].
+    eapply Red_steps_backward.
+    + eapply steps_trans;
+        [cong (app (lam r A (subst (up sigma) t)) r); exact Huv |].
+      apply (steps_step _ _ _ (S_beta _ _ _ _ _ Hv)). constructor.
+    + econstructor;
+        [typed G (lam r A t); exact Hsig | eapply Red_typed, Hu].
+    + rewrite subst1_up by apply (proj2 Hsig).
+      apply IH, Red_subst_cons; assumption.
+  - destruct (IHt sigma Hsig) as [_ [_ Happ]]. apply Happ, IHu, Hsig.
+  - split; [constructor | exists unit; split; constructor].
+  - destruct (Red_value _ _ (IH sigma Hsig)) as [v [Hv [Hval HR]]].
+    split; [typed G (box r t); exact Hsig |].
+    exists v. split; [cong (box r); exact Hv | auto].
+  - destruct (IHt sigma Hsig) as [_ [v [Hv [Hval HR]]]].
+    eapply Red_steps_backward; [| typed G (letbox r t u); exact Hsig |].
+    + eapply steps_trans;
+        [cong (fun x => letbox r x (subst (up sigma) u)); exact Hv |].
+      apply (steps_step _ _ _ (S_letbox_box _ _ _ _ Hval)). constructor.
+    + rewrite subst1_up by apply (proj2 Hsig).
+      apply IHu, Red_subst_cons; assumption.
+Qed.
+
+(** * Normalization *)
+
+Theorem normalization t A : has_type [] t A -> halts t.
+Proof.
+  intros Ht.
+  assert (Hs : Red_subst [] (fun _ => unit)).
+  { split; [intros [|x] B Hx; discriminate | reflexivity]. }
+  pose proof (fundamental _ _ _ Ht _ Hs) as HR.
+  rewrite (closed_subst _ _ Ht) in HR. exact (Red_halts _ _ HR).
+Qed.
+
+End Normalization.

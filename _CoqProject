@@ -50,4 +50,7 @@ theories/Graded/Typing.v
 theories/Graded/Usage.v
 theories/Graded/Substitution.v
 theories/Graded/Safety.v
+theories/Graded/Sigma.v
+theories/Graded/Determinism.v
+theories/Graded/Normalization.v
 audit/Assumptions.v

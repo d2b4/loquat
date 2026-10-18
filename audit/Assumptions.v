@@ -103,7 +103,8 @@ Print Assumptions Loquat.Linear.Checker.has_type_dec.
 
 (** * Graded *)
 
-From Loquat.Graded Require Semiring Usage Substitution Safety.
+From Loquat.Graded Require Semiring Usage Substitution Safety Determinism
+  Normalization.
 
 Print Assumptions Loquat.Graded.Semiring.linear.
 Print Assumptions Loquat.Graded.Semiring.affine.
@@ -112,3 +113,5 @@ Print Assumptions Loquat.Graded.Substitution.typing_subst.
 Print Assumptions Loquat.Graded.Safety.preservation.
 Print Assumptions Loquat.Graded.Safety.progress.
 Print Assumptions Loquat.Graded.Safety.type_safety.
+Print Assumptions Loquat.Graded.Determinism.step_deterministic.
+Print Assumptions Loquat.Graded.Normalization.normalization.

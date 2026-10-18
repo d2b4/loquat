@@ -10,13 +10,13 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List Arith.
 From Loquat.Graded Require Import Semiring Syntax Typing.
 Import ListNotations.
 
 Section Substitution.
 Context {R : semiring}.
-Implicit Types (G D : @ctx R).
+Implicit Types (G D : @ctx R) (t : @tm R) (sigma : nat -> @tm R).
 
 (** * Renaming *)
 
@@ -66,6 +66,35 @@ Proof.
   intros Ht Hu. eapply typing_subst; [eassumption |].
   intros [|x] C Hx; simpl in *; [injection Hx as <-; exact Hu |].
   now constructor.
+Qed.
+
+(** * Closed terms *)
+
+(** A substitution that fixes the variables of [G] fixes every term typed
+    in [G]; in particular a closed well-typed term is unchanged by any
+    substitution. *)
+Lemma typed_subst_fix_up G A (sigma : nat -> @tm R) :
+  (forall x, x < length G -> sigma x = var x) ->
+  forall x, x < length (A :: G) -> up sigma x = var x.
+Proof.
+  intros Hs [|x] Hx; simpl; [reflexivity |].
+  rewrite Hs; [reflexivity | simpl in Hx; auto with arith].
+Qed.
+
+Lemma typed_subst_fix G t A :
+  has_type G t A -> forall sigma,
+  (forall x, x < length G -> sigma x = var x) -> subst sigma t = t.
+Proof.
+  induction 1; intros sigma Hs; simpl;
+    [apply Hs, nth_error_Some; congruence |
+     f_equal; eauto using typed_subst_fix_up ..].
+Qed.
+
+Corollary closed_subst t A :
+  has_type [] t A -> forall sigma, subst sigma t = t.
+Proof.
+  intros Ht sigma. eapply typed_subst_fix; eauto.
+  intros x Hx. inversion Hx.
 Qed.
 
 End Substitution.
