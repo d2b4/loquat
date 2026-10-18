@@ -20,7 +20,7 @@ Simply typed λ-calculus with booleans. All files written here on
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `STLC/Syntax.v` | written | Pierce, TAPL ch. 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `STLC/Syntax.v` | written | Pierce, TAPL ch. 6 (indices), 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
 | `STLC/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1 |
 | `STLC/Substitution.v` | written | The usual stability order, as in MetaRocq's PCUIC |
 | `STLC/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
