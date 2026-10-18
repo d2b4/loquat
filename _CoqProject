@@ -66,4 +66,7 @@ theories/Fuzz/Safety.v
 theories/Fuzz/Sigma.v
 theories/Fuzz/Determinism.v
 theories/Fuzz/Normalization.v
+theories/Fuzz/Metric.v
+theories/Fuzz/Relation.v
+theories/Fuzz/Bound.v
 audit/Assumptions.v

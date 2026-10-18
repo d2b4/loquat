@@ -102,7 +102,7 @@ Notes.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
-| Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | absent | absent |
+| Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
@@ -155,8 +155,12 @@ Notes.
   separate judgment over vectors gives the sensitivity to each
   variable (`Sensitivity.v`). Its Norm is Graded's Tait proof with a
   case for the tensor, whose eliminator binds two variables. Its Bound
-  will be metric preservation, by a logical relation; with no
-  recursion it needs no step indexing.
+  is metric preservation (`Bound.v`): closed by two substitutions
+  whose values lie at given distances, a well-typed term evaluates to
+  values at most the sensitivity-weighted sum of those distances apart.
+  The binary relation (`Relation.v`) is defined by recursion on types;
+  with no recursion in the language it needs no step indexing.
+  `sensitivity_num` is the special case of one numeric input.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate

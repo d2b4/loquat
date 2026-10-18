@@ -98,6 +98,25 @@ Proof.
      f_equal; eauto using typed_subst_fix_up ..].
 Qed.
 
+(** Substitutions that agree on the variables of [G] agree on every
+    term typed in [G]. *)
+Lemma typed_subst_agree_up G A (sigma tau : nat -> tm) :
+  (forall x, x < length G -> sigma x = tau x) ->
+  forall x, x < length (A :: G) -> up sigma x = up tau x.
+Proof.
+  intros Hs [|x] Hx; simpl; [reflexivity |].
+  rewrite Hs; [reflexivity | simpl in Hx; auto with arith].
+Qed.
+
+Lemma typed_subst_agree G t A :
+  has_type G t A -> forall sigma tau,
+  (forall x, x < length G -> sigma x = tau x) -> subst sigma t = subst tau t.
+Proof.
+  induction 1; intros sigma tau Hs; simpl;
+    [apply Hs, nth_error_Some; congruence |
+     f_equal; eauto using typed_subst_agree_up ..].
+Qed.
+
 Corollary closed_subst t A :
   has_type [] t A -> forall sigma, subst sigma t = t.
 Proof.

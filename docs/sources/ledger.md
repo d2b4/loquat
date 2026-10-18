@@ -135,6 +135,9 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Sigma.v` | written | σ-calculus composition laws, as in `Graded/Sigma.v` |
 | `Fuzz/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Fuzz/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Fuzz/Metric.v` | written | The metric on numbers and the scaled sums of distances of Reed and Pierce, ICFP 2010 |
+| `Fuzz/Relation.v` | written | The metric relation of Reed and Pierce, ICFP 2010, without step indices |
+| `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 |
 
 ## Audit
 
