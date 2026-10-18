@@ -1,9 +1,9 @@
 # Binders and substitution
 
-**Each system chooses its own representation**, and the header of its
-`Syntax.v` names it and says why. No representation is required; the
-choice is one of the things Loquat compares
-([`../vision.md`](../vision.md)).
+**Each system chooses its own representation.** The header of its
+`Syntax.v` names the representation, and says why when it differs from
+the systems before it. Comparing representations is one of Loquat's
+aims ([`../vision.md`](../vision.md)).
 
 ## Options
 
@@ -20,10 +20,10 @@ choice is one of the things Loquat compares
 - **An adapted development keeps its representation.** Matching the
   source is cheaper than translating it, and the ledger then records a
   smaller change.
-- **Prove extensionality pointwise.** Whatever the representation, avoid
-  the functional extensionality axiom: state the substitution laws for
-  pointwise-equal arguments, as `theories/STLC/Syntax.v` does. The audit
-  would reject a headline theorem that used the axiom.
-- **Comparing representations is welcome.** A second version of an
-  existing system in another representation is a variant, with an
-  experiment note in `docs/experiments/`.
+- **Avoid the functional extensionality axiom.** Whatever the
+  representation, state the substitution laws for pointwise-equal
+  arguments, as `theories/STLC/Syntax.v` does. The audit would reject a
+  headline theorem that used the axiom.
+- **A second representation is a variant.** It gets its own directory
+  ([systems-and-layers.md](systems-and-layers.md)) and an experiment
+  note in `docs/experiments/`.

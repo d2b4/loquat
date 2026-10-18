@@ -6,15 +6,17 @@ the correspondence stays visible.
 
 **Directories** are system names in PascalCase or a standard acronym:
 `STLC`, `SystemF`, `Linear`, `Graded`, `Fuzz`, `NumFuzz`, `Cost`,
-`Session`, `MLTT`.
+`Session`, `MLTT`. A variant adds an underscore and a suffix for its
+technique, such as `STLC_LN` ([systems-and-layers.md](systems-and-layers.md)).
 
-**Files** are `PascalCase.v` named after the layer or subject:
+**Files** are `PascalCase.v`, named after their subject:
 `Syntax`, `Typing`, `Substitution`, `Sigma`, `Safety`, `LogicalRelation`,
 `Fundamental`, `Normalization`, `Checker`.
 
 **Judgments** are `snake_case` relations: `has_type`, `step`, `steps`,
-`conv`. Rules are `T_` (typing), `S_` (reduction) and `E_` (equality)
-plus the term former: `T_lam`, `S_beta`.
+`conv`. A rule's name is a prefix for its judgment, `T_` (typing),
+`S_` (reduction) or `E_` (equality), followed by the term former or the
+rule's name: `T_lam`, `S_beta`.
 
 **Theorems** are `snake_case` property names: `preservation`,
 `progress`, `type_safety`, `normalization`, `typing_subst`,

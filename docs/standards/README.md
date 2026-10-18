@@ -1,21 +1,24 @@
 # Coding standards
 
-These rules serve the [vision](../vision.md): closed theorems, independent
-systems, recorded provenance and a passing build. They deliberately
-say little about technique; each system chooses its own, and the
-experiments in `docs/experiments/` compare them.
-`scripts/check_standards.sh` and `scripts/check_assumptions.sh` enforce
-the mechanical rules; `make verify` runs both.
+These rules carry out the four commitments of the
+[vision](../vision.md#commitments): closed theorems, independent
+systems, recorded provenance and a passing build. They say little about
+technique, because each system chooses its own and the experiments in
+`docs/experiments/` compare them. `scripts/check_standards.sh` and
+`scripts/check_assumptions.sh` check the mechanical rules, and
+`make verify` runs both.
 
 | Rule set | Document | Checked by script |
 | --- | --- | --- |
-| One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins) |
-| What goes in a file and how it starts | [file-layout.md](file-layout.md) | Yes (header, size) |
-| Systems, their layers, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Yes (import table) |
+| One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins, `_CoqProject` listing) |
+| What goes in a file and how it starts | [file-layout.md](file-layout.md) | Partly (header fields, size, whitespace) |
+| Systems, their variants, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table) |
 | Binder representations to choose from | [binders.md](binders.md) | No (guidance) |
-| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (axioms, `Admitted`, audit) |
+| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Partly (axioms, `Admitted`, audit) |
 | How things are named | [naming.md](naming.md) | No (conventions) |
-| Which licenses apply, and the gate for new sources | [licensing.md](licensing.md) | Yes (header line, notices) |
+| Which licenses apply, and the gate for new sources | [licensing.md](licensing.md) | Partly (header line, notice files) |
 
 When a rule and an adapted source conflict, the rule wins inside
-`theories/`; the source's form is recorded in `docs/sources/ledger.md`.
+`theories/`, and the ledger row (`docs/sources/ledger.md`) records how
+the source differed. Conventions and guidance yield to the source
+instead: an adapted file keeps the source's names and binders.

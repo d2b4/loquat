@@ -1,12 +1,13 @@
 # Licensing
 
-The repository is MIT (`LICENSE` at the root). Adapted code brings
-obligations with it; these rules keep them visible in the tree and
-checked by the script.
+The repository is MIT-licensed (`LICENSE` at the root). Code adapted
+from another development brings that development's license obligations
+with it. These rules keep the obligations visible in the tree, and the
+script checks the header lines and the notice files.
 
-**Every file header ends with a `License:` line** naming one of the
-licenses in the allow-list in `scripts/check_standards.sh`, today only
-`MIT`. A file adapted from another MIT development says so and names
+**Every file header ends with a `License:` line** naming a license on
+the allow-list in `scripts/check_standards.sh`. On 2026-10-18 the list
+holds only `MIT`. A file adapted from another MIT development says so and names
 where the notice is kept: `License: MIT; adapted from LogRel-Coq, notice
 in docs/sources/licenses/LogRel-Coq.txt`.
 
@@ -19,8 +20,8 @@ its own words, or follows a paper's proof idea, cites it in `Source:`
 and needs no notice. A file that copies or translates code needs the
 license gate.
 
-**The license gate,** recorded in the ledger before any adapted file is
-written:
+**The license gate.** Before the first file adapted from a new source
+is written, the ledger records that the source passed these steps:
 
 1. The license is identified and read at its URL; its text is saved in
    `docs/sources/licenses/`.

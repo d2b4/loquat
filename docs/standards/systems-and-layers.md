@@ -4,8 +4,8 @@
 system with its own syntax, judgments and lemmas. A system imports the
 Rocq standard library, Equations, and its own files. It imports another
 system only when the table below declares it an extension of that
-system, which is how the dependent ladder (D1 to D5 in the system map)
-reuses earlier rungs.
+system. The dependent ladder (D1 to D5 in the system map) is expected to
+reuse earlier rungs this way.
 
 **Variants are systems.** A second version of a system, proved with a
 different technique, is its own directory named after the original with
@@ -15,13 +15,15 @@ system map.
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
-help a reader find where a proof sits. A system may organize its files
-differently.
+help a reader find where a proof sits; a system may organize its files
+differently. A file header names its stage in the optional `Layer:`
+field ([file-layout.md](file-layout.md)).
 
 ## Import table
 
-The script reads this table from `scripts/check_standards.sh`
-(`SYSTEM_IMPORTS`); keep the two in step.
+`scripts/check_standards.sh` holds its own copy of this table, in
+`SYSTEM_IMPORTS`, and fails on a directory with no row there. Change the
+two together.
 
 | System | May also import |
 | --- | --- |
@@ -30,6 +32,8 @@ The script reads this table from `scripts/check_standards.sh`
 
 **Why:** a shared syntax library would make every system pay for the
 binders of the richest one, and a change to it could break systems that
-do not need the change. Each system restating a few dozen lines of
-renaming and substitution is the cheaper cost, and it lets binders be
-compared across systems.
+do not need the change. Restating renaming and substitution in each
+system costs less: in STLC it takes about 150 lines, the operations in
+`Syntax.v` and the laws in `Sigma.v` (counted with `wc -l` on
+2026-10-18). Restating them also lets binders be compared across
+systems.
