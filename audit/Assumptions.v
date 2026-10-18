@@ -146,3 +146,15 @@ Print Assumptions Loquat.Fuzz.Checker.infer_sound.
 Print Assumptions Loquat.Fuzz.Checker.infer_complete.
 Print Assumptions Loquat.Fuzz.Checker.check_correct.
 Print Assumptions Loquat.Fuzz.Checker.check_dec.
+
+(** * Cost *)
+
+From Loquat.Cost Require Substitution Safety Bound.
+
+Print Assumptions Loquat.Cost.Substitution.typing_subst.
+Print Assumptions Loquat.Cost.Safety.preservation.
+Print Assumptions Loquat.Cost.Safety.progress.
+Print Assumptions Loquat.Cost.Safety.exec_preservation.
+Print Assumptions Loquat.Cost.Safety.exec_progress.
+Print Assumptions Loquat.Cost.Safety.type_safety.
+Print Assumptions Loquat.Cost.Bound.cost_bound.

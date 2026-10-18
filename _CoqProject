@@ -71,4 +71,9 @@ theories/Fuzz/Relation.v
 theories/Fuzz/Bound.v
 theories/Fuzz/SensInference.v
 theories/Fuzz/Checker.v
+theories/Cost/Syntax.v
+theories/Cost/Typing.v
+theories/Cost/Substitution.v
+theories/Cost/Safety.v
+theories/Cost/Bound.v
 audit/Assumptions.v

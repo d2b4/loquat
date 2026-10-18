@@ -179,12 +179,22 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| λ-calculus with a cost monad and step counting | absent | absent | absent | absent | n/a | absent | n/a |
+| λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | absent | n/a | present (ticks within the bound) | n/a |
 | Amortized resource analysis, linear potential | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
 - In the first row, Bound means that the counted cost bounds the number
   of steps the operational semantics takes.
+- Cost has booleans, functions and a monad graded by cost: `TM n A`
+  holds computations that return an `A` after counting at most `n`
+  steps, written with `ret`, `bind` and `tick`, and a computation's
+  bound may be weakened. Pure reduction is call-by-value and free; a
+  separate execution relation runs computations, labelling each step
+  with the steps it counts, one for a `tick`. Its Bound is that
+  executing a computation of type `TM n A` counts at most `n` steps
+  (`cost_bound`), from preservation with the bound reduced by the
+  count. Its Norm, that execution reaches a value, needs a logical
+  relation because pure β-reduction is free.
 - The second row follows the type system of Hoffmann, Aehlig and
   Hofmann, which attaches potentials to types.
 - Work and span bounds for parallel evaluation, as in Niu, Sterling,

@@ -141,6 +141,19 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/SensInference.v` | written | The usage inference of `graded-type-theory`, as in `Graded/UsageInference.v` |
 | `Fuzz/Checker.v` | written | The checker of `Graded/Checker.v` |
 
+## Cost
+
+The λ-calculus with a cost monad and step counting. All files written
+here on 2026-10-18, following the papers; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Cost/Syntax.v` | written | Moggi, I&C 1991; the annotated monad of Danielsson, POPL 2008; graded monads after Katsumata, POPL 2014 |
+| `Cost/Typing.v` | written | Danielsson, POPL 2008 (annotations bound ticks, may be weakened); Pierce, TAPL ch. 9 |
+| `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008 |
+| `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008 |
+
 ## Audit
 
 | File | Kind | Follows |
