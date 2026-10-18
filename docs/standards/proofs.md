@@ -1,8 +1,9 @@
 # Proofs
 
-**Closed headline theorems.** `audit/Assumptions.v` lists each system's
-headline theorems with `Print Assumptions`. `scripts/check_assumptions.sh`
-compiles it and fails unless every one prints "Closed under the global
+**Closed headline theorems.** The audit files, `audit/Assumptions.v`
+for sections 1 to 5 of the system map and `audit/Dependent.v` for
+section 6, list each system's headline theorems with `Print
+Assumptions`. `scripts/check_assumptions.sh` compiles them and fails unless every one prints "Closed under the global
 context". A theorem that needs an assumption (an axiom, a decidability
 oracle, a model) takes it as a hypothesis or a section variable, so the
 assumption is part of its statement.

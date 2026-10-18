@@ -74,8 +74,8 @@ developments named with it. An experiment can overturn any of them.
 Every system follows these four rules; experiments may vary anything
 else.
 
-- **Closed theorems.** Every headline theorem is listed in
-  `audit/Assumptions.v`, and `make verify` fails if any depends on an
+- **Closed theorems.** Every headline theorem is listed in an audit
+  file under `audit/`, and `make verify` fails if any depends on an
   axiom. A theorem that needs an assumption takes it as a hypothesis,
   so the assumption shows in its statement.
 - **Independent systems.** Each system owns its syntax and lemmas. Two

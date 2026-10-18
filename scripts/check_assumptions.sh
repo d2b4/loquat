@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Compile audit/Assumptions.v and fail unless every Print Assumptions in
-# it reports a closed theorem (standards: proofs.md). Run after the build,
-# so the theories it imports are compiled.
+# Compile every audit file (audit/*.v) and fail unless every Print
+# Assumptions in them reports a closed theorem (standards: proofs.md). Run
+# after the build, so the theories they import are compiled.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,8 +13,13 @@ else
     run() { "$@"; }
 fi
 
-expected=$(grep -c '^Print Assumptions ' audit/Assumptions.v)
-output=$(run rocq compile -Q theories Loquat -Q audit Loquat.Audit audit/Assumptions.v 2>&1)
+expected=0
+output=""
+for f in audit/*.v; do
+    expected=$((expected + $(grep -c '^Print Assumptions ' "$f")))
+    output+=$(run rocq compile -Q theories Loquat -Q audit Loquat.Audit "$f" 2>&1)
+    output+=$'\n'
+done
 closed=$(grep -c '^Closed under the global context$' <<<"$output" || true)
 
 if [ "$closed" != "$expected" ]; then

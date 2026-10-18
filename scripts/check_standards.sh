@@ -24,6 +24,7 @@ declare -A SYSTEM_IMPORTS=(
     [Cost]=""
     [AARA]=""
     [Session]=""
+    [MLTT]=""
 )
 
 status=0

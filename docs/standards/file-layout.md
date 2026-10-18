@@ -44,8 +44,9 @@ Example:
 **One directory per system or variant.** `theories/<System>/` holds
 one system. A new system gets a directory, a row in the import table in
 [systems-and-layers.md](systems-and-layers.md), a row in
-`docs/system-map.md`, and its headline theorems in
-`audit/Assumptions.v`.
+`docs/system-map.md`, and its headline theorems in its audit file
+(`audit/Assumptions.v`, or `audit/Dependent.v` for the dependent
+ladder).
 
 **No trailing whitespace, no tabs.** The script checks both.
 

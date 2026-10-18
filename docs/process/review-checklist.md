@@ -8,7 +8,8 @@ Before a commit to `main`:
   or adapts, names its system and dependencies, and matches its ledger
   row.
 - Each new judgment has an `Example`.
-- Each new headline theorem is in `audit/Assumptions.v`.
+- Each new headline theorem is in its audit file (`audit/Assumptions.v`
+  or `audit/Dependent.v`).
 - No `Admitted` without the `TODO: stuck` marker and a backlog line.
 - Backlog lines that the change resolves are removed.
 - The change updates the states of the map cells it fills.

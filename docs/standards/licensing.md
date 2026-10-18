@@ -34,11 +34,15 @@ is written, the ledger records that the source passed these steps:
 
 | Source | License | Treatment |
 | --- | --- | --- |
-| LogRel-Coq | MIT | Candidate for D1 and D2; not yet adapted |
+| LogRel-Coq | MIT | Adapted for D1 (`MLTT/`), from commit `9ca549d`; passed the gate on 2026-10-18 |
 | McTT | MIT | Candidate for D1 to D3; not yet adapted |
 | `graded-type-theory` (Agda) | MIT | Reference for D3 and the graded systems; Agda, so followed rather than adapted |
 | MetaRocq | MIT | Reference for engineering patterns; not adapted |
 
 The licenses in this table were read from each repository's `LICENSE`
-file on 2026-10-18; none has passed the gate, because nothing has been
-adapted yet.
+file on 2026-10-18. LogRel-Coq passed the gate that day: its MIT
+license permits derivative work, and its one obligation, keeping the
+copyright and permission notice with copies, is met by
+`docs/sources/licenses/LogRel-Coq.txt`, the root `NOTICE` and each
+adapted file's `License:` line. The Autosubst support files it carries
+come from Autosubst-OCaml, also MIT.

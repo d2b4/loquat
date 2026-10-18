@@ -1,0 +1,29 @@
+(** The headline theorems of the dependent ladder, each checked for
+    axioms.
+
+    Source: Written here.
+
+    System: audit. Layer: audit.
+    Dependencies: the headline files of the systems in section 6 of the
+    system map.
+
+    License: MIT. *)
+
+(** [scripts/check_assumptions.sh] compiles every file in [audit/] and
+    fails unless every [Print Assumptions] prints "Closed under the
+    global context". The systems of sections 1 to 5 of the map are in
+    [Assumptions.v]; this file holds the dependent ladder, so that
+    neither file passes the size limit. *)
+
+(** * MLTT (D1) *)
+
+From Loquat.MLTT Require Syntax.All DeclarativeInduction Examples.
+
+Print Assumptions Loquat.MLTT.Syntax.NormalForms.whne_uniq.
+Print Assumptions Loquat.MLTT.Syntax.NormalForms.isType_uniq.
+Print Assumptions Loquat.MLTT.Syntax.UntypedReduction.ored_det.
+Print Assumptions Loquat.MLTT.Syntax.UntypedReduction.whred_det.
+Print Assumptions Loquat.MLTT.Syntax.UntypedReductionLemmas.credalg_str.
+Print Assumptions Loquat.MLTT.DeclarativeInduction.WfDeclInduction.
+Print Assumptions Loquat.MLTT.DeclarativeInduction._termGen.
+Print Assumptions Loquat.MLTT.Examples.red_typed.
