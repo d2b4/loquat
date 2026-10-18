@@ -16,14 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: SystemT. Property: Cons, `absent` to `present` (canonicity
-  for natural numbers).
-- Files: adds `SystemT/Canonicity.v` (numerals; closed terms of type
-  `TNat` evaluate to a unique numeral).
-- Sources: Pierce, TAPL lemma 9.3.4 and ch. 12, as in
-  `STLC/Canonicity.v`; nothing adapted, no pinned commits.
-- Why: SystemT is the first unfinished row and Cons is its next
-  property; it follows from the normalization just landed.
+(none)
 
 ## Batch log
 
@@ -44,3 +37,6 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: SystemT, Norm (weak, CBV, Tait). `SystemT/Determinism.v`,
   `Sigma.v`, `Normalization.v`; `step_deterministic`, `normalization`.
   Commit `d934b9d`.
+- 2026-10-18: SystemT, Cons (canonicity for natural numbers).
+  `SystemT/Canonicity.v`; `canonicity`, `canonicity_unique`. Commit
+  `6482167`.
