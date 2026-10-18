@@ -273,6 +273,18 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
 | `MLTT/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTT/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
+| `MLTT/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions; `isWfPair` removed |
+| `MLTT/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion, without Σ and identity types |
+| `MLTT/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
+| `MLTT/GenericTypingRenToWk.v` | ported | The same file, the `renToWk` tactic |
+| `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction |
+| `MLTT/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; the section's local hints restated |
+| `MLTT/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
+| `MLTT/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction; `isWfPair_isPair` removed |
+| `MLTT/TypingProperties/DeclarativeProperties.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`, stability under weakening, without the Σ and identity cases |
+| `MLTT/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
+| `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases |
+| `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 
 ## Audit
 

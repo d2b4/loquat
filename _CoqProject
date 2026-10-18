@@ -142,5 +142,17 @@ theories/MLTT/DeclarativeTyping.v
 theories/MLTT/DeclarativeInstances.v
 theories/MLTT/DeclarativeInduction.v
 theories/MLTT/Examples.v
+theories/MLTT/GenericTyping.v
+theories/MLTT/GenericTypingProperties.v
+theories/MLTT/GenericTypingBundle.v
+theories/MLTT/GenericTypingRenToWk.v
+theories/MLTT/GenericConsequences.v
+theories/MLTT/GenericDerived.v
+theories/MLTT/GenericDerivedComp.v
+theories/MLTT/GenericDeterminism.v
+theories/MLTT/TypingProperties/DeclarativeProperties.v
+theories/MLTT/TypingProperties/DeclarativeBoundaries.v
+theories/MLTT/TypingProperties/WeakDeclarativeInstance.v
+theories/MLTT/TypingProperties/Examples.v
 audit/Assumptions.v
 audit/Dependent.v

@@ -27,3 +27,14 @@ Print Assumptions Loquat.MLTT.Syntax.UntypedReductionLemmas.credalg_str.
 Print Assumptions Loquat.MLTT.DeclarativeInduction.WfDeclInduction.
 Print Assumptions Loquat.MLTT.DeclarativeInduction._termGen.
 Print Assumptions Loquat.MLTT.Examples.red_typed.
+
+From Loquat.MLTT.TypingProperties Require DeclarativeProperties
+  DeclarativeBoundaries WeakDeclarativeInstance Examples.
+From Loquat.MLTT Require GenericDeterminism.
+
+Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeProperties.typing_wk.
+Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeBoundaries.boundary_tm_conv_ctx.
+Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeBoundaries.redtmdecl_wk.
+Print Assumptions Loquat.MLTT.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
+Print Assumptions Loquat.MLTT.GenericDeterminism.redtmwf_det.
+Print Assumptions Loquat.MLTT.TypingProperties.Examples.ty_id_nat_wk.

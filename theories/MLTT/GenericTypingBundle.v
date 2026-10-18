@@ -1,0 +1,150 @@
+(** The properties a typing instance of the MLTT core must have for the
+    logical relation, second part: neutral conversion and typed
+    reduction, and the class that bundles them all.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/GenericTyping.v at commit 9ca549d. The properties for
+    projections and J are removed.
+
+    System: MLTT. Layer: semantic metatheory.
+    Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
+    MLTT.Syntax.All, Stdlib.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Stdlib Require Import CRelationClasses ssrbool.
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericTyping GenericTypingProperties.
+
+Section GenericTyping.
+
+  Context `{ta : tag}
+    `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
+    `{!RedType ta} `{!RedTerm ta}.
+
+  Class ConvNeuProperties :=
+  {
+    convneu_equiv {Γ A} :: PER (conv_neu_ty Γ A) ;
+    convneu_conv {Γ t u A A'} : [Γ |- t ~ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ~ u : A'] ;
+    convneu_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
+      [|- Δ ] -> [Γ |- t ~ u : A] -> [Δ |- t⟨ρ⟩ ~ u⟨ρ⟩ : A⟨ρ⟩] ;
+    convneu_whne {Γ A t u} : [Γ |- t ~ u : A] -> whne t;
+    convneu_var {Γ n A} :
+      [Γ |- tRel n : A] -> [Γ |- tRel n ~ tRel n : A] ;
+    convneu_app {Γ f g t u A B} :
+      [ Γ |- f ~ g : tProd A B ] ->
+      [ Γ |- t ≅ u : A ] ->
+      [ Γ |- tApp f t ~ tApp g u : B[t..] ] ;
+    convneu_natElim {Γ P P' hz hz' hs hs' n n'} :
+        [Γ ,, tNat |- P ≅ P'] ->
+        [Γ |- hz ≅ hz' : P[tZero..]] ->
+        [Γ |- hs ≅ hs' : elimSuccHypTy P] ->
+        [Γ |- n ~ n' : tNat] ->
+        [Γ |- tNatElim P hz hs n ~ tNatElim P' hz' hs' n' : P[n..]] ;
+    convneu_emptyElim {Γ P P' e e'} :
+        [Γ ,, tEmpty |- P ≅ P'] ->
+        [Γ |- e ~ e' : tEmpty] ->
+        [Γ |- tEmptyElim P e ~ tEmptyElim P' e' : P[e..]] ;
+  }.
+
+  Class RedTypeProperties :=
+  {
+    redty_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
+      [|- Δ ] -> [Γ |- A ⤳* B] -> [Δ |- A⟨ρ⟩ ⤳* B⟨ρ⟩] ;
+    redty_sound {Γ A B} : [Γ |- A ⤳* B] -> [A ⤳* B] ;
+    redty_ty_src {Γ A B} : [Γ |- A ⤳* B] -> [Γ |- A] ;
+    redty_term {Γ A B} :
+      [ Γ |- A ⤳* B : U] -> [Γ |- A ⤳* B ] ;
+    redty_refl {Γ A} :
+      [ Γ |- A] ->
+      [Γ |- A ⤳* A] ;
+    redty_trans {Γ} ::
+      Transitive (red_ty Γ) ;
+  }.
+
+  Class RedTermProperties :=
+  {
+    redtm_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
+      [|- Δ ] -> [Γ |- t ⤳* u : A] -> [Δ |- t⟨ρ⟩ ⤳* u⟨ρ⟩ : A⟨ρ⟩] ;
+    redtm_sound {Γ A t u} : [Γ |- t ⤳* u : A] -> [t ⤳* u] ;
+    redtm_ty_src {Γ A t u} : [Γ |- t ⤳* u : A] -> [Γ |- t : A] ;
+    redtm_beta {Γ A B t u} :
+      [ Γ |- A ] ->
+      [ Γ ,, A |- t : B ] ->
+      [ Γ |- u : A ] ->
+      [ Γ |- tApp (tLambda A t) u ⤳* t[u..] : B[u..] ] ;
+    redtm_natElimZero {Γ P hz hs} :
+        [Γ ,, tNat |- P ] ->
+        [Γ |- hz : P[tZero..]] ->
+        [Γ |- hs : elimSuccHypTy P] ->
+        [Γ |- tNatElim P hz hs tZero ⤳* hz : P[tZero..]] ;
+    redtm_natElimSucc {Γ P hz hs n} :
+        [Γ ,, tNat |- P ] ->
+        [Γ |- hz : P[tZero..]] ->
+        [Γ |- hs : elimSuccHypTy P] ->
+        [Γ |- n : tNat] ->
+        [Γ |- tNatElim P hz hs (tSucc n) ⤳* tApp (tApp hs n) (tNatElim P hz hs n) : P[(tSucc n)..]] ;
+    redtm_app {Γ A B f f' t} :
+      [ Γ |- f ⤳* f' : tProd A B ] ->
+      [ Γ |- t : A ] ->
+      [ Γ |- tApp f t ⤳* tApp f' t : B[t..] ];
+    redtm_natelim {Γ P hz hs n n'} :
+      [ Γ,, tNat |- P ] ->
+      [ Γ |- hz : P[tZero..] ] ->
+      [ Γ |- hs : elimSuccHypTy P ] ->
+      [ Γ |- n ⤳* n' : tNat ] ->
+      [ Γ |- tNatElim P hz hs n ⤳* tNatElim P hz hs n' : P[n..] ];
+    redtm_emptyelim {Γ P n n'} :
+      [ Γ,, tEmpty |- P ] ->
+      [ Γ |- n ⤳* n' : tEmpty ] ->
+      [ Γ |- tEmptyElim P n ⤳* tEmptyElim P n' : P[n..] ];
+    redtm_conv {Γ t u A A'} :
+      [Γ |- t ⤳* u : A] ->
+      [Γ |- A ≅ A'] ->
+      [Γ |- t ⤳* u : A'] ;
+    redtm_refl {Γ A t } :
+      [ Γ |- t : A] ->
+      [Γ |- t ⤳* t : A] ;
+    redtm_trans {Γ A} ::
+      Transitive (red_tm Γ A) ;
+  }.
+
+End GenericTyping.
+
+(** This class bundles together the various predicate and relations, and their
+properties all together. Most of the logical relation is constructed over an
+abstract instance of this class. *)
+
+Class GenericTypingProperties `(ta : tag)
+  `(WfContext ta) `(WfType ta) `(Typing ta)
+  `(ConvType ta) `(ConvTerm ta) `(ConvNeuConv ta)
+  `(RedType ta) `(RedTerm ta)
+:=
+{
+  wfc_prop :: WfContextProperties ;
+  wfty_prop :: WfTypeProperties ;
+  typ_prop :: TypingProperties ;
+  convty_prop :: ConvTypeProperties ;
+  convtm_prop :: ConvTermProperties ;
+  convne_prop :: ConvNeuProperties ;
+  redty_prop :: RedTypeProperties ;
+  redtm_prop :: RedTermProperties ;
+}.
+
+(** Hints for gen_typing *)
+(* Priority 0 *)
+#[export] Hint Resolve wfc_wft wfc_ty wfc_convty wfc_convtm wfc_redty wfc_redtm : gen_typing.
+(* Priority 2 *)
+#[export] Hint Resolve wfc_nil wfc_cons | 2 : gen_typing.
+#[export] Hint Resolve wft_wk wft_U wft_prod | 2 : gen_typing.
+#[export] Hint Resolve ty_wk ty_var ty_prod ty_lam ty_app ty_nat ty_empty ty_zero ty_succ ty_natElim ty_emptyElim | 2 : gen_typing.
+#[export] Hint Resolve convty_wk convty_uni convty_prod | 2 : gen_typing.
+#[export] Hint Resolve convtm_wk convtm_prod convtm_eta convtm_nat convtm_empty convtm_zero convtm_succ | 2 : gen_typing.
+#[export] Hint Resolve convneu_wk convneu_var convneu_app convneu_natElim convneu_emptyElim | 2 : gen_typing.
+#[export] Hint Resolve redty_ty_src redtm_ty_src | 2 : gen_typing.
+(* Priority 4 *)
+#[export] Hint Resolve wft_term convty_term convtm_convneu | 4 : gen_typing.
+(* Priority 6 *)
+#[export] Hint Resolve ty_conv ty_exp convty_exp convtm_exp convtm_conv convneu_conv redtm_conv | 6 : gen_typing.
