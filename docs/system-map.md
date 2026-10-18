@@ -438,7 +438,11 @@ Notes.
   `algo_infer_sound_closed`, `algo_check_sound_closed`). As upstream,
   the proof bundles each algorithmic judgment with its
   pre-conditions and threads the invariants of each rule through an
-  induction (`BundledConv.v`, `BundledTyping.v`). Completeness is
+  induction (`BundledConv.v`, `BundledTyping.v`). Algorithmic
+  conversion is stable under weakening and under conversion of its
+  context and type, its output type is unique, and conversion of
+  terms at the universe is conversion of types (`ConvWeakening.v`,
+  `ConvProperties.v`, `ConvConv.v`, `ConvConvAlgo.v`). Completeness is
   next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which

@@ -244,5 +244,9 @@ theories/MLTT/Algorithmic/ConvSoundness.v
 theories/MLTT/Algorithmic/BundledTyping.v
 theories/MLTT/Algorithmic/TypingSoundness.v
 theories/MLTT/Algorithmic/Soundness.v
+theories/MLTT/Algorithmic/ConvWeakening.v
+theories/MLTT/Algorithmic/ConvProperties.v
+theories/MLTT/Algorithmic/ConvConv.v
+theories/MLTT/Algorithmic/ConvConvAlgo.v
 audit/Assumptions.v
 audit/Dependent.v

@@ -375,6 +375,10 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/BundledTyping.v` | adapted | The same file, its section `BundledTyping`, without the Σ and identity cases |
 | `MLTT/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end |
 | `MLTT/Algorithmic/Soundness.v` | written | The soundness theorems of the same file, with the instances of the logical relation, and examples of the bundled judgments |
+| `MLTT/Algorithmic/ConvWeakening.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its section `ConvWk`, without the Σ and identity cases |
+| `MLTT/Algorithmic/ConvProperties.v` | adapted | The same file, its sections `AlgoConvWh`, `AlgoConvDet` and `TermTypeConv` and the two expansion lemmas, without the Σ and identity cases; the sections `AlgoConvNorm` and `CompleteNormalisation` left out, since deep normalisation is not adapted |
+| `MLTT/Algorithmic/ConvConv.v` | adapted | The same file, its section `AlgoConvConv` up to `bundled_conv_conv`, without the Σ and identity cases |
+| `MLTT/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
 
 ## Audit
 
