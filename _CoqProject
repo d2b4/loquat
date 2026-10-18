@@ -63,4 +63,7 @@ theories/Fuzz/Typing.v
 theories/Fuzz/Sensitivity.v
 theories/Fuzz/Substitution.v
 theories/Fuzz/Safety.v
+theories/Fuzz/Sigma.v
+theories/Fuzz/Determinism.v
+theories/Fuzz/Normalization.v
 audit/Assumptions.v

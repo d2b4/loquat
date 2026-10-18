@@ -132,6 +132,9 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v` |
 | `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
 | `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `Fuzz/Sigma.v` | written | σ-calculus composition laws, as in `Graded/Sigma.v` |
+| `Fuzz/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Fuzz/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 
 ## Audit
 

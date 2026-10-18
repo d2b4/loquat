@@ -16,7 +16,18 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: Fuzz. Property: Norm, `absent` to `present` (weak, CBV,
+  Tait).
+- Files: adds `Fuzz/Sigma.v` (σ-calculus laws, `subst1_up`,
+  `subst2_up`), `Fuzz/Determinism.v` (`step_deterministic`) and
+  `Fuzz/Normalization.v` (`normalization`); changes
+  `Fuzz/Substitution.v` (closed terms are fixed by substitution).
+- Sources: Tait 1967 in the arrangement of Software Foundations vol. 2,
+  Norm, as in `Graded/Normalization.v`; no code adapted, no pinned
+  commits.
+- Why: Fuzz is the first unfinished row and Norm is its next open
+  property. Sensitivities do not affect reduction, so the relation
+  ignores them; the tensor adds a case binding two variables.
 
 ## Batch log
 
