@@ -66,7 +66,8 @@ Print Assumptions Loquat.STLC_Intrinsic.Checker.typable_dec.
 
 (** * SystemF *)
 
-From Loquat.SystemF Require Substitution Safety Normalization Consistency.
+From Loquat.SystemF Require Substitution Safety Normalization Consistency
+  Checker.
 
 Print Assumptions Loquat.SystemF.Substitution.typing_subst_ty.
 Print Assumptions Loquat.SystemF.Substitution.typing_subst.
@@ -76,3 +77,7 @@ Print Assumptions Loquat.SystemF.Safety.type_safety.
 Print Assumptions Loquat.SystemF.Normalization.normalization.
 Print Assumptions Loquat.SystemF.Consistency.consistency.
 Print Assumptions Loquat.SystemF.Consistency.canonicity_bool.
+Print Assumptions Loquat.SystemF.Checker.infer_sound.
+Print Assumptions Loquat.SystemF.Checker.infer_complete.
+Print Assumptions Loquat.SystemF.Checker.check_correct.
+Print Assumptions Loquat.SystemF.Checker.has_type_dec.

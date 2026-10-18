@@ -72,7 +72,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| System F (Church-style, `SystemF/`) | present | present | present | present (weak, CBV, Girard) | present (consistency, canonicity) | n/a | absent |
+| System F (Church-style, `SystemF/`) | present | present | present | present (weak, CBV, Girard) | present (consistency, canonicity) | n/a | present |
 
 Notes.
 - SystemF uses de Bruijn indices for type and term variables. Its
@@ -92,8 +92,8 @@ Notes.
   the empty one shows that no closed term has type `∀X. X`, and the
   set of two arguments shows that a closed Church boolean selects one
   of them (`Consistency.v`).
-- SystemF's Dec will be a checker like STLC's, since the terms carry
-  their types. Without those annotations, in Curry style, type checking
+- SystemF's Dec is a checker like STLC's (`Checker.v`), since the
+  terms carry their types. Without those annotations, in Curry style, type checking
   is undecidable (Wells 1999).
 
 ## 3. Substructural and graded systems

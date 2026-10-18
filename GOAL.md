@@ -16,7 +16,13 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: SystemF. Property: Dec, `absent` to `present` (synthesis and
+  checking, sound and complete).
+- Files: adds `SystemF/Checker.v` (`infer`, `check`, `infer_sound`,
+  `infer_complete`, `check_correct`, `has_type_dec`).
+- Sources: Pierce, TAPL ch. 10 and ch. 23, as in `STLC/Checker.v`;
+  nothing adapted, no pinned commits.
+- Why: Dec is the last open cell of SystemF, the first unfinished row.
 
 ## Batch log
 
