@@ -16,19 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: STLC_Intrinsic. Property: Dec, `absent` to `present`
-  (elaboration from untyped terms with annotations, sound and
-  complete).
-- Files: adds `STLC_Intrinsic/Checker.v` (raw terms, erasure, `elab`,
-  `check`, `elab_sound`, `elab_complete`, `check_correct`,
-  `typable_dec`); adds the experiment note
-  `docs/experiments/intrinsic-typing.md`, since the variant then has
-  every property STLC has.
-- Sources: Pierce, TAPL ch. 10, as in `STLC/Checker.v`; elaboration
-  into typed terms as in Altenkirch and Reus, CSL 1999; nothing
-  adapted, no pinned commits.
-- Why: Dec is the last open cell of STLC_Intrinsic, the first
-  unfinished row, and the experiment note must land before System F.
+(none)
 
 ## Batch log
 
@@ -62,3 +50,7 @@ One line per landed batch: date, system, properties, files, commit.
   (canonicity). `STLC_Intrinsic/Sigma.v`, `Determinism.v`,
   `Normalization.v`, `Canonicity.v`; `step_deterministic`,
   `normalization`, `canonicity`, `canonicity_arr`. Commit `91c4700`.
+- 2026-10-18: STLC_Intrinsic, Dec (elaboration), and the intrinsic
+  typing experiment note. `STLC_Intrinsic/Checker.v`,
+  `docs/experiments/intrinsic-typing.md`; `elab_sound`,
+  `elab_complete`, `check_correct`, `typable_dec`. Commit `02b9b79`.
