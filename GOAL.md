@@ -16,22 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: Fuzz (new). Properties: Spec, Stab, Safe, each `absent` to
-  `present`.
-- Files: adds `Fuzz/Grade.v` (sensitivities: nonnegative rationals with
-  infinity, their laws, sensitivity vectors), `Fuzz/Syntax.v` (num, ⊸,
-  ⊗ and !s, real constants and addition, renaming, substitution),
-  `Fuzz/Typing.v` (typing, values, call-by-value reduction),
-  `Fuzz/Sensitivity.v` (the sensitivity judgment over vectors, its
-  generation lemmas), `Fuzz/Substitution.v` (`typing_subst`) and
-  `Fuzz/Safety.v` (`preservation`, `progress`, `type_safety`).
-- Sources: Reed and Pierce, Distance Makes the Types Grow Stronger,
-  ICFP 2010, the terminating core without recursive types or sums,
-  followed from the paper; no code adapted, no pinned commits. Typing
-  is kept apart from sensitivity as in `Graded/`.
-- Why: Graded is finished, so Fuzz is the first unfinished row.
-  Sensitivities are canonical rationals (`Qc`, axiom-free, unlike the
-  standard library's reals), so grades have Leibniz equality.
+(none)
 
 ## Batch log
 
@@ -107,3 +92,7 @@ One line per landed batch: date, system, properties, files, commit.
   together). `Graded/UsageInference.v`, `Checker.v`; `usage_inference`,
   `infer_sound`, `infer_complete`, `check_correct`, `check_dec`. Commit
   `7d75d45`.
+- 2026-10-18: Fuzz (new), Spec, Stab, Safe. `Fuzz/Grade.v`,
+  `Syntax.v`, `Typing.v`, `Sensitivity.v`, `Substitution.v`,
+  `Safety.v`; `typing_subst`, `preservation`, `progress`,
+  `type_safety`. Commit `2f96f59`.
