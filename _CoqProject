@@ -16,4 +16,5 @@ theories/SystemT/Safety.v
 theories/SystemT/Determinism.v
 theories/SystemT/Sigma.v
 theories/SystemT/Normalization.v
+theories/SystemT/Canonicity.v
 audit/Assumptions.v
