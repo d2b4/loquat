@@ -16,23 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: STLC_Intrinsic (new), the intrinsically typed variant of STLC
-  for the map's "Intrinsically typed syntax" experiment. Properties:
-  Spec, Stab, Safe, all `absent` to `present` (Stab and preservation
-  hold by construction).
-- Files: adds `STLC_Intrinsic/Syntax.v` (types, contexts, typed
-  variables and terms, renaming and substitution) and
-  `STLC_Intrinsic/Safety.v` (values, call-by-value reduction between
-  terms of one type, canonical forms, progress, type safety).
-- Sources: Pierce, TAPL ch. 8–9 as in `STLC/`; intrinsically typed
-  syntax as in Benton, Hur, Kennedy and McBride, JAR 2012, and
-  Altenkirch and Reus, CSL 1999; nothing adapted, no pinned commits.
-- Why: `selecting-work.md` item 2. The experiment informs whether a
-  later non-dependent system should use intrinsic syntax, and the next
-  system, System F, is about to be specified. The variant is a new
-  technique for the collection: variables are typed by a function on
-  the context, so renaming and substitution need no dependent pattern
-  matching.
+(none)
 
 ## Batch log
 
@@ -59,3 +43,6 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: SystemT, Dec (synthesis and checking, sound and
   complete). `SystemT/Checker.v`; `infer_sound`, `infer_complete`,
   `check_correct`, `has_type_dec`. Commit `3d86e16`.
+- 2026-10-18: STLC_Intrinsic (new), Spec, Stab, Safe.
+  `STLC_Intrinsic/Syntax.v`, `Safety.v`; `ren`, `subst`, `progress`,
+  `type_safety`. Commit `b045e59`.
