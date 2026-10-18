@@ -16,20 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: Graded. Property: Dec, `absent` to `present` (typing and
-  usage decided together, for every semiring with decidable equality
-  and order).
-- Files: adds `Graded/UsageInference.v` (usage inference `uvec` with
-  its side conditions `uok`, `usage_inference`) and `Graded/Checker.v`
-  (type synthesis, `infer_sound`, `infer_complete`, `check_correct`,
-  `check_dec`, and the three instances' decidability).
-- Sources: the usage inference `⌈ t ⌉` of `graded-type-theory` (Abel,
-  Danielsson and Eriksson, ICFP 2023), followed and not adapted, no
-  pinned commit; the checker of `STLC/Checker.v`.
-- Why: Graded is the first unfinished row and Dec is its last open
-  property. Usage inference is new to the collection: instead of
-  guessing grade vectors, the checker computes the least-constrained
-  vector a term allows and compares the given one with it.
+(none)
 
 ## Batch log
 
@@ -101,3 +88,7 @@ One line per landed batch: date, system, properties, files, commit.
   `Graded/UsageSubst.v`, `Bound.v`; `usage_weaken_at`,
   `usage_subst_at`, `usage_preservation`, `usage_steps`. Commit
   `2fdc417`.
+- 2026-10-18: Graded, Dec (usage inference, typing and usage decided
+  together). `Graded/UsageInference.v`, `Checker.v`; `usage_inference`,
+  `infer_sound`, `infer_complete`, `check_correct`, `check_dec`. Commit
+  `7d75d45`.
