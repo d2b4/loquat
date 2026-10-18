@@ -100,7 +100,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | absent | n/a | absent | absent |
+| Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | absent |
 | Graded λ-calculus over a semiring of grades | absent | absent | absent | absent | n/a | absent | absent |
 | Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
@@ -112,6 +112,11 @@ Notes.
   is weakening and strengthening by an unused variable and substitution
   for a variable used once, each at any index. Safe is for closed
   terms, as call-by-value evaluation needs.
+- Linear's Bound has two parts: a typed term uses each available
+  variable exactly once and no other (`usage`), and each step shrinks
+  a closed term, so no reduction sequence is longer than the term's
+  size (`steps_bound`). Its Norm follows from the second part with no
+  logical relation.
 - Bound is the resource property. For the linear and graded calculi,
   each variable is used as its grade says. For Fuzz, functions are as
   sensitive as their types say (metric preservation). For NumFuzz,

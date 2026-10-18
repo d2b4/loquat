@@ -41,4 +41,6 @@ theories/Linear/Typing.v
 theories/Linear/Contexts.v
 theories/Linear/Substitution.v
 theories/Linear/Safety.v
+theories/Linear/Bound.v
+theories/Linear/Normalization.v
 audit/Assumptions.v

@@ -93,6 +93,8 @@ The multiplicative linear λ-calculus. All files written here on
 | `Linear/Contexts.v` | written | Walker, ATTAPL ch. 1; insertion at an index written here |
 | `Linear/Substitution.v` | written | Walker, ATTAPL ch. 1 (substitution lemma), at a de Bruijn index |
 | `Linear/Safety.v` | written | Walker, ATTAPL ch. 1; Wright and Felleisen 1994 |
+| `Linear/Bound.v` | written | Walker, ATTAPL ch. 1 (exact usage); Girard 1987 (multiplicative cut elimination shrinks proofs) |
+| `Linear/Normalization.v` | written | Girard 1987, by the size decrease of `Linear/Bound.v` |
 
 ## Audit
 
