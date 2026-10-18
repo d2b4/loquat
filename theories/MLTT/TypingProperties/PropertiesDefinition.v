@@ -1,13 +1,15 @@
 (** Abstract properties of the typing judgments of the MLTT core that
     follow from the logical relation: stability under substitution,
-    completeness of type reduction, injectivity of type constructors,
-    and weak-head normalisation.
+    completeness of type reduction, injectivity of type constructors
+    and of neutral destructors, completeness of neutral conversion, and
+    weak-head normalisation.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/PropertiesDefinition.v at commit 9ca549d,
-    the classes TypingSubst, TypeReductionComplete, TypeConstructorsInj
-    and Normalisation, without the Σ and identity cases.
+    the classes TypingSubst, TypeReductionComplete, TypeConstructorsInj,
+    ConvNeutralConv, NeutralInj and Normalisation, without the Σ and
+    identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
     Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericTyping,
@@ -84,6 +86,44 @@ Section Properties.
     type_hd_view Γ nfT nfT'
   }.
 
+  (** Convertible neutrals are related by neutral conversion. *)
+
+  Class ConvNeutralConv :=
+  {
+    conv_neu_conv Γ T n n' :
+      whne n -> whne n' ->
+      [Γ |- n ≅ n' : T] ->
+      [Γ |- n ~ n' : T]
+  }.
+
+  (** Injectivity of neutral destructors *)
+
+  Definition ne_view (Γ : context) (T : term) {n n' : term} (ne : whne n) (ne' : whne n') : Type :=
+  match ne, ne' with
+    | @whne_tRel v, @whne_tRel v' => ∑ T', [× v' = v, in_ctx Γ v T' & [Γ |- T' ≅ T] ]
+    | @whne_tApp t u _, @whne_tApp t' u' _ => ∑ A B, [× [Γ |- t ≅ t' : tProd A B], [Γ |- u ≅ u' : A] & [Γ |- B[u..] ≅ T]]
+    | @whne_tNatElim P hz hs n _, @whne_tNatElim P' hz' hs' n' _ =>
+      [× [Γ |- n ≅ n' : tNat],
+        [Γ ,, tNat |- P ≅ P'],
+        [Γ |- hz ≅ hz' : P[tZero..]],
+        [Γ |- hs ≅ hs' : elimSuccHypTy P] &
+        [Γ |- P[n..] ≅ T]]
+
+    | @whne_tEmptyElim P e _, @whne_tEmptyElim P' e' _ =>
+      [× [Γ ,, tEmpty |- P ≅ P'],
+        [Γ |- e ≅ e' : tEmpty] &
+        [Γ |- P[e..] ≅ T]]
+    | _, _ => False
+  end.
+
+  Class NeutralInj :=
+  {
+    neu_inj (Γ : context) (T t t' : term)
+    (net : whne t) (net' : whne t') :
+    [Γ |- t ≅ t' : T] ->
+    ne_view Γ T net net'
+  }.
+
   (** ** Normalisation *)
 
   Class Normalisation :=
@@ -97,4 +137,6 @@ End Properties.
 Arguments TypingSubst _ {_ _ _ _ _}.
 Arguments TypeReductionComplete _ {_ _}.
 Arguments TypeConstructorsInj _ {_ _}.
+Arguments ConvNeutralConv _ {_ _}.
+Arguments NeutralInj _ {_ _}.
 Arguments Normalisation _ {_ _}.

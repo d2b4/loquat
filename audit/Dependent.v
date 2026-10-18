@@ -115,3 +115,12 @@ From Loquat.MLTT.TypingProperties Require Consistency Canonicity.
 Print Assumptions Loquat.MLTT.TypingProperties.Consistency.no_neutral_empty_ctx_closed.
 Print Assumptions Loquat.MLTT.TypingProperties.Consistency.consistency_closed.
 Print Assumptions Loquat.MLTT.TypingProperties.Canonicity.nat_canonicity.
+
+From Loquat.MLTT.TypingProperties Require NeutralConv NeutralConvPER
+  DeclarativeInstance.
+
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConv.neu_inj_conv_neu.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConv.conv_neu_neu_inj.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_typing_unique.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_trans.
+Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeInstance.DeclarativeTypingProperties.DeclarativeTypingProperties.

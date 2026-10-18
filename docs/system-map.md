@@ -419,6 +419,15 @@ Notes.
   is not adapted; here it is an induction on the term's reducibility at
   `tNat`, which the fundamental lemma gives, with the neutral case
   ruled out by consistency's lemma.
+- D1's Dec is in progress, following LogRel-Coq's algorithmic typing
+  and checker. Its first step is done: declarative neutral conversion
+  is sound, a partial equivalence and determines the types of its
+  sides, and declarative typing with it is an instance of the generic
+  interface (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
+  `DeclarativeInstance.v`). LogRel-Coq writes its checker in the
+  partial-function monad of its support library PartialFun, which
+  Loquat does not have; the checker batches decide whether to adapt
+  that library or write the checker another way.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

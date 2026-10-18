@@ -228,5 +228,8 @@ theories/MLTT/TypingProperties/Normalisation.v
 theories/MLTT/TypingProperties/WhClassification.v
 theories/MLTT/TypingProperties/Consistency.v
 theories/MLTT/TypingProperties/Canonicity.v
+theories/MLTT/TypingProperties/NeutralConv.v
+theories/MLTT/TypingProperties/NeutralConvPER.v
+theories/MLTT/TypingProperties/DeclarativeInstance.v
 audit/Assumptions.v
 audit/Dependent.v
