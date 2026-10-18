@@ -53,4 +53,6 @@ theories/Graded/Safety.v
 theories/Graded/Sigma.v
 theories/Graded/Determinism.v
 theories/Graded/Normalization.v
+theories/Graded/UsageSubst.v
+theories/Graded/Bound.v
 audit/Assumptions.v

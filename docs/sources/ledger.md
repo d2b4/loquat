@@ -114,6 +114,8 @@ followed, not adapted.
 | `Graded/Sigma.v` | written | σ-calculus composition laws, as in `SystemT/Sigma.v` |
 | `Graded/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Graded/UsageSubst.v` | written | The substitution lemma for usage of Atkey, LICS 2018, and of `graded-type-theory`; at an index as in `Linear/Substitution.v` |
+| `Graded/Bound.v` | written | The usage subject reduction of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
 
 ## Audit
 

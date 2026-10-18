@@ -101,7 +101,7 @@ Notes.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
-| Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | absent | absent |
+| Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | absent |
 | Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
@@ -129,7 +129,14 @@ Notes.
   a graded box. Typing checks types only; a separate usage judgment
   over grade vectors, as in `graded-type-theory`, says how each
   variable is used. Vectors are functions from indices, so they have
-  no length. Its Bound will be that reduction preserves usage.
+  no length. Its Bound is that reduction of a well-typed term
+  preserves its usage (`Bound.v`), from usage weakening and a usage
+  substitution lemma that scales the substituted term's usage by the
+  grade of the variable it replaces (`UsageSubst.v`). The proof uses
+  only the semiring laws, so multiplication need not commute. Typing
+  is needed only to match the grade of an application with that of
+  the abstraction it applies; `Bound.v` has a counterexample without
+  it.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate

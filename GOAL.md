@@ -16,7 +16,18 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: Graded. Property: Bound, `absent` to `present` (reduction
+  preserves usage, for every semiring).
+- Files: adds `Graded/UsageSubst.v` (operations at an index on terms
+  and grade vectors, usage weakening and usage substitution) and
+  `Graded/Bound.v` (`usage_preservation`, `usage_steps`).
+- Sources: the substitution lemma for usage of Atkey, Syntax and
+  Semantics of Quantitative Type Theory, LICS 2018, and the usage
+  subject reduction of `graded-type-theory` (Abel, Danielsson and
+  Eriksson, ICFP 2023), followed and not adapted; no pinned commits.
+- Why: Graded is the first unfinished row and Bound is its next open
+  property. The proof uses only the semiring laws, so multiplication
+  need not commute.
 
 ## Batch log
 
