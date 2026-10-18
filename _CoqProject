@@ -25,4 +25,9 @@ theories/STLC_Intrinsic/Determinism.v
 theories/STLC_Intrinsic/Normalization.v
 theories/STLC_Intrinsic/Canonicity.v
 theories/STLC_Intrinsic/Checker.v
+theories/SystemF/Syntax.v
+theories/SystemF/TypeSigma.v
+theories/SystemF/Typing.v
+theories/SystemF/Substitution.v
+theories/SystemF/Safety.v
 audit/Assumptions.v

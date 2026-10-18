@@ -72,13 +72,19 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| System F (Church-style) | absent | absent | absent | absent | absent | n/a | absent |
+| System F (Church-style, `SystemF/`) | present | present | present | absent | absent | n/a | absent |
 
-Notes. Normalization will use Girard's reducibility candidates, the
-first logical relation in the map that quantifies over relations. Dec
-is a checker like STLC's, since the terms carry their types. Without
-those annotations, in Curry style, type checking is undecidable (Wells
-1999).
+Notes.
+- SystemF uses de Bruijn indices for type and term variables. Its
+  context lists only the types of term variables and is shifted under
+  a type abstraction, and types need no well-formedness judgment. Its
+  Stab includes stability under type substitution, which preservation
+  needs for type application.
+- Normalization will use Girard's reducibility candidates, the first
+  logical relation in the map that quantifies over relations. Dec is a
+  checker like STLC's, since the terms carry their types. Without those
+  annotations, in Curry style, type checking is undecidable (Wells
+  1999).
 
 ## 3. Substructural and graded systems
 

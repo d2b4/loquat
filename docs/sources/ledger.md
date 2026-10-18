@@ -62,6 +62,19 @@ The intrinsically typed variant of STLC. All files written here on
 | `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC_Intrinsic/Checker.v` | written | Pierce, TAPL ch. 10; elaboration into typed terms as in Altenkirch and Reus, CSL 1999 |
 
+## SystemF
+
+Church-style System F. All files written here on 2026-10-18, following
+the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `SystemF/Syntax.v` | written | Girard 1972; Reynolds 1974; Pierce, TAPL ch. 23; de Bruijn 1972 for both sorts, as in the POPLmark challenge; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `SystemF/TypeSigma.v` | written | σ-calculus composition laws for types, stated for pointwise-equal composites |
+| `SystemF/Typing.v` | written | Pierce, TAPL fig. 23-1, with shifted contexts for de Bruijn type variables |
+| `SystemF/Substitution.v` | written | Type substitution, then term renaming and substitution, as in `SystemT/Substitution.v` |
+| `SystemF/Safety.v` | written | Pierce, TAPL sec. 23.5; Wright and Felleisen 1994 |
+
 ## Audit
 
 | File | Kind | Follows |

@@ -15,6 +15,7 @@ declare -A SYSTEM_IMPORTS=(
     [STLC]=""
     [SystemT]=""
     [STLC_Intrinsic]=""
+    [SystemF]=""
 )
 
 status=0

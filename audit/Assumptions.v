@@ -63,3 +63,13 @@ Print Assumptions Loquat.STLC_Intrinsic.Checker.elab_sound.
 Print Assumptions Loquat.STLC_Intrinsic.Checker.elab_complete.
 Print Assumptions Loquat.STLC_Intrinsic.Checker.check_correct.
 Print Assumptions Loquat.STLC_Intrinsic.Checker.typable_dec.
+
+(** * SystemF *)
+
+From Loquat.SystemF Require Substitution Safety.
+
+Print Assumptions Loquat.SystemF.Substitution.typing_subst_ty.
+Print Assumptions Loquat.SystemF.Substitution.typing_subst.
+Print Assumptions Loquat.SystemF.Safety.preservation.
+Print Assumptions Loquat.SystemF.Safety.progress.
+Print Assumptions Loquat.SystemF.Safety.type_safety.
