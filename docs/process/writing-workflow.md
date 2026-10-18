@@ -24,7 +24,8 @@ These steps add a system, or one property of an existing system.
    system it is compared with.
 8. **Run `make verify`**, then the review checklist. Commit the files,
    `_CoqProject`, the ledger rows, the audit lines and the updated map
-   cells together, then record the batch in `GOAL.md`.
+   cells in one commit whose message carries the plan, with "Current
+   batch" in `GOAL.md` cleared to `(none)`.
 
 If a proof stalls after several attempts, commit it as a stub, so the
 next session starts from the stuck point: keep its `Admitted` with the

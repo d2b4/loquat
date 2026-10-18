@@ -11,7 +11,7 @@ and what each step leaves behind.
 | Choose the next gap in the map | [selecting-work.md](selecting-work.md) | A plan in `GOAL.md` under "Current batch" |
 | Write a system or a proof | [writing-workflow.md](writing-workflow.md) | `.v` files, headers, ledger rows, audit lines |
 | Check before committing | [review-checklist.md](review-checklist.md) | A passing `make verify` and a commit |
-| Record the batch | [`GOAL.md`](../../GOAL.md), step 3 | Updated map cells and one line in "Batch log" |
+| Record the batch | [`GOAL.md`](../../GOAL.md), step 3 | Updated map cells, "Current batch" cleared, and one commit whose message carries the plan |
 
 Open work is the map's `absent` cells and the dated lines in
 [backlog.md](backlog.md). The standards and this directory say how to
