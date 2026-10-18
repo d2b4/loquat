@@ -2,9 +2,11 @@
     sound and complete against the typing judgment, so typing is
     decidable.
 
-    Source: Original, following the bidirectional reading of Pierce and
-    Turner (Local Type Inference, TOPLAS 22(1), 2000): synthesis for the
-    Church-style terms, checking by synthesis and type equality.
+    Source: Written here, following the type-checking function of
+    Pierce, Types and Programming Languages, 2002, chapter 10: synthesis
+    for the Church-style terms, checking by synthesis and type equality.
+    The bidirectional reading is that of Pierce and Turner (Local Type
+    Inference, TOPLAS 22(1), 2000).
 
     System: STLC. Layer: algorithms.
     Dependencies: STLC.Syntax, STLC.Typing, Stdlib.

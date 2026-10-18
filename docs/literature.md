@@ -38,8 +38,21 @@ only.
   reference for engineering patterns: feature flags that theorems
   name, one induction principle over the global environment, and a
   bidirectional system proved equivalent to the declarative one.
+- **de Bruijn**, "Lambda Calculus Notation with Nameless Dummies",
+  Indagationes Mathematicae 34(5), 1972. The nameless representation of
+  bound variables that STLC and System T use.
 - **Abadi, Cardelli, Curien and Lévy**, "Explicit Substitutions", JFP
   1(4), 1991. The σ-calculus laws behind de Bruijn representations.
+- **Aydemir, Bohannon, Fairbairn, Foster, Pierce, Sewell, Vytiniotis,
+  Washburn, Weirich and Zdancewic**, "Mechanized Metatheory for the
+  Masses: The POPLmark Challenge", TPHOLs 2005. A shared benchmark for
+  comparing binder representations and proof assistants on System
+  F<: metatheory, and the best-known earlier comparison of this kind.
+- **Schäfer, Tebbi and Smolka**, "Autosubst: Reasoning with de Bruijn
+  Terms and Parallel Substitutions", ITP 2015, and **Stark, Schäfer and
+  Kaiser**, "Autosubst 2: Reasoning with Multi-Sorted de Bruijn Terms
+  and Vector Substitutions", CPP 2019. Generated σ-calculus laws for
+  Rocq.
 - **Aydemir, Charguéraud, Pierce, Pollack and Weirich**, "Engineering
   Formal Metatheory", POPL 2008. Locally nameless representation with
   cofinite quantification, one of the binder options.
@@ -50,7 +63,9 @@ only.
 ## Simple types and polymorphism
 
 - **Pierce**, *Types and Programming Languages*, MIT Press, 2002. The
-  STLC specification and safety proof.
+  STLC specification, safety proof, canonical forms and type checker.
+- **Pierce and Turner**, "Local Type Inference", TOPLAS 22(1), 2000.
+  The bidirectional reading of type checking.
 - **Gödel**, "Über eine bisher noch nicht benützte Erweiterung des
   finiten Standpunktes", Dialectica 12, 1958. System T: higher-type
   primitive recursion over the natural numbers.
@@ -73,10 +88,12 @@ only.
 
 - **Reed and Pierce**, "Distance Makes the Types Grow Stronger", ICFP
   2010, doi:10.1145/1863543.1863568. Fuzz: sensitivity by linear types,
-  soundness as metric preservation by step-indexed logical relations.
+  soundness as metric preservation, proved on paper with step-indexed
+  logical relations.
 - **Kellison and Hsu**, "Numerical Fuzz: A Type System for Rounding
   Error Analysis", PLDI 2024, doi:10.1145/3656456. Forward rounding
-  error by a graded monad. No mechanized soundness proof is known.
+  error by a graded monad, with soundness proved on paper. A search on
+  2026-10-17 found no mechanized soundness proof.
 - **Kellison, Zielinski, Bindel and Hsu**, "Bean: A Language for
   Backward Error Analysis", PLDI 2025, doi:10.1145/3729324. Backward
   error by graded coeffects.
@@ -96,8 +113,9 @@ only.
 ## Communication (not yet read in full)
 
 - **Scalas and Yoshida**, "Less is More: Multiparty Session Types
-  Revisited", POPL 2019. Reports flawed safety proofs in the classic
-  multiparty theory.
+  Revisited", POPL 2019. Reports flaws in the classic multiparty safety
+  proofs and gives a revised theory.
 - **Tirore, Bengtson and Carbone**, "Multiparty Asynchronous Session
   Types: A Mechanised Proof of Subject Reduction", ECOOP 2025,
-  doi:10.4230/LIPIcs.ECOOP.2025.31. The repaired theory in Coq.
+  doi:10.4230/LIPIcs.ECOOP.2025.31. Subject reduction for asynchronous
+  multiparty session types, mechanized in Coq.

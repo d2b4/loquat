@@ -71,8 +71,10 @@ Notes.
   linear, affine and counting systems are instances of one proof.
 - The NumFuzz row needs a floating-point model. Adding one is a new
   dependency, Flocq, and goes through the license gate first.
-- No mechanized soundness proof of Fuzz or NumFuzz is known
-  (`literature.md`), so these rows are new work, not ports.
+- A literature search on 2026-10-17 found no mechanized soundness
+  proof of Fuzz or NumFuzz, so these rows are planned as new
+  mechanizations of the published paper proofs. A mechanization found
+  later would be adapted or followed instead.
 
 ## 4. Cost
 
@@ -92,9 +94,11 @@ for parallel evaluation are a later column of the same rows.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Binary session types | absent | absent | absent | n/a | n/a | absent | absent |
 
-Notes. Bound is deadlock freedom. The classic multiparty proofs were
-found to be flawed and repaired only in mechanized form (`literature.md`),
-so this section starts with the binary case.
+Notes. Bound is deadlock freedom. This section starts with the binary
+case because the multiparty theory is harder to get right: Scalas and
+Yoshida report flaws in the classic multiparty safety proofs, and
+Tirore, Bengtson and Carbone mechanize subject reduction for a revised
+theory (`literature.md`).
 
 ## 6. Dependent types, toward the target
 
@@ -110,9 +114,10 @@ includes η from the first rung on (`vision.md`).
 | D5. The target: D4 with judgmental J and the small types it needs | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes.
-- D1 and D2 correspond to LogRel-Coq's theory, and an adapted port of
-  it is the expected route (`vision.md`). In D1 and D2, Safe means
-  subject reduction, derived from the logical relation.
+- LogRel-Coq already proves these properties for a theory close to D1
+  and D2, and adapting it is the expected route (`vision.md`). In D1 and
+  D2, Safe means subject reduction, derived from the logical relation
+  as LogRel-Coq derives it.
 - D3 is where the universe encoding is decided: a level-indexed logical
   relation built by well-founded recursion, as `graded-type-theory`
   builds one.
@@ -120,8 +125,9 @@ Notes.
   (axioms in context do not change the proofs). Its Cons cannot be
   proved this way: consistency with univalence needs a model, so D4's
   Cons stays `absent` unless a model is formalized.
-- D5's judgmental J is the open design point. Its conservativity over
-  D4 is a research question, not a port.
+- D5's judgmental J is the open design point. Whether D5 is
+  conservative over D4 is a research question: no development found so
+  far proves it.
 
 ## Experiments
 

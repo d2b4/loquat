@@ -1,12 +1,13 @@
 (** Syntax of Gödel's System T with products and sums: types, de Bruijn
     terms, renaming and parallel substitution.
 
-    Source: Original, following Gödel (Über eine bisher noch nicht
+    Source: Written here, following Gödel (Über eine bisher noch nicht
     benützte Erweiterung des finiten Standpunktes, Dialectica 12, 1958)
     in the presentation of Harper, Practical Foundations for Programming
-    Languages, 2nd ed., 2016, chapters 9 to 11, with de Bruijn indices
-    and the σ-calculus operations of Abadi, Cardelli, Curien and Lévy
-    (Explicit Substitutions, JFP 1991).
+    Languages, 2nd ed., 2016, chapters 9 to 11, with the nameless terms
+    of de Bruijn (Lambda Calculus Notation with Nameless Dummies,
+    Indagationes Mathematicae 34, 1972) and the σ-calculus operations of
+    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
 
     System: SystemT. Layer: syntax.
     Dependencies: Stdlib.

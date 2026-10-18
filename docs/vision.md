@@ -6,7 +6,14 @@ polymorphic λ-calculi, substructural and graded systems, systems that
 bound cost or numerical error, session types for communication, and a
 ladder of dependent type theories. Systems are free to use different
 techniques, and the same system may appear more than once, proved two
-ways, when the comparison is the point.
+ways, when comparing the two is useful.
+
+Nearly every result in the map is already known on paper, and most
+have been mechanized before: STLC in *Software Foundations*, the first
+dependent rungs in LogRel-Coq and McTT. Loquat restates them in one
+repository so that techniques can be compared on the same systems; each
+file's header and [`sources/ledger.md`](sources/ledger.md) credit the
+work it follows.
 
 The ladder of dependent type theories ends at a target: a type theory
 for univalent foundations, specified and proved in the same framework.
@@ -16,17 +23,19 @@ first, so the target can use what worked.
 ## Discovery over uniformity
 
 The goal is to find out which ways of specifying a type system and
-proving its metatheory work well, and then to use them for the target.
-A rule that every system use the same binder representation, proof
-technique or file layout would settle those questions before the
-evidence is in. So Loquat enforces only what protects trust and
+proving its metatheory suit the systems in the map, and then to use them
+for the target. Others have compared these techniques before, notably
+the POPLmark challenge ([`literature.md`](literature.md)); Loquat asks
+the narrower question for its own systems. A rule that every system
+use the same binder representation, proof technique or file layout
+would settle those questions before the evidence is in. So Loquat enforces only what protects trust and
 provenance (the commitments below) and leaves technique to each system.
 
 Where two techniques compete, both may be present. A variant of a system
 lives in its own directory, proves the same properties, and records what
 it cost and what it made easier in an experiment note under
-`docs/experiments/`. A technique earns a recommendation from those notes,
-not from this document.
+`docs/experiments/`. The standards recommend a technique only on the
+evidence of those notes.
 
 ## A shared vocabulary
 
@@ -40,8 +49,8 @@ usually through a logical relation or a model; and algorithms proved
 against the specification. The stages are a way to describe where a
 proof sits, not a required order or method.
 
-Some techniques start as working hypotheses because the literature
-favours them, and each can be overturned by an experiment:
+Three choices start as working hypotheses, each taken from the
+developments named with it, and an experiment can overturn any of them:
 
 - **Binders.** De Bruijn indices with parallel substitution, as STLC
   uses, match the developments a dependent rung would adapt. Locally
@@ -51,11 +60,14 @@ favours them, and each can be overturned by an experiment:
   η, with injectivity and subject reduction obtained from a logical
   relation, as in Abel, Öhman and Vezzosi's method, which LogRel-Coq and
   `graded-type-theory` use; McTT uses normalization by evaluation in the
-  same position. Untyped conversion with confluence, as in MetaRocq, has
-  resisted η there. [`literature.md`](literature.md) has the citations.
+  same position. MetaRocq follows Rocq's kernel more closely, with
+  untyped conversion and subject reduction proved through confluence;
+  its conversion does not yet include η. [`literature.md`](literature.md)
+  has the citations.
 - **Design options as parameters.** A system with variants, such as the
   target's undecided features, can take them as parameters, so each
-  theorem states which variants it needs.
+  theorem states which variants it needs, as MetaRocq's checker flags
+  do.
 
 ## Commitments
 
@@ -85,12 +97,13 @@ later, if at all. The choice of theory is not final; the dependent
 ladder in [`system-map.md`](system-map.md) is arranged so that each
 step is useful whichever variant is chosen.
 
-Two existing developments are close to the first rungs: LogRel-Coq, an
-MLTT with one universe, Π, Σ, identity types and natural numbers, and
-McTT, a verified checker for MLTT with a cumulative hierarchy. Both are
-MIT-licensed Rocq. Adapting one of them is expected to be cheaper than
-writing those rungs from scratch. Each such adaptation passes the
-license gate and is recorded in the ledger.
+The first rungs have already been mechanized by others: LogRel-Coq
+(Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet), an MLTT with one
+universe, Π, Σ, identity types and natural numbers, and McTT (Jang,
+Gaulin, Hu and Pientka), a verified checker for MLTT with a cumulative
+hierarchy. Both are MIT-licensed Rocq. Loquat expects to adapt one of
+them rather than rewrite those rungs; each adaptation passes the license
+gate, keeps the upstream notice, and is recorded in the ledger.
 
 ## Out of scope
 

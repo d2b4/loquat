@@ -1,11 +1,10 @@
 (** Type safety of System T with products and sums: preservation,
     progress, and their combination over reduction sequences.
 
-    Source: Original, following Harper, Practical Foundations for
-    Programming Languages, 2nd ed., 2016, theorems 9.2 and 9.3 (safety
-    of T), in the syntactic style of Wright and Felleisen (A Syntactic
-    Approach to Type Soundness, Information and Computation 115(1),
-    1994).
+    Source: Written here, following Harper, Practical Foundations for
+    Programming Languages, 2nd ed., 2016, chapter 9 (the safety of T),
+    in the syntactic style of Wright and Felleisen (A Syntactic Approach
+    to Type Soundness, Information and Computation 115(1), 1994).
 
     System: SystemT. Layer: syntactic metatheory.
     Dependencies: SystemT.Syntax, SystemT.Typing, SystemT.Substitution,

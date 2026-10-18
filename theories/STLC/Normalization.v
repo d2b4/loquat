@@ -1,9 +1,10 @@
 (** Normalization of the simply typed λ-calculus with booleans: every
     closed well-typed term reduces to a value under call-by-value.
 
-    Source: Original, by Tait's method (Intensional Interpretations of
-    Functionals of Finite Type I, JSL 32(2), 1967), in the arrangement of
-    Software Foundations volume 2, chapter Norm (Pierce et al.).
+    Source: Written here, by Tait's method (Intensional Interpretations
+    of Functionals of Finite Type I, JSL 32(2), 1967), in the
+    arrangement of Software Foundations volume 2, chapter Norm (Pierce
+    et al.).
 
     System: STLC. Layer: semantic metatheory.
     Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,

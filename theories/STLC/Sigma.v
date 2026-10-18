@@ -1,9 +1,10 @@
 (** Composition laws of renaming and substitution for the simply typed
     λ-calculus: the σ-calculus equations the normalization proof needs.
 
-    Source: Original. The equations are those of the σ-calculus (Abadi,
-    Cardelli, Curien and Lévy, Explicit Substitutions, JFP 1991), proved
-    pointwise so that no functional extensionality axiom is needed.
+    Source: Written here. The equations are those of the σ-calculus
+    (Abadi, Cardelli, Curien and Lévy, Explicit Substitutions, JFP
+    1991), proved pointwise so that no functional extensionality axiom
+    is needed.
 
     System: STLC. Layer: syntax.
     Dependencies: STLC.Syntax.

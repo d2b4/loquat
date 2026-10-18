@@ -1,10 +1,9 @@
 (** Canonicity of the simply typed λ-calculus with booleans: every
     closed term of type [TBool] evaluates to [tru] or to [fls].
 
-    Source: Original, following Martin-Löf's canonicity statement
-    (An Intuitionistic Theory of Types: Predicative Part, 1975) in the
-    form of Pierce, Types and Programming Languages, 2002, chapter 12,
-    derived from normalization and the canonical-forms lemmas.
+    Source: Written here, following Pierce, Types and Programming
+    Languages, 2002: canonicity is derived from normalization (chapter
+    12) and the canonical-forms lemma (lemma 9.3.4).
 
     System: STLC. Layer: semantic metatheory.
     Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety,

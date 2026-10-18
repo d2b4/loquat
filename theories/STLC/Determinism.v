@@ -1,8 +1,8 @@
 (** Call-by-value reduction is deterministic, and the facts about
     reduction sequences that the normalization proof uses.
 
-    Source: Original, following Software Foundations volume 2, chapters
-    Smallstep and Norm (Pierce et al.).
+    Source: Written here, following Software Foundations volume 2,
+    chapters Smallstep and Norm (Pierce et al.).
 
     System: STLC. Layer: syntactic metatheory.
     Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety, Stdlib.

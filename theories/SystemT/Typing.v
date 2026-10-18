@@ -1,7 +1,7 @@
 (** Typing and call-by-value reduction for System T with products and
     sums.
 
-    Source: Original, following Harper, Practical Foundations for
+    Source: Written here, following Harper, Practical Foundations for
     Programming Languages, 2nd ed., 2016, chapters 9 to 11 (statics and
     eager dynamics), with de Bruijn contexts.
 

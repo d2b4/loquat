@@ -1,10 +1,11 @@
 (** Type safety of the simply typed λ-calculus with booleans: preservation,
     progress, and their combination over reduction sequences.
 
-    Source: Original, following Pierce, Types and Programming Languages,
-    2002, theorems 9.3.5 and 9.3.9 (progress and preservation), in the
-    syntactic style of Wright and Felleisen (A Syntactic Approach to Type
-    Soundness, Information and Computation 115(1), 1994).
+    Source: Written here, following Pierce, Types and Programming
+    Languages, 2002, theorems 9.3.5 and 9.3.9 (progress and
+    preservation), in the syntactic style of Wright and Felleisen (A
+    Syntactic Approach to Type Soundness, Information and Computation
+    115(1), 1994).
 
     System: STLC. Layer: syntactic metatheory.
     Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.

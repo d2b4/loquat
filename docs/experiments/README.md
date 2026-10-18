@@ -3,8 +3,7 @@
 An experiment compares two or more ways of doing the same thing: two
 binder representations for one system, two normalization proofs, typed
 against untyped conversion. Each experiment gets a note here, so that
-what was learned outlasts the session that learned it. A technique
-earns a recommendation in `docs/standards/` only from these notes.
+what was learned outlasts the session that learned it.
 
 ## A note's contents
 

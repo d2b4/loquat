@@ -1,8 +1,9 @@
 (** Typing is stable under renaming and under well-typed substitution.
 
-    Source: Original. The order (renaming first, then substitution, with
-    single substitution as a corollary) follows the stability lemmas of
-    MetaRocq's PCUIC (Sozeau et al., JACM 2025, doi:10.1145/3706056).
+    Source: Written here. Renaming first, then substitution, with single
+    substitution as a corollary: the usual order, as in the stability
+    lemmas of MetaRocq's PCUIC (Sozeau et al., JACM 2025,
+    doi:10.1145/3706056).
 
     System: SystemT. Layer: syntactic metatheory.
     Dependencies: SystemT.Syntax, SystemT.Typing, Stdlib.

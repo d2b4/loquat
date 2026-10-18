@@ -11,9 +11,12 @@ in the script, with the reason in its ledger row.
 stating, in this order:
 
 1. What the file defines or proves, in one sentence.
-2. `Source:` the development, paper or book it adapts or follows, with
-   authors and a citation, or `Original`. Say which: "adapted from"
-   for code, "following" for a proof idea.
+2. `Source:` the work the file builds on, with authors and a
+   citation. Code translated from another development says "Adapted
+   from"; code written here says "Written here, following" and names
+   the paper, book or development whose definitions and proofs it
+   restates. "Written here" alone is only for files with no source,
+   such as the audit.
 3. `System:` the directory under `theories/`, and optionally `Layer:`,
    a short description of where the file sits, such as `syntax` or
    `semantic metatheory`.
@@ -25,7 +28,7 @@ Example:
 ```coq
 (** Type safety of the simply typed λ-calculus with booleans.
 
-    Source: Original, following Pierce, Types and Programming
+    Source: Written here, following Pierce, Types and Programming
     Languages, 2002, theorems 9.3.5 and 9.3.9.
 
     System: STLC. Layer: syntactic metatheory.

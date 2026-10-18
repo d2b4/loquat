@@ -5,16 +5,17 @@ Loquat is a collection of type systems, each specified in
 normalization, decidable type checking, consistency, and, for systems
 that track resources, cost or numerical error, the soundness of those
 bounds. Systems may use different techniques, and the same system may
-appear in more than one variant, so the collection shows which ways of
-proving a property work well; `docs/experiments/` records the
-comparisons.
+appear in more than one variant, so that ways of proving a property
+can be compared; `docs/experiments/` records the comparisons.
 
-The collection works toward a dependent type theory for univalent
-foundations, specified and proved in the same framework.
+Nearly all of these results, and many of their mechanizations, are
+the work of others; each file names the work it follows, and
+[`docs/literature.md`](docs/literature.md) collects them. The collection
+works toward a dependent type theory for univalent foundations,
+specified and proved in the same framework.
 [`docs/vision.md`](docs/vision.md) explains the aim and what every
-system shares; [`docs/system-map.md`](docs/system-map.md) lists the systems and the
-state of each property; [`docs/literature.md`](docs/literature.md)
-collects the papers and developments the work draws on.
+system shares; [`docs/system-map.md`](docs/system-map.md) lists the
+systems and the state of each property.
 
 ## Build
 

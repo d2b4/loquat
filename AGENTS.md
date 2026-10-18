@@ -39,7 +39,7 @@ one directory per system. The rules it must satisfy are in
   is listed in `audit/Assumptions.v` and must be closed under the global
   context; `make verify` checks this.
 - Every new `.v` file needs a `(** ... *)` header with its source,
-  system, layer and a `License:` line, an entry in `_CoqProject`, and a
+  system, dependencies and a `License:` line, an entry in `_CoqProject`, and a
   row in `docs/sources/ledger.md`. A new source passes the license gate
   in `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the

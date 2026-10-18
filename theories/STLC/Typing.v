@@ -1,8 +1,8 @@
 (** Typing and call-by-value reduction for the simply typed λ-calculus
     with booleans.
 
-    Source: Original, following Pierce, Types and Programming Languages,
-    2002, figures 8-1, 8-2 and 9-1, with de Bruijn contexts.
+    Source: Written here, following Pierce, Types and Programming
+    Languages, 2002, figures 3-1, 8-1 and 9-1, with de Bruijn contexts.
 
     System: STLC. Layer: specification.
     Dependencies: STLC.Syntax, Stdlib.

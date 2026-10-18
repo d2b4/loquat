@@ -1,10 +1,11 @@
 (** Syntax of the simply typed λ-calculus with booleans: types, de Bruijn
     terms, renaming and parallel substitution.
 
-    Source: Original, following the standard presentation (Pierce,
-    Types and Programming Languages, 2002, chapters 8 and 9) with
-    de Bruijn indices and the σ-calculus operations of Abadi, Cardelli,
-    Curien and Lévy (Explicit Substitutions, JFP 1991).
+    Source: Written here, following Pierce, Types and Programming
+    Languages, 2002, chapters 8 and 9, with the nameless terms of de
+    Bruijn (Lambda Calculus Notation with Nameless Dummies, Indagationes
+    Mathematicae 34, 1972) and the σ-calculus operations of Abadi,
+    Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
 
     System: STLC. Layer: syntax.
     Dependencies: Stdlib.
