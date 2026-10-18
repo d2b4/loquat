@@ -38,7 +38,7 @@ The baseline: each property in its simplest form.
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
-| STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | absent | absent | n/a | absent |
+| STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -76,7 +76,12 @@ Notes.
   reduction is defined on closed terms only. The scope is a
   non-uniform parameter of the term and typing types, so inverting a
   derivation needs no equalities between scopes; progress is an
-  induction on the closed term, since `fin 0` is empty.
+  induction on the closed term, since `fin 0` is empty. Its Norm and
+  Cons follow STLC's proofs step for step. A closing substitution has
+  type `fin n -> tm 0`, so `R_subst` and `subst1_up` need no
+  closedness condition, and the closing substitution of a closed term
+  is the identity `var`; the relation keeps its typing conjunct, since
+  typing is still a separate judgment.
 
 ## 2. Polymorphism
 

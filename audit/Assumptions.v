@@ -66,7 +66,8 @@ Print Assumptions Loquat.STLC_Intrinsic.Checker.typable_dec.
 
 (** * STLC_Scoped *)
 
-From Loquat.STLC_Scoped Require Substitution Safety.
+From Loquat.STLC_Scoped Require Substitution Safety Determinism
+  Normalization Canonicity.
 
 Print Assumptions Loquat.STLC_Scoped.Substitution.typing_ren.
 Print Assumptions Loquat.STLC_Scoped.Substitution.typing_subst.
@@ -74,6 +75,10 @@ Print Assumptions Loquat.STLC_Scoped.Substitution.typing_subst1.
 Print Assumptions Loquat.STLC_Scoped.Safety.preservation.
 Print Assumptions Loquat.STLC_Scoped.Safety.progress.
 Print Assumptions Loquat.STLC_Scoped.Safety.type_safety.
+Print Assumptions Loquat.STLC_Scoped.Determinism.step_deterministic.
+Print Assumptions Loquat.STLC_Scoped.Normalization.normalization.
+Print Assumptions Loquat.STLC_Scoped.Canonicity.canonicity.
+Print Assumptions Loquat.STLC_Scoped.Canonicity.canonicity_arr.
 
 (** * SystemF *)
 

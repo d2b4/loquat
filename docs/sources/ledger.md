@@ -74,6 +74,10 @@ listed; no code adapted.
 | `STLC_Scoped/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1, with contexts as functions on the scope |
 | `STLC_Scoped/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `STLC_Scoped/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `STLC_Scoped/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `STLC_Scoped/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` |
+| `STLC_Scoped/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Scoped/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 
 ## SystemF
 
