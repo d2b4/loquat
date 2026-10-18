@@ -24,4 +24,5 @@ theories/STLC_Intrinsic/Sigma.v
 theories/STLC_Intrinsic/Determinism.v
 theories/STLC_Intrinsic/Normalization.v
 theories/STLC_Intrinsic/Canonicity.v
+theories/STLC_Intrinsic/Checker.v
 audit/Assumptions.v

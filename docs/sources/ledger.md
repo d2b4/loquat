@@ -60,6 +60,7 @@ The intrinsically typed variant of STLC. All files written here on
 | `STLC_Intrinsic/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm; Hedberg 1998 for the dependent-pair equalities |
 | `STLC_Intrinsic/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 | `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `STLC_Intrinsic/Checker.v` | written | Pierce, TAPL ch. 10; elaboration into typed terms as in Altenkirch and Reus, CSL 1999 |
 
 ## Audit
 

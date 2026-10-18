@@ -30,5 +30,8 @@ the batch that lands the experiment's last variant. It has five parts:
 
 ## Index
 
-None yet. The planned experiments are listed in the "Experiments"
-section of the [system map](../system-map.md).
+- [Intrinsically typed syntax](intrinsic-typing.md): `STLC` beside
+  `STLC_Intrinsic`, 2026-10-18.
+
+The planned experiments are listed in the "Experiments" section of
+the [system map](../system-map.md).
