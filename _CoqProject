@@ -69,4 +69,6 @@ theories/Fuzz/Normalization.v
 theories/Fuzz/Metric.v
 theories/Fuzz/Relation.v
 theories/Fuzz/Bound.v
+theories/Fuzz/SensInference.v
+theories/Fuzz/Checker.v
 audit/Assumptions.v

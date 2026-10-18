@@ -128,7 +128,7 @@ Print Assumptions Loquat.Graded.Checker.check_dec.
 (** * Fuzz *)
 
 From Loquat.Fuzz Require Grade Sensitivity Substitution Safety Determinism
-  Normalization Bound.
+  Normalization Bound SensInference Checker.
 
 Print Assumptions Loquat.Fuzz.Grade.mul_assoc.
 Print Assumptions Loquat.Fuzz.Grade.mul_add_r.
@@ -141,3 +141,8 @@ Print Assumptions Loquat.Fuzz.Determinism.step_deterministic.
 Print Assumptions Loquat.Fuzz.Normalization.normalization.
 Print Assumptions Loquat.Fuzz.Bound.metric_preservation.
 Print Assumptions Loquat.Fuzz.Bound.sensitivity_num.
+Print Assumptions Loquat.Fuzz.SensInference.sens_inference.
+Print Assumptions Loquat.Fuzz.Checker.infer_sound.
+Print Assumptions Loquat.Fuzz.Checker.infer_complete.
+Print Assumptions Loquat.Fuzz.Checker.check_correct.
+Print Assumptions Loquat.Fuzz.Checker.check_dec.

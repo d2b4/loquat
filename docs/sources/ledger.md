@@ -138,6 +138,8 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Metric.v` | written | The metric on numbers and the scaled sums of distances of Reed and Pierce, ICFP 2010 |
 | `Fuzz/Relation.v` | written | The metric relation of Reed and Pierce, ICFP 2010, without step indices |
 | `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 |
+| `Fuzz/SensInference.v` | written | The usage inference of `graded-type-theory`, as in `Graded/UsageInference.v` |
+| `Fuzz/Checker.v` | written | The checker of `Graded/Checker.v` |
 
 ## Audit
 

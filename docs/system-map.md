@@ -102,7 +102,7 @@ Notes.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
-| Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | absent |
+| Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | present (sensitivity inference) |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
@@ -161,6 +161,11 @@ Notes.
   The binary relation (`Relation.v`) is defined by recursion on types;
   with no recursion in the language it needs no step indexing.
   `sensitivity_num` is the special case of one numeric input.
+- Fuzz's Dec is Graded's checker (`SensInference.v`, `Checker.v`),
+  with the order reversed: a term may always be counted as more
+  sensitive, so the checker infers the least sensitivity vector a term
+  allows and checks that the given one is above it. Sensitivities have
+  decidable equality and order, so no hypothesis is needed.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate
