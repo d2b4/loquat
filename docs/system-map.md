@@ -37,6 +37,7 @@ The baseline: each property in its simplest form.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
+| STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | absent | absent | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -54,6 +55,13 @@ Notes.
   is an induction on the numeral. Reduction is deterministic
   (`Determinism.v`). Its Cons is canonicity for natural numbers: each
   closed term of type `TNat` evaluates to exactly one numeral.
+- `STLC_Intrinsic` is STLC with terms indexed by their context and
+  type, for the intrinsically typed syntax experiment. It has no
+  typing judgment, so renaming and substitution preserve types by
+  their own types, and so does reduction. Variables are typed by a
+  function on the context rather than an inductive family, so that
+  renaming and substitution need no dependent pattern matching. Its
+  Dec will be an elaborator from untyped terms with annotations.
 
 ## 2. Polymorphism
 
@@ -181,8 +189,9 @@ runs before the work that depends on it
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
   normalization (logical relation or evaluation model).
-- **Intrinsically typed syntax.** STLC with terms indexed by their type.
-  Informs whether any later non-dependent system should use it.
+- **Intrinsically typed syntax.** STLC with terms indexed by their type
+  (`STLC_Intrinsic`, in progress), beside `STLC`. Informs whether any
+  later non-dependent system, starting with System F, should use it.
 - **Typed against untyped conversion.** A small dependent system both
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
 - **Judgmental against weak J.** D2-W beside D2. Informs the

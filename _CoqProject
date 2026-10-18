@@ -18,4 +18,6 @@ theories/SystemT/Sigma.v
 theories/SystemT/Normalization.v
 theories/SystemT/Canonicity.v
 theories/SystemT/Checker.v
+theories/STLC_Intrinsic/Syntax.v
+theories/STLC_Intrinsic/Safety.v
 audit/Assumptions.v

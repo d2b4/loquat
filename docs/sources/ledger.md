@@ -47,6 +47,16 @@ Gödel's System T with products and sums. All files written here on
 | `SystemT/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `SystemT/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
 
+## STLC_Intrinsic
+
+The intrinsically typed variant of STLC. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_Intrinsic/Syntax.v` | written | Pierce, TAPL ch. 8–9; Altenkirch and Reus, CSL 1999; Benton, Hur, Kennedy and McBride, JAR 2012; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `STLC_Intrinsic/Safety.v` | written | Pierce, TAPL fig. 8-1, 9-1 and thm. 9.3.5; preservation by construction as in Altenkirch and Reus, CSL 1999 |
+
 ## Audit
 
 | File | Kind | Follows |

@@ -14,6 +14,7 @@ LICENSE_ALLOWED='MIT'
 declare -A SYSTEM_IMPORTS=(
     [STLC]=""
     [SystemT]=""
+    [STLC_Intrinsic]=""
 )
 
 status=0

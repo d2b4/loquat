@@ -45,3 +45,12 @@ Print Assumptions Loquat.SystemT.Checker.infer_sound.
 Print Assumptions Loquat.SystemT.Checker.infer_complete.
 Print Assumptions Loquat.SystemT.Checker.check_correct.
 Print Assumptions Loquat.SystemT.Checker.has_type_dec.
+
+(** * STLC_Intrinsic *)
+
+From Loquat.STLC_Intrinsic Require Syntax Safety.
+
+Print Assumptions Loquat.STLC_Intrinsic.Syntax.ren.
+Print Assumptions Loquat.STLC_Intrinsic.Syntax.subst.
+Print Assumptions Loquat.STLC_Intrinsic.Safety.progress.
+Print Assumptions Loquat.STLC_Intrinsic.Safety.type_safety.
