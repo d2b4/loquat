@@ -96,6 +96,10 @@ listed; no code adapted.
 | `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
 | `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `STLC_NbE/Safety.v` | written | As `STLC/Safety.v`: Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991; Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995 |
+| `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch, Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, ch. 2 |
 
 ## SystemF
 

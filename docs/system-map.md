@@ -39,7 +39,7 @@ The baseline: each property in its simplest form.
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
 | STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
-| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | absent | absent | n/a | absent |
+| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | absent | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -90,9 +90,25 @@ Notes.
   booleans (`Conversion.v`), which is what normalization by evaluation
   decides; its Stab covers conversion as well as typing
   (`ConvStability.v`), and a call-by-value step of a typed term is a
-  conversion (`step_conv`). Its Norm is to compute the η-long
-  β-normal form of every typed open term by evaluation into a semantic
-  domain and readback, and prove it convertible to the term.
+  conversion (`step_conv`). Its Norm computes the η-long β-normal
+  form of every typed open term by evaluation into a semantic domain
+  and readback, and proves the term convertible to it
+  (`Normalization.v`). Normal and neutral forms are a syntax of their
+  own, with a typing judgment that admits a neutral only at `TBool`, so
+  normal forms are β-normal by construction and η-long by typing
+  (`Normal.v`). The domain is a Kripke model: a function value takes a
+  renaming into a larger context before its argument, and a boolean
+  value is `true`, `false` or a neutral, so a conditional on a neutral
+  is reflected (`Semantics.v`). Evaluation recurses on a copy of the
+  typing judgment in `Type`, since a `Prop` derivation cannot be
+  eliminated into the domain; every typing derivation has such a copy
+  (`typed_der`). Soundness is the fundamental lemma of a Kripke
+  relation between terms and values, closed under renaming and
+  conversion, which reflection and reification preserve
+  (`LogicalRelation.v`). The relation needs no reduction, so Norm is
+  stated for conversion rather than call-by-value evaluation; that
+  normal forms are unique, which would decide conversion, is not yet
+  proved.
 
 ## 2. Polymorphism
 
