@@ -122,14 +122,22 @@ Qed.
 
 Definition halts (t : tm) : Prop := exists v, steps t v /\ value v.
 
-Theorem normalization t A : has_type [] t A -> halts t.
+(** A closed well-typed term is related at its type, for every choice
+    of candidates. *)
+Corollary fundamental_closed t A :
+  has_type [] t A -> forall rho, E A rho t.
 Proof.
-  intros Ht.
-  assert (HE : E A (fun _ _ => True)
-                 (subst (fun _ => poly_id) (subst_tm_ty TVar t))).
+  intros Ht rho.
+  assert (HE : E A rho (subst (fun _ => poly_id) (subst_tm_ty TVar t))).
   { apply fundamental with (G := []); [exact Ht | |].
     - intros [|x] B Hx; discriminate.
     - intros x tau. reflexivity. }
-  rewrite subst_tm_ty_id, (closed_subst _ _ Ht) in HE by reflexivity.
-  destruct HE as [v [Hv HV]]. exists v. eauto using V_value.
+  now rewrite subst_tm_ty_id, (closed_subst _ _ Ht) in HE by reflexivity.
+Qed.
+
+Theorem normalization t A : has_type [] t A -> halts t.
+Proof.
+  intros Ht. destruct (fundamental_closed _ _ Ht (fun _ _ => True))
+    as [v [Hv HV]].
+  exists v. eauto using V_value.
 Qed.

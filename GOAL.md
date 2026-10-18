@@ -16,7 +16,18 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: SystemF. Property: Cons, `absent` to `present` (consistency:
+  no closed term of type `∀X. X`; canonicity for Church booleans).
+- Files: changes `SystemF/Normalization.v` (states the fundamental
+  lemma for closed terms); adds `SystemF/Consistency.v`
+  (`consistency`, `canonicity_bool`).
+- Sources: Girard, Lafont and Taylor, Proofs and Types, 1989, ch. 14,
+  and Reynolds's parametricity (Types, Abstraction and Parametric
+  Polymorphism, IFIP 1983) for instantiating a candidate; nothing
+  adapted, no pinned commits.
+- Why: SystemF is the first unfinished row and Cons is its next
+  property. Both results come from the relation by choosing the
+  candidate, with no syntactic argument.
 
 ## Batch log
 

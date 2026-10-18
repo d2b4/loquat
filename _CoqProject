@@ -33,4 +33,5 @@ theories/SystemF/Safety.v
 theories/SystemF/TermSigma.v
 theories/SystemF/LogicalRelation.v
 theories/SystemF/Normalization.v
+theories/SystemF/Consistency.v
 audit/Assumptions.v

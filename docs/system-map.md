@@ -72,7 +72,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| System F (Church-style, `SystemF/`) | present | present | present | present (weak, CBV, Girard) | absent | n/a | absent |
+| System F (Church-style, `SystemF/`) | present | present | present | present (weak, CBV, Girard) | present (consistency, canonicity) | n/a | absent |
 
 Notes.
 - SystemF uses de Bruijn indices for type and term variables. Its
@@ -87,10 +87,14 @@ Notes.
   related value, so candidates need no closure conditions. It is also
   the first relation in the map split into value and expression parts.
   The fundamental lemma substitutes for both sorts of variable; the
-  type substitution only rewrites annotations. Dec is a
-  checker like STLC's, since the terms carry their types. Without those
-  annotations, in Curry style, type checking is undecidable (Wells
-  1999).
+  type substitution only rewrites annotations.
+- SystemF's Cons comes from the same relation by choosing a candidate:
+  the empty one shows that no closed term has type `∀X. X`, and the
+  set of two arguments shows that a closed Church boolean selects one
+  of them (`Consistency.v`).
+- SystemF's Dec will be a checker like STLC's, since the terms carry
+  their types. Without those annotations, in Curry style, type checking
+  is undecidable (Wells 1999).
 
 ## 3. Substructural and graded systems
 
