@@ -16,13 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: SystemF. Property: Dec, `absent` to `present` (synthesis and
-  checking, sound and complete).
-- Files: adds `SystemF/Checker.v` (`infer`, `check`, `infer_sound`,
-  `infer_complete`, `check_correct`, `has_type_dec`).
-- Sources: Pierce, TAPL ch. 10 and ch. 23, as in `STLC/Checker.v`;
-  nothing adapted, no pinned commits.
-- Why: Dec is the last open cell of SystemF, the first unfinished row.
+(none)
 
 ## Batch log
 
@@ -70,3 +64,6 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: SystemF, Cons (consistency, canonicity for Church
   booleans). `SystemF/Consistency.v`; `consistency`, `canonicity_bool`.
   Commit `353ff46`.
+- 2026-10-18: SystemF, Dec (synthesis and checking, sound and complete).
+  `SystemF/Checker.v`; `infer_sound`, `infer_complete`, `check_correct`,
+  `has_type_dec`. Commit `c1e50a9`.
