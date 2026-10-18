@@ -1,16 +1,17 @@
 (** Abstract properties of the typing judgments of the MLTT core that
     follow from the logical relation: stability under substitution,
-    completeness of type reduction, and injectivity of type
-    constructors.
+    completeness of type reduction, injectivity of type constructors,
+    and weak-head normalisation.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/PropertiesDefinition.v at commit 9ca549d,
-    the classes TypingSubst, TypeReductionComplete and
-    TypeConstructorsInj, without the Σ and identity cases.
+    the classes TypingSubst, TypeReductionComplete, TypeConstructorsInj
+    and Normalisation, without the Σ and identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericTyping.
+    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericTyping,
+    MLTT.TypingProperties.NormalisationDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -18,6 +19,7 @@
 From Loquat.MLTT Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping.
+From Loquat.MLTT.TypingProperties Require Import NormalisationDefinition.
 
 Section Properties.
 
@@ -82,8 +84,17 @@ Section Properties.
     type_hd_view Γ nfT nfT'
   }.
 
+  (** ** Normalisation *)
+
+  Class Normalisation :=
+  {
+    tm_norm {Γ A t} : [Γ |- t : A] -> normalising t ;
+    ty_norm {Γ A} : [Γ |- A] -> normalising A ;
+  }.
+
 End Properties.
 
 Arguments TypingSubst _ {_ _ _ _ _}.
 Arguments TypeReductionComplete _ {_ _}.
 Arguments TypeConstructorsInj _ {_ _}.
+Arguments Normalisation _ {_ _}.

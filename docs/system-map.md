@@ -325,7 +325,7 @@ first rung on (`vision.md`).
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | absent | absent | n/a | absent |
+| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
 | D2. D1 with Σ (with η) and identity types with judgmental J | absent | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
@@ -389,9 +389,8 @@ Notes.
   generic interface, and so are well-typed and convertible
   substitutions (`Fundamental/`, `Fundamental`, `Fundamental_subst`,
   `Fundamental_subst_conv`). It gives Stab's substitution half, and
-  Safe below; Norm and Cons are its later consequences in LogRel-Coq
-  (`TypingProperties/LogRelConsequences.v` and the files it uses),
-  not yet adapted.
+  Safe and Norm below; Cons is a later consequence in LogRel-Coq
+  (`TypingProperties/NormalisationConsequences.v`), not yet adapted.
 - D1's Safe is subject reduction: a well-typed term is convertible to
   each term it weak-head reduces to, so typed reduction follows untyped
   reduction, and likewise for types
@@ -402,6 +401,14 @@ Notes.
   stability under substitution (`Boundary.v`). Progress is not stated
   separately: that every well-typed term reduces to a weak-head normal
   form is Norm.
+- D1's Norm is weak-head normalisation: every well-typed term and every
+  well-formed type reduces to a weak-head normal form
+  (`TypingProperties/Normalisation.v`, `_tm_norm`, `_ty_norm`). As in
+  LogRel-Coq the fundamental lemma is applied a second time, at a
+  generic instance whose conversion only asks that both sides
+  normalise (`NormalisationInstance.v`); escape at that instance is the
+  statement. Deep normalisation, to normal forms under binders, is not
+  adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

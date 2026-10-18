@@ -102,3 +102,10 @@ Print Assumptions Loquat.MLTT.TypingProperties.ConvCtx.stability.
 Print Assumptions Loquat.MLTT.TypingProperties.TypeConstructors._ty_conv_inj.
 Print Assumptions Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_closed.
 Print Assumptions Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_type_closed.
+
+From Loquat.MLTT.TypingProperties Require NormalisationDefinition Normalisation.
+
+Print Assumptions Loquat.MLTT.TypingProperties.NormalisationDefinition.normalising_zero.
+Print Assumptions Loquat.MLTT.TypingProperties.Normalisation._tm_norm.
+Print Assumptions Loquat.MLTT.TypingProperties.Normalisation._ty_norm.
+Print Assumptions Loquat.MLTT.TypingProperties.Normalisation.NormalisationLogRel.

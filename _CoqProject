@@ -213,6 +213,7 @@ theories/MLTT/Fundamental/Definitions.v
 theories/MLTT/Fundamental/Cases.v
 theories/MLTT/Fundamental/CasesConv.v
 theories/MLTT/Fundamental/Fundamental.v
+theories/MLTT/TypingProperties/NormalisationDefinition.v
 theories/MLTT/TypingProperties/PropertiesDefinition.v
 theories/MLTT/TypingProperties/Substitution.v
 theories/MLTT/TypingProperties/SubstConsequences.v
@@ -222,5 +223,7 @@ theories/MLTT/TypingProperties/ConvCtx.v
 theories/MLTT/TypingProperties/TypeConstructors.v
 theories/MLTT/TypingProperties/TypeInjectivity.v
 theories/MLTT/TypingProperties/SubjectReduction.v
+theories/MLTT/TypingProperties/NormalisationInstance.v
+theories/MLTT/TypingProperties/Normalisation.v
 audit/Assumptions.v
 audit/Dependent.v
