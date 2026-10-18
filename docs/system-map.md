@@ -1,27 +1,33 @@
 # System map
 
-The systems Loquat intends to cover, and the state of each property for
-each one. Work is chosen from this map (`docs/process/selecting-work.md`);
-a batch that lands updates the state it changed.
+This map lists the systems Loquat plans to cover and how far each
+property of each system is proved. Work is chosen from it
+(`docs/process/selecting-work.md`), and each batch of work that lands
+on `main` updates the cells it changed.
 
-**States.** `present`: proved, closed, listed in `audit/Assumptions.v`.
-`partial`: proved for a fragment, or with a `TODO: stuck` stub; the
-note says which. `absent`: not started. `n/a`: the property does not
-apply to the system.
+**States.**
 
-**Properties.** The columns are the shared vocabulary of
-[`vision.md`](vision.md); the Layer column says where such a proof
-usually sits, not how it must be done.
+- `present`: proved without axioms and listed in `audit/Assumptions.v`.
+- `partial`: proved for a fragment, or with a `TODO: stuck` stub; the
+  notes say which.
+- `absent`: not started.
+- `n/a`: the property does not apply to the system.
+
+**Properties.** Each column is a property from the shared vocabulary in
+[`vision.md`](vision.md). The Layer column names the vision's stage
+where such a proof usually sits. The `Layer:` field of a file header
+uses these names, and `syntax` for files that define terms and
+substitution.
 
 | Column | Property | Layer |
 | --- | --- | --- |
-| Spec | Syntax, typing and reduction or equality, with examples | 1 |
-| Stab | Typing stable under renaming and substitution | 2 |
-| Safe | Preservation (or subject reduction) and progress | 2 |
-| Norm | Normalization: weak, strong, or by evaluation, as noted | 3 |
-| Cons | Consistency or canonicity | 3 |
-| Bound | Soundness of the system's resource, cost or error bound | 3 |
-| Dec | Decidable type checking, by a checker proved sound and complete | 4 |
+| Spec | Syntax, typing and reduction or equality, with examples | specification |
+| Stab | Typing stable under renaming and substitution | syntactic metatheory |
+| Safe | Preservation (or subject reduction) and progress | syntactic metatheory |
+| Norm | Normalization, weak or strong, with the method noted in the cell | semantic metatheory |
+| Cons | Consistency or canonicity | semantic metatheory |
+| Bound | Soundness of the system's resource, cost or error bound | semantic metatheory |
+| Dec | Decidable type checking, by a checker proved sound and complete | algorithms |
 
 ## 1. Simple types
 
@@ -32,26 +38,29 @@ The baseline: each property in its simplest form.
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | absent | absent | n/a | absent |
 
-Notes. STLC also proves determinism of call-by-value reduction and
-uniqueness of types. Its Dec is a synthesis-and-check function proved
-sound and complete (`Checker.v`); its Cons is canonicity for booleans,
-with abstractions as the canonical forms at function type.
-SystemT's recursor `nrec z s n` takes its step function as a term of
-type `TArr TNat (TArr A A)`, and the injections carry the other
-summand's type, so every term synthesizes a type. Its Cons will be
-canonicity for natural numbers: closed terms of type `TNat` evaluate
-to numerals.
+Notes.
+- STLC also proves that call-by-value reduction is deterministic and
+  that types are unique. Its Dec is a function that synthesizes a type
+  and checks it, proved sound and complete (`Checker.v`). Its Cons is
+  canonicity for booleans, with abstractions as the canonical forms at
+  function type.
+- Every SystemT term synthesizes its type: the recursor `nrec z s n`
+  takes its step function as a term of type `TArr TNat (TArr A A)`, and
+  each injection carries the type of the other summand. Its Cons will
+  be canonicity for natural numbers: closed terms of type `TNat`
+  evaluate to numerals.
 
 ## 2. Polymorphism
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| System F | absent | absent | absent | absent | absent | n/a | n/a |
+| System F (Church-style) | absent | absent | absent | absent | absent | n/a | absent |
 
-Notes. Normalization uses Girard's reducibility candidates, the first
-logical relation in the map that quantifies over relations. Type
-checking for Curry-style System F is undecidable (Wells 1999); the
-Church-style system checks trivially, so Dec is marked `n/a`.
+Notes. Normalization will use Girard's reducibility candidates, the
+first logical relation in the map that quantifies over relations. Dec
+is a checker like STLC's, since the terms carry their types. Without
+those annotations, in Curry style, type checking is undecidable (Wells
+1999).
 
 ## 3. Substructural and graded systems
 
@@ -69,8 +78,10 @@ Notes.
   floating-point results lie within the typed error of the exact ones.
 - The graded calculus takes the grade semiring as a parameter, so the
   linear, affine and counting systems are instances of one proof.
-- The NumFuzz row needs a floating-point model. Adding one is a new
-  dependency, Flocq, and goes through the license gate first.
+- The NumFuzz row needs a floating-point model. The likely model is
+  Flocq, a new dependency, so it follows the dependency rule in
+  `docs/standards/foundation-and-build.md` and passes the license gate
+  first.
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found
@@ -83,10 +94,14 @@ Notes.
 | λ-calculus with a cost monad and step counting | absent | absent | absent | absent | n/a | absent | n/a |
 | Amortized resource analysis, linear potential | absent | absent | absent | absent | n/a | absent | absent |
 
-Notes. The first row's Bound: the counted cost bounds the number of
-steps the operational semantics takes. The second follows Hoffmann's
-type system, with potentials attached to types. Work and span bounds
-for parallel evaluation are a later column of the same rows.
+Notes.
+- In the first row, Bound means that the counted cost bounds the number
+  of steps the operational semantics takes.
+- The second row follows the type system of Hoffmann, Aehlig and
+  Hofmann, which attaches potentials to types.
+- Work and span bounds for parallel evaluation, as in Niu, Sterling,
+  Grodin and Harper's cost-aware logical framework, can be added to
+  these rows later.
 
 ## 5. Communication
 
@@ -109,7 +124,7 @@ includes η from the first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type | absent | absent | absent | absent | absent | n/a | absent |
 | D2. D1 with Σ (with η) and identity types | absent | absent | absent | absent | absent | n/a | absent |
-| D3. D2 with a countable hierarchy of Tarski universes and lifts | absent | absent | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with judgmental J and the small types it needs | absent | absent | absent | absent | absent | n/a | absent |
 
@@ -118,29 +133,31 @@ Notes.
   and D2, and adapting it is the expected route (`vision.md`). In D1 and
   D2, Safe means subject reduction, derived from the logical relation
   as LogRel-Coq derives it.
-- D3 is where the universe encoding is decided: a level-indexed logical
-  relation built by well-founded recursion, as `graded-type-theory`
-  builds one.
-- D4's Norm and Dec carry over from D3 with univalence as a variable
-  (axioms in context do not change the proofs). Its Cons cannot be
-  proved this way: consistency with univalence needs a model, so D4's
-  Cons stays `absent` unless a model is formalized.
+- D3 decides how universes are encoded. The expected choice is a
+  logical relation indexed by universe level and built by well-founded
+  recursion, as `graded-type-theory` builds one.
+- D4's Norm and Dec carry over from D3, because univalence and
+  resizing are variables in the context, and assumptions in the context
+  do not change those proofs. D4's Cons is different: consistency with
+  univalence needs a model, so it stays `absent` unless someone
+  formalizes one.
 - D5's judgmental J is the open design point. Whether D5 is
   conservative over D4 is a research question: no development found so
   far proves it.
 
 ## Experiments
 
-Comparisons of technique, each run as variants of a system (separate
-directories) and written up in `docs/experiments/`. A line names the
-question and the decision it informs; those that inform an upcoming
-decision are taken before the work that depends on them
+Each experiment compares techniques by building variants of one
+system, each in its own directory, and is written up in
+`docs/experiments/`. Each line below names the comparison and the
+decision it informs. An experiment that informs an upcoming decision
+runs before the work that depends on it
 (`docs/process/selecting-work.md`).
 
 - **Binder representation for the dependent ladder.** STLC or System T
   in locally nameless or scope-indexed form, beside the de Bruijn
-  versions, before D1 starts. Informs which representation D1 uses, or
-  whether D1 simply keeps the adapted source's.
+  versions, before D1 starts. Informs whether D1 keeps the
+  representation of the development it adapts or uses another.
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
   normalization (logical relation or evaluation model).
@@ -151,7 +168,7 @@ decision are taken before the work that depends on them
 
 ## Coherence defects
 
-None yet. A defect is a place within one system where a notion is
-stated twice, or an error in a cell's state. Different systems stating
-the same notion differently is not a defect; that is how variants
-compare techniques.
+None yet. A defect is either a notion stated twice within one system
+or a cell whose state is wrong. When two systems state the same notion
+differently, that is not a defect: it is how variants compare
+techniques.

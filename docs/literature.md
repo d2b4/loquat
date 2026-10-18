@@ -82,7 +82,8 @@ only.
 - **Girard, Lafont and Taylor**, *Proofs and Types*, 1989. Reducibility
   candidates for System F.
 - **Wells**, "Typability and Type Checking in System F Are Equivalent and
-  Undecidable", APAL 98, 1999. Why System F's Dec is `n/a`.
+  Undecidable", APAL 98, 1999. Why the map's System F row is
+  Church-style: without type annotations, checking is undecidable.
 
 ## Graded, sensitivity and numerical error (not yet read in full)
 
