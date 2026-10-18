@@ -1,12 +1,18 @@
 # Source ledger
 
-Where every file in `theories/` and `audit/` came from. One section per
-system; one row per file. Kind: `written` (code written here that
-restates the definitions and proofs of the work in the Follows column),
-`adapted` (code translated from another development, which then has an
-upstream commit and a notice), or `ported` (code copied with renames
-only). Lines are `wc -l` at the
-commit that added or last resized the file.
+This ledger records where every file in `theories/` and `audit/` came
+from, with one section per system and one row per file. The Kind column
+takes one of three values:
+
+- `written`: code written here that restates the definitions and proofs
+  of the work in the Follows column.
+- `adapted`: code translated from another development.
+- `ported`: code copied from another development with renames only.
+
+An `adapted` or `ported` row names the upstream commit in its Follows
+column, and the source's notice is kept under `licenses/`
+([`../standards/licensing.md`](../standards/licensing.md)). The Lines
+column is `wc -l` at the commit that added or last resized the file.
 
 ## STLC
 

@@ -7,21 +7,24 @@ what was learned outlasts the session that learned it.
 
 ## A note's contents
 
-One file, `docs/experiments/<short-name>.md`, written when the
-experiment's last variant lands:
+Each note is one file, `docs/experiments/<short-name>.md`, written by
+the batch that lands the experiment's last variant. It has five parts:
 
 1. **Question.** What was compared, and which decision it informs.
 2. **Variants.** The directories under `theories/`, one per variant, and
    the properties each proves. The variants should prove the same
    properties, or the note says which differ.
-3. **Measures.** For each variant: lines of specification, of lemmas
-   about binders, and of the metatheory proper (`wc -l`, saying which
-   files count as which); proof-script effort where it is known (batches
-   or sessions taken, stuck points); and the readability of the typing
-   rules, judged against the paper's presentation.
+3. **Measures.** For each variant:
+   - the size of its specification, of its binder lemmas and of the rest
+     of its metatheory, counted with `wc -l`, naming the files in each
+     count;
+   - the proof effort, where it is known: the batches or sessions taken
+     and the points where a proof got stuck;
+   - how readable its typing rules are, compared with the paper's
+     presentation.
 4. **What broke or surprised.** Lemmas one variant needed and the other
-   did not; automation that failed; places the technique fought the
-   system.
+   did not, automation that failed, and places where the technique made
+   the system harder to state or prove.
 5. **Verdict.** Which variant to prefer for which kind of system, how
    confident the verdict is, and what evidence would change it.
 
