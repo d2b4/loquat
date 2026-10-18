@@ -6,8 +6,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/LogRelConsequences.v at commit 9ca549d,
-    its section Subst and the instance TypingSubstLogRel, stated here
-    as four lemmas instead of an instance of the class TypingSubst.
+    its section Subst and the instance TypingSubstLogRel, exported
+    here instead of local.
 
     System: MLTT. Layer: syntactic metatheory.
     Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
@@ -15,7 +15,7 @@
     MLTT.DeclarativeInstances, MLTT.DeclarativeInduction,
     MLTT.TypingProperties.DeclarativeBoundaries,
     MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
+    MLTT.TypingProperties.PropertiesDefinition, MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
     MLTT.Validity.Validity, MLTT.Validity.Irrelevance,
     MLTT.Validity.Induction, MLTT.Fundamental.Definitions,
     MLTT.Fundamental.Fundamental.
@@ -28,7 +28,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll NotationsLogRel DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeBoundaries
-  WeakDeclarativeInstance.
+  WeakDeclarativeInstance PropertiesDefinition.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Irrelevance Induction.
 From Loquat.MLTT.Fundamental Require Import Definitions Fundamental.
@@ -80,20 +80,11 @@ Import WeakDeclarativeTypingProperties WeakDeclarativeTypingData.
 
 End Subst.
 
-(** The four parts, stated for the declarative judgments. *)
+(** The four parts, as an instance of the class [TypingSubst]: its fields
+    [ty_subst], [tm_subst], [ty_conv_subst] and [tm_conv_subst] are then
+    the lemmas for the declarative judgments. *)
 
-Lemma ty_subst {Γ Δ σ A} :
-  [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A] -> [Δ |- A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma tm_subst {Γ Δ σ A t} :
-  [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t : A] -> [Δ |- t[σ] : A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma ty_conv_subst {Γ Δ σ σ' A B} :
-  [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- A ≅ B] -> [Δ |- A[σ] ≅ B[σ']].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma tm_conv_subst {Γ Δ σ σ' A t u} :
-  [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- t ≅ u : A] -> [Δ |- t[σ] ≅ u[σ'] : A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
+#[export, refine] Instance TypingSubstLogRel : TypingSubst de := {}.
+Proof.
+  all: intros ; now eapply _typing_subst.
+Qed.

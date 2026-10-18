@@ -91,5 +91,14 @@ From Loquat.MLTT.TypingProperties Require Substitution.
 
 Print Assumptions Loquat.MLTT.Fundamental.Fundamental.Fundamental.
 Print Assumptions Loquat.MLTT.Fundamental.Fundamental.Fundamental_subst_conv.
-Print Assumptions Loquat.MLTT.TypingProperties.Substitution.tm_subst.
-Print Assumptions Loquat.MLTT.TypingProperties.Substitution.tm_conv_subst.
+Print Assumptions Loquat.MLTT.TypingProperties.Substitution._typing_subst.
+Print Assumptions Loquat.MLTT.TypingProperties.Substitution.TypingSubstLogRel.
+
+From Loquat.MLTT.TypingProperties Require Boundary ConvCtx TypeConstructors
+  SubjectReduction.
+
+Print Assumptions Loquat.MLTT.TypingProperties.Boundary.boundary.
+Print Assumptions Loquat.MLTT.TypingProperties.ConvCtx.stability.
+Print Assumptions Loquat.MLTT.TypingProperties.TypeConstructors._ty_conv_inj.
+Print Assumptions Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_closed.
+Print Assumptions Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_type_closed.
