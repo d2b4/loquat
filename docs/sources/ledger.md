@@ -80,6 +80,23 @@ listed; no code adapted.
 | `STLC_Scoped/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC_Scoped/Checker.v` | written | Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000 |
 
+## STLC_NbE
+
+The variant of STLC whose normalization is to be proved by
+normalization by evaluation, for the normalization technique
+experiment. All files written here on 2026-10-18, following the works
+listed; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_NbE/Syntax.v` | written | As `STLC/Syntax.v`: Pierce, TAPL ch. 6, 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `STLC_NbE/Typing.v` | written | As `STLC/Typing.v`: Pierce, TAPL fig. 3-1, 8-1, 9-1 |
+| `STLC_NbE/Substitution.v` | written | As `STLC/Substitution.v`: the usual stability order |
+| `STLC_NbE/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` |
+| `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
+| `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `STLC_NbE/Safety.v` | written | As `STLC/Safety.v`: Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+
 ## SystemF
 
 Church-style System F. All files written here on 2026-10-18, following

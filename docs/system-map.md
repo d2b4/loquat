@@ -39,6 +39,7 @@ The baseline: each property in its simplest form.
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
 | STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
+| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | absent | absent | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -83,6 +84,15 @@ Notes.
   is the identity `var`; the relation keeps its typing conjunct, since
   typing is still a separate judgment. Its Dec is STLC's synthesizing
   checker (`Checker.v`), whose variable case cannot fail.
+- `STLC_NbE` is STLC with the same syntax, typing and call-by-value
+  reduction, for the normalization technique experiment. Its Spec adds
+  a typed βη-conversion judgment, with η for functions and none for
+  booleans (`Conversion.v`), which is what normalization by evaluation
+  decides; its Stab covers conversion as well as typing
+  (`ConvStability.v`), and a call-by-value step of a typed term is a
+  conversion (`step_conv`). Its Norm is to compute the η-long
+  β-normal form of every typed open term by evaluation into a semantic
+  domain and readback, and prove it convertible to the term.
 
 ## 2. Polymorphism
 
@@ -343,7 +353,9 @@ runs before the work that depends on it
   nameless variant was not built.
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
-  normalization (logical relation or evaluation model).
+  normalization (logical relation or evaluation model). Started
+  2026-10-18 with `STLC_NbE`; the note waits for it to reach STLC's
+  properties.
 - **Intrinsically typed syntax.** STLC with terms indexed by their type
   (`STLC_Intrinsic`), beside `STLC`. Informs whether any later
   non-dependent system, starting with System F, should use it. Done

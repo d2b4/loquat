@@ -84,6 +84,20 @@ Print Assumptions Loquat.STLC_Scoped.Checker.infer_complete.
 Print Assumptions Loquat.STLC_Scoped.Checker.check_correct.
 Print Assumptions Loquat.STLC_Scoped.Checker.has_type_dec.
 
+(** * STLC_NbE *)
+
+From Loquat.STLC_NbE Require Substitution Conversion ConvStability Safety.
+
+Print Assumptions Loquat.STLC_NbE.Substitution.typing_ren.
+Print Assumptions Loquat.STLC_NbE.Substitution.typing_subst.
+Print Assumptions Loquat.STLC_NbE.Conversion.conv_typed.
+Print Assumptions Loquat.STLC_NbE.ConvStability.conv_ren.
+Print Assumptions Loquat.STLC_NbE.ConvStability.conv_subst.
+Print Assumptions Loquat.STLC_NbE.ConvStability.step_conv.
+Print Assumptions Loquat.STLC_NbE.Safety.preservation.
+Print Assumptions Loquat.STLC_NbE.Safety.progress.
+Print Assumptions Loquat.STLC_NbE.Safety.type_safety.
+
 (** * SystemF *)
 
 From Loquat.SystemF Require Substitution Safety Normalization Consistency

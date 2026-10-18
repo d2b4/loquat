@@ -16,6 +16,7 @@ declare -A SYSTEM_IMPORTS=(
     [SystemT]=""
     [STLC_Intrinsic]=""
     [STLC_Scoped]=""
+    [STLC_NbE]=""
     [SystemF]=""
     [Linear]=""
     [Graded]=""

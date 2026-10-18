@@ -34,6 +34,13 @@ theories/STLC_Scoped/Sigma.v
 theories/STLC_Scoped/Normalization.v
 theories/STLC_Scoped/Canonicity.v
 theories/STLC_Scoped/Checker.v
+theories/STLC_NbE/Syntax.v
+theories/STLC_NbE/Typing.v
+theories/STLC_NbE/Substitution.v
+theories/STLC_NbE/Sigma.v
+theories/STLC_NbE/Conversion.v
+theories/STLC_NbE/ConvStability.v
+theories/STLC_NbE/Safety.v
 theories/SystemF/Syntax.v
 theories/SystemF/TypeSigma.v
 theories/SystemF/Typing.v

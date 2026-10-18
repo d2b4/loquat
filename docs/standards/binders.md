@@ -9,7 +9,7 @@ aims ([`../vision.md`](../vision.md)).
 
 | Representation | What it buys | What it costs | Used by |
 | --- | --- | --- | --- |
-| De Bruijn indices with parallel substitution (σ-calculus) | α-equivalence is equality; the substitution laws are standard and can be generated (Autosubst 2, Stark et al., CPP 2019) | Shifts make rules hard to read; renaming and composition lemmas for each system and each sort of variable | `STLC`, `SystemT`, `SystemF`, `Linear`, `Graded`; LogRel-Coq, MetaRocq |
+| De Bruijn indices with parallel substitution (σ-calculus) | α-equivalence is equality; the substitution laws are standard and can be generated (Autosubst 2, Stark et al., CPP 2019) | Shifts make rules hard to read; renaming and composition lemmas for each system and each sort of variable | `STLC`, `SystemT`, `STLC_NbE`, `SystemF`, `Linear`, `Graded`; LogRel-Coq, MetaRocq |
 | Scope-indexed de Bruijn (`tm : nat -> Type`) | Ill-scoped terms cannot be written | Dependent types on the index; more bookkeeping in Rocq than in Agda | `STLC_Scoped`; `graded-type-theory` |
 | Explicit substitutions in the syntax | Substitution is a rule, not a lemma | The equality judgment grows a substitution calculus | McTT |
 | Locally nameless with cofinite quantification | Rules read like the paper's; suited to named contexts, linear splitting and channel names | Opening and closing lemmas; cofinite quantification in every binder rule | Aydemir et al., POPL 2008 |

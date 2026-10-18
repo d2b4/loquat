@@ -1,0 +1,77 @@
+(** Typing in the variant normalized by evaluation is stable under
+    renaming and under well-typed substitution.
+
+    Source: Written here, as in `STLC/Substitution.v`. Renaming first,
+    then substitution, with single substitution as a corollary: the
+    usual order, as in the stability lemmas of MetaRocq's PCUIC (Sozeau
+    et al., JACM 2025, doi:10.1145/3706056).
+
+    System: STLC_NbE. Layer: syntactic metatheory.
+    Dependencies: STLC_NbE.Syntax, STLC_NbE.Typing, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.STLC_NbE Require Import Syntax Typing.
+Import ListNotations.
+
+(** * Renaming *)
+
+(** [xi] maps every variable of [G] to a variable of [D] with the same
+    type. *)
+Definition ren_ok (G D : ctx) (xi : nat -> nat) : Prop :=
+  forall x A, nth_error G x = Some A -> nth_error D (xi x) = Some A.
+
+Lemma ren_ok_up G D xi A :
+  ren_ok G D xi -> ren_ok (A :: G) (A :: D) (up_ren xi).
+Proof. intros H [|x] B; simpl; auto. Qed.
+
+Lemma ren_ok_shift G A : ren_ok G (A :: G) S.
+Proof. intros x B H; exact H. Qed.
+
+Lemma typing_ren G t A :
+  has_type G t A -> forall D xi, ren_ok G D xi -> has_type D (ren xi t) A.
+Proof.
+  induction 1; intros D xi Hxi; simpl;
+    econstructor; eauto using ren_ok_up.
+Qed.
+
+Corollary typing_weaken G t A B :
+  has_type G t A -> has_type (B :: G) (ren S t) A.
+Proof. intros H; eapply typing_ren; eauto using ren_ok_shift. Qed.
+
+(** * Substitution *)
+
+(** [sigma] maps every variable of [G] to a term of the same type in
+    [D]. *)
+Definition subst_ok (G D : ctx) (sigma : nat -> tm) : Prop :=
+  forall x A, nth_error G x = Some A -> has_type D (sigma x) A.
+
+Lemma subst_ok_up G D sigma A :
+  subst_ok G D sigma -> subst_ok (A :: G) (A :: D) (up sigma).
+Proof.
+  intros H [|x] B Hx; simpl in *.
+  - injection Hx as <-. now constructor.
+  - apply typing_weaken. auto.
+Qed.
+
+Lemma typing_subst G t A :
+  has_type G t A -> forall D sigma, subst_ok G D sigma ->
+  has_type D (subst sigma t) A.
+Proof.
+  induction 1; intros D sigma Hs; simpl;
+    try (econstructor; eauto using subst_ok_up; fail).
+  now apply Hs.
+Qed.
+
+Lemma subst_ok_one G u A :
+  has_type G u A -> subst_ok (A :: G) G (scons u var).
+Proof.
+  intros Hu [|x] B Hx; simpl in *.
+  - injection Hx as <-. exact Hu.
+  - now constructor.
+Qed.
+
+Corollary typing_subst1 G t u A B :
+  has_type (A :: G) t B -> has_type G u A -> has_type G (subst1 u t) B.
+Proof. intros Ht Hu. eapply typing_subst; eauto using subst_ok_one. Qed.
