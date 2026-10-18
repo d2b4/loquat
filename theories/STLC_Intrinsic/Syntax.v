@@ -25,6 +25,9 @@ Inductive ty : Type :=
 | TBool : ty
 | TArr : ty -> ty -> ty.
 
+Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
+Proof. decide equality. Defined.
+
 Definition ctx := list ty.
 
 (** [idx G A] is the type of variables of type [A] in [G]: index 0 is

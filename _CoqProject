@@ -20,4 +20,8 @@ theories/SystemT/Canonicity.v
 theories/SystemT/Checker.v
 theories/STLC_Intrinsic/Syntax.v
 theories/STLC_Intrinsic/Safety.v
+theories/STLC_Intrinsic/Sigma.v
+theories/STLC_Intrinsic/Determinism.v
+theories/STLC_Intrinsic/Normalization.v
+theories/STLC_Intrinsic/Canonicity.v
 audit/Assumptions.v

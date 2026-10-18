@@ -56,6 +56,10 @@ The intrinsically typed variant of STLC. All files written here on
 | --- | --- | --- |
 | `STLC_Intrinsic/Syntax.v` | written | Pierce, TAPL ch. 8–9; Altenkirch and Reus, CSL 1999; Benton, Hur, Kennedy and McBride, JAR 2012; σ-calculus of Abadi, Cardelli, Curien and Lévy |
 | `STLC_Intrinsic/Safety.v` | written | Pierce, TAPL fig. 8-1, 9-1 and thm. 9.3.5; preservation by construction as in Altenkirch and Reus, CSL 1999 |
+| `STLC_Intrinsic/Sigma.v` | written | σ-calculus composition laws, stated for pointwise-equal composites |
+| `STLC_Intrinsic/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm; Hedberg 1998 for the dependent-pair equalities |
+| `STLC_Intrinsic/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 
 ## Audit
 

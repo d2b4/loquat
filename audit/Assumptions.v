@@ -48,9 +48,14 @@ Print Assumptions Loquat.SystemT.Checker.has_type_dec.
 
 (** * STLC_Intrinsic *)
 
-From Loquat.STLC_Intrinsic Require Syntax Safety.
+From Loquat.STLC_Intrinsic Require Syntax Safety Determinism Normalization
+  Canonicity.
 
 Print Assumptions Loquat.STLC_Intrinsic.Syntax.ren.
 Print Assumptions Loquat.STLC_Intrinsic.Syntax.subst.
 Print Assumptions Loquat.STLC_Intrinsic.Safety.progress.
 Print Assumptions Loquat.STLC_Intrinsic.Safety.type_safety.
+Print Assumptions Loquat.STLC_Intrinsic.Determinism.step_deterministic.
+Print Assumptions Loquat.STLC_Intrinsic.Normalization.normalization.
+Print Assumptions Loquat.STLC_Intrinsic.Canonicity.canonicity.
+Print Assumptions Loquat.STLC_Intrinsic.Canonicity.canonicity_arr.

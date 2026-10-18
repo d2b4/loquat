@@ -37,7 +37,7 @@ The baseline: each property in its simplest form.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
-| STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | absent | absent | n/a | absent |
+| STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -61,6 +61,10 @@ Notes.
   their own types, and so does reduction. Variables are typed by a
   function on the context rather than an inductive family, so that
   renaming and substitution need no dependent pattern matching. Its
+  Norm and Cons follow STLC's proofs step for step; the logical
+  relation needs no typing conjunct and closed substitutions need no
+  closedness condition, but inverting a reduction leaves equalities of
+  dependent pairs, removed with the decidable equality of types. Its
   Dec will be an elaborator from untyped terms with annotations.
 
 ## 2. Polymorphism
