@@ -61,3 +61,15 @@ Print Assumptions Loquat.MLTT.LogicalRelation.InstKripke.instKripkeSubstTm.
 Print Assumptions Loquat.MLTT.LogicalRelation.Reduction.redSubstTmEq.
 Print Assumptions Loquat.MLTT.LogicalRelation.Reduction.redTmFwd'.
 Print Assumptions Loquat.MLTT.LogicalRelation.NormalRed.normRedΠ.
+
+From Loquat.MLTT.LogicalRelation.Introductions Require Nat Empty.
+From Loquat.MLTT.Validity Require Escape.
+
+Print Assumptions Loquat.MLTT.LogicalRelation.Introductions.Application.appcongTerm.
+Print Assumptions Loquat.MLTT.LogicalRelation.Introductions.Nat.natElimRedEq.
+Print Assumptions Loquat.MLTT.LogicalRelation.Introductions.Empty.emptyElimRedEq.
+Print Assumptions Loquat.MLTT.Validity.Irrelevance.transValid.
+Print Assumptions Loquat.MLTT.Validity.IrrelevancePER.transValidTm.
+Print Assumptions Loquat.MLTT.Validity.Escape.escapeValidTm.
+Print Assumptions Loquat.MLTT.Validity.Escape.wkValidTm.
+Print Assumptions Loquat.MLTT.Validity.Escape.substSTm.

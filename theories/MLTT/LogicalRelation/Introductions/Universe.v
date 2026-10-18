@@ -1,0 +1,55 @@
+(** Reducibility of the universe of the MLTT core, and of the types
+    that are reducible as terms of the universe.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/LogicalRelation/Introductions/Universe.v at commit 9ca549d.
+
+    System: MLTT. Layer: semantic metatheory.
+    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
+    MLTT.NotationsLogRel, MLTT.LogicalRelation,
+    MLTT.LogicalRelation.Properties.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.MLTT.LogicalRelation Require Import Properties.
+
+Set Universe Polymorphism.
+Set Printing Universes.
+Set Printing Primitive Projection Parameters.
+
+Section UniverseReducibility.
+  Context `{GenericTypingProperties}.
+
+  Lemma redUOneCtx {Γ} : [|- Γ] -> [Γ ||-U<one> U ≅ U].
+  Proof.
+    intros ; econstructor; [easy| gen_typing|eapply redtywf_refl; gen_typing].
+  Defined.
+
+  Lemma redUOne {Γ l A} : [Γ ||-<l> A] -> [Γ ||-U<one> U ≅ U].
+  Proof.
+    intros ?%escape; eapply redUOneCtx; gen_typing.
+  Defined.
+
+  Lemma UnivEq'@{i j k l} {Γ A B l} (rU : [ LogRel@{i j k l} l | Γ ||- U ≅ U ]) (rA : [ LogRel@{i j k l} l | Γ ||- A ≅ B : U | rU])
+    : [ LogRel@{i j k l} zero | Γ ||- A ≅ B].
+  Proof.
+    now assert [ LogRel@{i j k l} one | Γ ||- A ≅ B : U | LRU_@{i j k l} (redUOne rU)]
+      as [??? hA%redTyRecFwd%cumLR]
+    by (eapply irrLREqCum; tea; reflexivity).
+  Qed.
+
+  Lemma UnivEq@{i j k l} {Γ A B l} l' (rU : [ LogRel@{i j k l} l | Γ ||- U ≅ U]) (rA : [ LogRel@{i j k l} l | Γ ||- A ≅ B : U | rU])
+    : [ LogRel@{i j k l} l' | Γ ||- A ≅ B].
+  Proof.
+    destruct l'.
+    - eapply (UnivEq' rU rA).
+    - econstructor. eapply LR_embedding.
+      + exact Oi.
+      + apply (UnivEq' rU rA).
+  Qed.
+
+End UniverseReducibility.

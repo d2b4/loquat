@@ -1,0 +1,36 @@
+(** Reducibility of Π types of the MLTT core from a reducible
+    domain and codomain.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/LogicalRelation/Introductions/Pi.v at commit 9ca549d.
+
+    System: MLTT. Layer: semantic metatheory.
+    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
+    MLTT.NotationsLogRel, MLTT.LogicalRelation,
+    MLTT.LogicalRelation.Properties,
+    MLTT.LogicalRelation.Introductions.Poly.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.MLTT.LogicalRelation Require Import Properties.
+From Loquat.MLTT.LogicalRelation.Introductions Require Import Poly.
+
+Set Universe Polymorphism.
+
+Section PolyRedPi.
+  Context `{GenericTypingProperties}.
+
+  Lemma LRPiPoly0 {Γ l A A' B B'} (wfΓ : [|- Γ]) (PAB : PolyRed Γ l A A' B B') : [Γ ||-Π<l> tProd A B ≅ tProd A' B'].
+  Proof.
+    eapply mkParamRedTy; tea; intros; gtyping.
+  Defined.
+
+  Definition LRPiPoly {Γ l A A' B B'} (wfΓ : [|- Γ]) (PAB : PolyRed Γ l A A' B B') :
+    [Γ ||-<l> tProd A B ≅ tProd A' B'] :=
+    LRPi' (LRPiPoly0 wfΓ PAB).
+
+End PolyRedPi.

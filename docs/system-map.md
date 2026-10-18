@@ -371,9 +371,14 @@ Notes.
   escape into typing and conversion, irrelevance of the witness and
   the level, symmetry and transitivity, so that reducibility is a
   partial equivalence, weakening, reflection of neutral terms, and
-  closure under weak-head expansion. Its fundamental lemma, which will
-  give Stab's substitution half, Safe, Norm and Cons, is not yet
-  adapted.
+  closure under weak-head expansion. Each type former and its
+  introductions and eliminators are reducible
+  (`LogicalRelation/Introductions/`). Validity, the relation closed
+  under substitution, is defined with its irrelevance, its partial
+  equivalence and escape into the relation and typing (`Validity/`).
+  The fundamental lemma, which will give Stab's substitution half,
+  Safe, Norm and Cons, is not yet adapted: its validity cases need
+  LogRel-Coq's PER tactics, written in Ltac2.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

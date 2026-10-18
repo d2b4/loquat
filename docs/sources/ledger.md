@@ -313,6 +313,19 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, without the Σ and identity cases |
 | `MLTT/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, without the Σ and identity cases |
 | `MLTT/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
+| `MLTT/LogicalRelation/Introductions/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`, its Smpl hook replaced by a redefinition of the refolding step |
+| `MLTT/LogicalRelation/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` |
+| `MLTT/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |
+| `MLTT/Validity/Induction.v` | adapted | The same file, from its section `Inductions` to the end |
+| `MLTT/Validity/Irrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` |
+| `MLTT/Validity/IrrelevancePER.v` | adapted | The same file, from `perValid` to the end |
+| `MLTT/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
+| `MLTT/Validity/Escape.v` | adapted | The same file, from `soundCtxId` to the end |
 
 ## Audit
 
