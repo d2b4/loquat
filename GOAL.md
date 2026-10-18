@@ -24,3 +24,4 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: bring-up. Repository scaffold, standards, process and
   map; STLC with booleans: specification, stability, type safety,
   determinism, and normalization by Tait's method, all closed.
+  Commit `7580d1f`.
