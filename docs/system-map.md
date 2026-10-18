@@ -123,16 +123,19 @@ includes η from the first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type | absent | absent | absent | absent | absent | n/a | absent |
-| D2. D1 with Σ (with η) and identity types | absent | absent | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with weak J | absent | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
-| D5. The target: D4 with judgmental J and the small types it needs | absent | absent | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with judgmental J, unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
   and D2, and adapting it is the expected route (`vision.md`). In D1 and
   D2, Safe means subject reduction, derived from the logical relation
   as LogRel-Coq derives it.
+- D2's identity types have weak J: J's computation rule on `refl`
+  holds as a propositional equality, not a judgmental one. D5 adds the
+  judgmental rule, so the step from D4 to D5 isolates it.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
