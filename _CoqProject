@@ -79,4 +79,10 @@ theories/Cost/Bound.v
 theories/Cost/Sigma.v
 theories/Cost/Determinism.v
 theories/Cost/Normalization.v
+theories/AARA/Syntax.v
+theories/AARA/Typing.v
+theories/AARA/Contexts.v
+theories/AARA/Substitution.v
+theories/AARA/Safety.v
+theories/AARA/Bound.v
 audit/Assumptions.v

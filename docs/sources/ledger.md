@@ -157,6 +157,21 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types after Lindley and Stark, TLCA 2005 |
 
+## AARA
+
+Amortized resource analysis with linear potential, for a first-order
+language. All files written here on 2026-10-18, following the papers;
+no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `AARA/Syntax.v` | written | Hofmann and Jost, POPL 2003; Hoffmann, Aehlig and Hofmann, POPL 2011; de Bruijn operations as in `Linear/Syntax.v` |
+| `AARA/Typing.v` | written | The linear potential typing of Hofmann and Jost, POPL 2003, as presented by Hoffmann, Aehlig and Hofmann, POPL 2011 |
+| `AARA/Contexts.v` | written | The share relation of Hoffmann, Aehlig and Hofmann, POPL 2011; insertion as in `Linear/Contexts.v` |
+| `AARA/Substitution.v` | written | Additivity of potential under sharing (Hoffmann, Aehlig and Hofmann, POPL 2011), for substitution of closed values |
+| `AARA/Safety.v` | written | Soundness of Hofmann and Jost, POPL 2003, proved by preservation; Wright and Felleisen 1994 |
+| `AARA/Bound.v` | written | The soundness theorem of Hofmann and Jost, POPL 2003, for every finite reduction sequence |
+
 ## Audit
 
 | File | Kind | Follows |

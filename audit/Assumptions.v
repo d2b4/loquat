@@ -161,3 +161,14 @@ Print Assumptions Loquat.Cost.Bound.cost_bound.
 Print Assumptions Loquat.Cost.Determinism.step_deterministic.
 Print Assumptions Loquat.Cost.Normalization.normalization.
 Print Assumptions Loquat.Cost.Normalization.exec_normalization.
+
+(** * AARA *)
+
+From Loquat.AARA Require Substitution Safety Bound.
+
+Print Assumptions Loquat.AARA.Substitution.typing_subst.
+Print Assumptions Loquat.AARA.Safety.preservation.
+Print Assumptions Loquat.AARA.Safety.progress.
+Print Assumptions Loquat.AARA.Safety.type_safety.
+Print Assumptions Loquat.AARA.Bound.cost_bound.
+Print Assumptions Loquat.AARA.Bound.call_bound.

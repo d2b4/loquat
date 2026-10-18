@@ -180,7 +180,7 @@ Notes.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (ticks within the bound) | n/a |
-| Amortized resource analysis, linear potential | absent | absent | absent | absent | n/a | absent | absent |
+| Amortized resource analysis, linear potential (`AARA/`) | present | present | present | n/a | n/a | present (cost within the bound) | absent |
 
 Notes.
 - In the first row, Bound means that the counted cost bounds the number
@@ -199,6 +199,18 @@ Notes.
   value after counting at most `n` steps (`exec_normalization`).
 - The second row follows the type system of Hoffmann, Aehlig and
   Hofmann, which attaches potentials to types.
+- AARA is first-order, after Hofmann and Jost: booleans, pairs and
+  lists whose type carries a potential per element, calls to a
+  signature of recursive functions, and `tick` for cost. A judgment
+  bounds the cost of a term by a number plus the potential of its
+  context; contexts split by sharing each variable's potential, a
+  list cell pays its potential when built and returns it when
+  matched. Reduction substitutes closed values, which are typed at a
+  cost equal to their potential, so soundness is proved syntactically:
+  each step's cost is paid by the bound (`preservation`), and every
+  reduction sequence costs at most the bound (`cost_bound`). With
+  general recursion programs may diverge, so Norm is n/a; the bound
+  covers every finite prefix of a run.
 - Work and span bounds for parallel evaluation, as in Niu, Sterling,
   Grodin and Harper's cost-aware logical framework, can be added to
   these rows later.

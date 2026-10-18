@@ -20,6 +20,7 @@ declare -A SYSTEM_IMPORTS=(
     [Graded]=""
     [Fuzz]=""
     [Cost]=""
+    [AARA]=""
 )
 
 status=0
