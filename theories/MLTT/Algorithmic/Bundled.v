@@ -4,9 +4,8 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Algorithmic/Bundled.v at commit 9ca549d, up to its section
-    Invariants. The refolding step is redefined to fold the bundled
-    judgments too.
+    theories/Algorithmic/Bundled.v at commit 9ca549d, up to its
+    modules of instances.
 
     System: MLTT. Layer: algorithms.
     Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,

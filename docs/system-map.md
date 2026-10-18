@@ -442,8 +442,9 @@ Notes.
   conversion is stable under weakening and under conversion of its
   context and type, its output type is unique, and conversion of
   terms at the universe is conversion of types (`ConvWeakening.v`,
-  `ConvProperties.v`, `ConvConv.v`, `ConvConvAlgo.v`). Completeness is
-  next. LogRel-Coq's
+  `ConvProperties.v`, `ConvConv.v`, `ConvConvAlgo.v`). Bundled
+  algorithmic conversion is symmetric and transitive
+  (`ConvSymmetry.v`, `ConvTransitivity.v`). Completeness is next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt

@@ -5,8 +5,9 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Algorithmic/Bundled.v at commit 9ca549d, its modules
-    BundledTypingData and BundledIntermediateData. The refolding step
-    is redefined to fold the bundled judgments too.
+    BundledTypingData and BundledIntermediateData. Importing the first
+    redefines the refolding step with every fold, declarative,
+    algorithmic and bundled.
 
     System: MLTT. Layer: algorithms.
     Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
@@ -80,6 +81,17 @@ Module BundledTypingData.
     all: now intros * []%i.
   Qed.
 
+  (** Files of the logical relation and of declarative typing redefine
+      the refolding step without the algorithmic folds, so importing
+      this module redefines it with all of them. *)
+  Ltac refold_step ::= first
+    [ progress change_well_wk | progress fold_wk_ren
+    | progress change_autosubst | progress fold_autosubst
+    | progress DeclarativeTypingData.fold_decl
+    | progress AlgorithmicTypingData.fold_algo
+    | progress AlgorithmicTypedConvData.fold_algo_tconv
+    | progress fold_bun ].
+
 End BundledTypingData.
 
 Import BundledTypingData.
@@ -112,3 +124,4 @@ Module BundledIntermediateData.
   Qed.
 
 End BundledIntermediateData.
+

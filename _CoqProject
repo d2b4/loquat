@@ -248,5 +248,7 @@ theories/MLTT/Algorithmic/ConvWeakening.v
 theories/MLTT/Algorithmic/ConvProperties.v
 theories/MLTT/Algorithmic/ConvConv.v
 theories/MLTT/Algorithmic/ConvConvAlgo.v
+theories/MLTT/Algorithmic/ConvSymmetry.v
+theories/MLTT/Algorithmic/ConvTransitivity.v
 audit/Assumptions.v
 audit/Dependent.v

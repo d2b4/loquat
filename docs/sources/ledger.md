@@ -366,7 +366,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
 | `MLTT/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
 | `MLTT/Algorithmic/Bundled.v` | adapted | LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d`, the tags and records of the bundled judgments |
-| `MLTT/Algorithmic/BundledInstances.v` | adapted | The same file, its modules `BundledTypingData` and `BundledIntermediateData` |
+| `MLTT/Algorithmic/BundledInstances.v` | adapted | The same file, its modules `BundledTypingData` and `BundledIntermediateData`; `BundledTypingData` also redefines the refolding step with every fold, in place of the Smpl hooks |
 | `MLTT/Algorithmic/ConvInvariants.v` | adapted | The same file, its section `Invariants` up to `neuAppCongAlg_concl`, without the Σ and identity cases |
 | `MLTT/Algorithmic/ConvInvariantsElim.v` | adapted | The same section from `neuNatElimCong_prem0` to `neuConvRed_concl`, without the cases of projections and J |
 | `MLTT/Algorithmic/ConvInvariantsTerm.v` | adapted | The same section from `termConvRed_prem3` to the end, without the Σ and identity cases |
@@ -379,6 +379,8 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/ConvProperties.v` | adapted | The same file, its sections `AlgoConvWh`, `AlgoConvDet` and `TermTypeConv` and the two expansion lemmas, without the Σ and identity cases; the sections `AlgoConvNorm` and `CompleteNormalisation` left out, since deep normalisation is not adapted |
 | `MLTT/Algorithmic/ConvConv.v` | adapted | The same file, its section `AlgoConvConv` up to `bundled_conv_conv`, without the Σ and identity cases |
 | `MLTT/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
+| `MLTT/Algorithmic/ConvSymmetry.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d`, its section `Symmetry`, without the Σ and identity cases |
+| `MLTT/Algorithmic/ConvTransitivity.v` | adapted | The same file, its section `Transitivity`, without the Σ and identity cases; the hypotheses that inversion names are named in its patterns, and a local tactic replaces the repeated proof that a type convertible to `U` or `tNat` is it |
 
 ## Audit
 
