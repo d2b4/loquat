@@ -53,7 +53,8 @@ Lemma avail_sole G y A z :
   sole G y A -> avail G z = if z =? y then 1 else 0.
 Proof.
   intros H. revert z.
-  induction H; intros [|z]; [reflexivity | | reflexivity |]; rewrite avail_S; simpl; auto using avail_all_none.
+  induction H; intros [|z]; [reflexivity | | reflexivity |];
+    rewrite avail_S; simpl; auto using avail_all_none.
 Qed.
 
 Lemma avail_split G G1 G2 z :

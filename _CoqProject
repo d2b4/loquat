@@ -43,4 +43,5 @@ theories/Linear/Substitution.v
 theories/Linear/Safety.v
 theories/Linear/Bound.v
 theories/Linear/Normalization.v
+theories/Linear/Checker.v
 audit/Assumptions.v

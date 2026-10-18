@@ -16,7 +16,18 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: Linear. Property: Dec, `absent` to `present` (a checker that
+  threads the unused variables, sound and complete).
+- Files: adds `Linear/Checker.v` (`infer`, `check`, `infer_sound`,
+  `infer_complete`, `check_correct`, `has_type_dec`); changes
+  `Linear/Contexts.v` (adds `split_seq` and contexts with nothing
+  available).
+- Sources: the input/output resource management of Hodas and Miller,
+  Logic Programming in a Fragment of Intuitionistic Linear Logic,
+  Information and Computation 110(2), 1994, and the algorithmic linear
+  type checking of Walker, ATTAPL ch. 1; nothing adapted, no pinned
+  commits.
+- Why: Dec is the last open cell of Linear, the first unfinished row.
 
 ## Batch log
 

@@ -95,6 +95,7 @@ The multiplicative linear λ-calculus. All files written here on
 | `Linear/Safety.v` | written | Walker, ATTAPL ch. 1; Wright and Felleisen 1994 |
 | `Linear/Bound.v` | written | Walker, ATTAPL ch. 1 (exact usage); Girard 1987 (multiplicative cut elimination shrinks proofs) |
 | `Linear/Normalization.v` | written | Girard 1987, by the size decrease of `Linear/Bound.v` |
+| `Linear/Checker.v` | written | Hodas and Miller 1994 (input/output contexts); Walker, ATTAPL ch. 1 |
 
 ## Audit
 

@@ -84,7 +84,7 @@ Print Assumptions Loquat.SystemF.Checker.has_type_dec.
 
 (** * Linear *)
 
-From Loquat.Linear Require Substitution Safety Bound Normalization.
+From Loquat.Linear Require Substitution Safety Bound Normalization Checker.
 
 Print Assumptions Loquat.Linear.Substitution.typing_weaken_at.
 Print Assumptions Loquat.Linear.Substitution.typing_strengthen.
@@ -96,3 +96,7 @@ Print Assumptions Loquat.Linear.Bound.usage.
 Print Assumptions Loquat.Linear.Bound.step_size.
 Print Assumptions Loquat.Linear.Bound.steps_bound.
 Print Assumptions Loquat.Linear.Normalization.normalization.
+Print Assumptions Loquat.Linear.Checker.infer_sound.
+Print Assumptions Loquat.Linear.Checker.infer_complete.
+Print Assumptions Loquat.Linear.Checker.check_correct.
+Print Assumptions Loquat.Linear.Checker.has_type_dec.

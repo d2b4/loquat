@@ -46,6 +46,34 @@ Proof.
     eexists; split; constructor; eassumption.
 Qed.
 
+(** Splitting [G] into [G1] and [D1], then [D1] into [G2] and [D2],
+    splits [G] into [G1 + G2] and [D2]. *)
+Lemma split_seq G G1 D1 G2 D2 :
+  split G G1 D1 -> split D1 G2 D2 ->
+  exists M, split G M D2 /\ split M G1 G2.
+Proof.
+  intros H1 H2.
+  destruct (split_assoc _ _ _ _ _ (split_comm _ _ _ H1)
+              (split_comm _ _ _ H2)) as [M [HM1 HM2]].
+  exists M. split; apply split_comm; assumption.
+Qed.
+
+(** * Contexts with nothing available *)
+
+Definition nones (G : ctx) : ctx := map (fun _ => None) G.
+
+Lemma split_nones G : split G G (nones G).
+Proof. induction G as [| [A|] G IH]; constructor; exact IH. Qed.
+
+Lemma all_none_nones G : all_none (nones G).
+Proof. induction G; constructor; assumption. Qed.
+
+Lemma split_all_none_r G G1 G2 : split G G1 G2 -> all_none G2 -> G = G1.
+Proof.
+  intros Hs Hn. symmetry.
+  apply (split_all_none_l _ _ _ (split_comm _ _ _ Hs)) in Hn. congruence.
+Qed.
+
 (** * Availability and insertion *)
 
 Lemma all_none_ins G G' k : ins None k G G' -> all_none G -> all_none G'.
