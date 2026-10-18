@@ -109,3 +109,9 @@ Print Assumptions Loquat.MLTT.TypingProperties.NormalisationDefinition.normalisi
 Print Assumptions Loquat.MLTT.TypingProperties.Normalisation._tm_norm.
 Print Assumptions Loquat.MLTT.TypingProperties.Normalisation._ty_norm.
 Print Assumptions Loquat.MLTT.TypingProperties.Normalisation.NormalisationLogRel.
+
+From Loquat.MLTT.TypingProperties Require Consistency Canonicity.
+
+Print Assumptions Loquat.MLTT.TypingProperties.Consistency.no_neutral_empty_ctx_closed.
+Print Assumptions Loquat.MLTT.TypingProperties.Consistency.consistency_closed.
+Print Assumptions Loquat.MLTT.TypingProperties.Canonicity.nat_canonicity.

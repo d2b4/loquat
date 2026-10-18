@@ -225,5 +225,8 @@ theories/MLTT/TypingProperties/TypeInjectivity.v
 theories/MLTT/TypingProperties/SubjectReduction.v
 theories/MLTT/TypingProperties/NormalisationInstance.v
 theories/MLTT/TypingProperties/Normalisation.v
+theories/MLTT/TypingProperties/WhClassification.v
+theories/MLTT/TypingProperties/Consistency.v
+theories/MLTT/TypingProperties/Canonicity.v
 audit/Assumptions.v
 audit/Dependent.v

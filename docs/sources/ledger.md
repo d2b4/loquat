@@ -356,6 +356,9 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`, without the cases of projections and J; the two closed corollaries are written here |
 | `MLTT/TypingProperties/NormalisationInstance.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Normalisation` up to the instance for the tag `nf`, without the cases of pairs, projections and J; the tag and its instances made global, in a module |
 | `MLTT/TypingProperties/Normalisation.v` | adapted | The same file, the section `Normalisation` from `_tm_norm`, and the instance `NormalisationLogRel`, exported instead of local |
+| `MLTT/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification`, without the Σ and identity cases |
+| `MLTT/TypingProperties/Consistency.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d`, its section `Consistency`, without the cases of projections and J, and with `subject_reduction_raw` for `boundary` in `wty_norm`; the two closed corollaries are written here |
+| `MLTT/TypingProperties/Canonicity.v` | written | The statement of `nat_canonicity` in the same file's section `Canonicity`; the proof is an induction on reducibility at `tNat`, since deep normalisation is not adapted |
 
 ## Audit
 
