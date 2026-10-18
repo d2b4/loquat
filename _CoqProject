@@ -33,6 +33,7 @@ theories/STLC_Scoped/Determinism.v
 theories/STLC_Scoped/Sigma.v
 theories/STLC_Scoped/Normalization.v
 theories/STLC_Scoped/Canonicity.v
+theories/STLC_Scoped/Checker.v
 theories/SystemF/Syntax.v
 theories/SystemF/TypeSigma.v
 theories/SystemF/Typing.v

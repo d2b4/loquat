@@ -78,6 +78,7 @@ listed; no code adapted.
 | `STLC_Scoped/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` |
 | `STLC_Scoped/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 | `STLC_Scoped/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `STLC_Scoped/Checker.v` | written | Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000 |
 
 ## SystemF
 

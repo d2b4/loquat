@@ -32,6 +32,8 @@ the batch that lands the experiment's last variant. It has five parts:
 
 - [Intrinsically typed syntax](intrinsic-typing.md): `STLC` beside
   `STLC_Intrinsic`, 2026-10-18.
+- [Binder representation](binder-representation.md): `STLC` beside
+  `STLC_Scoped`, 2026-10-18.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

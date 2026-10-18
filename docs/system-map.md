@@ -38,7 +38,7 @@ The baseline: each property in its simplest form.
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
-| STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | absent |
+| STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -81,7 +81,8 @@ Notes.
   type `fin n -> tm 0`, so `R_subst` and `subst1_up` need no
   closedness condition, and the closing substitution of a closed term
   is the identity `var`; the relation keeps its typing conjunct, since
-  typing is still a separate judgment.
+  typing is still a separate judgment. Its Dec is STLC's synthesizing
+  checker (`Checker.v`), whose variable case cannot fail.
 
 ## 2. Polymorphism
 
@@ -335,8 +336,11 @@ runs before the work that depends on it
   in locally nameless or scope-indexed form, beside the de Bruijn
   versions, before D1 starts. Informs whether D1 keeps the
   representation of the development it adapts or uses another.
-  Started 2026-10-18 with the scope-indexed `STLC_Scoped`; the note
-  waits for it to reach STLC's properties.
+  Done 2026-10-18 with the scope-indexed `STLC_Scoped`
+  (`docs/experiments/binder-representation.md`): the variants cost
+  about the same, scope indexing removes the closedness conditions,
+  and D1 keeps LogRel-Coq's unscoped de Bruijn terms. A locally
+  nameless variant was not built.
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
   normalization (logical relation or evaluation model).
