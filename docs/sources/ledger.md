@@ -364,9 +364,10 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/NeutralConv.v` | adapted | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`, its section `NeuConvProperties` up to `conv_neu_refl`, without the cases of projections and J |
 | `MLTT/TypingProperties/NeutralConvPER.v` | adapted | The same section from `conv_neu_sym`, without the cases of projections and J |
 | `MLTT/TypingProperties/DeclarativeInstance.v` | adapted | The same file, its module `DeclarativeTypingProperties`, without the Σ case; the conversion fields that do not mention neutral conversion proved as in `WeakDeclarativeInstance.v` |
-| `MLTT/AlgorithmicJudgments.v` | adapted | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`, without the Σ and identity rules; untyped conversion left out |
+| `MLTT/AlgorithmicJudgments.v` | adapted | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`, without the Σ and identity rules; untyped conversion is in `UntypedConversion.v` |
 | `MLTT/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
 | `MLTT/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
+| `MLTT/UntypedConversion.v` | adapted | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section on untyped conversion and the scheme `UAlgoConvInduction`, without the Σ and identity rules, and `algo_uconv_wh` from `theories/Algorithmic/UntypedConvSoundness.v`; the examples written here |
 | `MLTT/Algorithmic/Bundled.v` | adapted | LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d`, the tags and records of the bundled judgments |
 | `MLTT/Algorithmic/BundledInstances.v` | adapted | The same file, its modules `BundledTypingData` and `BundledIntermediateData`; `BundledTypingData` also redefines the refolding step with every fold, in place of the Smpl hooks |
 | `MLTT/Algorithmic/ConvInvariants.v` | adapted | The same file, its section `Invariants` up to `neuAppCongAlg_concl`, without the Σ and identity cases |
@@ -399,6 +400,8 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Checker/ConvDecisionClosed.v` | written | The decisions for well-typed sides, combining the decision with soundness and completeness as LogRel-Coq `theories/Decidability.v` at `9ca549d` does for type checking |
 | `MLTT/Checker/TypingDecision.v` | written | LogRel-Coq `theories/Checkers/Functions.v` at `9ca549d`, its typing functions, and `theories/Checkers/Termination.v`, its section `TypingTerminates`; the decision is defined by recursion on the term, without the partial-function monad; `term_eq_dec` and `in_ctx_dec` written here |
 | `MLTT/Checker/Decidability.v` | written | LogRel-Coq `theories/Decidability.v` at `9ca549d`, its function `check`, here `typing_dec`; the other decisions written here |
+| `MLTT/Algorithmic/UConvInvariants.v` | adapted | LogRel-Coq `theories/Algorithmic/UntypedConvSoundness.v` at `9ca549d`, its section `PremisePreserve`, without the lemmas used only for termination and the Σ and identity cases |
+| `MLTT/Algorithmic/UConvSoundness.v` | adapted | The same file, its section `UConvSound`, without the Σ and identity cases; the closed corollaries written here |
 
 ## Audit
 

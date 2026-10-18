@@ -234,3 +234,13 @@ Print Assumptions Loquat.MLTT.Checker.Decidability.typing_dec.
 Print Assumptions Loquat.MLTT.Checker.Decidability.well_typed_dec.
 Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ty_dec.
 Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ctx_dec.
+
+From Loquat.MLTT Require UntypedConversion.
+From Loquat.MLTT.Algorithmic Require UConvInvariants UConvSoundness.
+
+Print Assumptions Loquat.MLTT.UntypedConversion.uconv_beta.
+Print Assumptions Loquat.MLTT.UntypedConversion.uconv_eta.
+Print Assumptions Loquat.MLTT.UntypedConversion.algo_uconv_wh.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_sound_decl.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_tm_sound_closed.

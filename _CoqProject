@@ -236,6 +236,7 @@ theories/MLTT/TypingProperties/DeclarativeInstance.v
 theories/MLTT/AlgorithmicJudgments.v
 theories/MLTT/AlgorithmicInstances.v
 theories/MLTT/AlgorithmicExamples.v
+theories/MLTT/UntypedConversion.v
 theories/MLTT/Algorithmic/Bundled.v
 theories/MLTT/Algorithmic/BundledInstances.v
 theories/MLTT/Algorithmic/ConvInvariants.v
@@ -268,5 +269,7 @@ theories/MLTT/Checker/ConvDecision.v
 theories/MLTT/Checker/ConvDecisionClosed.v
 theories/MLTT/Checker/TypingDecision.v
 theories/MLTT/Checker/Decidability.v
+theories/MLTT/Algorithmic/UConvInvariants.v
+theories/MLTT/Algorithmic/UConvSoundness.v
 audit/Assumptions.v
 audit/Dependent.v

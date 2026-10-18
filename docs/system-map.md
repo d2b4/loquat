@@ -492,6 +492,16 @@ Notes.
   `well_typed_dec`, `wf_ty_dec`, `wf_ctx_dec`). The decisions are
   `Defined`, but they do not compute to an answer, since the
   normalisation proofs they use are opaque.
+- D1 also has LogRel-Coq's untyped algorithmic conversion, for the
+  typed against untyped conversion experiment below: terms and types
+  are compared alike, without their types, and η for functions
+  expands the side that is not an abstraction
+  (`UntypedConversion.v`). Between well-typed sides it implies
+  declarative conversion (`Algorithmic/UConvInvariants.v`,
+  `UConvSoundness.v`, `uconv_tm_sound_closed`). Its soundness proof
+  needs only a few invariants beyond the typed ones, for the
+  abstraction rules and the neutral eliminators, since it reuses the
+  typed invariants at the types the declarative side provides.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
@@ -549,6 +559,10 @@ runs before the work that depends on it
   cost about the same, and System F keeps extrinsic typing.
 - **Typed against untyped conversion.** A small dependent system both
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
+  Started 2026-10-18 on D1 itself, whose algorithmic typing is
+  parametric in its conversion: untyped conversion and its soundness
+  are done; completeness, typing over it and its decision remain,
+  before the note in `docs/experiments/`.
 - **Judgmental against weak J.** D2-W beside D2. Informs the
   conservativity question in the section 6 notes; no decision waits on
   it, so it does not run ahead of the ladder.
