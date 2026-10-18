@@ -73,3 +73,15 @@ Print Assumptions Loquat.MLTT.Validity.IrrelevancePER.transValidTm.
 Print Assumptions Loquat.MLTT.Validity.Escape.escapeValidTm.
 Print Assumptions Loquat.MLTT.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTT.Validity.Escape.substSTm.
+
+From Loquat.MLTT.Validity.Introductions Require Var Pi Eta SimpleArr Nat Empty.
+
+Print Assumptions Loquat.MLTT.Validity.Introductions.Var.varnValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Pi.PiValidU.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Application.appValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Lambda.lamValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Lambda.betaValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Eta.etaValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Nat.natElimValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Nat.natElimSuccValid.
+Print Assumptions Loquat.MLTT.Validity.Introductions.Empty.emptyElimValid.

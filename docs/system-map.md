@@ -376,9 +376,14 @@ Notes.
   (`LogicalRelation/Introductions/`). Validity, the relation closed
   under substitution, is defined with its irrelevance, its partial
   equivalence and escape into the relation and typing (`Validity/`).
-  The fundamental lemma, which will give Stab's substitution half,
-  Safe, Norm and Cons, is not yet adapted: its validity cases need
-  LogRel-Coq's PER tactics, written in Ltac2.
+  Every rule is valid (`Validity/Introductions/`): variables, the
+  universe, Π with abstraction, application, β and η, natural numbers
+  with the recursor and its computation rules, and the empty type with
+  its eliminator. These proofs use LogRel-Coq's PER tactics, written
+  in Ltac2, which ships with `rocq-core` (`PERTactics.v`,
+  `Validity/ValidityTactics.v`). The fundamental lemma, which collects
+  these cases and will give Stab's substitution half, Safe, Norm and
+  Cons, is not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

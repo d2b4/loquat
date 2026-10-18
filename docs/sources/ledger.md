@@ -249,6 +249,8 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | --- | --- | --- |
 | `MLTT/Utils.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: notations, pairs and sums in `Type`, reflexive transitive closure; packed PERs in `PackedPER.v` |
 | `MLTT/Tactics.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: its tactics; `refold` extended by redefinition instead of the Smpl plugin, `fixme` axiom removed |
+| `MLTT/PERTacticsUF.v` | adapted | LogRel-Coq `theories/PERTactics.v` at `9ca549d`, up to its module `PER`; Ltac2 ships with `rocq-core` |
+| `MLTT/PERTactics.v` | adapted | The same file, its module `PER` |
 | `MLTT/PackedPER.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: pairs with primitive projections and indexed partial equivalence relations, with their packed forms |
 | `MLTT/AutoSubst/core.v` | adapted | LogRel-Coq `theories/AutoSubst/core.v` at `9ca549d`, the Autosubst 2 support library (Stark, Schäfer and Kaiser, CPP 2019) |
 | `MLTT/AutoSubst/unscoped.v` | adapted | LogRel-Coq `theories/AutoSubst/unscoped.v` at `9ca549d`, the Autosubst 2 support library |
@@ -326,6 +328,18 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Validity/IrrelevancePER.v` | adapted | The same file, from `perValid` to the end |
 | `MLTT/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
 | `MLTT/Validity/Escape.v` | adapted | The same file, from `soundCtxId` to the end |
+| `MLTT/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
+| `MLTT/Validity/ValidityTacticsMore.v` | ported | The same file, from its module `Examples` to the end |
+| `MLTT/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid` |
+| `MLTT/Validity/Introductions/Eta.v` | adapted | The same file, from `redtm_app_helper` to the end, with the section's context restated |
+| `MLTT/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Empty.v` | ported | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d` |
 
 ## Audit
 

@@ -119,6 +119,8 @@ theories/Session/Checker.v
 theories/MLTT/Utils.v
 theories/MLTT/PackedPER.v
 theories/MLTT/Tactics.v
+theories/MLTT/PERTacticsUF.v
+theories/MLTT/PERTactics.v
 theories/MLTT/AutoSubst/core.v
 theories/MLTT/AutoSubst/unscoped.v
 theories/MLTT/Syntax/BasicAst.v
@@ -195,5 +197,17 @@ theories/MLTT/Validity/Irrelevance.v
 theories/MLTT/Validity/IrrelevancePER.v
 theories/MLTT/Validity/Properties.v
 theories/MLTT/Validity/Escape.v
+theories/MLTT/Validity/ValidityTactics.v
+theories/MLTT/Validity/ValidityTacticsMore.v
+theories/MLTT/Validity/Introductions/Universe.v
+theories/MLTT/Validity/Introductions/Var.v
+theories/MLTT/Validity/Introductions/Poly.v
+theories/MLTT/Validity/Introductions/Pi.v
+theories/MLTT/Validity/Introductions/Application.v
+theories/MLTT/Validity/Introductions/Lambda.v
+theories/MLTT/Validity/Introductions/Eta.v
+theories/MLTT/Validity/Introductions/SimpleArr.v
+theories/MLTT/Validity/Introductions/Nat.v
+theories/MLTT/Validity/Introductions/Empty.v
 audit/Assumptions.v
 audit/Dependent.v
