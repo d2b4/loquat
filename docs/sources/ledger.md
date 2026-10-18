@@ -74,6 +74,9 @@ the works listed.
 | `SystemF/Typing.v` | written | Pierce, TAPL fig. 23-1, with shifted contexts for de Bruijn type variables |
 | `SystemF/Substitution.v` | written | Type substitution, then term renaming and substitution, as in `SystemT/Substitution.v` |
 | `SystemF/Safety.v` | written | Pierce, TAPL sec. 23.5; Wright and Felleisen 1994 |
+| `SystemF/TermSigma.v` | written | σ-calculus composition laws for terms with two sorts of variable |
+| `SystemF/LogicalRelation.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14, in a call-by-value form |
+| `SystemF/Normalization.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
 
 ## Audit
 

@@ -12,7 +12,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List Arith.
 From Loquat.SystemF Require Import Syntax TypeSigma Typing.
 Import ListNotations.
 
@@ -130,3 +130,30 @@ Qed.
 Corollary typing_subst1 G t u A B :
   has_type (A :: G) t B -> has_type G u A -> has_type G (subst1 u t) B.
 Proof. intros Ht Hu. eapply typing_subst; eauto using subst_ok_one. Qed.
+
+(** * Closed terms *)
+
+(** A substitution that fixes the variables of [G] fixes every term typed
+    in [G]; in particular a closed well-typed term is unchanged by any
+    substitution. *)
+Lemma typed_subst_fix G t A :
+  has_type G t A -> forall sigma,
+  (forall x, x < length G -> sigma x = var x) -> subst sigma t = t.
+Proof.
+  induction 1 as [G x A Hx | G A B t Ht IH | G A B t u Ht IHt Hu IHu
+                 | G A t Ht IH | G A B t Ht IH]; intros sigma Hs; simpl.
+  - apply Hs, nth_error_Some. congruence.
+  - f_equal. apply IH. intros [|x] Hx; simpl; [reflexivity |].
+    rewrite Hs; [reflexivity | simpl in Hx; auto with arith].
+  - f_equal; auto.
+  - f_equal. apply IH. intros x Hx. unfold up_tm.
+    unfold shift_ctx in Hx. rewrite length_map in Hx. now rewrite Hs.
+  - f_equal; auto.
+Qed.
+
+Corollary closed_subst t A :
+  has_type [] t A -> forall sigma, subst sigma t = t.
+Proof.
+  intros Ht sigma. eapply typed_subst_fix; eauto.
+  intros x Hx. inversion Hx.
+Qed.

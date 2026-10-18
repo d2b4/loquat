@@ -16,7 +16,23 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: SystemF. Property: Norm, `absent` to `present` (weak, CBV,
+  Girard's reducibility candidates).
+- Files: changes `SystemF/Substitution.v` (adds `closed_subst`); adds
+  `SystemF/TermSigma.v` (σ-laws for terms, and between type and term
+  substitution), `SystemF/LogicalRelation.v` (the
+  interpretation of types over candidates, with its renaming and
+  substitution lemmas) and `SystemF/Normalization.v` (the fundamental
+  lemma, `normalization`).
+- Sources: Girard 1972 and Girard, Lafont and Taylor, Proofs and Types,
+  1989, ch. 14, in a call-by-value form: candidates are arbitrary sets
+  of terms, and types are read as sets of closed values, with
+  expressions related when they evaluate to a related value. Nothing
+  adapted, no pinned commits.
+- Why: SystemF is the first unfinished row and Norm is its next
+  property; Cons depends on it. A new technique for the collection: the
+  first logical relation that quantifies over relations, and the first
+  split into value and expression interpretations.
 
 ## Batch log
 

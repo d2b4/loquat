@@ -30,4 +30,7 @@ theories/SystemF/TypeSigma.v
 theories/SystemF/Typing.v
 theories/SystemF/Substitution.v
 theories/SystemF/Safety.v
+theories/SystemF/TermSigma.v
+theories/SystemF/LogicalRelation.v
+theories/SystemF/Normalization.v
 audit/Assumptions.v
