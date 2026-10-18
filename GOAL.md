@@ -15,7 +15,12 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: STLC. Property: Cons (canonicity for booleans), now `absent`.
+- Files: adds `theories/STLC/Canonicity.v`; changes `_CoqProject`,
+  `audit/Assumptions.v`, `docs/sources/ledger.md`, `docs/system-map.md`.
+- Sources: none adapted; follows Pierce, TAPL, and Martin-Löf's
+  canonicity statement.
+- Why: STLC is the first unfinished row and Cons is its next property.
 
 ## Batch log
 

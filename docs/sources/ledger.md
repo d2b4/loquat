@@ -21,9 +21,10 @@ Simply typed λ-calculus with booleans. All files original, written
 | `STLC/Determinism.v` | original | 77 | Software Foundations vol. 2, Smallstep and Norm |
 | `STLC/Sigma.v` | original | 77 | σ-calculus composition laws |
 | `STLC/Normalization.v` | original | 134 | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC/Canonicity.v` | original | 72 | Martin-Löf 1975 canonicity, in the form of Pierce, TAPL ch. 12 |
 
 ## Audit
 
 | File | Kind | Lines | Follows |
 | --- | --- | ---: | --- |
-| `audit/Assumptions.v` | original | 22 | — |
+| `audit/Assumptions.v` | original | 24 | — |

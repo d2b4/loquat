@@ -28,7 +28,7 @@ The baseline: each property in its simplest form.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | absent | n/a | absent |
+| STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | absent |
 | STLC with products, sums and natural numbers (System T) | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes. STLC also proves determinism of call-by-value reduction. Its Dec

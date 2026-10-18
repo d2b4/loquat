@@ -7,4 +7,5 @@ theories/STLC/Safety.v
 theories/STLC/Determinism.v
 theories/STLC/Sigma.v
 theories/STLC/Normalization.v
+theories/STLC/Canonicity.v
 audit/Assumptions.v
