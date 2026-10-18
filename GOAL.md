@@ -16,18 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: Graded. Property: Norm, `absent` to `present` (weak, CBV,
-  Tait).
-- Files: changes `Graded/Substitution.v` (adds `closed_subst`); adds
-  `Graded/Sigma.v` (σ-laws), `Graded/Determinism.v`
-  (determinism, reduction-sequence lemmas) and
-  `Graded/Normalization.v` (the logical relation, its fundamental
-  lemma, `normalization`).
-- Sources: Tait 1967 arranged as in Software Foundations vol. 2, Norm,
-  as in `SystemT/Normalization.v`; nothing adapted, no pinned commits.
-- Why: Graded is the first unfinished row and Norm is its next
-  property in map order. Grades do not affect reduction, so the proof
-  is STLC's with a clause for boxes; it holds for every semiring.
+(none)
 
 ## Batch log
 
@@ -92,3 +81,6 @@ One line per landed batch: date, system, properties, files, commit.
   `Syntax.v`, `Typing.v`, `Usage.v`, `Substitution.v`, `Safety.v`;
   instances `linear`, `affine`, `counting`; `typing_subst`,
   `preservation`, `progress`, `type_safety`. Commit `b38b97d`.
+- 2026-10-18: Graded, Norm (weak, CBV, Tait). `Graded/Sigma.v`,
+  `Determinism.v`, `Normalization.v`; `step_deterministic`,
+  `normalization`. Commit `529709f`.
