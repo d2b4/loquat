@@ -16,17 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: STLC_Intrinsic. Properties: Norm, `absent` to `present`
-  (weak, CBV, Tait), and Cons, `absent` to `present` (canonicity).
-- Files: changes `STLC_Intrinsic/Syntax.v` (adds `ty_eq_dec`); adds
-  `STLC_Intrinsic/Sigma.v` (σ-calculus laws), `Determinism.v`
-  (determinism, reduction-sequence lemmas), `Normalization.v` and
-  `Canonicity.v`.
-- Sources: Tait 1967 arranged as in Software Foundations vol. 2, Norm,
-  and Pierce, TAPL lemma 9.3.4 and ch. 12, as in `STLC/`; nothing
-  adapted, no pinned commits.
-- Why: STLC_Intrinsic is the first unfinished row; Norm and Cons follow
-  STLC's proofs step for step, so the experiment can compare them.
+(none)
 
 ## Batch log
 
@@ -56,3 +46,7 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: STLC_Intrinsic (new), Spec, Stab, Safe.
   `STLC_Intrinsic/Syntax.v`, `Safety.v`; `ren`, `subst`, `progress`,
   `type_safety`. Commit `b045e59`.
+- 2026-10-18: STLC_Intrinsic, Norm (weak, CBV, Tait) and Cons
+  (canonicity). `STLC_Intrinsic/Sigma.v`, `Determinism.v`,
+  `Normalization.v`, `Canonicity.v`; `step_deterministic`,
+  `normalization`, `canonicity`, `canonicity_arr`. Commit `91c4700`.
