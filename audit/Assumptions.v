@@ -177,9 +177,12 @@ Print Assumptions Loquat.AARA.Checker.has_type_dec.
 
 (** * Session *)
 
-From Loquat.Session Require Renaming Safety.
+From Loquat.Session Require Renaming Safety Progress.
 
 Print Assumptions Loquat.Session.Renaming.typing_ren.
 Print Assumptions Loquat.Session.Renaming.occurs_iff.
 Print Assumptions Loquat.Session.Safety.preservation.
 Print Assumptions Loquat.Session.Safety.comm_safe.
+Print Assumptions Loquat.Session.Progress.progress.
+Print Assumptions Loquat.Session.Progress.deadlock_freedom.
+Print Assumptions Loquat.Session.Progress.no_closed.

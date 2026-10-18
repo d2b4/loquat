@@ -224,7 +224,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | absent | absent |
+| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | present (deadlock freedom) | absent |
 
 Notes. Bound is deadlock freedom. This section starts with the binary
 case because the multiparty theory is harder to get right: Scalas and
@@ -244,6 +244,15 @@ theory (`literature.md`).
   preservation (`preservation`) and communication safety: when both
   sides of a cut act on its channel, the actions are dual and the cut
   reduces (`comm_safe`).
+- Session's Bound is deadlock freedom (`Progress.v`): every well-typed
+  cut reduces (`progress`), by a principal reduction when both sides
+  act on its channel and otherwise by a commuting conversion or a
+  reduction inside one side; with preservation, a process reached by
+  reduction reduces again or acts on an endpoint it holds
+  (`deadlock_freedom`). The statement is about open processes, since
+  none is typed in the empty context (`no_closed`): the two-valued
+  model of linear logic, with duality as negation, makes some held
+  endpoint true.
 
 ## 6. Dependent types, toward the target
 

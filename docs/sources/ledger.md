@@ -186,6 +186,7 @@ Binary session types as classical processes. All files written here on
 | `Session/Contexts.v` | written | The splitting facts of `Linear/Contexts.v`, for contexts that are functions |
 | `Session/Renaming.v` | written | Exchange and weakening for Wadler, ICFP 2012; linearity of the typing |
 | `Session/Safety.v` | written | Preservation by cut reduction (Wadler, ICFP 2012); session fidelity of Caires and Pfenning, CONCUR 2010 |
+| `Session/Progress.v` | written | Deadlock freedom as the top-level step of cut elimination (Wadler, ICFP 2012; Caires and Pfenning, CONCUR 2010); the two-valued model of classical linear logic |
 
 ## Audit
 

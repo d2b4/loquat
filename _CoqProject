@@ -92,4 +92,5 @@ theories/Session/Typing.v
 theories/Session/Contexts.v
 theories/Session/Renaming.v
 theories/Session/Safety.v
+theories/Session/Progress.v
 audit/Assumptions.v
