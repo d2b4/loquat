@@ -18,9 +18,8 @@ Take the first item in this list that can be started:
    finished or blocked.
 
 A cell is blocked when it needs a dependency not yet added (Flocq for
-NumFuzz) or a decision the map marks open (D5's judgmental J). Record
-the block as a dated line in [backlog.md](backlog.md) and take the next
-item.
+NumFuzz) or a design decision the owner has not made. Record the block
+as a dated line in [backlog.md](backlog.md) and take the next item.
 
 **Choosing a technique.** Each system chooses its own technique
 ([`../vision.md`](../vision.md), "Discovery over uniformity"). When a

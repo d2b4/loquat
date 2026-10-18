@@ -117,36 +117,37 @@ theory (`literature.md`).
 
 ## 6. Dependent types, toward the target
 
-Each rung adds to the one before. The equality judgment is typed and
-includes η from the first rung on (`vision.md`).
+Each rung adds to the one before; the last row is a variant of D2,
+not a rung. The equality judgment is typed and includes η from the
+first rung on (`vision.md`).
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type | absent | absent | absent | absent | absent | n/a | absent |
-| D2. D1 with Σ (with η) and identity types with weak J | absent | absent | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J | absent | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
-| D5. The target: D4 with judgmental J, unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
+| D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
   and D2, and adapting it is the expected route (`vision.md`). In D1 and
   D2, Safe means subject reduction, derived from the logical relation
   as LogRel-Coq derives it.
-- D2's identity types have weak J: J's computation rule on `refl`
-  holds as a propositional equality, not a judgmental one. D5 adds the
-  judgmental rule, so the step from D4 to D5 isolates it.
-- LogRel-Coq's J computes judgmentally, so D2 departs from it here.
-  The rule appears at four levels: declarative conversion
-  (`TermIdElimRefl` in `DeclarativeTyping.v`), untyped reduction
-  (`idElimRefl`), the generic typing interface (`redtm_idElimRefl`),
-  and the logical relation (`IdElimReflValid`, `FundTmEqIdElimRefl`);
-  read at commit `9ca549d`, the head of its default branch, on
-  2026-10-18. Adapting it for D2 means removing the rule at each level,
-  adding a term for the propositional computation rule with its own
-  typing rule and validity case, and rechecking the checker's
-  completeness proof. The alternative is to adapt D2 with judgmental J
-  and treat weak J as a variant. Which to do is open (`backlog.md`).
+- D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
+  adaptation stays close to its source. LogRel-Coq has the rule at four
+  levels: declarative conversion (`TermIdElimRefl` in
+  `DeclarativeTyping.v`), untyped reduction (`idElimRefl`), the generic
+  typing interface (`redtm_idElimRefl`), and the logical relation
+  (`IdElimReflValid`, `FundTmEqIdElimRefl`). These were read at commit
+  `9ca549d`, the head of its default branch, on 2026-10-18.
+- D2-W has weak J: J's computation rule on `refl` holds as a
+  propositional equality, not a judgmental one. Building it means
+  removing the rule at each of those levels, adding a term for the
+  propositional computation rule with its own typing rule and validity
+  case, and rechecking the checker's completeness proof. It is listed
+  last so that the ladder comes first.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
@@ -155,9 +156,9 @@ Notes.
   do not change those proofs. D4's Cons is different: consistency with
   univalence needs a model, so it stays `absent` unless someone
   formalizes one.
-- D5's judgmental J is the open design point. Whether D5 is
-  conservative over D4 is a research question: no development found so
-  far proves it.
+- Whether judgmental J is conservative over weak J, in a theory with
+  univalence, is a research question: no development found so far
+  proves it. D2 and D2-W are where a comparison can start.
 
 ## Experiments
 
@@ -179,6 +180,9 @@ runs before the work that depends on it
   Informs whether any later non-dependent system should use it.
 - **Typed against untyped conversion.** A small dependent system both
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
+- **Judgmental against weak J.** D2-W beside D2. Informs the
+  conservativity question in the section 6 notes; no decision waits on
+  it, so it does not run ahead of the ladder.
 
 ## Coherence defects
 
