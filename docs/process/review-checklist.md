@@ -10,5 +10,8 @@ Before a commit to `main`:
 - Each new judgment has an `Example`.
 - Each new headline theorem is in `audit/Assumptions.v`.
 - No `Admitted` without the `TODO: stuck` marker and a backlog line.
-- The map cells the change fills have their states updated.
+- Backlog lines that the change resolves are removed.
+- The change updates the states of the map cells it fills.
+- A variant that reaches the properties of the system it is compared
+  with has its experiment note in `docs/experiments/`.
 - An adapted file's source has passed the license gate.

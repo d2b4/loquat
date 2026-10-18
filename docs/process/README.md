@@ -1,16 +1,18 @@
 # Process
 
 Loquat grows by adding systems and proving their properties, following
-the [system map](../system-map.md). This directory says how work is
-chosen, written, reviewed and recorded, and what each step leaves
-behind.
+the [system map](../system-map.md). Work happens in batches: a batch is
+one plan, the files that carry it out, and one commit to `main`. This
+directory says how a batch is chosen, written, checked and recorded,
+and what each step leaves behind.
 
 | Step | Document | Leaves behind |
 | --- | --- | --- |
 | Choose the next gap in the map | [selecting-work.md](selecting-work.md) | A plan in `GOAL.md` under "Current batch" |
 | Write a system or a proof | [writing-workflow.md](writing-workflow.md) | `.v` files, headers, ledger rows, audit lines |
-| Review before merge | [review-checklist.md](review-checklist.md) | A green `make verify` and a commit |
+| Check before committing | [review-checklist.md](review-checklist.md) | A passing `make verify` and a commit |
+| Record the batch | [`GOAL.md`](../../GOAL.md), step 3 | Updated map cells and one line in "Batch log" |
 
-Neither the standards nor this directory is a work queue: open work is
-the map's `absent` cells and the dated lines in
-[backlog.md](backlog.md).
+Open work is the map's `absent` cells and the dated lines in
+[backlog.md](backlog.md). The standards and this directory say how to
+do work, not which work to do.
