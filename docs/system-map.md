@@ -36,7 +36,7 @@ The baseline: each property in its simplest form.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
-| STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | absent | absent | n/a | absent |
+| STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | absent | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -48,7 +48,10 @@ Notes.
   takes its step function as a term of type `TArr TNat (TArr A A)`, and
   each injection carries the type of the other summand. Its Cons will
   be canonicity for natural numbers: closed terms of type `TNat`
-  evaluate to numerals.
+  evaluate to numerals. Its Norm extends STLC's Tait relation: at
+  product and sum type the relation names the value a term reduces to,
+  and the recursor case is an induction on the numeral. Reduction is
+  deterministic (`Determinism.v`).
 
 ## 2. Polymorphism
 

@@ -41,6 +41,9 @@ Gödel's System T with products and sums. All files written here on
 | `SystemT/Typing.v` | written | Harper, PFPL ch. 9–11, statics and eager dynamics |
 | `SystemT/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `SystemT/Safety.v` | written | Harper, PFPL ch. 9; Wright and Felleisen 1994 |
+| `SystemT/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm, as in `STLC/Determinism.v` |
+| `SystemT/Sigma.v` | written | σ-calculus composition laws, stated for pointwise-equal composites |
+| `SystemT/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 
 ## Audit
 

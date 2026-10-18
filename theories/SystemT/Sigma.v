@@ -1,0 +1,102 @@
+(** Composition laws of renaming and substitution for System T: the
+    σ-calculus equations the normalization proof needs.
+
+    Source: Written here. The equations are those of the σ-calculus
+    (Abadi, Cardelli, Curien and Lévy, Explicit Substitutions, JFP
+    1991), proved pointwise so that no functional extensionality axiom
+    is needed, as in `STLC/Sigma.v`.
+
+    System: SystemT. Layer: syntax.
+    Dependencies: SystemT.Syntax.
+
+    License: MIT. *)
+
+From Loquat.SystemT Require Import Syntax.
+
+(** Each law is stated for any function pointwise equal to the
+    composite, so that the cases for [lam] and for both branches of
+    [cse] follow from one lemma about lifting. *)
+
+(** * Renaming after renaming *)
+
+Lemma up_ren_ren xi zeta rho :
+  (forall x, xi (zeta x) = rho x) ->
+  forall x, up_ren xi (up_ren zeta x) = up_ren rho x.
+Proof. intros H [|n]; simpl; congruence. Qed.
+
+Lemma ren_ren_ext t : forall xi zeta rho,
+  (forall x, xi (zeta x) = rho x) -> ren xi (ren zeta t) = ren rho t.
+Proof.
+  induction t; intros xi zeta rho H; simpl; f_equal; eauto using up_ren_ren.
+Qed.
+
+Lemma ren_ren t xi zeta :
+  ren xi (ren zeta t) = ren (fun x => xi (zeta x)) t.
+Proof. now apply ren_ren_ext. Qed.
+
+(** * Substitution after renaming *)
+
+Lemma up_subst_ren sigma xi tau :
+  (forall x, sigma (xi x) = tau x) ->
+  forall x, up sigma (up_ren xi x) = up tau x.
+Proof. intros H [|n]; simpl; [reflexivity | now rewrite H]. Qed.
+
+Lemma subst_ren_ext t : forall sigma xi tau,
+  (forall x, sigma (xi x) = tau x) -> subst sigma (ren xi t) = subst tau t.
+Proof.
+  induction t; intros sigma xi tau H; simpl; [apply H | f_equal ..];
+    eauto using up_subst_ren.
+Qed.
+
+Lemma subst_ren t sigma xi :
+  subst sigma (ren xi t) = subst (fun x => sigma (xi x)) t.
+Proof. now apply subst_ren_ext. Qed.
+
+(** * Renaming after substitution *)
+
+Lemma up_ren_subst xi sigma tau :
+  (forall x, ren xi (sigma x) = tau x) ->
+  forall x, ren (up_ren xi) (up sigma x) = up tau x.
+Proof.
+  intros H [|n]; simpl; [reflexivity |].
+  rewrite <- H, !ren_ren. reflexivity.
+Qed.
+
+Lemma ren_subst_ext t : forall xi sigma tau,
+  (forall x, ren xi (sigma x) = tau x) -> ren xi (subst sigma t) = subst tau t.
+Proof.
+  induction t; intros xi sigma tau H; simpl; [apply H | f_equal ..];
+    eauto using up_ren_subst.
+Qed.
+
+(** * Substitution after substitution *)
+
+Lemma up_subst_subst tau sigma theta :
+  (forall x, subst tau (sigma x) = theta x) ->
+  forall x, subst (up tau) (up sigma x) = up theta x.
+Proof.
+  intros H [|n]; simpl; [reflexivity |].
+  rewrite <- H, subst_ren. symmetry. apply ren_subst_ext. reflexivity.
+Qed.
+
+Lemma subst_subst_ext t : forall tau sigma theta,
+  (forall x, subst tau (sigma x) = theta x) ->
+  subst tau (subst sigma t) = subst theta t.
+Proof.
+  induction t; intros tau sigma theta H; simpl; [apply H | f_equal ..];
+    eauto using up_subst_subst.
+Qed.
+
+(** * Instantiating the bound variable after a lifted substitution *)
+
+(** Substituting [v] for the bound variable after a lifted substitution
+    [up sigma] is substituting with [scons v sigma], provided each
+    [sigma x] is unchanged by substitution, as closed terms are. *)
+Lemma subst1_up v sigma t :
+  (forall x tau, subst tau (sigma x) = sigma x) ->
+  subst1 v (subst (up sigma) t) = subst (scons v sigma) t.
+Proof.
+  intros Hclosed. unfold subst1. apply subst_subst_ext.
+  intros [|n]; simpl; [reflexivity |].
+  rewrite subst_ren. apply Hclosed.
+Qed.

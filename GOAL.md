@@ -16,7 +16,18 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: SystemT. Property: Norm, `absent` to `present` (weak, CBV,
+  Tait).
+- Files: adds `SystemT/Determinism.v` (values are normal, determinism,
+  reduction-sequence lemmas), `SystemT/Sigma.v` (σ-calculus composition
+  laws) and `SystemT/Normalization.v` (the logical relation, its
+  fundamental lemma, `normalization`).
+- Sources: Tait 1967 in the arrangement of Software Foundations vol. 2,
+  Norm, as in `STLC/Normalization.v`; nothing adapted, no pinned
+  commits.
+- Why: SystemT is the first unfinished row and Norm is its next
+  property; Cons depends on it. Same technique as STLC, extended with
+  value-form clauses for products, sums and numerals.
 
 ## Batch log
 

@@ -13,4 +13,7 @@ theories/SystemT/Syntax.v
 theories/SystemT/Typing.v
 theories/SystemT/Substitution.v
 theories/SystemT/Safety.v
+theories/SystemT/Determinism.v
+theories/SystemT/Sigma.v
+theories/SystemT/Normalization.v
 audit/Assumptions.v
