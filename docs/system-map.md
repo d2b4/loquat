@@ -38,6 +38,7 @@ The baseline: each property in its simplest form.
 | STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
+| STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | absent | absent | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -67,6 +68,15 @@ Notes.
   dependent pairs, removed with the decidable equality of types. Its
   Dec is an elaborator from untyped terms with annotations into typed
   terms (`Checker.v`).
+- `STLC_Scoped` is STLC with terms indexed by their scope, `tm n` for
+  terms with at most `n` free variables, for the binder representation
+  experiment. Variables are the elements of `fin n`, defined by
+  recursion on `n` like `STLC_Intrinsic`'s variables, and a context is
+  a function from them to types, so every variable has a type and
+  reduction is defined on closed terms only. The scope is a
+  non-uniform parameter of the term and typing types, so inverting a
+  derivation needs no equalities between scopes; progress is an
+  induction on the closed term, since `fin 0` is empty.
 
 ## 2. Polymorphism
 
@@ -320,6 +330,8 @@ runs before the work that depends on it
   in locally nameless or scope-indexed form, beside the de Bruijn
   versions, before D1 starts. Informs whether D1 keeps the
   representation of the development it adapts or uses another.
+  Started 2026-10-18 with the scope-indexed `STLC_Scoped`; the note
+  waits for it to reach STLC's properties.
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
   normalization (logical relation or evaluation model).

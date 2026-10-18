@@ -64,6 +64,17 @@ Print Assumptions Loquat.STLC_Intrinsic.Checker.elab_complete.
 Print Assumptions Loquat.STLC_Intrinsic.Checker.check_correct.
 Print Assumptions Loquat.STLC_Intrinsic.Checker.typable_dec.
 
+(** * STLC_Scoped *)
+
+From Loquat.STLC_Scoped Require Substitution Safety.
+
+Print Assumptions Loquat.STLC_Scoped.Substitution.typing_ren.
+Print Assumptions Loquat.STLC_Scoped.Substitution.typing_subst.
+Print Assumptions Loquat.STLC_Scoped.Substitution.typing_subst1.
+Print Assumptions Loquat.STLC_Scoped.Safety.preservation.
+Print Assumptions Loquat.STLC_Scoped.Safety.progress.
+Print Assumptions Loquat.STLC_Scoped.Safety.type_safety.
+
 (** * SystemF *)
 
 From Loquat.SystemF Require Substitution Safety Normalization Consistency

@@ -30,6 +30,7 @@ two together.
 | `STLC` | nothing |
 | `SystemT` | nothing |
 | `STLC_Intrinsic` | nothing |
+| `STLC_Scoped` | nothing |
 | `SystemF` | nothing |
 | `Linear` | nothing |
 | `Graded` | nothing |

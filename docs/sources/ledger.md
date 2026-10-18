@@ -62,6 +62,19 @@ The intrinsically typed variant of STLC. All files written here on
 | `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC_Intrinsic/Checker.v` | written | Pierce, TAPL ch. 10; elaboration into typed terms as in Altenkirch and Reus, CSL 1999 |
 
+## STLC_Scoped
+
+The scope-indexed variant of STLC, for the binder representation
+experiment. All files written here on 2026-10-18, following the works
+listed; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_Scoped/Syntax.v` | written | Pierce, TAPL ch. 8–9; well-scoped de Bruijn terms of Bird and Paterson, JFP 1999, and Altenkirch and Reus, CSL 1999; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `STLC_Scoped/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1, with contexts as functions on the scope |
+| `STLC_Scoped/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `STLC_Scoped/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+
 ## SystemF
 
 Church-style System F. All files written here on 2026-10-18, following
