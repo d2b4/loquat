@@ -101,7 +101,7 @@ Notes.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
-| Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | absent |
+| Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
 | Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
@@ -137,6 +137,14 @@ Notes.
   is needed only to match the grade of an application with that of
   the abstraction it applies; `Bound.v` has a counterexample without
   it.
+- Graded's Dec decides typing and usage together, for any semiring
+  with decidable equality and order (`UsageInference.v`,
+  `Checker.v`); the three instances have both. Instead of guessing grade vectors, it infers the vector a
+  term uses, with a side condition at each binder, as
+  `graded-type-theory` does: a term is well-used at a vector exactly
+  when its side conditions hold and the vector is below the inferred
+  one. The given vector is a list of grades, one per variable of the
+  context, so that the comparison is finite.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate

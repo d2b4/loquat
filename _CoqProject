@@ -55,4 +55,6 @@ theories/Graded/Determinism.v
 theories/Graded/Normalization.v
 theories/Graded/UsageSubst.v
 theories/Graded/Bound.v
+theories/Graded/UsageInference.v
+theories/Graded/Checker.v
 audit/Assumptions.v

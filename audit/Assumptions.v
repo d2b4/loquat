@@ -104,7 +104,7 @@ Print Assumptions Loquat.Linear.Checker.has_type_dec.
 (** * Graded *)
 
 From Loquat.Graded Require Semiring Usage Substitution Safety Determinism
-  Normalization UsageSubst Bound.
+  Normalization UsageSubst Bound UsageInference Checker.
 
 Print Assumptions Loquat.Graded.Semiring.linear.
 Print Assumptions Loquat.Graded.Semiring.affine.
@@ -119,3 +119,8 @@ Print Assumptions Loquat.Graded.UsageSubst.usage_weaken_at.
 Print Assumptions Loquat.Graded.UsageSubst.usage_subst_at.
 Print Assumptions Loquat.Graded.Bound.usage_preservation.
 Print Assumptions Loquat.Graded.Bound.usage_steps.
+Print Assumptions Loquat.Graded.Checker.infer_sound.
+Print Assumptions Loquat.Graded.Checker.infer_complete.
+Print Assumptions Loquat.Graded.UsageInference.usage_inference.
+Print Assumptions Loquat.Graded.Checker.check_correct.
+Print Assumptions Loquat.Graded.Checker.check_dec.

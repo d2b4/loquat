@@ -116,6 +116,8 @@ followed, not adapted.
 | `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 | `Graded/UsageSubst.v` | written | The substitution lemma for usage of Atkey, LICS 2018, and of `graded-type-theory`; at an index as in `Linear/Substitution.v` |
 | `Graded/Bound.v` | written | The usage subject reduction of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
+| `Graded/UsageInference.v` | written | The usage inference of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023) |
+| `Graded/Checker.v` | written | The checker of `STLC/Checker.v`, with the usage inference of `Graded/UsageInference.v` |
 
 ## Audit
 
