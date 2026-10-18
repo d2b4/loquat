@@ -13,6 +13,7 @@ LICENSE_ALLOWED='MIT'
 # systems-and-layers.md). Every directory under theories/ must appear.
 declare -A SYSTEM_IMPORTS=(
     [STLC]=""
+    [SystemT]=""
 )
 
 status=0

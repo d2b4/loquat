@@ -15,14 +15,19 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: STLC. Property: Dec (decidable type checking), now `absent`.
-- Files: adds `theories/STLC/Checker.v`; changes `_CoqProject`,
-  `audit/Assumptions.v`, `docs/sources/ledger.md`, `docs/system-map.md`.
-- Sources: none adapted; follows Pierce and Turner's bidirectional
-  checking (Local Type Inference, TOPLAS 2000) for the Church-style
-  calculus.
-- Why: Dec is the last `absent` property of STLC, the first unfinished
-  row.
+- System: SystemT (new directory), STLC with natural numbers and
+  Gödel's recursor, products and sums. Properties: Spec, Stab, Safe,
+  all now `absent`.
+- Files: adds `theories/SystemT/Syntax.v`, `Typing.v`,
+  `Substitution.v`, `Safety.v`; changes `_CoqProject`,
+  `audit/Assumptions.v`, `docs/sources/ledger.md`, `docs/system-map.md`,
+  `docs/standards/systems-and-layers.md`, `scripts/check_standards.sh`
+  (import-table row).
+- Sources: none adapted; follows Gödel 1958 and Harper, Practical
+  Foundations for Programming Languages, 2nd ed., 2016, chapters 9, 10
+  and 11.
+- Why: the STLC row is finished; System T is the next row of section 1,
+  and Spec, Stab and Safe are its three lowest-layer properties.
 
 ## Batch log
 
@@ -34,3 +39,6 @@ One line per landed batch: date, system, properties, files, commit.
   Commit `7580d1f`.
 - 2026-10-18: STLC, Cons (canonicity for booleans).
   `STLC/Canonicity.v`; `canonicity`, `canonicity_arr`. Commit `fb20b7c`.
+- 2026-10-18: STLC, Dec (synthesis and checking, sound and complete).
+  `STLC/Checker.v`; `infer_sound`, `infer_complete`, `check_correct`,
+  `has_type_dec`. Commit `e205d24`.

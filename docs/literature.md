@@ -45,6 +45,12 @@ only.
 
 - **Pierce**, *Types and Programming Languages*, MIT Press, 2002. The
   STLC specification and safety proof.
+- **Gödel**, "Über eine bisher noch nicht benützte Erweiterung des
+  finiten Standpunktes", Dialectica 12, 1958. System T: higher-type
+  primitive recursion over the natural numbers.
+- **Harper**, *Practical Foundations for Programming Languages*, 2nd
+  ed., Cambridge University Press, 2016, chapters 9 to 11. The System T
+  specification with products and sums, and its safety proof.
 - **Wright and Felleisen**, "A Syntactic Approach to Type Soundness",
   Information and Computation 115(1), 1994. Safety as progress plus
   preservation.

@@ -21,6 +21,7 @@ The script reads this table from `scripts/check_standards.sh`
 | System | May also import |
 | --- | --- |
 | `STLC` | nothing |
+| `SystemT` | nothing |
 
 **Why:** a shared syntax library would make every system pay for the
 binders of the richest one, and a change to it could break systems that

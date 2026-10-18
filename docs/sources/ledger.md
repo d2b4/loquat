@@ -24,8 +24,20 @@ Simply typed λ-calculus with booleans. All files original, written
 | `STLC/Canonicity.v` | original | 72 | Martin-Löf 1975 canonicity, in the form of Pierce, TAPL ch. 12 |
 | `STLC/Checker.v` | original | 127 | Bidirectional synthesis, Pierce and Turner, TOPLAS 2000 |
 
+## SystemT
+
+Gödel's System T with products and sums. All files original, written
+2026-10-18.
+
+| File | Kind | Lines | Follows |
+| --- | --- | ---: | --- |
+| `SystemT/Syntax.v` | original | 130 | Gödel 1958; Harper, PFPL ch. 9–11; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `SystemT/Typing.v` | original | 144 | Harper, PFPL ch. 9–11, statics and eager dynamics |
+| `SystemT/Substitution.v` | original | 104 | Stability order of MetaRocq's PCUIC, as in `STLC/Substitution.v` |
+| `SystemT/Safety.v` | original | 133 | Harper, PFPL thm. 9.2 and 9.3; Wright and Felleisen 1994 |
+
 ## Audit
 
 | File | Kind | Lines | Follows |
 | --- | --- | ---: | --- |
-| `audit/Assumptions.v` | original | 29 | — |
+| `audit/Assumptions.v` | original | 38 | — |

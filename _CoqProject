@@ -9,4 +9,8 @@ theories/STLC/Sigma.v
 theories/STLC/Normalization.v
 theories/STLC/Canonicity.v
 theories/STLC/Checker.v
+theories/SystemT/Syntax.v
+theories/SystemT/Typing.v
+theories/SystemT/Substitution.v
+theories/SystemT/Safety.v
 audit/Assumptions.v
