@@ -467,11 +467,22 @@ Notes.
   `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
   `algo_check_complete_closed`); so types are unique up to conversion
   (`type_uniqueness`). Deep normalisation follows (Norm above), which
-  the checker's termination proof needs. The checker is next. LogRel-Coq's
-  untyped conversion is not adapted. LogRel-Coq writes its checker in the
-  partial-function monad of its support library PartialFun, which
-  Loquat does not have; the checker batches decide whether to adapt
-  that library or write the checker another way.
+  the checker's termination proof needs. LogRel-Coq's untyped
+  conversion is not adapted.
+- D1's checker is written another way than LogRel-Coq's, which is a
+  set of functions in the partial-function monad of its support
+  library PartialFun, with separate proofs of termination, soundness
+  and negative soundness. Here each part of the checker is a decision
+  procedure into a sum type, a derivation or a proof that there is
+  none, defined by recursion on the derivation that LogRel-Coq's
+  termination proof inducts on; the negative answers come from
+  inverting the syntax-directed algorithmic rules. Conversion is done:
+  typed algorithmic conversion between well-typed sides is decided by
+  recursion on deep normalisation of the left side, with the
+  invariants of each rule giving the typing of the recursive calls,
+  and so is declarative conversion (`Checker/DecisionBasics.v`,
+  `ConvDecision.v`, `ConvDecisionClosed.v`, `conv_ty_dec_closed`,
+  `conv_tm_dec_closed`). Type checking is next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

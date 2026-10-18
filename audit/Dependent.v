@@ -209,3 +209,14 @@ Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.algo_conv_dnorm.
 Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
 Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_tm_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_ty_closed.
+
+From Loquat.MLTT.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTT.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTT.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTT.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_ty_dec_closed.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_tm_dec_closed.

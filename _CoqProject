@@ -263,5 +263,8 @@ theories/MLTT/Algorithmic/AlgorithmicTyping.v
 theories/MLTT/Algorithmic/AlgorithmicInstance.v
 theories/MLTT/Algorithmic/TypingCompleteness.v
 theories/MLTT/Algorithmic/DeepNormalisation.v
+theories/MLTT/Checker/DecisionBasics.v
+theories/MLTT/Checker/ConvDecision.v
+theories/MLTT/Checker/ConvDecisionClosed.v
 audit/Assumptions.v
 audit/Dependent.v
