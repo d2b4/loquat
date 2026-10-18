@@ -35,4 +35,10 @@ theories/SystemF/LogicalRelation.v
 theories/SystemF/Normalization.v
 theories/SystemF/Consistency.v
 theories/SystemF/Checker.v
+theories/Linear/Syntax.v
+theories/Linear/Sigma.v
+theories/Linear/Typing.v
+theories/Linear/Contexts.v
+theories/Linear/Substitution.v
+theories/Linear/Safety.v
 audit/Assumptions.v

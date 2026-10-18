@@ -16,7 +16,25 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: Linear (new), the multiplicative linear λ-calculus (⊸, ⊗,
+  1). Properties: Spec, Stab, Safe, all `absent` to `present`.
+- Files: adds `Linear/Syntax.v` (types, de Bruijn terms, renaming,
+  substitution, the shift and substitution at a position),
+  `Linear/Sigma.v` (σ-laws), `Linear/Typing.v` (contexts of optional
+  types, context splitting, typing, values, call-by-value reduction,
+  examples), `Linear/Contexts.v` (splitting and insertion lemmas),
+  `Linear/Substitution.v` (weakening and strengthening by an unused
+  variable, linear substitution) and `Linear/Safety.v` (preservation
+  and progress for closed terms, type safety).
+- Sources: Girard, Linear Logic, TCS 50, 1987; Abramsky,
+  Computational Interpretations of Linear Logic, TCS 111, 1993; the
+  presentation with context splitting of Walker, Substructural Type
+  Systems, ATTAPL ch. 1, 2005. Nothing adapted, no pinned commits.
+- Why: sections 1 and 2 are finished, so `selecting-work.md` item 5
+  takes the first row of section 3. A new technique for the
+  collection: a context marks each de Bruijn index as available or
+  not, so every context of a derivation has the same length and
+  splitting is pointwise.
 
 ## Batch log
 

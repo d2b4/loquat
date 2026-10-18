@@ -80,6 +80,20 @@ the works listed.
 | `SystemF/Consistency.v` | written | Reynolds, IFIP 1983 (parametricity); Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
 | `SystemF/Checker.v` | written | Pierce, TAPL ch. 10 and 23 |
 
+## Linear
+
+The multiplicative linear λ-calculus. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Linear/Syntax.v` | written | Girard 1987; Abramsky 1993; Walker, ATTAPL ch. 1; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `Linear/Sigma.v` | written | σ-calculus composition laws, as in `SystemT/Sigma.v` |
+| `Linear/Typing.v` | written | Walker, ATTAPL ch. 1 (context splitting), multiplicative fragment |
+| `Linear/Contexts.v` | written | Walker, ATTAPL ch. 1; insertion at an index written here |
+| `Linear/Substitution.v` | written | Walker, ATTAPL ch. 1 (substitution lemma), at a de Bruijn index |
+| `Linear/Safety.v` | written | Walker, ATTAPL ch. 1; Wright and Felleisen 1994 |
+
 ## Audit
 
 | File | Kind | Follows |

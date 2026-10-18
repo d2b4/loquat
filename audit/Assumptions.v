@@ -81,3 +81,14 @@ Print Assumptions Loquat.SystemF.Checker.infer_sound.
 Print Assumptions Loquat.SystemF.Checker.infer_complete.
 Print Assumptions Loquat.SystemF.Checker.check_correct.
 Print Assumptions Loquat.SystemF.Checker.has_type_dec.
+
+(** * Linear *)
+
+From Loquat.Linear Require Substitution Safety.
+
+Print Assumptions Loquat.Linear.Substitution.typing_weaken_at.
+Print Assumptions Loquat.Linear.Substitution.typing_strengthen.
+Print Assumptions Loquat.Linear.Substitution.typing_subst.
+Print Assumptions Loquat.Linear.Safety.preservation.
+Print Assumptions Loquat.Linear.Safety.progress.
+Print Assumptions Loquat.Linear.Safety.type_safety.

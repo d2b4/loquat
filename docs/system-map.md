@@ -100,12 +100,18 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Linear λ-calculus | absent | absent | absent | absent | n/a | absent | absent |
+| Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | absent | n/a | absent | absent |
 | Graded λ-calculus over a semiring of grades | absent | absent | absent | absent | n/a | absent | absent |
 | Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
+- Linear has ⊸, ⊗ and 1. Its contexts give each de Bruijn index a type
+  when the variable is available and `None` when it is not, so the
+  contexts of a derivation share one length and split pointwise. Stab
+  is weakening and strengthening by an unused variable and substitution
+  for a variable used once, each at any index. Safe is for closed
+  terms, as call-by-value evaluation needs.
 - Bound is the resource property. For the linear and graded calculi,
   each variable is used as its grade says. For Fuzz, functions are as
   sensitive as their types say (metric preservation). For NumFuzz,
