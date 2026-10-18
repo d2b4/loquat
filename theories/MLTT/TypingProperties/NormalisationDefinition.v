@@ -4,7 +4,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/NormalisationDefinition.v at commit
-    9ca549d, the record normalising; deep normalisation is left out.
+    9ca549d, the record normalising; deep normalisation is in
+    DeepNormDefinition.v.
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Utils, MLTT.Syntax.All.

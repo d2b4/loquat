@@ -325,7 +325,7 @@ first rung on (`vision.md`).
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | present (consistency, canonicity) | n/a | absent |
+| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | absent |
 | D2. D1 with Σ (with η) and identity types with judgmental J | absent | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
@@ -406,8 +406,12 @@ Notes.
   LogRel-Coq the fundamental lemma is applied a second time, at a
   generic instance whose conversion only asks that both sides
   normalise (`NormalisationInstance.v`); escape at that instance is the
-  statement. Deep normalisation, to normal forms under binders, is not
-  adapted.
+  statement. Deep normalisation, to normal forms under binders and up
+  to η, follows as in LogRel-Coq from completeness of algorithmic
+  conversion (Dec below): a derivation of `t ≅ t` is one of deep
+  normalisation (`TypingProperties/DeepNormDefinition.v`,
+  `DeepNormProperties.v`, `Algorithmic/DeepNormalisation.v`,
+  `dnorm_tm_closed`, `dnorm_ty_closed`).
 - D1's Cons has two parts. Consistency: no neutral term is typed in
   the empty context, so with weak-head normalisation and the
   classification of weak-head normal forms by type
@@ -416,7 +420,7 @@ Notes.
   LogRel-Coq. Canonicity: every closed term of type `tNat` is
   convertible to a numeral (`TypingProperties/Canonicity.v`,
   `nat_canonicity`). LogRel-Coq proves it from deep normalisation, which
-  is not adapted; here it is an induction on the term's reducibility at
+  was not adapted when canonicity was; here it is an induction on the term's reducibility at
   `tNat`, which the fundamental lemma gives, with the neutral case
   ruled out by consistency's lemma.
 - D1's Dec is in progress, following LogRel-Coq's algorithmic typing
@@ -462,7 +466,8 @@ Notes.
   own and checks against it (`TypingCompleteness.v`,
   `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
   `algo_check_complete_closed`); so types are unique up to conversion
-  (`type_uniqueness`). The checker is next. LogRel-Coq's
+  (`type_uniqueness`). Deep normalisation follows (Norm above), which
+  the checker's termination proof needs. The checker is next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt

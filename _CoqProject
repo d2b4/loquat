@@ -214,6 +214,8 @@ theories/MLTT/Fundamental/Cases.v
 theories/MLTT/Fundamental/CasesConv.v
 theories/MLTT/Fundamental/Fundamental.v
 theories/MLTT/TypingProperties/NormalisationDefinition.v
+theories/MLTT/TypingProperties/DeepNormDefinition.v
+theories/MLTT/TypingProperties/DeepNormProperties.v
 theories/MLTT/TypingProperties/PropertiesDefinition.v
 theories/MLTT/TypingProperties/Substitution.v
 theories/MLTT/TypingProperties/SubstConsequences.v
@@ -260,5 +262,6 @@ theories/MLTT/Algorithmic/TypingShapes.v
 theories/MLTT/Algorithmic/AlgorithmicTyping.v
 theories/MLTT/Algorithmic/AlgorithmicInstance.v
 theories/MLTT/Algorithmic/TypingCompleteness.v
+theories/MLTT/Algorithmic/DeepNormalisation.v
 audit/Assumptions.v
 audit/Dependent.v

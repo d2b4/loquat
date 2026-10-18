@@ -344,8 +344,10 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Fundamental/Cases.v` | adapted | The same file, the cases from `FundConNil` to `FundTmEqFunEta`; `FundTmEqAppCong` builds its record before the term case, since `opector` leaves the goals in another order here |
 | `MLTT/Fundamental/CasesConv.v` | adapted | The same file, the cases from `FundTmEqRefl` to `FundTmEqEmptyElimCong`, without Σ and identity types; the congruences of the eliminators prove the type of the conversion by `substS` |
 | `MLTT/Fundamental/Fundamental.v` | adapted | The same file, from `Fundamental` to the end, without the Σ and identity cases |
-| `MLTT/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
-| `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `ConvImplies` and `TypingImplies`, without the Σ and identity cases |
+| `MLTT/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation is in `DeepNormDefinition.v` |
+| `MLTT/TypingProperties/DeepNormDefinition.v` | adapted | The same file, deep normalisation up to its induction principle, without the Σ and identity cases; the example `dnorm_succ_zero` written here |
+| `MLTT/TypingProperties/DeepNormProperties.v` | adapted | The same file, its lemmas `dnf_whnf`, `dnf_ren` and `dnf_det`, without the Σ and identity cases |
+| `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies`, without the Σ and identity cases |
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTT/TypingProperties/SubstConsequences.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst`, without `scons2_well_subst` and `typing_subst2` |
 | `MLTT/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -391,6 +393,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/AlgorithmicTyping.v` | adapted | The same file, its module `AlgorithmicTypingProperties` up to `TypingAlgProperties`, without the Σ and identity cases; the module is named `AlgorithmicTypingTyProperties` here |
 | `MLTT/Algorithmic/AlgorithmicInstance.v` | adapted | The same module from `RedTermAlgProperties`, without the Σ and identity cases; the module exports `AlgorithmicTypingTyProperties` |
 | `MLTT/Algorithmic/TypingCompleteness.v` | written | The closed completeness theorems, following LogRel-Coq `theories/Decidability.v` at `9ca549d`, which takes the same instances; `type_uniqueness` adapted from the end of `theories/Algorithmic/AlgorithmicTypingProperties.v` |
+| `MLTT/Algorithmic/DeepNormalisation.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its sections `AlgoConvNorm` and `CompleteNormalisation`; the closed corollaries `dnorm_tm_closed` and `dnorm_ty_closed` written here |
 
 ## Audit
 

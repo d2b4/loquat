@@ -195,3 +195,17 @@ Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_wf_ty_complete
 Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_check_complete_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.type_uniqueness.
+
+From Loquat.MLTT.TypingProperties Require DeepNormDefinition
+  DeepNormProperties.
+From Loquat.MLTT.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_ren.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_tm_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_ty_closed.
