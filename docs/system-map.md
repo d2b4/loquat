@@ -1,0 +1,122 @@
+# System map
+
+The systems Loquat intends to cover, and the state of each property for
+each one. Work is chosen from this map (`docs/process/selecting-work.md`);
+a batch that lands updates the state it changed.
+
+**States.** `present`: proved, closed, listed in `audit/Assumptions.v`.
+`partial`: proved for a fragment, or with a `TODO: stuck` stub; the
+note says which. `absent`: not started. `n/a`: the property does not
+apply to the system.
+
+**Properties.** The columns follow the four layers of the method in
+[`vision.md`](vision.md).
+
+| Column | Property | Layer |
+| --- | --- | --- |
+| Spec | Syntax, typing and reduction or equality, with examples | 1 |
+| Stab | Typing stable under renaming and substitution | 2 |
+| Safe | Preservation (or subject reduction) and progress | 2 |
+| Norm | Normalization: weak, strong, or by evaluation, as noted | 3 |
+| Cons | Consistency or canonicity | 3 |
+| Bound | Soundness of the system's resource, cost or error bound | 3 |
+| Dec | Decidable type checking, by a checker proved sound and complete | 4 |
+
+## 1. Simple types
+
+The baseline: each property in its simplest form.
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | absent | n/a | absent |
+| STLC with products, sums and natural numbers (System T) | absent | absent | absent | absent | absent | n/a | absent |
+
+Notes. STLC also proves determinism of call-by-value reduction. Its Dec
+is a small bidirectional checker; its Cons is canonicity for booleans.
+
+## 2. Polymorphism
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| System F | absent | absent | absent | absent | absent | n/a | n/a |
+
+Notes. Normalization uses Girard's reducibility candidates, the first
+logical relation in the map that quantifies over relations. Type
+checking for Curry-style System F is undecidable (Wells 1999); the
+Church-style system checks trivially, so Dec is marked `n/a`.
+
+## 3. Substructural and graded systems
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Linear λ-calculus | absent | absent | absent | absent | n/a | absent | absent |
+| Graded λ-calculus over a semiring of grades | absent | absent | absent | absent | n/a | absent | absent |
+| Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
+| NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
+
+Notes.
+- Bound is the resource property. For the linear and graded calculi,
+  each variable is used as its grade says. For Fuzz, functions are as
+  sensitive as their types say (metric preservation). For NumFuzz,
+  floating-point results lie within the typed error of the exact ones.
+- The graded calculus takes the grade semiring as a parameter, so the
+  linear, affine and counting systems are instances of one proof.
+- The NumFuzz row needs a floating-point model. Adding one is a new
+  dependency, Flocq, and goes through the license gate first.
+- No mechanized soundness proof of Fuzz or NumFuzz is known
+  (`literature.md`), so these rows are new work, not ports.
+
+## 4. Cost
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| λ-calculus with a cost monad and step counting | absent | absent | absent | absent | n/a | absent | n/a |
+| Amortized resource analysis, linear potential | absent | absent | absent | absent | n/a | absent | absent |
+
+Notes. The first row's Bound: the counted cost bounds the number of
+steps the operational semantics takes. The second follows Hoffmann's
+type system, with potentials attached to types. Work and span bounds
+for parallel evaluation are a later column of the same rows.
+
+## 5. Communication
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Binary session types | absent | absent | absent | n/a | n/a | absent | absent |
+
+Notes. Bound is deadlock freedom. The classic multiparty proofs were
+found to be flawed and repaired only in mechanized form (`literature.md`),
+so this section starts with the binary case.
+
+## 6. Dependent types, toward the target
+
+Each rung adds to the one before. The equality judgment is typed and
+includes η from the first rung on (`vision.md`).
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D1. MLTT core: Π with η, one universe, natural numbers, empty type | absent | absent | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types | absent | absent | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable hierarchy of Tarski universes and lifts | absent | absent | absent | absent | absent | n/a | absent |
+| D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with judgmental J and the small types it needs | absent | absent | absent | absent | absent | n/a | absent |
+
+Notes.
+- D1 and D2 correspond to LogRel-Coq's theory, and an adapted port of
+  it is the expected route (`vision.md`). In D1 and D2, Safe means
+  subject reduction, derived from the logical relation.
+- D3 is where the universe encoding is decided: a level-indexed logical
+  relation built by well-founded recursion, as `graded-type-theory`
+  builds one.
+- D4's Norm and Dec carry over from D3 with univalence as a variable
+  (axioms in context do not change the proofs). Its Cons cannot be
+  proved this way: consistency with univalence needs a model, so D4's
+  Cons stays `absent` unless a model is formalized.
+- D5's judgmental J is the open design point. Its conservativity over
+  D4 is a research question, not a port.
+
+## Coherence defects
+
+None yet. A defect is a place where two systems state the same notion
+differently without reason, or a file restates what another proves; it
+is listed here with its fix and taken before new rows.

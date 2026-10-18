@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Mechanical checks for docs/standards/. Each rule names the standard it
+# enforces. Exits non-zero if any rule fails, after reporting them all.
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+MAX_LINES=250
+# License names a file header may declare (standards: licensing.md).
+LICENSE_ALLOWED='MIT'
+# Systems and the other systems each may import (standards:
+# systems-and-layers.md). Every directory under theories/ must appear.
+declare -A SYSTEM_IMPORTS=(
+    [STLC]=""
+)
+
+status=0
+report() { echo "standards: $*" >&2; status=1; }
+
+mapfile -t VFILES < <(find theories audit -name '*.v' | sort)
+
+for f in "${VFILES[@]}"; do
+    # Every .v file is listed in _CoqProject (foundation-and-build.md).
+    grep -qxF "$f" _CoqProject || report "$f is not listed in _CoqProject"
+
+    # Top-level docstring on line 1 (file-layout.md).
+    head -1 "$f" | grep -q '^(\*\*' || report "$f does not start with a (** ... *) docstring"
+
+    # File size budget (file-layout.md).
+    lines=$(wc -l < "$f")
+    [ "$lines" -le "$MAX_LINES" ] || report "$f has $lines lines (limit $MAX_LINES)"
+
+    # Header fields (file-layout.md).
+    hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1 || true)
+    header=$(head -n "${hdr_end:-0}" "$f")
+    for field in Source System Layer Dependencies; do
+        grep -qE "(^|[[:space:].])$field:" <<<"$header" || report "$f header has no '$field:' field"
+    done
+    grep -qE "^ *License: ($LICENSE_ALLOWED)" <<<"$header" ||
+        report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
+
+    # No axioms or parameters in theories/ (proofs.md).
+    case "$f" in
+        theories/*)
+            grep -qE '^ *(Axiom|Axioms|Parameter|Parameters|Conjecture) ' "$f" &&
+                report "$f declares an axiom or parameter"
+            ;;
+    esac
+
+    # Admitted only with the stuck marker (proofs.md).
+    if grep -q 'Admitted\.' "$f" && ! grep -q 'TODO: stuck' "$f"; then
+        report "$f uses Admitted without a 'TODO: stuck' marker"
+    fi
+
+    # No trailing whitespace or tabs (file-layout.md).
+    grep -qE '[[:space:]]+$' "$f" && report "$f has trailing whitespace"
+    grep -q $'\t' "$f" && report "$f contains a tab"
+done
+
+# Import table (systems-and-layers.md): a system imports only itself and
+# the systems its row lists.
+for dir in theories/*/; do
+    sys=$(basename "$dir")
+    [ -n "${SYSTEM_IMPORTS[$sys]+set}" ] || { report "theories/$sys has no row in SYSTEM_IMPORTS"; continue; }
+    while IFS= read -r line; do
+        [ -n "$line" ] || continue
+        file=${line%%:*}
+        other=$(sed -E 's/.*From Loquat\.([A-Za-z0-9_]+).*/\1/' <<<"$line")
+        [ "$other" = "$sys" ] || [[ " ${SYSTEM_IMPORTS[$sys]} " == *" $other "* ]] ||
+            report "$file (system $sys) imports from Loquat.$other"
+    done < <(grep -rnE 'From Loquat\.' "$dir" || true)
+done
+
+# Every adapted source's notice exists (licensing.md).
+while IFS= read -r n; do
+    [ -f "docs/sources/licenses/$n" ] || report "NOTICE names docs/sources/licenses/$n, which is missing"
+done < <(grep -oE 'docs/sources/licenses/[^ ,;)]+' NOTICE | sed 's|docs/sources/licenses/||' || true)
+
+if [ "$status" = 0 ]; then
+    echo "standards: ${#VFILES[@]} files checked, no violations"
+fi
+exit $status

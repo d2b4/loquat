@@ -1,0 +1,29 @@
+opam-version: "2.0"
+name: "loquat"
+version: "~dev"
+synopsis: "Type systems and mechanized proofs of their metatheory, in Rocq"
+description: """
+Loquat specifies a range of distinct type systems and proves their
+metatheory in Rocq: type safety, normalization, decidable checking,
+consistency, and the soundness of resource, cost and error bounds.
+It works toward a dependent type theory for univalent foundations,
+specified and proved in the same framework.
+"""
+maintainer: "Dan Blick <github@d2b4.com>"
+authors: "Dan Blick"
+license: "MIT"
+homepage: "https://github.com/d2b4/loquat"
+bug-reports: "https://github.com/d2b4/loquat/issues"
+dev-repo: "git+https://github.com/d2b4/loquat.git"
+
+depends: [
+  "ocaml" {= "5.2.1"}
+  "rocq-runtime" {= "9.1.1"}
+  "rocq-core" {= "9.1.1"}
+  "rocq-stdlib" {= "9.1.0"}
+  "rocq-equations" {= "1.3.1+9.1"}
+  "coq-lsp" {= "0.2.5+9.1"}
+]
+
+build: [make "-j%{jobs}%"]
+install: [make "install"]
