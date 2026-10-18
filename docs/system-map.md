@@ -361,6 +361,14 @@ Notes.
   logical relation assumes of a typing instance (`Generic*.v`), and
   shows that declarative typing with the weak neutral conversion is an
   instance (`TypingProperties/WeakDeclarativeInstance.v`).
+- D1's logical relation is defined (`LogicalRelation/Definition/`), as
+  in LogRel-Coq: a reducibility relation between two types, given as
+  the graph of its term equality so that no induction-recursion is
+  needed, at two levels, with cases for the universe, neutral types, Π
+  types through polynomial packs, natural numbers and the empty type.
+  It is stated over any instance of the generic typing interface. Its
+  fundamental lemma, which will give Stab's substitution half, Safe,
+  Norm and Cons, is not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

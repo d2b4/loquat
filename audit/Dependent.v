@@ -38,3 +38,11 @@ Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeBoundaries.redtmdecl_w
 Print Assumptions Loquat.MLTT.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
 Print Assumptions Loquat.MLTT.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTT.TypingProperties.Examples.ty_id_nat_wk.
+
+From Loquat.MLTT Require LogicalRelation.
+From Loquat.MLTT.LogicalRelation Require Examples.
+
+Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Universe.level_unique.
+Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Nat.NatRedTmEq.NatRedEqInduction.
+Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Def.redTyRecFwd.
+Print Assumptions Loquat.MLTT.LogicalRelation.Examples.lr_zero.

@@ -285,6 +285,19 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
 | `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases |
 | `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
+| `MLTT/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
+| `MLTT/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types |
+| `MLTT/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Def.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Definition/Helper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`, without the Σ and identity parts |
+| `MLTT/LogicalRelation.v` | adapted | LogRel-Coq `theories/LogicalRelation.v` at `9ca549d`, without `Sig` and `Id` |
+| `MLTT/LogicalRelation/Examples.v` | written | The logical relation of LogRel-Coq, as adapted here |
 
 ## Audit
 
