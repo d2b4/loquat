@@ -32,6 +32,7 @@ two together.
 | `STLC_Intrinsic` | nothing |
 | `SystemF` | nothing |
 | `Linear` | nothing |
+| `Graded` | nothing |
 
 **Why:** a shared syntax library would make every system pay for the
 binders of the richest one, and a change to it could break systems that

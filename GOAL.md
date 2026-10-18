@@ -16,7 +16,27 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+- System: Graded (new), the simply typed λ-calculus with graded
+  functions and a graded box modality, over a preordered semiring of
+  grades taken as a parameter. Properties: Spec, Stab, Safe, all
+  `absent` to `present`.
+- Files: adds `Graded/Semiring.v` (the semiring record, grade vectors,
+  and the linear, affine and counting instances), `Graded/Syntax.v`,
+  `Graded/Typing.v` (typing, values, call-by-value reduction),
+  `Graded/Usage.v` (the usage judgment and examples),
+  `Graded/Substitution.v` (typing stable under renaming and
+  substitution) and `Graded/Safety.v` (preservation, progress, type
+  safety).
+- Sources: Atkey, Syntax and Semantics of Quantitative Type Theory,
+  LICS 2018; McBride, I Got Plenty o' Nuttin', 2016; Orchard, Liepelt
+  and Eades, Quantitative Program Reasoning with Graded Modal Types,
+  ICFP 2019; the separate usage judgment of `graded-type-theory`
+  (Abel, Danielsson and Eriksson, ICFP 2023), followed and not
+  adapted. No pinned commits.
+- Why: Linear is finished, so the graded calculus is the next row of
+  section 3. New techniques for the collection: a structure taken as a
+  parameter, a usage judgment separate from typing, and grade vectors
+  as functions from indices, so that no vector has a length.
 
 ## Batch log
 

@@ -101,7 +101,7 @@ Notes.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
-| Graded λ-calculus over a semiring of grades | absent | absent | absent | absent | n/a | absent | absent |
+| Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | absent | n/a | absent | absent |
 | Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
@@ -124,7 +124,12 @@ Notes.
   sensitive as their types say (metric preservation). For NumFuzz,
   floating-point results lie within the typed error of the exact ones.
 - The graded calculus takes the grade semiring as a parameter, so the
-  linear, affine and counting systems are instances of one proof.
+  linear, affine and counting systems are instances of one proof
+  (`Graded/Semiring.v` defines all three). It has graded functions and
+  a graded box. Typing checks types only; a separate usage judgment
+  over grade vectors, as in `graded-type-theory`, says how each
+  variable is used. Vectors are functions from indices, so they have
+  no length. Its Bound will be that reduction preserves usage.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate

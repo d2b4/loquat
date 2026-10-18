@@ -17,6 +17,7 @@ declare -A SYSTEM_IMPORTS=(
     [STLC_Intrinsic]=""
     [SystemF]=""
     [Linear]=""
+    [Graded]=""
 )
 
 status=0

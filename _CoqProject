@@ -44,4 +44,10 @@ theories/Linear/Safety.v
 theories/Linear/Bound.v
 theories/Linear/Normalization.v
 theories/Linear/Checker.v
+theories/Graded/Semiring.v
+theories/Graded/Syntax.v
+theories/Graded/Typing.v
+theories/Graded/Usage.v
+theories/Graded/Substitution.v
+theories/Graded/Safety.v
 audit/Assumptions.v

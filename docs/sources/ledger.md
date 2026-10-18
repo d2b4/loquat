@@ -97,6 +97,21 @@ The multiplicative linear λ-calculus. All files written here on
 | `Linear/Normalization.v` | written | Girard 1987, by the size decrease of `Linear/Bound.v` |
 | `Linear/Checker.v` | written | Hodas and Miller 1994 (input/output contexts); Walker, ATTAPL ch. 1 |
 
+## Graded
+
+The graded λ-calculus over a semiring of grades. All files written here
+on 2026-10-18, following the works listed; `graded-type-theory` is
+followed, not adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Graded/Semiring.v` | written | McBride 2016; Atkey, LICS 2018; Orchard, Liepelt and Eades, ICFP 2019 |
+| `Graded/Syntax.v` | written | Orchard, Liepelt and Eades, ICFP 2019; grades on terms as in `graded-type-theory`; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `Graded/Typing.v` | written | Orchard, Liepelt and Eades, ICFP 2019; Pierce, TAPL ch. 9 |
+| `Graded/Usage.v` | written | The usage relation of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
+| `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
+| `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+
 ## Audit
 
 | File | Kind | Follows |

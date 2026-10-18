@@ -100,3 +100,15 @@ Print Assumptions Loquat.Linear.Checker.infer_sound.
 Print Assumptions Loquat.Linear.Checker.infer_complete.
 Print Assumptions Loquat.Linear.Checker.check_correct.
 Print Assumptions Loquat.Linear.Checker.has_type_dec.
+
+(** * Graded *)
+
+From Loquat.Graded Require Semiring Usage Substitution Safety.
+
+Print Assumptions Loquat.Graded.Semiring.linear.
+Print Assumptions Loquat.Graded.Semiring.affine.
+Print Assumptions Loquat.Graded.Semiring.counting.
+Print Assumptions Loquat.Graded.Substitution.typing_subst.
+Print Assumptions Loquat.Graded.Safety.preservation.
+Print Assumptions Loquat.Graded.Safety.progress.
+Print Assumptions Loquat.Graded.Safety.type_safety.
