@@ -16,23 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: SystemF (new), Church-style System F. Properties: Spec, Stab,
-  Safe, all `absent` to `present`.
-- Files: adds `SystemF/Syntax.v` (types and terms, de Bruijn for both
-  sorts, renaming and parallel substitution), `SystemF/TypeSigma.v`
-  (σ-laws for types), `SystemF/Typing.v` (typing, values,
-  call-by-value reduction, examples), `SystemF/Substitution.v`
-  (typing stable under type substitution, term renaming and term
-  substitution) and `SystemF/Safety.v` (preservation, progress, type
-  safety).
-- Sources: Girard 1972 and Reynolds 1974, in the presentation of
-  Pierce, TAPL ch. 23, with de Bruijn type variables as in the POPLmark
-  challenge (Aydemir et al., TPHOLs 2005); nothing adapted, no pinned
-  commits.
-- Why: every row of section 1 is finished, no experiment informs an
-  imminent decision, so `selecting-work.md` item 5 takes the first row
-  of section 2. Extrinsic typing, following the verdict of
-  `docs/experiments/intrinsic-typing.md`.
+(none)
 
 ## Batch log
 
@@ -70,3 +54,7 @@ One line per landed batch: date, system, properties, files, commit.
   typing experiment note. `STLC_Intrinsic/Checker.v`,
   `docs/experiments/intrinsic-typing.md`; `elab_sound`,
   `elab_complete`, `check_correct`, `typable_dec`. Commit `02b9b79`.
+- 2026-10-18: SystemF (new), Spec, Stab, Safe. `SystemF/Syntax.v`,
+  `TypeSigma.v`, `Typing.v`, `Substitution.v`, `Safety.v`;
+  `typing_subst_ty`, `typing_subst`, `preservation`, `progress`,
+  `type_safety`. Commit `d7eac5c`.
