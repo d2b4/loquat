@@ -381,6 +381,11 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
 | `MLTT/Algorithmic/ConvSymmetry.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d`, its section `Symmetry`, without the Σ and identity cases |
 | `MLTT/Algorithmic/ConvTransitivity.v` | adapted | The same file, its section `Transitivity`, without the Σ and identity cases; the hypotheses that inversion names are named in its patterns, and a local tactic replaces the repeated proof that a type convertible to `U` or `tNat` is it |
+| `MLTT/Algorithmic/ConvInstances.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d`, its module `AlgorithmicConvProperties` up to `ConvTermAlgProperties`, without the Σ and identity cases; the module is named `AlgorithmicConvTmProperties` here |
+| `MLTT/Algorithmic/ConvNeuInstance.v` | adapted | The same module from `ConvNeuAlgProperties`, without the cases of projections and J; the module exports `AlgorithmicConvTmProperties` |
+| `MLTT/Algorithmic/IntermediateConv.v` | adapted | The same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`, without the Σ and identity cases; the module is named `IntermediateConvProperties` here |
+| `MLTT/Algorithmic/IntermediateInstance.v` | adapted | The same module from `RedTermIntProperties`, without the Σ and identity cases; the module exports `IntermediateConvProperties` |
+| `MLTT/Algorithmic/ConvCompleteness.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; the closed corollaries `bni_conv_complete`, `algo_conv_ty_complete_closed` and `algo_conv_tm_complete_closed` written here |
 
 ## Audit
 

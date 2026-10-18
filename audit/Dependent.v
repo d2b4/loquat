@@ -163,3 +163,16 @@ From Loquat.MLTT.Algorithmic Require ConvSymmetry ConvTransitivity.
 
 Print Assumptions Loquat.MLTT.Algorithmic.ConvSymmetry.algo_conv_sym.
 Print Assumptions Loquat.MLTT.Algorithmic.ConvTransitivity.algo_conv_trans.
+
+From Loquat.MLTT.Algorithmic Require ConvInstances ConvNeuInstance
+  IntermediateInstance ConvCompleteness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTypeAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTermAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvNeuInstance.AlgorithmicConvProperties.ConvNeuAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.IntermediateInstance.IntermediateTypingProperties.IntermediateTypingProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.ConvImpliesLogRel.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.TypingImpliesLogRel.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.bni_conv_complete.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_tm_complete_closed.

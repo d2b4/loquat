@@ -250,5 +250,10 @@ theories/MLTT/Algorithmic/ConvConv.v
 theories/MLTT/Algorithmic/ConvConvAlgo.v
 theories/MLTT/Algorithmic/ConvSymmetry.v
 theories/MLTT/Algorithmic/ConvTransitivity.v
+theories/MLTT/Algorithmic/ConvInstances.v
+theories/MLTT/Algorithmic/ConvNeuInstance.v
+theories/MLTT/Algorithmic/IntermediateConv.v
+theories/MLTT/Algorithmic/IntermediateInstance.v
+theories/MLTT/Algorithmic/ConvCompleteness.v
 audit/Assumptions.v
 audit/Dependent.v

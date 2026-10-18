@@ -444,7 +444,15 @@ Notes.
   terms at the universe is conversion of types (`ConvWeakening.v`,
   `ConvProperties.v`, `ConvConv.v`, `ConvConvAlgo.v`). Bundled
   algorithmic conversion is symmetric and transitive
-  (`ConvSymmetry.v`, `ConvTransitivity.v`). Completeness is next. LogRel-Coq's
+  (`ConvSymmetry.v`, `ConvTransitivity.v`), and has the properties the
+  generic interface asks of conversion (`ConvInstances.v`,
+  `ConvNeuInstance.v`), so that declarative typing with it is an
+  instance (`IntermediateConv.v`, `IntermediateInstance.v`).
+  The fundamental lemma at that instance gives completeness of
+  algorithmic conversion: declarative conversion implies algorithmic
+  conversion (`ConvCompleteness.v`, `algo_conv_ty_complete_closed`,
+  `algo_conv_tm_complete_closed`). Properties of algorithmic typing,
+  its completeness and the checker are next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt

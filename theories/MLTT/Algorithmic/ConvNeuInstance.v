@@ -1,0 +1,173 @@
+(** Bundled algorithmic conversion of neutrals of the MLTT core has the
+    properties that the generic typing interface asks of neutral
+    conversion.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/Algorithmic/TypedConvInstances.v at commit 9ca549d, its
+    module AlgorithmicConvProperties from ConvNeuAlgProperties, without
+    the cases of projections and J.
+
+    System: MLTT. Layer: algorithms.
+    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
+    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
+    MLTT.TypingProperties.DeclarativeProperties,
+    MLTT.TypingProperties.DeclarativeBoundaries,
+    MLTT.TypingProperties.PropertiesDefinition,
+    MLTT.TypingProperties.SubstConsequences,
+    MLTT.TypingProperties.Stability,
+    MLTT.TypingProperties.Boundary, MLTT.TypingProperties.ConvCtx,
+    MLTT.TypingProperties.TypeInjectivity,
+    MLTT.TypingProperties.NeutralConv,
+    MLTT.TypingProperties.DeclarativeInstance,
+    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvSoundness,
+    MLTT.Algorithmic.TypingSoundness, MLTT.Algorithmic.ConvWeakening,
+    MLTT.Algorithmic.ConvProperties, MLTT.Algorithmic.ConvConvAlgo,
+    MLTT.Algorithmic.ConvSymmetry, MLTT.Algorithmic.ConvTransitivity,
+    MLTT.Algorithmic.ConvInstances.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTT Require Import Utils.
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
+  AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  Boundary ConvCtx TypeInjectivity NeutralConv DeclarativeInstance.
+From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
+  TypingSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry
+  ConvTransitivity ConvInstances.
+
+Import DeclarativeTypingProperties AlgorithmicTypedConvData
+  BundledTypingData.
+
+(** ** Instances *)
+
+Module AlgorithmicConvProperties.
+  Export AlgorithmicConvTmProperties.
+
+  #[local] Ltac intros_bn :=
+    intros ;
+    repeat match goal with | H : context [bn] |- _ => destruct H end ;
+    econstructor ; try assumption.
+
+  #[export, refine] Instance ConvNeuAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvNeuProperties (ta := bn) := {}.
+  Proof.
+    1: split.
+    - intros ? ? [].
+      assert ([Γ |-[bn] x ~ y ▹ bun_conv_ne_conv_ty]) as Hconv.
+      {
+        now econstructor.
+      }
+      eapply algo_conv_sym in Hconv as [? []].
+      2: now eapply ctx_refl.
+      econstructor ; tea.
+      etransitivity ; tea.
+      now symmetry.
+    - red. intros_bn.
+      + eapply algo_conv_trans ; tea.
+        * now constructor.
+        * now apply ctx_refl.
+      + eassumption.
+    - intros_bn.
+      1: eassumption.
+      etransitivity ; tea.
+      now eapply algo_conv_sound in bun_conv_ty.
+    - intros_bn.
+      + destruct bun_conv_ne_conv_l.
+        eexists.
+        gen_typing.
+      + destruct bun_conv_ne_conv_r.
+        eexists.
+        gen_typing.
+      + now apply algo_conv_wk.
+      + now apply typing_wk.
+    - now intros * [?????%algo_conv_wh].
+    - intros * [? ? Hty].
+      inversion Hty ; subst ; clear Hty.
+      econstructor.
+      + assumption.
+      + eexists. now econstructor.
+      + eexists. now econstructor.
+      + now econstructor.
+      + eassumption.
+    - intros *
+        [? ? ? ? Hf (?&?&[])%red_compl_prod_r]
+        [? ? ? ? Ht].
+      econstructor ; tea.
+      + eapply algo_conv_sound,conv_neu_sound in Hf ; tea.
+        eapply boundary in Hf as [_ Hf _].
+        eexists ; econstructor.
+        * econstructor ; tea.
+          now eapply RedConvTyC.
+        * now econstructor.
+      + eapply algo_conv_sound,conv_neu_sound in Hf as Hg ; tea.
+        eapply boundary in Hg as [_ _ Hg].
+        eexists ; econstructor.
+        * econstructor ; tea.
+          now eapply RedConvTyC.
+        * now econstructor.
+      + econstructor.
+        * econstructor ; tea.
+          2: econstructor.
+          now eapply redty_red.
+        * eapply algo_conv_conv ; tea.
+          now eapply ctx_refl.
+      + eapply typing_subst1 ; tea.
+        econstructor.
+        eassumption.
+    - intros_bn.
+      + eexists.
+        econstructor ; tea.
+        eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+        eapply boundary in Hconv as [].
+        now econstructor.
+      + eexists.
+        econstructor ; tea.
+        * econstructor ; tea.
+          eapply typing_subst1 ; tea.
+          2: now eapply algo_conv_sound in bun_conv_ty.
+          now do 2 econstructor.
+        * econstructor ; tea.
+          eapply elimSuccHypTy_conv ; tea.
+          now eapply algo_conv_sound in bun_conv_ty.
+        * eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+          eapply boundary in Hconv as [].
+          now econstructor.
+      + econstructor ; tea.
+        econstructor ; tea.
+        2: now econstructor.
+        now eapply redty_red, red_compl_nat_r.
+      + econstructor.
+        eapply typing_subst1 ; tea.
+        eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+        eapply boundary in Hconv as [].
+        now econstructor.
+    - intros_bn.
+      + eexists.
+        econstructor ; tea.
+        eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+        eapply boundary in Hconv as [].
+        now econstructor.
+      + eexists.
+        econstructor ; tea.
+        eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+        eapply boundary in Hconv as [].
+        now econstructor.
+      + econstructor ; tea.
+        econstructor ; tea.
+        2: now econstructor.
+        now eapply redty_red, red_compl_empty_r.
+      + econstructor.
+        eapply typing_subst1 ; tea.
+        eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
+        eapply boundary in Hconv as [].
+        now econstructor.
+  Qed.
+
+End AlgorithmicConvProperties.
