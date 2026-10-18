@@ -220,3 +220,17 @@ Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_ty_dec.
 Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_tm_dec.
 Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_ty_dec_closed.
 Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_tm_dec_closed.
+
+From Loquat.MLTT.Checker Require TypingDecision Decidability.
+
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.term_eq_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.in_ctx_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.check_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision._typing_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_infer_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_wf_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_check_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.typing_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.well_typed_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ctx_dec.

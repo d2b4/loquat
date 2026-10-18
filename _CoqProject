@@ -266,5 +266,7 @@ theories/MLTT/Algorithmic/DeepNormalisation.v
 theories/MLTT/Checker/DecisionBasics.v
 theories/MLTT/Checker/ConvDecision.v
 theories/MLTT/Checker/ConvDecisionClosed.v
+theories/MLTT/Checker/TypingDecision.v
+theories/MLTT/Checker/Decidability.v
 audit/Assumptions.v
 audit/Dependent.v
