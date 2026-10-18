@@ -255,5 +255,10 @@ theories/MLTT/Algorithmic/ConvNeuInstance.v
 theories/MLTT/Algorithmic/IntermediateConv.v
 theories/MLTT/Algorithmic/IntermediateInstance.v
 theories/MLTT/Algorithmic/ConvCompleteness.v
+theories/MLTT/Algorithmic/TypingWeakening.v
+theories/MLTT/Algorithmic/TypingShapes.v
+theories/MLTT/Algorithmic/AlgorithmicTyping.v
+theories/MLTT/Algorithmic/AlgorithmicInstance.v
+theories/MLTT/Algorithmic/TypingCompleteness.v
 audit/Assumptions.v
 audit/Dependent.v

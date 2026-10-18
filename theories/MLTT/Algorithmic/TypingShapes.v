@@ -1,0 +1,168 @@
+(** Two properties of bundled algorithmic typing of the MLTT core: a
+    small type is a type, and an inferred type, reduced to weak-head
+    normal form, has the head of any declarative type of its term.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/Algorithmic/AlgorithmicTypingProperties.v at commit
+    9ca549d, its sections SmallLarge and InferShape, without the Σ
+    case.
+
+    System: MLTT. Layer: algorithms.
+    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
+    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
+    MLTT.TypingProperties.DeclarativeProperties,
+    MLTT.TypingProperties.DeclarativeBoundaries,
+    MLTT.TypingProperties.PropertiesDefinition,
+    MLTT.TypingProperties.SubstConsequences,
+    MLTT.TypingProperties.Boundary,
+    MLTT.TypingProperties.TypeInjectivity,
+    MLTT.TypingProperties.SubjectReduction,
+    MLTT.TypingProperties.WhClassification,
+    MLTT.TypingProperties.DeclarativeInstance,
+    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.BundledTyping,
+    MLTT.Algorithmic.TypingSoundness.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTT Require Import Utils.
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
+  AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary
+  TypeInjectivity SubjectReduction WhClassification DeclarativeInstance.
+From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledTyping
+  TypingSoundness.
+
+(** ** Small types are large types *)
+
+(** The generic interface turns any small type into a type, while
+    algorithmic typing does so only for a type that is not canonical,
+    which must then be small. The general rule is admissible. *)
+
+Section SmallLarge.
+  Import DeclarativeTypingProperties AlgorithmicTypingData AlgorithmicTypedConvData BundledTypingData.
+  Context `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de}.
+
+  Lemma algo_typing_small_large Γ A :
+    [Γ |-[bn] A : U] ->
+    [Γ |-[bn] A].
+  Proof.
+    enough (BundledTypingInductionConcl
+      (fun _ _ => True)
+      (fun Γ A t => [Γ |-[de] A ≅ U] -> [Γ |-[al] t])
+      (fun Γ A t => A = U -> [Γ |-[al] t])
+      (fun _ _ _ => True)) as (?&?&H&?).
+    {
+      intros [].
+      split ; tea.
+      eapply H.
+      2: reflexivity.
+      do 2 (econstructor ; tea).
+      now eapply redty_red, red_compl_univ_r.
+      constructor.
+    }
+    eapply BundledTypingInduction.
+    all: try solve [
+      econstructor |
+      intros; econstructor; [intros Hcan; inversion Hcan| econstructor;[now econstructor|now eapply redty_red, red_compl_univ_r|constructor]]|
+      intros; match goal with H : [_ |- _ ≅ _] |- _ => unshelve eapply ty_conv_inj in H; try now econstructor; now cbn in H end ].
+
+      intros * ? [IH []] **; subst.
+      eapply IH.
+      eapply subject_reduction_type ; tea.
+      boundary.
+  Qed.
+
+End SmallLarge.
+
+(** ** The shape of an inferred type *)
+
+Section InferShape.
+  Import DeclarativeTypingProperties AlgorithmicTypingData.
+  Context `{ta : tag} `{! ConvType ta}.
+  Context `{!TypingSubst de} `{!TypeConstructorsInj de}.
+
+  Hypothesis conv_sound :
+    forall Γ A A', [Γ |-[de] A] -> [Γ |-[de] A'] -> [Γ |-[ta] A ≅ A'] -> [Γ |-[de] A ≅ A'].
+
+  Lemma infer_U Γ A T : [Γ |-[de] A : U] -> [Γ |-[ta] A ▹h T] -> T = U.
+  Proof.
+    intros Hde [Hal Hal']%dup.
+    eapply algo_infer_unique in Hal ; tea.
+    2: boundary.
+    assert (isType T).
+    {
+      eapply type_isType.
+      1: boundary.
+      now inversion Hal'.
+    }
+    unshelve eapply ty_conv_inj in Hal ; tea.
+    1: constructor.
+    destruct H ; cbn in * ; try easy.
+    now destruct s.
+  Qed.
+
+  Lemma infer_nat Γ A T : [Γ |-[de] A : tNat] -> [Γ |-[ta] A ▹h T] -> T = tNat.
+  Proof.
+    intros Hde [Hal Hal']%dup.
+    eapply algo_infer_unique in Hal ; tea.
+    2: boundary.
+    assert (isType T).
+    {
+      eapply type_isType.
+      1: boundary.
+      now inversion Hal'.
+    }
+    unshelve eapply ty_conv_inj in Hal ; tea.
+    1: constructor.
+    now destruct H ; cbn in *.
+  Qed.
+
+  Lemma infer_empty Γ A T : [Γ |-[de] A : tEmpty] -> [Γ |-[ta] A ▹h T] -> T = tEmpty.
+  Proof.
+    intros Hde [Hal Hal']%dup.
+    eapply algo_infer_unique in Hal ; tea.
+    2: boundary.
+    assert (isType T).
+    {
+      eapply type_isType.
+      1: boundary.
+      now inversion Hal'.
+    }
+    unshelve eapply ty_conv_inj in Hal ; tea.
+    1: constructor.
+    now destruct H ; cbn in *.
+  Qed.
+
+  Lemma infer_prod Γ A B f T : [Γ |-[de] f : tProd A B] -> [Γ |-[ta] f ▹h T] ->
+    ∑ A' B', T = tProd A' B'.
+  Proof.
+    intros Hde [Hal Hal']%dup.
+    eapply algo_infer_unique in Hal ; tea.
+    2: boundary.
+    assert (isType T).
+    {
+      eapply type_isType.
+      1: boundary.
+      now inversion Hal'.
+    }
+    unshelve eapply ty_conv_inj in Hal ; tea.
+    1: constructor.
+    destruct H ; cbn in * ; easy.
+  Qed.
+
+  Lemma infer_U_ty Γ A T : [Γ |-[de] A] -> [Γ |-[ta] A ▹h T] -> T = U.
+  Proof.
+    intros Hde Hal.
+    inversion Hde ; subst ; refold.
+    1-4: inversion Hal as [???? Hal'] ; subst ; refold.
+    1-4: inversion Hal' ; subst ; refold.
+    1-3: symmetry ; eapply red_whnf ; tea ; constructor.
+    now eapply infer_U.
+  Qed.
+
+End InferShape.

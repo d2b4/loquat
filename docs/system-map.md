@@ -451,8 +451,18 @@ Notes.
   The fundamental lemma at that instance gives completeness of
   algorithmic conversion: declarative conversion implies algorithmic
   conversion (`ConvCompleteness.v`, `algo_conv_ty_complete_closed`,
-  `algo_conv_tm_complete_closed`). Properties of algorithmic typing,
-  its completeness and the checker are next. LogRel-Coq's
+  `algo_conv_tm_complete_closed`). Algorithmic typing is stable under
+  weakening, infers a unique type, and infers the head of any
+  declarative type (`TypingWeakening.v`, `TypingShapes.v`), and with
+  completeness of conversion the algorithmic bundle is an instance of
+  the generic interface (`AlgorithmicTyping.v`,
+  `AlgorithmicInstance.v`). The fundamental lemma at that instance
+  gives completeness of algorithmic typing: a declarative type is an
+  algorithmic one, and a typed term infers a type convertible to its
+  own and checks against it (`TypingCompleteness.v`,
+  `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
+  `algo_check_complete_closed`); so types are unique up to conversion
+  (`type_uniqueness`). The checker is next. LogRel-Coq's
   untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt

@@ -176,3 +176,22 @@ Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.TypingImpliesLogRel.
 Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.bni_conv_complete.
 Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_ty_complete_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_tm_complete_closed.
+
+From Loquat.MLTT.Algorithmic Require TypingWeakening TypingShapes
+  AlgorithmicInstance TypingCompleteness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_wk.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_shift.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_det.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.algo_typing_small_large.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_U.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_nat.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_empty.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_prod.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_U_ty.
+Print Assumptions Loquat.MLTT.Algorithmic.AlgorithmicInstance.AlgorithmicTypingProperties.AlgorithmicTypingProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.bn_typing_complete.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_wf_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_check_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.type_uniqueness.

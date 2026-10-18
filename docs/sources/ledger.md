@@ -386,6 +386,11 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/IntermediateConv.v` | adapted | The same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`, without the Σ and identity cases; the module is named `IntermediateConvProperties` here |
 | `MLTT/Algorithmic/IntermediateInstance.v` | adapted | The same module from `RedTermIntProperties`, without the Σ and identity cases; the module exports `IntermediateConvProperties` |
 | `MLTT/Algorithmic/ConvCompleteness.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; the closed corollaries `bni_conv_complete`, `algo_conv_ty_complete_closed` and `algo_conv_tm_complete_closed` written here |
+| `MLTT/Algorithmic/TypingWeakening.v` | adapted | LogRel-Coq `theories/Algorithmic/AlgorithmicTypingProperties.v` at `9ca549d`, its sections `TypingWk` and `AlgoTypingDet`, without the Σ and identity cases |
+| `MLTT/Algorithmic/TypingShapes.v` | adapted | The same file, its sections `SmallLarge` and `InferShape`, without `infer_sig` |
+| `MLTT/Algorithmic/AlgorithmicTyping.v` | adapted | The same file, its module `AlgorithmicTypingProperties` up to `TypingAlgProperties`, without the Σ and identity cases; the module is named `AlgorithmicTypingTyProperties` here |
+| `MLTT/Algorithmic/AlgorithmicInstance.v` | adapted | The same module from `RedTermAlgProperties`, without the Σ and identity cases; the module exports `AlgorithmicTypingTyProperties` |
+| `MLTT/Algorithmic/TypingCompleteness.v` | written | The closed completeness theorems, following LogRel-Coq `theories/Decidability.v` at `9ca549d`, which takes the same instances; `type_uniqueness` adapted from the end of `theories/Algorithmic/AlgorithmicTypingProperties.v` |
 
 ## Audit
 
