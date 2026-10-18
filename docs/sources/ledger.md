@@ -119,6 +119,20 @@ followed, not adapted.
 | `Graded/UsageInference.v` | written | The usage inference of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023) |
 | `Graded/Checker.v` | written | The checker of `STLC/Checker.v`, with the usage inference of `Graded/UsageInference.v` |
 
+## Fuzz
+
+The terminating core of Fuzz, the sensitivity calculus. All files
+written here on 2026-10-18, following the paper; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Fuzz/Grade.v` | written | Sensitivities of Reed and Pierce, ICFP 2010, over the standard library's canonical rationals `Qc` |
+| `Fuzz/Syntax.v` | written | Reed and Pierce, ICFP 2010 (core without recursive types or sums); σ-calculus as in `Graded/Syntax.v` |
+| `Fuzz/Typing.v` | written | Reed and Pierce, ICFP 2010; typing apart from sensitivity as in `Graded/Typing.v`; Pierce, TAPL ch. 9 |
+| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v` |
+| `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
+| `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+
 ## Audit
 
 | File | Kind | Follows |

@@ -18,6 +18,7 @@ declare -A SYSTEM_IMPORTS=(
     [SystemF]=""
     [Linear]=""
     [Graded]=""
+    [Fuzz]=""
 )
 
 status=0

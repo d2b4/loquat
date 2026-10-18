@@ -57,4 +57,10 @@ theories/Graded/UsageSubst.v
 theories/Graded/Bound.v
 theories/Graded/UsageInference.v
 theories/Graded/Checker.v
+theories/Fuzz/Grade.v
+theories/Fuzz/Syntax.v
+theories/Fuzz/Typing.v
+theories/Fuzz/Sensitivity.v
+theories/Fuzz/Substitution.v
+theories/Fuzz/Safety.v
 audit/Assumptions.v

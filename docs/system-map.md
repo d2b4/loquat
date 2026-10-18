@@ -102,7 +102,7 @@ Notes.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
-| Fuzz-style sensitivity types | absent | absent | absent | absent | n/a | absent | absent |
+| Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | absent | n/a | absent | absent |
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
@@ -145,6 +145,16 @@ Notes.
   when its side conditions hold and the vector is below the inferred
   one. The given vector is a list of grades, one per variable of the
   context, so that the comparison is finite.
+- Fuzz is the terminating core of Reed and Pierce's calculus: numbers,
+  1-sensitive functions `⊸`, the tensor `⊗` and the scaling modality
+  `!s`, with rational constants and addition, and without recursive
+  types, sums or general recursion. Sensitivities are the nonnegative
+  rationals with infinity, built on the standard library's canonical
+  rationals `Qc` because its reals rest on axioms; zero times infinity
+  is zero (`Grade.v`). As in Graded, typing checks types only and a
+  separate judgment over vectors gives the sensitivity to each
+  variable (`Sensitivity.v`). Its Bound will be metric preservation,
+  by a logical relation; with no recursion it needs no step indexing.
 - The NumFuzz row needs a floating-point model. The likely model is
   Flocq, a new dependency, so it follows the dependency rule in
   `docs/standards/foundation-and-build.md` and passes the license gate

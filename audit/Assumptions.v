@@ -124,3 +124,15 @@ Print Assumptions Loquat.Graded.Checker.infer_complete.
 Print Assumptions Loquat.Graded.UsageInference.usage_inference.
 Print Assumptions Loquat.Graded.Checker.check_correct.
 Print Assumptions Loquat.Graded.Checker.check_dec.
+
+(** * Fuzz *)
+
+From Loquat.Fuzz Require Grade Sensitivity Substitution Safety.
+
+Print Assumptions Loquat.Fuzz.Grade.mul_assoc.
+Print Assumptions Loquat.Fuzz.Grade.mul_add_r.
+Print Assumptions Loquat.Fuzz.Grade.mul_mono.
+Print Assumptions Loquat.Fuzz.Substitution.typing_subst.
+Print Assumptions Loquat.Fuzz.Safety.preservation.
+Print Assumptions Loquat.Fuzz.Safety.progress.
+Print Assumptions Loquat.Fuzz.Safety.type_safety.
