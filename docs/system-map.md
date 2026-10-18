@@ -136,6 +136,17 @@ Notes.
 - D2's identity types have weak J: J's computation rule on `refl`
   holds as a propositional equality, not a judgmental one. D5 adds the
   judgmental rule, so the step from D4 to D5 isolates it.
+- LogRel-Coq's J computes judgmentally, so D2 departs from it here.
+  The rule appears at four levels: declarative conversion
+  (`TermIdElimRefl` in `DeclarativeTyping.v`), untyped reduction
+  (`idElimRefl`), the generic typing interface (`redtm_idElimRefl`),
+  and the logical relation (`IdElimReflValid`, `FundTmEqIdElimRefl`);
+  read at commit `9ca549d`, the head of its default branch, on
+  2026-10-18. Adapting it for D2 means removing the rule at each level,
+  adding a term for the propositional computation rule with its own
+  typing rule and validity case, and rechecking the checker's
+  completeness proof. The alternative is to adapt D2 with judgmental J
+  and treat weak J as a variant. Which to do is open (`backlog.md`).
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
