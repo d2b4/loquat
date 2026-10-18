@@ -117,6 +117,7 @@ theories/Session/Safety.v
 theories/Session/Progress.v
 theories/Session/Checker.v
 theories/MLTT/Utils.v
+theories/MLTT/PackedPER.v
 theories/MLTT/Tactics.v
 theories/MLTT/AutoSubst/core.v
 theories/MLTT/AutoSubst/unscoped.v
@@ -167,5 +168,19 @@ theories/MLTT/LogicalRelation/Definition/Def.v
 theories/MLTT/LogicalRelation/Definition/Helper.v
 theories/MLTT/LogicalRelation.v
 theories/MLTT/LogicalRelation/Examples.v
+theories/MLTT/LogicalRelation/Induction.v
+theories/MLTT/LogicalRelation/Inversion.v
+theories/MLTT/LogicalRelation/Escape.v
+theories/MLTT/LogicalRelation/Irrelevance.v
+theories/MLTT/LogicalRelation/Symmetry.v
+theories/MLTT/LogicalRelation/TransitivityLemmas.v
+theories/MLTT/LogicalRelation/Transitivity.v
+theories/MLTT/LogicalRelation/TransitivityConsequences.v
+theories/MLTT/LogicalRelation/Weakening.v
+theories/MLTT/LogicalRelation/Neutral.v
+theories/MLTT/LogicalRelation/InstKripke.v
+theories/MLTT/LogicalRelation/Reduction.v
+theories/MLTT/LogicalRelation/NormalRed.v
+theories/MLTT/LogicalRelation/Properties.v
 audit/Assumptions.v
 audit/Dependent.v

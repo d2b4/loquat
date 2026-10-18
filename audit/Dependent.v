@@ -46,3 +46,18 @@ Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Universe.level_unique.
 Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Nat.NatRedTmEq.NatRedEqInduction.
 Print Assumptions Loquat.MLTT.LogicalRelation.Definition.Def.redTyRecFwd.
 Print Assumptions Loquat.MLTT.LogicalRelation.Examples.lr_zero.
+
+From Loquat.MLTT.LogicalRelation Require Properties.
+
+Print Assumptions Loquat.MLTT.LogicalRelation.Escape.escapeTm.
+Print Assumptions Loquat.MLTT.LogicalRelation.Irrelevance.irrLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.Irrelevance.cumLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.Symmetry.symLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.Transitivity.transLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.TransitivityConsequences.perLRTm.
+Print Assumptions Loquat.MLTT.LogicalRelation.Weakening.wkLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.Neutral.reflectLR.
+Print Assumptions Loquat.MLTT.LogicalRelation.InstKripke.instKripkeSubstTm.
+Print Assumptions Loquat.MLTT.LogicalRelation.Reduction.redSubstTmEq.
+Print Assumptions Loquat.MLTT.LogicalRelation.Reduction.redTmFwd'.
+Print Assumptions Loquat.MLTT.LogicalRelation.NormalRed.normRedΠ.

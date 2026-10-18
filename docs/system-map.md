@@ -367,8 +367,13 @@ Notes.
   needed, at two levels, with cases for the universe, neutral types, Π
   types through polynomial packs, natural numbers and the empty type.
   It is stated over any instance of the generic typing interface. Its
-  fundamental lemma, which will give Stab's substitution half, Safe,
-  Norm and Cons, is not yet adapted.
+  properties are proved as upstream (`LogicalRelation/Properties.v`):
+  escape into typing and conversion, irrelevance of the witness and
+  the level, symmetry and transitivity, so that reducibility is a
+  partial equivalence, weakening, reflection of neutral terms, and
+  closure under weak-head expansion. Its fundamental lemma, which will
+  give Stab's substitution half, Safe, Norm and Cons, is not yet
+  adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

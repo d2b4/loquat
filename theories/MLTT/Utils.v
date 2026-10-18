@@ -5,8 +5,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Utils.v at commit 9ca549d. The tactics of that file are in
-    MLTT.Tactics, and its packed partial equivalence relations are left
-    out until a proof needs them.
+    MLTT.Tactics, and its pairs with primitive projections and packed
+    partial equivalence relations in MLTT.PackedPER.
 
     System: MLTT. Layer: specification.
     Dependencies: Stdlib.

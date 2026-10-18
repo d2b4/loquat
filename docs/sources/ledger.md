@@ -247,8 +247,9 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `MLTT/Utils.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: notations, pairs and sums in `Type`, reflexive transitive closure; packed PERs left out |
+| `MLTT/Utils.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: notations, pairs and sums in `Type`, reflexive transitive closure; packed PERs in `PackedPER.v` |
 | `MLTT/Tactics.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: its tactics; `refold` extended by redefinition instead of the Smpl plugin, `fixme` axiom removed |
+| `MLTT/PackedPER.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: pairs with primitive projections and indexed partial equivalence relations, with their packed forms |
 | `MLTT/AutoSubst/core.v` | adapted | LogRel-Coq `theories/AutoSubst/core.v` at `9ca549d`, the Autosubst 2 support library (Stark, Schäfer and Kaiser, CPP 2019) |
 | `MLTT/AutoSubst/unscoped.v` | adapted | LogRel-Coq `theories/AutoSubst/unscoped.v` at `9ca549d`, the Autosubst 2 support library |
 | `MLTT/Syntax/BasicAst.v` | ported | LogRel-Coq `theories/Syntax/BasicAst.v` at `9ca549d` |
@@ -298,6 +299,20 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/LogicalRelation/Definition/Helper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`, without the Σ and identity parts |
 | `MLTT/LogicalRelation.v` | adapted | LogRel-Coq `theories/LogicalRelation.v` at `9ca549d`, without `Sig` and `Id` |
 | `MLTT/LogicalRelation/Examples.v` | written | The logical relation of LogRel-Coq, as adapted here |
+| `MLTT/LogicalRelation/Induction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d`, embedding and induction principles, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Inversion.v` | adapted | The same file, its inversion principles, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Escape.v` | adapted | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Irrelevance.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Symmetry.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/TransitivityLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, its section `TransitivityLemmas`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Transitivity.v` | adapted | The same file, from there to `transLR`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/TransitivityConsequences.v` | ported | The same file, from `perLRTy` to the end |
+| `MLTT/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
 
 ## Audit
 
