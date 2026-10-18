@@ -28,11 +28,14 @@ Inductive ty : Type :=
 | TPair : ty -> ty -> ty
 | TList : nat -> ty -> ty.
 
-(** [matchp t u] binds the first component as index 1 and the second
-    as index 0 in [u]; [matchl t u v] continues with [u] on the empty
-    list, and with [v] on a cons, with the head as index 1 and the tail
-    as index 0. [call f t] calls function [f] of the signature, and
-    [tick n] costs [n]. *)
+(** [matchp A B t u] takes apart a pair of type [TPair A B], binding
+    the first component as index 1 and the second as index 0 in [u];
+    [matchl p A t u v] takes apart a list of type [TList p A],
+    continuing with [u] on the empty list, and with [v] on a cons, with
+    the head as index 1 and the tail as index 0; [letin A t u] binds [t]
+    of type [A]. The annotations make type checking a finite search.
+    [call f t] calls function [f] of the signature, and [tick n] costs
+    [n]. *)
 Inductive tm : Type :=
 | var : nat -> tm
 | unit : tm
@@ -42,9 +45,9 @@ Inductive tm : Type :=
 | nil : tm
 | cons : tm -> tm -> tm
 | ite : tm -> tm -> tm -> tm
-| matchp : tm -> tm -> tm
-| matchl : tm -> tm -> tm -> tm
-| letin : tm -> tm -> tm
+| matchp : ty -> ty -> tm -> tm -> tm
+| matchl : nat -> ty -> tm -> tm -> tm -> tm
+| letin : ty -> tm -> tm -> tm
 | call : nat -> tm -> tm
 | tick : nat -> tm.
 
@@ -66,9 +69,10 @@ Fixpoint ren (xi : nat -> nat) (t : tm) : tm :=
   | nil => nil
   | cons t u => cons (ren xi t) (ren xi u)
   | ite c t e => ite (ren xi c) (ren xi t) (ren xi e)
-  | matchp t u => matchp (ren xi t) (ren (up_ren (up_ren xi)) u)
-  | matchl t u v => matchl (ren xi t) (ren xi u) (ren (up_ren (up_ren xi)) v)
-  | letin t u => letin (ren xi t) (ren (up_ren xi) u)
+  | matchp A B t u => matchp A B (ren xi t) (ren (up_ren (up_ren xi)) u)
+  | matchl p A t u v =>
+      matchl p A (ren xi t) (ren xi u) (ren (up_ren (up_ren xi)) v)
+  | letin A t u => letin A (ren xi t) (ren (up_ren xi) u)
   | call f t => call f (ren xi t)
   | tick n => tick n
   end.
@@ -92,10 +96,10 @@ Fixpoint subst (sigma : nat -> tm) (t : tm) : tm :=
   | nil => nil
   | cons t u => cons (subst sigma t) (subst sigma u)
   | ite c t e => ite (subst sigma c) (subst sigma t) (subst sigma e)
-  | matchp t u => matchp (subst sigma t) (subst (up (up sigma)) u)
-  | matchl t u v =>
-      matchl (subst sigma t) (subst sigma u) (subst (up (up sigma)) v)
-  | letin t u => letin (subst sigma t) (subst (up sigma) u)
+  | matchp A B t u => matchp A B (subst sigma t) (subst (up (up sigma)) u)
+  | matchl p A t u v =>
+      matchl p A (subst sigma t) (subst sigma u) (subst (up (up sigma)) v)
+  | letin A t u => letin A (subst sigma t) (subst (up sigma) u)
   | call f t => call f (subst sigma t)
   | tick n => tick n
   end.
@@ -147,6 +151,6 @@ Proof.
 Qed.
 
 Example subst1_example :
-  subst1 nil (matchl (var 0) tt (letin (tick 1) (call 0 (var 1))))
-  = matchl nil tt (letin (tick 1) (call 0 (var 1))).
+  subst1 nil (matchl 1 TUnit (var 0) tt (letin TUnit (tick 1) (call 0 (var 1))))
+  = matchl 1 TUnit nil tt (letin TUnit (tick 1) (call 0 (var 1))).
 Proof. reflexivity. Qed.

@@ -180,7 +180,7 @@ Notes.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (ticks within the bound) | n/a |
-| Amortized resource analysis, linear potential (`AARA/`) | present | present | present | n/a | n/a | present (cost within the bound) | absent |
+| Amortized resource analysis, linear potential (`AARA/`) | present | present | present | n/a | n/a | present (cost within the bound) | present (finite search over splits) |
 
 Notes.
 - In the first row, Bound means that the counted cost bounds the number
@@ -210,7 +210,12 @@ Notes.
   each step's cost is paid by the bound (`preservation`), and every
   reduction sequence costs at most the bound (`cost_bound`). With
   general recursion programs may diverge, so Norm is n/a; the bound
-  covers every finite prefix of a run.
+  covers every finite prefix of a run. For Dec, `letin`, `matchp` and
+  `matchl` carry the type, with its potentials, of the term they bind
+  or take apart; checking against a given bound then searches the
+  finitely many sharings of the context and divisions of the bound
+  (`check_correct`, `has_type_dec`). Inferring the potentials by
+  linear programming, as the papers do, is not attempted.
 - Work and span bounds for parallel evaluation, as in Niu, Sterling,
   Grodin and Harper's cost-aware logical framework, can be added to
   these rows later.

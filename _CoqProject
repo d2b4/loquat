@@ -85,4 +85,6 @@ theories/AARA/Contexts.v
 theories/AARA/Substitution.v
 theories/AARA/Safety.v
 theories/AARA/Bound.v
+theories/AARA/Sharing.v
+theories/AARA/Checker.v
 audit/Assumptions.v

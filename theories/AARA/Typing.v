@@ -85,14 +85,14 @@ Inductive has_type : ctx -> tm -> ty -> nat -> Prop :=
 | T_matchp G G1 G2 A B C t u q1 q2 :
     split G G1 G2 -> has_type G1 t (TPair A B) q1 ->
     has_type (B :: A :: G2) u C q2 ->
-    has_type G (matchp t u) C (q1 + q2)
+    has_type G (matchp A B t u) C (q1 + q2)
 | T_matchl G G1 G2 p A C t u v q1 q2 :
     split G G1 G2 -> has_type G1 t (TList p A) q1 ->
     has_type G2 u C q2 -> has_type (TList p A :: A :: G2) v C (q2 + p) ->
-    has_type G (matchl t u v) C (q1 + q2)
+    has_type G (matchl p A t u v) C (q1 + q2)
 | T_let G G1 G2 A B t u q1 q2 :
     split G G1 G2 -> has_type G1 t A q1 -> has_type (A :: G2) u B q2 ->
-    has_type G (letin t u) B (q1 + q2)
+    has_type G (letin A t u) B (q1 + q2)
 | T_call G f t q :
     has_type G t (fdom (sig f)) q ->
     has_type G (call f t) (fcod (sig f)) (q + fcost (sig f))
@@ -125,17 +125,19 @@ Inductive step : nat -> tm -> tm -> Prop :=
 | S_ite n c c' t e : step n c c' -> step n (ite c t e) (ite c' t e)
 | S_ite_tt t e : step 0 (ite tt t e) t
 | S_ite_ff t e : step 0 (ite ff t e) e
-| S_matchp n t t' u : step n t t' -> step n (matchp t u) (matchp t' u)
-| S_matchp_pair v w u :
-    value v -> value w -> step 0 (matchp (pair v w) u) (subst1 v (subst1 w u))
-| S_matchl n t t' u e :
-    step n t t' -> step n (matchl t u e) (matchl t' u e)
-| S_matchl_nil u e : step 0 (matchl nil u e) u
-| S_matchl_cons v w u e :
+| S_matchp n A B t t' u :
+    step n t t' -> step n (matchp A B t u) (matchp A B t' u)
+| S_matchp_pair A B v w u :
     value v -> value w ->
-    step 0 (matchl (cons v w) u e) (subst1 v (subst1 w e))
-| S_let n t t' u : step n t t' -> step n (letin t u) (letin t' u)
-| S_let_val v u : value v -> step 0 (letin v u) (subst1 v u)
+    step 0 (matchp A B (pair v w) u) (subst1 v (subst1 w u))
+| S_matchl n p A t t' u e :
+    step n t t' -> step n (matchl p A t u e) (matchl p A t' u e)
+| S_matchl_nil p A u e : step 0 (matchl p A nil u e) u
+| S_matchl_cons p A v w u e :
+    value v -> value w ->
+    step 0 (matchl p A (cons v w) u e) (subst1 v (subst1 w e))
+| S_let n A t t' u : step n t t' -> step n (letin A t u) (letin A t' u)
+| S_let_val A v u : value v -> step 0 (letin A v u) (subst1 v u)
 | S_call n f t t' : step n t t' -> step n (call f t) (call f t')
 | S_call_val f v : value v -> step 0 (call f v) (subst1 v (fbody (sig f)))
 | S_tick n : step n (tick n) unit.
@@ -153,7 +155,7 @@ End Typing.
 (** [walk] costs one for each element of its argument, so it takes
     lists with one unit of potential per element. *)
 Definition walk_body : tm :=
-  matchl (var 0) unit (letin (tick 1) (call 0 (var 1))).
+  matchl 1 TUnit (var 0) unit (letin TUnit (tick 1) (call 0 (var 1))).
 
 Definition walk_sig (f : nat) : fdecl :=
   {| fdom := TList 1 TUnit; fcod := TUnit; fcost := 0; fbody := walk_body |}.

@@ -171,6 +171,8 @@ no code adapted.
 | `AARA/Substitution.v` | written | Additivity of potential under sharing (Hoffmann, Aehlig and Hofmann, POPL 2011), for substitution of closed values |
 | `AARA/Safety.v` | written | Soundness of Hofmann and Jost, POPL 2003, proved by preservation; Wright and Felleisen 1994 |
 | `AARA/Bound.v` | written | The soundness theorem of Hofmann and Jost, POPL 2003, for every finite reduction sequence |
+| `AARA/Sharing.v` | written | Enumeration of the share relation of Hoffmann, Aehlig and Hofmann, POPL 2011 |
+| `AARA/Checker.v` | written | The checker of `STLC/Checker.v`, searching sharings and divisions of the bound |
 
 ## Audit
 
