@@ -16,20 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: Linear. Properties: Bound, `absent` to `present` (each
-  available variable occurs exactly once; a closed term takes at most
-  as many steps as its size), and Norm, `absent` to `present` (CBV,
-  by the size decrease).
-- Files: adds `Linear/Bound.v` (occurrences, `usage`, size,
-  `step_size`, `steps_bound`) and `Linear/Normalization.v`
-  (`normalization`).
-- Sources: the size argument for linear terms, as in Girard, Linear
-  Logic, TCS 50, 1987 (cut elimination for the multiplicative
-  fragment shrinks proofs), and Walker, ATTAPL ch. 1; nothing adapted,
-  no pinned commits.
-- Why: Linear is the first unfinished row. Its Norm needs no logical
-  relation, because every step shrinks a linear term, so Bound comes
-  first and Norm follows from it.
+(none)
 
 ## Batch log
 
@@ -84,3 +71,6 @@ One line per landed batch: date, system, properties, files, commit.
   `Sigma.v`, `Typing.v`, `Contexts.v`, `Substitution.v`, `Safety.v`;
   `typing_weaken_at`, `typing_strengthen`, `typing_subst`,
   `preservation`, `progress`, `type_safety`. Commit `20015a7`.
+- 2026-10-18: Linear, Bound (usage, step bound) and Norm (CBV, size
+  decrease). `Linear/Bound.v`, `Normalization.v`; `usage`, `step_size`,
+  `steps_bound`, `normalization`. Commit `d750d6b`.
