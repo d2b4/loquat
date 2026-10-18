@@ -16,14 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: SystemT. Property: Dec, `absent` to `present` (synthesis and
-  checking, sound and complete).
-- Files: adds `SystemT/Checker.v` (`infer`, `check`, `infer_sound`,
-  `infer_complete`, `check_correct`, `has_type_dec`).
-- Sources: Pierce, TAPL ch. 10, and Pierce and Turner, TOPLAS 2000, as
-  in `STLC/Checker.v`; nothing adapted, no pinned commits.
-- Why: Dec is the last open cell of the SystemT row, the first
-  unfinished row.
+(none)
 
 ## Batch log
 
@@ -47,3 +40,6 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: SystemT, Cons (canonicity for natural numbers).
   `SystemT/Canonicity.v`; `canonicity`, `canonicity_unique`. Commit
   `6482167`.
+- 2026-10-18: SystemT, Dec (synthesis and checking, sound and
+  complete). `SystemT/Checker.v`; `infer_sound`, `infer_complete`,
+  `check_correct`, `has_type_dec`. Commit `3d86e16`.
