@@ -39,7 +39,7 @@ The baseline: each property in its simplest form.
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
 | STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
-| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | absent | n/a | absent |
+| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | present (canonicity, for conversion) | n/a | absent |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -109,6 +109,13 @@ Notes.
   stated for conversion rather than call-by-value evaluation; that
   normal forms are unique, which would decide conversion, is not yet
   proved.
+- `STLC_NbE`'s Cons is canonicity for conversion, read off the normal
+  forms: no neutral is typed in the empty context, so a closed boolean
+  converts to `tru` or `fls` and a closed function to an abstraction
+  with a normal body (`Canonicity.v`). It needs no logical relation of
+  its own, where STLC's canonicity uses evaluation. That `tru` and
+  `fls` are not convertible, which makes the disjunction exclusive,
+  waits for uniqueness of normal forms.
 
 ## 2. Polymorphism
 

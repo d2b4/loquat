@@ -98,12 +98,14 @@ Print Assumptions Loquat.STLC_NbE.Safety.preservation.
 Print Assumptions Loquat.STLC_NbE.Safety.progress.
 Print Assumptions Loquat.STLC_NbE.Safety.type_safety.
 
-From Loquat.STLC_NbE Require Normalization.
+From Loquat.STLC_NbE Require Normalization Canonicity.
 
 Print Assumptions Loquat.STLC_NbE.LogicalRelation.reflect_reify.
 Print Assumptions Loquat.STLC_NbE.Normalization.fundamental.
 Print Assumptions Loquat.STLC_NbE.Normalization.nbe_sound.
 Print Assumptions Loquat.STLC_NbE.Normalization.normalization.
+Print Assumptions Loquat.STLC_NbE.Canonicity.canonicity.
+Print Assumptions Loquat.STLC_NbE.Canonicity.canonicity_arr.
 
 (** * SystemF *)
 

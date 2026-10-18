@@ -100,6 +100,7 @@ listed; no code adapted.
 | `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991; Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995 |
 | `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch, Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2 |
 | `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Canonicity.v` | written | Canonicity from normal forms, as in Abel, habilitation thesis, 2013; canonical forms of Pierce, TAPL lemma 9.3.4 |
 
 ## SystemF
 
