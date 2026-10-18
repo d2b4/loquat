@@ -16,27 +16,7 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: Graded (new), the simply typed λ-calculus with graded
-  functions and a graded box modality, over a preordered semiring of
-  grades taken as a parameter. Properties: Spec, Stab, Safe, all
-  `absent` to `present`.
-- Files: adds `Graded/Semiring.v` (the semiring record, grade vectors,
-  and the linear, affine and counting instances), `Graded/Syntax.v`,
-  `Graded/Typing.v` (typing, values, call-by-value reduction),
-  `Graded/Usage.v` (the usage judgment and examples),
-  `Graded/Substitution.v` (typing stable under renaming and
-  substitution) and `Graded/Safety.v` (preservation, progress, type
-  safety).
-- Sources: Atkey, Syntax and Semantics of Quantitative Type Theory,
-  LICS 2018; McBride, I Got Plenty o' Nuttin', 2016; Orchard, Liepelt
-  and Eades, Quantitative Program Reasoning with Graded Modal Types,
-  ICFP 2019; the separate usage judgment of `graded-type-theory`
-  (Abel, Danielsson and Eriksson, ICFP 2023), followed and not
-  adapted. No pinned commits.
-- Why: Linear is finished, so the graded calculus is the next row of
-  section 3. New techniques for the collection: a structure taken as a
-  parameter, a usage judgment separate from typing, and grade vectors
-  as functions from indices, so that no vector has a length.
+(none)
 
 ## Batch log
 
@@ -97,3 +77,7 @@ One line per landed batch: date, system, properties, files, commit.
 - 2026-10-18: Linear, Dec (input/output checker, sound and complete).
   `Linear/Checker.v`; `infer_sound`, `infer_complete`, `check_correct`,
   `has_type_dec`. Commit `79e48fa`.
+- 2026-10-18: Graded (new), Spec, Stab, Safe. `Graded/Semiring.v`,
+  `Syntax.v`, `Typing.v`, `Usage.v`, `Substitution.v`, `Safety.v`;
+  instances `linear`, `affine`, `counting`; `typing_subst`,
+  `preservation`, `progress`, `type_safety`. Commit `b38b97d`.
