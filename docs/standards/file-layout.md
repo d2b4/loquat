@@ -1,9 +1,11 @@
 # File layout
 
 **One subject per file, at most 250 lines.** A file over 250 lines
-fails `scripts/check_standards.sh`. Split by layer or concept:
-syntax, typing, stability lemmas, the logical relation, its fundamental
-lemma.
+fails `scripts/check_standards.sh`, so that a reader can take in a file
+at once. Split by concept: syntax, typing, stability lemmas, the logical
+relation, its fundamental lemma. An adapted file that cannot be split
+without losing its correspondence to the source may be exempted by name
+in the script, with the reason in its ledger row.
 
 **Line 1 is a docstring.** Every `.v` file starts with `(** ... *)`
 stating, in this order:
@@ -12,9 +14,9 @@ stating, in this order:
 2. `Source:` the development, paper or book it adapts or follows, with
    authors and a citation, or `Original`. Say which: "adapted from"
    for code, "following" for a proof idea.
-3. `System:` the directory under `theories/`, and `Layer:` one of
-   `syntax`, `specification`, `syntactic metatheory`,
-   `semantic metatheory`, `algorithms`, or `audit`.
+3. `System:` the directory under `theories/`, and optionally `Layer:`,
+   a short description of where the file sits, such as `syntax` or
+   `semantic metatheory`.
 4. `Dependencies:` the project files and libraries it imports.
 5. `License:` per [licensing.md](licensing.md).
 
@@ -34,7 +36,7 @@ Example:
 
 **Then imports, then content.** Section headers use `(** * Title *)`.
 
-**One directory per system.** `theories/<System>/` holds one system. A
+**One directory per system or variant.** `theories/<System>/` holds one system. A
 new system gets a directory, a row in the table in
 [systems-and-layers.md](systems-and-layers.md), a row in
 `docs/system-map.md`, and its headline theorems in

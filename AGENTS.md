@@ -22,13 +22,18 @@ one directory per system. The rules it must satisfy are in
   rules) and `docs/process/writing-workflow.md` (the steps), then the
   file headers in the system's directory.
 - To find where a file came from: `docs/sources/ledger.md`.
+- To compare techniques: `docs/experiments/`. Systems may use different
+  binder representations and proof techniques; only the rules below are
+  shared.
 - To compile one file:
   `opam exec --switch=. -- rocq compile -Q theories Loquat theories/<path>.v`
 
 ## Rules that apply everywhere
 
-- A system's directory imports only `Stdlib`, `Equations`, and the
-  systems its row in `docs/standards/systems-and-layers.md` allows.
+- A system's directory imports only the libraries pinned in
+  `loquat.opam` (today `Stdlib` and `Equations`) and the systems its row
+  in `docs/standards/systems-and-layers.md` allows. Adding a library
+  follows `docs/standards/foundation-and-build.md`.
 - No `Axiom`, `Parameter` or `Admitted` in `theories/` except an
   `Admitted` carrying the `TODO: stuck` marker. Every headline theorem
   is listed in `audit/Assumptions.v` and must be closed under the global

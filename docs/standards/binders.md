@@ -1,22 +1,29 @@
 # Binders and substitution
 
-**De Bruijn indices with parallel substitution.** Terms use `var : nat
--> tm`. Each system defines `ren` (renaming by `nat -> nat`), `subst`
-(parallel substitution by `nat -> tm`), `scons` (extension) and `up`
-(lifting under a binder), as `theories/STLC/Syntax.v` does.
+**Each system chooses its own representation**, and the header of its
+`Syntax.v` names it and says why. No representation is required; the
+choice is one of the things Loquat exists to compare
+([`../vision.md`](../vision.md)).
 
-**Prove the σ-calculus laws pointwise.** Extensionality lemmas
-(`ren_ext`, `subst_ext`) take pointwise equality of the function
-arguments, so no functional extensionality axiom is needed. The
-composition laws (`ren_ren`, `subst_ren`, `ren_subst`, `subst_subst`,
-`subst_id`) go in the system's `Sigma.v`, proved before the semantic
-layer needs them.
+## Options
 
-**Stability in the PCUIC order.** Typing under renaming first, then
-under well-typed substitution, then single substitution and weakening
-as corollaries (`theories/STLC/Substitution.v`).
+| Representation | What it buys | What it costs | Used by |
+| --- | --- | --- | --- |
+| De Bruijn indices with parallel substitution (σ-calculus) | α-equivalence is equality; the substitution laws are standard and can be generated (Autosubst 2) | Shifts make rules hard to read; renaming and composition lemmas for each system and each sort of variable | `STLC`, `SystemT`; LogRel-Coq, MetaRocq |
+| Scope-indexed de Bruijn (`tm : nat -> Type`) | Ill-scoped terms cannot be written | Dependent types on the index; more bookkeeping in Rocq than in Agda | `graded-type-theory` |
+| Explicit substitutions in the syntax | Substitution is a rule, not a lemma | The equality judgment grows a substitution calculus | McTT |
+| Locally nameless with cofinite quantification | Rules read like the paper's; suited to named contexts, linear splitting and channel names | Opening and closing lemmas; cofinite quantification in every binder rule | Aydemir et al., POPL 2008 |
+| Intrinsically typed terms | Only well-typed terms exist; type safety holds by construction; good for normalization by evaluation | Hard for dependent types; the typing judgment is no longer a separate, readable relation | Benton et al., JAR 2012 |
 
-**Generated syntax is allowed later.** A system with many binders may
-generate this layer with Autosubst 2, as LogRel-Coq does, once the tool
-passes the dependency rule in [foundation-and-build.md](foundation-and-build.md).
-Until then, write it by hand.
+## Guidance, not rules
+
+- **An adapted development keeps its representation.** Matching the
+  source is cheaper than translating it, and the ledger then records a
+  smaller change.
+- **Prove extensionality pointwise.** Whatever the representation, avoid
+  the functional extensionality axiom: state the substitution laws for
+  pointwise-equal arguments, as `theories/STLC/Syntax.v` does. The audit
+  would reject a headline theorem that used the axiom.
+- **Comparing representations is welcome.** A second version of an
+  existing system in another representation is a variant, with an
+  experiment note in `docs/experiments/`.

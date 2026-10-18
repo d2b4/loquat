@@ -1,5 +1,9 @@
 # Naming
 
+These are conventions, not checked rules. Follow them unless a source
+being adapted names things differently; then keep the source's names, so
+the correspondence stays visible.
+
 **Directories** are system names in PascalCase or a standard acronym:
 `STLC`, `SystemF`, `Linear`, `Graded`, `Fuzz`, `NumFuzz`, `Cost`,
 `Session`, `MLTT`.

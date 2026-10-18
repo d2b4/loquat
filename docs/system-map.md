@@ -9,8 +9,9 @@ a batch that lands updates the state it changed.
 note says which. `absent`: not started. `n/a`: the property does not
 apply to the system.
 
-**Properties.** The columns follow the four layers of the method in
-[`vision.md`](vision.md).
+**Properties.** The columns are the shared vocabulary of
+[`vision.md`](vision.md); the Layer column says where such a proof
+usually sits, not how it must be done.
 
 | Column | Property | Layer |
 | --- | --- | --- |
@@ -122,8 +123,29 @@ Notes.
 - D5's judgmental J is the open design point. Its conservativity over
   D4 is a research question, not a port.
 
+## Experiments
+
+Comparisons of technique, each run as variants of a system (separate
+directories) and written up in `docs/experiments/`. A line names the
+question and the decision it informs; those that inform an upcoming
+decision are taken before the work that depends on them
+(`docs/process/selecting-work.md`).
+
+- **Binder representation for the dependent ladder.** STLC or System T
+  in locally nameless or scope-indexed form, beside the de Bruijn
+  versions, before D1 starts. Informs which representation D1 uses, or
+  whether D1 simply keeps the adapted source's.
+- **Normalization proof technique.** STLC by normalization by evaluation
+  beside the existing Tait proof. Informs how D1 to D3 prove
+  normalization (logical relation or evaluation model).
+- **Intrinsically typed syntax.** STLC with terms indexed by their type.
+  Informs whether any later non-dependent system should use it.
+- **Typed against untyped conversion.** A small dependent system both
+  ways, if D1's adaptation leaves the question open. Informs D3 to D5.
+
 ## Coherence defects
 
-None yet. A defect is a place where two systems state the same notion
-differently without reason, or a file restates what another proves; it
-is listed here with its fix and taken before new rows.
+None yet. A defect is a place within one system where a notion is
+stated twice, or an error in a cell's state. Different systems stating
+the same notion differently is not a defect; that is how variants
+compare techniques.

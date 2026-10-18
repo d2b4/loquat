@@ -5,14 +5,14 @@ system map they serve. Each entry says what it offers here. Entries
 marked "not yet read in full" are known from their abstracts or READMEs
 only.
 
-## The method
+## Metatheory of dependent types
 
 - **Abel, Öhman and Vezzosi**, "Decidability of Conversion for Type
   Theory in Type Theory", POPL 2018, doi:10.1145/3158111. A logical
   relation over an abstract equality interface, instantiated once
   declaratively and once algorithmically, gives normalization,
   injectivity and decidable conversion for MLTT with typed equality.
-  The method of map section 6.
+  The working hypothesis for map section 6.
 - **LogRel-Coq**: Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet,
   "Martin-Löf à la Coq", CPP 2024, doi:10.1145/3636501.3636951, and
   <https://github.com/CoqHott/logrel-coq> (MIT). The Abel–Öhman–Vezzosi
@@ -39,7 +39,13 @@ only.
   name, one induction principle over the global environment, and a
   bidirectional system proved equivalent to the declarative one.
 - **Abadi, Cardelli, Curien and Lévy**, "Explicit Substitutions", JFP
-  1(4), 1991. The σ-calculus laws every system's `Sigma.v` proves.
+  1(4), 1991. The σ-calculus laws behind de Bruijn representations.
+- **Aydemir, Charguéraud, Pierce, Pollack and Weirich**, "Engineering
+  Formal Metatheory", POPL 2008. Locally nameless representation with
+  cofinite quantification, one of the binder options.
+- **Benton, Hur, Kennedy and McBride**, "Strongly Typed Term
+  Representations in Coq", JAR 49(2), 2012. Intrinsically typed syntax
+  in Rocq, another option.
 
 ## Simple types and polymorphism
 

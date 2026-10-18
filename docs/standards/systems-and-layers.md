@@ -7,11 +7,16 @@ system only when the table below declares it an extension of that
 system, which is how the dependent ladder (D1 to D5 in the system map)
 reuses earlier rungs.
 
-**Layers within a system** follow the method in
-[`../vision.md`](../vision.md): `syntax`, `specification`,
-`syntactic metatheory`, `semantic metatheory`, `algorithms`. A file
-imports only files of its own layer or lower. The header names the
-layer; the order is not yet checked by the script.
+**Variants are systems.** A second version of a system, proved with a
+different technique, is its own directory named after the original with
+a suffix for the technique (`STLC_LN` for locally nameless, `STLC_NbE`
+for normalization by evaluation), with its own row below and in the
+system map.
+
+**Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
+(specification, syntactic metatheory, semantic metatheory, algorithms)
+help a reader find where a proof sits. A system may organize its files
+differently.
 
 ## Import table
 

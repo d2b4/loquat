@@ -35,7 +35,7 @@ for f in "${VFILES[@]}"; do
     # Header fields (file-layout.md).
     hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1 || true)
     header=$(head -n "${hdr_end:-0}" "$f")
-    for field in Source System Layer Dependencies; do
+    for field in Source System Dependencies; do
         grep -qE "(^|[[:space:].])$field:" <<<"$header" || report "$f header has no '$field:' field"
     done
     grep -qE "^ *License: ($LICENSE_ALLOWED)" <<<"$header" ||
