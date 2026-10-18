@@ -93,4 +93,5 @@ theories/Session/Contexts.v
 theories/Session/Renaming.v
 theories/Session/Safety.v
 theories/Session/Progress.v
+theories/Session/Checker.v
 audit/Assumptions.v

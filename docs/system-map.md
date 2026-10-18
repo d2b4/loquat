@@ -224,7 +224,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | present (deadlock freedom) | absent |
+| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | present (deadlock freedom) | present (split by free channels) |
 
 Notes. Bound is deadlock freedom. This section starts with the binary
 case because the multiparty theory is harder to get right: Scalas and
@@ -253,6 +253,14 @@ theory (`literature.md`).
   none is typed in the empty context (`no_closed`): the two-valued
   model of linear logic, with duality as negation, makes some held
   endpoint true.
+- Session's Dec is a checker for contexts whose endpoints lie below a
+  given bound (`Checker.v`); the bound makes the emptiness test at
+  `close` finite. Since a well-typed process uses exactly the
+  endpoints it holds (`occurs_iff`), the checker splits the context at
+  a `send` or a cut by the channels that occur on each side, the only
+  split that can succeed, where Linear's checker passes leftover
+  variables on. Types need no equality test: each action's type is
+  read from the context, and a cut carries its own.
 
 ## 6. Dependent types, toward the target
 
