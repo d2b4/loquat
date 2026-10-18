@@ -76,4 +76,7 @@ theories/Cost/Typing.v
 theories/Cost/Substitution.v
 theories/Cost/Safety.v
 theories/Cost/Bound.v
+theories/Cost/Sigma.v
+theories/Cost/Determinism.v
+theories/Cost/Normalization.v
 audit/Assumptions.v

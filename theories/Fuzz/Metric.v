@@ -66,7 +66,8 @@ Lemma dot_cons n r g s d :
   dot (S n) (vcons r g) (vcons s d) = gadd (gmul r s) (dot n g d).
 Proof. reflexivity. Qed.
 
-Lemma add_swap r s u v : gadd (gadd r s) (gadd u v) = gadd (gadd r u) (gadd s v).
+Lemma add_swap r s u v :
+  gadd (gadd r s) (gadd u v) = gadd (gadd r u) (gadd s v).
 Proof.
   rewrite <- !add_assoc. f_equal. rewrite !add_assoc. f_equal.
   apply add_comm.
@@ -98,7 +99,8 @@ Qed.
 
 Lemma dot_scale n : forall s g d, dot n (vscale s g) d = gmul s (dot n g d).
 Proof.
-  induction n as [|n IH]; intros s g d; cbn [dot]; [symmetry; apply mul_zero_r |].
+  induction n as [|n IH]; intros s g d; cbn [dot];
+    [symmetry; apply mul_zero_r |].
   unfold vscale at 1. rewrite mul_add_l, mul_assoc. f_equal. apply IH.
 Qed.
 

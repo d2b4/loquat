@@ -163,7 +163,8 @@ Proof. rewrite mul_comm. apply mul_one_l. Qed.
 
 Lemma mul_assoc r s u : gmul r (gmul s u) = gmul (gmul r s) u.
 Proof.
-  unfold gzero. destruct r as [a|], s as [b|], u as [c|]; simpl; zero_cases; simpl;
+  unfold gzero.
+  destruct r as [a|], s as [b|], u as [c|]; simpl; zero_cases; simpl;
     rewrite ?qmul_q0_l, ?qmul_q0_r in *; zero_cases; simpl;
     rewrite ?qmul_q0_l, ?qmul_q0_r in *;
     try reflexivity; try (f_equal; nnq_ring);

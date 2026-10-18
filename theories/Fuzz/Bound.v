@@ -39,7 +39,8 @@ Proof.
     intros g d sigma1 sigma2 Hg Hsig; simpl.
   - (* var *)
     apply sens_var_inv in Hg. pose proof (proj1 Hsig x A Hx) as HV.
-    exists (sigma1 x), (sigma2 x). split; [constructor | split; [constructor |]].
+    exists (sigma1 x), (sigma2 x).
+    split; [constructor | split; [constructor |]].
     eapply V_mono; [exact HV |]. apply dot_var; [| exact Hg].
     apply nth_error_Some. congruence.
   - (* lam *)
@@ -83,9 +84,11 @@ Proof.
     destruct (V_typed _ _ _ _ HVq) as [Hqt1 Hqt2].
     destruct (V_value _ _ _ _ HVp) as [Hpv1 Hpv2].
     exists (pair p1 q1), (pair p2 q2). split; [| split].
-    + eapply steps_trans; [cong (fun x => pair x (subst sigma1 u)); exact Hp1 |].
+    + eapply steps_trans;
+        [cong (fun x => pair x (subst sigma1 u)); exact Hp1 |].
       cong (pair p1); exact Hq1.
-    + eapply steps_trans; [cong (fun x => pair x (subst sigma2 u)); exact Hp2 |].
+    + eapply steps_trans;
+        [cong (fun x => pair x (subst sigma2 u)); exact Hp2 |].
       cong (pair p2); exact Hq2.
     + split; [constructor; assumption | split; [constructor; assumption |]].
       exists p1, q1, p2, q2, (dot (length G) g1 d), (dot (length G) g2 d).
@@ -164,7 +167,8 @@ Proof.
       eapply steps_trans; [cong (add (const a2)); exact He2 |].
       apply (steps_step _ _ _ (S_add_const a2 b2)). constructor.
     + split; [constructor | split; [constructor |]].
-      exists (a1 + b1), (a2 + b2). split; [reflexivity | split; [reflexivity |]].
+      exists (a1 + b1), (a2 + b2).
+      split; [reflexivity | split; [reflexivity |]].
       eapply qdist_le_mono; [apply qdist_le_add; [exact Ha | exact Hb] |].
       rewrite <- dot_add. apply dot_mono, Hle.
 Qed.
@@ -183,7 +187,8 @@ Proof.
   pose (sig := fun a => scons (const a) (fun _ => const 0)).
   assert (Hsig : Vsubst [TNum] (vcons r vzero) (sig a) (sig b)).
   { split; [| split].
-    - intros [|x] A Hx; simpl in Hx; [injection Hx as <- | destruct x; discriminate].
+    - intros [|x] A Hx; simpl in Hx;
+        [injection Hx as <- | destruct x; discriminate].
       split; [constructor | split; [constructor |]]. exists a, b.
       split; [reflexivity | split; [reflexivity | exact Hab]].
     - intros [|x] tau; reflexivity.

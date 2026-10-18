@@ -39,7 +39,8 @@ Qed.
 Lemma bool_inv G t T : has_type G t T -> t = tru \/ t = fls -> T = TBool.
 Proof.
   induction 1; intros [E | E]; try discriminate E; try reflexivity;
-    discriminate (IHhas_type (or_introl E)) || discriminate (IHhas_type (or_intror E)).
+    discriminate (IHhas_type (or_introl E)) ||
+    discriminate (IHhas_type (or_intror E)).
 Qed.
 
 Lemma ret_inv G t T :

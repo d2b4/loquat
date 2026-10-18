@@ -153,6 +153,9 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008 |
 | `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008 |
+| `Cost/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
+| `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types after Lindley and Stark, TLCA 2005 |
 
 ## Audit
 

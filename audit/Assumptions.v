@@ -149,7 +149,7 @@ Print Assumptions Loquat.Fuzz.Checker.check_dec.
 
 (** * Cost *)
 
-From Loquat.Cost Require Substitution Safety Bound.
+From Loquat.Cost Require Substitution Safety Bound Determinism Normalization.
 
 Print Assumptions Loquat.Cost.Substitution.typing_subst.
 Print Assumptions Loquat.Cost.Safety.preservation.
@@ -158,3 +158,6 @@ Print Assumptions Loquat.Cost.Safety.exec_preservation.
 Print Assumptions Loquat.Cost.Safety.exec_progress.
 Print Assumptions Loquat.Cost.Safety.type_safety.
 Print Assumptions Loquat.Cost.Bound.cost_bound.
+Print Assumptions Loquat.Cost.Determinism.step_deterministic.
+Print Assumptions Loquat.Cost.Normalization.normalization.
+Print Assumptions Loquat.Cost.Normalization.exec_normalization.
