@@ -424,7 +424,14 @@ Notes.
   is sound, a partial equivalence and determines the types of its
   sides, and declarative typing with it is an instance of the generic
   interface (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
-  `DeclarativeInstance.v`). LogRel-Coq writes its checker in the
+  `DeclarativeInstance.v`). The algorithmic judgments are defined, as
+  in LogRel-Coq without Σ and identity types: typed algorithmic
+  conversion, which reduces both sides to weak-head normal form and
+  compares functions by η-expansion, and well-formedness, inference
+  and checking over any conversion (`AlgorithmicJudgments.v`,
+  `AlgorithmicInstances.v`, `AlgorithmicExamples.v`). Their soundness
+  and completeness for declarative typing are next. LogRel-Coq's
+  untyped conversion is not adapted. LogRel-Coq writes its checker in the
   partial-function monad of its support library PartialFun, which
   Loquat does not have; the checker batches decide whether to adapt
   that library or write the checker another way.

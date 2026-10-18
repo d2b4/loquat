@@ -1,0 +1,213 @@
+(** The algorithmic judgments of the MLTT core: typed algorithmic
+    conversion of types, neutrals and terms, each with a variant for
+    weak-head normal forms, and algorithmic well-formedness of contexts
+    and types, type inference and type checking, over any conversion.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/AlgorithmicJudgments.v at commit 9ca549d, its section
+    Definitions, without the rules for Σ types and identity types. Its
+    untyped conversion is left out; the instances and induction
+    principles are in MLTT.AlgorithmicInstances.
+
+    System: MLTT. Layer: algorithms.
+    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll, Stdlib.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Stdlib Require Import ssrbool.
+From Loquat.MLTT Require Import Utils.
+From Loquat.MLTT.Syntax Require Import All.
+From Loquat.MLTT Require Import GenericAll.
+
+Section Definitions.
+
+  (** We locally disable typing notations to be able to use them in the definition
+  here before declaring the right instance. *)
+  Close Scope typing_scope.
+
+(** ** Typed conversion *)
+
+  (** **** Conversion of types *)
+  Inductive ConvTypeAlg : context -> term -> term  -> Type :=
+    | typeConvRed {Γ A A' B B'} :
+      [A ⤳* A'] ->
+      [B ⤳* B'] ->
+      [Γ |- A' ≅h B'] ->
+      [Γ |- A ≅ B]
+  (** **** Conversion of types reduced to weak-head normal forms *)
+  with ConvTypeRedAlg : context -> term -> term -> Type :=
+    | typePiCongAlg {Γ A B A' B'} :
+      [ Γ |- A ≅ A'] ->
+      [ Γ ,, A |- B ≅ B'] ->
+      [ Γ |- tProd A B ≅h tProd A' B']
+    | typeUnivConvAlg {Γ} :
+      [Γ |- U ≅h U]
+    | typeNatConvAlg {Γ} :
+      [Γ |- tNat ≅h tNat]
+    | typeEmptyConvAlg {Γ} :
+      [Γ |- tEmpty ≅h tEmpty]
+    | typeNeuConvAlg {Γ M N T} :
+      whne M ->
+      whne N ->
+      [ Γ |- M ~ N ▹ T] ->
+      [ Γ |- M ≅h N]
+  (** **** Conversion of neutral terms *)
+  with ConvNeuAlg : context -> term -> term  -> term -> Type :=
+    | neuVarConvAlg {Γ n decl} :
+      in_ctx Γ n decl ->
+      [Γ |- tRel n ~ tRel n ▹ decl]
+    | neuAppCongAlg {Γ m n t u A B} :
+      [ Γ |- m ~h n ▹ tProd A B ] ->
+      [ Γ |- t ≅ u : A ] ->
+      [ Γ |- tApp m t ~ tApp n u ▹ B[t..] ]
+    | neuNatElimCong {Γ n n' P P' hz hz' hs hs'} :
+    (** Here, we know by invariant that the inferred type has to be tNat,
+    so there should be no need to check that, but with parameterized/indexed
+    inductive we need to recover informations from the neutrals to construct
+    the context for the predicate and the type of the branches. *)
+      [Γ |- n ~h n' ▹ tNat] ->
+      [Γ,, tNat |- P ≅ P'] ->
+      [Γ |- hz ≅ hz' : P[tZero..]] ->
+      [Γ |- hs ≅ hs' : elimSuccHypTy P] ->
+      [Γ |- tNatElim P hz hs n ~ tNatElim P' hz' hs' n' ▹ P[n..]]
+    | neuEmptyElimCong {Γ P P' e e'} :
+      [Γ |- e ~h e' ▹ tEmpty] ->
+      [Γ ,, tEmpty |- P ≅ P'] ->
+      [Γ |- tEmptyElim P e ~ tEmptyElim P' e' ▹ P[e..]]
+  (** **** Conversion of neutral terms at a type reduced to weak-head normal form*)
+  with ConvNeuRedAlg : context -> term -> term -> term -> Type :=
+    | neuConvRed {Γ m n A A'} :
+      [Γ |- m ~ n ▹ A] ->
+      [A ⤳* A'] ->
+      whnf A' ->
+      [Γ |- m ~h n ▹ A']
+  (** **** Conversion of terms *)
+  with ConvTermAlg : context -> term -> term -> term -> Type :=
+    | termConvRed {Γ t t' u u' A A'} :
+      [A ⤳* A'] ->
+      [t ⤳* t'] ->
+      [u ⤳* u' ] ->
+      [Γ |- t' ≅h u' : A'] ->
+      [Γ |- t ≅ u : A]
+  (** **** Conversion of terms reduced to a weak-head normal form at a reduced type *)
+  with ConvTermRedAlg : context -> term -> term -> term -> Type :=
+    | termPiCongAlg {Γ A B A' B'} :
+      [ Γ |- A ≅ A' : U] ->
+      [ Γ ,, A |- B ≅ B' : U] ->
+      [ Γ |- tProd A B ≅h tProd A' B' : U]
+    | termNatReflAlg {Γ} :
+      [Γ |- tNat ≅h tNat : U]
+    | termZeroReflAlg {Γ} :
+      [Γ |- tZero ≅h tZero : tNat]
+    | termSuccCongAlg {Γ t t'} :
+      [Γ |- t ≅ t' : tNat] ->
+      [Γ |- tSucc t ≅h tSucc t' : tNat]
+    | termEmptyReflAlg {Γ} :
+      [Γ |- tEmpty ≅h tEmpty : U]
+    | termFunConvAlg {Γ : context} {f g A B} :
+      whnf f ->
+      whnf g ->
+      [ Γ,, A |- eta_expand f ≅ eta_expand g : B] ->
+      [ Γ |- f ≅h g : tProd A B]
+    | termNeuConvAlg {Γ m n T P} :
+      [Γ |- m ~ n ▹ T] ->
+      isPosType P ->
+      [Γ |- m ≅h n : P]
+
+  where "[ Γ |- A ≅ B ]" := (ConvTypeAlg Γ A B)
+  and "[ Γ |- A ≅h B ]" := (ConvTypeRedAlg Γ A B)
+  and "[ Γ |- m ~ n ▹ T ]" := (ConvNeuAlg Γ T m n)
+  and "[ Γ |- m ~h n ▹ T ]" := (ConvNeuRedAlg Γ T m n)
+  and "[ Γ |- t ≅ u : T ]" := (ConvTermAlg Γ T t u)
+  and "[ Γ |- t ≅h u : T ]" := (ConvTermRedAlg Γ T t u)
+  and "[ t ⤳ t' ]" := (OneRedAlg t t')
+  and "[ t ⤳* t' ]" := (RedClosureAlg t t').
+
+(** ** Typing *)
+
+  (** Algorithmic typing is a parametrised by *any* conversion, so that we can use both typed and
+    untyped conversion. *)
+  Context `{ConvType}.
+
+  (** **** Type well-formation *)
+  Inductive WfTypeAlg : context -> term -> Type :=
+    | wfTypeU Γ : [ Γ |- U ]
+    | wfTypeProd {Γ A B} :
+      [Γ |- A ] ->
+      [Γ,, A |- B] ->
+      [Γ |- tProd A B]
+    | wfTypeNat {Γ} :
+      [Γ |- tNat]
+    | wfTypeEmpty {Γ} :
+        [Γ |- tEmpty]
+    | wfTypeUniv {Γ A} :
+      ~ isCanonical A ->
+      [Γ |- A ▹h U] ->
+      [Γ |- A]
+  (** **** Type inference *)
+  with InferAlg : context -> term -> term -> Type :=
+    | infVar {Γ n decl} :
+      in_ctx Γ n decl ->
+      [Γ |- tRel n ▹ decl]
+    | infProd {Γ} {A B} :
+      [ Γ |- A ▹h U] ->
+      [Γ ,, A |- B ▹h U ] ->
+      [ Γ |- tProd A B ▹ U ]
+    | infLam {Γ} {A B t} :
+      [ Γ |- A] ->
+      [ Γ ,, A |- t ▹ B ] ->
+      [ Γ |- tLambda A t ▹ tProd A B]
+    | infApp {Γ} {f a A B} :
+      [ Γ |- f ▹h tProd A B ] ->
+      [ Γ |- a ◃ A ] ->
+      [ Γ |- tApp f a ▹ B[a..] ]
+    | infNat {Γ} :
+      [Γ |- tNat ▹ U]
+    | infZero {Γ} :
+      [Γ |- tZero ▹ tNat]
+    | infSucc {Γ t} :
+      [Γ |- t ▹h tNat] ->
+      [Γ |- tSucc t ▹ tNat]
+    | infNatElim {Γ P hz hs n} :
+      [Γ |- n ▹h tNat] ->
+      [Γ,, tNat |- P] ->
+      [Γ |- hz ◃ P[tZero..]] ->
+      [Γ |- hs ◃ elimSuccHypTy P] ->
+      [Γ |- tNatElim P hz hs n ▹ P[n..]]
+    | infEmpty {Γ} :
+      [Γ |- tEmpty ▹ U]
+    | infEmptyElim {Γ P e} :
+      [Γ |- e ▹h tEmpty] ->
+      [Γ ,, tEmpty |- P ] ->
+      [Γ |- tEmptyElim P e ▹ P[e..]]
+  (** **** Inference of a type reduced to weak-head normal form*)
+  with InferRedAlg : context -> term -> term -> Type :=
+    | infRed {Γ t A A'} :
+      [Γ |- t ▹ A ] ->
+      [ A ⤳* A'] ->
+      whnf A' ->
+      [Γ |- t ▹h A']
+  (** **** Type-checking *)
+  with CheckAlg : context -> term -> term -> Type :=
+    | checkConv {Γ t A A'} :
+      [ Γ |- t ▹ A ] ->
+      conv_type Γ A A' ->
+      [ Γ |- t ◃ A' ]
+
+  where "[ Γ |- A ]" := (WfTypeAlg Γ A)
+  and "[ Γ |- t ▹ T ]" := (InferAlg Γ T t)
+  and "[ Γ |- t ▹h T ]" := (InferRedAlg Γ T t)
+  and "[ Γ |- t ◃ T ]" := (CheckAlg Γ T t).
+
+  (** Context well-formation *)
+  Inductive WfContextAlg : context -> Type :=
+  | conNilAlg : [|- ε]
+  | conConsAlg {Γ A} :
+    [|- Γ] ->
+    [ Γ |- A] ->
+    [|- Γ,, A]
+  where "[ |- Γ ]" := (WfContextAlg Γ).
+
+End Definitions.

@@ -362,6 +362,9 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/NeutralConv.v` | adapted | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`, its section `NeuConvProperties` up to `conv_neu_refl`, without the cases of projections and J |
 | `MLTT/TypingProperties/NeutralConvPER.v` | adapted | The same section from `conv_neu_sym`, without the cases of projections and J |
 | `MLTT/TypingProperties/DeclarativeInstance.v` | adapted | The same file, its module `DeclarativeTypingProperties`, without the Σ case; the conversion fields that do not mention neutral conversion proved as in `WeakDeclarativeInstance.v` |
+| `MLTT/AlgorithmicJudgments.v` | adapted | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`, without the Σ and identity rules; untyped conversion left out |
+| `MLTT/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
+| `MLTT/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
 
 ## Audit
 

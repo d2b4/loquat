@@ -124,3 +124,10 @@ Print Assumptions Loquat.MLTT.TypingProperties.NeutralConv.conv_neu_neu_inj.
 Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_typing_unique.
 Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_trans.
 Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeInstance.DeclarativeTypingProperties.DeclarativeTypingProperties.
+
+From Loquat.MLTT Require AlgorithmicInstances AlgorithmicExamples.
+
+Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoConvInduction.
+Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoTypingInduction.
+Print Assumptions Loquat.MLTT.AlgorithmicExamples.conv_tm_red_eta.
+Print Assumptions Loquat.MLTT.AlgorithmicExamples.check_app.
