@@ -30,7 +30,8 @@ Print Assumptions Loquat.STLC.Checker.has_type_dec.
 
 (** * SystemT *)
 
-From Loquat.SystemT Require Safety Determinism Normalization Canonicity.
+From Loquat.SystemT Require Safety Determinism Normalization Canonicity
+  Checker.
 
 Print Assumptions Loquat.SystemT.Substitution.typing_subst.
 Print Assumptions Loquat.SystemT.Safety.preservation.
@@ -40,3 +41,7 @@ Print Assumptions Loquat.SystemT.Determinism.step_deterministic.
 Print Assumptions Loquat.SystemT.Normalization.normalization.
 Print Assumptions Loquat.SystemT.Canonicity.canonicity.
 Print Assumptions Loquat.SystemT.Canonicity.canonicity_unique.
+Print Assumptions Loquat.SystemT.Checker.infer_sound.
+Print Assumptions Loquat.SystemT.Checker.infer_complete.
+Print Assumptions Loquat.SystemT.Checker.check_correct.
+Print Assumptions Loquat.SystemT.Checker.has_type_dec.

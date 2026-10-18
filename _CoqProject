@@ -17,4 +17,5 @@ theories/SystemT/Determinism.v
 theories/SystemT/Sigma.v
 theories/SystemT/Normalization.v
 theories/SystemT/Canonicity.v
+theories/SystemT/Checker.v
 audit/Assumptions.v
