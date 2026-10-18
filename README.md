@@ -1,21 +1,27 @@
 # Loquat
 
-Loquat is a collection of type systems, each specified in
-[Rocq](https://rocq-prover.org/) and proved correct there: type safety,
-normalization, decidable type checking, consistency, and, for systems
-that track resources, cost or numerical error, the soundness of those
-bounds. Systems may use different techniques, and the same system may
-appear in more than one variant, so that ways of proving a property
-can be compared; `docs/experiments/` records the comparisons.
+Loquat is a collection of type systems specified in
+[Rocq](https://rocq-prover.org/), each with mechanized proofs of its
+metatheory: type safety, normalization, consistency, decidable type
+checking and, for systems that bound resources, cost or numerical error,
+the soundness of the bound. Its aim is a dependent type theory for
+univalent foundations, proved under the same rules as the smaller
+systems. The smaller systems come first, so that proof techniques can be
+compared on them before the target uses them.
 
-Nearly all of these results, and many of their mechanizations, are
-the work of others; each file names the work it follows, and
-[`docs/literature.md`](docs/literature.md) collects them. The collection
-works toward a dependent type theory for univalent foundations,
-specified and proved in the same framework.
-[`docs/vision.md`](docs/vision.md) explains the aim and what every
-system shares; [`docs/system-map.md`](docs/system-map.md) lists the
-systems and the state of each property.
+Nearly all of these results, and many of their mechanizations, are the
+work of others. Each file's header names the work it follows, and
+[`docs/literature.md`](docs/literature.md) collects the papers and
+developments.
+
+To read further:
+
+- [`docs/vision.md`](docs/vision.md): the aim, the rules every system
+  shares, and the target theory.
+- [`docs/system-map.md`](docs/system-map.md): the systems and the state
+  of each property.
+- [`docs/experiments/`](docs/experiments/): comparisons of techniques
+  across variants of a system.
 
 ## Build
 
@@ -45,14 +51,12 @@ takes tens of minutes the first time. The exact versions are in
 
 ## Contents
 
-| System | Directory | Proved |
-| --- | --- | --- |
-| Simply typed λ-calculus with booleans | `theories/STLC/` | Type safety, determinism, normalization (Tait), canonicity, a type checker proved sound and complete |
-| System T: STLC with products, sums and natural numbers | `theories/SystemT/` | Type safety |
-
-[`docs/system-map.md`](docs/system-map.md) has the full list of planned
-systems and properties; `docs/sources/ledger.md` has the provenance of
-every file.
+On 2026-10-18 the collection holds two systems: the simply typed
+λ-calculus with booleans (`theories/STLC/`) and System T with products
+and sums (`theories/SystemT/`). The
+[system map](docs/system-map.md) is kept current: it records what is
+proved about each system and which systems are planned.
+`docs/sources/ledger.md` has the provenance of every file.
 
 ## License
 
