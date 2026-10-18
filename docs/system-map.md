@@ -39,7 +39,7 @@ The baseline: each property in its simplest form.
 | STLC with products, sums and natural numbers (System T, `SystemT/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with booleans, intrinsically typed (`STLC_Intrinsic/`) | present | present (by construction) | present (preservation by construction) | present (weak, CBV, Tait) | present (canonicity) | n/a | present (elaboration) |
 | STLC with booleans, scope-indexed (`STLC_Scoped/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
-| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | present (canonicity, for conversion) | n/a | absent |
+| STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | present (canonicity, for conversion) | n/a | present (synthesis into derivations) |
 
 Notes.
 - STLC also proves that call-by-value reduction is deterministic and
@@ -116,6 +116,11 @@ Notes.
   its own, where STLC's canonicity uses evaluation. That `tru` and
   `fls` are not convertible, which makes the disjunction exclusive,
   waits for uniqueness of normal forms.
+- `STLC_NbE`'s Dec is STLC's synthesizing checker, except that
+  synthesis returns the `Type`-valued derivation with the type
+  (`Checker.v`). Evaluation needs that derivation, so with the checker
+  normalization by evaluation is a function on terms, `norm`, proved to
+  return a normal form the term converts to (`norm_correct`).
 
 ## 2. Polymorphism
 
@@ -376,9 +381,11 @@ runs before the work that depends on it
   nameless variant was not built.
 - **Normalization proof technique.** STLC by normalization by evaluation
   beside the existing Tait proof. Informs how D1 to D3 prove
-  normalization (logical relation or evaluation model). Started
-  2026-10-18 with `STLC_NbE`; the note waits for it to reach STLC's
-  properties.
+  normalization (logical relation or evaluation model). Done
+  2026-10-18 with `STLC_NbE`
+  (`docs/experiments/normalization-technique.md`): NbE cost about twice
+  Tait's lines and proved a stronger statement, only its soundness half
+  was built, and D1 to D3 keep the logical relation of LogRel-Coq.
 - **Intrinsically typed syntax.** STLC with terms indexed by their type
   (`STLC_Intrinsic`), beside `STLC`. Informs whether any later
   non-dependent system, starting with System F, should use it. Done

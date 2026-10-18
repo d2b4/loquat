@@ -101,6 +101,7 @@ listed; no code adapted.
 | `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch, Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2 |
 | `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, ch. 2 |
 | `STLC_NbE/Canonicity.v` | written | Canonicity from normal forms, as in Abel, habilitation thesis, 2013; canonical forms of Pierce, TAPL lemma 9.3.4 |
+| `STLC_NbE/Checker.v` | written | As `STLC/Checker.v`: Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000; synthesis returns a derivation |
 
 ## SystemF
 

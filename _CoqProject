@@ -46,6 +46,7 @@ theories/STLC_NbE/Semantics.v
 theories/STLC_NbE/LogicalRelation.v
 theories/STLC_NbE/Normalization.v
 theories/STLC_NbE/Canonicity.v
+theories/STLC_NbE/Checker.v
 theories/SystemF/Syntax.v
 theories/SystemF/TypeSigma.v
 theories/SystemF/Typing.v
