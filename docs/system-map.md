@@ -28,11 +28,13 @@ The baseline: each property in its simplest form.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | absent |
+| STLC with booleans (`STLC/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | n/a | present |
 | STLC with products, sums and natural numbers (System T) | absent | absent | absent | absent | absent | n/a | absent |
 
-Notes. STLC also proves determinism of call-by-value reduction. Its Dec
-is a small bidirectional checker; its Cons is canonicity for booleans.
+Notes. STLC also proves determinism of call-by-value reduction and
+uniqueness of types. Its Dec is a synthesis-and-check function proved
+sound and complete (`Checker.v`); its Cons is canonicity for booleans,
+with abstractions as the canonical forms at function type.
 
 ## 2. Polymorphism
 

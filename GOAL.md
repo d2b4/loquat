@@ -15,12 +15,14 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-- System: STLC. Property: Cons (canonicity for booleans), now `absent`.
-- Files: adds `theories/STLC/Canonicity.v`; changes `_CoqProject`,
+- System: STLC. Property: Dec (decidable type checking), now `absent`.
+- Files: adds `theories/STLC/Checker.v`; changes `_CoqProject`,
   `audit/Assumptions.v`, `docs/sources/ledger.md`, `docs/system-map.md`.
-- Sources: none adapted; follows Pierce, TAPL, and Martin-Löf's
-  canonicity statement.
-- Why: STLC is the first unfinished row and Cons is its next property.
+- Sources: none adapted; follows Pierce and Turner's bidirectional
+  checking (Local Type Inference, TOPLAS 2000) for the Church-style
+  calculus.
+- Why: Dec is the last `absent` property of STLC, the first unfinished
+  row.
 
 ## Batch log
 
@@ -30,3 +32,5 @@ One line per landed batch: date, system, properties, files, commit.
   map; STLC with booleans: specification, stability, type safety,
   determinism, and normalization by Tait's method, all closed.
   Commit `7580d1f`.
+- 2026-10-18: STLC, Cons (canonicity for booleans).
+  `STLC/Canonicity.v`; `canonicity`, `canonicity_arr`. Commit `fb20b7c`.

@@ -13,7 +13,8 @@
 
 (** * STLC *)
 
-From Loquat.STLC Require Safety Determinism Normalization Canonicity.
+From Loquat.STLC Require Safety Determinism Normalization Canonicity
+  Checker.
 
 Print Assumptions Loquat.STLC.Safety.preservation.
 Print Assumptions Loquat.STLC.Safety.progress.
@@ -22,3 +23,7 @@ Print Assumptions Loquat.STLC.Determinism.step_deterministic.
 Print Assumptions Loquat.STLC.Normalization.normalization.
 Print Assumptions Loquat.STLC.Canonicity.canonicity.
 Print Assumptions Loquat.STLC.Canonicity.canonicity_arr.
+Print Assumptions Loquat.STLC.Checker.infer_sound.
+Print Assumptions Loquat.STLC.Checker.infer_complete.
+Print Assumptions Loquat.STLC.Checker.check_correct.
+Print Assumptions Loquat.STLC.Checker.has_type_dec.

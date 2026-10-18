@@ -22,9 +22,10 @@ Simply typed λ-calculus with booleans. All files original, written
 | `STLC/Sigma.v` | original | 77 | σ-calculus composition laws |
 | `STLC/Normalization.v` | original | 134 | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
 | `STLC/Canonicity.v` | original | 72 | Martin-Löf 1975 canonicity, in the form of Pierce, TAPL ch. 12 |
+| `STLC/Checker.v` | original | 127 | Bidirectional synthesis, Pierce and Turner, TOPLAS 2000 |
 
 ## Audit
 
 | File | Kind | Lines | Follows |
 | --- | --- | ---: | --- |
-| `audit/Assumptions.v` | original | 24 | — |
+| `audit/Assumptions.v` | original | 29 | — |

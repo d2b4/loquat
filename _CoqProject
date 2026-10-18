@@ -8,4 +8,5 @@ theories/STLC/Determinism.v
 theories/STLC/Sigma.v
 theories/STLC/Normalization.v
 theories/STLC/Canonicity.v
+theories/STLC/Checker.v
 audit/Assumptions.v
