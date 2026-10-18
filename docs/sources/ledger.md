@@ -340,6 +340,11 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Empty.v` | ported | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d` |
+| `MLTT/Fundamental/Definitions.v` | ported | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, its records `FundCon` to `FundSubstConv` |
+| `MLTT/Fundamental/Cases.v` | adapted | The same file, the cases from `FundConNil` to `FundTmEqFunEta`; `FundTmEqAppCong` builds its record before the term case, since `opector` leaves the goals in another order here |
+| `MLTT/Fundamental/CasesConv.v` | adapted | The same file, the cases from `FundTmEqRefl` to `FundTmEqEmptyElimCong`, without Σ and identity types; the congruences of the eliminators prove the type of the conversion by `substS` |
+| `MLTT/Fundamental/Fundamental.v` | adapted | The same file, from `Fundamental` to the end, without the Σ and identity cases |
+| `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst`; the instance `TypingSubstLogRel` stated as four lemmas |
 
 ## Audit
 

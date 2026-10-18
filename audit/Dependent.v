@@ -85,3 +85,11 @@ Print Assumptions Loquat.MLTT.Validity.Introductions.Eta.etaValid.
 Print Assumptions Loquat.MLTT.Validity.Introductions.Nat.natElimValid.
 Print Assumptions Loquat.MLTT.Validity.Introductions.Nat.natElimSuccValid.
 Print Assumptions Loquat.MLTT.Validity.Introductions.Empty.emptyElimValid.
+
+From Loquat.MLTT.Fundamental Require Fundamental.
+From Loquat.MLTT.TypingProperties Require Substitution.
+
+Print Assumptions Loquat.MLTT.Fundamental.Fundamental.Fundamental.
+Print Assumptions Loquat.MLTT.Fundamental.Fundamental.Fundamental_subst_conv.
+Print Assumptions Loquat.MLTT.TypingProperties.Substitution.tm_subst.
+Print Assumptions Loquat.MLTT.TypingProperties.Substitution.tm_conv_subst.

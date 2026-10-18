@@ -325,7 +325,7 @@ first rung on (`vision.md`).
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
+| D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | absent | absent | absent | n/a | absent |
 | D2. D1 with Σ (with η) and identity types with judgmental J | absent | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
@@ -352,12 +352,14 @@ Notes.
   upstream, so that the logical relation can later be stated once for
   declarative and algorithmic typing. LogRel-Coq's Smpl plugin is
   replaced by redefining one refolding tactic.
-- D1's Stab is `partial`: every declarative judgment is stable under
-  well-formed weakenings, by one mutual induction
-  (`TypingProperties/DeclarativeProperties.v`, `typing_wk`). Stability
-  under substitution follows, in LogRel-Coq, from the fundamental lemma
-  of the logical relation, and fills the cell when that lands. The same
-  batch adds LogRel-Coq's generic typing interface, the properties the
+- D1's Stab: every declarative judgment is stable under well-formed
+  weakenings, by one mutual induction
+  (`TypingProperties/DeclarativeProperties.v`, `typing_wk`), and under
+  well-typed substitutions, with convertible substitutions giving
+  convertible results (`TypingProperties/Substitution.v`, `ty_subst`,
+  `tm_subst`, `ty_conv_subst`, `tm_conv_subst`). Substitution follows,
+  as in LogRel-Coq, from the fundamental lemma rather than from an
+  induction on derivations. The weakening batch also adds LogRel-Coq's generic typing interface, the properties the
   logical relation assumes of a typing instance (`Generic*.v`), and
   shows that declarative typing with the weak neutral conversion is an
   instance (`TypingProperties/WeakDeclarativeInstance.v`).
@@ -381,9 +383,14 @@ Notes.
   with the recursor and its computation rules, and the empty type with
   its eliminator. These proofs use LogRel-Coq's PER tactics, written
   in Ltac2, which ships with `rocq-core` (`PERTactics.v`,
-  `Validity/ValidityTactics.v`). The fundamental lemma, which collects
-  these cases and will give Stab's substitution half, Safe, Norm and
-  Cons, is not yet adapted.
+  `Validity/ValidityTactics.v`). The fundamental lemma collects these
+  cases: every declarative judgment is valid, for any instance of the
+  generic interface, and so are well-typed and convertible
+  substitutions (`Fundamental/`, `Fundamental`, `Fundamental_subst`,
+  `Fundamental_subst_conv`). It gives Stab's substitution half; Safe,
+  Norm and Cons are its later consequences in LogRel-Coq
+  (`TypingProperties/LogRelConsequences.v` and the files it uses),
+  not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

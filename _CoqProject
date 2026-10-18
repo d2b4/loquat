@@ -209,5 +209,10 @@ theories/MLTT/Validity/Introductions/Eta.v
 theories/MLTT/Validity/Introductions/SimpleArr.v
 theories/MLTT/Validity/Introductions/Nat.v
 theories/MLTT/Validity/Introductions/Empty.v
+theories/MLTT/Fundamental/Definitions.v
+theories/MLTT/Fundamental/Cases.v
+theories/MLTT/Fundamental/CasesConv.v
+theories/MLTT/Fundamental/Fundamental.v
+theories/MLTT/TypingProperties/Substitution.v
 audit/Assumptions.v
 audit/Dependent.v
