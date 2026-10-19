@@ -331,7 +331,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | absent | absent | absent | n/a | absent |
+| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | absent | absent | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
@@ -739,6 +739,16 @@ Notes.
   `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`), with
   the cases of `tIdElimComp` in `Fundamental/CasesId.v`
   (`FundTmIdElimComp`, `FundTmEqIdElimComp`).
+- D2-W's Safe is subject reduction, as D2's: a well-typed term is
+  convertible to each term it weak-head reduces to, and likewise for
+  types (`TypingProperties/SubjectReduction.v`,
+  `subject_reduction_closed`, `subject_reduction_type_closed`). The
+  files are D2's (`TypeConstructors.v`, `TypeInjectivity.v`,
+  `ConvCtx.v` and the rest) but for the boundary lemmas
+  (`Boundary.v`, `boundary`), which lose the case of J's computation
+  rule and gain the cases of `tIdElimComp`: its type is well formed,
+  and both sides of its congruence have that type. J has no reduction,
+  so subject reduction has no case for it.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

@@ -6,8 +6,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/LogRelConsequences.v at commit 9ca549d,
-    its section Subst and the instance TypingSubstLogRel, stated here
-    as four lemmas instead of an instance of the class TypingSubst.
+    its section Subst and the instance TypingSubstLogRel, exported
+    here instead of local.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
     Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -15,6 +15,7 @@
     MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.DeclarativeInduction,
     MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId_WeakJ.TypingProperties.WeakDeclarativeInstance,
+    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
     MLTTSigmaId_WeakJ.LogicalRelation, MLTTSigmaId_WeakJ.LogicalRelation.Properties,
     MLTTSigmaId_WeakJ.Validity.Validity, MLTTSigmaId_WeakJ.Validity.Irrelevance,
     MLTTSigmaId_WeakJ.Validity.Induction, MLTTSigmaId_WeakJ.Fundamental.Definitions,
@@ -28,7 +29,7 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
-  WeakDeclarativeInstance.
+  WeakDeclarativeInstance PropertiesDefinition.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Irrelevance Induction.
 From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Definitions Fundamental.
@@ -80,20 +81,11 @@ Import WeakDeclarativeTypingProperties WeakDeclarativeTypingData.
 
 End Subst.
 
-(** The four parts, stated for the declarative judgments. *)
+(** The four parts, as an instance of the class [TypingSubst]: its fields
+    [ty_subst], [tm_subst], [ty_conv_subst] and [tm_conv_subst] are then
+    the lemmas for the declarative judgments. *)
 
-Lemma ty_subst {Γ Δ σ A} :
-  [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A] -> [Δ |- A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma tm_subst {Γ Δ σ A t} :
-  [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t : A] -> [Δ |- t[σ] : A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma ty_conv_subst {Γ Δ σ σ' A B} :
-  [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- A ≅ B] -> [Δ |- A[σ] ≅ B[σ']].
-Proof. intros; now eapply _typing_subst. Qed.
-
-Lemma tm_conv_subst {Γ Δ σ σ' A t u} :
-  [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- t ≅ u : A] -> [Δ |- t[σ] ≅ u[σ'] : A[σ]].
-Proof. intros; now eapply _typing_subst. Qed.
+#[export, refine] Instance TypingSubstLogRel : TypingSubst de := {}.
+Proof.
+  all: intros ; now eapply _typing_subst.
+Qed.

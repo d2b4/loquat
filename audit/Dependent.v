@@ -467,6 +467,16 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Substitution.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.Fundamental.Fundamental.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.Fundamental.Fundamental_subst_conv.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.tm_subst.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.tm_conv_subst.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution._typing_subst.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.TypingSubstLogRel.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.CasesId.FundTmEqIdElimComp.
+
+From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Boundary ConvCtx TypeConstructors
+  SubjectReduction.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Boundary.boundary.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.ConvCtx.stability.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.ConvCtx.idElimMotiveCtxConv.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.TypeConstructors._ty_conv_inj.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction.subject_reduction_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction.subject_reduction_type_closed.
