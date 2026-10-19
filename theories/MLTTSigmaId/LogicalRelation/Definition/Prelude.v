@@ -1,9 +1,10 @@
 (** The structures the logical relation of D2 is built from:
     reducibility relations as graphs, and access to the weak-head
     normal forms of reducible types and terms. Packs of term
-    equalities, their adequacy and the hint database logrel are generic
-    over the terms and come from LibLogRel.LogRelPrelude, which this
-    file re-exports.
+    equalities, their adequacy, the hint database logrel and the
+    classes of access to normal forms are generic over the terms and
+    come from LibLogRel.LogRelPrelude, which this file re-exports; the
+    classes are named here for this system's terms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -45,15 +46,10 @@ Set Polymorphic Inductive Cumulativity.
 
 (** ** Uniform interface to access the wh normal form of type/term reducibility relations *)
 
-Class WhRedTyRel `{ta : tag} `{WfType ta} `{RedType ta} `{ConvType ta} Γ (P : term -> term -> Type) := {
-  whredtyL : forall {A B}, P A B -> [Γ |- A ↘ ] ;
-  whredtyR : forall {A B}, P A B -> [Γ |- B ↘ ] ;
-  whredty_conv : forall {A B} (h : P A B), [Γ |-[ta] (whredtyL h).(tyred_whnf) ≅ (whredtyR h).(tyred_whnf)] ;
-}.
+(** The classes are generic over the terms and come from
+    LibLogRel.LogRelPrelude; they are named here for this system's
+    terms and normal forms. *)
 
-Class WhRedTm `{ta : tag} `{Typing ta} `{RedTerm ta} Γ A (P : term -> Type) := whredtm : forall {t}, P t -> [Γ |- t ↘ A ].
-Class WhRedTmRel `{ta : tag} `{Typing ta} `{RedTerm ta} `{ConvTerm ta} Γ A (P : term -> term -> Type) := {
-  whredtmL : forall {t u}, P t u -> [Γ |- t ↘ A ] ;
-  whredtmR : forall {t u}, P t u -> [Γ |- u ↘ A ] ;
-  whredtm_conv : forall {t u} (h : P t u), [Γ |- (whredtmL h).(tmred_whnf) ≅ (whredtmR h).(tmred_whnf) : A] ;
-}.
+Notation WhRedTyRel := (LogRelPrelude.WhRedTyRel (term := term) (isType := isType)).
+Notation WhRedTm := (LogRelPrelude.WhRedTm (term := term) (whnf := whnf)).
+Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).

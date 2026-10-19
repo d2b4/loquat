@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 17 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 18 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -88,7 +88,8 @@ map leaves open. Remove a line when the work it names lands.
   typing and conversion at a class are `LibLogRel/GenericJudgments.v`,
   and the classes themselves, `class`, are in `JudgmentNotations.v`.
   The packs of term equalities of the logical relation and their
-  adequacy, shared by D1, D2 and D2-W, are `LibLogRel/LogRelPrelude.v`, and
+  adequacy, shared by D1, D2 and D2-W, and the classes of access to
+  their weak-head normal forms are `LibLogRel/LogRelPrelude.v`, and
   the properties of well-formed contexts, `WfContextProperties`, and
   the meta-conversion lemmas are `LibLogRel/GenericProperties.v`; the bundles of a reduction with its
   weak-head normal form are in `GenericJudgments.v`, taking the
