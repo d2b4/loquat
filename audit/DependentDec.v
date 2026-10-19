@@ -1,0 +1,153 @@
+(** The headline theorems of the dependent ladder's algorithms, each
+    checked for axioms: D1's Dec, and the typed against untyped
+    conversion experiment run on D1.
+
+    Source: Written here.
+
+    System: audit. Layer: audit.
+    Dependencies: the headline files of the algorithms of the systems
+    in section 6 of the system map.
+
+    License: MIT. *)
+
+(** [scripts/check_assumptions.sh] compiles every file in [audit/] and
+    fails unless every [Print Assumptions] prints "Closed under the
+    global context". The other properties of the ladder are in
+    [Dependent.v]; this file is split from it to keep both under the
+    size limit. *)
+
+(** * MLTT (D1), algorithms *)
+
+From Loquat.MLTT.TypingProperties Require NeutralConv NeutralConvPER
+  DeclarativeInstance.
+
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConv.neu_inj_conv_neu.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConv.conv_neu_neu_inj.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_typing_unique.
+Print Assumptions Loquat.MLTT.TypingProperties.NeutralConvPER.conv_neu_trans.
+Print Assumptions Loquat.MLTT.TypingProperties.DeclarativeInstance.DeclarativeTypingProperties.DeclarativeTypingProperties.
+
+From Loquat.MLTT Require AlgorithmicInstances AlgorithmicExamples.
+
+Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoConvInduction.
+Print Assumptions Loquat.MLTT.AlgorithmicInstances.AlgoTypingInduction.
+Print Assumptions Loquat.MLTT.AlgorithmicExamples.conv_tm_red_eta.
+Print Assumptions Loquat.MLTT.AlgorithmicExamples.check_app.
+
+From Loquat.MLTT.Algorithmic Require BundledConv ConvSoundness TypingSoundness
+  Soundness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.BundledConv.algo_conv_discipline.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvSoundness.algo_conv_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvSoundness.bn_conv_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.algo_typing_sound_generic.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.algo_infer_unique.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingSoundness.bn_typing_sound.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_conv_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_conv_tm_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_wf_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_infer_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.algo_check_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.Soundness.bn_conv_beta.
+
+From Loquat.MLTT.Algorithmic Require ConvWeakening ConvProperties ConvConv
+  ConvConvAlgo.
+
+Print Assumptions Loquat.MLTT.Algorithmic.ConvWeakening.algo_conv_wk.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvWeakening.algo_conv_shift.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvProperties.algo_conv_wh.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvProperties.algo_conv_det.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvProperties.algo_conv_tm_ty.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvConv.bundled_conv_conv.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvConvAlgo.algo_conv_conv.
+
+From Loquat.MLTT.Algorithmic Require ConvSymmetry ConvTransitivity.
+
+Print Assumptions Loquat.MLTT.Algorithmic.ConvSymmetry.algo_conv_sym.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvTransitivity.algo_conv_trans.
+
+From Loquat.MLTT.Algorithmic Require ConvInstances ConvNeuInstance
+  IntermediateInstance ConvCompleteness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTypeAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTermAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvNeuInstance.AlgorithmicConvProperties.ConvNeuAlgProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.IntermediateInstance.IntermediateTypingProperties.IntermediateTypingProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.ConvImpliesLogRel.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.TypingImpliesLogRel.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.bni_conv_complete.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.ConvCompleteness.algo_conv_tm_complete_closed.
+
+From Loquat.MLTT.Algorithmic Require TypingWeakening TypingShapes
+  AlgorithmicInstance TypingCompleteness.
+
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_wk.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_shift.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingWeakening.algo_typing_det.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.algo_typing_small_large.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_U.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_nat.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_empty.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_prod.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingShapes.infer_U_ty.
+Print Assumptions Loquat.MLTT.Algorithmic.AlgorithmicInstance.AlgorithmicTypingProperties.AlgorithmicTypingProperties.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.bn_typing_complete.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_wf_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.algo_check_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.TypingCompleteness.type_uniqueness.
+
+From Loquat.MLTT.TypingProperties Require DeepNormDefinition
+  DeepNormProperties.
+From Loquat.MLTT.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_ren.
+Print Assumptions Loquat.MLTT.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_tm_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_ty_closed.
+
+From Loquat.MLTT.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTT.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTT.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTT.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_ty_dec_closed.
+Print Assumptions Loquat.MLTT.Checker.ConvDecisionClosed.conv_tm_dec_closed.
+
+From Loquat.MLTT.Checker Require TypingDecision Decidability.
+
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.term_eq_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.in_ctx_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision.check_dec.
+Print Assumptions Loquat.MLTT.Checker.TypingDecision._typing_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_infer_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_wf_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.algo_check_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.typing_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.well_typed_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ctx_dec.
+
+From Loquat.MLTT Require UntypedConversion.
+From Loquat.MLTT.Algorithmic Require UConvInvariants UConvSoundness
+  UConvStrengthening UConvCompleteness.
+
+Print Assumptions Loquat.MLTT.UntypedConversion.uconv_beta.
+Print Assumptions Loquat.MLTT.UntypedConversion.uconv_eta.
+Print Assumptions Loquat.MLTT.UntypedConversion.algo_uconv_wh.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_sound_decl.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvSoundness.uconv_tm_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvStrengthening.algo_uconv_str.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.bundled_conv_uconv.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.uconv_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.uconv_tm_complete_closed.

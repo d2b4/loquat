@@ -402,6 +402,8 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Checker/Decidability.v` | written | LogRel-Coq `theories/Decidability.v` at `9ca549d`, its function `check`, here `typing_dec`; the other decisions written here |
 | `MLTT/Algorithmic/UConvInvariants.v` | adapted | LogRel-Coq `theories/Algorithmic/UntypedConvSoundness.v` at `9ca549d`, its section `PremisePreserve`, without the lemmas used only for termination and the Σ and identity cases |
 | `MLTT/Algorithmic/UConvSoundness.v` | adapted | The same file, its section `UConvSound`, without the Σ and identity cases; the closed corollaries written here |
+| `MLTT/Algorithmic/UConvStrengthening.v` | adapted | LogRel-Coq `theories/Algorithmic/Strengthening.v` at `9ca549d`, its section `UConvStr`, without the Σ and identity cases |
+| `MLTT/Algorithmic/UConvCompleteness.v` | adapted | LogRel-Coq `theories/Algorithmic/UntypedTypedConv.v` at `9ca549d`, its section `TypedToUntyped`, without the Σ and identity cases; the closed corollaries written here |
 
 ## Audit
 
@@ -409,3 +411,4 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | --- | --- | --- |
 | `audit/Assumptions.v` | written | — |
 | `audit/Dependent.v` | written | — |
+| `audit/DependentDec.v` | written | — |

@@ -41,7 +41,8 @@ work by others, and each file's header credits the work it follows.
 - No `Axiom`, `Parameter`, `Conjecture` or `Admitted` in `theories/`,
   except an `Admitted` carrying the `TODO: stuck` marker. Every
   headline theorem is listed in an audit file (`audit/Assumptions.v`,
-  or `audit/Dependent.v` for the dependent ladder) and must depend
+  or `audit/Dependent.v` and `audit/DependentDec.v` for the dependent
+  ladder) and must depend
   on no axioms (`Print Assumptions` reports "Closed under the global
   context"); `make verify` checks this.
 - Every new `.v` file needs a `(** ... *)` header, an entry in

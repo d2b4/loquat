@@ -8,7 +8,8 @@ on `main` updates the cells it changed.
 **States.**
 
 - `present`: proved without axioms and listed in an audit file
-  (`audit/Assumptions.v`, or `audit/Dependent.v` for section 6).
+  (`audit/Assumptions.v`, or `audit/Dependent.v` and
+  `audit/DependentDec.v` for section 6).
 - `partial`: proved for a fragment, or with a `TODO: stuck` stub; the
   notes say which.
 - `absent`: not started.
@@ -466,8 +467,8 @@ Notes.
   `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
   `algo_check_complete_closed`); so types are unique up to conversion
   (`type_uniqueness`). Deep normalisation follows (Norm above), which
-  the checker's termination proof needs. LogRel-Coq's untyped
-  conversion is not adapted.
+  the checker's termination proof needs. Untyped
+  conversion is in a note below.
 - D1's checker is written another way than LogRel-Coq's, which is a
   set of functions in the partial-function monad of its support
   library PartialFun, with separate proofs of termination, soundness
@@ -502,6 +503,13 @@ Notes.
   needs only a few invariants beyond the typed ones, for the
   abstraction rules and the neutral eliminators, since it reuses the
   typed invariants at the types the declarative side provides.
+  Conversely, a bundled typed algorithmic conversion is an untyped one,
+  and so is a declarative conversion
+  (`Algorithmic/UConvCompleteness.v`, `bundled_conv_uconv`,
+  `uconv_tm_complete_closed`). The η rule of typed conversion compares
+  the applications of both sides to a fresh variable, so the proof
+  strengthens untyped conversion, removing a variable that neither
+  side uses (`Algorithmic/UConvStrengthening.v`, `algo_uconv_str`).
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
@@ -560,8 +568,8 @@ runs before the work that depends on it
 - **Typed against untyped conversion.** A small dependent system both
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
   Started 2026-10-18 on D1 itself, whose algorithmic typing is
-  parametric in its conversion: untyped conversion and its soundness
-  are done; completeness, typing over it and its decision remain,
+  parametric in its conversion: untyped conversion, its soundness and
+  its completeness are done; typing over it and its decision remain,
   before the note in `docs/experiments/`.
 - **Judgmental against weak J.** D2-W beside D2. Informs the
   conservativity question in the section 6 notes; no decision waits on
