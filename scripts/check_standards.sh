@@ -26,6 +26,7 @@ declare -A SYSTEM_IMPORTS=(
     [Session]=""
     [MLTT]=""
     [MLTTSigmaId]="MLTT"
+    [MLTTUniverses]="MLTT"
 )
 
 status=0

@@ -328,7 +328,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
@@ -697,6 +697,29 @@ Notes.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
+- D3's Spec is D2's, restated in `MLTTUniverses/` (ledger section
+  MLTTUniverses), with LogRel-Coq's universe à la Russell replaced by
+  Tarski universes written here (decided 2026-10-18 by the batch that
+  wrote them, as this note leaves the encoding to D3). Each level
+  `l : nat` has a universe `U l`, which is a type and not a term. Its
+  terms are codes: `cNat l`, `cEmpty l`, `cU l j` for `j < l`, and
+  `cProd`, `cSig` and `cId`, whose levels are those of their parts;
+  base codes carry their level so that every term has one type up to
+  conversion. Decoding `tEl` turns a code into a type, and the lift
+  `cLift` takes a code of `U l` to one of `U (S l)`. Decoding and lifts
+  are eliminators of the universes: they compute on every code, by
+  weak-head reduction and by conversion rules
+  (`Syntax/UntypedReduction.v`, `DeclarativeTyping.v`), and the
+  decoding of a lifted neutral code reduces to the decoding of the
+  code, so that `El (lift a) ≅ El a` for every code `a`, variables
+  included. Reduction stays deterministic (`ored_det`): that rule fires
+  only on a neutral, and a neutral decoding is one of a neutral that is
+  not a lift (`isLift`, `Syntax/NormalForms.v`). Cumulativity is by
+  lifts, not by subtyping. Examples cover each judgment, the
+  polymorphic identity and the decoding of a lifted variable
+  (`Examples.v`, `ty_poly_id`, `conv_el_lift`). Stab is next: weakening
+  by induction, then D2's generic interface with a neutral case for
+  decodings.
 - D4's Norm and Dec carry over from D3, because univalence and
   resizing are variables in the context, and assumptions in the context
   do not change those proofs. D4's Cons is different: consistency with

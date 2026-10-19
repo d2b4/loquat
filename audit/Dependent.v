@@ -263,3 +263,19 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.algo_conv_dno
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_tm_closed.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_ty_closed.
+
+(** * MLTTUniverses (D3) *)
+
+From Loquat.MLTTUniverses Require Syntax.All DeclarativeInduction Examples.
+
+Print Assumptions Loquat.MLTTUniverses.Syntax.NormalForms.whne_uniq.
+Print Assumptions Loquat.MLTTUniverses.Syntax.NormalFormsRen.whne_ren.
+Print Assumptions Loquat.MLTTUniverses.Syntax.UntypedReduction.ored_det.
+Print Assumptions Loquat.MLTTUniverses.Syntax.UntypedReduction.whred_det.
+Print Assumptions Loquat.MLTTUniverses.Syntax.UntypedReductionLemmas.credalg_str.
+Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction.WfDeclInduction.
+Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction._termGen.
+Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction.neutral_ty_inv.
+Print Assumptions Loquat.MLTTUniverses.Examples.ty_poly_id.
+Print Assumptions Loquat.MLTTUniverses.Examples.conv_el_lift.
+Print Assumptions Loquat.MLTTUniverses.Examples.neu_conv_lift.
