@@ -1,6 +1,5 @@
-# Loquat build entry points. The Rocq rules themselves are generated from
-# _CoqProject by `rocq makefile` into Makefile.rocq; this file only wraps
-# that and the toolchain scripts.
+# Loquat build entry points. dune builds the theories (dune-project and
+# theories/dune); this file only wraps it and the toolchain scripts.
 
 ROOT_DIR := $(abspath .)
 OPAM_SWITCH ?= $(ROOT_DIR)
@@ -11,17 +10,13 @@ else
 OPAM_EXEC ?=
 endif
 
-ROCQ_MAKEFILE := Makefile.rocq
-
 .PHONY: all build setup toolchain-check verify lock clean distclean
 
 all: build
 
-build: $(ROCQ_MAKEFILE)
-	$(OPAM_EXEC) $(MAKE) -f $(ROCQ_MAKEFILE)
-
-$(ROCQ_MAKEFILE): _CoqProject
-	$(OPAM_EXEC) rocq makefile -f _CoqProject -o $(ROCQ_MAKEFILE)
+# -j4 keeps the build within the memory cap of the machines it runs on.
+build:
+	$(OPAM_EXEC) dune build -j4
 
 setup:
 	./scripts/setup.sh
@@ -37,8 +32,7 @@ verify: toolchain-check build
 	OPAM_SWITCH='$(OPAM_SWITCH)' ./scripts/check_assumptions.sh
 
 clean:
-	-$(OPAM_EXEC) $(MAKE) -f $(ROCQ_MAKEFILE) clean 2>/dev/null
-	find theories audit -name '*.vo' -o -name '*.vos' -o -name '*.vok' -o -name '*.glob' -o -name '*.aux' | xargs rm -f
+	$(OPAM_EXEC) dune clean
 
 distclean: clean
-	rm -f $(ROCQ_MAKEFILE) $(ROCQ_MAKEFILE).conf .$(ROCQ_MAKEFILE).d .lia.cache .nia.cache
+	rm -f .lia.cache .nia.cache

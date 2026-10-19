@@ -6,15 +6,23 @@ for judgments, `Type` for syntax. No axioms are loaded, so the
 metalanguage assumes less than some of the object theories studied
 here, such as D4 with univalence.
 
-**One namespace.** The logical root is `Loquat`, mapped from `theories/`
-by the `-Q theories Loquat` line in `_CoqProject`. A file at
-`theories/A/B.v` is `Loquat.A.B`. The only other line is
-`-Q audit Loquat.Audit`, for the assumption audit.
+**One namespace.** The logical root is `Loquat`, the theory that
+`theories/dune` declares over `theories/` and its subdirectories
+(`include_subdirs qualified`). A file at `theories/A/B.v` is
+`Loquat.A.B`. The audit files under `audit/` are `Loquat.Audit`.
 
-**One build.** `rocq makefile` generates `Makefile.rocq` from
-`_CoqProject`; the top-level `Makefile` wraps it and the scripts. Every
-`.v` file under `theories/` and `audit/` is listed in `_CoqProject`, so
-editors, coq-lsp and the build agree on the file set.
+**One build.** dune builds every `.v` file under `theories/`
+(`dune-project`, `theories/dune`), rebuilding only what changed and
+dropping the output of a deleted file; the top-level `Makefile` wraps it
+and the scripts. Build one file with
+`opam exec --switch=. -- dune build theories/<Dir>/<File>.vo`. The audit
+files are compiled by `scripts/check_assumptions.sh` against dune's
+output. `_CoqProject` lists no files: its two lines point coq-lsp and
+other editors at `_build/default/theories` and at `audit/`. Compile
+scratch or truncated copies in a temporary directory outside the
+repository, with those flags and the `_build` path made absolute, never
+with `rocq compile` on a file under `theories/` or `audit/`, since dune
+refuses to build while a `.vo` or `.glob` sits beside a source.
 
 **A new dependency** goes into `loquat.opam` with an exact version,
 into the pin list in `scripts/verify_toolchain.sh`, and into the

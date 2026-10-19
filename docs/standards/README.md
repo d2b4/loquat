@@ -11,7 +11,7 @@ experiments in
 
 | Rule set | Document | Checked by script |
 | --- | --- | --- |
-| One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins, `_CoqProject` listing) |
+| One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins) |
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Partly (header fields, size, whitespace) |
 | Systems, variants, libraries and translations, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table) |
 | Binder representations to choose from | [binders.md](binders.md) | No (guidance) |

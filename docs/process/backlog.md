@@ -35,3 +35,12 @@ map leaves open. Remove a line when the work it names lands.
   decision of 2026-10-19). The decision allows sharing and orders no
   refactor; planning weighs this against the map's gaps, and systems
   written from now on prefer sharing where it fits.
+- 2026-10-19: the build moved to dune, but `AGENTS.md` (and so
+  `CLAUDE.md`) still describes the old one: compiling one file with
+  `rocq compile -Q theories Loquat`, an entry in `_CoqProject` for every
+  new file, and `Makefile.rocq` among the files not to edit. The batch
+  that moved the build left the agent instructions for the owner to
+  edit: build one file with
+  `opam exec --switch=. -- dune build theories/<Dir>/<File>.vo`, list
+  no files in `_CoqProject`, and never run `rocq compile` on a file under
+  `theories/` or `audit/` (`docs/standards/foundation-and-build.md`).

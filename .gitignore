@@ -1,10 +1,10 @@
 # Project-local OPAM switch
 /_opam
 
-# Generated build rules
-/Makefile.rocq
-/Makefile.rocq.conf
-/.Makefile.rocq.d
+# dune's build directory
+/_build/
+
+# Tactic caches
 /.lia.cache
 /.nia.cache
 

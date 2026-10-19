@@ -8,7 +8,7 @@ These steps add a system, or one property of an existing system.
    record the commit in the ledger.
 2. **Write the header first.** Create `theories/<System>/<File>.v` with
    the header docstring that `docs/standards/file-layout.md` describes,
-   add the file to `_CoqProject`, and add its ledger row.
+   and add its ledger row. dune finds the file without a listing.
 3. **Specification before metatheory.** For a new system, write syntax,
    typing and reduction or equality, with an `Example` for each
    judgment, and compile before stating any theorem.
@@ -25,9 +25,9 @@ These steps add a system, or one property of an existing system.
    `docs/experiments/` when the variant reaches the properties of the
    system it is compared with.
 8. **Run `make verify`**, then the review checklist. Commit the files,
-   `_CoqProject`, the ledger rows, the audit lines and the updated map
-   cells in one commit whose message carries the plan, with "Current
-   batch" in `GOAL.md` cleared to `(none)`.
+   the ledger rows, the audit lines and the updated map cells in one
+   commit whose message carries the plan, with "Current batch" in
+   `GOAL.md` cleared to `(none)`.
 
 If a proof stalls after several attempts, commit it as a stub, so the
 next session starts from the stuck point: keep its `Admitted` with the
