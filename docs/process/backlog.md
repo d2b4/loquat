@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 10 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 11 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -81,7 +81,9 @@ map leaves open. Remove a line when the work it names lands.
   `SubstitutionLaws.v`; the functions AutoSubst generates for each
   system's terms (`subst_term`, `upRen_term_term`, `up_term_term`) are
   passed as arguments, so that the statements name them as the
-  systems' goals do. What is left of `AutoSubst/Extra.v`,
+  systems' goals do. The tactic `renToWk` is `LibLogRel/RenToWk.v`,
+  which each system's `GenericTypingRenToWk.v` applies to its
+  `ren_term` and `upRen_term_term`. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
