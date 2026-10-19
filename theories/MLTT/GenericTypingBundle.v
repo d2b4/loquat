@@ -1,8 +1,10 @@
 (** The properties a typing instance of the MLTT core must have for the
     logical relation, second part: neutral conversion and typed
     reduction, and the class that bundles them all. The properties of
-    typed reduction of types are generic over the terms and come from
-    LibLogRel.RedTypeProperties, which this file re-exports.
+    typed reduction of types, and those of typed reduction of terms
+    that mention no term constructor, are generic over the terms and
+    come from LibLogRel.RedTypeProperties and
+    LibLogRel.RedTermBaseProperties, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -11,7 +13,8 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
-    MLTT.Syntax.All, LibLogRel.RedTypeProperties, Stdlib.
+    MLTT.Syntax.All, LibLogRel.RedTypeProperties,
+    LibLogRel.RedTermBaseProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -19,16 +22,21 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties.
-From Loquat.LibLogRel Require Export RedTypeProperties.
+From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties.
 
-(** The properties of typed reduction of types are generic over the
-    terms and come from LibLogRel.RedTypeProperties, which this file
-    re-exports; the class is named here for this system's terms,
-    universe and untyped reduction. *)
+(** The properties of typed reduction of types, and those of typed
+    reduction of terms that mention no term constructor, are generic
+    over the terms and come from LibLogRel.RedTypeProperties and
+    LibLogRel.RedTermBaseProperties, which this file re-exports; the
+    classes are named here for this system's terms, universe and
+    untyped reduction. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
     (term := term) (U := U) (red := RedClosureAlg) (ta := ta)).
+Notation RedTermBaseProperties ta :=
+  (Loquat.LibLogRel.RedTermBaseProperties.RedTermBaseProperties
+    (term := term) (red := RedClosureAlg) (ta := ta)).
 
 Section GenericTyping.
 
@@ -63,10 +71,6 @@ Section GenericTyping.
 
   Class RedTermProperties :=
   {
-    redtm_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t ⤳* u : A] -> [Δ |- t⟨ρ⟩ ⤳* u⟨ρ⟩ : A⟨ρ⟩] ;
-    redtm_sound {Γ A t u} : [Γ |- t ⤳* u : A] -> [t ⤳* u] ;
-    redtm_ty_src {Γ A t u} : [Γ |- t ⤳* u : A] -> [Γ |- t : A] ;
     redtm_beta {Γ A B t u} :
       [ Γ |- A ] ->
       [ Γ ,, A |- t : B ] ->
@@ -97,15 +101,6 @@ Section GenericTyping.
       [ Γ,, tEmpty |- P ] ->
       [ Γ |- n ⤳* n' : tEmpty ] ->
       [ Γ |- tEmptyElim P n ⤳* tEmptyElim P n' : P[n..] ];
-    redtm_conv {Γ t u A A'} :
-      [Γ |- t ⤳* u : A] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- t ⤳* u : A'] ;
-    redtm_refl {Γ A t } :
-      [ Γ |- t : A] ->
-      [Γ |- t ⤳* t : A] ;
-    redtm_trans {Γ : context} {A} ::
-      Transitive (red_tm Γ A) ;
   }.
 
 End GenericTyping.
@@ -127,6 +122,7 @@ Class GenericTypingProperties `(ta : tag)
   convtm_prop :: ConvTermProperties ;
   convne_prop :: ConvNeuProperties ;
   redty_prop :: RedTypeProperties ta ;
+  redtm_base_prop :: RedTermBaseProperties ta ;
   redtm_prop :: RedTermProperties ;
 }.
 

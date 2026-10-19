@@ -56,9 +56,9 @@ Module AlgorithmicTypingProperties.
     repeat match goal with | H : context [bn] |- _ => destruct H end ;
     econstructor ; try assumption.
 
-  #[export, refine] Instance RedTermAlgProperties
+  #[export, refine] Instance RedTermBaseAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    RedTermProperties (ta := bn) := {}.
+    RedTermBaseProperties bn := {}.
   Proof.
     - intros_bn.
       2: now apply credalg_wk.
@@ -67,6 +67,21 @@ Module AlgorithmicTypingProperties.
       now eapply typing_wk.
     - intros * [? []]; assumption.
     - now intros * [].
+    - intros_bn.
+      eapply algo_conv_sound in bun_conv_ty ; tea.
+      econstructor ; tea.
+      now etransitivity.
+    - intros_bn.
+      all: now econstructor.
+    - red. intros_bn.
+      2: now etransitivity.
+      now econstructor.
+  Qed.
+
+  #[export, refine] Instance RedTermAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    RedTermProperties (ta := bn) := {}.
+  Proof.
     - intros_bn.
       2: apply redalg_one_step; now constructor.
       econstructor ; tea.
@@ -186,15 +201,6 @@ Module AlgorithmicTypingProperties.
       eapply typing_subst1 ; tea.
       eapply TermRefl; eapply wfTermConv; refold; [|now symmetry].
       econstructor; now eapply inf_conv_decl.
-    - intros_bn.
-      eapply algo_conv_sound in bun_conv_ty ; tea.
-      econstructor ; tea.
-      now etransitivity.
-    - intros_bn.
-      all: now econstructor.
-    - red. intros_bn.
-      2: now etransitivity.
-      now econstructor.
   Qed.
 
   #[export, refine] Instance RedTypeAlgProperties

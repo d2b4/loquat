@@ -27,14 +27,15 @@ Section GenericConsequences.
   `{!WfContextProperties} `{!WfTypeProperties}
   `{!TypingProperties} `{!ConvTypeProperties}
   `{!ConvTermProperties} `{!ConvNeuProperties}
-  `{!RedTypeProperties ta} `{!RedTermProperties}.
+  `{!RedTypeProperties ta} `{!RedTermBaseProperties ta}
+  `{!RedTermProperties}.
 
   #[local] Hint Resolve tyr_wf_l tmr_wf_l : gen_typing.
   #[local] Hint Resolve redty_wk redty_term redty_refl redtm_wk redtm_app redtm_refl | 2 : gen_typing.
   #[local] Hint Resolve redtm_beta redtm_natElimZero redtm_natElimSucc | 2 : gen_typing.
   #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
-  #[local] Hint Resolve redtm_red | 2 : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
+  #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
 
   (** *** Derived typing, reduction and conversion judgements *)
 

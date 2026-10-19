@@ -124,17 +124,22 @@ Module NfTyping.
   + intros * ? []; split; now constructor.
   Qed.
 
-  #[export, refine] Instance RedTermNfProperties : RedTermProperties (ta := nf) := {}.
+  #[export, refine] Instance RedTermBaseNfProperties : RedTermBaseProperties nf := {}.
   Proof.
   all: try now (intros; apply redalg_one_step; constructor).
   + intros; now apply credalg_wk.
   + intros; eassumption.
   + now constructor.
+  + intros; assumption.
+  + intros; reflexivity.
+  Qed.
+
+  #[export, refine] Instance RedTermNfProperties : RedTermProperties (ta := nf) := {}.
+  Proof.
+  all: try now (intros; apply redalg_one_step; constructor).
   + intros; now apply redalg_app.
   + intros; now apply redalg_natElim.
   + intros; now apply redalg_natEmpty.
-  + intros; assumption.
-  + intros; reflexivity.
   Qed.
 
   #[export, refine] Instance RedTypeNfProperties : RedTypeProperties nf := {}.

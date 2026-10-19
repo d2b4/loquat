@@ -2,7 +2,8 @@
     well-typed reduction. Conversion up to equality of indices is
     generic over the terms and comes from LibLogRel.GenericProperties,
     which this file re-exports; the first lemmas on well-formed
-    reduction of types come from LibLogRel.RedTypeProperties.
+    reduction come from LibLogRel.RedTypeProperties and
+    LibLogRel.RedTermBaseProperties.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -31,30 +32,18 @@ Section GenericConsequences.
   `{!WfContextProperties} `{!WfTypeProperties}
   `{!TypingProperties} `{!ConvTypeProperties}
   `{!ConvTermProperties} `{!ConvNeuProperties}
-  `{!RedTypeProperties ta} `{!RedTermProperties}.
+  `{!RedTypeProperties ta} `{!RedTermBaseProperties ta}
+  `{!RedTermProperties}.
 
   (** *** Properties of well-typed reduction *)
-
-  Lemma tmr_wf_l {Γ t u A} : [Γ |- t :⤳*: u : A] -> [Γ |- t : A].
-  Proof.
-    intros []; now eapply redtm_ty_src.
-  Qed.
 
   #[local] Hint Resolve tyr_wf_l tmr_wf_l : gen_typing.
   #[local] Hint Resolve redty_wk redty_term redty_refl redtm_wk redtm_app redtm_refl | 2 : gen_typing.
   #[local] Hint Resolve redtm_beta redtm_natElimZero redtm_natElimSucc | 2 : gen_typing.
   #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
 
-  Lemma redtm_red {Γ t u A} :
-      [Γ |- t ⤳* u : A] ->
-      [t ⤳* u].
-  Proof.
-    intros ?%redtm_sound.
-    assumption.
-  Qed.
-
-  #[local] Hint Resolve redtm_red | 2 : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
+  #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
 
   Lemma redtywf_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
       [|- Δ ] -> [Γ |- A :⤳*: B] -> [Δ |- A⟨ρ⟩ :⤳*: B⟨ρ⟩].
@@ -76,10 +65,6 @@ Section GenericConsequences.
       [|- Δ ] -> [Γ |- t :⤳*: u : A] -> [Δ |- t⟨ρ⟩ :⤳*: u⟨ρ⟩ : A⟨ρ⟩].
   Proof.  intros ? []; constructor; gen_typing. Qed.
 
-  Definition redtmwf_red {Γ t u A} :
-    [Γ |- t :⤳*: u : A] -> [t ⤳* u].
-  Proof. intros []; now eapply redtm_red. Qed.
-
   Definition redtmwf_conv {Γ} {t u A B} :
       [Γ |- t :⤳*: u : A] ->
       [Γ |- A ≅ B ] ->
@@ -88,18 +73,6 @@ Section GenericConsequences.
     intros [wfl red] ?.
     constructor.
     all: gen_typing.
-  Qed.
-
-  Lemma redtmwf_refl {Γ a A} : [Γ |- a : A] -> [Γ |- a :⤳*: a : A].
-  Proof.
-    constructor; tea.
-    now apply redtm_refl.
-  Qed.
-
-  #[global]
-  Instance redtmwf_trans {Γ A} : Transitive (TermRedWf Γ A). (*fun t u => [Γ |- t :⤳*: u : A]*)
-  Proof.
-    intros ??? [] []; unshelve econstructor; try etransitivity; tea.
   Qed.
 
   Definition convty_wfexp {Γ A A' B B'} :

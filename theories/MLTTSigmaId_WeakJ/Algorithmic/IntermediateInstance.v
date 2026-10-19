@@ -52,9 +52,9 @@ Module IntermediateTypingProperties.
   Export IntermediateConvProperties.
   Import AlgorithmicConvProperties.
 
-  #[export, refine] Instance RedTermIntProperties
+  #[export, refine] Instance RedTermBaseIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    RedTermProperties (ta := bni) := {}.
+    RedTermBaseProperties bni := {}.
   Proof.
     all: unfold_bni.
     - intros * ? [].
@@ -63,6 +63,25 @@ Module IntermediateTypingProperties.
       + now eapply credalg_wk.
     - intros * []; assumption.
     - now intros * [].
+    - intros * [] [].
+      econstructor ; tea.
+      econstructor ; tea.
+      now eapply algo_conv_sound in bun_conv_ty.
+    - intros.
+      split.
+      + boundary.
+      + assumption.
+      + reflexivity.
+    - red ; intros * [] [].
+      econstructor ; tea.
+      now etransitivity.
+  Qed.
+
+  #[export, refine] Instance RedTermIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    RedTermProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - intros; constructor.
       + boundary.
       + econstructor ; tea.
@@ -128,18 +147,6 @@ Module IntermediateTypingProperties.
       1: reflexivity.
       econstructor; eauto.
       now constructor.
-    - intros * [] [].
-      econstructor ; tea.
-      econstructor ; tea.
-      now eapply algo_conv_sound in bun_conv_ty.
-    - intros.
-      split.
-      + boundary.
-      + assumption.
-      + reflexivity.
-    - red ; intros * [] [].
-      econstructor ; tea.
-      now etransitivity.
   Qed.
 
   #[export, refine] Instance RedTypeIntProperties
