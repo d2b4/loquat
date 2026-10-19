@@ -35,3 +35,13 @@ map leaves open. Remove a line when the work it names lands.
   decision of 2026-10-19). The decision allows sharing and orders no
   refactor; planning weighs this against the map's gaps, and systems
   written from now on prefer sharing where it fits.
+- 2026-10-19: planning finds no gap in the map that can be started.
+  With D2-W's Dec present (12070f3), every row of sections 1 to 5 and
+  the rows D1, D2 and D2-W are finished, and the "Judgmental against
+  weak J" experiment is written up. What remains waits on the owner:
+  the NumFuzz row on a floating-point model (Flocq's license), and
+  every open cell of D3, D4 and D5 on the choice of D3's logical
+  relation (the lines above), since D4's and D5's stability under
+  substitution, and the cells after it, need that relation. The
+  deduplication of `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is
+  the one candidate left, and it fills no cell.
