@@ -1,6 +1,9 @@
 (** The properties a typing instance of D2-W must have for the
     logical relation, first part: context and type formation, typing,
     and conversion of types and terms.
+    The properties of well-formed contexts are generic over the terms
+    and come from LibLogRel.GenericProperties, which this file
+    re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -8,7 +11,7 @@
     tIdElimComp is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
+    Dependencies: LibLogRel.GenericProperties, MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -16,6 +19,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping.
+From Loquat.LibLogRel Require Export GenericProperties.
 
 (** ** Properties of the abstract interface *)
 
@@ -24,18 +28,6 @@ Section GenericTyping.
   Context `{ta : tag}
     `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
-
-  Class WfContextProperties :=
-  {
-    wfc_nil : [|- ε ] ;
-    wfc_cons {Γ} {A} : [|- Γ] -> [Γ |- A] -> [|- Γ,,A];
-    wfc_wft {Γ A} : [Γ |- A] -> [|- Γ];
-    wfc_ty {Γ A t} : [Γ |- t : A] -> [|- Γ];
-    wfc_convty {Γ A B} : [Γ |- A ≅ B] -> [|- Γ];
-    wfc_convtm {Γ A t u} : [Γ |- t ≅ u : A] -> [|- Γ];
-    wfc_redty {Γ A B} : [Γ |- A ⤳* B] -> [|- Γ];
-    wfc_redtm {Γ A t u} : [Γ |- t ⤳* u : A] -> [|- Γ];
-  }.
 
   Class WfTypeProperties :=
   {

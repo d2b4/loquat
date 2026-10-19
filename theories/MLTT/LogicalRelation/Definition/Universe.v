@@ -67,7 +67,7 @@ Module URedTy.
 
   Arguments URedTy {_ _ _}.
 
-  Definition wfCtx  `{WfContextProperties}  {l} {Γ : context} {A B : term} : URedTy l Γ A B -> [|- Γ].
+  Definition wfCtx  `{WfContextProperties (term := term)}  {l} {Γ : context} {A B : term} : URedTy l Γ A B -> [|- Γ].
   Proof. intros []; timeout 1 gen_typing. Qed.
 
   Definition whredL `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :

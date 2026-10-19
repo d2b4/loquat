@@ -272,6 +272,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/RenToWk.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the tactics `renToWk0` and `renToWk`; moved from the five copies of `GenericTypingRenToWk.v` on 2026-10-19, taking the renaming function and the lifting of renamings as arguments |
 | `LibLogRel/GenericJudgments.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the judgments bundled with their side conditions (`TypeConvWf` to `TermRedWf`), `WellSubst`, `ConvSubst`, `ConvCtx`, `well_subst_ext`, `well_typed`, and `WellClass` to `ConvClass`, with `well_typed_well_formed` and `well_formed_well_typed`; moved from the five copies of `GenericTyping.v` and `GenericConsequences.v` on 2026-10-19, generic over the terms and their substitution, `well_subst_ext` proved from the substitution laws |
 | `LibLogRel/LogRelPrelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`: the hint database `logrel`, `LRPack`, `LRPackAdequate` and `LRAdequate`; moved from the copies in D1, D2 and D2-W on 2026-10-19, generic over the terms, the type of the reducibility relation written out in place of `RedRel` |
+| `LibLogRel/GenericProperties.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: `WfContextProperties` and its hints, generic over the terms; moved from the copies of `GenericTypingProperties.v` and `GenericTypingBundle.v` in D1, D2, D2-W, D3 and D5 on 2026-10-19 |
 
 ## MLTT
 
@@ -311,7 +312,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTT/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
 | `MLTT/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions; `isWfPair` removed; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
-| `MLTT/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion, without Σ and identity types |
+| `MLTT/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion, without Σ and identity types; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v` |
 | `MLTT/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
 | `MLTT/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
 | `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
@@ -483,7 +484,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTTSigmaId/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
 | `MLTTSigmaId/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, with `isWfPair`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
-| `MLTTSigmaId/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion |
+| `MLTTSigmaId/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v` |
 | `MLTTSigmaId/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
 | `MLTTSigmaId/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
 | `MLTTSigmaId/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
@@ -664,7 +665,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation; the generation data of the codes and `el_ty_inv` written here |
 | `MLTTUniverses/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here, and the rules of the universes |
 | `MLTTUniverses/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, as adapted for D2; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
-| `MLTTUniverses/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion; the properties of the universes, codes and decodings, which replace the Russell universe's, written here |
+| `MLTTUniverses/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion; the properties of the universes, codes and decodings, which replace the Russell universe's, written here; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v` |
 | `MLTTUniverses/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints; the neutral conversion of lifts and the reductions of decoding and lifts written here |
 | `MLTTUniverses/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
 | `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; `redtywf_el` written here; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
@@ -731,7 +732,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Examples.v` | written | `MLTTUniverses/Examples.v`, unchanged but for its imports |
 | `MLTTTarget/ExamplesUnitBoolSum.v` | written | The rules of unit, booleans, sums and their codes in `MLTTTarget/DeclarativeTyping.v` |
 | `MLTTTarget/GenericTyping.v` | adapted | `MLTTUniverses/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
-| `MLTTTarget/GenericTypingProperties.v` | adapted | `MLTTUniverses/GenericTypingProperties.v`, from the same file; the fields of unit, booleans, sums and their codes written here |
+| `MLTTTarget/GenericTypingProperties.v` | adapted | `MLTTUniverses/GenericTypingProperties.v`, from the same file; the fields of unit, booleans, sums and their codes written here; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v` |
 | `MLTTTarget/GenericTypingBundle.v` | adapted | `MLTTUniverses/GenericTypingBundle.v`, from the same file; the neutral conversion and reductions of the eliminators of booleans and sums, and the reductions of decoding and lifts of the new codes, written here |
 | `MLTTTarget/GenericTypingRenToWk.v` | adapted | `MLTTUniverses/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
 | `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
@@ -787,7 +788,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/DeclarativeInduction.v` | adapted | `MLTTSigmaId/DeclarativeInduction.v`, from the same file; the generation data of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Examples.v` | written | `MLTTSigmaId/Examples.v`, with the examples of identity types replaced by those of weak J |
 | `MLTTSigmaId_WeakJ/GenericTyping.v` | adapted | `MLTTSigmaId/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
-| `MLTTSigmaId_WeakJ/GenericTypingProperties.v` | adapted | `MLTTSigmaId/GenericTypingProperties.v`, from the same file; the typing field of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/GenericTypingProperties.v` | adapted | `MLTTSigmaId/GenericTypingProperties.v`, from the same file; the typing field of `tIdElimComp` written here; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v` |
 | `MLTTSigmaId_WeakJ/GenericTypingBundle.v` | adapted | `MLTTSigmaId/GenericTypingBundle.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/GenericTypingRenToWk.v` | adapted | `MLTTSigmaId/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
 | `MLTTSigmaId_WeakJ/GenericConsequences.v` | adapted | `MLTTSigmaId/GenericConsequences.v`, from the same file; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |

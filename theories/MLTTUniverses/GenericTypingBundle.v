@@ -231,10 +231,7 @@ Class GenericTypingProperties `(ta : tag)
 }.
 
 (** Hints for gen_typing *)
-(* Priority 0 *)
-#[export] Hint Resolve wfc_wft wfc_ty wfc_convty wfc_convtm wfc_redty wfc_redtm : gen_typing.
 (* Priority 2 *)
-#[export] Hint Resolve wfc_nil wfc_cons | 2 : gen_typing.
 #[export] Hint Resolve wft_wk wft_U wft_nat wft_empty wft_prod wft_sig wft_Id | 2 : gen_typing.
 #[export] Hint Resolve ty_wk ty_var ty_lam ty_app ty_zero ty_succ ty_natElim ty_emptyElim ty_pair ty_fst ty_snd ty_refl ty_IdElim ty_cU ty_cNat ty_cEmpty ty_cProd ty_cSig ty_cId ty_cLift | 2 : gen_typing.
 #[export] Hint Resolve convty_wk convty_uni convty_nat convty_empty convty_prod convty_sig convty_Id | 2 : gen_typing.
