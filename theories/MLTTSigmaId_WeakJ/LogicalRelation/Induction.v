@@ -84,7 +84,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     (forall (Γ : context) (A B : term) (neA : [Γ ||-ne A ≅ B]),
       P (LRne rec neA)) ->
 
-    (forall (Γ : context) (A B : term) (ΠA : PiRedTyPack@{j} Γ A B) (HAad : PiRedTyAdequate (LR rec) ΠA),
+    (forall (Γ : context) (A B : term) (ΠA : (LogRelPi.PiRedTyPack@{j} (term := term) (Prod := tProd)) Γ A B) (HAad : PiRedTyAdequate (LR rec) ΠA),
       PolyHyp P Γ ΠA HAad (P (LRPi rec ΠA HAad))) ->
 
     (forall Γ A B (NA : [Γ ||-Nat A ≅ B]), P (LRNat rec NA)) ->
