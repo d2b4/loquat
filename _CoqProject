@@ -384,6 +384,13 @@ theories/MLTTSigmaId/Validity/Introductions/Sigma.v
 theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v
 theories/MLTTSigmaId/Validity/Introductions/Id.v
 theories/MLTTSigmaId/Validity/Introductions/IdElim.v
+theories/MLTTSigmaId/Fundamental/Definitions.v
+theories/MLTTSigmaId/Fundamental/Cases.v
+theories/MLTTSigmaId/Fundamental/CasesConv.v
+theories/MLTTSigmaId/Fundamental/CasesSig.v
+theories/MLTTSigmaId/Fundamental/CasesId.v
+theories/MLTTSigmaId/Fundamental/Fundamental.v
+theories/MLTTSigmaId/TypingProperties/Substitution.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

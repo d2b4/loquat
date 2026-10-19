@@ -218,3 +218,11 @@ Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Id.IdValidU.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Id.reflValid.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.IdElim.IdElimValid.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.IdElim.IdElimReflValid.
+
+From Loquat.MLTTSigmaId.Fundamental Require Fundamental.
+From Loquat.MLTTSigmaId.TypingProperties Require Substitution.
+
+Print Assumptions Loquat.MLTTSigmaId.Fundamental.Fundamental.Fundamental.
+Print Assumptions Loquat.MLTTSigmaId.Fundamental.Fundamental.Fundamental_subst_conv.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution.tm_subst.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution.tm_conv_subst.

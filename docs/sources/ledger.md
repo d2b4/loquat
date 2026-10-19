@@ -531,6 +531,13 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Validity/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, its section `PairRed` |
 | `MLTTSigmaId/Validity/Introductions/Id.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, up to `idElimMotiveScons2Red` |
 | `MLTTSigmaId/Validity/Introductions/IdElim.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, from `IdElimValid` to the end, with the section's context restated |
+| `MLTTSigmaId/Fundamental/Definitions.v` | ported | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, its records `FundCon` to `FundSubstConv` |
+| `MLTTSigmaId/Fundamental/Cases.v` | adapted | The same file, the cases from `FundConNil` to `FundTmEqFunEta`, as in `MLTT/Fundamental/Cases.v` |
+| `MLTTSigmaId/Fundamental/CasesConv.v` | adapted | The same file, the cases from `FundTmEqRefl` to `FundTmEqEmptyElimCong`, as in `MLTT/Fundamental/CasesConv.v` |
+| `MLTTSigmaId/Fundamental/CasesSig.v` | ported | The same file, the cases from `FundTySig` to `FundTmEqSndBeta` |
+| `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
+| `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
+| `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst`; the instance `TypingSubstLogRel` stated as four lemmas |
 
 ## Audit
 

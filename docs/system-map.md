@@ -327,7 +327,7 @@ first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
@@ -541,17 +541,18 @@ Notes.
   several premises to a line, so that they fit in one file of at most
   250 lines. `Examples.v` has an example of each judgment, among them
   η for pairs and J on `refl` (`conv_pair_eta`, `conv_idelim_refl`).
-- D2's Stab is `partial`, as D1's was at the same stage: every
-  declarative judgment is stable under well-formed weakenings
-  (`TypingProperties/DeclarativeProperties.v`, `typing_wk`), and the
+- D2's Stab: every declarative judgment is stable under well-formed
+  weakenings (`TypingProperties/DeclarativeProperties.v`, `typing_wk`),
+  and under well-typed substitutions, with convertible substitutions
+  giving convertible results (`TypingProperties/Substitution.v`,
+  `ty_subst`, `tm_subst`, `ty_conv_subst`, `tm_conv_subst`), from the
+  fundamental lemma as in D1. The
   generic typing interface (`Generic*.v`) and the weak declarative
   instance (`TypingProperties/WeakDeclarativeInstance.v`) are D1's with
   the fields for Σ and identity types kept. The mutual induction does
   not fit in one file with the new cases, so the cases for the terms
   and term conversions of Σ and identity types are lemmas over global
   predicates (`TypingProperties/WeakeningCases.v`), applied by name.
-  Stability under substitution waits for the fundamental lemma, as in
-  D1.
 - D2's logical relation is defined (`LogicalRelation/Definition/`), as
   D1's with LogRel-Coq's cases for Σ types, through the same
   polynomial packs as Π types (`Sig.v`), and for identity types, whose
@@ -579,8 +580,13 @@ Notes.
   from `MLTT` (`Validity/ValidityTactics.v`), and the rules for Σ types,
   the projections, pairs and η (`Sigma.v`, `SigmaPair.v`), and for
   identity types, `refl`, J and J's computation rule on `refl`
-  (`Id.v`, `IdElim.v`, `IdElimReflValid`). The fundamental lemma is not
-  yet adapted.
+  (`Id.v`, `IdElim.v`, `IdElimReflValid`). The fundamental lemma
+  collects these cases, D1's and those of Σ and identity types
+  (`Fundamental/CasesSig.v`, `CasesId.v`), which upstream's proofs
+  give unchanged: every declarative judgment is valid, and so are
+  well-typed and convertible substitutions (`Fundamental/Fundamental.v`,
+  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`). Safe,
+  Norm and Cons, its later consequences, are not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
