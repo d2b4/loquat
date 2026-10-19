@@ -1,0 +1,20 @@
+(** The generic typing interface of D2 in one import, as LogRel-
+    Coq's single file provides it.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/GenericTyping.v at commit 9ca549d. That file is split here
+    into the files this one exports.
+
+    System: MLTTSigmaId. Layer: semantic metatheory.
+    Dependencies: MLTTSigmaId.GenericTyping, MLTTSigmaId.GenericTypingProperties,
+    MLTTSigmaId.GenericTypingBundle, MLTTSigmaId.GenericTypingRenToWk,
+    MLTTSigmaId.GenericConsequences, MLTTSigmaId.GenericDerived,
+    MLTTSigmaId.GenericDerivedComp, MLTTSigmaId.GenericDeterminism.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTTSigmaId Require Export GenericTyping GenericTypingProperties
+  GenericTypingBundle GenericTypingRenToWk GenericConsequences
+  GenericDerived GenericDerivedComp GenericDeterminism.

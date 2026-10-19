@@ -131,3 +131,16 @@ Print Assumptions Loquat.MLTTSigmaId.DeclarativeInduction._termGen.
 Print Assumptions Loquat.MLTTSigmaId.Examples.conv_pair_eta.
 Print Assumptions Loquat.MLTTSigmaId.Examples.conv_idelim_refl.
 Print Assumptions Loquat.MLTTSigmaId.Examples.neu_conv_idelim.
+
+From Loquat.MLTTSigmaId.TypingProperties Require DeclarativeProperties
+  DeclarativeBoundaries WeakDeclarativeInstance Examples.
+From Loquat.MLTTSigmaId Require GenericDeterminism.
+
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeclarativeProperties.typing_wk.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeclarativeBoundaries.boundary_tm_conv_ctx.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeclarativeBoundaries.redtmdecl_wk.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
+Print Assumptions Loquat.MLTTSigmaId.GenericDeterminism.redtmwf_det.
+Print Assumptions Loquat.MLTTSigmaId.GenericDeterminism.isWfPair_isPair.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Examples.ty_pair_wk.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Examples.conv_pair_eta_wk.

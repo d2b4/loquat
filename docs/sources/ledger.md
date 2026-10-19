@@ -450,6 +450,20 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
 | `MLTTSigmaId/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTTSigmaId/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
+| `MLTTSigmaId/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, with `isWfPair` |
+| `MLTTSigmaId/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion |
+| `MLTTSigmaId/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
+| `MLTTSigmaId/GenericTypingRenToWk.v` | ported | The same file, the `renToWk` tactic |
+| `MLTTSigmaId/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction |
+| `MLTTSigmaId/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; the section's local hints restated |
+| `MLTTSigmaId/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
+| `MLTTSigmaId/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction, with `isWfPair_isPair` |
+| `MLTTSigmaId/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
+| `MLTTSigmaId/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`, the cases of `typing_wk` for the terms and term conversions of Σ and identity types, stated as lemmas over global predicates; the context of J's motive factored into one lemma |
+| `MLTTSigmaId/TypingProperties/DeclarativeProperties.v` | adapted | The same file, stability under weakening, the cases in `WeakeningCases.v` applied by name |
+| `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
+| `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface |
+| `MLTTSigmaId/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 
 ## Audit
 
