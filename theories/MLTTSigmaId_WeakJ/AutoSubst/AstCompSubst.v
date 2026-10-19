@@ -1,0 +1,210 @@
+(** Composition of two substitutions on D2-W terms, and the composition
+    laws.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/AutoSubst/Ast.v at commit 9ca549d, which Autosubst 2 (Stark,
+    Schäfer and Kaiser, Autosubst 2: Reasoning with Multi-sorted de Bruijn
+    Terms and Vector Substitutions, CPP 2019) generated; this file is its
+    fifth part. The module wrapper is removed. The cases of tIdElimComp are
+    written here.
+
+    System: MLTTSigmaId_WeakJ. Layer: syntax.
+    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    MLTTSigmaId_WeakJ.AutoSubst.Ast, MLTTSigmaId_WeakJ.AutoSubst.AstSubst,
+    MLTTSigmaId_WeakJ.AutoSubst.AstExt, MLTTSigmaId_WeakJ.AutoSubst.AstComp, Stdlib.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Stdlib Require Import Setoid Morphisms Relation_Definitions.
+From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Ast AstSubst AstExt AstComp.
+
+Lemma up_subst_subst_term_term (sigma : nat -> term) (tau_term : nat -> term)
+  (theta : nat -> term)
+  (Eq : forall x, funcomp (subst_term tau_term) sigma x = theta x) :
+  forall x,
+  funcomp (subst_term (up_term_term tau_term)) (up_term_term sigma) x =
+  up_term_term theta x.
+Proof.
+exact (fun n =>
+       match n with
+       | S n' =>
+           eq_trans
+             (compRenSubst_term shift (up_term_term tau_term)
+                (funcomp (up_term_term tau_term) shift) (fun x => eq_refl)
+                (sigma n'))
+             (eq_trans
+                (eq_sym
+                   (compSubstRen_term tau_term shift
+                      (funcomp (ren_term shift) tau_term) (fun x => eq_refl)
+                      (sigma n'))) (ap (ren_term shift) (Eq n')))
+       | O => eq_refl
+       end).
+Qed.
+
+Fixpoint compSubstSubst_term (sigma_term : nat -> term)
+(tau_term : nat -> term) (theta_term : nat -> term)
+(Eq_term : forall x,
+           funcomp (subst_term tau_term) sigma_term x = theta_term x)
+(s : term) {struct s} :
+subst_term tau_term (subst_term sigma_term s) = subst_term theta_term s :=
+  match s with
+  | tRel s0 => Eq_term s0
+  | tSort s0 => congr_tSort (eq_refl s0)
+  | tProd s0 s1 =>
+      congr_tProd
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s1)
+  | tLambda s0 s1 =>
+      congr_tLambda
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s1)
+  | tApp s0 s1 =>
+      congr_tApp
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+  | tNat => congr_tNat
+  | tZero => congr_tZero
+  | tSucc s0 =>
+      congr_tSucc
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+  | tNatElim s0 s1 s2 s3 =>
+      congr_tNatElim
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s2)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s3)
+  | tEmpty => congr_tEmpty
+  | tEmptyElim s0 s1 =>
+      congr_tEmptyElim
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+  | tSig s0 s1 =>
+      congr_tSig
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s1)
+  | tPair s0 s1 s2 s3 =>
+      congr_tPair
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term (up_term_term sigma_term)
+           (up_term_term tau_term) (up_term_term theta_term)
+           (up_subst_subst_term_term _ _ _ Eq_term) s1)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s2)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s3)
+  | tFst s0 =>
+      congr_tFst
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+  | tSnd s0 =>
+      congr_tSnd
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+  | tId s0 s1 s2 =>
+      congr_tId
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s2)
+  | tRefl s0 s1 =>
+      congr_tRefl
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+  | tIdElim s0 s1 s2 s3 s4 s5 =>
+      congr_tIdElim
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+        (compSubstSubst_term (up_term_term (up_term_term sigma_term))
+           (up_term_term (up_term_term tau_term))
+           (up_term_term (up_term_term theta_term))
+           (up_subst_subst_term_term _ _ _
+              (up_subst_subst_term_term _ _ _ Eq_term)) s2)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s3)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s4)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s5)
+  | tIdElimComp s0 s1 s2 s3 =>
+      congr_tIdElimComp
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s0)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s1)
+        (compSubstSubst_term (up_term_term (up_term_term sigma_term))
+           (up_term_term (up_term_term tau_term))
+           (up_term_term (up_term_term theta_term))
+           (up_subst_subst_term_term _ _ _
+              (up_subst_subst_term_term _ _ _ Eq_term)) s2)
+        (compSubstSubst_term sigma_term tau_term theta_term Eq_term s3)
+  end.
+
+Lemma renRen_term (xi_term : nat -> nat) (zeta_term : nat -> nat) (s : term)
+  :
+  ren_term zeta_term (ren_term xi_term s) =
+  ren_term (funcomp zeta_term xi_term) s.
+Proof.
+exact (compRenRen_term xi_term zeta_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma renRen'_term_pointwise (xi_term : nat -> nat) (zeta_term : nat -> nat)
+  :
+  pointwise_relation _ eq (funcomp (ren_term zeta_term) (ren_term xi_term))
+    (ren_term (funcomp zeta_term xi_term)).
+Proof.
+exact (fun s => compRenRen_term xi_term zeta_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma renSubst_term (xi_term : nat -> nat) (tau_term : nat -> term)
+  (s : term) :
+  subst_term tau_term (ren_term xi_term s) =
+  subst_term (funcomp tau_term xi_term) s.
+Proof.
+exact (compRenSubst_term xi_term tau_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma renSubst_term_pointwise (xi_term : nat -> nat) (tau_term : nat -> term)
+  :
+  pointwise_relation _ eq (funcomp (subst_term tau_term) (ren_term xi_term))
+    (subst_term (funcomp tau_term xi_term)).
+Proof.
+exact (fun s => compRenSubst_term xi_term tau_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma substRen_term (sigma_term : nat -> term) (zeta_term : nat -> nat)
+  (s : term) :
+  ren_term zeta_term (subst_term sigma_term s) =
+  subst_term (funcomp (ren_term zeta_term) sigma_term) s.
+Proof.
+exact (compSubstRen_term sigma_term zeta_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma substRen_term_pointwise (sigma_term : nat -> term)
+  (zeta_term : nat -> nat) :
+  pointwise_relation _ eq
+    (funcomp (ren_term zeta_term) (subst_term sigma_term))
+    (subst_term (funcomp (ren_term zeta_term) sigma_term)).
+Proof.
+exact (fun s => compSubstRen_term sigma_term zeta_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma substSubst_term (sigma_term : nat -> term) (tau_term : nat -> term)
+  (s : term) :
+  subst_term tau_term (subst_term sigma_term s) =
+  subst_term (funcomp (subst_term tau_term) sigma_term) s.
+Proof.
+exact (compSubstSubst_term sigma_term tau_term _ (fun n => eq_refl) s).
+Qed.
+
+Lemma substSubst_term_pointwise (sigma_term : nat -> term)
+  (tau_term : nat -> term) :
+  pointwise_relation _ eq
+    (funcomp (subst_term tau_term) (subst_term sigma_term))
+    (subst_term (funcomp (subst_term tau_term) sigma_term)).
+Proof.
+exact (fun s =>
+       compSubstSubst_term sigma_term tau_term _ (fun n => eq_refl) s).
+Qed.

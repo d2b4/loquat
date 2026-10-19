@@ -331,7 +331,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
+| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | absent | absent | absent | absent | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
@@ -689,11 +689,23 @@ Notes.
   (`IdElimReflValid`, `FundTmEqIdElimRefl`). These were read at commit
   `9ca549d`, the head of its default branch, on 2026-10-18.
 - D2-W has weak J: J's computation rule on `refl` holds as a
-  propositional equality, not a judgmental one. Building it means
-  removing the rule at each of those levels, adding a term for the
-  propositional computation rule with its own typing rule and validity
-  case, and rechecking the checker's completeness proof. It is listed
-  last so that the ladder comes first.
+  propositional equality, not a judgmental one. It is listed last so
+  that the ladder comes first.
+- D2-W's Spec is D2's, restated in `MLTTSigmaId_WeakJ/` (ledger section
+  MLTTSigmaId_WeakJ) without J's computation rule (decided 2026-10-19 by
+  the batch that wrote it). J has no reduction, so it is a neutral term
+  whatever its last argument, and its neutral conversion compares that
+  argument by conversion. A new term `tIdElimComp A x P hr`, also
+  neutral, has type `tId P[tRefl A x .: x..] (tIdElim A x P hr x (tRefl
+  A x)) hr`, with its typing, congruence and neutral conversion rules
+  (`DeclarativeTyping.v`, `DeclarativeInstances.v`). `Examples.v` shows
+  that J on `refl` is neutral and does not reduce
+  (`nored_idelim_refl`), and types the computation term
+  (`ty_idelim_comp`). Closed neutral terms now exist, so D2-W's Cons
+  cannot follow D2's argument that no neutral term is closed;
+  canonicity in D2's sense fails (J on `refl` at `ℕ` is a closed
+  neutral of `ℕ`), and consistency needs another route, such as
+  translating D2-W into D2.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

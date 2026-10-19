@@ -352,3 +352,23 @@ Print Assumptions Loquat.MLTTTarget.AxiomsWeakening.ty_resize_axiom.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
+
+(** * MLTTSigmaId_WeakJ (D2-W) *)
+
+From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction
+  Examples.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.NormalForms.whne_uniq.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.NormalForms.isId_uniq.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.NormalFormsRen.whne_ren.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.UntypedReduction.ored_det.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.UntypedReduction.whred_det.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Syntax.UntypedReductionLemmas.credalg_str.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.DeclarativeInduction.WfDeclInduction.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.DeclarativeInduction._termGen.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.conv_pair_eta.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.nored_idelim_refl.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.ty_idelim_comp.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.conv_idelim_comp.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.neu_conv_idelim.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.neu_conv_idelim_comp.

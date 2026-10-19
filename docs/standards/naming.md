@@ -9,7 +9,8 @@ the correspondence stays visible.
 `Session`, `MLTT`, `MLTTSigmaId` for D2, MLTT with Σ and identity
 types, `MLTTUniverses` for D3, D2 with a hierarchy of universes,
 `MLTTUnivalence` for D4 and `MLTTTarget` for D5, the target. A variant
-adds an underscore and a suffix for its technique, such as `STLC_LN` ([systems-and-layers.md](systems-and-layers.md)).
+adds an underscore and a suffix for its technique, such as `STLC_LN` ([systems-and-layers.md](systems-and-layers.md))
+or `MLTTSigmaId_WeakJ` for D2-W, D2 with weak J.
 
 **Files** are `PascalCase.v`, named after their subject:
 `Syntax`, `Typing`, `Substitution`, `Sigma`, `Safety`, `LogicalRelation`,
