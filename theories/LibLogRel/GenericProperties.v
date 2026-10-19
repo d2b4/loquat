@@ -1,24 +1,28 @@
 (** The properties of the abstract typing interface of the systems built
     from LogRel-Coq that mention the terms only through contexts and the
     judgment classes of LibLogRel.JudgmentNotations: those of
-    well-formed contexts. Each system's GenericTypingProperties.v
-    re-exports them, and its GenericTypingProperties class bundles them
-    with the properties that mention its term constructors.
+    well-formed contexts, and conversion up to equality of indices,
+    which needs no property. Each system's GenericTypingProperties.v
+    re-exports them, and its GenericTypingProperties class bundles the
+    first with the properties that mention its term constructors.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: WfContextProperties and
-    its hints. Moved here from the copies of GenericTypingProperties.v
-    and GenericTypingBundle.v in MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ,
+    its hints, and the meta-conversion lemmas typing_meta_conv to
+    redtmwf_meta_conv_ty. Moved here from the copies of
+    GenericTypingProperties.v, GenericTypingBundle.v and
+    GenericConsequences.v in MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ,
     MLTTUniverses and MLTTTarget.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations.
+    Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,
+    LibLogRel.GenericJudgments.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Tactics JudgmentNotations.
+From Loquat.LibLogRel Require Import Tactics JudgmentNotations GenericJudgments.
 
 (** Contexts as the systems write them. *)
 Local Notation "'ε'" := (@nil _).
@@ -44,6 +48,53 @@ Section GenericTyping.
     wfc_redty {Γ A B} : [Γ |- A ⤳* B] -> [|- Γ];
     wfc_redtm {Γ A t u} : [Γ |- t ⤳* u : A] -> [|- Γ];
   }.
+
+  (** *** Meta-conversion *)
+  (** Similar to conversion, but using a meta-level equality rather
+  than a conversion *)
+
+  Lemma typing_meta_conv (Γ : list term) (t A A' : term) :
+    [Γ |- t : A] ->
+    A' = A ->
+    [Γ |- t : A'].
+  Proof.
+    now intros ? ->.
+  Qed.
+
+  Lemma convtm_meta_conv (Γ : list term) (t u u' A A' : term) :
+    [Γ |- t ≅ u : A] ->
+    A' = A ->
+    u' = u ->
+    [Γ |- t ≅ u' : A'].
+  Proof.
+    now intros ? -> ->.
+  Qed.
+
+  Lemma convne_meta_conv (Γ : list term) (t u u' A A' : term) :
+    [Γ |- t ~ u : A] ->
+    A' = A ->
+    u' = u ->
+    [Γ |- t ~ u' : A'].
+  Proof.
+    now intros ? -> ->.
+  Qed.
+
+  Lemma redtm_meta_conv (Γ : list term) (t u u' A A' : term) :
+    [Γ |- t ⤳* u : A] ->
+    A' = A ->
+    u' = u ->
+    [Γ |- t ⤳* u' : A'].
+  Proof.
+    now intros ? -> ->.
+  Qed.
+
+  Lemma redtmwf_meta_conv_ty (Γ : list term) (t u A A' : term) :
+    [Γ |- t :⤳*: u : A] ->
+    A' = A ->
+    [Γ |- t :⤳*: u : A'].
+  Proof.
+    now intros ? ->.
+  Qed.
 
 End GenericTyping.
 

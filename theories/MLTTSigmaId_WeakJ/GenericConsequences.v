@@ -1,12 +1,15 @@
 (** First consequences of the generic typing interface of D2-W:
-    conversion up to equality of indices, and well-typed reduction.
+    well-typed reduction. Conversion up to equality of indices is
+    generic over the terms and comes from LibLogRel.GenericProperties,
+    which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.GenericTypingProperties,
+    Dependencies: LibLogRel.GenericProperties, MLTTSigmaId_WeakJ.GenericTyping,
+    MLTTSigmaId_WeakJ.GenericTypingProperties,
     MLTTSigmaId_WeakJ.GenericTypingBundle, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -15,6 +18,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping GenericTypingProperties GenericTypingBundle.
+From Loquat.LibLogRel Require Export GenericProperties.
 
 (** ** Easy consequences of the previous properties. *)
 
@@ -27,53 +31,6 @@ Section GenericConsequences.
   `{!TypingProperties} `{!ConvTypeProperties}
   `{!ConvTermProperties} `{!ConvNeuProperties}
   `{!RedTypeProperties} `{!RedTermProperties}.
-
-  (** *** Meta-conversion *)
-  (** Similar to conversion, but using a meta-level equality rather
-  than a conversion *)
-
-  Lemma typing_meta_conv (Γ : context) (t A A' : term) :
-    [Γ |- t : A] ->
-    A' = A ->
-    [Γ |- t : A'].
-  Proof.
-    now intros ? ->.
-  Qed.
-
-  Lemma convtm_meta_conv (Γ : context) (t u u' A A' : term) :
-    [Γ |- t ≅ u : A] ->
-    A' = A ->
-    u' = u ->
-    [Γ |- t ≅ u' : A'].
-  Proof.
-    now intros ? -> ->.
-  Qed.
-
-  Lemma convne_meta_conv (Γ : context) (t u u' A A' : term) :
-    [Γ |- t ~ u : A] ->
-    A' = A ->
-    u' = u ->
-    [Γ |- t ~ u' : A'].
-  Proof.
-    now intros ? -> ->.
-  Qed.
-
-  Lemma redtm_meta_conv (Γ : context) (t u u' A A' : term) :
-    [Γ |- t ⤳* u : A] ->
-    A' = A ->
-    u' = u ->
-    [Γ |- t ⤳* u' : A'].
-  Proof.
-    now intros ? -> ->.
-  Qed.
-
-  Lemma redtmwf_meta_conv_ty (Γ : context) (t u A A' : term) :
-    [Γ |- t :⤳*: u : A] ->
-    A' = A ->
-    [Γ |- t :⤳*: u : A'].
-  Proof.
-    now intros ? ->.
-  Qed.
 
   (** *** Properties of well-typed reduction *)
 
