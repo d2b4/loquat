@@ -331,7 +331,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | present (consistency, by translation into D2) | n/a | absent |
+| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
@@ -756,7 +756,12 @@ Notes.
   that both sides normalise (`NormalisationInstance.v`). That instance
   is D2's without J's reductions; J and `tIdElimComp` are neutral
   whatever their arguments, so their neutral conversion holds at once.
-  Deep normalisation waits on algorithmic conversion (Dec).
+  Deep normalisation follows, as in D2, from completeness of
+  algorithmic conversion (Dec below): J and `tIdElimComp` are deep
+  neutrals whose arguments, J's last one included, deeply normalise
+  (`TypingProperties/DeepNormDefinition.v`, `DeepNormProperties.v`,
+  `Algorithmic/DeepNormalisation.v`, `dnorm_tm_closed`,
+  `dnorm_ty_closed`).
 - D2-W's Cons is consistency, by translation into D2 (owner decision of
   2026-10-19). The translation lives in its own directory,
   `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`, which imports both systems
@@ -814,8 +819,9 @@ Notes.
   Completeness of algorithmic typing follows, and types are unique up
   to conversion (`TypingCompleteness.v`, `algo_wf_ty_complete_closed`,
   `algo_infer_complete_closed`, `algo_check_complete_closed`,
-  `type_uniqueness`). Deep normalisation, decision of conversion and the
-  checker are next.
+  `type_uniqueness`). Deep normalisation follows (Norm above), which
+  the checker's conversion decision recurses on. Decision of conversion
+  and the checker are next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

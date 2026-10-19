@@ -647,6 +647,8 @@ theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v
 theories/MLTTSigmaId_WeakJ/Fundamental/CasesId.v
 theories/MLTTSigmaId_WeakJ/Fundamental/Fundamental.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v
+theories/MLTTSigmaId_WeakJ/TypingProperties/DeepNormDefinition.v
+theories/MLTTSigmaId_WeakJ/TypingProperties/DeepNormProperties.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/PropertiesDefinition.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v
@@ -692,6 +694,7 @@ theories/MLTTSigmaId_WeakJ/Algorithmic/TypingShapes.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicTyping.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicInstance.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/DeepNormalisation.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v

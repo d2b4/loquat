@@ -371,3 +371,17 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingCompleteness.algo_w
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingCompleteness.algo_check_complete_closed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingCompleteness.type_uniqueness.
+
+From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require DeepNormDefinition
+  DeepNormProperties.
+From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeepNormProperties.dnf_ren.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_tm_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_ty_closed.
