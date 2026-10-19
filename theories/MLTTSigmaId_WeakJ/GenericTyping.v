@@ -1,8 +1,9 @@
 (** The generic definitions over any typing instance of D2-W:
-    reduction to weak-head normal form, and typing and conversion at a
-    class. The judgments bundled with their side conditions, well-typed
-    substitutions and context conversion are generic over the terms and
-    come from LibLogRel.GenericJudgments, which this file re-exports.
+    reduction to weak-head normal form and reduction at a class. The
+    judgments bundled with their side conditions, well-typed
+    substitutions, context conversion and typing and conversion at a
+    class are generic over the terms and come from
+    LibLogRel.GenericJudgments, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -66,32 +67,6 @@ Section RedDefinitions.
       tmred_whnf_whnf :> whnf tmred_whnf
     }.
 
-  Definition WellClass (Γ : context) (A : class) (t : term) :=
-    match A with
-      | istype => [Γ |- t]
-      | isterm A => [Γ |- t : A]
-    end.
-
-  Definition term_class_ty Γ A t :
-    [Γ |- t : A] -> WellClass Γ (isterm A) t :=
-    fun H => H.
-
-  Definition type_class_ty Γ A :
-    [Γ |- A] -> WellClass Γ istype A :=
-    fun H => H.
-
-  Record well_formed Γ t :=
-  {
-    well_formed_class : class ;
-    well_formed_typed : WellClass Γ well_formed_class t
-  }.
-
-  Definition ConvClass (Γ : context) (A : class) (t u : term) :=
-    match A with
-      | istype => [Γ |- t ≅ u]
-      | isterm A => [Γ |- t ≅ u : A]
-    end.
-
   Record RedClosureClass (Γ : context) (A : class) (t u : term) := {
     reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
     reddecl_red : RedClosureAlg t u;
@@ -127,10 +102,6 @@ Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf Γ A) (only parsing) : typing_scope.
 Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) Γ A) : typing_scope.
 Notation "[ Γ |- t ↘ A ]" := (TermRedWhnf Γ A t) (only parsing ): typing_scope.
 Notation "[ Γ |-[ ta  ] t ↘ A ]" := (TermRedWhnf (ta := ta) Γ A t) : typing_scope.
-Notation "[ Γ |- t ∈ A ]" := (WellClass Γ A t) : typing_scope.
-Notation "[ Γ |-[ ta  ] t ∈ A ]" := (WellClass (ta := ta) Γ A t) : typing_scope.
-Notation "[ Γ |- t ≅ t' ∈ A ]" := (ConvClass Γ A t t') : typing_scope.
-Notation "[ Γ |-[ ta  ] t ≅ t' ∈ A ]" := (ConvClass (ta := ta) Γ A t t') : typing_scope.
 
 #[export] Hint Resolve Build_TypeRedWhnf Build_TermRedWhnf : gen_typing.
 

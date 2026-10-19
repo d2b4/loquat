@@ -10,8 +10,8 @@
     theories/Notations.v at commit 9ca549d, without the classes of the
     logical relation and validity. Moved here from the copies of
     Notations.v in MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses
-    and MLTTTarget, without the inductive [class], with the terms made a
-    parameter of each class.
+    and MLTTTarget, with the terms made a parameter of each class and
+    of the inductive [class].
 
     System: LibLogRel. Layer: specification.
     Dependencies: none.
@@ -26,6 +26,11 @@ ideally wisely in cases where there is only one instance at hand. The tagged one
 and can be used in input when disambiguation is desired. *)
 
 Variant tag := mkTag.
+
+(** The classes of a judgment: a type, or a term of the given type. *)
+Inductive class (term : Set) := istype | isterm : term -> class term.
+Arguments istype {term}.
+Arguments isterm {term}.
 
 Declare Scope typing_scope.
 Delimit Scope typing_scope with ty.

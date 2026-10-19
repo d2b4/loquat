@@ -267,10 +267,10 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/SubstitutionLaws.v` | written | Written here: a class of five substitution laws, after the lemmas Autosubst 2 generates (`ext_term`, `varL'_term`, `instId'_term`, `rinstInst'_term`, `substSubst_term`), and a class relating the substitution and liftings Autosubst 2 generates to the generic operations |
 | `LibLogRel/Syntax/SubstLemmas.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`: the substitution equations that mention no term constructor but the variables; moved from the five copies of `AutoSubst/Extra.v` on 2026-10-19, generic over the terms, their variables written `ids`, and over the substitution and liftings Autosubst 2 generates for them, the proofs that used `asimpl` rewritten with the substitution laws |
 | `LibLogRel/Syntax/WeakeningSubstLemmas.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the rewriting equations on weakenings and substitution that mention no term constructor but the variables; moved from the five copies of `Syntax/WeakeningLemmas.v` on 2026-10-19, generic over the terms, their variables written `ids`, and over the substitution and lifting of renamings Autosubst 2 generates for them, the proofs that used `bsimpl` and `asimpl` rewritten with the renaming and substitution laws |
-| `LibLogRel/JudgmentNotations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations without `class`; moved from the five copies of `Notations.v` on 2026-10-19, each class taking the type of terms as a parameter |
+| `LibLogRel/JudgmentNotations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations and `class`; moved from the five copies of `Notations.v` on 2026-10-19, each class, and `class`, taking the type of terms as a parameter |
 | `LibLogRel/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types; moved from `MLTT/NotationsLogRel.v` on 2026-10-19 |
 | `LibLogRel/RenToWk.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the tactics `renToWk0` and `renToWk`; moved from the five copies of `GenericTypingRenToWk.v` on 2026-10-19, taking the renaming function and the lifting of renamings as arguments |
-| `LibLogRel/GenericJudgments.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the judgments bundled with their side conditions (`TypeConvWf` to `TermRedWf`), `WellSubst`, `ConvSubst`, `ConvCtx`, `well_subst_ext` and `well_typed`; moved from the five copies of `GenericTyping.v` on 2026-10-19, generic over the terms and their substitution, `well_subst_ext` proved from the substitution laws |
+| `LibLogRel/GenericJudgments.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the judgments bundled with their side conditions (`TypeConvWf` to `TermRedWf`), `WellSubst`, `ConvSubst`, `ConvCtx`, `well_subst_ext`, `well_typed`, and `WellClass` to `ConvClass`, with `well_typed_well_formed` and `well_formed_well_typed`; moved from the five copies of `GenericTyping.v` and `GenericConsequences.v` on 2026-10-19, generic over the terms and their substitution, `well_subst_ext` proved from the substitution laws |
 
 ## MLTT
 
@@ -296,7 +296,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
 | `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the Σ substitution lemma removed; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 |
 | `MLTT/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
-| `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
+| `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class` |
 | `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms |
 | `MLTT/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
 | `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
@@ -309,11 +309,11 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
 | `MLTT/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTT/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
-| `MLTT/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions; `isWfPair` removed; since 2026-10-19 the bundled judgments, well-typed substitutions and context conversion are in `LibLogRel/GenericJudgments.v` |
+| `MLTT/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions; `isWfPair` removed; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
 | `MLTT/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion, without Σ and identity types |
 | `MLTT/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
 | `MLTT/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
-| `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction |
+| `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
 | `MLTT/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; the section's local hints restated |
 | `MLTT/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
 | `MLTT/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction; `isWfPair_isPair` removed |
@@ -467,7 +467,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
 | `MLTTSigmaId/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 |
 | `MLTTSigmaId/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
-| `MLTTSigmaId/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
+| `MLTTSigmaId/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class` |
 | `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes |
 | `MLTTSigmaId/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks |
 | `MLTTSigmaId/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
@@ -481,11 +481,11 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
 | `MLTTSigmaId/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTTSigmaId/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
-| `MLTTSigmaId/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, with `isWfPair`; since 2026-10-19 the bundled judgments, well-typed substitutions and context conversion are in `LibLogRel/GenericJudgments.v` |
+| `MLTTSigmaId/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, with `isWfPair`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
 | `MLTTSigmaId/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion |
 | `MLTTSigmaId/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints |
 | `MLTTSigmaId/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
-| `MLTTSigmaId/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction |
+| `MLTTSigmaId/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
 | `MLTTSigmaId/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; the section's local hints restated |
 | `MLTTSigmaId/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
 | `MLTTSigmaId/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction, with `isWfPair_isPair` |
@@ -648,7 +648,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
 | `MLTTUniverses/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the universe takes a level; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 |
 | `MLTTUniverses/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
-| `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
+| `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class` |
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here |
 | `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here |
@@ -662,11 +662,11 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
 | `MLTTUniverses/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation; the generation data of the codes and `el_ty_inv` written here |
 | `MLTTUniverses/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here, and the rules of the universes |
-| `MLTTUniverses/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, as adapted for D2; since 2026-10-19 the bundled judgments, well-typed substitutions and context conversion are in `LibLogRel/GenericJudgments.v` |
+| `MLTTUniverses/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, as adapted for D2; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
 | `MLTTUniverses/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion; the properties of the universes, codes and decodings, which replace the Russell universe's, written here |
 | `MLTTUniverses/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints; the neutral conversion of lifts and the reductions of decoding and lifts written here |
 | `MLTTUniverses/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v`, applied here to the terms' `ren_term` and `upRen_term_term` |
-| `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; `redtywf_el` written here |
+| `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; `redtywf_el` written here; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
 | `MLTTUniverses/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition |
 | `MLTTUniverses/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
 | `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction |
@@ -714,7 +714,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AutoSubst/AstNotations.v` | adapted | `MLTTUniverses/AutoSubst/AstNotations.v`, from the same file |
 | `MLTTTarget/AutoSubst/Extra.v` | adapted | `MLTTUniverses/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 |
 | `MLTTTarget/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
-| `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
+| `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class` |
 | `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; the normal forms of unit, booleans and sums, `isBool` and `isSum` written here |
 | `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file; the canonical forms and destructors of booleans and sums written here |
 | `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here |
@@ -729,11 +729,11 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/DeclarativeInduction.v` | adapted | `MLTTUniverses/DeclarativeInduction.v`, from the same file; the generation data of the new formers and `sum_ty_inv` written here |
 | `MLTTTarget/Examples.v` | written | `MLTTUniverses/Examples.v`, unchanged but for its imports |
 | `MLTTTarget/ExamplesUnitBoolSum.v` | written | The rules of unit, booleans, sums and their codes in `MLTTTarget/DeclarativeTyping.v` |
-| `MLTTTarget/GenericTyping.v` | adapted | `MLTTUniverses/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions and context conversion are in `LibLogRel/GenericJudgments.v` |
+| `MLTTTarget/GenericTyping.v` | adapted | `MLTTUniverses/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
 | `MLTTTarget/GenericTypingProperties.v` | adapted | `MLTTUniverses/GenericTypingProperties.v`, from the same file; the fields of unit, booleans, sums and their codes written here |
 | `MLTTTarget/GenericTypingBundle.v` | adapted | `MLTTUniverses/GenericTypingBundle.v`, from the same file; the neutral conversion and reductions of the eliminators of booleans and sums, and the reductions of decoding and lifts of the new codes, written here |
 | `MLTTTarget/GenericTypingRenToWk.v` | adapted | `MLTTUniverses/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
-| `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file |
+| `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
 | `MLTTTarget/GenericDerived.v` | adapted | `MLTTUniverses/GenericDerived.v`, from the same file |
 | `MLTTTarget/GenericDerivedComp.v` | adapted | `MLTTUniverses/GenericDerivedComp.v`, from the same file |
 | `MLTTTarget/GenericDeterminism.v` | adapted | `MLTTUniverses/GenericDeterminism.v`, from the same file |
@@ -771,7 +771,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/AutoSubst/AstNotations.v` | adapted | `MLTTSigmaId/AutoSubst/AstNotations.v`, from the same file |
 | `MLTTSigmaId_WeakJ/AutoSubst/Extra.v` | adapted | `MLTTSigmaId/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 |
 | `MLTTSigmaId_WeakJ/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
-| `MLTTSigmaId_WeakJ/Notations.v` | adapted | `MLTTSigmaId/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
+| `MLTTSigmaId_WeakJ/Notations.v` | adapted | `MLTTSigmaId/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class` |
 | `MLTTSigmaId_WeakJ/Syntax/NormalForms.v` | adapted | `MLTTSigmaId/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; J and `tIdElimComp` neutral whatever their arguments, written here |
 | `MLTTSigmaId_WeakJ/Syntax/NormalFormsCanonical.v` | adapted | `MLTTSigmaId/Syntax/NormalFormsCanonical.v`, from the same file; J removed from the stacks |
 | `MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v` | adapted | `MLTTSigmaId/Syntax/NormalFormsRen.v`, from the same file |
@@ -785,11 +785,11 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/DeclarativeInstances.v` | adapted | `MLTTSigmaId/DeclarativeInstances.v`, from the same file; the neutral conversion of J, comparing its last argument by conversion, and of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/DeclarativeInduction.v` | adapted | `MLTTSigmaId/DeclarativeInduction.v`, from the same file; the generation data of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Examples.v` | written | `MLTTSigmaId/Examples.v`, with the examples of identity types replaced by those of weak J |
-| `MLTTSigmaId_WeakJ/GenericTyping.v` | adapted | `MLTTSigmaId/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions and context conversion are in `LibLogRel/GenericJudgments.v` |
+| `MLTTSigmaId_WeakJ/GenericTyping.v` | adapted | `MLTTSigmaId/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d`; since 2026-10-19 the bundled judgments, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v` |
 | `MLTTSigmaId_WeakJ/GenericTypingProperties.v` | adapted | `MLTTSigmaId/GenericTypingProperties.v`, from the same file; the typing field of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/GenericTypingBundle.v` | adapted | `MLTTSigmaId/GenericTypingBundle.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/GenericTypingRenToWk.v` | adapted | `MLTTSigmaId/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
-| `MLTTSigmaId_WeakJ/GenericConsequences.v` | adapted | `MLTTSigmaId/GenericConsequences.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericConsequences.v` | adapted | `MLTTSigmaId/GenericConsequences.v`, from the same file; since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v` |
 | `MLTTSigmaId_WeakJ/GenericDerived.v` | adapted | `MLTTSigmaId/GenericDerived.v`, from the same file |
 | `MLTTSigmaId_WeakJ/GenericDerivedComp.v` | adapted | `MLTTSigmaId/GenericDerivedComp.v`, from the same file |
 | `MLTTSigmaId_WeakJ/GenericDeterminism.v` | adapted | `MLTTSigmaId/GenericDeterminism.v`, from the same file |

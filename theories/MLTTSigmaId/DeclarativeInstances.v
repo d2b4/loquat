@@ -35,8 +35,6 @@ Section Definitions.
   (** (Typed) reduction is defined afterwards,
   rather than mutually with the other relations. *)
 
-  Local Coercion isterm : term >-> class.
-
   Record RedClosureDecl (Γ : context) (A : class) (t u : term) := {
     reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
     reddecl_red : RedClosureAlg t u;

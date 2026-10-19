@@ -1,17 +1,19 @@
 (** The judgments of the systems built from LogRel-Coq bundled with
     their side conditions, and typing and conversion lifted to
-    substitutions and contexts, generic over the terms: they mention
-    the terms only through the judgment classes of
+    substitutions, contexts and classes, generic over the terms: they
+    mention the terms only through the judgment classes of
     LibLogRel.JudgmentNotations and the substitution, and each system's
     GenericTyping.v re-exports them.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: TypeConvWf to TermRedWf,
-    WellSubst, ConvSubst, ConvCtx, well_subst_ext and well_typed. Moved
-    here from the copies of GenericTyping.v in MLTT, MLTTSigmaId,
-    MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget, the proof of
-    well_subst_ext from the substitution laws.
+    WellSubst, ConvSubst, ConvCtx, well_subst_ext, well_typed, and
+    WellClass to ConvClass, well_typed_well_formed and
+    well_formed_well_typed. Moved here from the copies of
+    GenericTyping.v and GenericConsequences.v in
+    MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget,
+    the proof of well_subst_ext from the substitution laws.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
@@ -113,6 +115,54 @@ Section RedDefinitions.
     well_typed_typed : [Γ |- t : well_typed_type]
   }.
 
+  (** *** Typing and conversion at a class *)
+
+  Definition WellClass (Γ : list term) (A : class term) (t : term) :=
+    match A with
+      | istype => [Γ |- t]
+      | isterm A => [Γ |- t : A]
+    end.
+
+  Definition term_class_ty Γ A t :
+    [Γ |- t : A] -> WellClass Γ (isterm A) t :=
+    fun H => H.
+
+  Definition type_class_ty Γ A :
+    [Γ |- A] -> WellClass Γ istype A :=
+    fun H => H.
+
+  Record well_formed Γ t :=
+  {
+    well_formed_class : class term ;
+    well_formed_typed : WellClass Γ well_formed_class t
+  }.
+
+  Definition ConvClass (Γ : list term) (A : class term) (t u : term) :=
+    match A with
+      | istype => [Γ |- t ≅ u]
+      | isterm A => [Γ |- t ≅ u : A]
+    end.
+
+  Definition well_typed_well_formed Γ t : well_typed Γ t -> well_formed Γ t :=
+  fun w =>
+  {|
+    well_formed_class := isterm (well_typed_type Γ t w) ;
+    well_formed_typed := well_typed_typed Γ t w
+  |}.
+
+  #[warning="-uniform-inheritance"]Coercion well_typed_well_formed : well_typed >-> well_formed.
+
+  Definition well_formed_well_typed Γ t (w : well_formed Γ t) : (well_typed Γ t + [Γ |- t]) :=
+  (match (well_formed_class _ _ w) as c return
+      (match c with
+      | istype => [Γ |-[ ta ] t]
+      | isterm A => [Γ |-[ ta ] t : A]
+      end -> well_typed Γ t + [Γ |-[ ta ] t])
+  with
+  | istype => inr
+  | isterm A => fun w' => inl {| well_typed_type := A ; well_typed_typed := w' |}
+    end) (well_formed_typed _ _ w).
+
 End RedDefinitions.
 
 Arguments TypeRedWf : clear implicits.
@@ -134,6 +184,10 @@ Notation "[ Γ '|-s' σ ≅ τ : A ]" := (ConvSubst Γ A σ τ) (only parsing) :
 Notation "[ Γ |-[ ta ']s' σ ≅ τ : A ]" := (ConvSubst (ta := ta) Γ A σ τ) : typing_scope.
 Notation "[ |- Γ ≅ Δ ]" := (ConvCtx Γ Δ) (only parsing) : typing_scope.
 Notation "[ |-[ ta  ] Γ ≅ Δ ]" := (ConvCtx (ta := ta) Γ Δ) : typing_scope.
+Notation "[ Γ |- t ∈ A ]" := (WellClass Γ A t) : typing_scope.
+Notation "[ Γ |-[ ta  ] t ∈ A ]" := (WellClass (ta := ta) Γ A t) : typing_scope.
+Notation "[ Γ |- t ≅ t' ∈ A ]" := (ConvClass Γ A t t') : typing_scope.
+Notation "[ Γ |-[ ta  ] t ≅ t' ∈ A ]" := (ConvClass (ta := ta) Γ A t t') : typing_scope.
 
 #[export] Hint Resolve
   Build_TypeConvWf Build_TermConvWf Build_TypeRedWf Build_TermRedWf

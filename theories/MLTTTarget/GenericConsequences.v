@@ -224,26 +224,4 @@ Section GenericConsequences.
     intros ???; constructor; tea; gen_typing.
   Qed.
 
-  (** *** Properties of well-typing *)
-
-  Definition well_typed_well_formed Γ t : well_typed Γ t -> well_formed Γ t :=
-  fun w =>
-  {|
-    well_formed_class := isterm (well_typed_type Γ t w) ;
-    well_formed_typed := well_typed_typed Γ t w
-  |}.
-
-  #[warning="-uniform-inheritance"]Coercion well_typed_well_formed : well_typed >-> well_formed.
-
-  Definition well_formed_well_typed Γ t (w : well_formed Γ t) : (well_typed Γ t + [Γ |- t]) :=
-  (match (well_formed_class _ _ w) as c return
-      (match c with
-      | istype => [Γ |-[ ta ] t]
-      | isterm A => [Γ |-[ ta ] t : A]
-      end -> well_typed Γ t + [Γ |-[ ta ] t])
-  with
-  | istype => inr
-  | isterm A => fun w' => inl {| well_typed_type := A ; well_typed_typed := w' |}
-    end) (well_formed_typed _ _ w).
-
 End GenericConsequences.

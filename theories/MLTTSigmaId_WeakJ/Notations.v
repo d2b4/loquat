@@ -3,7 +3,7 @@
     declarative and algorithmic judgments share them. The classes,
     generic over the terms, and their notations are in
     LibLogRel.JudgmentNotations since 2026-10-19; here each class is
-    named for these terms, beside the inductive [class].
+    named for these terms, as is the inductive [class].
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -19,7 +19,8 @@
 From Loquat.LibLogRel Require Export JudgmentNotations.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Ast.
 
-Inductive class := istype | isterm : term -> class.
+(** The classes of a judgment, named for these terms. *)
+Notation class := (Loquat.LibLogRel.JudgmentNotations.class term).
 
 (** The classes of judgments, named for these terms. *)
 Notation WfContext := (Loquat.LibLogRel.JudgmentNotations.WfContext term).
