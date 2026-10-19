@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 38 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 39 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -167,8 +167,13 @@ map leaves open. Remove a line when the work it names lands.
   `IdRedTy` of `HelperSigId.v`, with `IdRedTmEq`, `IdPropEq` and
   `LRId'`, is `LibLogRel/LogRelHelperId.v`; each system's module
   `IdRedTy` keeps `whredL`, `whredR` and `outTy` beside the library's.
-  What is left of
-  `GenericTyping.v` and of the property classes mentions term
+  The well-typed functions and pairs in weak-head normal form,
+  `isWfFun` and `isWfPair`, shared by D1 (functions only), D2, D2-W,
+  D3 and D5, are `LibLogRel/WellTypedForms.v`; each system's
+  `GenericTyping.v` gives the term formers by instance, D2's and
+  D2-W's for the logical relation too, and keeps the notations of
+  reduction to weak-head normal form, which name its `isType` and
+  `whnf`. What is left of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the

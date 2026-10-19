@@ -1,10 +1,13 @@
 (** The generic definitions over any typing instance of the MLTT core:
-    well-typed functions in weak-head normal form, and the notations
-    of reduction to weak-head normal form. The judgments bundled with
+    the term formers of the generic definitions, and the notations of
+    reduction to weak-head normal form. The judgments bundled with
     their side conditions or their weak-head normal form, reduction at
     a class, well-typed substitutions, context conversion and typing
     and conversion at a class are generic over the terms and come from
-    LibLogRel.GenericJudgments, which this file re-exports.
+    LibLogRel.GenericJudgments, and the well-typed functions
+    in weak-head normal form from LibLogRel.WellTypedForms; this file
+    re-exports both and gives the term formers they take as instances
+    of LibLogRel.TermFormers.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -13,14 +16,16 @@
     MLTT.Generic files.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, MLTT.Syntax.All, Stdlib.
+    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
+    LibLogRel.WellTypedForms, MLTT.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Export GenericJudgments.
+From Loquat.LibLogRel Require Import TermFormers.
+From Loquat.LibLogRel Require Export GenericJudgments WellTypedForms.
 
 (** In order to factor the work, the logical relation is defined over a generic
 notion of typing (and conversion),
@@ -41,26 +46,13 @@ More precisely, an instance consists of giving notions of
 - (multi-step, weak-head) reduction of terms [Γ |- t ⤳* u : A]
 *)
 
-(** ** Generic definitions *)
+(** ** The term formers of the generic definitions *)
 
-(** These can be defined over typing and conversion in a generic way. *)
+(** Each hint gives the former itself, so that the generic definitions,
+    once elaborated, mention this system's constructors. *)
 
-Section RedDefinitions.
-
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-    `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  (** *** Well-typed weak-head normal forms at a type former *)
-
-  Inductive isWfFun (Γ : context) (A B : term) : term -> Set :=
-    LamWfFun : forall A' t : term,
-      [Γ |- A'] -> [Γ |- A ≅ A'] -> [Γ,, A |- t : B] (*-> [Γ,, A' |- t : B] *) -> isWfFun Γ A B (tLambda A' t)
-  | NeWfFun : forall f : term, [Γ |- f ~ f : tProd A B] -> isWfFun Γ A B f.
-
-
-End RedDefinitions.
+#[export] Hint Extern 0 (HasProd _) => exact tProd : typeclass_instances.
+#[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
 
 Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf isType Γ A) (only parsing) : typing_scope.
 Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) isType Γ A) : typing_scope.
