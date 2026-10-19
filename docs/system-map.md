@@ -787,8 +787,15 @@ Notes.
   its last argument, so D2's `idElimConv` is left out of
   `TypingProperties/WhClassification.v`. Bundled algorithmic conversion
   is symmetric and transitive across convertible contexts
-  (`ConvSymmetry.v`, `ConvTransitivity.v`). Completeness of algorithmic
-  conversion is next.
+  (`ConvSymmetry.v`, `ConvTransitivity.v`), and has the properties the
+  generic interface asks of conversion (`ConvInstances.v`,
+  `ConvNeuInstance.v`, with the cases of J and `tIdElimComp` written
+  here), so that declarative typing with it is an instance
+  (`IntermediateConv.v`, `IntermediateInstance.v`, without the cases of
+  J's reduction). The fundamental lemma at that instance gives
+  completeness of algorithmic conversion (`ConvCompleteness.v`,
+  `algo_conv_ty_complete_closed`, `algo_conv_tm_complete_closed`). The
+  properties and completeness of algorithmic typing are next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

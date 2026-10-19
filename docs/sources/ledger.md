@@ -881,6 +881,11 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Algorithmic/ConvConvAlgo.v` | adapted | `MLTTSigmaId/Algorithmic/ConvConvAlgo.v`, from the same section, its corollary `algo_conv_conv`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Algorithmic/ConvSymmetry.v` | adapted | `MLTTSigmaId/Algorithmic/ConvSymmetry.v`, from LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d`, its section `Symmetry`; the cases of J, which compare its parameters and last argument by conversion, and of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Algorithmic/ConvTransitivity.v` | adapted | `MLTTSigmaId/Algorithmic/ConvTransitivity.v`, from the same file, its section `Transitivity`; the cases of J and `tIdElimComp` written here, and the inversions of neutral conversion widened to `tIdElimComp` |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvInstances.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInstances.v`, from LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d`, its module `AlgorithmicConvProperties` up to `ConvTermAlgProperties`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvNeuInstance.v` | adapted | `MLTTSigmaId/Algorithmic/ConvNeuInstance.v`, from the same module from `ConvNeuAlgProperties`; the cases of J, which compare its parameters and last argument by conversion, and of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/IntermediateConv.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateConv.v`, from the same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`; the cases of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/IntermediateInstance.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateInstance.v`, from the same module from `RedTermIntProperties`; the cases of J's reduction left out |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v` | adapted | `MLTTSigmaId/Algorithmic/ConvCompleteness.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; unchanged but for its imports |
 
 ## Audit
 
