@@ -2,18 +2,21 @@
     follow from the logical relation: stability under substitution,
     completeness of type reduction, injectivity of type constructors
     and of neutral destructors, completeness of neutral conversion,
-    weak-head normalisation, and implication between two instances.
+    weak-head and deep normalisation; and implication between two
+    instances.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/PropertiesDefinition.v at commit 9ca549d,
     the classes TypingSubst, TypeReductionComplete, TypeConstructorsInj,
-    ConvNeutralConv, NeutralInj, Normalisation, ConvImplies and
-    TypingImplies.
+    ConvNeutralConv, NeutralInj, Normalisation, DeepNormalisation,
+    ConvImplies and TypingImplies.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericTyping,
-    MLTTSigmaId.TypingProperties.NormalisationDefinition.
+    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericTyping,
+    MLTTSigmaId.TypingProperties.NormalisationDefinition,
+    MLTTSigmaId.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -21,7 +24,8 @@
 From Loquat.MLTT Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericTyping.
-From Loquat.MLTTSigmaId.TypingProperties Require Import NormalisationDefinition.
+From Loquat.MLTTSigmaId.TypingProperties Require Import NormalisationDefinition
+  DeepNormDefinition.
 
 Section Properties.
 
@@ -145,6 +149,12 @@ Section Properties.
     ty_norm {Γ A} : [Γ |- A] -> normalising A ;
   }.
 
+  Class DeepNormalisation :=
+  {
+    tm_dnorm {Γ A t} : [Γ |- t : A] -> dnorm_tm Γ A t ;
+    ty_dnorm {Γ A} : [Γ |- A] -> dnorm_ty Γ A ;
+  }.
+
   Context `{ta' : tag}
     `{!WfContext ta'} `{!WfType ta'} `{!Typing ta'} `{!ConvType ta'} `{!ConvTerm ta'}.
 
@@ -168,5 +178,6 @@ Arguments TypeConstructorsInj _ {_ _}.
 Arguments ConvNeutralConv _ {_ _}.
 Arguments NeutralInj _ {_ _}.
 Arguments Normalisation _ {_ _}.
+Arguments DeepNormalisation _ {_ _}.
 Arguments ConvImplies _ {_ _} _ {_ _}.
 Arguments TypingImplies _ {_ _} _ {_ _}.

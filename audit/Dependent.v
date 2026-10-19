@@ -249,3 +249,17 @@ From Loquat.MLTTSigmaId.TypingProperties Require Consistency Canonicity.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Consistency.no_neutral_empty_ctx_closed.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Consistency.consistency_closed.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Canonicity.nat_canonicity.
+
+From Loquat.MLTTSigmaId.TypingProperties Require DeepNormDefinition
+  DeepNormProperties.
+From Loquat.MLTTSigmaId.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeepNormProperties.dnf_ren.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_tm_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_ty_closed.

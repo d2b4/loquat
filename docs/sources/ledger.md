@@ -537,8 +537,10 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Fundamental/CasesSig.v` | ported | The same file, the cases from `FundTySig` to `FundTmEqSndBeta` |
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
-| `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
-| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `ConvImplies` and `TypingImplies` |
+| `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation is in `DeepNormDefinition.v` |
+| `MLTTSigmaId/TypingProperties/DeepNormDefinition.v` | adapted | The same file, deep normalisation up to its induction principle; the example `dnorm_succ_zero` written here |
+| `MLTTSigmaId/TypingProperties/DeepNormProperties.v` | adapted | The same file, its lemmas `dnf_whnf`, `dnf_ren` and `dnf_det` |
+| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies` |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
 | `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -585,6 +587,7 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/AlgorithmicTyping.v` | adapted | The same file, its module `AlgorithmicTypingProperties` up to `TypingAlgProperties`; the module is named `AlgorithmicTypingTyProperties` here |
 | `MLTTSigmaId/Algorithmic/AlgorithmicInstance.v` | adapted | The same module from `RedTermAlgProperties`; the module exports `AlgorithmicTypingTyProperties` |
 | `MLTTSigmaId/Algorithmic/TypingCompleteness.v` | written | The closed completeness theorems, following LogRel-Coq `theories/Decidability.v` at `9ca549d`, which takes the same instances; `type_uniqueness` adapted from the end of `theories/Algorithmic/AlgorithmicTypingProperties.v` |
+| `MLTTSigmaId/Algorithmic/DeepNormalisation.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its sections `AlgoConvNorm` and `CompleteNormalisation`; the closed corollaries `dnorm_tm_closed` and `dnorm_ty_closed` written here |
 
 ## Audit
 
