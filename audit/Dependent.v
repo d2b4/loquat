@@ -326,3 +326,15 @@ Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.wf_large_elim.
 Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.conv_unit_eta.
 Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.conv_sumelim_inr.
 Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.neu_conv_boolelim.
+
+From Loquat.MLTTTarget.TypingProperties Require DeclarativeProperties
+  DeclarativeBoundaries WeakDeclarativeInstance Examples.
+From Loquat.MLTTTarget Require GenericDeterminism.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeclarativeProperties.typing_wk.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeclarativeBoundaries.boundary_tm_conv_ctx.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeclarativeBoundaries.redtmdecl_wk.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
+Print Assumptions Loquat.MLTTTarget.GenericDeterminism.redtmwf_det.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.ty_sum_elim_wk.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.conv_unit_eta_wk.
