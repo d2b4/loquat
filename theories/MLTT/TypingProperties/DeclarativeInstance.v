@@ -75,9 +75,9 @@ Module DeclarativeTypingProperties.
   - now do 2 econstructor.
   Qed.
 
-  #[export, refine] Instance ConvNeuDeclProperties
+  #[export, refine] Instance ConvNeuBaseDeclProperties
     `{!TypingSubst de} `{!TypeConstructorsInj de} :
-    ConvNeuProperties (ta := de) := {}.
+    ConvNeuBaseProperties de := {}.
   Proof.
     all: try solve [now econstructor].
     - split; red.
@@ -86,6 +86,13 @@ Module DeclarativeTypingProperties.
     - intros.
       eauto using conv_neu_wk.
     - now intros * ?%conv_neu_ne.
+  Qed.
+
+  #[export, refine] Instance ConvNeuDeclProperties
+    `{!TypingSubst de} `{!TypeConstructorsInj de} :
+    ConvNeuProperties (ta := de) := {}.
+  Proof.
+    all: try solve [now econstructor].
     - intros * H.
       eapply termGen' in H as [? [[? [->]]]].
       eapply neuConvConv ; tea.

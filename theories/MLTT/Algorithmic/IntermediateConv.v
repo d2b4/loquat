@@ -152,9 +152,9 @@ Module IntermediateConvProperties.
       now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvNeuIntProperties
+  #[export, refine] Instance ConvNeuBaseIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvNeuProperties (ta := bni) := {}.
+    ConvNeuBaseProperties bni := {}.
   Proof.
     all: unfold_bni.
     - gen_typing.
@@ -163,6 +163,13 @@ Module IntermediateConvProperties.
       apply convneu_wk ; tea.
       now split.
     - now intros * [?????%algo_conv_wh].
+  Qed.
+
+  #[export, refine] Instance ConvNeuIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvNeuProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - intros * [? [[? [-> ]]]]%termGen'.
       econstructor.
       + gen_typing.

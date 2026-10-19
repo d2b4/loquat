@@ -1,10 +1,11 @@
 (** The properties a typing instance of D2-W must have for the
     logical relation, second part: neutral conversion and typed
     reduction, and the class that bundles them all. The properties of
-    typed reduction of types, and those of typed reduction of terms
-    that mention no term constructor, are generic over the terms and
-    come from LibLogRel.RedTypeProperties and
-    LibLogRel.RedTermBaseProperties, which this file re-exports.
+    typed reduction of types, and those of neutral conversion and typed
+    reduction of terms that mention no term constructor, are generic
+    over the terms and come from LibLogRel.RedTypeProperties,
+    LibLogRel.ConvNeuBaseProperties and LibLogRel.RedTermBaseProperties,
+    which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -15,7 +16,8 @@
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.GenericTypingProperties,
     MLTTSigmaId_WeakJ.Syntax.All, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, Stdlib.
+    LibLogRel.RedTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
+    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -23,18 +25,23 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping GenericTypingProperties.
-From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties.
+From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
+  ConvNeuBaseProperties.
 
-(** The properties of typed reduction of types, and those of typed
-    reduction of terms that mention no term constructor, are generic
-    over the terms and come from LibLogRel.RedTypeProperties and
+(** The properties of typed reduction of types, and those of neutral
+    conversion and typed reduction of terms that mention no term
+    constructor, are generic over the terms and come from
+    LibLogRel.RedTypeProperties, LibLogRel.ConvNeuBaseProperties and
     LibLogRel.RedTermBaseProperties, which this file re-exports; the
-    classes are named here for this system's terms, universe and
-    untyped reduction. *)
+    classes are named here for this system's terms, neutral terms,
+    universe and untyped reduction. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
     (term := term) (U := U) (red := RedClosureAlg) (ta := ta)).
+Notation ConvNeuBaseProperties ta :=
+  (Loquat.LibLogRel.ConvNeuBaseProperties.ConvNeuBaseProperties
+    (term := term) (whne := whne) (ta := ta)).
 Notation RedTermBaseProperties ta :=
   (Loquat.LibLogRel.RedTermBaseProperties.RedTermBaseProperties
     (term := term) (red := RedClosureAlg) (ta := ta)).
@@ -47,11 +54,6 @@ Section GenericTyping.
 
   Class ConvNeuProperties :=
   {
-    convneu_equiv {Γ : context} {A} :: PER (conv_neu_ty Γ A) ;
-    convneu_conv {Γ t u A A'} : [Γ |- t ~ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ~ u : A'] ;
-    convneu_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t ~ u : A] -> [Δ |- t⟨ρ⟩ ~ u⟨ρ⟩ : A⟨ρ⟩] ;
-    convneu_whne {Γ A t u} : [Γ |- t ~ u : A] -> whne t;
     convneu_var {Γ n A} :
       [Γ |- tRel n : A] -> [Γ |- tRel n ~ tRel n : A] ;
     convneu_app {Γ f g t u A B} :
@@ -165,6 +167,7 @@ Class GenericTypingProperties `(ta : tag)
   typ_prop :: TypingProperties ;
   convty_prop :: ConvTypeProperties ;
   convtm_prop :: ConvTermProperties ;
+  convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ;
   redty_prop :: RedTypeProperties ta ;
   redtm_base_prop :: RedTermBaseProperties ta ;

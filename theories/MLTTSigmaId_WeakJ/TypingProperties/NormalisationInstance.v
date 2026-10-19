@@ -121,7 +121,7 @@ Module NfTyping.
     - destruct Hp' as [|? []]; now constructor.
   Qed.
 
-  #[export, refine] Instance ConvNeuNfProperties : ConvNeuProperties (ta := nf) := {}.
+  #[export, refine] Instance ConvNeuBaseNfProperties : ConvNeuBaseProperties nf := {}.
   Proof.
   + intros; split.
     - intros t u []; now split.
@@ -129,6 +129,10 @@ Module NfTyping.
   + intros * [] ?; now split.
   + intros * ? []; split; now apply whne_ren.
   + intros * []; assumption.
+  Qed.
+
+  #[export, refine] Instance ConvNeuNfProperties : ConvNeuProperties (ta := nf) := {}.
+  Proof.
   + intros; split; constructor.
   + intros * [] ?; split; now constructor.
   + intros * ? ? ? []; split; now constructor.

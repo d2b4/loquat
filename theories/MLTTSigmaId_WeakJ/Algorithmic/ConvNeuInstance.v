@@ -62,9 +62,9 @@ Module AlgorithmicConvProperties.
     repeat match goal with | H : context [bn] |- _ => destruct H end ;
     econstructor ; try assumption.
 
-  #[export, refine] Instance ConvNeuAlgProperties
+  #[export, refine] Instance ConvNeuBaseAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvNeuProperties (ta := bn) := {}.
+    ConvNeuBaseProperties bn := {}.
   Proof.
     1: split.
     - intros ? ? [].
@@ -96,6 +96,12 @@ Module AlgorithmicConvProperties.
       + now apply algo_conv_wk.
       + now apply typing_wk.
     - now intros * [?????%algo_conv_wh].
+  Qed.
+
+  #[export, refine] Instance ConvNeuAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvNeuProperties (ta := bn) := {}.
+  Proof.
     - intros * [? ? Hty].
       inversion Hty ; subst ; clear Hty.
       econstructor.
