@@ -30,6 +30,10 @@ only.
   logical relation, decidable checking in any well-formed context, and
   two soundness theorems for its usage grades (erasure and a heap
   semantics). The reference for D3 and for map section 3.
+- **The HoTT book**: Univalent Foundations Program, "Homotopy Type
+  Theory: Univalent Foundations of Mathematics", 2013,
+  <https://homotopytypetheory.org/book/>. Equivalences, univalence and
+  propositional resizing, as D4 states them.
 - **MetaRocq**: Sozeau, Forster, Lennon-Bertrand, Nielsen, Tabareau and
   Winterhalter, JACM 2025, doi:10.1145/3706056, and
   <https://github.com/MetaRocq/metarocq> (MIT). Rocq's own theory with

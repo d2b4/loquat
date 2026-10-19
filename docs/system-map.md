@@ -329,7 +329,7 @@ first rung on (`vision.md`).
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
+| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
 
@@ -728,6 +728,25 @@ Notes.
   codes, decoding and the reductions of decoding and lifts. Stability
   under substitution comes from the fundamental lemma, as in D2, once
   D3's logical relation is built.
+- D3's logical relation is blocked on an owner decision (backlog,
+  2026-10-19): LogRel-Coq's encoding needs a larger Rocq universe at
+  each level, so it cannot be indexed by a natural number without
+  induction-recursion. Every remaining D3 cell waits on it.
+- D4's Spec is D3's judgments over a context that begins with
+  `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
+  propositional resizing for each level up to `n`, as closed types of
+  D3 (decided 2026-10-19 by the batch that wrote them). A context is
+  finite, so it assumes the axioms up to a level, not at every level.
+  Univalence at `U l` is `Π (A : U l), isContr (Σ (B : U l), El A ≃
+  El B)`, which the fundamental theorem of identity types (HoTT book,
+  Theorem 5.8.4) makes equivalent to the statement that the map from
+  identities to equivalences is an equivalence, and needs no term for
+  that map. Resizing is `Π (P : U (S l)), isProp (El P) → Σ (Q : U l),
+  El Q ≃ El P`. Equivalences are maps with contractible fibres. The
+  axioms are well formed at every instance of the generic interface
+  (`AxiomsTyping.v`, `wft_UA`, `wft_Resize`, `wfc_axioms`), and
+  `Examples.v` takes the centre of contraction that univalence gives at
+  the code of ℕ (`ty_ua_center`).
 - D4's Norm and Dec carry over from D3, because univalence and
   resizing are variables in the context, and assumptions in the context
   do not change those proofs. D4's Cons is different: consistency with

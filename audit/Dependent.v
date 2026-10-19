@@ -292,3 +292,14 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.WeakDeclarativeInstance.
 Print Assumptions Loquat.MLTTUniverses.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.ty_code_wk.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.conv_el_lift_wk.
+
+(** * MLTTUnivalence (D4) *)
+
+From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Examples.
+
+Print Assumptions Loquat.MLTTUnivalence.Axioms.UA_ren.
+Print Assumptions Loquat.MLTTUnivalence.Axioms.Equiv_subst.
+Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wft_UA.
+Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wft_Resize.
+Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wfc_axioms.
+Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center.

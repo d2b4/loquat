@@ -648,6 +648,19 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface; the fields of the universes, codes, decoding and lifts written here |
 | `MLTTUniverses/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here, and weakening of codes and decodings |
 
+## MLTTUnivalence
+
+D4, D3 with univalence and propositional resizing assumed as variables
+in the context. Its terms and judgments are D3's, imported from
+`MLTTUniverses`; the axioms are written here, following the HoTT book
+(Univalent Foundations Program, 2013). No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `MLTTUnivalence/Axioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4: contractibility, propositions, fibres, equivalences, univalence as contractibility of the type of equivalences, resizing, and the context `axioms n` |
+| `MLTTUnivalence/AxiomsTyping.v` | written | The same statements, well formed at every instance of D3's generic typing interface |
+| `MLTTUnivalence/Examples.v` | written | The same statements, at the declarative instance |
+
 ## Audit
 
 | File | Kind | Follows |

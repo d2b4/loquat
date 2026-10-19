@@ -485,6 +485,9 @@ theories/MLTTUniverses/TypingProperties/DeclarativeProperties.v
 theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v
 theories/MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v
 theories/MLTTUniverses/TypingProperties/Examples.v
+theories/MLTTUnivalence/Axioms.v
+theories/MLTTUnivalence/AxiomsTyping.v
+theories/MLTTUnivalence/Examples.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v
