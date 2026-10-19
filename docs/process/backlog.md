@@ -12,36 +12,72 @@ map leaves open. Remove a line when the work it names lands.
   as a library dependency, or choosing another floating-point model,
   is for the owner to decide. Fuzz, the row before it, is finished, so
   planning moves on to section 4.
-- 2026-10-19: D3's logical relation, and with it D3's Stab under
-  substitution, Safe, Norm, Cons and Dec, is blocked on an owner
-  decision. LogRel-Coq encodes reducibility as an inductive relation
-  that carries the graph of its term equality, so the term equality of
-  the universe at one level contains the reducibility of the level
-  below and needs a larger Rocq universe. A relation indexed by a
-  natural-number level therefore cannot be defined in `Type`: Rocq
-  accepts the fixpoint but rejects every derivation of its universe
-  case with a universe inconsistency (checked on a ten-line model).
-  `graded-type-theory` avoids this with Agda's induction-recursion,
-  which Rocq lacks. The options: (1) make D3's judgments and its
-  relation `Prop`-valued and use impredicativity, as McTT does, which
-  restates D3's Spec and Stab and adapts LogRel-Coq's relation to
-  `Prop`; (2) adapt McTT's semantic model instead of LogRel-Coq's
-  relation; (3) bound D3's hierarchy at a fixed number of levels,
-  built with universe polymorphism as LogRel-Coq builds its two.
-- 2026-10-19: candidate work, not blocked: deduplicate `MLTT`,
-  `MLTTSigmaId` and `MLTTSigmaId_WeakJ`, which are near-copies, by
-  moving the files whose statements hold unchanged in each into a
-  library, as `docs/standards/systems-and-layers.md` now allows (owner
-  decision of 2026-10-19). The decision allows sharing and orders no
-  refactor; planning weighs this against the map's gaps, and systems
-  written from now on prefer sharing where it fits.
-- 2026-10-19: planning finds no gap in the map that can be started.
-  With D2-W's Dec present (12070f3), every row of sections 1 to 5 and
-  the rows D1, D2 and D2-W are finished, and the "Judgmental against
-  weak J" experiment is written up. What remains waits on the owner:
-  the NumFuzz row on a floating-point model (Flocq's license), and
-  every open cell of D3, D4 and D5 on the choice of D3's logical
-  relation (the lines above), since D4's and D5's stability under
-  substitution, and the cells after it, need that relation. The
-  deduplication of `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is
-  the one candidate left, and it fills no cell.
+- 2026-10-19: owner decision (passed to the daily session by another
+  session working for the owner): D3's logical relation must be
+  predicative, with an unbounded hierarchy. Background: LogRel-Coq
+  encodes reducibility as an inductive relation that carries the graph
+  of its term equality, so the term equality of the universe at one
+  level contains the reducibility of the level below and needs a larger
+  Rocq universe; a relation indexed by a natural-number level cannot be
+  defined in `Type` that way, and `graded-type-theory` avoids this with
+  Agda's induction-recursion, which Rocq lacks. The decision rules out
+  a `Prop`-valued relation that uses impredicativity, as McTT's does,
+  and a hierarchy bounded at a fixed number of levels. Adapting McTT's
+  semantic model is allowed only if it meets the requirement; otherwise
+  an experiment on a small model, listed in the map's "Experiments"
+  section, tests predicative encodings before D3's Stab: a relation by
+  well-founded recursion on the level, McTT's model with its universe
+  case read predicatively, and an inductive-family encoding of
+  induction-recursion. D3's Stab under substitution, Safe, Norm, Cons
+  and Dec, and the cells of D4 and D5 after their Stab, wait on it.
+- 2026-10-19: owner decision (passed on in the same way): deduplicating
+  `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is startable work,
+  though it fills no cell of the map. Planning takes it when no higher
+  item in `selecting-work.md` can be started, and does not stop with
+  "no gap" while it remains. It goes in batches, each moving one group
+  of files whose statements hold unchanged in each system into a
+  library under `theories/Lib/` and switching the systems to import
+  them. Each batch keeps `make verify` green and every audit theorem
+  closed, and changes no headline statement.
+- 2026-10-19: candidate work from the owner's theorem-prover research
+  (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
+  machine-check UniMath's foundations against an explicitly stated,
+  consistent type theory: (1) state the theory; (2) make UniMath check
+  in Rocq with universe checking on; (3) export the kernel terms and
+  check them with an independent checker for the stated theory; (4)
+  optionally verify that checker. D1 to D5 are stage 1 and the
+  metatheory behind stage 4. The lines below cover what the map does
+  not yet hold; D3's relation and the deduplication come first.
+  - Global definitions that unfold: a variant of D2 with a signature of
+    global constants and δ-unfolding, with its Stab, Norm and Dec. A
+    checker for UniMath-style developments needs them; McTT's upstream
+    has Σ and identity types but no unfolding definitions.
+  - Russell surface over a Tarski core: a variant of D3 with cumulative
+    Russell universes, and a translation into D3 that inserts `El` and
+    lifts, with a conservativity statement, as a `<Source>_to_<Target>`
+    directory. Rocq, and so UniMath, uses Russell universes with
+    cumulativity. Read first the admissibility results of Sterbac and
+    Sterling, "Fuss-free cumulative universes: theory and practice"
+    (arXiv 2607.11329, 2026), and its predecessor by Bezem and others,
+    which reduce cumulativity to lifts with naturality laws. It bears
+    on D3's predicative, unbounded hierarchy.
+  - Type-in-type is inconsistent: a variant with `U : U` and a
+    mechanized Hurkens or Girard paradox proving the empty type, as a
+    negative result beside D3's Cons; a checker must reject UniMath's
+    `GirardsParadox.v`.
+  - An extracted checker: extract D2's decision procedures, and later
+    D5's, with Rocq extraction, run them on example terms, large ones
+    included, and record running times, to tell whether the
+    logical-relation route scales to UniMath-size terms.
+  - Universe polymorphism and level inference, later: a variant with
+    level variables and constraints, and a checked constraint solver.
+    References: Felicissimo and Blanqui, Predicativize (LMCS 20(3),
+    2024), and the loop-checking proofs of MetaRocq pull request #704,
+    to read, not to build.
+  - Resizing as rules, open research only: Voevodsky's resizing rules
+    have no known model or normalization proof, so this is a
+    long-horizon line naming an open problem, not ordinary work. D4
+    keeps resizing as context variables.
+  - Bean (Kellison, Zielinski, Bindel and Hsu, PACMPL 9(PLDI), 2025), a
+    graded type system for backward error with no mechanized soundness
+    proof found: a candidate row beside NumFuzz, after the license gate.
