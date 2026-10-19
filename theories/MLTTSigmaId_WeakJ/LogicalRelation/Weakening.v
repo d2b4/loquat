@@ -53,7 +53,7 @@ Section Weakenings.
         subst G; apply NatRedEqInduction.
         * intros; econstructor; tea; change tNat with tNat⟨ρ⟩; gen_typing.
         * constructor.
-        * now constructor.
+        * cbn; now constructor.
         * intros; constructor.
           change tNat with tNat⟨ρ⟩.
           now eapply wkNeNfEq.

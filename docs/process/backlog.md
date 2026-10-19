@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 31 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 32 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -138,7 +138,10 @@ map leaves open. Remove a line when the work it names lands.
   gives a universe instance, which an abbreviation cannot take. The
   records of reducibility of the empty type of `Empty.v` are
   `LibLogRel/LogRelEmpty.v`, with the empty type as an implicit
-  argument. What is left of
+  argument, and those of the natural numbers of `Nat.v`, with their
+  schemes, are `LibLogRel/LogRelNat.v`; each system keeps
+  `NatRedEqInduction`, a headline theorem, built from the library's
+  combined scheme with the terms and constructors named. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
