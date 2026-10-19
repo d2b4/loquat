@@ -40,6 +40,11 @@ two together.
 | `AARA` | nothing |
 | `Session` | nothing |
 | `MLTT` | nothing |
+| `MLTTSigmaId` | `MLTT`, for its files that do not depend on the terms: `Utils`, `Tactics`, `PackedPER`, the PER tactics, `AutoSubst/core`, `AutoSubst/unscoped` and `Syntax/BasicAst` |
+
+`MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
+constructors that D1's lack, so every file that mentions terms is
+restated in it; it imports from `MLTT` only the files that do not.
 
 **Why:** a shared syntax library would make every system pay for the
 binders of the richest one, and a change to it could break systems that

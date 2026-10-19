@@ -116,3 +116,18 @@ From Loquat.MLTT.TypingProperties Require Consistency Canonicity.
 Print Assumptions Loquat.MLTT.TypingProperties.Consistency.no_neutral_empty_ctx_closed.
 Print Assumptions Loquat.MLTT.TypingProperties.Consistency.consistency_closed.
 Print Assumptions Loquat.MLTT.TypingProperties.Canonicity.nat_canonicity.
+
+(** * MLTTSigmaId (D2) *)
+
+From Loquat.MLTTSigmaId Require Syntax.All DeclarativeInduction Examples.
+
+Print Assumptions Loquat.MLTTSigmaId.Syntax.NormalForms.whne_uniq.
+Print Assumptions Loquat.MLTTSigmaId.Syntax.NormalForms.isId_uniq.
+Print Assumptions Loquat.MLTTSigmaId.Syntax.UntypedReduction.ored_det.
+Print Assumptions Loquat.MLTTSigmaId.Syntax.UntypedReduction.whred_det.
+Print Assumptions Loquat.MLTTSigmaId.Syntax.UntypedReductionLemmas.credalg_str.
+Print Assumptions Loquat.MLTTSigmaId.DeclarativeInduction.WfDeclInduction.
+Print Assumptions Loquat.MLTTSigmaId.DeclarativeInduction._termGen.
+Print Assumptions Loquat.MLTTSigmaId.Examples.conv_pair_eta.
+Print Assumptions Loquat.MLTTSigmaId.Examples.conv_idelim_refl.
+Print Assumptions Loquat.MLTTSigmaId.Examples.neu_conv_idelim.

@@ -327,7 +327,7 @@ first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D2. D1 with Σ (with η) and identity types with judgmental J | absent | absent | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | absent | absent | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
@@ -527,6 +527,20 @@ Notes.
   than by LogRel-Coq's separate untyped checker
   (`Checker/UTypingDecision.v`, `ual_check_complete_closed`,
   `ual_check_dec`).
+- D2 is adapted from LogRel-Coq at the same commit as D1, keeping its
+  Σ and identity types (`MLTTSigmaId/`, ledger section MLTTSigmaId). Its
+  terms have constructors that D1's lack, so every file that mentions
+  terms is restated; D1's term-independent files (`Utils`, `Tactics`,
+  the Autosubst support library, `BasicAst`) are imported from `MLTT`,
+  the first import between two systems in the map. Its Spec is D1's
+  with pairs, projections, identity types, `refl` and J: their normal
+  and neutral forms, the reductions of projections on pairs and of J on
+  `refl` (`Syntax/`), and the declarative rules, with η for pairs and
+  J's judgmental computation rule `TermIdElimRefl`
+  (`DeclarativeTyping.v`). The five mutual judgments are laid out with
+  several premises to a line, so that they fit in one file of at most
+  250 lines. `Examples.v` has an example of each judgment, among them
+  η for pairs and J on `refl` (`conv_pair_eta`, `conv_idelim_refl`).
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

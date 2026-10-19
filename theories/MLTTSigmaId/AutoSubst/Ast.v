@@ -1,0 +1,215 @@
+(** The terms of D2, MLTT with Σ and identity types, the congruence
+    lemmas of their constructors, and renaming on de Bruijn indices.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/AutoSubst/Ast.v at commit 9ca549d, which Autosubst 2
+    (Stark, Schäfer and Kaiser, Autosubst 2: Reasoning with Multi-sorted
+    de Bruijn Terms and Vector Substitutions, CPP 2019) generated; this
+    file is its definition of terms and first part. The module wrapper
+    is removed.
+
+    System: MLTTSigmaId. Layer: syntax.
+    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    MLTT.Syntax.BasicAst, Stdlib.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Stdlib Require Import Setoid Morphisms Relation_Definitions.
+From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.MLTT.Syntax Require Import BasicAst.
+
+Inductive term : Type :=
+  | tRel : nat -> term
+  | tSort : sort -> term
+  | tProd : term -> term -> term
+  | tLambda : term -> term -> term
+  | tApp : term -> term -> term
+  | tNat : term
+  | tZero : term
+  | tSucc : term -> term
+  | tNatElim : term -> term -> term -> term -> term
+  | tEmpty : term
+  | tEmptyElim : term -> term -> term
+  | tSig : term -> term -> term
+  | tPair : term -> term -> term -> term -> term
+  | tFst : term -> term
+  | tSnd : term -> term
+  | tId : term -> term -> term -> term
+  | tRefl : term -> term -> term
+  | tIdElim : term -> term -> term -> term -> term -> term -> term.
+
+Lemma congr_tSort {s0 : sort} {t0 : sort} (H0 : s0 = t0) :
+  tSort s0 = tSort t0.
+Proof.
+exact (eq_trans eq_refl (ap (fun x => tSort x) H0)).
+Qed.
+
+Lemma congr_tProd {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tProd s0 s1 = tProd t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tProd x s1) H0))
+         (ap (fun x => tProd t0 x) H1)).
+Qed.
+
+Lemma congr_tLambda {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tLambda s0 s1 = tLambda t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tLambda x s1) H0))
+         (ap (fun x => tLambda t0 x) H1)).
+Qed.
+
+Lemma congr_tApp {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tApp s0 s1 = tApp t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tApp x s1) H0))
+         (ap (fun x => tApp t0 x) H1)).
+Qed.
+
+Lemma congr_tNat : tNat = tNat.
+Proof.
+exact (eq_refl).
+Qed.
+
+Lemma congr_tZero : tZero = tZero.
+Proof.
+exact (eq_refl).
+Qed.
+
+Lemma congr_tSucc {s0 : term} {t0 : term} (H0 : s0 = t0) :
+  tSucc s0 = tSucc t0.
+Proof.
+exact (eq_trans eq_refl (ap (fun x => tSucc x) H0)).
+Qed.
+
+Lemma congr_tNatElim {s0 : term} {s1 : term} {s2 : term} {s3 : term}
+  {t0 : term} {t1 : term} {t2 : term} {t3 : term} (H0 : s0 = t0)
+  (H1 : s1 = t1) (H2 : s2 = t2) (H3 : s3 = t3) :
+  tNatElim s0 s1 s2 s3 = tNatElim t0 t1 t2 t3.
+Proof.
+exact (eq_trans
+         (eq_trans
+            (eq_trans
+               (eq_trans eq_refl (ap (fun x => tNatElim x s1 s2 s3) H0))
+               (ap (fun x => tNatElim t0 x s2 s3) H1))
+            (ap (fun x => tNatElim t0 t1 x s3) H2))
+         (ap (fun x => tNatElim t0 t1 t2 x) H3)).
+Qed.
+
+Lemma congr_tEmpty : tEmpty = tEmpty.
+Proof.
+exact (eq_refl).
+Qed.
+
+Lemma congr_tEmptyElim {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tEmptyElim s0 s1 = tEmptyElim t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tEmptyElim x s1) H0))
+         (ap (fun x => tEmptyElim t0 x) H1)).
+Qed.
+
+Lemma congr_tSig {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tSig s0 s1 = tSig t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tSig x s1) H0))
+         (ap (fun x => tSig t0 x) H1)).
+Qed.
+
+Lemma congr_tPair {s0 : term} {s1 : term} {s2 : term} {s3 : term} {t0 : term}
+  {t1 : term} {t2 : term} {t3 : term} (H0 : s0 = t0) (H1 : s1 = t1)
+  (H2 : s2 = t2) (H3 : s3 = t3) : tPair s0 s1 s2 s3 = tPair t0 t1 t2 t3.
+Proof.
+exact (eq_trans
+         (eq_trans
+            (eq_trans (eq_trans eq_refl (ap (fun x => tPair x s1 s2 s3) H0))
+               (ap (fun x => tPair t0 x s2 s3) H1))
+            (ap (fun x => tPair t0 t1 x s3) H2))
+         (ap (fun x => tPair t0 t1 t2 x) H3)).
+Qed.
+
+Lemma congr_tFst {s0 : term} {t0 : term} (H0 : s0 = t0) : tFst s0 = tFst t0.
+Proof.
+exact (eq_trans eq_refl (ap (fun x => tFst x) H0)).
+Qed.
+
+Lemma congr_tSnd {s0 : term} {t0 : term} (H0 : s0 = t0) : tSnd s0 = tSnd t0.
+Proof.
+exact (eq_trans eq_refl (ap (fun x => tSnd x) H0)).
+Qed.
+
+Lemma congr_tId {s0 : term} {s1 : term} {s2 : term} {t0 : term} {t1 : term}
+  {t2 : term} (H0 : s0 = t0) (H1 : s1 = t1) (H2 : s2 = t2) :
+  tId s0 s1 s2 = tId t0 t1 t2.
+Proof.
+exact (eq_trans
+         (eq_trans (eq_trans eq_refl (ap (fun x => tId x s1 s2) H0))
+            (ap (fun x => tId t0 x s2) H1)) (ap (fun x => tId t0 t1 x) H2)).
+Qed.
+
+Lemma congr_tRefl {s0 : term} {s1 : term} {t0 : term} {t1 : term}
+  (H0 : s0 = t0) (H1 : s1 = t1) : tRefl s0 s1 = tRefl t0 t1.
+Proof.
+exact (eq_trans (eq_trans eq_refl (ap (fun x => tRefl x s1) H0))
+         (ap (fun x => tRefl t0 x) H1)).
+Qed.
+
+Lemma congr_tIdElim {s0 : term} {s1 : term} {s2 : term} {s3 : term}
+  {s4 : term} {s5 : term} {t0 : term} {t1 : term} {t2 : term} {t3 : term}
+  {t4 : term} {t5 : term} (H0 : s0 = t0) (H1 : s1 = t1) (H2 : s2 = t2)
+  (H3 : s3 = t3) (H4 : s4 = t4) (H5 : s5 = t5) :
+  tIdElim s0 s1 s2 s3 s4 s5 = tIdElim t0 t1 t2 t3 t4 t5.
+Proof.
+exact (eq_trans
+         (eq_trans
+            (eq_trans
+               (eq_trans
+                  (eq_trans
+                     (eq_trans eq_refl
+                        (ap (fun x => tIdElim x s1 s2 s3 s4 s5) H0))
+                     (ap (fun x => tIdElim t0 x s2 s3 s4 s5) H1))
+                  (ap (fun x => tIdElim t0 t1 x s3 s4 s5) H2))
+               (ap (fun x => tIdElim t0 t1 t2 x s4 s5) H3))
+            (ap (fun x => tIdElim t0 t1 t2 t3 x s5) H4))
+         (ap (fun x => tIdElim t0 t1 t2 t3 t4 x) H5)).
+Qed.
+
+Lemma upRen_term_term (xi : nat -> nat) : nat -> nat.
+Proof.
+exact (up_ren xi).
+Defined.
+
+Fixpoint ren_term (xi_term : nat -> nat) (s : term) {struct s} : term :=
+  match s with
+  | tRel s0 => tRel (xi_term s0)
+  | tSort s0 => tSort s0
+  | tProd s0 s1 =>
+      tProd (ren_term xi_term s0) (ren_term (upRen_term_term xi_term) s1)
+  | tLambda s0 s1 =>
+      tLambda (ren_term xi_term s0) (ren_term (upRen_term_term xi_term) s1)
+  | tApp s0 s1 => tApp (ren_term xi_term s0) (ren_term xi_term s1)
+  | tNat => tNat
+  | tZero => tZero
+  | tSucc s0 => tSucc (ren_term xi_term s0)
+  | tNatElim s0 s1 s2 s3 =>
+      tNatElim (ren_term (upRen_term_term xi_term) s0) (ren_term xi_term s1)
+        (ren_term xi_term s2) (ren_term xi_term s3)
+  | tEmpty => tEmpty
+  | tEmptyElim s0 s1 =>
+      tEmptyElim (ren_term (upRen_term_term xi_term) s0)
+        (ren_term xi_term s1)
+  | tSig s0 s1 =>
+      tSig (ren_term xi_term s0) (ren_term (upRen_term_term xi_term) s1)
+  | tPair s0 s1 s2 s3 =>
+      tPair (ren_term xi_term s0) (ren_term (upRen_term_term xi_term) s1)
+        (ren_term xi_term s2) (ren_term xi_term s3)
+  | tFst s0 => tFst (ren_term xi_term s0)
+  | tSnd s0 => tSnd (ren_term xi_term s0)
+  | tId s0 s1 s2 =>
+      tId (ren_term xi_term s0) (ren_term xi_term s1) (ren_term xi_term s2)
+  | tRefl s0 s1 => tRefl (ren_term xi_term s0) (ren_term xi_term s1)
+  | tIdElim s0 s1 s2 s3 s4 s5 =>
+      tIdElim (ren_term xi_term s0) (ren_term xi_term s1)
+        (ren_term (upRen_term_term (upRen_term_term xi_term)) s2)
+        (ren_term xi_term s3) (ren_term xi_term s4) (ren_term xi_term s5)
+  end.
