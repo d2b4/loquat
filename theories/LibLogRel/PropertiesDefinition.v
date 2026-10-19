@@ -2,7 +2,8 @@
     from LogRel-Coq that mention the terms only through the judgment
     classes of LibLogRel.JudgmentNotations and the normal-form
     predicates: completeness of type reduction and of neutral
-    conversion, and implication between two instances. Each system's
+    conversion, weak-head and deep normalisation, and implication
+    between two instances. Each system's
     TypingProperties/PropertiesDefinition.v re-exports them beside its
     properties that mention term constructors, and names them for its
     terms.
@@ -10,22 +11,28 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/PropertiesDefinition.v at commit 9ca549d:
-    the classes TypeReductionComplete, ConvNeutralConv, ConvImplies and
-    TypingImplies. Moved here from the copies of that file in MLTT,
+    the classes TypeReductionComplete, ConvNeutralConv, Normalisation,
+    DeepNormalisation, ConvImplies and TypingImplies. Moved here from the copies of that file in MLTT,
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter
-    and the normal-form predicates made implicit arguments.
+    and the normal-form predicates, the reduction and deep
+    normalisation made implicit arguments.
 
     System: LibLogRel. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.JudgmentNotations.
+    Dependencies: LibLogRel.Utils, LibLogRel.JudgmentNotations,
+    LibLogRel.NormalisationDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils JudgmentNotations.
+From Loquat.LibLogRel Require Import Utils JudgmentNotations
+  NormalisationDefinition.
 
 Section Properties.
 
-  Context {term : Set} {isType whne : term -> Type} `{ta : tag}
+  Context {term : Set} {isType whne : term -> Type}
+    {red : term -> term -> Set} {whnf : term -> Set}
+    {dnorm_tm : list term -> term -> term -> Set}
+    {dnorm_ty : list term -> term -> Set} `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}.
@@ -54,6 +61,20 @@ Section Properties.
       [Γ |- n ~ n' : T]
   }.
 
+  (** ** Normalisation *)
+
+  Class Normalisation :=
+  {
+    tm_norm {Γ A t} : [Γ |- t : A] -> @normalising term red whnf t ;
+    ty_norm {Γ A} : [Γ |- A] -> @normalising term red whnf A ;
+  }.
+
+  Class DeepNormalisation :=
+  {
+    tm_dnorm {Γ A t} : [Γ |- t : A] -> dnorm_tm Γ A t ;
+    ty_dnorm {Γ A} : [Γ |- A] -> dnorm_ty Γ A ;
+  }.
+
   Context `{ta' : tag}
     `{!WfContext term ta'} `{!WfType term ta'} `{!Typing term ta'}
     `{!ConvType term ta'} `{!ConvTerm term ta'}.
@@ -74,5 +95,7 @@ End Properties.
 
 Arguments TypeReductionComplete {_ _} _ {_ _}.
 Arguments ConvNeutralConv {_ _} _ {_ _}.
+Arguments Normalisation {_ _ _} _ {_ _}.
+Arguments DeepNormalisation {_ _ _} _ {_ _}.
 Arguments ConvImplies {_} _ {_ _} _ {_ _}.
 Arguments TypingImplies {_} _ {_ _} _ {_ _}.

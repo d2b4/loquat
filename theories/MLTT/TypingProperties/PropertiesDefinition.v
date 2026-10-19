@@ -4,8 +4,8 @@
     and of neutral destructors, completeness of neutral conversion,
     weak-head and deep normalisation; and implication between two
     instances. The classes that mention no term constructor
-    (TypeReductionComplete, ConvNeutralConv, ConvImplies and
-    TypingImplies) are generic over the terms and come from
+    (TypeReductionComplete, ConvNeutralConv, Normalisation,
+    DeepNormalisation, ConvImplies and TypingImplies) are generic over the terms and come from
     LibLogRel.PropertiesDefinition, which this file re-exports; they
     are named here for this system's terms.
 
@@ -107,27 +107,11 @@ Section Properties.
     ne_view Γ T net net'
   }.
 
-  (** ** Normalisation *)
-
-  Class Normalisation :=
-  {
-    tm_norm {Γ A t} : [Γ |- t : A] -> normalising t ;
-    ty_norm {Γ A} : [Γ |- A] -> normalising A ;
-  }.
-
-  Class DeepNormalisation :=
-  {
-    tm_dnorm {Γ A t} : [Γ |- t : A] -> dnorm_tm Γ A t ;
-    ty_dnorm {Γ A} : [Γ |- A] -> dnorm_ty Γ A ;
-  }.
-
 End Properties.
 
 Arguments TypingSubst _ {_ _ _ _ _}.
 Arguments TypeConstructorsInj _ {_ _}.
 Arguments NeutralInj _ {_ _}.
-Arguments Normalisation _ {_ _}.
-Arguments DeepNormalisation _ {_ _}.
 
 (** The classes generic over the terms, named for this system's terms
     and normal forms. *)
@@ -138,3 +122,7 @@ Notation ConvNeutralConv :=
   (Loquat.LibLogRel.PropertiesDefinition.ConvNeutralConv (term := term) (whne := whne)).
 Notation ConvImplies := (Loquat.LibLogRel.PropertiesDefinition.ConvImplies (term := term)).
 Notation TypingImplies := (Loquat.LibLogRel.PropertiesDefinition.TypingImplies (term := term)).
+Notation Normalisation := (Loquat.LibLogRel.PropertiesDefinition.Normalisation
+  (term := term) (red := RedClosureAlg) (whnf := whnf)).
+Notation DeepNormalisation := (Loquat.LibLogRel.PropertiesDefinition.DeepNormalisation
+  (term := term) (dnorm_tm := dnorm_tm) (dnorm_ty := dnorm_ty)).
