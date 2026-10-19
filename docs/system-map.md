@@ -552,6 +552,14 @@ Notes.
   predicates (`TypingProperties/WeakeningCases.v`), applied by name.
   Stability under substitution waits for the fundamental lemma, as in
   D1.
+- D2's logical relation is defined (`LogicalRelation/Definition/`), as
+  D1's with LogRel-Coq's cases for Σ types, through the same
+  polynomial packs as Π types (`Sig.v`), and for identity types, whose
+  reducible terms are `refl` of reducibly convertible terms and
+  neutral terms (`Id.v`). The rebundled forms for Σ and identity types
+  are split out of `Helper.v` into `HelperSigId.v` for the size limit.
+  `LogicalRelation/Examples.v` shows the Σ type of two copies of ℕ
+  reducible (`lr_sig_nat`). The fundamental lemma is not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

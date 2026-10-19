@@ -144,3 +144,13 @@ Print Assumptions Loquat.MLTTSigmaId.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTTSigmaId.GenericDeterminism.isWfPair_isPair.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Examples.ty_pair_wk.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Examples.conv_pair_eta_wk.
+
+From Loquat.MLTTSigmaId Require LogicalRelation.
+From Loquat.MLTTSigmaId.LogicalRelation Require Examples.
+
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Universe.level_unique.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Nat.NatRedTmEq.NatRedEqInduction.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Id.IdRedTmEq.IdPropEq_isId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Def.redTyRecFwd.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Examples.lr_zero.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Examples.lr_sig_nat.

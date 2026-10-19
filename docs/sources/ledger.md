@@ -464,6 +464,21 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
 | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface |
 | `MLTTSigmaId/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
+| `MLTTSigmaId/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations |
+| `MLTTSigmaId/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Sig.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Id.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Id.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Def.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Helper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`, the rebundling of polynomials and Π types and the instances for Π types and the universe |
+| `MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v` | adapted | The same file, the rebundling of Σ and identity types and their instances |
+| `MLTTSigmaId/LogicalRelation.v` | adapted | LogRel-Coq `theories/LogicalRelation.v` at `9ca549d`, with `HelperSigId` |
+| `MLTTSigmaId/LogicalRelation/Examples.v` | written | The logical relation of LogRel-Coq, as adapted here |
 
 ## Audit
 
