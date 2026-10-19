@@ -105,7 +105,7 @@ Module WeakDeclarativeTypingProperties.
     all: now eapply RedConvTeC.
   Qed.
 
-  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties de := {}.
   Proof.
   - intros * ? H; apply H.
   - intros.

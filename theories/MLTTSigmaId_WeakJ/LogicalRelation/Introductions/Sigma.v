@@ -120,7 +120,7 @@ Proof.
   1: escape; gtyping.
   1,3: eapply irrLREq; tea; reflexivity.
   pose proof (redΣcod RΣ0); escape.
-  eapply convtm_eta_sig; cbn in *; tea; destruct Rt, Ru; cbn in *.
+  eapply (convtm_eta_sig (term := term) (Sig := tSig)); cbn in *; tea; destruct Rt, Ru; cbn in *.
   all: first [now eapply isLRPair_isWfPair| gtyping].
 Qed.
 

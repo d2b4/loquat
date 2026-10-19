@@ -6,9 +6,11 @@
     constructor but the universe, are generic over the terms and come
     from LibLogRel.GenericProperties, LibLogRel.TypingBaseProperties,
     LibLogRel.ConvTypeBaseProperties and
-    LibLogRel.ConvTermBaseProperties, and the classes of type formation
+    LibLogRel.ConvTermBaseProperties, the classes of type formation
     and type conversion at Π, Σ and identity types come from
-    LibLogRel.SigIdTypeProperties; this file re-exports them all.
+    LibLogRel.SigIdTypeProperties, and the class of term conversion
+    comes from LibLogRel.SigIdConvTermProperties; this file re-exports
+    them all and names the classes for its terms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -19,6 +21,7 @@
     Dependencies: LibLogRel.GenericProperties,
     LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
     LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
+    LibLogRel.SigIdConvTermProperties,
     MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -29,7 +32,7 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties
   TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties
-  SigIdTypeProperties.
+  SigIdTypeProperties SigIdConvTermProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor but the universe are
@@ -49,9 +52,10 @@ Notation ConvTypeBaseProperties ta :=
   (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeBaseProperties
     (term := term) (U := U) (ta := ta)).
 (** The properties of type formation and type conversion at Π, Σ and
-    identity types are generic over the terms and come from
-    LibLogRel.SigIdTypeProperties; the classes are named here for this
-    system's terms. *)
+    identity types, and of term conversion, are generic over the terms
+    and come from LibLogRel.SigIdTypeProperties and
+    LibLogRel.SigIdConvTermProperties; the classes are named here for
+    this system's terms. *)
 
 Notation WfTypeProperties ta :=
   (Loquat.LibLogRel.SigIdTypeProperties.WfTypeProperties
@@ -63,6 +67,9 @@ Notation ConvTypeProperties ta :=
 Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
     (term := term) (ta := ta)).
+Notation ConvTermProperties ta :=
+  (Loquat.LibLogRel.SigIdConvTermProperties.ConvTermProperties
+    (term := term) (isPosType := isPosType) (ta := ta)).
 
 (** ** Properties of the abstract interface *)
 
@@ -154,58 +161,6 @@ Section GenericTyping.
         tId P[tRefl A x .: x..] (tIdElim A x P hr x (tRefl A x)) hr];
   }.
 
-  Class ConvTermProperties :=
-  {
-    convtm_convneu {Γ n n' A} :
-      isPosType A ->
-      [Γ |- n ~ n' : A] -> [Γ |- n ≅ n' : A] ;
-    convtm_prod {Γ A A' B B'} :
-      [Γ |- A : U] ->
-      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
-      [Γ |- tProd A B ≅ tProd A' B' : U] ;
-    convtm_sig {Γ A A' B B'} :
-      [Γ |- A : U] ->
-      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
-      [Γ |- tSig A B ≅ tSig A' B' : U] ;
-    convtm_eta {Γ f g A B} :
-      [ Γ |- A ] ->
-      [ Γ,, A |- B ] ->
-      [ Γ |- f : tProd A B ] ->
-      isWfFun Γ A B f ->
-      [ Γ |- g : tProd A B ] ->
-      isWfFun Γ A B g ->
-      [ Γ ,, A |- eta_expand f ≅ eta_expand g : B ] ->
-      [ Γ |- f ≅ g : tProd A B ] ;
-    convtm_nat {Γ} :
-      [|-Γ] -> [Γ |- tNat ≅ tNat : U] ;
-    convtm_zero {Γ} :
-      [|-Γ] -> [Γ |- tZero ≅ tZero : tNat] ;
-    convtm_succ {Γ} {n n'} :
-        [Γ |- n ≅ n' : tNat] ->
-        [Γ |- tSucc n ≅ tSucc n' : tNat] ;
-    convtm_eta_sig {Γ p p' A B} :
-      [Γ |- A] ->
-      [Γ ,, A |- B] ->
-      [Γ |- p : tSig A B] ->
-      isWfPair Γ A B p ->
-      [Γ |- p' : tSig A B] ->
-      isWfPair Γ A B p' ->
-      [Γ |- tFst p ≅ tFst p' : A] ->
-      [Γ |- tSnd p ≅ tSnd p' : B[(tFst p)..]] ->
-      [Γ |- p ≅ p' : tSig A B] ;
-    convtm_empty {Γ} :
-      [|-Γ] -> [Γ |- tEmpty ≅ tEmpty : U] ;
-    convtm_Id {Γ A A' x x' y y'} :
-      (* [Γ |- A] -> ?  *)
-      [Γ |- A ≅ A' : U] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ |- y ≅ y' : A] ->
-      [Γ |- tId A x y ≅ tId A' x' y' : U ] ;
-    convtm_refl {Γ A A' x x'} :
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ |- tRefl A x ≅ tRefl A' x' : tId A x x] ;
-  }.
 
 
 End GenericTyping.

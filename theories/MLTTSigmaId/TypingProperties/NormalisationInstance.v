@@ -125,7 +125,7 @@ Module NfTyping.
   + intros * ? ? ? ? ? ? []; split; now eapply norm_exp.
   Qed.
 
-  #[export, refine] Instance ConvTermNfProperties : ConvTermProperties (ta := nf) := {}.
+  #[export, refine] Instance ConvTermNfProperties : ConvTermProperties nf := {}.
   Proof.
   all: try (intros; split; apply norm_whnf; now constructor).
   + intros * ? []; split; now apply norm_whnf, whnf_whne.

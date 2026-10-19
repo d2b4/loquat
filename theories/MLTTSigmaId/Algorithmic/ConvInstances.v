@@ -149,7 +149,7 @@ Module AlgorithmicConvTmProperties.
 
   #[export, refine] Instance ConvTermAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTermProperties (ta := bn) := {}.
+    ConvTermProperties bn := {}.
   Proof.
     - intros_bn.
       + boundary.

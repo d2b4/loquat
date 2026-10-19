@@ -30,3 +30,4 @@ Class HasFst (term : Set) := hasFst : term -> term.
 Class HasSnd (term : Set) := hasSnd : term -> term.
 Class HasId (term : Set) := hasId : term -> term -> term -> term.
 Class HasRefl (term : Set) := hasRefl : term -> term -> term.
+Class HasRel (term : Set) := hasRel : nat -> term.

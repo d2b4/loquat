@@ -223,7 +223,7 @@ Proof.
     unshelve epose proof (hsnd := hconv_snd ihdom ihcod wk_id wfΓ _ _ h); tea.
     cbn in hsnd; escape.
     rewrite !wk_fst,<-?eq_subst_scons,!wk_id_ren_on in *.
-    eapply convtm_eta_sig ; cbn in * ; tea.
+    eapply (convtm_eta_sig (term := term) (Sig := tSig)) ; cbn in * ; tea.
     all: first [now eapply ty_conv| constructor; now eapply convneu_conv].
   * intros; now eapply hconv_snd.
 Qed.

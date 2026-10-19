@@ -159,7 +159,7 @@ Module IntermediateConvProperties.
 
   #[export, refine] Instance ConvTermIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTermProperties (ta := bni) := {}.
+    ConvTermProperties bni := {}.
   Proof.
     all: unfold_bni.
     - gen_typing.

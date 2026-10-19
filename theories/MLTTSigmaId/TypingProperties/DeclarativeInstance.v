@@ -68,7 +68,7 @@ Module DeclarativeTypingProperties.
 
   #[export, refine] Instance ConvTermDeclProperties
     `{!TypingSubst de} `{!TypeConstructorsInj de}
-    : ConvTermProperties (ta := de) := {}.
+    : ConvTermProperties de := {}.
   Proof.
   - intros.
     now apply conv_neu_sound.
