@@ -5,11 +5,15 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Id.v at commit 9ca549d.
+    The records and IdPropEq are generic over the terms and come from
+    LibLogRel.LogRelId, which this file re-exports; they are named here
+    for this system's identity type and reflexivity.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude,
-    MLTTSigmaId.LogicalRelation.Definition.Ne, Stdlib.
+    MLTTSigmaId.LogicalRelation.Definition.Ne,
+    LibLogRel.LogRelId, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -18,6 +22,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel.
 From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Ne.
+From Loquat.LibLogRel Require Export LogRelId.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -26,105 +31,40 @@ Set Polymorphic Inductive Cumulativity.
 
 (** ** Logical relation for Identity types *)
 
-Module IdRedTyPack.
-
-  Record IdRedTyPack@{i} `{ta : tag} `{WfContext ta} `{WfType ta} `{RedType ta} `{ConvType ta}
-    {Γ : context} {A B : term}
-  : Type :=
-  {
-    tyL : term ;
-    tyR : term ;
-    lhsL : term ;
-    lhsR : term ;
-    rhsL : term ;
-    rhsR : term ;
-    redL : [Γ |- A :⤳*: tId tyL lhsL rhsL] ;
-    redR : [Γ |- B :⤳*: tId tyR lhsR rhsR] ;
-    eq : [Γ |- tId tyL lhsL rhsL ≅ tId tyR lhsR rhsR] ;
-    tyRed : LRPack@{i} Γ tyL tyR ;
-    lhsRed : [ tyRed | Γ ||- lhsL ≅ lhsR : _ ] ;
-    rhsRed : [ tyRed | Γ ||- rhsL ≅ rhsR : _ ] ;
-    (* Bake in PER property for reducible conversion at ty  to cut dependency cycles *)
-    tyPER : PER tyRed.(LRPack.eqTm) ;
-  }.
-
-  Record IdRedTyAdequate@{i j} `{ta : tag} `{WfContext ta} `{WfType ta} `{RedType ta} `{ConvType ta}
-    {Γ : context} {A B : term} {R : RedRel@{i j}} {IA : IdRedTyPack@{i} (Γ:=Γ) (A:=A) (B:=B)} :=
-    {
-      tyAd : LRPackAdequate@{i j} R IA.(tyRed) ;
-    }.
-
-  Arguments IdRedTyPack {_ _ _ _ _}.
-  Arguments IdRedTyAdequate {_ _ _ _ _ _ _ _}.
-
-  Definition outTy `{ta : tag} `{WfContext ta} `{WfType ta} `{RedType ta} `{ConvType ta} {Γ A B} : IdRedTyPack Γ A B -> term :=
-    fun IA => tId IA.(tyL) IA.(lhsL) IA.(rhsL).
-
-  Arguments outTy {_ _ _ _ _ _ _ _} _ /.
-
-End IdRedTyPack.
-
-Export IdRedTyPack(IdRedTyPack, Build_IdRedTyPack, IdRedTyAdequate, Build_IdRedTyAdequate).
-
+(** The records and IdPropEq are generic over the terms and come from
+    LibLogRel.LogRelId; they are named here for this system's identity
+    type and reflexivity. *)
+Notation IdRedTyPack := (LogRelId.IdRedTyPack.IdRedTyPack (term := term) (Id := tId)).
+Notation IdRedTyAdequate :=
+  (LogRelId.IdRedTyPack.IdRedTyAdequate (term := term) (Id := tId)).
+Notation IdPropEq :=
+  (LogRelId.IdRedTmEq.IdPropEq (term := term) (Id := tId) (Refl := tRefl)).
+Notation IdRedTmEq :=
+  (LogRelId.IdRedTmEq.IdRedTmEq (term := term) (Id := tId) (Refl := tRefl)).
 
 Module IdRedTmEq.
-Section IdRedTmEq.
-  Universe i.
-  Context `{ta : tag} `{WfContext ta} `{WfType ta} `{ConvType ta}
-    `{RedType ta} `{Typing ta} `{ConvNeuConv ta} `{ConvTerm ta}
-    `{RedTerm ta} {Γ : context} {A B: term} {IA : IdRedTyPack@{i} Γ A B}.
+Section Def.
+  Context `{GenericTypingProperties} {Γ : context} {A B : term}
+    {IA : IdRedTyPack Γ A B}.
 
-  Inductive IdPropEq : term -> term -> Type :=
-  | reflReq {A A' x x'} :
-    [Γ |- A] ->
-    [Γ |- A'] ->
-    [Γ |- x : A] ->
-    [Γ |- x' : A'] ->
-    [Γ |- IA.(IdRedTyPack.tyL) ≅ A] ->
-    [Γ |- IA.(IdRedTyPack.tyL) ≅ A'] ->
-    [IA.(IdRedTyPack.tyRed) | _ ||- IA.(IdRedTyPack.lhsL) ≅ x : _ ] ->
-    [IA.(IdRedTyPack.tyRed) | _ ||- IA.(IdRedTyPack.lhsL) ≅ x' : _ ] ->
-    [IA.(IdRedTyPack.tyRed) | _ ||- IA.(IdRedTyPack.rhsL) ≅ x : _ ] ->
-    [IA.(IdRedTyPack.tyRed) | _ ||- IA.(IdRedTyPack.rhsL) ≅ x' : _ ] ->
-    IdPropEq (tRefl A x) (tRefl A' x')
-  | neReq {ne ne'} : [Γ ||-NeNf ne ≅ ne' : IdRedTyPack.outTy IA] -> IdPropEq ne ne'.
+  Lemma IdPropEq_isId {t t'} : IdPropEq IA t t' -> isId t × isId t'.
+  Proof.
+    intros [|?? []]; split; constructor.
+    all: eapply convneu_whne; eassumption + now symmetry.
+  Defined.
 
+  Definition whnfL {t u} : IdPropEq IA t u -> whnf t.
+  Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
 
-  Record IdRedTmEq  {t u : term} : Type :=
-    Build_IdRedTmEq {
-      nfL : term ;
-      nfR : term ;
-      redL : [Γ |- t :⤳*: nfL : IdRedTyPack.outTy IA ] ;
-      redR : [Γ |- u :⤳*: nfR : IdRedTyPack.outTy IA ] ;
-      eq : [Γ |- nfL ≅ nfR : IdRedTyPack.outTy IA] ;
-      prop : IdPropEq nfL nfR ;
-  }.
+  Definition whnfR {t u} : IdPropEq IA t u -> whnf u.
+  Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
 
-  Section Def.
-    Context `{!GenericTypingProperties _ _ _ _ _ _ _ _ _}.
+  Definition whredL {t u} : IdRedTmEq IA t u -> [Γ |- t ↘ IdRedTyPack.outTy IA].
+  Proof. intros []; econstructor; tea; now eapply whnfL. Defined.
 
-    Lemma IdPropEq_isId {t t'} : IdPropEq t t' -> isId t × isId t'.
-    Proof.
-      intros [|?? []]; split; constructor.
-      all: eapply convneu_whne; eassumption + now symmetry.
-    Defined.
-
-    Definition whnfL {t u} : IdPropEq t u -> whnf t.
-    Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
-
-    Definition whnfR {t u} : IdPropEq t u -> whnf u.
-    Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
-
-    Definition whredL {t u} : @IdRedTmEq t u -> [Γ |- t ↘ IdRedTyPack.outTy IA].
-    Proof. intros []; econstructor; tea; now eapply whnfL. Defined.
-
-    Definition whredR {t u} : @IdRedTmEq t u -> [Γ |- u ↘ IdRedTyPack.outTy IA].
-    Proof. intros []; econstructor; tea; now eapply whnfR. Defined.
-  End Def.
-
-End IdRedTmEq.
-Arguments IdRedTmEq {_ _ _ _ _ _ _ _ _ _ _ _}.
-Arguments IdPropEq {_ _ _ _ _ _ _ _ _ _}.
+  Definition whredR {t u} : IdRedTmEq IA t u -> [Γ |- u ↘ IdRedTyPack.outTy IA].
+  Proof. intros []; econstructor; tea; now eapply whnfR. Defined.
+End Def.
 End IdRedTmEq.
 
-Export IdRedTmEq(IdRedTmEq,Build_IdRedTmEq, IdPropEq, IdPropEq_isId).
+Export IdRedTmEq(IdPropEq_isId).

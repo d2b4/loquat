@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 33 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 34 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -146,7 +146,10 @@ map leaves open. Remove a line when the work it names lands.
   `LibLogRel/LogRelSig.v`, with Σ, pairs and projections as implicit
   arguments; a file that imported the system's module `SigRedTmEq` for
   the records' fields imports them from the library's module by name,
-  since importing all of it would hide the abbreviations. What is left of
+  since importing all of it would hide the abbreviations. The
+  reducibility of identity types of `Id.v`, also shared by D2 and D2-W,
+  is `LibLogRel/LogRelId.v`, with the identity type and reflexivity as
+  implicit arguments; each system keeps `IdPropEq_isId`. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term

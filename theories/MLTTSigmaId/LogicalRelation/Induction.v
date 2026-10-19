@@ -94,7 +94,9 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     (forall (Γ : context) (A B : term) (ΠA : (LogRelSig.SigRedTyPack@{j} (term := term) (Sig := tSig)) Γ A B) (HAad : SigRedTyAdequate (LR rec) ΠA),
       PolyHyp P Γ ΠA HAad (P (LRSig rec ΠA HAad))) ->
 
-    (forall Γ A B (IA : IdRedTyPack@{j} Γ A B) (IAad : IdRedTyAdequate (LR rec) IA),
+    (forall Γ A B
+      (IA : (LogRelId.IdRedTyPack.IdRedTyPack@{j} (term := term) (Id := tId)) Γ A B)
+      (IAad : IdRedTyAdequate (LR rec) IA),
       P IAad.(IdRedTyPack.tyAd) ->
       (* (forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), P (IAad.(IdRedTyPack.tyKripkeAd) ρ wfΔ)) -> *)
       P (LRId rec IA IAad)) ->

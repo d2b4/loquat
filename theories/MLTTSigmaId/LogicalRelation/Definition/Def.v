@@ -52,7 +52,9 @@ Inductive LR@{i j k} `{ta : tag}
     (ΣA : (LogRelSig.SigRedTyPack@{j} (term := term) (Sig := tSig)) Γ A B)
     (ΣAad : (LogRelSig.SigRedTyAdequate@{j k} (term := term) (Sig := tSig)) (LR rec) ΣA) :
     LR rec Γ A B (SigRedTmEq ΣA)
-  | LRId {Γ A B} (IA : IdRedTyPack@{j} Γ A B) (IAad : IdRedTyAdequate@{j k} (LR rec) IA) :
+  | LRId {Γ A B}
+    (IA : (LogRelId.IdRedTyPack.IdRedTyPack@{j} (term := term) (Id := tId)) Γ A B)
+    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{j k} (term := term) (Id := tId)) (LR rec) IA) :
     LR rec Γ A B (IdRedTmEq IA)
   .
 
@@ -125,7 +127,8 @@ Section MoreDefs.
     : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
     LRbuild (LREmpty (LogRelRec l) NA).
 
-  Definition LRId_@{i j k l} l {Γ A B} (IA : IdRedTyPack@{k} Γ A B)
+  Definition LRId_@{i j k l} l {Γ A B}
+    (IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B)
     (IAad : IdRedTyAdequate (LR (LogRelRec@{i j k} l)) IA)
     : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
     LRbuild (LRId (LogRelRec l) IA IAad).

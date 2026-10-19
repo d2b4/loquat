@@ -84,7 +84,9 @@ Section IdRedTy.
 
 
 
-  Definition from@{i j k l} {Γ l A B} {IA : IdRedTyPack@{k} Γ A B} (IAad : IdRedTyAdequate@{k l} (LogRel@{i j k l} l) IA)
+  Definition from@{i j k l} {Γ l A B}
+    {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B}
+    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := tId)) (LogRel@{i j k l} l) IA)
     : @IdRedTy@{i j k l} Γ l A B.
   Proof.
     unshelve econstructor; try (exact IA.(IdRedTyPack.redL) + exact IA.(IdRedTyPack.redR)).
@@ -95,7 +97,8 @@ Section IdRedTy.
     - exact IA.(IdRedTyPack.tyPER).
   Defined.
 
-  Definition toPack@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B) : IdRedTyPack@{k} Γ A B.
+  Definition toPack@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B)
+    : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B.
   Proof.
     unshelve econstructor; try (exact IA.(IdRedTy.redL) + exact IA.(IdRedTy.redR)).
     - apply IA.(tyRed).
@@ -105,16 +108,21 @@ Section IdRedTy.
     - exact IA.(IdRedTy.tyPER).
   Defined.
 
-  Definition to@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B) : IdRedTyAdequate@{k l} (LogRel@{i j k l} l) (toPack IA).
+  Definition to@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B)
+    : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := tId)) (LogRel@{i j k l} l) (toPack IA).
   Proof.
     econstructor; apply IA.(tyRed).
   Defined.
 
-  Lemma beta_pack@{i j k l} {Γ l A B} {IA : IdRedTyPack@{k} Γ A B} (IAad : IdRedTyAdequate@{k l} (LogRel@{i j k l} l) IA) :
+  Lemma beta_pack@{i j k l} {Γ l A B}
+    {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B}
+    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := tId)) (LogRel@{i j k l} l) IA) :
     toPack (from IAad) = IA.
   Proof. reflexivity. Qed.
 
-  Lemma beta_ad@{i j k l} {Γ l A B} {IA : IdRedTyPack@{k} Γ A B} (IAad : IdRedTyAdequate@{k l} (LogRel@{i j k l} l) IA) :
+  Lemma beta_ad@{i j k l} {Γ l A B}
+    {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B}
+    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := tId)) (LogRel@{i j k l} l) IA) :
     to (from IAad) = IAad.
   Proof. reflexivity. Qed.
 
