@@ -860,6 +860,7 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/NeutralConv.v` | adapted | `MLTTSigmaId/TypingProperties/NeutralConv.v`, from LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`; J's last argument compared by conversion, the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/NeutralConvPER.v` | adapted | `MLTTSigmaId/TypingProperties/NeutralConvPER.v`, from the same file; J's last argument compared by conversion, `idElimComp_ty_conv` and the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeInstance.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/TypingProperties/WhClassification.v` | adapted | `MLTTSigmaId/TypingProperties/WhClassification.v`, from LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification`; the lemma `idElimConv` is left out |
 | `MLTTSigmaId_WeakJ/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`; J's neutral conversion compares its parameters and last argument by conversion, the rules of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/AlgorithmicExamples.v` | written | `MLTTSigmaId/AlgorithmicExamples.v`, with examples of J on `refl` and of `tIdElimComp` |
@@ -874,6 +875,10 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Algorithmic/BundledTyping.v` | adapted | `MLTTSigmaId/Algorithmic/BundledTyping.v`, from the same file; the case of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Algorithmic/TypingSoundness.v` | adapted | `MLTTSigmaId/Algorithmic/TypingSoundness.v`, from the same file; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Algorithmic/Soundness.v` | written | `MLTTSigmaId/Algorithmic/Soundness.v`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvWeakening.v` | adapted | `MLTTSigmaId/Algorithmic/ConvWeakening.v`, from LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its section `ConvWk`; the cases of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvProperties.v` | adapted | `MLTTSigmaId/Algorithmic/ConvProperties.v`, from the same file, its sections `AlgoConvWh`, `AlgoConvDet` and `TermTypeConv` and the two expansion lemmas; the cases of J and `tIdElimComp` in `AlgoConvDet` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvConv.v` | adapted | `MLTTSigmaId/Algorithmic/ConvConv.v`, from the same file, its section `AlgoConvConv` up to `bundled_conv_conv`; the cases of J, which compare its parameters and last argument by conversion, and of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvConvAlgo.v` | adapted | `MLTTSigmaId/Algorithmic/ConvConvAlgo.v`, from the same section, its corollary `algo_conv_conv`; unchanged but for its imports |
 
 ## Audit
 

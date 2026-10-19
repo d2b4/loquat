@@ -780,7 +780,13 @@ Notes.
   `BundledTyping.v`); J's invariants need no inversion of its last
   argument's type, since its parameters are compared directly
   (`ConvInvariantsSigId.v`), and `tIdElimComp` has its own invariants
-  and typing case. The properties of algorithmic conversion are next.
+  and typing case. Algorithmic conversion is stable under weakening and
+  under a change of context and type to convertible ones, and its
+  neutral output type is unique (`ConvWeakening.v`, `ConvProperties.v`,
+  `ConvConv.v`, `ConvConvAlgo.v`); J's case needs no classification of
+  its last argument, so D2's `idElimConv` is left out of
+  `TypingProperties/WhClassification.v`. Symmetry and transitivity of
+  algorithmic conversion are next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

@@ -320,3 +320,14 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_infer_soun
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_check_sound_closed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.bn_conv_beta.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.bn_check_pair.
+
+From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require ConvWeakening ConvProperties ConvConv
+  ConvConvAlgo.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvWeakening.algo_conv_wk.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvWeakening.algo_conv_shift.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvProperties.algo_conv_wh.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvProperties.algo_conv_det.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvProperties.algo_conv_tm_ty.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvConv.bundled_conv_conv.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvConvAlgo.algo_conv_conv.
