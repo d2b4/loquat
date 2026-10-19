@@ -264,6 +264,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/RenamingLaws.v` | written | Written here: a class of three renaming laws, after the lemmas Autosubst 2 generates (`extRen_term`, `rinstId'_term`, `renRen_term`) |
 | `LibLogRel/Syntax/WellWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v`, `_wk_id` to `wk1_ren`, and `theories/Syntax/Sections.v`, from `section_wk` on, at `9ca549d`; moved from the five copies of `Syntax/Weakening.v` and `Syntax/Sections.v` on 2026-10-19, generic over the terms, their renaming and `RenamingLaws`, the proofs that used `asimpl` rewritten with the laws |
 | `LibLogRel/Syntax/WellWeakeningLemmas.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: context access under weakenings and the rewriting equations that mention only contexts, weakenings and renaming; moved from the five copies of `Syntax/WeakeningLemmas.v` on 2026-10-19, generic over the terms, the proofs that used `asimpl` and `bsimpl` rewritten with the renaming laws |
+| `LibLogRel/Syntax/SubstitutionLaws.v` | written | Written here: a class of five substitution laws, after the lemmas Autosubst 2 generates (`ext_term`, `varL'_term`, `instId'_term`, `rinstInst'_term`, `substSubst_term`) |
+| `LibLogRel/Syntax/WeakeningSubstLemmas.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the rewriting equations on weakenings and substitution that mention no term constructor but the variables; moved from the five copies of `Syntax/WeakeningLemmas.v` on 2026-10-19, generic over the terms, their variables written `ids`, the proofs that used `bsimpl` and `asimpl` rewritten with the renaming and substitution laws |
 | `LibLogRel/JudgmentNotations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations without `class`; moved from the five copies of `Notations.v` on 2026-10-19, each class taking the type of terms as a parameter |
 | `LibLogRel/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types; moved from `MLTT/NotationsLogRel.v` on 2026-10-19 |
 
@@ -294,9 +296,9 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms |
 | `MLTT/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
-| `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
+| `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming and substitution laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTT/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
-| `MLTT/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention terms or substitution (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v` since 2026-10-19), without those for Σ and identity types |
+| `MLTT/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors, the system's lifting of renamings or its `⇑` notation (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19), without those for Σ and identity types |
 | `MLTT/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism, without projections and J |
 | `MLTT/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
 | `MLTT/Syntax/All.v` | ported | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
@@ -466,9 +468,9 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes |
 | `MLTTSigmaId/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks |
 | `MLTTSigmaId/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
-| `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
+| `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming and substitution laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTTSigmaId/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
-| `MLTTSigmaId/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention terms or substitution (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v` since 2026-10-19) |
+| `MLTTSigmaId/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors, the system's lifting of renamings or its `⇑` notation (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19) |
 | `MLTTSigmaId/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism |
 | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
 | `MLTTSigmaId/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
@@ -647,9 +649,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here |
 | `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here |
-| `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
+| `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming and substitution laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
-| `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention terms or substitution (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v` since 2026-10-19); `wk_cprod` and `wk_csig` written here |
+| `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors, the system's lifting of renamings or its `⇑` notation (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19); `wk_cprod` and `wk_csig` written here |
 | `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism; the reductions of decoding and lifts written here |
 | `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here |
 | `MLTTUniverses/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |

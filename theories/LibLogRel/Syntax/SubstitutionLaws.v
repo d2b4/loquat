@@ -1,0 +1,30 @@
+(** Five laws of substitution that the files generic over the terms
+    assume: substitution respects pointwise equality of substitutions,
+    substitutes for a variable, does nothing when it substitutes the
+    variables, extends renaming, and two substitutions compose. Each
+    system built from LogRel-Coq gives an instance from the lemmas its
+    AutoSubst files generate (ext_term, varL'_term, instId'_term,
+    rinstInst'_term and substSubst_term).
+
+    Source: Written here, following the substitution lemmas that
+    Autosubst 2 (Stark, Schäfer and Kaiser, CPP 2019) generates for
+    LogRel-Coq's terms.
+
+    System: LibLogRel. Layer: syntax.
+    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
+    LibLogRel.AutoSubst.unscoped.
+
+    License: MIT. *)
+
+From Loquat.LibLogRel Require Import Utils.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+Import UnscopedNotations.
+
+Class SubstitutionLaws (term : Set) `{Ren1 (nat -> nat) term term}
+  `{Subst1 (nat -> term) term term} `{Var nat term} := {
+  subst_ext (σ τ : nat -> term) : σ =1 τ -> forall t : term, t[σ] = t[τ] ;
+  subst_var (σ : nat -> term) (n : nat) : (ids n)[σ] = σ n ;
+  subst_ids (t : term) : t[ids] = t ;
+  ren_as_subst (ξ : nat -> nat) (t : term) : t⟨ξ⟩ = t[ξ >> ids] ;
+  subst_comp (σ τ : nat -> term) (t : term) : t[σ][τ] = t[σ >> subst1 τ]
+}.

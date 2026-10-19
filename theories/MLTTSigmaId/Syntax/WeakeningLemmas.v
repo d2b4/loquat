@@ -2,8 +2,10 @@
     weakening and substitution that typing proofs rewrite with. The
     equations that mention only contexts, weakenings and renaming, and
     context access, are generic over the terms and come from
-    LibLogRel.Syntax.WellWeakeningLemmas, which this file re-exports and
-    names for these terms.
+    LibLogRel.Syntax.WellWeakeningLemmas; those between weakening and
+    substitution that mention no term constructor but the variables
+    come from LibLogRel.Syntax.WeakeningSubstLemmas. This file
+    re-exports both and names their lemmas for these terms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -11,7 +13,8 @@
     part.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.WellWeakeningLemmas, LibLogRel.Utils,
+    Dependencies: LibLogRel.Syntax.WellWeakeningLemmas,
+    LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.Utils,
     LibLogRel.Tactics, MLTTSigmaId.Notations,
     MLTTSigmaId.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
     MLTTSigmaId.Syntax.Context, MLTTSigmaId.Syntax.NormalForms,
@@ -30,6 +33,7 @@ From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId.Syntax Require Import Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl.
 From Loquat.LibLogRel.Syntax Require Export WellWeakeningLemmas.
+From Loquat.LibLogRel.Syntax Require Export WeakeningSubstLemmas.
 
 (** The generic lemmas with these terms filled in, so that rewriting
     with them finds the renaming of these terms. *)
@@ -55,37 +59,47 @@ Notation wk_comp_assoc :=
   (@Loquat.LibLogRel.Syntax.WellWeakeningLemmas.wk_comp_assoc term Ren_term RenamingLaws_term).
 Notation wk1_irr :=
   (@Loquat.LibLogRel.Syntax.WellWeakeningLemmas.wk1_irr term Ren_term RenamingLaws_term).
+Notation subst_ren_wk_up :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.subst_ren_wk_up term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation subst1_ren_wk_up :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.subst1_ren_wk_up term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation subst_ren_wk_up2 :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.subst_ren_wk_up2 term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation subst_ren_subst_mixed :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.subst_ren_subst_mixed term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation subst_ren_subst_mixed2 :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.subst_ren_subst_mixed2 term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation wk_up_ren_subst :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.wk_up_ren_subst term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation shift_subst_scons :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.shift_subst_scons term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation shift_subst1 :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.shift_subst1 term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation var0_wk1_id :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.var0_wk1_id term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation eq_subst_scons :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.eq_subst_scons term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation wk1_subst :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.wk1_subst term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation ren_subst :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.ren_subst term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term).
 
 (** Lemmas for easier rewriting *)
 
 (** Note: should be unnecessary since scons_eta' is in bsimpl now… *)
 Lemma upren_subst_rel0 t : t[(tRel 0)]⇑ = t.
-Proof. now bsimpl. Qed.
-
-Lemma subst_ren_wk_up {Γ Δ P A n} (ρ : Γ ≤ Δ): P[n..]⟨ρ⟩ = P⟨wk_up A ρ⟩[n⟨ρ⟩..].
-Proof. now bsimpl. Qed.
-
-Lemma subst1_ren_wk_up {Γ Δ P A n} (ρ : Γ ≤ Δ) : P[n .: ρ >> tRel] = P⟨wk_up A ρ⟩[n..].
-Proof. now bsimpl. Qed.
-
-Lemma subst_ren_wk_up2 {Γ Δ P A B a b} (ρ : Γ ≤ Δ):
-  P[a .: b..]⟨ρ⟩ = P⟨wk_up A (wk_up B ρ)⟩[a⟨ρ⟩ .: b⟨ρ⟩..].
-Proof. now bsimpl. Qed.
-
-Lemma subst_ren_subst_mixed {Γ Δ P n} (ρ : Γ ≤ Δ): P[n..]⟨ρ⟩ = P[n⟨ρ⟩ .: ρ >> tRel].
-Proof. now bsimpl. Qed.
-
-Lemma subst_ren_subst_mixed2 {Γ Δ P a b} (ρ : Γ ≤ Δ): P[a .: b..]⟨ρ⟩ = P[a⟨ρ⟩ .: (b⟨ρ⟩ .: ρ >> tRel)].
-Proof. now bsimpl. Qed.
-
-Lemma wk_up_ren_subst {Γ Δ Ξ P A n}  (ρ : Γ ≤ Δ) (ρ' : Δ ≤ Ξ) :
-  P[n .: ρ ∘w ρ' >> tRel] = P⟨wk_up A ρ'⟩[n .: ρ >> tRel].
-Proof. now bsimpl. Qed.
-
-Lemma shift_subst_scons {B a Γ Δ} (ρ : Δ ≤ Γ) : B⟨↑⟩[a .: ρ >> tRel] = B⟨ρ⟩.
-Proof. bsimpl; now rewrite rinstInst'_term. Qed.
-
-Lemma shift_subst1 {B a} : B⟨↑⟩[a..] = B.
 Proof. now bsimpl. Qed.
 
 Lemma shift_upRen ρ t : t⟨ρ⟩⟨↑⟩ = t⟨↑⟩⟨upRen_term_term ρ⟩.
@@ -136,18 +150,6 @@ Proof. now cbn. Qed.
 Lemma wk_idElim {A x P hr y e Δ Γ} (ρ : Δ ≤ Γ) :
   tIdElim A⟨ρ⟩ x⟨ρ⟩ P⟨wk_up (tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)) (wk_up A ρ)⟩ hr⟨ρ⟩ y⟨ρ⟩ e⟨ρ⟩ = (tIdElim A x P hr y e)⟨ρ⟩.
 Proof.  now cbn. Qed.
-
-Lemma var0_wk1_id {Γ A t} : t[tRel 0 .: @wk1 Γ A >> tRel] = t.
-Proof. now bsimpl. Qed.
-
-Lemma eq_subst_scons {Γ} a B : B[a..] = B[a⟨(wk_id (Γ := Γ))⟩ .: (wk_id (Γ := Γ)) >> tRel].
-Proof. now bsimpl. Qed.
-
-Lemma wk1_subst A Γ F σ : (A ⟨@wk1 Γ F⟩)[σ] = A[↑ >> σ].
-Proof. asimpl; now rewrite wk1_ren. Qed.
-
-Lemma ren_subst  {Γ Δ} A (ρ : Γ ≤ Δ) σ : A⟨ρ⟩[σ] = A[ ρ >> σ].
-Proof. now asimpl. Qed.
 
 Lemma liftSubstComm Γ F G t σ : G[t]⇑[σ] = G[t[σ] .: @wk1 Γ F >> σ].
 Proof. now bsimpl. Qed.
