@@ -6,10 +6,13 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/AutoSubst/Extra.v at commit 9ca549d. Its lemma on
     substitution under Σ is removed, and Smpl is replaced by a
-    redefinition of the refolding step.
+    redefinition of the refolding step. The notations and instance that
+    mention no terms are in LibLogRel.AutoSubst.SubstNotations since
+    2026-10-19.
 
     System: MLTT. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
+    LibLogRel.AutoSubst.SubstNotations,
     MLTT.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst, LibLogRel.Utils,
     LibLogRel.Tactics, Stdlib, Equations.
 
@@ -20,40 +23,17 @@ From Stdlib Require Import ssrbool List.
 From Equations Require Import Equations.
 From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTT.AutoSubst Require Export AstNotations.
+From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 
 (* Export UnscopedNotations.
 #[global] Open Scope subst_scope. *)
 
-Declare Scope asubst_scope.
-Delimit Scope asubst_scope with asub.
-
-Arguments funcomp {X Y Z}%_type_scope (g f)%_function_scope.
-
-Notation "f >> g" := (funcomp g f) (at level 50) : function_scope.
-
-Notation "s .: sigma" := (scons s sigma) (at level 55, sigma at next level, right associativity) : asubst_scope.
-
-Notation "s ⟨ xi1 ⟩" := (ren1 xi1 s) (at level 7, left associativity, format "s ⟨ xi1 ⟩") : asubst_scope.
-(* Notation "⟨ xi ⟩" := (ren1 xi) (at level 1, left associativity, format "⟨ xi ⟩") : function_scope. *)
-
-Notation "s [ sigma ]" := (subst1 sigma s) (at level 7, left associativity, format "s '/' [ sigma ]") : asubst_scope.
-
 Notation "s [ t ]⇑" := (subst_term (scons t (shift >> tRel)) s) (at level 7, left associativity, format "s '/' [ t ]⇑") : asubst_scope.
-
-Notation "s '..'" := (scons s ids) (at level 1, format "s ..") : asubst_scope.
-
-Notation "↑" := (shift) : asubst_scope.
-
-#[global] Open Scope asubst_scope.
 
 Notation U := (tSort set).
 Notation "'eta_expand' f" := (tApp f⟨↑⟩ (tRel 0)) (at level 40, only parsing).
-
-#[global] Instance Ren1_subst {Y Z : Type} `{Ren1 (nat -> nat) Y Z} :
-  (Ren1 (nat -> nat) (nat -> Y) (nat -> Z)) :=
-  fun ρ σ i => (σ i)⟨ρ⟩.
 
 Ltac fold_autosubst :=
     fold ren_term ;
@@ -66,10 +46,8 @@ Ltac change_autosubst :=
 
 Ltac refold_step ::= first [ progress change_autosubst | progress fold_autosubst ].
 
-Arguments ren1 {_ _ _}%_type_scope {Ren1} _ !_/.
 (* Ideally, we'd like Ren_term to not be there, and ren_term to be directly the Ren1 instance… *)
 Arguments Ren_term _ _ /.
-Arguments Ren1_subst {_ _ _} _ _/.
 
 Notation arr A B := (tProd A B⟨↑⟩).
 Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).

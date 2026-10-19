@@ -256,6 +256,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/PackedPER.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: pairs with primitive projections and indexed partial equivalence relations, with their packed forms |
 | `LibLogRel/AutoSubst/core.v` | adapted | LogRel-Coq `theories/AutoSubst/core.v` at `9ca549d`, the Autosubst 2 support library (Stark, Schäfer and Kaiser, CPP 2019) |
 | `LibLogRel/AutoSubst/unscoped.v` | adapted | LogRel-Coq `theories/AutoSubst/unscoped.v` at `9ca549d`, the Autosubst 2 support library |
+| `LibLogRel/AutoSubst/SubstNotations.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`, its notations, instance and `Arguments` lines that mention no terms; moved from the five copies of `AutoSubst/Extra.v` on 2026-10-19 |
 | `LibLogRel/Syntax/BasicAst.v` | ported | LogRel-Coq `theories/Syntax/BasicAst.v` at `9ca549d` |
 | `LibLogRel/Syntax/RawWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: raw weakenings, their renamings and composition, without `_wk_id`; moved from the five copies of `Syntax/Weakening.v` on 2026-10-19, `wk_compose_compose` reproved without the systems' `asimpl` |
 | `LibLogRel/Syntax/RenamingSections.v` | adapted | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d`, up to `section_wk`, and its instance `Ren1_sec`; moved unchanged from the five copies of `Syntax/Sections.v` on 2026-10-19 |
@@ -288,7 +289,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AutoSubst/AstComp.v` | adapted | The same file, the remaining compositions |
 | `MLTT/AutoSubst/AstLaws.v` | adapted | The same file, the σ-calculus laws |
 | `MLTT/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
-| `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the Σ substitution lemma removed |
+| `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the Σ substitution lemma removed; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v` since 2026-10-19 |
 | `MLTT/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms |
@@ -459,7 +460,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/AutoSubst/AstCompSubst.v` | adapted | The same file, composition of substitutions and the composition laws |
 | `MLTTSigmaId/AutoSubst/AstLaws.v` | adapted | The same file, renaming as substitution and the identity laws |
 | `MLTTSigmaId/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
-| `MLTTSigmaId/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` |
+| `MLTTSigmaId/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v` since 2026-10-19 |
 | `MLTTSigmaId/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTSigmaId/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes |
@@ -640,7 +641,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/AutoSubst/AstCompSubst.v` | adapted | The same file, composition of substitutions and the composition laws; the cases of the new constructors written here |
 | `MLTTUniverses/AutoSubst/AstLaws.v` | adapted | The same file, renaming as substitution and the identity laws; the cases of the new constructors written here |
 | `MLTTUniverses/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
-| `MLTTUniverses/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the universe takes a level |
+| `MLTTUniverses/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the universe takes a level; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v` since 2026-10-19 |
 | `MLTTUniverses/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here |
@@ -706,7 +707,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AutoSubst/AstCompSubst.v` | adapted | `MLTTUniverses/AutoSubst/AstCompSubst.v`, from the same file; the cases of the new constructors written here |
 | `MLTTTarget/AutoSubst/AstLaws.v` | adapted | `MLTTUniverses/AutoSubst/AstLaws.v`, from the same file; the cases of the new constructors written here |
 | `MLTTTarget/AutoSubst/AstNotations.v` | adapted | `MLTTUniverses/AutoSubst/AstNotations.v`, from the same file |
-| `MLTTTarget/AutoSubst/Extra.v` | adapted | `MLTTUniverses/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` |
+| `MLTTTarget/AutoSubst/Extra.v` | adapted | `MLTTUniverses/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v` since 2026-10-19 |
 | `MLTTTarget/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; the normal forms of unit, booleans and sums, `isBool` and `isSum` written here |
@@ -763,7 +764,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/AutoSubst/AstCompSubst.v` | adapted | `MLTTSigmaId/AutoSubst/AstCompSubst.v`, from the same file; the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/AutoSubst/AstLaws.v` | adapted | `MLTTSigmaId/AutoSubst/AstLaws.v`, from the same file; the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/AutoSubst/AstNotations.v` | adapted | `MLTTSigmaId/AutoSubst/AstNotations.v`, from the same file |
-| `MLTTSigmaId_WeakJ/AutoSubst/Extra.v` | adapted | `MLTTSigmaId/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` |
+| `MLTTSigmaId_WeakJ/AutoSubst/Extra.v` | adapted | `MLTTSigmaId/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v` since 2026-10-19 |
 | `MLTTSigmaId_WeakJ/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/Notations.v` | adapted | `MLTTSigmaId/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d`; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations beside `class` |
 | `MLTTSigmaId_WeakJ/Syntax/NormalForms.v` | adapted | `MLTTSigmaId/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; J and `tIdElimComp` neutral whatever their arguments, written here |

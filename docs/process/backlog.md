@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 7 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 8 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -71,7 +71,9 @@ map leaves open. Remove a line when the work it names lands.
   `Notations.v`; a field `Transitive (red_tm Γ A)` needs `Γ : context`
   written, or the relation's universe is not lowered to `Set`. The
   reserved notations of the logical relation are
-  `LibLogRel/NotationsLogRel.v`. What is left of
+  `LibLogRel/NotationsLogRel.v`, and the notations of
+  `AutoSubst/Extra.v` that mention no terms are
+  `LibLogRel/AutoSubst/SubstNotations.v`. What is left of
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors, substitution or AutoSubst tactics, and the files after
   them need the typing judgments made generic.
