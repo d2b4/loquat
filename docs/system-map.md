@@ -328,7 +328,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | absent | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
@@ -717,9 +717,17 @@ Notes.
   not a lift (`isLift`, `Syntax/NormalForms.v`). Cumulativity is by
   lifts, not by subtyping. Examples cover each judgment, the
   polymorphic identity and the decoding of a lifted variable
-  (`Examples.v`, `ty_poly_id`, `conv_el_lift`). Stab is next: weakening
-  by induction, then D2's generic interface with a neutral case for
-  decodings.
+  (`Examples.v`, `ty_poly_id`, `conv_el_lift`).
+- D3's Stab is partial: every declarative judgment is stable under
+  well-formed weakenings (`TypingProperties/DeclarativeProperties.v`,
+  `typing_wk`). The cases for decoding, codes and lifts are lemmas
+  over D2's global predicates (`TypingProperties/WeakeningCasesUniv.v`).
+  The generic interface (`Generic*.v`) and the weak declarative
+  instance (`TypingProperties/WeakDeclarativeInstance.v`) are D2's with
+  the fields of the Russell universe replaced by fields for `U l`,
+  codes, decoding and the reductions of decoding and lifts. Stability
+  under substitution comes from the fundamental lemma, as in D2, once
+  D3's logical relation is built.
 - D4's Norm and Dec carry over from D3, because univalence and
   resizing are variables in the context, and assumptions in the context
   do not change those proofs. D4's Cons is different: consistency with

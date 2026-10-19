@@ -1,0 +1,277 @@
+(** Declarative typing of D3, with the weak notion of neutral
+    conversion, is an instance of the generic typing interface.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
+    The fields of the universes, codes, decoding and lifts are written
+    here.
+
+    System: MLTTUniverses. Layer: syntactic metatheory.
+    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
+    MLTTUniverses.GenericTypingProperties, MLTTUniverses.GenericTypingBundle,
+    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
+    MLTTUniverses.DeclarativeInduction,
+    MLTTUniverses.TypingProperties.DeclarativeProperties,
+    MLTTUniverses.TypingProperties.DeclarativeBoundaries, Stdlib.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Stdlib Require Import CRelationClasses.
+From Loquat.MLTTUniverses.Syntax Require Import All.
+From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties
+  GenericTypingBundle DeclarativeTyping DeclarativeInstances
+  DeclarativeInduction.
+From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
+  DeclarativeBoundaries.
+
+Module WeakDeclarativeTypingProperties.
+  Export DeclarativeTypingData.
+
+  Import WeakDeclarativeTypingData.
+
+  #[export, refine] Instance WfCtxDeclProperties : WfContextProperties (ta := de) := {}.
+  Proof.
+    1-2: now constructor.
+    all: boundary.
+  Qed.
+
+  #[export, refine] Instance WfTypeDeclProperties : WfTypeProperties (ta := de) := {}.
+  Proof.
+    all: try now econstructor.
+    - intros.
+      now eapply typing_wk.
+  Qed.
+
+  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  Proof.
+    all: try (intros; now econstructor).
+    - intros.
+      now eapply typing_wk.
+    - intros.
+      econstructor ; tea.
+      now apply TypeSym, RedConvTyC.
+  Qed.
+
+  #[export, refine] Instance ConvTypeDeclProperties : ConvTypeProperties (ta := de) := {}.
+  Proof.
+  - now econstructor.
+  - intros.
+    constructor ; red ; intros.
+    all: now econstructor.
+  - intros.
+    now apply typing_wk.
+  - intros.
+    eapply TypeTrans ; [eapply TypeTrans | ..].
+    2: eassumption.
+    2: eapply TypeSym.
+    all: now eapply RedConvTyC.
+  - econstructor.
+    now econstructor.
+  - econstructor.
+    now econstructor.
+  - econstructor.
+    now econstructor.
+  - now econstructor.
+  - now econstructor.
+  - now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties (ta := de) := {}.
+  Proof.
+  - intros.
+    constructor ; red ; intros.
+    all: now econstructor.
+  - intros.
+    now econstructor.
+  - intros.
+    now eapply typing_wk.
+  - intros.
+    econstructor; [|tea].
+    eapply TermTrans ; [eapply TermTrans |..].
+    2: eassumption.
+    2: eapply TermSym.
+    all: now eapply RedConvTeC.
+  - intros * ? H; apply H.
+  - intros.
+    eapply TermTrans; [|now eapply TermFunEta].
+    eapply TermTrans; [now eapply TermSym, TermFunEta|].
+    constructor; tea.
+    all: now econstructor.
+  - now do 2 econstructor.
+  - now econstructor.
+  - intros.
+    eapply TermTrans; [|now constructor].
+    eapply TermTrans; [eapply TermSym; now constructor|].
+    constructor; tea; now apply TypeRefl.
+  - now econstructor.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now econstructor.
+  - now econstructor.
+  - now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvNeuDeclProperties : ConvNeuProperties (ta := de) := {}.
+  Proof.
+  - split; red.
+    + intros ?? []; split; tea; now econstructor.
+    + intros ??? [] []; split; tea; now econstructor.
+  - intros ????? [] ?; split; tea; now econstructor.
+  - intros ??????? []; split.
+    + now eapply whne_ren.
+    + now eapply whne_ren.
+    + now eapply typing_wk.
+  - now intros ???? [].
+  - intros ???; split; now econstructor.
+  - intros ??????? [] ?; split; now econstructor.
+  - intros ???????????? []; split; now econstructor.
+  - intros ?????? []; split; now econstructor.
+  - intros ????? []; split; now econstructor.
+  - intros ????? []; split; now econstructor.
+  - intros * ??????? []; split; now econstructor.
+  - intros * []; split; now econstructor.
+  Qed.
+
+  #[export, refine] Instance RedTermDeclProperties : RedTermProperties (ta := de) := {}.
+  Proof.
+  - intros.
+    now eapply redtmdecl_wk.
+  - intros; now eapply redtmdecl_red.
+  - intros. now eapply boundary_red_tm_l.
+  - intros; split.
+    + repeat (econstructor; tea).
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + repeat (econstructor; tea).
+      now eapply boundary_tm_ctx.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + repeat (econstructor; tea).
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; now eapply redtmdecl_app.
+  - intros * ??? []; split.
+    + repeat (constructor; tea).
+    + now eapply redalg_natElim.
+    + constructor; first [eassumption|now apply TermRefl|now apply TypeRefl].
+  - intros * ? []; split.
+    + repeat (constructor; tea).
+    + now eapply redalg_natEmpty.
+    + constructor; first [eassumption|now apply TermRefl|now apply TypeRefl].
+  - intros; split; refold.
+    + econstructor; now constructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros * [? r ?]; split; refold.
+    + now econstructor.
+    + now apply redalg_fst.
+    + now econstructor.
+  - intros; split; refold.
+    + econstructor; now constructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros * [? r ?]; split; refold.
+    + now econstructor.
+    + now apply redalg_snd.
+    + now econstructor.
+  - intros **; split; refold.
+    + econstructor; tea.
+      econstructor.
+      1: econstructor; tea; now econstructor.
+      econstructor.
+      1: now econstructor.
+      1,2: econstructor; tea.
+      1: now econstructor.
+      eapply TermTrans; tea; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros * ????? []; split; refold.
+    + now econstructor.
+    + now eapply redalg_idElim.
+    + econstructor; tea; now (eapply TypeRefl + eapply TermRefl).
+  - intros * [? r ?]; split; refold.
+    + now econstructor.
+    + now apply redalg_lift.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; now eapply redtmdecl_conv.
+  - intros; split.
+    + assumption.
+    + reflexivity.
+    + now econstructor.
+
+  Qed.
+
+  #[export, refine] Instance RedTypeDeclProperties : RedTypeProperties (ta := de) := {}.
+  Proof.
+  - intros.
+    now eapply redtydecl_wk.
+  - intros; now eapply redtydecl_red.
+  - intros. now eapply boundary_red_ty_l.
+  - intros.
+    now eapply redtydecl_el.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; now constructor.
+    + now econstructor.
+  - intros; split.
+    + assumption.
+    + reflexivity.
+    + now econstructor.
+  Qed.
+
+  #[export] Instance DeclarativeTypingProperties : GenericTypingProperties de _ _ _ _ _ _ _ _ := {}.
+
+End WeakDeclarativeTypingProperties.

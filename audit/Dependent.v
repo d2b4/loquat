@@ -279,3 +279,16 @@ Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction.neutral_ty_inv.
 Print Assumptions Loquat.MLTTUniverses.Examples.ty_poly_id.
 Print Assumptions Loquat.MLTTUniverses.Examples.conv_el_lift.
 Print Assumptions Loquat.MLTTUniverses.Examples.neu_conv_lift.
+
+From Loquat.MLTTUniverses.TypingProperties Require DeclarativeProperties
+  DeclarativeBoundaries WeakDeclarativeInstance Examples.
+From Loquat.MLTTUniverses Require GenericDeterminism.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeclarativeProperties.typing_wk.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeclarativeBoundaries.boundary_tm_conv_ctx.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeclarativeBoundaries.redtmdecl_wk.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeclarativeBoundaries.redtydecl_el.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
+Print Assumptions Loquat.MLTTUniverses.GenericDeterminism.redtmwf_det.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.ty_code_wk.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.conv_el_lift_wk.

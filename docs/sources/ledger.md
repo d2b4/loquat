@@ -632,6 +632,21 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
 | `MLTTUniverses/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation; the generation data of the codes and `el_ty_inv` written here |
 | `MLTTUniverses/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here, and the rules of the universes |
+| `MLTTUniverses/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`, the generic definitions, as adapted for D2 |
+| `MLTTUniverses/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion; the properties of the universes, codes and decodings, which replace the Russell universe's, written here |
+| `MLTTUniverses/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints; the neutral conversion of lifts and the reductions of decoding and lifts written here |
+| `MLTTUniverses/GenericTypingRenToWk.v` | ported | The same file, the `renToWk` tactic |
+| `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; `redtywf_el` written here |
+| `MLTTUniverses/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition |
+| `MLTTUniverses/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
+| `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction |
+| `MLTTUniverses/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
+| `MLTTUniverses/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`, the cases of `typing_wk` for the terms and term conversions of Σ and identity types, as adapted for D2 |
+| `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v` | written | The cases of `typing_wk` for decoding, the codes, the lift and their conversions, in the form of the cases of the same file |
+| `MLTTUniverses/TypingProperties/DeclarativeProperties.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`, stability under weakening, the cases in `WeakeningCases.v` and `WeakeningCasesUniv.v` applied by name |
+| `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v` | adapted | The same file, boundaries and typed reduction; `redtydecl_el` written here |
+| `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface; the fields of the universes, codes, decoding and lifts written here |
+| `MLTTUniverses/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here, and weakening of codes and decodings |
 
 ## Audit
 
