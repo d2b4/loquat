@@ -537,7 +537,15 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Fundamental/CasesSig.v` | ported | The same file, the cases from `FundTySig` to `FundTmEqSndBeta` |
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
-| `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst`; the instance `TypingSubstLogRel` stated as four lemmas |
+| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete` and `TypeConstructorsInj` |
+| `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
+| `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
+| `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
+| `MLTTSigmaId/TypingProperties/Boundary.v` | ported | The same file, from `idElimMotiveCtx` to `conv_ctx_refl_l`; over 250 lines, kept whole as one subject |
+| `MLTTSigmaId/TypingProperties/ConvCtx.v` | ported | The same file, its sections `ConvCtx` and `TypingStronger` |
+| `MLTTSigmaId/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `TypeConstructors` and two instances, exported instead of local |
+| `MLTTSigmaId/TypingProperties/TypeInjectivity.v` | ported | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its first section `TypeConstructors`; over 250 lines, kept whole as one subject |
+| `MLTTSigmaId/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`; the two closed corollaries are written here, as in `MLTT/TypingProperties/SubjectReduction.v` |
 
 ## Audit
 

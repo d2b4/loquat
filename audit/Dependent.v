@@ -224,5 +224,15 @@ From Loquat.MLTTSigmaId.TypingProperties Require Substitution.
 
 Print Assumptions Loquat.MLTTSigmaId.Fundamental.Fundamental.Fundamental.
 Print Assumptions Loquat.MLTTSigmaId.Fundamental.Fundamental.Fundamental_subst_conv.
-Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution.tm_subst.
-Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution.tm_conv_subst.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution._typing_subst.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Substitution.TypingSubstLogRel.
+
+From Loquat.MLTTSigmaId.TypingProperties Require Boundary ConvCtx TypeConstructors
+  SubjectReduction.
+
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Boundary.boundary.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.ConvCtx.stability.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.ConvCtx.idElimMotiveCtxConv.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.TypeConstructors._ty_conv_inj.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_closed.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_type_closed.

@@ -327,7 +327,7 @@ first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | absent | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | absent | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
@@ -585,8 +585,20 @@ Notes.
   (`Fundamental/CasesSig.v`, `CasesId.v`), which upstream's proofs
   give unchanged: every declarative judgment is valid, and so are
   well-typed and convertible substitutions (`Fundamental/Fundamental.v`,
-  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`). Safe,
-  Norm and Cons, its later consequences, are not yet adapted.
+  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`). Norm
+  and Cons, its later consequences, are not yet adapted.
+- D2's Safe is subject reduction, as D1's: a well-typed term is
+  convertible to each term it weak-head reduces to, and likewise for
+  types (`TypingProperties/SubjectReduction.v`,
+  `subject_reduction_closed`, `subject_reduction_type_closed`), with
+  the cases for projections of pairs and for J on `refl`. It rests on
+  injectivity of the type constructors, Σ and identity types included
+  (`TypeConstructors.v`, `TypeInjectivity.v`), on the boundary lemmas
+  (`Boundary.v`), and on stability under context conversion, with that
+  of the context of J's motive (`ConvCtx.v`, `idElimMotiveCtxConv`).
+  `Boundary.v` and `TypeInjectivity.v` are over 250 lines and stay
+  whole, each one subject as upstream, under the guideline of
+  2026-10-18.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
