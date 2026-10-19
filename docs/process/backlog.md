@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 52 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 53 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -214,7 +214,12 @@ map leaves open. Remove a line when the work it names lands.
   `WhTypeLaws`, and the access at the terms of natural
   numbers, Π, Σ and identity types is `LibLogRel/LogRelWhRedTmHelper.v`,
   with the facts of normal terms it uses the class `WhTermLaws`, of
-  which each system's `Helper.v` gives an instance; D1's stays in D1. What is left of `AutoSubst/Extra.v`,
+  which each system's `Helper.v` gives an instance; D1's stays in D1.
+  Escape, with the access to weak-head normal forms of the whole
+  relation (`whredTyLR`, `whredTmLR`, `whredL_conv`), is
+  `LibLogRel/LogRelEscape.v`; each system restates `escapeTm`, a
+  headline theorem, and keeps its inversion principles, which match on
+  its term constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.

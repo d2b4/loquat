@@ -72,7 +72,7 @@ Import WeakDeclarativeTypingProperties WeakDeclarativeTypingData.
       unshelve eapply Fundamental_subst_conv in Hσ as [].
       1,3: boundary.
       apply Fundamental in Ht as [VΓ VA] ; cbn in *.
-      unshelve eapply LogicalRelation.Escape.escapeEq.
+      unshelve eapply LogRelEscape.escapeEq.
       2: unshelve eapply VA ; tea; now eapply irrelevanceSubst.
     - intros * Ht * HΔ Hσ.
       unshelve eapply Fundamental_subst_conv in Hσ as [? Vσ].
