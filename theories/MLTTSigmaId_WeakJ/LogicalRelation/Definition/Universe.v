@@ -4,11 +4,15 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Universe.v at commit 9ca549d.
+    The levels and the records are generic over the terms and come
+    from LibLogRel.LogRelUniverse, which this file re-exports; the
+    records are named here for this system's universe and weak-head
+    normal types.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
     MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude,
-    Stdlib.
+    LibLogRel.LogRelUniverse, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -17,57 +21,25 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude.
+From Loquat.LibLogRel Require Export LogRelUniverse.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
 
 
-(** ** Universe levels *)
-
-Inductive TypeLevel : Set :=
-  | zero : TypeLevel
-  | one  : TypeLevel.
-
-Inductive TypeLevelLt : TypeLevel -> TypeLevel -> Set :=
-  | Oi : TypeLevelLt zero one.
-
-Notation "A << B" := (TypeLevelLt A B).
-
-Definition LtSubst {l} (h : l = one) : zero << l.
-Proof.
-  rewrite h.
-  constructor.
-Qed.
-
-Definition elim {l : TypeLevel} (h : l << zero) : False :=
-  match h in _ << lz return (match lz with | zero => False | one => True end) with
-    | Oi => I
-  end.
-
-Definition ltInd (P : TypeLevel -> Type) (ih : (forall l, (forall l', l' << l -> P l') -> P l))
-  : forall l, P l.
-Proof.
-  assert (P zero) by (apply ih; intros ? []%elim).
-  intros []; tea; apply ih; intros ? h; now inversion h.
-Qed.
+(** The records are generic over the terms and come from
+    LibLogRel.LogRelUniverse; they are named here for this system's
+    universe and weak-head normal types. *)
+Notation URedTy := (LogRelUniverse.URedTy.URedTy (term := term) (U := U)).
+Notation URedTm :=
+  (LogRelUniverse.URedTm.URedTm (term := term) (U := U) (isType := isType)).
+Notation URedTmEq :=
+  (LogRelUniverse.URedTm.URedTmEq (term := term) (U := U) (isType := isType)).
 
 (** ** Reducibility of the universe *)
 
 Module URedTy.
-
-  Record URedTy `{ta : tag} `{!WfType ta} `{!RedType ta} {l} {Γ : context} {A B : term}
-  : Set := {
-    level  : TypeLevel;
-    lt  : level << l;
-    redL : [ Γ |- A  :⤳*: U ] ;
-    redR : [ Γ |- B  :⤳*: U ] ;
-  }.
-
-  Arguments URedTy {_ _ _}.
-
-  Definition wfCtx  `{WfContextProperties (term := term)}  {l} {Γ : context} {A B : term} : URedTy l Γ A B -> [|- Γ].
-  Proof. intros []; timeout 1 gen_typing. Qed.
 
   Definition whredL `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :
     URedTy l Γ A B -> [Γ |- A ↘ ].
@@ -79,7 +51,6 @@ Module URedTy.
 
 End URedTy.
 
-Export URedTy(URedTy,Build_URedTy).
 
 #[program]
 Instance URedTyWhRedTy `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (URedTy l Γ) :=
@@ -122,33 +93,10 @@ Qed.
 
 Module URedTm.
 
-  Record URedTm `{ta : tag} `{Typing ta} `{RedTerm ta}
-    {level : TypeLevel} {Γ : context} {t : term}
-  : Set := {
-    te : term;
-    red : [ Γ |- t :⤳*: te : U (* level *) ];
-    type : isType te;
-  }.
-
-  Arguments URedTm {_ _ _}.
-
   Definition whred `{ta : tag} `{Typing ta} `{RedTerm ta}
     {l} {Γ : context} {t: term} :
     URedTm l Γ t -> [Γ |- t ↘  U].
   Proof. intros []; gtyping. Defined.
-
-  Record URedTmEq@{i j} `{ta : tag} `{WfType ta}
-    `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
-    {l} {rec : forall {l'}, l' << l -> RedRel@{i j}}
-    {Γ : context} {A B : term} {R : [Γ ||-U<l> A ≅ B]} {t u}
-  : Type@{j} := {
-      redL : URedTm R.(URedTy.level) Γ t ;
-      redR : URedTm R.(URedTy.level) Γ u ;
-      eq   : [ Γ |- redL.(te) ≅ redR.(te) : U ];
-      relEq : [ rec R.(URedTy.lt) | Γ ||- t ≅ u ] ;
-  }.
-
-  Arguments URedTmEq {_ _ _ _ _ _ _ } rec.
 
   Definition whredL `{ta : tag} `{WfContext ta} `{WfType ta}
     `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
@@ -166,7 +114,6 @@ Module URedTm.
 
 End URedTm.
 
-Export URedTm(URedTm,Build_URedTm,URedTmEq,Build_URedTmEq).
 Notation "[ R | Γ ||-U t ≅ u : A | l ]" := (URedTmEq R Γ A _ l t u) (at level 0, R, Γ, t, u, A, l at level 50).
 Notation "[ R | Γ ||-U t ≅ u : A ≅ B | l ]" := (URedTmEq R Γ A B l t u) (at level 0, R, Γ, t, u, A, B, l at level 50).
 
