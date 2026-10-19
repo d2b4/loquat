@@ -1,12 +1,14 @@
 # File layout
 
-**One subject per file, at most 250 lines,** so that a reader can take
-in a file at once. `scripts/check_standards.sh` fails on a longer file.
-Split by concept: syntax, typing, stability lemmas, the logical
-relation, its fundamental lemma. The script has no exemptions today. An
-adapted file that cannot be split without losing its correspondence to
-the source may be given one, by name in the script, with the reason in
-its ledger row.
+**One subject per file, about 250 lines at most,** so that a reader can
+take in a file at once. The 250 is a guideline:
+`scripts/check_standards.sh` warns about a longer file but does not
+fail. Split by concept: syntax, typing, stability lemmas, the logical
+relation, its fundamental lemma. A file over 250 lines that is still one
+subject stays whole, as does an adapted file whose split would lose its
+correspondence to the source. Never compress code, join lines or drop
+comments to get under the guideline. Dan Blick made the limit a
+guideline on 2026-10-18; until then the script failed on a longer file.
 
 **Line 1 opens a docstring.** Every `.v` file starts with a
 `(** ... *)` comment that states, in this order:
