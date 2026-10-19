@@ -10,15 +10,16 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Prelude.v at commit 9ca549d.
     The access to weak-head normal forms of the reducibility of the
-    universe, neutral types, natural numbers and the empty type comes
-    from LibLogRel.LogRelWhRedTy, which this file re-exports with
-    LibLogRel.LogRelPrelude; it uses this system's instance of
-    WhTypeLaws, given here.
+    universe, neutral types, natural numbers and the empty type, and
+    of terms at the universe, neutral types and the empty type, comes
+    from LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm, which
+    this file re-exports with LibLogRel.LogRelPrelude; it uses this
+    system's instance of WhTypeLaws, given here.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelWhRedTy, Stdlib.
+    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTm, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -27,7 +28,8 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
-From Loquat.LibLogRel Require Export LogRelPrelude LogRelWhRedTy.
+From Loquat.LibLogRel Require Export LogRelPrelude LogRelWhRedTy
+  LogRelWhRedTm.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -62,12 +64,15 @@ Notation WhRedTm := (LogRelPrelude.WhRedTm (term := term) (whnf := whnf)).
 Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
 
 (** The access to the weak-head normal forms of the reducibility of the
-    universe, neutral types, natural numbers and the empty type is
-    generic over the terms and comes from LibLogRel.LogRelWhRedTy,
+    universe, neutral types, natural numbers and the empty type, and of
+    terms at them but the natural numbers, is generic over the terms
+    and comes from LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm,
     which this file re-exports; it uses these facts of this system's
-    weak-head normal types. *)
+    weak-head normal types, and the instance WhRedLaws_term of
+    GenericDeterminism.v. *)
 
 #[export] Instance WhTypeLaws_term : WhTypeLaws isType isPosType whne :=
   {| isType_U := UnivType ; isType_Nat := NatType ;
      isType_Empty := EmptyType ; isType_whne _ := NeType ;
-     isPosType_U := UnivPos |}.
+     isPosType_U := UnivPos ; isPosType_Empty := EmptyPos ;
+     isPosType_whne _ := NePos |}.

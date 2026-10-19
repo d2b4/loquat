@@ -7,8 +7,9 @@
     The records are generic over the terms and come from
     LibLogRel.LogRelEmpty, which this file re-exports; they are named
     here for this system's empty type. The access to weak-head normal forms of the
-    reducibility of types is generic too and comes from
-    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
+    reducibility of types and terms is generic too and comes from
+    LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm, which
+    Prelude.v re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -39,40 +40,6 @@ Notation EmptyRedTy := (LogRelEmpty.EmptyRedTy.EmptyRedTy (term := term) (Empty 
 Notation EmptyRedTmEq :=
   (LogRelEmpty.EmptyRedTmEq.EmptyRedTmEq (term := term) (Empty := tEmpty)).
 
-
 Notation "[ Γ ||-Empty A ≅ B ]" := (EmptyRedTy Γ A B) (at level 0, Γ, A at level 50).
 
-
-Module EmptyRedTmEq.
-Section EmptyRedTmEq.
-  Context `{ta : tag} `{WfContext ta} `{WfType ta} `{ConvType ta}
-    `{RedType ta} `{Typing ta} `{ConvNeuConv ta} `{ConvTerm ta}
-    `{RedTerm ta}.
-
-  Section Def.
-    Context `{!GenericTypingProperties _ _ _ _ _ _ _ _ _}.
-
-    Definition whredL {Γ t u} : EmptyRedTmEq Γ t u -> [Γ |- t ↘ tEmpty].
-    Proof.
-      intros []; econstructor; tea; unshelve eapply NeNf.whredL; cycle 3; tea.
-    Defined.
-
-    Definition whredR {Γ t u} : EmptyRedTmEq Γ t u -> [Γ |- u ↘ tEmpty].
-    Proof.
-      intros []; econstructor; tea; unshelve eapply NeNf.whredR; cycle 3; tea.
-    Defined.
-  End  Def.
-
-End EmptyRedTmEq.
-End EmptyRedTmEq.
-
 Notation "[ Γ ||-Empty t ≅ u :Empty]" := (EmptyRedTmEq Γ t u).  (* (at level 0, Γ, t, u at level 50). *)
-
-#[program]
-Instance EmptyRedTmEqWhRed `{GenericTypingProperties} {Γ} : WhRedTmRel Γ tEmpty (EmptyRedTmEq Γ) :=
-  {| whredtmL := fun t u Rtu => EmptyRedTmEq.whredL Rtu ;
-    whredtmR := fun t u Rtu => EmptyRedTmEq.whredR Rtu |}.
-Next Obligation.
-  destruct h as [???? []].
-  eapply convtm_convneu; tea; constructor.
-Qed.

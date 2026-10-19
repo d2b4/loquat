@@ -30,7 +30,6 @@ Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
 
-
 (** ** Reducibility of natural number type *)
 
 (** The definitions are generic over the terms and come from
@@ -44,9 +43,7 @@ Notation NatPropEq :=
   (LogRelNat.NatRedTmEq.NatPropEq (term := term) (Nat := tNat) (Zero := tZero)
     (Succ := tSucc)).
 
-
 Notation "[ Γ ||-Nat A ≅ B ]" := (NatRedTy Γ A B) (at level 0, Γ, A at level 50).
-
 
 Module NatRedTmEq.
 Section NatRedTmEq.

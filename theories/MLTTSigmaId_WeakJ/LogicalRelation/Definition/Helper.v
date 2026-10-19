@@ -9,7 +9,9 @@
     and LRSig' are generic over the terms and come from
     LibLogRel.LogRelHelper, which this file re-exports. The access to
     weak-head normal forms for Σ types and identity types is in
-    MLTTSigmaId_WeakJ.LogicalRelation.Definition.HelperSigId.
+    MLTTSigmaId_WeakJ.LogicalRelation.Definition.HelperSigId, and that
+    for terms at the universe, URedTmEqWhRedRel, is in
+    LibLogRel.LogRelWhRedTm.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -69,12 +71,4 @@ Instance PiRedTmWhRedRel `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Π<
   : WhRedTmRel Γ (outTyL ΠA) (PiRedTmEq ΠA) :=
   {| whredtmL := fun t u Rtu => PiRedTmEq.whredL Rtu ;
      whredtmR := fun t u Rtu => PiRedTmEq.whredR Rtu ; |}.
-Next Obligation. now destruct h. Qed.
-
-
-#[program]
-Instance URedTmEqWhRedRel  `{GenericTypingProperties} {Γ l A B} (UA : [Γ ||-U<l> A ≅ B])
-  : WhRedTmRel Γ U (URedTmEq (LogRelRec l) Γ _ _ UA) :=
-  {| whredtmL := fun t u Rtu => URedTm.whredL Rtu ;
-     whredtmR := fun t u Rtu => URedTm.whredR Rtu ; |}.
 Next Obligation. now destruct h. Qed.

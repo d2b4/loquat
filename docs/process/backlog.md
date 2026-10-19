@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 49 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 50 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -206,7 +206,11 @@ map leaves open. Remove a line when the work it names lands.
   the class `WhTypeLaws`, of which each system's `Prelude.v` gives an
   instance; its instances of `WhRedTyRel` are hints that refine, since
   resolution does not unfold the classes of the formers. The access at
-  the terms, and D1's, stay in the systems. What is left of `AutoSubst/Extra.v`,
+  the terms of the universe, neutral types and the empty type, and of
+  neutrals at any type, is `LibLogRel/LogRelWhRedTm.v`, whose hints
+  match the class alone, since goals name the relation through the
+  logical relation's packs. The access at the terms of natural
+  numbers, Π, Σ and identity types, and D1's, stay in the systems. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.

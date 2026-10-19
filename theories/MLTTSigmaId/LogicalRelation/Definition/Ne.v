@@ -7,8 +7,9 @@
     records and the lemma NeNf.conv_ are generic over the terms and
     come from LibLogRel.LogRelNe, which this file re-exports; the
     record neRedTy is named here for this system's universe. The access to weak-head normal forms of the
-    reducibility of types is generic too and comes from
-    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
+    reducibility of types and terms is generic too and comes from
+    LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm, which
+    Prelude.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -37,61 +38,8 @@ Notation neRedTy := (LogRelNe.neRedTy.neRedTy (term := term) (U := U)).
 
 Notation "[ Γ ||-ne A ≅ B ]" := (neRedTy Γ A B).
 
-
-Module neRedTmEq.
-
-  Definition whredL `{GenericTypingProperties} {Γ : context} {t u A B : term} {R : [ Γ ||-ne A ≅ B]} :
-    neRedTmEq R t u -> [Γ |- t ↘  R.(neRedTy.tyL)].
-  Proof.  intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined.
-
-  Definition whredR `{GenericTypingProperties} {Γ : context} {t u A B : term} {R : [ Γ ||-ne A ≅ B]} :
-    neRedTmEq R t u -> [Γ |- u ↘  R.(neRedTy.tyL)].
-  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined.
-
-End neRedTmEq.
-
 Notation "[ Γ ||-ne t ≅ u : A | R ] " := (neRedTmEq (Γ:=Γ) (A:=A) R t u).
-
-#[program]
-Instance neRedTmWhRedTm `{GenericTypingProperties} {Γ A B} (R : [Γ ||-ne A ≅ B]) : WhRedTmRel Γ (neRedTy.tyL R) (neRedTmEq R) :=
-  {| whredtmL := fun t u Rtu => neRedTmEq.whredL Rtu ;
-     whredtmR := fun t u Rtu => neRedTmEq.whredR Rtu ;
-  |}.
-Next Obligation.
-  destruct h; cbn; eapply convtm_convneu; tea.
-  destruct R; cbn in *; constructor; now eapply convneu_whne.
-Qed.
 
 (** ** Reducibility of neutrals at an arbitrary type *)
 
-Module NeNf.
-
-  Definition whredL `{GenericTypingProperties} {Γ : context} {t u A : term} :
-    NeNf.RedTmEq Γ A t u -> [Γ |- t ↘  A].
-  Proof.
-    intros []; econstructor.
-    1: now eapply redtmwf_refl.
-    constructor; now eapply convneu_whne.
-  Defined.
-
-  Definition whredR `{GenericTypingProperties} {Γ : context} {t u A : term} :
-    NeNf.RedTmEq Γ A t u -> [Γ |- u ↘  A].
-  Proof.
-    intros []; econstructor.
-    1: now eapply redtmwf_refl.
-    constructor; eapply convneu_whne; now symmetry.
-  Defined.
-
-End NeNf.
-
 Notation "[ Γ ||-NeNf k ≅ l : A ]" := (NeNf.RedTmEq Γ A k l) (at level 0, Γ, k, l, A at level 50).
-
-
-#[program]
-Instance NeNfWhRedTm `{GenericTypingProperties} {Γ A} (posA : isPosType A) : WhRedTmRel Γ A (NeNf.RedTmEq Γ A) :=
-  {| whredtmL := fun t u Rtu => NeNf.whredL Rtu ;
-     whredtmR := fun t u Rtu => NeNf.whredR Rtu ;
-  |}.
-Next Obligation.
-  destruct h; now eapply convtm_convneu.
-Defined.

@@ -8,8 +8,9 @@
     from LibLogRel.LogRelUniverse, which this file re-exports; the
     records are named here for this system's universe and weak-head
     normal types. The access to weak-head normal forms of the
-    reducibility of types is generic too and comes from
-    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
+    reducibility of types and terms is generic too and comes from
+    LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm, which
+    Prelude.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -29,7 +30,6 @@ From Loquat.LibLogRel Require Export LogRelUniverse.
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
-
 
 (** The records are generic over the terms and come from
     LibLogRel.LogRelUniverse; they are named here for this system's
@@ -74,32 +74,5 @@ Proof.
   destruct RA as [? []], RB as [? []]; reflexivity.
 Qed.
 
-Module URedTm.
-
-  Definition whred `{ta : tag} `{Typing ta} `{RedTerm ta}
-    {l} {Γ : context} {t: term} :
-    URedTm l Γ t -> [Γ |- t ↘  U].
-  Proof. intros []; gtyping. Defined.
-
-  Definition whredL `{ta : tag} `{WfContext ta} `{WfType ta}
-    `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
-    {l} {rec : forall l', l' << l -> RedRel}
-    {Γ : context} {t u A B : term} {R : [Γ ||-U<l> A ≅ B]} :
-    URedTmEq rec Γ A B R t u -> [Γ |- t ↘  U].
-  Proof. intros []; now eapply whred. Defined.
-
-  Definition whredR `{ta : tag} `{WfContext ta} `{WfType ta}
-    `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
-    {l} {rec : forall l', l' << l -> RedRel}
-    {Γ : context} {t u A B : term} {R : [Γ ||-U<l> A ≅ B]} :
-    URedTmEq rec Γ A B R t u -> [Γ |- u ↘  U].
-  Proof. intros []; now eapply whred. Defined.
-
-End URedTm.
-
 Notation "[ R | Γ ||-U t ≅ u : A | l ]" := (URedTmEq R Γ A _ l t u) (at level 0, R, Γ, t, u, A, l at level 50).
 Notation "[ R | Γ ||-U t ≅ u : A ≅ B | l ]" := (URedTmEq R Γ A B l t u) (at level 0, R, Γ, t, u, A, B, l at level 50).
-
-Instance URedTmWhRed `{GenericTypingProperties} {Γ l} : WhRedTm Γ U (URedTm l Γ) :=
-  fun t => URedTm.whred.
-
