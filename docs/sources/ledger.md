@@ -807,6 +807,22 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v` | adapted | `MLTTSigmaId/LogicalRelation/Reduction.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v` | adapted | `MLTTSigmaId/LogicalRelation/NormalRed.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Properties.v` | adapted | `MLTTSigmaId/LogicalRelation/Properties.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Universe.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Poly.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Poly.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Pi.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Pi.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Application.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SimpleArr.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Nat.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Id.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Id.v`, with J and `tIdElimComp` reducible by reflection, as neutrals |
+| `MLTTSigmaId_WeakJ/Validity/Validity.v` | adapted | `MLTTSigmaId/Validity/Validity.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Induction.v` | adapted | `MLTTSigmaId/Validity/Induction.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Irrelevance.v` | adapted | `MLTTSigmaId/Validity/Irrelevance.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v` | adapted | `MLTTSigmaId/Validity/IrrelevancePER.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Properties.v` | adapted | `MLTTSigmaId/Validity/Properties.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Escape.v` | adapted | `MLTTSigmaId/Validity/Escape.v`, unchanged but for its imports |
 
 ## Audit
 

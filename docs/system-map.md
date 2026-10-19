@@ -721,8 +721,13 @@ Notes.
   (`LogicalRelation/Properties.v`): escape, irrelevance, symmetry and
   transitivity, weakening, reflection of neutral terms and closure
   under weak-head expansion. No file of it mentions J: reducible terms
-  of an identity type reduce to `refl` or to a neutral, as in D2, and J
-  and `tIdElimComp`, being neutral, are to be reducible by reflection.
+  of an identity type reduce to `refl` or to a neutral, as in D2.
+  Each type former and its introductions and eliminators are reducible
+  (`LogicalRelation/Introductions/`), as in D2 but for J: J and
+  `tIdElimComp` are neutral, so they are reducible by reflection, with
+  no case on the last argument of J (`Introductions/Id.v`,
+  `idElimCongRed`, `idElimCompCongRed`). Validity is D2's, with its
+  irrelevance, partial equivalence and escape (`Validity/`).
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
