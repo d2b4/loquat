@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 9 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 10 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -74,15 +74,17 @@ map leaves open. Remove a line when the work it names lands.
   `LibLogRel/NotationsLogRel.v`, and the notations of
   `AutoSubst/Extra.v` that mention no terms are
   `LibLogRel/AutoSubst/SubstNotations.v`. The equations between
-  weakening and substitution that mention no term constructor but the
-  variables are `LibLogRel/Syntax/WeakeningSubstLemmas.v`, generic
-  also over substitution, variables (`ids`) and the laws of
-  `SubstitutionLaws.v`. What is left of `Syntax/WeakeningLemmas.v` and
-  `WeakeningSimpl.v` mentions term constructors, the system's lifting
-  of renamings `upRen_term_term`, its `⇑` notation (written with its
-  own substitution function, so a generic statement would not rewrite)
-  or AutoSubst tactics, and the files after them need the typing
-  judgments made generic.
+  substitutions, and between weakening and substitution, that mention
+  no term constructor but the variables are
+  `LibLogRel/Syntax/SubstLemmas.v` and `WeakeningSubstLemmas.v`,
+  generic also over substitution, variables (`ids`) and the laws of
+  `SubstitutionLaws.v`; the functions AutoSubst generates for each
+  system's terms (`subst_term`, `upRen_term_term`, `up_term_term`) are
+  passed as arguments, so that the statements name them as the
+  systems' goals do. What is left of `AutoSubst/Extra.v`,
+  `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
+  constructors or AutoSubst tactics, and the files after them need the
+  typing judgments made generic.
   Ignoring header and import lines, `Syntax/All.v`,
   `AutoSubst/AstNotations.v`, `GenericAll.v` and
   `GenericTypingRenToWk.v` are identical in D1, D2, D2-W, D3 and D5,

@@ -108,3 +108,64 @@ Lemma ren_subst {Γ Δ} A (ρ : Γ ≤ Δ) σ : A⟨ρ⟩[σ] = A[ρ >> σ].
 Proof. subst_pointwise. Qed.
 
 End WeakeningSubstLemmas.
+
+(** ** Equations that name the substitution and lifting of renamings
+    that AutoSubst generates for the terms *)
+
+Section WeakeningSubstFunctions.
+
+Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
+  {RLaws : RenamingLaws term} {SLaws : SubstitutionLaws term}
+  (subst_fun : (nat -> term) -> term -> term)
+  (up_ren_fun : (nat -> nat) -> nat -> nat)
+  (up_subst_fun : (nat -> term) -> nat -> term)
+  {FLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}.
+
+Local Set Default Proof Using "All".
+
+(** The substitution of a term for the first variable, keeping the
+    others, as the systems write it with their substitution. *)
+Local Notation "s [ t ]⇑" := (subst_fun (scons t (shift >> ids)) s)
+  (at level 7, left associativity).
+
+(** The laws of the functions, with the functions given, so that
+    rewriting finds them. *)
+Local Definition subst_fun_eq' := subst_fun_eq (subst_fun := subst_fun).
+Local Definition up_ren_fun_eq' := up_ren_fun_eq (up_ren_fun := up_ren_fun).
+
+(** As [subst_step] above, unfolding also the functions. *)
+Local Ltac subst_fun_step :=
+  rewrite ?subst_fun_eq', ?ren_wk_subst, ?ren_as_subst, ?subst_comp;
+  first
+    [ reflexivity
+    | first
+        [ apply subst_ext
+        | etransitivity; [|apply subst_ids]; apply subst_ext
+        | symmetry; etransitivity; [|apply subst_ids]; apply subst_ext ];
+      intros [|[|?]];
+      repeat progress (cbv [funcomp shift]; cbn;
+        rewrite ?wk_compose_compose, ?wk_to_ren_id, ?subst_var,
+          ?up_ren_fun_eq') ].
+
+Local Ltac subst_fun_pointwise :=
+  subst_fun_step; try subst_fun_step; try subst_fun_step; try reflexivity.
+
+Lemma upren_subst_rel0 t : t[(ids 0)]⇑ = t.
+Proof. subst_fun_pointwise. Qed.
+
+Lemma shift_upRen ρ t : t⟨ρ⟩⟨↑⟩ = t⟨↑⟩⟨up_ren_fun ρ⟩.
+Proof. subst_fun_pointwise. Qed.
+
+Lemma wk_up_ren_on Γ Δ (ρ : Γ ≤ Δ) F (H : term) :
+  H⟨wk_up F ρ⟩ = H⟨up_ren_fun ρ⟩.
+Proof. subst_fun_pointwise. Qed.
+
+Lemma wk_up_wk1_ren_on Γ F G (H : term) :
+  H⟨wk_up F (@wk1 _ _ _ Γ G)⟩ = H⟨up_ren_fun ↑⟩.
+Proof. subst_fun_pointwise. Qed.
+
+Lemma liftSubstComm Γ F G t σ : G[t]⇑[σ] = G[t[σ] .: @wk1 _ _ _ Γ F >> σ].
+Proof. subst_fun_pointwise. Qed.
+
+End WeakeningSubstFunctions.

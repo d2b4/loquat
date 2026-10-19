@@ -2,8 +2,7 @@
     well-formed between two contexts, with identity, lifting and
     composition, are generic over the terms and come from
     LibLogRel.Syntax.WellWeakening, which this file re-exports. Here the
-    terms are shown to satisfy the renaming laws they assume and the
-    substitution laws of LibLogRel.Syntax.SubstitutionLaws, the
+    terms are shown to satisfy the renaming laws they assume, the
     weakening by one variable is named for these terms, and renamings by
     weakenings are folded back.
 
@@ -16,8 +15,7 @@
     System: MLTT. Layer: syntax.
     Dependencies: LibLogRel.Syntax.RawWeakening,
     LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Utils, LibLogRel.Tactics,
+    LibLogRel.Syntax.WellWeakening, LibLogRel.Utils, LibLogRel.Tactics,
     MLTT.Notations, MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
     MLTT.Syntax.Context, MLTT.Syntax.NormalForms,
     MLTT.Syntax.NormalFormsRen, Stdlib.
@@ -33,7 +31,6 @@ From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTT.Syntax Require Import Context NormalForms NormalFormsRen.
 From Loquat.LibLogRel.Syntax Require Export RawWeakening RenamingSections
   RenamingLaws WellWeakening.
-From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
 
 (** The well-formed weakenings are generic over the terms
     (LibLogRel.Syntax.WellWeakening); these terms satisfy the renaming
@@ -42,14 +39,6 @@ From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
 #[global] Instance RenamingLaws_term : RenamingLaws term :=
   {| ren_ext := extRen_term ; ren_id := rinstId'_term ;
      ren_comp := renRen_term |}.
-
-(** These terms also satisfy the substitution laws that
-    LibLogRel.Syntax.WeakeningSubstLemmas assumes. *)
-
-#[global] Instance SubstitutionLaws_term : SubstitutionLaws term :=
-  {| subst_ext := ext_term ; subst_var := varL'_term ;
-     subst_ids := instId'_term ; ren_as_subst := rinstInst'_term ;
-     subst_comp := substSubst_term |}.
 
 (** The weakening by one variable, with these terms filled in, so that
     [@wk1 Γ A] names it as before. *)

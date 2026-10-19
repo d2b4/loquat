@@ -94,21 +94,30 @@ Notation wk1_subst :=
 Notation ren_subst :=
   (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.ren_subst term Ren_term Subst_term
      VarInstance_term RenamingLaws_term SubstitutionLaws_term).
+Notation upren_subst_rel0 :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.upren_subst_rel0 term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation shift_upRen :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.shift_upRen term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation wk_up_ren_on :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.wk_up_ren_on term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation wk_up_wk1_ren_on :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.wk_up_wk1_ren_on term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation liftSubstComm :=
+  (@Loquat.LibLogRel.Syntax.WeakeningSubstLemmas.liftSubstComm term Ren_term Subst_term
+     VarInstance_term RenamingLaws_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
 
 (** Lemmas for easier rewriting *)
 
 (** Note: should be unnecessary since scons_eta' is in bsimpl now… *)
-Lemma upren_subst_rel0 t : t[(tRel 0)]⇑ = t.
-Proof. now bsimpl. Qed.
-
-Lemma shift_upRen ρ t : t⟨ρ⟩⟨↑⟩ = t⟨↑⟩⟨upRen_term_term ρ⟩.
-Proof. now asimpl. Qed.
-
-Lemma wk_up_ren_on Γ Δ (ρ : Γ ≤ Δ) F (H : term) : H⟨wk_up F ρ⟩ = H⟨upRen_term_term ρ⟩.
-Proof. now bsimpl. Qed.
-
-Lemma wk_up_wk1_ren_on Γ F G (H : term) : H⟨wk_up F (@wk1 Γ G)⟩ = H⟨upRen_term_term ↑⟩.
-Proof. now bsimpl. Qed.
 
 Lemma wk_arr {A B Γ Δ} (ρ : Δ ≤ Γ) : arr A⟨ρ⟩ B⟨ρ⟩ = (arr A B)⟨ρ⟩.
 Proof. now bsimpl. Qed.
@@ -158,5 +167,3 @@ Lemma wk_csig {a b Γ Δ} (ρ : Δ ≤ Γ) :
   cSig a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cSig a b)⟨ρ⟩.
 Proof. now bsimpl. Qed.
 
-Lemma liftSubstComm Γ F G t σ : G[t]⇑[σ] = G[t[σ] .: @wk1 Γ F >> σ].
-Proof. now bsimpl. Qed.

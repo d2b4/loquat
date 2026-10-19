@@ -7,11 +7,14 @@
     theories/AutoSubst/Extra.v at commit 9ca549d. Smpl is replaced by a
     redefinition of the refolding step. The notations and instance that
     mention no terms are in LibLogRel.AutoSubst.SubstNotations since
-    2026-10-19.
+    2026-10-19. The substitution equations that mention no term
+    constructor but the variables are in LibLogRel.Syntax.SubstLemmas
+    since 2026-10-19, named here for these terms.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
+    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId_WeakJ.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
@@ -25,6 +28,8 @@ From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
+From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
 #[global] Open Scope subst_scope. *)
@@ -66,36 +71,59 @@ Proof. now asimpl. Qed.
 Lemma subst_sig X Y σ : (tSig X Y)[σ] = tSig X[σ] Y[up_term_term σ].
 Proof. now asimpl. Qed.
 
-Lemma shift_up_eq {t σ} : t⟨↑⟩[up_term_term σ] = t[σ]⟨↑⟩.
-Proof. now asimpl. Qed.
+(** These terms satisfy the substitution laws that the files of
+    LibLogRel generic over the terms assume, and AutoSubst's functions
+    on them are the generic operations. *)
 
-Lemma shift_one_eq t a : t⟨↑⟩[a..] = t.
-Proof. now asimpl. Qed.
+#[global] Instance SubstitutionLaws_term : SubstitutionLaws term :=
+  {| subst_ext := ext_term ; subst_var := varL'_term ;
+     subst_ids := instId'_term ; ren_as_subst := rinstInst'_term ;
+     subst_comp := substSubst_term |}.
 
-Lemma up_single_subst {t σ u} : t[up_term_term σ][u..] = t[u .:  σ].
-Proof.  now asimpl. Qed.
+#[global] Instance SubstFunctionLaws_term :
+  SubstFunctionLaws term subst_term upRen_term_term up_term_term :=
+  {| subst_fun_eq := fun _ _ => eq_refl ;
+     up_ren_fun_eq := fun _ _ => eq_refl ;
+     up_subst_fun_eq := fun _ _ => eq_refl |}.
 
-Lemma eta_up_single_subst A σ : A[up_term_term (↑ >> σ)][(σ var_zero)..] = A[σ].
-Proof. now rewrite up_single_subst, (scons_eta' σ). Qed.
-
-Lemma subst_rel t : t[tRel] = t.
-Proof. now asimpl. Qed.
-
-Lemma singleSubstComm G t σ : G[t..][σ] = G[t[σ] .: σ].
-Proof. now asimpl. Qed.
-
-Lemma singleSubstComm' G t σ : G[t..][σ] = G[up_term_term σ][t[σ]..].
-Proof. now asimpl. Qed.
-
-Lemma up_liftSubst_eq {σ t u} : t[up_term_term σ][u]⇑ = t[u .: ↑ >> up_term_term σ].
-Proof.
-  asimpl. eapply ext_term; intros [|n]; cbn.
-  1: reflexivity.
-  unfold funcomp; now rewrite  rinstInst'_term.
-Qed.
-
-Lemma liftSubst_scons_eq {t u v: term} σ : t[u]⇑[v .: σ] = t[u[v .: σ] .: σ].
-Proof. now asimpl. Qed.
+(** The substitution equations of LibLogRel.Syntax.SubstLemmas, with
+    these terms filled in, so that rewriting with them finds them. *)
+Notation shift_up_eq :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.shift_up_eq term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation shift_one_eq :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.shift_one_eq term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation up_single_subst :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.up_single_subst term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation eta_up_single_subst :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.eta_up_single_subst term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation subst_rel :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.subst_rel term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation singleSubstComm :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.singleSubstComm term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation singleSubstComm' :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.singleSubstComm' term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation up_liftSubst_eq :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.up_liftSubst_eq term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
+Notation liftSubst_scons_eq :=
+  (@Loquat.LibLogRel.Syntax.SubstLemmas.liftSubst_scons_eq term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term subst_term upRen_term_term
+     up_term_term SubstFunctionLaws_term).
 
 Definition elimSuccHypTy P :=
   tProd tNat (arr P P[tSucc (tRel 0)]⇑).

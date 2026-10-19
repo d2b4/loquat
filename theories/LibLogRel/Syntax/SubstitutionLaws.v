@@ -4,7 +4,12 @@
     variables, extends renaming, and two substitutions compose. Each
     system built from LogRel-Coq gives an instance from the lemmas its
     AutoSubst files generate (ext_term, varL'_term, instId'_term,
-    rinstInst'_term and substSubst_term).
+    rinstInst'_term and substSubst_term). A second class relates the
+    functions that AutoSubst generates for a system's terms, its
+    substitution and its liftings of renamings and substitutions, to
+    the generic operations; the files generic over the terms take those
+    functions as arguments, so that their statements name them as the
+    systems' goals do.
 
     Source: Written here, following the substitution lemmas that
     Autosubst 2 (Stark, Schäfer and Kaiser, CPP 2019) generates for
@@ -27,4 +32,14 @@ Class SubstitutionLaws (term : Set) `{Ren1 (nat -> nat) term term}
   subst_ids (t : term) : t[ids] = t ;
   ren_as_subst (ξ : nat -> nat) (t : term) : t⟨ξ⟩ = t[ξ >> ids] ;
   subst_comp (σ τ : nat -> term) (t : term) : t[σ][τ] = t[σ >> subst1 τ]
+}.
+
+Class SubstFunctionLaws (term : Set) `{Ren1 (nat -> nat) term term}
+  `{Subst1 (nat -> term) term term} `{Var nat term}
+  (subst_fun : (nat -> term) -> term -> term)
+  (up_ren_fun : (nat -> nat) -> nat -> nat)
+  (up_subst_fun : (nat -> term) -> nat -> term) := {
+  subst_fun_eq (σ : nat -> term) (t : term) : subst_fun σ t = t[σ] ;
+  up_ren_fun_eq (ξ : nat -> nat) : up_ren_fun ξ =1 up_ren ξ ;
+  up_subst_fun_eq (σ : nat -> term) : up_subst_fun σ =1 ids 0 .: σ >> ren1 ↑
 }.
