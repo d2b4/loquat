@@ -327,7 +327,7 @@ first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | absent | absent | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
@@ -585,8 +585,8 @@ Notes.
   (`Fundamental/CasesSig.v`, `CasesId.v`), which upstream's proofs
   give unchanged: every declarative judgment is valid, and so are
   well-typed and convertible substitutions (`Fundamental/Fundamental.v`,
-  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`). Norm
-  and Cons, its later consequences, are not yet adapted.
+  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`). Cons,
+  its last consequence here, is not yet adapted.
 - D2's Safe is subject reduction, as D1's: a well-typed term is
   convertible to each term it weak-head reduces to, and likewise for
   types (`TypingProperties/SubjectReduction.v`,
@@ -599,6 +599,13 @@ Notes.
   `Boundary.v` and `TypeInjectivity.v` are over 250 lines and stay
   whole, each one subject as upstream, under the guideline of
   2026-10-18.
+- D2's Norm is weak-head normalisation, as D1's: every well-typed term
+  and every well-formed type reduces to a weak-head normal form
+  (`TypingProperties/Normalisation.v`, `_tm_norm`, `_ty_norm`), by the
+  fundamental lemma at the generic instance whose conversion only asks
+  that both sides normalise (`NormalisationInstance.v`), which gains
+  the cases of pairs, projections and J. Deep normalisation, which D1
+  has from completeness of algorithmic conversion, is not adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

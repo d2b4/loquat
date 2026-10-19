@@ -236,3 +236,10 @@ Print Assumptions Loquat.MLTTSigmaId.TypingProperties.ConvCtx.idElimMotiveCtxCon
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.TypeConstructors._ty_conv_inj.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_closed.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_type_closed.
+
+From Loquat.MLTTSigmaId.TypingProperties Require NormalisationDefinition Normalisation.
+
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.NormalisationDefinition.normalising_zero.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation._tm_norm.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation._ty_norm.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation.NormalisationLogRel.

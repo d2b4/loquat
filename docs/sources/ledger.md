@@ -537,7 +537,8 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Fundamental/CasesSig.v` | ported | The same file, the cases from `FundTySig` to `FundTmEqSndBeta` |
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
-| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete` and `TypeConstructorsInj` |
+| `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
+| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj` and `Normalisation` |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
 | `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -546,6 +547,8 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `TypeConstructors` and two instances, exported instead of local |
 | `MLTTSigmaId/TypingProperties/TypeInjectivity.v` | ported | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its first section `TypeConstructors`; over 250 lines, kept whole as one subject |
 | `MLTTSigmaId/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`; the two closed corollaries are written here, as in `MLTT/TypingProperties/SubjectReduction.v` |
+| `MLTTSigmaId/TypingProperties/NormalisationInstance.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Normalisation` up to the instance for the tag `nf`; the tag and its instances made global, in a module |
+| `MLTTSigmaId/TypingProperties/Normalisation.v` | adapted | The same file, the section `Normalisation` from `_tm_norm`, and the instance `NormalisationLogRel`, exported instead of local |
 
 ## Audit
 
