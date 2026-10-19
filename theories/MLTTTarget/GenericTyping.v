@@ -1,8 +1,9 @@
 (** The generic definitions over any typing instance of D5:
-    reduction to weak-head normal form and reduction at a class. The
-    judgments bundled with their side conditions, well-typed
-    substitutions, context conversion and typing and conversion at a
-    class are generic over the terms and come from
+    well-typed functions and pairs in weak-head normal form, and the notations
+    of reduction to weak-head normal form. The judgments bundled with
+    their side conditions or their weak-head normal form, reduction at
+    a class, well-typed substitutions, context conversion and typing
+    and conversion at a class are generic over the terms and come from
     LibLogRel.GenericJudgments, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -50,28 +51,7 @@ Section RedDefinitions.
     `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
 
-  (** *** Bundling of a predicate with side-conditions *)
-
-  Record TypeRedWhnf {Γ : context} {A : term} : Type :=
-    {
-      tyred_whnf : term ;
-      tyred_whnf_red :> TypeRedWf Γ A tyred_whnf ;
-      tyred_whnf_isType :> isType tyred_whnf
-    }.
-
-
-  Record TermRedWhnf {Γ : context} {A t : term} : Type :=
-    {
-      tmred_whnf : term ;
-      tmred_whnf_red :> TermRedWf Γ A t tmred_whnf ;
-      tmred_whnf_whnf :> whnf tmred_whnf
-    }.
-
-  Record RedClosureClass (Γ : context) (A : class) (t u : term) := {
-    reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
-    reddecl_red : RedClosureAlg t u;
-    reddecl_conv : ConvClass Γ A t u ;
-  }.
+  (** *** Well-typed weak-head normal forms at a type former *)
 
   Inductive isWfFun (Γ : context) (A B : term) : term -> Set :=
     LamWfFun : forall A' t : term,
@@ -93,18 +73,8 @@ Section RedDefinitions.
 
 End RedDefinitions.
 
-Arguments TypeRedWhnf : clear implicits.
-Arguments TypeRedWhnf {_ _ _}.
-Arguments TermRedWhnf : clear implicits.
-Arguments TermRedWhnf {_ _ _}.
+Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf isType Γ A) (only parsing) : typing_scope.
+Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) isType Γ A) : typing_scope.
+Notation "[ Γ |- t ↘ A ]" := (TermRedWhnf whnf Γ A t) (only parsing ): typing_scope.
+Notation "[ Γ |-[ ta  ] t ↘ A ]" := (TermRedWhnf (ta := ta) whnf Γ A t) : typing_scope.
 
-Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf Γ A) (only parsing) : typing_scope.
-Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) Γ A) : typing_scope.
-Notation "[ Γ |- t ↘ A ]" := (TermRedWhnf Γ A t) (only parsing ): typing_scope.
-Notation "[ Γ |-[ ta  ] t ↘ A ]" := (TermRedWhnf (ta := ta) Γ A t) : typing_scope.
-
-#[export] Hint Resolve Build_TypeRedWhnf Build_TermRedWhnf : gen_typing.
-
-#[export] Hint Extern 1 =>
-  now unshelve first [ eapply tyred_whnf_red|eapply tmred_whnf_red
-    | eapply tyred_whnf_isType| eapply tmred_whnf_whnf] : gen_typing.

@@ -1,16 +1,18 @@
 (** The judgments of the systems built from LogRel-Coq bundled with
-    their side conditions, and typing and conversion lifted to
-    substitutions, contexts and classes, generic over the terms: they
-    mention the terms only through the judgment classes of
-    LibLogRel.JudgmentNotations and the substitution, and each system's
-    GenericTyping.v re-exports them.
+    their side conditions or their weak-head normal form, and typing
+    and conversion lifted to substitutions, contexts and classes,
+    generic over the terms: they mention the terms only through the
+    judgment classes of LibLogRel.JudgmentNotations, the substitution,
+    and the normal-form predicates and untyped reduction, which are
+    arguments, and each system's GenericTyping.v re-exports them.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: TypeConvWf to TermRedWf,
     WellSubst, ConvSubst, ConvCtx, well_subst_ext, well_typed, and
     WellClass to ConvClass, well_typed_well_formed and
-    well_formed_well_typed. Moved here from the copies of
+    well_formed_well_typed, TypeRedWhnf, TermRedWhnf and
+    RedClosureClass. Moved here from the copies of
     GenericTyping.v and GenericConsequences.v in
     MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget,
     the proof of well_subst_ext from the substitution laws.
@@ -194,3 +196,50 @@ Notation "[ Γ |-[ ta  ] t ≅ t' ∈ A ]" := (ConvClass (ta := ta) Γ A t t') :
   well_sempty well_scons conv_sempty conv_scons
   tyr_wf_r tyr_wf_red tmr_wf_r tmr_wf_red
   : gen_typing.
+
+(** *** Bundling of a reduction with its weak-head normal form *)
+
+(** The predicates of weak-head normal types and terms and the untyped
+    reduction are each system's, and are passed as arguments. *)
+
+Section WhnfDefinitions.
+
+  Context {term : Set} `{ta : tag}
+    `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
+    `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
+    `{!RedType term ta} `{!RedTerm term ta}
+    {isType whnf : term -> Type} {red : term -> term -> Type}.
+
+  Record TypeRedWhnf {Γ : list term} {A : term} : Type :=
+    {
+      tyred_whnf : term ;
+      tyred_whnf_red :> TypeRedWf Γ A tyred_whnf ;
+      tyred_whnf_isType :> isType tyred_whnf
+    }.
+
+  Record TermRedWhnf {Γ : list term} {A t : term} : Type :=
+    {
+      tmred_whnf : term ;
+      tmred_whnf_red :> TermRedWf Γ A t tmred_whnf ;
+      tmred_whnf_whnf :> whnf tmred_whnf
+    }.
+
+  Record RedClosureClass (Γ : list term) (A : class term) (t u : term) := {
+    reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
+    reddecl_red : red t u;
+    reddecl_conv : ConvClass Γ A t u ;
+  }.
+
+End WhnfDefinitions.
+
+Arguments TypeRedWhnf : clear implicits.
+Arguments TypeRedWhnf {_ _ _ _} _.
+Arguments TermRedWhnf : clear implicits.
+Arguments TermRedWhnf {_ _ _ _} _.
+Arguments RedClosureClass : clear implicits.
+Arguments RedClosureClass {_ _ _ _ _ _} _.
+
+#[export] Hint Resolve Build_TypeRedWhnf Build_TermRedWhnf : gen_typing.
+#[export] Hint Extern 1 =>
+  now unshelve first [ eapply tyred_whnf_red|eapply tmred_whnf_red
+    | eapply tyred_whnf_isType| eapply tmred_whnf_whnf] : gen_typing.
