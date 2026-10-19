@@ -220,3 +220,8 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvProperties.algo_conv_tm_ty.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvConv.bundled_conv_conv.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvConvAlgo.algo_conv_conv.
+
+From Loquat.MLTTSigmaId.Algorithmic Require ConvSymmetry ConvTransitivity.
+
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvSymmetry.algo_conv_sym.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvTransitivity.algo_conv_trans.

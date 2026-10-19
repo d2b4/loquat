@@ -573,6 +573,8 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/ConvProperties.v` | adapted | The same file, its sections `AlgoConvWh`, `AlgoConvDet` and `TermTypeConv` and the two expansion lemmas; the sections `AlgoConvNorm` and `CompleteNormalisation` are left out, as in D1 |
 | `MLTTSigmaId/Algorithmic/ConvConv.v` | adapted | The same file, its section `AlgoConvConv` up to `bundled_conv_conv` |
 | `MLTTSigmaId/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
+| `MLTTSigmaId/Algorithmic/ConvSymmetry.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d`, its section `Symmetry` |
+| `MLTTSigmaId/Algorithmic/ConvTransitivity.v` | adapted | The same file, its section `Transitivity`; as in D1, the hypotheses that inversion names are named in its patterns or found by matching, and a local tactic replaces the repeated proof that a type convertible to `U` or `tNat` is it |
 
 ## Audit
 

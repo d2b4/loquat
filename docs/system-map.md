@@ -639,8 +639,9 @@ Notes.
   stable under weakening and under conversion of its context and type,
   its output type is unique, and conversion of terms at the universe is
   conversion of types (`ConvWeakening.v`, `ConvProperties.v`,
-  `ConvConv.v`, `ConvConvAlgo.v`). Its symmetry and transitivity are
-  next.
+  `ConvConv.v`, `ConvConvAlgo.v`). Bundled algorithmic conversion is
+  symmetric and transitive (`ConvSymmetry.v`, `ConvTransitivity.v`).
+  Its instances of the generic interface, and completeness, are next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
