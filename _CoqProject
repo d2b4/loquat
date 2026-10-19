@@ -433,6 +433,11 @@ theories/MLTTSigmaId/Algorithmic/ConvNeuInstance.v
 theories/MLTTSigmaId/Algorithmic/IntermediateConv.v
 theories/MLTTSigmaId/Algorithmic/IntermediateInstance.v
 theories/MLTTSigmaId/Algorithmic/ConvCompleteness.v
+theories/MLTTSigmaId/Algorithmic/TypingWeakening.v
+theories/MLTTSigmaId/Algorithmic/TypingShapes.v
+theories/MLTTSigmaId/Algorithmic/AlgorithmicTyping.v
+theories/MLTTSigmaId/Algorithmic/AlgorithmicInstance.v
+theories/MLTTSigmaId/Algorithmic/TypingCompleteness.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

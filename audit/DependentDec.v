@@ -238,3 +238,23 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvCompleteness.TypingImpliesL
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvCompleteness.bni_conv_complete.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvCompleteness.algo_conv_ty_complete_closed.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvCompleteness.algo_conv_tm_complete_closed.
+
+From Loquat.MLTTSigmaId.Algorithmic Require TypingWeakening TypingShapes
+  AlgorithmicInstance TypingCompleteness.
+
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingWeakening.algo_typing_wk.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingWeakening.algo_typing_shift.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingWeakening.algo_typing_det.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.algo_typing_small_large.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_U.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_nat.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_empty.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_prod.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_sig.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingShapes.infer_U_ty.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.AlgorithmicInstance.AlgorithmicTypingProperties.AlgorithmicTypingProperties.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.bn_typing_complete.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_wf_ty_complete_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_check_complete_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.type_uniqueness.

@@ -580,6 +580,11 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/IntermediateConv.v` | adapted | The same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`; the module is named `IntermediateConvProperties` here, as in D1 |
 | `MLTTSigmaId/Algorithmic/IntermediateInstance.v` | adapted | The same module from `RedTermIntProperties`; the module exports `IntermediateConvProperties` |
 | `MLTTSigmaId/Algorithmic/ConvCompleteness.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; the closed corollaries `bni_conv_complete`, `algo_conv_ty_complete_closed` and `algo_conv_tm_complete_closed` written here |
+| `MLTTSigmaId/Algorithmic/TypingWeakening.v` | adapted | LogRel-Coq `theories/Algorithmic/AlgorithmicTypingProperties.v` at `9ca549d`, its sections `TypingWk` and `AlgoTypingDet` |
+| `MLTTSigmaId/Algorithmic/TypingShapes.v` | adapted | The same file, its sections `SmallLarge` and `InferShape` |
+| `MLTTSigmaId/Algorithmic/AlgorithmicTyping.v` | adapted | The same file, its module `AlgorithmicTypingProperties` up to `TypingAlgProperties`; the module is named `AlgorithmicTypingTyProperties` here |
+| `MLTTSigmaId/Algorithmic/AlgorithmicInstance.v` | adapted | The same module from `RedTermAlgProperties`; the module exports `AlgorithmicTypingTyProperties` |
+| `MLTTSigmaId/Algorithmic/TypingCompleteness.v` | written | The closed completeness theorems, following LogRel-Coq `theories/Decidability.v` at `9ca549d`, which takes the same instances; `type_uniqueness` adapted from the end of `theories/Algorithmic/AlgorithmicTypingProperties.v` |
 
 ## Audit
 

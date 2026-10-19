@@ -648,7 +648,18 @@ Notes.
   gives completeness of algorithmic conversion: declarative conversion
   implies algorithmic conversion (`ConvCompleteness.v`,
   `algo_conv_ty_complete_closed`, `algo_conv_tm_complete_closed`).
-  The properties and completeness of algorithmic typing are next.
+  Algorithmic typing is stable under weakening, infers a unique type,
+  and infers the head of any declarative type, Σ types included
+  (`TypingWeakening.v`, `TypingShapes.v`, `infer_sig`), and with
+  completeness of conversion the algorithmic bundle is an instance of
+  the generic interface (`AlgorithmicTyping.v`,
+  `AlgorithmicInstance.v`). The fundamental lemma at that instance
+  gives completeness of algorithmic typing: a declarative type is an
+  algorithmic one, and a typed term infers a type convertible to its
+  own and checks against it (`TypingCompleteness.v`,
+  `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
+  `algo_check_complete_closed`); so types are unique up to conversion
+  (`type_uniqueness`). The checker is next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
