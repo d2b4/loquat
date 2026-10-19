@@ -154,3 +154,28 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Id.IdRedTmEq.IdP
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Definition.Def.redTyRecFwd.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Examples.lr_zero.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Examples.lr_sig_nat.
+
+From Loquat.MLTTSigmaId.LogicalRelation Require Properties.
+
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Escape.escapeTm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.irrLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.cumLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.IrrelevanceSigId.irrΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.IrrelevanceSigId.irrId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Symmetry.symLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.SymmetryLemmas.symLRΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.SymmetryLemmas.symLRId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.transLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.TransitivityLemmasSigId.transLRΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.TransitivityLemmasSigId.transLRId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.TransitivityConsequences.perLRTm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Weakening.wkLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.WeakeningLemmas.wkLRΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Neutral.reflectLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NeutralLemmas.reflect_Sig.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Neutral.reflect_Id.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.InstKripke.instKripkeSubstTm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.ReductionLemmas.redSubstTmEq.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Reduction.redTmFwd'.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedId.

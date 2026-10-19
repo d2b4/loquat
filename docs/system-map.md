@@ -559,7 +559,17 @@ Notes.
   neutral terms (`Id.v`). The rebundled forms for Σ and identity types
   are split out of `Helper.v` into `HelperSigId.v` for the size limit.
   `LogicalRelation/Examples.v` shows the Σ type of two copies of ℕ
-  reducible (`lr_sig_nat`). The fundamental lemma is not yet adapted.
+  reducible (`lr_sig_nat`). Its properties are proved as upstream, with
+  the Σ and identity cases kept (`LogicalRelation/Properties.v`):
+  escape, irrelevance, symmetry, transitivity, weakening, reflection of
+  neutral terms and closure under weak-head expansion. Four of D1's
+  files outgrow the size limit with the new cases, so each is split
+  into a file of per-former lemmas (`SymmetryLemmas.v`,
+  `WeakeningLemmas.v`, `NeutralLemmas.v`, `ReductionLemmas.v`) and the
+  file of the main theorem, which re-exports it; irrelevance and
+  transitivity for Σ and identity types are in `IrrelevanceSigId.v`
+  and `TransitivityLemmasSigId.v`. The fundamental lemma is not yet
+  adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

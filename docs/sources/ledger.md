@@ -479,6 +479,26 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v` | adapted | The same file, the rebundling of Σ and identity types and their instances |
 | `MLTTSigmaId/LogicalRelation.v` | adapted | LogRel-Coq `theories/LogicalRelation.v` at `9ca549d`, with `HelperSigId` |
 | `MLTTSigmaId/LogicalRelation/Examples.v` | written | The logical relation of LogRel-Coq, as adapted here |
+| `MLTTSigmaId/LogicalRelation/Induction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d`, embedding and induction principles |
+| `MLTTSigmaId/LogicalRelation/Inversion.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d`, its inversion principles |
+| `MLTTSigmaId/LogicalRelation/Escape.v` | ported | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/IrrelevanceSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, sections `IrrΣ` and `IrrId`, as lemmas over an unfolded `irr` |
+| `MLTTSigmaId/LogicalRelation/Irrelevance.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, the rest of the file, applying the Σ and identity cases by `refine` |
+| `MLTTSigmaId/LogicalRelation/SymmetryLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, section `SymLemmas` |
+| `MLTTSigmaId/LogicalRelation/Symmetry.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, from `symLR_rec` to the end |
+| `MLTTSigmaId/LogicalRelation/TransitivityLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, section `TransitivityLemmas` without `transΣ` and `transId` |
+| `MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, sections `transΣ` and `transId` |
+| `MLTTSigmaId/LogicalRelation/Transitivity.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, from the end of `TransitivityLemmas` to `transLR` |
+| `MLTTSigmaId/LogicalRelation/TransitivityConsequences.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, from `perLRTy` to the end |
+| `MLTTSigmaId/LogicalRelation/WeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq` |
+| `MLTTSigmaId/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end |
+| `MLTTSigmaId/LogicalRelation/NeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` |
+| `MLTTSigmaId/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end |
+| `MLTTSigmaId/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/ReductionLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, up to `redwfSubstTmEq` |
+| `MLTTSigmaId/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, from `redFwd` to the end |
+| `MLTTSigmaId/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, importing `TransitivityConsequences` for the PER instance it uses |
+| `MLTTSigmaId/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
 
 ## Audit
 
