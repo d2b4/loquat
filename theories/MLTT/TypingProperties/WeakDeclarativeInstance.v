@@ -153,7 +153,7 @@ Module WeakDeclarativeTypingProperties.
 
   Qed.
 
-  #[export, refine] Instance RedTypeDeclProperties : RedTypeProperties (ta := de) := {}.
+  #[export, refine] Instance RedTypeDeclProperties : RedTypeProperties de := {}.
   Proof.
   - intros.
     now eapply redtydecl_wk.

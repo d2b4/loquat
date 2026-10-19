@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 20 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 21 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -96,7 +96,13 @@ map leaves open. Remove a line when the work it names lands.
   are `LibLogRel/PropertiesDefinition.v`, and the record `normalising`
   is `LibLogRel/NormalisationDefinition.v`; the bundles of a reduction with its
   weak-head normal form are in `GenericJudgments.v`, taking the
-  normal-form predicates as arguments. What is left of
+  normal-form predicates as arguments. The class `RedTypeProperties` and
+  the lemmas on well-formed type reduction that need only it are
+  `LibLogRel/RedTypeProperties.v`, with the universe and the untyped
+  reduction as implicit arguments; each system names the class by an
+  abbreviation taking the tag, since named arguments cannot follow an
+  abbreviation, and a lemma whose conclusion is the untyped reduction,
+  a variable there, is a hint only through `Hint Extern`. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term

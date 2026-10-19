@@ -137,7 +137,7 @@ Module NfTyping.
   + intros; reflexivity.
   Qed.
 
-  #[export, refine] Instance RedTypeNfProperties : RedTypeProperties (ta := nf) := {}.
+  #[export, refine] Instance RedTypeNfProperties : RedTypeProperties nf := {}.
   Proof.
   all: try now intros; eassumption.
   + intros; now apply credalg_wk.

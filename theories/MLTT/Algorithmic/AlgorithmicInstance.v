@@ -154,7 +154,7 @@ Module AlgorithmicTypingProperties.
 
   #[export, refine] Instance RedTypeAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    RedTypeProperties (ta := bn) := {}.
+    RedTypeProperties bn := {}.
   Proof.
     - intros_bn.
       1: now apply algo_typing_wk; tea ; intros ; now eapply algo_conv_wk.

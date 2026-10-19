@@ -1,6 +1,8 @@
 (** The properties a typing instance of the MLTT core must have for the
     logical relation, second part: neutral conversion and typed
-    reduction, and the class that bundles them all.
+    reduction, and the class that bundles them all. The properties of
+    typed reduction of types are generic over the terms and come from
+    LibLogRel.RedTypeProperties, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -9,7 +11,7 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
-    MLTT.Syntax.All, Stdlib.
+    MLTT.Syntax.All, LibLogRel.RedTypeProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -17,6 +19,16 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties.
+From Loquat.LibLogRel Require Export RedTypeProperties.
+
+(** The properties of typed reduction of types are generic over the
+    terms and come from LibLogRel.RedTypeProperties, which this file
+    re-exports; the class is named here for this system's terms,
+    universe and untyped reduction. *)
+
+Notation RedTypeProperties ta :=
+  (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
+    (term := term) (U := U) (red := RedClosureAlg) (ta := ta)).
 
 Section GenericTyping.
 
@@ -47,21 +59,6 @@ Section GenericTyping.
         [Γ ,, tEmpty |- P ≅ P'] ->
         [Γ |- e ~ e' : tEmpty] ->
         [Γ |- tEmptyElim P e ~ tEmptyElim P' e' : P[e..]] ;
-  }.
-
-  Class RedTypeProperties :=
-  {
-    redty_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A ⤳* B] -> [Δ |- A⟨ρ⟩ ⤳* B⟨ρ⟩] ;
-    redty_sound {Γ A B} : [Γ |- A ⤳* B] -> [A ⤳* B] ;
-    redty_ty_src {Γ A B} : [Γ |- A ⤳* B] -> [Γ |- A] ;
-    redty_term {Γ A B} :
-      [ Γ |- A ⤳* B : U] -> [Γ |- A ⤳* B ] ;
-    redty_refl {Γ A} :
-      [ Γ |- A] ->
-      [Γ |- A ⤳* A] ;
-    redty_trans {Γ : context} ::
-      Transitive (red_ty Γ) ;
   }.
 
   Class RedTermProperties :=
@@ -129,7 +126,7 @@ Class GenericTypingProperties `(ta : tag)
   convty_prop :: ConvTypeProperties ;
   convtm_prop :: ConvTermProperties ;
   convne_prop :: ConvNeuProperties ;
-  redty_prop :: RedTypeProperties ;
+  redty_prop :: RedTypeProperties ta ;
   redtm_prop :: RedTermProperties ;
 }.
 
