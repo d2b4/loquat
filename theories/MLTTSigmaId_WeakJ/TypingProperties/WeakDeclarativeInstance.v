@@ -4,8 +4,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d. J's
-    reductions are removed, and the neutral conversion of J and tIdElimComp
-    written here.
+    reductions are removed, and the neutral conversion of J and tIdElimComp,
+    and the instance TypingIdElimCompDeclProperties, written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericTyping,
@@ -59,7 +59,13 @@ Module WeakDeclarativeTypingProperties.
       now apply TypeSym, RedConvTyC.
   Qed.
 
-  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  #[export, refine] Instance TypingDeclProperties : TypingProperties de := {}.
+  Proof.
+    all: intros; now econstructor.
+  Qed.
+
+  #[export, refine] Instance TypingIdElimCompDeclProperties :
+    TypingIdElimCompProperties (ta := de) := {}.
   Proof.
     all: intros; now econstructor.
   Qed.

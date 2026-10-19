@@ -89,7 +89,7 @@ Lemma lamPiRedTm
 Proof.
   exists (tLambda F[σ] t[up_term_term σ]);
   instValid (liftSubst' VF  Vσσ'); instValid Vσσ'; escape.
-  1: now eapply redtmwf_refl, ty_lam.
+  1: now eapply redtmwf_refl, (ty_lam (term := term) (Prod := tProd) (Lam := tLambda)).
   constructor; tea; [now eapply lrefl|].
   intros; rewrite 2!consWkEq'.
   pose (Vaσ := consWkSubstEq VF (lrefl Vσσ') ρ h ha).

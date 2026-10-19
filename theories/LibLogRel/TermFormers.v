@@ -31,3 +31,7 @@ Class HasSnd (term : Set) := hasSnd : term -> term.
 Class HasId (term : Set) := hasId : term -> term -> term -> term.
 Class HasRefl (term : Set) := hasRefl : term -> term -> term.
 Class HasRel (term : Set) := hasRel : nat -> term.
+Class HasNatElim (term : Set) := hasNatElim : term -> term -> term -> term -> term.
+Class HasEmptyElim (term : Set) := hasEmptyElim : term -> term -> term.
+Class HasIdElim (term : Set) :=
+  hasIdElim : term -> term -> term -> term -> term -> term -> term.

@@ -7,8 +7,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Algorithmic/AlgorithmicTypingProperties.v at commit
     9ca549d, its module AlgorithmicTypingProperties up to
-    TypingAlgProperties, with the Σ and identity cases. The case of
-    tIdElimComp is written here.
+    TypingAlgProperties, with the Σ and identity cases. The instance
+    TypingIdElimCompAlgProperties, for tIdElimComp, is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -109,7 +109,7 @@ Module AlgorithmicTypingTyProperties.
 
   #[export, refine] Instance TypingAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    TypingProperties (ta := bn) := {}.
+    TypingProperties bn := {}.
   Proof.
     - intros_bn.
       + now econstructor.
@@ -218,6 +218,12 @@ Module AlgorithmicTypingTyProperties.
         all: now eapply ty_conv_compl.
       + econstructor; eapply typing_subst2; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
+  Qed.
+
+  #[export, refine] Instance TypingIdElimCompAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    TypingIdElimCompProperties (ta := bn) := {}.
+  Proof.
     - intros * tyA tyx tyP tyhr.
       pose proof tyA as ?%bn_alg_typing_sound.
       pose proof tyx as ?%bn_typing_sound.

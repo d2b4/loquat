@@ -94,7 +94,7 @@ Module NfTyping.
   all: try constructor.
   Qed.
 
-  #[export, refine] Instance TypingNfProperties : TypingProperties (ta := nf) := {}.
+  #[export, refine] Instance TypingNfProperties : TypingProperties nf := {}.
   Proof.
   all: try constructor.
   Qed.

@@ -10,8 +10,8 @@
     DeclarativeTypingProperties for the tag nf. The tag and its instances are global
     here, in a module, so that another file can use them. As adapted in
     MLTTSigmaId/TypingProperties/NormalisationInstance.v, with J's
-    reduction removed and the neutral conversion of J and tIdElimComp
-    written here.
+    reduction removed and the neutral conversion of J and tIdElimComp,
+    and the instance TypingIdElimCompNfProperties, written here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -97,7 +97,13 @@ Module NfTyping.
   all: try constructor.
   Qed.
 
-  #[export, refine] Instance TypingNfProperties : TypingProperties (ta := nf) := {}.
+  #[export, refine] Instance TypingNfProperties : TypingProperties nf := {}.
+  Proof.
+  all: try constructor.
+  Qed.
+
+  #[export, refine] Instance TypingIdElimCompNfProperties :
+    TypingIdElimCompProperties (ta := nf) := {}.
   Proof.
   all: try constructor.
   Qed.

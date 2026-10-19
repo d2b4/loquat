@@ -108,7 +108,7 @@ Module AlgorithmicTypingTyProperties.
 
   #[export, refine] Instance TypingAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    TypingProperties (ta := bn) := {}.
+    TypingProperties bn := {}.
   Proof.
     - intros_bn.
       + now econstructor.

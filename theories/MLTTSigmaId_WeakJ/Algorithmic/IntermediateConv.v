@@ -6,7 +6,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Algorithmic/TypedConvInstances.v at commit 9ca549d, its
     module IntermediateTypingProperties up to ConvNeuIntProperties. The
-    cases of J and tIdElimComp in neutral conversion are written here.
+    cases of J and tIdElimComp in neutral conversion, and the instance
+    TypingIdElimCompIntProperties, are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -89,7 +90,14 @@ Module IntermediateConvProperties.
 
   #[export, refine] Instance TypingIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    TypingProperties (ta := bni) := {}.
+    TypingProperties bni := {}.
+  Proof.
+    all: unfold_bni ; intros ; gen_typing.
+  Qed.
+
+  #[export, refine] Instance TypingIdElimCompIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    TypingIdElimCompProperties (ta := bni) := {}.
   Proof.
     all: unfold_bni.
     all: gen_typing.
