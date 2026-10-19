@@ -82,9 +82,9 @@ Module IntermediateConvProperties.
       now eapply algo_conv_sound in bun_conv_ty.
   Qed.
 
-  #[export, refine] Instance ConvTypeIntProperties
+  #[export, refine] Instance ConvTypeBaseIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTypeProperties (ta := bni) := {}.
+    ConvTypeBaseProperties bni := {}.
   Proof.
     all: unfold_bni.
     - gen_typing.
@@ -100,6 +100,13 @@ Module IntermediateConvProperties.
       2-3: econstructor.
       1-3: assumption.
       do 2 econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTypeIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTypeProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - intros * ?  [] [].
       split ; tea.
       + now econstructor.

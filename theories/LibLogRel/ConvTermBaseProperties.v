@@ -1,9 +1,10 @@
 (** The properties of term conversion that the logical relation asks
     of a typing instance and that mention no term constructor, for the
     systems built from LogRel-Coq. Each system's
-    GenericTypingProperties.v re-exports them, names the class for its
-    terms, and the bundle of its GenericTypingBundle.v pairs it with the
-    properties of term conversion that mention its term constructors.
+    GenericTypingProperties.v re-exports them and names the class for
+    its terms, and the bundle of its GenericTypingBundle.v pairs it with
+    the properties of term conversion that mention its term
+    constructors.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

@@ -53,9 +53,9 @@ Module AlgorithmicConvTmProperties.
     repeat match goal with | H : context [bn] |- _ => destruct H end ;
     econstructor ; try assumption.
 
-  #[export, refine] Instance ConvTypeAlgProperties
+  #[export, refine] Instance ConvTypeBaseAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTypeProperties (ta := bn) := {}.
+    ConvTypeBaseProperties bn := {}.
   Proof.
     2: split.
     - intros_bn.
@@ -79,6 +79,12 @@ Module AlgorithmicConvTmProperties.
     - intros_bn.
       1-2: now econstructor.
       do 2 econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTypeAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTypeProperties (ta := bn) := {}.
+  Proof.
     - intros_bn.
       + now econstructor.
       + econstructor ; tea.

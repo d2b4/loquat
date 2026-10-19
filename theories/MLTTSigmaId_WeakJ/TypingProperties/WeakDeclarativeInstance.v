@@ -54,7 +54,7 @@ Module WeakDeclarativeTypingProperties.
       now apply TypeSym, RedConvTyC.
   Qed.
 
-  #[export, refine] Instance ConvTypeDeclProperties : ConvTypeProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTypeBaseDeclProperties : ConvTypeBaseProperties de := {}.
   Proof.
   - now econstructor.
   - intros.
@@ -69,6 +69,10 @@ Module WeakDeclarativeTypingProperties.
     all: now eapply RedConvTyC.
   - econstructor.
     now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTypeDeclProperties : ConvTypeProperties (ta := de) := {}.
+  Proof.
   - now econstructor.
   - now econstructor.
   - now econstructor.
