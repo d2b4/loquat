@@ -405,6 +405,9 @@ theories/MLTTSigmaId/TypingProperties/Normalisation.v
 theories/MLTTSigmaId/TypingProperties/WhClassification.v
 theories/MLTTSigmaId/TypingProperties/Consistency.v
 theories/MLTTSigmaId/TypingProperties/Canonicity.v
+theories/MLTTSigmaId/TypingProperties/NeutralConv.v
+theories/MLTTSigmaId/TypingProperties/NeutralConvPER.v
+theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

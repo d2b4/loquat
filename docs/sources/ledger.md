@@ -538,7 +538,7 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
 | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
-| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj` and `Normalisation` |
+| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj` and `Normalisation` |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
 | `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -552,6 +552,9 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification` |
 | `MLTTSigmaId/TypingProperties/Consistency.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d`, its section `Consistency`, with `subject_reduction_raw` for `boundary` in `wty_norm`; the two closed corollaries are written here, as in `MLTT/TypingProperties/Consistency.v` |
 | `MLTTSigmaId/TypingProperties/Canonicity.v` | written | The statement of `nat_canonicity` in the same file's section `Canonicity`; the proof is `MLTT/TypingProperties/Canonicity.v`'s induction on reducibility at `tNat`, since deep normalisation is not adapted |
+| `MLTTSigmaId/TypingProperties/NeutralConv.v` | ported | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`, its section `NeuConvProperties` up to `conv_neu_refl` |
+| `MLTTSigmaId/TypingProperties/NeutralConvPER.v` | ported | The same section from `conv_neu_sym` |
+| `MLTTSigmaId/TypingProperties/DeclarativeInstance.v` | adapted | The same file, its module `DeclarativeTypingProperties`; the conversion fields that do not mention neutral conversion proved as in `WeakDeclarativeInstance.v` |
 
 ## Audit
 

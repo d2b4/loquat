@@ -615,6 +615,12 @@ Notes.
   `consistency_closed`). Canonicity: every closed term of type `tNat`
   is convertible to a numeral (`TypingProperties/Canonicity.v`,
   `nat_canonicity`), by D1's induction on reducibility at `tNat`.
+- D2's Dec follows D1's, in D1's order. Its first step is D1's with
+  the cases of projections and J: declarative neutral conversion is
+  sound, a partial equivalence and determines the types of its sides,
+  and declarative typing with it is an instance of the generic
+  interface (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
+  `DeclarativeInstance.v`). The algorithmic judgments are next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
