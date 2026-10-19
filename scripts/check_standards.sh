@@ -8,7 +8,7 @@ cd "$ROOT_DIR"
 
 MAX_LINES=250
 # License names a file header may declare (standards: licensing.md).
-LICENSE_ALLOWED='MIT'
+LICENSE_ALLOWED='MIT|Apache-2\.0'
 # Systems and the other systems each may import (standards:
 # systems-and-layers.md). Every directory under theories/ must appear.
 declare -A SYSTEM_IMPORTS=(
@@ -52,6 +52,16 @@ for f in "${VFILES[@]}"; do
     done
     grep -qE "^ *License: ($LICENSE_ALLOWED)" <<<"$header" ||
         report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
+
+    # Apache-2.0 files name an existing notice and say what changed (licensing.md).
+    if grep -qE '^ *License: Apache-2\.0' <<<"$header"; then
+        notice=$(grep -oE 'docs/sources/licenses/[A-Za-z0-9._-]+' <<<"$header" | head -n 1 || true)
+        notice=${notice%.}
+        { [ -n "$notice" ] && [ -f "$notice" ]; } ||
+            report "$f is Apache-2.0 but its header names no existing notice in docs/sources/licenses/"
+        grep -qE '^ *Changes:' <<<"$header" ||
+            report "$f is Apache-2.0 but its header has no 'Changes:' line"
+    fi
 
     # No axioms or parameters in theories/ (proofs.md).
     case "$f" in

@@ -6,14 +6,38 @@ with it. These rules keep the obligations visible in the tree, and the
 script checks the header lines and the notice files.
 
 **Every file header ends with a `License:` line** naming a license on
-the allow-list in `scripts/check_standards.sh`. On 2026-10-18 the list
-holds only `MIT`. A file adapted from another MIT development says so and names
-where the notice is kept: `License: MIT; adapted from LogRel-Coq, notice
-in docs/sources/licenses/LogRel-Coq.txt`.
+the allow-list in `scripts/check_standards.sh`: `MIT`, and from
+2026-10-18 `Apache-2.0`. A file adapted from another MIT development
+says so and names where the notice is kept: `License: MIT; adapted from
+LogRel-Coq, notice in docs/sources/licenses/LogRel-Coq.txt`.
 
 **Upstream notices are kept verbatim** in `docs/sources/licenses/`, one
 file per source, with the URL, commit and retrieval date at the top.
 The root `NOTICE` lists them.
+
+**Apache-2.0 material stays Apache-2.0, and each file says so.** Dan
+Blick approved Apache-2.0 sources on 2026-10-18, on condition that their
+use is tracked as this rule says. A file adapted from an Apache-2.0
+source is derived work and stays under Apache-2.0. Its header carries
+three things, one for each condition of the license's section 4:
+
+- `License: Apache-2.0; adapted from <source>, notice in
+  docs/sources/licenses/<Source>.txt`, so the license text reaches
+  every recipient (4(a)). The notice file holds the source's license
+  verbatim.
+- A `Changes:` line saying how the file differs from the upstream
+  module, as "prominent notices stating that You changed the files"
+  require (4(b)).
+- The upstream file's copyright line, copied unchanged, when the
+  upstream file has one (4(c)).
+
+When the source ships a `NOTICE` file, its notice file in
+`docs/sources/licenses/` keeps that `NOTICE` too, and the root `NOTICE`
+repeats its attribution lines (4(d)). The ledger records the license,
+the commit, and whether a `NOTICE` exists. The script rejects an
+Apache-2.0 header that has no `Changes:` line or that names no existing
+notice file. Section 4 lets a derived work carry other terms only while
+these conditions are met, so the files are not relicensed as MIT.
 
 **Following is not adapting.** A file that proves a textbook result in
 its own words, or follows a paper's proof idea, cites it in `Source:`
