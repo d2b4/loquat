@@ -295,7 +295,7 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.conv_el_lift_wk
 
 (** * MLTTUnivalence (D4) *)
 
-From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Examples.
+From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.
 
 Print Assumptions Loquat.MLTTUnivalence.Axioms.UA_ren.
 Print Assumptions Loquat.MLTTUnivalence.Axioms.Equiv_subst.
@@ -303,3 +303,6 @@ Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wft_UA.
 Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wft_Resize.
 Print Assumptions Loquat.MLTTUnivalence.AxiomsTyping.wfc_axioms.
 Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center.
+Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_ua_axiom.
+Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_resize_axiom.
+Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center_wk.

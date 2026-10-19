@@ -2,6 +2,8 @@
     is well formed, the axioms are variables of their types, a context
     of D4 extends it, and univalence gives, for the code of ℕ, a centre
     of contraction: a code with an equivalence from the decoding of ℕ.
+    Under weakening, the centre stays typed and the axioms stay
+    variables.
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
@@ -11,16 +13,19 @@
     System: MLTTUnivalence. Layer: specification.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
     MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
+    MLTTUniverses.TypingProperties.DeclarativeProperties,
     MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUnivalence.Axioms, MLTTUnivalence.AxiomsTyping, Stdlib.
+    MLTTUnivalence.Axioms, MLTTUnivalence.AxiomsTyping,
+    MLTTUnivalence.Weakening, Stdlib.
 
     License: MIT. *)
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances.
-From Loquat.MLTTUniverses.TypingProperties Require Import WeakDeclarativeInstance.
-From Loquat.MLTTUnivalence Require Import Axioms AxiomsTyping.
+From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
+  WeakDeclarativeInstance.
+From Loquat.MLTTUnivalence Require Import Axioms AxiomsTyping Weakening.
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
 (** The context assuming univalence and resizing at levels 0 and 1. *)
@@ -63,3 +68,21 @@ Proof.
   unfold isContr in H.
   eapply wfTermFst; exact H.
 Qed.
+
+(** ** Weakening *)
+
+(** After a local variable of type ℕ, univalence at level 0 of
+    [axioms 1] is the variable 4. *)
+Example ty_ua_axiom_nat : [ axioms 1 ,, tNat |-[ de ] tRel 4 : UA 0 ].
+Proof.
+  refine (ty_ua_axiom (D4Context_cons tNat (axioms_D4Context 1)) 0 _ _).
+  - cbn; auto.
+  - apply concons; [exact (wfc_axioms 1) | apply wfTypeNat; exact (wfc_axioms 1)].
+Qed.
+
+(** The centre of contraction at the code of ℕ, weakened by a local
+    variable of type ℕ. *)
+Example ty_ua_center_wk :
+  [ axioms 0 ,, tNat |-[ de ] (tFst (tApp (tRel 1) (cNat 0)))⟨@wk1 (axioms 0) tNat⟩
+      : (tSig (U 0) (Equiv (tEl (cNat 0)) (tEl (tRel 0))))⟨@wk1 (axioms 0) tNat⟩ ].
+Proof. apply typing_wk; [exact ty_ua_center | exact wf_ctx_nat]. Qed.

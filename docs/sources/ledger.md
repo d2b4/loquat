@@ -659,7 +659,8 @@ in the context. Its terms and judgments are D3's, imported from
 | --- | --- | --- |
 | `MLTTUnivalence/Axioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4: contractibility, propositions, fibres, equivalences, univalence as contractibility of the type of equivalences, resizing, and the context `axioms n` |
 | `MLTTUnivalence/AxiomsTyping.v` | written | The same statements, well formed at every instance of D3's generic typing interface |
-| `MLTTUnivalence/Examples.v` | written | The same statements, at the declarative instance |
+| `MLTTUnivalence/Weakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D4 |
+| `MLTTUnivalence/Examples.v` | written | The same statements, at the declarative instance, and under weakening |
 
 ## Audit
 

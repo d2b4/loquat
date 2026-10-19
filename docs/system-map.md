@@ -329,7 +329,7 @@ first rung on (`vision.md`).
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | absent | absent | absent | absent | n/a | absent |
+| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
 
@@ -747,6 +747,13 @@ Notes.
   (`AxiomsTyping.v`, `wft_UA`, `wft_Resize`, `wfc_axioms`), and
   `Examples.v` takes the centre of contraction that univalence gives at
   the code of ℕ (`ty_ua_center`).
+- D4's Stab is partial, as D3's: D4's judgments are D3's, so D3's
+  `typing_wk` gives stability under well-formed weakenings unchanged
+  (`Examples.v`, `ty_ua_center_wk`). The axioms stay available: in
+  every well-formed context of D4, univalence and resizing at each
+  level up to its bound are variables of their types
+  (`Weakening.v`, `ty_ua_axiom`, `ty_resize_axiom`). Stability under
+  substitution waits on D3's logical relation.
 - D4's Norm and Dec carry over from D3, because univalence and
   resizing are variables in the context, and assumptions in the context
   do not change those proofs. D4's Cons is different: consistency with
