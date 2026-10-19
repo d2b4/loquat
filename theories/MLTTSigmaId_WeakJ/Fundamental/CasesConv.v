@@ -9,18 +9,22 @@
     identity types are in MLTTSigmaId_WeakJ.Fundamental.CasesSig and .CasesId.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties, MLTTSigmaId_WeakJ.Validity.Validity,
-    MLTTSigmaId_WeakJ.Validity.Irrelevance, MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
-    MLTTSigmaId_WeakJ.Validity.Properties, MLTTSigmaId_WeakJ.Validity.ValidityTactics,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.NotationsLogRel,
+    MLTTSigmaId_WeakJ.LogicalRelation,
+    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
+    MLTTSigmaId_WeakJ.Validity.Validity,
+    MLTTSigmaId_WeakJ.Validity.Irrelevance,
+    MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
+    MLTTSigmaId_WeakJ.Validity.Properties,
+    MLTTSigmaId_WeakJ.Validity.ValidityTactics,
     MLTTSigmaId_WeakJ.Validity.Introductions.Nat, .Empty,
     MLTTSigmaId_WeakJ.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.

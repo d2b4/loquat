@@ -12,7 +12,7 @@
     the cases of tIdElimComp are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
     MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
     MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.DeclarativeInduction,
     MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties,
@@ -29,7 +29,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.

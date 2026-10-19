@@ -12,14 +12,14 @@
     induction principles are in MLTTSigmaId.AlgorithmicInstances.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
     MLTTSigmaId.GenericAll, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 

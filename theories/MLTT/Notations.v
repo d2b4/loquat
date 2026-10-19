@@ -8,14 +8,15 @@
     logical relation and validity are left out until those are adapted.
 
     System: MLTT. Layer: specification.
-    Dependencies: MLTT.Utils, MLTT.Syntax.BasicAst, MLTT.Syntax.Context,
-    MLTT.AutoSubst.Ast.
+    Dependencies: LibLogRel.Utils, LibLogRel.Syntax.BasicAst,
+    MLTT.Syntax.Context, MLTT.AutoSubst.Ast.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
-From Loquat.MLTT.Syntax Require Import BasicAst Context.
+From Loquat.LibLogRel Require Import Utils.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.MLTT.Syntax Require Import Context.
 From Loquat.MLTT.AutoSubst Require Import Ast.
 
 (** We have several families of definitions. We discriminate them by using an opaque tag as a phantom type.

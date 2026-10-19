@@ -10,14 +10,15 @@
     and identity types are removed, and so is the module wrapper.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTT.AutoSubst.Ast, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped Ast.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+From Loquat.MLTT.AutoSubst Require Import Ast.
 
 Lemma upExtRen_term_term (xi : nat -> nat) (zeta : nat -> nat)
   (Eq : forall x, xi x = zeta x) :

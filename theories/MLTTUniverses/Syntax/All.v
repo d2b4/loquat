@@ -6,14 +6,15 @@
     theories/Syntax/All.v at commit 9ca549d.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: MLTTUniverses.AutoSubst.Extra, MLTT.Utils, MLTT.Tactics,
-    MLTTUniverses.Notations, and every file in MLTTUniverses.Syntax.
+    Dependencies: MLTTUniverses.AutoSubst.Extra, LibLogRel.Utils,
+    LibLogRel.Tactics, MLTTUniverses.Notations, and every file in
+    MLTTUniverses.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTUniverses.AutoSubst Require Export Extra.
-From Loquat.MLTT Require Export Utils Tactics.
+From Loquat.LibLogRel Require Export Utils Tactics.
 From Loquat.MLTTUniverses Require Export Notations.
 From Loquat.MLTTUniverses.Syntax Require Export Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl

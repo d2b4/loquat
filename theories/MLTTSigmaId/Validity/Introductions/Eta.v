@@ -7,20 +7,22 @@
     redtm_app_helper to the end.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
-    MLTTSigmaId.Validity.Induction, MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Properties,
-    MLTTSigmaId.Validity.Escape, MLTTSigmaId.Validity.Introductions.Pi,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
+    MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
+    MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
+    MLTTSigmaId.Validity.Introductions.Pi,
     MLTTSigmaId.Validity.Introductions.Application,
-    MLTTSigmaId.Validity.Introductions.Var, MLTTSigmaId.Validity.ValidityTactics,
+    MLTTSigmaId.Validity.Introductions.Var,
+    MLTTSigmaId.Validity.ValidityTactics,
     MLTTSigmaId.Validity.Introductions.Lambda.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import LogicalRelation.

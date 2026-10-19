@@ -9,17 +9,18 @@
     MLTT.Syntax.NormalFormsRen.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTT.AutoSubst.Extra,
-    MLTT.Syntax.BasicAst, MLTT.Syntax.Context, Stdlib, Equations.
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.AutoSubst.Extra,
+    LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool.
 From Equations Require Import Equations. (* for depelim *)
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTT.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst Context.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.MLTT.Syntax Require Import Context.
 
 (** ** Weak-head normal forms and neutrals. *)
 

@@ -531,8 +531,9 @@ Notes.
   Σ and identity types (`MLTTSigmaId/`, ledger section MLTTSigmaId). Its
   terms have constructors that D1's lack, so every file that mentions
   terms is restated; D1's term-independent files (`Utils`, `Tactics`,
-  the Autosubst support library, `BasicAst`) are imported from `MLTT`,
-  the first import between two systems in the map. Its Spec is D1's
+  the Autosubst support library, `BasicAst`) were imported from `MLTT`,
+  the first import between two systems in the map, and since 2026-10-19
+  come from the library `LibLogRel`. Its Spec is D1's
   with pairs, projections, identity types, `refl` and J: their normal
   and neutral forms, the reductions of projections on pairs and of J on
   `refl` (`Syntax/`), and the declarative rules, with η for pairs and
@@ -577,7 +578,7 @@ Notes.
   partial equivalence and escape (`Validity/`), as D1's, which has no
   case for a type former. Every rule is valid
   (`Validity/Introductions/`): D1's, with D1's PER tactics imported
-  from `MLTT` (`Validity/ValidityTactics.v`), and the rules for Σ types,
+  from `LibLogRel` (`Validity/ValidityTactics.v`), and the rules for Σ types,
   the projections, pairs and η (`Sigma.v`, `SigmaPair.v`), and for
   identity types, `refl`, J and J's computation rule on `refl`
   (`Id.v`, `IdElim.v`, `IdElimReflValid`). The fundamental lemma

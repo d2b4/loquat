@@ -8,11 +8,12 @@
     from FundTyId to FundTmEqIdElimRefl.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
-    MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.ValidityTactics,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
+    MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Properties,
+    MLTTSigmaId.Validity.ValidityTactics,
     MLTTSigmaId.Validity.ValidityTacticsMore,
     MLTTSigmaId.Validity.Introductions.Universe, .Id, .IdElim,
     MLTTSigmaId.Fundamental.Definitions.
@@ -20,7 +21,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.

@@ -10,7 +10,7 @@
     decision itself, without the partial-function monad.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
     MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
     MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
     MLTTSigmaId.AlgorithmicInstances,
@@ -32,7 +32,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import PeanoNat.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.

@@ -13,14 +13,14 @@
     ConvImplies and TypingImplies, without the Σ and identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericTyping,
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericTyping,
     MLTT.TypingProperties.NormalisationDefinition,
     MLTT.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping.
 From Loquat.MLTT.TypingProperties Require Import NormalisationDefinition

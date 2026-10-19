@@ -9,18 +9,19 @@
     redefinition of the refolding step.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
-    MLTT.AutoSubst.AstNotations, MLTT.Syntax.BasicAst, MLTT.Utils,
-    MLTT.Tactics, Stdlib, Equations.
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
+    MLTT.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst, LibLogRel.Utils,
+    LibLogRel.Tactics, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool List.
 From Equations Require Import Equations.
-From Loquat.MLTT.AutoSubst Require Export core unscoped AstNotations.
-From Loquat.MLTT Require Import Utils Tactics.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
+From Loquat.MLTT.AutoSubst Require Export AstNotations.
+From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 
 (* Export UnscopedNotations.
 #[global] Open Scope subst_scope. *)

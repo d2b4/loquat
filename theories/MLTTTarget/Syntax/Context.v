@@ -6,13 +6,13 @@
     theories/Syntax/Context.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTTTarget.AutoSubst.Extra, Stdlib.
+    Dependencies: LibLogRel.Utils, MLTTTarget.AutoSubst.Extra, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssreflect Morphisms Setoid.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 
 Set Primitive Projections.

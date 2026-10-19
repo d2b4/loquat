@@ -8,19 +8,21 @@
     module Examples; the rest is in MLTTSigmaId_WeakJ.Validity.ValidityTacticsMore.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTT.PackedPER, MLTT.PERTacticsUF,
-    MLTT.PERTactics, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
+    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER,
+    LibLogRel.PERTacticsUF, LibLogRel.PERTactics,
+    MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
     MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties, MLTTSigmaId_WeakJ.Validity.Validity,
-    .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
-    Stdlib, Ltac2 (shipped with rocq-core).
+    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
+    MLTTSigmaId_WeakJ.Validity.Validity, .Induction, .Irrelevance,
+    .IrrelevancePER, .Properties, .Escape, Stdlib, Ltac2 (shipped with
+    rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils PackedPER PERTacticsUF PERTactics.
+From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.

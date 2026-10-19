@@ -10,15 +10,16 @@
     forms of codes, of decoding and of lifts are written here.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, Stdlib, Equations.
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context, Stdlib,
+    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool.
 From Equations Require Import Equations. (* for depelim *)
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTUniverses.AutoSubst Require Import Extra.
 From Loquat.MLTTUniverses.Syntax Require Import Context.
 

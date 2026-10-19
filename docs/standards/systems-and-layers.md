@@ -86,17 +86,19 @@ two together.
 | `Cost` | nothing |
 | `AARA` | nothing |
 | `Session` | nothing |
-| `MLTT` | nothing |
-| `MLTTSigmaId` | `MLTT`, for its files that do not depend on the terms: `Utils`, `Tactics`, `PackedPER`, the PER tactics, `AutoSubst/core`, `AutoSubst/unscoped` and `Syntax/BasicAst` |
-| `MLTTUniverses` | `MLTT`, for the same files as `MLTTSigmaId` except `Syntax/BasicAst` |
+| `LibLogRel` | nothing |
+| `MLTT` | `LibLogRel` |
+| `MLTTSigmaId` | `LibLogRel` |
+| `MLTTUniverses` | `LibLogRel` |
 | `MLTTUnivalence` | `MLTTUniverses` |
-| `MLTTTarget` | `MLTT`, for the same files as `MLTTUniverses` |
-| `MLTTSigmaId_WeakJ` | `MLTT`, for the same files as `MLTTSigmaId` |
-| `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `MLTT`, as a translation |
+| `MLTTTarget` | `LibLogRel` |
+| `MLTTSigmaId_WeakJ` | `LibLogRel` |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
 constructors that D1's lack, so every file that mentions terms is
-restated in it; it imports from `MLTT` only the files that do not.
+restated in it; the files that do not mention terms come from the
+library `LibLogRel`.
 `MLTTUniverses` is D3, the third rung, built from D2's files in the
 same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
 and judgments are D3's, so it imports `MLTTUniverses` whole, as an
@@ -105,9 +107,13 @@ extension, and adds only the axioms it assumes in the context.
 to D3's, so it is built from D3's files as D3 was built from D2's.
 `MLTTSigmaId_WeakJ` is D2-W, the variant of D2 with weak J. Its terms
 add J's propositional computation rule to D2's, so it is built from
-D2's files in the same way. The imports from `MLTT` predate libraries:
-those files would belong in one, and moving them there is part of the
-deduplication the backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
+D2's files in the same way. `LibLogRel` holds the files of LogRel-Coq
+that do not mention terms (`Utils`, `Tactics`, `PackedPER`, the PER
+tactics, `AutoSubst/core`, `AutoSubst/unscoped` and
+`Syntax/BasicAst`); D1 to D5 and D2-W import them from it, D3 and D5
+all but `Syntax/BasicAst`, which they restate. Until 2026-10-19 these
+files were in `MLTT` and imported from there; moving them was the first
+step of the deduplication the backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
 translates D2-W into D2, to prove D2-W's consistency from D2's.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated

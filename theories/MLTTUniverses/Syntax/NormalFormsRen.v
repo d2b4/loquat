@@ -8,15 +8,16 @@
     isCode_ren, are written here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context,
+    MLTTUniverses.Syntax.NormalForms,
     MLTTUniverses.Syntax.NormalFormsCanonical, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Equations Require Import Equations.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTUniverses.AutoSubst Require Import Extra.
 From Loquat.MLTTUniverses.Syntax Require Import Context NormalForms
   NormalFormsCanonical.

@@ -8,7 +8,7 @@
     the end.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.PackedPER, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.PackedPER, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
     .Induction, .Irrelevance, Stdlib.
@@ -22,7 +22,7 @@ From Loquat.MLTT Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Induction.
 From Loquat.MLTT.Validity Require Import Irrelevance.
-From Loquat.MLTT Require Import PackedPER.
+From Loquat.LibLogRel Require Import PackedPER.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.

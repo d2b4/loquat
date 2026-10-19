@@ -5,16 +5,16 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/PERTactics.v at commit 9ca549d, up to its module PER, which
-    is in MLTT.PERTactics.
+    is in LibLogRel.PERTactics.
 
-    System: MLTT. Layer: specification.
-    Dependencies: MLTT.Utils, Stdlib, Ltac2 (shipped with rocq-core).
+    System: LibLogRel. Layer: specification.
+    Dependencies: LibLogRel.Utils, Stdlib, Ltac2 (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Ltac2 Require Import Ltac2 Printf.
 From Ltac2 Require FMap FSet Constr.
 Import FSet.Tags.

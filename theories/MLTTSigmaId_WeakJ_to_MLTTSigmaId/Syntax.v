@@ -6,12 +6,12 @@
     Source: Written here.
 
     System: MLTTSigmaId_WeakJ_to_MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.Weakening,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.Weakening,
     MLTTSigmaId_WeakJ.Syntax.WeakeningLemmas, MLTTSigmaId.Syntax.All.
 
     License: MIT. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Weakening WeakeningLemmas.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 

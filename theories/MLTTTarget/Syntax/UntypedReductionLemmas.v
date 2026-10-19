@@ -10,7 +10,7 @@
     redalg_lift, are written here.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTTarget.Notations,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTTarget.Notations,
     MLTTTarget.AutoSubst.Extra,
     MLTTTarget.Syntax.Context, MLTTTarget.Syntax.NormalForms,
     MLTTTarget.Syntax.NormalFormsCanonical,
@@ -22,7 +22,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTTarget Require Import Notations.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget.Syntax Require Import Context NormalForms

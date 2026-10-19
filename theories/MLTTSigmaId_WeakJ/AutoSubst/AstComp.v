@@ -9,7 +9,7 @@
     written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTSigmaId_WeakJ.AutoSubst.Ast, MLTTSigmaId_WeakJ.AutoSubst.AstSubst,
     MLTTSigmaId_WeakJ.AutoSubst.AstExt, Stdlib.
 
@@ -17,7 +17,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Ast AstSubst AstExt.
 
 Lemma up_ren_subst_term_term (xi : nat -> nat) (tau : nat -> term)

@@ -6,15 +6,15 @@
     theories/Syntax/Sections.v at commit 9ca549d.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTSigmaId.AutoSubst.Extra,
-    MLTTSigmaId.Syntax.Context, MLTTSigmaId.Syntax.Weakening,
-    MLTTSigmaId.Syntax.WeakeningSimpl, Stdlib.
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTSigmaId.AutoSubst.Extra, MLTTSigmaId.Syntax.Context,
+    MLTTSigmaId.Syntax.Weakening, MLTTSigmaId.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Nat Morphisms.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
 From Loquat.MLTTSigmaId.Syntax Require Import Context Weakening
   WeakeningSimpl.

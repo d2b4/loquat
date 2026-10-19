@@ -9,7 +9,7 @@
     instances from the logical relation, is written here.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
     MLTT.DeclarativeInduction,
     MLTT.TypingProperties.WeakDeclarativeInstance,
@@ -24,7 +24,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.

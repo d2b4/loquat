@@ -9,19 +9,23 @@
     TypeConstructorsInjLogRel, exported here instead of local.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.NotationsLogRel,
+    MLTTSigmaId_WeakJ.DeclarativeTyping,
+    MLTTSigmaId_WeakJ.DeclarativeInstances,
+    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId_WeakJ.TypingProperties.WeakDeclarativeInstance,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties, MLTTSigmaId_WeakJ.Validity.Validity,
-    MLTTSigmaId_WeakJ.Validity.Escape, MLTTSigmaId_WeakJ.Fundamental.Definitions,
+    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
+    MLTTSigmaId_WeakJ.LogicalRelation,
+    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
+    MLTTSigmaId_WeakJ.Validity.Validity, MLTTSigmaId_WeakJ.Validity.Escape,
+    MLTTSigmaId_WeakJ.Fundamental.Definitions,
     MLTTSigmaId_WeakJ.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel DeclarativeTyping
   DeclarativeInstances LogicalRelation.

@@ -10,7 +10,7 @@
     9ca549d, its section NeuConvProperties up to conv_neu_refl.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
     MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
     MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
     MLTTSigmaId.TypingProperties.DeclarativeProperties,
@@ -27,7 +27,7 @@
 
 From Stdlib Require Import CRelationClasses.
 From Equations Require Import Equations.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.

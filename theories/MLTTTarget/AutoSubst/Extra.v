@@ -8,18 +8,18 @@
     redefinition of the refolding step. Here the universe takes a level.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTTarget.AutoSubst.AstNotations,
-    MLTT.Utils, MLTT.Tactics, Stdlib, Equations.
+    LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool List.
 From Equations Require Import Equations.
-From Loquat.MLTT.AutoSubst Require Export core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTTarget.AutoSubst Require Export AstNotations.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 
 (* Export UnscopedNotations.
 #[global] Open Scope subst_scope. *)

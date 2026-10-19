@@ -13,8 +13,9 @@
     arguments directly, so no inversion of them is needed.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
+    MLTTSigmaId_WeakJ.DeclarativeInstances,
     MLTTSigmaId_WeakJ.DeclarativeInduction,
     MLTTSigmaId_WeakJ.TypingProperties.WeakDeclarativeInstance,
     MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
@@ -25,7 +26,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.

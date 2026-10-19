@@ -6,14 +6,15 @@
     theories/Syntax/All.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTTTarget.AutoSubst.Extra, MLTT.Utils, MLTT.Tactics,
-    MLTTTarget.Notations, and every file in MLTTTarget.Syntax.
+    Dependencies: MLTTTarget.AutoSubst.Extra, LibLogRel.Utils,
+    LibLogRel.Tactics, MLTTTarget.Notations, and every file in
+    MLTTTarget.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTTarget.AutoSubst Require Export Extra.
-From Loquat.MLTT Require Export Utils Tactics.
+From Loquat.LibLogRel Require Export Utils Tactics.
 From Loquat.MLTTTarget Require Export Notations.
 From Loquat.MLTTTarget.Syntax Require Export Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl

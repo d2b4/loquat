@@ -8,12 +8,12 @@
     DeepNormDefinition.v.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All.
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 
 Record normalising (t : term) := {

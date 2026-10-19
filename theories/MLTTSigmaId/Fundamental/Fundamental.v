@@ -9,19 +9,20 @@
     Fundamental to the end.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions, MLTTSigmaId.Fundamental.Cases,
-    MLTTSigmaId.Fundamental.CasesConv, .CasesSig, .CasesId.
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
+    MLTTSigmaId.DeclarativeInduction, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
+    MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
+    MLTTSigmaId.Validity.Escape, MLTTSigmaId.Fundamental.Definitions,
+    MLTTSigmaId.Fundamental.Cases, MLTTSigmaId.Fundamental.CasesConv,
+    .CasesSig, .CasesId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.

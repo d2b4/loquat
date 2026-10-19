@@ -4,7 +4,7 @@
     Source: Written here.
 
     System: MLTTSigmaId_WeakJ_to_MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.Context,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.Context,
     MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInduction,
     MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
@@ -16,7 +16,7 @@
 
     License: MIT. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Context.
 From Loquat.MLTTSigmaId_WeakJ Require DeclarativeTyping DeclarativeInduction.
 From Loquat.MLTTSigmaId.Syntax Require Import All.

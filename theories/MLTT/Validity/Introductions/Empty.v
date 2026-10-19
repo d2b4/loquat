@@ -5,7 +5,7 @@
     theories/Validity/Introductions/Empty.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Properties,
     MLTT.LogicalRelation.Introductions.Empty, MLTT.Validity.Validity,
@@ -21,7 +21,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll NotationsLogRel.
 From Loquat.MLTT Require Import LogicalRelation.

@@ -7,8 +7,8 @@
     second part.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTSigmaId.Notations,
-    MLTTSigmaId.AutoSubst.Extra, MLTT.Syntax.BasicAst,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTSigmaId.Notations,
+    MLTTSigmaId.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
     MLTTSigmaId.Syntax.Context, MLTTSigmaId.Syntax.NormalForms,
     MLTTSigmaId.Syntax.NormalFormsCanonical,
     MLTTSigmaId.Syntax.NormalFormsRen, MLTTSigmaId.Syntax.Weakening,
@@ -18,10 +18,10 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Lia ssrbool.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId Require Import Notations.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId.Syntax Require Import Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening.
 

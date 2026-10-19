@@ -9,31 +9,34 @@
     Symmetry.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.DeclarativeInduction, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances, MLTTSigmaId.TypingProperties.DeclarativeProperties,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
+    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
+    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
+    MLTTSigmaId.TypingProperties.DeclarativeProperties,
     MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId.TypingProperties.PropertiesDefinition,
     MLTTSigmaId.TypingProperties.SubstConsequences,
     MLTTSigmaId.TypingProperties.Stability,
-    MLTTSigmaId.TypingProperties.Boundary, MLTTSigmaId.TypingProperties.ConvCtx,
+    MLTTSigmaId.TypingProperties.Boundary,
+    MLTTSigmaId.TypingProperties.ConvCtx,
     MLTTSigmaId.TypingProperties.TypeInjectivity,
     MLTTSigmaId.TypingProperties.SubjectReduction,
     MLTTSigmaId.TypingProperties.WhClassification,
     MLTTSigmaId.TypingProperties.NeutralConv,
     MLTTSigmaId.TypingProperties.NeutralConvPER,
     MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances, MLTTSigmaId.Algorithmic.BundledConv,
+    MLTTSigmaId.Algorithmic.BundledInstances,
+    MLTTSigmaId.Algorithmic.BundledConv,
     MLTTSigmaId.Algorithmic.ConvSoundness,
-    MLTTSigmaId.Algorithmic.ConvProperties, MLTTSigmaId.Algorithmic.ConvConvAlgo,
-    Stdlib.
+    MLTTSigmaId.Algorithmic.ConvProperties,
+    MLTTSigmaId.Algorithmic.ConvConvAlgo, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.

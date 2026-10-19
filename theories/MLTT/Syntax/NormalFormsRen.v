@@ -7,17 +7,18 @@
     types and identity types are removed.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTT.AutoSubst.Extra,
-    MLTT.Syntax.BasicAst, MLTT.Syntax.Context, MLTT.Syntax.NormalForms,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.AutoSubst.Extra,
+    LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context, MLTT.Syntax.NormalForms,
     Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Equations Require Import Equations.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTT.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst Context NormalForms.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.MLTT.Syntax Require Import Context NormalForms.
 
 (** ** Normal and neutral forms are stable by renaming *)
 

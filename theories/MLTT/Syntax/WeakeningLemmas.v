@@ -7,8 +7,8 @@
     types and identity types are removed.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTT.Notations,
-    MLTT.AutoSubst.Extra, MLTT.Syntax.BasicAst, MLTT.Syntax.Context,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.Notations,
+    MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context,
     MLTT.Syntax.NormalForms, MLTT.Syntax.NormalFormsRen,
     MLTT.Syntax.Weakening, MLTT.Syntax.WeakeningSimpl, Stdlib.
 
@@ -16,10 +16,12 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Lia ssrbool.
-From Loquat.MLTT Require Import Utils Tactics Notations.
+From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.MLTT Require Import Notations.
 From Loquat.MLTT.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst Context NormalForms
-  NormalFormsRen Weakening WeakeningSimpl.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.MLTT.Syntax Require Import Context NormalForms NormalFormsRen
+  Weakening WeakeningSimpl.
 
 (** ** Weakenings play well with context access *)
 

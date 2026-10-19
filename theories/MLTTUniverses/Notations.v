@@ -8,13 +8,13 @@
     logical relation and validity are left out until those are adapted.
 
     System: MLTTUniverses. Layer: specification.
-    Dependencies: MLTT.Utils,
+    Dependencies: LibLogRel.Utils,
     MLTTUniverses.Syntax.Context, MLTTUniverses.AutoSubst.Ast.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import Context.
 From Loquat.MLTTUniverses.AutoSubst Require Import Ast.
 

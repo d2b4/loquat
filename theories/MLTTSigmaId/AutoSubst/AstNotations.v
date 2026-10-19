@@ -9,7 +9,7 @@
     file is its last part. The module wrapper is removed.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTSigmaId.AutoSubst.Ast, MLTTSigmaId.AutoSubst.AstSubst,
     MLTTSigmaId.AutoSubst.AstExt, MLTTSigmaId.AutoSubst.AstComp,
     MLTTSigmaId.AutoSubst.AstCompSubst, MLTTSigmaId.AutoSubst.AstLaws,
@@ -19,7 +19,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Export core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTSigmaId.AutoSubst Require Export Ast AstSubst AstExt AstComp
   AstCompSubst AstLaws.
 

@@ -10,14 +10,14 @@
     written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTSigmaId_WeakJ.AutoSubst.Ast, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Ast.
 
 Lemma up_term_term (sigma : nat -> term) : nat -> term.

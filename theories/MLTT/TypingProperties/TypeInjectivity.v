@@ -9,7 +9,7 @@
     identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
     MLTT.TypingProperties.DeclarativeProperties,
     MLTT.TypingProperties.DeclarativeBoundaries,
@@ -20,7 +20,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties

@@ -10,8 +10,9 @@
     9ca549d, its first section TypeConstructors.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
+    MLTTSigmaId.DeclarativeInstances,
     MLTTSigmaId.TypingProperties.DeclarativeProperties,
     MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
@@ -21,7 +22,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties

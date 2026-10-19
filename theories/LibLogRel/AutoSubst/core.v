@@ -7,7 +7,7 @@
     from the support library of Autosubst 2 (Stark, Schäfer and Kaiser,
     CPP 2019).
 
-    System: MLTT. Layer: syntax.
+    System: LibLogRel. Layer: syntax.
     Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in

@@ -8,15 +8,15 @@
     embValidTyOne; the rest is in MLTTSigmaId.Validity.Escape.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
-    .Induction, .Irrelevance, .IrrelevancePER.
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.Validity.Validity, .Induction, .Irrelevance, .IrrelevancePER.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.

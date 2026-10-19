@@ -10,7 +10,7 @@
     of theories/Checkers/Termination.v.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
     MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.AlgorithmicJudgments,
     MLTTSigmaId_WeakJ.AlgorithmicInstances,
     MLTTSigmaId_WeakJ.TypingProperties.DeepNormDefinition,
@@ -20,7 +20,7 @@
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll AlgorithmicJudgments
   AlgorithmicInstances.

@@ -8,8 +8,8 @@
     module Examples; the rest is in MLTT.Validity.ValidityTacticsMore.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTT.PackedPER, MLTT.PERTacticsUF,
-    MLTT.PERTactics, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER, LibLogRel.PERTacticsUF,
+    LibLogRel.PERTactics, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
     .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
@@ -20,7 +20,7 @@
 
 From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils PackedPER PERTacticsUF PERTactics.
+From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.

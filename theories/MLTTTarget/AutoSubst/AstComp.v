@@ -10,7 +10,7 @@
     written here, in the form Autosubst 2 gives the others.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTTarget.AutoSubst.Ast, MLTTTarget.AutoSubst.AstSubst,
     MLTTTarget.AutoSubst.AstExt, Stdlib.
 
@@ -18,7 +18,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.MLTTTarget.AutoSubst Require Import Ast AstSubst AstExt.
 
 Lemma up_ren_subst_term_term (xi : nat -> nat) (tau : nat -> term)

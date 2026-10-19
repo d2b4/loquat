@@ -51,6 +51,16 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
+- 2026-10-19: deduplication, group 1 done: the eight files of `MLTT`
+  that do not mention terms are the library `LibLogRel`. No other file
+  of D1 to D5 or D2-W can move unchanged: each imports its system's
+  terms. What remains needs files made generic over the terms, which
+  the standards allow but which is a technique not yet used here.
+  Ignoring header and import lines, six files are identical in D1, D2,
+  D2-W, D3 and D5 (`Syntax/Context.v`, `Syntax/Sections.v`,
+  `Syntax/All.v`, `AutoSubst/AstNotations.v`, `GenericAll.v`,
+  `GenericTypingRenToWk.v`), and 113 of D2's 165 files, 15,964 lines,
+  are identical in D2-W.
 - 2026-10-19: candidate work from the owner's theorem-prover research
   (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
   machine-check UniMath's foundations against an explicitly stated,

@@ -10,7 +10,7 @@
     and identity types are removed, and so is the module wrapper.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTT.AutoSubst.Ast, MLTT.AutoSubst.AstExt, MLTT.AutoSubst.AstComp,
     Stdlib.
 
@@ -18,7 +18,8 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped Ast AstExt AstComp.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+From Loquat.MLTT.AutoSubst Require Import Ast AstExt AstComp.
 
 Lemma renRen_term (xi_term : nat -> nat) (zeta_term : nat -> nat) (s : term)
   :

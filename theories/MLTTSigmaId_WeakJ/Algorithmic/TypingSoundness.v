@@ -10,18 +10,21 @@
     corollary BundledTypingInduction to the end.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId_WeakJ.AlgorithmicJudgments, MLTTSigmaId_WeakJ.AlgorithmicInstances,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
+    MLTTSigmaId_WeakJ.DeclarativeInstances,
+    MLTTSigmaId_WeakJ.AlgorithmicJudgments,
+    MLTTSigmaId_WeakJ.AlgorithmicInstances,
     MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
     MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledInstances, MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness,
+    MLTTSigmaId_WeakJ.Algorithmic.BundledInstances,
+    MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness,
     MLTTSigmaId_WeakJ.Algorithmic.BundledTyping.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.

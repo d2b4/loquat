@@ -4,7 +4,7 @@
     Source: Written here.
 
     System: MLTTSigmaId_WeakJ_to_MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
     MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
     MLTTSigmaId.TypingProperties.Consistency,
     MLTTSigmaId_WeakJ_to_MLTTSigmaId.Syntax,
@@ -12,7 +12,7 @@
 
     License: MIT. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.TypingProperties Require Consistency.
 From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Syntax Typing.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.

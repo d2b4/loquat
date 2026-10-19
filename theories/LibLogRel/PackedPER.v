@@ -6,7 +6,7 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Utils.v at commit 9ca549d, its last part.
 
-    System: MLTT. Layer: specification.
+    System: LibLogRel. Layer: specification.
     Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in

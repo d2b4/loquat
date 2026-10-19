@@ -8,13 +8,13 @@
     tactic is extended by redefinition, and the deprecated fixme axiom
     of that file is removed.
 
-    System: MLTT. Layer: specification.
-    Dependencies: MLTT.Utils.
+    System: LibLogRel. Layer: specification.
+    Dependencies: LibLogRel.Utils.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.

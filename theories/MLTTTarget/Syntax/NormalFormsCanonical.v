@@ -10,8 +10,8 @@
     as destructors, are written here.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTTarget.AutoSubst.Extra,
-    MLTTTarget.Syntax.Context,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context,
     MLTTTarget.Syntax.NormalForms, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -19,7 +19,7 @@
 
 From Stdlib Require Import ssrbool.
 From Equations Require Import Equations. (* for depelim *)
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget.Syntax Require Import Context NormalForms.
 

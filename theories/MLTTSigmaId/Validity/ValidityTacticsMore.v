@@ -8,8 +8,8 @@
     module Examples to the end.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTT.PackedPER, MLTT.PERTacticsUF,
-    MLTT.PERTactics, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
+    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER, LibLogRel.PERTacticsUF,
+    LibLogRel.PERTactics, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
     .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
@@ -20,7 +20,7 @@
 
 From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils PackedPER PERTacticsUF PERTactics.
+From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.

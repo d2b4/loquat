@@ -12,7 +12,7 @@
     carried across by the translations between the two typings.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll,
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
     MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
     MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
     MLTT.TypingProperties.DeclarativeInstance,
@@ -24,7 +24,7 @@
 
     License: MIT. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.

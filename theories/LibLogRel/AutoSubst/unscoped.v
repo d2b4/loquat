@@ -7,13 +7,13 @@
     from the support library of Autosubst 2 (Stark, Schäfer and Kaiser,
     CPP 2019).
 
-    System: MLTT. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, Stdlib.
+    System: LibLogRel. Layer: syntax.
+    Dependencies: LibLogRel.AutoSubst.core, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT.AutoSubst Require Import core.
+From Loquat.LibLogRel.AutoSubst Require Import core.
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
 
 Definition ap {X Y} (f : X -> Y) {x y : X} (p : x = y) : f x = f y :=

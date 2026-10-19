@@ -25,13 +25,14 @@ declare -A SYSTEM_IMPORTS=(
     [Cost]=""
     [AARA]=""
     [Session]=""
-    [MLTT]=""
-    [MLTTSigmaId]="MLTT"
-    [MLTTUniverses]="MLTT"
+    [LibLogRel]=""
+    [MLTT]="LibLogRel"
+    [MLTTSigmaId]="LibLogRel"
+    [MLTTUniverses]="LibLogRel"
     [MLTTUnivalence]="MLTTUniverses"
-    [MLTTTarget]="MLTT"
-    [MLTTSigmaId_WeakJ]="MLTT"
-    [MLTTSigmaId_WeakJ_to_MLTTSigmaId]="MLTTSigmaId_WeakJ MLTTSigmaId MLTT"
+    [MLTTTarget]="LibLogRel"
+    [MLTTSigmaId_WeakJ]="LibLogRel"
+    [MLTTSigmaId_WeakJ_to_MLTTSigmaId]="MLTTSigmaId_WeakJ MLTTSigmaId LibLogRel"
 )
 
 status=0

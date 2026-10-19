@@ -11,12 +11,12 @@
     Type Theory, POPL 2018.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.LogicalRelation.Inversion,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.LogicalRelation.Inversion, MLTTSigmaId.Validity.Validity,
+    MLTTSigmaId.Validity.Escape, MLTTSigmaId.Fundamental.Definitions,
     MLTTSigmaId.Fundamental.Fundamental,
     MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
@@ -24,7 +24,7 @@
 
     License: MIT. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel DeclarativeTyping
   DeclarativeInstances LogicalRelation.

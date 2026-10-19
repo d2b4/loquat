@@ -7,21 +7,23 @@
     part.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTSigmaId_WeakJ.Notations,
-    MLTTSigmaId_WeakJ.AutoSubst.Extra, MLTT.Syntax.BasicAst,
-    MLTTSigmaId_WeakJ.Syntax.Context, MLTTSigmaId_WeakJ.Syntax.NormalForms,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTSigmaId_WeakJ.Notations, MLTTSigmaId_WeakJ.AutoSubst.Extra,
+    LibLogRel.Syntax.BasicAst, MLTTSigmaId_WeakJ.Syntax.Context,
+    MLTTSigmaId_WeakJ.Syntax.NormalForms,
     MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical,
-    MLTTSigmaId_WeakJ.Syntax.NormalFormsRen, MLTTSigmaId_WeakJ.Syntax.Weakening,
+    MLTTSigmaId_WeakJ.Syntax.NormalFormsRen,
+    MLTTSigmaId_WeakJ.Syntax.Weakening,
     MLTTSigmaId_WeakJ.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Lia ssrbool.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId_WeakJ Require Import Notations.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl.
 

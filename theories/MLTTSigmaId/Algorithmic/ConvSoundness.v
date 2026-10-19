@@ -9,18 +9,20 @@
     terms, algo_conv_sound_tm, is written here.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
+    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
+    MLTTSigmaId.AlgorithmicInstances,
     MLTTSigmaId.TypingProperties.PropertiesDefinition,
     MLTTSigmaId.TypingProperties.NeutralConv,
     MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances, MLTTSigmaId.Algorithmic.BundledConv.
+    MLTTSigmaId.Algorithmic.BundledInstances,
+    MLTTSigmaId.Algorithmic.BundledConv.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.

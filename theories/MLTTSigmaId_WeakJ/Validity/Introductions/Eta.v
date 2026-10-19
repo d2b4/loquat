@@ -7,20 +7,24 @@
     redtm_app_helper to the end.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties, MLTTSigmaId_WeakJ.Validity.Validity,
-    MLTTSigmaId_WeakJ.Validity.Induction, MLTTSigmaId_WeakJ.Validity.Irrelevance,
-    MLTTSigmaId_WeakJ.Validity.IrrelevancePER, MLTTSigmaId_WeakJ.Validity.Properties,
-    MLTTSigmaId_WeakJ.Validity.Escape, MLTTSigmaId_WeakJ.Validity.Introductions.Pi,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.NotationsLogRel,
+    MLTTSigmaId_WeakJ.LogicalRelation,
+    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
+    MLTTSigmaId_WeakJ.Validity.Validity, MLTTSigmaId_WeakJ.Validity.Induction,
+    MLTTSigmaId_WeakJ.Validity.Irrelevance,
+    MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
+    MLTTSigmaId_WeakJ.Validity.Properties, MLTTSigmaId_WeakJ.Validity.Escape,
+    MLTTSigmaId_WeakJ.Validity.Introductions.Pi,
     MLTTSigmaId_WeakJ.Validity.Introductions.Application,
-    MLTTSigmaId_WeakJ.Validity.Introductions.Var, MLTTSigmaId_WeakJ.Validity.ValidityTactics,
+    MLTTSigmaId_WeakJ.Validity.Introductions.Var,
+    MLTTSigmaId_WeakJ.Validity.ValidityTactics,
     MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import LogicalRelation.

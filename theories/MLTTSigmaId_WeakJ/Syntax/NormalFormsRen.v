@@ -7,18 +7,18 @@
     last part.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTSigmaId_WeakJ.AutoSubst.Extra,
-    MLTT.Syntax.BasicAst, MLTTSigmaId_WeakJ.Syntax.Context,
-    MLTTSigmaId_WeakJ.Syntax.NormalForms,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTSigmaId_WeakJ.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
+    MLTTSigmaId_WeakJ.Syntax.Context, MLTTSigmaId_WeakJ.Syntax.NormalForms,
     MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Equations Require Import Equations.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Context NormalForms
   NormalFormsCanonical.
 

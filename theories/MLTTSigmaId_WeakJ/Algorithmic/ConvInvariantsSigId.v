@@ -14,15 +14,18 @@
     whole, as one subject.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
+    MLTTSigmaId_WeakJ.DeclarativeInstances,
     MLTTSigmaId_WeakJ.DeclarativeInduction,
     MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties,
     MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
     MLTTSigmaId_WeakJ.TypingProperties.SubstConsequences,
-    MLTTSigmaId_WeakJ.TypingProperties.Stability, MLTTSigmaId_WeakJ.TypingProperties.Boundary,
-    MLTTSigmaId_WeakJ.TypingProperties.ConvCtx, MLTTSigmaId_WeakJ.TypingProperties.TypeInjectivity,
+    MLTTSigmaId_WeakJ.TypingProperties.Stability,
+    MLTTSigmaId_WeakJ.TypingProperties.Boundary,
+    MLTTSigmaId_WeakJ.TypingProperties.ConvCtx,
+    MLTTSigmaId_WeakJ.TypingProperties.TypeInjectivity,
     MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction,
     MLTTSigmaId_WeakJ.TypingProperties.NeutralConv,
     MLTTSigmaId_WeakJ.TypingProperties.NeutralConvPER,
@@ -32,7 +35,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.

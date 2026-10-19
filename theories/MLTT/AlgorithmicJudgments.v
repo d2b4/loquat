@@ -11,13 +11,13 @@
     principles are in MLTT.AlgorithmicInstances.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: MLTT.Utils, MLTT.Syntax.All, MLTT.GenericAll, Stdlib.
+    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool.
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll.
 

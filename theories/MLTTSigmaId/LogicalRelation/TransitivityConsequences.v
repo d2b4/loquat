@@ -8,17 +8,18 @@
     perLRTy to the end.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.PackedPER, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, .Escape, .Irrelevance, .Symmetry,
-    .TransitivityLemmas, .Transitivity, Stdlib.
+    Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
+    .Escape, .Irrelevance, .Symmetry, .TransitivityLemmas, .Transitivity,
+    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTT Require Import PackedPER.
+From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   TransitivityLemmas Transitivity.

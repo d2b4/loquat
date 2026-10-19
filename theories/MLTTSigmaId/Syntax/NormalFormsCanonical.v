@@ -7,18 +7,19 @@
     part after the uniqueness of witnesses, up to the renaming lemmas.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTSigmaId.AutoSubst.Extra,
-    MLTT.Syntax.BasicAst, MLTTSigmaId.Syntax.Context,
-    MLTTSigmaId.Syntax.NormalForms, Stdlib, Equations.
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    MLTTSigmaId.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
+    MLTTSigmaId.Syntax.Context, MLTTSigmaId.Syntax.NormalForms, Stdlib,
+    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool.
 From Equations Require Import Equations. (* for depelim *)
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId.Syntax Require Import Context NormalForms.
 
 (** ** Canonical forms *)

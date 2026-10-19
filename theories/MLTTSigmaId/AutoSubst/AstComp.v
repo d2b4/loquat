@@ -8,7 +8,7 @@
     file is its fourth part. The module wrapper is removed.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.core, MLTT.AutoSubst.unscoped,
+    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     MLTTSigmaId.AutoSubst.Ast, MLTTSigmaId.AutoSubst.AstSubst,
     MLTTSigmaId.AutoSubst.AstExt, Stdlib.
 
@@ -16,7 +16,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.MLTT.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Ast AstSubst AstExt.
 
 Lemma up_ren_subst_term_term (xi : nat -> nat) (tau : nat -> term)

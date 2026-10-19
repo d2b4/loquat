@@ -9,7 +9,7 @@
     MLTTUniverses.Syntax.WeakeningLemmas.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTTUniverses.Notations,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTUniverses.Notations,
     MLTTUniverses.AutoSubst.Extra,
     MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
     MLTTUniverses.Syntax.NormalFormsCanonical,
@@ -19,7 +19,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import Lia ssrbool.
-From Loquat.MLTT Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTUniverses Require Import Notations.
 From Loquat.MLTTUniverses.AutoSubst Require Import Extra.
 From Loquat.MLTTUniverses.Syntax Require Import Context NormalForms

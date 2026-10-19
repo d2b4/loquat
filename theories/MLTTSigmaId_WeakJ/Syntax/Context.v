@@ -6,15 +6,15 @@
     theories/Syntax/Context.v at commit 9ca549d.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: MLTT.Utils, MLTT.Syntax.BasicAst,
+    Dependencies: LibLogRel.Utils, LibLogRel.Syntax.BasicAst,
     MLTTSigmaId_WeakJ.AutoSubst.Extra, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssreflect Morphisms Setoid.
-From Loquat.MLTT Require Import Utils.
-From Loquat.MLTT.Syntax Require Import BasicAst.
+From Loquat.LibLogRel Require Import Utils.
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 
 Set Primitive Projections.

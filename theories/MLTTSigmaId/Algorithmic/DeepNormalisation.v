@@ -10,7 +10,7 @@
     corollaries are written here.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All,
+    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
     MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
     MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
     MLTTSigmaId.AlgorithmicInstances,
@@ -26,7 +26,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Utils.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.

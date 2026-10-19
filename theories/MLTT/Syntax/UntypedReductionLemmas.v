@@ -8,8 +8,8 @@
     projections and J are removed.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Utils, MLTT.Tactics, MLTT.Notations,
-    MLTT.AutoSubst.Extra, MLTT.Syntax.BasicAst, MLTT.Syntax.Context,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.Notations,
+    MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context,
     MLTT.Syntax.NormalForms, MLTT.Syntax.Weakening,
     MLTT.Syntax.WeakeningSimpl, MLTT.Syntax.UntypedReduction, Stdlib.
 
@@ -17,9 +17,11 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTT Require Import Utils Tactics Notations.
+From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.MLTT Require Import Notations.
 From Loquat.MLTT.AutoSubst Require Import Extra.
-From Loquat.MLTT.Syntax Require Import BasicAst Context NormalForms Weakening
+From Loquat.LibLogRel.Syntax Require Import BasicAst.
+From Loquat.MLTT.Syntax Require Import Context NormalForms Weakening
   WeakeningSimpl UntypedReduction.
 
 (** *** Stability by weakening *)

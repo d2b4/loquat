@@ -5,10 +5,10 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Utils.v at commit 9ca549d. The tactics of that file are in
-    MLTT.Tactics, and its pairs with primitive projections and packed
-    partial equivalence relations in MLTT.PackedPER.
+    LibLogRel.Tactics, and its pairs with primitive projections and packed
+    partial equivalence relations in LibLogRel.PackedPER.
 
-    System: MLTT. Layer: specification.
+    System: LibLogRel. Layer: specification.
     Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
