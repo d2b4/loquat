@@ -661,6 +661,9 @@ theories/MLTTSigmaId_WeakJ/TypingProperties/Normalisation.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/NeutralConv.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/NeutralConvPER.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v
+theories/MLTTSigmaId_WeakJ/AlgorithmicJudgments.v
+theories/MLTTSigmaId_WeakJ/AlgorithmicInstances.v
+theories/MLTTSigmaId_WeakJ/AlgorithmicExamples.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

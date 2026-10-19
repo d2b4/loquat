@@ -768,7 +768,13 @@ Notes.
   (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
   `DeclarativeInstance.v`). The type of `tIdElimComp` respects
   conversion of its arguments (`NeutralConvPER.v`,
-  `idElimComp_ty_conv`). The algorithmic judgments are next.
+  `idElimComp_ty_conv`). The algorithmic judgments are D2's
+  (`AlgorithmicJudgments.v`, `AlgorithmicInstances.v`), but J's
+  algorithmic neutral conversion compares its parameters and its last
+  argument by conversion, as the generic `convneu_IdElim` does, and
+  `tIdElimComp` has rules for neutral conversion and inference
+  (`AlgorithmicExamples.v`, `conv_neu_idelim_refl`, `inf_idelim_comp`).
+  Soundness of algorithmic conversion and typing is next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

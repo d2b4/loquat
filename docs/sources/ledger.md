@@ -860,6 +860,9 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/NeutralConv.v` | adapted | `MLTTSigmaId/TypingProperties/NeutralConv.v`, from LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`; J's last argument compared by conversion, the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/NeutralConvPER.v` | adapted | `MLTTSigmaId/TypingProperties/NeutralConvPER.v`, from the same file; J's last argument compared by conversion, `idElimComp_ty_conv` and the cases of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeInstance.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`; J's neutral conversion compares its parameters and last argument by conversion, the rules of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/AlgorithmicExamples.v` | written | `MLTTSigmaId/AlgorithmicExamples.v`, with examples of J on `refl` and of `tIdElimComp` |
 
 ## Audit
 
