@@ -1,0 +1,62 @@
+(** Reducibility of non-dependent function types of D2,
+    and of applications at them.
+
+    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/LogicalRelation/Introductions/SimpleArr.v at commit 9ca549d.
+
+    System: MLTTSigmaId. Layer: semantic metatheory.
+    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
+    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.LogicalRelation.Introductions.Poly, .Pi, .Application.
+
+    License: MIT; adapted from LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTTSigmaId.Syntax Require Import All.
+From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
+From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Poly Pi Application.
+
+Set Universe Polymorphism.
+Set Printing Primitive Projection Parameters.
+
+Section SimpleArrow.
+  Context `{GenericTypingProperties}.
+
+  Lemma shiftPolyRed {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> PolyRed Γ l A A' B⟨↑⟩ B'⟨↑⟩.
+  Proof.
+    intros; escape; unshelve econstructor.
+    - intros; now eapply wkLR.
+    - intros; rewrite 2!shift_subst_scons; now eapply wkLR.
+  Qed.
+
+  Lemma ArrRedTy0 {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-Π<l> arr A B ≅ arr A' B'].
+  Proof.
+    intros RA RB.
+    eapply LRPiPoly0, shiftPolyRed; tea; escape; gtyping.
+  Qed.
+
+  Lemma ArrRedTy {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-<l> arr A B ≅ arr A' B'].
+  Proof. intros; eapply LRPi'; now eapply ArrRedTy0. Qed.
+
+  Lemma polyRedArrExt {Γ l A A' B B' C C'} : PolyRed Γ l A A' B B' -> PolyRed Γ l A A' C C' -> PolyRed Γ l A A' (arr B C) (arr B' C').
+  Proof.
+    intros [RA RB] [RA' RC]; unshelve econstructor; tea.
+    now unshelve (intros; rewrite 2!subst_arr; eapply ArrRedTy; [eapply RB|eapply RC]; tea; now eapply irrLR).
+  Qed.
+
+  Lemma simple_appcongTerm {Γ t t' u u' F F' G G' l}
+    {RF : [Γ ||-<l> F ≅ F']}
+    (RG : [Γ ||-<l> G ≅ G'])
+    (RΠ : [Γ ||-<l> arr F G ≅ arr F' G'])
+    (Rtt' : [Γ ||-<l> t ≅ t' : _ | RΠ])
+    (Ruu' : [Γ ||-<l> u ≅ u' : F | RF ]) :
+      [Γ ||-<l> tApp t u ≅ tApp t' u' : G | RG].
+  Proof.
+    unshelve (eapply irrLREq, appcongTerm; tea);
+    erewrite !shift_subst1; tea; reflexivity.
+  Qed.
+
+End SimpleArrow.

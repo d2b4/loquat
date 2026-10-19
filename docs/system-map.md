@@ -568,8 +568,14 @@ Notes.
   `WeakeningLemmas.v`, `NeutralLemmas.v`, `ReductionLemmas.v`) and the
   file of the main theorem, which re-exports it; irrelevance and
   transitivity for Σ and identity types are in `IrrelevanceSigId.v`
-  and `TransitivityLemmasSigId.v`. The fundamental lemma is not yet
-  adapted.
+  and `TransitivityLemmasSigId.v`. Each type former and its
+  introductions and eliminators are reducible
+  (`LogicalRelation/Introductions/`), as in D1 and for Σ types, pairs,
+  projections and η (`Sigma.v`, `SigmaPair.v`), and for identity types,
+  `refl` and J (`Id.v`). Validity is defined with its irrelevance, its
+  partial equivalence and escape (`Validity/`), as D1's, which has no
+  case for a type former. The validity of each rule and the fundamental
+  lemma are not yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

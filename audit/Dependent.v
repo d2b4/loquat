@@ -179,3 +179,20 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.ReductionLemmas.redSubstTmE
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Reduction.redTmFwd'.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedΣ.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedId.
+
+From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Nat Empty SigmaPair Id.
+From Loquat.MLTTSigmaId.Validity Require Escape.
+
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Application.appcongTerm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Nat.natElimRedEq.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Empty.emptyElimRedEq.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Sigma.sndRed.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.SigmaPair.sigEtaRed.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.SigmaPair.pairCongRed.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Id.reflCongRed.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Id.idElimCongRed.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Irrelevance.transValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.IrrelevancePER.transValidTm.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.escapeValidTm.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.wkValidTm.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.substSTm.

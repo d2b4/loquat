@@ -499,6 +499,22 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, from `redFwd` to the end |
 | `MLTTSigmaId/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, importing `TransitivityConsequences` for the PER instance it uses |
 | `MLTTSigmaId/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
+| `MLTTSigmaId/LogicalRelation/Introductions/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`, its Smpl hook replaced by a redefinition of the refolding step |
+| `MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed` |
+| `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, from `pairFstRed` to the end, in a section that imports `SigRedTmEq` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Id.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |
+| `MLTTSigmaId/Validity/Induction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end |
+| `MLTTSigmaId/Validity/Irrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` |
+| `MLTTSigmaId/Validity/IrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end |
+| `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
+| `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end |
 
 ## Audit
 
