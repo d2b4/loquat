@@ -243,3 +243,9 @@ Print Assumptions Loquat.MLTTSigmaId.TypingProperties.NormalisationDefinition.no
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation._tm_norm.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation._ty_norm.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Normalisation.NormalisationLogRel.
+
+From Loquat.MLTTSigmaId.TypingProperties Require Consistency Canonicity.
+
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Consistency.no_neutral_empty_ctx_closed.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Consistency.consistency_closed.
+Print Assumptions Loquat.MLTTSigmaId.TypingProperties.Canonicity.nat_canonicity.

@@ -402,6 +402,9 @@ theories/MLTTSigmaId/TypingProperties/TypeInjectivity.v
 theories/MLTTSigmaId/TypingProperties/SubjectReduction.v
 theories/MLTTSigmaId/TypingProperties/NormalisationInstance.v
 theories/MLTTSigmaId/TypingProperties/Normalisation.v
+theories/MLTTSigmaId/TypingProperties/WhClassification.v
+theories/MLTTSigmaId/TypingProperties/Consistency.v
+theories/MLTTSigmaId/TypingProperties/Canonicity.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

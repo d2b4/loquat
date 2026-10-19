@@ -549,6 +549,9 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`; the two closed corollaries are written here, as in `MLTT/TypingProperties/SubjectReduction.v` |
 | `MLTTSigmaId/TypingProperties/NormalisationInstance.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Normalisation` up to the instance for the tag `nf`; the tag and its instances made global, in a module |
 | `MLTTSigmaId/TypingProperties/Normalisation.v` | adapted | The same file, the section `Normalisation` from `_tm_norm`, and the instance `NormalisationLogRel`, exported instead of local |
+| `MLTTSigmaId/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification` |
+| `MLTTSigmaId/TypingProperties/Consistency.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d`, its section `Consistency`, with `subject_reduction_raw` for `boundary` in `wty_norm`; the two closed corollaries are written here, as in `MLTT/TypingProperties/Consistency.v` |
+| `MLTTSigmaId/TypingProperties/Canonicity.v` | written | The statement of `nat_canonicity` in the same file's section `Canonicity`; the proof is `MLTT/TypingProperties/Canonicity.v`'s induction on reducibility at `tNat`, since deep normalisation is not adapted |
 
 ## Audit
 
