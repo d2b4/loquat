@@ -196,3 +196,25 @@ Print Assumptions Loquat.MLTTSigmaId.Validity.IrrelevancePER.transValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.escapeValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.substSTm.
+
+From Loquat.MLTTSigmaId.Validity.Introductions Require Var Pi Eta SimpleArr Nat Empty
+  SigmaPair IdElim.
+
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Var.varnValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Pi.PiValidU.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Application.appValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.lamValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.betaValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Eta.etaValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Nat.natElimValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Nat.natElimSuccValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Empty.emptyElimValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.SigValidU.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.fstValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.sndValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.SigmaPair.pairCongValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.SigmaPair.sigEtaValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Id.IdValidU.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Id.reflValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.IdElim.IdElimValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.IdElim.IdElimReflValid.

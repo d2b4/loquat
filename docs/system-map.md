@@ -574,8 +574,13 @@ Notes.
   projections and η (`Sigma.v`, `SigmaPair.v`), and for identity types,
   `refl` and J (`Id.v`). Validity is defined with its irrelevance, its
   partial equivalence and escape (`Validity/`), as D1's, which has no
-  case for a type former. The validity of each rule and the fundamental
-  lemma are not yet adapted.
+  case for a type former. Every rule is valid
+  (`Validity/Introductions/`): D1's, with D1's PER tactics imported
+  from `MLTT` (`Validity/ValidityTactics.v`), and the rules for Σ types,
+  the projections, pairs and η (`Sigma.v`, `SigmaPair.v`), and for
+  identity types, `refl`, J and J's computation rule on `refl`
+  (`Id.v`, `IdElim.v`, `IdElimReflValid`). The fundamental lemma is not
+  yet adapted.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

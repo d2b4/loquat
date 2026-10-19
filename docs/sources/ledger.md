@@ -515,6 +515,22 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Validity/IrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end |
 | `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
 | `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end |
+| `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
+| `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, from its module `Examples` to the end |
+| `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid` |
+| `MLTTSigmaId/Validity/Introductions/Eta.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, from `redtm_app_helper` to the end, with the section's context restated |
+| `MLTTSigmaId/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Empty.v` | ported | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, up to section `ProjRed` |
+| `MLTTSigmaId/Validity/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, its section `PairRed` |
+| `MLTTSigmaId/Validity/Introductions/Id.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, up to `idElimMotiveScons2Red` |
+| `MLTTSigmaId/Validity/Introductions/IdElim.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, from `IdElimValid` to the end, with the section's context restated |
 
 ## Audit
 
