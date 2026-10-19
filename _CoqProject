@@ -276,6 +276,9 @@ theories/MLTT/Algorithmic/UConvCompleteness.v
 theories/MLTT/Algorithmic/UConvInvariantsRed.v
 theories/MLTT/Algorithmic/UConvTyped.v
 theories/MLTT/Algorithmic/UConvClosed.v
+theories/MLTT/Algorithmic/UTyping.v
+theories/MLTT/Algorithmic/UTypingTyped.v
+theories/MLTT/Checker/UTypingDecision.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

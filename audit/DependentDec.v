@@ -140,7 +140,8 @@ Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ctx_dec.
 From Loquat.MLTT Require UntypedConversion.
 From Loquat.MLTT.Algorithmic Require UConvInvariants UConvSoundness
   UConvStrengthening UConvCompleteness UConvInvariantsRed UConvTyped
-  UConvClosed.
+  UConvClosed UTyping UTypingTyped.
+From Loquat.MLTT.Checker Require UTypingDecision.
 
 Print Assumptions Loquat.MLTT.UntypedConversion.uconv_beta.
 Print Assumptions Loquat.MLTT.UntypedConversion.uconv_eta.
@@ -159,3 +160,16 @@ Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_ty_tconv_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_tm_tconv_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_ty_decl_iff.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_tm_decl_iff.
+Print Assumptions Loquat.MLTT.Algorithmic.UTyping.ual_check_id.
+Print Assumptions Loquat.MLTT.Algorithmic.UTyping.ual_check_beta.
+Print Assumptions Loquat.MLTT.Algorithmic.UTyping.ual_wf_ty_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UTyping.ual_infer_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UTyping.ual_check_sound_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UTypingTyped.ual_al_typing.
+Print Assumptions Loquat.MLTT.Algorithmic.UTypingTyped.al_ual_typing.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_wf_ty_complete_closed.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_infer_complete_closed.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_check_complete_closed.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_infer_dec.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_wf_ty_dec.
+Print Assumptions Loquat.MLTT.Checker.UTypingDecision.ual_check_dec.

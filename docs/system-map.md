@@ -518,6 +518,15 @@ Notes.
   needs weak-head normalisation, to reduce the type at which terms are
   compared, and goes through soundness and completeness of typed
   conversion to compare neutrals at any type.
+  Algorithmic typing over untyped conversion, under the tag `ual`, is
+  sound by the generic typing invariants, which ask only that the
+  conversion be sound (`Algorithmic/UTyping.v`), and in a well-formed
+  context translates to and from typing over typed conversion
+  (`UTypingTyped.v`, `ual_al_typing`, `al_ual_typing`). So it is
+  complete and decidable, by the typed decision carried across rather
+  than by LogRel-Coq's separate untyped checker
+  (`Checker/UTypingDecision.v`, `ual_check_complete_closed`,
+  `ual_check_dec`).
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
@@ -575,11 +584,11 @@ runs before the work that depends on it
   cost about the same, and System F keeps extrinsic typing.
 - **Typed against untyped conversion.** A small dependent system both
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
-  Started 2026-10-18 on D1 itself, whose algorithmic typing is
-  parametric in its conversion: untyped conversion, its soundness and
-  completeness, and its agreement with typed conversion on well-typed
-  terms are done; typing over it and its decision remain, before the
-  note in `docs/experiments/`.
+  Done 2026-10-18 on D1 itself, whose algorithmic typing is parametric
+  in its conversion (`docs/experiments/typed-untyped-conversion.md`):
+  every untyped result after soundness came from the typed ones, so
+  D3 to D5 keep typed conversion, and add untyped conversion only for
+  a checker that ignores types.
 - **Judgmental against weak J.** D2-W beside D2. Informs the
   conservativity question in the section 6 notes; no decision waits on
   it, so it does not run ahead of the ladder.

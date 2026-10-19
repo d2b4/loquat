@@ -407,6 +407,9 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/UConvInvariantsRed.v` | adapted | LogRel-Coq `theories/Algorithmic/UntypedConvSoundness.v` at `9ca549d`, its lemmas `LamCongUAlg_prem0_red`, `LamNeUAlg_prem0_red` and `NeLamUAlg_prem0_red`, and `theories/Algorithmic/UntypedTypedConv.v`, its section `NeutralConversion` |
 | `MLTT/Algorithmic/UConvTyped.v` | adapted | LogRel-Coq `theories/Algorithmic/UntypedTypedConv.v` at `9ca549d`, its section `UntypedToTyped`, without the Σ and identity cases |
 | `MLTT/Algorithmic/UConvClosed.v` | written | The closed implications and equivalences, following LogRel-Coq `theories/Algorithmic/UntypedTypedConv.v` at `9ca549d`, which states them under the instances discharged here |
+| `MLTT/Algorithmic/UTyping.v` | written | The tag `ual` for algorithmic typing over untyped conversion, its examples and soundness, following LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, whose typing is parametric in its conversion |
+| `MLTT/Algorithmic/UTypingTyped.v` | written | The translations between typing over untyped and over typed conversion, following the invariant induction of LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d` |
+| `MLTT/Checker/UTypingDecision.v` | written | Completeness and decision of typing over untyped conversion, carried from the typed ones; LogRel-Coq's separate untyped checker is not adapted |
 
 ## Audit
 
