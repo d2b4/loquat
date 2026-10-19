@@ -91,7 +91,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
 
     (forall Γ A B (NA : [Γ ||-Empty A ≅ B]), P (LREmpty rec NA)) ->
 
-    (forall (Γ : context) (A B : term) (ΠA : SigRedTyPack@{j} Γ A B) (HAad : SigRedTyAdequate (LR rec) ΠA),
+    (forall (Γ : context) (A B : term) (ΠA : (LogRelSig.SigRedTyPack@{j} (term := term) (Sig := tSig)) Γ A B) (HAad : SigRedTyAdequate (LR rec) ΠA),
       PolyHyp P Γ ΠA HAad (P (LRSig rec ΠA HAad))) ->
 
     (forall Γ A B (IA : IdRedTyPack@{j} Γ A B) (IAad : IdRedTyAdequate (LR rec) IA),

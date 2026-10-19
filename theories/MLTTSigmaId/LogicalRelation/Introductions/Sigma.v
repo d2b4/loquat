@@ -50,7 +50,7 @@ Proof.
 Qed.
 
 
-Import SigRedTmEq.
+Import SigRedTmEq LogRelSig.SigRedTmEq(nf, red, ispair, redL, redR, eq, eqFst, eqSnd).
 
 Lemma isLRPair_isWfPair {Γ A A' B B' l p} (ΣA : [Γ ||-<l> tSig A B ≅ tSig A' B'])
   (RΣ := (normRedΣ ΣA))

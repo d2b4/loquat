@@ -5,11 +5,15 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Sig.v at commit 9ca549d.
+    The definitions are generic over the terms and come from
+    LibLogRel.LogRelSig, which this file re-exports; they are named
+    here for this system's Σ, pairs and projections.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude,
-    MLTTSigmaId.LogicalRelation.Definition.Poly, Stdlib.
+    MLTTSigmaId.LogicalRelation.Definition.Poly,
+    LibLogRel.LogRelSig, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -18,6 +22,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel.
 From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Poly.
+From Loquat.LibLogRel Require Export LogRelSig.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -26,48 +31,22 @@ Set Polymorphic Inductive Cumulativity.
 
 (** ** Reducibility of dependent sum types *)
 
-Definition SigRedTyPack `{ta : tag} `{WfContext ta} `{WfType ta} `{ConvType ta} `{RedType ta} :=
-  ParamRedTyPack (T:=tSig).
-
-Definition SigRedTyAdequate@{i j} `{ta : tag} `{WfContext ta} `{WfType ta} `{ConvType ta} `{RedType ta}
-    {Γ : context} {A B : term} (R : RedRel@{i j}) (ΣA : SigRedTyPack@{i} Γ A B)
-  : Type@{j} := PolyRedPackAdequate R ΣA.
-
-Module SigRedTyPack := ParamRedTyPack.
-
-Inductive isLRPair `{ta : tag} `{WfContext ta}
-  `{WfType ta} `{ConvType ta} `{RedType ta} `{Typing ta} `{ConvTerm ta} `{ConvNeuConv ta}
-  {Γ : context} {A B : term} (ΣA : SigRedTyPack Γ A B) : term -> Type :=
-| PairLRPair : forall (A' B' a b : term)
-      (wtydom : [Γ |- A'])
-      (convtydom : [Γ |- SigRedTyPack.domL ΣA ≅ A'])
-      (wtycod : [Γ |- B'[a..]])
-      (convtycod : [Γ |- (SigRedTyPack.codL ΣA)[a..] ≅ B'[a..]])
-  (rfst : forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]),
-      [ΣA.(PolyRedPack.shpRed) ρ h | Δ ||- a⟨ρ⟩ ≅ a⟨ρ⟩ : (SigRedTyPack.domL ΣA)⟨ρ⟩])
-  (rsnd : forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]),
-      [ΣA.(PolyRedPack.posRed) ρ h (rfst ρ h) | Δ ||- b⟨ρ⟩ ≅ b⟨ρ⟩ : (SigRedTyPack.codL ΣA)[a⟨ρ⟩ .: (ρ >> tRel)] ]),
-
-  isLRPair ΣA (tPair A' B' a b)
-
-| NeLRPair : forall p : term, [Γ |- p ~ p : SigRedTyPack.outTy ΣA] -> isLRPair ΣA p.
+(** The definitions are generic over the terms and come from
+    LibLogRel.LogRelSig; they are named here for this system's Σ, pairs
+    and projections. *)
+Notation SigRedTyPack := (LogRelSig.SigRedTyPack (term := term) (Sig := tSig)).
+Notation SigRedTyAdequate := (LogRelSig.SigRedTyAdequate (term := term) (Sig := tSig)).
+Notation isLRPair := (LogRelSig.isLRPair (term := term) (Sig := tSig) (Pair := tPair)).
+Notation SigRedTm :=
+  (LogRelSig.SigRedTmEq.SigRedTm (term := term) (Sig := tSig) (Pair := tPair)).
+Notation SigRedTmEq :=
+  (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig) (Pair := tPair)
+    (Fst := tFst) (Snd := tSnd)).
 
 Module SigRedTmEq.
 
-  Record SigRedTm `{ta : tag} `{WfContext ta}
-    `{WfType ta} `{ConvType ta} `{RedType ta}
-    `{Typing ta} `{ConvTerm ta} `{ConvNeuConv ta} `{RedTerm ta}
-    {Γ : context} {A B : term} {ΣA : SigRedTyPack Γ A B} {t : term}
-  : Type := {
-    nf : term;
-    red : [ Γ |- t :⤳*: nf : SigRedTyPack.outTy ΣA ];
-    ispair : isLRPair ΣA nf;
-  }.
-
-  Arguments SigRedTm {_ _ _ _ _ _ _ _ _ _ _ _}.
-
   Lemma whnf `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t} :
-    forall (red : SigRedTm ΣA t), whnf (nf red).
+    forall (red : SigRedTm ΣA t), whnf (LogRelSig.SigRedTmEq.nf red).
   Proof.
     intros [? ? ispair]; simpl; destruct ispair; constructor; tea.
     now eapply convneu_whne.
@@ -80,22 +59,6 @@ Module SigRedTmEq.
     destruct ispair; constructor; now eapply convneu_whne.
   Defined.
 
-  Record SigRedTmEq `{ta : tag} `{WfContext ta}
-    `{WfType ta} `{ConvType ta} `{RedType ta}
-    `{Typing ta} `{ConvTerm ta} `{ConvNeuConv ta} `{RedTerm ta}
-    {Γ : context} {A B : term} {ΣA : SigRedTyPack Γ A B} {t u : term}
-  : Type := {
-    redL : SigRedTm ΣA t ;
-    redR : SigRedTm ΣA u ;
-    eq : [ Γ |- redL.(nf) ≅ redR.(nf) : SigRedTyPack.outTy ΣA ];
-    eqFst [Δ] (ρ : Δ ≤ Γ) (h : [ |- Δ ]) :
-      [ΣA.(PolyRedPack.shpRed) ρ h | Δ ||- tFst redL.(nf)⟨ρ⟩ ≅ tFst redR.(nf)⟨ρ⟩ : ΣA.(ParamRedTyPack.domL)⟨ρ⟩] ;
-    eqSnd [Δ] (ρ : Δ ≤ Γ) (h : [ |- Δ ]) :
-      [ΣA.(PolyRedPack.posRed) ρ h (eqFst ρ h) | Δ ||- tSnd redL.(nf)⟨ρ⟩ ≅ tSnd redR.(nf)⟨ρ⟩ : _] ;
-  }.
-
-  Arguments SigRedTmEq {_ _ _ _ _ _ _ _ _ _ _ _}.
-
   Definition whredL `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t u} :
     SigRedTmEq ΣA t u -> [Γ |- t ↘  SigRedTyPack.outTy ΣA ].
   Proof. intros []; now eapply whred. Defined.
@@ -105,5 +68,3 @@ Module SigRedTmEq.
   Proof. intros []; now eapply whred. Defined.
 
 End SigRedTmEq.
-
-Export SigRedTmEq(SigRedTm,Build_SigRedTm, SigRedTmEq,Build_SigRedTmEq).

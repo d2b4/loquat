@@ -48,7 +48,9 @@ Inductive LR@{i j k} `{ta : tag}
     LR rec Γ A B (NatRedTmEq Γ)
   | LREmpty {Γ A B} (NA : [Γ ||-Empty A ≅ B]) :
     LR rec Γ A B (EmptyRedTmEq Γ)
-  | LRSig {Γ : context} {A B : term} (ΣA : SigRedTyPack@{j} Γ A B) (ΣAad : SigRedTyAdequate@{j k} (LR rec) ΣA) :
+  | LRSig {Γ : context} {A B : term}
+    (ΣA : (LogRelSig.SigRedTyPack@{j} (term := term) (Sig := tSig)) Γ A B)
+    (ΣAad : (LogRelSig.SigRedTyAdequate@{j k} (term := term) (Sig := tSig)) (LR rec) ΣA) :
     LR rec Γ A B (SigRedTmEq ΣA)
   | LRId {Γ A B} (IA : IdRedTyPack@{j} Γ A B) (IAad : IdRedTyAdequate@{j k} (LR rec) IA) :
     LR rec Γ A B (IdRedTmEq IA)

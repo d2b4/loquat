@@ -28,7 +28,7 @@ Set Printing Primitive Projection Parameters.
 Section SigmaPair.
 
 Context `{GenericTypingProperties}.
-Import SigRedTmEq.
+Import SigRedTmEq LogRelSig.SigRedTmEq(nf, red, ispair, redL, redR, eq, eqFst, eqSnd).
 
 Lemma pairFstRed {Γ A A' B B' a a' b b' l}
   (RA : [Γ ||-<l> A ≅ A'])
