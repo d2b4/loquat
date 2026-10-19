@@ -327,7 +327,7 @@ first rung on (`vision.md`).
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | absent |
+| D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts | absent | absent | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables | absent | absent | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
@@ -674,7 +674,13 @@ Notes.
   scrutinee, motive and branch, and so is declarative conversion
   (`Checker/DecisionBasics.v`, `ConvDecision.v`,
   `ConvDecisionClosed.v`, `conv_ty_dec_closed`, `conv_tm_dec_closed`).
-  Type checking is next.
+  Type checking is decided as in D1, by structural recursion on the
+  term, with LogRel-Coq's cases for Σ types, pairs, projections,
+  identity types, `refl` and J (`Checker/TypingDecision.v`), and so
+  are declarative typing at a well-formed type, typability and
+  well-formedness of types and of contexts (`Checker/Decidability.v`,
+  `typing_dec`, `well_typed_dec`, `wf_ty_dec`, `wf_ctx_dec`). As in D1
+  the decisions are `Defined` but do not compute to an answer.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

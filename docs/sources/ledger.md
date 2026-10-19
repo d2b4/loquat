@@ -591,6 +591,8 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Checker/DecisionBasics.v` | written | The type of decisions and the tactic refuting mismatched conversions written here; the uniqueness of neutral types restates the use of `dnf_det` and `algo_conv_dnorm` in LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d`, section `ConversionTerminates` |
 | `MLTTSigmaId/Checker/ConvDecision.v` | written | LogRel-Coq `theories/Checkers/Functions.v` at `9ca549d`, its conversion functions, and `theories/Checkers/Termination.v`, its section `ConversionTerminates`; the decision is defined by the induction on deep normalisation that the termination proof uses, without the partial-function monad; the cases of Σ and identity types written here as D1's cases |
 | `MLTTSigmaId/Checker/ConvDecisionClosed.v` | written | The decisions for well-typed sides, combining the decision with soundness and completeness as LogRel-Coq `theories/Decidability.v` at `9ca549d` does for type checking |
+| `MLTTSigmaId/Checker/TypingDecision.v` | written | LogRel-Coq `theories/Checkers/Functions.v` at `9ca549d`, its typing functions, and `theories/Checkers/Termination.v`, its section `TypingTerminates`, with the cases of Σ and identity types; the decision is defined by recursion on the term, without the partial-function monad; `term_eq_dec` and `in_ctx_dec` written here |
+| `MLTTSigmaId/Checker/Decidability.v` | written | LogRel-Coq `theories/Decidability.v` at `9ca549d`, its function `check`, here `typing_dec`; the other decisions written here |
 
 ## Audit
 
