@@ -428,6 +428,11 @@ theories/MLTTSigmaId/Algorithmic/ConvConv.v
 theories/MLTTSigmaId/Algorithmic/ConvConvAlgo.v
 theories/MLTTSigmaId/Algorithmic/ConvSymmetry.v
 theories/MLTTSigmaId/Algorithmic/ConvTransitivity.v
+theories/MLTTSigmaId/Algorithmic/ConvInstances.v
+theories/MLTTSigmaId/Algorithmic/ConvNeuInstance.v
+theories/MLTTSigmaId/Algorithmic/IntermediateConv.v
+theories/MLTTSigmaId/Algorithmic/IntermediateInstance.v
+theories/MLTTSigmaId/Algorithmic/ConvCompleteness.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

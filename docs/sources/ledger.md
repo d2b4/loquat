@@ -575,6 +575,11 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
 | `MLTTSigmaId/Algorithmic/ConvSymmetry.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d`, its section `Symmetry` |
 | `MLTTSigmaId/Algorithmic/ConvTransitivity.v` | adapted | The same file, its section `Transitivity`; as in D1, the hypotheses that inversion names are named in its patterns or found by matching, and a local tactic replaces the repeated proof that a type convertible to `U` or `tNat` is it |
+| `MLTTSigmaId/Algorithmic/ConvInstances.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d`, its module `AlgorithmicConvProperties` up to `ConvTermAlgProperties`; the module is named `AlgorithmicConvTmProperties` here, as in D1 |
+| `MLTTSigmaId/Algorithmic/ConvNeuInstance.v` | adapted | The same module from `ConvNeuAlgProperties`; the module exports `AlgorithmicConvTmProperties` |
+| `MLTTSigmaId/Algorithmic/IntermediateConv.v` | adapted | The same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`; the module is named `IntermediateConvProperties` here, as in D1 |
+| `MLTTSigmaId/Algorithmic/IntermediateInstance.v` | adapted | The same module from `RedTermIntProperties`; the module exports `IntermediateConvProperties` |
+| `MLTTSigmaId/Algorithmic/ConvCompleteness.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; the closed corollaries `bni_conv_complete`, `algo_conv_ty_complete_closed` and `algo_conv_tm_complete_closed` written here |
 
 ## Audit
 

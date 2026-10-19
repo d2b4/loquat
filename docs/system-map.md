@@ -640,8 +640,15 @@ Notes.
   its output type is unique, and conversion of terms at the universe is
   conversion of types (`ConvWeakening.v`, `ConvProperties.v`,
   `ConvConv.v`, `ConvConvAlgo.v`). Bundled algorithmic conversion is
-  symmetric and transitive (`ConvSymmetry.v`, `ConvTransitivity.v`).
-  Its instances of the generic interface, and completeness, are next.
+  symmetric and transitive (`ConvSymmetry.v`, `ConvTransitivity.v`),
+  and has the properties the generic interface asks of conversion
+  (`ConvInstances.v`, `ConvNeuInstance.v`), so that declarative typing
+  with it is an instance (`IntermediateConv.v`,
+  `IntermediateInstance.v`). The fundamental lemma at that instance
+  gives completeness of algorithmic conversion: declarative conversion
+  implies algorithmic conversion (`ConvCompleteness.v`,
+  `algo_conv_ty_complete_closed`, `algo_conv_tm_complete_closed`).
+  The properties and completeness of algorithmic typing are next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
