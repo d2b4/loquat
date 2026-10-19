@@ -396,3 +396,17 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.algo_conv_
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.algo_conv_tm_dec.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_ty_dec_closed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_tm_dec_closed.
+
+From Loquat.MLTTSigmaId_WeakJ.Checker Require TypingDecision Decidability.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.TypingDecision.term_eq_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.TypingDecision.in_ctx_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.TypingDecision.check_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.TypingDecision._typing_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.algo_infer_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.algo_wf_ty_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.algo_check_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.typing_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.well_typed_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ty_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec.

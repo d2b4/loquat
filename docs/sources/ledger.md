@@ -897,6 +897,8 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Checker/DecisionBasics.v` | written | `MLTTSigmaId/Checker/DecisionBasics.v`, following LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Checker/ConvDecision.v` | written | `MLTTSigmaId/Checker/ConvDecision.v`, following LogRel-Coq `theories/Checkers/Functions.v` and `theories/Checkers/Termination.v` at `9ca549d`; the case of J, comparing all six arguments, and that of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v` | written | `MLTTSigmaId/Checker/ConvDecisionClosed.v`, following LogRel-Coq `theories/Decidability.v` at `9ca549d`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Checker/TypingDecision.v` | written | `MLTTSigmaId/Checker/TypingDecision.v`, following LogRel-Coq `theories/Checkers/Functions.v` and `theories/Checkers/Termination.v` at `9ca549d`; the case of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Checker/Decidability.v` | written | `MLTTSigmaId/Checker/Decidability.v`, following LogRel-Coq `theories/Decidability.v` at `9ca549d`; unchanged but for its imports |
 
 ## MLTTSigmaId_WeakJ_to_MLTTSigmaId
 
