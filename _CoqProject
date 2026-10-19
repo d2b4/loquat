@@ -422,6 +422,10 @@ theories/MLTTSigmaId/Algorithmic/ConvSoundness.v
 theories/MLTTSigmaId/Algorithmic/BundledTyping.v
 theories/MLTTSigmaId/Algorithmic/TypingSoundness.v
 theories/MLTTSigmaId/Algorithmic/Soundness.v
+theories/MLTTSigmaId/Algorithmic/ConvWeakening.v
+theories/MLTTSigmaId/Algorithmic/ConvProperties.v
+theories/MLTTSigmaId/Algorithmic/ConvConv.v
+theories/MLTTSigmaId/Algorithmic/ConvConvAlgo.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

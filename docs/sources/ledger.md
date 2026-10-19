@@ -569,6 +569,10 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/BundledTyping.v` | adapted | The same file, its section `BundledTyping` |
 | `MLTTSigmaId/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end |
 | `MLTTSigmaId/Algorithmic/Soundness.v` | written | The soundness theorems of the same file, with the instances of the logical relation, and examples of the bundled judgments, among them a pair |
+| `MLTTSigmaId/Algorithmic/ConvWeakening.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its section `ConvWk` |
+| `MLTTSigmaId/Algorithmic/ConvProperties.v` | adapted | The same file, its sections `AlgoConvWh`, `AlgoConvDet` and `TermTypeConv` and the two expansion lemmas; the sections `AlgoConvNorm` and `CompleteNormalisation` are left out, as in D1 |
+| `MLTTSigmaId/Algorithmic/ConvConv.v` | adapted | The same file, its section `AlgoConvConv` up to `bundled_conv_conv` |
+| `MLTTSigmaId/Algorithmic/ConvConvAlgo.v` | adapted | The same section, its corollary `algo_conv_conv` |
 
 ## Audit
 

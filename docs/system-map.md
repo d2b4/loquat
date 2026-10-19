@@ -635,8 +635,12 @@ Notes.
   proof bundles each judgment with its pre-conditions and threads the
   invariants of each rule through an induction (`BundledConv.v`,
   `BundledTyping.v`); the invariants of the rules for Σ and identity
-  types are in `ConvInvariantsSigId.v`. The properties of algorithmic
-  conversion are next.
+  types are in `ConvInvariantsSigId.v`. Algorithmic conversion is
+  stable under weakening and under conversion of its context and type,
+  its output type is unique, and conversion of terms at the universe is
+  conversion of types (`ConvWeakening.v`, `ConvProperties.v`,
+  `ConvConv.v`, `ConvConvAlgo.v`). Its symmetry and transitivity are
+  next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
