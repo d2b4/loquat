@@ -177,7 +177,7 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTermDeclProperties : RedTermProperties (ta := de) := {}.
+  #[export, refine] Instance RedTermDeclProperties : RedTermProperties de := {}.
   Proof.
   - intros; split.
     + repeat (econstructor; tea).

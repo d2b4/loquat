@@ -170,7 +170,8 @@ Section NatElimRedValid.
     eapply redSubstValid.
     * constructor; intros; rewrite singleSubstComm'.
       instValid Vσσ'; instValid (liftSubst' VN Vσσ'); escape.
-      eapply redtm_natElimSucc; tea; refold.
+      eapply (redtm_natElimSucc (term := term) (NatElim := tNatElim)
+        (Succ := tSucc) (App := tApp)); tea; refold.
       + now rewrite <- (singleSubstComm' _ tZero σ).
       + now rewrite elimSuccHypTy_subst.
     * eapply lrefl, simple_appValid.

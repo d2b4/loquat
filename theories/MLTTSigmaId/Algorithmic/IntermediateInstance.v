@@ -77,7 +77,7 @@ Module IntermediateTypingProperties.
 
   #[export, refine] Instance RedTermIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    RedTermProperties (ta := bni) := {}.
+    RedTermProperties bni := {}.
   Proof.
     all: unfold_bni.
     - intros; constructor.
@@ -145,6 +145,13 @@ Module IntermediateTypingProperties.
       1: reflexivity.
       econstructor; eauto.
       now constructor.
+  Qed.
+
+  #[export, refine] Instance RedTermIdElimIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    RedTermIdElimProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - intros * ??????? convA convxy convxz.
       pose proof convA as ?%bn_conv_sound.
       pose proof convxy as ?%bn_conv_sound.

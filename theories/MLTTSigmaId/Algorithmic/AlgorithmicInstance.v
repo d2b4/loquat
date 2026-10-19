@@ -79,7 +79,7 @@ Module AlgorithmicTypingProperties.
 
   #[export, refine] Instance RedTermAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    RedTermProperties (ta := bn) := {}.
+    RedTermProperties bn := {}.
   Proof.
     - intros_bn.
       2: apply redalg_one_step; now constructor.
@@ -200,6 +200,12 @@ Module AlgorithmicTypingProperties.
       eapply typing_subst1 ; tea.
       eapply TermRefl; eapply wfTermConv; refold; [|now symmetry].
       econstructor; now eapply inf_conv_decl.
+  Qed.
+
+  #[export, refine] Instance RedTermIdElimAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    RedTermIdElimProperties (ta := bn) := {}.
+  Proof.
     - intros * tyA tyx tyP tyhr tyy tyA' tyz convA convxy convxz.
       pose proof tyA as ?%bn_alg_typing_sound.
       pose proof tyx as ?%bn_typing_sound.

@@ -79,7 +79,7 @@ Module IntermediateTypingProperties.
 
   #[export, refine] Instance RedTermIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    RedTermProperties (ta := bni) := {}.
+    RedTermProperties bni := {}.
   Proof.
     all: unfold_bni.
     - intros; constructor.

@@ -9,7 +9,9 @@
     that mention term constructors, but for J, are generic over the
     terms and come from LibLogRel.SigIdConvNeuProperties, which this
     file also re-exports; the neutral conversion of J is the class
-    ConvNeuIdElimProperties here.
+    ConvNeuIdElimProperties here. The properties of typed reduction of
+    terms that mention term constructors are generic over the terms and
+    come from LibLogRel.SigIdRedTermProperties, also re-exported.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -22,7 +24,7 @@
     Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.GenericTypingProperties,
     MLTTSigmaId_WeakJ.Syntax.All, LibLogRel.RedTypeProperties,
     LibLogRel.RedTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.SigIdConvNeuProperties,
+    LibLogRel.SigIdConvNeuProperties, LibLogRel.SigIdRedTermProperties,
     Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -32,7 +34,7 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping GenericTypingProperties.
 From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
-  ConvNeuBaseProperties SigIdConvNeuProperties.
+  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties.
 
 (** The properties of typed reduction of types, and those of neutral
     conversion and typed reduction of terms that mention no term
@@ -53,6 +55,9 @@ Notation RedTermBaseProperties ta :=
     (term := term) (red := RedClosureAlg) (ta := ta)).
 Notation ConvNeuProperties ta :=
   (Loquat.LibLogRel.SigIdConvNeuProperties.ConvNeuProperties
+    (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
+Notation RedTermProperties ta :=
+  (Loquat.LibLogRel.SigIdRedTermProperties.RedTermProperties
     (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
 
 Section GenericTyping.
@@ -85,58 +90,6 @@ Section GenericTyping.
         tId P[tRefl A x .: x..] (tIdElim A x P hr x (tRefl A x)) hr];
   }.
 
-  Class RedTermProperties :=
-  {
-    redtm_beta {Γ A B t u} :
-      [ Γ |- A ] ->
-      [ Γ ,, A |- t : B ] ->
-      [ Γ |- u : A ] ->
-      [ Γ |- tApp (tLambda A t) u ⤳* t[u..] : B[u..] ] ;
-    redtm_natElimZero {Γ P hz hs} :
-        [Γ ,, tNat |- P ] ->
-        [Γ |- hz : P[tZero..]] ->
-        [Γ |- hs : elimSuccHypTy P] ->
-        [Γ |- tNatElim P hz hs tZero ⤳* hz : P[tZero..]] ;
-    redtm_natElimSucc {Γ P hz hs n} :
-        [Γ ,, tNat |- P ] ->
-        [Γ |- hz : P[tZero..]] ->
-        [Γ |- hs : elimSuccHypTy P] ->
-        [Γ |- n : tNat] ->
-        [Γ |- tNatElim P hz hs (tSucc n) ⤳* tApp (tApp hs n) (tNatElim P hz hs n) : P[(tSucc n)..]] ;
-    redtm_app {Γ A B f f' t} :
-      [ Γ |- f ⤳* f' : tProd A B ] ->
-      [ Γ |- t : A ] ->
-      [ Γ |- tApp f t ⤳* tApp f' t : B[t..] ];
-    redtm_natelim {Γ P hz hs n n'} :
-      [ Γ,, tNat |- P ] ->
-      [ Γ |- hz : P[tZero..] ] ->
-      [ Γ |- hs : elimSuccHypTy P ] ->
-      [ Γ |- n ⤳* n' : tNat ] ->
-      [ Γ |- tNatElim P hz hs n ⤳* tNatElim P hz hs n' : P[n..] ];
-    redtm_emptyelim {Γ P n n'} :
-      [ Γ,, tEmpty |- P ] ->
-      [ Γ |- n ⤳* n' : tEmpty ] ->
-      [ Γ |- tEmptyElim P n ⤳* tEmptyElim P n' : P[n..] ];
-    redtm_fst_beta {Γ A B a b} :
-      [Γ |- A] ->
-      [Γ ,, A |- B] ->
-      [Γ |- a : A] ->
-      [Γ |- b : B[a..]] ->
-      [Γ |- tFst (tPair A B a b) ⤳* a : A] ;
-    redtm_fst {Γ A B p p'} :
-      [Γ |- p ⤳* p' : tSig A B] ->
-      [Γ |- tFst p ⤳* tFst p' : A] ;
-    redtm_snd_beta {Γ A B a b} :
-      [Γ |- A] ->
-      [Γ ,, A |- B] ->
-      [Γ |- a : A] ->
-      [Γ |- b : B[a..]] ->
-      [Γ |- tSnd (tPair A B a b) ⤳* b : B[(tFst (tPair A B a b))..]] ;
-    redtm_snd {Γ A B p p'} :
-      [Γ |- p ⤳* p' : tSig A B] ->
-      [Γ |- tSnd p ⤳* tSnd p' : B[(tFst p)..]] ;
-  }.
-
 End GenericTyping.
 
 (** This class bundles together the various predicate and relations, and their
@@ -164,7 +117,7 @@ Class GenericTypingProperties `(ta : tag)
   convne_id_prop :: ConvNeuIdElimProperties ;
   redty_prop :: RedTypeProperties ta ;
   redtm_base_prop :: RedTermBaseProperties ta ;
-  redtm_prop :: RedTermProperties ;
+  redtm_prop :: RedTermProperties ta ;
 }.
 
 (** Hints for gen_typing *)

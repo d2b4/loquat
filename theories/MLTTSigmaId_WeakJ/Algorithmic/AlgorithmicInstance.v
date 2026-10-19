@@ -80,7 +80,7 @@ Module AlgorithmicTypingProperties.
 
   #[export, refine] Instance RedTermAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    RedTermProperties (ta := bn) := {}.
+    RedTermProperties bn := {}.
   Proof.
     - intros_bn.
       2: apply redalg_one_step; now constructor.

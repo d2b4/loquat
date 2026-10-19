@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 43 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 44 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -182,9 +182,11 @@ map leaves open. Remove a line when the work it names lands.
   typing of `tIdElimComp` a class of its own, `TypingIdElimCompProperties`,
   in its bundle. The fields of `ConvNeuProperties` but J's are
   `LibLogRel/SigIdConvNeuProperties.v`, and each system keeps its
-  neutral conversion of J as `ConvNeuIdElimProperties`. What is left
-  of the property classes, in `GenericTypingBundle.v`, differs between
-  D2 and D2-W. What is left of `AutoSubst/Extra.v`,
+  neutral conversion of J as `ConvNeuIdElimProperties`; the fields of
+  `RedTermProperties` but J's reductions are
+  `LibLogRel/SigIdRedTermProperties.v`, and D2 keeps J's reductions as
+  `RedTermIdElimProperties`. The property classes left in D2 and D2-W
+  are their J cases, which differ. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
