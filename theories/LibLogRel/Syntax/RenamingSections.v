@@ -1,11 +1,13 @@
 (** Sections of renamings: a renaming with a left inverse is injective,
     and sections are closed under identity, composition, the successor
-    and lifting under a binder. They mention no terms, so the systems
-    built from LogRel-Coq share them.
+    and lifting under a binder, and a section renames whatever a
+    renaming does. They mention no terms, so the systems built from
+    LogRel-Coq share them.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Syntax/Sections.v at commit 9ca549d, up to section_wk.
+    theories/Syntax/Sections.v at commit 9ca549d, up to section_wk, and
+    its instance Ren1_sec.
     Moved here unchanged from the copies of Syntax/Sections.v in MLTT,
     MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget.
 
@@ -71,3 +73,8 @@ Proof.
   red in Hf ; cbn in *.
   now rewrite Hf.
 Qed.
+
+#[global] Instance Ren1_sec {Y Z : Type} {f : nat -> nat} `(ren : Ren1 (nat -> nat) Y Z) :
+  (Ren1 (section f) Y Z) := fun s t => t⟨s.(sec_fun)⟩.
+
+Arguments Ren1_sec {_ _ _} _ _/.

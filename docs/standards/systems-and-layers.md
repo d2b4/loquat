@@ -110,10 +110,13 @@ add J's propositional computation rule to D2's, so it is built from
 D2's files in the same way. `LibLogRel` holds the files of LogRel-Coq
 that do not mention terms (`Utils`, `Tactics`, `PackedPER`, the PER
 tactics, `AutoSubst/core`, `AutoSubst/unscoped` and
-`Syntax/BasicAst`); D1 to D5 and D2-W import them from it, D3 and D5
-all but `Syntax/BasicAst`, which they restate. Until 2026-10-19 these
-files were in `MLTT` and imported from there; moving them was the first
-step of the deduplication the backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
+`Syntax/BasicAst`), the parts of its syntax files that mention neither
+terms nor contexts, and parts made generic over the terms
+(`Syntax/ContextAccess`, the relation `in_ctx`); D1 to D5 and D2-W
+import them from it, D3 and D5 all but `Syntax/BasicAst`, which they
+restate. Until 2026-10-19 these files were in `MLTT`, or copied in each
+system, and imported from there; moving them is the deduplication the
+backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
 translates D2-W into D2, to prove D2-W's consistency from D2's.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated

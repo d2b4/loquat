@@ -30,7 +30,7 @@ Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 Module WC := Loquat.MLTTSigmaId_WeakJ.Syntax.Context.
 Module WI := Loquat.MLTTSigmaId_WeakJ.DeclarativeInduction.
 
-Lemma tr_in_ctx Γ n d : WC.in_ctx Γ n d -> in_ctx (tr_ctx Γ) n (tr d).
+Lemma tr_in_ctx (Γ : WC.context) n d : in_ctx Γ n d -> in_ctx (tr_ctx Γ) n (tr d).
 Proof.
   induction 1; cbn; rewrite tr_ren; now constructor.
 Qed.

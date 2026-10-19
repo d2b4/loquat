@@ -1,13 +1,15 @@
-(** Contexts of the MLTT core as lists of types, and the relation that gives
-    a de Bruijn index its type, weakened to the context.
+(** Contexts of the MLTT core as lists of types. The relation that gives
+    a de Bruijn index its type, weakened to the context, is generic over
+    the terms and comes from LibLogRel.Syntax.ContextAccess, which this
+    file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Syntax/Context.v at commit 9ca549d.
+    theories/Syntax/Context.v at commit 9ca549d, up to in_ctx.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Syntax.BasicAst,
-    MLTT.AutoSubst.Extra, Stdlib.
+    Dependencies: LibLogRel.Syntax.ContextAccess, LibLogRel.Utils,
+    LibLogRel.Syntax.BasicAst, MLTT.AutoSubst.Extra, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -16,6 +18,7 @@ From Stdlib Require Import ssreflect Morphisms Setoid.
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTT.AutoSubst Require Import Extra.
+From Loquat.LibLogRel.Syntax Require Export ContextAccess.
 
 Set Primitive Projections.
 
@@ -28,16 +31,3 @@ Definition context := list term.
 Notation "'ε'" := (@nil term).
 Notation " Γ ,, d " := (@cons term d Γ) (at level 20, d at next level).
 Notation " Γ ,,, Δ " := (@app term Δ Γ) (at level 25, Δ at next level, left associativity).
-
-(** States that a definition, correctly weakened, is in a context. *)
-Inductive in_ctx : context -> nat -> term -> Type :=
-  | in_here (Γ : context) d : in_ctx (Γ,,d) 0 (d⟨↑⟩)
-  | in_there (Γ : context) d d' n : in_ctx Γ n d -> in_ctx (Γ,,d') (S n) (ren_term shift d).
-
-Lemma in_ctx_inj Γ n decl decl' :
-  in_ctx Γ n decl -> in_ctx Γ n decl' -> decl = decl'.
-Proof.
-  induction 1 in decl' |- * ; inversion 1 ; subst.
-  1: reflexivity.
-  now f_equal.
-Qed.

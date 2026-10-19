@@ -33,11 +33,6 @@ Defined.
 
 Notation "ρ ⁻¹" := (section_wk ρ) (at level 80).
 
-#[global] Instance Ren1_sec {Y Z : Type} {f : nat -> nat} `(ren : Ren1 (nat -> nat) Y Z) :
-  (Ren1 (section f) Y Z) := fun s t => t⟨s.(sec_fun)⟩.
-
-Arguments Ren1_sec {_ _ _} _ _/.
-
 Lemma wk_section {Γ Δ} (ρ : Γ ≤ Δ) (t : term) :
   t⟨ρ⟩⟨ρ⁻¹⟩ = t.
 Proof.

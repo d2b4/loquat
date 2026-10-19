@@ -51,13 +51,17 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 and 2 done: the eight files of
-  `MLTT` that do not mention terms are the library `LibLogRel`, and the
+- 2026-10-19: deduplication, groups 1 to 3 done: the eight files of
+  `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
-  `RenamingSections.v`. No other whole file of D1 to D5 or D2-W can
-  move unchanged: each imports its system's terms. What remains needs files made generic over the terms, which
-  the standards allow but which is a technique not yet used here.
+  `RenamingSections.v`; and the relation `in_ctx` is
+  `LibLogRel/Syntax/ContextAccess.v`, generic over the terms (a type in
+  `Set` and its `Ren1` instance), which the systems instantiate by type
+  inference and instance resolution. What remains is generic only over
+  more than the terms' renaming: the well-formed weakenings of
+  `Syntax/Weakening.v` need the renaming laws (identity, composition,
+  extensionality), and the files after them the typing judgments.
   Ignoring header and import lines, six files are identical in D1, D2,
   D2-W, D3 and D5 (`Syntax/Context.v`, `Syntax/Sections.v`,
   `Syntax/All.v`, `AutoSubst/AstNotations.v`, `GenericAll.v`,
