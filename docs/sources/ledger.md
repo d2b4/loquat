@@ -271,6 +271,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types; moved from `MLTT/NotationsLogRel.v` on 2026-10-19 |
 | `LibLogRel/RenToWk.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the tactics `renToWk0` and `renToWk`; moved from the five copies of `GenericTypingRenToWk.v` on 2026-10-19, taking the renaming function and the lifting of renamings as arguments |
 | `LibLogRel/GenericJudgments.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: the judgments bundled with their side conditions (`TypeConvWf` to `TermRedWf`), `WellSubst`, `ConvSubst`, `ConvCtx`, `well_subst_ext`, `well_typed`, and `WellClass` to `ConvClass`, with `well_typed_well_formed` and `well_formed_well_typed`; moved from the five copies of `GenericTyping.v` and `GenericConsequences.v` on 2026-10-19, generic over the terms and their substitution, `well_subst_ext` proved from the substitution laws |
+| `LibLogRel/LogRelPrelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`: the hint database `logrel`, `LRPack`, `LRPackAdequate` and `LRAdequate`; moved from the copies in D1, D2 and D2-W on 2026-10-19, generic over the terms, the type of the reducibility relation written out in place of `RedRel` |
 
 ## MLTT
 
@@ -322,7 +323,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases |
 | `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 | `MLTT/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
-| `MLTT/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Definition/Prelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`, without the hint database `logrel`, `LRPack`, `LRPackAdequate` and `LRAdequate`, which are in `LibLogRel/LogRelPrelude.v` since 2026-10-19 |
 | `MLTT/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Definition/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` |
@@ -496,7 +497,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface |
 | `MLTTSigmaId/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 | `MLTTSigmaId/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations; since 2026-10-19 only those for identity types, the rest in `LibLogRel/NotationsLogRel.v` |
-| `MLTTSigmaId/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/Definition/Prelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`, without the hint database `logrel`, `LRPack`, `LRPackAdequate` and `LRAdequate`, which are in `LibLogRel/LogRelPrelude.v` since 2026-10-19 |
 | `MLTTSigmaId/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
 | `MLTTSigmaId/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
 | `MLTTSigmaId/LogicalRelation/Definition/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` |
@@ -801,7 +802,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/Examples.v` | written | `MLTTSigmaId/TypingProperties/Examples.v`, with weakening of `tIdElimComp` and of its congruence |
 | `MLTTSigmaId_WeakJ/NotationsLogRel.v` | adapted | `MLTTSigmaId/NotationsLogRel.v`, unchanged but for its header |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v` | adapted | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports, without the hint database `logrel`, `LRPack`, `LRPackAdequate` and `LRAdequate`, which are in `LibLogRel/LogRelPrelude.v` since 2026-10-19 |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Universe.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Ne.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Ne.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Poly.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Poly.v`, unchanged but for its imports |

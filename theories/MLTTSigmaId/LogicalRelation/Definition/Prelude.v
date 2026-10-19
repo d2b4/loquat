@@ -1,6 +1,9 @@
 (** The structures the logical relation of D2 is built from:
-    reducibility relations as graphs, packs of term equalities, and
-    their adequacy.
+    reducibility relations as graphs, and access to the weak-head
+    normal forms of reducible types and terms. Packs of term
+    equalities, their adequacy and the hint database logrel are generic
+    over the terms and come from LibLogRel.LogRelPrelude, which this
+    file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -8,7 +11,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, Stdlib.
+    MLTTSigmaId.NotationsLogRel, LibLogRel.LogRelPrelude, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -16,17 +19,11 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel.
+From Loquat.LibLogRel Require Export LogRelPrelude.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
-
-Create HintDb logrel.
-#[global] Hint Constants Opaque : logrel.
-#[global] Hint Variables Transparent : logrel.
-Ltac logrel := eauto with logrel.
-
-(** Note: modules are used as a hackish solution to provide a form of namespaces for record projections. *)
 
 (** ** Preliminaries *)
 
@@ -45,56 +42,6 @@ Ltac logrel := eauto with logrel.
   term                  ->
   (term -> term -> Type@{i}) ->
   Type@{j}.
-
-(** An LRPack contains the data corresponding to the codomain of RedRel seen as a functional relation. *)
-
-Module LRPack.
-
-  Record LRPack@{i} {Γ : context} {A B : term} :=
-  {
-    eqTm :  term -> term -> Type@{i};
-  }.
-
-  Arguments LRPack : clear implicits.
-
-End LRPack.
-
-Export LRPack(LRPack,Build_LRPack).
-
-(* Notation "[ P | Γ ||- A ≅ B ]" := (@LRPack.eqTy Γ A P B). *)
-Notation "[ P | Γ ||- t : A ]" := (@LRPack.eqTm Γ A A P t t).
-Notation "[ P | Γ ||- t ≅ u : A ]" := (@LRPack.eqTm Γ A _ P t u).
-Notation "[ P | Γ ||- t ≅ u : A ≅ B ]" := (@LRPack.eqTm Γ A B P t u).
-
-(** An LRPack is adequate wrt. a RedRel when its unpacked eqTm component is. *)
-Definition LRPackAdequate@{i j} {Γ : context}
-  (R : RedRel@{i j}) {A B : term} (P : LRPack@{i} Γ A B) : Type@{j} :=
-  R Γ A B P.(LRPack.eqTm).
-
-Arguments LRPackAdequate _ _ _ /.
-
-Module LRAd.
-
-  Record > LRAdequate@{i j} {Γ : context} {R : RedRel@{i j}} {A B : term} : Type :=
-  {
-    pack :> LRPack@{i} Γ A B ;
-    adequate :> LRPackAdequate@{i j} R pack
-  }.
-
-  Arguments LRAdequate : clear implicits.
-  Arguments Build_LRAdequate {_ _ _ _ _}.
-
-End LRAd.
-
-Export LRAd(LRAdequate,Build_LRAdequate).
-(* These coercions would be defined using the >/:> syntax in the definition of the record,
-  but this fails here due to the module being only partially exported *)
-Coercion LRAd.pack : LRAdequate >-> LRPack.
-Coercion LRAd.adequate : LRAdequate >-> LRPackAdequate.
-
-Notation "[ R | Γ ||- A ≅ B ]"              := (@LRAdequate Γ R A B).
-Notation "[ R | Γ ||- t ≅ u : A | RA ]" := (RA.(@LRAd.pack Γ R A _).(LRPack.eqTm) t u).
-Notation "[ R | Γ ||- t ≅ u : A ≅ B | RA ]" := (RA.(@LRAd.pack Γ R A B).(LRPack.eqTm) t u).
 
 (** ** Uniform interface to access the wh normal form of type/term reducibility relations *)
 
