@@ -530,6 +530,10 @@ theories/MLTTTarget/TypingProperties/DeclarativeProperties.v
 theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v
 theories/MLTTTarget/TypingProperties/WeakDeclarativeInstance.v
 theories/MLTTTarget/TypingProperties/Examples.v
+theories/MLTTTarget/Axioms.v
+theories/MLTTTarget/AxiomsTyping.v
+theories/MLTTTarget/AxiomsWeakening.v
+theories/MLTTTarget/ExamplesAxioms.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

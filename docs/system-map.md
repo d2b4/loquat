@@ -330,7 +330,7 @@ first rung on (`vision.md`).
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | partial (without the axioms) | partial (weakening) | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes.
@@ -759,10 +759,12 @@ Notes.
   do not change those proofs. D4's Cons is different: consistency with
   univalence needs a model, so it stays `absent` unless someone
   formalizes one.
-- D5's Spec is partial: D3's Spec, restated in `MLTTTarget/` (ledger
-  section MLTTTarget) with unit, booleans and binary sums, but not yet
-  over D4's context of axioms, which comes with D5's generic typing
-  interface as D4's did. The new formers were decided on 2026-10-19 by
+- D5's Spec is D3's, restated in `MLTTTarget/` (ledger section
+  MLTTTarget) with unit, booleans and binary sums, over D4's context of
+  axioms: D4's axioms and contexts, restated over D5's terms
+  (`Axioms.v`, `D5Context`, and `AxiomsTyping.v`), with
+  univalence taken at the code of a sum (`ExamplesAxioms.v`,
+  `ty_ua_center_sum`). The new formers were decided on 2026-10-19 by
   the batch that wrote them. Unit `tUnit` has the element `tTt` and η:
   any two terms of unit are convertible (`TermUnitEta`), so it needs no
   eliminator, as the nullary Σ. Booleans `tBool` have `tTrue`, `tFalse`
@@ -784,7 +786,9 @@ Notes.
   (`TypingProperties/WeakDeclarativeInstance.v`) are D3's with fields
   for unit (its type, `tTt` and η), booleans and sums (their types,
   introductions, eliminators, neutral eliminations and reductions) and
-  their codes. Stability under substitution waits on a logical
+  their codes. As in D4, the axioms stay variables of their types in
+  every well-formed context of D5 (`AxiomsWeakening.v`, `ty_ua_axiom`,
+  `ty_resize_axiom`). Stability under substitution waits on a logical
   relation, which for D5 meets the block on D3's (backlog,
   2026-10-19).
 - Whether judgmental J is conservative over weak J, in a theory with

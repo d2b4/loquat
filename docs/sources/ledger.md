@@ -668,7 +668,9 @@ D5, the target: D4 with unit, booleans and binary sums. Its Spec is
 D3's, restated in `MLTTTarget/` with the new formers, so it is adapted
 from LogRel-Coq at `9ca549d553bd41a6c00efb0655d23fa9a8dabd48`, MIT,
 notice in `licenses/LogRel-Coq.txt`, as D3's files adapt it; unit,
-booleans, sums and their codes are written here. D1's files that do not
+booleans, sums and their codes are written here. D4's context of
+axioms is restated over D5's terms, written here following the HoTT
+book (Univalent Foundations Program, 2013), as for D4. D1's files that do not
 mention terms are imported from `MLTT`, as for D3.
 
 | File | Kind | Follows |
@@ -714,6 +716,10 @@ mention terms are imported from `MLTT`, as for D3.
 | `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file |
 | `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v`, from the same file; the fields of unit, booleans, sums and their codes written here |
 | `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit |
+| `MLTTTarget/Axioms.v` | written | `MLTTUnivalence/Axioms.v`, restated over D5's terms: HoTT book sections 3.5 and 4.4 and Theorem 5.8.4 |
+| `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface |
+| `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v`: where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D5 |
+| `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
 
 ## Audit
 

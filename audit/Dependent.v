@@ -338,3 +338,17 @@ Print Assumptions Loquat.MLTTTarget.TypingProperties.WeakDeclarativeInstance.Wea
 Print Assumptions Loquat.MLTTTarget.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.ty_sum_elim_wk.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.conv_unit_eta_wk.
+
+From Loquat.MLTTTarget Require Axioms AxiomsTyping AxiomsWeakening
+  ExamplesAxioms.
+
+Print Assumptions Loquat.MLTTTarget.Axioms.UA_ren.
+Print Assumptions Loquat.MLTTTarget.Axioms.Equiv_subst.
+Print Assumptions Loquat.MLTTTarget.AxiomsTyping.wft_UA.
+Print Assumptions Loquat.MLTTTarget.AxiomsTyping.wft_Resize.
+Print Assumptions Loquat.MLTTTarget.AxiomsTyping.wfc_axioms.
+Print Assumptions Loquat.MLTTTarget.AxiomsWeakening.ty_ua_axiom.
+Print Assumptions Loquat.MLTTTarget.AxiomsWeakening.ty_resize_axiom.
+Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center.
+Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
+Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
