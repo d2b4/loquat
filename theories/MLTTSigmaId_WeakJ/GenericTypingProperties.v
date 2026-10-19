@@ -6,7 +6,9 @@
     constructor but the universe, are generic over the terms and come
     from LibLogRel.GenericProperties, LibLogRel.TypingBaseProperties,
     LibLogRel.ConvTypeBaseProperties and
-    LibLogRel.ConvTermBaseProperties, which this file re-exports.
+    LibLogRel.ConvTermBaseProperties, and the classes of type formation
+    and type conversion at Π, Σ and identity types come from
+    LibLogRel.SigIdTypeProperties; this file re-exports them all.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -16,7 +18,8 @@
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.GenericProperties,
     LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
+    LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
+    MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -25,7 +28,8 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties
-  TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties.
+  TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties
+  SigIdTypeProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor but the universe are
@@ -44,6 +48,18 @@ Notation TypingBaseProperties ta :=
 Notation ConvTypeBaseProperties ta :=
   (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeBaseProperties
     (term := term) (U := U) (ta := ta)).
+(** The properties of type formation and type conversion at Π, Σ and
+    identity types are generic over the terms and come from
+    LibLogRel.SigIdTypeProperties; the classes are named here for this
+    system's terms. *)
+
+Notation WfTypeProperties ta :=
+  (Loquat.LibLogRel.SigIdTypeProperties.WfTypeProperties
+    (term := term) (ta := ta)).
+Notation ConvTypeProperties ta :=
+  (Loquat.LibLogRel.SigIdTypeProperties.ConvTypeProperties
+    (term := term) (ta := ta)).
+
 Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
     (term := term) (ta := ta)).
@@ -55,23 +71,6 @@ Section GenericTyping.
   Context `{ta : tag}
     `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
-
-  Class WfTypeProperties :=
-  {
-    wft_prod {Γ} {A B} :
-      [ Γ |- A ] ->
-      [Γ ,, A |- B ] ->
-      [ Γ |- tProd A B ] ;
-    wft_sig {Γ} {A B} :
-      [ Γ |- A ] ->
-      [Γ ,, A |- B ] ->
-      [ Γ |- tSig A B ] ;
-    wft_Id {Γ} {A x y} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ |- y : A] ->
-      [Γ |- tId A x y] ;
-  }.
 
   Class TypingProperties :=
   {
@@ -153,24 +152,6 @@ Section GenericTyping.
       [Γ |- hr : P[tRefl A x .: x..]] ->
       [Γ |- tIdElimComp A x P hr :
         tId P[tRefl A x .: x..] (tIdElim A x P hr x (tRefl A x)) hr];
-  }.
-
-  Class ConvTypeProperties :=
-  {
-    convty_prod {Γ A A' B B'} :
-      [Γ |- A] ->
-      [Γ |- A ≅ A'] -> [Γ,, A |- B ≅ B'] ->
-      [Γ |- tProd A B ≅ tProd A' B'] ;
-    convty_sig {Γ A A' B B'} :
-      [Γ |- A] ->
-      [Γ |- A ≅ A'] -> [Γ,, A |- B ≅ B'] ->
-      [Γ |- tSig A B ≅ tSig A' B'] ;
-    convty_Id {Γ A A' x x' y y'} :
-      (* [Γ |- A] -> ?  *)
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ |- y ≅ y' : A] ->
-      [Γ |- tId A x y ≅ tId A' x' y' ] ;
   }.
 
   Class ConvTermProperties :=

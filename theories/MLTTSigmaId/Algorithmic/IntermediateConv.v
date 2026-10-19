@@ -65,9 +65,9 @@ Module IntermediateConvProperties.
     all: unfold_bni ; gen_typing.
   Qed.
 
-  #[export, refine] Instance WfTypeIntProperties : WfTypeProperties (ta := bni) := {}.
+  #[export, refine] Instance WfTypeIntProperties : WfTypeProperties bni := {}.
   Proof.
-    all: unfold_bni ; gen_typing.
+    all: unfold_bni ; intros ; gen_typing.
   Qed.
 
   #[export, refine] Instance TypingBaseIntProperties
@@ -115,7 +115,7 @@ Module IntermediateConvProperties.
 
   #[export, refine] Instance ConvTypeIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTypeProperties (ta := bni) := {}.
+    ConvTypeProperties bni := {}.
   Proof.
     all: unfold_bni.
     - intros * ?  [] [].

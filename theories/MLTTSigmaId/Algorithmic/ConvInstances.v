@@ -88,7 +88,7 @@ Module AlgorithmicConvTmProperties.
 
   #[export, refine] Instance ConvTypeAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTypeProperties (ta := bn) := {}.
+    ConvTypeProperties bn := {}.
   Proof.
     - intros_bn.
       + now econstructor.

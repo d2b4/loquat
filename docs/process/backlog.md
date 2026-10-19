@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 39 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 40 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -173,8 +173,10 @@ map leaves open. Remove a line when the work it names lands.
   `GenericTyping.v` gives the term formers by instance, D2's and
   D2-W's for the logical relation too, and keeps the notations of
   reduction to weak-head normal form, which name its `isType` and
-  `whnf`. What is left of the property classes mentions term
-  constructors. What is left of `AutoSubst/Extra.v`,
+  `whnf`. The classes `WfTypeProperties` and `ConvTypeProperties` of
+  D2 and D2-W are `LibLogRel/SigIdTypeProperties.v`, named in each
+  system as the base classes are. What is left of the property
+  classes mentions term constructors the library does not name yet. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.

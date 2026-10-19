@@ -87,7 +87,7 @@ Module NfTyping.
   all: try constructor.
   Qed.
 
-  #[export, refine] Instance WfTypeNfProperties : WfTypeProperties (ta := nf) := {}.
+  #[export, refine] Instance WfTypeNfProperties : WfTypeProperties nf := {}.
   Proof.
   all: try constructor.
   Qed.
@@ -113,7 +113,7 @@ Module NfTyping.
   + intros * ? ? []; split; now eapply norm_exp.
   Qed.
 
-  #[export, refine] Instance ConvTypeNfProperties : ConvTypeProperties (ta := nf) := {}.
+  #[export, refine] Instance ConvTypeNfProperties : ConvTypeProperties nf := {}.
   Proof.
   all: try (intros; split; apply norm_whnf; now constructor).
   Qed.

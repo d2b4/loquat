@@ -82,7 +82,7 @@ Module AlgorithmicTypingTyProperties.
 
   #[export, refine] Instance WfTypeAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    WfTypeProperties (ta := bn) := {}.
+    WfTypeProperties bn := {}.
   Proof.
     1-2: intros_bn; now econstructor.
     intros_bn; econstructor; tea; econstructor ; tea; now eapply ty_conv_compl.
