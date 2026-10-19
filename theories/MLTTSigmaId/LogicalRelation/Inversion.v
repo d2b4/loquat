@@ -5,14 +5,19 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Induction.v at commit 9ca549d, its
-    inversion principles. The instances whredTyLR and whredTmLR and the
-    lemma whredL_conv are generic over the terms and come from
-    LibLogRel.LogRelEscape, which this file re-exports.
+    inversion principles. The inversion by the head of a weak-head
+    normal type, invLRTyEqL, invLREqL, invLREqL_whred and
+    invLREqL_whred', is generic over the terms and comes from
+    LibLogRel.LogRelInversion, which this file re-exports with the
+    instance of TypeHeadLaws that reads the head off this system's
+    isType; the instances whredTyLR and whredTmLR and the lemma
+    whredL_conv come from LibLogRel.LogRelEscape, also re-exported.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, LibLogRel.LogRelEscape.
+    MLTTSigmaId.LogicalRelation.Induction, LibLogRel.LogRelEscape,
+    LibLogRel.LogRelInversion.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -21,85 +26,63 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction.
-From Loquat.LibLogRel Require Export LogRelEscape.
+From Loquat.LibLogRel Require Export LogRelEscape LogRelInversion.
 
 Set Universe Polymorphism.
 
-(** ** Inversion principles *)
+(** ** The head of a weak-head normal type *)
+
+Definition tyHeadOf_term {A} (w : isType A) : TypeHead term :=
+  match w with
+  | UnivType => HeadU
+  | @ProdType dom cod => HeadProd dom cod
+  | NatType => HeadNat
+  | EmptyType => HeadEmpty
+  | @SigType dom cod => HeadSig dom cod
+  | @IdType ty lhs rhs => HeadId ty lhs rhs
+  | @NeType A _ => HeadNe A
+  end.
+
+#[export] Instance TypeHeadLaws_term : TypeHeadLaws isType whne.
+Proof.
+  unshelve econstructor; [exact @tyHeadOf_term | ..].
+  - intros w; now rewrite (isType_uniq w UnivType).
+  - intros ?? w; now rewrite (isType_uniq w ProdType).
+  - intros w; now rewrite (isType_uniq w NatType).
+  - intros w; now rewrite (isType_uniq w EmptyType).
+  - intros ?? w; now rewrite (isType_uniq w SigType).
+  - intros ??? w; now rewrite (isType_uniq w IdType).
+  - intros ? ne w; now rewrite (isType_uniq w (NeType ne)).
+Defined.
+
+(** ** Inversion principles at a type former *)
 
 Section Inversions.
   Context `{GenericTypingProperties}.
 
-  Definition pidom (A : term) :=
-    match A with | tProd dom _ => dom | _ => A end.
-
-
-  Definition picod (A : term) :=
-    match A with | tProd _ cod => cod | _ => A end.
-
-  Definition sigdom (A : term) :=
-    match A with | tSig dom _ => dom | _ => A end.
-
-  Definition sigcod (A : term) :=
-    match A with | tSig _ cod => cod | _ => A end.
-
-  Definition idparam (A : term) :=
-    match A with | tId P _ _ => P | _ => A end.
-
-  Definition idlhs (A : term) :=
-    match A with | tId _ lhs _ => lhs | _ => A end.
-
-  Definition idrhs (A : term) :=
-    match A with | tId _ _ rhs => rhs | _ => A end.
-
-  Definition invLRTyEqL {Γ l A B A'} (lr : [Γ ||-<l> A ≅ B]) (w : isType A') :=
-    match w return Type with
-    | UnivType => ∑ (h : [Γ ||-U<l> A ≅ B]), lr = LRU_ h
-    | ProdType => ∑ (h : [Γ ||-Π<l> A ≅ B]), [× lr = LRPi' h, h.(ParamRedTy.domL) = pidom A' & h.(ParamRedTy.codL) = picod A']
-    | NatType => ∑ (h : [Γ ||-Nat A ≅ B]), lr = LRNat_ l h
-    | EmptyType => ∑ (h : [Γ ||-Empty A ≅ B]), lr = LREmpty_ l h
-    | SigType => ∑ (h : [Γ ||-Σ<l> A ≅ B]), [× lr = LRSig' h, h.(ParamRedTy.domL) = sigdom A' & h.(ParamRedTy.codL) = sigcod A']
-    | IdType => ∑ (h : [Γ||-Id<l> A ≅ B]), [× lr = LRId' h, h.(IdRedTy.tyL) = idparam A', h.(IdRedTy.lhsL) = idlhs A' & h.(IdRedTy.rhsL) = idrhs A']
-    | NeType _ => ∑ (h : [Γ ||-ne A ≅ B]), lr = LRne_ l h × h.(neRedTy.tyL) = A'
-    end.
-
-  Lemma invLREqL {Γ l A B A'} (lr : [Γ ||-<l> A ≅ B]) (r : [A ⤳* A']) (w : isType A') : invLRTyEqL lr w.
-  Proof.
-    assert (A' = (whredtyL lr).(tyred_whnf)); subst.
-    1: eapply whred_det; try apply isType_whnf; tea; gtyping.
-    rewrite (isType_uniq w (whredtyL lr).(tyred_whnf_isType)).
-    clear r w;  indLR lr; cbn; intros ; repeat esplit.
-  Qed.
-
-  Lemma invLREqL_whred {Γ l l' A A' B} (RAA' : [Γ ||-<l'> A ≅ A']) (lr : [Γ ||-<l> A ≅ B]) : invLRTyEqL lr (whredtyL RAA').(tyred_whnf_isType).
-  Proof. apply invLREqL; gtyping. Qed.
-
-  Lemma invLREqL_whred' {Γ l l' A B C} (RAB : [Γ ||-<l> A ≅ B]) (lr : [Γ ||-<l'> B ≅ C]) : invLRTyEqL lr (whredtyR RAB).(tyred_whnf_isType).
-  Proof. apply invLREqL; gtyping. Qed.
-
   Lemma invLRU {Γ l B} : [Γ ||-<l> U ≅ B] -> [Γ ||-U<l> U ≅ B].
   Proof.
-    intros; now unshelve eapply (invLREqL _ redIdAlg UnivType).π1.
+    intros lr; now destruct (invLREqL lr redIdAlg UnivType).
   Qed.
 
   Lemma invLRne {Γ l A B} : whne A -> [Γ ||-<l> A ≅ B] -> [Γ ||-ne A ≅ B].
   Proof.
-    intros; now unshelve eapply  (invLREqL _ redIdAlg (NeType _)).π1.
+    intros ne lr; now destruct (invLREqL lr redIdAlg (NeType ne)).
   Qed.
 
   Lemma invLRΠ {Γ l dom cod B} : [Γ ||-<l> tProd dom cod ≅ B] -> [Γ ||-Π<l> tProd dom cod ≅ B].
   Proof.
-    intros; now unshelve eapply  (invLREqL _ redIdAlg ProdType).π1.
+    intros lr; now destruct (invLREqL lr redIdAlg ProdType).
   Qed.
 
   Lemma invLRΣ {Γ l dom cod B} : [Γ ||-<l> tSig dom cod ≅ B] -> [Γ ||-Σ<l> tSig dom cod ≅ B].
   Proof.
-    intros; now unshelve eapply  (invLREqL _ redIdAlg SigType).π1.
+    intros lr; now destruct (invLREqL lr redIdAlg SigType).
   Qed.
 
   Lemma invLRId {Γ l A x y B} : [Γ ||-<l> tId A x y ≅ B] -> [Γ ||-Id<l> tId A x y ≅ B].
   Proof.
-    intros; now unshelve eapply (invLREqL _ redIdAlg IdType).π1.
+    intros lr; now destruct (invLREqL lr redIdAlg IdType).
   Qed.
 
 End Inversions.

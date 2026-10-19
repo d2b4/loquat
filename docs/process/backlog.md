@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 54 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 55 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -222,7 +222,15 @@ map leaves open. Remove a line when the work it names lands.
   its term constructors. The irrelevance of the relation at Σ and identity
   types, shared by D2 and D2-W, is
   `LibLogRel/LogRelIrrelevanceSigId.v`; each system restates `irrΣ`
-  and `irrId`, headline theorems. What is left of `AutoSubst/Extra.v`,
+  and `irrId`, headline theorems. The inversion by the head of a weak-head
+  normal type is `LibLogRel/LogRelInversion.v`, with the heads the
+  inductive `TypeHead` and the class `TypeHeadLaws`, whose function
+  `tyHeadOf` each system's `Inversion.v` defines by matching on its
+  `isType`, so that inversions still compute on its constructors; each
+  system keeps `invLRU` to `invLRId`, which use its untyped reduction's
+  reflexivity. A class that mentions the logical relation would not
+  do: a section variable has one universe instance, and irrelevance
+  uses the relation at several. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
