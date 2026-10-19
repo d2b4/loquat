@@ -646,6 +646,7 @@ theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v
 theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v
 theories/MLTTSigmaId_WeakJ/Fundamental/CasesId.v
 theories/MLTTSigmaId_WeakJ/Fundamental/Fundamental.v
+theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/PropertiesDefinition.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v
@@ -655,6 +656,8 @@ theories/MLTTSigmaId_WeakJ/TypingProperties/ConvCtx.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/TypeInjectivity.v
 theories/MLTTSigmaId_WeakJ/TypingProperties/SubjectReduction.v
+theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationInstance.v
+theories/MLTTSigmaId_WeakJ/TypingProperties/Normalisation.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

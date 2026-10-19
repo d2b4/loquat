@@ -845,6 +845,7 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Fundamental/CasesSig.v` | adapted | `MLTTSigmaId/Fundamental/CasesSig.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Fundamental/CasesId.v` | adapted | `MLTTSigmaId/Fundamental/CasesId.v`, with the cases of `tIdElimComp` (`FundTmIdElimComp`, `FundTmEqIdElimComp`) in place of `FundTmEqIdElimRefl` |
 | `MLTTSigmaId_WeakJ/Fundamental/Fundamental.v` | adapted | `MLTTSigmaId/Fundamental/Fundamental.v`, with the cases of `tIdElimComp` in place of J's computation rule |
+| `MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v`, from LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/TypingProperties/PropertiesDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/PropertiesDefinition.v`, from LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/TypingProperties/Substitution.v` | adapted | `MLTTSigmaId/TypingProperties/Substitution.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`; the instance `TypingSubstLogRel`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v` | ported | `MLTTSigmaId/TypingProperties/SubstConsequences.v`, from LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`; unchanged but for its imports |
@@ -854,6 +855,8 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v` | adapted | `MLTTSigmaId/TypingProperties/TypeConstructors.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/TypingProperties/TypeInjectivity.v` | ported | `MLTTSigmaId/TypingProperties/TypeInjectivity.v`, from LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/TypingProperties/SubjectReduction.v` | adapted | `MLTTSigmaId/TypingProperties/SubjectReduction.v`, from the same file; the cases of J removed |
+| `MLTTSigmaId_WeakJ/TypingProperties/NormalisationInstance.v` | adapted | `MLTTSigmaId/TypingProperties/NormalisationInstance.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`; J's reduction removed, the neutral conversion of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/TypingProperties/Normalisation.v` | adapted | `MLTTSigmaId/TypingProperties/Normalisation.v`, from the same file; unchanged but for its imports |
 
 ## Audit
 

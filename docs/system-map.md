@@ -331,7 +331,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | absent | absent | n/a | absent |
+| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
@@ -749,6 +749,14 @@ Notes.
   rule and gain the cases of `tIdElimComp`: its type is well formed,
   and both sides of its congruence have that type. J has no reduction,
   so subject reduction has no case for it.
+- D2-W's Norm is weak-head normalisation, as D2's: every well-typed
+  term and every well-formed type reduces to a weak-head normal form
+  (`TypingProperties/Normalisation.v`, `_tm_norm`, `_ty_norm`), by the
+  fundamental lemma at the generic instance whose conversion only asks
+  that both sides normalise (`NormalisationInstance.v`). That instance
+  is D2's without J's reductions; J and `tIdElimComp` are neutral
+  whatever their arguments, so their neutral conversion holds at once.
+  Deep normalisation waits on algorithmic conversion (Dec).
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
