@@ -211,7 +211,7 @@ Section GenericTyping.
   Class ConvTypeProperties :=
   {
     convty_el {Γ l a a'} : [Γ |- a ≅ a' : U l] -> [Γ |- tEl a ≅ tEl a'] ;
-    convty_equiv {Γ} :: PER (conv_type Γ) ;
+    convty_equiv {Γ : context} :: PER (conv_type Γ) ;
     convty_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
       [|- Δ ] -> [Γ |- A ≅ B] -> [Δ |- A⟨ρ⟩ ≅ B⟨ρ⟩] ;
     convty_exp {Γ A A' B B'} :
@@ -248,7 +248,7 @@ Section GenericTyping.
 
   Class ConvTermProperties :=
   {
-    convtm_equiv {Γ A} :: PER (conv_term Γ A) ;
+    convtm_equiv {Γ : context} {A} :: PER (conv_term Γ A) ;
     convtm_conv {Γ t u A A'} : [Γ |- t ≅ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ≅ u : A'] ;
     convtm_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
       [|- Δ ] -> [Γ |- t ≅ u : A] -> [Δ |- t⟨ρ⟩ ≅ u⟨ρ⟩ : A⟨ρ⟩] ;

@@ -26,7 +26,7 @@ Section GenericTyping.
 
   Class ConvNeuProperties :=
   {
-    convneu_equiv {Γ A} :: PER (conv_neu_ty Γ A) ;
+    convneu_equiv {Γ : context} {A} :: PER (conv_neu_ty Γ A) ;
     convneu_conv {Γ t u A A'} : [Γ |- t ~ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ~ u : A'] ;
     convneu_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
       [|- Δ ] -> [Γ |- t ~ u : A] -> [Δ |- t⟨ρ⟩ ~ u⟨ρ⟩ : A⟨ρ⟩] ;
@@ -60,7 +60,7 @@ Section GenericTyping.
     redty_refl {Γ A} :
       [ Γ |- A] ->
       [Γ |- A ⤳* A] ;
-    redty_trans {Γ} ::
+    redty_trans {Γ : context} ::
       Transitive (red_ty Γ) ;
   }.
 
@@ -107,7 +107,7 @@ Section GenericTyping.
     redtm_refl {Γ A t } :
       [ Γ |- t : A] ->
       [Γ |- t ⤳* t : A] ;
-    redtm_trans {Γ A} ::
+    redtm_trans {Γ : context} {A} ::
       Transitive (red_tm Γ A) ;
   }.
 

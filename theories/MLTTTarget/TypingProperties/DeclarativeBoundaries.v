@@ -203,7 +203,7 @@ Proof.
   + now econstructor.
 Qed.
 
-#[export] Instance RedTermTrans Γ A : Transitive (red_tm Γ A).
+#[export] Instance RedTermTrans (Γ : context) A : Transitive (red_tm Γ A).
 Proof.
   intros t u r [] []; split.
   + assumption.
@@ -211,7 +211,7 @@ Proof.
   + now eapply TermTrans.
 Qed.
 
-#[export] Instance RedTypeTrans Γ : Transitive (red_ty Γ).
+#[export] Instance RedTypeTrans (Γ : context) : Transitive (red_ty Γ).
 Proof.
   intros t u r [] []; split.
   + assumption.

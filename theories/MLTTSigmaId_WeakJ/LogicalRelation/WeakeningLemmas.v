@@ -220,4 +220,4 @@ Section Weakenings.
 
 End Weakenings.
 
-Arguments kripke {ta H H0 H1 H2 H3 H4 H5 H6 Γ l A B} RAB.
+Arguments kripke {ta _ _ _ _ _ _ _ _ Γ l A B} RAB.

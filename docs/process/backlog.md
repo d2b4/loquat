@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 5 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 6 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -65,7 +65,12 @@ map leaves open. Remove a line when the work it names lands.
   and instance resolution; `context` is an abbreviation of `list term`,
   and the lemmas used in rewriting are named for each system's terms
   by abbreviations, since rewriting with a lemma whose instances are
-  undetermined finds no match. Next: what is left of
+  undetermined finds no match. The judgment classes and their
+  notations are `LibLogRel/JudgmentNotations.v`, each class taking the
+  terms as a parameter and named for them in each system's
+  `Notations.v`; a field `Transitive (red_tm Γ A)` needs `Γ : context`
+  written, or the relation's universe is not lowered to `Set`. Next:
+  `NotationsLogRel.v`, which mentions no terms. What is left of
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors, substitution or AutoSubst tactics, and the files after
   them need the typing judgments made generic.

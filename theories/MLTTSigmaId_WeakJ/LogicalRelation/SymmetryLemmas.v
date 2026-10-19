@@ -241,4 +241,4 @@ Section Symmetry.
 
 End Symmetry.
 
-Arguments sym {ta H H0 H1 H2 H3 H4 H5 H6 Γ l A B} R.
+Arguments sym {ta _ _ _ _ _ _ _ _ Γ l A B} R.

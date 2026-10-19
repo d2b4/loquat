@@ -183,7 +183,7 @@ Section Definitions.
 
   (** Algorithmic typing is a parametrised by *any* conversion, so that we can use both typed and
     untyped conversion. *)
-  Context `{ConvType}.
+  Context {ta : tag} `{ConvType ta}.
 
   (** **** Type well-formation *)
   Inductive WfTypeAlg : context -> term -> Type :=
