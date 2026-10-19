@@ -41,7 +41,9 @@ Module DeclarativeTypingProperties.
   Import WeakDeclarativeTypingProperties.
 
   #[export] Existing Instance WfCtxDeclProperties.
+  #[export] Existing Instance WfTypeBaseDeclProperties.
   #[export] Existing Instance WfTypeDeclProperties.
+  #[export] Existing Instance TypingBaseDeclProperties.
   #[export] Existing Instance TypingDeclProperties.
   #[export] Existing Instance ConvTypeBaseDeclProperties.
   #[export] Existing Instance ConvTypeDeclProperties.

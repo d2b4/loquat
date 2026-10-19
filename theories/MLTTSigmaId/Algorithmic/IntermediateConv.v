@@ -60,17 +60,22 @@ Module IntermediateConvProperties.
     1-4: intros * [] ; gen_typing.
   Qed.
 
+  #[export, refine] Instance WfTypeBaseIntProperties : WfTypeBaseProperties bni := {}.
+  Proof.
+    all: unfold_bni ; gen_typing.
+  Qed.
+
   #[export, refine] Instance WfTypeIntProperties : WfTypeProperties (ta := bni) := {}.
   Proof.
     all: unfold_bni ; gen_typing.
   Qed.
 
-  #[export, refine] Instance TypingIntProperties
+  #[export, refine] Instance TypingBaseIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    TypingProperties (ta := bni) := {}.
+    TypingBaseProperties bni := {}.
   Proof.
     all: unfold_bni.
-    1-18: gen_typing.
+    1: gen_typing.
     - intros * ? [].
       econstructor ; tea.
       symmetry.
@@ -78,6 +83,14 @@ Module IntermediateConvProperties.
     - intros * ? [].
       econstructor ; tea.
       now eapply algo_conv_sound in bun_conv_ty.
+  Qed.
+
+  #[export, refine] Instance TypingIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    TypingProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
+    all: gen_typing.
   Qed.
 
   #[export, refine] Instance ConvTypeBaseIntProperties

@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 25 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 26 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -111,7 +111,10 @@ map leaves open. Remove a line when the work it names lands.
   and `ConvTermProperties` are the classes `ConvNeuBaseProperties`,
   `ConvTypeBaseProperties` (with the universe as an implicit argument)
   and `ConvTermBaseProperties` of `LibLogRel/ConvNeuBaseProperties.v`,
-  `ConvTypeBaseProperties.v` and `ConvTermBaseProperties.v`. What is left of
+  `ConvTypeBaseProperties.v` and `ConvTermBaseProperties.v`, and those
+  of `WfTypeProperties` and `TypingProperties` are the classes
+  `WfTypeBaseProperties` and `TypingBaseProperties` of
+  `LibLogRel/TypingBaseProperties.v`. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term

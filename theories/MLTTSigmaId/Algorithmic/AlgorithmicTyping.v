@@ -69,24 +69,47 @@ Module AlgorithmicTypingTyProperties.
       now apply algo_typing_sound.
   Qed.
 
-  #[export, refine] Instance WfTypeAlgProperties
+  #[export, refine] Instance WfTypeBaseAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
-    WfTypeProperties (ta := bn) := {}.
+    WfTypeBaseProperties bn := {}.
   Proof.
     all: cycle -1.
     1: intros; now eapply algo_typing_small_large.
     1: intros_bn; eapply algo_typing_wk ; tea ; intros ; now eapply algo_conv_wk.
-    1-3: intros_bn; now econstructor.
+    1: intros_bn; now econstructor.
+  Qed.
+
+  #[export, refine] Instance WfTypeAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    WfTypeProperties (ta := bn) := {}.
+  Proof.
+    1-2: intros_bn; now econstructor.
     intros_bn; econstructor; tea; econstructor ; tea; now eapply ty_conv_compl.
+  Qed.
+
+  #[export, refine] Instance TypingBaseAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    TypingBaseProperties bn := {}.
+  Proof.
+    - intros_bn.
+      + now eapply algo_typing_wk; tea ; intros ; now eapply algo_conv_wk.
+      + gen_typing.
+    - intros_bn.
+      1: eassumption.
+      etransitivity ; tea.
+      symmetry.
+      eapply RedConvTyC, subject_reduction_type ; tea.
+      now eapply algo_typing_sound.
+    - intros_bn.
+      1: eassumption.
+      etransitivity ; tea.
+      now eapply algo_conv_sound in bun_conv_ty.
   Qed.
 
   #[export, refine] Instance TypingAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
     TypingProperties (ta := bn) := {}.
   Proof.
-    - intros_bn.
-      + now eapply algo_typing_wk; tea ; intros ; now eapply algo_conv_wk.
-      + gen_typing.
     - intros_bn.
       + now econstructor.
       + constructor.
@@ -194,16 +217,6 @@ Module AlgorithmicTypingTyProperties.
         all: now eapply ty_conv_compl.
       + econstructor; eapply typing_subst2; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
-    - intros_bn.
-      1: eassumption.
-      etransitivity ; tea.
-      symmetry.
-      eapply RedConvTyC, subject_reduction_type ; tea.
-      now eapply algo_typing_sound.
-    - intros_bn.
-      1: eassumption.
-      etransitivity ; tea.
-      now eapply algo_conv_sound in bun_conv_ty.
   Qed.
 
 End AlgorithmicTypingTyProperties.

@@ -35,14 +35,19 @@ Module WeakDeclarativeTypingProperties.
     all: boundary.
   Qed.
 
-  #[export, refine] Instance WfTypeDeclProperties : WfTypeProperties (ta := de) := {}.
+  #[export, refine] Instance WfTypeBaseDeclProperties : WfTypeBaseProperties de := {}.
   Proof.
     all: try now econstructor.
     - intros.
       now eapply typing_wk.
   Qed.
 
-  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  #[export, refine] Instance WfTypeDeclProperties : WfTypeProperties (ta := de) := {}.
+  Proof.
+    all: now econstructor.
+  Qed.
+
+  #[export, refine] Instance TypingBaseDeclProperties : TypingBaseProperties de := {}.
   Proof.
     all: try (intros; now econstructor).
     - intros.
@@ -50,6 +55,11 @@ Module WeakDeclarativeTypingProperties.
     - intros.
       econstructor ; tea.
       now apply TypeSym, RedConvTyC.
+  Qed.
+
+  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  Proof.
+    all: intros; now econstructor.
   Qed.
 
   #[export, refine] Instance ConvTypeBaseDeclProperties : ConvTypeBaseProperties de := {}.

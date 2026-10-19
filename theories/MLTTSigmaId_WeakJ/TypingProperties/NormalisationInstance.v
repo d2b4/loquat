@@ -82,7 +82,17 @@ Module NfTyping.
   all: try constructor.
   Qed.
 
+  #[export, refine] Instance WfTypeBaseNfProperties : WfTypeBaseProperties nf := {}.
+  Proof.
+  all: try constructor.
+  Qed.
+
   #[export, refine] Instance WfTypeNfProperties : WfTypeProperties (ta := nf) := {}.
+  Proof.
+  all: try constructor.
+  Qed.
+
+  #[export, refine] Instance TypingBaseNfProperties : TypingBaseProperties nf := {}.
   Proof.
   all: try constructor.
   Qed.
