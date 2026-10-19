@@ -461,3 +461,12 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Id.IdValidU.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Id.reflValid.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.IdElim.IdElimValid.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.IdElim.IdElimCompValid.
+
+From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Fundamental.
+From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Substitution.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.Fundamental.Fundamental.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.Fundamental.Fundamental_subst_conv.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.tm_subst.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.tm_conv_subst.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Fundamental.CasesId.FundTmEqIdElimComp.

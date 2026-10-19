@@ -839,6 +839,13 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/Validity/Introductions/SigmaPair.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Id.v` | adapted | `MLTTSigmaId/Validity/Introductions/Id.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/IdElim.v` | adapted | `MLTTSigmaId/Validity/Introductions/IdElim.v`, with the validity of `tIdElimComp` in place of J's computation rule |
+| `MLTTSigmaId_WeakJ/Fundamental/Definitions.v` | adapted | `MLTTSigmaId/Fundamental/Definitions.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Fundamental/Cases.v` | adapted | `MLTTSigmaId/Fundamental/Cases.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Fundamental/CasesConv.v` | adapted | `MLTTSigmaId/Fundamental/CasesConv.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Fundamental/CasesSig.v` | adapted | `MLTTSigmaId/Fundamental/CasesSig.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Fundamental/CasesId.v` | adapted | `MLTTSigmaId/Fundamental/CasesId.v`, with the cases of `tIdElimComp` (`FundTmIdElimComp`, `FundTmEqIdElimComp`) in place of `FundTmEqIdElimRefl` |
+| `MLTTSigmaId_WeakJ/Fundamental/Fundamental.v` | adapted | `MLTTSigmaId/Fundamental/Fundamental.v`, with the cases of `tIdElimComp` in place of J's computation rule |
+| `MLTTSigmaId_WeakJ/TypingProperties/Substitution.v` | adapted | `MLTTSigmaId/TypingProperties/Substitution.v` as first written (commit `2dd4c7d`), the four lemmas of `TypingSubstLogRel`, unchanged but for its imports |
 
 ## Audit
 
