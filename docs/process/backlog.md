@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 36 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 37 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -159,7 +159,11 @@ map leaves open. Remove a line when the work it names lands.
   return the constructor itself, so the elaborated terms are those an
   abbreviation would give, and the systems write `LogRel@{i j k l}`
   with the library's name unchanged; the folding lemmas stay in the
-  systems, `redTyRecFwd` being a headline theorem. What is left of
+  systems, `redTyRecFwd` being a headline theorem. The records
+  `PolyRed` and `ParamRedTy` of `Helper.v`, with `PiRedTy`, `SigRedTy`,
+  `LRPi'` and `LRSig'`, are `LibLogRel/LogRelHelper.v` in the same way;
+  each system's `Helper.v` keeps `instKripke`, the notations for terms
+  at Π and Σ types and the access to weak-head normal forms. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
