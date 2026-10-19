@@ -9,8 +9,9 @@
     IdRedTmEq, IdPropEq and LRId', is generic over the terms and comes
     from LibLogRel.LogRelHelperId, which this file re-exports, and the
     access to weak-head normal forms of the reducibility of Σ and
-    identity types comes from LibLogRel.LogRelWhRedTyHelper, which
-    Helper.v re-exports. The rest of that file is in
+    identity types and of terms at them comes from
+    LibLogRel.LogRelWhRedTyHelper and LibLogRel.LogRelWhRedTmHelper,
+    which Helper.v re-exports. The rest of that file is in
     MLTTSigmaId.LogicalRelation.Definition.Helper.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
@@ -38,16 +39,6 @@ Module SigRedTy.
   Include ParamRedTyPack.
 End SigRedTy.
 
-Instance SigRedTmWhRed `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Σ<l> A ≅ B])
-  : WhRedTm Γ (outTyL ΠA) (SigRedTm ΠA) := fun t Rt => SigRedTmEq.whred Rt.
-
-#[program]
-Instance SigRedTmWhRedRel `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Σ<l> A ≅ B])
-  : WhRedTmRel Γ (outTyL ΠA) (SigRedTmEq ΠA) :=
-  {| whredtmL := fun t u Rtu => SigRedTmEq.whredL Rtu ;
-     whredtmR := fun t u Rtu => SigRedTmEq.whredR Rtu ; |}.
-Next Obligation. now destruct h. Qed.
-
 Module IdRedTy.
 
   Definition outTy `{GenericTypingProperties} {l Γ A B} (IA : IdRedTy Γ l A B) := IdRedTyPack.outTy (IdRedTy.toPack IA).
@@ -55,10 +46,3 @@ Module IdRedTy.
 End IdRedTy.
 
 Arguments IdRedTy.outTy _ /.
-
-#[program]
-Instance IdRedTmWhRedRel `{GenericTypingProperties} {Γ l A B} (IA : [Γ ||-Id<l> A ≅ B])
-  : WhRedTmRel Γ (IdRedTy.outTy IA) (IdRedTmEq IA) :=
-  {| whredtmL := fun t u Rtu => IdRedTmEq.whredL Rtu ;
-     whredtmR := fun t u Rtu => IdRedTmEq.whredR Rtu ; |}.
-Next Obligation. now destruct h. Qed.

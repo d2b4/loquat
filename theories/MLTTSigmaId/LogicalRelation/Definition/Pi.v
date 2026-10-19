@@ -7,7 +7,9 @@
     theories/LogicalRelation/Definition/Pi.v at commit 9ca549d.
     The definitions are generic over the terms and come from
     LibLogRel.LogRelPi, which this file re-exports; they are named
-    here for this system's Π, λ and application.
+    here for this system's Π, λ and application. The access to weak-head normal forms of
+    the reducibility of terms at Π types is generic too and comes from
+    LibLogRel.LogRelWhRedTmHelper, which Helper.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -43,28 +45,3 @@ Notation PiRedTm :=
 Notation PiRedTmEq :=
   (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)
     (App := tApp)).
-
-Module PiRedTmEq.
-
-  Import PiRedTyPack.
-
-  Definition whred `{GenericTypingProperties}
-    {Γ : context} {A B} {ΠA : PiRedTyPack Γ A B} {t : term} :
-    PiRedTm ΠA t -> [Γ |- t ↘  outTy ΠA].
-  Proof.
-    intros [?? isfun]; econstructor; tea; destruct isfun.
-    1: gtyping.
-    constructor; now eapply convneu_whne.
-  Defined.
-
-  Definition whredL `{GenericTypingProperties}
-    {Γ : context} {A B} {ΠA : PiRedTyPack Γ A B} {t u : term} :
-    PiRedTmEq ΠA t u -> [Γ |- t ↘  outTy ΠA].
-  Proof. intros []; now eapply whred. Defined.
-
-  Definition whredR `{GenericTypingProperties}
-    {Γ : context} {A B} {ΠA : PiRedTyPack Γ A B} {t u : term} :
-    PiRedTmEq ΠA t u -> [Γ |- u ↘  outTy ΠA].
-  Proof. intros []; now eapply whred. Defined.
-
-End PiRedTmEq.

@@ -6,9 +6,11 @@
     theories/LogicalRelation/Definition/Nat.v at commit 9ca549d.
     The definitions are generic over the terms and come from
     LibLogRel.LogRelNat, which this file re-exports; they are named
-    here for this system's natural numbers. The access to weak-head normal forms of the
-    reducibility of types is generic too and comes from
-    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
+    here for this system's natural numbers. The access to weak-head
+    normal forms of the reducibility of types is generic too and comes
+    from LibLogRel.LogRelWhRedTy, which Prelude.v re-exports, and that
+    of terms from LibLogRel.LogRelWhRedTmHelper, which Helper.v
+    re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -61,22 +63,6 @@ Section NatRedTmEq.
       all: eapply convneu_whne; eassumption + now symmetry.
     Defined.
 
-    Definition whnfL {t u} : NatPropEq Γ t u -> whnf t.
-    Proof. intros []%NatPropEq_isNat; now eapply isNat_whnf. Qed.
-
-    Definition whnfR {t u} : NatPropEq Γ t u -> whnf u.
-    Proof. intros []%NatPropEq_isNat; now eapply isNat_whnf. Qed.
-
-    Definition whredL {t u} : NatRedTmEq Γ t u -> [Γ |- t ↘ tNat].
-    Proof.
-      intros []; econstructor; tea; now eapply whnfL.
-    Defined.
-
-    Definition whredR {t u} : NatRedTmEq Γ t u -> [Γ |- u ↘ tNat].
-    Proof.
-      intros []; econstructor; tea; now eapply whnfR.
-    Defined.
-
   End Def.
 
 Let _NatRedEqInductionType :=
@@ -105,11 +91,3 @@ End NatRedTmEq.
 Export NatRedTmEq(NatRedEqInduction, NatPropEq_isNat).
 
 Notation "[ Γ ||-Nat t ≅ u :Nat]" := (NatRedTmEq Γ t u).  (* (at level 0, Γ, t, u, A, RA at level 50). *)
-
-#[program]
-Instance NatRedTmEqWhRed `{GenericTypingProperties} {Γ} : WhRedTmRel Γ tNat (NatRedTmEq Γ) :=
-  {| whredtmL := fun t u Rtu => NatRedTmEq.whredL Rtu ;
-    whredtmR := fun t u Rtu => NatRedTmEq.whredR Rtu |}.
-Next Obligation.
-  now destruct h.
-Qed.

@@ -7,7 +7,9 @@
     theories/LogicalRelation/Definition/Sig.v at commit 9ca549d.
     The definitions are generic over the terms and come from
     LibLogRel.LogRelSig, which this file re-exports; they are named
-    here for this system's Σ, pairs and projections.
+    here for this system's Σ, pairs and projections. The access to weak-head normal forms of
+    the reducibility of terms at Σ types is generic too and comes from
+    LibLogRel.LogRelWhRedTmHelper, which Helper.v re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -43,29 +45,3 @@ Notation SigRedTm :=
 Notation SigRedTmEq :=
   (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig) (Pair := tPair)
     (Fst := tFst) (Snd := tSnd)).
-
-Module SigRedTmEq.
-
-  Lemma whnf `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t} :
-    forall (red : SigRedTm ΣA t), whnf (LogRelSig.SigRedTmEq.nf red).
-  Proof.
-    intros [? ? ispair]; simpl; destruct ispair; constructor; tea.
-    now eapply convneu_whne.
-  Qed.
-
-  Definition whred `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t} :
-    SigRedTm ΣA t -> [Γ |- t ↘  SigRedTyPack.outTy ΣA].
-  Proof.
-    intros [?? ispair]; econstructor; tea.
-    destruct ispair; constructor; now eapply convneu_whne.
-  Defined.
-
-  Definition whredL `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t u} :
-    SigRedTmEq ΣA t u -> [Γ |- t ↘  SigRedTyPack.outTy ΣA ].
-  Proof. intros []; now eapply whred. Defined.
-
-  Definition whredR `{GenericTypingProperties} {Γ A B} {ΣA : SigRedTyPack Γ A B} {t u} :
-    SigRedTmEq ΣA t u -> [Γ |- u ↘  SigRedTyPack.outTy ΣA ].
-  Proof. intros []; now eapply whred. Defined.
-
-End SigRedTmEq.

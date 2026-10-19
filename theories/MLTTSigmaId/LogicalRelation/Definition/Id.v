@@ -7,7 +7,9 @@
     theories/LogicalRelation/Definition/Id.v at commit 9ca549d.
     The records and IdPropEq are generic over the terms and come from
     LibLogRel.LogRelId, which this file re-exports; they are named here
-    for this system's identity type and reflexivity.
+    for this system's identity type and reflexivity. The access to weak-head normal forms of
+    the reducibility of terms at identity types is generic too and comes from
+    LibLogRel.LogRelWhRedTmHelper, which Helper.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -53,18 +55,6 @@ Section Def.
     intros [|?? []]; split; constructor.
     all: eapply convneu_whne; eassumption + now symmetry.
   Defined.
-
-  Definition whnfL {t u} : IdPropEq IA t u -> whnf t.
-  Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
-
-  Definition whnfR {t u} : IdPropEq IA t u -> whnf u.
-  Proof. intros []%IdPropEq_isId ; now eapply isId_whnf. Qed.
-
-  Definition whredL {t u} : IdRedTmEq IA t u -> [Γ |- t ↘ IdRedTyPack.outTy IA].
-  Proof. intros []; econstructor; tea; now eapply whnfL. Defined.
-
-  Definition whredR {t u} : IdRedTmEq IA t u -> [Γ |- u ↘ IdRedTyPack.outTy IA].
-  Proof. intros []; econstructor; tea; now eapply whnfR. Defined.
 End Def.
 End IdRedTmEq.
 

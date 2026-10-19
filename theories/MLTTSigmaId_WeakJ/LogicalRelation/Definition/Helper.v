@@ -10,16 +10,18 @@
     LibLogRel.LogRelHelper, which this file re-exports. The access to
     weak-head normal forms of the reducibility of Π, Σ and identity
     types is generic too and comes from LibLogRel.LogRelWhRedTyHelper,
-    which this file re-exports; that for terms at Σ types and identity
-    types is in MLTTSigmaId_WeakJ.LogicalRelation.Definition.HelperSigId,
-    and that for terms at the universe, URedTmEqWhRedRel, is in
-    LibLogRel.LogRelWhRedTm.
+    which this file re-exports, and that of terms at them and at the
+    natural numbers comes from LibLogRel.LogRelWhRedTmHelper, which
+    this file also re-exports and whose facts of weak-head normal
+    terms, the instance WhTermLaws_term, are given here; that for terms
+    at the universe, URedTmEqWhRedRel, is in LibLogRel.LogRelWhRedTm.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude, .Ne,
     .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def,
-    LibLogRel.LogRelHelper, LibLogRel.LogRelWhRedTyHelper, Stdlib.
+    LibLogRel.LogRelHelper, LibLogRel.LogRelWhRedTyHelper,
+    LibLogRel.LogRelWhRedTmHelper, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -30,11 +32,19 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude Ne Universe Poly
   Pi Sig Nat Empty Id Def.
-From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper.
+From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper
+  LogRelWhRedTmHelper.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
+
+(** The facts of this system's weak-head normal terms that the access
+    to weak-head normal forms of LibLogRel.LogRelWhRedTmHelper uses. *)
+#[export] Instance WhTermLaws_term : WhTermLaws whnf :=
+  {| whnf_Lam _ _ := whnf_tLambda ; whnf_Zero := whnf_tZero ;
+     whnf_Succ _ := whnf_tSucc ; whnf_Pair _ _ _ _ := whnf_tPair ;
+     whnf_Refl _ _ := whnf_tRefl |}.
 
 Lemma instKripke `{GenericTypingProperties} {Γ A B l} (wfΓ : [|-Γ])
   (h : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ B⟨ρ⟩]) : [Γ ||-<l> A ≅ B].
@@ -50,13 +60,3 @@ Notation "[ Γ ||-Σ t ≅ u : A | ΣA ]" := (LogRelSig.SigRedTmEq.SigRedTmEq (t
 Module PiRedTy.
   Include ParamRedTyPack.
 End PiRedTy.
-
-Instance PiRedTmWhRed `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Π<l> A ≅ B])
-  : WhRedTm Γ (outTyL ΠA) (PiRedTm ΠA) := fun t Rt => PiRedTmEq.whred Rt.
-
-#[program]
-Instance PiRedTmWhRedRel `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Π<l> A ≅ B])
-  : WhRedTmRel Γ (outTyL ΠA) (PiRedTmEq ΠA) :=
-  {| whredtmL := fun t u Rtu => PiRedTmEq.whredL Rtu ;
-     whredtmR := fun t u Rtu => PiRedTmEq.whredR Rtu ; |}.
-Next Obligation. now destruct h. Qed.
