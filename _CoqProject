@@ -680,6 +680,8 @@ theories/MLTTSigmaId_WeakJ/Algorithmic/ConvWeakening.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/ConvProperties.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/ConvConv.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/ConvConvAlgo.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/ConvSymmetry.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/ConvTransitivity.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

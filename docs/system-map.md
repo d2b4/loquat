@@ -785,8 +785,10 @@ Notes.
   neutral output type is unique (`ConvWeakening.v`, `ConvProperties.v`,
   `ConvConv.v`, `ConvConvAlgo.v`); J's case needs no classification of
   its last argument, so D2's `idElimConv` is left out of
-  `TypingProperties/WhClassification.v`. Symmetry and transitivity of
-  algorithmic conversion are next.
+  `TypingProperties/WhClassification.v`. Bundled algorithmic conversion
+  is symmetric and transitive across convertible contexts
+  (`ConvSymmetry.v`, `ConvTransitivity.v`). Completeness of algorithmic
+  conversion is next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

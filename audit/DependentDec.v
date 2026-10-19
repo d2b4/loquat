@@ -331,3 +331,8 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvProperties.algo_conv_
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvProperties.algo_conv_tm_ty.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvConv.bundled_conv_conv.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvConvAlgo.algo_conv_conv.
+
+From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require ConvSymmetry ConvTransitivity.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvSymmetry.algo_conv_sym.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvTransitivity.algo_conv_trans.
