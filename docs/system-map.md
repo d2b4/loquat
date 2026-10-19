@@ -665,7 +665,16 @@ Notes.
   `algo_wf_ty_complete_closed`, `algo_infer_complete_closed`,
   `algo_check_complete_closed`); so types are unique up to conversion
   (`type_uniqueness`). Deep normalisation follows (Norm above), which
-  the checker's conversion decision recurses on. The checker is next.
+  the checker's conversion decision recurses on. The checker is
+  written as D1's, a decision procedure into a sum type defined by
+  recursion on the derivation that LogRel-Coq's termination proof
+  inducts on. Conversion is done: typed algorithmic conversion between
+  well-typed sides is decided by recursion on deep normalisation of the
+  left side, pairs by deciding their projections and J by deciding its
+  scrutinee, motive and branch, and so is declarative conversion
+  (`Checker/DecisionBasics.v`, `ConvDecision.v`,
+  `ConvDecisionClosed.v`, `conv_ty_dec_closed`, `conv_tm_dec_closed`).
+  Type checking is next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

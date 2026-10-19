@@ -588,6 +588,9 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Algorithmic/AlgorithmicInstance.v` | adapted | The same module from `RedTermAlgProperties`; the module exports `AlgorithmicTypingTyProperties` |
 | `MLTTSigmaId/Algorithmic/TypingCompleteness.v` | written | The closed completeness theorems, following LogRel-Coq `theories/Decidability.v` at `9ca549d`, which takes the same instances; `type_uniqueness` adapted from the end of `theories/Algorithmic/AlgorithmicTypingProperties.v` |
 | `MLTTSigmaId/Algorithmic/DeepNormalisation.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`, its sections `AlgoConvNorm` and `CompleteNormalisation`; the closed corollaries `dnorm_tm_closed` and `dnorm_ty_closed` written here |
+| `MLTTSigmaId/Checker/DecisionBasics.v` | written | The type of decisions and the tactic refuting mismatched conversions written here; the uniqueness of neutral types restates the use of `dnf_det` and `algo_conv_dnorm` in LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d`, section `ConversionTerminates` |
+| `MLTTSigmaId/Checker/ConvDecision.v` | written | LogRel-Coq `theories/Checkers/Functions.v` at `9ca549d`, its conversion functions, and `theories/Checkers/Termination.v`, its section `ConversionTerminates`; the decision is defined by the induction on deep normalisation that the termination proof uses, without the partial-function monad; the cases of Σ and identity types written here as D1's cases |
+| `MLTTSigmaId/Checker/ConvDecisionClosed.v` | written | The decisions for well-typed sides, combining the decision with soundness and completeness as LogRel-Coq `theories/Decidability.v` at `9ca549d` does for type checking |
 
 ## Audit
 

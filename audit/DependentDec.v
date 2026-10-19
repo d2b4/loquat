@@ -258,3 +258,14 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_wf_ty_c
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_infer_complete_closed.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.algo_check_complete_closed.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingCompleteness.type_uniqueness.
+
+From Loquat.MLTTSigmaId.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTTSigmaId.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTTSigmaId.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTTSigmaId.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.conv_ty_dec_closed.
+Print Assumptions Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.conv_tm_dec_closed.

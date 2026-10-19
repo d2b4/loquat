@@ -441,6 +441,9 @@ theories/MLTTSigmaId/Algorithmic/AlgorithmicTyping.v
 theories/MLTTSigmaId/Algorithmic/AlgorithmicInstance.v
 theories/MLTTSigmaId/Algorithmic/TypingCompleteness.v
 theories/MLTTSigmaId/Algorithmic/DeepNormalisation.v
+theories/MLTTSigmaId/Checker/DecisionBasics.v
+theories/MLTTSigmaId/Checker/ConvDecision.v
+theories/MLTTSigmaId/Checker/ConvDecisionClosed.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v
