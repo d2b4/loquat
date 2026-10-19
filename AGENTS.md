@@ -29,8 +29,12 @@ work by others, and each file's header credits the work it follows.
 - To compare techniques: `docs/experiments/`. Systems may differ in
   binder representation and proof technique (`docs/vision.md`,
   "Discovery over uniformity").
-- To compile one file:
-  `opam exec --switch=. -- rocq compile -Q theories Loquat theories/<path>.v`
+- To build one file:
+  `opam exec --switch=. -- dune build theories/<path>.vo`. Never run
+  `rocq compile` on a file under `theories/` or `audit/`: a `.vo` or
+  `.glob` next to a source stops the dune build. Compile scratch copies
+  in a temporary directory outside the repository, with the flags in
+  `_CoqProject` and its `_build` path made absolute.
 
 ## Rules that apply everywhere
 
@@ -45,8 +49,9 @@ work by others, and each file's header credits the work it follows.
   ladder) and must depend
   on no axioms (`Print Assumptions` reports "Closed under the global
   context"); `make verify` checks this.
-- Every new `.v` file needs a `(** ... *)` header, an entry in
-  `_CoqProject`, and a row in `docs/sources/ledger.md`. The header
+- Every new `.v` file needs a `(** ... *)` header and a row in
+  `docs/sources/ledger.md`; dune builds every `.v` file under
+  `theories/`, so it needs no list entry. The header
   credits its source ("Written here, following …" or "Adapted from …")
   and names its system, dependencies and license
   (`docs/standards/file-layout.md`). A new source passes the license
@@ -55,7 +60,7 @@ work by others, and each file's header credits the work it follows.
 - Run `make verify` before committing. It runs the toolchain pin check,
   the full build, `scripts/check_standards.sh` and
   `scripts/check_assumptions.sh`.
-- Do not edit `_opam/`, `Makefile.rocq` or `loquat.opam.locked` by
+- Do not edit `_opam/`, `_build/` or `loquat.opam.locked` by
   hand. Change `loquat.opam`, then run `make setup` and `make lock`.
 - Never kill Rocq processes by pattern (`pkill -f rocq`). Other
   repositories on the same machine compile Rocq too; stop only a
@@ -65,4 +70,6 @@ work by others, and each file's header credits the work it follows.
 
 Prefer stepping through proofs with coq-lsp (installed in `./_opam`)
 over blind compile-edit cycles. The editor or MCP client must pick up
-`_CoqProject` from the repository root.
+`_CoqProject` from the repository root; it points coq-lsp at dune's
+compiled files in `_build/default/theories`, so build a changed
+dependency with dune before checking a file that imports it.
