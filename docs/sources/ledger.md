@@ -233,9 +233,11 @@ Binary session types as classical processes. All files written here on
 ## LibLogRel
 
 The library of LogRel-Coq's files that do not mention terms, shared by
-D1 to D5 and D2-W. The files were written as part of D1 (section MLTT
-below, whose common changes apply to them) and moved here unchanged on
-2026-10-19. Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+D1 to D5 and D2-W. The first eight files below were written as part of
+D1 (section MLTT, whose common changes apply to them) and moved here
+unchanged on 2026-10-19; the last two were moved out of the five copies
+of `Syntax/Weakening.v` and `Syntax/Sections.v` the same day.
+Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
 Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 <https://github.com/CoqHott/logrel-coq>, MIT, at commit
 `9ca549d553bd41a6c00efb0655d23fa9a8dabd48` (2025-05-13); notice in
@@ -252,6 +254,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/AutoSubst/core.v` | adapted | LogRel-Coq `theories/AutoSubst/core.v` at `9ca549d`, the Autosubst 2 support library (Stark, Schäfer and Kaiser, CPP 2019) |
 | `LibLogRel/AutoSubst/unscoped.v` | adapted | LogRel-Coq `theories/AutoSubst/unscoped.v` at `9ca549d`, the Autosubst 2 support library |
 | `LibLogRel/Syntax/BasicAst.v` | ported | LogRel-Coq `theories/Syntax/BasicAst.v` at `9ca549d` |
+| `LibLogRel/Syntax/RawWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: raw weakenings, their renamings and composition, without `_wk_id`; moved from the five copies of `Syntax/Weakening.v` on 2026-10-19, `wk_compose_compose` reproved without the systems' `asimpl` |
+| `LibLogRel/Syntax/RenamingSections.v` | adapted | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d`, up to `section_wk`; moved unchanged from the five copies of `Syntax/Sections.v` on 2026-10-19 |
 
 ## MLTT
 

@@ -9,10 +9,10 @@
     MLTTSigmaId_WeakJ.Syntax.WeakeningLemmas.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId_WeakJ.Notations, MLTTSigmaId_WeakJ.AutoSubst.Extra,
-    LibLogRel.Syntax.BasicAst, MLTTSigmaId_WeakJ.Syntax.Context,
-    MLTTSigmaId_WeakJ.Syntax.NormalForms,
+    Dependencies: LibLogRel.Syntax.RawWeakening, LibLogRel.Utils,
+    LibLogRel.Tactics, MLTTSigmaId_WeakJ.Notations,
+    MLTTSigmaId_WeakJ.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
+    MLTTSigmaId_WeakJ.Syntax.Context, MLTTSigmaId_WeakJ.Syntax.NormalForms,
     MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical,
     MLTTSigmaId_WeakJ.Syntax.NormalFormsRen, Stdlib.
 
@@ -26,30 +26,14 @@ From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Context NormalForms
   NormalFormsCanonical NormalFormsRen.
+From Loquat.LibLogRel.Syntax Require Export RawWeakening.
 
-(** ** Raw weakenings *)
-
-(** Weakenings are an intentional representation of a subclass of renamings
-(order-preserving ones), to allow easy proofs by induction. There is a unique
-representation for extensionally equal renamings. *)
-
-Inductive weakening : Set :=
-  | _wk_empty : weakening
-  | _wk_step (w : weakening) : weakening
-  | _wk_up (w : weakening) : weakening.
+(** ** The identity weakening of a context *)
 
 Fixpoint _wk_id (Γ : context) : weakening :=
   match Γ with
     | nil => _wk_empty
     | cons _ Γ' => _wk_up (_wk_id Γ')
-  end.
-
-(** Transforms an (intentional) weakening into a renaming. *)
-Fixpoint wk_to_ren (ρ : weakening) : nat -> nat :=
-  match ρ with
-    | _wk_empty => id
-    | _wk_step ρ' => (wk_to_ren ρ') >> S
-    | _wk_up ρ' => up_ren (wk_to_ren ρ')
   end.
 
 Lemma wk_to_ren_id Γ : (wk_to_ren (_wk_id Γ)) =1 id.
@@ -59,42 +43,6 @@ Proof.
   intros [] ; cbn.
   2: rewrite IHΓ.
   all: reflexivity.
-Qed.
-
-Coercion wk_to_ren : weakening >-> Funclass.
-
-(** ** Instance: how to rename by a well-formed weakening. *)
-
-#[global] Instance Ren1_wk {Y Z : Type} `(ren : Ren1 (nat -> nat) Y Z) :
-(Ren1 weakening Y Z) := fun ρ t => t⟨wk_to_ren ρ⟩.
-
-Arguments Ren1_wk {_ _ _} _ _/.
-
-Fixpoint wk_compose (ρ ρ' : weakening) : weakening :=
-  match ρ, ρ' with
-    | _wk_empty , _ => ρ'
-    | _wk_step ν , _ => _wk_step (wk_compose ν ρ')
-    | _wk_up ν, _wk_empty => ρ
-    | _wk_up ν, _wk_step ν' => _wk_step (wk_compose ν ν')
-    | _wk_up ν, _wk_up ν' => _wk_up (wk_compose ν ν')
-  end.
-
-Lemma wk_compose_compose (ρ ρ' : weakening) : wk_to_ren (wk_compose ρ ρ') =1 ρ' >> ρ.
-Proof.
-  induction ρ in ρ' |- *.
-  - reflexivity.
-  - cbn.
-    rewrite IHρ.
-    now fsimpl.
-  - destruct ρ'.
-    + reflexivity.
-    + cbn.
-      rewrite IHρ.
-      now asimpl.
-    + cbn.
-      asimpl.
-      rewrite IHρ.
-      now asimpl.
 Qed.
 
 (** ** Well-formed weakenings between two contexts *)

@@ -51,10 +51,12 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, group 1 done: the eight files of `MLTT`
-  that do not mention terms are the library `LibLogRel`. No other file
-  of D1 to D5 or D2-W can move unchanged: each imports its system's
-  terms. What remains needs files made generic over the terms, which
+- 2026-10-19: deduplication, groups 1 and 2 done: the eight files of
+  `MLTT` that do not mention terms are the library `LibLogRel`, and the
+  parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
+  neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
+  `RenamingSections.v`. No other whole file of D1 to D5 or D2-W can
+  move unchanged: each imports its system's terms. What remains needs files made generic over the terms, which
   the standards allow but which is a technique not yet used here.
   Ignoring header and import lines, six files are identical in D1, D2,
   D2-W, D3 and D5 (`Syntax/Context.v`, `Syntax/Sections.v`,
