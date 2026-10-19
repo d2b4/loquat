@@ -820,8 +820,13 @@ Notes.
   to conversion (`TypingCompleteness.v`, `algo_wf_ty_complete_closed`,
   `algo_infer_complete_closed`, `algo_check_complete_closed`,
   `type_uniqueness`). Deep normalisation follows (Norm above), which
-  the checker's conversion decision recurses on. Decision of conversion
-  and the checker are next.
+  the checker's conversion decision recurses on. The checker is D2's.
+  Conversion is done: typed algorithmic conversion between well-typed
+  sides is decided by recursion on deep normalisation of the left side,
+  J and `tIdElimComp` by deciding each of their arguments in turn, and
+  so is declarative conversion (`Checker/DecisionBasics.v`,
+  `ConvDecision.v`, `ConvDecisionClosed.v`, `conv_ty_dec_closed`,
+  `conv_tm_dec_closed`). Type checking is next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

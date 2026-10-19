@@ -385,3 +385,14 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.algo_co
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_tm_closed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_ty_closed.
+
+From Loquat.MLTTSigmaId_WeakJ.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_ty_dec_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_tm_dec_closed.

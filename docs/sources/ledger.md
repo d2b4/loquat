@@ -894,6 +894,9 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicInstance.v` | adapted | `MLTTSigmaId/Algorithmic/AlgorithmicInstance.v`, from the same module from `RedTermAlgProperties`; the cases of J's reduction left out |
 | `MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v` | written | `MLTTSigmaId/Algorithmic/TypingCompleteness.v`, following LogRel-Coq `theories/Decidability.v` at `9ca549d`; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Algorithmic/DeepNormalisation.v` | adapted | `MLTTSigmaId/Algorithmic/DeepNormalisation.v`, from LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Checker/DecisionBasics.v` | written | `MLTTSigmaId/Checker/DecisionBasics.v`, following LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Checker/ConvDecision.v` | written | `MLTTSigmaId/Checker/ConvDecision.v`, following LogRel-Coq `theories/Checkers/Functions.v` and `theories/Checkers/Termination.v` at `9ca549d`; the case of J, comparing all six arguments, and that of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v` | written | `MLTTSigmaId/Checker/ConvDecisionClosed.v`, following LogRel-Coq `theories/Decidability.v` at `9ca549d`; unchanged but for its imports |
 
 ## MLTTSigmaId_WeakJ_to_MLTTSigmaId
 
