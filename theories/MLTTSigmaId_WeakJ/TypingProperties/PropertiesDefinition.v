@@ -2,13 +2,14 @@
     follow from the logical relation: stability under substitution,
     completeness of type reduction, injectivity of type constructors
     and of neutral destructors, completeness of neutral conversion,
-    and weak-head normalisation.
+    weak-head normalisation, and implication between two instances.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/PropertiesDefinition.v at commit 9ca549d,
     the classes TypingSubst, TypeReductionComplete, TypeConstructorsInj,
-    ConvNeutralConv, NeutralInj and Normalisation, as adapted in
+    ConvNeutralConv, NeutralInj, Normalisation, ConvImplies and
+    TypingImplies, as adapted in
     MLTTSigmaId/TypingProperties/PropertiesDefinition.v. The case of
     tIdElimComp in ne_view is written here.
 
@@ -152,6 +153,21 @@ Section Properties.
     ty_norm {Γ A} : [Γ |- A] -> normalising A ;
   }.
 
+  Context `{ta' : tag}
+    `{!WfContext ta'} `{!WfType ta'} `{!Typing ta'} `{!ConvType ta'} `{!ConvTerm ta'}.
+
+  (** ** Implication between two different instances *)
+
+  Class ConvImplies := {
+    ty_conv_compl Γ A A' : [Γ |-[ta] A ≅ A'] -> [Γ |-[ta'] A ≅ A'] ;
+    tm_conv_compl Γ A t t' : [Γ |-[ta] t ≅ t' : A] -> [Γ |-[ta'] t ≅ t' : A] ;
+  }.
+
+  Class TypingImplies := {
+    ty_compl Γ A : [Γ |-[ta] A] -> [Γ |-[ta'] A] ;
+    tm_compl Γ A t : [Γ |-[ta] t : A] -> [Γ |-[ta'] t : A] ;
+  }.
+
 End Properties.
 
 Arguments TypingSubst _ {_ _ _ _ _}.
@@ -160,3 +176,5 @@ Arguments TypeConstructorsInj _ {_ _}.
 Arguments ConvNeutralConv _ {_ _}.
 Arguments NeutralInj _ {_ _}.
 Arguments Normalisation _ {_ _}.
+Arguments ConvImplies _ {_ _} _ {_ _}.
+Arguments TypingImplies _ {_ _} _ {_ _}.

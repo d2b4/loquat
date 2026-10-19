@@ -303,3 +303,20 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.AlgorithmicInstances.AlgoTypingInduct
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.AlgorithmicExamples.conv_neu_idelim_refl.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.AlgorithmicExamples.inf_idelim_comp.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.AlgorithmicExamples.inf_pair.
+
+From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require BundledConv ConvSoundness TypingSoundness
+  Soundness.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.BundledConv.algo_conv_discipline.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness.algo_conv_sound.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness.bn_conv_sound.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingSoundness.algo_typing_sound_generic.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingSoundness.algo_infer_unique.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.TypingSoundness.bn_typing_sound.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_conv_ty_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_conv_tm_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_wf_ty_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_infer_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.algo_check_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.bn_conv_beta.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.Soundness.bn_check_pair.

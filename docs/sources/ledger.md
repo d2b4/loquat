@@ -863,6 +863,17 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`; J's neutral conversion compares its parameters and last argument by conversion, the rules of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/AlgorithmicExamples.v` | written | `MLTTSigmaId/AlgorithmicExamples.v`, with examples of J on `refl` and of `tIdElimComp` |
+| `MLTTSigmaId_WeakJ/Algorithmic/Bundled.v` | adapted | `MLTTSigmaId/Algorithmic/Bundled.v`, from LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/BundledInstances.v` | adapted | `MLTTSigmaId/Algorithmic/BundledInstances.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvInvariants.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariants.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsElim.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsElim.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsTerm.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsSigId.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsSigId.v`, from the same file; the invariants of J, which compare its parameters and last argument by conversion, and of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/BundledConv.v` | adapted | `MLTTSigmaId/Algorithmic/BundledConv.v`, from the same file; the cases of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/ConvSoundness.v` | adapted | `MLTTSigmaId/Algorithmic/ConvSoundness.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/BundledTyping.v` | adapted | `MLTTSigmaId/Algorithmic/BundledTyping.v`, from the same file; the case of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/TypingSoundness.v` | adapted | `MLTTSigmaId/Algorithmic/TypingSoundness.v`, from the same file; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/Soundness.v` | written | `MLTTSigmaId/Algorithmic/Soundness.v`; unchanged but for its imports |
 
 ## Audit
 

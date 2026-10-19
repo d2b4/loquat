@@ -774,7 +774,13 @@ Notes.
   argument by conversion, as the generic `convneu_IdElim` does, and
   `tIdElimComp` has rules for neutral conversion and inference
   (`AlgorithmicExamples.v`, `conv_neu_idelim_refl`, `inf_idelim_comp`).
-  Soundness of algorithmic conversion and typing is next.
+  Algorithmic conversion and typing are sound (`Algorithmic/`,
+  `algo_conv_sound`, `algo_typing_sound_generic`, `bn_typing_sound`),
+  by D2's bundled induction principles (`BundledConv.v`,
+  `BundledTyping.v`); J's invariants need no inversion of its last
+  argument's type, since its parameters are compared directly
+  (`ConvInvariantsSigId.v`), and `tIdElimComp` has its own invariants
+  and typing case. The properties of algorithmic conversion are next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
