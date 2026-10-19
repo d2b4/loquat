@@ -40,6 +40,8 @@ the batch that lands the experiment's last variant. It has five parts:
   both conversions on `MLTT`, 2026-10-18.
 - [Judgmental against weak J](judgmental-weak-j.md): `MLTTSigmaId`
   beside `MLTTSigmaId_WeakJ`, 2026-10-19.
+- [Predicative hierarchy for D3's relation](predicative-hierarchy.md):
+  five scratch models of a hierarchy of universes, 2026-10-19.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

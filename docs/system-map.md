@@ -868,10 +868,13 @@ Notes.
   codes, decoding and the reductions of decoding and lifts. Stability
   under substitution comes from the fundamental lemma, as in D2, once
   D3's logical relation is built.
-- D3's logical relation is blocked on an owner decision (backlog,
-  2026-10-19): LogRel-Coq's encoding needs a larger Rocq universe at
-  each level, so it cannot be indexed by a natural number without
-  induction-recursion. Every remaining D3 cell waits on it.
+- D3's logical relation must be predicative with an unbounded
+  hierarchy (owner decision, backlog, 2026-10-19). LogRel-Coq's
+  encoding needs a larger Rocq universe at each level, so it cannot be
+  indexed by a natural number without induction-recursion, and the
+  experiment "Predicative hierarchy for D3's relation" found no
+  encoding that meets the requirement as tested. Every remaining D3
+  cell waits on the owner's choice among the options it lists.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
@@ -978,6 +981,18 @@ runs before the work that depends on it
   (`docs/experiments/judgmental-weak-j.md`): D2-W proves D2's
   properties at about 1.5 % more lines, losing canonicity and proving
   consistency by translation into D2, and D3 to D5 keep judgmental J.
+- **Predicative hierarchy for D3's relation.** Small models of a
+  logical relation with `U j` for every level, without `Prop`'s
+  impredicativity: LogRel-Coq's shape, McTT's model read predicatively,
+  `graded-type-theory`'s induction-recursion as an inductive family,
+  and codes stratified by ordinal stages. Informs the choice of D3's
+  logical relation under the owner decision of 2026-10-19 (backlog),
+  before D3's Stab. Done 2026-10-19
+  (`docs/experiments/predicative-hierarchy.md`): the first three fail
+  at the universe case with universe inconsistencies, the staged codes
+  get past it but need a fundamental lemma that bounds stages by
+  limits over small types, which was not attempted, so D3's relation
+  stays blocked on the owner.
 
 ## Coherence defects
 

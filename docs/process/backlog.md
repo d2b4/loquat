@@ -30,13 +30,25 @@ map leaves open. Remove a line when the work it names lands.
   case read predicatively, and an inductive-family encoding of
   induction-recursion. D3's Stab under substitution, Safe, Norm, Cons
   and Dec, and the cells of D4 and D5 after their Stab, wait on it.
+- 2026-10-19: the experiment on a predicative hierarchy
+  (`docs/experiments/predicative-hierarchy.md`) leaves D3's relation
+  blocked on the owner. McTT's model quantifies over relations inside
+  `Prop`, so option (2) fails the requirement as it stands; recursion
+  on the level, McTT's model read predicatively and an inductive-family
+  encoding of induction-recursion all fail at `U 0 : U 1` or earlier
+  with universe inconsistencies. Codes stratified by ordinal stages
+  pass the universe case, but their Π case needs a fundamental lemma
+  that bounds codomain stages by limits over small types, which is
+  research. The choices: develop the staged codes, starting with their
+  Π case on the note's model extended with ℕ and large elimination;
+  allow `Prop`'s impredicativity; or bound the hierarchy.
 - 2026-10-19: owner decision (passed on in the same way): deduplicating
   `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is startable work,
   though it fills no cell of the map. Planning takes it when no higher
   item in `selecting-work.md` can be started, and does not stop with
   "no gap" while it remains. It goes in batches, each moving one group
   of files whose statements hold unchanged in each system into a
-  library under `theories/Lib/` and switching the systems to import
+  library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
 - 2026-10-19: candidate work from the owner's theorem-prover research
