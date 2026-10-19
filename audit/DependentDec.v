@@ -184,3 +184,11 @@ Print Assumptions Loquat.MLTTSigmaId.TypingProperties.NeutralConv.conv_neu_neu_i
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.NeutralConvPER.conv_neu_typing_unique.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.NeutralConvPER.conv_neu_trans.
 Print Assumptions Loquat.MLTTSigmaId.TypingProperties.DeclarativeInstance.DeclarativeTypingProperties.DeclarativeTypingProperties.
+
+From Loquat.MLTTSigmaId Require AlgorithmicInstances AlgorithmicExamples.
+
+Print Assumptions Loquat.MLTTSigmaId.AlgorithmicInstances.AlgoConvInduction.
+Print Assumptions Loquat.MLTTSigmaId.AlgorithmicInstances.AlgoTypingInduction.
+Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.conv_tm_red_pair_eta.
+Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.inf_pair.
+Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.inf_refl.

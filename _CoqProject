@@ -408,6 +408,9 @@ theories/MLTTSigmaId/TypingProperties/Canonicity.v
 theories/MLTTSigmaId/TypingProperties/NeutralConv.v
 theories/MLTTSigmaId/TypingProperties/NeutralConvPER.v
 theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v
+theories/MLTTSigmaId/AlgorithmicJudgments.v
+theories/MLTTSigmaId/AlgorithmicInstances.v
+theories/MLTTSigmaId/AlgorithmicExamples.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

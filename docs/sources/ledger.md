@@ -555,6 +555,9 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/NeutralConv.v` | ported | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`, its section `NeuConvProperties` up to `conv_neu_refl` |
 | `MLTTSigmaId/TypingProperties/NeutralConvPER.v` | ported | The same section from `conv_neu_sym` |
 | `MLTTSigmaId/TypingProperties/DeclarativeInstance.v` | adapted | The same file, its module `DeclarativeTypingProperties`; the conversion fields that do not mention neutral conversion proved as in `WeakDeclarativeInstance.v` |
+| `MLTTSigmaId/AlgorithmicJudgments.v` | ported | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`; untyped conversion left out, as in D1 |
+| `MLTTSigmaId/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
+| `MLTTSigmaId/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
 
 ## Audit
 

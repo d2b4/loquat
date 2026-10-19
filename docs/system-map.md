@@ -620,7 +620,13 @@ Notes.
   sound, a partial equivalence and determines the types of its sides,
   and declarative typing with it is an instance of the generic
   interface (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
-  `DeclarativeInstance.v`). The algorithmic judgments are next.
+  `DeclarativeInstance.v`). The algorithmic judgments are D1's with
+  LogRel-Coq's rules for Σ and identity types: Σ types and identity
+  types compared componentwise, pairs compared by their projections,
+  projections and J as neutral eliminators, and inference rules for
+  each new former (`AlgorithmicJudgments.v`, `AlgorithmicInstances.v`,
+  `AlgorithmicExamples.v`, `conv_tm_red_pair_eta`, `inf_pair`).
+  Their soundness is next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
