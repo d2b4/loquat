@@ -3,12 +3,15 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Definition/Ne.v at commit 9ca549d.
+    theories/LogicalRelation/Definition/Ne.v at commit 9ca549d. The
+    records and the lemma NeNf.conv_ are generic over the terms and
+    come from LibLogRel.LogRelNe, which this file re-exports; the
+    record neRedTy is named here for this system's universe.
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
     LibLogRel.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
-    Stdlib.
+    LibLogRel.LogRelNe, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -18,6 +21,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude.
+From Loquat.LibLogRel Require Export LogRelNe.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -25,20 +29,11 @@ Set Polymorphic Inductive Cumulativity.
 
 (** ** Reducibility of neutral types *)
 
+(** The record is generic over the terms and comes from
+    LibLogRel.LogRelNe; it is named here for this system's universe. *)
+Notation neRedTy := (LogRelNe.neRedTy.neRedTy (term := term) (U := U)).
+
 Module neRedTy.
-
-  Record neRedTy `{ta : tag}
-    `{WfType ta} `{ConvNeuConv ta} `{RedType ta}
-    {Γ : context} {A B : term}
-  : Set := {
-    tyL : term;
-    redL : [ Γ |- A :⤳*: tyL];
-    tyR : term;
-    redR : [ Γ |- B :⤳*: tyR];
-    eq : [ Γ |- tyL ~ tyR : U] ;
-  }.
-
-  Arguments neRedTy {_ _ _ _}.
 
   Definition whredL `{GenericTypingProperties} {Γ : context} {A B : term} :
     neRedTy Γ A B -> [Γ |- A ↘ ].
@@ -50,7 +45,6 @@ Module neRedTy.
 
 End neRedTy.
 
-Export neRedTy(neRedTy, Build_neRedTy).
 Notation "[ Γ ||-ne A ≅ B ]" := (neRedTy Γ A B).
 
 #[program]
@@ -66,20 +60,6 @@ Qed.
 
 Module neRedTmEq.
 
-  Record neRedTmEq `{ta : tag}
-    `{WfType ta} `{RedType ta}
-    `{Typing ta} `{ConvType ta} `{ConvTerm ta} `{ConvNeuConv ta} `{RedTerm ta}
-    {Γ : context} {A B : term} {R : [ Γ ||-ne A ≅ B]} {t u  : term}
-  : Set := {
-    termL     : term;
-    termR     : term;
-    redL      : [ Γ |- t :⤳*: termL : R.(neRedTy.tyL) ];
-    redR      : [ Γ |- u :⤳*: termR : R.(neRedTy.tyL) ];
-    eq : [ Γ |- termL ~ termR : R.(neRedTy.tyL)] ;
-  }.
-
-  Arguments neRedTmEq {_ _ _ _ _ _ _ _ _ _ _} _ _ _.
-
   Definition whredL `{GenericTypingProperties} {Γ : context} {t u A B : term} {R : [ Γ ||-ne A ≅ B]} :
     neRedTmEq R t u -> [Γ |- t ↘  R.(neRedTy.tyL)].
   Proof.  intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined.
@@ -90,7 +70,6 @@ Module neRedTmEq.
 
 End neRedTmEq.
 
-Export neRedTmEq(neRedTmEq, Build_neRedTmEq).
 Notation "[ Γ ||-ne t ≅ u : A | R ] " := (neRedTmEq (Γ:=Γ) (A:=A) R t u).
 
 #[program]
@@ -107,17 +86,8 @@ Qed.
 
 Module NeNf.
 
-  Record RedTmEq `{ta : tag} `{Typing ta} `{ConvNeuConv ta} {Γ A k l} : Set :=
-    {
-      tyL : [Γ |- k : A] ;
-      tyR : [Γ |- l : A] ;
-      conv : [Γ |- k ~ l : A]
-    }.
-
-  Arguments RedTmEq {_ _ _}.
-
   Definition whredL `{GenericTypingProperties} {Γ : context} {t u A : term} :
-    RedTmEq Γ A t u -> [Γ |- t ↘  A].
+    NeNf.RedTmEq Γ A t u -> [Γ |- t ↘  A].
   Proof.
     intros []; econstructor.
     1: now eapply redtmwf_refl.
@@ -125,20 +95,12 @@ Module NeNf.
   Defined.
 
   Definition whredR `{GenericTypingProperties} {Γ : context} {t u A : term} :
-    RedTmEq Γ A t u -> [Γ |- u ↘  A].
+    NeNf.RedTmEq Γ A t u -> [Γ |- u ↘  A].
   Proof.
     intros []; econstructor.
     1: now eapply redtmwf_refl.
     constructor; eapply convneu_whne; now symmetry.
   Defined.
-
-  Definition conv_ `{GenericTypingProperties} {Γ : context} {t u A B : term} :
-    [Γ |- A ≅ B] -> RedTmEq Γ A t u -> RedTmEq Γ B t u.
-  Proof.
-    intros ? []; econstructor.
-    1,2: now eapply ty_conv.
-    now eapply convneu_conv.
-  Qed.
 
 End NeNf.
 

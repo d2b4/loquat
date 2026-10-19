@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 26 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 27 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -114,7 +114,12 @@ map leaves open. Remove a line when the work it names lands.
   `ConvTypeBaseProperties.v` and `ConvTermBaseProperties.v`, and those
   of `WfTypeProperties` and `TypingProperties` are the classes
   `WfTypeBaseProperties` and `TypingBaseProperties` of
-  `LibLogRel/TypingBaseProperties.v`. What is left of
+  `LibLogRel/TypingBaseProperties.v`. The records of reducibility of
+  neutral types and of neutrals, `neRedTy`, `neRedTmEq` and
+  `NeNf.RedTmEq`, with `NeNf.conv_`, are `LibLogRel/LogRelNe.v`, which
+  also exports the records' short names; each system's `Ne.v` names
+  `neRedTy` for its universe and keeps the access to weak-head normal
+  forms, whose proofs use its normal-form constructors. What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
