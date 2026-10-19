@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 53 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 54 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -219,7 +219,10 @@ map leaves open. Remove a line when the work it names lands.
   relation (`whredTyLR`, `whredTmLR`, `whredL_conv`), is
   `LibLogRel/LogRelEscape.v`; each system restates `escapeTm`, a
   headline theorem, and keeps its inversion principles, which match on
-  its term constructors. What is left of `AutoSubst/Extra.v`,
+  its term constructors. The irrelevance of the relation at Σ and identity
+  types, shared by D2 and D2-W, is
+  `LibLogRel/LogRelIrrelevanceSigId.v`; each system restates `irrΣ`
+  and `irrId`, headline theorems. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
