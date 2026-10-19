@@ -9,7 +9,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
     MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
     MLTTSigmaId.Validity.Validity, .Induction, .Irrelevance, Stdlib.
 
@@ -18,7 +18,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Induction.
 From Loquat.MLTTSigmaId.Validity Require Import Irrelevance.

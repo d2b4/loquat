@@ -10,7 +10,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.Induction, .Escape, .Irrelevance, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -18,7 +18,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance.
 
 Set Universe Polymorphism.

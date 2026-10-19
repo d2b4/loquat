@@ -7,13 +7,14 @@
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.
+    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 
 Set Universe Polymorphism.
 

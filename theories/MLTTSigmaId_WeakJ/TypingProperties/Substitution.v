@@ -11,7 +11,7 @@
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.NotationsLogRel,
+    MLTTSigmaId_WeakJ.GenericAll, LibLogRel.NotationsLogRel,
     MLTTSigmaId_WeakJ.DeclarativeTyping,
     MLTTSigmaId_WeakJ.DeclarativeInstances,
     MLTTSigmaId_WeakJ.DeclarativeInduction,
@@ -31,7 +31,8 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel DeclarativeTyping
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition.

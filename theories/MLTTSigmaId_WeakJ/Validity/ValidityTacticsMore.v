@@ -11,7 +11,7 @@
     Dependencies: LibLogRel.Utils, LibLogRel.PackedPER,
     LibLogRel.PERTacticsUF, LibLogRel.PERTactics,
     MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
     MLTTSigmaId_WeakJ.LogicalRelation.Properties,
     MLTTSigmaId_WeakJ.Validity.Validity, .Induction, .Irrelevance,
     .IrrelevancePER, .Properties, .Escape, .ValidityTactics, Stdlib, Ltac2
@@ -24,7 +24,8 @@ From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelevance IrrelevancePER
   Properties Escape.

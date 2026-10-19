@@ -5,9 +5,9 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Notations.v at commit 9ca549d. This is the part of that
-    file left out of LibLogRel.JudgmentNotations; the notations for
-    identity types are removed. Moved here from MLTT on 2026-10-19;
-    MLTTSigmaId and MLTTSigmaId_WeakJ add those for identity types.
+    file left out of LibLogRel.JudgmentNotations. Moved here from MLTT
+    on 2026-10-19, and the notations for identity types from
+    MLTTSigmaId and MLTTSigmaId_WeakJ the same day.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.JudgmentNotations.
@@ -102,3 +102,9 @@ Reserved Notation "[ R | ||-v Γ ]"  (at level 0, R, Γ at level 50).
 Reserved Notation "[ R | Δ ||-v σ : Γ | RΓ | wfΔ ]"  (at level 0, R, Δ, σ, Γ, RΓ, wfΔ at level 50).
 Reserved Notation "[ R | Δ ||-v σ ≅ σ' : Γ | RΓ | wfΔ | vσ ]" (at level 0, R, Δ, σ, σ', Γ, RΓ, wfΔ, vσ at level 50).
 Reserved Notation "[ P | Γ ||-v< l > A ]"  (at level 0, P, Γ, l, A at level 50).
+
+(** Reducibility notations for identity types *)
+Reserved Notation "[ Γ ||-Id< l > A ]" (at level 0, Γ, l,  A at level 50).
+Reserved Notation "[ Γ ||-Id< l > A ≅ B | RA ]" (at level 0, Γ, l, A, B, RA at level 50).
+Reserved Notation "[ Γ ||-Id< l > t : A | RA ]" (at level 0, Γ, l, t, A, RA at level 50).
+Reserved Notation "[ Γ ||-Id< l > t ≅ u : A | RA ]" (at level 0, Γ, l, t, u, A, RA at level 50).

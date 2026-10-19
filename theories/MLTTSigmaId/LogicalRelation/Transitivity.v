@@ -9,7 +9,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.Induction, .Inversion, .Escape, .Irrelevance,
     .Symmetry, .TransitivityLemmas, .TransitivityLemmasSigId, Equations,
     Stdlib.
@@ -19,7 +19,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Inversion Escape Irrelevance Symmetry
   TransitivityLemmas TransitivityLemmasSigId.
 From Equations Require Import Equations.

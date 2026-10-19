@@ -12,7 +12,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
     MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
     MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
     MLTTSigmaId.LogicalRelation.Inversion, MLTTSigmaId.Validity.Validity,
@@ -26,7 +26,8 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel DeclarativeTyping
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInstances LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties Inversion.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Escape.

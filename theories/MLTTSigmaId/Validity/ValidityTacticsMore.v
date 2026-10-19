@@ -10,7 +10,7 @@
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.PackedPER, LibLogRel.PERTacticsUF,
     LibLogRel.PERTactics, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.NotationsLogRel, MLTTSigmaId.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
     .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
     .ValidityTactics, Stdlib, Ltac2 (shipped with rocq-core).
@@ -22,7 +22,8 @@ From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Induction Irrelevance IrrelevancePER
   Properties Escape.

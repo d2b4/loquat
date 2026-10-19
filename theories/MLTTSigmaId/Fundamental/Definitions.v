@@ -8,7 +8,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.NotationsLogRel,
+    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
     MLTTSigmaId.LogicalRelation, MLTTSigmaId.Validity.Validity.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -16,7 +16,8 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.Validity Require Import Validity.
 
 Set Primitive Projections.
