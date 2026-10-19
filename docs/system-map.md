@@ -727,7 +727,10 @@ Notes.
   `tIdElimComp` are neutral, so they are reducible by reflection, with
   no case on the last argument of J (`Introductions/Id.v`,
   `idElimCongRed`, `idElimCompCongRed`). Validity is D2's, with its
-  irrelevance, partial equivalence and escape (`Validity/`).
+  irrelevance, partial equivalence and escape (`Validity/`). Every
+  rule is valid (`Validity/Introductions/`), as in D2, but for J's
+  computation rule, which D2-W lacks: `tIdElimComp` is valid in its
+  place (`IdElim.v`, `IdElimCompValid`).
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

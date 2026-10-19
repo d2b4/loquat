@@ -823,6 +823,22 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v` | adapted | `MLTTSigmaId/Validity/IrrelevancePER.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Properties.v` | adapted | `MLTTSigmaId/Validity/Properties.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Escape.v` | adapted | `MLTTSigmaId/Validity/Escape.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/ValidityTactics.v` | adapted | `MLTTSigmaId/Validity/ValidityTactics.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/ValidityTacticsMore.v` | adapted | `MLTTSigmaId/Validity/ValidityTacticsMore.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Universe.v` | adapted | `MLTTSigmaId/Validity/Introductions/Universe.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Var.v` | adapted | `MLTTSigmaId/Validity/Introductions/Var.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Poly.v` | adapted | `MLTTSigmaId/Validity/Introductions/Poly.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v` | adapted | `MLTTSigmaId/Validity/Introductions/Pi.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Application.v` | adapted | `MLTTSigmaId/Validity/Introductions/Application.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v` | adapted | `MLTTSigmaId/Validity/Introductions/Lambda.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Eta.v` | adapted | `MLTTSigmaId/Validity/Introductions/Eta.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/SimpleArr.v` | adapted | `MLTTSigmaId/Validity/Introductions/SimpleArr.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v` | adapted | `MLTTSigmaId/Validity/Introductions/Nat.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v` | adapted | `MLTTSigmaId/Validity/Introductions/Empty.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v` | adapted | `MLTTSigmaId/Validity/Introductions/Sigma.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/Validity/Introductions/SigmaPair.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Id.v` | adapted | `MLTTSigmaId/Validity/Introductions/Id.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/IdElim.v` | adapted | `MLTTSigmaId/Validity/Introductions/IdElim.v`, with the validity of `tIdElimComp` in place of J's computation rule |
 
 ## Audit
 
