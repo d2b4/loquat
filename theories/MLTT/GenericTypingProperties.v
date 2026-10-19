@@ -1,9 +1,10 @@
 (** The properties a typing instance of the MLTT core must have for the
     logical relation, first part: context and type formation, typing,
     and conversion of types and terms.
-    The properties of well-formed contexts are generic over the terms
-    and come from LibLogRel.GenericProperties, which this file
-    re-exports.
+    The properties of well-formed contexts, and those of term
+    conversion that mention no term constructor, are generic over the
+    terms and come from LibLogRel.GenericProperties and
+    LibLogRel.ConvTermBaseProperties, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -11,7 +12,8 @@
     types and identity types are removed.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties, MLTT.GenericTyping, MLTT.Syntax.All, Stdlib.
+    Dependencies: LibLogRel.GenericProperties,
+    LibLogRel.ConvTermBaseProperties, MLTT.GenericTyping, MLTT.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -19,7 +21,17 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping.
-From Loquat.LibLogRel Require Export GenericProperties.
+From Loquat.LibLogRel Require Export GenericProperties
+  ConvTermBaseProperties.
+
+(** The properties of term conversion that mention no term constructor
+    are generic over the terms and come from
+    LibLogRel.ConvTermBaseProperties; the class is named here for this
+    system's terms. *)
+
+Notation ConvTermBaseProperties ta :=
+  (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
+    (term := term) (ta := ta)).
 
 (** ** Properties of the abstract interface *)
 
@@ -110,14 +122,6 @@ Section GenericTyping.
 
   Class ConvTermProperties :=
   {
-    convtm_equiv {Γ : context} {A} :: PER (conv_term Γ A) ;
-    convtm_conv {Γ t u A A'} : [Γ |- t ≅ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ≅ u : A'] ;
-    convtm_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t ≅ u : A] -> [Δ |- t⟨ρ⟩ ≅ u⟨ρ⟩ : A⟨ρ⟩] ;
-    convtm_exp {Γ A t t' u u'} :
-      [Γ |- t ⤳* t' : A] -> [Γ |- u ⤳* u' : A] ->
-      [Γ |- A] -> [Γ |- t' : A] -> [Γ |- u' : A] ->
-      [Γ |- A ≅ A] -> [Γ |- t' ≅ u' : A] -> [Γ |- t ≅ u : A] ;
     convtm_convneu {Γ n n' A} :
       isPosType A ->
       [Γ |- n ~ n' : A] -> [Γ |- n ≅ n' : A] ;

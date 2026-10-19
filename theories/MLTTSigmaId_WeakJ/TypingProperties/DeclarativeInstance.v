@@ -47,9 +47,9 @@ Module DeclarativeTypingProperties.
   #[export] Existing Instance RedTermDeclProperties.
   #[export] Existing Instance RedTypeDeclProperties.
 
-  #[export, refine] Instance ConvTermDeclProperties
+  #[export, refine] Instance ConvTermBaseDeclProperties
     `{!TypingSubst de} `{!TypeConstructorsInj de}
-    : ConvTermProperties (ta := de) := {}.
+    : ConvTermBaseProperties de := {}.
   Proof.
   - intros.
     now econstructor.
@@ -61,6 +61,12 @@ Module DeclarativeTypingProperties.
     2: eassumption.
     2: eapply TermSym.
     all: now eapply RedConvTeC.
+  Qed.
+
+  #[export, refine] Instance ConvTermDeclProperties
+    `{!TypingSubst de} `{!TypeConstructorsInj de}
+    : ConvTermProperties (ta := de) := {}.
+  Proof.
   - intros.
     now apply conv_neu_sound.
   - intros.

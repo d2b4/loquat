@@ -113,9 +113,9 @@ Module AlgorithmicConvTmProperties.
         now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTermAlgProperties
+  #[export, refine] Instance ConvTermBaseAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTermProperties (ta := bn) := {}.
+    ConvTermBaseProperties bn := {}.
   Proof.
     1: split.
     - red ; intros_bn.
@@ -140,6 +140,12 @@ Module AlgorithmicConvTmProperties.
       1-2: now eapply inf_conv_decl.
       eapply algo_conv_tm_expand ; tea.
       reflexivity.
+  Qed.
+
+  #[export, refine] Instance ConvTermAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTermProperties (ta := bn) := {}.
+  Proof.
     - intros_bn.
       + boundary.
       + eapply algo_conv_sound in bun_conv_ne_conv ; tea.

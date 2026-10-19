@@ -104,9 +104,9 @@ Module IntermediateConvProperties.
       + now do 2 econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTermIntProperties
+  #[export, refine] Instance ConvTermBaseIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvTermProperties (ta := bni) := {}.
+    ConvTermBaseProperties bni := {}.
   Proof.
     all: unfold_bni.
     - gen_typing.
@@ -118,6 +118,13 @@ Module IntermediateConvProperties.
       econstructor ; tea.
       eapply algo_conv_tm_expand ; tea.
       reflexivity.
+  Qed.
+
+  #[export, refine] Instance ConvTermIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTermProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - gen_typing.
     - intros * ? [] [].
       split ; tea.
