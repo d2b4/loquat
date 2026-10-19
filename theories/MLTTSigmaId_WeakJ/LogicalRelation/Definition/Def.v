@@ -4,145 +4,51 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Def.v at commit 9ca549d.
+    The relation and its closure by levels are generic over the terms
+    and come from LibLogRel.LogRelDef, which this file re-exports; the
+    term formers they take are given here for this system's terms, as
+    instances of LibLogRel.TermFormers. The folding lemmas stay here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude, .Ne,
-    .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, Stdlib.
+    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude,
+    .Universe,
+    LibLogRel.TermFormers, LibLogRel.LogRelDef.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude Ne Universe Poly Pi Sig Nat Empty Id.
-
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude Universe.
+From Loquat.LibLogRel Require Import TermFormers.
+From Loquat.LibLogRel Require Export LogRelDef.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
 
+(** ** The term formers of the logical relation *)
 
-(** ** Definition of the logical relation *)
+(** Each hint gives the former itself, so that the generic relation,
+    once elaborated, mentions this system's constructors. *)
 
-(** This simply bundles the different cases for reducibility already defined. *)
-
-Unset Elimination Schemes.
-
-Inductive LR@{i j k} `{ta : tag}
-  `{WfContext ta} `{WfType ta} `{Typing ta}
-  `{ConvType ta} `{ConvTerm ta} `{ConvNeuConv ta}
-  `{RedType ta} `{RedTerm ta}
-  {l : TypeLevel} (rec : forall l', l' << l -> RedRel@{i j})
-: RedRel@{j k} :=
-  | LRU {Γ A B} (H : [Γ ||-U<l> A ≅ B]) :
-      LR rec Γ A B (fun t u => [ rec | Γ ||-U t ≅ u : A | H ])
-  | LRne {Γ A B} (neA : [ Γ ||-ne A ≅ B]) :
-      LR rec Γ A B (fun t u =>  [ Γ ||-ne t ≅ u : A | neA])
-  | LRPi {Γ : context} {A B : term}
-    (ΠA : (LogRelPi.PiRedTyPack@{j} (term := term) (Prod := tProd)) Γ A B)
-    (ΠAad : (LogRelPi.PiRedTyAdequate@{j k} (term := term) (Prod := tProd)) (LR rec) ΠA) :
-    LR rec Γ A B (PiRedTmEq ΠA)
-  | LRNat {Γ A B} (NA : [Γ ||-Nat A ≅ B]) :
-    LR rec Γ A B (NatRedTmEq Γ)
-  | LREmpty {Γ A B} (NA : [Γ ||-Empty A ≅ B]) :
-    LR rec Γ A B (EmptyRedTmEq Γ)
-  | LRSig {Γ : context} {A B : term}
-    (ΣA : (LogRelSig.SigRedTyPack@{j} (term := term) (Sig := tSig)) Γ A B)
-    (ΣAad : (LogRelSig.SigRedTyAdequate@{j k} (term := term) (Sig := tSig)) (LR rec) ΣA) :
-    LR rec Γ A B (SigRedTmEq ΣA)
-  | LRId {Γ A B}
-    (IA : (LogRelId.IdRedTyPack.IdRedTyPack@{j} (term := term) (Id := tId)) Γ A B)
-    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{j k} (term := term) (Id := tId)) (LR rec) IA) :
-    LR rec Γ A B (IdRedTmEq IA)
-  .
-
-Set Elimination Schemes.
-
-(** ** Bundling of the logical relation *)
-
-(** Boilerplate to make the relation look a bit better. *)
-
-Section MoreDefs.
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-    `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  Definition rec0@{i j} (l' : TypeLevel) (h : l' << zero) : RedRel@{i j} :=
-    match elim h with
-    end.
-
-  Definition LogRel0@{i j k} :=
-    LR@{i j k} rec0@{i j}.
-
-  Definition LRbuild0@{i j k} {Γ A B tmeq} :
-    LogRel0@{i j k} Γ A B tmeq -> [ LogRel0@{i j k} | Γ ||- A ≅ B ] :=
-    fun H => {|
-      LRAd.pack := {| LRPack.eqTm := tmeq |} ;
-      LRAd.adequate := H |}.
-
-  Definition LogRelRec@{i j k} (l : TypeLevel) : forall l', l' << l -> RedRel@{j k} :=
-    match l with
-      | zero => rec0@{j k}
-      | one => fun _ _ => LogRel0@{i j k}
-    end.
-
-  Arguments LogRelRec l l' l_ /.
-
-  Definition rec1 :=
-    LogRelRec one.
-
-  Definition LogRel1@{i j k l} :=
-    LR@{j k l} rec1@{i j k}.
-
-  Definition LogRel@{i j k l} (l : TypeLevel) :=
-    LR@{j k l} (LogRelRec@{i j k} l).
-
-  Definition LRbuild@{i j k l} {Γ l A B tmeq} :
-    LR@{j k l} (LogRelRec@{i j k} l) Γ A B tmeq -> [ LogRel l | Γ ||- A ≅ B] :=
-    fun H => {|
-      LRAd.pack := {| LRPack.eqTm := tmeq |} ;
-      LRAd.adequate := H |}.
-
-  Definition LRU_@{i j k l} {l Γ A B} (H : [Γ ||-U<l> A ≅ B])
-    : [ LogRel@{i j k l} l | Γ ||- A ≅ B ] :=
-    LRbuild (LRU (LogRelRec l) H).
-
-  Definition LRne_@{i j k l} l {Γ A B} (neA : [Γ ||-ne A ≅ B])
-    : [ LogRel@{i j k l} l | Γ ||- A ≅ B ] :=
-    LRbuild (LRne (LogRelRec l) neA).
-
-  Definition LRPi_@{i j k l} l {Γ A B} (ΠA : (LogRelPi.PiRedTyPack@{k} (term := term) (Prod := tProd)) Γ A B)
-    (ΠAad : PiRedTyAdequate (LR (LogRelRec@{i j k} l)) ΠA)
-    : [ LogRel@{i j k l} l | Γ ||- A  ≅ B] :=
-    LRbuild (LRPi (LogRelRec l) ΠA ΠAad).
-
-  Definition LRNat_@{i j k l} l {Γ A B} (NA : [Γ ||-Nat A ≅ B])
-    : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
-    LRbuild (LRNat (LogRelRec l) NA).
-
-  Definition LREmpty_@{i j k l} l {Γ A B} (NA : [Γ ||-Empty A ≅ B])
-    : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
-    LRbuild (LREmpty (LogRelRec l) NA).
-
-  Definition LRId_@{i j k l} l {Γ A B}
-    (IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := tId)) Γ A B)
-    (IAad : IdRedTyAdequate (LR (LogRelRec@{i j k} l)) IA)
-    : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
-    LRbuild (LRId (LogRelRec l) IA IAad).
-
-End MoreDefs.
-
-(** To be explicit with universe levels use the rhs, e.g
-   [ LogRel@{i j k l} l | Γ ||- A] or [ LogRel0@{i j k} ||- Γ ||- A ≅ B | RA ]
- *)
-Notation "[ Γ ||-< l > A ≅ B ]" := [ LogRel l | Γ ||- A ≅ B].
-Notation "[ Γ ||-< l > A ]" := [ LogRel l | Γ ||- A ≅ A].
-Notation "[ Γ ||-< l > t : A | RA ]" := [ LogRel l | Γ ||- t ≅ t : A | RA ].
-Notation "[ Γ ||-< l > t ≅ u : A | RA ]" := [ LogRel l | Γ ||- t ≅ u : A | RA ].
+#[export] Hint Extern 0 (HasU _) => exact U : typeclass_instances.
+#[export] Hint Extern 0 (HasIsType _) => exact isType : typeclass_instances.
+#[export] Hint Extern 0 (HasProd _) => exact tProd : typeclass_instances.
+#[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
+#[export] Hint Extern 0 (HasApp _) => exact tApp : typeclass_instances.
+#[export] Hint Extern 0 (HasNat _) => exact tNat : typeclass_instances.
+#[export] Hint Extern 0 (HasZero _) => exact tZero : typeclass_instances.
+#[export] Hint Extern 0 (HasSucc _) => exact tSucc : typeclass_instances.
+#[export] Hint Extern 0 (HasEmpty _) => exact tEmpty : typeclass_instances.
+#[export] Hint Extern 0 (HasSig _) => exact tSig : typeclass_instances.
+#[export] Hint Extern 0 (HasPair _) => exact tPair : typeclass_instances.
+#[export] Hint Extern 0 (HasFst _) => exact tFst : typeclass_instances.
+#[export] Hint Extern 0 (HasSnd _) => exact tSnd : typeclass_instances.
+#[export] Hint Extern 0 (HasId _) => exact tId : typeclass_instances.
+#[export] Hint Extern 0 (HasRefl _) => exact tRefl : typeclass_instances.
 
 (** ** Folding and unfolding lemmas of the logical relation wrt levels *)
 
