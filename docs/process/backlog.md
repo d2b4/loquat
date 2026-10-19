@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 47 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 48 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -196,7 +196,10 @@ map leaves open. Remove a line when the work it names lands.
   of D2 and D2-W that compute no renaming or substitution through a
   term former are `LibLogRel/SigIdGenericDerived.v`; the others, and
   `GenericDerivedComp.v`, need laws of renaming and substitution
-  through the formers, which no library class states yet. What is left of `AutoSubst/Extra.v`,
+  through the formers, which no library class states yet. The
+  embedding and induction principles of the logical relation shared by
+  D2 and D2-W, with the tactics `indLR` and `caseLR`, are
+  `LibLogRel/LogRelInduction.v`. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
