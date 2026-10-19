@@ -3,7 +3,11 @@
     completeness of type reduction, injectivity of type constructors
     and of neutral destructors, completeness of neutral conversion,
     weak-head and deep normalisation; and implication between two
-    instances.
+    instances. The classes that mention no term constructor
+    (TypeReductionComplete, ConvNeutralConv, ConvImplies and
+    TypingImplies) are generic over the terms and come from
+    LibLogRel.PropertiesDefinition, which this file re-exports; they
+    are named here for this system's terms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -13,7 +17,8 @@
     ConvImplies and TypingImplies, without the Σ and identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericTyping,
+    Dependencies: LibLogRel.Utils, LibLogRel.PropertiesDefinition,
+    MLTT.Syntax.All, MLTT.GenericTyping,
     MLTT.TypingProperties.NormalisationDefinition,
     MLTT.TypingProperties.DeepNormDefinition.
 
@@ -25,6 +30,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping.
 From Loquat.MLTT.TypingProperties Require Import NormalisationDefinition
   DeepNormDefinition.
+From Loquat.LibLogRel Require Export PropertiesDefinition.
 
 Section Properties.
 
@@ -49,22 +55,6 @@ Section Properties.
       [Γ |- t ≅ u : A] -> [Δ |- t[σ] ≅ u[σ'] : A[σ]] ;
   }.
 
-  (** Reduction is complete for type conversion: if a
-    type is convertible to a whnf, then it also reduces
-    to a whnf. *)
-  Class TypeReductionComplete :=
-  {
-    red_ty_complete_l (Γ : context) (T T' : term) :
-      isType T ->
-      [Γ |- T ≅ T'] ->
-      ∑ T'', [Γ |- T' ⤳* T''] × isType T'' ;
-
-    red_ty_complete_r (Γ : context) (T T' : term) :
-      isType T' ->
-      [Γ |- T ≅ T'] ->
-      ∑ T'', [Γ |- T ⤳* T''] × isType T'' ;
-  }.
-
   Definition type_hd_view (Γ : context) {T T' : term}
     (nfT : isType T) (nfT' : isType T') : Type :=
 
@@ -87,16 +77,6 @@ Section Properties.
     (nfT : isType T) (nfT' : isType T') :
     [Γ |- T ≅ T'] ->
     type_hd_view Γ nfT nfT'
-  }.
-
-  (** Convertible neutrals are related by neutral conversion. *)
-
-  Class ConvNeutralConv :=
-  {
-    conv_neu_conv Γ T n n' :
-      whne n -> whne n' ->
-      [Γ |- n ≅ n' : T] ->
-      [Γ |- n ~ n' : T]
   }.
 
   (** Injectivity of neutral destructors *)
@@ -141,29 +121,20 @@ Section Properties.
     ty_dnorm {Γ A} : [Γ |- A] -> dnorm_ty Γ A ;
   }.
 
-  Context `{ta' : tag}
-    `{!WfContext ta'} `{!WfType ta'} `{!Typing ta'} `{!ConvType ta'} `{!ConvTerm ta'}.
-
-  (** ** Implication between two different instances *)
-
-  Class ConvImplies := {
-    ty_conv_compl Γ A A' : [Γ |-[ta] A ≅ A'] -> [Γ |-[ta'] A ≅ A'] ;
-    tm_conv_compl Γ A t t' : [Γ |-[ta] t ≅ t' : A] -> [Γ |-[ta'] t ≅ t' : A] ;
-  }.
-
-  Class TypingImplies := {
-    ty_compl Γ A : [Γ |-[ta] A] -> [Γ |-[ta'] A] ;
-    tm_compl Γ A t : [Γ |-[ta] t : A] -> [Γ |-[ta'] t : A] ;
-  }.
-
 End Properties.
 
 Arguments TypingSubst _ {_ _ _ _ _}.
-Arguments TypeReductionComplete _ {_ _}.
 Arguments TypeConstructorsInj _ {_ _}.
-Arguments ConvNeutralConv _ {_ _}.
 Arguments NeutralInj _ {_ _}.
 Arguments Normalisation _ {_ _}.
 Arguments DeepNormalisation _ {_ _}.
-Arguments ConvImplies _ {_ _} _ {_ _}.
-Arguments TypingImplies _ {_ _} _ {_ _}.
+
+(** The classes generic over the terms, named for this system's terms
+    and normal forms. *)
+
+Notation TypeReductionComplete :=
+  (Loquat.LibLogRel.PropertiesDefinition.TypeReductionComplete (term := term) (isType := isType)).
+Notation ConvNeutralConv :=
+  (Loquat.LibLogRel.PropertiesDefinition.ConvNeutralConv (term := term) (whne := whne)).
+Notation ConvImplies := (Loquat.LibLogRel.PropertiesDefinition.ConvImplies (term := term)).
+Notation TypingImplies := (Loquat.LibLogRel.PropertiesDefinition.TypingImplies (term := term)).
