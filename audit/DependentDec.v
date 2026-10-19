@@ -139,7 +139,8 @@ Print Assumptions Loquat.MLTT.Checker.Decidability.wf_ctx_dec.
 
 From Loquat.MLTT Require UntypedConversion.
 From Loquat.MLTT.Algorithmic Require UConvInvariants UConvSoundness
-  UConvStrengthening UConvCompleteness.
+  UConvStrengthening UConvCompleteness UConvInvariantsRed UConvTyped
+  UConvClosed.
 
 Print Assumptions Loquat.MLTT.UntypedConversion.uconv_beta.
 Print Assumptions Loquat.MLTT.UntypedConversion.uconv_eta.
@@ -151,3 +152,10 @@ Print Assumptions Loquat.MLTT.Algorithmic.UConvStrengthening.algo_uconv_str.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.bundled_conv_uconv.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.uconv_ty_complete_closed.
 Print Assumptions Loquat.MLTT.Algorithmic.UConvCompleteness.uconv_tm_complete_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvInvariantsRed.ne_conv_conv.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvInvariantsRed.conv_wh_conv_red.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvTyped.uconv_tconv.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_ty_tconv_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_tm_tconv_closed.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_ty_decl_iff.
+Print Assumptions Loquat.MLTT.Algorithmic.UConvClosed.uconv_tm_decl_iff.

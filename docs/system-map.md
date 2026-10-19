@@ -510,6 +510,14 @@ Notes.
   the applications of both sides to a fresh variable, so the proof
   strengthens untyped conversion, removing a variable that neither
   side uses (`Algorithmic/UConvStrengthening.v`, `algo_uconv_str`).
+  Between well-typed sides, an untyped conversion is also a typed
+  algorithmic one, so on well-typed terms the untyped, typed and
+  declarative conversions agree (`Algorithmic/UConvInvariantsRed.v`,
+  `UConvTyped.v`, `uconv_tconv`; `UConvClosed.v`,
+  `uconv_tm_tconv_closed`, `uconv_tm_decl_iff`). This direction
+  needs weak-head normalisation, to reduce the type at which terms are
+  compared, and goes through soundness and completeness of typed
+  conversion to compare neutrals at any type.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in
@@ -569,8 +577,9 @@ runs before the work that depends on it
   ways, if D1's adaptation leaves the question open. Informs D3 to D5.
   Started 2026-10-18 on D1 itself, whose algorithmic typing is
   parametric in its conversion: untyped conversion, its soundness and
-  its completeness are done; typing over it and its decision remain,
-  before the note in `docs/experiments/`.
+  completeness, and its agreement with typed conversion on well-typed
+  terms are done; typing over it and its decision remain, before the
+  note in `docs/experiments/`.
 - **Judgmental against weak J.** D2-W beside D2. Informs the
   conservativity question in the section 6 notes; no decision waits on
   it, so it does not run ahead of the ladder.

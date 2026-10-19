@@ -273,6 +273,9 @@ theories/MLTT/Algorithmic/UConvInvariants.v
 theories/MLTT/Algorithmic/UConvSoundness.v
 theories/MLTT/Algorithmic/UConvStrengthening.v
 theories/MLTT/Algorithmic/UConvCompleteness.v
+theories/MLTT/Algorithmic/UConvInvariantsRed.v
+theories/MLTT/Algorithmic/UConvTyped.v
+theories/MLTT/Algorithmic/UConvClosed.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v
