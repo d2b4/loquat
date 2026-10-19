@@ -78,10 +78,15 @@ else.
   file under `audit/`, and `make verify` fails if any depends on an
   axiom. A theorem that needs an assumption takes it as a hypothesis,
   so the assumption shows in its statement.
-- **Independent systems.** Each system owns its syntax and lemmas. Two
-  systems share code only when the later one is declared an extension
-  of the earlier, so an experiment in one system cannot break another.
-  Independence is also what makes variants cheap.
+- **Systems own their statements.** Each system owns its syntax,
+  judgments and headline theorems. Systems may share code, through a
+  common library or by declared extension, but only files whose
+  statements hold unchanged in every system that imports them, and each
+  system's audit covers what it uses
+  ([`standards/systems-and-layers.md`](standards/systems-and-layers.md)).
+  A system may also stay fully independent, which keeps variants cheap.
+  Until 2026-10-19 systems shared code only by extension; the owner
+  then allowed sharing, without requiring it.
 - **Recorded provenance.** Every file names the work it follows or
   adapts, and the ledger records the upstream commit of any adapted
   code.

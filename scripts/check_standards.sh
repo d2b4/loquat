@@ -9,8 +9,9 @@ cd "$ROOT_DIR"
 MAX_LINES=250
 # License names a file header may declare (standards: licensing.md).
 LICENSE_ALLOWED='MIT|Apache-2\.0'
-# Systems and the other systems each may import (standards:
-# systems-and-layers.md). Every directory under theories/ must appear.
+# Systems, libraries and translations, and the other directories each
+# may import (standards: systems-and-layers.md). Every directory under
+# theories/ must appear.
 declare -A SYSTEM_IMPORTS=(
     [STLC]=""
     [SystemT]=""
@@ -30,6 +31,7 @@ declare -A SYSTEM_IMPORTS=(
     [MLTTUnivalence]="MLTTUniverses"
     [MLTTTarget]="MLTT"
     [MLTTSigmaId_WeakJ]="MLTT"
+    [MLTTSigmaId_WeakJ_to_MLTTSigmaId]="MLTTSigmaId_WeakJ MLTTSigmaId MLTT"
 )
 
 status=0
@@ -87,8 +89,15 @@ for f in "${VFILES[@]}"; do
     grep -q $'\t' "$f" && report "$f contains a tab"
 done
 
-# Import table (systems-and-layers.md): a system imports only itself and
-# the systems its row lists.
+# Import table (systems-and-layers.md): a directory imports only itself
+# and the directories its row lists. A library (prefix Lib) lists only
+# libraries, and no row lists a translation (infix _to_).
+for sys in "${!SYSTEM_IMPORTS[@]}"; do
+    for other in ${SYSTEM_IMPORTS[$sys]}; do
+        case "$other" in *_to_*) report "row $sys lists the translation $other" ;; esac
+        case "$sys" in Lib*) case "$other" in Lib*) ;; *) report "library $sys lists $other, which is not a library" ;; esac ;; esac
+    done
+done
 for dir in theories/*/; do
     sys=$(basename "$dir")
     [ -n "${SYSTEM_IMPORTS[$sys]+set}" ] || { report "theories/$sys has no row in SYSTEM_IMPORTS"; continue; }

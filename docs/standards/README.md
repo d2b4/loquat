@@ -1,9 +1,10 @@
 # Coding standards
 
 These rules carry out the four commitments of the
-[vision](../vision.md#commitments): closed theorems, independent
-systems, recorded provenance and a passing build. They say little about
-technique, because each system chooses its own and the experiments in
+[vision](../vision.md#commitments): closed theorems, systems that own
+their statements, recorded provenance and a passing build. They say
+little about technique, because each system chooses its own and the
+experiments in
 `docs/experiments/` compare them. `scripts/check_standards.sh` and
 `scripts/check_assumptions.sh` check the mechanical rules, and
 `make verify` runs both.
@@ -12,7 +13,7 @@ technique, because each system chooses its own and the experiments in
 | --- | --- | --- |
 | One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins, `_CoqProject` listing) |
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Partly (header fields, size, whitespace) |
-| Systems, their variants, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table) |
+| Systems, variants, libraries and translations, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table) |
 | Binder representations to choose from | [binders.md](binders.md) | No (guidance) |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Partly (axioms, `Admitted`, audit) |
 | How things are named | [naming.md](naming.md) | No (conventions) |

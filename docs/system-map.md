@@ -757,9 +757,11 @@ Notes.
   is D2's without J's reductions; J and `tIdElimComp` are neutral
   whatever their arguments, so their neutral conversion holds at once.
   Deep normalisation waits on algorithmic conversion (Dec).
-- D2-W's Cons is blocked on an owner decision (backlog, 2026-10-19):
-  the route by translation into D2 needs an import that D2-W's row in
-  `docs/standards/systems-and-layers.md` does not allow.
+- D2-W's Cons goes by translation into D2 (owner decision,
+  2026-10-19, in the backlog): the translation lives in its own
+  directory, `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`, which may import both
+  systems (`docs/standards/systems-and-layers.md`), and consistency
+  follows from D2's. It is next.
 - D2-W's Dec follows D2's, in D2's order. Its first step is D2's with
   J's last argument compared by conversion and with the cases of
   `tIdElimComp`: declarative neutral conversion is sound, a partial

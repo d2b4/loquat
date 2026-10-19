@@ -1,11 +1,55 @@
 # Systems and layers
 
-**Systems are independent.** Each directory under `theories/` is one
-system with its own syntax, judgments and lemmas. A system imports the
-Rocq standard library, Equations, and its own files. It imports another
-system only when the table below declares it an extension of that
-system. The dependent ladder (D1 to D5 in the system map) is expected to
-reuse earlier rungs this way.
+**Three kinds of directory.** Each directory under `theories/` is a
+system, a library or a translation, and has a row in the import table
+below. A system has its own row in the system map and owns its
+statements: its syntax, its judgments and its headline theorems. A
+library holds code that several systems share, and has no row in the
+map. A translation relates two systems, for instance by mapping one
+into the other to prove a property of the first from the second.
+
+**Systems may share code; they need not.** A system imports the Rocq
+standard library, Equations, its own files, and the libraries and
+systems its row lists. Independence stays a legitimate choice: a system
+whose row lists nothing restates everything it uses, as most do today.
+A system that shares code does so in one of two ways.
+
+- **Through a library.** Shared material, such as substitution
+  infrastructure, the generic typing interface, or lemmas about
+  conversion that hold for every system using them, lives in a library
+  directory named with the prefix `Lib`. A library imports only the
+  pinned dependencies and other libraries, never a system. This is the
+  preferred way: systems stay peers, the shared code has one owner, and
+  no web of dependencies grows between systems.
+- **By extension.** A system may import another whole when the table
+  declares it an extension of that system, as D4 extends D3: its terms
+  and judgments are the earlier system's, and it adds assumptions or
+  results. Here a library would split one system in two for nothing.
+
+A shared import respects these rules.
+
+1. **Statements hold unchanged.** A system imports a file only if every
+   statement in it holds, unchanged, of the importing system. A file
+   about terms can be shared only between systems with the same terms;
+   when the terms differ, the file is restated, or the shared part is
+   made generic over what differs.
+2. **Imported files are not patched.** An importing system takes a file
+   as it is. A change to a shared file is a change to every system that
+   imports it, and `make verify` checks them all.
+3. **The audit stays per system.** Each system's headline theorems are
+   listed in its audit file, and `Print Assumptions` on them covers the
+   shared lemmas they use. A library has no headline theorems of its
+   own.
+4. **Independence is recorded.** Whether a system shares code, and
+   what it shares, is recorded in its row below and in the headers of
+   its files.
+
+**Translations.** A translation directory is named
+`<Source>_to_<Target>` after the two systems it relates, and imports
+both, with the libraries and systems they import. Nothing else imports
+a translation. Its results fill cells of the source system in the map,
+and its headline theorems are listed in the audit file of the source
+system's section. Its file headers name the directory in `System:`.
 
 **Variants are systems.** A second version of a system, proved with a
 different technique, is its own directory named after the original with
@@ -17,7 +61,10 @@ system map.
 (specification, syntactic metatheory, semantic metatheory, algorithms)
 help a reader find where a proof sits; a system may organize its files
 differently. A file header names its stage in the optional `Layer:`
-field ([file-layout.md](file-layout.md)).
+field ([file-layout.md](file-layout.md)). A translation that maps one
+system's judgments into another's is a model of the first, so those
+files sit in semantic metatheory; the translation of terms itself is
+`syntax`.
 
 ## Import table
 
@@ -25,7 +72,7 @@ field ([file-layout.md](file-layout.md)).
 `SYSTEM_IMPORTS`, and fails on a directory with no row there. Change the
 two together.
 
-| System | May also import |
+| Directory | May also import |
 | --- | --- |
 | `STLC` | nothing |
 | `SystemT` | nothing |
@@ -45,24 +92,35 @@ two together.
 | `MLTTUnivalence` | `MLTTUniverses` |
 | `MLTTTarget` | `MLTT`, for the same files as `MLTTUniverses` |
 | `MLTTSigmaId_WeakJ` | `MLTT`, for the same files as `MLTTSigmaId` |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `MLTT`, as a translation |
 
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
 constructors that D1's lack, so every file that mentions terms is
 restated in it; it imports from `MLTT` only the files that do not.
 `MLTTUniverses` is D3, the third rung, built from D2's files in the
 same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
-and judgments are D3's, so it imports `MLTTUniverses` whole and adds
-only the axioms it assumes in the context. `MLTTTarget` is D5, the
-target. Its terms add unit, booleans and sums to D3's, so it is built
-from D3's files as D3 was built from D2's. `MLTTSigmaId_WeakJ` is
-D2-W, the variant of D2 with weak J. Its terms add J's propositional
-computation rule to D2's, so it is built from D2's files in the same
-way.
+and judgments are D3's, so it imports `MLTTUniverses` whole, as an
+extension, and adds only the axioms it assumes in the context.
+`MLTTTarget` is D5, the target. Its terms add unit, booleans and sums
+to D3's, so it is built from D3's files as D3 was built from D2's.
+`MLTTSigmaId_WeakJ` is D2-W, the variant of D2 with weak J. Its terms
+add J's propositional computation rule to D2's, so it is built from
+D2's files in the same way. The imports from `MLTT` predate libraries:
+those files would belong in one, and moving them there is part of the
+deduplication the backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
+translates D2-W into D2, to prove D2-W's consistency from D2's.
 
-**Why:** a shared syntax library would make every system pay for the
-binders of the richest one, and a change to it could break systems that
-do not need the change. Restating renaming and substitution in each
-system costs less: in STLC it takes about 150 lines, the operations in
-`Syntax.v` and the laws in `Sigma.v` (counted with `wc -l` on
-2026-10-18). Restating them also lets binders be compared across
-systems.
+**Why sharing is allowed.** Until 2026-10-19 every system restated
+every file that mentions its terms, so that a change to one system
+could not break another and binders could be compared across systems.
+The dependent ladder made the cost plain: `MLTT`, `MLTTSigmaId` and
+`MLTTSigmaId_WeakJ` are near-copies, about 75,000 lines together
+(counted with `wc -l` on 2026-10-19), and by a line diff about 96% of
+`MLTTSigmaId_WeakJ`'s lines are unchanged from `MLTTSigmaId`. The owner decided on 2026-10-19 to allow sharing
+without requiring it; the preference for a common library over imports
+between systems follows the owner's suggestion of the same day. The rules above keep what independence protected: a
+shared file's statements hold unchanged in each system that imports
+it, and each system's audit still covers everything its theorems use.
+Restating stays the right choice where binders or techniques are what
+an experiment compares. Existing systems are not refactored by this
+decision; deduplicating them is ordinary candidate work.
