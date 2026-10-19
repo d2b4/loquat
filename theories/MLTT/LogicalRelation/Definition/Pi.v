@@ -8,7 +8,7 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
+    LibLogRel.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
     MLTT.LogicalRelation.Definition.Poly, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -16,7 +16,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.MLTT Require Import GenericAll NotationsLogRel.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude Poly.
 
 Set Primitive Projections.

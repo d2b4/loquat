@@ -1,19 +1,21 @@
-(** Notations for the logical relation and the validity judgments of the
-    MLTT core.
+(** Notations for the logical relation and the validity judgments of
+    the systems built from LogRel-Coq, all reserved, so that each
+    system binds them to its own relation.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Notations.v at commit 9ca549d. This is the part of that
-    file left out of MLTT.Notations; the notations for identity types
-    are removed.
+    file left out of LibLogRel.JudgmentNotations; the notations for
+    identity types are removed. Moved here from MLTT on 2026-10-19;
+    MLTTSigmaId and MLTTSigmaId_WeakJ add those for identity types.
 
-    System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Notations.
+    System: LibLogRel. Layer: semantic metatheory.
+    Dependencies: LibLogRel.JudgmentNotations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT Require Import Notations.
+From Loquat.LibLogRel Require Import JudgmentNotations.
 
 (** ** Logical relation *)
 (** The universe is reducible in Γ, according to the kit K *)

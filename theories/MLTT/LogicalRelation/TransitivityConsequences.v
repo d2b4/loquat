@@ -9,7 +9,7 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: LibLogRel.PackedPER, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.NotationsLogRel, MLTT.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Induction, .Escape, .Irrelevance, .Symmetry,
     .TransitivityLemmas, .Transitivity, Stdlib.
 
@@ -19,7 +19,8 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.LibLogRel Require Import PackedPER.
-From Loquat.MLTT Require Import GenericAll NotationsLogRel LogicalRelation.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   TransitivityLemmas Transitivity.
 

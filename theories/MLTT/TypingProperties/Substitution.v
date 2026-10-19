@@ -11,7 +11,7 @@
 
     System: MLTT. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.NotationsLogRel, MLTT.DeclarativeTyping,
+    LibLogRel.NotationsLogRel, MLTT.DeclarativeTyping,
     MLTT.DeclarativeInstances, MLTT.DeclarativeInduction,
     MLTT.TypingProperties.DeclarativeBoundaries,
     MLTT.TypingProperties.WeakDeclarativeInstance,
@@ -25,7 +25,8 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.MLTT Require Import GenericAll NotationsLogRel DeclarativeTyping
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTT Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition.

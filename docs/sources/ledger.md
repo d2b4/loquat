@@ -264,6 +264,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/WellWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v`, `_wk_id` to `wk1_ren`, and `theories/Syntax/Sections.v`, from `section_wk` on, at `9ca549d`; moved from the five copies of `Syntax/Weakening.v` and `Syntax/Sections.v` on 2026-10-19, generic over the terms, their renaming and `RenamingLaws`, the proofs that used `asimpl` rewritten with the laws |
 | `LibLogRel/Syntax/WellWeakeningLemmas.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: context access under weakenings and the rewriting equations that mention only contexts, weakenings and renaming; moved from the five copies of `Syntax/WeakeningLemmas.v` on 2026-10-19, generic over the terms, the proofs that used `asimpl` and `bsimpl` rewritten with the renaming laws |
 | `LibLogRel/JudgmentNotations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations without `class`; moved from the five copies of `Notations.v` on 2026-10-19, each class taking the type of terms as a parameter |
+| `LibLogRel/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types; moved from `MLTT/NotationsLogRel.v` on 2026-10-19 |
 
 ## MLTT
 
@@ -315,7 +316,6 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases |
 | `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 | `MLTT/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
-| `MLTT/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations, without those for identity types |
 | `MLTT/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
@@ -489,7 +489,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
 | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface |
 | `MLTTSigmaId/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
-| `MLTTSigmaId/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations |
+| `MLTTSigmaId/NotationsLogRel.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the logical relation and validity notations; since 2026-10-19 only those for identity types, the rest in `LibLogRel/NotationsLogRel.v` |
 | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` |
 | `MLTTSigmaId/LogicalRelation/Definition/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` |
 | `MLTTSigmaId/LogicalRelation/Definition/Ne.v` | ported | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` |
@@ -794,7 +794,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v`, from the same file |
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/Examples.v` | written | `MLTTSigmaId/TypingProperties/Examples.v`, with weakening of `tIdElimComp` and of its congruence |
-| `MLTTSigmaId_WeakJ/NotationsLogRel.v` | adapted | `MLTTSigmaId/NotationsLogRel.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/NotationsLogRel.v` | adapted | `MLTTSigmaId/NotationsLogRel.v`, unchanged but for its header |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Universe.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Ne.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Ne.v`, unchanged but for its imports |

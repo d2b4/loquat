@@ -7,7 +7,7 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.NotationsLogRel, MLTT.LogicalRelation,
+    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Properties,
     MLTT.LogicalRelation.Introductions.Universe,
     MLTT.LogicalRelation.Introductions.SimpleArr,
@@ -26,7 +26,8 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.MLTT Require Import GenericAll NotationsLogRel.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe SimpleArr Application Nat.
