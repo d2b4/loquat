@@ -6,7 +6,9 @@
     theories/LogicalRelation/Definition/Empty.v at commit 9ca549d.
     The records are generic over the terms and come from
     LibLogRel.LogRelEmpty, which this file re-exports; they are named
-    here for this system's empty type.
+    here for this system's empty type. The access to weak-head normal forms of the
+    reducibility of types is generic too and comes from
+    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -37,28 +39,8 @@ Notation EmptyRedTy := (LogRelEmpty.EmptyRedTy.EmptyRedTy (term := term) (Empty 
 Notation EmptyRedTmEq :=
   (LogRelEmpty.EmptyRedTmEq.EmptyRedTmEq (term := term) (Empty := tEmpty)).
 
-Module EmptyRedTy.
-  Section EmptyRedTy.
-  Context `{ta : tag} `{WfType ta} `{RedType ta}.
-
-  Definition whredL {Γ A B} : EmptyRedTy Γ A B -> [Γ |- A ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
-  Definition whredR {Γ A B} : EmptyRedTy Γ A B -> [Γ |- B ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
-  End EmptyRedTy.
-End EmptyRedTy.
 
 Notation "[ Γ ||-Empty A ≅ B ]" := (EmptyRedTy Γ A B) (at level 0, Γ, A at level 50).
-
-#[program]
-Instance WhRedTyEmptyRedTy `{GenericTypingProperties} {Γ} : WhRedTyRel Γ (EmptyRedTy Γ) :=
-  {|
-    whredtyL := fun A B RAB => EmptyRedTy.whredL RAB ;
-    whredtyR := fun A B RAB => EmptyRedTy.whredR RAB ;
-  |}.
-Next Obligation. destruct h; gtyping. Qed.
 
 
 Module EmptyRedTmEq.

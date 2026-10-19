@@ -9,6 +9,11 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Prelude.v at commit 9ca549d.
+    The access to weak-head normal forms of the reducibility of the
+    universe, neutral types, natural numbers and the empty type comes
+    from LibLogRel.LogRelWhRedTy, which this file re-exports with
+    LibLogRel.LogRelPrelude; it uses this system's instance of
+    WhTypeLaws, given here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
@@ -22,7 +27,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
-From Loquat.LibLogRel Require Export LogRelPrelude.
+From Loquat.LibLogRel Require Export LogRelPrelude LogRelWhRedTy.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -55,3 +60,14 @@ Set Polymorphic Inductive Cumulativity.
 Notation WhRedTyRel := (LogRelPrelude.WhRedTyRel (term := term) (isType := isType)).
 Notation WhRedTm := (LogRelPrelude.WhRedTm (term := term) (whnf := whnf)).
 Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
+
+(** The access to the weak-head normal forms of the reducibility of the
+    universe, neutral types, natural numbers and the empty type is
+    generic over the terms and comes from LibLogRel.LogRelWhRedTy,
+    which this file re-exports; it uses these facts of this system's
+    weak-head normal types. *)
+
+#[export] Instance WhTypeLaws_term : WhTypeLaws isType isPosType whne :=
+  {| isType_U := UnivType ; isType_Nat := NatType ;
+     isType_Empty := EmptyType ; isType_whne _ := NeType ;
+     isPosType_U := UnivPos |}.

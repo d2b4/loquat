@@ -6,7 +6,9 @@
     theories/LogicalRelation/Definition/Nat.v at commit 9ca549d.
     The definitions are generic over the terms and come from
     LibLogRel.LogRelNat, which this file re-exports; they are named
-    here for this system's natural numbers.
+    here for this system's natural numbers. The access to weak-head normal forms of the
+    reducibility of types is generic too and comes from
+    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -42,30 +44,8 @@ Notation NatPropEq :=
   (LogRelNat.NatRedTmEq.NatPropEq (term := term) (Nat := tNat) (Zero := tZero)
     (Succ := tSucc)).
 
-Module NatRedTy.
-
-  Section NatRedTy.
-  Context `{ta : tag} `{WfType ta} `{RedType ta}.
-
-  Definition whredL {Γ A B} : NatRedTy Γ A B -> [Γ |- A ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
-  Definition whredR {Γ A B} : NatRedTy Γ A B -> [Γ |- B ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
-  End NatRedTy.
-
-End NatRedTy.
 
 Notation "[ Γ ||-Nat A ≅ B ]" := (NatRedTy Γ A B) (at level 0, Γ, A at level 50).
-
-#[program]
-Instance WhRedTyNatRedTy `{GenericTypingProperties} {Γ} : WhRedTyRel Γ (NatRedTy Γ) :=
-  {|
-    whredtyL := fun A B RAB => NatRedTy.whredL RAB ;
-    whredtyR := fun A B RAB => NatRedTy.whredR RAB ;
-  |}.
-Next Obligation. destruct h; gtyping. Qed.
 
 
 Module NatRedTmEq.

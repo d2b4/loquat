@@ -6,7 +6,9 @@
     theories/LogicalRelation/Definition/Ne.v at commit 9ca549d. The
     records and the lemma NeNf.conv_ are generic over the terms and
     come from LibLogRel.LogRelNe, which this file re-exports; the
-    record neRedTy is named here for this system's universe.
+    record neRedTy is named here for this system's universe. The access to weak-head normal forms of the
+    reducibility of types is generic too and comes from
+    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -33,29 +35,7 @@ Set Polymorphic Inductive Cumulativity.
     LibLogRel.LogRelNe; it is named here for this system's universe. *)
 Notation neRedTy := (LogRelNe.neRedTy.neRedTy (term := term) (U := U)).
 
-Module neRedTy.
-
-  Definition whredL `{GenericTypingProperties} {Γ : context} {A B : term} :
-    neRedTy Γ A B -> [Γ |- A ↘ ].
-  Proof. intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined.
-
-  Definition whredR `{GenericTypingProperties} {Γ : context} {A B : term} :
-    neRedTy Γ A B -> [Γ |- B ↘ ].
-  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined.
-
-End neRedTy.
-
 Notation "[ Γ ||-ne A ≅ B ]" := (neRedTy Γ A B).
-
-#[program]
-Instance neRedTyWhRedTy `{GenericTypingProperties} {Γ} : WhRedTyRel Γ (neRedTy Γ) :=
-  {| whredtyL := fun A B RAB => neRedTy.whredL RAB ;
-     whredtyR := fun A B RAB => neRedTy.whredR RAB ;
-  |}.
-Next Obligation.
-  destruct h.
-  eapply convty_term, convtm_convneu; tea; constructor.
-Qed.
 
 
 Module neRedTmEq.

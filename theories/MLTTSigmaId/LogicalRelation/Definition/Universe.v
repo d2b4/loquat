@@ -7,7 +7,9 @@
     The levels and the records are generic over the terms and come
     from LibLogRel.LogRelUniverse, which this file re-exports; the
     records are named here for this system's universe and weak-head
-    normal types.
+    normal types. The access to weak-head normal forms of the
+    reducibility of types is generic too and comes from
+    LibLogRel.LogRelWhRedTy, which Prelude.v re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -39,26 +41,6 @@ Notation URedTmEq :=
   (LogRelUniverse.URedTm.URedTmEq (term := term) (U := U) (isType := isType)).
 
 (** ** Reducibility of the universe *)
-
-Module URedTy.
-
-  Definition whredL `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :
-    URedTy l Γ A B -> [Γ |- A ↘ ].
-  Proof. intros []; timeout 1 gen_typing. Defined.
-
-  Definition whredR `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :
-    URedTy l Γ A B -> [Γ |- B ↘ ].
-  Proof. intros []; timeout 1 gen_typing. Defined.
-
-End URedTy.
-
-
-#[program]
-Instance URedTyWhRedTy `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (URedTy l Γ) :=
- {| whredtyL := fun A B RAB => URedTy.whredL RAB ;
-    whredtyR := fun A B RAB => URedTy.whredR RAB ;
- |}.
-Next Obligation. destruct h; gtyping. Qed.
 
 Notation "[ Γ ||-U< l > A ≅ B ]" := (URedTy l Γ A B) (at level 0, Γ, l, A, B at level 50).
 
