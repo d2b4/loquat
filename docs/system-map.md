@@ -716,6 +716,13 @@ Notes.
   neutral conversion is an instance
   (`TypingProperties/WeakDeclarativeInstance.v`). Stability under
   substitution waits on a logical relation for D2-W.
+- D2-W's logical relation is D2's, restated over D2-W's generic typing
+  interface (`LogicalRelation/Definition/`), with its properties
+  (`LogicalRelation/Properties.v`): escape, irrelevance, symmetry and
+  transitivity, weakening, reflection of neutral terms and closure
+  under weak-head expansion. No file of it mentions J: reducible terms
+  of an identity type reduce to `refl` or to a neutral, as in D2, and J
+  and `tIdElimComp`, being neutral, are to be reducible by reflection.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.

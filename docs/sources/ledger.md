@@ -772,6 +772,41 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v`, from the same file |
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/TypingProperties/Examples.v` | written | `MLTTSigmaId/TypingProperties/Examples.v`, with weakening of `tIdElimComp` and of its congruence |
+| `MLTTSigmaId_WeakJ/NotationsLogRel.v` | adapted | `MLTTSigmaId/NotationsLogRel.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Universe.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Ne.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Ne.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Poly.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Poly.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Pi.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Pi.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Sig.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Sig.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Nat.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Nat.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Empty.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Empty.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Id.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Id.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Def.v` | ported | `MLTTSigmaId/LogicalRelation/Definition/Def.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Helper.v` | adapted | `MLTTSigmaId/LogicalRelation/Definition/Helper.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Definition/HelperSigId.v` | adapted | `MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation.v` | adapted | `MLTTSigmaId/LogicalRelation.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Examples.v` | written | `MLTTSigmaId/LogicalRelation/Examples.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Induction.v` | adapted | `MLTTSigmaId/LogicalRelation/Induction.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v` | adapted | `MLTTSigmaId/LogicalRelation/Inversion.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Escape.v` | ported | `MLTTSigmaId/LogicalRelation/Escape.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/IrrelevanceSigId.v` | adapted | `MLTTSigmaId/LogicalRelation/IrrelevanceSigId.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v` | adapted | `MLTTSigmaId/LogicalRelation/Irrelevance.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/SymmetryLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/SymmetryLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v` | adapted | `MLTTSigmaId/LogicalRelation/Symmetry.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/TransitivityLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/TransitivityLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/TransitivityLemmasSigId.v` | adapted | `MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Transitivity.v` | adapted | `MLTTSigmaId/LogicalRelation/Transitivity.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/TransitivityConsequences.v` | adapted | `MLTTSigmaId/LogicalRelation/TransitivityConsequences.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/WeakeningLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/WeakeningLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v` | adapted | `MLTTSigmaId/LogicalRelation/Weakening.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v` | adapted | `MLTTSigmaId/LogicalRelation/Neutral.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v` | ported | `MLTTSigmaId/LogicalRelation/InstKripke.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/ReductionLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v` | adapted | `MLTTSigmaId/LogicalRelation/Reduction.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v` | adapted | `MLTTSigmaId/LogicalRelation/NormalRed.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Properties.v` | adapted | `MLTTSigmaId/LogicalRelation/Properties.v`, unchanged but for its imports |
 
 ## Audit
 
