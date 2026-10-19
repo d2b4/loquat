@@ -886,6 +886,11 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Algorithmic/IntermediateConv.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateConv.v`, from the same file, its module `IntermediateTypingProperties` up to `ConvNeuIntProperties`; the cases of J and `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Algorithmic/IntermediateInstance.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateInstance.v`, from the same module from `RedTermIntProperties`; the cases of J's reduction left out |
 | `MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v` | adapted | `MLTTSigmaId/Algorithmic/ConvCompleteness.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/TypingWeakening.v` | adapted | `MLTTSigmaId/Algorithmic/TypingWeakening.v`, from LogRel-Coq `theories/Algorithmic/AlgorithmicTypingProperties.v` at `9ca549d`, its sections `TypingWk` and `AlgoTypingDet`; the cases of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/TypingShapes.v` | adapted | `MLTTSigmaId/Algorithmic/TypingShapes.v`, from the same file, its sections `SmallLarge` and `InferShape`; unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicTyping.v` | adapted | `MLTTSigmaId/Algorithmic/AlgorithmicTyping.v`, from the same file, its module `AlgorithmicTypingProperties` up to `TypingAlgProperties`; the case of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicInstance.v` | adapted | `MLTTSigmaId/Algorithmic/AlgorithmicInstance.v`, from the same module from `RedTermAlgProperties`; the cases of J's reduction left out |
+| `MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v` | written | `MLTTSigmaId/Algorithmic/TypingCompleteness.v`, following LogRel-Coq `theories/Decidability.v` at `9ca549d`; unchanged but for its imports |
 
 ## MLTTSigmaId_WeakJ_to_MLTTSigmaId
 

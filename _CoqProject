@@ -687,6 +687,11 @@ theories/MLTTSigmaId_WeakJ/Algorithmic/ConvNeuInstance.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/IntermediateConv.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/IntermediateInstance.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/TypingWeakening.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/TypingShapes.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicTyping.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/AlgorithmicInstance.v
+theories/MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v
 theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v
