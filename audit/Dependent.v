@@ -372,3 +372,17 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.ty_idelim_comp.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.conv_idelim_comp.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.neu_conv_idelim.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Examples.neu_conv_idelim_comp.
+
+From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require DeclarativeProperties
+  DeclarativeBoundaries WeakDeclarativeInstance Examples.
+From Loquat.MLTTSigmaId_WeakJ Require GenericDeterminism.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties.typing_wk.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries.boundary_tm_conv_ctx.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries.redtmdecl_wk.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.GenericDeterminism.redtmwf_det.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.GenericDeterminism.isWfPair_isPair.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Examples.ty_pair_wk.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Examples.ty_idelim_comp_wk.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Examples.conv_idelim_comp_wk.

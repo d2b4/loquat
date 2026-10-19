@@ -748,7 +748,7 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v` | adapted | `MLTTSigmaId/Syntax/NormalFormsRen.v`, from the same file |
 | `MLTTSigmaId_WeakJ/Syntax/Weakening.v` | adapted | `MLTTSigmaId/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/Syntax/WeakeningSimpl.v` | adapted | `MLTTSigmaId/Syntax/WeakeningSimpl.v`, from the same file |
-| `MLTTSigmaId_WeakJ/Syntax/WeakeningLemmas.v` | adapted | `MLTTSigmaId/Syntax/WeakeningLemmas.v`, from the same file |
+| `MLTTSigmaId_WeakJ/Syntax/WeakeningLemmas.v` | adapted | `MLTTSigmaId/Syntax/WeakeningLemmas.v`, from the same file; `wk_idElimComp` written here |
 | `MLTTSigmaId_WeakJ/Syntax/UntypedReduction.v` | adapted | `MLTTSigmaId/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`; J's reductions removed |
 | `MLTTSigmaId_WeakJ/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_idElim` removed |
 | `MLTTSigmaId_WeakJ/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
@@ -757,6 +757,21 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/DeclarativeInstances.v` | adapted | `MLTTSigmaId/DeclarativeInstances.v`, from the same file; the neutral conversion of J, comparing its last argument by conversion, and of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/DeclarativeInduction.v` | adapted | `MLTTSigmaId/DeclarativeInduction.v`, from the same file; the generation data of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Examples.v` | written | `MLTTSigmaId/Examples.v`, with the examples of identity types replaced by those of weak J |
+| `MLTTSigmaId_WeakJ/GenericTyping.v` | adapted | `MLTTSigmaId/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` |
+| `MLTTSigmaId_WeakJ/GenericTypingProperties.v` | adapted | `MLTTSigmaId/GenericTypingProperties.v`, from the same file; the typing field of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/GenericTypingBundle.v` | adapted | `MLTTSigmaId/GenericTypingBundle.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/GenericTypingRenToWk.v` | ported | `MLTTSigmaId/GenericTypingRenToWk.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericConsequences.v` | adapted | `MLTTSigmaId/GenericConsequences.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericDerived.v` | adapted | `MLTTSigmaId/GenericDerived.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericDerivedComp.v` | adapted | `MLTTSigmaId/GenericDerivedComp.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericDeterminism.v` | adapted | `MLTTSigmaId/GenericDeterminism.v`, from the same file |
+| `MLTTSigmaId_WeakJ/GenericAll.v` | adapted | `MLTTSigmaId/GenericAll.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` |
+| `MLTTSigmaId_WeakJ/TypingProperties/WeakeningCases.v` | adapted | `MLTTSigmaId/TypingProperties/WeakeningCases.v`, from LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`; the case of J's computation rule removed |
+| `MLTTSigmaId_WeakJ/TypingProperties/WeakeningCasesIdComp.v` | written | The cases of `typing_wk` for `tIdElimComp`, in the form of the cases of J in `MLTTSigmaId/TypingProperties/WeakeningCases.v` |
+| `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file; the cases of `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v`, from the same file |
+| `MLTTSigmaId_WeakJ/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v`, from the same file; J's reductions removed, the neutral conversion of J and `tIdElimComp` written here |
+| `MLTTSigmaId_WeakJ/TypingProperties/Examples.v` | written | `MLTTSigmaId/TypingProperties/Examples.v`, with weakening of `tIdElimComp` and of its congruence |
 
 ## Audit
 
