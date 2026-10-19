@@ -1,6 +1,7 @@
 (** The headline theorems of the dependent ladder's algorithms, each
     checked for axioms: D1's Dec, the typed against untyped
-    conversion experiment run on D1, and D2's Dec.
+    conversion experiment run on D1, D2's Dec, and D2-W's Dec as far as
+    it goes.
 
     Source: Written here.
 
@@ -283,3 +284,14 @@ Print Assumptions Loquat.MLTTSigmaId.Checker.Decidability.typing_dec.
 Print Assumptions Loquat.MLTTSigmaId.Checker.Decidability.well_typed_dec.
 Print Assumptions Loquat.MLTTSigmaId.Checker.Decidability.wf_ty_dec.
 Print Assumptions Loquat.MLTTSigmaId.Checker.Decidability.wf_ctx_dec.
+
+(** * MLTTSigmaId_WeakJ (D2-W), algorithms *)
+
+From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require NeutralConv NeutralConvPER
+  DeclarativeInstance.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.NeutralConv.neu_inj_conv_neu.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.NeutralConv.conv_neu_neu_inj.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.NeutralConvPER.conv_neu_typing_unique.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.NeutralConvPER.conv_neu_trans.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance.DeclarativeTypingProperties.DeclarativeTypingProperties.

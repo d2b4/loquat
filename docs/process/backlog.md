@@ -28,3 +28,16 @@ map leaves open. Remove a line when the work it names lands.
   `Prop`; (2) adapt McTT's semantic model instead of LogRel-Coq's
   relation; (3) bound D3's hierarchy at a fixed number of levels,
   built with universe polymorphism as LogRel-Coq builds its two.
+- 2026-10-19: D2-W's Cons is blocked on an owner decision. J on
+  `refl` is a closed neutral term, so D2's argument (no closed
+  neutrals) fails, and canonicity in D2's sense does not hold.
+  Consistency needs a model; the nearest is a translation of D2-W into
+  D2 that sends `tIdElimComp A x P hr` to `tRefl P[tRefl A x .: x..] hr`,
+  which D2's computation rule for J types, and then D2's
+  `consistency_closed`. That translation imports both systems, which
+  the row of `MLTTSigmaId_WeakJ` in
+  `docs/standards/systems-and-layers.md` does not allow. The options:
+  (1) let `MLTTSigmaId_WeakJ` import `MLTTSigmaId`; (2) put the
+  translation in a new directory whose row allows both; (3) prove
+  consistency inside D2-W by another model. Planning moves on to
+  D2-W's Dec.

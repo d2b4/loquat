@@ -757,6 +757,18 @@ Notes.
   is D2's without J's reductions; J and `tIdElimComp` are neutral
   whatever their arguments, so their neutral conversion holds at once.
   Deep normalisation waits on algorithmic conversion (Dec).
+- D2-W's Cons is blocked on an owner decision (backlog, 2026-10-19):
+  the route by translation into D2 needs an import that D2-W's row in
+  `docs/standards/systems-and-layers.md` does not allow.
+- D2-W's Dec follows D2's, in D2's order. Its first step is D2's with
+  J's last argument compared by conversion and with the cases of
+  `tIdElimComp`: declarative neutral conversion is sound, a partial
+  equivalence and determines the types of its sides, and declarative
+  typing with it is an instance of the generic interface
+  (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
+  `DeclarativeInstance.v`). The type of `tIdElimComp` respects
+  conversion of its arguments (`NeutralConvPER.v`,
+  `idElimComp_ty_conv`). The algorithmic judgments are next.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
