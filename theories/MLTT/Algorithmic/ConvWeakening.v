@@ -62,7 +62,7 @@ Section ConvWk.
       all: now apply whne_ren.
     - intros * ? ? ?.
       eapply convne_meta_conv.
-      1: econstructor ; eauto using in_ctx_wk.
+      1: econstructor ; eauto using WellWeakeningLemmas.in_ctx_wk, RenamingLaws_term.
       all: reflexivity.
     - intros * ? IHm ? IHt ? ?.
       cbn in *.

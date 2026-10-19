@@ -51,19 +51,24 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 4 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 5 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
   `RenamingSections.v`; the relation `in_ctx` is
   `LibLogRel/Syntax/ContextAccess.v`; and the well-formed weakenings
-  and their sections are `LibLogRel/Syntax/WellWeakening.v`, generic
+  and their sections are `LibLogRel/Syntax/WellWeakening.v`, with the
+  lemmas on them that mention only renaming in
+  `WellWeakeningLemmas.v`, generic
   over the terms (a type in `Set`, its `Ren1` instance and the laws of
   `RenamingLaws.v`), which the systems instantiate by type inference
-  and instance resolution; `context` is an abbreviation of `list term`.
-  Next: `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mix generic
-  lemmas with lemmas about term constructors and AutoSubst tactics,
-  and the files after them need the typing judgments made generic.
+  and instance resolution; `context` is an abbreviation of `list term`,
+  and the lemmas used in rewriting are named for each system's terms
+  by abbreviations, since rewriting with a lemma whose instances are
+  undetermined finds no match. Next: what is left of
+  `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
+  constructors, substitution or AutoSubst tactics, and the files after
+  them need the typing judgments made generic.
   Ignoring header and import lines, `Syntax/All.v`,
   `AutoSubst/AstNotations.v`, `GenericAll.v` and
   `GenericTypingRenToWk.v` are identical in D1, D2, D2-W, D3 and D5,
