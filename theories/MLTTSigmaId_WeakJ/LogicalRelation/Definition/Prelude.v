@@ -73,7 +73,9 @@ Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
     GenericDeterminism.v. *)
 
 #[export] Instance WhTypeLaws_term : WhTypeLaws isType isPosType whne :=
-  {| isType_U := UnivType ; isType_Nat := NatType ;
-     isType_Empty := EmptyType ; isType_whne _ := NeType ;
+  {| isType_U := UnivType ; isType_Prod _ _ := ProdType ;
+     isType_Nat := NatType ; isType_Empty := EmptyType ;
+     isType_Sig _ _ := SigType ; isType_Id _ _ _ := IdType ;
+     isType_whne _ := NeType ;
      isPosType_U := UnivPos ; isPosType_Empty := EmptyPos ;
      isPosType_whne _ := NePos |}.

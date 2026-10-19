@@ -39,15 +39,20 @@ From Loquat.LibLogRel.Syntax Require Import RenamingLaws.
 
 (** ** Weak-head normal types at the formers *)
 
-(** The universe, the natural numbers, the empty type and the neutrals
-    are weak-head normal types, and the universe, the empty type and
-    the neutrals are positive types. *)
+(** The universe, Π types, the natural numbers, the empty type, Σ
+    types, identity types and the neutrals are weak-head normal types,
+    and the universe, the empty type and the neutrals are positive
+    types. *)
 
 Class WhTypeLaws {term : Set} (isType isPosType whne : term -> Type)
-  `{U : HasU term} `{Nat : HasNat term} `{Empty : HasEmpty term} := {
+  `{U : HasU term} `{Prod : HasProd term} `{Nat : HasNat term}
+  `{Empty : HasEmpty term} `{Sig : HasSig term} `{Id : HasId term} := {
   isType_U : isType U ;
+  isType_Prod {A B} : isType (Prod A B) ;
   isType_Nat : isType Nat ;
   isType_Empty : isType Empty ;
+  isType_Sig {A B} : isType (Sig A B) ;
+  isType_Id {A x y} : isType (Id A x y) ;
   isType_whne {A} : whne A -> isType A ;
   isPosType_U : isPosType U ;
   isPosType_Empty : isPosType Empty ;

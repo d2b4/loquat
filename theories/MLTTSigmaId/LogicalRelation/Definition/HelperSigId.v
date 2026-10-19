@@ -7,8 +7,11 @@
     theories/LogicalRelation/Definition/Helper.v at commit 9ca549d, the
     parts for Σ types and identity types. The record IdRedTy, with
     IdRedTmEq, IdPropEq and LRId', is generic over the terms and comes
-    from LibLogRel.LogRelHelperId, which this file re-exports. The rest
-    of that file is in MLTTSigmaId.LogicalRelation.Definition.Helper.
+    from LibLogRel.LogRelHelperId, which this file re-exports, and the
+    access to weak-head normal forms of the reducibility of Σ and
+    identity types comes from LibLogRel.LogRelWhRedTyHelper, which
+    Helper.v re-exports. The rest of that file is in
+    MLTTSigmaId.LogicalRelation.Definition.Helper.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -33,21 +36,7 @@ Set Polymorphic Inductive Cumulativity.
 
 Module SigRedTy.
   Include ParamRedTyPack.
-
-  Section SigRedTy.
-  Context `{GenericTypingProperties}.
-  Definition whredL  {l Γ A B} : SigRedTy Γ l A B -> [Γ |- A ↘ ] :=
-    ParamRedTyPack.whredL0 (isType := isType) (T:=tSig) ltac:(intros; constructor).
-  Definition whredR  {l Γ A B} : SigRedTy Γ l A B -> [Γ |- B ↘ ] :=
-    ParamRedTyPack.whredR0 (isType := isType) (T:=tSig) ltac:(intros; constructor).
-  End SigRedTy.
 End SigRedTy.
-
-#[program]
-Instance SigRedTyWhRed `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (SigRedTy Γ l) :=
-  {| whredtyL := fun A B RAB => SigRedTy.whredL RAB ;
-     whredtyR := fun A B RAB => SigRedTy.whredR RAB ; |}.
-Next Obligation. now destruct h. Qed.
 
 Instance SigRedTmWhRed `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Σ<l> A ≅ B])
   : WhRedTm Γ (outTyL ΠA) (SigRedTm ΠA) := fun t Rt => SigRedTmEq.whred Rt.
@@ -61,23 +50,11 @@ Next Obligation. now destruct h. Qed.
 
 Module IdRedTy.
 
-  Definition whredL `{GenericTypingProperties} {l Γ A B} : IdRedTy Γ l A B -> [Γ |- A ↘ ].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
-  Definition whredR `{GenericTypingProperties} {l Γ A B} : IdRedTy Γ l A B -> [Γ |- B ↘ ].
-  Proof. intros []; econstructor; tea; constructor. Defined.
-
   Definition outTy `{GenericTypingProperties} {l Γ A B} (IA : IdRedTy Γ l A B) := IdRedTyPack.outTy (IdRedTy.toPack IA).
 
 End IdRedTy.
 
 Arguments IdRedTy.outTy _ /.
-
-#[program]
-Instance IdRedTyWhRed `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (IdRedTy Γ l) :=
-  {| whredtyL := fun A B RAB => IdRedTy.whredL RAB ;
-     whredtyR := fun A B RAB => IdRedTy.whredR RAB ; |}.
-Next Obligation. now destruct h. Qed.
 
 #[program]
 Instance IdRedTmWhRedRel `{GenericTypingProperties} {Γ l A B} (IA : [Γ ||-Id<l> A ≅ B])

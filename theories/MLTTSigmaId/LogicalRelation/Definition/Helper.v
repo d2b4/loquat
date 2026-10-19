@@ -8,16 +8,18 @@
     rebundled records PolyRed and ParamRedTy, PiRedTy, SigRedTy, LRPi'
     and LRSig' are generic over the terms and come from
     LibLogRel.LogRelHelper, which this file re-exports. The access to
-    weak-head normal forms for Σ types and identity types is in
-    MLTTSigmaId.LogicalRelation.Definition.HelperSigId, and that
-    for terms at the universe, URedTmEqWhRedRel, is in
+    weak-head normal forms of the reducibility of Π, Σ and identity
+    types is generic too and comes from LibLogRel.LogRelWhRedTyHelper,
+    which this file re-exports; that for terms at Σ types and identity
+    types is in MLTTSigmaId.LogicalRelation.Definition.HelperSigId,
+    and that for terms at the universe, URedTmEqWhRedRel, is in
     LibLogRel.LogRelWhRedTm.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude, .Ne,
     .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def,
-    LibLogRel.LogRelHelper, Stdlib.
+    LibLogRel.LogRelHelper, LibLogRel.LogRelWhRedTyHelper, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -28,7 +30,7 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Ne Universe Poly
   Pi Sig Nat Empty Id Def.
-From Loquat.LibLogRel Require Export LogRelHelper.
+From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -47,21 +49,7 @@ Notation "[ Γ ||-Σ t ≅ u : A | ΣA ]" := (LogRelSig.SigRedTmEq.SigRedTmEq (t
 
 Module PiRedTy.
   Include ParamRedTyPack.
-
-  Section PiRedTy.
-  Context `{GenericTypingProperties}.
-  Definition whredL  {l Γ A B} : PiRedTy Γ l A B -> [Γ |- A ↘ ] :=
-    ParamRedTyPack.whredL0 (isType := isType) (T:=tProd) ltac:(intros; constructor).
-  Definition whredR  {l Γ A B} : PiRedTy Γ l A B -> [Γ |- B ↘ ] :=
-    ParamRedTyPack.whredR0 (isType := isType) (T:=tProd) ltac:(intros; constructor).
-  End PiRedTy.
 End PiRedTy.
-
-#[program]
-Instance PiRedTyWhRed `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (PiRedTy Γ l) :=
-  {| whredtyL := fun A B RAB => PiRedTy.whredL RAB ;
-     whredtyR := fun A B RAB => PiRedTy.whredR RAB ; |}.
-Next Obligation. now destruct h. Qed.
 
 Instance PiRedTmWhRed `{GenericTypingProperties} {Γ l A B} (ΠA : [Γ ||-Π<l> A ≅ B])
   : WhRedTm Γ (outTyL ΠA) (PiRedTm ΠA) := fun t Rt => PiRedTmEq.whred Rt.
