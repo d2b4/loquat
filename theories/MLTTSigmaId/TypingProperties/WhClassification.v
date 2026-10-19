@@ -7,7 +7,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/TypeInjectivityConsequences.v at commit
-    9ca549d, its section WhClassification.
+    9ca549d, its section WhClassification and the lemma idElimConv
+    after it.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
     Dependencies: MLTT.Utils, MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
@@ -15,7 +16,9 @@
     MLTTSigmaId.DeclarativeInduction,
     MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
     MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.ConvCtx.
+    MLTTSigmaId.TypingProperties.ConvCtx,
+    MLTTSigmaId.TypingProperties.Boundary,
+    MLTTSigmaId.TypingProperties.TypeInjectivity.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -25,7 +28,7 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import WeakDeclarativeInstance
-  PropertiesDefinition ConvCtx.
+  PropertiesDefinition ConvCtx Boundary TypeInjectivity.
 
 Set Printing Primitive Projection Parameters.
 
@@ -195,3 +198,37 @@ Section WhClassification.
   Qed.
 
 End WhClassification.
+
+(** Two neutral eliminations by J whose proofs share a type have
+    convertible arguments. *)
+Lemma idElimConv {Γ A x P hr y e A' x' P' hr' e' y' T A'' x'' y''}
+  `{!TypingSubst de} `{!TypeConstructorsInj de}:
+  well_typed (ta := de) Γ (tIdElim A x P hr y e) ->
+  well_typed (ta := de) Γ (tIdElim A' x' P' hr' y' e') ->
+  (forall T', [Γ |-[de] e : T'] -> [Γ |-[de] T ≅ T']) ->
+  (forall T', [Γ |-[de] e' : T'] -> [Γ |-[de] T ≅ T']) ->
+  [Γ |-[de] T ≅ tId A'' x'' y''] ->
+  whnf T ->
+  ∑ AT xT yT,
+  [× T = tId AT xT yT,
+    [Γ |-[de] A ≅ A'], [Γ |-[de] A ≅ AT], [Γ |-[de] A ≅ A''],
+    [Γ |-[de] x ≅ x' : A], [Γ |-[de] x ≅ xT : A], [Γ |-[de] x ≅ x'' : A],
+    [Γ |-[de] y ≅ y' : A], [Γ |-[de] y ≅ yT : A] & [Γ |-[de] y ≅ y'' : A]].
+Proof.
+  intros [? [? [[-> ????? he]]]%termGen'] [? [? [[-> ????? he']]]%termGen'] hty hty' htyconv ?.
+  specialize (hty _ he) as (?&?&?&[-> ])%conv_id_r.
+  2: now eapply type_isType ; boundary.
+  specialize (hty' _ he') as []%id_ty_inj ; tea.
+  eapply id_ty_inj in htyconv as [].
+  do 3 eexists ; split.
+  1: reflexivity.
+  - etransitivity ; now symmetry.
+  - now symmetry.
+  - etransitivity ; now symmetry.
+  - etransitivity ; symmetry ; tea ; symmetry ; now econstructor.
+  - now symmetry.
+  - etransitivity ; symmetry ; tea ; symmetry ; now econstructor.
+  - etransitivity ; symmetry ; tea ; symmetry ; now econstructor.
+  - now symmetry.
+  - etransitivity ; symmetry ; tea ; symmetry ; now econstructor.
+Qed.

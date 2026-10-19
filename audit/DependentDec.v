@@ -192,3 +192,20 @@ Print Assumptions Loquat.MLTTSigmaId.AlgorithmicInstances.AlgoTypingInduction.
 Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.conv_tm_red_pair_eta.
 Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.inf_pair.
 Print Assumptions Loquat.MLTTSigmaId.AlgorithmicExamples.inf_refl.
+
+From Loquat.MLTTSigmaId.Algorithmic Require BundledConv ConvSoundness TypingSoundness
+  Soundness.
+
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.BundledConv.algo_conv_discipline.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvSoundness.algo_conv_sound.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvSoundness.bn_conv_sound.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingSoundness.algo_typing_sound_generic.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingSoundness.algo_infer_unique.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.TypingSoundness.bn_typing_sound.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.algo_conv_ty_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.algo_conv_tm_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.algo_wf_ty_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.algo_infer_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.algo_check_sound_closed.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.bn_conv_beta.
+Print Assumptions Loquat.MLTTSigmaId.Algorithmic.Soundness.bn_check_pair.

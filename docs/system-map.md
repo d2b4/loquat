@@ -626,7 +626,17 @@ Notes.
   projections and J as neutral eliminators, and inference rules for
   each new former (`AlgorithmicJudgments.v`, `AlgorithmicInstances.v`,
   `AlgorithmicExamples.v`, `conv_tm_red_pair_eta`, `inf_pair`).
-  Their soundness is next.
+  They are sound for declarative typing (`Algorithmic/`): between
+  well-typed sides an algorithmic conversion is a declarative one, and
+  in a well-formed context an inferred type types its term and is
+  convertible to any other of its types, and a checked term has its
+  type (`Soundness.v`, `algo_conv_tm_sound_closed`,
+  `algo_infer_sound_closed`, `algo_check_sound_closed`). As in D1 the
+  proof bundles each judgment with its pre-conditions and threads the
+  invariants of each rule through an induction (`BundledConv.v`,
+  `BundledTyping.v`); the invariants of the rules for Σ and identity
+  types are in `ConvInvariantsSigId.v`. The properties of algorithmic
+  conversion are next.
 - D2 keeps LogRel-Coq's judgmental J (decided 2026-10-18), so the
   adaptation stays close to its source. LogRel-Coq has the rule at four
   levels: declarative conversion (`TermIdElimRefl` in

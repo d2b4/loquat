@@ -538,7 +538,7 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
 | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`, the record `normalising`; deep normalisation left out |
-| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj` and `Normalisation` |
+| `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d`, the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `ConvImplies` and `TypingImplies` |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local |
 | `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
 | `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
@@ -549,7 +549,7 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`; the two closed corollaries are written here, as in `MLTT/TypingProperties/SubjectReduction.v` |
 | `MLTTSigmaId/TypingProperties/NormalisationInstance.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Normalisation` up to the instance for the tag `nf`; the tag and its instances made global, in a module |
 | `MLTTSigmaId/TypingProperties/Normalisation.v` | adapted | The same file, the section `Normalisation` from `_tm_norm`, and the instance `NormalisationLogRel`, exported instead of local |
-| `MLTTSigmaId/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification` |
+| `MLTTSigmaId/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `WhClassification` and the lemma `idElimConv` after it |
 | `MLTTSigmaId/TypingProperties/Consistency.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d`, its section `Consistency`, with `subject_reduction_raw` for `boundary` in `wty_norm`; the two closed corollaries are written here, as in `MLTT/TypingProperties/Consistency.v` |
 | `MLTTSigmaId/TypingProperties/Canonicity.v` | written | The statement of `nat_canonicity` in the same file's section `Canonicity`; the proof is `MLTT/TypingProperties/Canonicity.v`'s induction on reducibility at `tNat`, since deep normalisation is not adapted |
 | `MLTTSigmaId/TypingProperties/NeutralConv.v` | ported | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d`, its section `NeuConvProperties` up to `conv_neu_refl` |
@@ -558,6 +558,17 @@ from `MLTT` rather than copied.
 | `MLTTSigmaId/AlgorithmicJudgments.v` | ported | LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`, its section `Definitions`; untyped conversion left out, as in D1 |
 | `MLTTSigmaId/AlgorithmicInstances.v` | adapted | The same file, from its instances to the end, without untyped conversion; its Smpl hooks replaced by one redefinition of the refolding step |
 | `MLTTSigmaId/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here |
+| `MLTTSigmaId/Algorithmic/Bundled.v` | adapted | LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d`, the tags and records of the bundled judgments |
+| `MLTTSigmaId/Algorithmic/BundledInstances.v` | adapted | The same file, its modules `BundledTypingData` and `BundledIntermediateData`; `BundledTypingData` also redefines the refolding step with every fold, in place of the Smpl hooks |
+| `MLTTSigmaId/Algorithmic/ConvInvariants.v` | adapted | The same file, its section `Invariants` up to `neuAppCongAlg_concl`, with the Σ and identity cases |
+| `MLTTSigmaId/Algorithmic/ConvInvariantsElim.v` | adapted | The same section from `neuNatElimCong_prem0` to `neuConvRed_concl`, those of projections and J in `ConvInvariantsSigId.v` |
+| `MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v` | adapted | The same section from `termConvRed_prem3` to the end, those of Σ and identity types in `ConvInvariantsSigId.v` |
+| `MLTTSigmaId/Algorithmic/ConvInvariantsSigId.v` | ported | The same section, from `neuFstCongAlg_prem0` to `neuIdElimCong_concl` and from `termSigCongAlg_prem0` to `termIdReflCong_concl` |
+| `MLTTSigmaId/Algorithmic/BundledConv.v` | adapted | The same file, its section `BundledConv` |
+| `MLTTSigmaId/Algorithmic/ConvSoundness.v` | adapted | The same file, its section `ConvSoundness` and `bn_conv_sound`; `algo_conv_sound_tm` written here |
+| `MLTTSigmaId/Algorithmic/BundledTyping.v` | adapted | The same file, its section `BundledTyping` |
+| `MLTTSigmaId/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end |
+| `MLTTSigmaId/Algorithmic/Soundness.v` | written | The soundness theorems of the same file, with the instances of the logical relation, and examples of the bundled judgments, among them a pair |
 
 ## Audit
 
