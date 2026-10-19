@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 27 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 28 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -119,7 +119,13 @@ map leaves open. Remove a line when the work it names lands.
   `NeNf.RedTmEq`, with `NeNf.conv_`, are `LibLogRel/LogRelNe.v`, which
   also exports the records' short names; each system's `Ne.v` names
   `neRedTy` for its universe and keeps the access to weak-head normal
-  forms, whose proofs use its normal-form constructors. What is left of
+  forms, whose proofs use its normal-form constructors. The polynomial
+  packs of `Poly.v` are `LibLogRel/LogRelPoly.v`, generic also over
+  substitution and variables, which the systems' records reach by
+  instance resolution: their fields read `ρ >> ids` where the systems
+  wrote `ρ >> tRel`, and the callers of `whredL0` and `whredR0` name
+  `isType`, since a tactic argument runs before unification finds it.
+  What is left of
   `GenericTyping.v` and of the property classes mentions term
   constructors. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term

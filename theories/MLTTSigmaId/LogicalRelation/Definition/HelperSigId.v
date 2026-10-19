@@ -32,9 +32,9 @@ Module SigRedTy.
   Section SigRedTy.
   Context `{GenericTypingProperties}.
   Definition whredL  {l Γ A B} : SigRedTy Γ l A B -> [Γ |- A ↘ ] :=
-    ParamRedTyPack.whredL0 (T:=tSig) ltac:(intros; constructor).
+    ParamRedTyPack.whredL0 (isType := isType) (T:=tSig) ltac:(intros; constructor).
   Definition whredR  {l Γ A B} : SigRedTy Γ l A B -> [Γ |- B ↘ ] :=
-    ParamRedTyPack.whredR0 (T:=tSig) ltac:(intros; constructor).
+    ParamRedTyPack.whredR0 (isType := isType) (T:=tSig) ltac:(intros; constructor).
   End SigRedTy.
 End SigRedTy.
 

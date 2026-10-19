@@ -211,9 +211,9 @@ Module PiRedTy.
   Section PiRedTy.
   Context `{GenericTypingProperties}.
   Definition whredL  {l Γ A B} : PiRedTy Γ l A B -> [Γ |- A ↘ ] :=
-    ParamRedTyPack.whredL0 (T:=tProd) ltac:(intros; constructor).
+    ParamRedTyPack.whredL0 (isType := isType) (T:=tProd) ltac:(intros; constructor).
   Definition whredR  {l Γ A B} : PiRedTy Γ l A B -> [Γ |- B ↘ ] :=
-    ParamRedTyPack.whredR0 (T:=tProd) ltac:(intros; constructor).
+    ParamRedTyPack.whredR0 (isType := isType) (T:=tProd) ltac:(intros; constructor).
   End PiRedTy.
 End PiRedTy.
 
