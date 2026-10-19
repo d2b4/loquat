@@ -28,13 +28,6 @@ map leaves open. Remove a line when the work it names lands.
   `Prop`; (2) adapt McTT's semantic model instead of LogRel-Coq's
   relation; (3) bound D3's hierarchy at a fixed number of levels,
   built with universe polymorphism as LogRel-Coq builds its two.
-- 2026-10-19: decided by the owner: D2-W's Cons takes option (2) of
-  the earlier line. The translation of D2-W into D2, which sends
-  `tIdElimComp A x P hr` to `tRefl P[tRefl A x .: x..] hr`, lives in
-  its own directory, `MLTTSigmaId_WeakJ_to_MLTTSigmaId`, whose row in
-  `docs/standards/systems-and-layers.md` lets it import both systems;
-  consistency follows from D2's `consistency_closed`. Remove this line
-  when D2-W's Cons lands.
 - 2026-10-19: candidate work, not blocked: deduplicate `MLTT`,
   `MLTTSigmaId` and `MLTTSigmaId_WeakJ`, which are near-copies, by
   moving the files whose statements hold unchanged in each into a

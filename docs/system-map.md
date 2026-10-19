@@ -331,7 +331,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
+| D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation) | present (consistency, by translation into D2) | n/a | absent |
 
 Notes.
 - LogRel-Coq already proves these properties for a theory close to D1
@@ -757,11 +757,20 @@ Notes.
   is D2's without J's reductions; J and `tIdElimComp` are neutral
   whatever their arguments, so their neutral conversion holds at once.
   Deep normalisation waits on algorithmic conversion (Dec).
-- D2-W's Cons goes by translation into D2 (owner decision,
-  2026-10-19, in the backlog): the translation lives in its own
-  directory, `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`, which may import both
-  systems (`docs/standards/systems-and-layers.md`), and consistency
-  follows from D2's. It is next.
+- D2-W's Cons is consistency, by translation into D2 (owner decision of
+  2026-10-19). The translation lives in its own directory,
+  `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`, which imports both systems
+  (`docs/standards/systems-and-layers.md`), the first translation
+  between systems in the collection. It sends `tIdElimComp A x P hr` to
+  `tRefl P[tRefl A x .: x..] hr` and every other constructor to its
+  namesake, and commutes with renaming and substitution (`Syntax.v`).
+  Every declarative judgment of D2-W is sent to one of D2
+  (`Typing.v`, `tr_typing`): the rules of `tIdElimComp` become
+  reflexivity and its congruence, retyped by D2's computation rule for
+  J. So a closed term of the empty type in D2-W would give one in D2,
+  and D2's `consistency_closed` refutes it (`Consistency.v`,
+  `consistency_closed`). Canonicity in D2's sense fails in D2-W and is
+  not claimed.
 - D2-W's Dec follows D2's, in D2's order. Its first step is D2's with
   J's last argument compared by conversion and with the cases of
   `tIdElimComp`: declarative neutral conversion is sound, a partial

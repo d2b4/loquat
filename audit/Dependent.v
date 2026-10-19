@@ -487,3 +487,8 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.NormalisationDefinit
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation._tm_norm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation._ty_norm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation.NormalisationLogRel.
+
+From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Typing Consistency.
+
+Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.tr_typing.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistency_closed.

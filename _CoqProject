@@ -687,6 +687,9 @@ theories/MLTTSigmaId_WeakJ/Algorithmic/ConvNeuInstance.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/IntermediateConv.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/IntermediateInstance.v
 theories/MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v
+theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v
+theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v
+theories/MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v
 audit/Assumptions.v
 audit/Dependent.v
 audit/DependentDec.v

@@ -887,6 +887,19 @@ are imported from `MLTT`, as for D2.
 | `MLTTSigmaId_WeakJ/Algorithmic/IntermediateInstance.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateInstance.v`, from the same module from `RedTermIntProperties`; the cases of J's reduction left out |
 | `MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v` | adapted | `MLTTSigmaId/Algorithmic/ConvCompleteness.v`, from LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d`, its section `Completeness`; unchanged but for its imports |
 
+## MLTTSigmaId_WeakJ_to_MLTTSigmaId
+
+The translation of D2-W into D2, written here, by which D2-W's
+consistency follows from D2's (owner decision of 2026-10-19). It sends
+`tIdElimComp A x P hr` to `tRefl P[tRefl A x .: x..] hr` and every
+other constructor to its namesake.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v` | written | — |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v` | written | — |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v` | written | — |
+
 ## Audit
 
 | File | Kind | Follows |
