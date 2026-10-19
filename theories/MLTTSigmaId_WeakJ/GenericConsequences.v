@@ -34,7 +34,7 @@ Section GenericConsequences.
   `{!TypingProperties ta} `{!ConvTypeProperties ta}
   `{!ConvTypeBaseProperties ta} `{!ConvTermBaseProperties ta}
   `{!ConvTermProperties ta} `{!ConvNeuBaseProperties ta}
-  `{!ConvNeuProperties}
+  `{!ConvNeuProperties ta}
   `{!RedTypeProperties ta} `{!RedTermBaseProperties ta}
   `{!RedTermProperties}.
 

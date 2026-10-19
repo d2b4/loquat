@@ -147,7 +147,7 @@ Module NfTyping.
   + intros * []; assumption.
   Qed.
 
-  #[export, refine] Instance ConvNeuNfProperties : ConvNeuProperties (ta := nf) := {}.
+  #[export, refine] Instance ConvNeuNfProperties : ConvNeuProperties nf := {}.
   Proof.
   + intros; split; constructor.
   + intros * [] ?; split; now constructor.
@@ -155,6 +155,10 @@ Module NfTyping.
   + intros * ? []; split; now constructor.
   + intros * []; split; now constructor.
   + intros * []; split; now constructor.
+  Qed.
+
+  #[export, refine] Instance ConvNeuIdElimNfProperties : ConvNeuIdElimProperties (ta := nf) := {}.
+  Proof.
   + intros * ??????? []; split; now constructor.
   Qed.
 

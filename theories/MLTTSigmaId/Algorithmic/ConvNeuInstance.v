@@ -97,7 +97,7 @@ Module AlgorithmicConvProperties.
 
   #[export, refine] Instance ConvNeuAlgProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvNeuProperties (ta := bn) := {}.
+    ConvNeuProperties bn := {}.
   Proof.
     - intros * [? ? Hty].
       inversion Hty ; subst ; clear Hty.
@@ -218,6 +218,12 @@ Module AlgorithmicConvProperties.
       etransitivity; tea.
       symmetry; econstructor; tea.
       boundary.
+  Qed.
+
+  #[export, refine] Instance ConvNeuIdElimAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvNeuIdElimProperties (ta := bn) := {}.
+  Proof.
   - intros * tyA tyx convA convx convP convhr convy [???? conve conv].
     pose proof convA as ?%bn_conv_sound.
     pose proof convx as ?%bn_conv_sound.

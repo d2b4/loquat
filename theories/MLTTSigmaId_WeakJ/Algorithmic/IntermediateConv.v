@@ -244,7 +244,7 @@ Module IntermediateConvProperties.
 
   #[export, refine] Instance ConvNeuIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
-    ConvNeuProperties (ta := bni) := {}.
+    ConvNeuProperties bni := {}.
   Proof.
     all: unfold_bni.
     - intros * [? [[? [-> ]]]]%termGen'.
@@ -254,11 +254,18 @@ Module IntermediateConvProperties.
       + now eexists ; gen_typing.
       + now econstructor.
       + eassumption.
-    - gen_typing.
-    - gen_typing.
-    - gen_typing.
-    - gen_typing.
-    - gen_typing.
+    - intros ; gen_typing.
+    - intros ; gen_typing.
+    - intros ; gen_typing.
+    - intros ; gen_typing.
+    - intros ; gen_typing.
+  Qed.
+
+  #[export, refine] Instance ConvNeuIdElimIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvNeuIdElimProperties (ta := bni) := {}.
+  Proof.
+    all: unfold_bni.
     - (* As in ConvNeuAlgProperties. *)
       intros * tyA tyx convA convx convP convhr convy conve.
       pose proof convA as ?%bn_conv_sound.

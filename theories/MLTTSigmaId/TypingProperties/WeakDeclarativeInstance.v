@@ -140,7 +140,7 @@ Module WeakDeclarativeTypingProperties.
   - now intros ???? [].
   Qed.
 
-  #[export, refine] Instance ConvNeuDeclProperties : ConvNeuProperties (ta := de) := {}.
+  #[export, refine] Instance ConvNeuDeclProperties : ConvNeuProperties de := {}.
   Proof.
   - intros ???; split; now econstructor.
   - intros ??????? [] ?; split; now econstructor.
@@ -148,6 +148,10 @@ Module WeakDeclarativeTypingProperties.
   - intros ?????? []; split; now econstructor.
   - intros ????? []; split; now econstructor.
   - intros ????? []; split; now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvNeuIdElimDeclProperties : ConvNeuIdElimProperties (ta := de) := {}.
+  Proof.
   - intros * ??????? []; split; now econstructor.
   Qed.
 
