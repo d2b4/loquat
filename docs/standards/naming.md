@@ -7,8 +7,9 @@ the correspondence stays visible.
 **Directories** are system names in PascalCase or a standard acronym:
 `STLC`, `SystemF`, `Linear`, `Graded`, `Fuzz`, `NumFuzz`, `Cost`,
 `Session`, `MLTT`, `MLTTSigmaId` for D2, MLTT with Σ and identity
-types, and `MLTTUniverses` for D3, D2 with a hierarchy of universes. A variant adds an underscore and a suffix for its
-technique, such as `STLC_LN` ([systems-and-layers.md](systems-and-layers.md)).
+types, `MLTTUniverses` for D3, D2 with a hierarchy of universes,
+`MLTTUnivalence` for D4 and `MLTTTarget` for D5, the target. A variant
+adds an underscore and a suffix for its technique, such as `STLC_LN` ([systems-and-layers.md](systems-and-layers.md)).
 
 **Files** are `PascalCase.v`, named after their subject:
 `Syntax`, `Typing`, `Substitution`, `Sigma`, `Safety`, `LogicalRelation`,

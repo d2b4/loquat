@@ -330,7 +330,7 @@ first rung on (`vision.md`).
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
-| D5. The target: D4 with unit, booleans and binary sums | absent | absent | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | partial (without the axioms) | absent | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J | absent | absent | absent | absent | absent | n/a | absent |
 
 Notes.
@@ -759,6 +759,23 @@ Notes.
   do not change those proofs. D4's Cons is different: consistency with
   univalence needs a model, so it stays `absent` unless someone
   formalizes one.
+- D5's Spec is partial: D3's Spec, restated in `MLTTTarget/` (ledger
+  section MLTTTarget) with unit, booleans and binary sums, but not yet
+  over D4's context of axioms, which comes with D5's generic typing
+  interface as D4's did. The new formers were decided on 2026-10-19 by
+  the batch that wrote them. Unit `tUnit` has the element `tTt` and η:
+  any two terms of unit are convertible (`TermUnitEta`), so it needs no
+  eliminator, as the nullary Σ. Booleans `tBool` have `tTrue`, `tFalse`
+  and the eliminator `tBoolElim P ht hf b`, with its motive over
+  `tBool`. Sums `tSum A B` have `tInl A B a`, `tInr A B b` and the
+  eliminator `tSumElim A B P hl hr s`, whose branches bind the
+  injected value; injections and the eliminator carry `A` and `B`, as
+  LogRel-Coq's pairs and J carry their types. Each has a code in every
+  universe (`cUnit l`, `cBool l`, `cSum a b`), decoded and lifted as
+  D3's codes are. The eliminators compute by weak-head reduction and by
+  conversion rules, and reduction stays deterministic (`ored_det`).
+  Examples cover each new rule, including a type defined by cases on a
+  boolean through codes (`ExamplesUnitBoolSum.v`, `wf_large_elim`).
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.

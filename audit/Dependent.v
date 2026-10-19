@@ -306,3 +306,23 @@ Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center.
 Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_ua_axiom.
 Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_resize_axiom.
 Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center_wk.
+
+(** * MLTTTarget (D5) *)
+
+From Loquat.MLTTTarget Require Syntax.All DeclarativeInduction Examples
+  ExamplesUnitBoolSum.
+
+Print Assumptions Loquat.MLTTTarget.Syntax.NormalForms.whne_uniq.
+Print Assumptions Loquat.MLTTTarget.Syntax.NormalFormsRen.whne_ren.
+Print Assumptions Loquat.MLTTTarget.Syntax.UntypedReduction.ored_det.
+Print Assumptions Loquat.MLTTTarget.Syntax.UntypedReduction.whred_det.
+Print Assumptions Loquat.MLTTTarget.Syntax.UntypedReductionLemmas.credalg_str.
+Print Assumptions Loquat.MLTTTarget.DeclarativeInduction.WfDeclInduction.
+Print Assumptions Loquat.MLTTTarget.DeclarativeInduction._termGen.
+Print Assumptions Loquat.MLTTTarget.DeclarativeInduction.neutral_ty_inv.
+Print Assumptions Loquat.MLTTTarget.Examples.ty_poly_id.
+Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.ty_sum_elim.
+Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.wf_large_elim.
+Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.conv_unit_eta.
+Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.conv_sumelim_inr.
+Print Assumptions Loquat.MLTTTarget.ExamplesUnitBoolSum.neu_conv_boolelim.

@@ -28,6 +28,7 @@ declare -A SYSTEM_IMPORTS=(
     [MLTTSigmaId]="MLTT"
     [MLTTUniverses]="MLTT"
     [MLTTUnivalence]="MLTTUniverses"
+    [MLTTTarget]="MLTT"
 )
 
 status=0

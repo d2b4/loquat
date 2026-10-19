@@ -43,6 +43,7 @@ two together.
 | `MLTTSigmaId` | `MLTT`, for its files that do not depend on the terms: `Utils`, `Tactics`, `PackedPER`, the PER tactics, `AutoSubst/core`, `AutoSubst/unscoped` and `Syntax/BasicAst` |
 | `MLTTUniverses` | `MLTT`, for the same files as `MLTTSigmaId` except `Syntax/BasicAst` |
 | `MLTTUnivalence` | `MLTTUniverses` |
+| `MLTTTarget` | `MLTT`, for the same files as `MLTTUniverses` |
 
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
 constructors that D1's lack, so every file that mentions terms is
@@ -50,7 +51,9 @@ restated in it; it imports from `MLTT` only the files that do not.
 `MLTTUniverses` is D3, the third rung, built from D2's files in the
 same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
 and judgments are D3's, so it imports `MLTTUniverses` whole and adds
-only the axioms it assumes in the context.
+only the axioms it assumes in the context. `MLTTTarget` is D5, the
+target. Its terms add unit, booleans and sums to D3's, so it is built
+from D3's files as D3 was built from D2's.
 
 **Why:** a shared syntax library would make every system pay for the
 binders of the richest one, and a change to it could break systems that
