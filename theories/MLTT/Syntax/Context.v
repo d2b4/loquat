@@ -26,7 +26,7 @@ Set Primitive Projections.
 (** Context: list of declarations *)
 (** Terms use de Bruijn indices to refer to context entries.*)
 
-Definition context := list term.
+Notation context := (list term).
 
 Notation "'ε'" := (@nil term).
 Notation " Γ ,, d " := (@cons term d Γ) (at level 20, d at next level).

@@ -259,6 +259,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/RawWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: raw weakenings, their renamings and composition, without `_wk_id`; moved from the five copies of `Syntax/Weakening.v` on 2026-10-19, `wk_compose_compose` reproved without the systems' `asimpl` |
 | `LibLogRel/Syntax/RenamingSections.v` | adapted | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d`, up to `section_wk`, and its instance `Ren1_sec`; moved unchanged from the five copies of `Syntax/Sections.v` on 2026-10-19 |
 | `LibLogRel/Syntax/ContextAccess.v` | adapted | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d`, from `in_ctx` on; moved from the five copies of `Syntax/Context.v` on 2026-10-19, generic over the terms and their renaming, `in_ctx_inj`'s last step by `eauto` |
+| `LibLogRel/Syntax/RenamingLaws.v` | written | Written here: a class of three renaming laws, after the lemmas Autosubst 2 generates (`extRen_term`, `rinstId'_term`, `renRen_term`) |
+| `LibLogRel/Syntax/WellWeakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v`, `_wk_id` to `wk1_ren`, and `theories/Syntax/Sections.v`, from `section_wk` on, at `9ca549d`; moved from the five copies of `Syntax/Weakening.v` and `Syntax/Sections.v` on 2026-10-19, generic over the terms, their renaming and `RenamingLaws`, the proofs that used `asimpl` rewritten with the laws |
 
 ## MLTT
 
@@ -287,12 +289,11 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d`, the judgment notations; logical relation and validity notations left out |
 | `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms |
 | `MLTT/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
-| `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`, the weakenings |
+| `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTT/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
 | `MLTT/Syntax/WeakeningLemmas.v` | adapted | The same file, context access and rewriting equations, without those for Σ and identity types |
 | `MLTT/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism, without projections and J |
 | `MLTT/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
-| `MLTT/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
 | `MLTT/Syntax/All.v` | ported | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTT/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`, the five mutual judgments, without the Σ and identity rules |
 | `MLTT/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
@@ -461,12 +462,11 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes |
 | `MLTTSigmaId/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks |
 | `MLTTSigmaId/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
-| `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`, the weakenings |
+| `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTTSigmaId/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
 | `MLTTSigmaId/Syntax/WeakeningLemmas.v` | adapted | The same file, context access and rewriting equations |
 | `MLTTSigmaId/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism |
 | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
-| `MLTTSigmaId/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
 | `MLTTSigmaId/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTSigmaId/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`, the five mutual judgments, laid out with several premises to a line to fit the size limit |
 | `MLTTSigmaId/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
@@ -643,12 +643,11 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here |
 | `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here |
-| `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`, the weakenings |
+| `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19 |
 | `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
 | `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, context access and rewriting equations; `wk_cprod` and `wk_csig` written here |
 | `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism; the reductions of decoding and lifts written here |
 | `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here |
-| `MLTTUniverses/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
 | `MLTTUniverses/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTUniverses/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`, the five mutual judgments; its Russell universe replaced by the universes, codes, decoding and lifts written here |
 | `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
@@ -715,7 +714,6 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Syntax/WeakeningLemmas.v` | adapted | `MLTTUniverses/Syntax/WeakeningLemmas.v`, from the same file; `wk_boolElim` and `wk_sumElim` written here |
 | `MLTTTarget/Syntax/UntypedReduction.v` | adapted | `MLTTUniverses/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`; the reductions of booleans, sums and their codes written here |
 | `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here |
-| `MLTTTarget/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
 | `MLTTTarget/Syntax/All.v` | adapted | `MLTTUniverses/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTTarget/DeclarativeTyping.v` | adapted | `MLTTUniverses/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`; the rules of unit (with η), booleans, sums and their codes written here |
 | `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file; the neutral conversion of the eliminators of booleans and sums written here |
@@ -773,7 +771,6 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Syntax/WeakeningLemmas.v` | adapted | `MLTTSigmaId/Syntax/WeakeningLemmas.v`, from the same file; `wk_idElimComp` written here |
 | `MLTTSigmaId_WeakJ/Syntax/UntypedReduction.v` | adapted | `MLTTSigmaId/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`; J's reductions removed |
 | `MLTTSigmaId_WeakJ/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_idElim` removed |
-| `MLTTSigmaId_WeakJ/Syntax/Sections.v` | ported | LogRel-Coq `theories/Syntax/Sections.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/Syntax/All.v` | adapted | `MLTTSigmaId/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/DeclarativeTyping.v` | adapted | `MLTTSigmaId/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`; J's computation rule removed, the rules of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/DeclarativeInstances.v` | adapted | `MLTTSigmaId/DeclarativeInstances.v`, from the same file; the neutral conversion of J, comparing its last argument by conversion, and of `tIdElimComp` written here |

@@ -19,4 +19,4 @@ From Loquat.MLTTSigmaId Require Export Notations.
 From Loquat.LibLogRel.Syntax Require Export BasicAst.
 From Loquat.MLTTSigmaId.Syntax Require Export Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl
-  WeakeningLemmas UntypedReduction UntypedReductionLemmas Sections.
+  WeakeningLemmas UntypedReduction UntypedReductionLemmas.

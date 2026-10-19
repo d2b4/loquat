@@ -51,22 +51,24 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 3 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 4 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
-  `RenamingSections.v`; and the relation `in_ctx` is
-  `LibLogRel/Syntax/ContextAccess.v`, generic over the terms (a type in
-  `Set` and its `Ren1` instance), which the systems instantiate by type
-  inference and instance resolution. What remains is generic only over
-  more than the terms' renaming: the well-formed weakenings of
-  `Syntax/Weakening.v` need the renaming laws (identity, composition,
-  extensionality), and the files after them the typing judgments.
-  Ignoring header and import lines, six files are identical in D1, D2,
-  D2-W, D3 and D5 (`Syntax/Context.v`, `Syntax/Sections.v`,
-  `Syntax/All.v`, `AutoSubst/AstNotations.v`, `GenericAll.v`,
-  `GenericTypingRenToWk.v`), and 113 of D2's 165 files, 15,964 lines,
-  are identical in D2-W.
+  `RenamingSections.v`; the relation `in_ctx` is
+  `LibLogRel/Syntax/ContextAccess.v`; and the well-formed weakenings
+  and their sections are `LibLogRel/Syntax/WellWeakening.v`, generic
+  over the terms (a type in `Set`, its `Ren1` instance and the laws of
+  `RenamingLaws.v`), which the systems instantiate by type inference
+  and instance resolution; `context` is an abbreviation of `list term`.
+  Next: `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mix generic
+  lemmas with lemmas about term constructors and AutoSubst tactics,
+  and the files after them need the typing judgments made generic.
+  Ignoring header and import lines, `Syntax/All.v`,
+  `AutoSubst/AstNotations.v`, `GenericAll.v` and
+  `GenericTypingRenToWk.v` are identical in D1, D2, D2-W, D3 and D5,
+  and 113 of D2's 165 files, 15,964 lines, were identical in D2-W
+  before group 3.
 - 2026-10-19: candidate work from the owner's theorem-prover research
   (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
   machine-check UniMath's foundations against an explicitly stated,

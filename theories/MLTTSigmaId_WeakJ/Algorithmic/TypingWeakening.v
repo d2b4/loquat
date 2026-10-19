@@ -152,7 +152,7 @@ Section TypingWk.
   all: intros Γ * Hty T.
   all: eapply algo_typing_wk in Hty.
   all: specialize (Hty _ (@wk1 Γ T)).
-  all: repeat rewrite <- (extRen_term _ _ (@wk1_ren Γ T)) ; refold.
+  all: repeat rewrite <- (extRen_term _ _ (wk1_ren (Γ := Γ) (A := T))) ; refold.
   all: now eapply Hty.
   Qed.
 

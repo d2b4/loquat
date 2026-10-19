@@ -112,7 +112,9 @@ that do not mention terms (`Utils`, `Tactics`, `PackedPER`, the PER
 tactics, `AutoSubst/core`, `AutoSubst/unscoped` and
 `Syntax/BasicAst`), the parts of its syntax files that mention neither
 terms nor contexts, and parts made generic over the terms
-(`Syntax/ContextAccess`, the relation `in_ctx`); D1 to D5 and D2-W
+(`Syntax/ContextAccess`, the relation `in_ctx`, and
+`Syntax/WellWeakening`, the well-formed weakenings, over the renaming
+laws of `Syntax/RenamingLaws`); D1 to D5 and D2-W
 import them from it, D3 and D5 all but `Syntax/BasicAst`, which they
 restate. Until 2026-10-19 these files were in `MLTT`, or copied in each
 system, and imported from there; moving them is the deduplication the

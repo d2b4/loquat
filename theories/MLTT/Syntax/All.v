@@ -18,4 +18,4 @@ From Loquat.MLTT Require Export Notations.
 From Loquat.LibLogRel.Syntax Require Export BasicAst.
 From Loquat.MLTT.Syntax Require Export Context NormalForms NormalFormsRen
   Weakening WeakeningSimpl WeakeningLemmas UntypedReduction
-  UntypedReductionLemmas Sections.
+  UntypedReductionLemmas.

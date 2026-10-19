@@ -110,7 +110,7 @@ Lemma wk_comp_ren_on {Γ Δ Ξ} (H : term) (ρ1 : Γ ≤ Δ) (ρ2 : Δ ≤ Ξ) :
   H⟨ρ2⟩⟨ρ1⟩ = H⟨ρ1 ∘w ρ2⟩.
 Proof. now bsimpl. Qed.
 
-Lemma wk_id_ren_on Γ (H : term) : H⟨@wk_id Γ⟩ = H.
+Lemma wk_id_ren_on Γ (H : term) : H⟨(wk_id (Γ := Γ))⟩ = H.
 Proof. now bsimpl. Qed.
 
 Lemma wk1_ren_on Γ F (H : term) : H⟨@wk1 Γ F⟩ = H⟨↑⟩.
@@ -163,7 +163,7 @@ Proof. intros; now rewrite 2!wk1_ren_on. Qed.
 Lemma var0_wk1_id {Γ A t} : t[tRel 0 .: @wk1 Γ A >> tRel] = t.
 Proof. now bsimpl. Qed.
 
-Lemma eq_subst_scons {Γ} a B : B[a..] = B[a⟨@wk_id Γ⟩ .: @wk_id Γ >> tRel].
+Lemma eq_subst_scons {Γ} a B : B[a..] = B[a⟨(wk_id (Γ := Γ))⟩ .: (wk_id (Γ := Γ)) >> tRel].
 Proof. now bsimpl. Qed.
 
 Lemma wk1_subst A Γ F σ : (A ⟨@wk1 Γ F⟩)[σ] = A[↑ >> σ].
