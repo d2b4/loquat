@@ -381,6 +381,20 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.Re
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_intro_red.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTmEq_cLift.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTyEq_El_lift.
+
+From Loquat.MLTTUniverses.Validity Require Validity Properties Escape.
+
+Print Assumptions Loquat.MLTTUniverses.Validity.Validity.valid_empty.
+Print Assumptions Loquat.MLTTUniverses.Validity.Properties.VCtx_irrel.
+Print Assumptions Loquat.MLTTUniverses.Validity.Properties.VCtx_sym.
+Print Assumptions Loquat.MLTTUniverses.Validity.Properties.VCtx_trans.
+Print Assumptions Loquat.MLTTUniverses.Validity.Properties.VCtx_ext.
+Print Assumptions Loquat.MLTTUniverses.Validity.Properties.VCtx_wk.
+Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VCtx_id.
+Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTyEq_RedTyEq.
+Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTmEq_RedTmEq.
+Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTyEq_escape.
+Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTmEq_escape.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

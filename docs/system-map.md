@@ -1027,7 +1027,18 @@ Notes.
   codes of `U j` is reducibly equal at `U (S j)`, and the decoding of a
   lift is reducibly convertible to that of the code
   (`Introductions/Lift.v`, `RedTmEq_cLift`, `RedTyEq_El_lift`). The
-  fundamental lemma is still to come.
+  fundamental lemma is still to come. Its judgments are defined
+  (`Validity/Validity.v`), in `Prop` and homogeneous in contexts as
+  the relation is, after McTT's `per_ctx_env` rather than D1's and
+  D2's validity from LogRel-Coq: a valid context carries a relation on
+  substitutions into well-formed contexts (`VCtx`), and valid types
+  and terms are reducibly convertible and equal under related
+  substitutions (`VTyEq`, `VTmEq`). Two relations of one context are
+  equivalent, and the relation is a partial equivalence, stable under
+  weakening (`Validity/Properties.v`, `VCtx_irrel`, `VCtx_sym`,
+  `VCtx_trans`, `VCtx_wk`); it relates the identity substitution to
+  itself, so valid types and terms are reducible and escape to typing
+  (`Validity/Escape.v`, `VCtx_id`, `VTyEq_escape`, `VTmEq_escape`).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
