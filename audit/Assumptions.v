@@ -164,6 +164,7 @@ From Loquat.Graded Require Semiring Usage Substitution Safety Determinism
 Print Assumptions Loquat.Graded.Semiring.linear.
 Print Assumptions Loquat.Graded.Semiring.affine.
 Print Assumptions Loquat.Graded.Semiring.counting.
+Print Assumptions Loquat.Graded.Substitution.typing_ren.
 Print Assumptions Loquat.Graded.Substitution.typing_subst.
 Print Assumptions Loquat.Graded.Safety.preservation.
 Print Assumptions Loquat.Graded.Safety.progress.
@@ -188,6 +189,7 @@ From Loquat.Fuzz Require Grade Sensitivity Substitution Safety Determinism
 Print Assumptions Loquat.Fuzz.Grade.mul_assoc.
 Print Assumptions Loquat.Fuzz.Grade.mul_add_r.
 Print Assumptions Loquat.Fuzz.Grade.mul_mono.
+Print Assumptions Loquat.Fuzz.Substitution.typing_ren.
 Print Assumptions Loquat.Fuzz.Substitution.typing_subst.
 Print Assumptions Loquat.Fuzz.Safety.preservation.
 Print Assumptions Loquat.Fuzz.Safety.progress.

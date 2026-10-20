@@ -1188,14 +1188,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **Graded's and Fuzz's audits omit their renaming theorems** (review
-  of section 3, 2026-10-20). `audit/Assumptions.v` lists
-  `typing_subst` for Graded and Fuzz but not `typing_ren`, which both
-  prove in `Substitution.v`, where sections 1 and 2 audit both. Fixing
-  it makes their Stab audited as the other rows' is. Nothing builds on
-  it. Fix: add `Graded.Substitution.typing_ren` and
-  `Fuzz.Substitution.typing_ren` to the audit and check that each
-  prints "Closed under the global context".
 - **Fuzz restates Graded's grade vectors** (review of section 3,
   2026-10-20). `Fuzz/Sensitivity.v` defines `vec`, `vzero`, `vunit`,
   `vadd`, `vscale`, `vcons`, `vle`, `vle_refl`, `vle_trans` and
