@@ -12,13 +12,15 @@
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def, Stdlib.
+    MLTTUniverses.LogicalRelation.Definition.Def,
+    MLTTUniverses.LogicalRelation.Introductions.Codes, Stdlib.
 
     License: MIT. *)
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import Codes.
 
 Section Examples.
   Context `{GenericTypingProperties}.
@@ -36,24 +38,11 @@ Section Examples.
 
   (** The code of [U 0] is a reducible term of [U 1] at level 2: the
       relation at level 2 quantifies over the term relations of level
-      1, among them that of [U 0], with no larger Rocq universe. *)
+      1, among them that of [U 0], with no larger Rocq universe. The
+      code's lifts make the proof long, so it is the instance of
+      [RedTmEq_cU]. *)
   Example red_code_U0 Γ : [|- Γ] -> [Γ ||-<2> cU 1 0 : U 1].
-  Proof.
-    intros hΓ; exists (URedTmEq (LogRel 1) 1 Γ); split.
-    - unshelve refine (LRU (Build_URedTy _ _ _ _ 1 _ _ _) _).
-      1: repeat constructor.
-      3: apply RelEquiv_refl.
-      all: eapply redtywf_refl, wft_U; tea.
-    - unshelve econstructor.
-      1,2: exists (cU 1 0);
-        [eapply redtmwf_refl, ty_cU; tea; constructor | constructor].
-      + cbn; eapply convtm_cU; tea; constructor.
-      + exists (URedTmEq (LogRel 0) 0 Γ).
-        unshelve refine (LRU (Build_URedTy _ _ _ _ 0 _ _ _) _).
-        1: constructor.
-        3: apply RelEquiv_refl.
-        all: econstructor; [eapply wft_U; tea | eapply redty_elU; tea; constructor].
-  Qed.
+  Proof. intros hΓ; exact (RedTmEq_cU hΓ (le_n 1) (le_n 2)). Qed.
 
   (** The type of functions on the natural numbers is reducible at level
       0, with the relation of the natural numbers for its domain and for

@@ -80,14 +80,20 @@ Section NeutralCases.
         eapply convty_uni, wfc_wft, tyr_wf_l, redA).
     pose proof (ty_conv tyn hAU) as hn; pose proof (ty_conv tyn' hAU) as hn'.
     pose proof (convneu_conv h hAU) as hc.
-    apply (Build_URedTmEq _ _ _ _ _
-      {| URedTm_te := n; URedTm_red := redtmwf_refl hn;
-         URedTm_code := NeCode (convneu_whne hc) |}
-      {| URedTm_te := n'; URedTm_red := redtmwf_refl hn';
-         URedTm_code := NeCode (convneu_whne (symmetry hc)) |}).
-    - cbn; apply convtm_convneu; [constructor|exact hc].
-    - exists (neRedTmEq Γ (tEl n)); rewrite (LogRelBelow_lt l j hj).
-      exact (LR_neu ln ln' hn hn' hc).
+    constructor.
+    - intros k.
+      pose proof (convneu_lifts k hc) as hck.
+      apply (Build_UCodeEq _ _ _ _
+        {| URedTm_te := lifts k n; URedTm_red := redtmwf_refl (ty_lifts k hn);
+           URedTm_code := NeCode (convneu_whne hck) |}
+        {| URedTm_te := lifts k n'; URedTm_red := redtmwf_refl (ty_lifts k hn');
+           URedTm_code := NeCode (convneu_whne (symmetry hck)) |}).
+      cbn; apply convtm_convneu; [constructor|exact hck].
+    - intros k m; exists (neRedTmEq Γ (tEl n)); rewrite (LogRelBelow_lt l j hj).
+      eapply LogRel_redSubst_right; [eapply LogRel_redSubst|].
+      + exact (LR_neu ln ln' hn hn' hc).
+      + exact (redty_elLifts k hn (convneu_whne hc)).
+      + exact (redty_elLifts m hn' (convneu_whne (symmetry hc))).
   Qed.
 
   (** ** Neutral types, natural numbers, the empty type and identity

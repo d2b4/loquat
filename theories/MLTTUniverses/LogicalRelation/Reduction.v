@@ -1,13 +1,16 @@
 (** D3's logical relation is closed under weak-head expansion: a type
     that reduces to a reducible type is reducible with the same term
-    relation, and terms that reduce to related terms are related.
+    relation, and terms that reduce to related terms are related. The
+    reductions of lifted codes and of their decodings, which the
+    universe case needs, are here too.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Reduction.v at commit 9ca549d: redSubst,
     redwfSubst, redURedTm, redPiRedTm, redSigRedTm, redSubstLeftTmEq,
     redSubstTmEq and redwfSubstTmEq, by cases on the derivation rather
-    than by induction, the term relation being kept.
+    than by induction, the term relation being kept. The lemmas on
+    lifts are written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
@@ -40,6 +43,42 @@ Section Reduction.
   Proof.
     intros ?? []; constructor; [assumption|].
     etransitivity; [|eassumption]; eapply redtm_conv; eassumption.
+  Qed.
+
+  (** Lifts of typed codes are typed, and lifts commute with reduction. *)
+  Lemma ty_lifts {Γ j a} n : [Γ |- a : U j] -> [Γ |- lifts n a : U (n + j)].
+  Proof. intros h; induction n as [|n ih]; [exact h|exact (ty_cLift ih)]. Qed.
+
+  Lemma redtm_lifts {Γ j a a'} n :
+    [Γ |- a ⤳* a' : U j] -> [Γ |- lifts n a ⤳* lifts n a' : U (n + j)].
+  Proof. intros h; induction n as [|n ih]; [exact h|exact (redtm_lift ih)]. Qed.
+
+  (** The lifts of a code reduce to codes [c n] when each lift of
+      [c n] reduces to [c (S n)]. The premises are in [Prop], as the
+      logical relation gives them. *)
+  Lemma redtmwf_lifts {Γ j a} (c : nat -> term) :
+    inhabited ([Γ |- a :⤳*: c 0 : U j]) ->
+    (forall n, inhabited ([Γ |- c n : U (n + j)])) ->
+    (forall n, inhabited ([Γ |- cLift (c n) ⤳* c (S n) : U (S (n + j))])) ->
+    forall n, inhabited ([Γ |- lifts n a :⤳*: c n : U (n + j)]).
+  Proof.
+    intros h0 hc hstep n; induction n as [|n [ih]]; [exact h0|].
+    destruct (hc (S n)) as [hcn], (hstep n) as [hs]; do 2 constructor.
+    - exact hcn.
+    - etransitivity; [exact (redtm_lift (tmr_wf_red ih))|exact hs].
+  Qed.
+
+  Lemma convneu_lifts {Γ j a a'} n :
+    [Γ |- a ~ a' : U j] -> [Γ |- lifts n a ~ lifts n a' : U (n + j)].
+  Proof. intros h; induction n as [|n ih]; [exact h|exact (convneu_lift ih)]. Qed.
+
+  (** The decoding of a lifted neutral code reduces to that of the code. *)
+  Lemma redty_elLifts {Γ j a} n :
+    [Γ |- a : U j] -> whne a -> [Γ |- tEl (lifts n a) ⤳* tEl a].
+  Proof.
+    intros h ne; induction n as [|n ih]; [exact (redty_refl (wft_el h))|].
+    etransitivity; [|exact ih].
+    exact (redty_elLift (ty_lifts n h) (whne_lifts n a ne)).
   Qed.
 
   (** A type is convertible to the weak-head normal form it reduces to,
@@ -128,12 +167,18 @@ Section Reduction.
     - assert (hAU : [Γ |- A ≅ U j])
         by (eapply red_whnf_conv; [exact redA|];
           eapply convty_uni, wfc_wft, tyr_wf_l, redA).
-      destruct huv as [[te redt code] redR eq [R' hR']].
-      apply (Build_URedTmEq _ _ _ _ _
-        {| URedTm_te := te; URedTm_red := red_redtmwf_trans hAU hred redt;
-           URedTm_code := code |} redR eq).
-      exists R'; rewrite (LogRelBelow_lt l j hj) in hR' |- *.
-      apply (LR_redSubst hR'); eapply redty_el, redtm_conv; eassumption.
+      pose proof (redtm_conv hred hAU) as hredU.
+      destruct huv as [code rel]; constructor.
+      + intros n; destruct (code n) as [[te redt cd] redR eq].
+        assert (hU : [Γ |- U (n + j) ≅ U (n + j)])
+          by (eapply convty_uni, wfc_wft, tyr_wf_l, redA).
+        apply (Build_UCodeEq _ _ _ _
+          {| URedTm_te := te; URedTm_code := cd;
+             URedTm_red := red_redtmwf_trans hU (redtm_lifts n hredU) redt |}
+          redR eq).
+      + intros n m; destruct (rel n m) as [R' hR'].
+        exists R'; rewrite (LogRelBelow_lt l j hj) in hR' |- *.
+        apply (LR_redSubst hR'); eapply redty_el, (redtm_lifts n hredU).
     - destruct huv as [tL tR redt redu eq].
       apply (Build_neRedTmEq _ _ _ _ tL tR); [|exact redu|exact eq].
       eapply red_redtmwf_trans; [|exact hred|exact redt].

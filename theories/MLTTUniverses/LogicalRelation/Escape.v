@@ -78,7 +78,8 @@ Section Escape.
       |???? ΠA ?? ?? hE|???? ΣA ?? ?? hE|???? [redA] hE|???? [redA] hE
       |???? IA RT ???? hE].
     all: apply hE in hR; cbn in *.
-    - destruct hR as [[te redt] [ue redu] htu]; cbn in *; constructor.
+    - destruct (URedTmEq_code hR) as [[te redt] [ue redu] htu]; cbn in *;
+      constructor.
       eapply escape_red_tm; [exact redA
         |eapply convty_uni, wfc_wft, tyr_wf_l, redA
         |exact redt|exact redu|exact htu].

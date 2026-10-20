@@ -907,7 +907,13 @@ Notes.
   level `l` quantifies over the relations of the levels below without
   a larger Rocq universe. The cases follow LogRel-Coq's: universes
   `U j` for `j < l`, whose terms are codes with their decodings related
-  at level `j`; neutral types, the decodings of neutral codes that are
+  at level `j`, together with their lifts: for every `n` the `n`-fold
+  lifts of related codes reduce to convertible codes of `U (n + j)`,
+  and the decodings of their lifts, any number of times on each side,
+  are related at level `j` (`Definition/Universe.v`, `URedTmEq`,
+  `UCodeEq`; written here, since the decoding of a lifted Π code
+  reduces through the lifts of its parts, whose reductions the generic
+  interface gives only after subject reduction); neutral types, the decodings of neutral codes that are
   not lifts; Π and Σ, whose domains and codomains give families of
   term relations indexed by terms; ℕ, the empty type, and identity
   types, whose carrier's relation is a partial equivalence by
@@ -1016,8 +1022,12 @@ Notes.
   `RedTmEq_IdElim`). The codes of universes, Π and Σ are reducible
   terms of `U j` when their parts are, the codomain code being a Kripke
   family over the domain's decoding (`Introductions/Codes.v`,
-  `RedTmEq_cU`, `RedTmEq_cProd`, `RedTmEq_cSig`). Its other properties
-  (lifts) and the fundamental lemma are still to come.
+  `RedTmEq_cU`, `RedTmEq_cProd`, `RedTmEq_cSig`), and their lifts reduce
+  to the codes of the lifts of their parts. The lift of reducibly equal
+  codes of `U j` is reducibly equal at `U (S j)`, and the decoding of a
+  lift is reducibly convertible to that of the code
+  (`Introductions/Lift.v`, `RedTmEq_cLift`, `RedTyEq_El_lift`). The
+  fundamental lemma is still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

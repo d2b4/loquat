@@ -13,7 +13,9 @@
     Assistant, ICFP 2025), file
     theories/Core/Semantic/PER/Definitions.v at commit 2643df3, whose
     universe case relates two codes when some relation makes their
-    decodings related at the lower level.
+    decodings related at the lower level. The lifts of the codes, which
+    neither development has, are recorded in the universe case and
+    written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
@@ -47,14 +49,31 @@ Section Universe.
     URedTm_code : isCode URedTm_te ;
   }.
 
-  (** Two terms of [U j] are reducibly equal when they reduce to
-      convertible codes and their decodings are reducibly convertible
-      by [rec], the relation of level [j], at some term relation. *)
+  (** Two terms of [U j] reduce to convertible codes. *)
+  Inductive UCodeEq (j : nat) (Γ : context) (t u : term) : Prop :=
+  | Build_UCodeEq (redL : URedTm j Γ t) (redR : URedTm j Γ u)
+      (eq : [Γ |- redL.(URedTm_te _ _ _) ≅ redR.(URedTm_te _ _ _) : U j]).
+
+  (** Two terms of [U j] are reducibly equal when their [n]-fold lifts
+      reduce to convertible codes of [U (n + j)] for every [n], and the
+      decodings of their lifts, any number of times on each side, are
+      reducibly convertible by [rec], the relation of level [j], at
+      some term relation. The lifts are recorded because the decoding
+      of a lifted code reduces through the lifts of its parts, which
+      the decoding of the code alone does not reach. *)
   Inductive URedTmEq (rec : RedRel) (j : nat) (Γ : context) (t u : term)
     : Prop :=
-  | Build_URedTmEq (redL : URedTm j Γ t) (redR : URedTm j Γ u)
-      (eq : [Γ |- redL.(URedTm_te _ _ _) ≅ redR.(URedTm_te _ _ _) : U j])
-      (rel : exists R, rec Γ (tEl t) (tEl u) R).
+  | Build_URedTmEq
+      (code : forall n, UCodeEq (n + j) Γ (lifts n t) (lifts n u))
+      (rel : forall n m, exists R, rec Γ (tEl (lifts n t)) (tEl (lifts m u)) R).
+
+  Lemma URedTmEq_code {rec j Γ t u} :
+    URedTmEq rec j Γ t u -> UCodeEq j Γ t u.
+  Proof. intros [code _]; exact (code 0). Qed.
+
+  Lemma URedTmEq_rel {rec j Γ t u} :
+    URedTmEq rec j Γ t u -> exists R, rec Γ (tEl t) (tEl u) R.
+  Proof. intros [_ rel]; exact (rel 0 0). Qed.
 
 End Universe.
 

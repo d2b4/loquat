@@ -29,13 +29,19 @@ Section SymmetryCases.
     {| URedTy_level := URedTy_level h ; URedTy_lt := URedTy_lt h ;
        URedTy_redL := URedTy_redR h ; URedTy_redR := URedTy_redL h |}.
 
+  Lemma UCodeEq_sym {j Γ t u} : UCodeEq j Γ t u -> UCodeEq j Γ u t.
+  Proof.
+    intros [redL redR eq].
+    apply Build_UCodeEq with (redL := redR) (redR := redL); symmetry; exact eq.
+  Qed.
+
   Lemma URedTmEq_sym {rec : RedRel} {j Γ t u} :
     (forall Γ A B R, rec Γ A B R -> exists R', rec Γ B A R') ->
     URedTmEq rec j Γ t u -> URedTmEq rec j Γ u t.
   Proof.
-    intros hrec [redL redR eq [R hR]].
-    apply Build_URedTmEq with (redL := redR) (redR := redL); [symmetry; exact eq|].
-    exact (hrec _ _ _ _ hR).
+    intros hrec [code rel]; constructor.
+    - intros n; exact (UCodeEq_sym (code n)).
+    - intros n m; destruct (rel m n) as [R hR]; exact (hrec _ _ _ _ hR).
   Qed.
 
   (** ** Neutral types *)

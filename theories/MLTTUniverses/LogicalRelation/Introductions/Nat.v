@@ -72,13 +72,15 @@ Section Nat.
   Theorem RedTmEq_cNat {l Γ j} : [|- Γ] -> j < l -> [Γ ||-<l> cNat j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_refl (ty_cNat (l := j) wfΓ)) as r.
-    unshelve eapply (RedTmEq_U_intro
-      {| URedTm_te := cNat j; URedTm_red := r; URedTm_code := NatCode |}
-      {| URedTm_te := cNat j; URedTm_red := r; URedTm_code := NatCode |} hj).
-    - apply convtm_cNat, wfΓ.
-    - eapply RedTyEq_redSubst; [exact (RedTyEq_nat wfΓ)| |];
-        apply redty_elNat, wfΓ.
+    pose proof (redtmwf_lifts (a := cNat j) (fun n => cNat (n + j))
+      (inhabits (redtmwf_refl (ty_cNat wfΓ))) (fun n => inhabits (ty_cNat wfΓ))
+      (fun n => inhabits (redtm_liftNat wfΓ))) as r.
+    refine (RedTmEq_U_intro_red _ _ (fun _ => tNat) (fun _ => tNat) hj r r
+      (fun _ => NatCode) (fun _ => NatCode) _ _ _ _).
+    - intros n; constructor; apply convtm_cNat, wfΓ.
+    - intros n; constructor; apply redty_elNat, wfΓ.
+    - intros n; constructor; apply redty_elNat, wfΓ.
+    - intros; exact (RedTyEq_nat wfΓ).
   Qed.
 
   (** ** The recursor *)

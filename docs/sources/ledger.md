@@ -727,6 +727,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19); `wk_cprod` and `wk_csig` written here |
 | `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism; the reductions of decoding and lifts written here |
 | `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here |
+| `MLTTUniverses/Syntax/Lifts.v` | written | Iterated lifts of codes and their renaming and substitution laws, for the universe case of the logical relation |
 | `MLTTUniverses/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTUniverses/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`, the five mutual judgments; its Russell universe replaced by the universes, codes, decoding and lifts written here |
 | `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
@@ -750,7 +751,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/SubstitutionBasics.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its lemmas `subst_wk`, `well_subst_up` and `id_subst`, proved from weakening alone; `well_subst_lift` and `well_subst_single` written here |
 | `MLTTUniverses/TypingProperties/Substitution.v` | written | Stability under well-typed substitution by induction on derivations, following `typing_wk` in `DeclarativeProperties.v`; `elimSuccHypTy_subst` adapted from LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
 | `MLTTUniverses/LogicalRelation/Definition/Prelude.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`, its `RedRel`, here valued in `Prop`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), whose `per_univ_elem` takes its term relation up to equivalence (`RelEquiv`) |
-| `MLTTUniverses/LogicalRelation/Definition/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d`, `URedTy`, `URedTm` and `URedTmEq`, with the level a field, codes as terms and their decodings related at the lower level; McTT's universe case in the same file as above |
+| `MLTTUniverses/LogicalRelation/Definition/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d`, `URedTy`, `URedTm` and `URedTmEq`, with the level a field, codes as terms and their decodings related at the lower level; McTT's universe case in the same file as above; the lifts of the codes, recorded in `URedTmEq` with `UCodeEq`, written here |
 | `MLTTUniverses/LogicalRelation/Definition/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d`, `neRedTy` and `neRedTmEq`, with neutral types the decodings of neutral codes that are not lifts, each code neutral at its own universe and the decodings convertible |
 | `MLTTUniverses/LogicalRelation/Definition/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` and `Pi.v` at `9ca549d`, `ParamRedTyPack`, `isLRFun` and `PiRedTmEq`, with families of term relations indexed by terms, as McTT's `out_rel`, in place of reducibility packs |
 | `MLTTUniverses/LogicalRelation/Definition/Sig.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d`, `isLRPair` and `SigRedTmEq`, over the families of term relations of `Pi.v` |
@@ -779,7 +780,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/InstKripke.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam` |
 | `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d`, `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy` |
 | `MLTTUniverses/LogicalRelation/Conversion.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, `irrLRConv`, from irrelevance, symmetry and transitivity |
-| `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d`, `redUOne` and `UnivEq`, for Tarski universes at every level |
+| `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d`, `redUOne` and `UnivEq`, for Tarski universes at every level; the lifts of codes in `RedTmEq_U_intro_red`, `RedTmEq_U_El_lifts` and `RedTmEq_U_code` written here |
 | `MLTTUniverses/LogicalRelation/Introductions/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`, `natRed`, `natTermRed`, `zeroRed`, `succRed` and `natElimRedEq` |
 | `MLTTUniverses/LogicalRelation/Introductions/Empty.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d`, `emptyRed`, `emptyTermRed` and `emptyElimRedEq` |
 | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Sigma}.v` at `9ca549d`, `mkParamRedTy` for Σ, `redΣdom`, `redΣcodfst`, `fstRed` and `sndRed` |
@@ -787,6 +788,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Introductions/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `IdRed`, `IdCongRedU` and `reflCongRed0` |
 | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `idElimPropCongRed` and `idElimCongRed` |
 | `MLTTUniverses/LogicalRelation/Introductions/Codes.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` and `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `UnivEq` and `instKripkeFam`, for the codes of universes, Π and Σ |
+| `MLTTUniverses/LogicalRelation/Introductions/Lift.v` | written | The lift of reducibly equal codes and the decoding of a lift, from the lifts recorded in the universe case and cumulativity |
 
 ## MLTTUnivalence
 

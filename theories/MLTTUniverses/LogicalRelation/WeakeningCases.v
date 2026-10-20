@@ -41,17 +41,24 @@ Section WeakeningCases.
 
   (** Reducibly equal codes stay so, when the relation of their level
       is stable under the weakening. *)
+  Lemma UCodeEq_wk {j t u} : UCodeEq j Γ t u -> UCodeEq j Δ t⟨ρ⟩ u⟨ρ⟩.
+  Proof.
+    intros [redL redR eq].
+    destruct redL as [teL redL codeL], redR as [teR redR codeR].
+    apply (Build_UCodeEq _ _ _ _
+      (URedTm_wk {| URedTm_te := teL; URedTm_red := redL; URedTm_code := codeL |})
+      (URedTm_wk {| URedTm_te := teR; URedTm_red := redR; URedTm_code := codeR |})).
+    exact (convtm_wk ρ wfΔ eq).
+  Qed.
+
   Lemma URedTmEq_wk {rec rec' : RedRel} {j t u} :
     (forall A B R, rec Γ A B R -> exists R', rec' Δ A⟨ρ⟩ B⟨ρ⟩ R') ->
     URedTmEq rec j Γ t u -> URedTmEq rec' j Δ t⟨ρ⟩ u⟨ρ⟩.
   Proof.
-    intros hrec [redL redR eq [R hR]].
-    destruct redL as [teL redL codeL], redR as [teR redR codeR].
-    apply (Build_URedTmEq _ _ _ _ _
-      (URedTm_wk {| URedTm_te := teL; URedTm_red := redL; URedTm_code := codeL |})
-      (URedTm_wk {| URedTm_te := teR; URedTm_red := redR; URedTm_code := codeR |})).
-    - exact (convtm_wk ρ wfΔ eq).
-    - exact (hrec _ _ _ hR).
+    intros hrec [code rel]; constructor.
+    - intros n; rewrite <- !lifts_wk; exact (UCodeEq_wk (code n)).
+    - intros n m; rewrite <- !lifts_wk; destruct (rel n m) as [R hR].
+      exact (hrec _ _ _ hR).
   Qed.
 
   (** ** Neutral types *)

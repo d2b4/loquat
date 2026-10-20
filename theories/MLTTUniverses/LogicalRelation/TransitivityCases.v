@@ -40,17 +40,25 @@ Section TransitivityCases.
 
   (** ** Universes *)
 
+  Lemma UCodeEq_trans {j Γ t u v} :
+    UCodeEq j Γ t u -> UCodeEq j Γ u v -> UCodeEq j Γ t v.
+  Proof.
+    intros [rt ru htu] [ru' rv huv].
+    assert (e : URedTm_te _ _ _ ru = URedTm_te _ _ _ ru').
+    { eapply redtmwf_det; [apply isCode_whnf, URedTm_code
+        |apply isCode_whnf, URedTm_code|apply URedTm_red|apply URedTm_red]. }
+    apply Build_UCodeEq with (redL := rt) (redR := rv).
+    etransitivity; [exact htu|rewrite e; exact huv].
+  Qed.
+
   Lemma URedTmEq_trans {rec : RedRel} {j Γ t u v} :
     (forall A B C R R', rec Γ A B R -> rec Γ B C R' -> exists R'', rec Γ A C R'') ->
     URedTmEq rec j Γ t u -> URedTmEq rec j Γ u v -> URedTmEq rec j Γ t v.
   Proof.
-    intros hrec [rt ru htu [R1 h1]] [ru' rv huv [R2 h2]].
-    assert (e : URedTm_te _ _ _ ru = URedTm_te _ _ _ ru').
-    { eapply redtmwf_det; [apply isCode_whnf, URedTm_code
-        |apply isCode_whnf, URedTm_code|apply URedTm_red|apply URedTm_red]. }
-    apply Build_URedTmEq with (redL := rt) (redR := rv).
-    - etransitivity; [exact htu|rewrite e; exact huv].
-    - exact (hrec _ _ _ _ _ h1 h2).
+    intros hrec [ctu rtu] [cuv ruv]; constructor.
+    - intros n; exact (UCodeEq_trans (ctu n) (cuv n)).
+    - intros n m; destruct (rtu n 0) as [R1 h1], (ruv 0 m) as [R2 h2].
+      exact (hrec _ _ _ _ _ h1 h2).
   Qed.
 
   (** ** Neutral types *)

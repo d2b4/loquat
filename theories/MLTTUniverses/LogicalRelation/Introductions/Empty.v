@@ -52,14 +52,15 @@ Section Empty.
     [|- Γ] -> j < l -> [Γ ||-<l> cEmpty j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_refl (ty_cEmpty (l := j) wfΓ)) as r.
-    unshelve eapply (RedTmEq_U_intro
-      {| URedTm_te := cEmpty j; URedTm_red := r; URedTm_code := EmptyCode |}
-      {| URedTm_te := cEmpty j; URedTm_red := r; URedTm_code := EmptyCode |}
-      hj).
-    - apply convtm_cEmpty, wfΓ.
-    - eapply RedTyEq_redSubst; [exact (RedTyEq_empty wfΓ)| |];
-        apply redty_elEmpty, wfΓ.
+    pose proof (redtmwf_lifts (a := cEmpty j) (fun n => cEmpty (n + j))
+      (inhabits (redtmwf_refl (ty_cEmpty wfΓ))) (fun n => inhabits (ty_cEmpty wfΓ))
+      (fun n => inhabits (redtm_liftEmpty wfΓ))) as r.
+    refine (RedTmEq_U_intro_red _ _ (fun _ => tEmpty) (fun _ => tEmpty) hj r r
+      (fun _ => EmptyCode) (fun _ => EmptyCode) _ _ _ _).
+    - intros n; constructor; apply convtm_cEmpty, wfΓ.
+    - intros n; constructor; apply redty_elEmpty, wfΓ.
+    - intros n; constructor; apply redty_elEmpty, wfΓ.
+    - intros; exact (RedTyEq_empty wfΓ).
   Qed.
 
   (** ** The eliminator *)

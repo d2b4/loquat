@@ -303,7 +303,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Universe
-  Nat Empty Sigma SigmaPair Id IdElim Codes.
+  Nat Empty Sigma SigmaPair Id IdElim Codes Lift.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -377,6 +377,10 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.IdElim.RedT
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cU.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_El_lifts.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_intro_red.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTmEq_cLift.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTyEq_El_lift.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

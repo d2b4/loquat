@@ -94,21 +94,50 @@ Section Id.
   Proof.
     intros hj haa' hxx' hyy'.
     pose proof (RedTmEq_U_El haa') as hEl.
-    destruct (escape_RedTmEq haa') as [[tya tya' caa']].
-    destruct (escape_RedTyEq hEl) as [[_ _ cEl]].
+    destruct (escape_RedTmEq haa') as [[tya tya' _]].
     destruct (escape_RedTmEq hxx') as [[tyx tyx' cxx']].
     destruct (escape_RedTmEq hyy') as [[tyy tyy' cyy']].
-    assert (tyx'' : [Γ |- x' : tEl a']) by (eapply ty_conv; eassumption).
-    assert (tyy'' : [Γ |- y' : tEl a']) by (eapply ty_conv; eassumption).
-    pose proof (redtmwf_refl (ty_cId tya tyx tyy)) as r.
-    pose proof (redtmwf_refl (ty_cId tya' tyx'' tyy'')) as r'.
-    unshelve eapply (RedTmEq_U_intro
-      {| URedTm_te := cId a x y; URedTm_red := r; URedTm_code := IdCode |}
-      {| URedTm_te := cId a' x' y'; URedTm_red := r'; URedTm_code := IdCode |}
-      hj).
-    - apply convtm_cId; assumption.
-    - eapply RedTyEq_redSubst; [exact (RedTyEq_Id hEl hxx' hyy')| |];
-        apply (redty_elId (l := j)); assumption.
+    (* The decodings of the lifts are reducibly convertible to that of
+       [a], so the endpoints are typed at them. *)
+    assert (hL : forall n, [Γ ||-<j> tEl (lifts n a) ≅ tEl a]) by (intros n;
+      exact (RedTyEq_trans (RedTmEq_U_El_lifts n 0 haa') (RedTyEq_sym hEl))).
+    assert (hR : forall n, [Γ ||-<j> tEl (lifts n a') ≅ tEl a])
+      by (intros n; exact (RedTyEq_sym (RedTmEq_U_El_lifts 0 n haa'))).
+    assert (hty : forall b n z, [Γ ||-<j> tEl (lifts n b) ≅ tEl a] ->
+      [Γ |- z : tEl a] -> inhabited ([Γ |- z : tEl (lifts n b)])).
+    { intros b n z h hz; destruct (escape_RedTyEq h) as [[_ _ c]].
+      constructor; eapply ty_conv; [exact hz|symmetry; exact c]. }
+    assert (hred : forall b z w, [Γ |- b : U j] -> [Γ |- z : tEl a] ->
+      [Γ |- w : tEl a] -> (forall n, [Γ ||-<j> tEl (lifts n b) ≅ tEl a]) ->
+      forall n, inhabited
+        ([Γ |- lifts n (cId b z w) :⤳*: cId (lifts n b) z w : U (n + j)])).
+    { intros b z w tyb tyz tyw hb.
+      apply (redtmwf_lifts (fun n => cId (lifts n b) z w)).
+      - destruct (hty b 0 z (hb 0) tyz) as [hz],
+          (hty b 0 w (hb 0) tyw) as [hw].
+        exact (inhabits (redtmwf_refl (ty_cId tyb hz hw))).
+      - intros n; destruct (hty b n z (hb n) tyz) as [hz],
+          (hty b n w (hb n) tyw) as [hw].
+        exact (inhabits (ty_cId (ty_lifts n tyb) hz hw)).
+      - intros n; destruct (hty b n z (hb n) tyz) as [hz],
+          (hty b n w (hb n) tyw) as [hw].
+        exact (inhabits (redtm_liftId (ty_lifts n tyb) hz hw)). }
+    refine (RedTmEq_U_intro_red _ _ (fun n => tId (tEl (lifts n a)) x y)
+      (fun n => tId (tEl (lifts n a')) x' y') hj
+      (hred a x y tya tyx tyy hL) (hred a' x' y' tya' tyx' tyy' hR)
+      (fun _ => IdCode) (fun _ => IdCode) _ _ _ _).
+    - intros n; destruct (RedTmEq_U_conv_lifts n haa') as [c],
+        (escape_RedTyEq (hL n)) as [[_ _ cL]].
+      constructor; apply convtm_cId; [exact c| |];
+        (eapply convtm_conv; [eassumption|symmetry; exact cL]).
+    - intros n; destruct (hty a n x (hL n) tyx) as [hx],
+        (hty a n y (hL n) tyy) as [hy].
+      exact (inhabits (redty_elId (ty_lifts n tya) hx hy)).
+    - intros n; destruct (hty a' n x' (hR n) tyx') as [hx],
+        (hty a' n y' (hR n) tyy') as [hy].
+      exact (inhabits (redty_elId (ty_lifts n tya') hx hy)).
+    - intros n m; apply (RedTyEq_Id (RedTmEq_U_El_lifts n m haa'));
+        apply (RedTmEq_conv (l' := j) (hL n)); assumption.
   Qed.
 
   (** ** Reflexivity *)
