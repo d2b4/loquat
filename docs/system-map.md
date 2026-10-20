@@ -524,3 +524,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **D4's Dec cell lags D3's** (review of D4, 2026-10-20). D4's
+  judgments are D3's over contexts that begin with `axioms n`, and its
+  note says "Dec carries over from D3 once D3 has it". D3's Dec has
+  since become `present`: its decision procedures for contexts, types,
+  typing and conversion, in `MLTTUniverses/Checker/Decidability.v` and
+  `ConvDecisionClosed.v`, listed in `audit/DependentDec.v`, take any
+  context, under `inhabited` preconditions that `wfc_axioms` and D4's
+  typing lemmas discharge. D4's row still reads `absent`, and the note
+  is stale. Fixing it makes the row match what is proved. What builds
+  on it: D5's Dec, whose route the notes give as D4's and D3's. Fix:
+  add to `MLTTUnivalence/` a file that applies D3's decision procedures
+  in D4's contexts at the declarative instance, with an example for
+  each (for typing, the decision of the judgment that the variable of
+  univalence at level 0 has type `UA 0` in `axioms 0`), list them in `audit/DependentDec.v` under a D4 section, set the
+  cell to `present (decision procedures, D3's)`, and drop "once D3 has
+  it" from the note.
