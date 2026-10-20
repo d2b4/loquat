@@ -84,30 +84,6 @@ Section Codes.
       rewrite 2!var0_wk1_id in hinst; exact hinst.
     Qed.
 
-    (** The typings and conversions that the codes' rules ask for. *)
-    Lemma codeFam_wf : inhabited ([Γ |- a : U j] × [Γ |- a' : U j] ×
-      [Γ |- a ≅ a' : U j] × [Γ ,, tEl a |- b : U j] ×
-      [Γ ,, tEl a' |- b' : U j] × [Γ ,, tEl a |- b ≅ b' : U j]).
-    Proof.
-      destruct (escape_RedTmEq codeKripke) as [[tya tya' caa']].
-      destruct (escape_RedTyEq (RedTmEq_U_El codeKripke))
-        as [[wfEl wfEl' cEl]].
-      destruct (escape_RedTmEq (codeKripkeFam_at wfEl
-        ltac:(etransitivity; [exact cEl|symmetry; exact cEl])))
-        as [[tyb _ cbb']].
-      destruct (escape_RedTmEq (codeKripkeFam_at wfEl'
-        ltac:(symmetry; exact cEl))) as [[_ tyb' _]].
-      repeat constructor; assumption.
-    Qed.
-
-    (** The decodings of the codomains at reducibly equal arguments. *)
-    Lemma codeKripkeElFam :
-      forall Δ t u (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<j> t ≅ u : (tEl a)⟨ρ⟩] ->
-        [Δ ||-<j> (tEl b)[t .: (ρ >> tRel)] ≅ (tEl b')[u .: (ρ >> tRel)]].
-    Proof.
-      intros Δ t u ρ wfΔ htu; exact (RedTmEq_U_El (hb Δ t u ρ wfΔ htu)).
-    Qed.
-
     (** The decodings of the lifts of the domains, in every weakening. *)
     Lemma codeKripkeElLifts n m :
       forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->

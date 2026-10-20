@@ -71,10 +71,6 @@ Section Universe.
     URedTmEq rec j Γ t u -> UCodeEq j Γ t u.
   Proof. intros [code _]; exact (code 0). Qed.
 
-  Lemma URedTmEq_rel {rec j Γ t u} :
-    URedTmEq rec j Γ t u -> exists R, rec Γ (tEl t) (tEl u) R.
-  Proof. intros [_ rel]; exact (rel 0 0). Qed.
-
 End Universe.
 
 Arguments URedTy_level {_ _ _ _ _ _ _} _.

@@ -30,7 +30,7 @@ Lemma lifts_ren n a (ρ : nat -> nat) : (lifts n a)⟨ρ⟩ = lifts n (a⟨ρ⟩
 Proof. induction n as [|n ih]; cbn; [reflexivity|now rewrite ih]. Qed.
 
 Lemma lifts_wk n a {Γ Δ} (ρ : Δ ≤ Γ) : (lifts n a)⟨ρ⟩ = lifts n (a⟨ρ⟩).
-Proof. induction n as [|n ih]; cbn; [reflexivity|now rewrite <- ih]. Qed.
+Proof. apply lifts_ren. Qed.
 
 (** The same under a decoding. *)
 Lemma el_lifts_subst n a σ : (tEl (lifts n a))[σ] = tEl (lifts n (a[σ])).
@@ -42,9 +42,6 @@ Proof. exact (f_equal tEl (lifts_wk n a ρ)). Qed.
 
 (** Lifting a lift lifts once more. *)
 Lemma lifts_cLift n a : lifts n (cLift a) = lifts (S n) a.
-Proof. induction n as [|n ih]; cbn; [reflexivity|now rewrite ih]. Qed.
-
-Lemma lifts_add n m a : lifts n (lifts m a) = lifts (n + m) a.
 Proof. induction n as [|n ih]; cbn; [reflexivity|now rewrite ih]. Qed.
 
 Lemma whne_lifts n a : whne a -> whne (lifts n a).

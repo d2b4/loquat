@@ -39,10 +39,6 @@ Section Definitions.
   Definition FundTmEq (Γ : context) (A t u : term) : Prop :=
     exists l, [Γ ||-v<l> t ≅ u : A].
 
-  Lemma VTmEq_refl_l {l Γ t u A} :
-    [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l> t : A].
-  Proof. intros h; exact (VTmEq_trans h (VTmEq_sym h)). Qed.
-
   (** Terms of the decoding of a code of [U j] are valid at level [j]. *)
   Lemma VTmEq_El_level {l l' Γ j a a' x x'} :
     [Γ ||-v<l> a ≅ a' : U j] -> [Γ ||-v<l'> x ≅ x' : tEl a] ->

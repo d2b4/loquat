@@ -48,9 +48,6 @@ Section Escape.
       exact (RedTmEq_var0 hA1 cA1 tyA).
   Qed.
 
-  Lemma VCtxOk_wf {Γ} : [||-v Γ] -> inhabited ([|- Γ]).
-  Proof. intros [S h]; exact (proj1 (VCtx_id h)). Qed.
-
   (** Valid types and terms are reducible, at the identity
       substitution. *)
   Lemma VTyEq_RedTyEq {l Γ A B} : [Γ ||-v<l> A ≅ B] -> [Γ ||-<l> A ≅ B].

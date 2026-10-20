@@ -1356,18 +1356,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **D3 keeps lemmas that nothing uses** (review of D3, 2026-10-20).
-  No file of D3 or D4 and no audit file uses `codeFam_wf` or
-  `codeKripkeElFam` (`LogicalRelation/Introductions/Codes.v`),
-  `URedTmEq_rel` (`LogicalRelation/Definition/Universe.v`),
-  `VCtxOk_wf` (`Validity/Escape.v`), `VTmEq_refl_l`
-  (`Fundamental/Definitions.v`), `lifts_add` or `lifts_ren`
-  (`Syntax/Lifts.v`); none is upstream API kept for symmetry with D2,
-  and `lifts_ren` is the general form of `lifts_wk`, proved again by
-  the same induction. Fixing it removes about 30 lines a reader must
-  check and, for the lifts, one of two proofs of one fact. What builds
-  on it: nothing, by the search. Fix: delete the six unused lemmas
-  other than `lifts_ren`, and prove `lifts_wk` from `lifts_ren`.
 - **D3's `Examples.v` is over the line guideline and splits by
   subject** (review of D3, 2026-10-20). At 288 lines it holds D2's
   examples (the D1 fragment, Σ and identity types, lines 22 to 194)
