@@ -45,6 +45,9 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/DimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); CartesianPaths_SNe's DimLaws.v |
 | `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1) and 3.11 (pp. 10, 13); CartesianPaths_SNe's Computability.v |
 | `CartesianPaths/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Construction 39 (p. 12); CartesianPaths_SNe's Reflection.v |
+| `CartesianPaths/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441) |
+| `CartesianPaths/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianPaths/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22) |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
