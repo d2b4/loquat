@@ -295,7 +295,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | n/a | n/a | present (deadlock freedom) | present (split by free channels) |
+| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | absent | present (no closed process) | present (deadlock freedom) | present (split by free channels) |
 
 Notes. Bound is deadlock freedom. This section starts with the binary
 case because the multiparty theory is harder to get right: Scalas and
@@ -321,9 +321,20 @@ theory (`literature.md`).
   reduction inside one side; with preservation, a process reached by
   reduction reduces again or acts on an endpoint it holds
   (`deadlock_freedom`). The statement is about open processes, since
-  none is typed in the empty context (`no_closed`): the two-valued
-  model of linear logic, with duality as negation, makes some held
-  endpoint true.
+  none is typed in the empty context (Cons).
+- Session's Cons is the consistency of the logic: no process is typed
+  in the empty context (`no_closed`, `Progress.v`), so the empty
+  sequent has no proof. The two-valued model of linear logic, with
+  duality as negation, makes some held endpoint of a well-typed
+  process true.
+- Session's Norm is absent: it is Wadler's top-level cut elimination,
+  that a well-typed process reduces in finitely many steps to one that
+  is not a cut. `progress` gives one step. A commuting conversion
+  ends at a non-cut, but a principal reduction exposes subprocesses of
+  the sides' reducts, under cuts on smaller types, so a proof needs a
+  predicate on processes that holds hereditarily of subprocesses and
+  is closed under renaming, and so the commutation of `step` with
+  renaming.
 - Session's Dec is a checker for contexts whose endpoints lie below a
   given bound (`Checker.v`); the bound makes the emptiness test at
   `close` finite. Since a well-typed process uses exactly the
@@ -1245,27 +1256,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **Session's Cons cell says n/a, but `no_closed` proves it** (review
-  of section 5, 2026-10-20). `no_closed` (`Session/Progress.v`) says
-  no process is typed in the empty context: the empty sequent of
-  classical linear logic has no proof, which is the logic's
-  consistency. It is audited, but the row's notes file it under Bound,
-  as a remark on deadlock freedom, and the Cons cell reads n/a.
-  Fixing it makes the row's state honest. Nothing builds on it. Fix:
-  set the Cons cell to `present (no_closed: the empty sequent has no
-  proof)` and move the sentence on the two-valued model from the
-  Bound note to a Cons note.
-- **Session's Norm cell says n/a, but cut elimination applies**
-  (review of section 5, 2026-10-20). `step` is top-level cut
-  reduction, and Wadler (ICFP 2012; JFP 2014) proves top-level cut
-  elimination: every well-typed process reduces in finitely many steps
-  to one that is not a cut. `Session/` proves one step (`progress`)
-  but not termination, so the cell should read `absent`. Fixing it
-  makes the row's state honest and gives it a property to prove.
-  Nothing builds on it. Fix: set the cell to `absent`, with a note on
-  the statement (from `proc_ok G P`, `steps P Q` for some `Q` that is
-  not a `cut`) and the method: induction on the cut's type, since a
-  principal reduction leaves cuts on its components, and on the
-  processes, since the sides of a cut are first reduced to non-cuts
-  (`S_cut`, `S_sym`) and a commuting conversion then ends at a
-  non-cut.
+None open.
