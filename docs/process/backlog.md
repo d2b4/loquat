@@ -353,3 +353,27 @@ map leaves open. Remove a line when the work it names lands.
   terminating recursion on a `Prop` measure, such as accessibility, as
   `TypingProperties/NormalisationType.v` uses for weak-head normal
   forms. To be designed when D3 reaches its checker.
+- 2026-10-20, owner request: trim the system map's notes; see the plan
+  in this line. (Relayed by another session working for the owner.)
+  Section 6's notes are about 966 lines, two thirds of the map, mostly
+  lemma and file inventories that the audit files and file headers
+  already hold. (1) A rule for notes, in the map's intro beside the
+  States list: a row's notes may give its route and source and how it
+  departs from the source; what a partial covers or what an absent
+  waits on; decisions, one line each, with date, who decided and a
+  pointer to the reasoning; and open questions. They list no lemmas
+  or files and do not explain proofs, and stay within about 15 lines
+  per row. (2) Trim the existing notes in six docs-only batches: D1,
+  D2, D2-W, D3, D4 with D5, then sections 1 to 5. Each moves any
+  explanation not already in a file's header into that header (header
+  comments only), replaces lemma lists with one pointer per system to
+  its part of `audit/Dependent.v` or `audit/DependentDec.v`, checks
+  that every identifier removed from the map appears in an audit file
+  or a file header (count in the commit message), and changes no cell
+  and no `.v` statement. (3) Against regrowth, landing with the first
+  trim batch: GOAL.md's land step adds "change a note only when what
+  it says about a cell changed; add no lemma or file lists";
+  `review-checklist.md` gets the same line; `reviewing.md` gains a
+  cheap signal, a row's notes over the limit (a review signal, not a
+  `make verify` failure). Sections 7, Experiments and Coherence
+  defects need no trim, but the rule applies to them.
