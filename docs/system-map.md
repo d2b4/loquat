@@ -1118,9 +1118,41 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-None yet. A defect is a notion stated twice within one system, a
+A defect is a notion stated twice within one system, a
 cell whose state is wrong, or any other finding of a review
 (`docs/process/reviewing.md`), recorded with the files involved, what
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **STLC's Stab is `present` without an audit entry** (review of
+  section 1, 2026-10-19). `audit/Assumptions.v` lists no stability
+  theorem of `STLC/Substitution.v`, though the map marks STLC's Stab
+  `present`, which requires one; SystemT lists `typing_subst` but not
+  `typing_ren`, where STLC_Scoped and STLC_NbE list both. Fixing it
+  makes the cell true and the five rows of section 1 audit Stab alike.
+  Nothing builds on it. Fix: add `STLC.Substitution.typing_ren` and
+  `typing_subst`, and `SystemT.Substitution.typing_ren`, to the audit,
+  and check that each prints "Closed under the global context".
+- **STLC_NbE restates STLC's files unchanged** (review of section 1,
+  2026-10-19). `STLC_NbE/Syntax.v`, `Typing.v` and `Safety.v` are
+  `STLC`'s files word for word but for headers and imports;
+  `STLC_NbE/Substitution.v` is `STLC/Substitution.v` without its last
+  section, and `STLC_NbE/Sigma.v` repeats six of `STLC/Sigma.v`'s
+  seven lemmas before adding its own four. The variant kept its own
+  copies so the normalization experiment could compare line counts;
+  that experiment is done (`docs/experiments/normalization-technique.md`
+  records the counts). Every statement in STLC's files holds unchanged
+  of STLC_NbE, whose terms, typing and reduction are STLC's, so
+  STLC_NbE is an extension in the sense of
+  `docs/standards/systems-and-layers.md`. Fixing it removes about 400
+  duplicated lines and gives STLC's syntax one owner, so a change to
+  it is made once. Nothing builds on STLC_NbE yet; a further STLC
+  variant would copy the duplication. Fix: give `STLC_NbE` the import
+  row `STLC`, as an extension, in the table and in
+  `scripts/check_standards.sh`; delete its `Syntax.v`, `Typing.v` and
+  `Safety.v`; reduce its `Substitution.v` and `Sigma.v` to the lemmas
+  STLC lacks (`ren_up_shift`, `subst_up_shift`, `ren_subst1`,
+  `subst_subst1`), importing STLC's; point STLC_NbE's other imports,
+  headers, ledger rows and audit entries at STLC's files; keep every
+  headline statement unchanged.
