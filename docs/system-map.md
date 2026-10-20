@@ -240,7 +240,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (ticks within the bound) | n/a |
+| λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | present (ticks within the bound) | absent |
 | Amortized resource analysis, linear potential (`AARA/`) | present | present | present | n/a | n/a | present (cost within the bound) | present (finite search over splits) |
 
 Notes.
@@ -258,6 +258,14 @@ Notes.
   free: at computation type the relation asks that execution return a
   related value, so a closed computation of type `TM n A` returns a
   value after counting at most `n` steps (`exec_normalization`).
+- Cost's Cons is canonicity, from normalization and the canonical-forms
+  lemma as in STLC: a closed term of type `TBool` reduces to `tru` or
+  `fls` (`canonicity`), and executing a closed computation of type
+  `TM n TBool` returns one of them after counting at most `n` steps
+  (`exec_canonicity`). Its Dec needs more than STLC's synthesis:
+  `T_sub` makes types not unique, so a checker must find bounds at
+  which the branches of `ite`, or an argument and its function's
+  domain, agree.
 - The second row follows the type system of Hoffmann, Aehlig and
   Hofmann, which attaches potentials to types.
 - AARA is first-order, after Hofmann and Jost: booleans, pairs and
@@ -1205,17 +1213,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **Cost's Cons and Dec cells say n/a, but both apply** (review of
-  section 4, 2026-10-20). Cost is STLC with booleans and a graded
-  monad, and its abstractions carry their argument types, as in
-  `STLC/`, whose row proves canonicity for booleans and a checker. The
-  cells have read n/a since the map was first written, before
-  `Cost/` existed. Fixing it makes the row's state honest and gives
-  the row two properties to prove. Nothing builds on it. Fix: set
-  both cells to `absent`, with a note: Cons is canonicity, a closed
-  term of type `TBool` reduces to `tru` or `fls` and a closed
-  computation of type `TM n TBool` returns one of them, from
-  `normalization`, `exec_normalization` and preservation; Dec needs
-  more than STLC's synthesis, since `T_sub` makes types not unique
-  and a checker must find bounds at which the branches of `ite`, or
-  an argument and its function's domain, agree.
+None open.
