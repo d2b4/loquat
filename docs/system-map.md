@@ -23,9 +23,7 @@ decisions, one line each, with the date, who decided, and where the
 reasoning lives; and open questions. They list no lemmas or files and
 do not explain proofs: the audit files hold the headline theorems, and
 each file's header explains that file. Each row's notes stay within
-about 15 lines. (Owner request of 2026-10-20; the notes of D2 and later
-rows are trimmed to this rule one system per batch, as the backlog
-records.)
+about 15 lines. (Owner request of 2026-10-20.)
 
 **Properties.** Each column is a property from the shared vocabulary in
 [`vision.md`](vision.md). The Layer column names the vision's stage
@@ -56,87 +54,34 @@ The baseline: each property in its simplest form.
 | STLC with booleans, normalized by evaluation (`STLC_NbE/`) | present | present | present | present (βη, open terms, NbE) | present (canonicity, for conversion) | n/a | present (synthesis into derivations) |
 
 Notes.
-- STLC also proves that call-by-value reduction is deterministic and
-  that types are unique. Its Dec is a function that synthesizes a type
-  and checks it, proved sound and complete (`Checker.v`). Its Cons is
-  canonicity for booleans, with abstractions as the canonical forms at
-  function type.
-- Every SystemT term synthesizes its type: the recursor `nrec z s n`
-  takes its step function as a term of type `TArr TNat (TArr A A)`, and
-  each injection carries the type of the other summand. So its Dec is
-  a synthesizing checker like STLC's (`Checker.v`), and types are
-  unique.
-- SystemT's Norm extends STLC's Tait relation: at product and sum type
-  the relation names the value a term reduces to, and the recursor case
-  is an induction on the numeral. Reduction is deterministic
-  (`Determinism.v`). Its Cons is canonicity for natural numbers: each
-  closed term of type `TNat` evaluates to exactly one numeral.
-- `STLC_Intrinsic` is STLC with terms indexed by their context and
-  type, for the intrinsically typed syntax experiment. It has no
-  typing judgment, so renaming and substitution preserve types by
-  their own types, and so does reduction. Variables are typed by a
-  function on the context rather than an inductive family, so that
-  renaming and substitution need no dependent pattern matching. Its
-  Norm and Cons follow STLC's proofs step for step; the logical
-  relation needs no typing conjunct and closed substitutions need no
-  closedness condition, but inverting a reduction leaves equalities of
-  dependent pairs, removed with the decidable equality of types. Its
-  Dec is an elaborator from untyped terms with annotations into typed
-  terms (`Checker.v`).
-- `STLC_Scoped` is STLC with terms indexed by their scope, `tm n` for
-  terms with at most `n` free variables, for the binder representation
-  experiment. Variables are the elements of `fin n`, defined by
-  recursion on `n` like `STLC_Intrinsic`'s variables, and a context is
-  a function from them to types, so every variable has a type and
-  reduction is defined on closed terms only. The scope is a
-  non-uniform parameter of the term and typing types, so inverting a
-  derivation needs no equalities between scopes; progress is an
-  induction on the closed term, since `fin 0` is empty. Its Norm and
-  Cons follow STLC's proofs step for step. A closing substitution has
-  type `fin n -> tm 0`, so `R_subst` and `subst1_up` need no
-  closedness condition, and the closing substitution of a closed term
-  is the identity `var`; the relation keeps its typing conjunct, since
-  typing is still a separate judgment. Its Dec is STLC's synthesizing
-  checker (`Checker.v`), whose variable case cannot fail.
-- `STLC_NbE` is STLC with the same syntax, typing and call-by-value
-  reduction, for the normalization technique experiment. It extends
-  STLC, importing its syntax, typing, substitution and safety files,
-  so its Stab for typing and its Safe are STLC's theorems. Its Spec adds
-  a typed βη-conversion judgment, with η for functions and none for
-  booleans (`Conversion.v`), which is what normalization by evaluation
-  decides; its Stab covers conversion as well as typing
-  (`ConvStability.v`), and a call-by-value step of a typed term is a
-  conversion (`step_conv`). Its Norm computes the η-long β-normal
-  form of every typed open term by evaluation into a semantic domain
-  and readback, and proves the term convertible to it
-  (`Normalization.v`). Normal and neutral forms are a syntax of their
-  own, with a typing judgment that admits a neutral only at `TBool`, so
-  normal forms are β-normal by construction and η-long by typing
-  (`Normal.v`). The domain is a Kripke model: a function value takes a
-  renaming into a larger context before its argument, and a boolean
-  value is `true`, `false` or a neutral, so a conditional on a neutral
-  is reflected (`Semantics.v`). Evaluation recurses on a copy of the
-  typing judgment in `Type`, since a `Prop` derivation cannot be
-  eliminated into the domain; every typing derivation has such a copy
-  (`typed_der`). Soundness is the fundamental lemma of a Kripke
-  relation between terms and values, closed under renaming and
-  conversion, which reflection and reification preserve
-  (`LogicalRelation.v`). The relation needs no reduction, so Norm is
-  stated for conversion rather than call-by-value evaluation; that
-  normal forms are unique, which would decide conversion, is not yet
-  proved.
-- `STLC_NbE`'s Cons is canonicity for conversion, read off the normal
-  forms: no neutral is typed in the empty context, so a closed boolean
-  converts to `tru` or `fls` and a closed function to an abstraction
-  with a normal body (`Canonicity.v`). It needs no logical relation of
-  its own, where STLC's canonicity uses evaluation. That `tru` and
-  `fls` are not convertible, which makes the disjunction exclusive,
-  waits for uniqueness of normal forms.
-- `STLC_NbE`'s Dec is STLC's synthesizing checker, except that
-  synthesis returns the `Type`-valued derivation with the type
-  (`Checker.v`). Evaluation needs that derivation, so with the checker
-  normalization by evaluation is a function on terms, `norm`, proved to
-  return a normal form the term converts to (`norm_correct`).
+- STLC follows Pierce's Types and Programming Languages, with
+  call-by-value reduction; it also proves reduction deterministic and
+  types unique. Its Cons is canonicity for booleans, and its Dec a
+  checker that synthesizes a type, proved sound and complete.
+- SystemT is Gödel's T in Harper's presentation, with products and
+  sums. Every term synthesizes its type, so its Dec is a synthesizing
+  checker like STLC's and types are unique. Its Norm extends STLC's
+  Tait relation to products, sums and the recursor, and its Cons is
+  canonicity for natural numbers.
+- `STLC_Intrinsic`, `STLC_Scoped` and `STLC_NbE` are variants of STLC
+  built for the experiments below on intrinsic typing, binder
+  representation and normalization technique; each experiment's
+  write-up in `docs/experiments/` compares its variant with STLC.
+- `STLC_Intrinsic` indexes terms by their context and type and has no
+  typing judgment, so its Stab and preservation hold by construction;
+  its Dec elaborates annotated untyped terms into typed ones.
+- `STLC_Scoped` indexes terms by their scope, so closing substitutions
+  need no closedness conditions; its proofs follow STLC's.
+- `STLC_NbE` shares STLC's syntax, typing and Safe, and adds a typed
+  βη-conversion, with η for functions and none for booleans. Its Norm
+  computes the η-long β-normal form of every typed open term by
+  evaluation into a Kripke model and readback, and is stated for
+  conversion, since the relation needs no reduction. Its Cons is
+  canonicity for conversion, read off the normal forms; its Dec is
+  STLC's checker returning the derivation that evaluation needs, so
+  normalization is a function on terms.
+- Open: uniqueness of normal forms for `STLC_NbE`, which would decide
+  its conversion and show that `tru` and `fls` are not convertible.
 
 ## 2. Polymorphism
 
@@ -145,26 +90,17 @@ Notes.
 | System F (Church-style, `SystemF/`) | present | present | present | present (weak, CBV, Girard) | present (consistency, canonicity) | n/a | present |
 
 Notes.
-- SystemF uses de Bruijn indices for type and term variables. Its
-  context lists only the types of term variables and is shifted under
-  a type abstraction, and types need no well-formedness judgment. Its
-  Stab includes stability under type substitution, which preservation
-  needs for type application.
-- SystemF's Norm uses Girard's reducibility candidates, the first
-  logical relation in the map that quantifies over relations. In its
-  call-by-value form a candidate is any set of terms, each type denotes
-  a set of closed values, and a term is related when it evaluates to a
-  related value, so candidates need no closure conditions. It is also
-  the first relation in the map split into value and expression parts.
-  The fundamental lemma substitutes for both sorts of variable; the
-  type substitution only rewrites annotations.
-- SystemF's Cons comes from the same relation by choosing a candidate:
-  the empty one shows that no closed term has type `∀X. X`, and the
-  set of two arguments shows that a closed Church boolean selects one
-  of them (`Consistency.v`).
-- SystemF's Dec is a checker like STLC's (`Checker.v`), since the
-  terms carry their types. Without those annotations, in Curry style, type checking
-  is undecidable (Wells 1999).
+- SystemF is Church-style System F in Pierce's presentation, with de
+  Bruijn indices for type and term variables and call-by-value
+  reduction. Its Stab includes stability under type substitution,
+  which preservation needs for type application.
+- Its Norm uses Girard's reducibility candidates, the map's first
+  logical relation that quantifies over relations, read call-by-value
+  so that candidates need no closure conditions. Its Cons comes from
+  the same relation by choosing candidates: no closed term has type
+  `∀X. X`, and a closed Church boolean selects one of its arguments.
+- Its Dec relies on the terms carrying their types: in Curry style,
+  without them, type checking is undecidable (Wells 1999).
 
 ## 3. Substructural and graded systems
 
@@ -176,68 +112,30 @@ Notes.
 | NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
 
 Notes.
-- Linear has ⊸, ⊗ and 1. Its contexts give each de Bruijn index a type
-  when the variable is available and `None` when it is not, so the
-  contexts of a derivation share one length and split pointwise. Stab
-  is weakening and strengthening by an unused variable and substitution
-  for a variable used once, each at any index. Safe is for closed
-  terms, as call-by-value evaluation needs.
-- Linear's Bound has two parts: a typed term uses each available
-  variable exactly once and no other (`usage`), and each step shrinks
-  a closed term, so no reduction sequence is longer than the term's
-  size (`steps_bound`). Its Norm follows from the second part with no
-  logical relation. Its Dec passes the variables a subterm leaves
-  unused on to the next subterm, so it never guesses a split
-  (`Checker.v`).
 - Bound is the resource property. For the linear and graded calculi,
   each variable is used as its grade says. For Fuzz, functions are as
   sensitive as their types say (metric preservation). For NumFuzz,
   floating-point results lie within the typed error of the exact ones.
-- The graded calculus takes the grade semiring as a parameter, so the
-  linear, affine and counting systems are instances of one proof
-  (`Graded/Semiring.v` defines all three). It has graded functions and
-  a graded box. Typing checks types only; a separate usage judgment
-  over grade vectors, as in `graded-type-theory`, says how each
-  variable is used. Vectors are functions from indices, so they have
-  no length. Its Bound is that reduction of a well-typed term
-  preserves its usage (`Bound.v`), from usage weakening and a usage
-  substitution lemma that scales the substituted term's usage by the
-  grade of the variable it replaces (`UsageSubst.v`). The proof uses
-  only the semiring laws, so multiplication need not commute. Typing
-  is needed only to match the grade of an application with that of
-  the abstraction it applies; `Bound.v` has a counterexample without
-  it.
-- Graded's Dec decides typing and usage together, for any semiring
-  with decidable equality and order (`UsageInference.v`,
-  `Checker.v`); the three instances have both. Instead of guessing grade vectors, it infers the vector a
-  term uses, with a side condition at each binder, as
-  `graded-type-theory` does: a term is well-used at a vector exactly
-  when its side conditions hold and the vector is below the inferred
-  one. The given vector is a list of grades, one per variable of the
-  context, so that the comparison is finite.
+- Linear is the multiplicative linear λ-calculus (⊸, ⊗ and 1) in
+  Walker's presentation, with contexts of one length split pointwise.
+  Its Safe is for closed terms, as call-by-value evaluation needs. Its
+  Bound is exact usage of each available variable and a bound on
+  reduction sequences by the term's size, from which its Norm follows
+  with no logical relation.
+- Graded takes the grade semiring as a parameter, so the linear,
+  affine and counting systems are instances of one proof. It has
+  graded functions and a graded box. As in `graded-type-theory`, typing
+  checks types only and a separate usage judgment over grade vectors
+  says how each variable is used; its Dec infers the vector a term
+  uses rather than guessing one, for semirings with decidable equality
+  and order.
 - Fuzz is the terminating core of Reed and Pierce's calculus: numbers,
-  1-sensitive functions `⊸`, the tensor `⊗` and the scaling modality
-  `!s`, with rational constants and addition, and without recursive
-  types, sums or general recursion. Sensitivities are the nonnegative
-  rationals with infinity, built on the standard library's canonical
-  rationals `Qc` because its reals rest on axioms; zero times infinity
-  is zero (`Grade.v`). They are an instance of Graded's semiring
-  record, which with the grade vectors lives in the library
-  `LibGrades` (`Sensitivity.v`). As in Graded, typing checks types only and a
-  separate judgment over vectors gives the sensitivity to each
-  variable (`Sensitivity.v`). Its Norm is Graded's Tait proof with a
-  case for the tensor, whose eliminator binds two variables. Its Bound
-  is metric preservation (`Bound.v`): closed by two substitutions
-  whose values lie at given distances, a well-typed term evaluates to
-  values at most the sensitivity-weighted sum of those distances apart.
-  The binary relation (`Relation.v`) is defined by recursion on types;
-  with no recursion in the language it needs no step indexing.
-  `sensitivity_num` is the special case of one numeric input.
-- Fuzz's Dec is Graded's checker (`SensInference.v`, `Checker.v`),
-  with the order reversed: a term may always be counted as more
-  sensitive, so the checker infers the least sensitivity vector a term
-  allows and checks that the given one is above it. Sensitivities have
-  decidable equality and order, so no hypothesis is needed.
+  `⊸`, `⊗` and `!s`, without recursive types, sums or general
+  recursion, so its metric relation needs no step indexing.
+  Sensitivities are the nonnegative rationals with infinity, on the
+  standard library's `Qc`, since its reals rest on axioms; they are an
+  instance of Graded's semiring record, shared in `LibGrades`. Its
+  Norm and Dec are Graded's, with the order reversed in the checker.
 - The NumFuzz row models rounding abstractly, without Flocq (owner
   decision, backlog, 2026-10-19): an ordered field and a rounding
   function with a relative-error bound are hypotheses, so the headline
@@ -258,54 +156,30 @@ Notes.
 Notes.
 - In the first row, Bound means that the counted cost bounds the number
   of steps the operational semantics takes.
-- Cost has booleans, functions and a monad graded by cost: `TM n A`
-  holds computations that return an `A` after counting at most `n`
-  steps, written with `ret`, `bind` and `tick`, and a computation's
-  bound may be weakened. Pure reduction is call-by-value and free; a
-  separate execution relation runs computations, labelling each step
-  with the steps it counts, one for a `tick`. Its Bound is that
-  executing a computation of type `TM n A` counts at most `n` steps
-  (`cost_bound`), from preservation with the bound reduced by the
-  count. Its Norm needs a logical relation because pure β-reduction is
-  free: at computation type the relation asks that execution return a
-  related value, so a closed computation of type `TM n A` returns a
-  value after counting at most `n` steps (`exec_normalization`).
-- Cost's Cons is canonicity, from normalization and the canonical-forms
-  lemma as in STLC: a closed term of type `TBool` reduces to `tru` or
-  `fls` (`canonicity`), and executing a closed computation of type
-  `TM n TBool` returns one of them after counting at most `n` steps
-  (`exec_canonicity`).
-- Cost's Dec: `T_sub` makes types not unique, at grades nested inside
-  a type as well as at the top, so the checker synthesizes a pattern,
-  a type whose grades are exact or bounded below, standing for all the
-  types of a term (`infer_sound`, `infer_complete`); the branches of
-  `ite` meet by intersecting patterns, and an argument must match its
-  function's annotated domain (`check_correct`, `has_type_dec`). Since
-  2026-10-20 `bind A t u` carries the type `A` of the value it binds,
-  as AARA's binders do: different bodies need different grades inside
-  `A`, so without the annotation a checker would solve constraints
-  between grades.
+- Cost has booleans, functions and a monad graded by cost, after
+  Danielsson's annotated monad: `TM n A` holds computations that
+  return an `A` after counting at most `n` steps, and a computation's
+  bound may be weakened. Pure reduction is call-by-value and free, and
+  a separate execution relation counts one step per `tick`. Its Norm
+  needs a logical relation because pure β-reduction is free, and its
+  Cons covers both pure terms and executed computations.
+- Cost's Dec synthesizes a pattern standing for all the types of a
+  term, since weakening bounds makes types not unique. `bind` carries
+  the type of the value it binds (decided 2026-10-20 by the batch that
+  added it, as AARA's binders do; the reason is in the checker's
+  header).
 - The second row follows the type system of Hoffmann, Aehlig and
   Hofmann, which attaches potentials to types.
 - AARA is first-order, after Hofmann and Jost: booleans, pairs and
-  lists whose type carries a potential per element, calls to a
-  signature of recursive functions, and `tick` for cost. A judgment
-  bounds the cost of a term by a number plus the potential of its
-  context; contexts split by sharing each variable's potential, a
-  list cell pays its potential when built and returns it when
-  matched. Reduction substitutes closed values, which are typed at a
-  cost equal to their potential, so Stab is weakening at the end of
-  the context (`typing_app`) and substitution of a closed value at
-  any index (`typing_subst`), and soundness is proved syntactically:
-  each step's cost is paid by the bound (`preservation`), and every
-  reduction sequence costs at most the bound (`cost_bound`). With
-  general recursion programs may diverge, so Norm is n/a; the bound
-  covers every finite prefix of a run. For Dec, `letin`, `matchp` and
-  `matchl` carry the type, with its potentials, of the term they bind
-  or take apart; checking against a given bound then searches the
-  finitely many sharings of the context and divisions of the bound
-  (`check_correct`, `has_type_dec`). Inferring the potentials by
-  linear programming, as the papers do, is not attempted.
+  lists with a potential per element, calls to a signature of
+  recursive functions, and `tick` for cost. Reduction substitutes
+  closed values, typed at a cost equal to their potential, so Stab is
+  weakening and substitution of a closed value, and Bound is proved
+  syntactically, for every finite prefix of a run. With general
+  recursion programs may diverge, so Norm is n/a. Its Dec checks a
+  given bound with binders annotated, by a finite search; inferring
+  potentials by linear programming, as the papers do, is not
+  attempted.
 - Work and span bounds for parallel evaluation, as in Niu, Sterling,
   Grodin and Harper's cost-aware logical framework, can be added to
   these rows later.
@@ -324,51 +198,20 @@ theory (`literature.md`).
 
 - The row follows Wadler's classical processes: session types are the
   multiplicative and additive propositions of classical linear logic,
-  with `One`, `Bot`, `Tensor`, `Par`, `Plus` and `With`, and processes
-  are typed by one-sided sequents. Forwarding, the exponentials and the
-  quantifiers are left out. Contexts are total functions from channels
-  to optional types, so one renaming lemma covers the weakenings,
-  strengthenings and exchanges that reduction performs
-  (`typing_ren`). Reduction is top-level cut reduction: principal
-  reductions, commuting conversions, and a symmetry rule. Safe is
-  preservation (`preservation`) and communication safety: when both
-  sides of a cut act on its channel, the actions are dual and the cut
-  reduces (`comm_safe`).
-- Session's Bound is deadlock freedom (`Progress.v`): every well-typed
-  cut reduces (`progress`), by a principal reduction when both sides
-  act on its channel and otherwise by a commuting conversion or a
-  reduction inside one side; with preservation, a process reached by
-  reduction reduces again or acts on an endpoint it holds
-  (`deadlock_freedom`). The statement is about open processes, since
-  none is typed in the empty context (Cons).
-- Session's Cons is the consistency of the logic: no process is typed
-  in the empty context (`no_closed`, `Progress.v`), so the empty
-  sequent has no proof. The two-valued model of linear logic, with
-  duality as negation, makes some held endpoint of a well-typed
-  process true.
-- Session's Norm is Wadler's top-level cut elimination: every
-  well-typed process reduces to one that is not a cut
-  (`Normalization.v`, `top_cut_elim`). It is proved for a hereditary
-  predicate, a process reducing to an action whose continuations
-  satisfy it at a lower height (`Hereditary.v`, `hn`). Commuting
-  conversions rename continuations, so renaming must keep the
-  predicate and its height (`hn_ren`), which needs renaming to commute
-  with the reduction of well-typed processes (`RenamingSteps.v`,
-  `step_ren`); typing supplies the side condition, implicit in the
-  rule, that a closed channel is not used after `wait`. A cut of two
-  processes with the predicate has it (`cut_HN`), by induction on the
-  size of the cut type, for principal reductions, and then on the sum
-  of the heights, for commuting conversions; the rule `S_sym` is
-  handled by the same cases for the mirror image. Every well-typed
-  process then has it, by induction on typing (`typed_HN`).
-- Session's Dec is a checker for contexts whose endpoints lie below a
-  given bound (`Checker.v`); the bound makes the emptiness test at
-  `close` finite. Since a well-typed process uses exactly the
-  endpoints it holds (`occurs_iff`), the checker splits the context at
-  a `send` or a cut by the channels that occur on each side, the only
-  split that can succeed, where Linear's checker passes leftover
-  variables on. Types need no equality test: each action's type is
-  read from the context, and a cut carries its own.
+  and processes are typed by one-sided sequents. Forwarding, the
+  exponentials and the quantifiers are left out. Contexts are total
+  functions from channels to optional types, so one renaming lemma
+  covers the weakenings, strengthenings and exchanges that reduction
+  performs. Reduction is top-level cut reduction.
+- Its Safe is preservation and communication safety, and its Bound is
+  deadlock freedom, about open processes, since its Cons is that no
+  process is typed in the empty context, by the two-valued model of
+  linear logic. Its Norm is Wadler's top-level cut elimination, whose
+  proof Wadler sketches; the induction written here is for a
+  hereditary predicate with heights.
+- Its Dec splits a context by the channels that occur on each side,
+  the only split that can succeed, where Linear's checker passes
+  leftover variables on.
 
 ## 6. Dependent types, toward the target
 

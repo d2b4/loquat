@@ -9,7 +9,9 @@
     it matches. Domains
     of functions and the types of bound values are annotated, so they
     stay exact, and the branches of [ite] meet by intersecting their
-    patterns.
+    patterns. [bind A t u] carries the type [A] of the value it binds,
+    since different bodies need different grades inside [A]: without
+    the annotation a checker would solve constraints between grades.
 
     Source: Written here, following the type-checking function of
     Pierce, Types and Programming Languages, first edition (2002),

@@ -1,5 +1,7 @@
 (** Canonicity of the simply typed λ-calculus with booleans: every
-    closed term of type [TBool] evaluates to [tru] or to [fls].
+    closed term of type [TBool] evaluates to [tru] or to [fls], and to
+    only one of them; a closed term of function type evaluates to an
+    abstraction.
 
     Source: Written here, following Pierce, Types and Programming
     Languages, 2002: canonicity is derived from normalization (chapter

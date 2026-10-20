@@ -6,7 +6,8 @@
     arrangement of Software Foundations volume 2, chapter Norm (Pierce
     et al.), as in `STLC/Normalization.v`. The clauses for products,
     sums and the recursor are written here: at product and sum type the
-    relation names the value a term reduces to.
+    relation names the value a term reduces to, and the recursor case
+    is an induction on the numeral.
 
     System: SystemT. Layer: semantic metatheory.
     Dependencies: SystemT.Syntax, SystemT.Sigma, SystemT.Typing,

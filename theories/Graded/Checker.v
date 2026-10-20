@@ -9,7 +9,9 @@
     Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
     2023), where a term is well-used at [γ] exactly when it is well-used
     at its inferred vector and [γ] is below that vector, and the
-    synthesizing checker of `STLC/Checker.v`.
+    synthesizing checker of `STLC/Checker.v`. The given vector is a
+    list of grades, one per variable of the context, so that the
+    comparison is finite.
 
     System: Graded. Layer: algorithms.
     Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,

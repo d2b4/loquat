@@ -8,6 +8,9 @@
     of de Bruijn (Lambda Calculus Notation with Nameless Dummies,
     Indagationes Mathematicae 34, 1972) and the σ-calculus operations of
     Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
+    Every term synthesizes its type: the recursor [nrec z s n] takes its
+    step function as one term, of type [TArr TNat (TArr A A)], and each
+    injection carries the type of the other summand.
 
     System: SystemT. Layer: syntax.
     Dependencies: LibRen.Renamings, Stdlib.

@@ -10,7 +10,9 @@
     Semantics of Quantitative Type Theory, LICS 2018). Typing is a
     hypothesis only to match the grade of an application with the
     grade of the abstraction it applies, and the grade of an unboxing
-    with that of the box.
+    with that of the box; the example at the end shows a step that
+    breaks usage without it. The proof uses only the semiring laws, so
+    multiplication need not commute.
 
     System: Graded. Layer: semantic metatheory.
     Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,

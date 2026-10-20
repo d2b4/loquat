@@ -13,6 +13,9 @@
     the two values or a neutral, so a conditional on a neutral is
     reflected, as in Abel (Normalization by Evaluation: Dependent Types
     and Impredicativity, habilitation thesis, LMU Munich, 2013).
+    Evaluation recurses on a copy of the typing judgment in [Type],
+    since a derivation in [Prop] cannot be eliminated into the domain;
+    every typing derivation has such a copy.
 
     System: STLC_NbE. Layer: semantic metatheory.
     Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Normal, Stdlib.
