@@ -354,7 +354,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
@@ -1146,7 +1146,21 @@ Notes.
   the relation at any generic instance and stated at the declarative
   one (`TypingProperties/TypeConstructors.v`, `RedTyEq_hd_view`,
   `ty_conv_inj`, `univ_ty_inj`, `prod_ty_inj`, `sig_ty_inj`,
-  `id_ty_inj`). Norm is still to be derived from it.
+  `id_ty_inj`).
+- D3's Norm is weak-head normalization: every well-formed type and
+  every well-typed term reduces to a weak-head normal form, and so do
+  both sides of a conversion (`TypingProperties/Normalisation.v`,
+  `ty_norm`, `tm_norm`, `ty_conv_norm`, `tm_conv_norm`), as
+  `inhabited` statements. D1 and D2 read it off the fundamental lemma
+  at a second instance of the generic interface whose conversion is
+  "both sides normalise"; D3 cannot, since `convty_el` would then need
+  the decoding of every normalising term to normalise, and `tEl tZero`
+  does not. D3 reads it off the relation at the declarative instance
+  instead: each case of the relation gives a typed reduction of either
+  side to a weak-head normal form, and typed reduction is untyped
+  reduction at every instance (`LogicalRelation/Normalising.v`,
+  `LR_norm`, `LR_norm_tm`). Deep normalization waits for an
+  algorithmic conversion, as in D1 and D2.
 - D3's Safe is subject reduction: a well-typed term is convertible to
   each term it weak-head reduces to, so typed reduction follows
   untyped reduction, and likewise for types

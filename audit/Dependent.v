@@ -520,6 +520,18 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.Boundary.boundary_tm.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction_type.
 
+From Loquat.MLTTUniverses.LogicalRelation Require Normalising.
+From Loquat.MLTTUniverses.TypingProperties Require NormalisationDefinition
+  Normalisation.
+
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Normalising.LR_norm.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Normalising.LR_norm_tm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationDefinition.normalising_zero.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_conv_norm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_conv_norm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_norm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_norm.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.
