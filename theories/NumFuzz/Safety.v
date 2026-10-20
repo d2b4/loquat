@@ -129,7 +129,8 @@ Proof.
   - destruct (canonical op_ty eps _ _ _ H0 H) as [a [b ->]]. eauto using S_fst.
   - destruct (canonical op_ty eps _ _ _ H0 H) as [a [b ->]]. eauto using S_snd.
   - left; constructor; assumption.
-  - destruct (canonical op_ty eps _ _ _ H0 H) as [a [b ->]]. eauto using S_letpair.
+  - destruct (canonical op_ty eps _ _ _ H0 H) as [a [b ->]].
+    eauto using S_letpair.
   - left; constructor; assumption.
   - left; constructor; assumption.
   - destruct (canonical op_ty eps _ _ _ H1 H) as [[a ->] | [a ->]];

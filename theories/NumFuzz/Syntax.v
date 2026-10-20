@@ -9,10 +9,11 @@
     [⊗], sums, the 1-sensitive functions [⊸], the scaling modality
     [!s] and the monad [M u], with constructors and eliminators applied
     to values only, but for the computation that a sequence binds,
-    which `NumFuzz/Typing.v` lets be any term. The numbers [R] and the operation symbols [Ops] are
-    parameters, as in the paper. Abstractions carry the type of their
-    argument and boxes their grade, as in the paper's algorithmic rules
-    (§6.1, Fig. 10, p. 26); the other terms are unannotated. Grades are the
+    which `NumFuzz/Typing.v` lets be any term. The numbers [R] and the
+    operation symbols [Ops] are parameters, as in the paper.
+    Abstractions carry the type of their argument and boxes their
+    grade, as in the paper's algorithmic rules (§6.1, Fig. 10, p. 26);
+    the other terms are unannotated. Grades are the
     sensitivities of `Fuzz/Grade.v`, the nonnegative rationals with
     infinity, where the paper takes the nonnegative reals with
     infinity. De Bruijn indices (Indagationes Mathematicae 34, 1972) and
@@ -51,8 +52,9 @@ Context {R Ops : Type}.
 
 (** One syntax holds the paper's values and terms; [value] below picks
     out the values, and typing asks for a value wherever the paper's
-    grammar does, but in the first argument of [letbind]. [letpair v e] binds the first component of [v] as
-    index 1 and the second as index 0 in [e]. [case v e f], [letbox v
+    grammar does, but in the first argument of [letbind]. [letpair v
+    e] binds the first component of [v] as index 1 and the second as
+    index 0 in [e]. [case v e f], [letbox v
     e], [letbind v f] and [letin e f] bind one variable in their last
     arguments. *)
 Inductive tm : Type :=

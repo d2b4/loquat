@@ -216,6 +216,8 @@ the paper; no code adapted.
 | `NumFuzz/Substitution.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.4, p. 10, for open values; the substitution lemma for usage of Atkey, LICS 2018, as in `Graded/UsageSubst.v` |
 | `NumFuzz/Inversion.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, and the subsumption step of Lemma 4.15, p. 20 |
 | `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 4.15, p. 20, for open terms; determinism as stated after Definition 4.16, p. 21 |
+| `NumFuzz/Reducibility.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 3.6, Fig. 4, p. 11, without the depth index, since a rounding steps |
+| `NumFuzz/Normalization.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Theorem 3.5, p. 10, and Lemma 3.9, p. 11; Tait, JSL 1967, as in `Fuzz/Normalization.v` |
 
 ## Cost
 
