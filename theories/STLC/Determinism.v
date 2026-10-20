@@ -5,11 +5,13 @@
     chapters Smallstep and Norm (Pierce et al.).
 
     System: STLC. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety, Stdlib.
+    Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Steps.
 From Loquat.STLC Require Import Syntax Typing Safety.
 Import ListNotations.
 
@@ -36,14 +38,12 @@ Qed.
 
 Lemma steps_app2 f u v : value f -> steps u v -> steps (app f u) (app f v).
 Proof.
-  intros Hf. induction 1; [constructor |].
-  econstructor 2; [apply S_app2; eassumption | assumption].
+  intros Hf. apply (Steps.steps_cong (app f)). intros ? ? ?. now apply S_app2.
 Qed.
 
 Lemma steps_ite c c' t e : steps c c' -> steps (ite c t e) (ite c' t e).
 Proof.
-  induction 1; [constructor |].
-  econstructor 2; [apply S_ite; eassumption | assumption].
+  apply (Steps.steps_cong (fun c => ite c t e)). intros ? ? ?. now apply S_ite.
 Qed.
 
 Lemma steps_preservation t t' A :
@@ -56,11 +56,9 @@ Lemma halts_step t t' :
   step t t' -> (exists v, steps t v /\ value v) ->
   exists v, steps t' v /\ value v.
 Proof.
-  intros Hs [v [Hv Hval]]. inversion Hv; subst.
-  - exfalso. eapply value_no_step; eauto.
-  - exists v. split; [|assumption].
-    match goal with H : step t ?y |- _ =>
-      rewrite (step_deterministic _ _ _ Hs H); assumption end.
+  intros Hs [v [Hv Hval]]. exists v. split; [|assumption].
+  exact (Steps.steps_step_value value step_deterministic
+    (fun v Hv t => value_no_step v t Hv) _ _ _ Hs Hv Hval).
 Qed.
 
 Lemma halts_step_back t t' :

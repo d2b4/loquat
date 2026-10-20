@@ -1035,21 +1035,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Section 1's `Determinism.v` files prove by hand what `LibSteps`
-  states once. `STLC/Determinism.v` and `STLC_Scoped/Determinism.v`
-  prove `steps_app2` and `steps_ite` by induction on the sequence,
-  instances of `LibSteps.Steps.steps_cong`, which SystemT's
-  normalization uses; and these two files and
-  `STLC_Intrinsic/Determinism.v` prove `halts_step` from determinism
-  and `value_no_step`, the argument of
-  `LibSteps.Steps.steps_step_value`, which SystemT, Cost, Graded and
-  Fuzz now use. (`STLC_Intrinsic`'s `steps_app2` and `steps_ite`
-  change the term's type, so `steps_cong` does not apply to them.)
-  Fixing it leaves one proof of each fact for every call-by-value Tait
-  proof in the collection; the three `Normalization.v` files build on
-  these lemmas. Fix: keep the statements, which the normalization
-  proofs name, and prove them from the library's, requiring
-  `LibSteps.Steps` without importing it, as SystemT does.
 - `STLC_NbE/Checker.v` restates `ty_eq_dec` and `type_unique` from
   `STLC/Checker.v`, with the same statements over STLC's `ty` and
   `has_type`, which STLC_NbE imports. Fixing it finishes the extension

@@ -11,11 +11,13 @@
     library), so no axiom is used.
 
     System: STLC_Intrinsic. Layer: syntactic metatheory.
-    Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Safety, Stdlib.
+    Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Safety,
+    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations Eqdep_dec.
+From Loquat.LibSteps Require Steps.
 From Loquat.STLC_Intrinsic Require Import Syntax Safety.
 Import ListNotations.
 
@@ -68,11 +70,9 @@ Definition halts {G A} (t : tm G A) : Prop := exists v, steps t v /\ value v.
 
 Lemma halts_step G A (t t' : tm G A) : step t t' -> halts t -> halts t'.
 Proof.
-  intros Hs [v [Hv Hval]]. inversion Hv; subst.
-  - exfalso. eapply value_no_step; eauto.
-  - exists v. split; [|assumption].
-    match goal with H : step t ?y |- _ =>
-      rewrite (step_deterministic _ _ _ _ _ Hs H); assumption end.
+  intros Hs [v [Hv Hval]]. exists v. split; [|assumption].
+  exact (Steps.steps_step_value value (step_deterministic G A)
+    (fun v Hv t => value_no_step G A v t Hv) _ _ _ Hs Hv Hval).
 Qed.
 
 Lemma halts_step_back G A (t t' : tm G A) : step t t' -> halts t' -> halts t.
