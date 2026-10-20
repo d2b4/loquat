@@ -429,7 +429,7 @@ batch adapts code.
   model of the judgments that completeness needs and the model's rules
   but composition are written; the model's `if` needs its values
   natural (a canonical boolean stays itself at later stages), which
-  holds for the rules but `if` and composition. The fundamental lemma
+  holds for the rules but composition. The fundamental lemma
   and soundness are not written, so Dec stays absent.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
