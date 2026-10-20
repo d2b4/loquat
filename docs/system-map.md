@@ -448,22 +448,14 @@ Notes.
   (D3) of `audit/Dependent.v` and `audit/DependentDec.v`.
 - Its logical relation is McTT's model (owner decision, backlog,
   2026-10-19; experiment "Predicative hierarchy for D3's relation"):
-  in `Prop`, by recursion on the level, over LogRel-Coq's cases. Its
-  results are so `inhabited` statements, and derivations in `Type` are
-  computed by decisions. It departs from D2 also in substitution, by
-  induction on derivations (decided 2026-10-19), and in soundness of
-  algorithmic conversion, by uniqueness of types.
-- Its Dec decides conversion and typing; the declarative decisions,
-  and the preconditions on contexts and types, are of `inhabited`
-  judgments. Completeness of
-  conversion is the fundamental lemma at the intermediate tag, and
-  completeness of typing an induction on declarative derivations, both
-  in `inhabited`. That tag's
-  typing and reductions are `inhabited`, since D3's soundness is
-  (decided 2026-10-20 by the batch that made it an instance). Deep
-  normalisation is then computed in `Type` by recursion on the
-  accessibility of a relation read off derivation heights, so the
-  checker can recurse on it as D2's does.
+  in `Prop`, by recursion on the level, over LogRel-Coq's cases, so its
+  results are `inhabited` statements. It departs from D2 also in
+  substitution, by induction on derivations (decided 2026-10-19), and
+  in soundness of algorithmic conversion, by uniqueness of types.
+- Its Dec decides the declarative judgments in `inhabited`, under
+  `inhabited` preconditions; the intermediate tag's typing and
+  reductions are `inhabited` too (decided 2026-10-20 by the batch that
+  made that tag an instance).
 - D4 is D3's judgments over a context that begins with univalence and
   propositional resizing for each level up to a bound, as closed types
   of D3 assumed as variables (decided 2026-10-19 by the batch that
@@ -682,18 +674,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- **D3's notes are over the map's "Notes" rule** (review of D3,
-  2026-10-20). D3's three notes in section 6 run to 24 lines, against
-  about 15, and the third, on Dec, explains proofs: how completeness
-  of conversion and of typing are proved, and how deep normalisation is
-  computed in `Type`, which the files' headers already say. They grew
-  past the rule with D3's Dec, after the trim of D3's notes. Fixing it
-  keeps section 6 readable as the map's rule asks; nothing builds on
-  the wording. Fix: cut the Dec note to its route and departures from
-  D2 (Dec's judgments and preconditions are `inhabited`, and the
-  intermediate tag's typing and reductions are too, decided
-  2026-10-20), so that D3's notes fit in about 15 lines; no `.v` file
-  changes.
 - **D3 keeps two lemmas that nothing uses** (review of D3,
   2026-10-20). `neu_out_conv` in
   `MLTTUniverses/Algorithmic/ConvTransitivityBasics.v` and
