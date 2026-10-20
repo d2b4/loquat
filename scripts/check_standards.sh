@@ -37,6 +37,7 @@ declare -A SYSTEM_IMPORTS=(
     [MLTTSigmaId_WeakJ]="LibLogRel"
     [MLTTSigmaId_WeakJ_to_MLTTSigmaId]="MLTTSigmaId_WeakJ MLTTSigmaId LibLogRel"
     [CartesianInterval]=""
+    [CartesianPaths]="CartesianInterval LibRen"
 )
 
 status=0

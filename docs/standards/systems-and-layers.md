@@ -98,6 +98,7 @@ two together.
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `CartesianInterval` | nothing |
+| `CartesianPaths` | `CartesianInterval`, as an extension, and `LibRen` |
 
 `STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
 so it imports STLC's files and adds conversion, normal forms and
@@ -141,6 +142,9 @@ translates D2-W into D2, to prove D2-W's consistency from D2's.
 `CartesianInterval` is C1a, the Cartesian interval and its
 cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
+`CartesianPaths` is C1b, which extends C1a with path types and Kan
+composition over booleans; its judgments use C1a's cofibrations and
+entailment, so it imports them as an extension.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

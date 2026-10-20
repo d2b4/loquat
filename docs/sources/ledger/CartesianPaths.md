@@ -1,0 +1,22 @@
+# Source ledger: CartesianPaths
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## CartesianPaths
+
+C1b, C1a with path types and Kan composition over booleans, the second
+sub-row of C1 in map section 7. Written here, following Angiuli,
+Brunerie, Coquand, Harper, Hou (Favonia) and Licata, "Syntax and
+models of Cartesian cubical type theory" (MSCS 31, 2021, published
+version). No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus |
+| `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451) [1] |
+| `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.13 |
+
+1. Booleans take the paper's second option in §2.13, after Cohen,
+   Coquand, Huber and Mörtberg, so that judgmental equality can be
+   decidable; types have no systems and no `abort`.

@@ -505,7 +505,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over a base type (ℕ or booleans) | absent | absent | absent | absent | absent | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | absent | absent | absent | absent | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
@@ -532,6 +532,14 @@ batch adapts code.
   Dec; the reason is in `Entailment.v`'s header). With it, entailment
   is decidable and complete for the cube model. It has no reduction,
   so Safe, Norm and Cons do not apply.
+- C1b follows the same paper (§§2.4–2.7, 2.10, 2.13), ledger file
+  `CartesianPaths.md`, with a primitive heterogeneous composition
+  `com` of which coercion and homogeneous composition are instances,
+  as in the paper. Its booleans take the paper's second option, after
+  Cohen et al., so that equality can be decidable: composition in
+  `bool` computes only on constant `true` and `false` (decided
+  2026-10-20 by the batch that wrote its Spec). Types have no systems
+  and no `abort`, which no type former of C1b needs.
 - C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
   Type Theory", LICS 2021, arXiv 2101.11479), which proves
   normalization for Cartesian cubical type theory with Π, Σ, paths,
