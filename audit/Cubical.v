@@ -66,3 +66,19 @@ Print Assumptions Loquat.CartesianPaths.Fundamental.fundamental.
 Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity.
 Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity_disj.
 Print Assumptions Loquat.CartesianPaths.Canonicity.no_path_true_false.
+
+(** * CartesianPaths_SNe (C1b-SNe) *)
+
+From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
+  Normalization.
+
+Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_dsubst.
+Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_ren.
+Print Assumptions Loquat.CartesianPaths_SNe.Inversion.ty_eq_inv.
+Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reflect.
+Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reflect_stabilized.
+Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reify.
+Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reify_ty.
+Print Assumptions Loquat.CartesianPaths_SNe.Normalization.fundamental.
+Print Assumptions Loquat.CartesianPaths_SNe.Normalization.normalization.
+Print Assumptions Loquat.CartesianPaths_SNe.Normalization.normalization_ty.

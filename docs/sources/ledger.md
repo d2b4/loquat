@@ -32,6 +32,9 @@ The rows are kept in the files of `ledger/`, one per system:
   the Cartesian interval and its cofibrations.
 - [`ledger/CartesianPaths.md`](ledger/CartesianPaths.md): C1b, path
   types and Kan composition over booleans.
+- [`ledger/CartesianPaths_SNe.md`](ledger/CartesianPaths_SNe.md):
+  C1b-SNe, C1b's fragment without Kan composition, normalized with
+  stabilized neutrals.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new

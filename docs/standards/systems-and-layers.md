@@ -99,6 +99,7 @@ two together.
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `CartesianInterval` | nothing |
 | `CartesianPaths` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
 
 `STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
 so it imports STLC's files and adds conversion, normal forms and
@@ -145,6 +146,10 @@ state their rules over its entailment.
 `CartesianPaths` is C1b, which extends C1a with path types and Kan
 composition over booleans; its judgments use C1a's cofibrations and
 entailment, so it imports them as an extension.
+`CartesianPaths_SNe` is C1b-SNe, the variant of C1b that runs the
+experiment "Cubical normalization": a fragment of C1b's terms with its
+own judgments, without cofibrations, so it imports C1b's syntax and
+its laws but not C1b's judgments.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

@@ -506,6 +506,7 @@ batch adapts code.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | present (consistency, by a model over two points; canonicity) | n/a | absent |
+| C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | absent | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | absent | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
@@ -558,8 +559,15 @@ batch adapts code.
   normalization for Cartesian cubical type theory with Π, Σ, paths,
   Glue and the circle, with decidable equality and injectivity of type
   constructors as corollaries, by a cubical extension of synthetic Tait
-  computability; the paper does not describe universes. It is research
-  here, and waits on the experiment "Cubical normalization" below.
+  computability; the paper does not describe universes. The
+  experiment "Cubical normalization" below (2026-10-20) decided that
+  C1b's Norm extends C1b's computability predicates to open terms,
+  with Sterling and Angiuli's stabilized neutrals reflected stage by
+  stage.
+- C1b-SNe is that experiment's variant (ledger file
+  `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
+  booleans with a non-dependent `if` and path types, without
+  cofibrations; its headline theorems are in `audit/Cubical.v`.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
@@ -651,7 +659,13 @@ runs before the work that depends on it
   lattice, and whether Loquat's logical relation can carry the
   "stabilized neutrals" of Sterling and Angiuli's proof, on a small
   fragment of C1. Informs how C1's Norm is proved, before it is
-  attempted.
+  attempted. Done 2026-10-20 with `CartesianPaths_SNe`
+  (`docs/experiments/cubical-normalization.md`): with C1a's interval
+  and cofibrations, Huber-style predicates over all substitutions of
+  dimensions carry them, deciding at each stage between computability
+  and a neutral form, so C1b's Norm extends C1b's predicates; judgments
+  under cofibrations and composition with a neutral base are left
+  open.
 
 ## Coherence defects
 

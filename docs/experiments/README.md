@@ -42,6 +42,8 @@ the batch that lands the experiment's last variant. It has five parts:
   beside `MLTTSigmaId_WeakJ`, 2026-10-19.
 - [Predicative hierarchy for D3's relation](predicative-hierarchy.md):
   five scratch models of a hierarchy of universes, 2026-10-19.
+- [Cubical normalization](cubical-normalization.md): `CartesianPaths_SNe`,
+  a fragment of C1b, against Sterling and Angiuli's proof, 2026-10-20.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).
