@@ -35,9 +35,6 @@ Section TransitivityCases.
     all: eapply RelEquiv_trans; [apply RelEquiv_sym; exact hR|eassumption].
   Qed.
 
-  Lemma isCode_whnf {c} : isCode c -> whnf c.
-  Proof. intros []; constructor; assumption. Qed.
-
   (** ** Universes *)
 
   Lemma UCodeEq_trans {j Γ t u v} :

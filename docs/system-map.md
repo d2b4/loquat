@@ -1356,17 +1356,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **D3 states `isCode_whnf` twice** (review of D3, 2026-10-20).
-  `MLTTUniverses/Syntax/NormalForms.v` defines
-  `isCode_whnf t : isCode t -> whnf t`, a coercion and a `gen_typing`
-  hint, and `LogicalRelation/TransitivityCases.v` restates it in its
-  section as a lemma of the same name with an implicit argument, used
-  twice in the proof of `UCodeEq_trans`. Fixing it leaves one
-  statement and one name. What builds on it: the transitivity of the
-  universe's term relation, and through it D3's logical relation.
-  Fix: delete the local `isCode_whnf` of `TransitivityCases.v` and let
-  its two uses resolve to `NormalForms.v`'s, passing the term
-  explicitly or by the coercion.
 - **D3 keeps lemmas that nothing uses** (review of D3, 2026-10-20).
   No file of D3 or D4 and no audit file uses `codeFam_wf` or
   `codeKripkeElFam` (`LogicalRelation/Introductions/Codes.v`),
