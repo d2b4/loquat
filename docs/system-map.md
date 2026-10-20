@@ -1203,4 +1203,29 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- **Section 4's audits omit their weakening theorems** (review of
+  section 4, 2026-10-20). `audit/Assumptions.v` lists Cost's
+  `typing_subst` but not `typing_ren` (`Cost/Substitution.v`), where
+  sections 1 to 3 audit both. AARA has no general renaming: its Stab
+  is weakening at the end of the context (`typing_app`,
+  `AARA/Substitution.v`) and substitution of a closed value at an
+  index, but the audit lists only `typing_subst` and the row's notes
+  do not say what its Stab covers. Fixing it makes both rows' Stab
+  audited as the other sections' are. Nothing builds on it. Fix: add
+  `Cost.Substitution.typing_ren` and `AARA.Substitution.typing_app`
+  to the audit, check that each prints "Closed under the global
+  context", and add a sentence on AARA's Stab to the section's notes.
+- **Cost's Cons and Dec cells say n/a, but both apply** (review of
+  section 4, 2026-10-20). Cost is STLC with booleans and a graded
+  monad, and its abstractions carry their argument types, as in
+  `STLC/`, whose row proves canonicity for booleans and a checker. The
+  cells have read n/a since the map was first written, before
+  `Cost/` existed. Fixing it makes the row's state honest and gives
+  the row two properties to prove. Nothing builds on it. Fix: set
+  both cells to `absent`, with a note: Cons is canonicity, a closed
+  term of type `TBool` reduces to `tru` or `fls` and a closed
+  computation of type `TM n TBool` returns one of them, from
+  `normalization`, `exec_normalization` and preservation; Dec needs
+  more than STLC's synthesis, since `T_sub` makes types not unique
+  and a checker must find bounds at which the branches of `ite`, or
+  an argument and its function's domain, agree.
