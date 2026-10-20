@@ -1,0 +1,84 @@
+(** Reflection of neutrals into D3's logical relation: convertible
+    neutrals that are not lifts are related by the term relation of
+    every reducible type, the decodings of such neutral codes are
+    reducible types, and the last variable is reducible.
+
+    Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
+    Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/LogicalRelation/Neutral.v at commit 9ca549d: reflectLR,
+    neNfTermEq, var0conv and neu, by induction on the derivation, with
+    the side condition that the neutrals are not lifts
+    (NeutralCases.v).
+
+    System: MLTTUniverses. Layer: semantic metatheory.
+    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
+    MLTTUniverses.LogicalRelation.Definition.Def,
+    MLTTUniverses.LogicalRelation.NeutralCases,
+    MLTTUniverses.LogicalRelation.NeutralParam.
+
+    License: MIT. *)
+
+From Loquat.MLTTUniverses.Syntax Require Import All.
+From Loquat.MLTTUniverses Require Import GenericAll.
+From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.MLTTUniverses.LogicalRelation Require Import NeutralCases
+  NeutralParam.
+
+Section Neutral.
+  Context `{GenericTypingProperties}.
+
+  (** ** Reflection *)
+
+  Theorem LogRel_reflect {l Γ A B R} :
+    LogRel l Γ A B R -> Reflects Γ A R.
+  Proof.
+    unfold LogRel; intros h.
+    induction h as [Γ A B R [j hj redA redB] hE|Γ A B R neA hE
+      |Γ A B R ΠA RA RB hdom ihdom hcod ihcod hE
+      |Γ A B R ΣA RA RB hdom ihdom hcod ihcod hE
+      |Γ A B R [redA redB] hE|Γ A B R [redA redB] hE
+      |Γ A B R IA RT hT ihT hPER hx hy hE];
+      intros n n' ln ln' tyn tyn' hc; apply hE.
+    - exact (URedTmEq_reflect hj redA n n' ln ln' tyn tyn' hc).
+    - exact (neRedTmEq_reflect neA n n' ln ln' tyn tyn' hc).
+    - exact (PiRedTmEq_reflect l Γ A B ΠA RA RB hdom hcod ihdom ihcod
+        n n' ln ln' tyn tyn' hc).
+    - exact (SigRedTmEq_reflect l Γ A B ΣA RA RB hdom hcod ihdom ihcod
+        n n' ln ln' tyn tyn' hc).
+    - exact (NatRedTmEq_reflect redA n n' ln ln' tyn tyn' hc).
+    - exact (EmptyRedTmEq_reflect redA n n' ln ln' tyn tyn' hc).
+    - exact (IdRedTmEq_reflect IA RT n n' ln ln' tyn tyn' hc).
+  Qed.
+
+  Lemma RedTmEq_neu {l Γ A n n'} :
+    [Γ ||-<l> A] -> isLift n = false -> isLift n' = false ->
+    [Γ |- n : A] -> [Γ |- n' : A] -> [Γ |- n ~ n' : A] ->
+    [Γ ||-<l> n ≅ n' : A].
+  Proof.
+    intros [R h] ln ln' tyn tyn' hc; exists R; split; [exact h|].
+    exact (LogRel_reflect h n n' ln ln' tyn tyn' hc).
+  Qed.
+
+  (** ** Neutral types *)
+
+  Lemma RedTyEq_neu {l Γ a a' j} :
+    isLift a = false -> isLift a' = false ->
+    [Γ |- a : U j] -> [Γ |- a' : U j] -> [Γ |- a ~ a' : U j] ->
+    [Γ ||-<l> tEl a ≅ tEl a'].
+  Proof.
+    intros la la' ha ha' h; eexists; exact (LR_neu la la' ha ha' h).
+  Qed.
+
+  (** ** The last variable *)
+
+  Lemma RedTmEq_var0 {l Γ A A'} :
+    [Γ ,, A ||-<l> A'] -> [Γ ,, A |- A⟨↑⟩ ≅ A'] -> [Γ |- A] ->
+    [Γ ,, A ||-<l> tRel 0 : A'].
+  Proof.
+    intros hA' conv hA.
+    pose proof (ty_conv (ty_var0 hA) conv) as hv.
+    exact (RedTmEq_neu (n := tRel 0) (n' := tRel 0) hA' eq_refl eq_refl hv hv
+      (convneu_var hv)).
+  Qed.
+
+End Neutral.

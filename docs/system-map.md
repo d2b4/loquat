@@ -945,8 +945,18 @@ Notes.
   (`LogicalRelation/Reduction.v`, `LogRel_redSubst`,
   `RedTyEq_redSubst`, `LogRel_redSubstTm`, `LogRel_redSubstTmEq`,
   `RedTmEq_redSubst`), by cases on the derivation, the universe case
-  using the closure of the lower level for the decodings. Its other
-  properties and the fundamental lemma are still to come.
+  using the closure of the lower level for the decodings. Neutrals
+  reflect into it: convertible neutrals that are not lifts are related
+  by the term relation of every reducible type, the decodings of such
+  neutral codes are reducible at every level, and the last variable is
+  reducible (`LogicalRelation/Neutral.v`, `LogRel_reflect`,
+  `RedTmEq_neu`, `RedTyEq_neu`, `RedTmEq_var0`; the cases in
+  `NeutralCases.v` and `NeutralParam.v`). The side condition is new
+  here: the decoding of a lifted neutral code reduces to the decoding
+  of the code, whose neutral conversion the generic interface cannot
+  recover from the lift's, and reflection never builds a lift, so
+  variables and neutral eliminations are covered. Its other properties
+  and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

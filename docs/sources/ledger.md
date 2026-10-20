@@ -750,6 +750,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/WeakeningParam.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, `wkPoly`, `wkParamRedTy`, `wk_isLRFun`, `wkPiRedTerm`, `wkLRΠ`, `wk_isLRPair` and `wkLRΣ`, over term relations in place of reducibility packs |
 | `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential |
 | `MLTTUniverses/LogicalRelation/Reduction.v` | written | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation |
+| `MLTTUniverses/LogicalRelation/NeutralCases.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `neu`, `neU`, `reflect`, `reflect_U`, `reflect_ne`, `reflect_Nat`, `reflect_Empty` and `reflect_Id`, for neutrals that are not lifts |
+| `MLTTUniverses/LogicalRelation/NeutralParam.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig` |
+| `MLTTUniverses/LogicalRelation/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `reflectLR`, `neNfTermEq`, `var0conv` and `neu` |
 
 ## MLTTUnivalence
 
