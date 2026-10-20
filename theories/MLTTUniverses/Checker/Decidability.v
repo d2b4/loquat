@@ -1,0 +1,99 @@
+(** Decidability of typing in D3: algorithmic inference, checking and
+    well-formedness of types in a well-formed context, and, with
+    soundness and completeness of algorithmic typing, declarative
+    typing, well-formedness of types and of contexts. Declarative
+    derivations of D3 come from its logical relation in [Prop], so the
+    declarative decisions are of [inhabited] judgments, and their
+    preconditions are [inhabited] too.
+
+    Source: Adapted from MLTTSigmaId.Checker.Decidability, which
+    follows LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot and
+    Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
+    theories/Decidability.v, which combines termination, soundness and
+    completeness of the checker.
+
+    System: MLTTUniverses. Layer: algorithms.
+    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
+    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
+    MLTTUniverses.AlgorithmicJudgments,
+    MLTTUniverses.AlgorithmicInstances,
+    MLTTUniverses.Algorithmic.TypingCompleteness,
+    MLTTUniverses.Checker.DecisionBasics,
+    MLTTUniverses.Checker.TypingDecisionBasics,
+    MLTTUniverses.Checker.CheckDecision,
+    MLTTUniverses.Checker.TypingDecision.
+
+    License: MIT; follows LogRel-Coq, notice in
+    docs/sources/licenses/LogRel-Coq.txt. *)
+
+From Loquat.MLTTUniverses.Syntax Require Import All.
+From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
+  DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTUniverses.Algorithmic Require Import TypingCompleteness.
+From Loquat.MLTTUniverses.Checker Require Import DecisionBasics
+  TypingDecisionBasics CheckDecision TypingDecision.
+
+Import DeclarativeTypingData AlgorithmicTypingData AlgorithmicTypedConvData.
+
+(** ** Algorithmic typing, in a well-formed context *)
+
+Definition algo_infer_dec Γ t :
+  inhabited ([|-[de] Γ]) -> infer_dec (fun A => [Γ |-[al] t ▹ A]) :=
+  fun wΓ => fst (_typing_dec t Γ wΓ).
+
+Definition algo_wf_ty_dec Γ A :
+  inhabited ([|-[de] Γ]) -> dec ([Γ |-[al] A]) :=
+  fun wΓ => snd (_typing_dec A Γ wΓ).
+
+Definition algo_check_dec Γ t A :
+  inhabited ([|-[de] Γ]) -> inhabited ([Γ |-[de] A]) ->
+  dec ([Γ |-[al] t ◃ A]) :=
+  fun wΓ hA => check_dec Γ t A wΓ hA (algo_infer_dec Γ t wΓ).
+
+(** ** Declarative typing *)
+
+(** Typing at a well-formed type is decidable. *)
+Definition typing_dec Γ t A :
+  inhabited ([|-[de] Γ]) -> inhabited ([Γ |-[de] A]) ->
+  dec (inhabited ([Γ |-[de] t : A])).
+Proof.
+  intros wΓ hA.
+  destruct (algo_check_dec Γ t A wΓ hA) as [H|H].
+  - left ; exact (check_sound hA H).
+  - right ; intros [Ht].
+    destruct (algo_check_complete Γ A t Ht) as [H'] ; exact (H H').
+Defined.
+
+(** Whether a term has a type is decidable, and the decision gives
+    one. *)
+Definition well_typed_dec Γ t :
+  inhabited ([|-[de] Γ]) -> infer_dec (fun A => inhabited ([Γ |-[de] t : A])).
+Proof.
+  intros wΓ.
+  destruct (algo_infer_dec Γ t wΓ) as [[A HA]|H].
+  - left ; exists A ; exact (inf_sound wΓ HA).
+  - right ; intros A [Ht].
+    destruct (algo_infer_complete Γ A t Ht) as [[A' [HA' _]]].
+    exact (H A' HA').
+Defined.
+
+Definition wf_ty_dec Γ A :
+  inhabited ([|-[de] Γ]) -> dec (inhabited ([Γ |-[de] A])).
+Proof.
+  intros wΓ.
+  destruct (algo_wf_ty_dec Γ A wΓ) as [H|H].
+  - left ; exact (wf_sound wΓ H).
+  - right ; intros [HA].
+    destruct (algo_wf_ty_complete Γ A HA) as [H'] ; exact (H H').
+Defined.
+
+Definition wf_ctx_dec Γ : dec (inhabited ([|-[de] Γ])).
+Proof.
+  induction Γ as [|A Γ IH].
+  - left ; do 2 constructor.
+  - destruct IH as [wΓ|wΓ].
+    2: right ; intros [H] ; inversion H ; subst ; eauto using inhabits.
+    destruct (wf_ty_dec Γ A wΓ) as [HA|HA].
+    + left ; destruct wΓ as [wΓ'], HA as [HA'] ; now do 2 constructor.
+    + right ; intros [H] ; inversion H ; subst ; eauto using inhabits.
+Defined.

@@ -172,6 +172,10 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Checker/ConvInvariantsTerm.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v` [111] |
 | `MLTTUniverses/Checker/ConvDecision.v` | adapted | `MLTTSigmaId/Checker/ConvDecision.v` [112] |
 | `MLTTUniverses/Checker/ConvDecisionClosed.v` | adapted | `MLTTSigmaId/Checker/ConvDecisionClosed.v` [113] |
+| `MLTTUniverses/Checker/TypingDecisionBasics.v` | written | for `Checker/TypingDecision.v` [115] |
+| `MLTTUniverses/Checker/CheckDecision.v` | adapted | `MLTTSigmaId/Checker/TypingDecision.v` [116] |
+| `MLTTUniverses/Checker/TypingDecision.v` | adapted | `MLTTSigmaId/Checker/TypingDecision.v` [117] |
+| `MLTTUniverses/Checker/Decidability.v` | adapted | `MLTTSigmaId/Checker/Decidability.v` [118] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -289,3 +293,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 112. `MLTTUniverses/Checker/ConvDecision.v`: D2's file, which follows LogRel-Coq `theories/Checkers/Functions.v` and `theories/Checkers/Termination.v` at `9ca549d`; pre-conditions `inhabited`; the cases of universes, codes, decodings and lifts written here; added 2026-10-20
 113. `MLTTUniverses/Checker/ConvDecisionClosed.v`: D2's file, which follows LogRel-Coq `theories/Decidability.v` at `9ca549d`; the declarative decisions are of `inhabited` judgments; added 2026-10-20
 114. `MLTTUniverses/Checker/ConvInvariantsNeu.v`: D2's `Algorithmic/ConvInvariants.v` and `ConvInvariantsElim.v`, their lemmas for neutrals, as for note 110; the case of lifts written here; added 2026-10-20
+115. `MLTTUniverses/Checker/TypingDecisionBasics.v`: written here; the contexts and types of the typing decision's subproblems from soundness of algorithmic typing, as `inhabited` judgments, after the premises LogRel-Coq's `theories/Checkers/Functions.v` at `9ca549d` establishes; the steps for J from `Algorithmic/TypingSoundness.v`; added 2026-10-20
+116. `MLTTUniverses/Checker/CheckDecision.v`: the first part of D2's `Checker/TypingDecision.v`, which follows LogRel-Coq `theories/Checkers/Functions.v` at `9ca549d`; contexts and checked types `inhabited`; the inference of a universe written here; added 2026-10-20
+117. `MLTTUniverses/Checker/TypingDecision.v`: the recursion of D2's `Checker/TypingDecision.v`, which follows LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d` (section TypingTerminates); D2's rule for terms that infer the universe dropped; the cases of universes, decodings, codes and lifts written here; added 2026-10-20
+118. `MLTTUniverses/Checker/Decidability.v`: D2's file, which follows LogRel-Coq `theories/Decidability.v` at `9ca549d`; the declarative decisions and their preconditions are `inhabited` judgments; added 2026-10-20
