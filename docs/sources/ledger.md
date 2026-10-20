@@ -837,6 +837,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d`; the rules of universes, decodings, codes and lifts, replacing those of types as terms, written here; added 2026-10-20 |
 | `MLTTUniverses/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports; added 2026-10-20 |
 | `MLTTUniverses/AlgorithmicExamples.v` | written | The algorithmic rules of LogRel-Coq, as adapted here, at universes, decodings, codes and lifts; added 2026-10-20 |
+| `MLTTUniverses/Algorithmic/ConvProperties.v` | adapted | `MLTTSigmaId/Algorithmic/ConvProperties.v`, from LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d`; its section TermTypeConv, for a universe à la Russell, replaced by `algo_conv_neu_el` and `algo_conv_tm_el`, written here; added 2026-10-20 |
+| `MLTTUniverses/Algorithmic/ConvWeakening.v` | adapted | `MLTTSigmaId/Algorithmic/ConvWeakening.v`, from the same file, section ConvWk; the cases of universes, decodings, codes and lifts written here; added 2026-10-20 |
+| `MLTTUniverses/Algorithmic/TypingWeakening.v` | adapted | `MLTTSigmaId/Algorithmic/TypingWeakening.v`, from LogRel-Coq `theories/Algorithmic/AlgorithmicTypingProperties.v` at `9ca549d`; the cases of codes and lifts written here, and determinism proved by one inversion for every rule; added 2026-10-20 |
 
 ## MLTTUnivalence
 

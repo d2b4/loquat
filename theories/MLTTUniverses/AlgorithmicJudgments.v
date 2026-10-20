@@ -67,8 +67,8 @@ Section Definitions.
       [ Γ |- y ≅ y' : A] ->
       [ Γ |- tId A x y ≅h tId A' x' y']
     | typeElNeuConvAlg {Γ m n T} :
-      whne m ->
-      whne n ->
+      whne (tEl m) ->
+      whne (tEl n) ->
       [ Γ |- m ~ n ▹ T] ->
       [ Γ |- tEl m ≅h tEl n]
   (** **** Conversion of neutral terms *)

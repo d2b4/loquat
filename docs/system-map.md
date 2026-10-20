@@ -1208,9 +1208,17 @@ Notes.
   its level, the decoding of a neutral code a neutral type compared by
   its code, codes compared by their formers at their universe and
   lifts of neutral codes as neutrals, and inference giving a code the
-  universe of its level and a lift the next. Their soundness, the
-  instance and the decision procedures remain, so the cell stays
-  `absent`.
+  universe of its level and a lift the next. A reduced conversion of
+  decodings asks that both be weak-head neutral, so a decoding of a
+  lift is first reduced. The judgments are stable under weakening,
+  inference and neutral conversion output unique types, and
+  conversion of codes at a universe gives conversion of their
+  decodings, by induction on lifts for neutral codes
+  (`Algorithmic/ConvProperties.v`, `algo_conv_tm_el`;
+  `Algorithmic/ConvWeakening.v`, `algo_conv_wk`;
+  `Algorithmic/TypingWeakening.v`, `algo_typing_wk`,
+  `algo_typing_det`). Their soundness, the instance and the decision
+  procedures remain, so the cell stays `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
