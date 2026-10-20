@@ -128,6 +128,15 @@ Print Assumptions Loquat.CartesianPaths.NbeModel.rwf_ren.
 Print Assumptions Loquat.CartesianPaths.NbeModel.typed_shift.
 Print Assumptions Loquat.CartesianPaths.NbeModel.nbe_good_dshift.
 
+From Loquat.CartesianPaths Require NbeRules.
+
+Print Assumptions Loquat.CartesianPaths.NbeRules.sem_split.
+Print Assumptions Loquat.CartesianPaths.NbeRules.eval_split_r.
+Print Assumptions Loquat.CartesianPaths.NbeRules.sem_wf_path.
+Print Assumptions Loquat.CartesianPaths.NbeRules.sem_papp.
+Print Assumptions Loquat.CartesianPaths.NbeRules.sem_plam.
+Print Assumptions Loquat.CartesianPaths.NbeRules.sem_eta.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
