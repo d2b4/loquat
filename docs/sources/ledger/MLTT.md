@@ -95,10 +95,10 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Validity/ValidityTacticsMore.v` | ported | The same file, from its module `Examples` to the end [25] |
 | `MLTT/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
-| `MLTT/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` |
 | `MLTT/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
-| `MLTT/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid` |
+| `MLTT/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid`, with the substitution equations stated in `Poly.v` and `LibLogRel` used from there |
 | `MLTT/Validity/Introductions/Eta.v` | adapted | The same file, from `redtm_app_helper` to the end, with the section's context restated |
 | `MLTT/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
