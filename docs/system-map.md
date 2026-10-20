@@ -452,9 +452,9 @@ Notes.
   computed by decisions. It departs from D2 also in substitution, by
   induction on derivations (decided 2026-10-19), and in soundness of
   algorithmic conversion, by uniqueness of types.
-- Dec is `absent`: the intermediate tag's neutral, typing and reduction
-  fields, the algorithmic instance, completeness and the decision
-  procedures remain. The checker needs a terminating recursion on a
+- Dec is `absent`: the intermediate tag's typing and reduction fields,
+  the algorithmic instance, completeness and the decision procedures
+  remain. The checker needs a terminating recursion on a
   `Prop` measure (backlog, 2026-10-20).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and

@@ -155,6 +155,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Algorithmic/ConvTransitivity.v` | adapted | `MLTTSigmaId/Algorithmic/ConvTransitivity.v` [95] |
 | `MLTTUniverses/Algorithmic/IntermediateData.v` | adapted | `MLTTSigmaId/Algorithmic/Bundled.v` and `BundledInstances.v` [96] |
 | `MLTTUniverses/Algorithmic/IntermediateConv.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInstances.v` and `IntermediateConv.v` [97] |
+| `MLTTUniverses/Algorithmic/IntermediateNeuStructural.v` | adapted | `MLTTSigmaId/Algorithmic/ConvNeuInstance.v` [98] |
+| `MLTTUniverses/Algorithmic/IntermediateNeu.v` | adapted | `MLTTSigmaId/Algorithmic/ConvNeuInstance.v` [99] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -255,3 +257,5 @@ Notes, continuing the Follows cell of the row marked with their number:
 95. `MLTTUniverses/Algorithmic/ConvTransitivity.v`: from LogRel-Coq `theories/Algorithmic/TypedConvPER.v` at `9ca549d` (section Transitivity); one context instead of two convertible ones, the second derivation moved by `ConvConv.v`, `inhabited` premises, neutral output types related by uniqueness of types; the cases of universes, decodings, codes and lifts written here; added 2026-10-20
 96. `MLTTUniverses/Algorithmic/IntermediateData.v`: from LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d` (the bundled conversion records and module BundledIntermediateData); one intermediate tag `ai` over declarative typing and reduction instead of D2's `bn` and `bni`, well-typedness `inhabited`; added 2026-10-20
 97. `MLTTUniverses/Algorithmic/IntermediateConv.v`: from LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d` (ConvTypeAlgProperties, ConvTermAlgProperties and their intermediate counterparts); each field proved once, at `ai`; the fields of universes, decodings and codes written here; added 2026-10-20
+98. `MLTTUniverses/Algorithmic/IntermediateNeuStructural.v`: from LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d` (ConvNeuAlgProperties, its partial equivalence, conversion, weakening and neutrality fields); at `ai`, whose neutral conversion infers a type convertible to the given one, the reduction of that type computed by `normalising_type`; added 2026-10-20
+99. `MLTTUniverses/Algorithmic/IntermediateNeu.v`: from LogRel-Coq `theories/Algorithmic/TypedConvInstances.v` at `9ca549d` (ConvNeuAlgProperties, its congruence fields); each side's well-typedness read off the declarative congruence by boundaries; the lift field written here; added 2026-10-20

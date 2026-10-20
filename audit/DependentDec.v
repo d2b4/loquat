@@ -415,7 +415,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec.
 
 From Loquat.MLTTUniverses.Algorithmic Require ConvProperties ConvWeakening
   TypingWeakening ConvSoundness TypingSoundness ConvConv ConvSymmetry
-  ConvTransitivity IntermediateConv.
+  ConvTransitivity IntermediateConv IntermediateNeu.
 
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -436,3 +436,4 @@ Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvSymmetry.algo_conv_sym.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvTransitivity.algo_conv_trans.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTypeIntProperties.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTermIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateNeu.IntermediateNeuProperties.ConvNeuIntProperties.
