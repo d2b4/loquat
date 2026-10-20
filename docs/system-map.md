@@ -983,8 +983,16 @@ Notes.
   (`Introductions/Nat.v`, `RedTyEq_nat`, `RedTmEq_zero`,
   `RedTmEq_succ`, `RedTmEq_cNat`, `RedTmEq_natElim`); so are the empty
   type, its code and its eliminator (`Introductions/Empty.v`,
-  `RedTyEq_empty`, `RedTmEq_cEmpty`, `RedTmEq_emptyElim`). Its other
-  properties and the fundamental lemma are still to come.
+  `RedTyEq_empty`, `RedTmEq_cEmpty`, `RedTmEq_emptyElim`). The Σ type
+  of reducible parts is reducible, its domain and codomains at
+  reducibly equal arguments are reducibly convertible, the projections
+  of reducibly equal terms are reducibly equal, and so are pairs of
+  reducibly equal components (`Introductions/Sigma.v`,
+  `RedTyEq_sig`, `RedTyEq_sig_dom`, `RedTyEq_sig_cod`, `RedTmEq_fst`,
+  `RedTmEq_snd`; `Introductions/SigmaPair.v`, `RedTmEq_pair`), the
+  Kripke families of Π and Σ being instantiated at the identity and at
+  the last variable as in LogRel-Coq (`LogicalRelation/InstKripke.v`).
+  Its other properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

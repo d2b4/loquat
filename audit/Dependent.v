@@ -303,7 +303,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Universe
-  Nat Empty.
+  Nat Empty Sigma SigmaPair.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -362,6 +362,12 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Nat.RedTmEq
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Empty.RedTyEq_empty.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Empty.RedTmEq_cEmpty.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Empty.RedTmEq_emptyElim.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTyEq_sig.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTyEq_sig_dom.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTyEq_sig_cod.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTmEq_fst.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTmEq_snd.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaPair.RedTmEq_pair.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

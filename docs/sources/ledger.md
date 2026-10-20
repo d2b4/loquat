@@ -765,11 +765,14 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/NeutralParam.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig` |
 | `MLTTUniverses/LogicalRelation/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `reflectLR`, `neNfTermEq`, `var0conv` and `neu` |
 | `MLTTUniverses/LogicalRelation/Inversion.v` | written | LogRel-Coq `theories/LogicalRelation/Inversion.v` and `theories/LogicalRelation/NormalRed.v` at `9ca549d`, `invLRU`, `invLRΠ`, `invLRΣ`, `normRedΠ` and `normRedΣ`, with ℕ and the empty type |
-| `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` and `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d`, `instKripke`, `instKripkeFam`, `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy` |
+| `MLTTUniverses/LogicalRelation/InstKripke.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam` |
+| `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d`, `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy` |
 | `MLTTUniverses/LogicalRelation/Conversion.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, `irrLRConv`, from irrelevance, symmetry and transitivity |
 | `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d`, `redUOne` and `UnivEq`, for Tarski universes at every level |
 | `MLTTUniverses/LogicalRelation/Introductions/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`, `natRed`, `natTermRed`, `zeroRed`, `succRed` and `natElimRedEq` |
 | `MLTTUniverses/LogicalRelation/Introductions/Empty.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d`, `emptyRed`, `emptyTermRed` and `emptyElimRedEq` |
+| `MLTTUniverses/LogicalRelation/Introductions/Sigma.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Sigma}.v` at `9ca549d`, `mkParamRedTy` for Σ, `redΣdom`, `redΣcodfst`, `fstRed` and `sndRed` |
+| `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/SigmaPair.v` at `9ca549d`, `pairFstRed`, `pairSndRed`, `mkPair_isLRPair`, `pairSigRedTm` and `pairCongRed` |
 
 ## MLTTUnivalence
 
