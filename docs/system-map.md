@@ -661,3 +661,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **D2 and D2-W restate three substitution equations in their validity
+  of λ** (review of D2, 2026-10-20). As in D1 before its fix,
+  `MLTTSigmaId/Validity/Introductions/Lambda.v` proves `consWkEq'`,
+  which is `eq_subst_2` of `Poly.v` in the same directory, and
+  `singleSubst_subst_eq` and `singleSubst_subst_eq'`, which are
+  `LibLogRel/Syntax/SubstLemmas.v`'s `singleSubstComm'` and
+  `singleSubstComm`, already named in D2 by `AutoSubst/Extra.v`. Its
+  `consWkEq` and `singleSubst_subst_eq'`, and `Poly.v`'s `eq_subst_1`,
+  are used nowhere. `MLTTSigmaId_WeakJ/` has the same two files with
+  the same copies. Fixing it leaves one statement of each equation in
+  each system, as in D1. Nothing outside `Lambda.v` uses the restated
+  lemmas. Fix, in both systems: in `Lambda.v`, rewrite with
+  `Poly.eq_subst_2` and `singleSubstComm'` and delete the five lemmas,
+  and delete `eq_subst_1` from `Poly.v`; no headline statement changes.
