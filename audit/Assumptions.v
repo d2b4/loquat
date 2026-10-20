@@ -209,6 +209,7 @@ Print Assumptions Loquat.Fuzz.Checker.check_dec.
 
 From Loquat.Cost Require Substitution Safety Bound Determinism Normalization.
 
+Print Assumptions Loquat.Cost.Substitution.typing_ren.
 Print Assumptions Loquat.Cost.Substitution.typing_subst.
 Print Assumptions Loquat.Cost.Safety.preservation.
 Print Assumptions Loquat.Cost.Safety.progress.
@@ -224,6 +225,7 @@ Print Assumptions Loquat.Cost.Normalization.exec_normalization.
 
 From Loquat.AARA Require Substitution Safety Bound Checker.
 
+Print Assumptions Loquat.AARA.Substitution.typing_app.
 Print Assumptions Loquat.AARA.Substitution.typing_subst.
 Print Assumptions Loquat.AARA.Safety.preservation.
 Print Assumptions Loquat.AARA.Safety.progress.
