@@ -109,7 +109,7 @@ Notes.
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
 | Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | present (sensitivity inference) |
-| NumFuzz-style rounding-error types | absent | absent | absent | absent | n/a | absent | absent |
+| NumFuzz-style rounding-error types (`NumFuzz/`) | present | absent | absent | absent | n/a | absent | absent |
 
 Notes.
 - Bound is the resource property. For the linear and graded calculi,
@@ -136,11 +136,20 @@ Notes.
   standard library's `Qc`, since its reals rest on axioms; they are an
   instance of Graded's semiring record, shared in `LibGrades`. Its
   Norm and Dec are Graded's, with the order reversed in the checker.
-- The NumFuzz row models rounding abstractly, without Flocq (owner
-  decision, backlog, 2026-10-19): an ordered field and a rounding
-  function with a relative-error bound are hypotheses, so the headline
-  theorems stay closed. A concrete rounding model can be its own row
-  later.
+- NumFuzz follows Kellison and Hsu (arXiv 2405.04612v2): Fuzz's types
+  with unit, sums, a cartesian product and a monad `M u` graded by
+  rounding error, over let-normal terms. The numbers, the operations
+  and the rounding function are parameters, as in the paper, so the
+  headline theorems stay closed without Flocq (owner decision,
+  backlog, 2026-10-19). The paper's error soundness (Corollary 4.20,
+  p. 22) needs only a metric on numbers in which the operations have their typed
+  sensitivity and rounding stays within its bound, not IEEE
+  arithmetic. A concrete rounding model can be its own row later.
+- NumFuzz's typing is one judgment over types and a sensitivity
+  vector, not Fuzz's two, since the error bound of a sequence depends
+  on a sensitivity; its reduction always rounds, with a given function
+  (decided 2026-10-20 by the batch that wrote its Spec; the reasons and
+  the departures from the paper are in its `Typing.v` header).
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found

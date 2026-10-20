@@ -200,6 +200,17 @@ Notes, continuing the Follows cell of the row marked with their number:
 
 1. `Fuzz/Sensitivity.v`: sensitivities as an instance of `LibGrades/Grades.v`, whose vectors it uses
 
+## NumFuzz
+
+The sensitivity calculus for rounding error of Kellison and Hsu,
+arXiv 2405.04612v2. All files written here on 2026-10-20, following
+the paper; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `NumFuzz/Syntax.v` | written | Kellison and Hsu, arXiv 2405.04612v2, §3.1, Fig. 1, p. 7, with the annotations of Fig. 10, p. 26; σ-calculus as in `Fuzz/Syntax.v` |
+| `NumFuzz/Typing.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21; sensitivity vectors as in `Fuzz/Sensitivity.v` |
+
 ## Cost
 
 The λ-calculus with a cost monad and step counting. All files written

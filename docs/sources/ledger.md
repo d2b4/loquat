@@ -17,7 +17,7 @@ The rows are kept in the files of `ledger/`, one per system:
 
 - [`ledger/Simple.md`](ledger/Simple.md): the systems of map sections
   1 to 5 (STLC, SystemT, STLC_Intrinsic, STLC_Scoped, STLC_NbE,
-  SystemF, Linear, Graded, Fuzz, Cost, AARA, Session) and their
+  SystemF, Linear, Graded, Fuzz, NumFuzz, Cost, AARA, Session) and their
   libraries LibSteps, LibGrades and LibRen.
 - [`ledger/LibLogRel.md`](ledger/LibLogRel.md): the library LibLogRel.
 - [`ledger/MLTT.md`](ledger/MLTT.md): D1.

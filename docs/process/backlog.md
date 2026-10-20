@@ -18,7 +18,8 @@ map leaves open. Remove a line when the work it names lands.
   a rounding function with a relative-error bound and not IEEE
   arithmetic, and split the row into sub-nodes if needed. A concrete
   model of the hypotheses, such as fixed-precision rounding, can come
-  later as its own row.
+  later as its own row. Read on 2026-10-20 (arXiv 2405.04612v2, §4,
+  pp. 12-22): no IEEE arithmetic is needed, and the row is not split.
 - 2026-10-19: owner decision (passed on by another session working
   for the owner), settling the decision on D3's relation of the same
   day and the experiment's open choice: D3 takes the McTT route. The

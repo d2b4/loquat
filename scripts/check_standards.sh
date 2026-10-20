@@ -22,6 +22,7 @@ declare -A SYSTEM_IMPORTS=(
     [Linear]="LibRen"
     [Graded]="LibSteps LibGrades LibRen"
     [Fuzz]="LibSteps LibGrades LibRen"
+    [NumFuzz]="Fuzz LibSteps LibGrades LibRen"
     [Cost]="LibSteps LibRen"
     [AARA]="LibRen"
     [Session]="LibSteps LibRen"
