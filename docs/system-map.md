@@ -505,7 +505,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | partial (consistency, by a model over two points) | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | present (consistency, by a model over two points; canonicity) | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
@@ -543,13 +543,12 @@ batch adapts code.
 - C1b's Safe is for Huber's typed, deterministic weak-head reduction
   (arXiv 1607.04156v2, §2), adapted to Cartesian `com` and C1b's
   booleans.
-- C1b's Cons is partial: consistency, from a model that reads the
-  interval as the two points 0 and 1, where path types are singletons;
-  canonicity, by Huber's argument, is absent, though its syntactic
-  step (a judgment under cofibrations from its instances, Huber's
-  Remark 4.18), its computability predicates and the computability of
-  `com` (his Theorem 4.19 (1)) are proved. The model
-  cannot show that `bool` has no path from `true` to `false`.
+- C1b's Cons: consistency, from a model that reads the interval as
+  the two points 0 and 1, where path types are singletons; canonicity,
+  by Huber's argument, for terms without cofibrations or variables of
+  terms in any dimensions. The model cannot show that `bool` has no
+  path from `true` to `false`; canonicity does (Huber's Corollary
+  4.22).
 - C1b's canonicity is judgmental, as Huber's Corollary 4.21 is: its
   predicates read `bool` up to judgmental equality, not reduction
   (decided 2026-10-20 by the batch that wrote them; the reason is in

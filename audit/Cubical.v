@@ -33,7 +33,8 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 
 From Loquat.CartesianPaths Require CofStability DimStability Renaming
   Substitution SubjectReduction Consistency DimConv Restriction Injectivity
-  Computability ComPathTyping KanComputability Functionality.
+  Computability ComPathTyping KanComputability Functionality Fundamental
+  Canonicity.
 
 Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
@@ -61,3 +62,7 @@ Print Assumptions Loquat.CartesianPaths.ComPathTyping.has_ty_com_path.
 Print Assumptions Loquat.CartesianPaths.KanComputability.computable_com.
 Print Assumptions Loquat.CartesianPaths.Functionality.judg_subst_eq.
 Print Assumptions Loquat.CartesianPaths.Functionality.ty_eq_subst1.
+Print Assumptions Loquat.CartesianPaths.Fundamental.fundamental.
+Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity.
+Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity_disj.
+Print Assumptions Loquat.CartesianPaths.Canonicity.no_path_true_false.
