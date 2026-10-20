@@ -511,6 +511,14 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.prod_ty
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.sig_ty_inj.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.id_ty_inj.
 
+From Loquat.MLTTUniverses.TypingProperties Require Boundary SubjectReduction.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Boundary.boundary_ty_conv.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Boundary.boundary_tm_conv.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Boundary.boundary_tm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction_type.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.

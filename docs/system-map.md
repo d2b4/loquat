@@ -354,7 +354,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
@@ -1146,7 +1146,21 @@ Notes.
   the relation at any generic instance and stated at the declarative
   one (`TypingProperties/TypeConstructors.v`, `RedTyEq_hd_view`,
   `ty_conv_inj`, `univ_ty_inj`, `prod_ty_inj`, `sig_ty_inj`,
-  `id_ty_inj`). Safe and Norm are still to be derived from it.
+  `id_ty_inj`). Norm is still to be derived from it.
+- D3's Safe is subject reduction: a well-typed term is convertible to
+  each term it weak-head reduces to, so typed reduction follows
+  untyped reduction, and likewise for types
+  (`TypingProperties/SubjectReduction.v`, `subject_reduction`,
+  `subject_reduction_type`, with `subject_reduction_one` and
+  `subject_reduction_one_type` for one step), as `inhabited`
+  statements. As in D1 and D2 the one-step cases invert typing by
+  generation and injectivity; the cases of decoding and lifts invert
+  the typing of codes, and use injectivity of universes. Unlike D1 and
+  D2, the boundary lemmas it needs are escape of the fundamental lemma
+  (`TypingProperties/Boundary.v`, `boundary_ty_conv`,
+  `boundary_tm_conv`, `boundary_tm`) rather than an induction on
+  derivations, since Set-valued boundaries would need Set-valued
+  injectivity, which the `Prop` relation cannot give.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

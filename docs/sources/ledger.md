@@ -820,6 +820,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations |
 | `MLTTUniverses/TypingProperties/SubstitutionConv.v` | adapted | LogRel-Coq at `9ca549d`: `Fundamental_subst_conv` in `theories/Fundamental.v`, rewritten for D3's validity as `VCtx_ConvSubst`; `_typing_subst` in `theories/TypingProperties/Substitution.v`; `subst_refl` and `typing_subst1` in `theories/TypingProperties/SubstConsequences.v`; conclusions stated as `inhabited` |
 | `MLTTUniverses/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq at `9ca549d`: `type_hd_view` in `theories/TypingProperties/PropertiesDefinition.v`, here a match on the types; `_ty_conv_inj` in `theories/TypingProperties/LogRelConsequences.v`, by cases on the derivation of D3's relation; `prod_ty_inj`, `sig_ty_inj` and `id_ty_inj` in `theories/TypingProperties/TypeInjectivityConsequences.v`; `univ_ty_inj` written here |
+| `MLTTUniverses/TypingProperties/Boundary.v` | written | following the corollaries `boundary_tm`, `boundary_ty_conv_l` and the like of LogRel-Coq `theories/TypingProperties/Boundary.v` at `9ca549d`, proved by escape of D3's fundamental lemma instead of by induction |
+| `MLTTUniverses/TypingProperties/SubjectReduction.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`, its section `SubjectReduction`; the cases of decoding and lifts, and the generation helpers, written here |
 
 ## MLTTUnivalence
 
