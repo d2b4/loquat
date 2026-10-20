@@ -1450,11 +1450,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D2-W's `MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v`
-  restates `subst_sig` in its section, beside the lemma of the same
-  statement in `MLTTSigmaId_WeakJ/AutoSubst/Extra.v`, which D2's copy
-  of the file uses instead (its header says so). Fixing it states the
-  notion once in D2-W and makes the file D2's but for its header, so a
-  later deduplication can share it. Nothing outside the file uses the
-  section's copy. Fix: drop the section's `subst_sig`, so the file's
-  uses resolve to `Extra.v`'s, and say so in the header as D2's does.
+None open.

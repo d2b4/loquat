@@ -6,7 +6,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Sigma.v at commit 9ca549d, its
     section PairRed; the rest of that file is in
-    MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.
+    MLTTSigmaId_WeakJ.Validity.Introductions.Sigma. The section's copy of
+    subst_sig is dropped for the one of MLTTSigmaId_WeakJ.AutoSubst.Extra.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -40,9 +41,6 @@ Set Printing Primitive Projection Parameters.
 
 Section PairRed.
   Context `{GenericTypingProperties}.
-
-  Lemma subst_sig {A B σ} : (tSig A B)[σ] = (tSig A[σ] B[up_term_term σ]).
-  Proof. reflexivity. Qed.
 
   Lemma subst_pair {A B a b σ} : (tPair A B a b)[σ] = (tPair A[σ] B[up_term_term σ] a[σ] b[σ]).
   Proof. reflexivity. Qed.
