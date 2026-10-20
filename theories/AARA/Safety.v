@@ -4,11 +4,13 @@
 
     Source: Written here. The statement is the soundness theorem of
     Hofmann and Jost (Static Prediction of Heap Space Usage for
-    First-Order Functional Programs, POPL 2003) and Hoffmann, Aehlig
-    and Hofmann (Multivariate Amortized Resource Analysis, POPL 2011),
-    proved here syntactically for a small-step semantics, in the style
-    of Wright and Felleisen (A Syntactic Approach to Type Soundness,
-    Information and Computation 115(1), 1994), rather than by their
+    First-Order Functional Programs, POPL 2003, cited from memory,
+    without locator) and of Hoffmann, Aehlig and Hofmann (Multivariate
+    Amortized Resource Analysis, POPL 2011, preprint of 2010-11-08, §6,
+    Theorem 1, p. 10), proved here syntactically for a small-step
+    semantics, in the style of Wright and Felleisen (A Syntactic
+    Approach to Type Soundness, Information and Computation 115(1),
+    1994, cited from memory, without locator), rather than by their
     induction on a big-step evaluation.
 
     System: AARA. Layer: syntactic metatheory.

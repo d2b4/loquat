@@ -3,9 +3,9 @@
     reduction and execution sequences that the normalization proof
     uses.
 
-    Source: Written here, following Software Foundations volume 2,
-    chapters Smallstep and Norm (Pierce et al.), as in
-    `Fuzz/Determinism.v`.
+    Source: Written here, following Software Foundations volume 2
+    (Pierce et al.), version 7.1 of 2026-08-24, chapters Smallstep and
+    Norm, as in `Fuzz/Determinism.v`.
 
     System: Cost. Layer: syntactic metatheory.
     Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, LibSteps.Steps,

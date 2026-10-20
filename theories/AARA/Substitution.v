@@ -3,12 +3,12 @@
     potential, joins the bound. A variable used several times shares
     its type, so the value's potential is split between its uses.
 
-    Source: Written here, following the potential of values and its
-    additivity under sharing in Hoffmann, Aehlig and Hofmann
-    (Multivariate Amortized Resource Analysis, POPL 2011), restated for
-    a substitution semantics: a closed value is typed at a cost equal
-    to its potential. Substitution at an index as in
-    `Linear/Substitution.v`.
+    Source: Written here, following the potential of values (§5) and its
+    preservation under sharing (§6, Lemma 6, p. 8) in Hoffmann, Aehlig
+    and Hofmann (Multivariate Amortized Resource Analysis, POPL 2011,
+    preprint of 2010-11-08), restated for a substitution semantics: a
+    closed value is typed at a cost equal to its potential. Substitution
+    at an index as in `Linear/Substitution.v`.
 
     System: AARA. Layer: syntactic metatheory.
     Dependencies: AARA.Syntax, AARA.Typing, AARA.Contexts, Stdlib.

@@ -2,14 +2,15 @@
     and computations graded by the number of steps they may count, as
     de Bruijn terms with renaming and parallel substitution.
 
-    Source: Written here, following the computational λ-calculus of
-    Moggi (Notions of Computation and Monads, Information and
-    Computation 93(1), 1991), with the monad graded by cost as in the
-    annotated monad of Danielsson (Lightweight Semiformal Time
-    Complexity Analysis for Purely Functional Data Structures, POPL
-    2008) and the graded monads of Katsumata (Parametric Effect Monads
-    and Semantics of Effect Systems, POPL 2014). De Bruijn indices and
-    the σ-calculus operations as in `STLC/Syntax.v`.
+    Source: Written here, following the metalanguage of computational
+    types of Moggi (Notions of Computation and Monads, Information and
+    Computation 93(1), 1991, author's version, §3.1, Definition 3.7 and
+    Tables 8 to 11), with the monad graded by cost as in the annotated
+    monad of Danielsson (Lightweight Semiformal Time Complexity Analysis
+    for Purely Functional Data Structures, POPL 2008, author's version,
+    §3) and the graded monads of Katsumata (Parametric Effect Monads and
+    Semantics of Effect Systems, POPL 2014, §2.2, Definition 2.2). De
+    Bruijn indices and the σ-calculus operations as in `STLC/Syntax.v`.
 
     System: Cost. Layer: syntax.
     Dependencies: LibRen.Renamings, Stdlib.

@@ -4,8 +4,9 @@
     after counting at most [n] steps.
 
     Source: Written here, following Pierce, Types and Programming
-    Languages, 2002: canonicity is derived from normalization (chapter
-    12) and the canonical-forms lemma (lemma 9.3.4), as in
+    Languages, first edition (2002): canonicity is derived from
+    normalization (chapter 12) and the canonical-forms lemma (lemma
+    9.3.4; chapter and lemma numbers cited from memory), as in
     `STLC/Canonicity.v`.
 
     System: Cost. Layer: semantic metatheory.

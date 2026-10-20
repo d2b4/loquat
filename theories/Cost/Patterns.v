@@ -4,8 +4,9 @@
     patterns. They describe the many types that [T_sub] gives a term.
 
     Source: Written here, for the checker in `Cost/Checker.v`; the
-    intersection plays the part of the meet of algorithmic subtyping
-    in Pierce, Types and Programming Languages, 2002, chapter 16.
+    intersection plays the part of the meet of algorithmic subtyping in
+    Pierce, Types and Programming Languages, first edition (2002),
+    chapter 16 (cited from memory).
 
     System: Cost. Layer: algorithms.
     Dependencies: Cost.Syntax, Stdlib.

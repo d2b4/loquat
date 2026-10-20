@@ -5,12 +5,13 @@
     computation returns a value.
 
     Source: Written here, following Pierce, Types and Programming
-    Languages, 2002, theorems 9.3.5 and 9.3.9, in the syntactic style
-    of Wright and Felleisen (A Syntactic Approach to Type Soundness,
-    Information and Computation 115(1), 1994), with the bound on ticks
-    of the annotated monad of Danielsson (Lightweight Semiformal Time
-    Complexity Analysis for Purely Functional Data Structures, POPL
-    2008).
+    Languages, first edition (2002), theorems 9.3.5 and 9.3.9 (cited
+    from memory), in the syntactic style of Wright and Felleisen (A
+    Syntactic Approach to Type Soundness, Information and Computation
+    115(1), 1994, cited from memory, without locator), with the bound on
+    ticks of the annotated monad of Danielsson (Lightweight Semiformal
+    Time Complexity Analysis for Purely Functional Data Structures, POPL
+    2008, author's version, §3 and §9.3).
 
     System: Cost. Layer: syntactic metatheory.
     Dependencies: Cost.Syntax, Cost.Typing, Cost.Substitution, Stdlib.

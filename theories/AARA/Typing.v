@@ -5,14 +5,15 @@
     potential, and taking it apart returns it.
 
     Source: Written here, following the type system with linear
-    potential of Hofmann and Jost (Static Prediction of Heap Space
-    Usage for First-Order Functional Programs, POPL 2003) as presented
-    by Hoffmann, Aehlig and Hofmann (Multivariate Amortized Resource
-    Analysis, POPL 2011): contexts split by sharing the potential of
-    each variable, a resource bound per judgment, and a signature
-    giving each function an annotated type. The bound is a single
-    number, since the language has no rule that returns resources other
-    than through potential.
+    potential of Hofmann and Jost (Static Prediction of Heap Space Usage
+    for First-Order Functional Programs, POPL 2003, cited from memory,
+    without locator) as presented by Hoffmann, Aehlig and Hofmann
+    (Multivariate Amortized Resource Analysis, POPL 2011, preprint of
+    2010-11-08, §2, p. 2, and the type rules of §6): contexts split by
+    sharing the potential of each variable, a resource bound per
+    judgment, and a signature giving each function an annotated type.
+    The bound is a single number, since the language has no rule that
+    returns resources other than through potential.
 
     System: AARA. Layer: specification.
     Dependencies: AARA.Syntax, Stdlib.

@@ -6,8 +6,9 @@
 
     Source: Written here, following the checker of `STLC/Checker.v`,
     with the sharings of Hoffmann, Aehlig and Hofmann (Multivariate
-    Amortized Resource Analysis, POPL 2011) enumerated. Their inference
-    of annotations by linear programming is not attempted.
+    Amortized Resource Analysis, POPL 2011, preprint of 2010-11-08, §6,
+    Lemma 6, p. 8) enumerated. Their inference of annotations by linear
+    programming (§7) is not attempted.
 
     System: AARA. Layer: algorithms.
     Dependencies: AARA.Syntax, AARA.Typing, AARA.Sharing, Stdlib.

@@ -2,13 +2,16 @@
     λ-calculus with a cost monad. Execution steps are labelled with the
     number of steps they count: one for a [tick], none otherwise.
 
-    Source: Written here, following the computational λ-calculus of
-    Moggi (Notions of Computation and Monads, I&C 93(1), 1991), the
-    annotated monad and its typing of Danielsson (Lightweight
-    Semiformal Time Complexity Analysis for Purely Functional Data
-    Structures, POPL 2008), where a computation's annotation bounds the
-    ticks it takes and may be weakened, and the call-by-value dynamics
-    of Pierce, Types and Programming Languages, 2002, chapter 9.
+    Source: Written here, following the metalanguage of computational
+    types of Moggi (Notions of Computation and Monads, Information and
+    Computation 93(1), 1991, author's version, §3.1, Definition 3.7 and
+    Tables 8 to 11), the annotated monad and its typing of Danielsson
+    (Lightweight Semiformal Time Complexity Analysis for Purely
+    Functional Data Structures, POPL 2008, author's version, §3 and §6),
+    where a computation's annotation bounds the ticks it takes and may
+    be weakened, and the call-by-value dynamics of Pierce, Types and
+    Programming Languages, first edition (2002), chapter 9 (cited from
+    memory).
 
     System: Cost. Layer: specification.
     Dependencies: Cost.Syntax, Stdlib.

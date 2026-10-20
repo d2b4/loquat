@@ -12,11 +12,11 @@
     patterns.
 
     Source: Written here, following the type-checking function of
-    Pierce, Types and Programming Languages, 2002, chapters 10 and 16:
-    synthesis for Church-style terms, with the minimal types of
-    algorithmic subtyping and the meet of the branches of a
-    conditional; here the subsumption is only at the grades of the
-    monad, so the meet is an intersection of patterns.
+    Pierce, Types and Programming Languages, first edition (2002),
+    chapters 10 and 16 (cited from memory): synthesis for Church-style
+    terms, with the minimal types of algorithmic subtyping and the meet
+    of the branches of a conditional; here the subsumption is only at
+    the grades of the monad, so the meet is an intersection of patterns.
 
     System: Cost. Layer: algorithms.
     Dependencies: Cost.Syntax, Cost.Typing, Cost.Patterns, Stdlib.

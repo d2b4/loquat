@@ -3,9 +3,9 @@
     needs.
 
     Source: Written here. The equations are those of the σ-calculus
-    (Abadi, Cardelli, Curien and Lévy, Explicit Substitutions, JFP
-    1991), proved pointwise so that no functional extensionality axiom
-    is needed, as in `Fuzz/Sigma.v`.
+    (Abadi, Cardelli, Curien and Lévy, Explicit Substitutions, JFP 1991,
+    cited from memory, without locator), proved pointwise so that no
+    functional extensionality axiom is needed, as in `Fuzz/Sigma.v`.
 
     System: Cost. Layer: syntax.
     Dependencies: Cost.Syntax.

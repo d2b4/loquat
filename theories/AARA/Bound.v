@@ -3,11 +3,13 @@
     call costs at most the potential of its argument plus the
     function's constant.
 
-    Source: Written here, following the soundness theorem of Hofmann
-    and Jost (Static Prediction of Heap Space Usage for First-Order
-    Functional Programs, POPL 2003), stated for every finite reduction
-    sequence, so that it also bounds the cost of a prefix of a
-    diverging run.
+    Source: Written here, following the soundness theorem of Hofmann and
+    Jost (Static Prediction of Heap Space Usage for First-Order
+    Functional Programs, POPL 2003, cited from memory, without locator)
+    in the form of Theorem 1 of Hoffmann, Aehlig and Hofmann
+    (Multivariate Amortized Resource Analysis, POPL 2011, preprint of
+    2010-11-08, §6, p. 10), stated for every finite reduction sequence,
+    so that it also bounds the cost of a prefix of a diverging run.
 
     System: AARA. Layer: semantic metatheory.
     Dependencies: AARA.Syntax, AARA.Typing, AARA.Safety, Stdlib.

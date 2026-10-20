@@ -371,3 +371,10 @@ map leaves open. Remove a line when the work it names lands.
   defects need no trim, but the rule applies to them. Done on
   2026-10-20: the rule, (3), and the trims of D1, D2, D2-W, D3, and D4
   with D5; sections 1 to 5 remain.
+- 2026-10-20: check the locators that the `Source:` lines of `Cost/`
+  and `AARA/` cite from memory, against the works themselves: Pierce,
+  Types and Programming Languages (2002), lemma 9.3.4, theorems 9.3.5
+  and 9.3.9, chapters 9, 10, 12 and 16; and add the locator read for
+  Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994), Tait
+  (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
+  which could be downloaded on that date.

@@ -6,9 +6,10 @@
 
     Source: Written here, following the first-order language of Hofmann
     and Jost (Static Prediction of Heap Space Usage for First-Order
-    Functional Programs, POPL 2003) and its linear potential as
-    presented by Hoffmann, Aehlig and Hofmann (Multivariate Amortized
-    Resource Analysis, POPL 2011), with general terms in place of
+    Functional Programs, POPL 2003, cited from memory, without locator)
+    and its linear potential as presented by Hoffmann, Aehlig and
+    Hofmann (Multivariate Amortized Resource Analysis, POPL 2011,
+    preprint of 2010-11-08, §2, p. 2), with general terms in place of
     let-normal form, and the de Bruijn operations of `Linear/Syntax.v`.
 
     System: AARA. Layer: syntax.

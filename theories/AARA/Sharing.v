@@ -2,9 +2,10 @@
     the finitely many ways to divide a bound between two subterms. The
     checker of `AARA/Checker.v` searches them.
 
-    Source: Written here, enumerating the share relation of Hoffmann,
+    Source: Written here, enumerating the sharing operation of Hoffmann,
     Aehlig and Hofmann (Multivariate Amortized Resource Analysis, POPL
-    2011) for linear potential.
+    2011, preprint of 2010-11-08, §6, Lemma 6, p. 8) for linear
+    potential.
 
     System: AARA. Layer: algorithms.
     Dependencies: AARA.Syntax, AARA.Typing, Stdlib.

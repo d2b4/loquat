@@ -621,19 +621,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- The `Source:` lines of the 19 files of `Cost/` and `AARA/` cite
-  papers without the version and locator that the rule of 2026-10-20
-  in `docs/standards/licensing.md` asks of a header a review reaches:
-  Hofmann and Jost (POPL 2003), Hoffmann, Aehlig and Hofmann (POPL
-  2011), Danielsson (POPL 2008), Lindley and Stark (TLCA 2005),
-  Katsumata (POPL 2014), Moggi (I&C 1991), Wright and Felleisen (I&C
-  1994), Tait (JSL 1967), and the σ-calculus of Abadi, Cardelli, Curien
-  and Lévy (JFP 1991), with no section, theorem or page; Software
-  Foundations is cited without its version. Fixing it lets a reader
-  check each credit against the place in the work it names; the rows'
-  Bound and Safe cells credit their statements to these works. Fix:
-  read each work (the library holds Hoffmann, Aehlig and Hofmann;
-  download the others), add the version and the locator read to each
-  `Source:` line, or mark it as cited from memory with a backlog line;
-  header comments only, no statement changed.

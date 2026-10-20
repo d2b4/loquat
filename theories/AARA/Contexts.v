@@ -3,10 +3,10 @@
     append and commute with inserting a variable at an index, and
     looking a variable up after an insertion.
 
-    Source: Written here. Sharing follows the share relation of
+    Source: Written here. Sharing follows the sharing operation of
     Hoffmann, Aehlig and Hofmann (Multivariate Amortized Resource
-    Analysis, POPL 2011); the insertion relation is that of
-    `Linear/Contexts.v`.
+    Analysis, POPL 2011, preprint of 2010-11-08, §6, Lemma 6, p. 8); the
+    insertion relation is that of `Linear/Contexts.v`.
 
     System: AARA. Layer: syntactic metatheory.
     Dependencies: AARA.Syntax, AARA.Typing, Stdlib.

@@ -214,7 +214,7 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008 |
 | `Cost/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
 | `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
-| `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types after Lindley and Stark, TLCA 2005 |
+| `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types in the direct form, where Lindley and Stark, TLCA 2005, need ⊤⊤-lifting for strong normalization |
 | `Cost/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization), as in `STLC/Canonicity.v`; added 2026-10-20 |
 | `Cost/Patterns.v` | written | Patterns of types with grades exact or bounded below [2] |
 | `Cost/Checker.v` | written | Pierce, TAPL ch. 10 and 16 (synthesis, minimal types, the meet of conditional branches); added 2026-10-20 |

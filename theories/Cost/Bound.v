@@ -4,8 +4,9 @@
 
     Source: Written here, following the soundness of the time
     annotations of Danielsson (Lightweight Semiformal Time Complexity
-    Analysis for Purely Functional Data Structures, POPL 2008): the
-    annotation of a computation bounds the ticks its evaluation takes.
+    Analysis for Purely Functional Data Structures, POPL 2008, author's
+    version, §9.3): the annotation of a computation bounds the ticks its
+    evaluation takes.
 
     System: Cost. Layer: semantic metatheory.
     Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, Stdlib.
