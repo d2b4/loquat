@@ -41,8 +41,18 @@ these conditions are met, so the files are not relicensed as MIT.
 
 **Following is not adapting.** A file that proves a textbook result in
 its own words, or follows a paper's proof idea, cites it in `Source:`
-and needs no notice. A file that copies or translates code needs the
-license gate.
+and needs no notice. A `Source:` line that cites a theorem, definition
+or proof idea from a paper or book names the work's version or edition
+and the locator read (section, theorem or page), since arXiv versions
+renumber, and books renumber between editions: an arXiv paper by the
+version read, as `arXiv 1808.00915v1, §6.2, p. 27`, and a book as
+`<Author>, <Title>, <edition> (<year>), Theorem <n>`. Code adapted
+from a development keeps its pinned commit in the ledger. A version or
+locator not read from the work itself is marked in `Source:` as cited
+from memory. Existing headers are not swept: a `Source:` line gains
+its version when a later batch edits its file or a review reaches it
+(owner request of 2026-10-20). A file that copies or translates code
+needs the license gate.
 
 **The license gate.** Before the first file adapted from a new source
 is written, the ledger records that the source passed these steps:
