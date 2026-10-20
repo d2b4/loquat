@@ -23,8 +23,8 @@
     LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties,
     LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypingProperties,
     LibLogRel.SigIdConvTermProperties and LibLogRel.SigIdRedTermProperties,
-    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism, the
-    logical relation of LibLogRel.LogRelPrelude to
+    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
+    LibLogRel.NotationsLogRel, the logical relation of LibLogRel.LogRelPrelude to
     LibLogRel.LogRelInduction, LibLogRel.LogRelWhRedTy,
     LibLogRel.LogRelWhRedTyHelper, LibLogRel.LogRelWhRedTm,
     LibLogRel.LogRelWhRedTmHelper, LibLogRel.LogRelEscape,

@@ -1470,20 +1470,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Eleven `LibLogRel` headers do not match their files. Ten import
-  `LibLogRel.NotationsLogRel` and do not name it among their
-  dependencies, since the range "LibLogRel.LogRelPrelude to
-  LibLogRel.LogRelInduction" starts after it: `LogRelEscape.v`,
-  `LogRelInversion.v`, `LogRelIrrelevance.v`, `LogRelReduction.v`,
-  `LogRelReductionLemmas.v`, `LogRelSymmetry.v`,
-  `LogRelTransitivity.v`, `LogRelTransitivityConsequences.v`,
-  `LogRelTransitivityLemmas.v` and `LogRelTransitivityLemmasSigId.v`.
-  `TermFormerLaws.v` says that each system built from LogRel-Coq with
-  natural numbers and identity types gives an instance, but D3 and D5
-  have both and give none; only D2 and D2-W do. Fixing it keeps the
-  headers a true record of the files (`docs/standards/file-layout.md`).
-  Fix: name `NotationsLogRel` in the ten headers, and say D2 and D2-W
-  in `TermFormerLaws.v`'s; changes no `.v` statement.
 - `LibLogRel` states two equations twice and keeps two needless
   hypotheses. `Syntax/WeakeningSubstLemmas.v`'s `shift_subst1`
   (`B⟨↑⟩[a..] = B`) is `Syntax/SubstLemmas.v`'s `shift_one_eq` with

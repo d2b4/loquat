@@ -1,9 +1,8 @@
 (** Laws of the term formers that a proof generic over the terms cannot
     get by inversion or injection, since the formers are variables
     there: no neutral is zero, a successor or reflexivity, zero is not a
-    successor, and successor and reflexivity are injective. Each system
-    built from LogRel-Coq that has natural numbers and identity types
-    gives an instance, proved by inversion on its terms.
+    successor, and successor and reflexivity are injective. D2 and D2-W
+    give instances, proved by inversion on their terms.
 
     Source: Written here, for the deduplication of the systems built
     from LogRel-Coq; the laws are the inversions that the proof of
