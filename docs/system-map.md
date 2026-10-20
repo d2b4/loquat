@@ -354,7 +354,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation) | present (consistency, canonicity) | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
@@ -1161,6 +1161,16 @@ Notes.
   reduction at every instance (`LogicalRelation/Normalising.v`,
   `LR_norm`, `LR_norm_tm`). Deep normalization waits for an
   algorithmic conversion, as in D1 and D2.
+- D3's Cons has two parts. Consistency: no neutral term is typed in
+  the empty context, by generation, codes' lifts included, so no
+  closed term inhabits the empty type
+  (`TypingProperties/Consistency.v`, `no_neutral_empty_ctx`,
+  `consistency`). Canonicity: every closed term of ℕ is convertible to
+  a numeral (`TypingProperties/Canonicity.v`, `nat_canonicity`), as an
+  `inhabited` conversion. Both read the relation at the declarative
+  instance at `tEmpty` and `tNat`, by its inversion lemmas; unlike D1
+  and D2, consistency needs neither normalization nor subject
+  reduction, since the relation at `tEmpty` gives a typed neutral.
 - D3's Safe is subject reduction: a well-typed term is convertible to
   each term it weak-head reduces to, so typed reduction follows
   untyped reduction, and likewise for types

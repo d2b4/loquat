@@ -532,6 +532,13 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_conv_no
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_norm.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_norm.
 
+From Loquat.MLTTUniverses.TypingProperties Require Consistency Canonicity.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Consistency.no_neutral_empty_ctx.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Consistency.consistency.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Canonicity.nat_red_canonicity.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Canonicity.nat_canonicity.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.
