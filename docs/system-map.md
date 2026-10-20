@@ -1469,3 +1469,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Section 7's start is not in the selection order. The owner's
+  decision of 2026-10-19 (backlog) and the section's first note put
+  only D3's startable cells ahead of the cubical branch, which "does
+  not wait for all of D3"; but `docs/process/selecting-work.md` takes
+  the next property of the first unfinished row in map order (item 4)
+  and reaches section 7 only when every started row is finished or
+  blocked (item 5), so D4's and D5's unfinished cells would all come
+  before C1's Spec. Once D3's Dec lands, the next plan has two
+  readings to choose between. Fixing it lets planning choose between
+  D4's Cons and C1's Spec without a judgment call; every C1 cell waits
+  on it. Fix: one paragraph in `selecting-work.md`, beside the one on
+  the dependent ladder, saying that once D3 has no cell that can be
+  started, the first unfinished row of section 7 comes before D4's and
+  D5's, as the decision reads, and a pointer to it in section 7's
+  first note.
