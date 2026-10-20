@@ -57,6 +57,11 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Evaluation.v` | written | CartesianPaths_SNe's Evaluation.v; Kan composition at path types by `com_path` (Angiuli et al., MSCS 2021, §2.10, p. 447) |
 | `CartesianPaths/ReadingLaws.v` | written | CartesianPaths_SNe's ReadingLaws.v |
 | `CartesianPaths/VcomLaws.v` | written | The Kan composition of `Evaluation.v` |
+| `CartesianPaths/EvalLaws.v` | written | CartesianPaths_SNe's EvalLaws.v; Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21) |
+| `CartesianPaths/EvalSubst.v` | written | CartesianPaths_SNe's EvalLaws.v |
+| `CartesianPaths/RenLaws.v` | written | The domain of `Domain.v`, written here |
+| `CartesianPaths/EvalRen.v` | written | Written here, for `EvalTmSubst.v` |
+| `CartesianPaths/EvalTmSubst.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21), evaluation of explicit substitutions |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

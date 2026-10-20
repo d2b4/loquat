@@ -9,7 +9,7 @@
     Pientka, JFP 33, 2023, §5, and Sterling and Angiuli, arXiv
     2101.11479v2, Fig. 6. Departures from C1b-SNe:
     - The motive of C1b's [if] binds a term variable, so readings and
-      values are renamed ([rd_ren], [vren]) to be read under the
+      values are renamed ([rd_ren], [vren], [tren]) to be read under the
       binder, where [vvar0] is the bound variable.
     - The names [econs], [tval] and [readback] stand for C1b-SNe's
       [vcons], [sty] and [reify], which C1b's Model.v and
@@ -76,6 +76,12 @@ Fixpoint rd_ren (xi : nat -> nat) (a : rd) : rd :=
   | RPath f => RPath (fun r => rd_ren xi (f r))
   end.
 
+Fixpoint rty_ren (xi : nat -> nat) (A : rty) : rty :=
+  match A with
+  | RTBool => RTBool
+  | RTPath L e0 e1 => RTPath (fun r => rty_ren xi (L r)) (rd_ren xi e0) (rd_ren xi e1)
+  end.
+
 (** A neutral [e] read at a type: at a path type, its application to
     [0] or [1] is the endpoint, and to a variable a neutral again. *)
 Fixpoint rreflect (A : rty) (e : tm) : rd :=
@@ -110,6 +116,7 @@ Definition econs (v : val) (rho : nat -> val) (n : nat) : val :=
 Definition vdummy : val := fun _ => RNf abort.
 
 Definition vren (xi : nat -> nat) (v : val) : val := fun sigma => rd_ren xi (v sigma).
+Definition tren (xi : nat -> nat) (T : tval) : tval := fun sigma => rty_ren xi (T sigma).
 
 (** The term variable [0], at every stage. *)
 Definition vvar0 : val := fun _ => RNf (var 0).

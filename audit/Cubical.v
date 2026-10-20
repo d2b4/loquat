@@ -106,10 +106,18 @@ Print Assumptions Loquat.CartesianPaths.NormalTrees.tree_build.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp_split.
 
-From Loquat.CartesianPaths Require Evaluation VcomLaws.
+From Loquat.CartesianPaths Require Evaluation VcomLaws EvalTmSubst.
 
 Print Assumptions Loquat.CartesianPaths.ReadingLaws.readback_ext.
 Print Assumptions Loquat.CartesianPaths.VcomLaws.vcom_ext.
+Print Assumptions Loquat.CartesianPaths.EvalLaws.eval_ext_all.
+Print Assumptions Loquat.CartesianPaths.EvalLaws.eval_nat_all.
+Print Assumptions Loquat.CartesianPaths.EvalSubst.eval_dsubst_all.
+Print Assumptions Loquat.CartesianPaths.EvalSubst.eval_ren_all.
+Print Assumptions Loquat.CartesianPaths.RenLaws.vcom_ren.
+Print Assumptions Loquat.CartesianPaths.EvalRen.eval_vren_all.
+Print Assumptions Loquat.CartesianPaths.EvalTmSubst.eval_subst_all.
+Print Assumptions Loquat.CartesianPaths.EvalTmSubst.evalty_subst1.
 
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
