@@ -1,7 +1,10 @@
 (** Stability of the declarative judgments of D2-W under
     substitution: a well-typed substitution preserves well-formedness,
     typing and conversion, and convertible substitutions give
-    convertible results. It follows from the fundamental lemma.
+    convertible results. It follows from the fundamental lemma, as in
+    LogRel-Coq, rather than from an induction on derivations. The
+    instance TypingSubstLogRel has the fields ty_subst, tm_subst,
+    ty_conv_subst and tm_conv_subst.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

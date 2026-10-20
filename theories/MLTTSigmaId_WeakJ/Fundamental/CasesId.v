@@ -1,6 +1,6 @@
 (** The cases of the fundamental lemma for D2-W for identity types: the
     type former, reflexivity, the eliminator J, their congruences and
-    the term tIdElimComp.
+    the term tIdElimComp (FundTmIdElimComp, FundTmEqIdElimComp).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

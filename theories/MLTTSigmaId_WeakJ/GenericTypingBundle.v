@@ -9,7 +9,8 @@
     that mention term constructors, but for J, are generic over the
     terms and come from LibLogRel.SigIdConvNeuProperties, which this
     file also re-exports; the neutral conversion of J is the class
-    ConvNeuIdElimProperties here. The properties of typed reduction of
+    ConvNeuIdElimProperties here, whose field convneu_IdElim compares
+    J's last argument by conversion, since J has no reduction. The properties of typed reduction of
     terms that mention term constructors are generic over the terms and
     come from LibLogRel.SigIdRedTermProperties, also re-exported.
 

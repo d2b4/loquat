@@ -423,150 +423,22 @@ Notes.
   (`docs/experiments/judgmental-weak-j.md`).
 - D2-W has weak J: J's computation rule on `refl` holds as a
   propositional equality, not a judgmental one. It is listed last so
-  that the ladder comes first.
-- D2-W's Spec is D2's, restated in `MLTTSigmaId_WeakJ/` (ledger section
-  MLTTSigmaId_WeakJ) without J's computation rule (decided 2026-10-19 by
-  the batch that wrote it). J has no reduction, so it is a neutral term
-  whatever its last argument, and its neutral conversion compares that
-  argument by conversion. A new term `tIdElimComp A x P hr`, also
-  neutral, has type `tId P[tRefl A x .: x..] (tIdElim A x P hr x (tRefl
-  A x)) hr`, with its typing, congruence and neutral conversion rules
-  (`DeclarativeTyping.v`, `DeclarativeInstances.v`). `Examples.v` shows
-  that J on `refl` is neutral and does not reduce
-  (`nored_idelim_refl`), and types the computation term
-  (`ty_idelim_comp`). Closed neutral terms now exist, so D2-W's Cons
-  cannot follow D2's argument that no neutral term is closed;
-  canonicity in D2's sense fails (J on `refl` at `ℕ` is a closed
-  neutral of `ℕ`), and consistency needs another route, such as
-  translating D2-W into D2.
-- D2-W's Stab: every declarative judgment is stable under
-  well-formed weakenings (`TypingProperties/DeclarativeProperties.v`,
-  `typing_wk`, with the cases of `tIdElimComp` in
-  `WeakeningCasesIdComp.v`). The batch also restates D2's generic typing
-  interface (`Generic*.v`) without J's reductions, with J's neutral
-  conversion comparing its last argument by conversion and with fields
-  for `tIdElimComp`, and shows that declarative typing with the weak
-  neutral conversion is an instance
-  (`TypingProperties/WeakDeclarativeInstance.v`). Every declarative
-  judgment is also stable under well-typed substitutions, with
-  convertible substitutions giving convertible results
-  (`TypingProperties/Substitution.v`, `ty_subst`, `tm_subst`,
-  `ty_conv_subst`, `tm_conv_subst`), from the fundamental lemma.
-- D2-W's logical relation is D2's, restated over D2-W's generic typing
-  interface (`LogicalRelation/Definition/`), with its properties
-  (`LogicalRelation/Properties.v`): escape, irrelevance, symmetry and
-  transitivity, weakening, reflection of neutral terms and closure
-  under weak-head expansion. No file of it mentions J: reducible terms
-  of an identity type reduce to `refl` or to a neutral, as in D2.
-  Each type former and its introductions and eliminators are reducible
-  (`LogicalRelation/Introductions/`), as in D2 but for J: J and
-  `tIdElimComp` are neutral, so they are reducible by reflection, with
-  no case on the last argument of J (`Introductions/Id.v`,
-  `idElimCongRed`, `idElimCompCongRed`). Validity is D2's, with its
-  irrelevance, partial equivalence and escape (`Validity/`). Every
-  rule is valid (`Validity/Introductions/`), as in D2, but for J's
-  computation rule, which D2-W lacks: `tIdElimComp` is valid in its
-  place (`IdElim.v`, `IdElimCompValid`). The fundamental lemma collects
-  these cases: every declarative judgment of D2-W is valid, and so are
-  well-typed and convertible substitutions (`Fundamental/`,
-  `Fundamental`, `Fundamental_subst`, `Fundamental_subst_conv`), with
-  the cases of `tIdElimComp` in `Fundamental/CasesId.v`
-  (`FundTmIdElimComp`, `FundTmEqIdElimComp`).
-- D2-W's Safe is subject reduction, as D2's: a well-typed term is
-  convertible to each term it weak-head reduces to, and likewise for
-  types (`TypingProperties/SubjectReduction.v`,
-  `subject_reduction_closed`, `subject_reduction_type_closed`). The
-  files are D2's (`TypeConstructors.v`, `TypeInjectivity.v`,
-  `ConvCtx.v` and the rest) but for the boundary lemmas
-  (`Boundary.v`, `boundary`), which lose the case of J's computation
-  rule and gain the cases of `tIdElimComp`: its type is well formed,
-  and both sides of its congruence have that type. J has no reduction,
-  so subject reduction has no case for it.
-- D2-W's Norm is weak-head normalisation, as D2's: every well-typed
-  term and every well-formed type reduces to a weak-head normal form
-  (`TypingProperties/Normalisation.v`, `_tm_norm`, `_ty_norm`), by the
-  fundamental lemma at the generic instance whose conversion only asks
-  that both sides normalise (`NormalisationInstance.v`). That instance
-  is D2's without J's reductions; J and `tIdElimComp` are neutral
-  whatever their arguments, so their neutral conversion holds at once.
-  Deep normalisation follows, as in D2, from completeness of
-  algorithmic conversion (Dec below): J and `tIdElimComp` are deep
-  neutrals whose arguments, J's last one included, deeply normalise
-  (`TypingProperties/DeepNormDefinition.v`, `DeepNormProperties.v`,
-  `Algorithmic/DeepNormalisation.v`, `dnorm_tm_closed`,
-  `dnorm_ty_closed`).
-- D2-W's Cons is consistency, by translation into D2 (owner decision of
-  2026-10-19). The translation lives in its own directory,
-  `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`, which imports both systems
-  (`docs/standards/systems-and-layers.md`), the first translation
-  between systems in the collection. It sends `tIdElimComp A x P hr` to
-  `tRefl P[tRefl A x .: x..] hr` and every other constructor to its
-  namesake, and commutes with renaming and substitution (`Syntax.v`).
-  Every declarative judgment of D2-W is sent to one of D2
-  (`Typing.v`, `tr_typing`): the rules of `tIdElimComp` become
-  reflexivity and its congruence, retyped by D2's computation rule for
-  J. So a closed term of the empty type in D2-W would give one in D2,
-  and D2's `consistency_closed` refutes it (`Consistency.v`,
-  `consistency_closed`). Canonicity in D2's sense fails in D2-W and is
-  not claimed.
-- D2-W's Dec follows D2's, in D2's order. Its first step is D2's with
-  J's last argument compared by conversion and with the cases of
-  `tIdElimComp`: declarative neutral conversion is sound, a partial
-  equivalence and determines the types of its sides, and declarative
-  typing with it is an instance of the generic interface
-  (`TypingProperties/NeutralConv.v`, `NeutralConvPER.v`,
-  `DeclarativeInstance.v`). The type of `tIdElimComp` respects
-  conversion of its arguments (`NeutralConvPER.v`,
-  `idElimComp_ty_conv`). The algorithmic judgments are D2's
-  (`AlgorithmicJudgments.v`, `AlgorithmicInstances.v`), but J's
-  algorithmic neutral conversion compares its parameters and its last
-  argument by conversion, as the generic `convneu_IdElim` does, and
-  `tIdElimComp` has rules for neutral conversion and inference
-  (`AlgorithmicExamples.v`, `conv_neu_idelim_refl`, `inf_idelim_comp`).
-  Algorithmic conversion and typing are sound (`Algorithmic/`,
-  `algo_conv_sound`, `algo_typing_sound_generic`, `bn_typing_sound`),
-  by D2's bundled induction principles (`BundledConv.v`,
-  `BundledTyping.v`); J's invariants need no inversion of its last
-  argument's type, since its parameters are compared directly
-  (`ConvInvariantsSigId.v`), and `tIdElimComp` has its own invariants
-  and typing case. Algorithmic conversion is stable under weakening and
-  under a change of context and type to convertible ones, and its
-  neutral output type is unique (`ConvWeakening.v`, `ConvProperties.v`,
-  `ConvConv.v`, `ConvConvAlgo.v`); J's case needs no classification of
-  its last argument, so D2's `idElimConv` is left out of
-  `TypingProperties/WhClassification.v`. Bundled algorithmic conversion
-  is symmetric and transitive across convertible contexts
-  (`ConvSymmetry.v`, `ConvTransitivity.v`), and has the properties the
-  generic interface asks of conversion (`ConvInstances.v`,
-  `ConvNeuInstance.v`, with the cases of J and `tIdElimComp` written
-  here), so that declarative typing with it is an instance
-  (`IntermediateConv.v`, `IntermediateInstance.v`, without the cases of
-  J's reduction). The fundamental lemma at that instance gives
-  completeness of algorithmic conversion (`ConvCompleteness.v`,
-  `algo_conv_ty_complete_closed`, `algo_conv_tm_complete_closed`).
-  Algorithmic typing is stable under weakening, infers a unique type,
-  and infers the head of any declarative type (`TypingWeakening.v`,
-  `TypingShapes.v`), and the algorithmic bundle is an instance of the
-  generic interface (`AlgorithmicTyping.v`, `AlgorithmicInstance.v`,
-  with the case of `tIdElimComp` and without those of J's reduction).
-  Completeness of algorithmic typing follows, and types are unique up
-  to conversion (`TypingCompleteness.v`, `algo_wf_ty_complete_closed`,
-  `algo_infer_complete_closed`, `algo_check_complete_closed`,
-  `type_uniqueness`). Deep normalisation follows (Norm above), which
-  the checker's conversion decision recurses on. The checker is D2's.
-  Conversion is done: typed algorithmic conversion between well-typed
-  sides is decided by recursion on deep normalisation of the left side,
-  J and `tIdElimComp` by deciding each of their arguments in turn, and
-  so is declarative conversion (`Checker/DecisionBasics.v`,
-  `ConvDecision.v`, `ConvDecisionClosed.v`, `conv_ty_dec_closed`,
-  `conv_tm_dec_closed`). Type checking is decided as in D2, by
-  structural recursion on the term, with a case for `tIdElimComp`
-  that checks its four arguments as J's first four
-  (`Checker/TypingDecision.v`), and so are declarative typing at a
-  well-formed type, typability and well-formedness of types and of
-  contexts (`Checker/Decidability.v`, `typing_dec`, `well_typed_dec`,
-  `wf_ty_dec`, `wf_ctx_dec`). As in D2 the decisions are `Defined` but
-  do not compute to an answer.
+  that the ladder comes first. It is D2 restated in
+  `MLTTSigmaId_WeakJ/` (ledger file `MLTTSigmaId_WeakJ.md`), by D2's
+  route; its headline theorems are in the sections MLTTSigmaId_WeakJ
+  (D2-W) of `audit/Dependent.v` and `audit/DependentDec.v`.
+- D2-W departs from D2 at J alone (decided 2026-10-19 by the batch that
+  wrote its Spec): J has no reduction, so it is neutral whatever its
+  last argument, and a new neutral term `tIdElimComp` proves its
+  computation rule propositionally, taking that rule's place at every
+  step from the generic interface to the checker.
+- Closed neutral terms exist, so canonicity in D2's sense fails (J on
+  `refl` at `ℕ` is a closed neutral of `ℕ`) and is not claimed. Cons is
+  consistency by translation into D2 (owner decision of 2026-10-19),
+  the collection's first translation between systems, in its own
+  directory `MLTTSigmaId_WeakJ_to_MLTTSigmaId/` (ledger file
+  `MLTTSigmaId_WeakJ_to_MLTTSigmaId.md`). The comparison with D2 is in
+  `docs/experiments/judgmental-weak-j.md`.
 - D3 decides how universes are encoded. The expected choice is a
   logical relation indexed by universe level and built by well-founded
   recursion, as `graded-type-theory` builds one.
