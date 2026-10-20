@@ -137,6 +137,14 @@ Print Assumptions Loquat.CartesianPaths.NbeRules.sem_papp.
 Print Assumptions Loquat.CartesianPaths.NbeRules.sem_plam.
 Print Assumptions Loquat.CartesianPaths.NbeRules.sem_eta.
 
+From Loquat.CartesianPaths Require NbeNatural.
+
+Print Assumptions Loquat.CartesianPaths.NbeNatural.nbe_natural_dshift.
+Print Assumptions Loquat.CartesianPaths.NbeNatural.nat_split.
+Print Assumptions Loquat.CartesianPaths.NbeNatural.nat_papp.
+Print Assumptions Loquat.CartesianPaths.NbeNatural.nat_plam.
+Print Assumptions Loquat.CartesianPaths.NbeNatural.sem_if.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

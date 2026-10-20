@@ -427,8 +427,10 @@ batch adapts code.
   stuck composition read at the canonical faces of its cofibration,
   which C1a computes. The evaluator, its laws under substitution, the
   model of the judgments that completeness needs and the model's rules
-  but `if` and composition are written; the fundamental lemma and
-  soundness are not, so Dec stays absent.
+  but composition are written; the model's `if` needs its values
+  natural (a canonical boolean stays itself at later stages), which
+  holds for the rules but `if` and composition. The fundamental lemma
+  and soundness are not written, so Dec stays absent.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without
