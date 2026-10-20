@@ -12,7 +12,9 @@ Before a commit to `main`:
   `audit/Dependent.v` or `audit/DependentDec.v`).
 - No `Admitted` without the `TODO: stuck` marker and a backlog line.
 - Backlog lines that the change resolves are removed.
-- The change updates the states of the map cells it fills.
+- The change updates the states of the map cells it fills. It
+  changes a note only when what the note says about a cell changed,
+  and adds no lemma or file lists (the map's "Notes" rule).
 - A variant that reaches the properties of the system it is compared
   with has its experiment note in `docs/experiments/`.
 - An adapted file's source has passed the license gate.

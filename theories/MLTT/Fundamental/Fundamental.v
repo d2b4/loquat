@@ -1,7 +1,7 @@
 (** The fundamental lemma of the logical relation for the MLTT core:
     every declarative judgment is valid, for any instance of the generic
     typing interface, and so are well-typed and convertible
-    substitutions.
+    substitutions (Fundamental_subst, Fundamental_subst_conv).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

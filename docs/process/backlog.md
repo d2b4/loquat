@@ -376,4 +376,6 @@ map leaves open. Remove a line when the work it names lands.
   `review-checklist.md` gets the same line; `reviewing.md` gains a
   cheap signal, a row's notes over the limit (a review signal, not a
   `make verify` failure). Sections 7, Experiments and Coherence
-  defects need no trim, but the rule applies to them.
+  defects need no trim, but the rule applies to them. Done on
+  2026-10-20: the rule, (3), and D1's trim; D2, D2-W, D3, D4 with D5,
+  and sections 1 to 5 remain, in that order.

@@ -35,7 +35,9 @@ Start from cheap signals, and read only what they point at:
   deduplication has not reached;
 - declarations that nothing uses and that are not headline theorems;
 - proofs much longer than their neighbours;
-- backlog lines that name the part under review.
+- backlog lines that name the part under review;
+- a row's notes in the map over the limit of the map's "Notes" rule
+  (about 15 lines), or listing lemmas or files.
 
 List a module's statements instead of reading it, as in any batch.
 
@@ -50,6 +52,7 @@ List a module's statements instead of reading it, as in any batch.
   removable.
 - Names or a split into files that break the standards, or a file over
   the line guideline that splits by subject.
+- A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.
 
