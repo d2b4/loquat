@@ -547,7 +547,8 @@ batch adapts code.
   interval as the two points 0 and 1, where path types are singletons;
   canonicity, by Huber's argument, is absent, though its syntactic
   step (a judgment under cofibrations from its instances, Huber's
-  Remark 4.18) and its computability predicates are proved. The model
+  Remark 4.18), its computability predicates and the computability of
+  `com` (his Theorem 4.19 (1)) are proved. The model
   cannot show that `bool` has no path from `true` to `false`.
 - C1b's canonicity is judgmental, as Huber's Corollary 4.21 is: its
   predicates read `bool` up to judgmental equality, not reduction

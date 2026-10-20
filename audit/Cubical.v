@@ -27,12 +27,13 @@ Print Assumptions Loquat.CartesianInterval.Decision.decide_sound.
 Print Assumptions Loquat.CartesianInterval.Decision.decide_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
+Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 
 (** * CartesianPaths (C1b) *)
 
 From Loquat.CartesianPaths Require CofStability DimStability Renaming
   Substitution SubjectReduction Consistency DimConv Restriction Injectivity
-  Computability.
+  Computability ComPathTyping KanComputability.
 
 Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
@@ -55,3 +56,6 @@ Print Assumptions Loquat.CartesianPaths.Injectivity.bool_path_neq.
 Print Assumptions Loquat.CartesianPaths.Computability.computable_dsubst.
 Print Assumptions Loquat.CartesianPaths.Computability.computable_tm_eq.
 Print Assumptions Loquat.CartesianPaths.Computability.computable_conv.
+Print Assumptions Loquat.CartesianPaths.ComPathTyping.kan_ok_path_body.
+Print Assumptions Loquat.CartesianPaths.ComPathTyping.has_ty_com_path.
+Print Assumptions Loquat.CartesianPaths.KanComputability.computable_com.

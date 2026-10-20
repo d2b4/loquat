@@ -1,7 +1,8 @@
 (** Decidability of entailment: a procedure that splits the context
     into conjunctions of equations, unifies each, and checks the goal's
     normal form under the unifier, proved sound and complete for the
-    rules. Entailment so coincides with entailment in the cube model.
+    rules. Entailment so coincides with entailment in the cube model,
+    and without hypotheses it has the disjunction property.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -135,6 +136,16 @@ Proof. intros H; apply models_decide, entails_sound, H. Qed.
 (** The rules are complete for the cube model. *)
 Theorem entails_complete phi a : models phi a -> entails phi a.
 Proof. intros H; apply decide_sound, models_decide, H. Qed.
+
+(** Without hypotheses, entailment has the disjunction property: the
+    identity substitution is the generic point of the cube model. *)
+Corollary entails_nil_or a b :
+  entails [] (cor a b) -> entails [] a \/ entails [] b.
+Proof.
+  intros H; destruct (entails_sound _ _ H dvar ltac:(intros c [])) as [Hs | Hs];
+    [left | right]; apply entails_complete; intros sigma _;
+    exact (proj1 (sat_ext _ sigma _ (fun n => eq_refl)) (sat_mono _ sigma _ Hs)).
+Qed.
 
 Theorem entails_dec phi a : {entails phi a} + {~ entails phi a}.
 Proof.
