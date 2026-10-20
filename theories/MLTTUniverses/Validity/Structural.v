@@ -1,8 +1,9 @@
 (** Structural properties of D3's validity: any relation of the context
     serves, valid convertibility and equality are symmetric and
     transitive and hold at every higher level, terms valid at a type
-    are valid at any type valid-convertible to it, and a valid type
-    extends a valid context.
+    are valid at any type valid-convertible to it, a valid type
+    extends a valid context, and the last type of a context may be
+    replaced by a valid-convertible one.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -15,8 +16,8 @@
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
     MLTTUniverses.LogicalRelation.Definition.Def,
     MLTTUniverses.LogicalRelation.Symmetry, .Transitivity,
-    .Cumulativity, .Conversion, MLTTUniverses.Validity.Validity,
-    .Properties.
+    .Cumulativity, .Irrelevance, .Conversion,
+    MLTTUniverses.Validity.Validity, .Properties.
 
     License: MIT. *)
 
@@ -24,7 +25,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Symmetry
-  Transitivity Cumulativity Conversion.
+  Transitivity Cumulativity Irrelevance Conversion.
 From Loquat.MLTTUniverses.Validity Require Import Validity Properties.
 
 Section Structural.
@@ -134,6 +135,38 @@ Section Structural.
     exists (fun Δ σ σ' => S Δ (↑ >> σ) (↑ >> σ') /\
       [Δ ||-<l> σ 0 ≅ σ' 0 : A[↑ >> σ]]).
     exact (VCtxCons h hA (fun _ _ _ => iff_refl _)).
+  Qed.
+
+  (** ** Conversion of the last type of a context *)
+
+  (** A relation of [Γ ,, A] is one of [Γ' ,, A'] when [Γ] and [Γ']
+      share a relation under which [A] and [A'] are reducibly
+      convertible. *)
+  Lemma VCtx_conv_snoc {l Γ Γ' A A' S S'} :
+    VCtx Γ S -> VCtx Γ' S -> VCtx (Γ ,, A) S' ->
+    (forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ A'[σ']]) ->
+    VCtx (Γ' ,, A') S'.
+  Proof.
+    intros h h' hS' hAA'.
+    inversion hS' as [|Γ0 A0 l0 S0 S1 h0 hA0 hS0]; subst.
+    assert (hA'A : forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A'[σ] ≅ A[σ]])
+      by (intros Δ σ σ' hσ;
+          exact (RedTyEq_sym (hAA' _ _ _ (VCtx_refl_l h hσ)))).
+    apply (VCtxCons (l := l) h').
+    - intros Δ σ σ' hσ; exact (RedTyEq_trans (hA'A _ _ _ hσ) (hAA' _ _ _ hσ)).
+    - intros Δ σ σ'; rewrite hS0, (VCtx_irrel h0 h); split.
+      + intros [htl hhd]; split; [exact htl|].
+        exact (RedTmEq_conv (hA'A _ _ _ htl) hhd).
+      + intros [htl hhd]; split; [exact htl|].
+        pose proof (VCtx_refl_l h htl) as htl'.
+        apply (RedTmEq_level (RedTmEq_conv (hAA' _ _ _ htl') hhd)).
+        apply (hA0 _ _ _); exact (proj2 (VCtx_irrel h0 h _ _ _) htl').
+  Qed.
+
+  Lemma VTyEq_ctx_conv {l Γ Γ' A B S} :
+    VCtx Γ S -> VCtx Γ' S -> [Γ ||-v<l> A ≅ B] -> [Γ' ||-v<l> A ≅ B].
+  Proof.
+    intros h h' hAB; exists S; split; [exact h'|]; exact (VTyEq_at hAB h).
   Qed.
 
 End Structural.

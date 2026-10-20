@@ -1097,7 +1097,17 @@ Notes.
   rule `TermPairCong`, are valid, and so are the β rules of the
   projections (`Validity/Introductions/SigmaPair.v`, `VTmEq_pair`,
   `VTmEq_fst_beta`, `VTmEq_snd_beta`); Σ's η is still to come, with
-  the lemma of the relation it needs.
+  the lemma of the relation it needs. The identity type of valid
+  endpoints is valid, and so are reflexivity and the code `cId`
+  (`Validity/Introductions/Id.v`, `VTyEq_Id`, `VTmEq_refl`,
+  `VTmEq_cId`); substituting valid terms into a motive valid over J's
+  context gives a valid type, and J and its β rule are valid
+  (`Validity/Introductions/IdElim.v`, `VTyEq_idElimMotive_subst`,
+  `VTmEq_IdElim`, `VTmEq_IdElim_refl`). The right motive is typed over
+  the right context by replacing the last type of a valid context with
+  a valid-convertible one, which keeps its relation
+  (`Validity/Structural.v`, `VCtx_conv_snoc`), since validity is
+  homogeneous in contexts.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

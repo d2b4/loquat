@@ -794,7 +794,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Validity.v` | written | McTT `theories/Core/Semantic/PER/Definitions.v` (`per_ctx_env`) and `theories/Core/Completeness/LogicalRelation/Definitions.v` (`rel_exp_under_ctx`) at `2643df3`, for substitutions into well-formed contexts, homogeneous in contexts |
 | `MLTTUniverses/Validity/Properties.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_ctx_env_right_irrel`, `per_ctx_env_left_irrel`, `per_ctx_env_sym` and `per_ctx_env_trans`; pointwise equality and weakening written here |
 | `MLTTUniverses/Validity/Escape.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `soundCtxId`, `idSubst`, `escapeValidTy` and `escapeValidTm`, for D3's validity |
-| `MLTTUniverses/Validity/Structural.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v`, `Properties.v` and `Validity.v` (`validSnoc`) at `9ca549d`, symmetry, transitivity and conversion of valid judgments, for D3's validity |
+| `MLTTUniverses/Validity/Structural.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v`, `Properties.v` and `Validity.v` (`validSnoc`) at `9ca549d`, symmetry, transitivity and conversion of valid judgments, for D3's validity; conversion of the last type of a context written here |
 | `MLTTUniverses/Validity/Introductions/Var.v` | written | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`, for D3's validity |
 | `MLTTUniverses/Validity/Introductions/Universe.v` | written | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`, `UValid` and `univValid`, at every level; the lifts written here |
 | `MLTTUniverses/Validity/Substitution.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `consSubst`, `liftSubst'`, `substS` and `substSTm`, for D3's validity |
@@ -805,6 +805,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid` |
 | `MLTTUniverses/Validity/Introductions/Sigma.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `SigValid`, `SigValidU`, `fstValid` and `sndValid` |
 | `MLTTUniverses/Validity/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `pairFstValid`, `pairSndValid` and `pairCongValid`, pairs taking the annotations of D3's `TermPairCong` |
+| `MLTTUniverses/Validity/Introductions/Id.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `IdValid`, `IdValidU` and `reflValid` |
+| `MLTTUniverses/Validity/Introductions/IdElim.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `substIdElimMotive`, `IdElimValid` and `IdElimReflValid`, the right motive's context obtained by conversion of the last types of a context |
 
 ## MLTTUnivalence
 
