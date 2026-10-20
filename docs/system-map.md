@@ -87,7 +87,9 @@ Notes.
   typing is still a separate judgment. Its Dec is STLC's synthesizing
   checker (`Checker.v`), whose variable case cannot fail.
 - `STLC_NbE` is STLC with the same syntax, typing and call-by-value
-  reduction, for the normalization technique experiment. Its Spec adds
+  reduction, for the normalization technique experiment. It extends
+  STLC, importing its syntax, typing, substitution and safety files,
+  so its Stab for typing and its Safe are STLC's theorems. Its Spec adds
   a typed βη-conversion judgment, with η for functions and none for
   booleans (`Conversion.v`), which is what normalization by evaluation
   decides; its Stab covers conversion as well as typing
@@ -1118,32 +1120,9 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-A defect is a notion stated twice within one system, a
+None open. A defect is a notion stated twice within one system, a
 cell whose state is wrong, or any other finding of a review
 (`docs/process/reviewing.md`), recorded with the files involved, what
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **STLC_NbE restates STLC's files unchanged** (review of section 1,
-  2026-10-19). `STLC_NbE/Syntax.v`, `Typing.v` and `Safety.v` are
-  `STLC`'s files word for word but for headers and imports;
-  `STLC_NbE/Substitution.v` is `STLC/Substitution.v` without its last
-  section, and `STLC_NbE/Sigma.v` repeats six of `STLC/Sigma.v`'s
-  seven lemmas before adding its own four. The variant kept its own
-  copies so the normalization experiment could compare line counts;
-  that experiment is done (`docs/experiments/normalization-technique.md`
-  records the counts). Every statement in STLC's files holds unchanged
-  of STLC_NbE, whose terms, typing and reduction are STLC's, so
-  STLC_NbE is an extension in the sense of
-  `docs/standards/systems-and-layers.md`. Fixing it removes about 400
-  duplicated lines and gives STLC's syntax one owner, so a change to
-  it is made once. Nothing builds on STLC_NbE yet; a further STLC
-  variant would copy the duplication. Fix: give `STLC_NbE` the import
-  row `STLC`, as an extension, in the table and in
-  `scripts/check_standards.sh`; delete its `Syntax.v`, `Typing.v` and
-  `Safety.v`; reduce its `Substitution.v` and `Sigma.v` to the lemmas
-  STLC lacks (`ren_up_shift`, `subst_up_shift`, `ren_subst1`,
-  `subst_subst1`), importing STLC's; point STLC_NbE's other imports,
-  headers, ledger rows and audit entries at STLC's files; keep every
-  headline statement unchanged.

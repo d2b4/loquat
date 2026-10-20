@@ -10,13 +10,12 @@
     booleans.
 
     System: STLC_NbE. Layer: specification.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Typing,
-    STLC_NbE.Substitution, Stdlib.
+    Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.STLC_NbE Require Import Syntax Typing Substitution.
+From Loquat.STLC Require Import Syntax Typing Substitution.
 Import ListNotations.
 
 (** * The conversion judgment *)

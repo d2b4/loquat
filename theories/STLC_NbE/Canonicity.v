@@ -10,14 +10,14 @@
     9.3.4, which `STLC/Canonicity.v` derives from evaluation instead.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Typing, STLC_NbE.Conversion,
+    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Conversion,
     STLC_NbE.Normal, STLC_NbE.Normalization, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.STLC_NbE Require Import
-  Syntax Typing Conversion Normal Normalization.
+From Loquat.STLC Require Import Syntax Typing.
+From Loquat.STLC_NbE Require Import Conversion Normal Normalization.
 Import ListNotations.
 
 (** * No closed neutrals *)

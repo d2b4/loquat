@@ -52,6 +52,12 @@ Line counts are `wc -l` on 2026-10-18 and include each file's header.
 | Checker | 129: `Checker.v` | 207: `Checker.v` |
 | Total | 854 | 1515 |
 
+Since 2026-10-19 `STLC_NbE` is an extension of `STLC`: it imports
+`STLC`'s `Syntax.v`, `Typing.v`, `Safety.v`, `Substitution.v` and
+`Sigma.v`, and its own `Sigma.v` keeps only the four lemmas `STLC`
+lacks. The counts above are those of its earlier copies, which were
+the same files but for headers and imports.
+
 **Proof effort.** `STLC` was part of the bring-up batch. `STLC_NbE`
 took four batches in one day: Spec to Safe with conversion, Norm,
 Cons, and Dec. No proof got stuck. The failures were small and are

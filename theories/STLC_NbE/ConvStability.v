@@ -1,20 +1,20 @@
 (** Conversion is stable under renaming and under well-typed
     substitution, and it contains call-by-value reduction.
 
-    Source: Written here, in the order of `Substitution.v`: renaming
+    Source: Written here, in the order of `STLC/Substitution.v`: renaming
     first, then substitution. The β- and η-cases move the renaming or
     substitution past the bound variable with the σ-calculus equations
     of `Sigma.v`.
 
     System: STLC_NbE. Layer: syntactic metatheory.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Sigma, STLC_NbE.Typing,
-    STLC_NbE.Substitution, STLC_NbE.Conversion, Stdlib.
+    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
+    STLC.Substitution, STLC_NbE.Sigma, STLC_NbE.Conversion, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
-From Loquat.STLC_NbE Require Import
-  Syntax Sigma Typing Substitution Conversion.
+From Loquat.STLC Require Import Syntax Sigma Typing Substitution.
+From Loquat.STLC_NbE Require Import Sigma Conversion.
 Import ListNotations.
 
 (** * Renaming *)

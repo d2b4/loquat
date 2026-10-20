@@ -15,13 +15,13 @@
     and Impredicativity, habilitation thesis, LMU Munich, 2013).
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Typing, STLC_NbE.Normal,
-    Stdlib.
+    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Normal, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.STLC_NbE Require Import Syntax Typing Normal.
+From Loquat.STLC Require Import Syntax Typing.
+From Loquat.STLC_NbE Require Import Normal.
 Import ListNotations.
 
 (** * Typing derivations as data *)

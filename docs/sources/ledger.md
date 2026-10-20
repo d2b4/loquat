@@ -66,7 +66,9 @@ The intrinsically typed variant of STLC. All files written here on
 
 The scope-indexed variant of STLC, for the binder representation
 experiment. All files written here on 2026-10-18, following the works
-listed; no code adapted.
+listed; no code adapted. Since 2026-10-19 it extends STLC, whose
+syntax, typing, substitution and safety files it imports, and its
+copies of those files are gone.
 
 | File | Kind | Follows |
 | --- | --- | --- |
@@ -85,17 +87,15 @@ listed; no code adapted.
 The variant of STLC whose normalization is to be proved by
 normalization by evaluation, for the normalization technique
 experiment. All files written here on 2026-10-18, following the works
-listed; no code adapted.
+listed; no code adapted. Since 2026-10-19 it extends STLC, whose
+syntax, typing, substitution and safety files it imports, and its
+copies of those files are gone.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `STLC_NbE/Syntax.v` | written | As `STLC/Syntax.v`: Pierce, TAPL ch. 6, 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
-| `STLC_NbE/Typing.v` | written | As `STLC/Typing.v`: Pierce, TAPL fig. 3-1, 8-1, 9-1 |
-| `STLC_NbE/Substitution.v` | written | As `STLC/Substitution.v`: the usual stability order |
-| `STLC_NbE/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` |
+| `STLC_NbE/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v`; the equations past `subst1` and `ren S` that STLC lacks |
 | `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
 | `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
-| `STLC_NbE/Safety.v` | written | As `STLC/Safety.v`: Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2 |
 | `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991; Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995 |
 | `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch, Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2 |

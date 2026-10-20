@@ -12,16 +12,17 @@
     environment that reflects the variables.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Sigma, STLC_NbE.Typing,
-    STLC_NbE.Substitution, STLC_NbE.Conversion, STLC_NbE.Normal,
-    STLC_NbE.Semantics, STLC_NbE.LogicalRelation, Stdlib.
+    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
+    STLC.Substitution, STLC_NbE.Sigma, STLC_NbE.Conversion,
+    STLC_NbE.Normal, STLC_NbE.Semantics, STLC_NbE.LogicalRelation,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
+From Loquat.STLC Require Import Syntax Sigma Typing Substitution.
 From Loquat.STLC_NbE Require Import
-  Syntax Sigma Typing Substitution Conversion Normal Semantics
-  LogicalRelation.
+  Sigma Conversion Normal Semantics LogicalRelation.
 Import ListNotations.
 
 (** * Related environments *)

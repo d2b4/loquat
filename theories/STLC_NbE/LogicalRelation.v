@@ -12,15 +12,16 @@
     reflection and reification preserve it, by induction on types.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Sigma, STLC_NbE.Typing,
-    STLC_NbE.Substitution, STLC_NbE.Conversion, STLC_NbE.ConvStability,
-    STLC_NbE.Normal, STLC_NbE.Semantics, Stdlib.
+    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
+    STLC.Substitution, STLC_NbE.Sigma, STLC_NbE.Conversion,
+    STLC_NbE.ConvStability, STLC_NbE.Normal, STLC_NbE.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.STLC Require Import Syntax Sigma Typing Substitution.
 From Loquat.STLC_NbE Require Import
-  Syntax Sigma Typing Substitution Conversion ConvStability Normal Semantics.
+  Sigma Conversion ConvStability Normal Semantics.
 Import ListNotations.
 
 (** * The relation *)

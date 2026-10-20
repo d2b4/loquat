@@ -78,7 +78,7 @@ two together.
 | `SystemT` | nothing |
 | `STLC_Intrinsic` | nothing |
 | `STLC_Scoped` | nothing |
-| `STLC_NbE` | nothing |
+| `STLC_NbE` | `STLC`, as an extension |
 | `SystemF` | nothing |
 | `Linear` | nothing |
 | `Graded` | nothing |
@@ -95,6 +95,9 @@ two together.
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 
+`STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
+so it imports STLC's files and adds conversion, normal forms and
+normalization by evaluation.
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
 constructors that D1's lack, so every file that mentions terms is
 restated in it; the files that do not mention terms come from the

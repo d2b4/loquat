@@ -10,14 +10,14 @@
     returns a derivation in `Type` with the type.
 
     System: STLC_NbE. Layer: algorithms.
-    Dependencies: STLC_NbE.Syntax, STLC_NbE.Typing, STLC_NbE.Conversion,
+    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Conversion,
     STLC_NbE.Normal, STLC_NbE.Semantics, STLC_NbE.Normalization, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.STLC_NbE Require Import
-  Syntax Typing Conversion Normal Semantics Normalization.
+From Loquat.STLC Require Import Syntax Typing.
+From Loquat.STLC_NbE Require Import Conversion Normal Semantics Normalization.
 Import ListNotations.
 
 (** * Type equality *)

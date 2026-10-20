@@ -89,17 +89,20 @@ Print Assumptions Loquat.STLC_Scoped.Checker.has_type_dec.
 
 (** * STLC_NbE *)
 
-From Loquat.STLC_NbE Require Substitution Conversion ConvStability Safety.
+(** STLC_NbE extends STLC: its typing, its stability and its safety are
+    STLC's, listed again here for this system. *)
 
-Print Assumptions Loquat.STLC_NbE.Substitution.typing_ren.
-Print Assumptions Loquat.STLC_NbE.Substitution.typing_subst.
+From Loquat.STLC_NbE Require Conversion ConvStability.
+
+Print Assumptions Loquat.STLC.Substitution.typing_ren.
+Print Assumptions Loquat.STLC.Substitution.typing_subst.
 Print Assumptions Loquat.STLC_NbE.Conversion.conv_typed.
 Print Assumptions Loquat.STLC_NbE.ConvStability.conv_ren.
 Print Assumptions Loquat.STLC_NbE.ConvStability.conv_subst.
 Print Assumptions Loquat.STLC_NbE.ConvStability.step_conv.
-Print Assumptions Loquat.STLC_NbE.Safety.preservation.
-Print Assumptions Loquat.STLC_NbE.Safety.progress.
-Print Assumptions Loquat.STLC_NbE.Safety.type_safety.
+Print Assumptions Loquat.STLC.Safety.preservation.
+Print Assumptions Loquat.STLC.Safety.progress.
+Print Assumptions Loquat.STLC.Safety.type_safety.
 
 From Loquat.STLC_NbE Require Normalization Canonicity Checker.
 
