@@ -410,3 +410,17 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.typing_dec.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.well_typed_dec.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ty_dec.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec.
+
+(** * MLTTUniverses (D3), algorithms *)
+
+From Loquat.MLTTUniverses.Algorithmic Require ConvProperties ConvWeakening
+  TypingWeakening ConvSoundness.
+
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_det.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_tm_el.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvWeakening.algo_conv_wk.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingWeakening.algo_typing_wk.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingWeakening.algo_typing_det.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvSoundness.algo_conv_sound.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvSoundness.algo_conv_sound_ty.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvSoundness.algo_conv_sound_tm.

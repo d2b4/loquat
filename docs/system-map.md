@@ -1224,7 +1224,15 @@ Notes.
   (`Algorithmic/ConvProperties.v`, `algo_conv_tm_el`;
   `Algorithmic/ConvWeakening.v`, `algo_conv_wk`;
   `Algorithmic/TypingWeakening.v`, `algo_typing_wk`,
-  `algo_typing_det`). Their soundness, the instance and the decision
+  `algo_typing_det`). Algorithmic conversion between well-typed sides
+  is sound (`Algorithmic/ConvSoundness.v`, `algo_conv_sound`,
+  `algo_conv_sound_ty`, `algo_conv_sound_tm`), as `inhabited`
+  statements, by one induction rather than D2's Type-valued bundled
+  invariants: a neutral's inferred type is convertible to its given
+  types by uniqueness of types (`TypingProperties/TypeUniqueness.v`,
+  `type_uniq`), which holds since D3's universes are cumulative by
+  lifts, not subsumption, so D3 needs no structural neutral
+  conversion. Soundness of typing, the instance and the decision
   procedures remain, so the cell stays `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and

@@ -549,6 +549,10 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.ConvCtx.stability1.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.ConvCtx.conv_ctx_trans.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.ConvCtx.idElimMotiveCtxConv.
 
+From Loquat.MLTTUniverses.TypingProperties Require TypeUniqueness.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeUniqueness.type_uniq.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.
