@@ -207,7 +207,8 @@ Print Assumptions Loquat.Fuzz.Checker.check_dec.
 
 (** * NumFuzz *)
 
-From Loquat.NumFuzz Require Weakening Substitution Safety Normalization.
+From Loquat.NumFuzz Require Weakening Substitution Safety Normalization
+  Fundamental Bound.
 
 Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken_at.
 Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken.
@@ -220,6 +221,9 @@ Print Assumptions Loquat.NumFuzz.Safety.step_deterministic.
 Print Assumptions Loquat.NumFuzz.Normalization.fundamental.
 Print Assumptions Loquat.NumFuzz.Normalization.normalization.
 Print Assumptions Loquat.NumFuzz.Normalization.normalization_mon.
+Print Assumptions Loquat.NumFuzz.Fundamental.metric_preservation.
+Print Assumptions Loquat.NumFuzz.Bound.error_soundness.
+Print Assumptions Loquat.NumFuzz.Bound.error_sensitivity.
 
 (** * Cost *)
 

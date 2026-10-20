@@ -114,7 +114,8 @@ vectors over them, which Graded defined and Fuzz restated for its
 sensitivities until 2026-10-20, and the vectors at an index that
 Graded's usage substitution and NumFuzz's substitution share.
 `NumFuzz` imports Fuzz's sensitivities, `Fuzz/Grade.v` and their
-semiring instance in `Fuzz/Sensitivity.v`, rather than restating them.
+semiring instance in `Fuzz/Sensitivity.v`, and the weighted sums of
+distances in `Fuzz/Metric.v`, rather than restating them.
 `LibRen` holds the lifting of a renaming of de Bruijn indices under a
 binder, and its extensionality, which nine systems with unscoped terms
 stated alike until 2026-10-20.

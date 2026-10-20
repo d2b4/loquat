@@ -109,7 +109,7 @@ Notes.
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
 | Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | present (sensitivity inference) |
-| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | present (preservation, progress, determinism) | present (weak, CBV, Tait) | n/a | absent | absent |
+| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | present (preservation, progress, determinism) | present (weak, CBV, Tait) | n/a | present (error soundness, binary logical relation) | absent |
 
 Notes.
 - Bound is the resource property. For the linear and graded calculi,
@@ -141,10 +141,11 @@ Notes.
   rounding error, over let-normal terms. The numbers, the operations
   and the rounding function are parameters, as in the paper, so the
   headline theorems stay closed without Flocq (owner decision,
-  backlog, 2026-10-19). The paper's error soundness (Corollary 4.20,
-  p. 22) needs only a metric on numbers in which the operations have their typed
-  sensitivity and rounding stays within its bound, not IEEE
-  arithmetic. A concrete rounding model can be its own row later.
+  backlog, 2026-10-19). Its Bound is the paper's error soundness
+  (Corollary 4.20, p. 22), by a binary logical relation between the
+  ideal and the rounded run instead of the paper's metric semantics,
+  over a metric on numbers given as a relation with its laws. A
+  concrete rounding model can be its own row later.
 - NumFuzz's typing is one judgment over types and a sensitivity
   vector, not Fuzz's two, since the error bound of a sequence depends
   on a sensitivity; its reduction always rounds, with a given function

@@ -1,7 +1,8 @@
 (** Distances for the metric preservation of Fuzz: the distance between
     two rationals bounded by a sensitivity, and the weighted sum of a
     sensitivity vector against a vector of distances, which bounds how
-    far apart a term's two instances may be.
+    far apart a term's two instances may be. NumFuzz's error soundness
+    uses the weighted sums too, with two identities of grades here.
 
     Source: Written here, following the metric on the reals and the
     scaled sums of distances in the metric preservation theorem of
@@ -120,4 +121,29 @@ Lemma dot_var n g d x :
   (x < n)%nat -> vle (vunit x) g -> gle (d x) (dot n g d).
 Proof.
   intros Hx Hle. rewrite <- (dot_unit n x d Hx). now apply dot_mono.
+Qed.
+
+(** A variable used at least once weighs at most the whole sum. *)
+Lemma dot_var1 n g d x :
+  (x < n)%nat -> gle gone (g x) -> gle (d x) (dot n g d).
+Proof.
+  intros Hx Hg. apply dot_var; [exact Hx |]. intros y.
+  unfold Grades.vunit. destruct (Nat.eqb_spec y x) as [-> | _];
+    [exact Hg | apply le_zero].
+Qed.
+
+(** * Grade identities *)
+
+Lemma mul_inf s : s <> gzero -> gmul s inf = inf.
+Proof.
+  destruct s as [a|]; [| reflexivity]. intros Hs. cbn.
+  destruct (is_zero a) eqn:E; [| reflexivity].
+  apply is_zero_spec in E. subst. contradiction.
+Qed.
+
+Lemma add_shuffle a b c e :
+  gadd (gadd (gadd a b) c) e = gadd (gadd a c) (gadd b e).
+Proof.
+  rewrite <- !add_assoc. f_equal.
+  rewrite !add_assoc, (add_comm b c). reflexivity.
 Qed.
