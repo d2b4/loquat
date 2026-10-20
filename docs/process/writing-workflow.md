@@ -5,10 +5,13 @@ These steps add a system, or one property of an existing system.
 1. **Read the source.** For a textbook result, read the statement and
    the proof sketch. For an adapted development, read the files at a
    pinned commit, from a read-only checkout outside the repository, and
-   record the commit in the ledger.
+   record the commit in the system's ledger file under
+   `docs/sources/ledger/`.
 2. **Write the header first.** Create `theories/<System>/<File>.v` with
    the header docstring that `docs/standards/file-layout.md` describes,
-   and add its ledger row. dune finds the file without a listing.
+   and add its row to the system's file under `docs/sources/ledger/`
+   (a new system gets a new file, listed in `docs/sources/ledger.md`).
+   dune finds the file without a listing.
 3. **Specification before metatheory.** For a new system, write syntax,
    typing and reduction or equality, with an `Example` for each
    judgment, and compile before stating any theorem.

@@ -1,0 +1,85 @@
+# Source ledger: MLTTTarget
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## MLTTTarget
+
+D5, the target: D4 with unit, booleans and binary sums. Its Spec is
+D3's, restated in `MLTTTarget/` with the new formers, so it is adapted
+from LogRel-Coq at `9ca549d553bd41a6c00efb0655d23fa9a8dabd48`, MIT,
+notice in `licenses/LogRel-Coq.txt`, as D3's files adapt it; unit,
+booleans, sums and their codes are written here. D4's context of
+axioms is restated over D5's terms, written here following the HoTT
+book (Univalent Foundations Program, 2013), as for D4. D1's files that do not
+mention terms are imported from `LibLogRel`, as for D3.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `MLTTTarget/AutoSubst/Ast.v` | adapted | `MLTTUniverses/AutoSubst/Ast.v` [1] |
+| `MLTTTarget/AutoSubst/AstSubst.v` | adapted | `MLTTUniverses/AutoSubst/AstSubst.v`, from the same file; the cases of the new constructors written here |
+| `MLTTTarget/AutoSubst/AstExt.v` | adapted | `MLTTUniverses/AutoSubst/AstExt.v`, from the same file; the cases of the new constructors written here |
+| `MLTTTarget/AutoSubst/AstComp.v` | adapted | `MLTTUniverses/AutoSubst/AstComp.v`, from the same file; the cases of the new constructors written here |
+| `MLTTTarget/AutoSubst/AstCompSubst.v` | adapted | `MLTTUniverses/AutoSubst/AstCompSubst.v`, from the same file; the cases of the new constructors written here |
+| `MLTTTarget/AutoSubst/AstLaws.v` | adapted | `MLTTUniverses/AutoSubst/AstLaws.v`, from the same file; the cases of the new constructors written here |
+| `MLTTTarget/AutoSubst/AstNotations.v` | adapted | `MLTTUniverses/AutoSubst/AstNotations.v`, from the same file |
+| `MLTTTarget/AutoSubst/Extra.v` | adapted | `MLTTUniverses/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [2] |
+| `MLTTTarget/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
+| `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
+| `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [4] |
+| `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file [5] |
+| `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here |
+| `MLTTTarget/Syntax/Weakening.v` | adapted | `MLTTUniverses/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` |
+| `MLTTTarget/Syntax/WeakeningSimpl.v` | adapted | `MLTTUniverses/Syntax/WeakeningSimpl.v`, from the same file |
+| `MLTTTarget/Syntax/WeakeningLemmas.v` | adapted | `MLTTUniverses/Syntax/WeakeningLemmas.v`, from the same file; `wk_boolElim` and `wk_sumElim` written here |
+| `MLTTTarget/Syntax/UntypedReduction.v` | adapted | `MLTTUniverses/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d` [6] |
+| `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here |
+| `MLTTTarget/Syntax/All.v` | adapted | `MLTTUniverses/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
+| `MLTTTarget/DeclarativeTyping.v` | adapted | `MLTTUniverses/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [7] |
+| `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file [8] |
+| `MLTTTarget/DeclarativeInduction.v` | adapted | `MLTTUniverses/DeclarativeInduction.v`, from the same file [9] |
+| `MLTTTarget/Examples.v` | written | `MLTTUniverses/Examples.v`, unchanged but for its imports [10] |
+| `MLTTTarget/ExamplesUniverses.v` | written | `MLTTUniverses/ExamplesUniverses.v`, unchanged but for its imports |
+| `MLTTTarget/ExamplesUnitBoolSum.v` | written | The rules of unit, booleans, sums and their codes in `MLTTTarget/DeclarativeTyping.v` |
+| `MLTTTarget/GenericTyping.v` | adapted | `MLTTUniverses/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [11] |
+| `MLTTTarget/GenericTypingProperties.v` | adapted | `MLTTUniverses/GenericTypingProperties.v`, from the same file [12] |
+| `MLTTTarget/GenericTypingBundle.v` | adapted | `MLTTUniverses/GenericTypingBundle.v`, from the same file [13] |
+| `MLTTTarget/GenericTypingRenToWk.v` | adapted | `MLTTUniverses/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
+| `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file [14] |
+| `MLTTTarget/GenericDerived.v` | adapted | `MLTTUniverses/GenericDerived.v`, from the same file |
+| `MLTTTarget/GenericDerivedComp.v` | adapted | `MLTTUniverses/GenericDerivedComp.v`, from the same file |
+| `MLTTTarget/GenericDeterminism.v` | adapted | `MLTTUniverses/GenericDeterminism.v`, from the same file |
+| `MLTTTarget/GenericAll.v` | adapted | `MLTTUniverses/GenericAll.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` |
+| `MLTTTarget/TypingProperties/WeakeningCases.v` | adapted | `MLTTUniverses/TypingProperties/WeakeningCases.v` [15] |
+| `MLTTTarget/TypingProperties/WeakeningCasesUniv.v` | written | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/WeakeningCasesSum.v` | written | The cases of `typing_wk` for booleans and sums [16] |
+| `MLTTTarget/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file [17] |
+| `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file |
+| `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v`, from the same file [18] |
+| `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit |
+| `MLTTTarget/Axioms.v` | written | `MLTTUnivalence/Axioms.v`, restated over D5's terms: HoTT book sections 3.5 and 4.4 and Theorem 5.8.4 |
+| `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface |
+| `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
+| `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `MLTTTarget/AutoSubst/Ast.v`: from LogRel-Coq `theories/AutoSubst/Ast.v` at `9ca549d` (generated by Autosubst 2); unit, booleans, sums and their codes written here in the same form
+2. `MLTTTarget/AutoSubst/Extra.v`: the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19
+3. `MLTTTarget/Notations.v`: the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class`
+4. `MLTTTarget/Syntax/NormalForms.v`: the normal forms of unit, booleans and sums, `isBool` and `isSum` written here
+5. `MLTTTarget/Syntax/NormalFormsCanonical.v`: the canonical forms and destructors of booleans and sums written here
+6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here
+7. `MLTTTarget/DeclarativeTyping.v`: the rules of unit (with η), booleans, sums and their codes written here
+8. `MLTTTarget/DeclarativeInstances.v`: the neutral conversion of the eliminators of booleans and sums written here
+9. `MLTTTarget/DeclarativeInduction.v`: the generation data of the new formers and `sum_ty_inv` written here
+10. `MLTTTarget/Examples.v`: since 2026-10-20 the examples of the universes are in `ExamplesUniverses.v`
+11. `MLTTTarget/GenericTyping.v`: since 2026-10-19 the bundled judgments, the reductions to weak-head normal form, reduction at a class, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v`; since 2026-10-19 the well-typed functions and pairs in weak-head normal form are in `LibLogRel/WellTypedForms.v`, and this file gives the term formers they take as instances of `LibLogRel/TermFormers.v`
+12. `MLTTTarget/GenericTypingProperties.v`: the fields of unit, booleans, sums and their codes written here; since 2026-10-19 `WfContextProperties` is in `LibLogRel/GenericProperties.v`
+13. `MLTTTarget/GenericTypingBundle.v`: the neutral conversion and reductions of the eliminators of booleans and sums, and the reductions of decoding and lifts of the new codes, written here
+14. `MLTTTarget/GenericConsequences.v`: since 2026-10-19 `well_typed_well_formed` and `well_formed_well_typed` are in `LibLogRel/GenericJudgments.v`; the meta-conversion lemmas are in `LibLogRel/GenericProperties.v`
+15. `MLTTTarget/TypingProperties/WeakeningCases.v`: from LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`
+16. `MLTTTarget/TypingProperties/WeakeningCasesSum.v`: in the form of the cases of LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d`
+17. `MLTTTarget/TypingProperties/DeclarativeProperties.v`: the cases of unit, booleans, sums and their codes written here
+18. `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v`: the fields of unit, booleans, sums and their codes written here
+19. `MLTTTarget/AxiomsWeakening.v`: where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D5

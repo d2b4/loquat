@@ -25,7 +25,8 @@ work by others, and each file's header credits the work it follows.
 - To add a system or a proof: read `docs/standards/README.md` (the
   rules) and `docs/process/writing-workflow.md` (the steps), then the
   file headers in the system's directory.
-- To find where a file came from: `docs/sources/ledger.md`.
+- To find where a file came from: `docs/sources/ledger.md`, the index
+  of one ledger file per system under `docs/sources/ledger/`.
 - To compare techniques: `docs/experiments/`. Systems may differ in
   binder representation and proof technique (`docs/vision.md`,
   "Discovery over uniformity").
@@ -50,7 +51,7 @@ work by others, and each file's header credits the work it follows.
   on no axioms (`Print Assumptions` reports "Closed under the global
   context"); `make verify` checks this.
 - Every new `.v` file needs a `(** ... *)` header and a row in
-  `docs/sources/ledger.md`; dune builds every `.v` file under
+  its system's file under `docs/sources/ledger/`; dune builds every `.v` file under
   `theories/`, so it needs no list entry. The header
   credits its source ("Written here, following …" or "Adapted from …")
   and names its system, dependencies and license

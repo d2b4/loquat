@@ -1,0 +1,296 @@
+# Source ledger: systems of map sections 1 to 5 and their libraries
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## STLC
+
+Simply typed λ-calculus with booleans. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC/Syntax.v` | written | Pierce, TAPL ch. 6 (indices), 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `STLC/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1 |
+| `STLC/Substitution.v` | written | The usual stability order, as in MetaRocq's PCUIC |
+| `STLC/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `STLC/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `STLC/Sigma.v` | written | σ-calculus composition laws |
+| `STLC/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `STLC/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
+
+## SystemT
+
+Gödel's System T with products and sums. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `SystemT/Syntax.v` | written | Gödel 1958; Harper, PFPL ch. 9–11; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `SystemT/Typing.v` | written | Harper, PFPL ch. 9–11, statics and eager dynamics |
+| `SystemT/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `SystemT/Safety.v` | written | Harper, PFPL ch. 9; Wright and Felleisen 1994 |
+| `SystemT/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm, as in `STLC/Determinism.v` |
+| `SystemT/Sigma.v` | written | σ-calculus composition laws, stated for pointwise-equal composites |
+| `SystemT/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `SystemT/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `SystemT/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
+
+## STLC_Intrinsic
+
+The intrinsically typed variant of STLC. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_Intrinsic/Syntax.v` | written | Pierce, TAPL ch. 8–9 [1] |
+| `STLC_Intrinsic/Safety.v` | written | Pierce, TAPL fig. 8-1, 9-1 and thm. 9.3.5; preservation by construction as in Altenkirch and Reus, CSL 1999 |
+| `STLC_Intrinsic/Sigma.v` | written | σ-calculus composition laws, stated for pointwise-equal composites |
+| `STLC_Intrinsic/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm; Hedberg 1998 for the dependent-pair equalities |
+| `STLC_Intrinsic/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `STLC_Intrinsic/Checker.v` | written | Pierce, TAPL ch. 10; elaboration into typed terms as in Altenkirch and Reus, CSL 1999 |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `STLC_Intrinsic/Syntax.v`: Altenkirch and Reus, CSL 1999; Benton, Hur, Kennedy and McBride, JAR 2012; σ-calculus of Abadi, Cardelli, Curien and Lévy
+
+## STLC_Scoped
+
+The scope-indexed variant of STLC, for the binder representation
+experiment. All files written here on 2026-10-18, following the works
+listed; no code adapted. Since 2026-10-19 it extends STLC, whose
+syntax, typing, substitution and safety files it imports, and its
+copies of those files are gone.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_Scoped/Syntax.v` | written | Pierce, TAPL ch. 8–9 [1] |
+| `STLC_Scoped/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1, with contexts as functions on the scope |
+| `STLC_Scoped/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `STLC_Scoped/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `STLC_Scoped/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `STLC_Scoped/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` |
+| `STLC_Scoped/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Scoped/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
+| `STLC_Scoped/Checker.v` | written | Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000 |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `STLC_Scoped/Syntax.v`: well-scoped de Bruijn terms of Bird and Paterson, JFP 1999, and Altenkirch and Reus, CSL 1999; σ-calculus of Abadi, Cardelli, Curien and Lévy
+
+## STLC_NbE
+
+The variant of STLC whose normalization is to be proved by
+normalization by evaluation, for the normalization technique
+experiment. All files written here on 2026-10-18, following the works
+listed; no code adapted. Since 2026-10-19 it extends STLC, whose
+syntax, typing, substitution and safety files it imports, and its
+copies of those files are gone.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `STLC_NbE/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` [1] |
+| `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
+| `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991 [2] |
+| `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch [3] |
+| `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Canonicity.v` | written | Canonicity from normal forms, as in Abel, habilitation thesis, 2013; canonical forms of Pierce, TAPL lemma 9.3.4 |
+| `STLC_NbE/Checker.v` | written | As `STLC/Checker.v`: Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000; synthesis returns a derivation |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `STLC_NbE/Sigma.v`: the equations past `subst1` and `ren S` that STLC lacks
+2. `STLC_NbE/Semantics.v`: Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995
+3. `STLC_NbE/LogicalRelation.v`: Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2
+
+## SystemF
+
+Church-style System F. All files written here on 2026-10-18, following
+the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `SystemF/Syntax.v` | written | Girard 1972; Reynolds 1974 [1] |
+| `SystemF/TypeSigma.v` | written | σ-calculus composition laws for types, stated for pointwise-equal composites |
+| `SystemF/Typing.v` | written | Pierce, TAPL fig. 23-1, with shifted contexts for de Bruijn type variables |
+| `SystemF/Substitution.v` | written | Type substitution, then term renaming and substitution, as in `SystemT/Substitution.v` |
+| `SystemF/Safety.v` | written | Pierce, TAPL sec. 23.5; Wright and Felleisen 1994 |
+| `SystemF/TermSigma.v` | written | σ-calculus composition laws for terms with two sorts of variable |
+| `SystemF/LogicalRelation.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14, in a call-by-value form |
+| `SystemF/Normalization.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
+| `SystemF/Consistency.v` | written | Reynolds, IFIP 1983 (parametricity); Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
+| `SystemF/Checker.v` | written | Pierce, TAPL ch. 10 and 23 |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `SystemF/Syntax.v`: Pierce, TAPL ch. 23; de Bruijn 1972 for both sorts, as in the POPLmark challenge; σ-calculus of Abadi, Cardelli, Curien and Lévy
+
+## Linear
+
+The multiplicative linear λ-calculus. All files written here on
+2026-10-18, following the works listed.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Linear/Syntax.v` | written | Girard 1987; Abramsky 1993; Walker, ATTAPL ch. 1; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `Linear/Sigma.v` | written | σ-calculus composition laws, as in `SystemT/Sigma.v` |
+| `Linear/Typing.v` | written | Walker, ATTAPL ch. 1 (context splitting), multiplicative fragment |
+| `Linear/Contexts.v` | written | Walker, ATTAPL ch. 1; insertion at an index written here |
+| `Linear/Substitution.v` | written | Walker, ATTAPL ch. 1 (substitution lemma), at a de Bruijn index |
+| `Linear/Safety.v` | written | Walker, ATTAPL ch. 1; Wright and Felleisen 1994 |
+| `Linear/Bound.v` | written | Walker, ATTAPL ch. 1 (exact usage); Girard 1987 (multiplicative cut elimination shrinks proofs) |
+| `Linear/Normalization.v` | written | Girard 1987, by the size decrease of `Linear/Bound.v` |
+| `Linear/Checker.v` | written | Hodas and Miller 1994 (input/output contexts); Walker, ATTAPL ch. 1 |
+
+## Graded
+
+The graded λ-calculus over a semiring of grades. All files written here
+on 2026-10-18, following the works listed; `graded-type-theory` is
+followed, not adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Graded/Semiring.v` | written | McBride 2016; Atkey, LICS 2018 [1] |
+| `Graded/Syntax.v` | written | Orchard, Liepelt and Eades, ICFP 2019 [2] |
+| `Graded/Typing.v` | written | Orchard, Liepelt and Eades, ICFP 2019; Pierce, TAPL ch. 9 |
+| `Graded/Usage.v` | written | The usage relation of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
+| `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
+| `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `Graded/Sigma.v` | written | σ-calculus composition laws, as in `SystemT/Sigma.v` |
+| `Graded/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Graded/UsageSubst.v` | written | The substitution lemma for usage of Atkey, LICS 2018, and of `graded-type-theory` [3] |
+| `Graded/Bound.v` | written | The usage subject reduction of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
+| `Graded/UsageInference.v` | written | The usage inference of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023) |
+| `Graded/Checker.v` | written | The checker of `STLC/Checker.v`, with the usage inference of `Graded/UsageInference.v` |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `Graded/Semiring.v`: Orchard, Liepelt and Eades, ICFP 2019; the record and vectors it exports are in `LibGrades/Grades.v`
+2. `Graded/Syntax.v`: grades on terms as in `graded-type-theory`; σ-calculus of Abadi, Cardelli, Curien and Lévy
+3. `Graded/UsageSubst.v`: at an index as in `Linear/Substitution.v`
+
+## Fuzz
+
+The terminating core of Fuzz, the sensitivity calculus. All files
+written here on 2026-10-18, following the paper; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Fuzz/Grade.v` | written | Sensitivities of Reed and Pierce, ICFP 2010, over the standard library's canonical rationals `Qc` |
+| `Fuzz/Syntax.v` | written | Reed and Pierce, ICFP 2010 (core without recursive types or sums); σ-calculus as in `Graded/Syntax.v` |
+| `Fuzz/Typing.v` | written | Reed and Pierce, ICFP 2010; typing apart from sensitivity as in `Graded/Typing.v`; Pierce, TAPL ch. 9 |
+| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v` [1] |
+| `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
+| `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
+| `Fuzz/Sigma.v` | written | σ-calculus composition laws, as in `Graded/Sigma.v` |
+| `Fuzz/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Fuzz/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Fuzz/Metric.v` | written | The metric on numbers and the scaled sums of distances of Reed and Pierce, ICFP 2010 |
+| `Fuzz/Relation.v` | written | The metric relation of Reed and Pierce, ICFP 2010, without step indices |
+| `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 |
+| `Fuzz/SensInference.v` | written | The usage inference of `graded-type-theory`, as in `Graded/UsageInference.v` |
+| `Fuzz/Checker.v` | written | The checker of `Graded/Checker.v` |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `Fuzz/Sensitivity.v`: sensitivities as an instance of `LibGrades/Grades.v`, whose vectors it uses
+
+## Cost
+
+The λ-calculus with a cost monad and step counting. All files written
+here on 2026-10-18, following the papers; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Cost/Syntax.v` | written | Moggi, I&C 1991; the annotated monad of Danielsson, POPL 2008 [1] |
+| `Cost/Typing.v` | written | Danielsson, POPL 2008 (annotations bound ticks, may be weakened); Pierce, TAPL ch. 9 |
+| `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
+| `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008 |
+| `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008 |
+| `Cost/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
+| `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types after Lindley and Stark, TLCA 2005 |
+| `Cost/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization), as in `STLC/Canonicity.v`; added 2026-10-20 |
+| `Cost/Patterns.v` | written | Patterns of types with grades exact or bounded below [2] |
+| `Cost/Checker.v` | written | Pierce, TAPL ch. 10 and 16 (synthesis, minimal types, the meet of conditional branches); added 2026-10-20 |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `Cost/Syntax.v`: graded monads after Katsumata, POPL 2014; `bind` carries the type it binds since 2026-10-20
+2. `Cost/Patterns.v`: and their intersection, in the part of the meet of Pierce, TAPL ch. 16; added 2026-10-20
+
+## AARA
+
+Amortized resource analysis with linear potential, for a first-order
+language. All files written here on 2026-10-18, following the papers;
+no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `AARA/Syntax.v` | written | Hofmann and Jost, POPL 2003; Hoffmann, Aehlig and Hofmann, POPL 2011; de Bruijn operations as in `Linear/Syntax.v` |
+| `AARA/Typing.v` | written | The linear potential typing of Hofmann and Jost, POPL 2003, as presented by Hoffmann, Aehlig and Hofmann, POPL 2011 |
+| `AARA/Contexts.v` | written | The share relation of Hoffmann, Aehlig and Hofmann, POPL 2011; insertion as in `Linear/Contexts.v` |
+| `AARA/Substitution.v` | written | Additivity of potential under sharing (Hoffmann, Aehlig and Hofmann, POPL 2011), for substitution of closed values |
+| `AARA/Safety.v` | written | Soundness of Hofmann and Jost, POPL 2003, proved by preservation; Wright and Felleisen 1994 |
+| `AARA/Bound.v` | written | The soundness theorem of Hofmann and Jost, POPL 2003, for every finite reduction sequence |
+| `AARA/Sharing.v` | written | Enumeration of the share relation of Hoffmann, Aehlig and Hofmann, POPL 2011 |
+| `AARA/Checker.v` | written | The checker of `STLC/Checker.v`, searching sharings and divisions of the bound |
+
+## Session
+
+Binary session types as classical processes. All files written here on
+2026-10-18, following the papers; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `Session/Syntax.v` | written | Wadler, Propositions as Sessions, ICFP 2012 (multiplicative and additive fragment); Caires and Pfenning, CONCUR 2010 |
+| `Session/Typing.v` | written | The typing and cut reductions of Wadler, ICFP 2012, with contexts of endpoints split as in `Linear/Typing.v` |
+| `Session/Contexts.v` | written | The splitting facts of `Linear/Contexts.v`, for contexts that are functions |
+| `Session/Renaming.v` | written | Exchange and weakening for Wadler, ICFP 2012; linearity of the typing |
+| `Session/Safety.v` | written | Preservation by cut reduction (Wadler, ICFP 2012); session fidelity of Caires and Pfenning, CONCUR 2010 |
+| `Session/Progress.v` | written | Deadlock freedom as the top-level step of cut elimination (Wadler, ICFP 2012 [1] |
+| `Session/Checker.v` | written | The checker of `STLC/Checker.v`, splitting by free channels (linearity of the typing of Wadler, ICFP 2012) |
+| `Session/RenamingSteps.v` | written | Renaming commutes with the cut reductions of Wadler, ICFP 2012, for well-typed processes |
+| `Session/Hereditary.v` | written | A height-indexed hereditary normalization predicate for the top-level cut elimination of Wadler [2] |
+| `Session/Normalization.v` | written | Top-level cut elimination (Wadler, ICFP 2012) [3] |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `Session/Progress.v`: Caires and Pfenning, CONCUR 2010); the two-valued model of classical linear logic
+2. `Session/Hereditary.v`: ICFP 2012, closed under renaming
+3. `Session/Normalization.v`: every well-typed process reduces to one that is not a cut, by induction on the cut type and the heights
+
+## LibSteps
+
+The library of facts about reduction sequences that hold for any
+reduction relation, shared by STLC, SystemT, STLC_Intrinsic,
+STLC_Scoped, SystemF, Graded, Fuzz and Cost, and since 2026-10-20
+by Session. Written here on
+2026-10-19 from the eight systems' identical copies; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.) [1] |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `LibSteps/Steps.v`: transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v`; `steps_step_value` for a deterministic relation, proved once for the `Determinism.v` of SystemT, Cost, Graded and Fuzz
+
+## LibGrades
+
+The library of preordered semirings of grades and grade vectors,
+shared by Graded and Fuzz. Written here on 2026-10-20, moved from
+`Graded/Semiring.v`, whose vectors Fuzz had restated; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibGrades/Grades.v` | written | McBride 2016; Atkey, LICS 2018 [1] |
+
+Notes, continuing the Follows cell of the row marked with their number:
+
+1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files

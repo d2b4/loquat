@@ -6,7 +6,7 @@ Before a commit to `main`:
   assumption audit.
 - Each new or changed `.v` file's header credits the work it follows
   or adapts, names its system and dependencies, and matches its ledger
-  row.
+  row, in its system's file under `docs/sources/ledger/`.
 - Each new judgment has an `Example`.
 - Each new headline theorem is in its audit file (`audit/Assumptions.v`,
   `audit/Dependent.v` or `audit/DependentDec.v`).

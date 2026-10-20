@@ -56,7 +56,8 @@ On 2026-10-18 the collection holds two systems: the simply typed
 and sums (`theories/SystemT/`). The
 [system map](docs/system-map.md) is kept current: it records what is
 proved about each system and which systems are planned.
-`docs/sources/ledger.md` has the provenance of every file.
+`docs/sources/ledger.md` indexes the provenance of every file, kept in
+one file per system under `docs/sources/ledger/`.
 
 ## License
 

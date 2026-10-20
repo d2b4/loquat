@@ -20,6 +20,7 @@ experiments in
 | Which licenses apply, and the gate for new sources | [licensing.md](licensing.md) | Partly (header line, notice files) |
 
 When a rule and an adapted source conflict, the rule wins inside
-`theories/`, and the ledger row (`docs/sources/ledger.md`) records how
+`theories/`, and the ledger row (in `docs/sources/ledger/`, indexed by
+`docs/sources/ledger.md`) records how
 the source differed. Conventions and guidance yield to the source
 instead: an adapted file keeps the source's names and binders.
