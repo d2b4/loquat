@@ -909,7 +909,11 @@ Notes.
   `escape`, `escapeTm`). The relation is cumulative: what holds at a
   level holds at every higher one with the same term relation
   (`LogicalRelation/Cumulativity.v`, `LogRel_cumu`), as McTT proves
-  it, which the lifts of codes need. Its other properties and the
+  it, which the lifts of codes need. It is irrelevant: two derivations
+  with the same left type, at any levels, have equivalent term
+  relations, so reducibly equal terms stay so at every level at which
+  their type is reducible (`LogicalRelation/Irrelevance.v`,
+  `LogRel_irrel`, `RedTmEq_level`). Its other properties and the
   fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
