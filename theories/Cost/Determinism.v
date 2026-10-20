@@ -8,11 +8,13 @@
     `Fuzz/Determinism.v`.
 
     System: Cost. Layer: syntactic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, Stdlib.
+    Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations Arith.
+From Loquat.LibSteps Require Steps.
 From Loquat.Cost Require Import Syntax Typing Safety.
 Import ListNotations.
 
@@ -68,10 +70,8 @@ Proof. induction 1; eauto using preservation. Qed.
 Lemma steps_step_value t t' v :
   step t t' -> steps t v -> value v -> steps t' v.
 Proof.
-  intros Hs Hv Hval. inversion Hv; subst.
-  - exfalso. eapply value_no_step; eauto.
-  - match goal with H : step t ?y |- _ =>
-      rewrite (step_deterministic _ _ _ Hs H); assumption end.
+  apply Steps.steps_step_value;
+    [exact step_deterministic | exact value_no_step].
 Qed.
 
 (** * Execution sequences *)

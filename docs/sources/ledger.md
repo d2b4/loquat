@@ -239,7 +239,7 @@ STLC_Scoped, SystemF, Graded, Fuzz and Cost. Written here on
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.): transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v` |
+| `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.): transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v`; `steps_step_value` for a deterministic relation, proved once for the `Determinism.v` of SystemT, Cost, Graded and Fuzz |
 
 ## LibGrades
 

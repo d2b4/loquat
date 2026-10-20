@@ -1190,16 +1190,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **`steps_step_value` is restated in four systems** (review of
-  section 3, 2026-10-20). The lemma that a step out of a term that
-  reaches a value still reaches it, proved by the same four lines from
-  `step_deterministic` and `value_no_step`, appears in the
-  `Determinism.v` of SystemT, Cost, Graded and Fuzz, with
-  `steps_step`, one constructor of `clos_refl_trans_1n`, beside it. It
-  holds of any deterministic relation whose values do not step, so it
-  can live in `LibSteps` with those two facts as hypotheses. Each Tait
-  proof of a later call-by-value system would copy it again. Fix: add
-  it to `LibSteps/Steps.v`, generic in the relation and in the
-  predicate on values, and replace the four copies with uses of it,
-  keeping each system's `steps_step_value` name only if its `eauto
-  using` hints need it.
+None open.
