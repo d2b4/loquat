@@ -900,8 +900,13 @@ Notes.
   rather than from a fundamental lemma as in D1 and D2 (decided
   2026-10-19 by the batch that wrote it); the lemmas on well-typed
   substitutions are in `TypingProperties/SubstitutionBasics.v`.
-  Functionality in convertible substitutions, which D2 states with it,
-  waits on D3's logical relation.
+  Functionality in convertible substitutions follows from the
+  fundamental lemma at the declarative instance: convertible
+  substitutions are related by every validity relation of their
+  context, so types, terms and conversions under them give
+  conversions, as `inhabited` statements since the relation is in
+  `Prop` (`TypingProperties/SubstitutionConv.v`, `VCtx_ConvSubst`,
+  `typing_subst_conv`, with single substitution `typing_subst1_conv`).
 - D3 has a universe `U j` for every `j` and no impredicative sort, but
   its metatheory takes the McTT route (owner decision, backlog,
   2026-10-19): a PER model with `per_univ_elem` by well-founded
@@ -1133,9 +1138,9 @@ Notes.
   common one by cumulativity, and terms of a decoding are brought to
   the decoded code's level (`Fundamental/Definitions.v`,
   `VTmEq_El_level`); the cases are `Fundamental/CasesTyping.v`,
-  `CasesConv.v`, `CasesConvSigId.v` and `CasesConvCodes.v`. Safe,
-  Norm and functionality of substitution in convertible substitutions
-  are still to be derived from it, at the declarative instance.
+  `CasesConv.v`, `CasesConvSigId.v` and `CasesConvCodes.v`. It gives
+  Stab's functionality in convertible substitutions (above); Safe and
+  Norm are still to be derived from it.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

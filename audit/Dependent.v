@@ -497,6 +497,11 @@ From Loquat.MLTTUniverses.Fundamental Require Fundamental.
 
 Print Assumptions Loquat.MLTTUniverses.Fundamental.Fundamental.Fundamental.
 
+From Loquat.MLTTUniverses.TypingProperties Require SubstitutionConv.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst_conv.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst1_conv.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.

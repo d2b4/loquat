@@ -818,6 +818,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Fundamental/CasesConvSigId.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for conversion of terms of Σ and identity types |
 | `MLTTUniverses/Fundamental/CasesConvCodes.v` | written | the cases for conversion of codes and their lifts, new with D3's universes, in the shape of LogRel-Coq `theories/Fundamental.v` at `9ca549d` |
 | `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations |
+| `MLTTUniverses/TypingProperties/SubstitutionConv.v` | adapted | LogRel-Coq at `9ca549d`: `Fundamental_subst_conv` in `theories/Fundamental.v`, rewritten for D3's validity as `VCtx_ConvSubst`; `_typing_subst` in `theories/TypingProperties/Substitution.v`; `subst_refl` and `typing_subst1` in `theories/TypingProperties/SubstConsequences.v`; conclusions stated as `inhabited` |
 
 ## MLTTUnivalence
 
