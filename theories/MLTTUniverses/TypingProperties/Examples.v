@@ -11,7 +11,7 @@
     System: MLTTUniverses. Layer: syntactic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
     MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.Examples,
+    MLTTUniverses.Examples, MLTTUniverses.ExamplesUniverses,
     MLTTUniverses.TypingProperties.DeclarativeProperties,
     MLTTUniverses.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
@@ -20,7 +20,7 @@
 From Stdlib Require Import ssreflect.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping DeclarativeTyping
-  DeclarativeInstances Examples.
+  DeclarativeInstances Examples ExamplesUniverses.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
   WeakDeclarativeInstance.
 Import DeclarativeTypingData.

@@ -266,7 +266,8 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_ty_clos
 
 (** * MLTTUniverses (D3) *)
 
-From Loquat.MLTTUniverses Require Syntax.All DeclarativeInduction Examples.
+From Loquat.MLTTUniverses Require Syntax.All DeclarativeInduction
+  ExamplesUniverses.
 
 Print Assumptions Loquat.MLTTUniverses.Syntax.NormalForms.whne_uniq.
 Print Assumptions Loquat.MLTTUniverses.Syntax.NormalFormsRen.whne_ren.
@@ -276,9 +277,9 @@ Print Assumptions Loquat.MLTTUniverses.Syntax.UntypedReductionLemmas.credalg_str
 Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction.WfDeclInduction.
 Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction._termGen.
 Print Assumptions Loquat.MLTTUniverses.DeclarativeInduction.neutral_ty_inv.
-Print Assumptions Loquat.MLTTUniverses.Examples.ty_poly_id.
-Print Assumptions Loquat.MLTTUniverses.Examples.conv_el_lift.
-Print Assumptions Loquat.MLTTUniverses.Examples.neu_conv_lift.
+Print Assumptions Loquat.MLTTUniverses.ExamplesUniverses.ty_poly_id.
+Print Assumptions Loquat.MLTTUniverses.ExamplesUniverses.conv_el_lift.
+Print Assumptions Loquat.MLTTUniverses.ExamplesUniverses.neu_conv_lift.
 
 From Loquat.MLTTUniverses.TypingProperties Require DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance Examples.

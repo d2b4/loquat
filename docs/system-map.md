@@ -884,7 +884,7 @@ Notes.
   not a lift (`isLift`, `Syntax/NormalForms.v`). Cumulativity is by
   lifts, not by subtyping. Examples cover each judgment, the
   polymorphic identity and the decoding of a lifted variable
-  (`Examples.v`, `ty_poly_id`, `conv_el_lift`).
+  (`ExamplesUniverses.v`, `ty_poly_id`, `conv_el_lift`).
 - D3's Stab is present: every declarative judgment is stable under
   well-formed weakenings (`TypingProperties/DeclarativeProperties.v`,
   `typing_wk`). The cases for decoding, codes and lifts are lemmas
@@ -1355,15 +1355,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **D3's `Examples.v` is over the line guideline and splits by
-  subject** (review of D3, 2026-10-20). At 288 lines it holds D2's
-  examples (the D1 fragment, Σ and identity types, lines 22 to 194)
-  and D3's own (codes, decoding, lifts and their reductions and normal
-  forms, lines 196 to 288). Fixing it brings both parts under 250 lines
-  and puts D3's examples where a reader of the universes looks.
-  What builds on it: the audit's `Examples.ty_poly_id`,
-  `conv_el_lift` and `neu_conv_lift`. Fix: move the section
-  "Universes" into `MLTTUniverses/ExamplesUniverses.v` with its own
-  header and ledger row, and update the three audit lines, keeping
-  the statements.
