@@ -1,5 +1,5 @@
 (** Reducible Π types of D3: the Π type of a reducible domain and
-    codomain family, application of reducibly equal functions to
+    codomain family, the domain of a reducible Π type, application of reducibly equal functions to
     reducibly equal arguments, and simple arrows.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
@@ -54,6 +54,18 @@ Section Pi.
   Qed.
 
   (** ** Codomains at reducible arguments *)
+
+  (** The domain of a reducible Π type. *)
+  Theorem RedTyEq_prod_dom {l Γ F F' G G'} :
+    [Γ ||-<l> tProd F G ≅ tProd F' G'] -> [Γ ||-<l> F ≅ F'].
+  Proof.
+    intros [R h].
+    destruct (LogRel_prod_inv h) as [ΠA [RA [RB [_ [_ [hdom _]]]]]].
+    pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
+    injection eR as eDR eCR.
+    pose proof (hdom Γ wk_id (wfc_wft (domTyL _ _ _ _ ΠA))) as hF.
+    rewrite <- eDR, !wk_id_ren_on in hF; exists (RA Γ wk_id); exact hF.
+  Qed.
 
   Theorem RedTyEq_cod_subst {l Γ F F' G G' u u'} :
     [Γ ||-<l> tProd F G ≅ tProd F' G'] -> [Γ ||-<l> u ≅ u' : F] ->

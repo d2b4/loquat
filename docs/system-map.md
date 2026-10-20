@@ -996,7 +996,12 @@ Notes.
   reducibly equal functions to reducibly equal arguments are reducibly
   equal, and so are simple arrows of reducible types
   (`LogicalRelation/Introductions/Pi.v`, `RedTyEq_prod`,
-  `RedTyEq_cod_subst`, `RedTmEq_app`, `RedTyEq_arr`); the term
+  `RedTyEq_cod_subst`, `RedTmEq_app`, `RedTyEq_arr`; the domain of a
+  reducible Π type is reducible, `RedTyEq_prod_dom`), and abstractions
+  over types convertible to the domain, whose bodies map reducibly
+  equal arguments to reducibly equal results, are reducibly equal
+  (`Introductions/Lambda.v`, `RedTmEq_lam`, their conversion coming
+  from η and the applications); the term
   relations of the parts are reducible equality at the left type,
   which every derivation's relation is equivalent to, and reducible
   equality is transported along reducibly convertible types
@@ -1076,6 +1081,10 @@ Notes.
   code `cProd` of valid codes (`Validity/Introductions/Pi.v`,
   `VTyEq_prod`, `VTyEq_arr`, `VTmEq_app`, `VTmEq_cProd`); as validity
   is not indexed by derivations, no inversion to the domain is needed.
+  Abstractions of valid bodies, over types valid-convertible to the
+  domain, are valid, and so is β-conversion
+  (`Validity/Introductions/Lambda.v`, `VTmEq_lam`, `VTmEq_beta`); η
+  is still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
