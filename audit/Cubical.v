@@ -34,7 +34,7 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 From Loquat.CartesianPaths Require CofStability DimStability Renaming
   Substitution SubjectReduction Consistency DimConv Restriction Injectivity
   Computability ComPathTyping KanComputability Functionality Fundamental
-  Canonicity.
+  Canonicity NormalForms OpenComputability Reflection.
 
 Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
@@ -66,6 +66,15 @@ Print Assumptions Loquat.CartesianPaths.Fundamental.fundamental.
 Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity.
 Print Assumptions Loquat.CartesianPaths.Canonicity.canonicity_disj.
 Print Assumptions Loquat.CartesianPaths.Canonicity.no_path_true_false.
+Print Assumptions Loquat.CartesianPaths.NormalForms.normal_ren.
+Print Assumptions Loquat.CartesianPaths.OpenComputability.ocomp_dsubst.
+Print Assumptions Loquat.CartesianPaths.OpenComputability.ocomp_tm_eq.
+Print Assumptions Loquat.CartesianPaths.OpenComputability.ocomp_conv.
+Print Assumptions Loquat.CartesianPaths.OpenComputability.ocomp_weaken.
+Print Assumptions Loquat.CartesianPaths.Reflection.reflect.
+Print Assumptions Loquat.CartesianPaths.Reflection.reflect_var.
+Print Assumptions Loquat.CartesianPaths.Reflection.reify.
+Print Assumptions Loquat.CartesianPaths.Reflection.reify_ty.
 
 (** * CartesianPaths_SNe (C1b-SNe) *)
 

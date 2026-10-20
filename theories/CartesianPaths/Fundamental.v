@@ -24,6 +24,7 @@
     System: CartesianPaths. Layer: semantic metatheory.
     Dependencies: CartesianPaths.KanComputability,
     CartesianPaths.Functionality, CartesianPaths.CofStability,
+    CartesianPaths.DimLaws,
     CartesianInterval.Stability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
@@ -31,7 +32,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stability Decision.
 From Loquat.CartesianPaths Require Export KanComputability Functionality.
-From Loquat.CartesianPaths Require Import CofStability.
+From Loquat.CartesianPaths Require Import CofStability DimLaws.
 Import ListNotations.
 
 (** * Instances satisfying the cofibrations *)
@@ -144,13 +145,6 @@ Proof.
     apply E_sym, (E_trans _ _ _ (tif C tfalse v1 v2)); [exact Hcong |].
     apply (E_conv _ _ _ _ (ty_subst1 tfalse C)); [| exact Hty].
     apply E_if_false, T_if; [exact HC | apply T_false, C_nil | exact Hv1 | exact Hv2].
-Qed.
-
-Lemma tm_dsubst1_dup r rho t :
-  tm_dsubst1 r (tm_dsubst (dup rho) t) = tm_dsubst (dscons r rho) t.
-Proof.
-  unfold tm_dsubst1; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros n.
-  rewrite dup_dscons; destruct n as [|n]; simpl; [reflexivity | apply dsubst_id].
 Qed.
 
 (** * The fundamental lemma *)

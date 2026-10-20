@@ -41,6 +41,10 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
 | `CartesianPaths/Fundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Lemma 4.10 (p. 19), Theorem 4.19 (1) (p. 23), §3 (p. 6) |
 | `CartesianPaths/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29) |
+| `CartesianPaths/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); CartesianPaths_SNe's NormalForms.v |
+| `CartesianPaths/DimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); CartesianPaths_SNe's DimLaws.v |
+| `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1) and 3.11 (pp. 10, 13); CartesianPaths_SNe's Computability.v |
+| `CartesianPaths/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Construction 39 (p. 12); CartesianPaths_SNe's Reflection.v |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
