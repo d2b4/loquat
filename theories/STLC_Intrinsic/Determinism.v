@@ -48,12 +48,6 @@ Qed.
 
 (** * Reduction sequences *)
 
-Lemma steps_trans G A (t u v : tm G A) : steps t u -> steps u v -> steps t v.
-Proof.
-  intros H1 H2. apply clos_rt_rt1n.
-  eapply rt_trans; apply clos_rt1n_rt; eassumption.
-Qed.
-
 Lemma steps_app2 G A B (f : tm G (TArr A B)) (u v : tm G A) :
   value f -> steps u v -> steps (app f u) (app f v).
 Proof.

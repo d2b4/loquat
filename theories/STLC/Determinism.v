@@ -34,12 +34,6 @@ Qed.
 
 (** * Reduction sequences *)
 
-Lemma steps_trans t u v : steps t u -> steps u v -> steps t v.
-Proof.
-  intros H1 H2. apply clos_rt_rt1n.
-  eapply rt_trans; apply clos_rt1n_rt; eassumption.
-Qed.
-
 Lemma steps_app2 f u v : value f -> steps u v -> steps (app f u) (app f v).
 Proof.
   intros Hf. induction 1; [constructor |].

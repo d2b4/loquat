@@ -9,11 +9,13 @@
 
     System: STLC_Intrinsic. Layer: semantic metatheory.
     Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Sigma,
-    STLC_Intrinsic.Safety, STLC_Intrinsic.Determinism, Stdlib.
+    STLC_Intrinsic.Safety, STLC_Intrinsic.Determinism, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.STLC_Intrinsic Require Import Syntax Sigma Safety Determinism.
 Import ListNotations.
 

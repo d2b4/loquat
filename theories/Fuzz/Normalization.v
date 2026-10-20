@@ -9,11 +9,13 @@
 
     System: Fuzz. Layer: semantic metatheory.
     Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Sigma, Fuzz.Typing,
-    Fuzz.Substitution, Fuzz.Safety, Fuzz.Determinism, Stdlib.
+    Fuzz.Substitution, Fuzz.Safety, Fuzz.Determinism, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import QArith List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.Fuzz Require Import
   Grade Syntax Sigma Typing Substitution Safety Determinism.
 Import ListNotations.

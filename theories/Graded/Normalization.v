@@ -11,11 +11,12 @@
     System: Graded. Layer: semantic metatheory.
     Dependencies: Graded.Semiring, Graded.Syntax, Graded.Sigma,
     Graded.Typing, Graded.Substitution, Graded.Safety,
-    Graded.Determinism, Stdlib.
+    Graded.Determinism, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.Graded Require Import
   Semiring Syntax Sigma Typing Substitution Safety Determinism.
 Import ListNotations.

@@ -40,24 +40,11 @@ Qed.
 
 (** * Reduction sequences *)
 
-Lemma steps_trans t u v : steps t u -> steps u v -> steps t v.
-Proof.
-  intros H1 H2. apply clos_rt_rt1n.
-  eapply rt_trans; apply clos_rt1n_rt; eassumption.
-Qed.
-
 Lemma steps_step t t' u : step t t' -> steps t' u -> steps t u.
 Proof. intros Hs H; econstructor 2; eassumption. Qed.
 
 (** Reduction under an evaluation context: [F] is one when each step of
     a term gives a step of [F] applied to it. *)
-Lemma steps_cong (F : tm -> tm) :
-  (forall t t', step t t' -> step (F t) (F t')) ->
-  forall t t', steps t t' -> steps (F t) (F t').
-Proof.
-  intros HF. induction 1; [constructor | econstructor 2; eauto].
-Qed.
-
 Lemma steps_preservation t t' A :
   steps t t' -> has_type [] t A -> has_type [] t' A.
 Proof. induction 1; eauto using preservation. Qed.

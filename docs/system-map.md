@@ -1145,24 +1145,9 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-A defect is a notion stated twice within one system, a
+None open. A defect is a notion stated twice within one system, a
 cell whose state is wrong, or any other finding of a review
 (`docs/process/reviewing.md`), recorded with the files involved, what
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **`steps_trans` and `steps_cong` are restated in eight systems**
-  (review of section 2, 2026-10-19). Transitivity of `steps`, proved
-  by the same three lines from `clos_rt_rt1n` and `rt_trans`, appears
-  in `SystemF/Normalization.v` and in the `Determinism.v` of STLC,
-  SystemT, STLC_Intrinsic, STLC_Scoped, Cost, Fuzz and Graded;
-  `steps_cong` appears in SystemF, SystemT, Cost, Fuzz and Graded.
-  Each `steps` is `clos_refl_trans_1n` of its system's `step`, and
-  Stdlib proves neither lemma for `clos_refl_trans_1n`, so both hold
-  unchanged of any relation and can live in a library, with one owner
-  instead of eight copies. Every later system with a small-step
-  semantics would copy them again. Fix: add a library with the two
-  lemmas stated for any relation, allow it in the eight systems' rows
-  of `docs/standards/systems-and-layers.md`, and replace each copy by
-  the library's lemma; no headline statement changes.

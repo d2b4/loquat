@@ -8,11 +8,13 @@
 
     System: STLC. Layer: semantic metatheory.
     Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
-    STLC.Substitution, STLC.Safety, STLC.Determinism, Stdlib.
+    STLC.Substitution, STLC.Safety, STLC.Determinism, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.STLC Require Import
   Syntax Sigma Typing Substitution Safety Determinism.
 Import ListNotations.

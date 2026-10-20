@@ -10,11 +10,13 @@
 
     System: SystemT. Layer: semantic metatheory.
     Dependencies: SystemT.Syntax, SystemT.Sigma, SystemT.Typing,
-    SystemT.Substitution, SystemT.Safety, SystemT.Determinism, Stdlib.
+    SystemT.Substitution, SystemT.Safety, SystemT.Determinism,
+    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.SystemT Require Import
   Syntax Sigma Typing Substitution Safety Determinism.
 Import ListNotations.

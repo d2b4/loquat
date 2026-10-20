@@ -12,11 +12,13 @@
 
     System: SystemF. Layer: semantic metatheory.
     Dependencies: SystemF.Syntax, SystemF.Typing, SystemF.Substitution,
-    SystemF.LogicalRelation, SystemF.Normalization, Stdlib.
+    SystemF.LogicalRelation, SystemF.Normalization, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.SystemF Require Import
   Syntax Typing Substitution LogicalRelation Normalization.
 Import ListNotations.

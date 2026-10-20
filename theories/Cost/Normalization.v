@@ -15,11 +15,12 @@
     System: Cost. Layer: semantic metatheory.
     Dependencies: Cost.Syntax, Cost.Sigma, Cost.Typing,
     Cost.Substitution, Cost.Safety, Cost.Determinism, Cost.Bound,
-    Stdlib.
+    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations Arith.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.Cost Require Import
   Syntax Sigma Typing Substitution Safety Determinism Bound.
 Import ListNotations.

@@ -12,30 +12,17 @@
     System: SystemF. Layer: semantic metatheory.
     Dependencies: SystemF.Syntax, SystemF.TypeSigma, SystemF.TermSigma,
     SystemF.Typing, SystemF.Substitution, SystemF.LogicalRelation,
-    Stdlib.
+    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.SystemF Require Import
   Syntax TypeSigma TermSigma Typing Substitution LogicalRelation.
 Import ListNotations.
 
 (** * Reduction sequences *)
-
-Lemma steps_trans t u v : steps t u -> steps u v -> steps t v.
-Proof.
-  intros H1 H2. apply clos_rt_rt1n.
-  eapply rt_trans; apply clos_rt1n_rt; eassumption.
-Qed.
-
-(** Reduction under the evaluation context [F]. *)
-Lemma steps_cong (F : tm -> tm) :
-  (forall t t', step t t' -> step (F t) (F t')) ->
-  forall t t', steps t t' -> steps (F t) (F t').
-Proof.
-  intros HF. induction 1; [constructor | econstructor 2; eauto].
-Qed.
 
 Ltac cong F := apply (steps_cong F); [intros ? ? ?; eauto using step, value |].
 

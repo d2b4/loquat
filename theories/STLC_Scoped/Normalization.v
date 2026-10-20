@@ -10,11 +10,12 @@
     System: STLC_Scoped. Layer: semantic metatheory.
     Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Sigma,
     STLC_Scoped.Typing, STLC_Scoped.Substitution, STLC_Scoped.Safety,
-    STLC_Scoped.Determinism, Stdlib.
+    STLC_Scoped.Determinism, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.STLC_Scoped Require Import
   Syntax Sigma Typing Substitution Safety Determinism.
 

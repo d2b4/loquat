@@ -230,6 +230,17 @@ Binary session types as classical processes. All files written here on
 | `Session/Progress.v` | written | Deadlock freedom as the top-level step of cut elimination (Wadler, ICFP 2012; Caires and Pfenning, CONCUR 2010); the two-valued model of classical linear logic |
 | `Session/Checker.v` | written | The checker of `STLC/Checker.v`, splitting by free channels (linearity of the typing of Wadler, ICFP 2012) |
 
+## LibSteps
+
+The library of facts about reduction sequences that hold for any
+reduction relation, shared by STLC, SystemT, STLC_Intrinsic,
+STLC_Scoped, SystemF, Graded, Fuzz and Cost. Written here on
+2026-10-19 from the eight systems' identical copies; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.): transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v` |
+
 ## LibLogRel
 
 The library of LogRel-Coq's files that do not mention terms, or that
