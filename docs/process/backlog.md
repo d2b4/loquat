@@ -345,14 +345,6 @@ map leaves open. Remove a line when the work it names lands.
   term constructors, so a shared copy needs declarative typing generic
   over the terms, which no library has; the review records it here
   rather than as a coherence defect.
-- 2026-10-20: D3's completeness of algorithmic conversion will come
-  from its logical relation, which is in `Prop`, so it gives only
-  `inhabited` algorithmic derivations, and so would deep
-  normalisation. D1's and D2's checkers recurse on Type-valued deep
-  normalisation derivations, which D3 cannot do; its checker needs a
-  terminating recursion on a `Prop` measure, such as accessibility, as
-  `TypingProperties/NormalisationType.v` uses for weak-head normal
-  forms. To be designed when D3 reaches its checker.
 - 2026-10-20, owner request: trim the system map's notes; see the plan
   in this line. (Relayed by another session working for the owner.)
   Section 6's notes are about 966 lines, two thirds of the map, mostly

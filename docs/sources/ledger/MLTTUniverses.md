@@ -159,6 +159,13 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Algorithmic/IntermediateNeu.v` | adapted | `MLTTSigmaId/Algorithmic/ConvNeuInstance.v` [99] |
 | `MLTTUniverses/Algorithmic/IntermediateTyping.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateInstance.v` [100] |
 | `MLTTUniverses/Algorithmic/IntermediateInstance.v` | adapted | `MLTTSigmaId/Algorithmic/IntermediateInstance.v` [101] |
+| `MLTTUniverses/Algorithmic/ConvCompleteness.v` | adapted | `MLTTSigmaId/Algorithmic/ConvCompleteness.v` [102] |
+| `MLTTUniverses/Algorithmic/TypingCompleteness.v` | written | following LogRel-Coq [103] |
+| `MLTTUniverses/TypingProperties/DeepNormDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/DeepNormDefinition.v` [104] |
+| `MLTTUniverses/Algorithmic/DeepNormalisation.v` | adapted | `MLTTSigmaId/Algorithmic/DeepNormalisation.v` [105] |
+| `MLTTUniverses/TypingProperties/DeepNormProperties.v` | adapted | `MLTTSigmaId/TypingProperties/DeepNormProperties.v` [106] |
+| `MLTTUniverses/Checker/DeepNormBounds.v` | written | for the recursion of `Checker/DeepNormType.v` [107] |
+| `MLTTUniverses/Checker/DeepNormType.v` | written | following `TypingProperties/NormalisationType.v` [108] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -267,3 +274,6 @@ Notes, continuing the Follows cell of the row marked with their number:
 103. `MLTTUniverses/Algorithmic/TypingCompleteness.v`: written here, following LogRel-Coq `theories/Decidability.v` and `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` (completeness of algorithmic typing); by induction on declarative derivations rather than the fundamental lemma at a bundled algorithmic instance; added 2026-10-20
 104. `MLTTUniverses/TypingProperties/DeepNormDefinition.v`: from LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d` (deep normalisation up to its induction principle), as adapted for D2; the cases of universes, decodings, codes and lifts, and the example `dnorm_code_arrow`, written here; added 2026-10-20
 105. `MLTTUniverses/Algorithmic/DeepNormalisation.v`: from LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d` (sections AlgoConvNorm and CompleteNormalisation); the corollaries `inhabited`, without the class DeepNormalisation; added 2026-10-20
+106. `MLTTUniverses/TypingProperties/DeepNormProperties.v`: from LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d` (lemmas `dnf_whnf` and `dnf_det`), as adapted for D2; `dnf_ren` left out; the projections for one judgment written here; added 2026-10-20
+107. `MLTTUniverses/Checker/DeepNormBounds.v`: written here; the heights of deep normalisation derivations, the problems and their bounds, and the accessibility of the relation `below`; added 2026-10-20
+108. `MLTTUniverses/Checker/DeepNormType.v`: written here, following the recursion on accessibility of `TypingProperties/NormalisationType.v`, over LogRel-Coq's deep normalisation at `9ca549d`; `inhabited` deep normalisation to a derivation in `Type`; added 2026-10-20

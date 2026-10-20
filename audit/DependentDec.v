@@ -450,3 +450,14 @@ Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_wf_ct
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_wf_ty_complete.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_infer_complete.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_check_complete.
+
+From Loquat.MLTTUniverses.TypingProperties Require DeepNormProperties.
+From Loquat.MLTTUniverses.Checker Require DeepNormType.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_tm_type.
+Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_ty_type.
+Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dneu_type.
+Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_tm_complete_type.
+Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_ty_complete_type.

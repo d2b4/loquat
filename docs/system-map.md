@@ -457,9 +457,10 @@ Notes.
   completeness of typing an induction on declarative derivations, both
   in `inhabited`. That tag's
   typing and reductions are `inhabited`, since D3's soundness is
-  (decided 2026-10-20 by the batch that made it an instance). The
-  checker needs a terminating recursion on a `Prop` measure (backlog,
-  2026-10-20).
+  (decided 2026-10-20 by the batch that made it an instance). Deep
+  normalisation is then computed in `Type` by recursion on the
+  accessibility of a relation read off derivation heights, so the
+  checker can recurse on it as D2's does.
 - D4 is D3's judgments over a context that begins with univalence and
   propositional resizing for each level up to a bound, as closed types
   of D3 assumed as variables (decided 2026-10-19 by the batch that
