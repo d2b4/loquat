@@ -1232,8 +1232,14 @@ Notes.
   types by uniqueness of types (`TypingProperties/TypeUniqueness.v`,
   `type_uniq`), which holds since D3's universes are cumulative by
   lifts, not subsumption, so D3 needs no structural neutral
-  conversion. Soundness of typing, the instance and the decision
-  procedures remain, so the cell stays `absent`.
+  conversion. Algorithmic typing is sound in the same way, over any
+  conversion sound between well-formed types: in a well-formed
+  context an algorithmically well-formed type is well-formed, an
+  inferred type types its term and is convertible to its other types,
+  and a checked term has its type (`Algorithmic/TypingSoundness.v`,
+  `algo_typing_sound_generic`, `algo_typing_sound`,
+  `algo_infer_unique`, `algo_context_sound`). The instance and the
+  decision procedures remain, so the cell stays `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
