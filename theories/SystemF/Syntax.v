@@ -14,9 +14,11 @@
     1991).
 
     System: SystemF. Layer: syntax.
-    Dependencies: Stdlib.
+    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
+
+From Loquat.LibRen Require Export Renamings.
 
 (** * Types *)
 
@@ -25,13 +27,6 @@ Inductive ty : Type :=
 | TVar : nat -> ty
 | TArr : ty -> ty -> ty
 | TAll : ty -> ty.
-
-(** Lift a renaming under one binder; used for both sorts. *)
-Definition up_ren (xi : nat -> nat) (x : nat) : nat :=
-  match x with
-  | 0 => 0
-  | S n => S (xi n)
-  end.
 
 (** Extend a substitution of either sort with a value for index 0. *)
 Definition scons {X : Type} (u : X) (f : nat -> X) (x : nat) : X :=
@@ -135,10 +130,6 @@ Proof. reflexivity. Qed.
 (** Each operation depends only on the values of its function argument,
     so pointwise-equal arguments give equal results. This avoids the
     functional extensionality axiom. *)
-
-Lemma up_ren_ext xi zeta :
-  (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
-Proof. intros H [|n]; simpl; congruence. Qed.
 
 Lemma ren_ty_ext A : forall xi zeta,
   (forall x, xi x = zeta x) -> ren_ty xi A = ren_ty zeta A.

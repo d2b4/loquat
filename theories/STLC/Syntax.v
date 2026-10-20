@@ -9,11 +9,12 @@
     Substitutions, JFP 1991).
 
     System: STLC. Layer: syntax.
-    Dependencies: Stdlib.
+    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Lia.
+From Loquat.LibRen Require Export Renamings.
 
 (** * Types and terms *)
 
@@ -30,13 +31,6 @@ Inductive tm : Type :=
 | ite : tm -> tm -> tm -> tm.
 
 (** * Renaming *)
-
-(** Lift a renaming under one binder. *)
-Definition up_ren (xi : nat -> nat) (x : nat) : nat :=
-  match x with
-  | 0 => 0
-  | S n => S (xi n)
-  end.
 
 Fixpoint ren (xi : nat -> nat) (t : tm) : tm :=
   match t with
@@ -83,10 +77,6 @@ Proof. reflexivity. Qed.
 (** Renaming and substitution depend only on the values of their
     function arguments, so pointwise-equal arguments give equal results.
     This avoids the functional extensionality axiom. *)
-
-Lemma up_ren_ext xi zeta :
-  (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
-Proof. intros H [|n]; simpl; congruence. Qed.
 
 Lemma ren_ext t : forall xi zeta,
   (forall x, xi x = zeta x) -> ren xi t = ren zeta t.

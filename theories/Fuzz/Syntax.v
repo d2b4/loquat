@@ -11,12 +11,13 @@
     operations as in `Graded/Syntax.v`.
 
     System: Fuzz. Layer: syntax.
-    Dependencies: Fuzz.Grade, Stdlib.
+    Dependencies: Fuzz.Grade, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import QArith.
 From Loquat.Fuzz Require Import Grade.
+From Loquat.LibRen Require Export Renamings.
 
 (** * Types and terms *)
 
@@ -43,12 +44,6 @@ Inductive tm : Type :=
 | add : tm -> tm -> tm.
 
 (** * Renaming *)
-
-Definition up_ren (xi : nat -> nat) (x : nat) : nat :=
-  match x with
-  | O => O
-  | S n => S (xi n)
-  end.
 
 Fixpoint ren (xi : nat -> nat) (t : tm) : tm :=
   match t with
@@ -96,10 +91,6 @@ Definition subst2 (v w t : tm) : tm := subst (scons w (scons v var)) t.
 
 (** Pointwise-equal arguments give equal results, without the
     functional extensionality axiom. *)
-
-Lemma up_ren_ext xi zeta :
-  (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
-Proof. intros H [|n]; simpl; congruence. Qed.
 
 Lemma ren_ext t : forall xi zeta,
   (forall x, xi x = zeta x) -> ren xi t = ren zeta t.

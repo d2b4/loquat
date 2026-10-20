@@ -616,17 +616,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `up_ren` and `up_ren_ext`, the lifting of a renaming under a binder
-  and its extensionality, are stated alike, with the same proof, in
-  the `Syntax.v` of nine systems: STLC, SystemT, SystemF, Linear,
-  Graded, Fuzz, Cost, AARA and Session. Both hold of renamings
-  `nat -> nat` whatever the terms, so they belong in a shared library,
-  as `LibSteps` holds what holds of any reduction relation.
-  (`STLC_Scoped`'s and `STLC_Intrinsic`'s state other lemmas, over
-  scoped variables; each system's `scons` is over its own terms.)
-  Fixing it leaves one statement for nine; each system's renaming,
-  its `ren_ext` and every renaming lemma after them build on these.
-  Fix: a library `LibRen` with one file holding both, a row for it
-  and the nine systems in `docs/standards/systems-and-layers.md`, a
-  ledger row, and the nine copies deleted in favour of the library's,
-  keeping every headline statement unchanged.

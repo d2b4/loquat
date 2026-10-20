@@ -12,11 +12,12 @@
     substitution is needed, since reduction only renames channels.
 
     System: Session. Layer: syntax.
-    Dependencies: Stdlib.
+    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Bool.
+From Loquat.LibRen Require Export Renamings.
 
 (** * Session types *)
 
@@ -64,12 +65,6 @@ Inductive proc : Type :=
 
 (** * Renaming *)
 
-Definition up_ren (xi : nat -> nat) (x : nat) : nat :=
-  match x with
-  | 0 => 0
-  | S n => S (xi n)
-  end.
-
 Fixpoint ren (xi : nat -> nat) (P : proc) : proc :=
   match P with
   | close x => close (xi x)
@@ -89,10 +84,6 @@ Definition swap (x : nat) : nat :=
   | 1 => 0
   | n => n
   end.
-
-Lemma up_ren_ext xi zeta :
-  (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
-Proof. intros H [|n]; simpl; congruence. Qed.
 
 Lemma ren_ext P : forall xi zeta,
   (forall x, xi x = zeta x) -> ren xi P = ren zeta P.

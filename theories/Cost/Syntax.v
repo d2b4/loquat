@@ -12,9 +12,11 @@
     the σ-calculus operations as in `STLC/Syntax.v`.
 
     System: Cost. Layer: syntax.
-    Dependencies: Stdlib.
+    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
+
+From Loquat.LibRen Require Export Renamings.
 
 (** * Types and terms *)
 
@@ -40,12 +42,6 @@ Inductive tm : Type :=
 | tick : tm -> tm.
 
 (** * Renaming *)
-
-Definition up_ren (xi : nat -> nat) (x : nat) : nat :=
-  match x with
-  | 0 => 0
-  | S n => S (xi n)
-  end.
 
 Fixpoint ren (xi : nat -> nat) (t : tm) : tm :=
   match t with
@@ -90,10 +86,6 @@ Definition subst1 (u t : tm) : tm := subst (scons u var) t.
 
 (** Pointwise-equal arguments give equal results, without the
     functional extensionality axiom. *)
-
-Lemma up_ren_ext xi zeta :
-  (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
-Proof. intros H [|n]; simpl; congruence. Qed.
 
 Lemma ren_ext t : forall xi zeta,
   (forall x, xi x = zeta x) -> ren xi t = ren zeta t.

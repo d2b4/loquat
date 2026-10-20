@@ -74,20 +74,21 @@ two together.
 
 | Directory | May also import |
 | --- | --- |
-| `STLC` | `LibSteps` |
-| `SystemT` | `LibSteps` |
+| `STLC` | `LibSteps`, `LibRen` |
+| `SystemT` | `LibSteps`, `LibRen` |
 | `STLC_Intrinsic` | `LibSteps` |
 | `STLC_Scoped` | `LibSteps` |
 | `STLC_NbE` | `STLC`, as an extension |
-| `SystemF` | `LibSteps` |
-| `Linear` | nothing |
-| `Graded` | `LibSteps`, `LibGrades` |
-| `Fuzz` | `LibSteps`, `LibGrades` |
-| `Cost` | `LibSteps` |
-| `AARA` | nothing |
-| `Session` | `LibSteps` |
+| `SystemF` | `LibSteps`, `LibRen` |
+| `Linear` | `LibRen` |
+| `Graded` | `LibSteps`, `LibGrades`, `LibRen` |
+| `Fuzz` | `LibSteps`, `LibGrades`, `LibRen` |
+| `Cost` | `LibSteps`, `LibRen` |
+| `AARA` | `LibRen` |
+| `Session` | `LibSteps`, `LibRen` |
 | `LibSteps` | nothing |
 | `LibGrades` | nothing |
+| `LibRen` | nothing |
 | `LibLogRel` | nothing |
 | `MLTT` | `LibLogRel` |
 | `MLTTSigmaId` | `LibLogRel` |
@@ -107,6 +108,9 @@ uses them for its cut elimination.
 `LibGrades` holds the preordered semirings of grades and the grade
 vectors over them, which Graded defined and Fuzz restated for its
 sensitivities until 2026-10-20.
+`LibRen` holds the lifting of a renaming of de Bruijn indices under a
+binder, and its extensionality, which nine systems with unscoped terms
+stated alike until 2026-10-20.
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
 constructors that D1's lack, so every file that mentions terms is
 restated in it; the files that do not mention terms come from the

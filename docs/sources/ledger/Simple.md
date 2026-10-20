@@ -294,3 +294,14 @@ shared by Graded and Fuzz. Written here on 2026-10-20, moved from
 Notes, continuing the Follows cell of the row marked with their number:
 
 1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files
+
+## LibRen
+
+The library of renamings of de Bruijn indices, shared by STLC,
+SystemT, SystemF, Linear, Graded, Fuzz, Cost, AARA and Session.
+Written here on 2026-10-20 from the nine systems' identical copies in
+their `Syntax.v`; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibRen/Renamings.v` | written | Abadi, Cardelli, Curien and Lévy, Explicit Substitutions, JFP 1991 |
