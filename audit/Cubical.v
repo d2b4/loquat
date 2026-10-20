@@ -102,7 +102,7 @@ Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp_split.
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
-  Normalization.
+  Normalization Completeness Idempotence Decision.
 
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_ren.
@@ -114,3 +114,13 @@ Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reify_ty.
 Print Assumptions Loquat.CartesianPaths_SNe.Normalization.fundamental.
 Print Assumptions Loquat.CartesianPaths_SNe.Normalization.normalization.
 Print Assumptions Loquat.CartesianPaths_SNe.Normalization.normalization_ty.
+Print Assumptions Loquat.CartesianPaths_SNe.Completeness.fundamental_model.
+Print Assumptions Loquat.CartesianPaths_SNe.Completeness.completeness.
+Print Assumptions Loquat.CartesianPaths_SNe.Completeness.completeness_ty.
+Print Assumptions Loquat.CartesianPaths_SNe.Idempotence.eval_normal.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.norm_sound.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.normty_sound.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.tm_eq_norm.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.ty_eq_normty.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianPaths_SNe.Decision.ty_eq_dec.
