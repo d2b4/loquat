@@ -1470,4 +1470,73 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- `LibLogRel/LogRelSymmetry.v` is 395 lines, over the line guideline,
+  and splits by subject as its siblings already do: irrelevance and
+  transitivity keep their Σ and identity-type cases in
+  `LogRelIrrelevanceSigId.v` and `LogRelTransitivityLemmasSigId.v`,
+  but symmetry keeps its sections `SymΣ` and `SymId` beside Π, neutral
+  types and natural numbers. Fixing it gives the three properties one
+  layout and brings the file under the guideline. D2's and D2-W's
+  `LogicalRelation/SymmetryLemmas.v` re-export the file, and every
+  later property of their logical relation imports it. Fix: move
+  `SymΣ` and `SymId`, with the section context they need, into
+  `LibLogRel/LogRelSymmetrySigId.v`, imported by `LogRelSymmetry.v`,
+  which keeps `symLR_rec`, `symLR0` and `symLR`; add its ledger row.
+- The Ltac2 module `HoistLetIn` (`hoist_let_in` and its helper)
+  mentions no terms but is stated three times, at the end of
+  `Validity/ValidityTacticsMore.v` in `MLTT`, `MLTTSigmaId` and
+  `MLTTSigmaId_WeakJ`, and is not in `LibLogRel`. D2's and D2-W's
+  `Fundamental/CasesSig.v` and `CasesId.v` use it. Fixing it states the
+  tactic once and leaves the three files their validity examples alone.
+  Fix: move the module to `LibLogRel/HoistLetIn.v`, which imports only
+  Ltac2, and have the three files re-export it (or the four users
+  import it); add its ledger row.
+- Eleven `LibLogRel` headers do not match their files. Ten import
+  `LibLogRel.NotationsLogRel` and do not name it among their
+  dependencies, since the range "LibLogRel.LogRelPrelude to
+  LibLogRel.LogRelInduction" starts after it: `LogRelEscape.v`,
+  `LogRelInversion.v`, `LogRelIrrelevance.v`, `LogRelReduction.v`,
+  `LogRelReductionLemmas.v`, `LogRelSymmetry.v`,
+  `LogRelTransitivity.v`, `LogRelTransitivityConsequences.v`,
+  `LogRelTransitivityLemmas.v` and `LogRelTransitivityLemmasSigId.v`.
+  `TermFormerLaws.v` says that each system built from LogRel-Coq with
+  natural numbers and identity types gives an instance, but D3 and D5
+  have both and give none; only D2 and D2-W do. Fixing it keeps the
+  headers a true record of the files (`docs/standards/file-layout.md`).
+  Fix: name `NotationsLogRel` in the ten headers, and say D2 and D2-W
+  in `TermFormerLaws.v`'s; changes no `.v` statement.
+- `LibLogRel` states two equations twice and keeps two needless
+  hypotheses. `Syntax/WeakeningSubstLemmas.v`'s `shift_subst1`
+  (`B⟨↑⟩[a..] = B`) is `Syntax/SubstLemmas.v`'s `shift_one_eq` with
+  implicit arguments, and `SubstLemmas.v`'s `subst_rel`
+  (`t[ids] = t`) is the field `subst_ids` of `SubstitutionLaws`, both
+  proved again by `subst_pointwise`. `LogRelTransitivityLemmas.v`
+  imports `TermFormerLaws` and takes `` `{!TermFormerLaws whne} `` as
+  a section hypothesis that none of its proofs uses (its fields are
+  used in `LogRelTransitivity.v` and `LogRelTransitivityLemmasSigId.v`).
+  `LogRelEscape.v`'s `escapeConv` takes the same hypothesis
+  `[Γ ||-<l> A ≅ B]` twice, a remnant of LogRel-Coq's statement with
+  the relation as an index, and nothing uses it (D1's
+  `LogicalRelation/Escape.v` has the same copy). Fixing it states each
+  equation once and drops a dependency. The systems name
+  `shift_subst1`, `shift_one_eq` and `subst_rel` by abbreviations and
+  use them about ninety times, so the names stay. Fix: prove
+  `shift_subst1` by `shift_one_eq` and `subst_rel` by `subst_ids`;
+  remove the unused hypothesis and import; drop `escapeConv`'s first
+  argument in both copies.
+- D1 proves again nine lemmas that `LibLogRel` states for any system
+  with its base classes, which D1 instantiates:
+  `MLTT/GenericConsequences.v`'s `redtywf_wk`, `redtywf_term`,
+  `redtmwf_wk`, `redtmwf_conv`, `convty_wfexp` and `convtm_wfexp`
+  (`LibLogRel/SigIdGenericConsequences.v`, whose statements of these
+  need only `WfTypeBaseProperties`, `RedTypeProperties` and the other
+  base classes, despite the file's name), `MLTT/GenericDerived.v`'s
+  `wft_wk1` (`LibLogRel/SigIdGenericDerived.v`), and
+  `MLTT/LogicalRelation/Reduction.v`'s `red_redtywf_trans` and
+  `red_redtmwf_trans` (`LibLogRel/LogRelReductionLemmas.v`). None is a
+  headline theorem. Fixing it states each lemma once and extends the
+  deduplication to D1, whose logical relation and checker use them.
+  Fix: replace D1's proofs by abbreviations of the library's lemmas,
+  as D2's `GenericConsequences.v` names them, importing the library
+  files by name (`Require`, not `Import`, where a name would be
+  shadowed).
