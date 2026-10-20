@@ -780,6 +780,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/InstKripke.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam` |
 | `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d`, `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy` |
 | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `lamPiRedTm`, `lamPiRedTm'` and `lamCongValid`, stated for the relation, the abstractions' conversion coming from η |
+| `MLTTUniverses/LogicalRelation/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `isLRFun_isWfFun`, `redtm_app_helper`, `ηeqEqTerm` and `etaValid`, stated for the relation |
 | `MLTTUniverses/LogicalRelation/Conversion.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, `irrLRConv`, from irrelevance, symmetry and transitivity |
 | `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d`, `redUOne` and `UnivEq`, for Tarski universes at every level; the lifts of codes in `RedTmEq_U_intro_red`, `RedTmEq_U_El_lifts` and `RedTmEq_U_code` written here |
 | `MLTTUniverses/LogicalRelation/Introductions/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`, `natRed`, `natTermRed`, `zeroRed`, `succRed` and `natElimRedEq` |
@@ -801,6 +802,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/Empty.v` | written | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d`, `emptyValid`, `emptyValidU` and `emptyElimCongValid` |
 | `MLTTUniverses/Validity/Introductions/Pi.v` | written | LogRel-Coq `theories/Validity/Introductions/Pi.v`, `Application.v` and `SimpleArr.v` at `9ca549d`, `PiValid`, `PiValidU`, `appcongValid` and `simpleArrValid`, without the domain and codomain inversions that validity indexed by derivations needs |
 | `MLTTUniverses/Validity/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `lamCongValid`, `lamValid` and `betaValid` |
+| `MLTTUniverses/Validity/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid` |
 
 ## MLTTUnivalence
 

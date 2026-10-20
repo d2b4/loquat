@@ -1001,7 +1001,11 @@ Notes.
   over types convertible to the domain, whose bodies map reducibly
   equal arguments to reducibly equal results, are reducibly equal
   (`Introductions/Lambda.v`, `RedTmEq_lam`, their conversion coming
-  from η and the applications); the term
+  from η and the applications); reducible functions whose
+  applications to reducibly equal arguments are reducibly equal, in
+  every weakening, are reducibly equal, so the η-expansion of a
+  reducible function is reducibly equal to it (`Introductions/Eta.v`,
+  `RedTmEq_funext`, `RedTmEq_eta`); the term
   relations of the parts are reducible equality at the left type,
   which every derivation's relation is equivalent to, and reducible
   equality is transported along reducibly convertible types
@@ -1083,8 +1087,8 @@ Notes.
   is not indexed by derivations, no inversion to the domain is needed.
   Abstractions of valid bodies, over types valid-convertible to the
   domain, are valid, and so is β-conversion
-  (`Validity/Introductions/Lambda.v`, `VTmEq_lam`, `VTmEq_beta`); η
-  is still to come.
+  (`Validity/Introductions/Lambda.v`, `VTmEq_lam`, `VTmEq_beta`), and
+  so is η (`Validity/Introductions/Eta.v`, `VTmEq_eta`).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

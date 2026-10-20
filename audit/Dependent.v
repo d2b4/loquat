@@ -302,7 +302,7 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subs
 From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
-From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Lambda Universe
+From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Lambda Eta Universe
   Nat Empty Sigma SigmaPair Id IdElim Codes Lift.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
@@ -349,6 +349,8 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTmEq_app.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_arr.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lambda.RedTmEq_lam.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Eta.RedTmEq_funext.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Eta.RedTmEq_eta.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_U_inv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_nat_inv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_empty_inv.
@@ -417,7 +419,7 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTmEq_cLi
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTUniverses.Validity Require Substitution.
-From Loquat.MLTTUniverses.Validity.Introductions Require Nat Empty Pi Lambda.
+From Loquat.MLTTUniverses.Validity.Introductions Require Nat Empty Pi Lambda Eta.
 
 Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_up.
@@ -438,6 +440,7 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Pi.VTmEq_app.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Pi.VTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_lam.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_beta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Eta.VTmEq_eta.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)
