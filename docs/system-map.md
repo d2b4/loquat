@@ -1257,8 +1257,15 @@ Notes.
   the type of a term conversion, `algo_conv_retype`), and transitive
   between well-typed terms of one context, a second derivation over
   another context or at another type first moved by `algo_conv_conv`
-  (`Algorithmic/ConvTransitivity.v`, `algo_conv_trans`). The instance
-  and the decision procedures remain, so the cell stays `absent`.
+  (`Algorithmic/ConvTransitivity.v`, `algo_conv_trans`). The
+  intermediate tag `ai` has declarative typing and reduction and
+  algorithmic conversion between declaratively well-typed sides
+  (`Algorithmic/IntermediateData.v`), one tag where D2 has two, and its
+  conversions of types and terms have the properties the generic
+  interface asks (`Algorithmic/IntermediateConv.v`,
+  `ConvTypeIntProperties`, `ConvTermIntProperties`). Its neutral,
+  typing and reduction fields, the instance, completeness and the
+  decision procedures remain, so the cell stays `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
