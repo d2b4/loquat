@@ -53,6 +53,10 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), §3 (p. 6) |
 | `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12); CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianPaths/Domain.v` | written | CartesianPaths_SNe's Evaluation.v (Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9)) |
+| `CartesianPaths/Evaluation.v` | written | CartesianPaths_SNe's Evaluation.v; Kan composition at path types by `com_path` (Angiuli et al., MSCS 2021, §2.10, p. 447) |
+| `CartesianPaths/ReadingLaws.v` | written | CartesianPaths_SNe's ReadingLaws.v |
+| `CartesianPaths/VcomLaws.v` | written | The Kan composition of `Evaluation.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

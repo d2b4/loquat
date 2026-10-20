@@ -29,6 +29,13 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 
+From Loquat.CartesianInterval Require EqnSort Faces.
+
+Print Assumptions Loquat.CartesianInterval.EqnSort.sorted_unique.
+Print Assumptions Loquat.CartesianInterval.Faces.faces_sound.
+Print Assumptions Loquat.CartesianInterval.Faces.faces_cover.
+Print Assumptions Loquat.CartesianInterval.Faces.faces_equiv.
+
 (** * CartesianPaths (C1b) *)
 
 From Loquat.CartesianPaths Require CofStability DimStability Renaming
@@ -98,6 +105,11 @@ Print Assumptions Loquat.CartesianPaths.NormalTrees.branches_build.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.tree_build.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp_split.
+
+From Loquat.CartesianPaths Require Evaluation VcomLaws.
+
+Print Assumptions Loquat.CartesianPaths.ReadingLaws.readback_ext.
+Print Assumptions Loquat.CartesianPaths.VcomLaws.vcom_ext.
 
 (** * CartesianPaths_SNe (C1b-SNe) *)
 

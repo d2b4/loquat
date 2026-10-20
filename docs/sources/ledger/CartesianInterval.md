@@ -20,3 +20,5 @@ code is adapted.
 | `CartesianInterval/Normal.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
 | `CartesianInterval/Unify.v` | written | Written here: unification of dimension terms |
 | `CartesianInterval/Decision.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) and §1.3 (p. 433); the procedure written here |
+| `CartesianInterval/EqnSort.v` | written | Sorting for `Faces.v`, written here |
+| `CartesianInterval/Faces.v` | written | Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); canonicity written here |
