@@ -1,7 +1,7 @@
 (** The axioms of D5 as types of D5, as D4 states them over D3:
     contractibility, propositions, fibres and equivalences, univalence
     and propositional resizing at each level, and the context that
-    assumes them up to a level.
+    assumes them up to a level (D5Context).
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,

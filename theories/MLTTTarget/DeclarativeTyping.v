@@ -7,7 +7,12 @@
     the lift cLift takes a code of U l to one of U (S l), commuting
     with every code former and preserved by decoding), the unit type
     with η, booleans with their eliminator, and binary sums with
-    theirs.
+    theirs. Unit tUnit has the element tTt and η (TermUnitEta), so it
+    needs no eliminator, as the nullary Σ. Booleans tBool have tTrue,
+    tFalse and tBoolElim, and sums tSum have tInl, tInr and tSumElim,
+    whose injections and eliminator carry both summands, as
+    LogRel-Coq's pairs and J carry their types. Each has a code in
+    every universe: cUnit, cBool and cSum.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

@@ -456,75 +456,29 @@ Notes.
   the algorithmic instance, completeness and the decision procedures
   remain. The checker needs a terminating recursion on a
   `Prop` measure (backlog, 2026-10-20).
-- D4's Spec is D3's judgments over a context that begins with
-  `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
-  propositional resizing for each level up to `n`, as closed types of
-  D3 (decided 2026-10-19 by the batch that wrote them). A context is
-  finite, so it assumes the axioms up to a level, not at every level.
-  Univalence at `U l` is `Π (A : U l), isContr (Σ (B : U l), El A ≃
-  El B)`, which the fundamental theorem of identity types (HoTT book,
-  Theorem 5.8.4) makes equivalent to the statement that the map from
-  identities to equivalences is an equivalence, and needs no term for
-  that map. Resizing is `Π (P : U (S l)), isProp (El P) → Σ (Q : U l),
-  El Q ≃ El P`. Equivalences are maps with contractible fibres. The
-  axioms are well formed at every instance of the generic interface
-  (`AxiomsTyping.v`, `wft_UA`, `wft_Resize`, `wfc_axioms`), and
-  `Examples.v` takes the centre of contraction that univalence gives at
-  the code of ℕ (`ty_ua_center`).
-- D4's Stab, Safe and Norm are D3's: D4's judgments are D3's, so
-  D3's theorems apply to them unchanged. D3's `typing_wk` gives
-  stability under well-formed weakenings (`Examples.v`,
-  `ty_ua_center_wk`), and D3's `typing_subst` and `typing_subst1`
-  stability under substitution: univalence at a local code of `U 0`,
-  instantiated at the code of ℕ, is univalence at the code of ℕ
-  (`Metatheory.v`, `ty_ua_center_subst`). The axioms stay available:
-  in every well-formed context of D4, univalence and resizing at each
-  level up to its bound are variables of their types (`Weakening.v`,
-  `ty_ua_axiom`, `ty_resize_axiom`). Safe is D3's
-  `subject_reduction`: a β-redex around univalence reduces to the
-  centre of contraction, typed at each step (`red_ua_redex`). Norm is
-  D3's weak-head normalization (`norm_ua_center`); the centre is
-  already weak-head normal, but neutral, stuck on the variable of
-  univalence (`whne_ua_center`).
-- D4's Dec carries over from D3 once D3 has it, because univalence and
-  resizing are variables in the context, and assumptions in the context
-  do not change those proofs. D4's Cons is different: D3's consistency
-  and canonicity are about the empty context, while D4's terms live
-  after the axioms and can be stuck on one, as the centre above is;
-  consistency with univalence needs a model, so it stays `absent`
-  unless someone formalizes one.
-- D5's Spec is D3's, restated in `MLTTTarget/` (ledger section
-  MLTTTarget) with unit, booleans and binary sums, over D4's context of
-  axioms: D4's axioms and contexts, restated over D5's terms
-  (`Axioms.v`, `D5Context`, and `AxiomsTyping.v`), with
-  univalence taken at the code of a sum (`ExamplesAxioms.v`,
-  `ty_ua_center_sum`). The new formers were decided on 2026-10-19 by
-  the batch that wrote them. Unit `tUnit` has the element `tTt` and η:
-  any two terms of unit are convertible (`TermUnitEta`), so it needs no
-  eliminator, as the nullary Σ. Booleans `tBool` have `tTrue`, `tFalse`
-  and the eliminator `tBoolElim P ht hf b`, with its motive over
-  `tBool`. Sums `tSum A B` have `tInl A B a`, `tInr A B b` and the
-  eliminator `tSumElim A B P hl hr s`, whose branches bind the
-  injected value; injections and the eliminator carry `A` and `B`, as
-  LogRel-Coq's pairs and J carry their types. Each has a code in every
-  universe (`cUnit l`, `cBool l`, `cSum a b`), decoded and lifted as
-  D3's codes are. The eliminators compute by weak-head reduction and by
-  conversion rules, and reduction stays deterministic (`ored_det`).
-  Examples cover each new rule, including a type defined by cases on a
-  boolean through codes (`ExamplesUnitBoolSum.v`, `wf_large_elim`).
-- D5's Stab is partial, as D3's: every declarative judgment is stable
-  under well-formed weakenings (`TypingProperties/DeclarativeProperties.v`,
-  `typing_wk`), with the cases of booleans and sums in
-  `TypingProperties/WeakeningCasesSum.v`. The generic interface
-  (`Generic*.v`) and the weak declarative instance
-  (`TypingProperties/WeakDeclarativeInstance.v`) are D3's with fields
-  for unit (its type, `tTt` and η), booleans and sums (their types,
-  introductions, eliminators, neutral eliminations and reductions) and
-  their codes. As in D4, the axioms stay variables of their types in
-  every well-formed context of D5 (`AxiomsWeakening.v`, `ty_ua_axiom`,
-  `ty_resize_axiom`). Stability under substitution can follow D3's
-  proof by induction on derivations
-  (`MLTTUniverses/TypingProperties/Substitution.v`).
+- D4 is D3's judgments over a context that begins with univalence and
+  propositional resizing for each level up to a bound, as closed types
+  of D3 assumed as variables (decided 2026-10-19 by the batch that
+  wrote them; ledger file `MLTTUnivalence.md`). Univalence is stated as
+  the contractibility of the type of equivalences out of a code, after
+  the HoTT book's Theorem 5.8.4. Its headline theorems are in the
+  section MLTTUnivalence (D4) of `audit/Dependent.v`.
+- D4's Stab, Safe and Norm are D3's theorems applied in D4's contexts,
+  where the axioms stay variables of their types; a term can be stuck
+  on an axiom, as the centre of univalence is. Dec carries over from
+  D3 once D3 has it, since assumptions in the context do not change
+  those proofs. Cons is `absent`: D3's is about the empty context, and
+  consistency with univalence needs a model, which nobody has
+  formalized here.
+- D5 is D3 restated in `MLTTTarget/` (ledger file `MLTTTarget.md`) with
+  unit (with η, no eliminator), booleans and binary sums, each with a
+  code in every universe, over D4's context of axioms restated over
+  D5's terms (formers decided 2026-10-19 by the batch that wrote them).
+  Its headline theorems are in the section MLTTTarget (D5) of
+  `audit/Dependent.v`.
+- D5's Stab is `partial`: stability under weakening is proved, and
+  stability under substitution can follow D3's proof by induction on
+  derivations. Its Safe, Norm, Cons and Dec wait on it.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
@@ -565,10 +519,11 @@ batch adapts code.
   proof, as decided for D3 (backlog, 2026-10-19).
 - Later candidate: Swan's identity type (arXiv 1808.00915), so that J
   computes judgmentally, and a translation of D4 into C4 that reads
-  D4's univalence variable as C4's theorem. Swan's identity types are
-  said to need the face formulas to form a dominance, which De Morgan
-  cubical sets lack; whether Cartesian cubical sets have it is to be
-  checked. Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat
+  D4's univalence variable as C4's theorem. Swan's general construction
+  assumes that cofibrations are closed under finite union and contain
+  both endpoint inclusions, not that they are closed under composition
+  (arXiv 1808.00915v1, p. 20); whether it applies to Cartesian cubical
+  sets is to be checked. Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat
   the De Morgan theory.
 - A search on 2026-10-19 found these related results: Coquand, Huber
   and Sattler's homotopy canonicity (arXiv 1902.06572, LMCS 2022); a

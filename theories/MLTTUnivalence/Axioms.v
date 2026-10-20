@@ -1,6 +1,11 @@
 (** The axioms of D4 as types of D3: contractibility, propositions,
     fibres and equivalences, univalence and propositional resizing at
-    each level, and the context that assumes them up to a level.
+    each level, and the context that assumes them up to a level
+    (axioms, D4Context). Univalence at U l is
+    Π (A : U l), isContr (Σ (B : U l), El A ≃ El B), and resizing is
+    Π (P : U (S l)), isProp (El P) → Σ (Q : U l), El Q ≃ El P. A
+    context is finite, so it assumes the axioms up to a level, not at
+    every level.
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
