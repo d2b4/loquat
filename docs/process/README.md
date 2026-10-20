@@ -10,6 +10,7 @@ and what each step leaves behind.
 | --- | --- | --- |
 | Choose the next gap in the map | [selecting-work.md](selecting-work.md) | A plan in `GOAL.md` under "Current batch" |
 | Write a system or a proof | [writing-workflow.md](writing-workflow.md) | `.v` files, headers, ledger rows, audit lines |
+| Review one part of the collection, when due | [reviewing.md](reviewing.md) | Entries in the map's "Coherence defects" and a `Review:` commit |
 | Check before committing | [review-checklist.md](review-checklist.md) | A passing `make verify` and a commit |
 | Record the batch | [`GOAL.md`](../../GOAL.md), step 3 | Updated map cells, "Current batch" cleared, and one commit whose message carries the plan |
 

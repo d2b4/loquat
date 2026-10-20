@@ -2,6 +2,7 @@
 
 Take the first item in this list that can be started:
 
+0. **A review, when one is due** ([reviewing.md](reviewing.md)).
 1. **A coherence defect** listed in the system map's "Coherence
    defects" section.
 2. **An experiment that informs a coming decision**, listed in the map's

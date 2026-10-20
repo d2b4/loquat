@@ -1073,7 +1073,9 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-None yet. A defect is either a notion stated twice within one system
-or a cell whose state is wrong. When two systems state the same notion
+None yet. A defect is a notion stated twice within one system, a
+cell whose state is wrong, or any other finding of a review
+(`docs/process/reviewing.md`), recorded with the files involved, what
+fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
