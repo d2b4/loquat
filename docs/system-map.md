@@ -505,7 +505,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | absent | absent | absent | absent | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | absent | absent | absent | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |

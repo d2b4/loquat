@@ -27,3 +27,17 @@ Print Assumptions Loquat.CartesianInterval.Decision.decide_sound.
 Print Assumptions Loquat.CartesianInterval.Decision.decide_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
+
+(** * CartesianPaths (C1b) *)
+
+From Loquat.CartesianPaths Require CofStability DimStability Renaming
+  Substitution.
+
+Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
+Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
+Print Assumptions Loquat.CartesianPaths.DimStability.judg_dsubst.
+Print Assumptions Loquat.CartesianPaths.DimStability.has_ty_dsubst1.
+Print Assumptions Loquat.CartesianPaths.Renaming.judg_ren.
+Print Assumptions Loquat.CartesianPaths.Renaming.has_ty_weaken.
+Print Assumptions Loquat.CartesianPaths.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianPaths.Substitution.has_ty_subst1.

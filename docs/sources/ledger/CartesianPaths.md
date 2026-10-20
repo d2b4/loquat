@@ -16,6 +16,13 @@ version). No code is adapted.
 | `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus |
 | `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451) [1] |
 | `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.13 |
+| `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus |
+| `CartesianPaths/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
+| `CartesianPaths/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianPaths/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) |
+| `CartesianPaths/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `CartesianPaths/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianPaths/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
