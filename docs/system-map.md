@@ -329,7 +329,7 @@ first rung on (`vision.md`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
+| D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | absent | absent | absent | n/a | absent |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
@@ -860,16 +860,23 @@ Notes.
   lifts, not by subtyping. Examples cover each judgment, the
   polymorphic identity and the decoding of a lifted variable
   (`Examples.v`, `ty_poly_id`, `conv_el_lift`).
-- D3's Stab is partial: every declarative judgment is stable under
+- D3's Stab is present: every declarative judgment is stable under
   well-formed weakenings (`TypingProperties/DeclarativeProperties.v`,
   `typing_wk`). The cases for decoding, codes and lifts are lemmas
   over D2's global predicates (`TypingProperties/WeakeningCasesUniv.v`).
   The generic interface (`Generic*.v`) and the weak declarative
   instance (`TypingProperties/WeakDeclarativeInstance.v`) are D2's with
   the fields of the Russell universe replaced by fields for `U l`,
-  codes, decoding and the reductions of decoding and lifts. Stability
-  under substitution comes from the fundamental lemma, as in D2, once
-  D3's logical relation is built.
+  codes, decoding and the reductions of decoding and lifts. Every
+  declarative judgment is also stable under a well-typed substitution,
+  the same one on both sides of a conversion
+  (`TypingProperties/Substitution.v`, `typing_subst`, with single
+  substitution `typing_subst1`), proved by induction on derivations
+  rather than from a fundamental lemma as in D1 and D2 (decided
+  2026-10-19 by the batch that wrote it); the lemmas on well-typed
+  substitutions are in `TypingProperties/SubstitutionBasics.v`.
+  Functionality in convertible substitutions, which D2 states with it,
+  waits on D3's logical relation.
 - D3 has a universe `U j` for every `j` and no impredicative sort, but
   its metatheory takes the McTT route (owner decision, backlog,
   2026-10-19): a PER model with `per_univ_elem` by well-founded
@@ -899,7 +906,8 @@ Notes.
   every well-formed context of D4, univalence and resizing at each
   level up to its bound are variables of their types
   (`Weakening.v`, `ty_ua_axiom`, `ty_resize_axiom`). Stability under
-  substitution waits on D3's logical relation.
+  substitution can follow D3's proof by induction on derivations
+  (`MLTTUniverses/TypingProperties/Substitution.v`).
 - D4's Norm and Dec carry over from D3, because univalence and
   resizing are variables in the context, and assumptions in the context
   do not change those proofs. D4's Cons is different: consistency with
@@ -934,9 +942,9 @@ Notes.
   introductions, eliminators, neutral eliminations and reductions) and
   their codes. As in D4, the axioms stay variables of their types in
   every well-formed context of D5 (`AxiomsWeakening.v`, `ty_ua_axiom`,
-  `ty_resize_axiom`). Stability under substitution waits on a logical
-  relation, which for D5 meets the block on D3's (backlog,
-  2026-10-19).
+  `ty_resize_axiom`). Stability under substitution can follow D3's
+  proof by induction on derivations
+  (`MLTTUniverses/TypingProperties/Substitution.v`).
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.

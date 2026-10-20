@@ -293,6 +293,13 @@ Print Assumptions Loquat.MLTTUniverses.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.ty_code_wk.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Examples.conv_el_lift_wk.
 
+From Loquat.MLTTUniverses.TypingProperties Require SubstitutionBasics Substitution.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionBasics.well_subst_lift.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionBasics.well_subst_single.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.

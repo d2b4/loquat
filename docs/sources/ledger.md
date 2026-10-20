@@ -725,6 +725,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v` | adapted | The same file, boundaries and typed reduction; `redtydecl_el` written here |
 | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface; the fields of the universes, codes, decoding and lifts written here |
 | `MLTTUniverses/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here, and weakening of codes and decodings |
+| `MLTTUniverses/TypingProperties/SubstitutionBasics.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its lemmas `subst_wk`, `well_subst_up` and `id_subst`, proved from weakening alone; `well_subst_lift` and `well_subst_single` written here |
+| `MLTTUniverses/TypingProperties/Substitution.v` | written | Stability under well-typed substitution by induction on derivations, following `typing_wk` in `DeclarativeProperties.v`; `elimSuccHypTy_subst` adapted from LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
 
 ## MLTTUnivalence
 
