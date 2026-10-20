@@ -40,13 +40,10 @@ Import DeclarativeTypingProperties AlgorithmicTypedConvData
 
 (** ** The algorithmic instance, closed *)
 
-(** Declarative conversion implies algorithmic conversion, by the
-    fundamental lemma at the intermediate instance; with it, the
-    algorithmic bundle is an instance of the generic interface. *)
-
-#[local] Instance ConvImpliesAlg : ConvImplies de al :=
-  ConvImplies_BundleInt
-    (i := ConvImpliesLogRel (ta := bni)).
+(** Declarative conversion implies algorithmic conversion
+    ([ConvImpliesAlg] of [ConvCompleteness]); with it, the algorithmic
+    bundle is an instance of the generic interface. *)
+#[local] Existing Instance ConvImpliesAlg.
 
 Definition AlgorithmicTypingClosed : GenericTypingProperties bn _ _ _ _ _ _ _ _ :=
   AlgorithmicTypingProperties.AlgorithmicTypingProperties.

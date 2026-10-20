@@ -83,6 +83,11 @@ Corollary bni_conv_complete :
   ConvImplies de bni.
 Proof. exact _. Qed.
 
+(** Declarative conversion implies algorithmic conversion, through the
+    intermediate instance. *)
+#[local] Instance ConvImpliesAlg : ConvImplies de al :=
+  BundledIntermediateData.ConvImplies_BundleInt (i := bni_conv_complete).
+
 Corollary algo_conv_ty_complete_closed Γ A B :
   [Γ |-[de] A ≅ B] -> [Γ |-[al] A ≅ B].
 Proof. apply ty_conv_compl. Qed.

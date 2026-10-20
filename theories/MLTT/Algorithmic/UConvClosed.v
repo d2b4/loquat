@@ -37,8 +37,7 @@ Import DeclarativeTypingProperties AlgorithmicTypedConvData.
 
 (** Completeness of algorithmic conversion discharges the hypothesis
     [ConvImplies de al] of [uconv_tconv]. *)
-#[local] Instance ConvImpliesAlg : ConvImplies de al :=
-  BundledIntermediateData.ConvImplies_BundleInt (i := bni_conv_complete).
+#[local] Existing Instance ConvImpliesAlg.
 
 (** ** Untyped conversion is typed algorithmic conversion *)
 
