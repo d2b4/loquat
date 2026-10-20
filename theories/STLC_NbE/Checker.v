@@ -7,23 +7,20 @@
     Pierce, Types and Programming Languages, 2002, chapter 10, with the
     bidirectional reading of Pierce and Turner (Local Type Inference,
     TOPLAS 22(1), 2000), as `STLC/Checker.v` does. Here synthesis
-    returns a derivation in `Type` with the type.
+    returns a derivation in `Type` with the type. The equality test on
+    types, and the uniqueness of types it gives, are STLC's.
 
     System: STLC_NbE. Layer: algorithms.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Conversion,
+    Dependencies: STLC.Syntax, STLC.Typing, STLC.Checker, STLC_NbE.Conversion,
     STLC_NbE.Normal, STLC_NbE.Semantics, STLC_NbE.Normalization, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.STLC Require Import Syntax Typing.
+From Loquat.STLC Require Checker.
 From Loquat.STLC_NbE Require Import Conversion Normal Semantics Normalization.
 Import ListNotations.
-
-(** * Type equality *)
-
-Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
-Proof. decide equality. Defined.
 
 (** * Synthesis of derivations *)
 
@@ -74,7 +71,7 @@ Fixpoint elab (G : ctx) (t : tm) : option {A & der G t A} :=
   | app t u =>
       match option_map as_arr (elab G t), elab G u with
       | Some (Some (existT _ A (existT _ B d1))), Some (existT _ A' d2) =>
-          match ty_eq_dec A' A with
+          match STLC.Checker.ty_eq_dec A' A with
           | left e => Some (existT _ B
               (D_app G A B t u d1 (eq_rect A' (der G u) d2 A e)))
           | right _ => None
@@ -86,7 +83,7 @@ Fixpoint elab (G : ctx) (t : tm) : option {A & der G t A} :=
   | ite c t e =>
       match option_map as_bool (elab G c), elab G t, elab G e with
       | Some (Some dc), Some (existT _ A dt), Some (existT _ A' de) =>
-          match ty_eq_dec A' A with
+          match STLC.Checker.ty_eq_dec A' A with
           | left eq => Some (existT _ A
               (D_ite G c t e A dc dt (eq_rect A' (der G e) de A eq)))
           | right _ => None
@@ -101,7 +98,7 @@ Definition infer (G : ctx) (t : tm) : option ty :=
 (** [check G t A] holds when [t] synthesizes exactly [A]. *)
 Definition check (G : ctx) (t : tm) (A : ty) : bool :=
   match infer G t with
-  | Some B => if ty_eq_dec B A then true else false
+  | Some B => if STLC.Checker.ty_eq_dec B A then true else false
   | None => false
   end.
 
@@ -140,10 +137,12 @@ Proof.
   - destruct (find_mem_complete _ _ _ H) as [m E]. rewrite E.
     eexists. reflexivity.
   - eexists. reflexivity.
-  - destruct (ty_eq_dec A A); [eexists; reflexivity | contradiction].
+  - destruct (STLC.Checker.ty_eq_dec A A);
+      [eexists; reflexivity | contradiction].
   - eexists. reflexivity.
   - eexists. reflexivity.
-  - destruct (ty_eq_dec A A); [eexists; reflexivity | contradiction].
+  - destruct (STLC.Checker.ty_eq_dec A A);
+      [eexists; reflexivity | contradiction].
 Qed.
 
 Theorem infer_complete G t A : has_type G t A -> infer G t = Some A.
@@ -152,23 +151,16 @@ Proof.
   unfold infer. now rewrite E.
 Qed.
 
-(** Church-style terms have at most one type in a context. *)
-Corollary type_unique G t A B :
-  has_type G t A -> has_type G t B -> A = B.
-Proof.
-  intros HA HB. apply infer_complete in HA, HB. congruence.
-Qed.
-
 (** * Decidability *)
 
 Theorem check_correct G t A : check G t A = true <-> has_type G t A.
 Proof.
   unfold check. split.
   - destruct (infer G t) as [B|] eqn:E; [|discriminate].
-    destruct (ty_eq_dec B A) as [<-|]; [|discriminate].
+    destruct (STLC.Checker.ty_eq_dec B A) as [<-|]; [|discriminate].
     intros _. now apply infer_sound.
   - intros H. rewrite (infer_complete _ _ _ H).
-    now destruct (ty_eq_dec A A).
+    now destruct (STLC.Checker.ty_eq_dec A A).
 Qed.
 
 Theorem has_type_dec G t A : {has_type G t A} + {~ has_type G t A}.

@@ -1034,14 +1034,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `STLC_NbE/Checker.v` restates `ty_eq_dec` and `type_unique` from
-  `STLC/Checker.v`, with the same statements over STLC's `ty` and
-  `has_type`, which STLC_NbE imports. Fixing it finishes the extension
-  of STLC begun when STLC_NbE stopped restating STLC's files; nothing
-  uses `type_unique`, and the checker uses `ty_eq_dec`. Fix: require
-  `STLC.Checker` without importing it (its `infer` and `check` would
-  shadow STLC_NbE's), name `Checker.ty_eq_dec`, delete both copies, and
-  say in the header that type uniqueness is STLC's. STLC_NbE's
-  `has_type_dec`, also stated as STLC's, stays: it decides through
-  STLC_NbE's own checker, which the Dec cell names.
