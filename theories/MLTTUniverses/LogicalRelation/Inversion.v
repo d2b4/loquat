@@ -1,7 +1,6 @@
-(** Inversion of D3's logical relation at Π and Σ types: a derivation
-    whose left type is a dependent product or sum is one of the
-    matching case, with the parts of the type as its domain and
-    codomain.
+(** Inversion of D3's logical relation: a derivation whose left type is
+    a universe, a dependent product or sum, ℕ or the empty type is of
+    the matching case, with the parts of the type as its parts.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -91,6 +90,52 @@ Section Inversion.
     rewrite <- eD in hdom; rewrite <- eC in hcod.
     exists ΣA, RA, RB.
     exact (conj (eq_sym eD) (conj (eq_sym eC) (conj hdom (conj hcod hE)))).
+  Qed.
+
+  (** ** Universes *)
+
+  Lemma LogRel_U_inv {l Γ j B R} :
+    LogRel l Γ (U j) B R ->
+    j < l /\ RelEquiv R (URedTmEq (LogRel j) j Γ).
+  Proof.
+    unfold LogRel; intros h; remember (U j) as A eqn:eA.
+    destruct h as [Γ A B R hU hE|Γ A B R neA hE
+      |Γ A B R ΠA RA RB hdom hcod hE|Γ A B R ΣA RA RB hdom hcod hE
+      |Γ A B R NA hE|Γ A B R NA hE|Γ A B R IA RT hT hPER hx hy hE];
+      subst A.
+    all: try (left_whnf neA; fail); try (left_whnf ΠA; fail);
+      try (left_whnf ΣA; fail); try (left_whnf NA; fail);
+      try (left_whnf IA; fail).
+    left_whnf hU; injection e as e; destruct hU as [j' hj ??]; cbn in *.
+    subst j'; rewrite (LogRelBelow_lt l j hj) in hE; split; assumption.
+  Qed.
+
+  (** ** Natural numbers and the empty type *)
+
+  Lemma LogRel_nat_inv {l Γ B R} :
+    LogRel l Γ tNat B R -> RelEquiv R (NatRedTmEq Γ).
+  Proof.
+    unfold LogRel; intros h; remember tNat as A eqn:eA.
+    destruct h as [Γ A B R hU hE|Γ A B R neA hE
+      |Γ A B R ΠA RA RB hdom hcod hE|Γ A B R ΣA RA RB hdom hcod hE
+      |Γ A B R NA hE|Γ A B R NA hE|Γ A B R IA RT hT hPER hx hy hE];
+      subst A; try exact hE.
+    all: try (left_whnf hU; fail); try (left_whnf neA; fail);
+      try (left_whnf ΠA; fail); try (left_whnf ΣA; fail);
+      try (left_whnf NA; fail); try (left_whnf IA; fail).
+  Qed.
+
+  Lemma LogRel_empty_inv {l Γ B R} :
+    LogRel l Γ tEmpty B R -> RelEquiv R (EmptyRedTmEq Γ).
+  Proof.
+    unfold LogRel; intros h; remember tEmpty as A eqn:eA.
+    destruct h as [Γ A B R hU hE|Γ A B R neA hE
+      |Γ A B R ΠA RA RB hdom hcod hE|Γ A B R ΣA RA RB hdom hcod hE
+      |Γ A B R NA hE|Γ A B R NA hE|Γ A B R IA RT hT hPER hx hy hE];
+      subst A; try exact hE.
+    all: try (left_whnf hU; fail); try (left_whnf neA; fail);
+      try (left_whnf ΠA; fail); try (left_whnf ΣA; fail);
+      try (left_whnf NA; fail); try (left_whnf IA; fail).
   Qed.
 
 End Inversion.

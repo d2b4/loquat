@@ -1,0 +1,105 @@
+(** Reducible empty type of D3: the type and its code, and the
+    eliminator applied to reducible arguments.
+
+    Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
+    Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/LogicalRelation/Introductions/Empty.v at commit 9ca549d, its
+    emptyRed, emptyTermRed and emptyElimRedEq.
+
+    System: MLTTUniverses. Layer: semantic metatheory.
+    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
+    MLTTUniverses.LogicalRelation.Definition.Def,
+    MLTTUniverses.LogicalRelation.Escape, .Symmetry, .Transitivity,
+    .Reduction, .Neutral, .Conversion, .Inversion,
+    MLTTUniverses.LogicalRelation.Introductions.Universe.
+
+    License: MIT. *)
+
+From Loquat.MLTTUniverses.Syntax Require Import All.
+From Loquat.MLTTUniverses Require Import GenericAll.
+From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Symmetry
+  Transitivity Reduction Neutral Conversion Inversion.
+From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
+  Universe.
+
+Section Empty.
+  Context `{GenericTypingProperties}.
+
+  (** ** The type *)
+
+  Theorem RedTyEq_empty {l Γ} : [|- Γ] -> [Γ ||-<l> tEmpty].
+  Proof.
+    intros wfΓ; exists (EmptyRedTmEq Γ).
+    unshelve eapply LREmpty; [|apply RelEquiv_refl].
+    constructor; apply redtywf_refl, wft_empty, wfΓ.
+  Qed.
+
+  Lemma RedTmEq_empty_inv {l Γ e e'} :
+    [Γ ||-<l> e ≅ e' : tEmpty] -> EmptyRedTmEq Γ e e'.
+  Proof. intros [R [h he]]; exact (proj1 (LogRel_empty_inv h e e') he). Qed.
+
+  Lemma RedTmEq_empty_intro {l Γ e e'} :
+    [|- Γ] -> EmptyRedTmEq Γ e e' -> [Γ ||-<l> e ≅ e' : tEmpty].
+  Proof.
+    intros wfΓ he; destruct (RedTyEq_empty (l := l) wfΓ) as [R h].
+    exists R; split; [exact h|]; exact (proj2 (LogRel_empty_inv h e e') he).
+  Qed.
+
+  (** ** The code *)
+
+  Theorem RedTmEq_cEmpty {l Γ j} :
+    [|- Γ] -> j < l -> [Γ ||-<l> cEmpty j : U j].
+  Proof.
+    intros wfΓ hj.
+    pose proof (redtmwf_refl (ty_cEmpty (l := j) wfΓ)) as r.
+    unshelve eapply (RedTmEq_U_intro
+      {| URedTm_te := cEmpty j; URedTm_red := r; URedTm_code := EmptyCode |}
+      {| URedTm_te := cEmpty j; URedTm_red := r; URedTm_code := EmptyCode |}
+      hj).
+    - apply convtm_cEmpty, wfΓ.
+    - eapply RedTyEq_redSubst; [exact (RedTyEq_empty wfΓ)| |];
+        apply redty_elEmpty, wfΓ.
+  Qed.
+
+  (** ** The eliminator *)
+
+  Theorem RedTmEq_emptyElim {l Γ P Q e e'} :
+    [Γ ,, tEmpty |- P] -> [Γ ,, tEmpty |- Q] -> [Γ ,, tEmpty |- P ≅ Q] ->
+    (forall m m', [Γ ||-<l> m ≅ m' : tEmpty] ->
+      [Γ ||-<l> P[m..] ≅ Q[m'..]]) ->
+    [Γ ||-<l> e ≅ e' : tEmpty] ->
+    [Γ ||-<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
+  Proof.
+    intros tyP tyQ cPQ hPQ hee'.
+    assert (hPP : forall m m', [Γ ||-<l> m ≅ m' : tEmpty] ->
+      [Γ ||-<l> P[m..] ≅ P[m'..]]).
+    { intros m m' hm; exact (RedTyEq_trans (hPQ _ _ hm)
+        (RedTyEq_sym (hPQ _ _ (RedTmEq_refl_l (RedTmEq_sym hm))))). }
+    destruct (escape_RedTmEq hee') as [[tye _ _]].
+    assert (wfΓ : [|- Γ]) by exact (wfc_ty tye).
+    destruct (RedTmEq_empty_inv hee') as [nfL nfR redL redR tyL tyR c].
+    pose proof (RedTmEq_empty_intro (l := l) wfΓ
+      (Build_EmptyRedTmEq _ _ _ nfL nfR (redtmwf_refl tyL) (redtmwf_refl tyR)
+        tyL tyR c)) as hnf.
+    assert (htnf : [Γ ||-<l> e ≅ nfL : tEmpty]).
+    { eapply RedTmEq_trans; [|exact (RedTmEq_sym hnf)].
+      eapply RedTmEq_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
+      apply redtm_refl, tyR. }
+    destruct (escape_RedTyEq (hPQ _ _ hee')) as [[_ _ cee']].
+    destruct (escape_RedTyEq (hPQ _ _ hnf)) as [[_ _ cnf]].
+    eapply RedTmEq_redSubst.
+    - eapply RedTmEq_conv; [exact (hPP _ _ htnf)|].
+      apply (RedTmEq_neu (n := tEmptyElim P nfL) (n' := tEmptyElim Q nfR)
+        (RedTyEq_refl_l (hPP _ _ hnf)) eq_refl eq_refl).
+      + eapply ty_emptyElim; eassumption.
+      + eapply ty_conv; [eapply ty_emptyElim; eassumption|].
+        symmetry; exact cnf.
+      + eapply convneu_emptyElim; eassumption.
+    - eapply redtm_emptyelim; [exact tyP|exact (tmr_wf_red redL)].
+    - eapply redtm_conv; [eapply redtm_emptyelim; [exact tyQ|]|].
+      + exact (tmr_wf_red redR).
+      + symmetry; exact cee'.
+  Qed.
+
+End Empty.

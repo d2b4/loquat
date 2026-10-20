@@ -14,7 +14,7 @@
     MLTTUniverses.LogicalRelation.Definition.Def,
     MLTTUniverses.LogicalRelation.TransitivityCases, .Escape,
     .Irrelevance, .Symmetry, .Transitivity, .Weakening, .Reduction,
-    .Neutral, .Inversion.
+    .Neutral, .Inversion, .Conversion.
 
     License: MIT. *)
 
@@ -23,30 +23,10 @@ From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import TransitivityCases
   Escape Irrelevance Symmetry Transitivity Weakening Reduction Neutral
-  Inversion.
+  Inversion Conversion.
 
 Section Pi.
   Context `{GenericTypingProperties}.
-
-  (** ** Term relations as reducible equality *)
-
-  (** The term relation of a derivation is reducible equality at its
-      left type. *)
-  Lemma LogRel_RedTmEq {l Γ A B R} :
-    LogRel l Γ A B R -> RelEquiv R (fun t u => [Γ ||-<l> t ≅ u : A]).
-  Proof.
-    intros h t u; split.
-    - intros hR; exists R; split; [|exact hR].
-      exact (proj1 (LogRel_trans h (LogRel_sym h))).
-    - intros [R' [h' hR']]; exact (proj1 (LogRel_irrel h' h t u) hR').
-  Qed.
-
-  Lemma RedTyEq_LogRel {l Γ A B} :
-    [Γ ||-<l> A ≅ B] -> LogRel l Γ A B (fun t u => [Γ ||-<l> t ≅ u : A]).
-  Proof. intros [R h]; exact (LR_rel_equiv h (LogRel_RedTmEq h)). Qed.
-
-  Lemma RedTyEq_refl_l {l Γ A B} : [Γ ||-<l> A ≅ B] -> [Γ ||-<l> A].
-  Proof. intros h; exact (RedTyEq_trans h (RedTyEq_sym h)). Qed.
 
   (** ** Kripke families at the identity and at the last variable *)
 

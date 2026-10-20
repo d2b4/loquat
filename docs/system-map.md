@@ -957,8 +957,10 @@ Notes.
   recover from the lift's, and reflection never builds a lift, so
   variables and neutral eliminations are covered. A derivation at a Π
   or Σ type is of the matching case, with the type's parts as its
-  domain and codomain (`LogicalRelation/Inversion.v`,
-  `LogRel_prod_inv`, `LogRel_sig_inv`). The Π type of a domain
+  domain and codomain, and one at a universe, ℕ or the empty type is
+  of the matching case (`LogicalRelation/Inversion.v`,
+  `LogRel_prod_inv`, `LogRel_sig_inv`, `LogRel_U_inv`,
+  `LogRel_nat_inv`, `LogRel_empty_inv`). The Π type of a domain
   reducible in every weakening and of a codomain reducible at every
   pair of reducibly equal arguments is reducible, codomains at
   reducibly equal arguments are reducibly convertible, applications of
@@ -967,9 +969,22 @@ Notes.
   (`LogicalRelation/Introductions/Pi.v`, `RedTyEq_prod`,
   `RedTyEq_cod_subst`, `RedTmEq_app`, `RedTyEq_arr`); the term
   relations of the parts are reducible equality at the left type,
-  which every derivation's relation is equivalent to
-  (`LogRel_RedTmEq`). Its other properties and the fundamental lemma
-  are still to come.
+  which every derivation's relation is equivalent to, and reducible
+  equality is transported along reducibly convertible types
+  (`LogicalRelation/Conversion.v`, `LogRel_RedTmEq`, `RedTmEq_conv`).
+  The universe `U j` is reducible at every level above `j`, reducibly
+  equal codes have reducibly convertible decodings at level `j`, and
+  codes reducing to convertible codes with reducibly convertible
+  decodings are reducibly equal
+  (`LogicalRelation/Introductions/Universe.v`, `RedTyEq_U`,
+  `RedTmEq_U_El`, `RedTmEq_U_intro`). ℕ, zero and successor are
+  reducible, the code `cNat j` is a reducible term of `U j`, and the
+  recursor maps reducibly equal arguments to reducibly equal results
+  (`Introductions/Nat.v`, `RedTyEq_nat`, `RedTmEq_zero`,
+  `RedTmEq_succ`, `RedTmEq_cNat`, `RedTmEq_natElim`); so are the empty
+  type, its code and its eliminator (`Introductions/Empty.v`,
+  `RedTyEq_empty`, `RedTmEq_cEmpty`, `RedTmEq_emptyElim`). Its other
+  properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
