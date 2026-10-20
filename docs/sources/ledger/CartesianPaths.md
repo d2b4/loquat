@@ -52,6 +52,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), §3 (p. 6) |
 | `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12); CartesianPaths_SNe's Normalization.v |
+| `CartesianPaths/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

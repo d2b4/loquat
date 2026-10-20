@@ -13,7 +13,7 @@
     - A judgment under cofibration hypotheses is not normalized as a
       whole, which would need a normal system over the hypotheses;
       each of its instances that satisfies them is, by the fundamental
-      lemma.
+      lemma, and NormalTrees.v builds that system from them.
     - Uniqueness of normal forms, and with it decision of equality, is
       not proved.
 

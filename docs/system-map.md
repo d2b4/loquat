@@ -349,7 +349,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | partial (every term and type judged without cofibration hypotheses equal to a normal form; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | absent |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | absent | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | absent | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
@@ -408,11 +408,14 @@ batch adapts code.
   C1b's Norm extends C1b's computability predicates to open terms,
   with Sterling and Angiuli's stabilized neutrals reflected stage by
   stage.
-- C1b's Norm is partial: a judgment under cofibration hypotheses has a
-  normal form at each instance satisfying them, not as a whole, which
-  needs a normal system over the hypotheses; a stuck `com` at `bool`
-  is neutral, its tube a system of normal forms, one per equation of
-  its cofibration. Uniqueness of normal forms is not proved.
+- C1b's Norm: a term under cofibration hypotheses equals under them a
+  normal tree, nested systems over the disjunctions of the hypotheses'
+  normal forms, each leaf normalized at the unifier of its face (after
+  Huber's Remark 4.18, arXiv 1607.04156v2, p. 23); types have no
+  systems, so a type has a normal form on each face. A stuck `com` at
+  `bool` is neutral, its tube a system of normal forms, one per
+  equation of its cofibration. Uniqueness of normal forms is not
+  proved, and C1b's Dec waits on it.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without

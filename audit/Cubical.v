@@ -88,6 +88,17 @@ Print Assumptions Loquat.CartesianPaths.Normalization.normalization.
 Print Assumptions Loquat.CartesianPaths.Normalization.normalization_ty.
 Print Assumptions Loquat.CartesianPaths.Normalization.normalization_inst.
 
+From Loquat.CartesianPaths Require NormalTrees.
+
+Print Assumptions Loquat.CartesianPaths.NormalTrees.ty_eq_unifier.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.face_unifier.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.face_nf.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.face_nf_ty.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.branches_build.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.tree_build.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp.
+Print Assumptions Loquat.CartesianPaths.NormalTrees.normalization_hyp_split.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

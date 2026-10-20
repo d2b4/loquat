@@ -160,7 +160,8 @@ form whose tube is a system, one branch per equation of the tube's
 cofibration, each normalized at that equation's most general unifier
 and brought back under it; the predicates stayed under no cofibration
 hypotheses, a judgment under hypotheses reaching them through its
-instances, so a normal form of such a judgment as a whole is still
-open; uniqueness of normal forms is still open. The dependent `if`
+instances, and a later batch (`NormalTrees.v`) assembled the normal
+forms of a term's instances, one per face of its hypotheses, into a
+normal tree; uniqueness of normal forms is still open. The dependent `if`
 brought substitution of terms back, as expected: the fundamental lemma
 quantifies over substitutions whose values are computable.
