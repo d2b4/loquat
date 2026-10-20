@@ -1181,9 +1181,51 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-None open. A defect is a notion stated twice within one system, a
+A defect is a notion stated twice within one system, a
 cell whose state is wrong, or any other finding of a review
 (`docs/process/reviewing.md`), recorded with the files involved, what
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **Graded's and Fuzz's audits omit their renaming theorems** (review
+  of section 3, 2026-10-20). `audit/Assumptions.v` lists
+  `typing_subst` for Graded and Fuzz but not `typing_ren`, which both
+  prove in `Substitution.v`, where sections 1 and 2 audit both. Fixing
+  it makes their Stab audited as the other rows' is. Nothing builds on
+  it. Fix: add `Graded.Substitution.typing_ren` and
+  `Fuzz.Substitution.typing_ren` to the audit and check that each
+  prints "Closed under the global context".
+- **Fuzz restates Graded's grade vectors** (review of section 3,
+  2026-10-20). `Fuzz/Sensitivity.v` defines `vec`, `vzero`, `vunit`,
+  `vadd`, `vscale`, `vcons`, `vle`, `vle_refl`, `vle_trans` and
+  `vle_eq` with the statements and proofs of the `Vectors` section of
+  `Graded/Semiring.v`; `vtail` (`Fuzz/Metric.v`,
+  `Graded/UsageInference.v`) and `vof` (both `Checker.v`) are copied
+  too. `Fuzz/Grade.v` proves every field of Graded's `semiring`
+  record, under the same names, so Fuzz's sensitivities are an
+  instance of it. Fixing it gives grade vectors one owner, and lets
+  Fuzz audit one instance, as Graded audits `linear`, `affine` and
+  `counting`, instead of three laws (`mul_assoc`, `mul_add_r`,
+  `mul_mono`). The graded rows to come (NumFuzz, and the backward-error
+  system the backlog names) would copy the vectors a third time.
+  Fix: move the `semiring` record and the `Vectors` section of
+  `Graded/Semiring.v`, with `vtail` and `vof`, into a library
+  (`LibGrades`, with rows in `systems-and-layers.md` and
+  `check_standards.sh`) that Graded and Fuzz import; Graded keeps its
+  three instances, and `Fuzz/Grade.v` packs its laws into a `semiring`
+  instance whose operations stay its own definitions, so that `simpl`
+  and `cbn` still unfold them in Fuzz's proofs.
+- **`steps_step_value` is restated in four systems** (review of
+  section 3, 2026-10-20). The lemma that a step out of a term that
+  reaches a value still reaches it, proved by the same four lines from
+  `step_deterministic` and `value_no_step`, appears in the
+  `Determinism.v` of SystemT, Cost, Graded and Fuzz, with
+  `steps_step`, one constructor of `clos_refl_trans_1n`, beside it. It
+  holds of any deterministic relation whose values do not step, so it
+  can live in `LibSteps` with those two facts as hypotheses. Each Tait
+  proof of a later call-by-value system would copy it again. Fix: add
+  it to `LibSteps/Steps.v`, generic in the relation and in the
+  predicate on values, and replace the four copies with uses of it,
+  keeping each system's `steps_step_value` name only if its `eauto
+  using` hints need it.
