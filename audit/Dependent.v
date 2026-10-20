@@ -536,6 +536,16 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.normal
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.ty_norm_type.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.tm_norm_type.
 
+From Loquat.MLTTUniverses.TypingProperties Require DeepNormDefinition.
+From Loquat.MLTTUniverses.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeepNormDefinition.dnorm_code_arrow.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.dnorm_tm_complete.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.dnorm_ty_complete.
+
 From Loquat.MLTTUniverses.TypingProperties Require Consistency Canonicity.
 
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Consistency.no_neutral_empty_ctx.
