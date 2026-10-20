@@ -746,6 +746,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/TransitivityParam.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, `transPolyRed`, `transΠ`, `transLRΠ`, `transΣ` and `transLRΣ`, given the facts about the parts as a record of hypotheses |
 | `MLTTUniverses/LogicalRelation/TransitivityParts.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, the record `trans` and the `factor` lemma |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, `transLR_rec` and `transLR`, by induction on the first derivation and inversion of the second; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_trans` and `per_elem_trans`, with the lower levels by well-founded induction |
+| `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs |
+| `MLTTUniverses/LogicalRelation/WeakeningParam.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, `wkPoly`, `wkParamRedTy`, `wk_isLRFun`, `wkPiRedTerm`, `wkLRΠ`, `wk_isLRPair` and `wkLRΣ`, over term relations in place of reducibility packs |
+| `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential |
 
 ## MLTTUnivalence
 

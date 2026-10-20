@@ -930,8 +930,17 @@ Notes.
   `TransitivityParts.v`). For transitivity, a reducible neutral type
   records each code's neutral self-conversion at its own universe and
   the conversion of the decodings, since neutral conversions of the
-  codes at two different universes do not compose. Its other
-  properties and the fundamental lemma are still to come.
+  codes at two different universes do not compose. It is stable
+  under well-formed weakenings: types related at a level stay related
+  at that level in every context that weakens theirs, with a term
+  relation that holds of the weakened related terms
+  (`LogicalRelation/Weakening.v`, `LogRel_wk`, `RedTyEq_wk`,
+  `RedTmEq_wk`; the cases in `WeakeningCases.v` and
+  `WeakeningParam.v`). Π and Σ need no
+  induction, their parts being Kripke-quantified already; a weakened
+  identity type's carrier relation is a partial equivalence by
+  symmetry and transitivity. Its other properties and the fundamental
+  lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
