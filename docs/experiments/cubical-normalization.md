@@ -150,3 +150,17 @@ What remains open for C1b, and would change the verdict if it fails:
   the paper's partial normal forms (Fig. 12, p. 22).
 - Uniqueness of normal forms, and with it decision of equality, is not
   proved for the fragment.
+
+## Outcome in C1b
+
+C1b's Norm followed the verdict (2026-10-20, three batches,
+`CartesianPaths/NormalForms.v` to `Normalization.v`). Of the open
+points: composition at `bool` with a neutral base or tube is a neutral
+form whose tube is a system, one branch per equation of the tube's
+cofibration, each normalized at that equation's most general unifier
+and brought back under it; the predicates stayed under no cofibration
+hypotheses, a judgment under hypotheses reaching them through its
+instances, so a normal form of such a judgment as a whole is still
+open; uniqueness of normal forms is still open. The dependent `if`
+brought substitution of terms back, as expected: the fundamental lemma
+quantifies over substitutions whose values are computable.

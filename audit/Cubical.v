@@ -35,7 +35,7 @@ From Loquat.CartesianPaths Require CofStability DimStability Renaming
   Substitution SubjectReduction Consistency DimConv Restriction Injectivity
   Computability ComPathTyping KanComputability Functionality Fundamental
   Canonicity NormalForms OpenComputability Reflection CtxConv NormalSystems
-  OpenKan.
+  OpenKan OpenSubst OpenIf OpenFundamental Normalization.
 
 Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
@@ -82,6 +82,11 @@ Print Assumptions Loquat.CartesianPaths.NormalSystems.sys_build.
 Print Assumptions Loquat.CartesianPaths.NormalSystems.tube_sys.
 Print Assumptions Loquat.CartesianPaths.OpenKan.com_bool_nf.
 Print Assumptions Loquat.CartesianPaths.OpenKan.ocomp_com.
+Print Assumptions Loquat.CartesianPaths.OpenIf.ocomp_if.
+Print Assumptions Loquat.CartesianPaths.OpenFundamental.fundamental_open.
+Print Assumptions Loquat.CartesianPaths.Normalization.normalization.
+Print Assumptions Loquat.CartesianPaths.Normalization.normalization_ty.
+Print Assumptions Loquat.CartesianPaths.Normalization.normalization_inst.
 
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
