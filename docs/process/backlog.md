@@ -335,3 +335,12 @@ map leaves open. Remove a line when the work it names lands.
   library's classes (the line above on D3's interface). It takes
   several batches and ranks below the startable cells, so the review
   records it here rather than as a coherence defect.
+- 2026-10-20: the review of D5 found that, beside its generic
+  interface and its axiom files (the lines above),
+  `MLTTTarget/TypingProperties/WeakeningCases.v`,
+  `WeakeningCasesUniv.v`, `DeclarativeBoundaries.v`,
+  `Syntax/Weakening.v` and `Syntax/WeakeningSimpl.v` are D3's but for
+  their headers. Their statements name D5's declarative judgments or
+  term constructors, so a shared copy needs declarative typing generic
+  over the terms, which no library has; the review records it here
+  rather than as a coherence defect.

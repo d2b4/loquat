@@ -1423,4 +1423,13 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- D5's `MLTTTarget/Examples.v` (289 lines) is over the line guideline
+  and holds two subjects: D2's examples and, from line 197, the
+  examples of the universes, codes, decoding and lifts, which D3 moved
+  into `MLTTUniverses/ExamplesUniverses.v` on 2026-10-20. Fixing it
+  keeps D5's examples laid out as D3's, so a later deduplication
+  matches file to file; the D5 Stab, Safe and Norm batches add their
+  examples beside these. Fix: move the universe examples into
+  `MLTTTarget/ExamplesUniverses.v`, as D3's split did, with a ledger
+  row, and update the module path of any of them in
+  `audit/Dependent.v`.
