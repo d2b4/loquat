@@ -28,12 +28,12 @@ Section Irrelevance.
 
   (** ** The term relations of each case *)
 
-  (** Functions and pairs: equal left types, and equivalent relations of
-      the domain and of the codomain at related terms, give equivalent
-      term relations. One direction is proved, the hypotheses being
-      symmetric. *)
-  Lemma outTy_eq {T Γ A B B'} (P : ParamRedTy T Γ A B)
-    (P' : ParamRedTy T Γ A B') :
+  (** Functions and pairs: equal weak-head normal forms of the left
+      types, and equivalent relations of the domain and of the codomain
+      at related terms, give equivalent term relations. One direction
+      is proved, the hypotheses being symmetric. *)
+  Lemma outTy_eq {T Γ A C B B'} (P : ParamRedTy T Γ A B)
+    (P' : ParamRedTy T Γ C B') :
     domL P = domL P' -> codL P = codL P' -> outTy P = outTy P'.
   Proof. intros eD eC; unfold outTy; now rewrite eD, eC. Qed.
 
@@ -46,8 +46,8 @@ Section Irrelevance.
       RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b).
   Proof. intros hA hB Δ a b ρ hΔ hab; apply hB; [exact hΔ|]; apply hA; assumption. Qed.
 
-  Lemma PiRedTmEq_irrel_impl {Γ A B B'}
-    (ΠA : ParamRedTy tProd Γ A B) (ΠA' : ParamRedTy tProd Γ A B')
+  Lemma PiRedTmEq_irrel_impl {Γ A C B B'}
+    (ΠA : ParamRedTy tProd Γ A B) (ΠA' : ParamRedTy tProd Γ C B')
     (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
     domL ΠA = domL ΠA' -> codL ΠA = codL ΠA' ->
     (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
@@ -70,8 +70,8 @@ Section Irrelevance.
       [exact hΔ|exact hab|]; apply happ; [exact hΔ|]; apply hA; assumption.
   Qed.
 
-  Lemma SigRedTmEq_irrel_impl {Γ A B B'}
-    (ΣA : ParamRedTy tSig Γ A B) (ΣA' : ParamRedTy tSig Γ A B')
+  Lemma SigRedTmEq_irrel_impl {Γ A C B B'}
+    (ΣA : ParamRedTy tSig Γ A B) (ΣA' : ParamRedTy tSig Γ C B')
     (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
     domL ΣA = domL ΣA' -> codL ΣA = codL ΣA' ->
     (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
@@ -112,8 +112,8 @@ Section Irrelevance.
       apply hA; assumption.
   Qed.
 
-  Lemma IdRedTmEq_irrel_impl {Γ A B B'}
-    (IA : IdRedTy Γ A B) (IA' : IdRedTy Γ A B') (RT RT' : term -> term -> Prop) :
+  Lemma IdRedTmEq_irrel_impl {Γ A C B B'}
+    (IA : IdRedTy Γ A B) (IA' : IdRedTy Γ C B') (RT RT' : term -> term -> Prop) :
     IdRedTy_tyL IA = IdRedTy_tyL IA' ->
     IdRedTy_lhsL IA = IdRedTy_lhsL IA' ->
     IdRedTy_rhsL IA = IdRedTy_rhsL IA' ->

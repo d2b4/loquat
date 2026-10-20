@@ -939,8 +939,14 @@ Notes.
   `WeakeningParam.v`). Π and Σ need no
   induction, their parts being Kripke-quantified already; a weakened
   identity type's carrier relation is a partial equivalence by
-  symmetry and transitivity. Its other properties and the fundamental
-  lemma are still to come.
+  symmetry and transitivity. It is closed under weak-head expansion:
+  a type that reduces to a reducible type is reducible with the same
+  term relation, and terms that reduce to related terms are related
+  (`LogicalRelation/Reduction.v`, `LogRel_redSubst`,
+  `RedTyEq_redSubst`, `LogRel_redSubstTm`, `LogRel_redSubstTmEq`,
+  `RedTmEq_redSubst`), by cases on the derivation, the universe case
+  using the closure of the lower level for the decodings. Its other
+  properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
