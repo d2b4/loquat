@@ -146,7 +146,7 @@ followed, not adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `Graded/Semiring.v` | written | McBride 2016; Atkey, LICS 2018; Orchard, Liepelt and Eades, ICFP 2019 |
+| `Graded/Semiring.v` | written | McBride 2016; Atkey, LICS 2018; Orchard, Liepelt and Eades, ICFP 2019; the record and vectors it exports are in `LibGrades/Grades.v` |
 | `Graded/Syntax.v` | written | Orchard, Liepelt and Eades, ICFP 2019; grades on terms as in `graded-type-theory`; σ-calculus of Abadi, Cardelli, Curien and Lévy |
 | `Graded/Typing.v` | written | Orchard, Liepelt and Eades, ICFP 2019; Pierce, TAPL ch. 9 |
 | `Graded/Usage.v` | written | The usage relation of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
@@ -170,7 +170,7 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Grade.v` | written | Sensitivities of Reed and Pierce, ICFP 2010, over the standard library's canonical rationals `Qc` |
 | `Fuzz/Syntax.v` | written | Reed and Pierce, ICFP 2010 (core without recursive types or sums); σ-calculus as in `Graded/Syntax.v` |
 | `Fuzz/Typing.v` | written | Reed and Pierce, ICFP 2010; typing apart from sensitivity as in `Graded/Typing.v`; Pierce, TAPL ch. 9 |
-| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v` |
+| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v`; sensitivities as an instance of `LibGrades/Grades.v`, whose vectors it uses |
 | `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
 | `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `Fuzz/Sigma.v` | written | σ-calculus composition laws, as in `Graded/Sigma.v` |
@@ -240,6 +240,16 @@ STLC_Scoped, SystemF, Graded, Fuzz and Cost. Written here on
 | File | Kind | Follows |
 | --- | --- | --- |
 | `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.): transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v` |
+
+## LibGrades
+
+The library of preordered semirings of grades and grade vectors,
+shared by Graded and Fuzz. Written here on 2026-10-20, moved from
+`Graded/Semiring.v`, whose vectors Fuzz had restated; no code adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibGrades/Grades.v` | written | McBride 2016; Atkey, LICS 2018; Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files |
 
 ## LibLogRel
 

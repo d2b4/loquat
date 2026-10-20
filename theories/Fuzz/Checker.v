@@ -117,10 +117,6 @@ Qed.
 
 (** * The checker *)
 
-(** A list of sensitivities, one for each variable of a context, read
-    as a vector that is [gzero] past its end. *)
-Definition vof (gs : list grade) : vec := fun y => nth y gs gzero.
-
 Definition check (gs : list grade) G t A : bool :=
   match infer G t with
   | Some B => if ty_eq_dec B A then true else false

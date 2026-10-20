@@ -12,12 +12,13 @@
     more sensitive, so the inferred vector is the least one.
 
     System: Fuzz. Layer: algorithms.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
+    Dependencies: LibGrades.Grades, Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
     Fuzz.Sensitivity, Fuzz.Metric, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Qcanon List Bool Arith Lia.
+From Loquat.LibGrades Require Grades.
 From Loquat.Fuzz Require Import Grade Syntax Typing Sensitivity Metric.
 Local Open Scope nat_scope.
 
@@ -103,7 +104,7 @@ Proof.
                  | s t u g d Ht [Ho1 Hle1] Hu [Ho2 Hle2] | q
                  | t u g d Ht [Ho1 Hle1] Hu [Ho2 Hle2]
                  | g d t Ht [Ho Hle] Hgd]; simpl.
-  - split; [reflexivity | apply vle_refl].
+  - split; [reflexivity | apply Grades.vle_refl].
   - assert (E : le_b (uvec t 0) gone = true) by apply le_b_spec, (Hle 0).
     rewrite E, Ho. split; [reflexivity |]. intros y. apply (Hle (S y)).
   - rewrite Ho1, Ho2. split; [reflexivity |].
@@ -119,10 +120,10 @@ Proof.
   - assert (E : le_b (uvec u 0) s = true) by apply le_b_spec, (Hle2 0).
     rewrite Ho1, E, Ho2. split; [reflexivity |].
     intros y. apply add_mono; [apply Hle1 | apply (Hle2 (S y))].
-  - split; [reflexivity | apply vle_refl].
+  - split; [reflexivity | apply Grades.vle_refl].
   - rewrite Ho1, Ho2. split; [reflexivity |].
     intros y. apply add_mono; [apply Hle1 | apply Hle2].
-  - split; [exact Ho | eapply vle_trans; eauto].
+  - split; [exact Ho | eapply Grades.vle_trans; eauto].
 Qed.
 
 Theorem sens_inference g t : sens g t <-> uok t = true /\ vle (uvec t) g.

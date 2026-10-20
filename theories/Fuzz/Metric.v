@@ -53,8 +53,6 @@ Qed.
 
 (** * Weighted sums *)
 
-Definition vtail (g : vec) : vec := fun y => g (S y).
-
 (** [dot n g d] sums [g x * d x] over the first [n] indices. *)
 Fixpoint dot (n : nat) (g d : vec) : grade :=
   match n with

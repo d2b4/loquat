@@ -101,10 +101,6 @@ Qed.
 
 (** * The checker *)
 
-(** A list of grades, one for each variable of a context, read as a
-    vector that is [gzero] past its end. *)
-Definition vof (gs : list R) : vec := fun y => nth y gs gzero.
-
 Definition check (gs : list R) G t A : bool :=
   match infer G t with
   | Some B => if ty_eq_dec B A then true else false

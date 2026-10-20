@@ -25,8 +25,6 @@ Implicit Types (G : @ctx R) (t u : @tm R) (g d : @vec R) (A : @ty R).
 
 (** * Usage inference *)
 
-Definition vtail g : vec := fun y => g (S y).
-
 (** [uvec t] is the grade vector [t] uses: a variable is used once, and
     the other rules add and scale as the usage rules do. A binder drops
     its variable from the vector. *)

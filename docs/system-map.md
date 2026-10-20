@@ -209,7 +209,9 @@ Notes.
   types, sums or general recursion. Sensitivities are the nonnegative
   rationals with infinity, built on the standard library's canonical
   rationals `Qc` because its reals rest on axioms; zero times infinity
-  is zero (`Grade.v`). As in Graded, typing checks types only and a
+  is zero (`Grade.v`). They are an instance of Graded's semiring
+  record, which with the grade vectors lives in the library
+  `LibGrades` (`Sensitivity.v`). As in Graded, typing checks types only and a
   separate judgment over vectors gives the sensitivity to each
   variable (`Sensitivity.v`). Its Norm is Graded's Tait proof with a
   case for the tensor, whose eliminator binds two variables. Its Bound
@@ -1188,26 +1190,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **Fuzz restates Graded's grade vectors** (review of section 3,
-  2026-10-20). `Fuzz/Sensitivity.v` defines `vec`, `vzero`, `vunit`,
-  `vadd`, `vscale`, `vcons`, `vle`, `vle_refl`, `vle_trans` and
-  `vle_eq` with the statements and proofs of the `Vectors` section of
-  `Graded/Semiring.v`; `vtail` (`Fuzz/Metric.v`,
-  `Graded/UsageInference.v`) and `vof` (both `Checker.v`) are copied
-  too. `Fuzz/Grade.v` proves every field of Graded's `semiring`
-  record, under the same names, so Fuzz's sensitivities are an
-  instance of it. Fixing it gives grade vectors one owner, and lets
-  Fuzz audit one instance, as Graded audits `linear`, `affine` and
-  `counting`, instead of three laws (`mul_assoc`, `mul_add_r`,
-  `mul_mono`). The graded rows to come (NumFuzz, and the backward-error
-  system the backlog names) would copy the vectors a third time.
-  Fix: move the `semiring` record and the `Vectors` section of
-  `Graded/Semiring.v`, with `vtail` and `vof`, into a library
-  (`LibGrades`, with rows in `systems-and-layers.md` and
-  `check_standards.sh`) that Graded and Fuzz import; Graded keeps its
-  three instances, and `Fuzz/Grade.v` packs its laws into a `semiring`
-  instance whose operations stay its own definitions, so that `simpl`
-  and `cbn` still unfold them in Fuzz's proofs.
 - **`steps_step_value` is restated in four systems** (review of
   section 3, 2026-10-20). The lemma that a step out of a term that
   reaches a value still reaches it, proved by the same four lines from

@@ -1,7 +1,8 @@
 (** The sensitivity judgment of Fuzz: [sens g t] holds when [t] is at
     most [g x]-sensitive in each variable [x]. It is separate from
     typing, and its generation lemmas invert it through the
-    subsumption rule.
+    subsumption rule. Its vectors are those of `LibGrades/Grades.v`, at
+    the semiring of sensitivities defined here.
 
     Source: Written here, following the sensitivity annotations on the
     contexts of Reed and Pierce (Distance Makes the Types Grow
@@ -10,37 +11,46 @@
     (Abel, Danielsson and Eriksson, ICFP 2023).
 
     System: Fuzz. Layer: specification.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Stdlib.
+    Dependencies: LibGrades.Grades, Fuzz.Grade, Fuzz.Syntax, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith.
+From Loquat.LibGrades Require Grades.
 From Loquat.Fuzz Require Import Grade Syntax.
+
+(** * The semiring of sensitivities *)
+
+(** Sensitivities are a preordered semiring of `LibGrades/Grades.v`.
+    The instance's operations are those of `Fuzz/Grade.v`, so that the
+    vectors below unfold to them. *)
+Definition sensitivities : Grades.semiring := {|
+  Grades.gr := grade; Grades.gzero := gzero; Grades.gone := gone;
+  Grades.gadd := gadd; Grades.gmul := gmul; Grades.gle := gle;
+  Grades.add_assoc := add_assoc; Grades.add_comm := add_comm;
+  Grades.add_zero_l := add_zero_l; Grades.mul_assoc := mul_assoc;
+  Grades.mul_one_l := mul_one_l; Grades.mul_one_r := mul_one_r;
+  Grades.mul_zero_l := mul_zero_l; Grades.mul_zero_r := mul_zero_r;
+  Grades.mul_add_l := fun a b c => mul_add_l b c a;
+  Grades.mul_add_r := mul_add_r;
+  Grades.le_refl := le_refl; Grades.le_trans := le_trans;
+  Grades.add_mono := add_mono; Grades.mul_mono := mul_mono
+|}.
 
 (** * Sensitivity vectors *)
 
 (** A vector gives a sensitivity to every de Bruijn index; indices
-    outside a context get [gzero]. *)
-Definition vec : Type := nat -> grade.
-
-Definition vzero : vec := fun _ => gzero.
-Definition vunit (x : nat) : vec :=
-  fun y => if Nat.eqb y x then gone else gzero.
-Definition vadd (g d : vec) : vec := fun y => gadd (g y) (d y).
-Definition vscale (r : grade) (g : vec) : vec := fun y => gmul r (g y).
-Definition vcons (r : grade) (g : vec) : vec :=
-  fun y => match y with O => r | S y => g y end.
-
-Definition vle (g d : vec) : Prop := forall y, gle (g y) (d y).
-
-Lemma vle_refl g : vle g g.
-Proof. intros y. apply le_refl. Qed.
-
-Lemma vle_trans g d e : vle g d -> vle d e -> vle g e.
-Proof. intros H1 H2 y. eapply le_trans; eauto. Qed.
-
-Lemma vle_eq g d : (forall y, g y = d y) -> vle g d.
-Proof. intros H y. rewrite H. apply le_refl. Qed.
+    outside a context get [gzero]. The vectors are those of
+    `LibGrades/Grades.v`, at the semiring of sensitivities. *)
+Notation vec := (@Grades.vec sensitivities).
+Notation vzero := (@Grades.vzero sensitivities).
+Notation vunit := (@Grades.vunit sensitivities).
+Notation vadd := (@Grades.vadd sensitivities).
+Notation vscale := (@Grades.vscale sensitivities).
+Notation vcons := (@Grades.vcons sensitivities).
+Notation vtail := (@Grades.vtail sensitivities).
+Notation vof := (@Grades.vof sensitivities).
+Notation vle := (@Grades.vle sensitivities).
 
 (** * The judgment *)
 
@@ -75,70 +85,70 @@ Ltac gen_inv1 :=
   end.
 
 Lemma sens_var_inv g x : sens g (var x) -> vle (vunit x) g.
-Proof. gen_inv1; eauto using vle_refl, vle_trans. Qed.
+Proof. gen_inv1; eauto using Grades.vle_refl, Grades.vle_trans. Qed.
 
 Lemma sens_lam_inv g A t :
   sens g (lam A t) -> exists g', vle g' g /\ sens (vcons gone g') t.
 Proof.
-  gen_inv1; [eauto using vle_refl |].
+  gen_inv1; [eauto using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g' [? ?]] end.
-  eauto using vle_trans.
+  eauto using Grades.vle_trans.
 Qed.
 
 Lemma sens_app_inv g t u : sens g (app t u) ->
   exists g1 g2, vle (vadd g1 g2) g /\ sens g1 t /\ sens g2 u.
 Proof.
-  gen_inv1; [eauto 7 using vle_refl |].
+  gen_inv1; [eauto 7 using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g1 [g2 [? [? ?]]]] end.
-  eauto 7 using vle_trans.
+  eauto 7 using Grades.vle_trans.
 Qed.
 
 Lemma sens_pair_inv g t u : sens g (pair t u) ->
   exists g1 g2, vle (vadd g1 g2) g /\ sens g1 t /\ sens g2 u.
 Proof.
-  gen_inv1; [eauto 7 using vle_refl |].
+  gen_inv1; [eauto 7 using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g1 [g2 [? [? ?]]]] end.
-  eauto 7 using vle_trans.
+  eauto 7 using Grades.vle_trans.
 Qed.
 
 Lemma sens_letpair_inv g t u : sens g (letpair t u) ->
   exists g1 g2, vle (vadd g1 g2) g /\ sens g1 t /\
     sens (vcons gone (vcons gone g2)) u.
 Proof.
-  gen_inv1; [eauto 7 using vle_refl |].
+  gen_inv1; [eauto 7 using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g1 [g2 [? [? ?]]]] end.
-  eauto 7 using vle_trans.
+  eauto 7 using Grades.vle_trans.
 Qed.
 
 Lemma sens_box_inv g s t :
   sens g (box s t) -> exists g', vle (vscale s g') g /\ sens g' t.
 Proof.
-  gen_inv1; [eauto using vle_refl |].
+  gen_inv1; [eauto using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g' [? ?]] end.
-  eauto using vle_trans.
+  eauto using Grades.vle_trans.
 Qed.
 
 Lemma sens_letbox_inv g s t u : sens g (letbox s t u) ->
   exists g1 g2, vle (vadd g1 g2) g /\ sens g1 t /\ sens (vcons s g2) u.
 Proof.
-  gen_inv1; [eauto 7 using vle_refl |].
+  gen_inv1; [eauto 7 using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g1 [g2 [? [? ?]]]] end.
-  eauto 7 using vle_trans.
+  eauto 7 using Grades.vle_trans.
 Qed.
 
 Lemma sens_add_inv g t u : sens g (add t u) ->
   exists g1 g2, vle (vadd g1 g2) g /\ sens g1 t /\ sens g2 u.
 Proof.
-  gen_inv1; [eauto 7 using vle_refl |].
+  gen_inv1; [eauto 7 using Grades.vle_refl |].
   match goal with IH : _ = _ -> _ |- _ =>
     destruct (IH eq_refl) as [g1 [g2 [? [? ?]]]] end.
-  eauto 7 using vle_trans.
+  eauto 7 using Grades.vle_trans.
 Qed.
 
 (** * Examples *)
@@ -148,7 +158,7 @@ Qed.
 Example add_self_two : sens (vcons two vzero) (add (var 0) (var 0)).
 Proof.
   eapply Sn_sub; [apply Sn_add; apply Sn_var |].
-  apply vle_eq. intros [|y]; [reflexivity |].
+  apply Grades.vle_eq. intros [|y]; [reflexivity |].
   unfold vadd, vunit, vcons, vzero. simpl Nat.eqb. apply add_zero_l.
 Qed.
 
