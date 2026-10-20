@@ -119,6 +119,15 @@ Print Assumptions Loquat.CartesianPaths.EvalRen.eval_vren_all.
 Print Assumptions Loquat.CartesianPaths.EvalTmSubst.eval_subst_all.
 Print Assumptions Loquat.CartesianPaths.EvalTmSubst.evalty_subst1.
 
+From Loquat.CartesianPaths Require NbeModel.
+
+Print Assumptions Loquat.CartesianPaths.EvalStage.eval_dsubst1.
+Print Assumptions Loquat.CartesianPaths.EvalStage.evalty_dsubst1.
+Print Assumptions Loquat.CartesianPaths.NbeModel.rreflect_typed.
+Print Assumptions Loquat.CartesianPaths.NbeModel.rwf_ren.
+Print Assumptions Loquat.CartesianPaths.NbeModel.typed_shift.
+Print Assumptions Loquat.CartesianPaths.NbeModel.nbe_good_dshift.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

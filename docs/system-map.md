@@ -154,6 +154,8 @@ Notes.
   sequence binds any term and runs it in place, without Fig. 3's
   reassociation, so that a reduction of its computation is one of the
   sequence (decided 2026-10-20 by the batch that wrote Safe).
+- NumFuzz's Dec waits on an owner decision (backlog, 2026-10-20): a
+  complete checker needs annotations the syntax lacks.
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found
@@ -423,9 +425,9 @@ batch adapts code.
 - C1b's Dec takes the route of the experiment "Decision of equality
   for cubical normalization" below: normalization by evaluation, a
   stuck composition read at the canonical faces of its cofibration,
-  which C1a computes. The evaluator and its laws under substitution
-  are written; its completeness and soundness are not, so Dec stays
-  absent.
+  which C1a computes. The evaluator, its laws under substitution and
+  the model of the judgments that completeness needs are written; the
+  fundamental lemma and soundness are not, so Dec stays absent.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without

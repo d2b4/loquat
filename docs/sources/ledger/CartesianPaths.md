@@ -62,6 +62,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/RenLaws.v` | written | The domain of `Domain.v`, written here |
 | `CartesianPaths/EvalRen.v` | written | Written here, for `EvalTmSubst.v` |
 | `CartesianPaths/EvalTmSubst.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21), evaluation of explicit substitutions |
+| `CartesianPaths/EvalStage.v` | written | CartesianPaths_SNe's Model.v, its lemmas of evaluation at a stage |
+| `CartesianPaths/NbeModel.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26, and §6.2, p. 27), with values typed at the stages that satisfy the cofibration hypotheses |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

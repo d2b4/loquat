@@ -3,6 +3,19 @@
 Dated lines for work that is blocked or stuck, and for decisions the
 map leaves open. Remove a line when the work it names lands.
 
+- 2026-10-20: NumFuzz's Dec is blocked on an owner decision. A
+  checker sound and complete for the typing of `NumFuzz/Typing.v`
+  needs the type of each injection's other summand, which the syntax
+  does not carry (the paper's algorithmic rule for `inl`, arXiv
+  2405.04612v2, Fig. 10, p. 26, leaves it unexplained), and the types
+  of let-bound and case-bound variables, whose monad grades can be
+  constrained by their uses, so that taking the least grades is not
+  complete; the `s > 0` premises of Let and Case also leave
+  sensitivities with an infimum that no derivation attains. The paper
+  proves only the soundness of its algorithm (Theorem 6.3, p. 27).
+  Options: annotate injections and binders, as `lam` is, and decide
+  with strict lower bounds; or a checker proved sound only, leaving Dec
+  partial.
 - 2026-10-19: owner decision (passed on by another session working
   for the owner), settling the two NumFuzz lines of 2026-10-18: do not
   use Flocq. The NumFuzz row is unblocked and builds its own model of
