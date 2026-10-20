@@ -9,7 +9,8 @@ C1b, C1a with path types and Kan composition over booleans, the second
 sub-row of C1 in map section 7. Written here, following Angiuli,
 Brunerie, Coquand, Harper, Hou (Favonia) and Licata, "Syntax and
 models of Cartesian cubical type theory" (MSCS 31, 2021, published
-version). No code is adapted.
+version), and for its reduction Huber, "Canonicity for Cubical Type
+Theory" (arXiv 1607.04156v2). No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
@@ -23,6 +24,8 @@ version). No code is adapted.
 | `CartesianPaths/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianPaths/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianPaths/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianPaths/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4) |
+| `CartesianPaths/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2) |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

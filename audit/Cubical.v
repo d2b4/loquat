@@ -31,7 +31,7 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
 (** * CartesianPaths (C1b) *)
 
 From Loquat.CartesianPaths Require CofStability DimStability Renaming
-  Substitution.
+  Substitution SubjectReduction.
 
 Print Assumptions Loquat.CartesianPaths.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPaths.CofStability.has_ty_cof_cut.
@@ -41,3 +41,6 @@ Print Assumptions Loquat.CartesianPaths.Renaming.judg_ren.
 Print Assumptions Loquat.CartesianPaths.Renaming.has_ty_weaken.
 Print Assumptions Loquat.CartesianPaths.Substitution.judg_subst.
 Print Assumptions Loquat.CartesianPaths.Substitution.has_ty_subst1.
+Print Assumptions Loquat.CartesianPaths.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianPaths.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianPaths.SubjectReduction.red_det.

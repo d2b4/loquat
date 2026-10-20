@@ -505,7 +505,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | absent | absent | absent | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
@@ -540,6 +540,9 @@ batch adapts code.
   `bool` computes only on constant `true` and `false` (decided
   2026-10-20 by the batch that wrote its Spec). Types have no systems
   and no `abort`, which no type former of C1b needs.
+- C1b's Safe is for Huber's typed, deterministic weak-head reduction
+  (arXiv 1607.04156v2, §2), adapted to Cartesian `com` and C1b's
+  booleans, on which C1's Cons is to be stated.
 - C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
   Type Theory", LICS 2021, arXiv 2101.11479), which proves
   normalization for Cartesian cubical type theory with Π, Σ, paths,
