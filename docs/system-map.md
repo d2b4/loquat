@@ -1077,7 +1077,8 @@ Notes.
   the code `cNat j` are valid, and so is the recursor at valid
   arguments, the type of its successor case being valid when its motive
   is (`Validity/Introductions/Nat.v`, `VTyEq_nat`, `VTmEq_zero`,
-  `VTmEq_succ`, `VTmEq_cNat`, `VTyEq_elimSuccHypTy`, `VTmEq_natElim`). The empty type, its
+  `VTmEq_succ`, `VTmEq_cNat`, `VTyEq_elimSuccHypTy`, `VTmEq_natElim`), and so
+  are its β rules (`VTmEq_natElim_zero`, `VTmEq_natElim_succ`). The empty type, its
   code and its eliminator are valid (`Validity/Introductions/Empty.v`,
   `VTyEq_empty`, `VTmEq_cEmpty`, `VTmEq_emptyElim`). The Π type of a
   valid domain and a codomain valid over it is valid, and so are simple
@@ -1096,8 +1097,13 @@ Notes.
   annotated by types valid-convertible to the Σ type's parts as in the
   rule `TermPairCong`, are valid, and so are the β rules of the
   projections (`Validity/Introductions/SigmaPair.v`, `VTmEq_pair`,
-  `VTmEq_fst_beta`, `VTmEq_snd_beta`); Σ's η is still to come, with
-  the lemma of the relation it needs. The identity type of valid
+  `VTmEq_fst_beta`, `VTmEq_snd_beta`), and so is Σ's η
+  (`Validity/Introductions/SigmaEta.v`, `VTmEq_pair_eta`), from
+  extensionality of pairs in the relation: reducible terms of a Σ type
+  with reducibly equal projections are reducibly equal, so the
+  η-expansion of a reducible pair is reducibly equal to it
+  (`LogicalRelation/Introductions/SigmaEta.v`, `RedTmEq_sig_ext`,
+  `RedTmEq_pair_eta`). The identity type of valid
   endpoints is valid, and so are reflexivity and the code `cId`
   (`Validity/Introductions/Id.v`, `VTyEq_Id`, `VTmEq_refl`,
   `VTmEq_cId`); substituting valid terms into a motive valid over J's
@@ -1118,7 +1124,9 @@ Notes.
   valid-equal to the code of the next universe built from the lifts of
   its parts (`Validity/Introductions/LiftCodes.v`, `VTmEq_cLift_cU`,
   `VTmEq_cLift_cNat`, `VTmEq_cLift_cEmpty`, `VTmEq_cLift_cProd`,
-  `VTmEq_cLift_cSig`, `VTmEq_cLift_cId`).
+  `VTmEq_cLift_cSig`, `VTmEq_cLift_cId`). Every rule of D3's
+  declarative typing now has a validity lemma; the fundamental lemma
+  that assembles them is the next step.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

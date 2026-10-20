@@ -378,6 +378,11 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl_gen.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.IdElim.RedTmEq_IdElim.
+
+From Loquat.MLTTUniverses.LogicalRelation.Introductions Require SigmaEta.
+
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaEta.RedTmEq_sig_ext.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaEta.RedTmEq_pair_eta.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cU.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
@@ -480,6 +485,12 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cL
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cProd.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cSig.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cId.
+
+From Loquat.MLTTUniverses.Validity.Introductions Require SigmaEta.
+
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim_zero.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim_succ.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

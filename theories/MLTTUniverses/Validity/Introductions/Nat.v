@@ -2,12 +2,14 @@
     type at every level, zero and the successors of valid terms are
     valid, the code [cNat j] is a valid term of [U j], and the
     recursor maps valid arguments to valid results, the type of its
-    successor case being valid when its motive is.
+    successor case being valid when its motive is, and its β rules are
+    valid.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Nat.v at commit 9ca549d (natValid,
-    natValidU, zeroValid, succValid, natElimCongValid). The validity of
+    natValidU, zeroValid, succValid, natElimCongValid,
+    natElimZeroValid, natElimSuccValid). The validity of
     the successor case's type comes from that of Π types, as in
     LogRel-Coq.
 
@@ -18,7 +20,7 @@
     MLTTUniverses.LogicalRelation.Introductions.Universe, .Nat,
     MLTTUniverses.TypingProperties.Substitution,
     MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, MLTTUniverses.Validity.Introductions.Pi.
+    .Substitution, .Expansion, MLTTUniverses.Validity.Introductions.Pi.
 
     License: MIT. *)
 
@@ -30,7 +32,7 @@ From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Nat.
 From Loquat.MLTTUniverses.TypingProperties Require Import Substitution.
 From Loquat.MLTTUniverses.Validity Require Import Validity Properties
-  Structural Substitution.
+  Structural Substitution Expansion.
 From Loquat.MLTTUniverses.Validity.Introductions Require Import Pi.
 
 Section Nat.
@@ -106,6 +108,58 @@ Section Nat.
     refine (RedTmEq_natElim tyP tyQ cPQ _ hzσ hSucσ hsσ hnσ).
     intros m m' hm; rewrite 2!up_single_subst.
     exact (VTyEq_at hPQ h' _ _ _ (VCtx_scons h' h hσ hm)).
+  Qed.
+
+  (** ** The β rules of the recursor *)
+
+  (** The typing of the recursor's arguments under a substitution. *)
+  Lemma VTmEq_natElim_ty {l Γ P hz hs S Δ σ σ'} :
+    [Γ ,, tNat ||-v<l> P] -> [Γ ||-v<l> hz : P[tZero..]] ->
+    [Γ ||-v<l> hs : elimSuccHypTy P] -> VCtx Γ S -> S Δ σ σ' ->
+    inhabited ([Δ ,, tNat |- P[up_term_term σ]] ×
+      [Δ |- hz[σ] : P[up_term_term σ][tZero..]] ×
+      [Δ |- hs[σ] : elimSuccHypTy P[up_term_term σ]]).
+  Proof.
+    intros hP hhz hhs h hσ; destruct (VTyEq_ctx hP) as [S' h'].
+    destruct (VCtx_up h' h hσ) as [_ hup].
+    destruct (escape_RedTyEq (VTyEq_at hP h' _ _ _ (VCtx_refl_l h' hup)))
+      as [[tyP _ _]].
+    destruct (escape_RedTmEq (proj2 (VTmEq_at hhz h _ _ _ hσ))) as [[tyz _ _]].
+    destruct (escape_RedTmEq (proj2 (VTmEq_at hhs h _ _ _ hσ))) as [[tys _ _]].
+    rewrite singleSubstComm' in tyz; rewrite <- elimSuccHypTy_subst in tys.
+    exact (inhabits (tyP, tyz, tys)).
+  Qed.
+
+  Theorem VTmEq_natElim_zero {l Γ P hz hs} :
+    [Γ ,, tNat ||-v<l> P] -> [Γ ||-v<l> hz : P[tZero..]] ->
+    [Γ ||-v<l> hs : elimSuccHypTy P] ->
+    [Γ ||-v<l> tNatElim P hz hs tZero ≅ hz : P[tZero..]].
+  Proof.
+    intros hP hhz hhs; destruct (VTmEq_ctx hhz) as [S h].
+    apply (VTmEq_red_l h hhz); intros Δ σ σ' hσ.
+    destruct (VTmEq_natElim_ty hP hhz hhs h hσ) as [[tyP [tyz tys]]].
+    rewrite singleSubstComm'; cbn.
+    exact (inhabits (redtm_natElimZero tyP tyz tys)).
+  Qed.
+
+  Theorem VTmEq_natElim_succ {l Γ P hz hs n} :
+    [Γ ,, tNat ||-v<l> P] -> [Γ ||-v<l> hz : P[tZero..]] ->
+    [Γ ||-v<l> hs : elimSuccHypTy P] -> [Γ ||-v<l> n : tNat] ->
+    [Γ ||-v<l> tNatElim P hz hs (tSucc n) ≅
+      tApp (tApp hs n) (tNatElim P hz hs n) : P[(tSucc n)..]].
+  Proof.
+    intros hP hhz hhs hn; destruct (VTmEq_ctx hn) as [S h].
+    pose proof (VTmEq_app hhs hn) as hsn.
+    rewrite subst_arr in hsn.
+    replace P[tSucc (tRel 0)]⇑[n..] with P[(tSucc n)..] in hsn by (now bsimpl).
+    pose proof (VTmEq_app hsn (VTmEq_natElim hP hhz hhs hn)) as happ.
+    replace P[(tSucc n)..]⟨↑⟩[(tNatElim P hz hs n)..] with P[(tSucc n)..]
+      in happ by (now bsimpl).
+    apply (VTmEq_red_l h happ); intros Δ σ σ' hσ.
+    destruct (VTmEq_natElim_ty hP hhz hhs h hσ) as [[tyP [tyz tys]]].
+    destruct (escape_RedTmEq (proj2 (VTmEq_at hn h _ _ _ hσ))) as [[tyn _ _]].
+    rewrite singleSubstComm'; cbn.
+    exact (inhabits (redtm_natElimSucc tyP tyz tys tyn)).
   Qed.
 
 End Nat.
