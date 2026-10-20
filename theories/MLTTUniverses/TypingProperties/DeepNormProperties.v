@@ -61,9 +61,6 @@ Proof. intros h; now eapply dnf_whnf in h. Qed.
 Lemma dneu_whne {Γ A t} : dneu Γ A t -> whne t.
 Proof. intros h; now eapply dnf_whnf in h. Qed.
 
-Lemma dneu_red_whnf {Γ A t} : dneu_red Γ A t -> whnf A × whne t.
-Proof. intros h; now eapply dnf_whnf in h. Qed.
-
 Lemma dnf_ty_isType {Γ A} : dnf_ty Γ A -> isType A.
 Proof. intros h; now eapply dnf_whnf in h. Qed.
 

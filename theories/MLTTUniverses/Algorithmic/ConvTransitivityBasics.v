@@ -129,17 +129,6 @@ Proof.
   exact (type_uniq h h').
 Qed.
 
-Lemma neu_out_conv {Γ A A' t u v} :
-  [Γ |-[al] t ~ u ▹ A] -> [Γ |-[al] u ~ v ▹ A'] ->
-  inhabited (well_typed (ta := de) Γ t) -> inhabited (well_typed (ta := de) Γ u) ->
-  inhabited (well_typed (ta := de) Γ v) -> inhabited ([Γ |-[de] A ≅ A']).
-Proof.
-  intros d d' wt wu wv.
-  destruct (neu_sound d wt wu) as [c], (neu_sound d' wu wv) as [c'].
-  destruct (boundary_tm_conv_r c) as [h], (boundary_tm_conv_l c') as [h'].
-  exact (type_uniq h h').
-Qed.
-
 (** Discard a case of an inversion whose neutral is not one. *)
 Ltac absurd_neu :=
   solve [inv_whne

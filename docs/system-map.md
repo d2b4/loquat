@@ -672,13 +672,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-- **D3 keeps two lemmas that nothing uses** (review of D3,
-  2026-10-20). `neu_out_conv` in
-  `MLTTUniverses/Algorithmic/ConvTransitivityBasics.v` and
-  `dneu_red_whnf` in `MLTTUniverses/TypingProperties/DeepNormProperties.v`
-  were written here, have no counterpart in D2 or LogRel-Coq, and are
-  used nowhere in D3, D4 or the audit. Fixing it removes dead code that
-  a later reader would take for API. Nothing builds on them. Fix:
-  delete both; no headline statement changes.
