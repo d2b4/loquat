@@ -522,7 +522,7 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject
 
 From Loquat.MLTTUniverses.LogicalRelation Require Normalising.
 From Loquat.MLTTUniverses.TypingProperties Require NormalisationDefinition
-  Normalisation.
+  Normalisation NormalisationType.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Normalising.LR_norm.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Normalising.LR_norm_tm.
@@ -531,6 +531,10 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_conv_no
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_conv_norm.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_norm.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_norm.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.ored_dec.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.normalising_type.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.ty_norm_type.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.NormalisationType.tm_norm_type.
 
 From Loquat.MLTTUniverses.TypingProperties Require Consistency Canonicity.
 

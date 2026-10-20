@@ -1180,8 +1180,14 @@ Notes.
   instead: each case of the relation gives a typed reduction of either
   side to a weak-head normal form, and typed reduction is untyped
   reduction at every instance (`LogicalRelation/Normalising.v`,
-  `LR_norm`, `LR_norm_tm`). Deep normalization waits for an
-  algorithmic conversion, as in D1 and D2.
+  `LR_norm`, `LR_norm_tm`). The normal forms are then computed in
+  `Type`, as D1 and D2 state them: neutrality, weak-head normality and
+  one step of reduction are decidable, and a term known to normalise
+  is accessible for reduction, by determinism, so recursion on that
+  accessibility reaches its normal form
+  (`TypingProperties/NormalisationType.v`, `ored_dec`,
+  `normalising_type`, `ty_norm_type`, `tm_norm_type`). Deep
+  normalization waits for an algorithmic conversion, as in D1 and D2.
 - D3's Cons has two parts. Consistency: no neutral term is typed in
   the empty context, by generation, codes' lifts included, so no
   closed term inhabits the empty type
