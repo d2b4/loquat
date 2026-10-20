@@ -1245,4 +1245,27 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- **Session's Cons cell says n/a, but `no_closed` proves it** (review
+  of section 5, 2026-10-20). `no_closed` (`Session/Progress.v`) says
+  no process is typed in the empty context: the empty sequent of
+  classical linear logic has no proof, which is the logic's
+  consistency. It is audited, but the row's notes file it under Bound,
+  as a remark on deadlock freedom, and the Cons cell reads n/a.
+  Fixing it makes the row's state honest. Nothing builds on it. Fix:
+  set the Cons cell to `present (no_closed: the empty sequent has no
+  proof)` and move the sentence on the two-valued model from the
+  Bound note to a Cons note.
+- **Session's Norm cell says n/a, but cut elimination applies**
+  (review of section 5, 2026-10-20). `step` is top-level cut
+  reduction, and Wadler (ICFP 2012; JFP 2014) proves top-level cut
+  elimination: every well-typed process reduces in finitely many steps
+  to one that is not a cut. `Session/` proves one step (`progress`)
+  but not termination, so the cell should read `absent`. Fixing it
+  makes the row's state honest and gives it a property to prove.
+  Nothing builds on it. Fix: set the cell to `absent`, with a note on
+  the statement (from `proc_ok G P`, `steps P Q` for some `Q` that is
+  not a `cut`) and the method: induction on the cut's type, since a
+  principal reduction leaves cuts on its components, and on the
+  processes, since the sides of a cut are first reduced to non-cuts
+  (`S_cut`, `S_sym`) and a commuting conversion then ends at a
+  non-cut.
