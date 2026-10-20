@@ -111,7 +111,8 @@ context, which eight systems stated alike until 2026-10-19; Session
 uses them for its cut elimination.
 `LibGrades` holds the preordered semirings of grades and the grade
 vectors over them, which Graded defined and Fuzz restated for its
-sensitivities until 2026-10-20.
+sensitivities until 2026-10-20, and the vectors at an index that
+Graded's usage substitution and NumFuzz's substitution share.
 `NumFuzz` imports Fuzz's sensitivities, `Fuzz/Grade.v` and their
 semiring instance in `Fuzz/Sensitivity.v`, rather than restating them.
 `LibRen` holds the lifting of a renaming of de Bruijn indices under a

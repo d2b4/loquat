@@ -6,14 +6,17 @@
     Atkey (Syntax and Semantics of Quantitative Type Theory, LICS 2018)
     and of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP
     2023), stated for one variable at a de Bruijn index as in
-    `Linear/Substitution.v`.
+    `Linear/Substitution.v`. The vectors at an index, and the identities
+    that rearrange them, are in `LibGrades/VectorsAt.v`.
 
     System: Graded. Layer: semantic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Usage, Stdlib.
+    Dependencies: LibGrades.VectorsAt, Graded.Semiring, Graded.Syntax,
+    Graded.Usage, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
+From Loquat.LibGrades Require Import VectorsAt.
 From Loquat.Graded Require Import Semiring Syntax Usage.
 
 Section UsageSubst.
@@ -29,16 +32,6 @@ Definition subst_at (k : nat) v (y : nat) : tm :=
   | Gt => var (pred y)
   end.
 
-(** Insert grade [a] at index [k], or delete index [k]. *)
-Definition ins_at (k : nat) a g : vec :=
-  fun y => match Nat.compare y k with
-           | Lt => g y
-           | Eq => a
-           | Gt => g (pred y)
-           end.
-
-Definition del_at (k : nat) g : vec := fun y => if y <? k then g y else g (S y).
-
 Lemma up_subst_at k v y : up (subst_at k v) y = subst_at (S k) (ren S v) y.
 Proof.
   destruct y as [|y]; [reflexivity |]. unfold up, subst_at; simpl.
@@ -52,14 +45,6 @@ Lemma usage_eq g d t : usage d t -> (forall y, g y = d y) -> usage g t.
 Proof. intros H He. eapply U_sub; [exact H | now apply vle_eq]. Qed.
 
 (** * Weakening *)
-
-Lemma ins_at_cons k r g y :
-  vcons r (ins_at k gzero g) y = ins_at (S k) gzero (vcons r g) y.
-Proof.
-  destruct y as [|y]; [reflexivity |]. unfold ins_at; simpl.
-  destruct (Nat.compare y k) eqn:E; [reflexivity | reflexivity |].
-  apply Nat.compare_gt_iff in E. destruct y; [inversion E | reflexivity].
-Qed.
 
 Lemma usage_weaken_at g t : usage g t ->
   forall k, usage (ins_at k gzero g) (ren (shift_at k) t).
@@ -101,29 +86,6 @@ Proof.
 Qed.
 
 (** * Substitution *)
-
-Lemma alg_app a b c e r x :
-  gadd (gadd a (gmul c x)) (gmul r (gadd b (gmul e x))) =
-  gadd (gadd a (gmul r b)) (gmul (gadd c (gmul r e)) x).
-Proof. rewrite mul_add_l, mul_add_r, mul_assoc. apply add_swap. Qed.
-
-Lemma alg_box a c r x :
-  gmul r (gadd a (gmul c x)) = gadd (gmul r a) (gmul (gmul r c) x).
-Proof. now rewrite mul_add_l, mul_assoc. Qed.
-
-Lemma alg_letbox a b c e x :
-  gadd (gadd a (gmul c x)) (gadd b (gmul e x)) =
-  gadd (gadd a b) (gmul (gadd c e) x).
-Proof. rewrite mul_add_r. apply add_swap. Qed.
-
-Lemma del_at_cons k r g d y :
-  vadd (del_at (S k) (vcons r g)) (vscale (vcons r g (S k)) (vcons gzero d)) y
-  = vcons r (vadd (del_at k g) (vscale (g k) d)) y.
-Proof.
-  destruct y as [|y]; unfold vadd, vscale, del_at; simpl.
-  - now rewrite mul_zero_r, add_zero_r.
-  - reflexivity.
-Qed.
 
 (** Substituting [v] for [k]: the variables of [t] keep their grades,
     less [k], and the variables of [v] are used [g k] times. *)

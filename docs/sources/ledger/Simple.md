@@ -210,6 +210,9 @@ the paper; no code adapted.
 | --- | --- | --- |
 | `NumFuzz/Syntax.v` | written | Kellison and Hsu, arXiv 2405.04612v2, §3.1, Fig. 1, p. 7, with the annotations of Fig. 10, p. 26; σ-calculus as in `Fuzz/Syntax.v` |
 | `NumFuzz/Typing.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21; sensitivity vectors as in `Fuzz/Sensitivity.v` |
+| `NumFuzz/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
+| `NumFuzz/Weakening.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.3, p. 9, at a de Bruijn index; vectors as in `Graded/UsageSubst.v` |
+| `NumFuzz/Substitution.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.4, p. 10, for open values; the substitution lemma for usage of Atkey, LICS 2018, as in `Graded/UsageSubst.v` |
 
 ## Cost
 
@@ -298,12 +301,14 @@ Notes, continuing the Follows cell of the row marked with their number:
 ## LibGrades
 
 The library of preordered semirings of grades and grade vectors,
-shared by Graded and Fuzz. Written here on 2026-10-20, moved from
-`Graded/Semiring.v`, whose vectors Fuzz had restated; no code adapted.
+shared by Graded, Fuzz and NumFuzz. Written here on 2026-10-20, moved
+from `Graded/Semiring.v`, whose vectors Fuzz had restated, and from
+`Graded/UsageSubst.v`; no code adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
 | `LibGrades/Grades.v` | written | McBride 2016; Atkey, LICS 2018 [1] |
+| `LibGrades/VectorsAt.v` | written | Atkey, LICS 2018: `ins_at`, `del_at` and the identities of `Graded/UsageSubst.v`, moved there on 2026-10-20 for NumFuzz |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

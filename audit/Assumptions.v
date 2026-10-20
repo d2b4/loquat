@@ -205,6 +205,16 @@ Print Assumptions Loquat.Fuzz.Checker.infer_complete.
 Print Assumptions Loquat.Fuzz.Checker.check_correct.
 Print Assumptions Loquat.Fuzz.Checker.check_dec.
 
+(** * NumFuzz *)
+
+From Loquat.NumFuzz Require Weakening Substitution.
+
+Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken_at.
+Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken.
+Print Assumptions Loquat.NumFuzz.Substitution.typing_subst_at.
+Print Assumptions Loquat.NumFuzz.Substitution.typing_subst1.
+Print Assumptions Loquat.NumFuzz.Substitution.typing_subst2.
+
 (** * Cost *)
 
 From Loquat.Cost Require
