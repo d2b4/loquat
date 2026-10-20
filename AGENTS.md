@@ -47,7 +47,7 @@ work by others, and each file's header credits the work it follows.
   except an `Admitted` carrying the `TODO: stuck` marker. Every
   headline theorem is listed in an audit file (`audit/Assumptions.v`,
   or `audit/Dependent.v` and `audit/DependentDec.v` for the dependent
-  ladder) and must depend
+  ladder, or `audit/Cubical.v` for the cubical branch) and must depend
   on no axioms (`Print Assumptions` reports "Closed under the global
   context"); `make verify` checks this.
 - Every new `.v` file needs a `(** ... *)` header and a row in

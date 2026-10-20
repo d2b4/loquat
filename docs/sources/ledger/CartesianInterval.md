@@ -1,0 +1,18 @@
+# Source ledger: CartesianInterval
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## CartesianInterval
+
+C1a, the Cartesian interval and its cofibrations, the first sub-row of
+C1 in map section 7. Written here, following Angiuli, Brunerie,
+Coquand, Harper, Hou (Favonia) and Licata, "Syntax and models of
+Cartesian cubical type theory" (MSCS 31, 2021, published version). No
+code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `CartesianInterval/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) and §2.4 (p. 438); σ-calculus of Abadi et al. |
+| `CartesianInterval/Entailment.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 438–439); transport rule of Riehl and Shulman 2017 |
+| `CartesianInterval/Stability.v` | written | Angiuli et al., MSCS 2021, admissible rules of §2.3 (p. 436) and §2.4 (p. 439) |

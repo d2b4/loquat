@@ -10,3 +10,4 @@ column.
 | `audit/Assumptions.v` | written | — |
 | `audit/Dependent.v` | written | — |
 | `audit/DependentDec.v` | written | — |
+| `audit/Cubical.v` | written | — |

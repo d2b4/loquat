@@ -23,7 +23,8 @@ These steps add a system, or one property of an existing system.
    options). Step through proofs with coq-lsp.
 6. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
    for sections 1 to 5 of the map, `audit/Dependent.v` for section 6,
-   and `audit/DependentDec.v` for section 6's algorithms.
+   `audit/DependentDec.v` for section 6's algorithms, and
+   `audit/Cubical.v` for section 7.
 7. **For a variant**, update or write its experiment note in
    `docs/experiments/` when the variant reaches the properties of the
    system it is compared with.

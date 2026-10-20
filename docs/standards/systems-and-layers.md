@@ -97,6 +97,7 @@ two together.
 | `MLTTTarget` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
+| `CartesianInterval` | nothing |
 
 `STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
 so it imports STLC's files and adds conversion, normal forms and
@@ -137,6 +138,9 @@ restate. Until 2026-10-19 these files were in `MLTT`, or copied in each
 system, and imported from there; moving them is the deduplication the
 backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
 translates D2-W into D2, to prove D2-W's consistency from D2's.
+`CartesianInterval` is C1a, the Cartesian interval and its
+cofibrations, the first sub-row of the cubical branch; the later rows
+state their rules over its entailment.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

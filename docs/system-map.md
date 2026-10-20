@@ -9,7 +9,8 @@ on `main` updates the cells it changed.
 
 - `present`: proved without axioms and listed in an audit file
   (`audit/Assumptions.v`, or `audit/Dependent.v` and
-  `audit/DependentDec.v` for section 6).
+  `audit/DependentDec.v` for section 6, or `audit/Cubical.v` for
+  section 7).
 - `partial`: proved for a fragment, or with a `TODO: stuck` stub; the
   notes say which.
 - `absent`: not started.
@@ -503,7 +504,9 @@ batch adapts code.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1. Cartesian cubical type theory without universes: the interval, face formulas, path types, coercion and homogeneous composition, Π, Σ and a base type (ℕ or booleans) | absent | absent | absent | absent | absent | n/a | absent |
+| C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | absent |
+| C1b. C1a with path types, coercion and homogeneous composition, over a base type (ℕ or booleans) | absent | absent | absent | absent | absent | n/a | absent |
+| C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
@@ -514,6 +517,17 @@ batch adapts code.
   Spec, Stab and Safe; then C1's Cons, as canonicity by a computability
   argument in the style of Huber ("Canonicity for Cubical Type Theory",
   arXiv 1607.04156, JAR).
+- C1 is split into C1a to C1c, each extending the one before (decided
+  2026-10-20 by the batch that wrote C1a); what these notes say of C1
+  holds of C1c, the whole of C1.
+- C1a follows Angiuli, Brunerie, Coquand, Harper, Hou and Licata
+  ("Syntax and models of Cartesian cubical type theory", MSCS 2021,
+  §§2.3–2.4), ledger file `CartesianInterval.md`, with unscoped de
+  Bruijn dimension variables; its headline theorems are in
+  `audit/Cubical.v`. It departs from the paper in one rule:
+  the transport rule, which the paper derives, stands for its equality
+  reflection and conversion. It has no reduction, so Safe, Norm and
+  Cons do not apply; its Dec is decidability of entailment.
 - C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
   Type Theory", LICS 2021, arXiv 2101.11479), which proves
   normalization for Cartesian cubical type theory with Π, Σ, paths,

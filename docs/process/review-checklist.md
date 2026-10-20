@@ -9,7 +9,7 @@ Before a commit to `main`:
   row, in its system's file under `docs/sources/ledger/`.
 - Each new judgment has an `Example`.
 - Each new headline theorem is in its audit file (`audit/Assumptions.v`,
-  `audit/Dependent.v` or `audit/DependentDec.v`).
+  `audit/Dependent.v`, `audit/DependentDec.v` or `audit/Cubical.v`).
 - No `Admitted` without the `TODO: stuck` marker and a backlog line.
 - Backlog lines that the change resolves are removed.
 - The change updates the states of the map cells it fills. It

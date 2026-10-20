@@ -28,6 +28,8 @@ The rows are kept in the files of `ledger/`, one per system:
 - [`ledger/MLTTSigmaId_WeakJ.md`](ledger/MLTTSigmaId_WeakJ.md): D2-W.
 - [`ledger/MLTTSigmaId_WeakJ_to_MLTTSigmaId.md`](ledger/MLTTSigmaId_WeakJ_to_MLTTSigmaId.md):
   the translation of D2-W into D2.
+- [`ledger/CartesianInterval.md`](ledger/CartesianInterval.md): C1a,
+  the Cartesian interval and its cofibrations.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new
