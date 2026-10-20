@@ -1152,14 +1152,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **SystemF's Stab audits substitution but not renaming** (review of
-  section 2, 2026-10-19). `audit/Assumptions.v` lists
-  `SystemF.Substitution.typing_subst_ty` and `typing_subst` but not
-  `typing_ren`, where every row of section 1 now lists both its
-  renaming and its substitution theorem. Fixing it makes SystemF audit
-  Stab as section 1 does. Nothing builds on it. Fix: add
-  `SystemF.Substitution.typing_ren` to the audit and check that it
-  prints "Closed under the global context".
 - **`steps_trans` and `steps_cong` are restated in eight systems**
   (review of section 2, 2026-10-19). Transitivity of `steps`, proved
   by the same three lines from `clos_rt_rt1n` and `rt_trans`, appears

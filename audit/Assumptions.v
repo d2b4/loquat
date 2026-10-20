@@ -124,6 +124,7 @@ From Loquat.SystemF Require Substitution Safety Normalization Consistency
   Checker.
 
 Print Assumptions Loquat.SystemF.Substitution.typing_subst_ty.
+Print Assumptions Loquat.SystemF.Substitution.typing_ren.
 Print Assumptions Loquat.SystemF.Substitution.typing_subst.
 Print Assumptions Loquat.SystemF.Safety.preservation.
 Print Assumptions Loquat.SystemF.Safety.progress.
