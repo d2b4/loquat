@@ -803,6 +803,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/Pi.v` | written | LogRel-Coq `theories/Validity/Introductions/Pi.v`, `Application.v` and `SimpleArr.v` at `9ca549d`, `PiValid`, `PiValidU`, `appcongValid` and `simpleArrValid`, without the domain and codomain inversions that validity indexed by derivations needs |
 | `MLTTUniverses/Validity/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `lamCongValid`, `lamValid` and `betaValid` |
 | `MLTTUniverses/Validity/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid` |
+| `MLTTUniverses/Validity/Introductions/Sigma.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `SigValid`, `SigValidU`, `fstValid` and `sndValid` |
+| `MLTTUniverses/Validity/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `pairFstValid`, `pairSndValid` and `pairCongValid`, pairs taking the annotations of D3's `TermPairCong` |
 
 ## MLTTUnivalence
 

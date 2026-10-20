@@ -1088,7 +1088,16 @@ Notes.
   Abstractions of valid bodies, over types valid-convertible to the
   domain, are valid, and so is β-conversion
   (`Validity/Introductions/Lambda.v`, `VTmEq_lam`, `VTmEq_beta`), and
-  so is η (`Validity/Introductions/Eta.v`, `VTmEq_eta`).
+  so is η (`Validity/Introductions/Eta.v`, `VTmEq_eta`). The Σ type
+  of a valid domain and a codomain valid over it is valid, and so are
+  the projections of valid terms of a Σ type and the code `cSig` of
+  valid codes (`Validity/Introductions/Sigma.v`, `VTyEq_sig`,
+  `VTmEq_fst`, `VTmEq_snd`, `VTmEq_cSig`). Pairs of valid components,
+  annotated by types valid-convertible to the Σ type's parts as in the
+  rule `TermPairCong`, are valid, and so are the β rules of the
+  projections (`Validity/Introductions/SigmaPair.v`, `VTmEq_pair`,
+  `VTmEq_fst_beta`, `VTmEq_snd_beta`); Σ's η is still to come, with
+  the lemma of the relation it needs.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

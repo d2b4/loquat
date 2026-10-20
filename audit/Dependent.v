@@ -441,6 +441,16 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Pi.VTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_lam.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_beta.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Eta.VTmEq_eta.
+
+From Loquat.MLTTUniverses.Validity.Introductions Require Sigma SigmaPair.
+
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTyEq_sig.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_fst.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_snd.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_cSig.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_pair.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_fst_beta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_snd_beta.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)
