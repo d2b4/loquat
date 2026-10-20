@@ -486,3 +486,17 @@ Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.typing_dec.
 Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.well_typed_dec.
 Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.wf_ty_dec.
 Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.wf_ctx_dec.
+
+(** * MLTTUnivalence (D4), algorithms *)
+
+From Loquat.MLTTUnivalence Require Decidability.
+
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_wf_ctx_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_wf_ty_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_typing_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_well_typed_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_conv_ty_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_conv_tm_dec.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.not_ty_ua_var_nat.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var.
+Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat.

@@ -233,7 +233,7 @@ first rung on (`vision.md`).
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
-| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | absent |
+| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
@@ -314,12 +314,12 @@ Notes.
   wrote them; ledger file `MLTTUnivalence.md`). Univalence is stated as
   the contractibility of the type of equivalences out of a code, after
   the HoTT book's Theorem 5.8.4. Its headline theorems are in the
-  section MLTTUnivalence (D4) of `audit/Dependent.v`.
-- D4's Stab, Safe and Norm are D3's theorems applied in D4's contexts,
-  where the axioms stay variables of their types; a term can be stuck
-  on an axiom, as the centre of univalence is. Dec carries over from
-  D3 once D3 has it, since assumptions in the context do not change
-  those proofs. Cons is `absent`: D3's is about the empty context, and
+  sections MLTTUnivalence (D4) of `audit/Dependent.v` and
+  `audit/DependentDec.v`.
+- D4's Stab, Safe, Norm and Dec are D3's theorems applied in D4's
+  contexts, where the axioms stay variables of their types; a term can
+  be stuck on an axiom, as the centre of univalence is. Cons is
+  `absent`: D3's is about the empty context, and
   consistency with univalence needs a model, which nobody has
   formalized here.
 - D5 is D3 restated in `MLTTTarget/` (ledger file `MLTTTarget.md`) with
@@ -524,20 +524,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **D4's Dec cell lags D3's** (review of D4, 2026-10-20). D4's
-  judgments are D3's over contexts that begin with `axioms n`, and its
-  note says "Dec carries over from D3 once D3 has it". D3's Dec has
-  since become `present`: its decision procedures for contexts, types,
-  typing and conversion, in `MLTTUniverses/Checker/Decidability.v` and
-  `ConvDecisionClosed.v`, listed in `audit/DependentDec.v`, take any
-  context, under `inhabited` preconditions that `wfc_axioms` and D4's
-  typing lemmas discharge. D4's row still reads `absent`, and the note
-  is stale. Fixing it makes the row match what is proved. What builds
-  on it: D5's Dec, whose route the notes give as D4's and D3's. Fix:
-  add to `MLTTUnivalence/` a file that applies D3's decision procedures
-  in D4's contexts at the declarative instance, with an example for
-  each (for typing, the decision of the judgment that the variable of
-  univalence at level 0 has type `UA 0` in `axioms 0`), list them in `audit/DependentDec.v` under a D4 section, set the
-  cell to `present (decision procedures, D3's)`, and drop "once D3 has
-  it" from the note.

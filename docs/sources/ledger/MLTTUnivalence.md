@@ -17,6 +17,7 @@ in the context. Its terms and judgments are D3's, imported from
 | `MLTTUnivalence/Weakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D4 |
 | `MLTTUnivalence/Examples.v` | written | The same statements, at the declarative instance, and under weakening |
 | `MLTTUnivalence/Metatheory.v` | written | D3's substitution, subject reduction and weak-head normalization, applied in a context of D4 at the declarative instance |
+| `MLTTUnivalence/Decidability.v` | written | D3's decision procedures for contexts, types, typing and conversion, applied in a context of D4 at the declarative instance |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
