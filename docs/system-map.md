@@ -1145,9 +1145,32 @@ runs before the work that depends on it
 
 ## Coherence defects
 
-None open. A defect is a notion stated twice within one system, a
+A defect is a notion stated twice within one system, a
 cell whose state is wrong, or any other finding of a review
 (`docs/process/reviewing.md`), recorded with the files involved, what
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **SystemF's Stab audits substitution but not renaming** (review of
+  section 2, 2026-10-19). `audit/Assumptions.v` lists
+  `SystemF.Substitution.typing_subst_ty` and `typing_subst` but not
+  `typing_ren`, where every row of section 1 now lists both its
+  renaming and its substitution theorem. Fixing it makes SystemF audit
+  Stab as section 1 does. Nothing builds on it. Fix: add
+  `SystemF.Substitution.typing_ren` to the audit and check that it
+  prints "Closed under the global context".
+- **`steps_trans` and `steps_cong` are restated in eight systems**
+  (review of section 2, 2026-10-19). Transitivity of `steps`, proved
+  by the same three lines from `clos_rt_rt1n` and `rt_trans`, appears
+  in `SystemF/Normalization.v` and in the `Determinism.v` of STLC,
+  SystemT, STLC_Intrinsic, STLC_Scoped, Cost, Fuzz and Graded;
+  `steps_cong` appears in SystemF, SystemT, Cost, Fuzz and Graded.
+  Each `steps` is `clos_refl_trans_1n` of its system's `step`, and
+  Stdlib proves neither lemma for `clos_refl_trans_1n`, so both hold
+  unchanged of any relation and can live in a library, with one owner
+  instead of eight copies. Every later system with a small-step
+  semantics would copy them again. Fix: add a library with the two
+  lemmas stated for any relation, allow it in the eight systems' rows
+  of `docs/standards/systems-and-layers.md`, and replace each copy by
+  the library's lemma; no headline statement changes.
