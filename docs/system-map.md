@@ -1003,8 +1003,11 @@ Notes.
   results, by cases on the normal form of the equality proof
   (`Introductions/Id.v`, `RedTyEq_Id`, `RedTmEq_cId`,
   `RedTmEq_refl_gen`, `RedTmEq_refl`; `Introductions/IdElim.v`,
-  `RedTmEq_IdElim`). Its other properties (the codes of universes, Π and Σ,
-  lifts) and the fundamental lemma are still to come.
+  `RedTmEq_IdElim`). The codes of universes, Π and Σ are reducible
+  terms of `U j` when their parts are, the codomain code being a Kripke
+  family over the domain's decoding (`Introductions/Codes.v`,
+  `RedTmEq_cU`, `RedTmEq_cProd`, `RedTmEq_cSig`). Its other properties
+  (lifts) and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
