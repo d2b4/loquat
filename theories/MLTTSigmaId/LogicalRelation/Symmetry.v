@@ -27,6 +27,7 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion.
 From Loquat.MLTTSigmaId.LogicalRelation Require Export SymmetryLemmas.
+From Loquat.LibLogRel Require Export LogRelSymmetry.
 
 Set Universe Polymorphism.
 

@@ -1470,18 +1470,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `LibLogRel/LogRelSymmetry.v` is 395 lines, over the line guideline,
-  and splits by subject as its siblings already do: irrelevance and
-  transitivity keep their Σ and identity-type cases in
-  `LogRelIrrelevanceSigId.v` and `LogRelTransitivityLemmasSigId.v`,
-  but symmetry keeps its sections `SymΣ` and `SymId` beside Π, neutral
-  types and natural numbers. Fixing it gives the three properties one
-  layout and brings the file under the guideline. D2's and D2-W's
-  `LogicalRelation/SymmetryLemmas.v` re-export the file, and every
-  later property of their logical relation imports it. Fix: move
-  `SymΣ` and `SymId`, with the section context they need, into
-  `LibLogRel/LogRelSymmetrySigId.v`, imported by `LogRelSymmetry.v`,
-  which keeps `symLR_rec`, `symLR0` and `symLR`; add its ledger row.
 - The Ltac2 module `HoistLetIn` (`hoist_let_in` and its helper)
   mentions no terms but is stated three times, at the end of
   `Validity/ValidityTacticsMore.v` in `MLTT`, `MLTTSigmaId` and

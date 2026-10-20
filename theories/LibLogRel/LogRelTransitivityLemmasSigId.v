@@ -29,7 +29,7 @@
     LibLogRel.LogRelWhRedTmHelper, LibLogRel.LogRelEscape,
     LibLogRel.LogRelInversion, LibLogRel.LogRelFold,
     LibLogRel.LogRelIrrelevanceSigId, LibLogRel.LogRelIrrelevance,
-    LibLogRel.LogRelSymmetry,
+    LibLogRel.LogRelSymmetryLemmas, LibLogRel.LogRelSymmetry,
     LibLogRel.LogRelTransitivityLemmas, LibLogRel.Syntax.RenamingLaws,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.RawWeakening,
     LibLogRel.Syntax.WellWeakening, LibLogRel.Syntax.WeakeningSubstLemmas,
@@ -54,7 +54,7 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
   LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
   LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
-  LogRelSymmetry LogRelTransitivityLemmas.
+  LogRelSymmetryLemmas LogRelSymmetry LogRelTransitivityLemmas.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   WellWeakening WeakeningSubstLemmas.

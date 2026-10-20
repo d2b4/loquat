@@ -7,15 +7,15 @@
     theories/LogicalRelation/Symmetry.v at commit 9ca549d, its section
     SymLemmas; the rest of that file is in
     MLTTSigmaId_WeakJ.LogicalRelation.Symmetry. The lemmas are generic over the
-    terms and come from LibLogRel.LogRelSymmetry, which this file
-    re-exports; symLRΣ and symLRId, headline theorems, are restated here
+    terms and come from LibLogRel.LogRelSymmetryLemmas and
+    LibLogRel.LogRelSymmetrySigId, which this file re-exports; symLRΣ and symLRId, headline theorems, are restated here
     and proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
     MLTTSigmaId_WeakJ.LogicalRelation.Inversion, .Irrelevance,
-    LibLogRel.LogRelSymmetry,
+    LibLogRel.LogRelSymmetryLemmas, LibLogRel.LogRelSymmetrySigId,
     Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -26,14 +26,14 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Inversion Irrelevance.
-From Loquat.LibLogRel Require Export LogRelSymmetry.
+From Loquat.LibLogRel Require Export LogRelSymmetryLemmas LogRelSymmetrySigId.
 
 Set Universe Polymorphism.
 
 (** The lemmas are generic over the terms and come from
-    LibLogRel.LogRelSymmetry, which this file re-exports; symLRΣ and
-    symLRId, headline theorems, are stated here for this system's logical
-    relation. *)
+    LibLogRel.LogRelSymmetryLemmas and LibLogRel.LogRelSymmetrySigId,
+    which this file re-exports; symLRΣ and symLRId, headline theorems,
+    are stated here for this system's logical relation. *)
 
 Section Symmetry.
   Context `{GenericTypingProperties}.
@@ -47,14 +47,14 @@ Section Symmetry.
         (ha : [PolyRed.shpRed ΣA ρ h | Δ ||- a ≅ b : _]), sym@{i j k l v} (PolyRed.posRed ΣA ρ h ha)).
 
     Definition symLRΣ : sym@{i j k l v} (LRSig' ΣA).
-    Proof. exact (LogRelSymmetry.symLRΣ ΣA ihdom ihcod). Qed.
+    Proof. exact (LogRelSymmetrySigId.symLRΣ ΣA ihdom ihcod). Qed.
   End SymΣ.
 
   Section SymId.
   Context {Γ l A B} (IA: [Γ ||-Id< l > A ≅ B]) (ihdom:  sym@{i j k l v} (IdRedTy.tyRed IA)).
 
   Lemma symLRId : sym@{i j k l v} (LRId' IA).
-  Proof. exact (LogRelSymmetry.symLRId IA ihdom). Qed.
+  Proof. exact (LogRelSymmetrySigId.symLRId IA ihdom). Qed.
 
   End SymId.
 

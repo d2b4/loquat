@@ -227,7 +227,8 @@ map leaves open. Remove a line when the work it names lands.
   `invLRHead`. Definitions in a section whose context has the
   normal-form predicates gain their universes, so `cum` and `irr` are
   in a section with only the judgments. Symmetry is
-  `LibLogRel/LogRelSymmetry.v`, each system restating `symLRΣ`,
+  `LibLogRel/LogRelSymmetryLemmas.v`, `LogRelSymmetrySigId.v` and
+  `LogRelSymmetry.v`, each system restating `symLRΣ`,
   `symLRId` and `symLR`; the record `sym` is likewise in a section with
   only the judgments, and the lemmas name its instance `sym@{i j k l v}`,
   or `v` collapses to `k`. Instance resolution does not find symmetry of
