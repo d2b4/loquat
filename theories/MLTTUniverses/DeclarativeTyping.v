@@ -5,7 +5,11 @@
     reflexivity, and a countable hierarchy of Tarski universes: each
     universe U l is a type whose terms are codes, decoded by tEl, and
     the lift cLift takes a code of U l to one of U (S l), commuting
-    with every code former and preserved by decoding.
+    with every code former and preserved by decoding. Base codes carry
+    their level, so that every term has one type up to conversion, and
+    the decoding of a lifted neutral code reduces to the decoding of the
+    code, so that El (lift a) ≅ El a for every code a, variables
+    included. Cumulativity is by lifts, not by subtyping.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

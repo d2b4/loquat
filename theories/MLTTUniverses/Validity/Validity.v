@@ -1,6 +1,8 @@
 (** Validity for D3: a valid context carries a relation on pairs of
-    substitutions into it, and valid types and terms are reducibly
-    convertible and equal under related substitutions. These are the
+    substitutions into it (VCtx), and valid types and terms are
+    reducibly convertible and equal under related substitutions (VTyEq,
+    VTmEq). D1 and D2 take their validity from LogRel-Coq; D3's is in
+    [Prop] and homogeneous in contexts, as its relation is. These are the
     judgments the fundamental lemma proves.
 
     Source: Written here, following McTT (Jang, Gaulin, Hu and Pientka,

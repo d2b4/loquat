@@ -1,7 +1,8 @@
 (** Subject reduction for D3: a well-typed term is convertible to every
     term it weak-head reduces to, and so typed-reduces to it, and
-    likewise for types. D3's logical relation is in [Prop], so the
-    conversions are [inhabited] statements.
+    likewise for types, from the one-step cases subject_reduction_one
+    and subject_reduction_one_type. D3's logical relation is in
+    [Prop], so the conversions are [inhabited] statements.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

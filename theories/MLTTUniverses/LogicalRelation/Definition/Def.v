@@ -2,7 +2,11 @@
     level [l], with cases for the universes below [l], neutral types,
     dependent products and sums, natural numbers, the empty type and
     identity types, each holding up to equivalence of its term relation;
-    and the relations of all levels, by structural recursion on [l].
+    and the relations of all levels, by structural recursion on [l]
+    (LR, LogRelBelow, LogRel). Each case takes the term relation it
+    relates its types with as an argument, so that the universe case
+    at level [l] quantifies over the relations of the levels below
+    inside [Prop], without a larger Rocq universe.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

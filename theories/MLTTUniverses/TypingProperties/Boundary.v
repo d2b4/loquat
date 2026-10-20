@@ -9,7 +9,9 @@
     CPP 2024), file theories/TypingProperties/Boundary.v at commit
     9ca549d. LogRel-Coq proves them by induction on derivations, with
     substitution and injectivity of the type constructors; here they
-    are escape of the fundamental lemma at the declarative instance.
+    are escape of the fundamental lemma at the declarative instance,
+    since boundaries in [Set] would need injectivity in [Set], which
+    the [Prop] relation cannot give.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,

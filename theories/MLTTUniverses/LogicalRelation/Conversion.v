@@ -1,5 +1,6 @@
 (** Reducible equality in D3's logical relation: the term relation of
-    every derivation is reducible equality at its left type, and
+    every derivation is reducible equality at its left type
+    (LogRel_RedTmEq), and
     reducible equality is transported along reducibly convertible
     types.
 

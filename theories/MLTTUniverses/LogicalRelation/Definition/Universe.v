@@ -1,7 +1,12 @@
 (** Reducibility of D3's universes: a type reducible as the universe
     [U j] below the current level, and the reducible equality of its
     terms, which are codes whose decodings are reducibly convertible at
-    level [j].
+    level [j] (URedTmEq, UCodeEq). For every [n] the [n]-fold lifts of
+    related codes reduce to convertible codes of [U (n + j)], and the
+    decodings of their lifts, any number of times on each side, are
+    related at level [j]: the decoding of a lifted Π code reduces
+    through the lifts of its parts, whose reductions the generic
+    interface gives only after subject reduction.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

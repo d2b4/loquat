@@ -10,7 +10,10 @@
     LogRel-Coq reads them off the fundamental lemma at an instance
     whose conversion is normalisation; here they are read off the
     relation at the declarative instance
-    (MLTTUniverses.LogicalRelation.Normalising).
+    (MLTTUniverses.LogicalRelation.Normalising). The instance whose
+    conversion is "both sides normalise" fails for D3: its convty_el
+    would need the decoding of every normalising term to normalise, and
+    tEl tZero does not.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,

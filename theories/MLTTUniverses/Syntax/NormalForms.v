@@ -1,6 +1,9 @@
 (** Weak-head normal forms and neutral terms of D3, the restricted
     classes of normal forms at each type former, and the uniqueness of
-    their witnesses.
+    their witnesses. The decoding of a neutral is neutral only when the
+    neutral is not a lift (isLift), since the decoding of a lifted
+    neutral code reduces to the decoding of the code; so reduction
+    stays deterministic.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
