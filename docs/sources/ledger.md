@@ -727,6 +727,16 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here, and weakening of codes and decodings |
 | `MLTTUniverses/TypingProperties/SubstitutionBasics.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its lemmas `subst_wk`, `well_subst_up` and `id_subst`, proved from weakening alone; `well_subst_lift` and `well_subst_single` written here |
 | `MLTTUniverses/TypingProperties/Substitution.v` | written | Stability under well-typed substitution by induction on derivations, following `typing_wk` in `DeclarativeProperties.v`; `elimSuccHypTy_subst` adapted from LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
+| `MLTTUniverses/LogicalRelation/Definition/Prelude.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`, its `RedRel`, here valued in `Prop`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), whose `per_univ_elem` takes its term relation up to equivalence (`RelEquiv`) |
+| `MLTTUniverses/LogicalRelation/Definition/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d`, `URedTy`, `URedTm` and `URedTmEq`, with the level a field, codes as terms and their decodings related at the lower level; McTT's universe case in the same file as above |
+| `MLTTUniverses/LogicalRelation/Definition/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d`, `neRedTy` and `neRedTmEq`, with neutral types the decodings of neutral codes that are not lifts |
+| `MLTTUniverses/LogicalRelation/Definition/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` and `Pi.v` at `9ca549d`, `ParamRedTyPack`, `isLRFun` and `PiRedTmEq`, with families of term relations indexed by terms, as McTT's `out_rel`, in place of reducibility packs |
+| `MLTTUniverses/LogicalRelation/Definition/Sig.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d`, `isLRPair` and `SigRedTmEq`, over the families of term relations of `Pi.v` |
+| `MLTTUniverses/LogicalRelation/Definition/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d`, `NatRedTy`, `NatRedTmEq` and `NatPropEq`, in `Prop` |
+| `MLTTUniverses/LogicalRelation/Definition/Empty.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d`, `EmptyRedTy` and `EmptyRedTmEq`, in `Prop` |
+| `MLTTUniverses/LogicalRelation/Definition/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Id.v` at `9ca549d`, `IdRedTyPack`, `IdPropEq` and `IdRedTmEq`, with the carrier's term relation a parameter |
+| `MLTTUniverses/LogicalRelation/Definition/Def.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`, `LR`, `LogRelRec` and `LogRel`, with natural numbers as levels by structural recursion (`LogRelBelow`); McTT's `per_univ_elem_core` and `per_univ_elem` in the file named above, whose cases take their term relations as arguments |
+| `MLTTUniverses/LogicalRelation/Examples.v` | written | The test of the experiment "Predicative hierarchy for D3's relation": `U 0` reducible at level 1, its code a reducible term of `U 1` at level 2, and `ℕ → ℕ` reducible at level 0 |
 
 ## MLTTUnivalence
 

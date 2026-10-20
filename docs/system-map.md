@@ -885,6 +885,26 @@ Notes.
   each level, so it cannot be indexed by a natural number without
   induction-recursion (experiment "Predicative hierarchy for D3's
   relation").
+- D3's logical relation is defined (`LogicalRelation/Definition/`),
+  over D3's generic typing interface. Unlike D1's and D2's, it is in
+  `Prop`: each case takes the relation on terms it relates its types
+  with as an argument, and holds for any relation equivalent to the one
+  it defines, as McTT's `per_univ_elem`, so that the universe case at
+  level `l` quantifies over the relations of the levels below without
+  a larger Rocq universe. The cases follow LogRel-Coq's: universes
+  `U j` for `j < l`, whose terms are codes with their decodings related
+  at level `j`; neutral types, the decodings of neutral codes that are
+  not lifts; Π and Σ, whose domains and codomains give families of
+  term relations indexed by terms; ℕ, the empty type, and identity
+  types, whose carrier's relation is a partial equivalence by
+  assumption (`Def.v`, `LR`). The relation at each level is built from
+  those below by structural recursion on the level (`LogRelBelow`,
+  `LogRel`). `LogicalRelation/Examples.v` derives what the experiment
+  asked of a model: `U 0` is reducible at level 1 and its code is a
+  reducible term of `U 1` at level 2 (`red_U0`, `red_code_U0`). Since
+  the relation is in `Prop`, the typing judgments it yields, which are
+  in `Set`, will come out of escape lemmas as `inhabited` statements.
+  Its properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
