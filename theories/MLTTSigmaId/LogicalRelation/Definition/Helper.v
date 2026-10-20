@@ -13,7 +13,9 @@
     which this file re-exports, and that of terms at them and at the
     natural numbers comes from LibLogRel.LogRelWhRedTmHelper, which
     this file also re-exports and whose facts of weak-head normal
-    terms, the instance WhTermLaws_term, are given here; that for terms
+    terms, the instance WhTermLaws_term, are given here, with the laws
+    of its term formers of LibLogRel.TermFormerLaws,
+    TermFormerLaws_term, which this file re-exports; that for terms
     at the universe, URedTmEqWhRedRel, is in LibLogRel.LogRelWhRedTm.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
@@ -21,7 +23,7 @@
     LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude, .Ne,
     .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def,
     LibLogRel.LogRelHelper, LibLogRel.LogRelWhRedTyHelper,
-    LibLogRel.LogRelWhRedTmHelper, Stdlib.
+    LibLogRel.LogRelWhRedTmHelper, LibLogRel.TermFormerLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -33,7 +35,7 @@ From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Ne Universe Poly
   Pi Sig Nat Empty Id Def.
 From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper
-  LogRelWhRedTmHelper.
+  LogRelWhRedTmHelper TermFormerLaws.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -45,6 +47,19 @@ Set Polymorphic Inductive Cumulativity.
   {| whnf_Lam _ _ := whnf_tLambda ; whnf_Zero := whnf_tZero ;
      whnf_Succ _ := whnf_tSucc ; whnf_Pair _ _ _ _ := whnf_tPair ;
      whnf_Refl _ _ := whnf_tRefl |}.
+
+(** The laws of this system's term formers that the proof of
+    transitivity of LibLogRel.LogRelTransitivity uses. *)
+#[export] Instance TermFormerLaws_term : TermFormerLaws whne.
+Proof.
+  constructor.
+  - intros h; inversion h.
+  - intros n h; inversion h.
+  - intros A x h; inversion h.
+  - intros n e; discriminate e.
+  - intros n n' e; now injection e.
+  - intros A A' x x' e; injection e; intros -> ->; split; reflexivity.
+Qed.
 
 Lemma instKripke `{GenericTypingProperties} {Γ A B l} (wfΓ : [|-Γ])
   (h : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ B⟨ρ⟩]) : [Γ ||-<l> A ≅ B].

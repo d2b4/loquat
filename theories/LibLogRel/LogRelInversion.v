@@ -163,11 +163,14 @@ End Inversions.
 
 (** In a hypothesis given by the inversion at a case of the relation,
     rewrite the head by the law of TypeHeadLaws for that case, which the
-    library cannot compute. *)
+    library cannot compute. A neutral type's head is read off its left
+    side (invLREqL_whred) or its right side (invLREqL_whred'). *)
 
 Ltac invLRHead i :=
   cbn in i;
   first [rewrite (tyHeadOf_U _) in i | rewrite (tyHeadOf_Prod _) in i
     | rewrite (tyHeadOf_Nat _) in i | rewrite (tyHeadOf_Empty _) in i
     | rewrite (tyHeadOf_Sig _) in i | rewrite (tyHeadOf_Id _) in i
-    | rewrite (tyHeadOf_whne (convneu_whne (neRedTy.eq _)) _) in i].
+    | rewrite (tyHeadOf_whne (convneu_whne (neRedTy.eq _)) _) in i
+    | rewrite (tyHeadOf_whne (convneu_whne
+        (PER_Symmetric (PER := convneu_equiv) _ _ (neRedTy.eq _))) _) in i].

@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 57 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 58 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -243,7 +243,16 @@ map leaves open. Remove a line when the work it names lands.
   only the judgments, and the lemmas name its instance `sym@{i j k l v}`,
   or `v` collapses to `k`. Instance resolution does not find symmetry of
   conversion at a former such as `U` or `Nat`, whose type is a class,
-  so the file gives it by local hints. What is left of `AutoSubst/Extra.v`,
+  so the file gives it by local hints. Transitivity is
+  `LibLogRel/LogRelTransitivityLemmas.v`,
+  `LogRelTransitivityLemmasSigId.v` and `LogRelTransitivity.v`, each
+  system restating `transLRΣ`, `transLRId` and `transLR`; the
+  inversions on zero, successor and reflexivity go through the class
+  `TermFormerLaws` (`LibLogRel/TermFormerLaws.v`), which each system
+  instantiates in its `Helper.v`. A `subst` or `rewrite` that needs a
+  dependent rewriting scheme fails in a polymorphic section unless
+  `Stdlib.EqdepFacts` and `Equations.Prop.EqDecInstances` are loaded
+  first. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.
