@@ -68,7 +68,7 @@ Print Assumptions Loquat.MLTT.Algorithmic.ConvSymmetry.algo_conv_sym.
 Print Assumptions Loquat.MLTT.Algorithmic.ConvTransitivity.algo_conv_trans.
 
 From Loquat.MLTT.Algorithmic Require ConvInstances ConvNeuInstance
-  IntermediateInstance ConvCompleteness.
+  IntermediateInstance ConvCompleteness TypingCompleteness.
 
 
 Print Assumptions Loquat.MLTT.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTypeAlgProperties.
@@ -229,7 +229,7 @@ Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvSymmetry.algo_conv_sym.
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvTransitivity.algo_conv_trans.
 
 From Loquat.MLTTSigmaId.Algorithmic Require ConvInstances ConvNeuInstance
-  IntermediateInstance ConvCompleteness.
+  IntermediateInstance ConvCompleteness TypingCompleteness.
 
 
 Print Assumptions Loquat.MLTTSigmaId.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTypeAlgProperties.
@@ -340,7 +340,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvSymmetry.algo_conv_sy
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvTransitivity.algo_conv_trans.
 
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require ConvInstances ConvNeuInstance
-  IntermediateInstance ConvCompleteness.
+  IntermediateInstance ConvCompleteness TypingCompleteness.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTypeAlgProperties.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Algorithmic.ConvInstances.AlgorithmicConvTmProperties.ConvTermAlgProperties.
@@ -416,7 +416,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec.
 From Loquat.MLTTUniverses.Algorithmic Require ConvProperties ConvWeakening
   TypingWeakening ConvSoundness TypingSoundness ConvConv ConvSymmetry
   ConvTransitivity IntermediateConv IntermediateNeu IntermediateTyping
-  IntermediateInstance ConvCompleteness.
+  IntermediateInstance ConvCompleteness TypingCompleteness.
 
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -446,3 +446,7 @@ Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateInstance.Intermed
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateInstance.IntermediateTypingProperties.IntermediateTypingProperties.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvCompleteness.algo_conv_ty_complete.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvCompleteness.algo_conv_tm_complete.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_wf_ctx_complete.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_wf_ty_complete.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_infer_complete.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.TypingCompleteness.algo_check_complete.
