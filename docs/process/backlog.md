@@ -379,3 +379,17 @@ map leaves open. Remove a line when the work it names lands.
   defects need no trim, but the rule applies to them. Done on
   2026-10-20: the rule, (3), and the trims of D1, D2, D2-W, D3, and D4
   with D5; sections 1 to 5 remain.
+- 2026-10-20, owner request (relayed by another session working for
+  the owner): a rule for citations in file headers. A `Source:` line
+  that cites a theorem, definition or proof idea from a paper or book
+  names the work's version or edition and the locator read (section,
+  theorem or page), since arXiv versions and book editions renumber:
+  for an arXiv paper the version read, as `arXiv 1808.00915v1, §6.2,
+  p. 27`; for a book `<Author>, <Title>, <edition> (<year>), Theorem
+  <n>`; adapted code keeps its pinned commit in the ledger. A version
+  or locator not read from the work itself is marked as from memory.
+  The rule goes in the "Following is not adapting" paragraph of
+  `docs/standards/licensing.md`, beside the `Source:` rule, as one
+  docs-only commit before the next system or node, which removes this
+  line. No sweep of existing headers: a `Source:` line gains its
+  version when a session next edits its file or a review reaches it.

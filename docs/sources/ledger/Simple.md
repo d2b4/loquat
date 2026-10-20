@@ -293,7 +293,7 @@ shared by Graded and Fuzz. Written here on 2026-10-20, moved from
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files
+1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files, and `add_zero_r` and `add_swap` from `Graded/UsageSubst.v` and `Fuzz/Metric.v`
 
 ## LibRen
 

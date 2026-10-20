@@ -9,11 +9,12 @@
     2010), with rationals in place of reals.
 
     System: Fuzz. Layer: semantic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Sensitivity, Stdlib.
+    Dependencies: Fuzz.Grade, Fuzz.Sensitivity, LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import QArith Qabs Qcanon Arith Lia.
+From Loquat.LibGrades Require Grades.
 From Loquat.Fuzz Require Import Grade Sensitivity.
 
 (** * Distances between rationals *)
@@ -64,16 +65,6 @@ Lemma dot_cons n r g s d :
   dot (S n) (vcons r g) (vcons s d) = gadd (gmul r s) (dot n g d).
 Proof. reflexivity. Qed.
 
-Lemma add_swap r s u v :
-  gadd (gadd r s) (gadd u v) = gadd (gadd r u) (gadd s v).
-Proof.
-  rewrite <- !add_assoc. f_equal. rewrite !add_assoc. f_equal.
-  apply add_comm.
-Qed.
-
-Lemma add_zero_r r : gadd r gzero = r.
-Proof. rewrite add_comm. apply add_zero_l. Qed.
-
 Lemma dot_ext n : forall g g' d,
   (forall y, g y = g' y) -> dot n g d = dot n g' d.
 Proof.
@@ -92,7 +83,9 @@ Lemma dot_add n : forall g1 g2 d,
 Proof.
   induction n as [|n IH]; intros g1 g2 d; cbn [dot];
     [symmetry; apply add_zero_l |].
-  unfold vadd at 1. rewrite mul_add_r, <- add_swap. f_equal. apply IH.
+  unfold vadd at 1.
+  rewrite mul_add_r, <- (Grades.add_swap (R := sensitivities)).
+  cbn [Grades.gadd sensitivities]. f_equal. apply IH.
 Qed.
 
 Lemma dot_scale n : forall s g d, dot n (vscale s g) d = gmul s (dot n g d).
@@ -115,7 +108,7 @@ Proof.
   destruct x as [|x].
   - unfold vunit at 1; simpl Nat.eqb.
     rewrite mul_one_l, (dot_ext _ _ vzero), dot_zero;
-      [apply add_zero_r | intros y; reflexivity].
+      [apply (Grades.add_zero_r (R := sensitivities)) | intros y; reflexivity].
   - unfold vunit at 1; simpl Nat.eqb.
     rewrite mul_zero_l, add_zero_l, (dot_ext _ _ (vunit x)).
     + exact (IH x (vtail d) ltac:(lia)).

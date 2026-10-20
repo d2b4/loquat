@@ -54,17 +54,7 @@ Proof.
   apply Nat.compare_gt_iff in E. destruct y; [inversion E | reflexivity].
 Qed.
 
-(** * Grade algebra *)
-
-Lemma add_zero_r a : gadd a gzero = a.
-Proof. rewrite add_comm. apply add_zero_l. Qed.
-
-Lemma add_swap a b c e :
-  gadd (gadd a b) (gadd c e) = gadd (gadd a c) (gadd b e).
-Proof.
-  rewrite <- !add_assoc. f_equal. rewrite !add_assoc. f_equal.
-  apply add_comm.
-Qed.
+(** * Usage at equal vectors *)
 
 Lemma usage_eq g d t : usage d t -> (forall y, g y = d y) -> usage g t.
 Proof. intros H He. eapply U_sub; [exact H | now apply vle_eq]. Qed.

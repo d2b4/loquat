@@ -12,12 +12,13 @@
     System: Fuzz. Layer: semantic metatheory.
     Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Sigma, Fuzz.Typing,
     Fuzz.Sensitivity, Fuzz.Substitution, Fuzz.Determinism, Fuzz.Metric,
-    Fuzz.Relation, LibSteps.Steps, Stdlib.
+    Fuzz.Relation, LibGrades.Grades, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import QArith List Relations Arith Lia.
 From Loquat.LibSteps Require Import Steps.
+From Loquat.LibGrades Require Grades.
 From Loquat.Fuzz Require Import Grade Syntax Sigma Typing Sensitivity
   Substitution Determinism Metric Relation.
 Import ListNotations.
@@ -203,5 +204,5 @@ Proof.
   split; [exact Hu1 | split; [exact Hu2 |]].
   eapply qdist_le_mono; [exact Hc |].
   change (length [TNum]) with (S O). rewrite dot_cons. cbn [dot].
-  rewrite add_zero_r. apply le_refl.
+  rewrite (Grades.add_zero_r (R := sensitivities)). apply le_refl.
 Qed.

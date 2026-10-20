@@ -8,9 +8,10 @@
     Quantitative Type Theory, LICS 2018) and Orchard, Liepelt and Eades
     (Quantitative Program Reasoning with Graded Modal Types, ICFP 2019);
     moved on 2026-10-20 from `Graded/Semiring.v`, whose vectors Fuzz
-    had restated. The order reads [r ≤ s] as "a variable declared [r]
-    may be used as [s] says" in Graded, and as "sensitivity [r] is at
-    most [s]" in Fuzz.
+    had restated, with the laws [add_zero_r] and [add_swap] that
+    Graded's usage substitution and Fuzz's metric had each proved. The
+    order reads [r ≤ s] as "a variable declared [r] may be used as [s]
+    says" in Graded, and as "sensitivity [r] is at most [s]" in Fuzz.
 
     System: LibGrades. Layer: specification.
     Dependencies: Stdlib.
@@ -49,6 +50,22 @@ Arguments gone {R} : rename.
 Arguments gadd {R} : rename.
 Arguments gmul {R} : rename.
 Arguments gle {R} : rename.
+
+(** Two laws that follow from the fields. *)
+Section Laws.
+Context {R : semiring}.
+
+Lemma add_zero_r (a : R) : gadd a gzero = a.
+Proof. rewrite add_comm. apply add_zero_l. Qed.
+
+Lemma add_swap (a b c e : R) :
+  gadd (gadd a b) (gadd c e) = gadd (gadd a c) (gadd b e).
+Proof.
+  rewrite <- !add_assoc. f_equal. rewrite !add_assoc. f_equal.
+  apply add_comm.
+Qed.
+
+End Laws.
 
 (** * Grade vectors *)
 
