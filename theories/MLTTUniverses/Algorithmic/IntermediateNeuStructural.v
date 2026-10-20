@@ -143,7 +143,7 @@ Proof.
   apply (int_neu_build d); uninh; constructor; [now eapply TermConv|now eapply TypeTrans].
 Qed.
 
-Lemma int_neu_wk {Γ Δ A m n} (ρ : Δ ≤ Γ) : [|-[de] Δ] ->
+Lemma int_neu_wk {Γ Δ A m n} (ρ : Δ ≤ Γ) : inhabited ([|-[de] Δ]) ->
   ConvNeuConvInt Γ A m n -> ConvNeuConvInt Δ A⟨ρ⟩ m⟨ρ⟩ n⟨ρ⟩.
 Proof.
   intros wΔ h; pose proof (c := int_neu_sound h).

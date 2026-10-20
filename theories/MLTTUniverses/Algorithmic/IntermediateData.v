@@ -2,8 +2,10 @@
     typing and reduction, with typed algorithmic conversion between
     declaratively well-typed sides. Their well-typedness is
     [inhabited], since D3's declarative metatheory concludes in
-    [inhabited]. Completeness of algorithmic conversion is the
-    fundamental lemma at this tag.
+    [inhabited]: so are well-formed contexts, types and terms at ai,
+    and a reduction at ai is a declarative one in [inhabited] beside
+    the untyped one it performs. Completeness of algorithmic
+    conversion is the fundamental lemma at this tag.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -53,9 +55,23 @@ Record ConvNeuConvInt (Γ : context) (A m n : term) : Set := {
   int_conv_ne_conv : inhabited ([Γ |-[de] int_conv_ne_ty ≅ A])
 }.
 
+(** ** Reduction with its typing *)
+
+Record RedTypeInt (Γ : context) (A B : term) : Set := {
+  int_red_ty_wf : inhabited ([Γ |-[de] A ⤳* B]) ;
+  int_red_ty : [A ⤳* B]
+}.
+
+Record RedTermInt (Γ : context) (A t u : term) : Set := {
+  int_red_tm_wf : inhabited ([Γ |-[de] t ⤳* u : A]) ;
+  int_red_tm : [t ⤳* u]
+}.
+
 Arguments Build_ConvTypeInt {Γ A B}.
 Arguments Build_ConvTermInt {Γ A t u}.
 Arguments Build_ConvNeuConvInt {Γ A m n}.
+Arguments Build_RedTypeInt {Γ A B}.
+Arguments Build_RedTermInt {Γ A t u}.
 
 (** ** Instances *)
 
@@ -66,26 +82,30 @@ Module IntermediateTypingData.
     constructor.
   Qed.
 
-  #[export] Instance WfContext_Int : WfContext ai := WfContextDecl.
-  #[export] Instance WfType_Int : WfType ai := WfTypeDecl.
-  #[export] Instance Typing_Int : Typing ai := TypingDecl.
+  #[export] Instance WfContext_Int : WfContext ai :=
+    fun Γ => inhabited (WfContextDecl Γ).
+  #[export] Instance WfType_Int : WfType ai :=
+    fun Γ A => inhabited (WfTypeDecl Γ A).
+  #[export] Instance Typing_Int : Typing ai :=
+    fun Γ A t => inhabited (TypingDecl Γ A t).
   #[export] Instance ConvType_Int : ConvType ai := ConvTypeInt.
   #[export] Instance ConvTerm_Int : ConvTerm ai := ConvTermInt.
   #[export] Instance ConvNeuConv_Int : ConvNeuConv ai := ConvNeuConvInt.
-  #[export] Instance RedType_Int : RedType ai := TypeRedClosure.
-  #[export] Instance RedTerm_Int : RedTerm ai := TermRedClosure.
+  #[export] Instance RedType_Int : RedType ai := RedTypeInt.
+  #[export] Instance RedTerm_Int : RedTerm ai := RedTermInt.
 
   (** Unfold the judgments of ai to the declarative judgments and the
       records above. *)
   Ltac unfold_ai :=
-    change (wf_context (ta := ai)) with WfContextDecl in *;
-    change (wf_type (ta := ai)) with WfTypeDecl in *;
-    change (typing (ta := ai)) with TypingDecl in *;
+    change (wf_context (ta := ai)) with (fun Γ => inhabited (WfContextDecl Γ)) in *;
+    change (wf_type (ta := ai)) with (fun Γ A => inhabited (WfTypeDecl Γ A)) in *;
+    change (typing (ta := ai)) with (fun Γ A t => inhabited (TypingDecl Γ A t)) in *;
+    cbv beta in *;
     change (conv_type (ta := ai)) with ConvTypeInt in *;
     change (conv_term (ta := ai)) with ConvTermInt in *;
     change (conv_neu_ty (ta := ai)) with ConvNeuConvInt in *;
-    change (red_ty (ta := ai)) with TypeRedClosure in *;
-    change (red_tm (ta := ai)) with TermRedClosure in *.
+    change (red_ty (ta := ai)) with RedTypeInt in *;
+    change (red_tm (ta := ai)) with RedTermInt in *.
 
 End IntermediateTypingData.
 

@@ -57,13 +57,14 @@ Import DeclarativeTypingData AlgorithmicTypedConvData IntermediateTypingData.
 
 (** ** Congruences *)
 
-Lemma int_neu_var {Γ n A} : [Γ |-[de] tRel n : A] -> ConvNeuConvInt Γ A (tRel n) (tRel n).
+Lemma int_neu_var {Γ n A} : inhabited ([Γ |-[de] tRel n : A]) ->
+  ConvNeuConvInt Γ A (tRel n) (tRel n).
 Proof.
   intros h.
   destruct (in_ctx_dec Γ n) as [[decl hd]|hn].
-  - apply (int_neu_build (neuVarConvAlg hd)); [constructor; now apply TermRefl|].
+  - apply (int_neu_build (neuVarConvAlg hd)); uninh; [constructor; now apply TermRefl|].
     exact (type_uniq (wfVar (boundary_tm_ctx h) hd) h).
-  - exfalso; destruct (termGen' _ _ _ h) as [(? & (? & [_ _ hd]) & _)]; eauto.
+  - exfalso; uninh; destruct (termGen' _ _ _ h) as [(? & (? & [_ _ hd]) & _)]; eauto.
 Qed.
 
 Lemma int_neu_app {Γ f g t u A B} : ConvNeuConvInt Γ (tProd A B) f g ->
@@ -142,7 +143,8 @@ Proof.
 Qed.
 
 Lemma int_neu_IdElim {Γ A A' x x' P P' hr hr' y y' e e'} :
-  [Γ |-[de] A] -> [Γ |-[de] x : A] -> ConvTypeInt Γ A A' -> ConvTermInt Γ A x x' ->
+  inhabited ([Γ |-[de] A]) -> inhabited ([Γ |-[de] x : A]) ->
+  ConvTypeInt Γ A A' -> ConvTermInt Γ A x x' ->
   ConvTypeInt (Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)) P P' ->
   ConvTermInt Γ P[tRefl A x .: x..] hr hr' -> ConvTermInt Γ A y y' ->
   ConvNeuConvInt Γ (tId A x y) e e' ->

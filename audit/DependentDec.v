@@ -415,7 +415,8 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec.
 
 From Loquat.MLTTUniverses.Algorithmic Require ConvProperties ConvWeakening
   TypingWeakening ConvSoundness TypingSoundness ConvConv ConvSymmetry
-  ConvTransitivity IntermediateConv IntermediateNeu.
+  ConvTransitivity IntermediateConv IntermediateNeu IntermediateTyping
+  IntermediateInstance.
 
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -437,3 +438,9 @@ Print Assumptions Loquat.MLTTUniverses.Algorithmic.ConvTransitivity.algo_conv_tr
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTypeIntProperties.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTermIntProperties.
 Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateNeu.IntermediateNeuProperties.ConvNeuIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.WfCtxIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.WfTypeIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.TypingIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTypeIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTermIntProperties.
+Print Assumptions Loquat.MLTTUniverses.Algorithmic.IntermediateInstance.IntermediateTypingProperties.IntermediateTypingProperties.

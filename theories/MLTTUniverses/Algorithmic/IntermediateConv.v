@@ -78,27 +78,27 @@ Module IntermediateConvProperties.
         * apply (fst algo_conv_trans _ _ _ d); [..|exact d'].
           all: destruct w as [[hA hB]], w' as [[_ hC]]; now constructor.
     - intros * wΔ [w d]; split.
-      + destruct w as [[hA hB]]; constructor.
+      + destruct w as [[hA hB]], wΔ as [wΔ]; constructor.
         split; [exact (fst (snd typing_wk) _ _ hA _ ρ wΔ)
           |exact (fst (snd typing_wk) _ _ hB _ ρ wΔ)].
       + exact (fst algo_conv_wk _ _ _ d _ ρ).
-    - intros * [hA rA _] [hB rB _] [_ d]; split.
-      + now constructor.
+    - intros * [wA rA] [wB rB] [_ d]; split.
+      + destruct wA as [[hA _ _]], wB as [[hB _ _]]; now constructor.
       + exact (algo_conv_ty_expand _ _ _ _ _ rA rB d).
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
     - intros * hA [wA dA] [wB dB]; split.
-      + destruct wA as [[_ hA']], wB as [[hB hB']].
+      + destruct wA as [[_ hA']], wB as [[hB hB']], hA as [hA].
         destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [c].
         destruct (fst (stability1 _ _ _ (TypeSym c)) _ hB') as [hB''].
         constructor; split; now constructor.
       + econstructor; [constructor|constructor|now constructor].
     - intros * hA [wA dA] [wB dB]; split.
-      + destruct wA as [[_ hA']], wB as [[hB hB']].
+      + destruct wA as [[_ hA']], wB as [[hB hB']], hA as [hA].
         destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [c].
         destruct (fst (stability1 _ _ _ (TypeSym c)) _ hB') as [hB''].
         constructor; split; now constructor.
@@ -131,25 +131,27 @@ Module IntermediateConvProperties.
         all: destruct w as [[ht hu]], wA as [[hA hA']]; try now constructor.
         exact (algo_conv_sound_ty _ _ _ hA hA' dA).
     - intros * wΔ [w d]; split.
-      + destruct w as [[ht hu]]; constructor.
+      + destruct w as [[ht hu]], wΔ as [wΔ]; constructor.
         split; [exact (fst (snd (snd typing_wk)) _ _ _ ht _ ρ wΔ)
           |exact (fst (snd (snd typing_wk)) _ _ _ hu _ ρ wΔ)].
       + exact (fst (snd (snd (snd (snd algo_conv_wk)))) _ _ _ _ d _ ρ).
-    - intros * [ht rt _] [hu ru _] hA ht' hu' _ [_ d]; split.
-      + now constructor.
+    - intros * [wt rt] [wu ru] hA ht' hu' _ [_ d]; split.
+      + destruct wt as [[ht _ _]], wu as [[hu _ _]]; now constructor.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
     - intros * hP [w T d c]; split; [exact w|].
       econstructor; [constructor|constructor|constructor|].
       econstructor; [exact d|exact hP].
-    - intros * hA hB hf wf hg wg [_ d]; split; [now constructor|].
+    - intros * hA hB hf wf hg wg [_ d]; split.
+      1: destruct hf as [hf], hg as [hg]; now constructor.
       econstructor; [constructor|constructor|constructor|].
       constructor; [exact (isWfFun_whnf_int wf)|exact (isWfFun_whnf_int wg)|exact d].
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor|constructor].
     - intros * [w d]; split.
       + destruct w as [[hn hn']]; constructor; split; now constructor.
       + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * hA hB hp wp hq wq [_ d1] [_ d2]; split; [now constructor|].
+    - intros * hA hB hp wp hq wq [_ d1] [_ d2]; split.
+      1: destruct hp as [hp], hq as [hq]; now constructor.
       econstructor; [constructor|constructor|constructor|].
       constructor; [exact (isWfPair_whnf_int wp)|exact (isWfPair_whnf_int wq)
         |exact d1|exact d2].
@@ -161,20 +163,20 @@ Module IntermediateConvProperties.
         eapply wfTermConv; [apply wfTermRefl; [exact hA'|now eapply wfTermConv]|].
         apply TypeSym, TypeIdCong; tea.
       + econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ hj; split; [constructor; split; now constructor|].
+    - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [constructor; split; now constructor|].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor|constructor].
     - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']].
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
         destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
         destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
         constructor; split; now constructor.
       + econstructor; [constructor|constructor|constructor|now constructor].
     - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']].
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
         destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
         destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
         constructor; split; now constructor.
