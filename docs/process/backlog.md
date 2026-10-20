@@ -324,3 +324,14 @@ map leaves open. Remove a line when the work it names lands.
   by the owner decision of 2026-10-19 it ranks below D3's startable
   cells, so the review records it here rather than as a coherence
   defect.
+- 2026-10-20: the review of D4 found that D5's `Axioms.v`,
+  `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
+  `AxiomsTyping.v` and `Weakening.v` with only their headers, imports
+  and the names `D4Context` and `D5Context` changed. A shared copy, in
+  `LibLogRel` generic over the terms, needs term formers for levelled
+  universes and decoding, which `LibLogRel/TermFormers.v` lacks, laws
+  for renaming and substitution through each former, and, for the
+  typing half, D3's and D5's generic interfaces split into the
+  library's classes (the line above on D3's interface). It takes
+  several batches and ranks below the startable cells, so the review
+  records it here rather than as a coherence defect.

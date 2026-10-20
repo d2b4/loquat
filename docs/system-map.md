@@ -1379,3 +1379,25 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **D4's Stab, Safe and Norm cells lag D3's** (review of D4,
+  2026-10-20). D4's judgments are D3's over contexts that begin with
+  `axioms n`, and the notes say D3's proofs apply to them unchanged.
+  Since the D4 cells were written, D3's Stab became `present`
+  (`MLTTUniverses/TypingProperties/Substitution.v`, `typing_subst`,
+  and `SubstitutionConv.v`), and so did its Safe
+  (`SubjectReduction.v`, `subject_reduction`) and Norm
+  (`Normalisation.v`, `ty_norm`, `tm_norm`), all in
+  `audit/Dependent.v`. D4's row still reads `partial (weakening)`,
+  `absent` and `absent`, and its note says "D4's Stab is partial, as
+  D3's" and that substitution "can follow D3's proof". Fixing it makes
+  the row match its files. What builds on it: D5's notes, which point
+  at D4's ("As in D4"). Fix: add to `MLTTUnivalence/` a file that
+  applies D3's substitution, subject reduction and weak-head
+  normalization in D4's contexts, with an example for each at the
+  declarative instance (for substitution, a term of a context of D4
+  instantiated at a closed numeral, the axioms staying variables),
+  list them in `audit/Dependent.v`, and set the three cells to
+  `present`, citing D3's theorems; D4's Cons stays `absent`, since
+  D3's consistency and canonicity do not hold with the axioms as
+  variables.
