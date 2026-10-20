@@ -1,15 +1,15 @@
 (** Validity of D3's natural numbers: in a valid context, ℕ is a valid
     type at every level, zero and the successors of valid terms are
     valid, the code [cNat j] is a valid term of [U j], and the
-    recursor maps valid arguments to valid results.
+    recursor maps valid arguments to valid results, the type of its
+    successor case being valid when its motive is.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Nat.v at commit 9ca549d (natValid,
-    natValidU, zeroValid, succValid, natElimCongValid). The recursor
-    takes the validity of its successor case's type as a hypothesis,
-    as [RedTmEq_natElim] takes its reducibility, where LogRel-Coq
-    derives it from the validity of Π types.
+    natValidU, zeroValid, succValid, natElimCongValid). The validity of
+    the successor case's type comes from that of Π types, as in
+    LogRel-Coq.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
@@ -18,7 +18,7 @@
     MLTTUniverses.LogicalRelation.Introductions.Universe, .Nat,
     MLTTUniverses.TypingProperties.Substitution,
     MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution.
+    .Substitution, MLTTUniverses.Validity.Introductions.Pi.
 
     License: MIT. *)
 
@@ -31,6 +31,7 @@ From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
 From Loquat.MLTTUniverses.TypingProperties Require Import Substitution.
 From Loquat.MLTTUniverses.Validity Require Import Validity Properties
   Structural Substitution.
+From Loquat.MLTTUniverses.Validity.Introductions Require Import Pi.
 
 Section Nat.
   Context `{GenericTypingProperties}.
@@ -63,16 +64,31 @@ Section Nat.
     split; [exact (RedTyEq_U wfΔ hj)|exact (RedTmEq_cNat wfΔ hj)].
   Qed.
 
+  (** The type of the successor case. *)
+  Theorem VTyEq_elimSuccHypTy {l Γ P Q} :
+    [Γ ,, tNat ||-v<l> P ≅ Q] -> [Γ ||-v<l> elimSuccHypTy P ≅ elimSuccHypTy Q].
+  Proof.
+    intros hPQ; pose proof hPQ as [S' [h' hPQ']].
+    inversion h' as [|Γ0 A0 l0 S S1 h hA hS]; subst.
+    apply (VTyEq_prod (VTyEq_nat (ex_intro _ S h))), (VTyEq_arr hPQ).
+    exists S'; split; [exact h'|]; intros Δ σ σ' hσ.
+    destruct (proj1 (hS _ _ _) hσ) as [htl hhd].
+    pose proof (VCtx_scons h' h htl (RedTmEq_succ hhd)) as hsσ.
+    replace P[tSucc (tRel 0)]⇑[σ] with P[tSucc (σ 0) .: ↑ >> σ] by (now bsimpl).
+    replace Q[tSucc (tRel 0)]⇑[σ'] with Q[tSucc (σ' 0) .: ↑ >> σ'] by (now bsimpl).
+    exact (hPQ' _ _ _ hsσ).
+  Qed.
+
   (** The recursor. *)
   Theorem VTmEq_natElim {l Γ P Q hz hz' hs hs' n n'} :
     [Γ ,, tNat ||-v<l> P ≅ Q] ->
     [Γ ||-v<l> hz ≅ hz' : P[tZero..]] ->
-    [Γ ||-v<l> elimSuccHypTy P ≅ elimSuccHypTy Q] ->
     [Γ ||-v<l> hs ≅ hs' : elimSuccHypTy P] ->
     [Γ ||-v<l> n ≅ n' : tNat] ->
     [Γ ||-v<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]].
   Proof.
-    intros hPQ hhz hSuc hhs hn.
+    intros hPQ hhz hhs hn.
+    pose proof (VTyEq_elimSuccHypTy hPQ) as hSuc.
     pose proof (VTyEq_subst1 (VTyEq_refl_l hPQ)
       (VTmEq_trans hn (VTmEq_sym hn))) as hPn.
     destruct (VTyEq_ctx hPQ) as [S' h'].

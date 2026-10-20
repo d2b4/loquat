@@ -1066,12 +1066,16 @@ Notes.
   terms gives valid ones (`Validity/Substitution.v`, `VCtx_scons`,
   `VCtx_up`, `VTyEq_subst1`, `VTmEq_subst1`). ℕ, zero, successor and
   the code `cNat j` are valid, and so is the recursor at valid
-  arguments, given the validity of its successor case's type, as
-  `RedTmEq_natElim` is given its reducibility; that validity will come
-  from Π's (`Validity/Introductions/Nat.v`, `VTyEq_nat`, `VTmEq_zero`,
-  `VTmEq_succ`, `VTmEq_cNat`, `VTmEq_natElim`). The empty type, its
+  arguments, the type of its successor case being valid when its motive
+  is (`Validity/Introductions/Nat.v`, `VTyEq_nat`, `VTmEq_zero`,
+  `VTmEq_succ`, `VTmEq_cNat`, `VTyEq_elimSuccHypTy`, `VTmEq_natElim`). The empty type, its
   code and its eliminator are valid (`Validity/Introductions/Empty.v`,
-  `VTyEq_empty`, `VTmEq_cEmpty`, `VTmEq_emptyElim`).
+  `VTyEq_empty`, `VTmEq_cEmpty`, `VTmEq_emptyElim`). The Π type of a
+  valid domain and a codomain valid over it is valid, and so are simple
+  arrows, applications of valid functions to valid arguments, and the
+  code `cProd` of valid codes (`Validity/Introductions/Pi.v`,
+  `VTyEq_prod`, `VTyEq_arr`, `VTmEq_app`, `VTmEq_cProd`); as validity
+  is not indexed by derivations, no inversion to the domain is needed.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
