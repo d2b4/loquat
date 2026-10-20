@@ -244,14 +244,17 @@ no code adapted.
 ## Session
 
 Binary session types as classical processes. All files written here on
-2026-10-18, following the papers; no code adapted.
+2026-10-18, following the papers; no code adapted. Versions read: Wadler,
+Propositions as Sessions, JFP 24(2-3), 2014 (first at ICFP 2012), and
+Caires and Pfenning, CONCUR 2010, author's version; each file's
+`Source:` line gives the locators.
 
 | File | Kind | Follows |
 | --- | --- | --- |
 | `Session/Syntax.v` | written | Wadler, Propositions as Sessions, ICFP 2012 (multiplicative and additive fragment); Caires and Pfenning, CONCUR 2010 |
 | `Session/Typing.v` | written | The typing and cut reductions of Wadler, ICFP 2012, with contexts of endpoints split as in `Linear/Typing.v` |
 | `Session/Contexts.v` | written | The splitting facts of `Linear/Contexts.v`, for contexts that are functions |
-| `Session/Renaming.v` | written | Exchange and weakening for Wadler, ICFP 2012; linearity of the typing |
+| `Session/Renaming.v` | written | Exchange for Wadler, ICFP 2012, with channels moved past absent ones; linearity of the typing |
 | `Session/Safety.v` | written | Preservation by cut reduction (Wadler, ICFP 2012); session fidelity of Caires and Pfenning, CONCUR 2010 |
 | `Session/Progress.v` | written | Deadlock freedom as the top-level step of cut elimination (Wadler, ICFP 2012 [1] |
 | `Session/Checker.v` | written | The checker of `STLC/Checker.v`, splitting by free channels (linearity of the typing of Wadler, ICFP 2012) |

@@ -7,7 +7,8 @@
     the closed channel.
 
     Source: Written here, for the cut reductions of Wadler (Propositions
-    as Sessions, ICFP 2012) as Session.Typing states them.
+    as Sessions, JFP 24(2-3), 2014, Figs. 2 to 5, pp. 392-404) as
+    Session.Typing states them.
 
     System: Session. Layer: syntactic metatheory.
     Dependencies: Session.Syntax, Session.Typing, Session.Contexts,

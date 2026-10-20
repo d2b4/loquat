@@ -4,10 +4,12 @@
     so one lemma covers the weakenings, strengthenings and exchanges
     that reduction performs.
 
-    Source: Written here. The renaming lemma restates the exchange and
-    weakening of Wadler (Propositions as Sessions, ICFP 2012) for
-    contexts that are total functions; the occurrence lemma is the
-    linearity of his typing.
+    Source: Written here. The renaming lemma restates the exchange of
+    Wadler (Propositions as Sessions, JFP 24(2-3), 2014, §3.1, p. 391,
+    where order in environments is ignored) for contexts that are
+    total functions, where a renaming may also move channels past
+    absent ones; the occurrence lemma is the linearity of his typing
+    (Fig. 1, p. 391).
 
     System: Session. Layer: syntactic metatheory.
     Dependencies: Session.Syntax, Session.Typing, Stdlib.

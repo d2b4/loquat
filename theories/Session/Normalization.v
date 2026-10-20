@@ -10,9 +10,12 @@
     under an action.
 
     Source: Written here, following the cut elimination of Wadler
-    (Propositions as Sessions, ICFP 2012; JFP 24(2-3), 2014), where
-    every process reduces to one that is not a cut, the top-level form
-    of cut elimination for classical linear logic. The hereditary
+    (Propositions as Sessions, JFP 24(2-3), 2014, the version read;
+    first at ICFP 2012), §3.7, Theorem 2, p. 404, where every process
+    reduces to one that is not a cut, the top-level form of cut
+    elimination for classical linear logic; his proof is a sketch, and
+    the induction on the cut type and the heights is written here. The
+    hereditary
     predicate is Session.Hereditary.
 
     System: Session. Layer: semantic metatheory.

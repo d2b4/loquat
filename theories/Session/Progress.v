@@ -5,11 +5,13 @@
     open processes.
 
     Source: Written here, following the deadlock freedom of Wadler
-    (Propositions as Sessions, ICFP 2012; JFP 24(2-3), 2014), where it
-    is the top-level step of cut elimination, and of Caires and
+    (Propositions as Sessions, JFP 24(2-3), 2014, the version read;
+    first at ICFP 2012), §3.7, pp. 404-405, where it is the top-level
+    step of cut elimination (Theorem 2), and the progress of Caires and
     Pfenning (Session Types as Intuitionistic Linear Propositions,
-    CONCUR 2010). The empty context is ruled out by the two-valued
-    model of classical linear logic, which validates every rule.
+    CONCUR 2010, author's version, §5, Theorem 5.8, p. 12). The empty
+    context is ruled out by the two-valued model of classical linear
+    logic, which validates every rule; this argument is written here.
 
     System: Session. Layer: semantic metatheory.
     Dependencies: Session.Syntax, Session.Typing, Session.Contexts,

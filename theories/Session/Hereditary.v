@@ -5,8 +5,8 @@
     satisfies it exactly when its mirror image does.
 
     Source: Written here, for the top-level cut elimination of Wadler
-    (Propositions as Sessions, ICFP 2012) proved in
-    Session.Normalization.
+    (Propositions as Sessions, JFP 24(2-3), 2014, §3.7, Theorem 2,
+    p. 404) proved in Session.Normalization.
 
     System: Session. Layer: semantic metatheory.
     Dependencies: LibSteps.Steps, Session.Syntax, Session.Typing,

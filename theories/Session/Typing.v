@@ -8,8 +8,11 @@
     symmetry rule lets either side of a cut act first.
 
     Source: Written here, following the typing and the cut reductions
-    of Wadler (Propositions as Sessions, ICFP 2012; JFP 24(2-3), 2014),
-    with one-sided sequents read as contexts of endpoints; the context
+    of Wadler (Propositions as Sessions, JFP 24(2-3), 2014, the version
+    read; first at ICFP 2012): the rules of Fig. 1, p. 391, the
+    symmetry of cut of Fig. 2, p. 392, the principal reductions of
+    Fig. 3, p. 395, and the commuting conversions of Figs. 4 and 5,
+    pp. 403-404, with one-sided sequents read as contexts of endpoints; the context
     splitting is that of `Linear/Typing.v`, pointwise on functions.
 
     System: Session. Layer: specification.

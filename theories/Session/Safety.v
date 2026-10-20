@@ -3,10 +3,12 @@
     match and the cut reduces.
 
     Source: Written here, following the preservation of typing by cut
-    reduction in Wadler (Propositions as Sessions, ICFP 2012; JFP
-    24(2-3), 2014), where it is cut elimination for classical linear
-    logic, and the session fidelity of Caires and Pfenning (Session
-    Types as Intuitionistic Linear Propositions, CONCUR 2010).
+    reduction in Wadler (Propositions as Sessions, JFP 24(2-3), 2014,
+    the version read; first at ICFP 2012), §3.7, Theorem 1, p. 404,
+    where it is cut elimination for classical linear logic, and the
+    subject reduction and session fidelity of Caires and Pfenning
+    (Session Types as Intuitionistic Linear Propositions, CONCUR 2010,
+    author's version, §5, Theorem 5.6, p. 12).
 
     System: Session. Layer: syntactic metatheory.
     Dependencies: Session.Syntax, Session.Typing, Session.Contexts,
