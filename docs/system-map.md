@@ -295,7 +295,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | absent | present (no closed process) | present (deadlock freedom) | present (split by free channels) |
+| Binary session types, classical processes (`Session/`) | present | present | present (preservation, communication safety) | present (top-level cut elimination, hereditary predicate) | present (no closed process) | present (deadlock freedom) | present (split by free channels) |
 
 Notes. Bound is deadlock freedom. This section starts with the binary
 case because the multiparty theory is harder to get right: Scalas and
@@ -327,14 +327,21 @@ theory (`literature.md`).
   sequent has no proof. The two-valued model of linear logic, with
   duality as negation, makes some held endpoint of a well-typed
   process true.
-- Session's Norm is absent: it is Wadler's top-level cut elimination,
-  that a well-typed process reduces in finitely many steps to one that
-  is not a cut. `progress` gives one step. A commuting conversion
-  ends at a non-cut, but a principal reduction exposes subprocesses of
-  the sides' reducts, under cuts on smaller types, so a proof needs a
-  predicate on processes that holds hereditarily of subprocesses and
-  is closed under renaming, and so the commutation of `step` with
-  renaming.
+- Session's Norm is Wadler's top-level cut elimination: every
+  well-typed process reduces to one that is not a cut
+  (`Normalization.v`, `top_cut_elim`). It is proved for a hereditary
+  predicate, a process reducing to an action whose continuations
+  satisfy it at a lower height (`Hereditary.v`, `hn`). Commuting
+  conversions rename continuations, so renaming must keep the
+  predicate and its height (`hn_ren`), which needs renaming to commute
+  with the reduction of well-typed processes (`RenamingSteps.v`,
+  `step_ren`); typing supplies the side condition, implicit in the
+  rule, that a closed channel is not used after `wait`. A cut of two
+  processes with the predicate has it (`cut_HN`), by induction on the
+  size of the cut type, for principal reductions, and then on the sum
+  of the heights, for commuting conversions; the rule `S_sym` is
+  handled by the same cases for the mirror image. Every well-typed
+  process then has it, by induction on typing (`typed_HN`).
 - Session's Dec is a checker for contexts whose endpoints lie below a
   given bound (`Checker.v`); the bound makes the emptiness test at
   `close` finite. Since a well-typed process uses exactly the

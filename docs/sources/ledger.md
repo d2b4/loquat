@@ -230,12 +230,16 @@ Binary session types as classical processes. All files written here on
 | `Session/Safety.v` | written | Preservation by cut reduction (Wadler, ICFP 2012); session fidelity of Caires and Pfenning, CONCUR 2010 |
 | `Session/Progress.v` | written | Deadlock freedom as the top-level step of cut elimination (Wadler, ICFP 2012; Caires and Pfenning, CONCUR 2010); the two-valued model of classical linear logic |
 | `Session/Checker.v` | written | The checker of `STLC/Checker.v`, splitting by free channels (linearity of the typing of Wadler, ICFP 2012) |
+| `Session/RenamingSteps.v` | written | Renaming commutes with the cut reductions of Wadler, ICFP 2012, for well-typed processes |
+| `Session/Hereditary.v` | written | A height-indexed hereditary normalization predicate for the top-level cut elimination of Wadler, ICFP 2012, closed under renaming |
+| `Session/Normalization.v` | written | Top-level cut elimination (Wadler, ICFP 2012): every well-typed process reduces to one that is not a cut, by induction on the cut type and the heights |
 
 ## LibSteps
 
 The library of facts about reduction sequences that hold for any
 reduction relation, shared by STLC, SystemT, STLC_Intrinsic,
-STLC_Scoped, SystemF, Graded, Fuzz and Cost. Written here on
+STLC_Scoped, SystemF, Graded, Fuzz and Cost, and since 2026-10-20
+by Session. Written here on
 2026-10-19 from the eight systems' identical copies; no code adapted.
 
 | File | Kind | Follows |

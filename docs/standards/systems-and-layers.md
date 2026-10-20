@@ -85,7 +85,7 @@ two together.
 | `Fuzz` | `LibSteps`, `LibGrades` |
 | `Cost` | `LibSteps` |
 | `AARA` | nothing |
-| `Session` | nothing |
+| `Session` | `LibSteps` |
 | `LibSteps` | nothing |
 | `LibGrades` | nothing |
 | `LibLogRel` | nothing |
@@ -102,7 +102,8 @@ so it imports STLC's files and adds conversion, normal forms and
 normalization by evaluation.
 `LibSteps` holds the facts about reduction sequences that hold for any
 reduction relation, transitivity and closure under an evaluation
-context, which eight systems stated alike until 2026-10-19.
+context, which eight systems stated alike until 2026-10-19; Session
+uses them for its cut elimination.
 `LibGrades` holds the preordered semirings of grades and the grade
 vectors over them, which Graded defined and Fuzz restated for its
 sensitivities until 2026-10-20.

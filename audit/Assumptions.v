@@ -253,3 +253,12 @@ Print Assumptions Loquat.Session.Checker.check_sound.
 Print Assumptions Loquat.Session.Checker.check_complete.
 Print Assumptions Loquat.Session.Checker.check_correct.
 Print Assumptions Loquat.Session.Checker.has_type_dec.
+
+From Loquat.Session Require RenamingSteps Hereditary Normalization.
+
+Print Assumptions Loquat.Session.RenamingSteps.step_ren.
+Print Assumptions Loquat.Session.Hereditary.hn_ren.
+Print Assumptions Loquat.Session.Normalization.cut_HN.
+Print Assumptions Loquat.Session.Normalization.typed_HN.
+Print Assumptions Loquat.Session.Normalization.top_cut_elim.
+Print Assumptions Loquat.Session.Normalization.pass_cut_elim.
