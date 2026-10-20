@@ -303,7 +303,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Universe
-  Nat Empty Sigma SigmaPair.
+  Nat Empty Sigma SigmaPair Id IdElim.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -350,6 +350,7 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_U_inv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_nat_inv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_empty_inv.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_Id_inv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Conversion.RedTmEq_conv.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTyEq_U.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_El.
@@ -368,6 +369,11 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTy
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTmEq_fst.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Sigma.RedTmEq_snd.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaPair.RedTmEq_pair.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTyEq_Id.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_cId.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl_gen.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.IdElim.RedTmEq_IdElim.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

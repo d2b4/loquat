@@ -1,6 +1,7 @@
 (** Inversion of D3's logical relation: a derivation whose left type is
-    a universe, a dependent product or sum, ℕ or the empty type is of
-    the matching case, with the parts of the type as its parts.
+    a universe, a dependent product or sum, ℕ, the empty type or an
+    identity type is of the matching case, with the parts of the type
+    as its parts.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -136,6 +137,30 @@ Section Inversion.
     all: try (left_whnf hU; fail); try (left_whnf neA; fail);
       try (left_whnf ΠA; fail); try (left_whnf ΣA; fail);
       try (left_whnf NA; fail); try (left_whnf IA; fail).
+  Qed.
+
+  (** ** Identity types *)
+
+  Lemma LogRel_Id_inv {l Γ T x y B R} :
+    LogRel l Γ (tId T x y) B R ->
+    exists (IA : IdRedTy Γ (tId T x y) B) (RT : term -> term -> Prop),
+      IdRedTy_tyL IA = T /\ IdRedTy_lhsL IA = x /\ IdRedTy_rhsL IA = y /\
+      LogRel l Γ T (IdRedTy_tyR IA) RT /\ RelationClasses.PER RT /\
+      RT x (IdRedTy_lhsR IA) /\ RT y (IdRedTy_rhsR IA) /\
+      RelEquiv R (IdRedTmEq IA RT).
+  Proof.
+    unfold LogRel; intros h; remember (tId T x y) as A eqn:eA.
+    destruct h as [Γ A B R hU hE|Γ A B R neA hE
+      |Γ A B R ΠA RA RB hdom hcod hE|Γ A B R ΣA RA RB hdom hcod hE
+      |Γ A B R NA hE|Γ A B R NA hE|Γ A B R IA RT hT hPER hx hy hE];
+      subst A.
+    all: try (left_whnf hU; fail); try (left_whnf neA; fail);
+      try (left_whnf ΠA; fail); try (left_whnf ΣA; fail);
+      try (left_whnf NA; fail).
+    left_whnf IA; injection e as eT ex ey.
+    rewrite <- eT in hT; rewrite <- ex in hx; rewrite <- ey in hy.
+    exists IA, RT.
+    repeat (split; [solve [assumption|symmetry; assumption]|]); exact hE.
   Qed.
 
 End Inversion.

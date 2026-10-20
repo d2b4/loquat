@@ -994,7 +994,17 @@ Notes.
   `RedTmEq_snd`; `Introductions/SigmaPair.v`, `RedTmEq_pair`), the
   Kripke families of Π and Σ being instantiated at the identity and at
   the last variable as in LogRel-Coq (`LogicalRelation/InstKripke.v`).
-  Its other properties and the fundamental lemma are still to come.
+  A derivation at an identity type is of the matching case
+  (`LogRel_Id_inv`). The identity type of reducibly equal endpoints is
+  reducible, with reducible equality at the carrier as its carrier's
+  relation; so is the code `cId` of a reducible code and endpoints;
+  reflexivities at terms related to both endpoints are reducibly
+  equal; and J maps reducibly equal arguments to reducibly equal
+  results, by cases on the normal form of the equality proof
+  (`Introductions/Id.v`, `RedTyEq_Id`, `RedTmEq_cId`,
+  `RedTmEq_refl_gen`, `RedTmEq_refl`; `Introductions/IdElim.v`,
+  `RedTmEq_IdElim`). Its other properties (the codes of universes, Π and Σ,
+  lifts) and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
