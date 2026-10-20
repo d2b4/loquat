@@ -11,8 +11,14 @@
     Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
     MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
     MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
-    .Escape, .Irrelevance, .Symmetry, .TransitivityLemmas, .Transitivity,
-    Stdlib.
+    .Escape, .Irrelevance, .Symmetry, .Inversion, .TransitivityLemmas,
+    .Transitivity,
+    LibLogRel.LogRelTransitivityConsequences, Stdlib.
+
+    The lemmas are generic over the terms and come from
+    LibLogRel.LogRelTransitivityConsequences, which this file re-exports;
+    the instances and perLRTm, a headline theorem, are stated here for
+    this system's logical relation.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -23,102 +29,23 @@ From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
+  Inversion
   TransitivityLemmas Transitivity.
+From Loquat.LibLogRel Require Export LogRelTransitivityConsequences.
 
 Set Universe Polymorphism.
 
+(** The library's lemmas need the laws of the heads of types, so the
+    files that use them get the instance from here. *)
+#[export] Existing Instance TypeHeadLaws_term.
+
 Instance perLRTy `{GenericTypingProperties} {Γ l} : PER (LRAdequate Γ (LogRel l)).
-Proof.
-  constructor.
-  - intros A B RAB; exact (symLR RAB).(symRed).
-  - intros A B C RAB RBC; exact (transLR RAB RBC).(transRed).
-Defined.
-
-Section Consequences.
-Context `{GenericTypingProperties}.
-
-Lemma lreflRedTm  {Γ l A B} {RAB : [Γ ||-<l> A ≅ B]} {t u} : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> t ≅ t : _ | RAB].
-Proof. intros Rtu; eapply irrLR, (transLR RAB _).(transRedTm); tea; now eapply (symLR _).(symRedTm). Qed.
-
-Lemma ureflRedTm  {Γ l A B} {RAB : [Γ ||-<l> A ≅ B]} {t u} : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> u ≅ u : _ | RAB].
-Proof. intros Rtu%((symLR _).(symRedTm)); eapply (symLR _).(symRedTm); now eapply lreflRedTm. Qed.
-
-Lemma symRedTm' {Γ l A B} {RAB : [Γ ||-<l> A ≅ B]} {t u} : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> u ≅ t : _ | RAB].
-Proof.
-  intros Rtu. eapply irrLR, (transLR RAB _).(transRedTm).
-  2: now eapply (symLR _).(symRedTm).
-  now eapply ureflRedTm.
-Qed.
-
-Lemma irrLRConv {Γ l A A' B B'} (RAB : [Γ ||-<l> A ≅ B]) (RA : [Γ ||-<l> A ≅ A']) (RB : [Γ ||-<l> B ≅ B']) {t u} :
-  [Γ ||-<l> t ≅ u : _ | RA ] -> [Γ ||-<l> t ≅ u : _ | RB ].
-Proof.
-  intros Rtu%(irrLR _ RAB)%((symLR _).(symRedTm))%symRedTm'; now eapply irrLR.
-Qed.
-
-Lemma irrLRCum@{i j k l i' j' k' l' i0 j0 k0 l0} {Γ l0 l l' A A' B B'}
-  (RAB : [LogRel@{i0 j0 k0 l0} l0 | Γ ||- A ≅ B])
-  (RA : [LogRel@{i j k l} l | Γ ||- A ≅ A'])
-  (RB : [LogRel@{i' j' k' l'} l' | Γ ||- B ≅ B']) {t u} :
-  [Γ ||-<l> t ≅ u : _ | RA ] -> [Γ ||-<l'> t ≅ u : _ | RB ].
-Proof.
-  intros Rtu%(irrLR _ RAB)%((symLR _).(symRedTm))%symRedTm'; now eapply irrLR.
-Qed.
-
-Lemma irrLRSym {Γ l A B} (RAB : [Γ ||-<l> A ≅ B]) (RBA : [Γ ||-<l> B ≅ A]) {t u} :
-  [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> t ≅ u : _ | RBA].
-Proof. intros; now eapply irrLRConv. Qed.
-
-Lemma irrLREq {Γ l A A' B B'} (RAB : [Γ ||-<l> A ≅ B]) (RAB' : [Γ ||-<l> A' ≅ B']) (eqA : A = A') {t u}
-  : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> t ≅ u : _ | RAB'].
-Proof. eapply irrLRConv; subst; now eapply lrefl. Qed.
-
-Lemma irrLREqCum@{i j k l i' j' k' l'} {Γ l l' A A' B B'}
-  (RAB : [LogRel@{i j k l} l | Γ ||- A ≅ B])
-  (RAB' : [LogRel@{i' j' k' l'} l' | Γ ||- A' ≅ B'])
-   (eqA : A = A') {t u}
-  : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l'> t ≅ u : _ | RAB'].
-Proof. eapply irrLRCum; subst; now eapply lrefl. Qed.
-
-End Consequences.
+Proof. exact LogRelTransitivityConsequences.perLRTy. Defined.
 
 Instance perLRTm `{GenericTypingProperties} {Γ l A B} (RAB : [Γ ||-<l> A ≅ B]) :
   PER (RAB.(LRPack.eqTm)).
-Proof.
-  constructor.
-  - intros ?? Rtu; now eapply symRedTm'.
-  - intros ??? Rtu Ruv; eapply irrLR, (transLR _ _).(transRedTm); tea.
-    now eapply irrLRConv.
-    Unshelve. 2: now symmetry.
-Qed.
+Proof. exact (LogRelTransitivityConsequences.perLRTm RAB). Qed.
 
 Instance iperLRTm `{GenericTypingProperties} {Γ l} :
   IPER (LRAdequate Γ (LogRel l)) (fun _ => term) (fun _ _ RA => RA.(LRPack.eqTm)).
-Proof.
-  constructor.
-  - intros; now eapply symLR.
-  - intros; now eapply transLR.
-Qed.
-
-Lemma kripkeLRlrefl `{GenericTypingProperties} {Γ l A A' B B'}
-  {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-  (hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-    [Δ ||-<l> B[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]])
-  [Δ a b] (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]) :
-  [Δ ||-<l> B[a .: ρ >> tRel] ≅ B[b .: ρ >> tRel]].
-Proof.
-  etransitivity; [eauto|].
-  symmetry; now eapply hB, urefl.
-Qed.
-
-Lemma kripkeLRurefl `{GenericTypingProperties} {Γ l A A' B B'}
-  {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-  (hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-    [Δ ||-<l> B[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]])
-  [Δ a b] (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]) :
-  [Δ ||-<l> B'[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]].
-Proof.
-  eapply kripkeLRlrefl; tea; intros; symmetry; eapply hB; now symmetry.
-Qed.
+Proof. exact LogRelTransitivityConsequences.iperLRTm. Qed.
