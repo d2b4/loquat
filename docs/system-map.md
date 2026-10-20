@@ -1322,4 +1322,15 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- **D2 states the substitution of a Σ type twice** (review of D2,
+  2026-10-20). `MLTTSigmaId/AutoSubst/Extra.v` proves
+  `subst_sig X Y σ : (tSig X Y)[σ] = tSig X[σ] Y[up_term_term σ]`,
+  which `Validity/Introductions/Sigma.v` uses, and
+  `Validity/Introductions/SigmaPair.v` restates it in its section as a
+  lemma of the same name with implicit arguments, used by its four
+  rewrites. Fixing it leaves one statement and one name, as D3's
+  validity of pairs already does. What builds on it: the validity of
+  pairs and of Σ's η in `SigmaPair.v`, and through it D2's fundamental
+  lemma; D2-W's `SigmaPair.v` has the same copy, for D2-W's own review.
+  Fix: delete the local `subst_sig` of D2's `SigmaPair.v`, so that its
+  rewrites use `Extra.v`'s.
