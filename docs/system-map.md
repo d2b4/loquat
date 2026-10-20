@@ -921,6 +921,13 @@ Notes.
   conversions, as `inhabited` statements since the relation is in
   `Prop` (`TypingProperties/SubstitutionConv.v`, `VCtx_ConvSubst`,
   `typing_subst_conv`, with single substitution `typing_subst1_conv`).
+  Every declarative judgment is stable under context conversion, from
+  `typing_subst` at the identity substitution: as derivations, given
+  that both contexts are well-formed (`TypingProperties/Stability.v`,
+  `_stability`, `_stability1`), and as `inhabited` statements without
+  that premise, with symmetry and transitivity of context conversion
+  and the context of J's motive (`TypingProperties/ConvCtx.v`,
+  `conv_ctx_wf`, `stability`, `stability1`, `idElimMotiveCtxConv`).
 - D3 has a universe `U j` for every `j` and no impredicative sort, but
   its metatheory takes the McTT route (owner decision, backlog,
   2026-10-19): a PER model with `per_univ_elem` by well-founded
