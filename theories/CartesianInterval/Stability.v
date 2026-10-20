@@ -40,6 +40,7 @@ Proof.
   - now apply E_absurd, IHentails.
   - apply E_refl.
   - apply (E_transport _ a r s); auto.
+  - now apply (E_all_fresh _ a r), IHentails.
 Qed.
 
 (** * Substitution of dimension terms *)
@@ -71,6 +72,8 @@ Proof.
     apply (E_transport _ _ (dsubst sigma r)).
     + exact (IHentails1 sigma).
     + rewrite <- csubst_csubst1; apply IHentails2.
+  - apply (E_all_fresh _ _ (dsubst sigma r)).
+    rewrite <- dsubst_up_shift; exact (IHentails sigma).
 Qed.
 
 (** Weakening by one dimension variable. *)
@@ -103,6 +106,7 @@ Proof.
   - now apply E_absurd, IHentails.
   - apply E_refl.
   - apply (E_transport _ a r s); auto.
+  - now apply (E_all_fresh _ a r), IHentails.
 Qed.
 
 Theorem entails_cut phi a b :

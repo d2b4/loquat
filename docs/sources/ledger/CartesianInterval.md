@@ -14,5 +14,9 @@ code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianInterval/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) and §2.4 (p. 438); σ-calculus of Abadi et al. |
-| `CartesianInterval/Entailment.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 438–439); transport rule of Riehl and Shulman 2017 |
+| `CartesianInterval/Entailment.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 438–439); transport rule of Riehl and Shulman 2017; fresh-variable rule written here |
 | `CartesianInterval/Stability.v` | written | Angiuli et al., MSCS 2021, admissible rules of §2.3 (p. 436) and §2.4 (p. 439) |
+| `CartesianInterval/Semantics.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), formulas as sieves on the cube category |
+| `CartesianInterval/Normal.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
+| `CartesianInterval/Unify.v` | written | Written here: unification of dimension terms |
+| `CartesianInterval/Decision.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) and §1.3 (p. 433); the procedure written here |

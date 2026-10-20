@@ -72,7 +72,9 @@ Fixpoint csubst (sigma : nat -> dim) (a : cof) : cof :=
   | call a => call (csubst (dup sigma) a)
   end.
 
-(** Weaken a cofibration by one dimension variable. *)
+(** Weaken a dimension term and a cofibration by one dimension
+    variable. *)
+Definition dshift_dim (r : dim) : dim := dsubst dshift r.
 Definition cshift (a : cof) : cof := csubst dshift a.
 
 (** Substitute [r] for index 0 and shift the rest down: the paper's
@@ -152,6 +154,14 @@ Proof.
   intros [|n]; simpl; [reflexivity|].
   rewrite dsubst_comp; symmetry; apply dsubst_id.
 Qed.
+
+Lemma dsubst_up_shift sigma r :
+  dsubst (dup sigma) (dshift_dim r) = dshift_dim (dsubst sigma r).
+Proof. now destruct r. Qed.
+
+(** A weakened dimension term is not index 0. *)
+Lemma dshift_dim_neq r : dshift_dim r <> dvar 0.
+Proof. now destruct r. Qed.
 
 (** Single substitution cancels weakening. *)
 Lemma csubst1_shift r a : csubst1 r (cshift a) = a.

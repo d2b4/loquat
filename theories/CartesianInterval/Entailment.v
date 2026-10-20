@@ -19,6 +19,15 @@
     weakening and cut, which it lists as admissible, are proved in
     [Stability.v]. Context extension [φ, α] is [α :: φ].
 
+    The last rule, [E_all_fresh], is not the paper's: a dimension
+    variable bound by ∀ equals no term that does not mention it, so
+    [∀x.(x = r ∨ α)] gives [∀x.α]. It holds in the cube model, where ∀
+    quantifies over a fresh variable, and the paper's rules do not
+    derive it: they also hold in the model with the two points 0 and
+    1, where [∀x.(x = 0 ∨ x = 1)] is true, so they cannot derive
+    [∀x.(x = 0 ∨ x = 1) ⊢ 0 = 1]. With it, entailment is decidable and
+    agrees with the cube model ([Decision.v]).
+
     System: CartesianInterval. Layer: specification.
     Dependencies: CartesianInterval.Syntax, Stdlib.
 
@@ -50,7 +59,10 @@ Inductive entails : list cof -> cof -> Prop :=
     entails phi (ceq r r)
 | E_transport phi a r s :
     entails phi (ceq r s) -> entails phi (csubst1 r a) ->
-    entails phi (csubst1 s a).
+    entails phi (csubst1 s a)
+| E_all_fresh phi a r :
+    entails phi (call (cor (ceq (dvar 0) (dshift_dim r)) a)) ->
+    entails phi (call a).
 
 (** * Equality of dimension terms *)
 
@@ -58,9 +70,6 @@ Inductive entails : list cof -> cof -> Prop :=
     entailment of [r = r']. *)
 Definition dim_conv (phi : list cof) (r s : dim) : Prop :=
   entails phi (ceq r s).
-
-(** Weakening a dimension term by one variable. *)
-Definition dshift_dim (r : dim) : dim := dsubst dshift r.
 
 Lemma csubst1_dshift_dim r s : dsubst (dscons r dvar) (dshift_dim s) = s.
 Proof. now destruct s. Qed.

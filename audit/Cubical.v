@@ -16,8 +16,14 @@
 
 (** * CartesianInterval (C1a) *)
 
-From Loquat.CartesianInterval Require Stability.
+From Loquat.CartesianInterval Require Stability Semantics Decision.
 
 Print Assumptions Loquat.CartesianInterval.Stability.entails_weaken.
 Print Assumptions Loquat.CartesianInterval.Stability.entails_subst.
 Print Assumptions Loquat.CartesianInterval.Stability.entails_cut.
+Print Assumptions Loquat.CartesianInterval.Semantics.entails_sound.
+Print Assumptions Loquat.CartesianInterval.Semantics.consistent.
+Print Assumptions Loquat.CartesianInterval.Decision.decide_sound.
+Print Assumptions Loquat.CartesianInterval.Decision.decide_complete.
+Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
+Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
