@@ -1,5 +1,7 @@
 (** Derived rules of the generic typing interface of the MLTT core: simple
-    arrows, the identity function and composition.
+    arrows, the identity function and composition. Weakening a type by
+    one variable is LibLogRel.SigIdGenericDerived's wft_wk1, named here
+    by an abbreviation.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -8,7 +10,7 @@
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
     MLTT.GenericTypingBundle, MLTT.GenericConsequences, MLTT.Syntax.All,
-    Stdlib.
+    LibLogRel.SigIdGenericDerived, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -18,6 +20,9 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties GenericTypingBundle
   GenericTypingRenToWk
   GenericConsequences.
+From Loquat.LibLogRel Require SigIdGenericDerived.
+
+Notation wft_wk1 := SigIdGenericDerived.wft_wk1.
 
 Section GenericConsequences.
   Context `{ta : tag}
@@ -194,11 +199,6 @@ Section GenericConsequences.
       + replace (arr _ _) with (arr A B)⟨r⟩ by (unfold r; now bsimpl).
         now eapply ty_wk.
       + unfold r; rewrite wk1_ren_on; now refine (ty_var _ (in_here _ _)).
-  Qed.
-
-  Lemma wft_wk1 {Γ A B} : [Γ |- A] -> [Γ |- B] -> [Γ ,, A |- B⟨↑⟩].
-  Proof.
-    intros; renToWk; eapply wft_wk; gen_typing.
   Qed.
 
   Lemma redtm_comp_beta {Γ A B C f g a} :

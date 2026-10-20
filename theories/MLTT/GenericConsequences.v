@@ -3,14 +3,18 @@
     generic over the terms and comes from LibLogRel.GenericProperties,
     which this file re-exports; the first lemmas on well-formed
     reduction come from LibLogRel.RedTypeProperties and
-    LibLogRel.RedTermBaseProperties.
+    LibLogRel.RedTermBaseProperties. Weakening, conversion and
+    expansion of well-formed reduction, which need only the base
+    classes, are LibLogRel.SigIdGenericConsequences's lemmas, named
+    here by abbreviations.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties, MLTT.GenericTyping,
+    Dependencies: LibLogRel.GenericProperties,
+    LibLogRel.SigIdGenericConsequences, MLTT.GenericTyping,
     MLTT.GenericTypingProperties,
     MLTT.GenericTypingBundle, MLTT.Syntax.All, Stdlib.
 
@@ -21,6 +25,14 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties GenericTypingBundle.
 From Loquat.LibLogRel Require Export GenericProperties.
+From Loquat.LibLogRel Require SigIdGenericConsequences.
+
+Notation redtywf_wk := SigIdGenericConsequences.redtywf_wk.
+Notation redtywf_term := SigIdGenericConsequences.redtywf_term.
+Notation redtmwf_wk := SigIdGenericConsequences.redtmwf_wk.
+Notation redtmwf_conv := SigIdGenericConsequences.redtmwf_conv.
+Notation convty_wfexp := SigIdGenericConsequences.convty_wfexp.
+Notation convtm_wfexp := SigIdGenericConsequences.convtm_wfexp.
 
 (** ** Easy consequences of the previous properties. *)
 
@@ -47,59 +59,6 @@ Section GenericConsequences.
 
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
-
-  Lemma redtywf_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A :⤳*: B] -> [Δ |- A⟨ρ⟩ :⤳*: B⟨ρ⟩].
-  Proof.
-    intros ? []; constructor; gen_typing.
-  Qed.
-
-  Lemma redtywf_term {Γ A B} :
-      [ Γ |- A :⤳*: B : U] -> [Γ |- A :⤳*: B ].
-  Proof.
-    intros []; constructor; gen_typing.
-  Qed.
-
-  (** Almost all of the RedTermProperties can be derived
-    for the well-formed reduction [Γ |- t :⤳*: u : A]
-    but for application (which requires stability of typing under substitution). *)
-
-  Definition redtmwf_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t :⤳*: u : A] -> [Δ |- t⟨ρ⟩ :⤳*: u⟨ρ⟩ : A⟨ρ⟩].
-  Proof.  intros ? []; constructor; gen_typing. Qed.
-
-  Definition redtmwf_conv {Γ} {t u A B} :
-      [Γ |- t :⤳*: u : A] ->
-      [Γ |- A ≅ B ] ->
-      [Γ |- t :⤳*: u : B].
-  Proof.
-    intros [wfl red] ?.
-    constructor.
-    all: gen_typing.
-  Qed.
-
-  Definition convty_wfexp {Γ A A' B B'} :
-    [Γ |- A :⤳*: A'] ->
-    [Γ |- B :⤳*: B'] ->
-    [Γ |- A' ≅ B'] ->
-    [Γ |- A ≅ B].
-  Proof.
-    intros; eapply convty_exp; gtyping.
-  Qed.
-
-  Definition convtm_wfexp {Γ A A' t t' u u'} :
-    [Γ |- A :⤳*: A'] ->
-    [Γ |- t :⤳*: t' : A'] ->
-    [Γ |- u :⤳*: u' : A'] ->
-    [Γ |- t' ≅ u' : A'] ->
-    [Γ |- A' ≅ A'] ->
-    [Γ |- t ≅ u : A].
-  Proof.
-    intros.
-    assert [Γ |- A' ≅ A] by (eapply convty_wfexp; tea; gtyping).
-    eapply convtm_conv; tea.
-    eapply convtm_exp; tea; gtyping.
-  Qed.
 
   Lemma redtmwf_app {Γ A B f f' t} :
     [ Γ |- f :⤳*: f' : tProd A B ] ->

@@ -5,13 +5,16 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Reduction.v at commit 9ca549d. The cases for
-    Σ types and identity types are removed.
+    Σ types and identity types are removed. red_redtywf_trans and
+    red_redtmwf_trans are LibLogRel.LogRelReductionLemmas's, named here
+    by abbreviations.
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
     LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Induction, .Inversion, .Escape, .Irrelevance,
-    .Transitivity, .TransitivityConsequences.
+    .Transitivity, .TransitivityConsequences,
+    LibLogRel.LogRelReductionLemmas.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -21,6 +24,10 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Induction Inversion Escape Irrelevance
   Transitivity TransitivityConsequences.
+From Loquat.LibLogRel Require LogRelReductionLemmas.
+
+Notation red_redtywf_trans := LogRelReductionLemmas.red_redtywf_trans.
+Notation red_redtmwf_trans := LogRelReductionLemmas.red_redtmwf_trans.
 
 Set Universe Polymorphism.
 
@@ -28,16 +35,6 @@ Section Reduction.
 Context `{GenericTypingProperties}.
 
 Set Printing Primitive Projection Parameters.
-
-Lemma red_redtywf_trans {Γ A B C} : [Γ |- A ⤳* B] -> [Γ |- B :⤳*: C] -> [Γ |- A :⤳*: C].
-Proof.
-  intros ? []; constructor; tea; now etransitivity.
-Qed.
-
-Lemma red_redtmwf_trans {Γ t u v A B} : [Γ |- A ≅ B] -> [Γ |- t ⤳* u : A] -> [Γ |- u :⤳*: v : B] -> [Γ |- t :⤳*: v : B].
-Proof.
-  intros ?? []; constructor; tea; etransitivity; tea; now eapply redtm_conv.
-Qed.
 
 Lemma redSubst {Γ A B B' l} :
   [Γ ||-<l> B ≅ B'] ->

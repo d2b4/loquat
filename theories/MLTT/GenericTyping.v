@@ -51,6 +51,7 @@ More precisely, an instance consists of giving notions of
 (** Each hint gives the former itself, so that the generic definitions,
     once elaborated, mention this system's constructors. *)
 
+#[export] Hint Extern 0 (HasU _) => exact U : typeclass_instances.
 #[export] Hint Extern 0 (HasProd _) => exact tProd : typeclass_instances.
 #[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
 

@@ -1469,20 +1469,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D1 proves again nine lemmas that `LibLogRel` states for any system
-  with its base classes, which D1 instantiates:
-  `MLTT/GenericConsequences.v`'s `redtywf_wk`, `redtywf_term`,
-  `redtmwf_wk`, `redtmwf_conv`, `convty_wfexp` and `convtm_wfexp`
-  (`LibLogRel/SigIdGenericConsequences.v`, whose statements of these
-  need only `WfTypeBaseProperties`, `RedTypeProperties` and the other
-  base classes, despite the file's name), `MLTT/GenericDerived.v`'s
-  `wft_wk1` (`LibLogRel/SigIdGenericDerived.v`), and
-  `MLTT/LogicalRelation/Reduction.v`'s `red_redtywf_trans` and
-  `red_redtmwf_trans` (`LibLogRel/LogRelReductionLemmas.v`). None is a
-  headline theorem. Fixing it states each lemma once and extends the
-  deduplication to D1, whose logical relation and checker use them.
-  Fix: replace D1's proofs by abbreviations of the library's lemmas,
-  as D2's `GenericConsequences.v` names them, importing the library
-  files by name (`Require`, not `Import`, where a name would be
-  shadowed).
