@@ -1,7 +1,9 @@
 (** Decidability of declarative typing in D2: well-formed
     contexts and types, typing at a given type, and whether a term has
     any type, each decided by the algorithmic checker with its
-    soundness and completeness.
+    soundness and completeness. The decisions are Defined, but they do
+    not compute to an answer, since the normalisation proofs they use
+    are opaque.
 
     Source: Written here, following LogRel-Coq (Adjedj,
     Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la Coq,

@@ -1,8 +1,8 @@
 (** Classification of the weak-head normal forms of D2 by their type:
     a weak-head normal term at the universe is a type, at a Π type a
-    function, at a Σ type a pair, at the natural numbers a numeral
-    head, at an identity type a reflexivity proof, and at the empty
-    type or a neutral type a neutral.
+    function, at a Σ type a pair (sig_isPair), at the natural numbers a
+    numeral head, at an identity type a reflexivity proof (id_isId), and
+    at the empty type or a neutral type a neutral.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

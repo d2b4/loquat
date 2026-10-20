@@ -2,7 +2,10 @@
     typing, and typed conversion of types and of terms, with β and η for
     functions and pairs, the computation rules of the eliminators of
     natural numbers and Σ types, and J's judgmental computation rule on
-    reflexivity.
+    reflexivity (TermIdElimRefl). LogRel-Coq states that rule at three
+    more levels, kept in D2: untyped reduction (idElimRefl), the generic
+    typing interface (redtm_idElimRefl) and the logical relation
+    (IdElimReflValid, FundTmEqIdElimRefl).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

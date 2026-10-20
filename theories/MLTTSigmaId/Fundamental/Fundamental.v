@@ -1,7 +1,8 @@
 (** The fundamental lemma of the logical relation for D2:
     every declarative judgment is valid, for any instance of the generic
-    typing interface, and so are well-typed and convertible
-    substitutions.
+    typing interface (Fundamental), and so are well-typed and
+    convertible substitutions (Fundamental_subst,
+    Fundamental_subst_conv).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
