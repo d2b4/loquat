@@ -46,14 +46,11 @@ Section SymmetryCases.
        neRedTy_redR := neRedTy_redL _ _ _ h ;
        neRedTy_liftL := neRedTy_liftR _ _ _ h ;
        neRedTy_liftR := neRedTy_liftL _ _ _ h ;
-       neRedTy_level := neRedTy_level _ _ _ h ;
+       neRedTy_levelL := neRedTy_levelR _ _ _ h ;
+       neRedTy_neL := neRedTy_neR _ _ _ h ;
+       neRedTy_levelR := neRedTy_levelL _ _ _ h ;
+       neRedTy_neR := neRedTy_neL _ _ _ h ;
        neRedTy_eq := symmetry (neRedTy_eq _ _ _ h) |}.
-
-  Lemma neRedTy_conv {Γ A B} (h : neRedTy Γ A B) :
-    [Γ |- tEl (neRedTy_tyL _ _ _ h) ≅ tEl (neRedTy_tyR _ _ _ h)].
-  Proof.
-    eapply convty_el, convtm_convneu; [constructor|apply neRedTy_eq].
-  Qed.
 
   Lemma neRedTmEq_sym {Γ T T' t u} :
     [Γ |- T ≅ T'] -> neRedTmEq Γ T t u -> neRedTmEq Γ T' u t.

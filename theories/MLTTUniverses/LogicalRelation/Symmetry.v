@@ -66,8 +66,8 @@ Section Symmetry.
       + apply hE; eapply URedTmEq_sym; [|exact htu].
         intros ????; apply hrec, URedTy_lt.
     - apply (LRne _ _ (neRedTy_sym neA)); intros t u; split; intros htu.
-      + eapply neRedTmEq_sym; [apply neRedTy_conv|apply hE; exact htu].
-      + apply hE; eapply neRedTmEq_sym; [symmetry; apply neRedTy_conv|exact htu].
+      + eapply neRedTmEq_sym; [apply neRedTy_eq|apply hE; exact htu].
+      + apply hE; eapply neRedTmEq_sym; [symmetry; apply neRedTy_eq|exact htu].
     - apply (LRPi _ _ (ParamRedTy_sym ΠA) (DomRel_sym RA) (CodRel_sym RB)).
       + intros Δ ρ hΔ; exact (ihdom Δ ρ hΔ).
       + intros Δ a b ρ hΔ hab; exact (ihcod Δ b a ρ hΔ hab).

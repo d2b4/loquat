@@ -138,7 +138,7 @@ Section Irrelevance.
     whnf (tEl (neRedTy_tyL Γ A B neA)).
   Proof.
     constructor; constructor;
-      [eapply convneu_whne, neRedTy_eq|apply neRedTy_liftL].
+      [eapply convneu_whne, neRedTy_neL|apply neRedTy_liftL].
   Qed.
 
   (** The reduction of the left type that a derivation's case gives. *)

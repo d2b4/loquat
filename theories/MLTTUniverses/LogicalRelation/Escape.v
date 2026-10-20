@@ -56,13 +56,12 @@ Section Escape.
     LR l rec Γ A B R -> inhabited (TypeConvWf Γ A B).
   Proof.
     intros h; destruct h as [????[j ? redA redB]
-      |????[nL nR redA redB liftL liftR k eqn]
+      |????[nL nR redA redB liftL liftR kL neL kR neR eqn]
       |????[] ??|????[] ??|???? []|???? []|???? [] ?].
     all: constructor; cbn in *.
     1: eapply escape_red_ty;
       [exact redA|exact redB|eapply convty_uni, wfc_wft, tyr_wf_l, redA].
-    1: eapply escape_red_ty; [exact redA|exact redB|];
-      eapply convty_el, convtm_convneu; [constructor|exact eqn].
+    1: eapply escape_red_ty; [exact redA|exact redB|exact eqn].
     (* Π, Σ and identity types: their reducibility has the conversion. *)
     1,2,5: eapply escape_red_ty; eassumption.
     - eapply escape_red_ty; [eassumption|eassumption|].
@@ -75,7 +74,7 @@ Section Escape.
     LR l rec Γ A B R -> R t u -> inhabited (TermConvWf Γ A t u).
   Proof.
     intros h hR; destruct h as [????[j ? redA redB] hE
-      |????[nL nR redA redB liftL liftR k eqn] hE
+      |????[nL nR redA redB liftL liftR kL neL kR neR eqn] hE
       |???? ΠA ?? ?? hE|???? ΣA ?? ?? hE|???? [redA] hE|???? [redA] hE
       |???? IA RT ???? hE].
     all: apply hE in hR; cbn in *.
@@ -85,10 +84,9 @@ Section Escape.
         |exact redt|exact redu|exact htu].
     - destruct hR as [tL tR redt redu htu]; constructor.
       eapply escape_red_tm; [exact redA| |exact redt|exact redu|].
-      + eapply convty_el, convtm_convneu; [constructor|].
-        etransitivity; [exact eqn|symmetry; exact eqn].
+      + eapply convty_el, convtm_convneu; [constructor|exact neL].
       + eapply convtm_convneu; [|exact htu]; do 2 constructor;
-          [eapply convneu_whne; exact eqn|exact liftL].
+          [eapply convneu_whne; exact neL|exact liftL].
     - destruct hR as [nfL nfR redt redu ?? htu]; constructor.
       eapply escape_red_tm;
         [exact (redL _ _ _ _ ΠA)| |exact redt|exact redu|exact htu].

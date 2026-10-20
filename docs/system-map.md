@@ -918,7 +918,17 @@ Notes.
   term relation, as in LogRel-Coq, so the term relation of a type
   related to itself is symmetric and irrelevance holds on the right
   (`LogicalRelation/Symmetry.v`, `LogRel_sym`, `RedTmEq_sym`,
-  `LogRel_irrel_right`; the cases in `SymmetryCases.v`). Its other
+  `LogRel_irrel_right`; the cases in `SymmetryCases.v`). It is
+  transitive: derivations relating `A` to `B` and `B` to `C`, at any
+  levels, give one relating `A` to `C` with the first term relation,
+  and related terms compose, so the term relation of a type related to
+  itself is a partial equivalence (`LogicalRelation/Transitivity.v`,
+  `LogRel_trans`, `LogRel_PER`, `RedTmEq_trans`; the cases in
+  `TransitivityCases.v`, `TransitivityParam.v` and
+  `TransitivityParts.v`). For transitivity, a reducible neutral type
+  records each code's neutral self-conversion at its own universe and
+  the conversion of the decodings, since neutral conversions of the
+  codes at two different universes do not compose. Its other
   properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
