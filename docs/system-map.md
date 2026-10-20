@@ -619,12 +619,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `shift_at`, the renaming that skips index `k`, and
-  `up_ren_shift_at`, its lifting under a binder, are stated alike in
-  `Linear/Syntax.v` and `Graded/UsageSubst.v`, over `nat` whatever the
-  terms, so they belong in `LibRen` beside `up_ren`; Linear's
-  `shift_at_0` is used nowhere. Fixing it leaves one statement for two;
-  Linear's and Graded's weakening and substitution at an index build
-  on them. Fix: both in `LibRen/Renamings.v`, the copies and
-  `shift_at_0` deleted, headline statements unchanged.

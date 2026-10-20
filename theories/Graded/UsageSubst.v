@@ -22,8 +22,6 @@ Implicit Types (r a b c e x : R) (t u v : @tm R) (g d : @vec R).
 
 (** * Operations at an index *)
 
-Definition shift_at (k y : nat) : nat := if y <? k then y else S y.
-
 Definition subst_at (k : nat) v (y : nat) : tm :=
   match Nat.compare y k with
   | Lt => var y
@@ -40,12 +38,6 @@ Definition ins_at (k : nat) a g : vec :=
            end.
 
 Definition del_at (k : nat) g : vec := fun y => if y <? k then g y else g (S y).
-
-Lemma up_ren_shift_at k y : up_ren (shift_at k) y = shift_at (S k) y.
-Proof.
-  destruct y as [|y]; [reflexivity |]. unfold shift_at; simpl up_ren.
-  destruct (Nat.ltb_spec y k), (Nat.ltb_spec (S y) (S k)); lia.
-Qed.
 
 Lemma up_subst_at k v y : up (subst_at k v) y = subst_at (S k) (ren S v) y.
 Proof.

@@ -1,6 +1,6 @@
 (** Syntax of the multiplicative linear λ-calculus: types, de Bruijn
-    terms, renaming and parallel substitution, and the shift and
-    substitution at a given index that the stability lemmas use.
+    terms, renaming and parallel substitution, and the substitution at
+    a given index that the stability lemmas use.
 
     Source: Written here, following the term assignment for
     multiplicative intuitionistic linear logic (Girard, Linear Logic,
@@ -86,10 +86,8 @@ Proof. reflexivity. Qed.
 
 (** * Operations at an index *)
 
-(** [shift_at k] opens a gap at index [k]; [subst_at k v] fills index
-    [k] with [v] and closes the gap. *)
-Definition shift_at (k x : nat) : nat := if x <? k then x else S x.
-
+(** [subst_at k v] fills index [k] with [v] and closes the gap that
+    [shift_at k] opens. *)
 Definition subst_at (k : nat) (v : tm) (x : nat) : tm :=
   match Nat.compare x k with
   | Lt => var x
@@ -120,15 +118,6 @@ Proof.
 Qed.
 
 (** * Lifting the operations at an index *)
-
-Lemma up_ren_shift_at k x : up_ren (shift_at k) x = shift_at (S k) x.
-Proof.
-  destruct x as [|x]; [reflexivity |]. unfold shift_at; simpl up_ren.
-  destruct (Nat.ltb_spec x k), (Nat.ltb_spec (S x) (S k)); lia.
-Qed.
-
-Lemma shift_at_0 x : shift_at 0 x = S x.
-Proof. reflexivity. Qed.
 
 Lemma up_subst_at k v x :
   up (subst_at k v) x = subst_at (S k) (ren S v) x.
