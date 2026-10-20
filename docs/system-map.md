@@ -620,3 +620,20 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- `add_zero_r` and `add_swap`, two laws of any semiring of grades,
+  are proved alike in `Graded/UsageSubst.v` and `Fuzz/Metric.v`, from
+  the fields of `LibGrades`' `semiring` record only. Fixing it leaves
+  one statement for two in the library that holds the record; Graded's
+  usage substitution and Fuzz's scaled sums of distances, and so both
+  Bound cells, build on them. Fix: both lemmas in
+  `LibGrades/Grades.v`, the two copies deleted in favour of the
+  library's, headline statements unchanged.
+- `shift_at`, the renaming that skips index `k`, and
+  `up_ren_shift_at`, its lifting under a binder, are stated alike in
+  `Linear/Syntax.v` and `Graded/UsageSubst.v`, over `nat` whatever the
+  terms, so they belong in `LibRen` beside `up_ren`; Linear's
+  `shift_at_0` is used nowhere. Fixing it leaves one statement for two;
+  Linear's and Graded's weakening and substitution at an index build
+  on them. Fix: both in `LibRen/Renamings.v`, the copies and
+  `shift_at_0` deleted, headline statements unchanged.
