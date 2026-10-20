@@ -737,6 +737,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Definition/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Id.v` at `9ca549d`, `IdRedTyPack`, `IdPropEq` and `IdRedTmEq`, with the carrier's term relation a parameter |
 | `MLTTUniverses/LogicalRelation/Definition/Def.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`, `LR`, `LogRelRec` and `LogRel`, with natural numbers as levels by structural recursion (`LogRelBelow`); McTT's `per_univ_elem_core` and `per_univ_elem` in the file named above, whose cases take their term relations as arguments |
 | `MLTTUniverses/LogicalRelation/Examples.v` | written | The test of the experiment "Predicative hierarchy for D3's relation": `U 0` reducible at level 1, its code a reducible term of `U 1` at level 2, and `ℕ → ℕ` reducible at level 0 |
+| `MLTTUniverses/LogicalRelation/Escape.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, `escape` and `escapeEqTerm`, by cases on the relation, with the judgments under `inhabited` |
+| `MLTTUniverses/LogicalRelation/Cumulativity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_cumu` and `per_univ_elem_cumu_ge`, by induction on the relation |
 
 ## MLTTUnivalence
 

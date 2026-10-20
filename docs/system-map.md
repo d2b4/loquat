@@ -903,8 +903,14 @@ Notes.
   asked of a model: `U 0` is reducible at level 1 and its code is a
   reducible term of `U 1` at level 2 (`red_U0`, `red_code_U0`). Since
   the relation is in `Prop`, the typing judgments it yields, which are
-  in `Set`, will come out of escape lemmas as `inhabited` statements.
-  Its properties and the fundamental lemma are still to come.
+  in `Set`, come out of escape as `inhabited` statements: reducibly
+  convertible types are well-formed and convertible, and reducibly
+  equal terms well-typed and convertible (`LogicalRelation/Escape.v`,
+  `escape`, `escapeTm`). The relation is cumulative: what holds at a
+  level holds at every higher one with the same term relation
+  (`LogicalRelation/Cumulativity.v`, `LogRel_cumu`), as McTT proves
+  it, which the lifts of codes need. Its other properties and the
+  fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
