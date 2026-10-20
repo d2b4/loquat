@@ -553,6 +553,13 @@ Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_ua_axiom.
 Print Assumptions Loquat.MLTTUnivalence.Weakening.ty_resize_axiom.
 Print Assumptions Loquat.MLTTUnivalence.Examples.ty_ua_center_wk.
 
+From Loquat.MLTTUnivalence Require Metatheory.
+
+Print Assumptions Loquat.MLTTUnivalence.Metatheory.ty_ua_center_subst.
+Print Assumptions Loquat.MLTTUnivalence.Metatheory.red_ua_redex.
+Print Assumptions Loquat.MLTTUnivalence.Metatheory.norm_ua_center.
+Print Assumptions Loquat.MLTTUnivalence.Metatheory.whne_ua_center.
+
 (** * MLTTTarget (D5) *)
 
 From Loquat.MLTTTarget Require Syntax.All DeclarativeInduction Examples

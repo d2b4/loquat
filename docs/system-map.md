@@ -355,7 +355,7 @@ first rung on (`vision.md`).
 | D1. MLTT core: Π with η, one universe, natural numbers, empty type (`MLTT/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation) | present (consistency, canonicity) | n/a | absent |
-| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
+| D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | absent |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
@@ -1200,19 +1200,28 @@ Notes.
   (`AxiomsTyping.v`, `wft_UA`, `wft_Resize`, `wfc_axioms`), and
   `Examples.v` takes the centre of contraction that univalence gives at
   the code of ℕ (`ty_ua_center`).
-- D4's Stab is partial, as D3's: D4's judgments are D3's, so D3's
-  `typing_wk` gives stability under well-formed weakenings unchanged
-  (`Examples.v`, `ty_ua_center_wk`). The axioms stay available: in
-  every well-formed context of D4, univalence and resizing at each
-  level up to its bound are variables of their types
-  (`Weakening.v`, `ty_ua_axiom`, `ty_resize_axiom`). Stability under
-  substitution can follow D3's proof by induction on derivations
-  (`MLTTUniverses/TypingProperties/Substitution.v`).
-- D4's Norm and Dec carry over from D3, because univalence and
+- D4's Stab, Safe and Norm are D3's: D4's judgments are D3's, so
+  D3's theorems apply to them unchanged. D3's `typing_wk` gives
+  stability under well-formed weakenings (`Examples.v`,
+  `ty_ua_center_wk`), and D3's `typing_subst` and `typing_subst1`
+  stability under substitution: univalence at a local code of `U 0`,
+  instantiated at the code of ℕ, is univalence at the code of ℕ
+  (`Metatheory.v`, `ty_ua_center_subst`). The axioms stay available:
+  in every well-formed context of D4, univalence and resizing at each
+  level up to its bound are variables of their types (`Weakening.v`,
+  `ty_ua_axiom`, `ty_resize_axiom`). Safe is D3's
+  `subject_reduction`: a β-redex around univalence reduces to the
+  centre of contraction, typed at each step (`red_ua_redex`). Norm is
+  D3's weak-head normalization (`norm_ua_center`); the centre is
+  already weak-head normal, but neutral, stuck on the variable of
+  univalence (`whne_ua_center`).
+- D4's Dec carries over from D3 once D3 has it, because univalence and
   resizing are variables in the context, and assumptions in the context
-  do not change those proofs. D4's Cons is different: consistency with
-  univalence needs a model, so it stays `absent` unless someone
-  formalizes one.
+  do not change those proofs. D4's Cons is different: D3's consistency
+  and canonicity are about the empty context, while D4's terms live
+  after the axioms and can be stuck on one, as the centre above is;
+  consistency with univalence needs a model, so it stays `absent`
+  unless someone formalizes one.
 - D5's Spec is D3's, restated in `MLTTTarget/` (ledger section
   MLTTTarget) with unit, booleans and binary sums, over D4's context of
   axioms: D4's axioms and contexts, restated over D5's terms
@@ -1380,24 +1389,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **D4's Stab, Safe and Norm cells lag D3's** (review of D4,
-  2026-10-20). D4's judgments are D3's over contexts that begin with
-  `axioms n`, and the notes say D3's proofs apply to them unchanged.
-  Since the D4 cells were written, D3's Stab became `present`
-  (`MLTTUniverses/TypingProperties/Substitution.v`, `typing_subst`,
-  and `SubstitutionConv.v`), and so did its Safe
-  (`SubjectReduction.v`, `subject_reduction`) and Norm
-  (`Normalisation.v`, `ty_norm`, `tm_norm`), all in
-  `audit/Dependent.v`. D4's row still reads `partial (weakening)`,
-  `absent` and `absent`, and its note says "D4's Stab is partial, as
-  D3's" and that substitution "can follow D3's proof". Fixing it makes
-  the row match its files. What builds on it: D5's notes, which point
-  at D4's ("As in D4"). Fix: add to `MLTTUnivalence/` a file that
-  applies D3's substitution, subject reduction and weak-head
-  normalization in D4's contexts, with an example for each at the
-  declarative instance (for substitution, a term of a context of D4
-  instantiated at a closed numeral, the axioms staying variables),
-  list them in `audit/Dependent.v`, and set the three cells to
-  `present`, citing D3's theorems; D4's Cons stays `absent`, since
-  D3's consistency and canonicity do not hold with the axioms as
-  variables.
+None open.

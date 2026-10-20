@@ -842,6 +842,7 @@ in the context. Its terms and judgments are D3's, imported from
 | `MLTTUnivalence/AxiomsTyping.v` | written | The same statements, well formed at every instance of D3's generic typing interface |
 | `MLTTUnivalence/Weakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D4 |
 | `MLTTUnivalence/Examples.v` | written | The same statements, at the declarative instance, and under weakening |
+| `MLTTUnivalence/Metatheory.v` | written | D3's substitution, subject reduction and weak-head normalization, applied in a context of D4 at the declarative instance |
 
 ## MLTTTarget
 
