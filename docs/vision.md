@@ -102,10 +102,13 @@ The target is an intensional Martin-Löf type theory with:
 - univalence and propositional resizing taken as variables in the
   context, not as rules.
 
-Universe polymorphism, resizing rules and a cubical stage come later, if
-at all. The choice of theory is not final, so the dependent ladder in
-[`system-map.md`](system-map.md) is arranged so that each rung is useful
-whichever variant is chosen.
+Universe polymorphism and resizing rules come later, if at all. A
+cubical branch is planned beside the ladder (owner decision,
+2026-10-19): homotopy type theory with univalence that computes and
+higher inductive types, in a Cartesian cubical type theory, while the
+axiomatic route of D4 and D5 stays. The choice of theory is not final,
+so the dependent ladder in [`system-map.md`](system-map.md) is arranged
+so that each rung is useful whichever variant is chosen.
 
 The first rungs have already been mechanized by others: LogRel-Coq
 (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet), an MLTT with one

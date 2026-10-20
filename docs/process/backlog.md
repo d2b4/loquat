@@ -261,6 +261,14 @@ map leaves open. Remove a line when the work it names lands.
   `GenericTypingRenToWk.v` are identical in D1, D2, D2-W, D3 and D5,
   and 113 of D2's 165 files, 15,964 lines, were identical in D2-W
   before group 3.
+- 2026-10-19: owner decision (passed on by another session working
+  for the owner): Loquat supports homotopy type theory, with univalence
+  that computes and higher inductive types, through a cubical branch,
+  section 7 of the map (rows C1 to C4, Cartesian cubical type theory),
+  beside the axiomatic route of D4 and D5, which stays. The branch does
+  not depend on D3; D3's startable cells stay ahead of it, but it does
+  not wait for all of D3. C1's Norm is research and waits on the
+  experiment "Cubical normalization" in the map.
 - 2026-10-19: candidate work from the owner's theorem-prover research
   (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
   machine-check UniMath's foundations against an explicitly stated,

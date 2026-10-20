@@ -949,6 +949,64 @@ Notes.
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
 
+## 7. Cubical type theory
+
+A branch beside the ladder, added by the owner's decision of
+2026-10-19 (backlog): homotopy type theory in which univalence computes
+and higher inductive types exist, in Cartesian rather than De Morgan
+cubical type theory, because the only normalization proof found is for
+the Cartesian theory. Each row is split into sub-nodes before work on
+it starts. The rows are written here, following the papers below; no
+upstream code is expected, so no license gate applies unless a later
+batch adapts code.
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C1. Cartesian cubical type theory without universes: the interval, face formulas, path types, coercion and homogeneous composition, Π, Σ and a base type (ℕ or booleans) | absent | absent | absent | absent | absent | n/a | absent |
+| C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
+| C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
+| C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
+
+- The branch does not depend on D3. D3's startable cells come before
+  it, but it does not wait for all of D3. The first cells are C1's
+  Spec, Stab and Safe; then C1's Cons, as canonicity by a computability
+  argument in the style of Huber ("Canonicity for Cubical Type Theory",
+  arXiv 1607.04156, JAR).
+- C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
+  Type Theory", LICS 2021, arXiv 2101.11479), which proves
+  normalization for Cartesian cubical type theory with Π, Σ, paths,
+  Glue and the circle, with decidable equality and injectivity of type
+  constructors as corollaries, by a cubical extension of synthetic Tait
+  computability; the paper does not describe universes. It is research
+  here, and waits on the experiment "Cubical normalization" below.
+- C2 states univalence without universes, as Sterling and Angiuli do.
+  C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
+  proof, as decided for D3 (backlog, 2026-10-19).
+- Later candidate: Swan's identity type (arXiv 1808.00915), so that J
+  computes judgmentally, and a translation of D4 into C4 that reads
+  D4's univalence variable as C4's theorem. Swan's identity types are
+  said to need the face formulas to form a dominance, which De Morgan
+  cubical sets lack; whether Cartesian cubical sets have it is to be
+  checked. Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat
+  the De Morgan theory.
+- A search on 2026-10-19 found these related results: Coquand, Huber
+  and Sattler's homotopy canonicity (arXiv 1902.06572, LMCS 2022); a
+  mechanization of synthetic Tait computability in Istari by Li, Yao
+  and Harper (arXiv 2509.11418), with canonicity for Π and booleans
+  only; one mechanized canonicity proof, in Cubical Agda, for a
+  partially univalent 0-truncated variant (arXiv 2005.00260); Orton and
+  Pitts's axioms for modelling cubical type theory in a topos (arXiv
+  1712.04864), formalized in part in Agda with postulates; XTT
+  (Sterling, Angiuli and Gratzer, arXiv 1904.08562), cubical with UIP,
+  with canonicity proved and decidability open; higher observational
+  type theory, with no formally specified theory as of April 2026;
+  displayed type theory (Kolomatskaia and Shulman, 2025); Rzk
+  (Kudasov, Sim and Ahrens, arXiv 2607.12207); and two-level type
+  theory (Annenkov, Capriotti, Kraus and Sattler, arXiv 1705.03307), a
+  possible later rung over D2. As of that search, no mechanized
+  normalization or canonicity proof for a full cubical type theory was
+  found.
+
 ## Experiments
 
 Each experiment compares techniques by building variants of one
@@ -1006,6 +1064,12 @@ runs before the work that depends on it
   stays blocked on the owner. Settled by the owner the same day
   (backlog): D3 takes McTT's model, with `Prop`'s impredicativity
   allowed in the proof.
+
+- **Cubical normalization.** How to encode the interval and the face
+  lattice, and whether Loquat's logical relation can carry the
+  "stabilized neutrals" of Sterling and Angiuli's proof, on a small
+  fragment of C1. Informs how C1's Norm is proved, before it is
+  attempted.
 
 ## Coherence defects
 
