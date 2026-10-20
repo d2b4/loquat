@@ -26,6 +26,10 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianPaths/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4) |
 | `CartesianPaths/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2) |
+| `CartesianPaths/Model.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
+| `CartesianPaths/ModelLaws.v` | written | `Model.v`; σ-calculus |
+| `CartesianPaths/ModelFacts.v` | written | `Model.v`; C1a's `Semantics.v` |
+| `CartesianPaths/Consistency.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
