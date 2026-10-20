@@ -413,6 +413,22 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_U.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_El.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_El_lift.
+
+From Loquat.MLTTUniverses.Validity Require Substitution.
+From Loquat.MLTTUniverses.Validity.Introductions Require Nat Empty.
+
+Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_scons.
+Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_up.
+Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VTyEq_subst1.
+Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VTmEq_subst1.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTyEq_nat.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_zero.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_succ.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_cNat.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Empty.VTyEq_empty.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Empty.VTmEq_cEmpty.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Empty.VTmEq_emptyElim.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

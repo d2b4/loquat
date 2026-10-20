@@ -795,6 +795,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Structural.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v`, `Properties.v` and `Validity.v` (`validSnoc`) at `9ca549d`, symmetry, transitivity and conversion of valid judgments, for D3's validity |
 | `MLTTUniverses/Validity/Introductions/Var.v` | written | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`, for D3's validity |
 | `MLTTUniverses/Validity/Introductions/Universe.v` | written | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`, `UValid` and `univValid`, at every level; the lifts written here |
+| `MLTTUniverses/Validity/Substitution.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `consSubst`, `liftSubst'`, `substS` and `substSTm`, for D3's validity |
+| `MLTTUniverses/Validity/Introductions/Nat.v` | written | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d`, `natValid`, `natValidU`, `zeroValid`, `succValid` and `natElimCongValid`; the successor case's type is a hypothesis, as in `LogicalRelation/Introductions/Nat.v` |
+| `MLTTUniverses/Validity/Introductions/Empty.v` | written | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d`, `emptyValid`, `emptyValidU` and `emptyElimCongValid` |
 
 ## MLTTUnivalence
 

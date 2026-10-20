@@ -1060,7 +1060,18 @@ Notes.
   their universe, the lift of valid codes is valid, and its decoding is
   valid-convertible to that of the code
   (`Validity/Introductions/Universe.v`, `VTyEq_U`, `VTyEq_El`,
-  `VTmEq_cLift`, `VTyEq_El_lift`).
+  `VTmEq_cLift`, `VTyEq_El_lift`). Related substitutions extended by
+  reducibly equal heads, or lifted under a binder, are related by the
+  extended context, so substituting valid terms into valid types and
+  terms gives valid ones (`Validity/Substitution.v`, `VCtx_scons`,
+  `VCtx_up`, `VTyEq_subst1`, `VTmEq_subst1`). ℕ, zero, successor and
+  the code `cNat j` are valid, and so is the recursor at valid
+  arguments, given the validity of its successor case's type, as
+  `RedTmEq_natElim` is given its reducibility; that validity will come
+  from Π's (`Validity/Introductions/Nat.v`, `VTyEq_nat`, `VTmEq_zero`,
+  `VTmEq_succ`, `VTmEq_cNat`, `VTmEq_natElim`). The empty type, its
+  code and its eliminator are valid (`Validity/Introductions/Empty.v`,
+  `VTyEq_empty`, `VTmEq_cEmpty`, `VTmEq_emptyElim`).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
