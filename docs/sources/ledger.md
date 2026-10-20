@@ -764,6 +764,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/NeutralCases.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `neu`, `neU`, `reflect`, `reflect_U`, `reflect_ne`, `reflect_Nat`, `reflect_Empty` and `reflect_Id`, for neutrals that are not lifts |
 | `MLTTUniverses/LogicalRelation/NeutralParam.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig` |
 | `MLTTUniverses/LogicalRelation/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `reflectLR`, `neNfTermEq`, `var0conv` and `neu` |
+| `MLTTUniverses/LogicalRelation/Inversion.v` | written | LogRel-Coq `theories/LogicalRelation/Inversion.v` and `theories/LogicalRelation/NormalRed.v` at `9ca549d`, `invLRΠ`, `invLRΣ`, `normRedΠ` and `normRedΣ` |
+| `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` and `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d`, `instKripke`, `instKripkeFam`, `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy` |
 
 ## MLTTUnivalence
 

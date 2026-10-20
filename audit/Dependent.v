@@ -300,7 +300,8 @@ Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionBasics.well_
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst.
 
 From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
-  Irrelevance Symmetry Transitivity Weakening Reduction Neutral.
+  Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
+From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -338,6 +339,12 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Neutral.LogRel_reflect.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Neutral.RedTmEq_neu.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Neutral.RedTyEq_neu.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Neutral.RedTmEq_var0.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_prod_inv.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Inversion.LogRel_sig_inv.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_prod.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_cod_subst.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTmEq_app.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Pi.RedTyEq_arr.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

@@ -955,8 +955,21 @@ Notes.
   here: the decoding of a lifted neutral code reduces to the decoding
   of the code, whose neutral conversion the generic interface cannot
   recover from the lift's, and reflection never builds a lift, so
-  variables and neutral eliminations are covered. Its other properties
-  and the fundamental lemma are still to come.
+  variables and neutral eliminations are covered. A derivation at a Π
+  or Σ type is of the matching case, with the type's parts as its
+  domain and codomain (`LogicalRelation/Inversion.v`,
+  `LogRel_prod_inv`, `LogRel_sig_inv`). The Π type of a domain
+  reducible in every weakening and of a codomain reducible at every
+  pair of reducibly equal arguments is reducible, codomains at
+  reducibly equal arguments are reducibly convertible, applications of
+  reducibly equal functions to reducibly equal arguments are reducibly
+  equal, and so are simple arrows of reducible types
+  (`LogicalRelation/Introductions/Pi.v`, `RedTyEq_prod`,
+  `RedTyEq_cod_subst`, `RedTmEq_app`, `RedTyEq_arr`); the term
+  relations of the parts are reducible equality at the left type,
+  which every derivation's relation is equivalent to
+  (`LogRel_RedTmEq`). Its other properties and the fundamental lemma
+  are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
