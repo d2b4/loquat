@@ -812,6 +812,12 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Expansion.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `redSubstValid`, for D3's validity |
 | `MLTTUniverses/Validity/Introductions/Decoding.v` | written | The code `cU` and the computation rules of decoding, by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`) |
 | `MLTTUniverses/Validity/Introductions/LiftCodes.v` | written | The computation rules of lifts, by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`) |
+| `MLTTUniverses/Fundamental/Definitions.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `FundCon` to `FundTmEq`, asking for a level instead of validity derivations |
+| `MLTTUniverses/Fundamental/CasesTyping.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for contexts, types and terms; the cases for codes are new |
+| `MLTTUniverses/Fundamental/CasesConv.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for conversion of types and of terms of functions, natural numbers and the empty type, and the equivalence rules; the cases for decoding are new |
+| `MLTTUniverses/Fundamental/CasesConvSigId.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for conversion of terms of Σ and identity types |
+| `MLTTUniverses/Fundamental/CasesConvCodes.v` | written | the cases for conversion of codes and their lifts, new with D3's universes, in the shape of LogRel-Coq `theories/Fundamental.v` at `9ca549d` |
+| `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations |
 
 ## MLTTUnivalence
 

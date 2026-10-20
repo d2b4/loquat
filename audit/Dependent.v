@@ -493,6 +493,10 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim_
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
+From Loquat.MLTTUniverses.Fundamental Require Fundamental.
+
+Print Assumptions Loquat.MLTTUniverses.Fundamental.Fundamental.Fundamental.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.

@@ -1047,7 +1047,7 @@ Notes.
   codes of `U j` is reducibly equal at `U (S j)`, and the decoding of a
   lift is reducibly convertible to that of the code
   (`Introductions/Lift.v`, `RedTmEq_cLift`, `RedTyEq_El_lift`). The
-  fundamental lemma is still to come. Its judgments are defined
+  fundamental lemma is proved (below). Its judgments are defined
   (`Validity/Validity.v`), in `Prop` and homogeneous in contexts as
   the relation is, after McTT's `per_ctx_env` rather than D1's and
   D2's validity from LogRel-Coq: a valid context carries a relation on
@@ -1124,9 +1124,18 @@ Notes.
   valid-equal to the code of the next universe built from the lifts of
   its parts (`Validity/Introductions/LiftCodes.v`, `VTmEq_cLift_cU`,
   `VTmEq_cLift_cNat`, `VTmEq_cLift_cEmpty`, `VTmEq_cLift_cProd`,
-  `VTmEq_cLift_cSig`, `VTmEq_cLift_cId`). Every rule of D3's
-  declarative typing now has a validity lemma; the fundamental lemma
-  that assembles them is the next step.
+  `VTmEq_cLift_cSig`, `VTmEq_cLift_cId`). D3's fundamental lemma
+  assembles these lemmas by one mutual induction on derivations: for
+  any instance of the generic typing interface, every well-formed
+  context is valid, and every well-formed type, typed term and
+  conversion is valid at some level (`Fundamental/Fundamental.v`,
+  `Fundamental`). Each case raises the levels of its premises to a
+  common one by cumulativity, and terms of a decoding are brought to
+  the decoded code's level (`Fundamental/Definitions.v`,
+  `VTmEq_El_level`); the cases are `Fundamental/CasesTyping.v`,
+  `CasesConv.v`, `CasesConvSigId.v` and `CasesConvCodes.v`. Safe,
+  Norm and functionality of substitution in convertible substitutions
+  are still to be derived from it, at the declarative instance.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
