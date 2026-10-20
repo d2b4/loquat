@@ -169,4 +169,10 @@ Section Structural.
     intros h h' hAB; exists S; split; [exact h'|]; exact (VTyEq_at hAB h).
   Qed.
 
+  Lemma VTmEq_ctx_conv {l Γ Γ' t u A S} :
+    VCtx Γ S -> VCtx Γ' S -> [Γ ||-v<l> t ≅ u : A] -> [Γ' ||-v<l> t ≅ u : A].
+  Proof.
+    intros h h' htu; exists S; split; [exact h'|]; exact (VTmEq_at htu h).
+  Qed.
+
 End Structural.

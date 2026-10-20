@@ -461,6 +461,25 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTyEq_idEli
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTmEq_IdElim.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTmEq_IdElim_refl.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VCtx_conv_snoc.
+
+From Loquat.MLTTUniverses.Validity Require Expansion.
+From Loquat.MLTTUniverses.Validity.Introductions Require Decoding LiftCodes.
+
+Print Assumptions Loquat.MLTTUniverses.Validity.Expansion.VTyEq_red_l.
+Print Assumptions Loquat.MLTTUniverses.Validity.Expansion.VTmEq_red_l.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTmEq_cU.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cU.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cNat.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cEmpty.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cProd.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cSig.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Decoding.VTyEq_El_cId.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cU.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cNat.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cEmpty.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cProd.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cSig.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cId.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 (** * MLTTUnivalence (D4) *)

@@ -1107,7 +1107,18 @@ Notes.
   the right context by replacing the last type of a valid context with
   a valid-convertible one, which keeps its relation
   (`Validity/Structural.v`, `VCtx_conv_snoc`), since validity is
-  homogeneous in contexts.
+  homogeneous in contexts. Types and terms whose substitutions reduce
+  to those of valid ones are valid with them (`Validity/Expansion.v`,
+  `VTyEq_red_l`, `VTmEq_red_l`), so the computation rules of decoding
+  and lifts are valid: the code `cU j k` is valid, the decoding of each
+  code is valid-convertible to the type it names
+  (`Validity/Introductions/Decoding.v`, `VTmEq_cU`, `VTyEq_El_cU`,
+  `VTyEq_El_cNat`, `VTyEq_El_cEmpty`, `VTyEq_El_cProd`,
+  `VTyEq_El_cSig`, `VTyEq_El_cId`), and the lift of each code is
+  valid-equal to the code of the next universe built from the lifts of
+  its parts (`Validity/Introductions/LiftCodes.v`, `VTmEq_cLift_cU`,
+  `VTmEq_cLift_cNat`, `VTmEq_cLift_cEmpty`, `VTmEq_cLift_cProd`,
+  `VTmEq_cLift_cSig`, `VTmEq_cLift_cId`).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of

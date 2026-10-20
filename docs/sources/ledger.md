@@ -807,6 +807,9 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `pairFstValid`, `pairSndValid` and `pairCongValid`, pairs taking the annotations of D3's `TermPairCong` |
 | `MLTTUniverses/Validity/Introductions/Id.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `IdValid`, `IdValidU` and `reflValid` |
 | `MLTTUniverses/Validity/Introductions/IdElim.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `substIdElimMotive`, `IdElimValid` and `IdElimReflValid`, the right motive's context obtained by conversion of the last types of a context |
+| `MLTTUniverses/Validity/Expansion.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `redSubstValid`, for D3's validity |
+| `MLTTUniverses/Validity/Introductions/Decoding.v` | written | The code `cU` and the computation rules of decoding, by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`) |
+| `MLTTUniverses/Validity/Introductions/LiftCodes.v` | written | The computation rules of lifts, by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`) |
 
 ## MLTTUnivalence
 
