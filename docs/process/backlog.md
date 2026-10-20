@@ -51,7 +51,7 @@ map leaves open. Remove a line when the work it names lands.
   library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
   them. Each batch keeps `make verify` green and every audit theorem
   closed, and changes no headline statement.
-- 2026-10-19: deduplication, groups 1 to 55 done: the eight files of
+- 2026-10-19: deduplication, groups 1 to 56 done: the eight files of
   `MLTT` that do not mention terms are the library `LibLogRel`; the
   parts of `Syntax/Weakening.v` and `Syntax/Sections.v` that mention
   neither terms nor contexts are `LibLogRel/Syntax/RawWeakening.v` and
@@ -158,8 +158,8 @@ map leaves open. Remove a line when the work it names lands.
   system's `Def.v` gives its formers by `Hint Extern` instances that
   return the constructor itself, so the elaborated terms are those an
   abbreviation would give, and the systems write `LogRel@{i j k l}`
-  with the library's name unchanged; the folding lemmas stay in the
-  systems, `redTyRecFwd` being a headline theorem. The records
+  with the library's name unchanged; the folding lemmas, at first left
+  in the systems, are now `LibLogRel/LogRelFold.v` (below). The records
   `PolyRed` and `ParamRedTy` of `Helper.v`, with `PiRedTy`, `SigRedTy`,
   `LRPi'` and `LRSig'`, are `LibLogRel/LogRelHelper.v` in the same way;
   each system's `Helper.v` keeps `instKripke`, the notations for terms
@@ -230,7 +230,14 @@ map leaves open. Remove a line when the work it names lands.
   system keeps `invLRU` to `invLRId`, which use its untyped reduction's
   reflexivity. A class that mentions the logical relation would not
   do: a section variable has one universe instance, and irrelevance
-  uses the relation at several. What is left of `AutoSubst/Extra.v`,
+  uses the relation at several. The folding lemmas of `Def.v` are
+  `LibLogRel/LogRelFold.v`, each system restating `redTyRecFwd`, and
+  the rest of `Irrelevance.v` is `LibLogRel/LogRelIrrelevance.v`, each
+  system restating `irrLR` and `cumLR`; where a case analysis needs
+  the head of an inversion, the library rewrites it by the tactic
+  `invLRHead`. Definitions in a section whose context has the
+  normal-form predicates gain their universes, so `cum` and `irr` are
+  in a section with only the judgments. What is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
   typing judgments made generic.

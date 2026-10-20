@@ -7,13 +7,16 @@
     The relation and its closure by levels are generic over the terms
     and come from LibLogRel.LogRelDef, which this file re-exports; the
     term formers they take are the instances of LibLogRel.TermFormers
-    given in GenericTyping.v. The folding lemmas stay here.
+    given in GenericTyping.v. The folding lemmas are generic over the
+    terms too and come from LibLogRel.LogRelFold, also re-exported;
+    redTyRecFwd, a headline theorem, is restated here and proved by the
+    library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude,
     .Universe,
-    LibLogRel.LogRelDef.
+    LibLogRel.LogRelDef, LibLogRel.LogRelFold.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -22,13 +25,16 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Universe.
-From Loquat.LibLogRel Require Export LogRelDef.
+From Loquat.LibLogRel Require Export LogRelDef LogRelFold.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
 
 (** ** Folding and unfolding lemmas of the logical relation wrt levels *)
+
+(** The lemmas come from LibLogRel.LogRelFold; redTyRecFwd, a headline
+    theorem, is stated here for this system's logical relation. *)
 
 Section LogRelRecFoldLemmas.
   Context `{ta : tag}
@@ -39,36 +45,6 @@ Section LogRelRecFoldLemmas.
   Lemma redTyRecFwd@{i j k l} {l Γ U0 U1 A B} (h : [Γ ||-U<l> U0 ≅ U1]) :
     [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B] ->
     [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B].
-  Proof.
-    destruct h as [? lt]; cbn.
-    pattern level, l , lt.
-    (* Employ using to specify the universe level l instead of generating a fresh one *)
-    induction lt using TypeLevelLt_rect@{l}.
-    cbn. easy.
-  Defined.
-
-  Lemma redTyRecBwd@{i j k l} {l Γ U0 U1 A B} (h : [Γ ||-U<l> U0 ≅ U1]) :
-    [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B] ->
-    [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B].
-  Proof.
-    destruct h as [? lt]; cbn.
-    (* Employ using to specify the universe level l instead of generating a fresh one *)
-    pattern level, l , lt; induction lt using TypeLevelLt_rect@{l}.
-    cbn. easy.
-  Defined.
-
-  Lemma redTmRecFwd@{i j k l} {l Γ U0 U1 A B t u} (h : [Γ ||-U<l> U0 ≅ U1])
-    (RAB : [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecFwd@{i j k l} h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Defined.
-
-  Lemma redTmRecBwd@{i j k l} {l Γ U0 U1 A B t u} (h : [Γ ||-U<l> U0 ≅ U1])
-    (RAB : [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecBwd h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Qed.
+  Proof. exact (LogRelFold.redTyRecFwd h). Defined.
 
 End LogRelRecFoldLemmas.

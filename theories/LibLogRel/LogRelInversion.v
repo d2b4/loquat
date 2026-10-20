@@ -160,3 +160,14 @@ Section Inversions.
   Proof. eapply invLREqL, redtywf_red, tyred_whnf_red. Qed.
 
 End Inversions.
+
+(** In a hypothesis given by the inversion at a case of the relation,
+    rewrite the head by the law of TypeHeadLaws for that case, which the
+    library cannot compute. *)
+
+Ltac invLRHead i :=
+  cbn in i;
+  first [rewrite (tyHeadOf_U _) in i | rewrite (tyHeadOf_Prod _) in i
+    | rewrite (tyHeadOf_Nat _) in i | rewrite (tyHeadOf_Empty _) in i
+    | rewrite (tyHeadOf_Sig _) in i | rewrite (tyHeadOf_Id _) in i
+    | rewrite (tyHeadOf_whne (convneu_whne (neRedTy.eq _)) _) in i].
