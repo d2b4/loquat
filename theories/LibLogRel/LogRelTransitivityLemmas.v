@@ -16,7 +16,7 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.TermFormerLaws, LibLogRel.JudgmentNotations,
+    LibLogRel.JudgmentNotations,
     LibLogRel.GenericJudgments, LibLogRel.GenericProperties, the property
     classes of LibLogRel.TypingBaseProperties,
     LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
@@ -45,7 +45,7 @@ From Stdlib Require Import CRelationClasses.
     where it cannot. *)
 From Stdlib Require EqdepFacts.
 From Equations.Prop Require EqDecInstances.
-From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
+From Loquat.LibLogRel Require Import Utils Tactics TermFormers
   JudgmentNotations GenericJudgments GenericProperties TypingBaseProperties
   ConvTypeBaseProperties ConvTermBaseProperties ConvNeuBaseProperties
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
@@ -138,8 +138,7 @@ Section Transitivity.
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
-    `{!TypeHeadLaws isType whne}
-    `{!TermFormerLaws whne}.
+    `{!TypeHeadLaws isType whne}.
 
   (** Instance resolution does not find symmetry and transitivity of
       conversion at a type that is a term former, such as U or Nat, whose type is a

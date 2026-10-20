@@ -87,7 +87,7 @@ Lemma eta_up_single_subst A σ :
 Proof. subst_pointwise. Qed.
 
 Lemma subst_rel t : t[ids] = t.
-Proof. subst_pointwise. Qed.
+Proof. apply subst_ids. Qed.
 
 Lemma singleSubstComm G t σ : G[t..][σ] = G[t[σ] .: σ].
 Proof. subst_pointwise. Qed.

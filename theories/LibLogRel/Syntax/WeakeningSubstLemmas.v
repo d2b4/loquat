@@ -15,13 +15,14 @@
     of renaming and substitution made section variables; the variables
     of the terms are [ids] where the copies wrote their constructor,
     and the proofs that used AutoSubst's simplification use the laws
-    instead.
+    instead. shift_subst1 is LibLogRel.Syntax.SubstLemmas's
+    shift_one_eq.
 
     System: LibLogRel. Layer: syntax.
     Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.Syntax.RawWeakening,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Syntax.WellWeakening.
+    LibLogRel.Syntax.SubstLemmas, LibLogRel.Syntax.WellWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -30,6 +31,7 @@ From Loquat.LibLogRel Require Import Utils.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RawWeakening RenamingLaws
   SubstitutionLaws WellWeakening.
+From Loquat.LibLogRel.Syntax Require SubstLemmas.
 Import UnscopedNotations.
 
 Section WeakeningSubstLemmas.
@@ -91,8 +93,13 @@ Lemma shift_subst_scons {B a Γ Δ} (ρ : Δ ≤ Γ) :
   B⟨↑⟩[a .: ρ >> ids] = B⟨ρ⟩.
 Proof. subst_pointwise. Qed.
 
+(** [SubstLemmas.shift_one_eq], with the substitution and lifting
+    functions taken to be the ones the laws are stated with. *)
 Lemma shift_subst1 {B a} : B⟨↑⟩[a..] = B.
-Proof. subst_pointwise. Qed.
+Proof.
+  exact (SubstLemmas.shift_one_eq (fun σ t => t[σ]) up_ren
+    (fun σ => ids 0 .: σ >> ren1 ↑) (FLaws := ltac:(now constructor)) B a).
+Qed.
 
 Lemma var0_wk1_id {Γ A t} : t[ids 0 .: @wk1 _ _ _ Γ A >> ids] = t.
 Proof. subst_pointwise. Qed.

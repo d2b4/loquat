@@ -1470,25 +1470,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `LibLogRel` states two equations twice and keeps two needless
-  hypotheses. `Syntax/WeakeningSubstLemmas.v`'s `shift_subst1`
-  (`B⟨↑⟩[a..] = B`) is `Syntax/SubstLemmas.v`'s `shift_one_eq` with
-  implicit arguments, and `SubstLemmas.v`'s `subst_rel`
-  (`t[ids] = t`) is the field `subst_ids` of `SubstitutionLaws`, both
-  proved again by `subst_pointwise`. `LogRelTransitivityLemmas.v`
-  imports `TermFormerLaws` and takes `` `{!TermFormerLaws whne} `` as
-  a section hypothesis that none of its proofs uses (its fields are
-  used in `LogRelTransitivity.v` and `LogRelTransitivityLemmasSigId.v`).
-  `LogRelEscape.v`'s `escapeConv` takes the same hypothesis
-  `[Γ ||-<l> A ≅ B]` twice, a remnant of LogRel-Coq's statement with
-  the relation as an index, and nothing uses it (D1's
-  `LogicalRelation/Escape.v` has the same copy). Fixing it states each
-  equation once and drops a dependency. The systems name
-  `shift_subst1`, `shift_one_eq` and `subst_rel` by abbreviations and
-  use them about ninety times, so the names stay. Fix: prove
-  `shift_subst1` by `shift_one_eq` and `subst_rel` by `subst_ids`;
-  remove the unused hypothesis and import; drop `escapeConv`'s first
-  argument in both copies.
 - D1 proves again nine lemmas that `LibLogRel` states for any system
   with its base classes, which D1 instantiates:
   `MLTT/GenericConsequences.v`'s `redtywf_wk`, `redtywf_term`,
