@@ -1244,8 +1244,16 @@ Notes.
   inferred type types its term and is convertible to its other types,
   and a checked term has its type (`Algorithmic/TypingSoundness.v`,
   `algo_typing_sound_generic`, `algo_typing_sound`,
-  `algo_infer_unique`, `algo_context_sound`). The instance and the
-  decision procedures remain, so the cell stays `absent`.
+  `algo_infer_unique`, `algo_context_sound`). Algorithmic conversion
+  is stable under a change of context and type to convertible ones,
+  its neutral output type changing to a convertible one
+  (`Algorithmic/ConvConv.v`, `algo_conv_conv`). The premises are
+  `inhabited` declarative facts, so the algorithmic derivation is
+  computed by decisions (`Algorithmic/ConvConvBasics.v`): a variable's
+  type by deciding `in_ctx`, the weak-head normal form of a new type by
+  `normalising_type`, and its head by `ty_conv_inj`. Symmetry,
+  transitivity, the instance and the decision procedures remain, so
+  the cell stays `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
