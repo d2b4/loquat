@@ -32,6 +32,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Consistency.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
 | `CartesianPaths/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1a's `Decision.v`, `Normal.v`, `Unify.v` |
+| `CartesianPaths/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6); the rules of `Typing.v` |
+| `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6, 3.8 and 3.11 |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

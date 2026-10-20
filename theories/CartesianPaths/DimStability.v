@@ -115,3 +115,20 @@ Proof.
     (dscons r dvar)) as H'.
   now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
 Qed.
+
+Corollary wf_ty_dsubst1 phi Gamma A r :
+  wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
+  wf_ty phi Gamma (ty_dsubst1 r A).
+Proof.
+  intros H; pose proof (proj1 (proj2 judg_dsubst) _ _ _ H (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.
+
+Corollary ty_eq_dsubst1 phi Gamma A B r :
+  ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A B ->
+  ty_eq phi Gamma (ty_dsubst1 r A) (ty_dsubst1 r B).
+Proof.
+  intros H; pose proof (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H
+    (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.

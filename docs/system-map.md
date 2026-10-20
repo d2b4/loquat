@@ -542,13 +542,17 @@ batch adapts code.
   and no `abort`, which no type former of C1b needs.
 - C1b's Safe is for Huber's typed, deterministic weak-head reduction
   (arXiv 1607.04156v2, §2), adapted to Cartesian `com` and C1b's
-  booleans, on which C1's canonicity is to be stated.
+  booleans.
 - C1b's Cons is partial: consistency, from a model that reads the
   interval as the two points 0 and 1, where path types are singletons;
   canonicity, by Huber's argument, is absent, though its syntactic
   step (a judgment under cofibrations from its instances, Huber's
-  Remark 4.18) is proved. The model cannot show that `bool` has no
-  path from `true` to `false`.
+  Remark 4.18) and its computability predicates are proved. The model
+  cannot show that `bool` has no path from `true` to `false`.
+- C1b's canonicity is judgmental, as Huber's Corollary 4.21 is: its
+  predicates read `bool` up to judgmental equality, not reduction
+  (decided 2026-10-20 by the batch that wrote them; the reason is in
+  `Computability.v`'s header).
 - C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
   Type Theory", LICS 2021, arXiv 2101.11479), which proves
   normalization for Cartesian cubical type theory with Π, Σ, paths,
