@@ -3,45 +3,34 @@
 Dated lines for work that is blocked or stuck, and for decisions the
 map leaves open. Remove a line when the work it names lands.
 
-- 2026-10-18: the NumFuzz row needs a floating-point model. Add Flocq
-  as a dependency first, following the dependency rule in
-  `docs/standards/foundation-and-build.md`.
-- 2026-10-18: the NumFuzz row stays blocked on an owner decision.
-  Flocq's opam metadata gives its license as LGPL-3.0-or-later, and the
-  allow-list in `docs/standards/licensing.md` holds only MIT. Adding it
-  as a library dependency, or choosing another floating-point model,
-  is for the owner to decide. Fuzz, the row before it, is finished, so
-  planning moves on to section 4.
-- 2026-10-19: owner decision (passed to the daily session by another
-  session working for the owner): D3's logical relation must be
-  predicative, with an unbounded hierarchy. Background: LogRel-Coq
-  encodes reducibility as an inductive relation that carries the graph
-  of its term equality, so the term equality of the universe at one
-  level contains the reducibility of the level below and needs a larger
-  Rocq universe; a relation indexed by a natural-number level cannot be
-  defined in `Type` that way, and `graded-type-theory` avoids this with
-  Agda's induction-recursion, which Rocq lacks. The decision rules out
-  a `Prop`-valued relation that uses impredicativity, as McTT's does,
-  and a hierarchy bounded at a fixed number of levels. Adapting McTT's
-  semantic model is allowed only if it meets the requirement; otherwise
-  an experiment on a small model, listed in the map's "Experiments"
-  section, tests predicative encodings before D3's Stab: a relation by
-  well-founded recursion on the level, McTT's model with its universe
-  case read predicatively, and an inductive-family encoding of
-  induction-recursion. D3's Stab under substitution, Safe, Norm, Cons
-  and Dec, and the cells of D4 and D5 after their Stab, wait on it.
-- 2026-10-19: the experiment on a predicative hierarchy
-  (`docs/experiments/predicative-hierarchy.md`) leaves D3's relation
-  blocked on the owner. McTT's model quantifies over relations inside
-  `Prop`, so option (2) fails the requirement as it stands; recursion
-  on the level, McTT's model read predicatively and an inductive-family
-  encoding of induction-recursion all fail at `U 0 : U 1` or earlier
-  with universe inconsistencies. Codes stratified by ordinal stages
-  pass the universe case, but their Π case needs a fundamental lemma
-  that bounds codomain stages by limits over small types, which is
-  research. The choices: develop the staged codes, starting with their
-  Π case on the note's model extended with ℕ and large elimination;
-  allow `Prop`'s impredicativity; or bound the hierarchy.
+- 2026-10-19: owner decision (passed on by another session working
+  for the owner), settling the two NumFuzz lines of 2026-10-18: do not
+  use Flocq. The NumFuzz row is unblocked and builds its own model of
+  rounding, abstractly: the reals, or whatever ordered field the
+  soundness argument needs, and a rounding function with its
+  relative-error bound are hypotheses or section variables, so the
+  headline theorems stay closed under the global context (Stdlib's
+  `Reals` carries axioms and would fail the assumptions check). The
+  paper is Kellison and Hsu, "Numerical Fuzz: a type system for
+  rounding error analysis" (arXiv 2405.04612, 2024; the venue, PLDI
+  2024, is as relayed and not yet checked here). Before planning the
+  row, read the paper to confirm that its soundness argument needs only
+  a rounding function with a relative-error bound and not IEEE
+  arithmetic, and split the row into sub-nodes if needed. A concrete
+  model of the hypotheses, such as fixed-precision rounding, can come
+  later as its own row.
+- 2026-10-19: owner decision (passed on by another session working
+  for the owner), settling the decision on D3's relation of the same
+  day and the experiment's open choice: D3 takes the McTT route. The
+  requirement "predicative, with an unbounded hierarchy" is about D3,
+  the object theory, which has a universe `U j` for every `j` and no
+  impredicative sort. The Rocq proof may use `Prop`'s impredicativity,
+  as McTT's PER model does (`per_univ_elem` by well-founded recursion
+  on the level, quantifying over relations inside `Prop`). D3's Stab
+  under substitution, Safe, Norm, Cons and Dec are startable, and rank
+  above the deduplication below, which stays the work planning takes
+  when nothing higher can start. McTT is MIT (licensing table); its
+  files are adapted from commit `2643df3`.
 - 2026-10-19: owner decision (passed on in the same way): deduplicating
   `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is startable work,
   though it fills no cell of the map. Planning takes it when no higher
@@ -280,7 +269,7 @@ map leaves open. Remove a line when the work it names lands.
   check them with an independent checker for the stated theory; (4)
   optionally verify that checker. D1 to D5 are stage 1 and the
   metatheory behind stage 4. The lines below cover what the map does
-  not yet hold; D3's relation and the deduplication come first.
+  not yet hold; D3's cells and the deduplication come first.
   - Global definitions that unfold: a variant of D2 with a signature of
     global constants and δ-unfolding, with its Stab, Norm and Dec. A
     checker for UniMath-style developments needs them; McTT's upstream

@@ -148,6 +148,12 @@ impredicativity, as McTT; or bound the hierarchy. Confidence is high
 for the four failures, which are Rocq's universe checker's errors, and
 low for (E), whose decisive step was not attempted.
 
+**Decision (2026-10-19, owner, recorded in the backlog).** Option (C)
+as McTT writes it was chosen: the requirement is about D3, which has a
+universe for every level and no impredicative sort, and D3's
+metatheory may use `Prop`'s impredicativity, as McTT's PER model does.
+The failure of (C) above is that of its reading in `Type`.
+
 ## The models
 
 ### `Common.v`

@@ -59,7 +59,7 @@ is written, the ledger records that the source passed these steps:
 | Source | License | Treatment |
 | --- | --- | --- |
 | LogRel-Coq | MIT | Adapted for D1 (`MLTT/`), from commit `9ca549d`; passed the gate on 2026-10-18 |
-| McTT | MIT | Candidate for D1 to D3; not yet adapted |
+| McTT | MIT | Chosen for D3's metatheory by the owner on 2026-10-19, from commit `2643df3`; passes the gate with its first adapted file |
 | `graded-type-theory` (Agda) | MIT | Reference for D3 and the graded systems; Agda, so followed rather than adapted |
 | MetaRocq | MIT | Reference for engineering patterns; not adapted |
 

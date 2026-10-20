@@ -222,10 +222,11 @@ Notes.
   sensitive, so the checker infers the least sensitivity vector a term
   allows and checks that the given one is above it. Sensitivities have
   decidable equality and order, so no hypothesis is needed.
-- The NumFuzz row needs a floating-point model. The likely model is
-  Flocq, a new dependency, so it follows the dependency rule in
-  `docs/standards/foundation-and-build.md` and passes the license gate
-  first.
+- The NumFuzz row models rounding abstractly, without Flocq (owner
+  decision, backlog, 2026-10-19): an ordered field and a rounding
+  function with a relative-error bound are hypotheses, so the headline
+  theorems stay closed. A concrete rounding model can be its own row
+  later.
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found
@@ -869,13 +870,14 @@ Notes.
   codes, decoding and the reductions of decoding and lifts. Stability
   under substitution comes from the fundamental lemma, as in D2, once
   D3's logical relation is built.
-- D3's logical relation must be predicative with an unbounded
-  hierarchy (owner decision, backlog, 2026-10-19). LogRel-Coq's
-  encoding needs a larger Rocq universe at each level, so it cannot be
-  indexed by a natural number without induction-recursion, and the
-  experiment "Predicative hierarchy for D3's relation" found no
-  encoding that meets the requirement as tested. Every remaining D3
-  cell waits on the owner's choice among the options it lists.
+- D3 has a universe `U j` for every `j` and no impredicative sort, but
+  its metatheory takes the McTT route (owner decision, backlog,
+  2026-10-19): a PER model with `per_univ_elem` by well-founded
+  recursion on the level, quantifying over relations inside `Prop`, as
+  McTT's does. LogRel-Coq's encoding needs a larger Rocq universe at
+  each level, so it cannot be indexed by a natural number without
+  induction-recursion (experiment "Predicative hierarchy for D3's
+  relation").
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
@@ -993,7 +995,9 @@ runs before the work that depends on it
   at the universe case with universe inconsistencies, the staged codes
   get past it but need a fundamental lemma that bounds stages by
   limits over small types, which was not attempted, so D3's relation
-  stays blocked on the owner.
+  stays blocked on the owner. Settled by the owner the same day
+  (backlog): D3 takes McTT's model, with `Prop`'s impredicativity
+  allowed in the proof.
 
 ## Coherence defects
 
