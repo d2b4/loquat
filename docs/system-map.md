@@ -1039,6 +1039,17 @@ Notes.
   `VCtx_trans`, `VCtx_wk`); it relates the identity substitution to
   itself, so valid types and terms are reducible and escape to typing
   (`Validity/Escape.v`, `VCtx_id`, `VTyEq_escape`, `VTmEq_escape`).
+  Valid conversion and equality are symmetric and transitive, hold at
+  every higher level, and terms valid at a type are valid at a type
+  valid-convertible to it; a valid type extends a valid context
+  (`Validity/Structural.v`, `VTmEq_conv`, `VCtx_snoc`). Variables of a
+  valid context are valid at their types, at some level
+  (`Validity/Introductions/Var.v`, `VTmEq_var`); the universes are
+  valid types, the decodings of valid codes are valid at the level of
+  their universe, the lift of valid codes is valid, and its decoding is
+  valid-convertible to that of the code
+  (`Validity/Introductions/Universe.v`, `VTyEq_U`, `VTyEq_El`,
+  `VTmEq_cLift`, `VTyEq_El_lift`).
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
