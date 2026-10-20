@@ -740,6 +740,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Escape.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, `escape` and `escapeEqTerm`, by cases on the relation, with the judgments under `inhabited` |
 | `MLTTUniverses/LogicalRelation/Cumulativity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_cumu` and `per_univ_elem_cumu_ge`, by induction on the relation |
 | `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, irrelevance of the term relation for one left type; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_right_irrel`, by induction on one derivation and inversion of the other |
+| `MLTTUniverses/LogicalRelation/SymmetryCases.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, `symParamRedTy`, `symIsLRFun`, `symPiRedTmEq`, `symIsLRPair`, `symSigRedTmEq`, `symNe`, `symNatRedTmEq` and `symIdRedTmEq`, with flipped relations in place of reducibility proofs |
+| `MLTTUniverses/LogicalRelation/Symmetry.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, `symLR`, the symmetric derivation carrying the flipped term relation; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_sym`, `per_elem_sym` and `per_univ_elem_left_irrel`, with the lower levels by well-founded induction |
 
 ## MLTTUnivalence
 

@@ -913,8 +913,13 @@ Notes.
   with the same left type, at any levels, have equivalent term
   relations, so reducibly equal terms stay so at every level at which
   their type is reducible (`LogicalRelation/Irrelevance.v`,
-  `LogRel_irrel`, `RedTmEq_level`). Its other properties and the
-  fundamental lemma are still to come.
+  `LogRel_irrel`, `RedTmEq_level`). It is symmetric: a derivation
+  relating `A` to `B` gives one relating `B` to `A` with the flipped
+  term relation, as in LogRel-Coq, so the term relation of a type
+  related to itself is symmetric and irrelevance holds on the right
+  (`LogicalRelation/Symmetry.v`, `LogRel_sym`, `RedTmEq_sym`,
+  `LogRel_irrel_right`; the cases in `SymmetryCases.v`). Its other
+  properties and the fundamental lemma are still to come.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
