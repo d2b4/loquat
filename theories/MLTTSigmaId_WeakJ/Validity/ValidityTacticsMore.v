@@ -1,11 +1,11 @@
-(** Examples of the validity tactic of D2-W, and an Ltac2
-    tactic that moves the let-ins of a hypothesis's type into the
-    context.
+(** Examples of the validity tactic of D2-W. The Ltac2 tactic
+    that follows them in LogRel-Coq's file, moving the let-ins of a
+    hypothesis's type into the context, is LibLogRel.HoistLetIn.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/ValidityTactics.v at commit 9ca549d, from its
-    module Examples to the end.
+    module Examples.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.PackedPER,
@@ -20,7 +20,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Ltac2 Require Import Ltac2 Printf.
+From Ltac2 Require Import Ltac2.
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
@@ -72,32 +72,3 @@ Qed.
 
 End Examples.
 End Examples.
-
-
-(** Hoisting the let-in in the type of an hypothesis to the global context *)
-(* Nothing to do with the rest of the file,
-   to be moved to another place using Ltac2 when reasonable *)
-Module HoistLetIn.
-
-  Ltac2 rec hoist_let_in_aux cl t :=
-    (* printf "Analysing %t" t ; *)
-    lazy_match! t with
-    | let x := ?b in @?t' x =>
-      (* printf "Match: %t/ continuation %t" b t'; *)
-      let h := Fresh.in_goal @hli in
-      Std.set true (fun _ =>  Some h, b) cl ;
-      let x := Control.hyp h in
-      let k := Std.eval_cbn RedFlags.beta constr:($t' $x) in
-      hoist_let_in_aux cl k
-    | _ => ()
-    end.
-
-  Ltac2 hoist_let_in h :=
-    hoist_let_in_aux {
-      Std.on_hyps := Some [h, Std.AllOccurrences, Std.InHypTypeOnly] ;
-      Std.on_concl := Std.NoOccurrences }
-      (Constr.type (Control.hyp h)).
-
-  (* Ltac hoist_let_in := ltac2:(h |- hoist_let_in (Option.get (Ltac1.to_ident h))). *)
-
-End HoistLetIn.

@@ -14,7 +14,7 @@
     MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
     MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Properties,
     MLTTSigmaId.Validity.ValidityTactics,
-    MLTTSigmaId.Validity.ValidityTacticsMore,
+    LibLogRel.HoistLetIn,
     MLTTSigmaId.Validity.Introductions.Universe, .Id, .IdElim,
     MLTTSigmaId.Fundamental.Definitions.
 
@@ -27,7 +27,8 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance IrrelevancePER Properties
-  ValidityTactics ValidityTacticsMore.
+  ValidityTactics.
+From Loquat.LibLogRel Require HoistLetIn.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Id IdElim.
 From Loquat.MLTTSigmaId.Fundamental Require Import Definitions.
 

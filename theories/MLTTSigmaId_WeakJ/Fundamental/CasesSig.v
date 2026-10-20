@@ -17,7 +17,7 @@
     MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
     MLTTSigmaId_WeakJ.Validity.Properties, MLTTSigmaId_WeakJ.Validity.Escape,
     MLTTSigmaId_WeakJ.Validity.ValidityTactics,
-    MLTTSigmaId_WeakJ.Validity.ValidityTacticsMore,
+    LibLogRel.HoistLetIn,
     MLTTSigmaId_WeakJ.Validity.Introductions.Universe, .Sigma, .SigmaPair,
     MLTTSigmaId_WeakJ.Fundamental.Definitions.
 
@@ -30,7 +30,8 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Irrelevance IrrelevancePER Properties
-  Escape ValidityTactics ValidityTacticsMore.
+  Escape ValidityTactics.
+From Loquat.LibLogRel Require HoistLetIn.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe Sigma SigmaPair.
 From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Definitions.
 

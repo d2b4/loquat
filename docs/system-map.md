@@ -1470,15 +1470,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The Ltac2 module `HoistLetIn` (`hoist_let_in` and its helper)
-  mentions no terms but is stated three times, at the end of
-  `Validity/ValidityTacticsMore.v` in `MLTT`, `MLTTSigmaId` and
-  `MLTTSigmaId_WeakJ`, and is not in `LibLogRel`. D2's and D2-W's
-  `Fundamental/CasesSig.v` and `CasesId.v` use it. Fixing it states the
-  tactic once and leaves the three files their validity examples alone.
-  Fix: move the module to `LibLogRel/HoistLetIn.v`, which imports only
-  Ltac2, and have the three files re-export it (or the four users
-  import it); add its ledger row.
 - Eleven `LibLogRel` headers do not match their files. Ten import
   `LibLogRel.NotationsLogRel` and do not name it among their
   dependencies, since the range "LibLogRel.LogRelPrelude to

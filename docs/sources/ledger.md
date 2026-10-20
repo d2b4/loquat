@@ -281,6 +281,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Tactics.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: its tactics; `refold` extended by redefinition instead of the Smpl plugin, `fixme` axiom removed |
 | `LibLogRel/PERTacticsUF.v` | adapted | LogRel-Coq `theories/PERTactics.v` at `9ca549d`, up to its module `PER`; Ltac2 ships with `rocq-core` |
 | `LibLogRel/PERTactics.v` | adapted | The same file, its module `PER` |
+| `LibLogRel/HoistLetIn.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, its module `HoistLetIn`, as the file's top level; moved from the three copies of `Validity/ValidityTacticsMore.v` in D1, D2 and D2-W on 2026-10-20, without its commented-out debugging lines |
 | `LibLogRel/PackedPER.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`: pairs with primitive projections and indexed partial equivalence relations, with their packed forms |
 | `LibLogRel/AutoSubst/core.v` | adapted | LogRel-Coq `theories/AutoSubst/core.v` at `9ca549d`, the Autosubst 2 support library (Stark, Schäfer and Kaiser, CPP 2019) |
 | `LibLogRel/AutoSubst/unscoped.v` | adapted | LogRel-Coq `theories/AutoSubst/unscoped.v` at `9ca549d`, the Autosubst 2 support library |
@@ -440,7 +441,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
 | `MLTT/Validity/Escape.v` | adapted | The same file, from `soundCtxId` to the end |
 | `MLTT/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
-| `MLTT/Validity/ValidityTacticsMore.v` | ported | The same file, from its module `Examples` to the end |
+| `MLTT/Validity/ValidityTacticsMore.v` | ported | The same file, from its module `Examples` to the end; since 2026-10-20 its module `HoistLetIn` is `LibLogRel/HoistLetIn.v` |
 | `MLTT/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
@@ -625,7 +626,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
 | `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end |
 | `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
-| `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, from its module `Examples` to the end |
+| `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, from its module `Examples` to the end; since 2026-10-20 its module `HoistLetIn` is `LibLogRel/HoistLetIn.v` |
 | `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
