@@ -502,6 +502,15 @@ From Loquat.MLTTUniverses.TypingProperties Require SubstitutionConv.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst_conv.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst1_conv.
 
+From Loquat.MLTTUniverses.TypingProperties Require TypeConstructors.
+
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.RedTyEq_hd_view.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.ty_conv_inj.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.univ_ty_inj.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.prod_ty_inj.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.sig_ty_inj.
+Print Assumptions Loquat.MLTTUniverses.TypingProperties.TypeConstructors.id_ty_inj.
+
 (** * MLTTUnivalence (D4) *)
 
 From Loquat.MLTTUnivalence Require Axioms AxiomsTyping Weakening Examples.

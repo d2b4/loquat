@@ -1139,8 +1139,14 @@ Notes.
   the decoded code's level (`Fundamental/Definitions.v`,
   `VTmEq_El_level`); the cases are `Fundamental/CasesTyping.v`,
   `CasesConv.v`, `CasesConvSigId.v` and `CasesConvCodes.v`. It gives
-  Stab's functionality in convertible substitutions (above); Safe and
-  Norm are still to be derived from it.
+  Stab's functionality in convertible substitutions (above), and
+  injectivity and no-confusion of the type constructors: convertible
+  types in weak-head normal form have the same head, universes the
+  same level, and Π, Σ and identity types convertible parts, read off
+  the relation at any generic instance and stated at the declarative
+  one (`TypingProperties/TypeConstructors.v`, `RedTyEq_hd_view`,
+  `ty_conv_inj`, `univ_ty_inj`, `prod_ty_inj`, `sig_ty_inj`,
+  `id_ty_inj`). Safe and Norm are still to be derived from it.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
