@@ -16,6 +16,8 @@
 From Loquat.STLC Require Safety Determinism Normalization Canonicity
   Checker.
 
+Print Assumptions Loquat.STLC.Substitution.typing_ren.
+Print Assumptions Loquat.STLC.Substitution.typing_subst.
 Print Assumptions Loquat.STLC.Safety.preservation.
 Print Assumptions Loquat.STLC.Safety.progress.
 Print Assumptions Loquat.STLC.Safety.type_safety.
@@ -33,6 +35,7 @@ Print Assumptions Loquat.STLC.Checker.has_type_dec.
 From Loquat.SystemT Require Safety Determinism Normalization Canonicity
   Checker.
 
+Print Assumptions Loquat.SystemT.Substitution.typing_ren.
 Print Assumptions Loquat.SystemT.Substitution.typing_subst.
 Print Assumptions Loquat.SystemT.Safety.preservation.
 Print Assumptions Loquat.SystemT.Safety.progress.

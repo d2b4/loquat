@@ -1125,15 +1125,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **STLC's Stab is `present` without an audit entry** (review of
-  section 1, 2026-10-19). `audit/Assumptions.v` lists no stability
-  theorem of `STLC/Substitution.v`, though the map marks STLC's Stab
-  `present`, which requires one; SystemT lists `typing_subst` but not
-  `typing_ren`, where STLC_Scoped and STLC_NbE list both. Fixing it
-  makes the cell true and the five rows of section 1 audit Stab alike.
-  Nothing builds on it. Fix: add `STLC.Substitution.typing_ren` and
-  `typing_subst`, and `SystemT.Substitution.typing_ren`, to the audit,
-  and check that each prints "Closed under the global context".
 - **STLC_NbE restates STLC's files unchanged** (review of section 1,
   2026-10-19). `STLC_NbE/Syntax.v`, `Typing.v` and `Safety.v` are
   `STLC`'s files word for word but for headers and imports;
