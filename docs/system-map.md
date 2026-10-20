@@ -1284,4 +1284,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- **D1 builds completeness of algorithmic conversion twice** (review
+  of D1, 2026-10-20). `MLTT/Algorithmic/TypingCompleteness.v` and
+  `MLTT/Algorithmic/UConvClosed.v` each declare a local instance
+  `ConvImpliesAlg : ConvImplies de al`, the first from
+  `ConvImpliesLogRel (ta := bni)`, the second from
+  `bni_conv_complete`, which `ConvCompleteness.v` proves from that same
+  instance. Fixing it states the fact once, where its proof is, and
+  leaves one name for it. What builds on it: the closed algorithmic
+  instance (`AlgorithmicTypingClosed`), D1's decision procedures, and
+  the untyped-conversion corollaries of `UConvClosed.v`; D2 and D2-W
+  declare it once, in `TypingCompleteness.v`, and have no
+  `UConvClosed.v`. Fix: declare `ConvImpliesAlg` once in D1's
+  `ConvCompleteness.v`, after `bni_conv_complete`, and use it in both
+  files.
