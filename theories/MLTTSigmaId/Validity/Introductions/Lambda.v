@@ -5,6 +5,10 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Lambda.v at commit 9ca549d, up to betaValid;
     the rest is in MLTTSigmaId.Validity.Introductions.Eta.
+    Upstream's equations consWkEq' and singleSubst_subst_eq are used as
+    they are stated in MLTTSigmaId.Validity.Introductions.Poly
+    (eq_subst_2) and LibLogRel.Syntax.SubstLemmas (singleSubstComm'),
+    and its unused consWkEq and singleSubst_subst_eq' are left out.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
@@ -13,6 +17,7 @@
     MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
     MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
     MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
+    MLTTSigmaId.Validity.Introductions.Poly,
     MLTTSigmaId.Validity.Introductions.Pi,
     MLTTSigmaId.Validity.Introductions.Application,
     MLTTSigmaId.Validity.Introductions.Var,
@@ -29,7 +34,7 @@ From Loquat.MLTTSigmaId Require Import LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Induction Irrelevance
   IrrelevancePER Properties Escape.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Pi Application Var.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Import Poly Pi Application Var.
 From Loquat.MLTTSigmaId.Validity Require Import ValidityTactics.
 
 Set Universe Polymorphism.
@@ -72,9 +77,6 @@ Context `{GenericTypingProperties}.
     all: tea.
   Defined.
 
-Lemma consWkEq' {Δ Ξ} σ (ρ : Δ ≤ Ξ) a Z : Z[up_term_term σ][a .: ρ >> tRel] = Z[a .: σ⟨ρ⟩].
-Proof. bsimpl; cbn; now rewrite rinstInst'_term_pointwise. Qed.
-
 Lemma lamPiRedTm
   {Γ Γ' F F' G G' l}
   {VΓ : [||-v Γ ≅ Γ']}
@@ -91,11 +93,11 @@ Proof.
   instValid (liftSubst' VF  Vσσ'); instValid Vσσ'; escape.
   1: now eapply redtmwf_refl, (ty_lam (term := term) (Prod := tProd) (Lam := tLambda)).
   constructor; tea; [now eapply lrefl|].
-  intros; rewrite 2!consWkEq'.
+  intros; rewrite 2!eq_subst_2.
   pose (Vaσ := consWkSubstEq VF (lrefl Vσσ') ρ h ha).
   eapply irrLREq.
   2: now unshelve eapply (validTmExt (lrefl Vtt')).
-  cbn; now rewrite consWkEq'.
+  cbn; now rewrite eq_subst_2.
 Defined.
 
 Lemma lamPiRedTm'
@@ -119,9 +121,6 @@ Proof.
   1: now symmetry.
   tea.
 Defined.
-
-Lemma consWkEq {Δ Ξ F} σ (ρ : Δ ≤ Ξ) a Z : Z[up_term_term σ]⟨wk_up F[σ] ρ⟩[a..] = Z[a .: σ⟨ρ⟩].
-Proof. bsimpl; cbn; now rewrite rinstInst'_term_pointwise. Qed.
 
 Lemma eq_subst_3 t a ρ σ : t[up_term_term σ][a .: ρ >> tRel] = t[up_term_term σ⟨ρ⟩][a..].
 Proof.
@@ -184,12 +183,6 @@ Proof.
   now eapply lrefl, lamCongValid.
 Qed.
 
-Lemma singleSubst_subst_eq t a σ : t[a..][σ] = t[up_term_term σ][a[σ]..].
-Proof. now bsimpl. Qed.
-
-Lemma singleSubst_subst_eq' t a σ : t[a..][σ] = t[a[σ] .: σ].
-Proof. now bsimpl. Qed.
-
 Lemma betaValid {t t' a a'} (Vt : [Γ ,, F ||-v<l> t ≅ t' : G | VΓF | VG])
   (Va : [Γ ||-v<l> a ≅ a' : F | VΓ | VF]) :
   [Γ ||-v<l> tApp (tLambda F t) a ≅ t[a..] : G[a..] | VΓ | substS VG Va].
@@ -197,7 +190,7 @@ Proof.
   eapply redSubstValid.
   2: now eapply lrefl, substSTm.
   constructor; intros; cbn.
-  rewrite 2!singleSubst_subst_eq.
+  rewrite 2!singleSubstComm'.
   instValid (lrefl Vσσ').
   instValid (liftSubst' VF (lrefl Vσσ')).
   escape; now eapply redtm_beta.

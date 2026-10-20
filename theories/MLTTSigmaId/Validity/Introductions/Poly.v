@@ -3,7 +3,8 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Poly.v at commit 9ca549d.
+    theories/Validity/Introductions/Poly.v at commit 9ca549d, without
+    the unused equation eq_subst_1.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
@@ -32,11 +33,6 @@ From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.
-
-Lemma eq_subst_1 F G Δ σ : G[up_term_term σ] = G[tRel 0 .: σ⟨ @wk1 Δ F[σ] ⟩].
-Proof.
-  now bsimpl.
-Qed.
 
 Lemma eq_subst_2 G a ρ σ : G[up_term_term σ][a .: ρ >> tRel] = G[a .: σ⟨ρ⟩].
 Proof.

@@ -109,10 +109,10 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d` [42] |
 | `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Poly.v` | ported | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` |
 | `MLTTSigmaId/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid` |
+| `MLTTSigmaId/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid`, with the substitution equations stated in `Poly.v` and `LibLogRel` used from there |
 | `MLTTSigmaId/Validity/Introductions/Eta.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [43] |
 | `MLTTSigmaId/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
