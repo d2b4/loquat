@@ -461,3 +461,14 @@ Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_ty_type.
 Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dneu_type.
 Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_tm_complete_type.
 Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_ty_complete_type.
+
+From Loquat.MLTTUniverses.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTTUniverses.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTTUniverses.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_ty_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_tm_dec.

@@ -452,7 +452,8 @@ Notes.
   computed by decisions. It departs from D2 also in substitution, by
   induction on derivations (decided 2026-10-19), and in soundness of
   algorithmic conversion, by uniqueness of types.
-- Dec is `absent`: the decision procedures remain. Completeness of
+- Dec is `absent`: conversion is decided, typing is not yet; the
+  declarative decisions are of `inhabited` judgments. Completeness of
   conversion is the fundamental lemma at the intermediate tag, and
   completeness of typing an induction on declarative derivations, both
   in `inhabited`. That tag's

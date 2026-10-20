@@ -166,6 +166,12 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/DeepNormProperties.v` | adapted | `MLTTSigmaId/TypingProperties/DeepNormProperties.v` [106] |
 | `MLTTUniverses/Checker/DeepNormBounds.v` | written | for the recursion of `Checker/DeepNormType.v` [107] |
 | `MLTTUniverses/Checker/DeepNormType.v` | written | following `TypingProperties/NormalisationType.v` [108] |
+| `MLTTUniverses/Checker/DecisionBasics.v` | adapted | `MLTTSigmaId/Checker/DecisionBasics.v` [109] |
+| `MLTTUniverses/Checker/ConvInvariants.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariants.v` [110] |
+| `MLTTUniverses/Checker/ConvInvariantsNeu.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariants.v` [114] |
+| `MLTTUniverses/Checker/ConvInvariantsTerm.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v` [111] |
+| `MLTTUniverses/Checker/ConvDecision.v` | adapted | `MLTTSigmaId/Checker/ConvDecision.v` [112] |
+| `MLTTUniverses/Checker/ConvDecisionClosed.v` | adapted | `MLTTSigmaId/Checker/ConvDecisionClosed.v` [113] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -277,3 +283,9 @@ Notes, continuing the Follows cell of the row marked with their number:
 106. `MLTTUniverses/TypingProperties/DeepNormProperties.v`: from LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d` (lemmas `dnf_whnf` and `dnf_det`), as adapted for D2; `dnf_ren` left out; the projections for one judgment written here; added 2026-10-20
 107. `MLTTUniverses/Checker/DeepNormBounds.v`: written here; the heights of deep normalisation derivations, the problems and their bounds, and the accessibility of the relation `below`; added 2026-10-20
 108. `MLTTUniverses/Checker/DeepNormType.v`: written here, following the recursion on accessibility of `TypingProperties/NormalisationType.v`, over LogRel-Coq's deep normalisation at `9ca549d`; `inhabited` deep normalisation to a derivation in `Type`; added 2026-10-20
+109. `MLTTUniverses/Checker/DecisionBasics.v`: D2's file, which follows LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d` (section ConversionTerminates); weak-head normal forms from `inhabited` typing written here; added 2026-10-20
+110. `MLTTUniverses/Checker/ConvInvariants.v`: D2's `Algorithmic/ConvInvariants.v`, which follows LogRel-Coq `theories/Algorithmic/Bundled.v` at `9ca549d` (section Invariants), its lemmas for types; only the pre-conditions, as `inhabited` facts, with proofs from D3's soundness; the case of decodings written here; added 2026-10-20
+111. `MLTTUniverses/Checker/ConvInvariantsTerm.v`: D2's `Algorithmic/ConvInvariantsTerm.v` and `ConvInvariantsSigId.v`, as for note 110; the cases of codes written here; added 2026-10-20
+112. `MLTTUniverses/Checker/ConvDecision.v`: D2's file, which follows LogRel-Coq `theories/Checkers/Functions.v` and `theories/Checkers/Termination.v` at `9ca549d`; pre-conditions `inhabited`; the cases of universes, codes, decodings and lifts written here; added 2026-10-20
+113. `MLTTUniverses/Checker/ConvDecisionClosed.v`: D2's file, which follows LogRel-Coq `theories/Decidability.v` at `9ca549d`; the declarative decisions are of `inhabited` judgments; added 2026-10-20
+114. `MLTTUniverses/Checker/ConvInvariantsNeu.v`: D2's `Algorithmic/ConvInvariants.v` and `ConvInvariantsElim.v`, their lemmas for neutrals, as for note 110; the case of lifts written here; added 2026-10-20
