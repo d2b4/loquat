@@ -11,15 +11,23 @@
     vectors of `Fuzz/Sensitivity.v`, so that the sum of two environments
     is always defined; the evaluation rules of §3.3, Fig. 3, p. 10; and
     the ideal and floating-point steps of rounding of §4.4, Definition
-    4.16, p. 21. It departs from the paper in three places. Typing has
+    4.16, p. 21. It departs from the paper in four places. Typing has
     a rule that raises sensitivities, where the paper proves weakening
-    (Lemma 3.3, p. 9). Reduction always rounds, with the given function:
-    the paper's first semantics, in which a rounding is a value that
-    does not step, is not stated. And a [letin] whose bound term is a
-    result substitutes it, a rule Fig. 3 omits although its termination
-    theorem (Theorem 3.5, p. 10) needs it. The paper's rule for a
-    rounding inside a sequence is written as its own step, so that
-    reduction stays deterministic.
+    (Lemma 3.3, p. 9). The computation that a sequence [letbind e f]
+    binds is any term, not only a value, since a step inside it leaves
+    one there; the paper's proof of preservation also types one so
+    (Lemma 4.15, case Let-Bind Assoc, p. 20). Reduction always rounds,
+    with the given function: the paper's first semantics, in which a
+    rounding is a value that does not step, is not stated. And two
+    steps differ from Fig. 3. A sequence runs its computation in place
+    ([S_bind]), as Definition 4.16 implies for a rounding, and Fig. 3's
+    reassociation of a sequence of sequences is not stated: it is
+    needed only while a rounding does not step, and without it a
+    reduction of the computation is one of the sequence, which
+    normalization uses. A [letin] whose bound term is a result
+    substitutes it, a rule Fig. 3 omits although its termination
+    theorem (Theorem 3.5, p. 10) needs it. The examples are in
+    NumFuzz.Examples.
 
     System: NumFuzz. Layer: specification.
     Dependencies: NumFuzz.Syntax, Fuzz.Grade, Fuzz.Sensitivity,
@@ -32,7 +40,6 @@ From Loquat.LibGrades Require Grades.
 From Loquat.Fuzz Require Import Grade.
 From Loquat.Fuzz Require Sensitivity.
 From Loquat.NumFuzz Require Import Syntax.
-Import ListNotations.
 
 (** * Sensitivity vectors *)
 
@@ -132,10 +139,10 @@ Inductive has_type (G : ctx) : vec -> tm -> ty -> Prop :=
 | T_rnd g v :
     value v -> has_type G g v TNum ->
     has_type G g (rnd v) (TMon eps TNum)
-| T_bind g d s r q A B v f :
-    value v -> has_type G g v (TMon r A) ->
+| T_bind g d s r q A B e f :
+    has_type G g e (TMon r A) ->
     has_type (A :: G) (vcons s d) f (TMon q B) ->
-    has_type G (vadd (vscale s g) d) (letbind v f)
+    has_type G (vadd (vscale s g) d) (letbind e f)
       (TMon (gadd (gmul s r) q) B)
 | T_op g o v :
     value v -> has_type G g v (op_ty o) ->
@@ -172,9 +179,8 @@ Inductive result : tm -> Prop :=
 | r_box s v : value v -> result (box s v)
 | r_ret v : value v -> result (ret v).
 
-(** [S_bind_assoc] reassociates a sequence; the third argument moves
-    under one more binder, so its free variables past index 0 shift
-    by one. *)
+(** A sequence runs its computation in place ([S_bind]), and
+    substitutes the value it returns ([S_bind_ret]). *)
 Inductive step : tm -> tm -> Prop :=
 | S_fst v w :
     step (fst (wpair v w)) v
@@ -194,13 +200,10 @@ Inductive step : tm -> tm -> Prop :=
     step (case (inr v) e f) (subst1 v f)
 | S_bind_ret v f :
     step (letbind (ret v) f) (subst1 v f)
-| S_bind_assoc v f g :
-    step (letbind (letbind v f) g)
-      (letbind v (letbind f (ren (up_ren S) g)))
 | S_rnd k :
     step (rnd (const k)) (ret (const (rho k)))
-| S_bind_rnd k f :
-    step (letbind (rnd (const k)) f) (letbind (ret (const (rho k))) f)
+| S_bind e e' f :
+    step e e' -> step (letbind e f) (letbind e' f)
 | S_let e e' f :
     step e e' -> step (letin e f) (letin e' f)
 | S_let_result v f :
@@ -210,73 +213,3 @@ Inductive step : tm -> tm -> Prop :=
 Definition steps : tm -> tm -> Prop := clos_refl_trans_1n tm step.
 
 End Reduction.
-
-(** * Examples *)
-
-Section Examples.
-
-Context {R Ops : Type} (op_ty : Ops -> ty) (eps : grade).
-Context (op_fun : Ops -> tm R Ops -> R) (rho : R -> R).
-
-(** Rounding a number and then rounding the result again: the error
-    of the first rounding is counted once, since the second uses its
-    result once, and the second adds its own. *)
-Definition round_twice (k : R) : tm R Ops :=
-  letbind (rnd (const k)) (rnd (var 0)).
-
-Example round_twice_typed k :
-  has_type op_ty eps [] vzero (round_twice k)
-    (TMon (gadd (gmul gone eps) eps) TNum).
-Proof.
-  apply T_weak with (g := vadd (vscale gone vzero) vzero).
-  - eapply T_bind with (s := gone) (A := TNum).
-    + constructor; constructor.
-    + apply T_rnd; constructor.
-    + apply T_rnd; [constructor |].
-      apply T_var; [reflexivity | apply le_refl].
-  - apply Grades.vle_eq; intros y.
-    cbv [Grades.vadd Grades.vscale Grades.vzero].
-    now rewrite Grades.mul_zero_r, Grades.add_zero_l.
-Qed.
-
-Example round_twice_steps k :
-  steps op_fun rho (round_twice k) (ret (const (rho (rho k)))).
-Proof.
-  unfold round_twice.
-  econstructor 2; [apply S_bind_rnd |].
-  econstructor 2; [apply S_bind_ret | cbn].
-  econstructor 2; [apply S_rnd | constructor].
-Qed.
-
-(** An operation applied to a pair of numbers, its result bound by
-    [letin] and returned. *)
-Example op_let_typed o (k1 k2 : R) :
-  op_ty o = TTensor TNum TNum ->
-  has_type op_ty eps [] vzero
-    (letin (op o (tpair (const k1) (const k2))) (ret (var 0)))
-    (TMon gzero TNum).
-Proof.
-  intros Ho.
-  apply T_weak with (g := vadd (vscale gone vzero) vzero).
-  - apply T_let with (A := TNum); [discriminate | |].
-    + apply T_op; [repeat constructor | rewrite Ho].
-      apply T_weak with (g := vadd vzero vzero).
-      * apply T_tpair; constructor.
-      * apply Grades.vle_eq; intros y. apply Grades.add_zero_l.
-    + apply T_ret; [constructor |].
-      apply T_var; [reflexivity | apply le_refl].
-  - apply Grades.vle_eq; intros y.
-    cbv [Grades.vadd Grades.vscale Grades.vzero].
-    now rewrite Grades.mul_zero_r, Grades.add_zero_l.
-Qed.
-
-Example op_let_steps o k1 k2 :
-  steps op_fun rho
-    (letin (op o (tpair (const k1) (const k2))) (ret (var 0)))
-    (ret (const (op_fun o (tpair (const k1) (const k2))))).
-Proof.
-  econstructor 2; [apply S_let, S_op |].
-  econstructor 2; [apply S_let_result; constructor | constructor].
-Qed.
-
-End Examples.

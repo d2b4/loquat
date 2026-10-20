@@ -109,7 +109,7 @@ Notes.
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
 | Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | present (sensitivity inference) |
-| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | absent | absent | n/a | absent | absent |
+| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | present (preservation, progress, determinism) | absent | n/a | absent | absent |
 
 Notes.
 - Bound is the resource property. For the linear and graded calculi,
@@ -149,7 +149,10 @@ Notes.
   vector, not Fuzz's two, since the error bound of a sequence depends
   on a sensitivity; its reduction always rounds, with a given function
   (decided 2026-10-20 by the batch that wrote its Spec; the reasons and
-  the departures from the paper are in its `Typing.v` header).
+  the departures from the paper are in its `Typing.v` header). A
+  sequence binds any term and runs it in place, without Fig. 3's
+  reassociation, so that a reduction of its computation is one of the
+  sequence (decided 2026-10-20 by the batch that wrote Safe).
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found

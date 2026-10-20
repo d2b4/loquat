@@ -209,10 +209,13 @@ the paper; no code adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `NumFuzz/Syntax.v` | written | Kellison and Hsu, arXiv 2405.04612v2, §3.1, Fig. 1, p. 7, with the annotations of Fig. 10, p. 26; σ-calculus as in `Fuzz/Syntax.v` |
-| `NumFuzz/Typing.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21; sensitivity vectors as in `Fuzz/Sensitivity.v` |
+| `NumFuzz/Typing.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21, with sequences typed as in Lemma 4.15, p. 20, and without the reassociation step; sensitivity vectors as in `Fuzz/Sensitivity.v` |
+| `NumFuzz/Examples.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21; moved out of `NumFuzz/Typing.v` on 2026-10-20 |
 | `NumFuzz/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
 | `NumFuzz/Weakening.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.3, p. 9, at a de Bruijn index; vectors as in `Graded/UsageSubst.v` |
 | `NumFuzz/Substitution.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.4, p. 10, for open values; the substitution lemma for usage of Atkey, LICS 2018, as in `Graded/UsageSubst.v` |
+| `NumFuzz/Inversion.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, and the subsumption step of Lemma 4.15, p. 20 |
+| `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 4.15, p. 20, for open terms; determinism as stated after Definition 4.16, p. 21 |
 
 ## Cost
 
