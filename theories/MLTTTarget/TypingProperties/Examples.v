@@ -11,7 +11,8 @@
     System: MLTTTarget. Layer: syntactic metatheory.
     Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
     MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.Examples, MLTTTarget.ExamplesUnitBoolSum,
+    MLTTTarget.Examples, MLTTTarget.ExamplesUniverses,
+    MLTTTarget.ExamplesUnitBoolSum,
     MLTTTarget.TypingProperties.DeclarativeProperties,
     MLTTTarget.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
@@ -20,7 +21,7 @@
 From Stdlib Require Import ssreflect.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
-  DeclarativeInstances Examples ExamplesUnitBoolSum.
+  DeclarativeInstances Examples ExamplesUniverses ExamplesUnitBoolSum.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
   WeakDeclarativeInstance.
 Import DeclarativeTypingData.
