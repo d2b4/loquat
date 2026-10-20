@@ -290,6 +290,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelTransitivityLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, sections `transΣ` and `transId`; moved from the copies of `TransitivityLemmasSigId.v` in D2 and D2-W on 2026-10-19, generic over the terms, with the inversions on reflexivity by the laws of `TermFormerLaws.v` |
 | `LibLogRel/LogRelTransitivity.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, from the end of `TransitivityLemmas` to `transLR`; moved from the copies of `Transitivity.v` in D2 and D2-W on 2026-10-19, generic over the terms, with the inversions on zero and successor by the laws of `TermFormerLaws.v` and the heads of inversions rewritten by `invLRHead` |
 | `LibLogRel/LogRelTransitivityConsequences.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, from `perLRTy` to the end; moved from the copies of `TransitivityConsequences.v` in D2 and D2-W on 2026-10-19, generic over the terms, with its instances local |
+| `LibLogRel/LogRelReductionLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, up to `redwfSubstTmEq`; moved from the copies of `ReductionLemmas.v` in D2 and D2-W on 2026-10-19, generic over the terms |
 | `LibLogRel/LogRelPi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` at `9ca549d`: `PiRedTyPack`, `PiRedTyAdequate`, `isLRFun`, `PiRedTmEq.appRed` and the records `PiRedTm` and `PiRedTmEq`; moved from the copies in D1, D2 and D2-W on 2026-10-19, generic over the terms, Π, λ and application made implicit arguments, substitution and variables reached by instance resolution, the type of the reducibility relation written out in place of `RedRel` |
 | `LibLogRel/LogRelEmpty.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d`: the records `EmptyRedTy` and `EmptyRedTmEq`; moved from the copies in D1, D2 and D2-W on 2026-10-19, generic over the terms, the empty type made an implicit argument |
 | `LibLogRel/LogRelSig.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d`: `SigRedTyPack`, `SigRedTyAdequate`, `isLRPair` and the records `SigRedTm` and `SigRedTmEq`; moved from the copies in D2 and D2-W on 2026-10-19, generic over the terms, Σ, pairs and projections made implicit arguments, substitution and variables reached by instance resolution |
@@ -572,7 +573,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` |
 | `MLTTSigmaId/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end |
 | `MLTTSigmaId/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |
-| `MLTTSigmaId/LogicalRelation/ReductionLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, up to `redwfSubstTmEq` |
+| `MLTTSigmaId/LogicalRelation/ReductionLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, up to `redwfSubstTmEq`; since 2026-10-19 the lemmas are in `LibLogRel/LogRelReductionLemmas.v`, which this file re-exports, and `redSubstTmEq` is restated from it |
 | `MLTTSigmaId/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`, from `redFwd` to the end |
 | `MLTTSigmaId/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, importing `TransitivityConsequences` for the PER instance it uses |
 | `MLTTSigmaId/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
@@ -876,7 +877,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v` | adapted | `MLTTSigmaId/LogicalRelation/Neutral.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v` | ported | `MLTTSigmaId/LogicalRelation/InstKripke.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/ReductionLemmas.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/ReductionLemmas.v`, unchanged but for its imports; since 2026-10-19 the lemmas are in `LibLogRel/LogRelReductionLemmas.v`, as in D2 |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v` | adapted | `MLTTSigmaId/LogicalRelation/Reduction.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v` | adapted | `MLTTSigmaId/LogicalRelation/NormalRed.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Properties.v` | adapted | `MLTTSigmaId/LogicalRelation/Properties.v`, unchanged but for its imports |
