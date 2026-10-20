@@ -1199,6 +1199,18 @@ Notes.
   `boundary_tm_conv`, `boundary_tm`) rather than an induction on
   derivations, since Set-valued boundaries would need Set-valued
   injectivity, which the `Prop` relation cannot give.
+- D3's Dec is started, after D1's and D2's route: algorithmic typing
+  and typed algorithmic conversion, to be proved sound against the
+  declarative judgments and, through an algorithmic instance of the
+  generic interface, complete by the fundamental lemma. The judgments
+  are present (`AlgorithmicJudgments.v`, `AlgorithmicInstances.v`,
+  `AlgorithmicExamples.v`): D2's, with each universe `U l` compared by
+  its level, the decoding of a neutral code a neutral type compared by
+  its code, codes compared by their formers at their universe and
+  lifts of neutral codes as neutrals, and inference giving a code the
+  universe of its level and a lift the next. Their soundness, the
+  instance and the decision procedures remain, so the cell stays
+  `absent`.
 - D4's Spec is D3's judgments over a context that begins with
   `axioms n` (`MLTTUnivalence/Axioms.v`, `D4Context`): univalence and
   propositional resizing for each level up to `n`, as closed types of
