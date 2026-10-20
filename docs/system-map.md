@@ -452,8 +452,9 @@ Notes.
   computed by decisions. It departs from D2 also in substitution, by
   induction on derivations (decided 2026-10-19), and in soundness of
   algorithmic conversion, by uniqueness of types.
-- Dec is `absent`: completeness, the fundamental lemma at the
-  intermediate tag, and the decision procedures remain. That tag's
+- Dec is `absent`: completeness of algorithmic typing and the
+  decision procedures remain. Completeness of conversion is the
+  fundamental lemma at the intermediate tag, in `inhabited`. That tag's
   typing and reductions are `inhabited`, since D3's soundness is
   (decided 2026-10-20 by the batch that made it an instance). The
   checker needs a terminating recursion on a `Prop` measure (backlog,
