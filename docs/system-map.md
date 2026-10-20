@@ -681,3 +681,24 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- **D3's notes are over the map's "Notes" rule** (review of D3,
+  2026-10-20). D3's three notes in section 6 run to 24 lines, against
+  about 15, and the third, on Dec, explains proofs: how completeness
+  of conversion and of typing are proved, and how deep normalisation is
+  computed in `Type`, which the files' headers already say. They grew
+  past the rule with D3's Dec, after the trim of D3's notes. Fixing it
+  keeps section 6 readable as the map's rule asks; nothing builds on
+  the wording. Fix: cut the Dec note to its route and departures from
+  D2 (Dec's judgments and preconditions are `inhabited`, and the
+  intermediate tag's typing and reductions are too, decided
+  2026-10-20), so that D3's notes fit in about 15 lines; no `.v` file
+  changes.
+- **D3 keeps two lemmas that nothing uses** (review of D3,
+  2026-10-20). `neu_out_conv` in
+  `MLTTUniverses/Algorithmic/ConvTransitivityBasics.v` and
+  `dneu_red_whnf` in `MLTTUniverses/TypingProperties/DeepNormProperties.v`
+  were written here, have no counterpart in D2 or LogRel-Coq, and are
+  used nowhere in D3, D4 or the audit. Fixing it removes dead code that
+  a later reader would take for API. Nothing builds on them. Fix:
+  delete both; no headline statement changes.
