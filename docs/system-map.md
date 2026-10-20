@@ -648,3 +648,17 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The `Source:` lines of the 10 files of `Session/` cite Wadler,
+  Propositions as Sessions (ICFP 2012; JFP 24(2-3), 2014), Caires and
+  Pfenning (CONCUR 2010) and de Bruijn (Indagationes Mathematicae 34,
+  1972) without the version read or a section, theorem or page, as the
+  rule of 2026-10-20 in `docs/standards/licensing.md` asks of a header
+  a review reaches; nor do they say which of Wadler's two versions
+  each statement follows. Fixing it lets a reader check each credit
+  against the place in the work it names; every cell of the row
+  credits its statement to Wadler. Fix: read the works (download
+  Wadler's JFP version, or the ICFP one, and Caires and Pfenning),
+  add the version and the locator read to each `Source:` line and the
+  ledger rows, or mark a locator cited from memory with a backlog
+  line; header comments only, no statement changed.
