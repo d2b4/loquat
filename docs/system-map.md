@@ -240,7 +240,7 @@ Notes.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | present (ticks within the bound) | absent |
+| λ-calculus with a cost monad and step counting (`Cost/`) | present | present | present | present (weak, CBV, Tait) | present (canonicity) | present (ticks within the bound) | present (synthesis of patterns of types) |
 | Amortized resource analysis, linear potential (`AARA/`) | present | present | present | n/a | n/a | present (cost within the bound) | present (finite search over splits) |
 
 Notes.
@@ -262,10 +262,17 @@ Notes.
   lemma as in STLC: a closed term of type `TBool` reduces to `tru` or
   `fls` (`canonicity`), and executing a closed computation of type
   `TM n TBool` returns one of them after counting at most `n` steps
-  (`exec_canonicity`). Its Dec needs more than STLC's synthesis:
-  `T_sub` makes types not unique, so a checker must find bounds at
-  which the branches of `ite`, or an argument and its function's
-  domain, agree.
+  (`exec_canonicity`).
+- Cost's Dec: `T_sub` makes types not unique, at grades nested inside
+  a type as well as at the top, so the checker synthesizes a pattern,
+  a type whose grades are exact or bounded below, standing for all the
+  types of a term (`infer_sound`, `infer_complete`); the branches of
+  `ite` meet by intersecting patterns, and an argument must match its
+  function's annotated domain (`check_correct`, `has_type_dec`). Since
+  2026-10-20 `bind A t u` carries the type `A` of the value it binds,
+  as AARA's binders do: different bodies need different grades inside
+  `A`, so without the annotation a checker would solve constraints
+  between grades.
 - The second row follows the type system of Hoffmann, Aehlig and
   Hofmann, which attaches potentials to types.
 - AARA is first-order, after Hofmann and Jost: booleans, pairs and

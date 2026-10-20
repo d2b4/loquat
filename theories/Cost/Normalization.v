@@ -164,7 +164,7 @@ Proof.
     split; [typed G (ret t); exact Hsig |].
     split; [exists (ret v); split; [cong ret; exact Hv | now constructor] |].
     exists 0, v. split; [apply steps_execs; cong ret; exact Hv | auto].
-  - split; [typed G (bind t u); exact Hsig | split; [halts_value |]].
+  - split; [typed G (bind A t u); exact Hsig | split; [halts_value |]].
     destruct (IHt sigma Hsig) as (_ & _ & k & v & He & Hv & HRv).
     destruct (IHu _ (Red_subst_cons _ _ _ _ Hsig HRv))
       as (_ & _ & k' & w & He' & Hw & HRw).

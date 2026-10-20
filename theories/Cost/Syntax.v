@@ -25,8 +25,9 @@ Inductive ty : Type :=
 | TArr : ty -> ty -> ty
 | TM : nat -> ty -> ty.
 
-(** [ret t] returns [t] at no cost; [bind t u] runs [t] and passes its
-    result to [u] as index 0; [tick t] counts one step and runs [t]. *)
+(** [ret t] returns [t] at no cost; [bind A t u] runs [t] and passes
+    its result, of type [A], to [u] as index 0; [tick t] counts one step
+    and runs [t]. *)
 Inductive tm : Type :=
 | var : nat -> tm
 | lam : ty -> tm -> tm
@@ -35,7 +36,7 @@ Inductive tm : Type :=
 | fls : tm
 | ite : tm -> tm -> tm -> tm
 | ret : tm -> tm
-| bind : tm -> tm -> tm
+| bind : ty -> tm -> tm -> tm
 | tick : tm -> tm.
 
 (** * Renaming *)
@@ -55,7 +56,7 @@ Fixpoint ren (xi : nat -> nat) (t : tm) : tm :=
   | fls => fls
   | ite c t e => ite (ren xi c) (ren xi t) (ren xi e)
   | ret t => ret (ren xi t)
-  | bind t u => bind (ren xi t) (ren (up_ren xi) u)
+  | bind A t u => bind A (ren xi t) (ren (up_ren xi) u)
   | tick t => tick (ren xi t)
   end.
 
@@ -79,7 +80,7 @@ Fixpoint subst (sigma : nat -> tm) (t : tm) : tm :=
   | fls => fls
   | ite c t e => ite (subst sigma c) (subst sigma t) (subst sigma e)
   | ret t => ret (subst sigma t)
-  | bind t u => bind (subst sigma t) (subst (up sigma) u)
+  | bind A t u => bind A (subst sigma t) (subst (up sigma) u)
   | tick t => tick (subst sigma t)
   end.
 
@@ -111,6 +112,6 @@ Proof.
 Qed.
 
 Example subst1_example :
-  subst1 tru (bind (ret (var 0)) (tick (ret (var 1))))
-  = bind (ret tru) (tick (ret tru)).
+  subst1 tru (bind TBool (ret (var 0)) (tick (ret (var 1))))
+  = bind TBool (ret tru) (tick (ret tru)).
 Proof. reflexivity. Qed.

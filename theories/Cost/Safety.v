@@ -53,15 +53,15 @@ Proof.
     injection Heq as -> ->. eauto.
 Qed.
 
-Lemma bind_inv G t u T :
-  has_type G (bind t u) T -> exists p m n A B, T = TM p B /\ m + n <= p /\
+Lemma bind_inv G A t u T :
+  has_type G (bind A t u) T -> exists p m n B, T = TM p B /\ m + n <= p /\
     has_type G t (TM m A) /\ has_type (A :: G) u (TM n B).
 Proof.
-  intros H. remember (bind t u) as s eqn:E. revert t u E.
+  intros H. remember (bind A t u) as s eqn:E. revert t u E.
   induction H; intros t0 u0 E; try discriminate E.
-  - injection E as -> ->. exists (m + n), m, n, A, B. auto.
-  - destruct (IHhas_type _ _ E) as (p & m' & n' & A' & B & Heq & Hle & Ht & Hu).
-    injection Heq as <- <-. exists n, m', n', A', A. repeat split; auto. lia.
+  - injection E as -> -> ->. exists (m + n), m, n, B. auto.
+  - destruct (IHhas_type _ _ E) as (p & m' & n' & B & Heq & Hle & Ht & Hu).
+    injection Heq as <- <-. exists n, m', n', A0. repeat split; auto. lia.
 Qed.
 
 Lemma tick_inv G t T :
@@ -94,13 +94,13 @@ Theorem exec_preservation G t t' k n A :
   k <= n /\ has_type G t' (TM (n - k) A).
 Proof.
   intros Ht He. revert n A Ht.
-  induction He as [t t' Hs | v u Hv | k t t' u He IH | t]; intros n0 A0 Ht.
+  induction He as [t t' Hs | v A1 u Hv | k A1 t t' u He IH | t]; intros n0 A0 Ht.
   - split; [lia |]. rewrite Nat.sub_0_r. eapply preservation; eauto.
-  - apply bind_inv in Ht as (p & m & n & A & B & E & Hle & Ht & Hu).
+  - apply bind_inv in Ht as (p & m & n & B & E & Hle & Ht & Hu).
     injection E as -> ->. apply ret_inv in Ht as (p' & A' & E' & Hv').
     injection E' as -> ->. split; [lia |]. rewrite Nat.sub_0_r.
     eapply T_sub; [eapply typing_subst1; eauto | lia].
-  - apply bind_inv in Ht as (p & m & n & A & B & E & Hle & Ht & Hu).
+  - apply bind_inv in Ht as (p & m & n & B & E & Hle & Ht & Hu).
     injection E as -> ->. destruct (IH _ _ Ht) as [Hk Ht'].
     split; [lia |]. eapply T_sub; [eapply T_bind; eauto | lia].
   - apply tick_inv in Ht as (p & n & A & E & Hle & Ht).
@@ -116,7 +116,7 @@ Proof.
     try (apply lam_inv in Ht as [? [E _]]; injection E as ->; eauto; fail);
     try (apply bool_inv in Ht; [discriminate | auto]).
   - apply ret_inv in Ht as (? & ? & E & _). discriminate.
-  - apply bind_inv in Ht as (? & ? & ? & ? & ? & E & _). discriminate.
+  - apply bind_inv in Ht as (? & ? & ? & ? & E & _). discriminate.
   - apply tick_inv in Ht as (? & ? & ? & E & _). discriminate.
 Qed.
 
@@ -125,7 +125,7 @@ Proof.
   intros Ht Hv. destruct Hv; auto.
   - apply lam_inv in Ht as [? [E _]]. discriminate.
   - apply ret_inv in Ht as (? & ? & E & _). discriminate.
-  - apply bind_inv in Ht as (? & ? & ? & ? & ? & E & _). discriminate.
+  - apply bind_inv in Ht as (? & ? & ? & ? & E & _). discriminate.
   - apply tick_inv in Ht as (? & ? & ? & E & _). discriminate.
 Qed.
 
@@ -153,7 +153,7 @@ Qed.
 Theorem exec_progress t : forall n A, has_type [] t (TM n A) ->
   (exists v, t = ret v /\ value v) \/ exists k t', exec k t t'.
 Proof.
-  induction t; intros n0 A0 Ht;
+  induction t as [| | | | | | | C t1 IHt1 t2 IHt2 |]; intros n0 A0 Ht;
     (destruct (progress _ _ Ht) as [Hv | [t' Hs]];
      [| right; exists 0, t'; now apply E_pure]);
     try (inversion Hv; fail).
@@ -161,10 +161,10 @@ Proof.
   - apply bool_inv in Ht; [discriminate | auto].
   - apply bool_inv in Ht; [discriminate | auto].
   - inversion Hv; subst. left; eauto.
-  - right. apply bind_inv in Ht as (p & m & n' & A' & B & _ & _ & Ht & _).
+  - right. apply bind_inv in Ht as (p & m & n' & B & _ & _ & Ht & _).
     destruct (IHt1 _ _ Ht) as [[v [-> Hval]] | [k [t' He]]].
     + exists 0, (subst1 v t2). now apply E_bind_ret.
-    + exists k, (bind t' t2). now apply E_bind.
+    + exists k, (bind C t' t2). now apply E_bind.
   - right. exists 1, t. apply E_tick.
 Qed.
 

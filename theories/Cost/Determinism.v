@@ -50,7 +50,7 @@ Qed.
 (** A term that reduces purely executes only by that reduction. *)
 Lemma exec_step_det t t' k t'' : step t t' -> exec k t t'' -> k = 0 /\ t'' = t'.
 Proof.
-  intros Hs He. destruct He as [t0 t1 Hs' | v u Hv | k t0 t1 u He | t0].
+  intros Hs He. destruct He as [t0 t1 Hs' | v B u Hv | k B t0 t1 u He | t0].
   - split; [reflexivity | eapply step_deterministic; eauto].
   - inversion Hs.
   - inversion Hs.
@@ -89,7 +89,8 @@ Proof.
   eapply (execs_step 0 0); [apply E_pure; eassumption | auto].
 Qed.
 
-Lemma execs_bind k t t' u : execs k t t' -> execs k (bind t u) (bind t' u).
+Lemma execs_bind k A t t' u :
+  execs k t t' -> execs k (bind A t u) (bind A t' u).
 Proof.
   induction 1; [constructor | econstructor; [apply E_bind |]; eauto].
 Qed.

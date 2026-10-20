@@ -189,7 +189,7 @@ here on 2026-10-18, following the papers; no code adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `Cost/Syntax.v` | written | Moggi, I&C 1991; the annotated monad of Danielsson, POPL 2008; graded monads after Katsumata, POPL 2014 |
+| `Cost/Syntax.v` | written | Moggi, I&C 1991; the annotated monad of Danielsson, POPL 2008; graded monads after Katsumata, POPL 2014; `bind` carries the type it binds since 2026-10-20 |
 | `Cost/Typing.v` | written | Danielsson, POPL 2008 (annotations bound ticks, may be weakened); Pierce, TAPL ch. 9 |
 | `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008 |
@@ -198,6 +198,8 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types after Lindley and Stark, TLCA 2005 |
 | `Cost/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization), as in `STLC/Canonicity.v`; added 2026-10-20 |
+| `Cost/Patterns.v` | written | Patterns of types with grades exact or bounded below, and their intersection, in the part of the meet of Pierce, TAPL ch. 16; added 2026-10-20 |
+| `Cost/Checker.v` | written | Pierce, TAPL ch. 10 and 16 (synthesis, minimal types, the meet of conditional branches); added 2026-10-20 |
 
 ## AARA
 

@@ -50,7 +50,7 @@ Inductive has_type (G : ctx) : tm -> ty -> Prop :=
 | T_bind m n A B t u :
     has_type G t (TM m A) ->
     has_type (A :: G) u (TM n B) ->
-    has_type G (bind t u) (TM (m + n) B)
+    has_type G (bind A t u) (TM (m + n) B)
 | T_tick n A t :
     has_type G t (TM n A) ->
     has_type G (tick t) (TM (S n) A)
@@ -61,14 +61,14 @@ Inductive has_type (G : ctx) : tm -> ty -> Prop :=
 
 (** * Values and pure reduction *)
 
-(** A computation [bind t u] or [tick t] is a value: it is suspended
+(** A computation [bind A t u] or [tick t] is a value: it is suspended
     until it is executed. *)
 Inductive value : tm -> Prop :=
 | v_lam A t : value (lam A t)
 | v_tru : value tru
 | v_fls : value fls
 | v_ret v : value v -> value (ret v)
-| v_bind t u : value (bind t u)
+| v_bind A t u : value (bind A t u)
 | v_tick t : value (tick t).
 
 Inductive step : tm -> tm -> Prop :=
@@ -94,10 +94,10 @@ Inductive step : tm -> tm -> Prop :=
 Inductive exec : nat -> tm -> tm -> Prop :=
 | E_pure t t' :
     step t t' -> exec 0 t t'
-| E_bind_ret v u :
-    value v -> exec 0 (bind (ret v) u) (subst1 v u)
-| E_bind k t t' u :
-    exec k t t' -> exec k (bind t u) (bind t' u)
+| E_bind_ret v A u :
+    value v -> exec 0 (bind A (ret v) u) (subst1 v u)
+| E_bind k A t t' u :
+    exec k t t' -> exec k (bind A t u) (bind A t' u)
 | E_tick t :
     exec 1 (tick t) t.
 
@@ -111,7 +111,7 @@ Inductive execs : nat -> tm -> tm -> Prop :=
 
 (** Count one step, and then one more on one branch. *)
 Definition two_ticks : tm :=
-  bind (tick (ret tru)) (ite (var 0) (tick (ret fls)) (ret tru)).
+  bind TBool (tick (ret tru)) (ite (var 0) (tick (ret fls)) (ret tru)).
 
 Example two_ticks_typed : has_type [] two_ticks (TM 2 TBool).
 Proof.
