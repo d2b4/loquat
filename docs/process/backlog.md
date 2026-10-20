@@ -311,3 +311,16 @@ map leaves open. Remove a line when the work it names lands.
   - Bean (Kellison, Zielinski, Bindel and Hsu, PACMPL 9(PLDI), 2025), a
     graded type system for backward error with no mechanized soundness
     proof found: a candidate row beside NumFuzz, after the license gate.
+- 2026-10-20: the review of D3 found that D3's generic interface
+  (`MLTTUniverses/GenericTypingProperties.v`, `GenericTypingBundle.v`,
+  `GenericConsequences.v`, `GenericDeterminism.v` and
+  `GenericDerived.v`) restates what D2 now takes from `LibLogRel`: its
+  property classes are not split into the library's base classes and
+  their Σ and Id parts, `GenericDeterminism.v` restates the twelve
+  lemmas of `LibLogRel/GenericDeterminism.v`, `GenericConsequences.v`
+  ten of `RedTypeProperties.v` and `RedTermBaseProperties.v`, and
+  `GenericDerived.v` eight of `SigIdGenericDerived.v`. Extending the
+  deduplication to D3 takes several batches, starting with the classes;
+  by the owner decision of 2026-10-19 it ranks below D3's startable
+  cells, so the review records it here rather than as a coherence
+  defect.

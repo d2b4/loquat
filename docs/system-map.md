@@ -1356,4 +1356,37 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- **D3 states `isCode_whnf` twice** (review of D3, 2026-10-20).
+  `MLTTUniverses/Syntax/NormalForms.v` defines
+  `isCode_whnf t : isCode t -> whnf t`, a coercion and a `gen_typing`
+  hint, and `LogicalRelation/TransitivityCases.v` restates it in its
+  section as a lemma of the same name with an implicit argument, used
+  twice in the proof of `UCodeEq_trans`. Fixing it leaves one
+  statement and one name. What builds on it: the transitivity of the
+  universe's term relation, and through it D3's logical relation.
+  Fix: delete the local `isCode_whnf` of `TransitivityCases.v` and let
+  its two uses resolve to `NormalForms.v`'s, passing the term
+  explicitly or by the coercion.
+- **D3 keeps lemmas that nothing uses** (review of D3, 2026-10-20).
+  No file of D3 or D4 and no audit file uses `codeFam_wf` or
+  `codeKripkeElFam` (`LogicalRelation/Introductions/Codes.v`),
+  `URedTmEq_rel` (`LogicalRelation/Definition/Universe.v`),
+  `VCtxOk_wf` (`Validity/Escape.v`), `VTmEq_refl_l`
+  (`Fundamental/Definitions.v`), `lifts_add` or `lifts_ren`
+  (`Syntax/Lifts.v`); none is upstream API kept for symmetry with D2,
+  and `lifts_ren` is the general form of `lifts_wk`, proved again by
+  the same induction. Fixing it removes about 30 lines a reader must
+  check and, for the lifts, one of two proofs of one fact. What builds
+  on it: nothing, by the search. Fix: delete the six unused lemmas
+  other than `lifts_ren`, and prove `lifts_wk` from `lifts_ren`.
+- **D3's `Examples.v` is over the line guideline and splits by
+  subject** (review of D3, 2026-10-20). At 288 lines it holds D2's
+  examples (the D1 fragment, Σ and identity types, lines 22 to 194)
+  and D3's own (codes, decoding, lifts and their reductions and normal
+  forms, lines 196 to 288). Fixing it brings both parts under 250 lines
+  and puts D3's examples where a reader of the universes looks.
+  What builds on it: the audit's `Examples.ty_poly_id`,
+  `conv_el_lift` and `neu_conv_lift`. Fix: move the section
+  "Universes" into `MLTTUniverses/ExamplesUniverses.v` with its own
+  header and ledger row, and update the three audit lines, keeping
+  the statements.
