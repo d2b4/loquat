@@ -178,6 +178,12 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/ConvSymmetry.v` | adapted | `MLTTUniverses/Algorithmic/ConvSymmetry.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/ConvTransitivityBasics.v` | written | `MLTTUniverses/Algorithmic/ConvTransitivityBasics.v`, with a term conversion moved to a convertible context and retyped |
 | `MLTTTarget/Algorithmic/ConvTransitivity.v` | adapted | `MLTTUniverses/Algorithmic/ConvTransitivity.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/IntermediateData.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateData.v`, unchanged but for its imports |
+| `MLTTTarget/Algorithmic/IntermediateConv.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateConv.v`, with the fields of unit, booleans, sums and their codes; η for unit by weak-head normalisation |
+| `MLTTTarget/Algorithmic/IntermediateNeuStructural.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateNeuStructural.v`, unchanged but for its imports |
+| `MLTTTarget/Algorithmic/IntermediateNeu.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateNeu.v`, with the congruences of the eliminators of booleans and sums |
+| `MLTTTarget/Algorithmic/IntermediateTyping.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateTyping.v`, with the fields of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/IntermediateInstance.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateInstance.v`, with the fields of unit, booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

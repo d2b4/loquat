@@ -505,7 +505,8 @@ Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat.
 
 From Loquat.MLTTTarget.Algorithmic Require ConvProperties ConvWeakening
   TypingWeakening ConvSoundness TypingSoundness ConvConv ConvSymmetry
-  ConvTransitivity.
+  ConvTransitivity IntermediateConv IntermediateNeu IntermediateTyping
+  IntermediateInstance.
 
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -524,3 +525,11 @@ Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvConv.algo_conv_conv.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvSymmetry.algo_conv_retype.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvSymmetry.algo_conv_sym.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvTransitivity.algo_conv_trans.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTypeIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateConv.IntermediateConvProperties.ConvTermIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateNeu.IntermediateNeuProperties.ConvNeuIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.WfCtxIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.WfTypeIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.TypingIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTypeIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTermIntProperties.
