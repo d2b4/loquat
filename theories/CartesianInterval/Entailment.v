@@ -94,6 +94,11 @@ Proof.
   exact (T Hrs).
 Qed.
 
+(** A dimension term equal to both endpoints entails [0 = 1]. *)
+Lemma entails_bot01 psi r :
+  entails psi (ceq r d0) -> entails psi (ceq r d1) -> entails psi cbot.
+Proof. intros H0 H1; exact (E_transport psi (ceq (dvar 0) d1) r d0 H0 H1). Qed.
+
 (** * Examples *)
 
 (** The left side of a square lies in its left and top sides:

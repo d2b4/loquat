@@ -2,8 +2,10 @@
     whose variables a list of cofibrations entails equal to its image
     (Unify.v's [entails_unifier]) fixes every valuation that satisfies
     the list, makes each cofibration equivalent to its image, survives
-    extension and a binder of a dimension; a consistent equation has
-    one that makes it hold; and the empty list is below every list.
+    extension and a binder of a dimension; one that sends a variable to
+    a term the list entails equal to it, and fixes the others, is one;
+    a consistent equation has one that makes it hold; and the empty
+    list is below every list.
     Judgments under cofibrations are recovered from their instance at
     such a unifier in C1b and C1c (their DimConv.v and CtxConv.v).
 
@@ -13,10 +15,11 @@
     published version, §2.3 (dimension substitution, p. 436) and §2.5
     (equality reflection, pp. 440–441), and Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
-    Moved from C1b's DimConv.v, CtxConv.v and NormalSystems.v
-    (CartesianPaths) so that C1c states them once with C1b. Entailment
-    of a cofibration and of its image is transported through the
-    completeness of entailment for the cube model (Decision.v).
+    Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v and
+    NormalSystems.v (CartesianPaths) so that C1c states them once with
+    C1b. Entailment of a cofibration and of its image is transported
+    through the completeness of entailment for the cube model
+    (Decision.v).
 
     System: CartesianInterval. Layer: syntactic metatheory.
     Dependencies: CartesianInterval.Decision,
@@ -67,6 +70,22 @@ Qed.
 
 Lemma cof_le_nil psi : cof_le psi [].
 Proof. intros c []. Qed.
+
+(** * Unifiers that pin one variable *)
+
+(** Give index 1 the value [c], and fix the others. *)
+Definition dpin1 (c : dim) (n : nat) : dim :=
+  match n with 1 => c | n => dvar n end.
+
+Lemma unifier_pin1 psi c :
+  entails psi (ceq (dvar 1) c) -> entails_unifier psi (dpin1 c).
+Proof.
+  intros H [|[|k]]; simpl; [apply Entailment.E_refl | exact H | apply Entailment.E_refl].
+Qed.
+
+Lemma unifier_pin0 psi c :
+  entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).
+Proof. intros H [|k]; simpl; [exact H | apply Entailment.E_refl]. Qed.
 
 (** * The unifier of an equation *)
 

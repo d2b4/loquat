@@ -140,6 +140,9 @@ Proof. intros c Hc; now apply E_hyp. Qed.
 Lemma cof_le_incl phi psi : incl phi psi -> cof_le psi phi.
 Proof. intros H c Hc; apply E_hyp; auto. Qed.
 
+Lemma incl_cons2 {X} (l m : list X) x y : incl l m -> incl l (x :: y :: m).
+Proof. intros H z Hz; right; right; auto. Qed.
+
 Lemma entails_le phi psi a : entails phi a -> cof_le psi phi -> entails psi a.
 Proof. intros H Hle; exact (entails_cut_all _ _ H _ Hle). Qed.
 

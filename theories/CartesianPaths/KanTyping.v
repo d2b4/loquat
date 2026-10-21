@@ -66,20 +66,6 @@ Ltac dext :=
         | etransitivity; [symmetry; apply dsubst_id | apply dsubst_ext; intros [|?]; reflexivity]
         | etransitivity; [| apply dsubst_id]; apply dsubst_ext; intros [|?]; reflexivity].
 
-(** Give index 1 the value [c], and fix the others. *)
-Definition dpin1 (c : dim) (n : nat) : dim :=
-  match n with 1 => c | n => dvar n end.
-
-Lemma unifier_pin1 psi c :
-  entails psi (ceq (dvar 1) c) -> entails_unifier psi (dpin1 c).
-Proof.
-  intros H [|[|k]]; simpl; [apply Entailment.E_refl | exact H | apply Entailment.E_refl].
-Qed.
-
-Lemma unifier_pin0 psi c :
-  entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).
-Proof. intros H [|k]; simpl; [exact H | apply Entailment.E_refl]. Qed.
-
 Lemma ctx_dsubst_shift1 sigma rho phi Gamma :
   (forall n, sigma (S n) = rho n) ->
   map (csubst sigma) (cshift_ctx phi) = map (csubst rho) phi /\

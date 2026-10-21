@@ -390,3 +390,7 @@ identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverse
 
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more
+
+# C1b and C1c, top level (2): C1c's terms add Π and Σ to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C1c's KanSystems, DimConv and KanTyping.
+identical theories/CartesianPaths/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v  imports C1c's KanTyping
+identical theories/CartesianPaths/KanTyping.v theories/CartesianPiSigma/KanTyping.v  imports C1c's KanSystems and DimConv

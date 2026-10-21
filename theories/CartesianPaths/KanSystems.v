@@ -28,13 +28,6 @@ Import ListNotations.
 (** Close an entailment by a hypothesis. *)
 Ltac hyp := apply E_hyp; simpl; tauto.
 
-Lemma incl_cons2 {X} (l m : list X) x y : incl l m -> incl l (x :: y :: m).
-Proof. intros H z Hz; right; right; auto. Qed.
-
-Lemma entails_bot01 psi r :
-  entails psi (ceq r d0) -> entails psi (ceq r d1) -> entails psi cbot.
-Proof. intros H0 H1; exact (Entailment.E_transport psi (ceq (dvar 0) d1) r d0 H0 H1). Qed.
-
 Lemma has_ty_incl phi psi Gamma t A :
   has_ty phi Gamma t A -> incl phi psi -> has_ty psi Gamma t A.
 Proof. intros H Hi; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H); now apply cof_le_incl. Qed.
