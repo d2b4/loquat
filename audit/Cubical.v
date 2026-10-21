@@ -241,6 +241,17 @@ From Loquat.CartesianPaths Require GluingCom.
 
 Print Assumptions Loquat.CartesianPaths.GluingCom.rglue_com.
 
+From Loquat.CartesianPaths Require GluingFundamental Decision.
+
+Print Assumptions Loquat.CartesianPaths.GluingFundamental.glue_fundamental.
+Print Assumptions Loquat.CartesianPaths.GluingFundamental.glue_env_env.
+Print Assumptions Loquat.CartesianPaths.Decision.norm_sound.
+Print Assumptions Loquat.CartesianPaths.Decision.normty_sound.
+Print Assumptions Loquat.CartesianPaths.Decision.tm_eq_norm.
+Print Assumptions Loquat.CartesianPaths.Decision.ty_eq_normty.
+Print Assumptions Loquat.CartesianPaths.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianPaths.Decision.ty_eq_dec.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

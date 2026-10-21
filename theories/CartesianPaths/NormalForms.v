@@ -131,9 +131,6 @@ Proof. intros H; now apply normal_ren. Qed.
 
 (** * Deciding the side conditions of a neutral [com] *)
 
-Lemma dim_eq_dec (r s : dim) : {r = s} + {r <> s}.
-Proof. decide equality; apply PeanoNat.Nat.eq_dec. Qed.
-
 Lemma sys_const_dec c T :
   (forall n, {n = c} + {n <> c}) -> {sys_const c T} + {~ sys_const c T}.
 Proof.

@@ -16,12 +16,13 @@
 
     System: CartesianPaths_SNe. Layer: algorithms.
     Dependencies: CartesianPaths_SNe.Idempotence,
-    CartesianPaths_SNe.Normalization, Stdlib.
+    CartesianPaths_SNe.Normalization, CartesianPaths.SyntaxDec, Stdlib.
 
     License: MIT. *)
 
-From Stdlib Require Import List PeanoNat.
+From Stdlib Require Import List.
 From Loquat.CartesianPaths_SNe Require Export Idempotence Normalization.
+From Loquat.CartesianPaths Require Import SyntaxDec.
 Import ListNotations.
 
 (** * Soundness *)
@@ -39,21 +40,6 @@ Proof.
   rewrite (completeness_ty _ _ _ HAN), normty_nf; auto.
   apply (proj1 (proj2 (proj2 (proj2 judg_wsh))) _ _ _ HAN).
 Qed.
-
-(** * Equality of syntax *)
-
-Definition dim_dec (r s : dim) : {r = s} + {r <> s}.
-Proof. decide equality; apply Nat.eq_dec. Defined. (* computes: a decider, run by reduction *)
-
-Definition cof_dec (a b : cof) : {a = b} + {a <> b}.
-Proof. decide equality; apply dim_dec. Defined. (* computes: a decider, run by reduction *)
-
-Fixpoint ty_dec (A B : ty) {struct A} : {A = B} + {A <> B}
-with tm_dec (t u : tm) {struct t} : {t = u} + {t <> u}.
-Proof.
-  - decide equality.
-  - decide equality; first [apply Nat.eq_dec | apply dim_dec | apply cof_dec].
-Defined. (* computes: a decider, run by reduction *)
 
 (** * Decision of equality *)
 

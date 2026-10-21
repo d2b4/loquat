@@ -23,7 +23,7 @@
     System: CartesianPaths. Layer: semantic metatheory.
     Dependencies: CartesianPaths.NormalSystems,
     CartesianPaths.ComPathTyping, CartesianPaths.KanComputability,
-    CartesianInterval.Decision,
+    CartesianPaths.SyntaxDec, CartesianInterval.Decision,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
@@ -31,7 +31,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Semantics Stability Decision.
 From Loquat.CartesianPaths Require Export NormalSystems ComPathTyping.
-From Loquat.CartesianPaths Require Import KanComputability.
+From Loquat.CartesianPaths Require Import KanComputability SyntaxDec.
 Import ListNotations.
 
 (** * [com] at [bool], at one stage *)
@@ -45,7 +45,7 @@ Proof.
   pose proof (has_ty_kan _ _ _ _ _ _ _ _ HK) as Hcom; change (ty_dsubst1 r' TBool) with TBool in Hcom.
   destruct HK as (_ & Ht & _ & Htb); cbn [cshift_ctx map] in Ht.
   destruct (ocomp_bool_nf _ _ Hb) as (nb & Hnb & Hbnb).
-  destruct (dim_eq_dec r r') as [<- | Hr].
+  destruct (dim_dec r r') as [<- | Hr].
   - (* The boundary: [com] is its base. *)
     exists nb; split; [exact Hnb |].
     apply E_trans with b; [| exact Hbnb].

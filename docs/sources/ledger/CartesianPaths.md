@@ -93,6 +93,9 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingComBool.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `OpenKan.v`'s `com_bool_nf` and the induction over faces of `NormalSystems.v`'s `sys_build`: the gluing of `com` at `bool`, with a stuck `com`'s tube the system of its readings at the unifiers of its faces |
 | `CartesianPaths/GluingCom.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case of path types of `OpenKan.v`'s `ocomp_com` and the cases of the tube of its `com_path_tube_ocomp`: the gluing of `com` at every shape, at one stage, by induction on the shape |
 | `CartesianPaths/GluingSemCom.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the premises of `NbeSemCom.v`'s `fund_T_com`: the gluing rule of `com`, from `GluingCom.v`'s `rglue_com` at each stage under the direction of composition |
+| `CartesianPaths/GluingFundamental.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), as `NbeFundamental.v` |
+| `CartesianPaths/Decision.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, soundness, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
+| `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
