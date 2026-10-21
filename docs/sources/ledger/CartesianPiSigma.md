@@ -80,6 +80,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPi.v` |
 | `CartesianPiSigma/ClosedSubst.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17); C1c's `OpenSubst.v` and `OpenInstances.v` |
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
+| `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17); C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
+| `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
