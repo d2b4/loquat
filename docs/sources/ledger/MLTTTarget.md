@@ -154,7 +154,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/SubstitutionConv.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionConv.v`, unchanged but for its imports |
 | `MLTTTarget/TypingProperties/TypeConstructors.v` | adapted | `MLTTUniverses/TypingProperties/TypeConstructors.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/TypingProperties/Boundary.v` | written | `MLTTUniverses/TypingProperties/Boundary.v`, unchanged but for its imports |
-| `MLTTTarget/TypingProperties/SubjectReduction.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v`, with the cases of booleans, sums and their codes |
+| `MLTTTarget/TypingProperties/SubjectReduction.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v` up to its section on many steps, with the cases of booleans, sums and their codes |
+| `MLTTTarget/TypingProperties/SubjectReductionSteps.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v`, its section on many steps, unchanged |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

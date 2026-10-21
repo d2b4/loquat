@@ -540,15 +540,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `MLTTTarget/TypingProperties/SubjectReduction.v` has 305 lines,
-  over the 250-line guideline (`check_standards.py` warns), since the
-  batch at `245698b` added the cases of booleans, sums and their codes
-  to D3's 249-line file. D5's fundamental lemma split its new cases
-  into `CasesUnitBool.v` and `CasesSum.v` for the same reason. Fixing
-  it keeps D5's files the size the standards ask for. Builds on it:
-  nothing yet; D5's Norm and Dec will import it. Fix: move the
-  many-step theorems and their corollaries (`subject_reduction`,
-  `subject_reduction_type`, the raw forms and the example) into a new
-  `TypingProperties/SubjectReductionSteps.v`, with a ledger row, and
-  their names updated in `audit/Dependent.v` and `audit/cells.txt`.
