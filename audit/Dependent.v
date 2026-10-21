@@ -640,6 +640,14 @@ Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
 
+From Loquat.MLTTTarget.LogicalRelation Require Examples.
+
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Definition.Def.LogRelBelow_lt.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_U0.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_arr_nat.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_sum_bool_unit.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_inl_true.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

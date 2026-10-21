@@ -268,8 +268,7 @@ identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTUniverses/Sy
 # D2 and D5, AutoSubst/ (1): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's AutoSubst/Ast and AutoSubst/AstCompSubst.
 identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTTarget/AutoSubst/AstNotations.v  imports D2's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstCompSubst and more
 
-# D2 and D5, Syntax/ (3): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/NormalFormsRen.
-identical theories/MLTTSigmaId/Syntax/All.v theories/MLTTTarget/Syntax/All.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
+# D2 and D5, Syntax/ (2): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's Notations, AutoSubst/Extra and Syntax/Context.
 identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTTarget/Syntax/Weakening.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
 identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTTarget/Syntax/WeakeningSimpl.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
 
@@ -284,6 +283,20 @@ identical theories/MLTTTarget/GenericTyping.v theories/MLTTUniverses/GenericTypi
 
 # D3 and D5, AutoSubst/ (1): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/AstNotations.
 identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst/Extra.v  imports D5's AutoSubst/AstNotations
+
+# D3 and D5, LogicalRelation/Definition/ (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and GenericAll.
+identical theories/MLTTTarget/LogicalRelation/Definition/Empty.v theories/MLTTUniverses/LogicalRelation/Definition/Empty.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Id.v theories/MLTTUniverses/LogicalRelation/Definition/Id.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Nat.v theories/MLTTUniverses/LogicalRelation/Definition/Nat.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Neutral.v theories/MLTTUniverses/LogicalRelation/Definition/Neutral.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Pi.v theories/MLTTUniverses/LogicalRelation/Definition/Pi.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Prelude.v theories/MLTTUniverses/LogicalRelation/Definition/Prelude.v  imports D5's Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Sig.v theories/MLTTUniverses/LogicalRelation/Definition/Sig.v  imports D5's GenericAll, LogicalRelation/Definition/Pi, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Universe.v theories/MLTTUniverses/LogicalRelation/Definition/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Prelude, Syntax/All
+
+# D3 and D5, Syntax/ (2): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/Extra.
+identical theories/MLTTTarget/Syntax/All.v theories/MLTTUniverses/Syntax/All.v  imports D5's AutoSubst/Extra, Notations, Syntax/Context and more
+identical theories/MLTTTarget/Syntax/Lifts.v theories/MLTTUniverses/Syntax/Lifts.v  imports D5's AutoSubst/Extra, Syntax/Context, Syntax/NormalForms and more
 
 # D3 and D5, TypingProperties/ (4): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and DeclarativeInstances.
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more

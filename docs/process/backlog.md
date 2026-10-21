@@ -13,6 +13,13 @@ of 2026-10-20).
   4 and 5); C1b's started work pauses until then. A D4 or D5 cell that
   needs a decision the owner has not made is blocked, and gets a dated
   line here rather than a choice made for the owner.
+- 2026-10-20: D4's Cons is blocked on an owner decision. D3's
+  consistency is about the empty context, and D4's judgments hold in a
+  context of univalence and resizing, so consistency there needs a
+  model in which both hold (cubical or simplicial sets, or a
+  translation into the cubical branch once C2 has univalence as a
+  theorem); none is formalized here, and choosing the route is the
+  owner's.
 - 2026-10-20: NumFuzz's Dec is blocked on an owner decision. A
   checker sound and complete for the typing of `NumFuzz/Typing.v`
   needs the type of each injection's other summand, which the syntax
@@ -174,12 +181,13 @@ of 2026-10-20).
   with D2-W (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
   `LogicalRelation/`, `LogicalRelation/Introductions/`, `Syntax/`,
   `TypingProperties/`, `Validity/`, `Validity/Introductions/`); D1 with
-  D3 (top level, `Syntax/`, `TypingProperties/`) and with D4 (top level,
+  D3 (top level, `Syntax/`, `TypingProperties/`) and with D5 (top level,
   `Syntax/`); D2 with D2-W (top level, `Algorithmic/`, `AutoSubst/`,
   `Checker/`, `Fundamental/`, `LogicalRelation/` and its `Definition/`
   and `Introductions/`, `Syntax/`, `TypingProperties/`,
-  `Validity/Introductions/`); D2 with D3 and with D4 (`AutoSubst/`,
-  `Syntax/`); D3 with D4 (top level, `AutoSubst/`,
-  `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
+  `Validity/Introductions/`); D2 with D3 and with D5 (`AutoSubst/`,
+  `Syntax/`); D3 with D5 (top level, `AutoSubst/`,
+  `LogicalRelation/Definition/`, `Syntax/`, `TypingProperties/`); D4
+  with D5 (`AxiomsTyping.v`). The syntax
   groups come first, since every other group reaches the terms through
   `Syntax/All`.

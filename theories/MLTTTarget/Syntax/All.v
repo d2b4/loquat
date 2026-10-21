@@ -18,4 +18,4 @@ From Loquat.LibLogRel Require Export Utils Tactics.
 From Loquat.MLTTTarget Require Export Notations.
 From Loquat.MLTTTarget.Syntax Require Export Context NormalForms
   NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl
-  WeakeningLemmas UntypedReduction UntypedReductionLemmas.
+  WeakeningLemmas UntypedReduction UntypedReductionLemmas Lifts.

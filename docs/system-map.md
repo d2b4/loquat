@@ -328,7 +328,8 @@ Notes.
   be stuck on an axiom, as the centre of univalence is. Cons is
   `absent`: D3's is about the empty context, and
   consistency with univalence needs a model, which nobody has
-  formalized here.
+  formalized here; it is blocked on the owner's choice of route
+  (backlog, 2026-10-20).
 - D5 is D3 restated in `MLTTTarget/` (ledger file `MLTTTarget.md`) with
   unit (with η, no eliminator), booleans and binary sums, each with a
   code in every universe, over D4's context of axioms restated over
@@ -339,6 +340,9 @@ Notes.
   derivations, with the cases of unit, booleans and sums; functionality
   in convertible substitutions, which D3 proves with its logical
   relation, waits on D5's. Its Safe, Norm, Cons and Dec can start.
+- D5's logical relation is D3's with cases for unit, booleans and
+  sums; a sum's summands are related in the sum's context only, as an
+  identity type's carrier is.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.

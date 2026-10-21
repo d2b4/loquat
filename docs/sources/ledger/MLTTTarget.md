@@ -34,6 +34,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Syntax/WeakeningLemmas.v` | adapted | `MLTTUniverses/Syntax/WeakeningLemmas.v`, from the same file; `wk_boolElim` and `wk_sumElim` written here |
 | `MLTTTarget/Syntax/UntypedReduction.v` | adapted | `MLTTUniverses/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d` [6] |
 | `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here |
+| `MLTTTarget/Syntax/Lifts.v` | written | `MLTTUniverses/Syntax/Lifts.v`, unchanged but for its imports |
 | `MLTTTarget/Syntax/All.v` | adapted | `MLTTUniverses/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTTarget/DeclarativeTyping.v` | adapted | `MLTTUniverses/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [7] |
 | `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file [8] |
@@ -64,6 +65,19 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface |
 | `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
+| `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Universe.v` | written | `MLTTUniverses/LogicalRelation/Definition/Universe.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Definition/Neutral.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Pi.v` | written | `MLTTUniverses/LogicalRelation/Definition/Pi.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Sig.v` | written | `MLTTUniverses/LogicalRelation/Definition/Sig.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Nat.v` | written | `MLTTUniverses/LogicalRelation/Definition/Nat.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Empty.v` | written | `MLTTUniverses/LogicalRelation/Definition/Empty.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Id.v` | written | `MLTTUniverses/LogicalRelation/Definition/Id.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Unit.v` | written | The unit type's case, in the form of `MLTTTarget/LogicalRelation/Definition/Empty.v`, each side reducible on its own since unit has η |
+| `MLTTTarget/LogicalRelation/Definition/Bool.v` | written | The booleans' case, in the form of `MLTTTarget/LogicalRelation/Definition/Nat.v` with no recursive case |
+| `MLTTTarget/LogicalRelation/Definition/Sum.v` | written | The sums' case, in the form of `MLTTTarget/LogicalRelation/Definition/Id.v`, with the summands' relations as parameters |
+| `MLTTTarget/LogicalRelation/Definition/Def.v` | written | `MLTTUniverses/LogicalRelation/Definition/Def.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Examples.v` | written | Two of the examples of `MLTTUniverses/LogicalRelation/Examples.v`, and a sum of the booleans and unit with a left injection into it |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
