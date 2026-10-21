@@ -18,7 +18,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451) [1] |
 | `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.13 |
 | `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus |
-| `CartesianPaths/SyntaxDimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); the laws C1b and C1b-SNe each stated; σ-calculus |
+| `CartesianPaths/SyntaxDimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); the laws C1b and C1b-SNe each stated, and `Checker.v`'s lookup of variables; σ-calculus |
 | `CartesianPaths/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
 | `CartesianPaths/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `CartesianPaths/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) |

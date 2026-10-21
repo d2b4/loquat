@@ -85,6 +85,10 @@ is open:
 - C1b's computation rule for `com` at path types.
 
 C1b-SNe's Dec is partial: it decides equality, not yet typing.
+Typing was decided later (2026-10-21) by a bidirectional checker after
+C1b's, which compares types by these normal forms; it recurses on fuel,
+since the motive of C1b-SNe's non-dependent `if` is recovered by a
+substitution and is not a subterm.
 
 C1b's Dec later took its soundness from a gluing model instead of from
 Norm and idempotence (the reason is in `CartesianPaths/Gluing.v`'s

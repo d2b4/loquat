@@ -285,7 +285,7 @@ Print Assumptions Loquat.CartesianPaths.CheckerDecision.typable_dec.
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
   Normalization Completeness Idempotence Decision SubjectReduction
-  Canonicity.
+  Canonicity CheckerSound CheckerComplete CheckerDecision.
 
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_ren.
@@ -313,3 +313,15 @@ Print Assumptions Loquat.CartesianPaths_SNe.Decision.tm_eq_norm.
 Print Assumptions Loquat.CartesianPaths_SNe.Decision.ty_eq_normty.
 Print Assumptions Loquat.CartesianPaths_SNe.Decision.tm_eq_dec.
 Print Assumptions Loquat.CartesianPaths_SNe.Decision.ty_eq_dec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerSound.checker_sound_k.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerComplete.has_ty_inv.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerComplete.checker_complete_k.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.check_ctx_spec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.check_ty_spec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.check_spec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerSound.infer_sound.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.infer_complete.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.

@@ -28,26 +28,6 @@ From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianPaths Require Export SplitCheck.
 Import ListNotations.
 
-(** * Variables *)
-
-Fixpoint lookup (Gamma : list ty) (n : nat) : option ty :=
-  match Gamma, n with
-  | A :: _, 0 => Some (ty_ren S A)
-  | _ :: Gamma, S m => option_map (ty_ren S) (lookup Gamma m)
-  | [], _ => None
-  end.
-
-Lemma lookup_in_ctx Gamma n A : lookup Gamma n = Some A <-> in_ctx Gamma n A.
-Proof.
-  revert n A; induction Gamma as [| B Gamma IH]; intros [| n] A; simpl; split; intros H;
-    try discriminate; try (inversion H; fail).
-  - injection H as <-; constructor.
-  - inversion H; subst; reflexivity.
-  - destruct (lookup Gamma n) as [C |] eqn:E; [| discriminate].
-    injection H as <-; constructor; now apply IH.
-  - inversion H; subst; apply IH in H4; now rewrite H4.
-Qed.
-
 (** * The checker *)
 
 Definition ok (o : option ty) : bool :=

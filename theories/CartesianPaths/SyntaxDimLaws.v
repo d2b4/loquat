@@ -10,8 +10,8 @@
     Computer Science 31, 2021, published version, §2.3 (dimension
     substitution and its composition law, p. 436), and §2.6 for
     contexts and renamings; gathered from C1b's Typing.v,
-    Computability.v, DimLaws.v, Induction.v, DimStability.v and
-    Renaming.v and C1b-SNe's copies of them.
+    Computability.v, DimLaws.v, Induction.v, DimStability.v,
+    Renaming.v and Checker.v and C1b-SNe's copies of them.
 
     System: CartesianPaths. Layer: syntax.
     Dependencies: CartesianPaths.SyntaxLaws, Stdlib.
@@ -30,6 +30,26 @@ Inductive in_ctx : list ty -> nat -> ty -> Prop :=
 | in_here Gamma A : in_ctx (A :: Gamma) 0 (ty_ren S A)
 | in_there Gamma A B n :
     in_ctx Gamma n A -> in_ctx (B :: Gamma) (S n) (ty_ren S A).
+
+(** The type of variable [n] in [Γ], as [in_ctx] gives it, for the
+    checkers of C1b and C1b-SNe. *)
+Fixpoint lookup (Gamma : list ty) (n : nat) : option ty :=
+  match Gamma, n with
+  | A :: _, 0 => Some (ty_ren S A)
+  | _ :: Gamma, S m => option_map (ty_ren S) (lookup Gamma m)
+  | [], _ => None
+  end.
+
+Lemma lookup_in_ctx Gamma n A : lookup Gamma n = Some A <-> in_ctx Gamma n A.
+Proof.
+  revert n A; induction Gamma as [| B Gamma IH]; intros [| n] A; simpl; split; intros H;
+    try discriminate; try (inversion H; fail).
+  - injection H as <-; constructor.
+  - inversion H; subst; reflexivity.
+  - destruct (lookup Gamma n) as [C |] eqn:E; [| discriminate].
+    injection H as <-; constructor; now apply IH.
+  - inversion H; subst; apply IH in H4; now rewrite H4.
+Qed.
 
 (** Weaken the types of a context by one dimension variable, to go
     under a binder of a dimension. *)

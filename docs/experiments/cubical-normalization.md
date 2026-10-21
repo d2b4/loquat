@@ -165,3 +165,13 @@ forms of a term's instances, one per face of its hypotheses, into a
 normal tree; uniqueness of normal forms is still open. The dependent `if`
 brought substitution of terms back, as expected: the fundamental lemma
 quantifies over substitutions whose values are computable.
+
+## C1b-SNe's other properties
+
+C1b-SNe later reached every property of C1b's row (2026-10-21, three
+batches): Safe by Huber's typed weak-head reduction restricted to the
+fragment, Cons from its normalization and decision of equality instead
+of C1b's model over two points (no neutral form is typed without term
+variables, and `true` and `false` have different normal forms), and
+Dec by a checker after C1b's. None of them needed the stabilized
+neutrals beyond what Norm and Dec already gave.
