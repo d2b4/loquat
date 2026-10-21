@@ -22,10 +22,6 @@ From Loquat.Session Require Import Syntax Typing Contexts Renaming Safety
 
 (** * Renamings compose *)
 
-Lemma up_ren_comp xi zeta x :
-  up_ren xi (up_ren zeta x) = up_ren (fun y => xi (zeta y)) x.
-Proof. destruct x; reflexivity. Qed.
-
 Lemma ren_comp P : forall xi zeta,
   ren xi (ren zeta P) = ren (fun x => xi (zeta x)) P.
 Proof.

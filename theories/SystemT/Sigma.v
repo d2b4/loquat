@@ -19,11 +19,6 @@ From Loquat.SystemT Require Import Syntax.
 
 (** * Renaming after renaming *)
 
-Lemma up_ren_ren xi zeta rho :
-  (forall x, xi (zeta x) = rho x) ->
-  forall x, up_ren xi (up_ren zeta x) = up_ren rho x.
-Proof. intros H [|n]; simpl; congruence. Qed.
-
 Lemma ren_ren_ext t : forall xi zeta rho,
   (forall x, xi (zeta x) = rho x) -> ren xi (ren zeta t) = ren rho t.
 Proof.

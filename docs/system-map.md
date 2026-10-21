@@ -548,16 +548,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Two laws of `LibRen`'s `up_ren` alone are stated in the systems
-  rather than in `LibRen/Renamings.v`: `up_ren_ren`, its pointwise
-  composition law, in the `Sigma.v` of SystemT, Linear, Graded, Fuzz,
-  NumFuzz and Cost, six times verbatim; and `up_ren_comp`, its
-  composition law, in C1b's and C1c's `SyntaxLaws.v` and in
-  `Session/RenamingSteps.v` (moved here from the backlog). Fixing it states
-  each once, beside `up_ren_ext`, for every later system over
-  `LibRen`. Builds on it: those nine files and the files that use the
-  laws (each row's `Sigma.v` proofs, C1c's `OpenComputability.v`).
-  Fix: add both laws to `LibRen/Renamings.v` and delete the nine
-  copies; `LibLogRel`'s `up_ren_ren` is over
-  AutoSubst's own `up_ren` and stays.

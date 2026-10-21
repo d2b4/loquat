@@ -117,10 +117,6 @@ Qed.
 Definition ty_ren_ext A := proj1 ren_ext_all A.
 Definition tm_ren_ext t := proj2 ren_ext_all t.
 
-Lemma up_ren_comp xi zeta n :
-  up_ren xi (up_ren zeta n) = up_ren (fun m => xi (zeta m)) n.
-Proof. now destruct n. Qed.
-
 Lemma ren_comp_all :
   (forall A xi zeta, ty_ren xi (ty_ren zeta A) = ty_ren (fun n => xi (zeta n)) A) /\
   (forall t xi zeta, tm_ren xi (tm_ren zeta t) = tm_ren (fun n => xi (zeta n)) t).
