@@ -548,14 +548,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's laws of its term syntax sit in semantic files, while their
-  sibling laws for types sit in `ContextLaws.v`: `tm_ren_id` in
-  `CartesianPiSigma/OpenKanPi.v` (beside `ty_ren_id`'s use) and
-  `tm_dsubst_dscons_dshift` in `CartesianPiSigma/TypingInversion.v`;
-  C1b likewise keeps `tm_dsubst_dscons_dshift` in
-  `CartesianPaths/OpenFundamental.v`, while `ty_dsubst_dscons_dshift`
-  is in `SyntaxDimLaws.v`. A later file that needs one must import an
-  unrelated file or restate it, as the coming Norm and Dec files may.
-  Fix: move each beside its type sibling (C1c's `ContextLaws.v`, C1b's
-  `SyntaxDimLaws.v`), keeping names and statements.

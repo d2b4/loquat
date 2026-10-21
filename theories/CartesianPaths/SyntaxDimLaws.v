@@ -122,6 +122,10 @@ Lemma ty_dsubst_dscons_dshift r rho A :
   ty_dsubst (dscons r rho) (ty_dshift A) = ty_dsubst rho A.
 Proof. unfold ty_dshift; rewrite ty_dsubst_comp; now apply ty_dsubst_ext. Qed.
 
+Lemma tm_dsubst_dscons_dshift r rho t :
+  tm_dsubst (dscons r rho) (tm_dshift t) = tm_dsubst rho t.
+Proof. unfold tm_dshift; rewrite tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
+
 (** * Contexts under a substitution of dimensions *)
 
 Lemma dctx_comp sigma tau Gamma :

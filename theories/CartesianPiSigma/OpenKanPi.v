@@ -42,9 +42,6 @@ Qed.
 
 (** * Application and renaming *)
 
-Lemma tm_ren_id u : tm_ren (fun n => n) u = u.
-Proof. rewrite <- (tm_subst_id (tm_ren _ u)), tm_subst_ren; apply tm_subst_id. Qed.
-
 (** Application at the stage itself. *)
 Lemma ocomp_app_here Gamma A B u a :
   wf_ctx [] Gamma -> ocomp Gamma (TPi A B) u -> ocomp Gamma A a ->

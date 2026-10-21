@@ -1,5 +1,6 @@
 (** Laws of C1c's contexts that mention no judgment: contexts under a
-    substitution of dimension terms, and renamings between contexts.
+    substitution of dimension terms, and renamings between contexts,
+    with the laws of types and terms they use.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -23,6 +24,10 @@ Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
 Lemma ty_dsubst_dscons_dshift r rho A :
   ty_dsubst (dscons r rho) (ty_dshift A) = ty_dsubst rho A.
 Proof. unfold ty_dshift; rewrite ty_dsubst_comp; now apply ty_dsubst_ext. Qed.
+
+Lemma tm_dsubst_dscons_dshift r rho t :
+  tm_dsubst (dscons r rho) (tm_dsubst dshift t) = tm_dsubst rho t.
+Proof. rewrite tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
 
 Lemma ty_dsubst_dup_dscons rho rho' r B :
   ty_dsubst (dscons r rho') (ty_dsubst (dup rho) B)
@@ -120,6 +125,9 @@ Proof. intros n A H; now constructor. Qed.
 
 Lemma ty_ren_id A : ty_ren (fun n => n) A = A.
 Proof. rewrite <- (ty_subst_id (ty_ren _ A)), ty_subst_ren; apply ty_subst_id. Qed.
+
+Lemma tm_ren_id u : tm_ren (fun n => n) u = u.
+Proof. rewrite <- (tm_subst_id (tm_ren _ u)), tm_subst_ren; apply tm_subst_id. Qed.
 
 Lemma ren_ok_id Gamma : ren_ok (fun n => n) Gamma Gamma.
 Proof. intros n A H; now rewrite ty_ren_id. Qed.

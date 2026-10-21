@@ -25,10 +25,6 @@ Import ListNotations.
 
 (** * Going under a binder of a dimension *)
 
-Lemma tm_dsubst_dscons_dshift r rho t :
-  tm_dsubst (dscons r rho) (tm_dshift t) = tm_dsubst rho t.
-Proof. unfold tm_dshift; rewrite tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
-
 (** An instance of a judgment's binder of a dimension, after an
     instance [ρ] and a computable substitution [τ], is an instance
     and a computable substitution of the judgment under the binder. *)

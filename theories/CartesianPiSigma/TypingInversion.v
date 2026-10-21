@@ -29,10 +29,6 @@ Import ListNotations.
 
 (** * Equal dimensions *)
 
-Lemma tm_dsubst_dscons_dshift r rho t :
-  tm_dsubst (dscons r rho) (tm_dsubst dshift t) = tm_dsubst rho t.
-Proof. rewrite tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
-
 Section Fresh.
 
 Variables (phi : list cof) (Gamma : list ty) (r r' : dim).
