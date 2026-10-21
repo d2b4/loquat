@@ -540,3 +540,14 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D5's notes in section 6 say "Its Safe, Norm, Cons and Dec can
+  start", but D5's Cons is blocked: the owner decided on 2026-10-20
+  (backlog line on D4's Cons) that it waits, as D4's does, for a model
+  route the owner has not chosen. The note predates that line, and
+  the review of D5 at `c641b27` missed it. Fixing it keeps planning
+  from taking D5's Cons as startable once Safe, Norm and Dec land.
+  Builds on it: the selection of D5's remaining cells. Fix: in the
+  note, say that Safe, Norm and Dec can start and that Cons waits with
+  D4's (backlog, 2026-10-20); grep the other section 6 notes for the
+  same claim.
