@@ -237,6 +237,10 @@ From Loquat.CartesianPaths Require GluingComBool.
 
 Print Assumptions Loquat.CartesianPaths.GluingComBool.rglue_com_bool.
 
+From Loquat.CartesianPaths Require GluingCom.
+
+Print Assumptions Loquat.CartesianPaths.GluingCom.rglue_com.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
