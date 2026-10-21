@@ -14,9 +14,11 @@ endif
 
 all: build
 
-# -j4 keeps the build within the memory cap of the machines it runs on.
+# -j8: eight workers of 300-440 MB fit the 6G memory cap; the
+# out-of-memory kills of 2026-10-19 and 20 were 20-job builds and hung
+# proofs (owner decision of 2026-10-21).
 build:
-	$(OPAM_EXEC) dune build -j4
+	$(OPAM_EXEC) dune build -j8
 
 setup:
 	./scripts/setup.sh
