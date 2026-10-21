@@ -175,6 +175,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/ConvConvBasics.v` | written | `MLTTUniverses/Algorithmic/ConvConvBasics.v`, with the positive types of booleans and sums |
 | `MLTTTarget/Algorithmic/ConvConv.v` | adapted | `MLTTUniverses/Algorithmic/ConvConv.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/ConvSymmetry.v` | adapted | `MLTTUniverses/Algorithmic/ConvSymmetry.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/ConvTransitivityBasics.v` | written | `MLTTUniverses/Algorithmic/ConvTransitivityBasics.v`, with the facts of the neutral conversion of the eliminator of sums and a term conversion moved to a convertible context and retyped |
+| `MLTTTarget/Algorithmic/ConvTransitivity.v` | adapted | `MLTTUniverses/Algorithmic/ConvTransitivity.v`, with the cases of unit, booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
