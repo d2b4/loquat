@@ -152,7 +152,9 @@ of 2026-10-20).
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports
-  and the names `D4Context` and `D5Context` changed. A shared copy, in
+  and the names `D4Context` and `D5Context` changed, as D5's
+  `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
+  prefixed `d5_` rather than `d4_`. A shared copy, in
   `LibLogRel` generic over the terms, needs term formers for levelled
   universes and decoding, which `LibLogRel/TermFormers.v` lacks, laws
   for renaming and substitution through each former, and, for the

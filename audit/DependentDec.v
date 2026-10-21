@@ -561,3 +561,29 @@ Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_ty_dec.
 Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_tm_dec.
 Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_ty_dec.
 Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_tm_dec.
+
+From Loquat.MLTTTarget.Checker Require CheckDecision TypingDecision
+  Decidability.
+
+Print Assumptions Loquat.MLTTTarget.Checker.CheckDecision.term_eq_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.CheckDecision.check_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.TypingDecision._typing_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.algo_infer_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.algo_wf_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.algo_check_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.typing_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.well_typed_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.wf_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.wf_ctx_dec.
+
+From Loquat.MLTTTarget Require DecidabilityAxioms.
+
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_wf_ctx_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_wf_ty_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_typing_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_well_typed_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.d5_conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.not_ty_ua_var_nat.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.typing_dec_ua_var.
+Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.typing_dec_ua_var_nat.
