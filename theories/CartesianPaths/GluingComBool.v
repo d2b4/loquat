@@ -82,7 +82,7 @@ Proof.
       now apply E_refl, has_ty_cof_weaken, has_ty_cof_weaken.
     + apply H, in_eq.
     + apply IH; [apply E_hyp; now left | | now apply has_ty_cof_weaken |].
-      * apply (proj1 judg_cof_le _ _ HG), cof_le_incl, incl_tl, incl_refl.
+      * apply (proj1 judg_cof_le _ _ HG), cof_le_tl.
       * intros e' He'; apply (tm_eq_cof_le _ _ _ _ _ _ (H e' (in_cons _ _ _ He'))).
         apply cof_le_incl; intros c [<- | Hc]; [now left | right; now right].
 Qed.

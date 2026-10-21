@@ -75,7 +75,7 @@ Lemma kan_ok_coe phi Gamma A r r' b :
 Proof.
   intros HA Hb; repeat split; [exact HA | | exact Hb |].
   - apply T_abort; [apply E_hyp; now left |].
-    apply (proj1 (proj2 judg_cof_le) _ _ _ HA); apply cof_le_incl; intros c Hc; now right.
+    apply (proj1 (proj2 judg_cof_le) _ _ _ HA), cof_le_tl.
   - apply E_sym, E_absurd; [apply E_hyp; now left | now apply has_ty_cof_weaken].
 Qed.
 

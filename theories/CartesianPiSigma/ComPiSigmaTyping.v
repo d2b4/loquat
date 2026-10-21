@@ -72,7 +72,7 @@ Proof.
       [now apply wf_ctx_cof_weaken | now apply wf_ty_cof_cons | |].
     + exact (has_ty_dsubst1 (a :: phi) _ _ _ r (T_fst _ _ _ _ _ Ht)).
     + eapply E_trans; [eapply E_fst, Htb |].
-      apply E_sym; apply (tm_eq_cof_le _ _ _ _ _ _ HFb); intros c Hc; apply E_hyp; now right.
+      apply E_sym; apply (tm_eq_cof_le _ _ _ _ _ _ HFb), cof_le_tl.
 Qed.
 
 (** At [r'] the filler is the first component, so the second

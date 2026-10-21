@@ -55,9 +55,6 @@ Lemma cof_le_swap_shift phi a a' :
   entails (a' :: phi) a -> cof_le (cshift a' :: cshift_ctx phi) (cshift a :: cshift_ctx phi).
 Proof. intros H; apply cof_le_swap, (entails_shift _ _ H). Qed.
 
-Lemma cof_le_cons_r phi a : cof_le (a :: phi) phi.
-Proof. apply cof_le_incl; intros c Hc; now right. Qed.
-
 (** * The body of a path abstraction *)
 
 (** [plam_typed φ Γ t X]: if [t] is a path abstraction, its body has a
@@ -235,17 +232,17 @@ Proof.
     apply T_conv with (ty_dsubst1 r1' A').
     + apply T_com; [exact HA' | | |].
       * apply T_conv with A; [exact (Lhas _ _ _ _ Ht2 _ (cof_le_swap_shift _ _ _ Ha'a)) |].
-        exact (Lty _ _ _ _ HAA' _ (cof_le_cons_r _ _)).
+        exact (Lty _ _ _ _ HAA' _ (cof_le_tl _ _)).
       * exact (T_conv _ _ _ _ _ Hb2 Hr).
       * (* The tube at [r1] is the base: [t'] at [r1] is [t'] at [r], which
            is [t] at [r], which is [b] and so [b']. *)
         apply (Ltm (a :: phi)); [| exact (cof_le_swap _ _ _ Ha'a)].
         apply E_conv with (ty_dsubst1 r A);
-          [| exact (Lty _ _ _ _ Hr _ (cof_le_cons_r _ _))].
+          [| exact (Lty _ _ _ _ Hr _ (cof_le_tl _ _))].
         apply E_trans with (tm_dsubst1 r t');
-          [apply E_sym, (tm_eq_dim _ _ _ _ (entails_le _ _ _ Hrr1 (cof_le_cons_r _ _)) _ _ Ht2) |].
+          [apply E_sym, (tm_eq_dim _ _ _ _ (entails_le _ _ _ Hrr1 (cof_le_tl _ _)) _ _ Ht2) |].
         apply E_trans with (tm_dsubst1 r t); [exact (E_sym _ _ _ _ _ (tm_eq_dsubst1 (a :: phi) _ _ _ _ r Ht)) |].
-        apply E_trans with b; [exact Htb | exact (Ltm _ _ _ _ _ Hb _ (cof_le_cons_r _ _))].
+        apply E_trans with b; [exact Htb | exact (Ltm _ _ _ _ _ Hb _ (cof_le_tl _ _))].
     + apply TE_trans with (ty_dsubst1 r' A');
         [exact (TE_sym _ _ _ _ (ty_eq_dim _ _ _ _ Hrr1' _ HA')) |].
       exact (TE_sym _ _ _ _ (ty_eq_dsubst1 _ _ _ _ r' HAA')).

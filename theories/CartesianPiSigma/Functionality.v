@@ -68,7 +68,7 @@ Lemma subst_eq_cof phi a tau tau' Gamma Delta :
 Proof.
   intros [Hok Heq]; split; [now apply subst_ok_cof |].
   intros n A Hn; apply (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ (Heq _ _ Hn)).
-  apply cof_le_incl; intros c Hc; now right.
+  apply cof_le_tl.
 Qed.
 
 Lemma subst_eq_ok phi tau tau' Gamma Delta :

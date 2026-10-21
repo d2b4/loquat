@@ -147,19 +147,17 @@ Section Build.
   Proof.
     induction es as [| e es IH]; intros psi Hdisj HA Ht Hbr; simpl in Hdisj.
     - exists abort; split; [constructor | now apply E_absurd].
-    - assert (Hle : forall x, cof_le (x :: psi) psi)
-        by (intros x; apply cof_le_incl, incl_tl, incl_refl).
-      destruct (IH (disj es :: psi) ltac:(apply E_hyp; now left)
-                  (wf_ty_le _ _ HA (Hle _)) (has_ty_le _ _ Ht (Hle _)))
+    - destruct (IH (disj es :: psi) ltac:(apply E_hyp; now left)
+                  (wf_ty_le _ _ HA (cof_le_tl _ _)) (has_ty_le _ _ Ht (cof_le_tl _ _)))
         as (T & HT & HtT).
       { intros e' psi' He' Hle'; apply Hbr; [now right |].
-        intros c Hc; apply (entails_le _ _ _ (Hle _ c Hc) Hle'). }
+        intros c Hc; apply (entails_le _ _ _ (cof_le_tl _ _ c Hc) Hle'). }
       destruct (Hbr e psi (or_introl eq_refl) (cof_le_refl psi)) as (n & Hn & Htn).
       exists (tsplit (eqc e) n (disj es) T); split; [now constructor |].
       apply (E_trans _ _ _ (tsplit (eqc e) t (disj es) t)); [now apply E_split_eta |].
       apply E_split; try (apply E_hyp; now left); [| exact Htn | exact HtT].
-      apply T_split; [exact Hdisj | exact HA | apply (has_ty_le _ _ Ht (Hle _)) |
-        apply (has_ty_le _ _ Ht (Hle _)) |].
+      apply T_split; [exact Hdisj | exact HA | apply (has_ty_le _ _ Ht (cof_le_tl _ _)) |
+        apply (has_ty_le _ _ Ht (cof_le_tl _ _)) |].
       apply E_refl, (has_ty_le _ _ Ht).
       apply cof_le_incl, incl_tl, incl_tl, incl_refl.
   Qed.
@@ -182,8 +180,7 @@ Section Build.
         as (T & HT & HtT); [| exists T; split; [now constructor | exact HtT]].
       intros e psi He Hle.
       assert (Hle' : cof_le (eqc e :: psi) phi).
-      { intros c Hc; apply (entails_le _ _ _ (Hle c Hc)).
-        apply cof_le_incl, incl_tl, incl_refl. }
+      { intros c Hc; apply (entails_le _ _ _ (Hle c Hc)), cof_le_tl. }
       apply IH; [apply (wf_ty_le _ _ HA Hle') | apply (has_ty_le _ _ Ht Hle') | |].
       + intros D' HD'; apply (entails_le _ _ _ (HD D' (or_intror HD')) Hle').
       + intros C HC.

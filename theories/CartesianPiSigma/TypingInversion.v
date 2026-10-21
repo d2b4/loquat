@@ -41,9 +41,6 @@ Hypothesis Hr : entails phi (ceq r r').
 (** Under [x = r] at a fresh [x]. *)
 Let psi := ceq (dvar 0) (dshift_dim r) :: cshift_ctx phi.
 
-Lemma psi_le : cof_le psi (cshift_ctx phi).
-Proof. apply cof_le_incl; intros c Hc; now right. Qed.
-
 Lemma fresh_unifier s :
   entails psi (ceq (dvar 0) (dshift_dim s)) ->
   entails_unifier psi (dscons (dshift_dim s) dshift).
@@ -82,7 +79,7 @@ Theorem ty_eq_dim A :
   wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
   ty_eq phi Gamma (ty_dsubst1 r A) (ty_dsubst1 r' A).
 Proof.
-  intros HA; pose proof (proj1 (proj2 judg_cof_le) _ _ _ HA psi psi_le) as HA'.
+  intros HA; pose proof (proj1 (proj2 judg_cof_le) _ _ _ HA psi (cof_le_tl _ _)) as HA'.
   pose proof (ty_eq_dsubst_conv _ _ _ _ HA' (fresh_unifier _ fresh_r)) as E1.
   pose proof (ty_eq_dsubst_conv _ _ _ _ HA' (fresh_unifier _ fresh_r')) as E2.
   rewrite ty_dsubst_fresh in E1, E2.
@@ -96,7 +93,7 @@ Theorem tm_eq_dim t A :
   has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
   tm_eq phi Gamma (tm_dsubst1 r t) (tm_dsubst1 r' t) (ty_dsubst1 r A).
 Proof.
-  intros Ht; pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht psi psi_le) as Ht'.
+  intros Ht; pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht psi (cof_le_tl _ _)) as Ht'.
   pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ fresh_r)) as E1.
   pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ fresh_r')) as E2.
   rewrite tm_dsubst_fresh in E1, E2.

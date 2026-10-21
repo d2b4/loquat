@@ -152,6 +152,9 @@ Proof.
   apply (entails_weaken psi); [now apply H | intros x Hx; now right].
 Qed.
 
+Lemma cof_le_tl phi a : cof_le (a :: phi) phi.
+Proof. apply cof_le_incl, incl_tl, incl_refl. Qed.
+
 Lemma cof_le_shift phi psi :
   cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
 Proof.

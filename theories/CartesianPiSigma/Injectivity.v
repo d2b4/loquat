@@ -52,7 +52,7 @@ Qed.
 Lemma wf_ty_cof_cons phi a Gamma A : wf_ty phi Gamma A -> wf_ty (a :: phi) Gamma A.
 Proof.
   intros H; apply (proj1 (proj2 judg_cof_le) _ _ _ H).
-  apply cof_le_incl; intros x Hx; now right.
+  apply cof_le_tl.
 Qed.
 
 (** Two terms equal on each side of a disjunction are equal. *)

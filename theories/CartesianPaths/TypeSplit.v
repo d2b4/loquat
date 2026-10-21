@@ -40,9 +40,6 @@ Fixpoint ty_split (phi : list cof) (a : cof) (A : ty) (b : cof) (B : ty) : ty :=
 Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
 Proof. intros Ha c [<- | Hc]; [exact Ha | now apply E_hyp]. Qed.
 
-Lemma cof_le_tl phi a : cof_le (a :: phi) phi.
-Proof. apply cof_le_incl, incl_tl, incl_refl. Qed.
-
 (** Of [a ∨ b], if one side is inconsistent the other holds. *)
 Lemma entails_or_r phi a b :
   entails phi (cor a b) -> entails (a :: phi) cbot -> entails phi b.

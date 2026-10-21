@@ -67,7 +67,7 @@ Proof.
   apply E_trans with (tm_dsubst theta t).
   - apply tm_eq_dsubst_conv; [| exact Hth'].
     exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht _
-             (cof_le_incl _ _ (incl_tl _ (incl_refl _)))).
+             (cof_le_tl _ _)).
   - exact (tm_eq_unifier _ _ _ _ _ _ Hth' HG' Htn).
 Qed.
 
@@ -94,10 +94,8 @@ Proof.
     + now apply E_absurd.
     + intros c Hc _; apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; auto.
   - set (psi' := disj es :: psi).
-    assert (Hle : forall x, cof_le (x :: psi) psi)
-      by (intros x; apply cof_le_incl, incl_tl, incl_refl).
     assert (Ht' : forall x, has_ty (x :: psi) Gamma t TBool)
-      by (intros x; exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht _ (Hle x))).
+      by (intros x; exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht _ (cof_le_tl psi x))).
     destruct (IH ltac:(intros e' He'; apply Hes; now right) psi'
                 ltac:(apply E_hyp; now left) (Ht' _)) as (T' & HT' & HtT' & HcT').
     (* The branch of [e], with its equation and its constancy. *)

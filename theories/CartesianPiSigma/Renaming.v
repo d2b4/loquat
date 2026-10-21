@@ -38,7 +38,7 @@ Proof. intros H; apply C_cons; [exact H | now apply W_bool]. Qed.
 Lemma wf_ctx_cof_weaken phi a Delta : wf_ctx phi Delta -> wf_ctx (a :: phi) Delta.
 Proof.
   intros H; apply (proj1 judg_cof_le _ _ H).
-  apply cof_le_incl; intros x Hx; now right.
+  apply cof_le_tl.
 Qed.
 
 (** A term weakened past a bound variable, then renamed under it. *)

@@ -549,19 +549,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1b and C1c state `cof_le (a :: phi) phi`, a law of C1a's `cof_le`
-  alone, as `cof_le_tl` in `CartesianPaths/TypeSplit.v` and as
-  `cof_le_cons_r` in `CartesianPiSigma/Presupposition.v`, with `psi_le`
-  in `CartesianPiSigma/TypingInversion.v` an instance, and reprove it
-  inline (`apply cof_le_incl; intros c Hc; now right`) in both
-  systems' `CofStability.v`, `Functionality.v` and `Renaming.v`, and in
-  C1c's `FillTyping.v` and `Injectivity.v`, and as an `assert` in both
-  `NormalSystems.v` and C1b's `NormalTrees.v`. The duplicate check
-  compares names, so it passes. Fixing it leaves one statement beside
-  `cof_le_cons` in `CartesianInterval/Stability.v`, for C1c's coming
-  Norm and Dec to use. Fix: add it there as `cof_le_tl`, delete the
-  two lemmas and `psi_le`, and replace each inline proof by it; grep
-  C1a and C1b-SNe for the same law.
 - C1c's laws of its term syntax sit in semantic files, while their
   sibling laws for types sit in `ContextLaws.v`: `tm_ren_id` in
   `CartesianPiSigma/OpenKanPi.v` (beside `ty_ren_id`'s use) and

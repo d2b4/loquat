@@ -58,7 +58,7 @@ Corollary has_ty_cof_weaken phi a Gamma t A :
   has_ty phi Gamma t A -> has_ty (a :: phi) Gamma t A.
 Proof.
   intros H; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H).
-  apply cof_le_incl; intros x Hx; now right.
+  apply cof_le_tl.
 Qed.
 
 (** Cut: a cofibration that the context entails can be dropped. *)
