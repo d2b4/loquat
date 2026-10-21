@@ -123,6 +123,7 @@ two together.
 | `CartesianInterval` | nothing |
 | `CartesianPaths` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
+| `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 
 `STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
 so it imports STLC's files and adds conversion, normal forms and
@@ -177,6 +178,9 @@ entailment, so it imports them as an extension.
 experiment "Cubical normalization": a fragment of C1b's terms with its
 own judgments, without cofibrations, so it imports C1b's syntax and
 its laws but not C1b's judgments.
+`CartesianPiSigma` is C1c, which extends C1b with Π and Σ types. Its
+terms are C1b's with more constructors, so it restates C1b's syntax
+and judgments over its own terms and imports C1a, as C1b does.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

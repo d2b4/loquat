@@ -35,6 +35,8 @@ The rows are kept in the files of `ledger/`, one per system:
 - [`ledger/CartesianPaths_SNe.md`](ledger/CartesianPaths_SNe.md):
   C1b-SNe, C1b's fragment without Kan composition, normalized with
   stabilized neutrals.
+- [`ledger/CartesianPiSigma.md`](ledger/CartesianPiSigma.md): C1c, C1b
+  with Π and Σ types.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new
