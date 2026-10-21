@@ -305,7 +305,7 @@ by Session. Written here on
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `LibSteps/Steps.v`: transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v`; `steps_step_value` for a deterministic relation, proved once for the `Determinism.v` of SystemT, Cost, Graded and Fuzz
+1. `LibSteps/Steps.v`: transitivity of `clos_refl_trans_1n` and its closure under a function that preserves steps, moved from the systems' `Determinism.v` and `SystemF/Normalization.v`; `steps_step_value` for a deterministic relation, proved once for the `Determinism.v` of SystemT, Cost, Graded and Fuzz; `steps_value_unique` under the same hypotheses, proved once for the `Canonicity.v` of STLC, STLC_Scoped, STLC_Intrinsic and SystemT
 
 ## LibGrades
 

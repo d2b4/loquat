@@ -550,14 +550,3 @@ techniques.
   their laws, `rtyped_ren` and `rwf_ren` included, into a C1b file
   that depends only on `ReadingLaws.v`; have both model files import
   them.
-- `steps_value_unique`, that a term reduces to at most one value, is
-  proved by hand, by the same induction, in `STLC/Canonicity.v`,
-  `STLC_Scoped/Canonicity.v`, `STLC_Intrinsic/Canonicity.v` and
-  `SystemT/Canonicity.v`; its statement holds of any deterministic
-  relation whose values do not step, the hypotheses `LibSteps`'s
-  `steps_step_value` already takes. Fixing it states the fact once for
-  the rows of sections 1 to 5 that prove canonicity by reduction.
-  Builds on it: each row's `canonicity_unique`. Fix: prove it in
-  `LibSteps/Steps.v` from determinism and `value_no_step`, and derive
-  the four from it, as their `halts_step` (SystemT's
-  `steps_step_value`) already use the library's lemma.

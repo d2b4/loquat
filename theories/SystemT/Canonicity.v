@@ -8,11 +8,12 @@
 
     System: SystemT. Layer: semantic metatheory.
     Dependencies: SystemT.Syntax, SystemT.Typing, SystemT.Safety,
-    SystemT.Determinism, SystemT.Normalization, Stdlib.
+    SystemT.Determinism, SystemT.Normalization, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.SystemT Require Import
   Syntax Typing Safety Determinism Normalization.
 Import ListNotations.
@@ -55,23 +56,14 @@ Proof.
   eauto.
 Qed.
 
-(** A term reduces to at most one value, so the numeral of [canonicity]
-    is unique. *)
-Lemma steps_value_unique t v1 v2 :
-  steps t v1 -> value v1 -> steps t v2 -> value v2 -> v1 = v2.
-Proof.
-  intros H1 Hv1. revert v2. induction H1 as [t | t t' u Hs H1 IH];
-    intros v2 H2 Hv2; inversion H2 as [| y ? Hy Hy']; subst; auto.
-  - exfalso. exact (value_no_step _ Hv1 _ Hy).
-  - exfalso. exact (value_no_step _ Hv2 _ Hs).
-  - apply IH; auto. rewrite (step_deterministic _ _ _ Hs Hy). exact Hy'.
-Qed.
-
+(** A term reduces to at most one value (LibSteps), so the numeral
+    of [canonicity] is unique. *)
 Corollary canonicity_unique t m n :
   steps t (numeral m) -> steps t (numeral n) -> m = n.
 Proof.
   intros Hm Hn. apply numeral_injective.
-  eauto using steps_value_unique, numeral_value.
+  exact (steps_value_unique value step_deterministic value_no_step _ _ _
+    Hm (numeral_value m) Hn (numeral_value n)).
 Qed.
 
 Example canonicity_example :

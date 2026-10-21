@@ -3,13 +3,16 @@
     is transitive, a function that maps each step to a step maps each
     sequence to a sequence, and, for a deterministic relation whose
     values do not step, a step out of a term that reaches a value
-    still reaches it. The non-dependent systems define [steps] as this
-    closure of their [step] and use these facts.
+    still reaches it, and a term reaches at most one value. The
+    non-dependent systems define [steps] as this closure of their
+    [step] and use these facts.
 
     Source: Written here, following Software Foundations volume 2,
     chapter Smallstep (Pierce et al.), the lemmas the systems' copies
     in their [Determinism.v] stated until 2026-10-19 (and, for
-    [steps_step_value], until 2026-10-20).
+    [steps_step_value], until 2026-10-20), and the
+    [steps_value_unique] that the [Canonicity.v] of STLC, STLC_Scoped,
+    STLC_Intrinsic and SystemT stated until 2026-10-20.
 
     System: LibSteps. Layer: syntactic metatheory.
     Dependencies: Stdlib.
@@ -50,6 +53,21 @@ Proof.
   intros Hdet Hval t t' v Hs Hv HV. destruct Hv as [|u w Hu Huv].
   - exfalso. exact (Hval _ HV _ Hs).
   - rewrite (Hdet _ _ _ Hs Hu). exact Huv.
+Qed.
+
+(** A term reaches at most one value, under the same hypotheses. *)
+Lemma steps_value_unique (V : A -> Prop) :
+  (forall t u1 u2, R t u1 -> R t u2 -> u1 = u2) ->
+  (forall v, V v -> forall t, ~ R v t) ->
+  forall t v1 v2, clos_refl_trans_1n A R t v1 -> V v1 ->
+  clos_refl_trans_1n A R t v2 -> V v2 -> v1 = v2.
+Proof.
+  intros Hdet Hval t v1 v2 H1 Hv1. revert v2.
+  induction H1 as [t | t t' u Hs H1 IH]; intros v2 H2 Hv2.
+  - destruct H2 as [| u w Hu _]; [reflexivity |].
+    exfalso. exact (Hval _ Hv1 _ Hu).
+  - apply IH; [exact Hv1 | | exact Hv2].
+    exact (steps_step_value V Hdet Hval _ _ _ Hs H2 Hv2).
 Qed.
 
 End Steps.

@@ -10,11 +10,12 @@
     System: STLC_Scoped. Layer: semantic metatheory.
     Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing,
     STLC_Scoped.Safety, STLC_Scoped.Determinism,
-    STLC_Scoped.Normalization, Stdlib.
+    STLC_Scoped.Normalization, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Relations.
+From Loquat.LibSteps Require Import Steps.
 From Loquat.STLC_Scoped Require Import
   Syntax Typing Safety Determinism Normalization.
 
@@ -49,22 +50,13 @@ Proof.
   inversion Hvt; subst. eauto.
 Qed.
 
-(** A term reduces to at most one value, so the two boolean results of
-    [canonicity] exclude each other. *)
-Lemma steps_value_unique t v1 v2 :
-  steps t v1 -> value v1 -> steps t v2 -> value v2 -> v1 = v2.
-Proof.
-  intros H1 Hv1. revert v2. induction H1 as [t | t t' u Hs H1 IH];
-    intros v2 H2 Hv2; inversion H2 as [| y ? Hy Hy']; subst; auto.
-  - exfalso. exact (value_no_step _ _ Hv1 Hy).
-  - exfalso. exact (value_no_step _ _ Hv2 Hs).
-  - apply IH; auto. rewrite (step_deterministic _ _ _ Hs Hy). exact Hy'.
-Qed.
-
+(** A term reduces to at most one value (LibSteps), so the two
+    boolean results of [canonicity] exclude each other. *)
 Corollary canonicity_unique t : steps t tru -> steps t fls -> False.
 Proof.
   intros H1 H2.
-  discriminate (steps_value_unique _ _ _ H1 v_tru H2 v_fls).
+  discriminate (steps_value_unique value step_deterministic
+    (fun v Hv t => value_no_step v t Hv) _ _ _ H1 v_tru H2 v_fls).
 Qed.
 
 Example canonicity_example :
