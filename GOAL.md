@@ -21,4 +21,22 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+Owner request of 2026-10-20, item 5 of five (backlog line; relayed by
+another session working for the owner): every `Defined.` carries a
+comment on its line saying why the proof stays transparent, as
+`Defined. (* computes: the checker's Dec reduces through it *)`.
+No cell changes; no sources. Not started.
+
+- The cleanup: each of the 395 `Defined.` in 157 files under
+  `theories/` (counted 2026-10-20: MLTT 111, MLTTSigmaId 73,
+  MLTTSigmaId_WeakJ 73, LibLogRel 64, MLTTUniverses 30, the other
+  systems 44) becomes `Qed.` or gets its comment, with the examples
+  that compute and the evaluated checkers still passing.
+- Then the rule in `docs/standards/proofs.md`, beside "`Defined` for
+  data, `Qed` for propositions", and a check in
+  `scripts/check_standards.sh` that fails on a `Defined.` with no
+  comment after it on its line; the cleanup lands first, as item 3's
+  did, so that `make verify` passes at each commit.
+- Why: the owner asked for it after item 3 and before item 4; items 1
+  to 4 landed first, since item 5 did not fit the session that landed
+  them.
