@@ -83,6 +83,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NbeFundamental.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29): the fundamental lemma, over C1b's rules |
 | `CartesianPaths/NbeCompleteness.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29): the environment of reflected variables and completeness |
 | `CartesianPaths/Gluing.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.2 (p. 30) and §7.3.2 (Theorem 7.2, p. 34): a Kripke gluing relation over substitutions of dimensions, in the shape of OpenComputability.v, with reification |
+| `CartesianPaths/GluingReflection.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, its first two items, p. 34): the gluing relation read stage by stage, glued types, reflection of typed terms and reification of types |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

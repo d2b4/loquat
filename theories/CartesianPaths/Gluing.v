@@ -18,8 +18,8 @@
     paper: there are no universes, so the relation is defined by
     recursion on shapes, not on a semantic type; and its Kripke
     structure is over substitutions of dimensions, as values are, and
-    not over weakenings of term variables. Reflection of neutrals is
-    not yet here.
+    not over weakenings of term variables. Reflection, and glued types,
+    are in GluingReflection.v.
 
     Why gluing: C1b-SNe gets soundness from its Tait normal forms,
     which evaluation reads back unchanged. C1b's are not: the tube of a
