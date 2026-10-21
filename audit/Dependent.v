@@ -886,6 +886,22 @@ Print Assumptions Loquat.MLTTTarget.TypingProperties.Boundary.boundary_tm.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.SubjectReductionSteps.subject_reduction.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.SubjectReductionSteps.subject_reduction_type.
 
+From Loquat.MLTTTarget.LogicalRelation Require Normalising.
+From Loquat.MLTTTarget.TypingProperties Require NormalisationDefinition
+  Normalisation NormalisationType.
+
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Normalising.LR_norm.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Normalising.LR_norm_tm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationDefinition.normalising_zero.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Normalisation.ty_conv_norm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Normalisation.tm_conv_norm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Normalisation.ty_norm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Normalisation.tm_norm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.ored_dec.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.normalising_type.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.ty_norm_type.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.tm_norm_type.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

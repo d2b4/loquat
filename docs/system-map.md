@@ -246,7 +246,7 @@ first rung on (`vision.md`).
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
-| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | absent | absent | n/a | absent |
+| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation) | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
 Notes.
@@ -338,8 +338,8 @@ Notes.
   `audit/Dependent.v`.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
-  substitutions and Safe are D3's proofs. Norm and Dec can start; Cons
-  waits with D4's (owner, backlog, 2026-10-20).
+  substitutions, Safe and weak-head Norm are D3's proofs. Dec and
+  deep Norm can start; Cons waits with D4's (owner, backlog, 2026-10-20).
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
