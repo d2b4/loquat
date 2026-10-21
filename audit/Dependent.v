@@ -735,6 +735,25 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_unit_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_bool_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_sum_inv.
 
+From Loquat.MLTTTarget.LogicalRelation.Introductions Require Unit Bool Sum.
+
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Unit.RedTyEq_unit.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Unit.RedTmEq_tt.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Unit.RedTmEq_unit_eta.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Unit.RedTmEq_cUnit.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Bool.RedTyEq_bool.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Bool.RedTmEq_true.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Bool.RedTmEq_false.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Bool.RedTmEq_cBool.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Bool.RedTmEq_boolElim.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTyEq_sum.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_cSum.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inl_gen.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inr_gen.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inl.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inr.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_sumElim.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

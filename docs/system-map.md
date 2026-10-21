@@ -342,9 +342,9 @@ Notes.
   relation, waits on D5's. Its Safe, Norm, Cons and Dec can start.
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
-  properties, from escape to reflection of neutrals and inversion, are
-  D3's proofs with these cases, and D3's introductions hold by D3's
-  proofs; those of unit, booleans and sums are not yet written.
+  properties, from escape to inversion, and its introductions are
+  D3's proofs, with those of unit, booleans and sums written in their
+  form.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
