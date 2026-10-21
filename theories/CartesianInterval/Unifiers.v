@@ -5,7 +5,9 @@
     extension and a binder of a dimension; one that sends a variable to
     a term the list entails equal to it, and fixes the others, is one;
     a consistent equation has one that makes it hold; and the empty
-    list is below every list.
+    list is below every list. Instances.v's satisfaction of a list at
+    an instance is that of each of its cofibrations in the cube model
+    (Semantics.v).
     Judgments under cofibrations are recovered from their instance at
     such a unifier in C1b and C1c (their DimConv.v and CtxConv.v).
 
@@ -23,12 +25,13 @@
 
     System: CartesianInterval. Layer: syntactic metatheory.
     Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Instances, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stability Decision.
+From Loquat.CartesianInterval Require Instances.
 Import ListNotations.
 
 (** * Entailed unifiers *)
@@ -70,6 +73,21 @@ Qed.
 
 Lemma cof_le_nil psi : cof_le psi [].
 Proof. intros c []. Qed.
+
+(** * Instances in the cube model *)
+
+(** The two satisfactions of C1a agree: a list holds without
+    hypotheses at an instance exactly when each of its cofibrations
+    holds there in the cube model. *)
+Lemma instances_sat_iff rho phi :
+  Instances.sat rho phi <-> (forall c, In c phi -> sat rho c).
+Proof.
+  split; intros H c Hc.
+  - pose proof (entails_sound _ _ (H c Hc) dvar (fun _ (Hn : In _ []) => match Hn with end)) as Hs.
+    apply sat_csubst in Hs; apply (sat_ext _ rho) in Hs; [exact Hs |].
+    intros n; apply dsubst_id.
+  - apply entails_complete; intros sigma _; apply sat_csubst, sat_mono, H, Hc.
+Qed.
 
 (** * Unifiers that pin one variable *)
 

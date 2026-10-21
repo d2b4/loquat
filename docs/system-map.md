@@ -549,22 +549,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1a states satisfaction of cofibrations twice, under one name:
-  `sat` in `CartesianInterval/Instances.v` (each cofibration of a list
-  entailed without hypotheses at an instance) and `sat` in
-  `CartesianInterval/Semantics.v` (satisfaction in the cube model).
-  `scripts/duplicate-exceptions.txt` admits the pair as different
-  notions, but they are equivalent: by `entails_sound` and
-  `entails_complete`, with `sat_csubst`, `sat_mono` and `dsubst_id`,
-  the first holds of `ρ` and `φ` exactly when the second holds of `ρ`
-  and each cofibration of `φ`. Fixing it makes the exception's reason
-  true and lets the fundamental lemmas of C1b and C1c, which quantify
-  over instances, be read as quantifying over points of the cube
-  model. Builds on it: both rows' `Fundamental.v` and
-  `OpenFundamental.v`, C1b's gluing files, and C1c's coming Norm. Fix:
-  prove the equivalence once in `CartesianInterval/Unifiers.v`, which
-  already imports `Decision`, qualifying `Instances.sat`, and reword
-  the two exception lines to cite it.
 - C1c's Stab cell no longer matches its files: C1c's `DimConv.v` now
   proves `judg_dsubst_conv`, audited in `audit/Cubical.v`, which C1b's
   Stab cell lists as "entailed equality of dimensions" and its row in
