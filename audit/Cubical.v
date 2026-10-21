@@ -325,3 +325,17 @@ Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.wf_ctx_dec.
 Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.wf_ty_dec.
 Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.has_ty_dec.
 Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.
+
+(** * CartesianPiSigma (C1c) *)
+
+From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
+  Substitution.
+
+Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
+Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
+Print Assumptions Loquat.CartesianPiSigma.DimStability.judg_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.DimStability.has_ty_dsubst1.
+Print Assumptions Loquat.CartesianPiSigma.Renaming.judg_ren.
+Print Assumptions Loquat.CartesianPiSigma.Renaming.has_ty_weaken.
+Print Assumptions Loquat.CartesianPiSigma.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianPiSigma.Substitution.has_ty_subst1.

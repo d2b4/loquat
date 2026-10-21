@@ -1,0 +1,131 @@
+(** Stability of the judgments of C1c under the substitution of
+    dimension terms for dimension variables: a judgment made in
+    dimension context [Ψ] holds of its image under any substitution [σ],
+    in the image of its contexts. Weakening by a dimension and the
+    paper's [J⟨r/x⟩] are instances.
+
+    Source: Written here, following the admissible weakening, exchange
+    and substitution for the dimension context of Angiuli, Brunerie,
+    Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
+    Cartesian cubical type theory, Mathematical Structures in Computer
+    Science 31, 2021, published version, §2.3, p. 436; C1b's
+    [DimStability.v] with the rules of Π and Σ.
+
+    System: CartesianPiSigma. Layer: syntactic metatheory.
+    Dependencies: CartesianPiSigma.Induction, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianPiSigma Require Export Induction.
+Import ListNotations.
+
+(** Normal forms in which the images of hypotheses and goals meet. *)
+#[local] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_subst1
+  tm_dsubst_subst1 ty_dsubst_ren tm_dsubst_ren tm_dsubst_up_shift
+  tm_dsubst_com_pi tm_dsubst_com_sigma tm_dsubst_com_path csubst_up_shift dsubst_up_shift
+  cshift_ctx_dsubst dshift_ctx_dsubst dup_0 : dnorm.
+
+Ltac dnorm := repeat progress (cbn [map ty_dsubst tm_dsubst csubst dsubst] in *;
+  autorewrite with dnorm in *).
+
+(** Instantiate every hypothesis at [σ], and those under a binder of a
+    dimension at [dup σ]. *)
+Ltac dprep sigma :=
+  repeat match goal with
+  | IH : forall s : nat -> dim, _ |- _ =>
+      generalize (IH sigma) (IH (dup sigma)); clear IH
+  | H : entails _ _ |- _ => generalize (entails_subst _ _ H sigma); clear H
+  end; intros; dnorm.
+
+Theorem judg_dsubst :
+  (forall phi Gamma, wf_ctx phi Gamma -> forall sigma,
+     wf_ctx (map (csubst sigma) phi) (map (ty_dsubst sigma) Gamma)) /\
+  (forall phi Gamma A, wf_ty phi Gamma A -> forall sigma,
+     wf_ty (map (csubst sigma) phi) (map (ty_dsubst sigma) Gamma)
+       (ty_dsubst sigma A)) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A -> forall sigma,
+     has_ty (map (csubst sigma) phi) (map (ty_dsubst sigma) Gamma)
+       (tm_dsubst sigma t) (ty_dsubst sigma A)) /\
+  (forall phi Gamma A B, ty_eq phi Gamma A B -> forall sigma,
+     ty_eq (map (csubst sigma) phi) (map (ty_dsubst sigma) Gamma)
+       (ty_dsubst sigma A) (ty_dsubst sigma B)) /\
+  (forall phi Gamma t u A, tm_eq phi Gamma t u A -> forall sigma,
+     tm_eq (map (csubst sigma) phi) (map (ty_dsubst sigma) Gamma)
+       (tm_dsubst sigma t) (tm_dsubst sigma u) (ty_dsubst sigma A)).
+Proof.
+  apply judg_mut; intros; dprep sigma; [> eapply C_nil | eapply C_cons | eapply W_bool | eapply W_pi
+  | eapply W_sigma | eapply W_path | eapply T_var | eapply T_true
+  | eapply T_false | eapply T_if | eapply T_lam | eapply T_app
+  | eapply T_pair | eapply T_fst | eapply T_snd | eapply T_plam
+  | eapply T_papp | eapply T_com | eapply T_abort | eapply T_split
+  | eapply T_conv | eapply TE_refl | eapply TE_sym | eapply TE_trans
+  | eapply TE_pi | eapply TE_sigma | eapply TE_path | eapply TE_absurd
+  | eapply TE_split | eapply E_refl | eapply E_sym | eapply E_trans
+  | eapply E_conv | eapply E_if | eapply E_lam | eapply E_app
+  | eapply E_pair | eapply E_fst | eapply E_snd | eapply E_plam
+  | eapply E_papp | eapply E_com | eapply E_split | eapply E_if_true
+  | eapply E_if_false | eapply E_app_beta | eapply E_lam_eta
+  | eapply E_fst_beta | eapply E_snd_beta | eapply E_pair_eta
+  | eapply E_path_beta | eapply E_path_eta | eapply E_papp0
+  | eapply E_papp1 | eapply E_com_refl | eapply E_com_tube
+  | eapply E_com_true | eapply E_com_false | eapply E_com_pi
+  | eapply E_com_sigma | eapply E_com_path | eapply E_absurd
+  | eapply E_split_l | eapply E_split_r | eapply E_split_eta ];
+    dnorm; eauto using in_ctx_dsubst.
+Qed.
+
+(** * Weakening by a dimension *)
+
+Corollary wf_ctx_dshift phi Gamma :
+  wf_ctx phi Gamma -> wf_ctx (cshift_ctx phi) (dshift_ctx Gamma).
+Proof. intros H; exact (proj1 judg_dsubst _ _ H dshift). Qed.
+
+Corollary has_ty_dshift phi Gamma t A :
+  has_ty phi Gamma t A ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) (tm_dshift t) (ty_dshift A).
+Proof. intros H; exact (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H dshift). Qed.
+
+(** * Substitution of one dimension term *)
+
+Lemma cshift_ctx_dsubst1 r phi :
+  map (csubst (dscons r dvar)) (cshift_ctx phi) = phi.
+Proof.
+  unfold cshift_ctx; rewrite map_map; rewrite <- (map_id phi) at 2.
+  apply map_ext, csubst1_shift.
+Qed.
+
+Corollary has_ty_dsubst1 phi Gamma t A r :
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  has_ty phi Gamma (tm_dsubst1 r t) (ty_dsubst1 r A).
+Proof.
+  intros H; pose proof (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H
+    (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.
+
+Corollary tm_eq_dsubst1 phi Gamma t u A r :
+  tm_eq (cshift_ctx phi) (dshift_ctx Gamma) t u A ->
+  tm_eq phi Gamma (tm_dsubst1 r t) (tm_dsubst1 r u) (ty_dsubst1 r A).
+Proof.
+  intros H; pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H
+    (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.
+
+Corollary wf_ty_dsubst1 phi Gamma A r :
+  wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
+  wf_ty phi Gamma (ty_dsubst1 r A).
+Proof.
+  intros H; pose proof (proj1 (proj2 judg_dsubst) _ _ _ H (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.
+
+Corollary ty_eq_dsubst1 phi Gamma A B r :
+  ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A B ->
+  ty_eq phi Gamma (ty_dsubst1 r A) (ty_dsubst1 r B).
+Proof.
+  intros H; pose proof (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H
+    (dscons r dvar)) as H'.
+  now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
+Qed.
