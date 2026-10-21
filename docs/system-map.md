@@ -553,3 +553,40 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1b and C1c each define `stage` and `dcomp` (both `Domain.v`) and
+  the pointwise equality `seq` of stages with its laws: C1b in
+  `CartesianPaths/StageLaws.v` (`seq_refl` to `dshift_seq`), C1c
+  spread over `FuelOrder.v` (`seq`, `seq_refl`, `seq_dcomp`,
+  `seq_dscons`), `ReadingLaws.v` (`seq_sym`), `StageLaws.v`
+  (`seq_dcomp2`), `EvalStage.v` (`seq_dcomp_assoc`) and
+  `Similarity.v` (`dsubst_sim`, `csubst_sim`, `seq_sim_comp`,
+  `seq_sim_cons`), several under other names (C1c's `seq_dcomp2` is
+  C1b's `dcomp_seq`, its `seq_dscons` C1b's `dscons_seq`). They are
+  about C1a's substitutions of dimensions alone, and the duplicate
+  check compares names, so it passes. Fixing it leaves one algebra of
+  stages in C1a, which C1c's completeness model, built on
+  `Computations.v`, and C2's evaluation would otherwise extend in a
+  third place. Fix: move `stage`, `dcomp`, `seq` and C1b's laws of
+  stages to a new `CartesianInterval/Stages.v` that both `Domain.v`
+  files import, delete C1c's copies and rename their uses to C1b's
+  names, keeping every audited statement; C1b-SNe shares C1b's domain.
+- `forallb_in_ext`, a fact about Stdlib's lists, is proved twice, word
+  for word but for variable names, in `CartesianPaths/VcomLaws.v` and
+  `CartesianPiSigma/FuelOrder.v`. C1b's `RenLaws.v` and C1c's
+  `EvalRen.v`, `StageLaws.v` and `Similarity.v` use it, and the
+  composition at `bool` of C1c's completeness model will again. Fix:
+  keep one copy in `CartesianInterval/Faces.v`, beside `faces`, over
+  which every use iterates (or use Stdlib's lemma, if it has one),
+  delete the other, and grep C1b-SNe.
+- `CartesianPiSigma/EvalRen.v` has 300 lines, over the guideline of
+  250, and holds two subjects: the laws of renaming of readings, with
+  reflection, the projections and C1b's stuck composition at `bool`
+  (its sections "Renaming of readings" and "Composition at [bool]"),
+  and the commutation of evaluation with renaming (`eval_rd_ren` and
+  its corollaries). C1b keeps the two apart, in `RenLaws.v` and
+  `EvalRen.v`. `StageLaws.v` and `Similarity.v` import `EvalRen.v`
+  for the first subject alone. Fix: move those two sections to a new
+  `CartesianPiSigma/RenLaws.v` that `EvalRen.v` imports, with a header
+  and a ledger row, keeping names and statements, and import it
+  instead where only its lemmas are used.

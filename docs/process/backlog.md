@@ -220,3 +220,12 @@ of 2026-10-20).
   definition that unfolds to a `forall` (`seq`, `env_le`): Rocq tries
   to unify `H`'s conclusion with the unfolded body; write
   `apply L; exact H`.
+- 2026-10-21: proof pitfall, in C1c's `EvalSimilar.v` and
+  `Computations.v`. `simpl` unfolds a relation defined by `Fixpoint`
+  on its first reading (`rsim`, `rle`) once that reading is a
+  constructor, so `apply rsim_refl` then fails on the equation left;
+  a local `first [apply rsim_refl | reflexivity]` covers both. In
+  `t1; t2; [a | b]` the selector counts every goal that `t1; t2`
+  leaves, not those of `t2` on one goal; parenthesize `(t2; [a | b])`.
+  And `ltac:(lia)` as an argument runs before the placeholders around it
+  are unified, so give the bound it proves explicitly.
