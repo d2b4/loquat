@@ -164,6 +164,9 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AlgorithmicInstances.v` | adapted | `MLTTUniverses/AlgorithmicInstances.v`, unchanged but for its imports |
 | `MLTTTarget/AlgorithmicExamples.v` | written | `MLTTUniverses/AlgorithmicExamples.v`, unchanged but for its imports |
 | `MLTTTarget/AlgorithmicExamplesUnitBoolSum.v` | written | in the form of `MLTTUniverses/AlgorithmicExamples.v` |
+| `MLTTTarget/Algorithmic/ConvProperties.v` | adapted | `MLTTUniverses/Algorithmic/ConvProperties.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/ConvWeakening.v` | adapted | `MLTTUniverses/Algorithmic/ConvWeakening.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/TypingWeakening.v` | adapted | `MLTTUniverses/Algorithmic/TypingWeakening.v`, with the cases of unit, booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

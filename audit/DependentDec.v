@@ -500,3 +500,14 @@ Print Assumptions Loquat.MLTTUnivalence.Decidability.d4_conv_tm_dec.
 Print Assumptions Loquat.MLTTUnivalence.Decidability.not_ty_ua_var_nat.
 Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var.
 Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat.
+
+(** * MLTTTarget (D5), algorithms *)
+
+From Loquat.MLTTTarget.Algorithmic Require ConvProperties ConvWeakening
+  TypingWeakening.
+
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_det.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_tm_el.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvWeakening.algo_conv_wk.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingWeakening.algo_typing_wk.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingWeakening.algo_typing_det.

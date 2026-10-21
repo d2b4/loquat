@@ -334,8 +334,8 @@ Notes.
   unit (with η, no eliminator), booleans and binary sums, each with a
   code in every universe, over D4's context of axioms restated over
   D5's terms (formers decided 2026-10-19 by the batch that wrote them).
-  Its headline theorems are in the section MLTTTarget (D5) of
-  `audit/Dependent.v`.
+  Its headline theorems are in the sections MLTTTarget (D5) of
+  `audit/Dependent.v` and `audit/DependentDec.v`.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
   substitutions, Safe and weak-head Norm are D3's proofs. Dec has
