@@ -59,8 +59,8 @@ work by others, and each file's header credits the work it follows.
   gate in `docs/standards/licensing.md` before its first file is
   written.
 - Run `make verify` before committing. It runs the toolchain pin check,
-  the full build, `scripts/check_standards.sh` and
-  `scripts/check_assumptions.sh`.
+  the full build, `scripts/check_standards.sh`, `scripts/check_map.sh`
+  and `scripts/check_assumptions.sh`.
 - Do not edit `_opam/`, `_build/` or `loquat.opam.locked` by
   hand. Change `loquat.opam`, then run `make setup` and `make lock`.
 - Never kill Rocq processes by pattern (`pkill -f rocq`). Other

@@ -180,11 +180,6 @@ of 2026-10-20).
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
 - 2026-10-20, owner request (relayed by another session working for
-  the owner), follow-up 1 of two, after item 5: the line of `AGENTS.md`
-  that names the checks `make verify` runs omits `scripts/check_map.sh`,
-  added in f6839c5; it should name every check the `verify` target
-  runs.
-- 2026-10-20, owner request (relayed by another session working for
   the owner): merge the groups of `scripts/duplicate-exceptions.txt`
   restated over different terms, by making each file generic over the
   terms, as `LibLogRel`'s are, or record in the file why it cannot be.
