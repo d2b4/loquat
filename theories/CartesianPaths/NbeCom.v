@@ -26,12 +26,6 @@ Import ListNotations.
 (** The line and the tube of a composition, read with its direction
     at [R], are its type and term at the stage [R] and the current
     dimensions. *)
-Lemma com_stage_seq R D : seq (dcomp (dscons R dvar) (dup D)) (dscons R D).
-Proof.
-  intros [| n]; [reflexivity |]. unfold dcomp, dup; cbn [dscons].
-  now rewrite dscons_dshift, dsubst_id.
-Qed.
-
 Lemma com_env_erel R rho :
   erel rho rho -> erel (venv (dscons R dvar) (venv dshift rho)) rho.
 Proof.

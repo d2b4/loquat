@@ -3,8 +3,10 @@
     typed where its cofibration holds, and whose base is well typed and
     agrees with the tube at the source, is well typed at the target and
     equals the tube there where the cofibration holds; along a trivial
-    direction it is its base; and at [bool], with tube and base the
-    same canonical boolean, it is that boolean.
+    direction it is its base; at [bool], with tube and base the same
+    canonical boolean, it is that boolean; and at a path type, the
+    tube of the line at [x] is an endpoint of the type on the faces of
+    [x].
 
     Source: Written here, for Evaluation.v's [vcom]; no source. At a
     path type the proof follows [vcom], which reads composition as the
@@ -43,6 +45,25 @@ Proof. rewrite !decide_nil; simpl; tauto. Qed.
 
 Lemma decide_nil_or_r a b : decide [] b = true -> decide [] (cor a b) = true.
 Proof. rewrite !decide_nil; simpl; tauto. Qed.
+
+Lemma decide_csubst k a : decide [] (csubst k a) = true <-> Semantics.sat k a.
+Proof.
+  rewrite decide_nil, sat_csubst. apply sat_ext; intros n; apply dsubst_id.
+Qed.
+
+Lemma decide_refine k k' a :
+  decide [] (csubst k a) = true -> decide [] (csubst (dcomp k' k) a) = true.
+Proof. rewrite !decide_csubst; apply sat_mono. Qed.
+
+(** * Stages of the direction of composition *)
+
+(** A reading at the direction [R], of a line or tube over the
+    current stage [D], is a reading at the stage [R] and [D]. *)
+Lemma com_stage_seq R D : seq (dcomp (dscons R dvar) (dup D)) (dscons R D).
+Proof.
+  intros [| n]; [reflexivity |]. unfold dcomp, dup; cbn [dscons].
+  now rewrite dscons_dshift, dsubst_id.
+Qed.
 
 (** * Composition on readings *)
 
@@ -150,4 +171,40 @@ Proof.
   assert (Hcc : bool_eqb c c = true) by (destruct Hc; subst; reflexivity).
   rewrite Hcc, (proj2 (forallb_forall _ _)); [apply req_refl |].
   intros e He; rewrite (rnf_req _ _ (Ht _ (face_tube _ _ He))); exact Hcc.
+Qed.
+
+(** * The tube of a composition at a path type *)
+
+(** [vcom]'s tube for the line at [x]: the tube applied to [x] where
+    [a] holds, and the endpoints of the type on the faces of [x]. *)
+Definition vtube (T : tval) (a : cof) (t : val) (x : dim) : val :=
+  fun k => if decide [] (csubst k (cshift a)) then rapp (t k) (dsubst k (dshift_dim x))
+           else if decide [] (csubst k (ceq (dshift_dim x) d0)) then rend0 (T k)
+           else rend1 (T k).
+
+Lemma vtube_end s T a t x k :
+  (decide [] (csubst k (cshift a)) = true -> rtyped (SPath s) (T k) (t k)) ->
+  (dsubst k (dshift_dim x) = d0 -> req (vtube T a t x k) (rend0 (T k))) /\
+  (dsubst k (dshift_dim x) = d1 -> req (vtube T a t x k) (rend1 (T k))).
+Proof.
+  intros Htk; unfold vtube. destruct (decide [] (csubst k (cshift a))).
+  - specialize (Htk eq_refl). destruct (t k) as [| f]; [contradiction |].
+    destruct Htk as (H0 & H1 & _). split; intros E; rewrite E; assumption.
+  - cbn [csubst dsubst]. split; intros E; rewrite E;
+    [rewrite (proj2 (decide_nil (ceq d0 d0)) eq_refl); apply req_refl |].
+    destruct (decide [] (ceq d1 d0)) eqn:E10; [| apply req_refl].
+    apply decide_nil_eq in E10; discriminate.
+Qed.
+
+(** Where its cofibration holds but [a] does not, [x] is an endpoint. *)
+Lemma vtube_face a x k :
+  decide [] (csubst k (cshift (cor a (cor (ceq x d0) (ceq x d1))))) = true ->
+  decide [] (csubst k (cshift a)) = false ->
+  dsubst k (dshift_dim x) = d0 \/ dsubst k (dshift_dim x) = d1.
+Proof.
+  intros Hd Ha.
+  change (decide [] (cor (csubst k (cshift a)) (cor (ceq (dsubst k (dshift_dim x)) d0)
+    (ceq (dsubst k (dshift_dim x)) d1))) = true) in Hd.
+  apply decide_nil_or in Hd as [Hd | Hd]; [congruence |].
+  apply decide_nil_or in Hd as [Hd | Hd]; apply decide_nil_eq in Hd; auto.
 Qed.
