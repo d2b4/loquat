@@ -175,6 +175,15 @@ From Loquat.CartesianPaths Require NbeComNatural.
 
 Print Assumptions Loquat.CartesianPaths.NbeComNatural.nat_com.
 
+From Loquat.CartesianPaths Require NbeEnv.
+
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_good_cof.
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_natural_cof.
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_good_econs.
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_natural_econs.
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_good_dup.
+Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_natural_dup.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
