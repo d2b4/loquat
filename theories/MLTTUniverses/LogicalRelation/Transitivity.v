@@ -43,20 +43,13 @@ Section Transitivity.
       [eapply convneu_whne, neRedTy_neR|apply neRedTy_liftR].
   Qed.
 
-  (** The reductions of the right type of a case, and of the left type
-      of a case. *)
+  (** The reduction of the right type that a derivation's case gives;
+      Irrelevance's [pose_left_red] gives that of the left type. *)
   Ltac pose_right_red H r :=
     lazymatch type of H with
     | neRedTy _ _ _ => pose proof (neRedTy_redR _ _ _ H) as r
     | ParamRedTy _ _ _ _ => pose proof (redR _ _ _ _ H) as r
     | IdRedTy _ _ _ => pose proof (IdRedTy_redR _ _ _ H) as r
-    end.
-
-  Ltac pose_left_red H r :=
-    lazymatch type of H with
-    | neRedTy _ _ _ => pose proof (neRedTy_redL _ _ _ H) as r
-    | ParamRedTy _ _ _ _ => pose proof (redL _ _ _ _ H) as r
-    | IdRedTy _ _ _ => pose proof (IdRedTy_redL _ _ _ H) as r
     end.
 
   (** Two reductions of one type to weak-head normal forms agree. *)

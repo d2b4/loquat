@@ -23,6 +23,14 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 
+(** The reduction of the left type that a derivation's case gives. *)
+Ltac pose_left_red H r :=
+  lazymatch type of H with
+  | neRedTy _ _ _ => pose proof (neRedTy_redL _ _ _ H) as r
+  | ParamRedTy _ _ _ _ => pose proof (redL _ _ _ _ H) as r
+  | IdRedTy _ _ _ => pose proof (IdRedTy_redL _ _ _ H) as r
+  end.
+
 Section Irrelevance.
   Context `{GenericTypingProperties}.
 
@@ -140,14 +148,6 @@ Section Irrelevance.
     constructor; constructor;
       [eapply convneu_whne, neRedTy_neL|apply neRedTy_liftL].
   Qed.
-
-  (** The reduction of the left type that a derivation's case gives. *)
-  Ltac pose_left_red H r :=
-    lazymatch type of H with
-    | neRedTy _ _ _ => pose proof (neRedTy_redL _ _ _ H) as r
-    | ParamRedTy _ _ _ _ => pose proof (redL _ _ _ _ H) as r
-    | IdRedTy _ _ _ => pose proof (IdRedTy_redL _ _ _ H) as r
-    end.
 
   (** Two reductions of one type to distinct weak-head normal forms. *)
   Ltac left_clash :=
