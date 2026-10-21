@@ -329,7 +329,7 @@ Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.
 (** * CartesianPiSigma (C1c) *)
 
 From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
-  Substitution SubjectReduction.
+  Substitution SubjectReduction ModelCom.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -342,3 +342,7 @@ Print Assumptions Loquat.CartesianPiSigma.Substitution.has_ty_subst1.
 Print Assumptions Loquat.CartesianPiSigma.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianPiSigma.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianPiSigma.SubjectReduction.red_det.
+Print Assumptions Loquat.CartesianPiSigma.ModelReduction.whstep_det.
+Print Assumptions Loquat.CartesianPiSigma.ModelPer.sty_whstep.
+Print Assumptions Loquat.CartesianPiSigma.ModelPer.core_all.
+Print Assumptions Loquat.CartesianPiSigma.ModelCom.com_ok_all.

@@ -26,6 +26,11 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Substitution.v` |
 | `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3); C1b's `Reduction.v` [2] |
 | `CartesianPiSigma/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
+| `CartesianPiSigma/ModelReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4); C1c's `Reduction.v`, without types [3] |
+| `CartesianPiSigma/Model.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8; Pi-C, Si-C and Pa-C, p. 6); C1b's `Computability.v` [3] |
+| `CartesianPiSigma/ModelPer.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (p. 10), Lemma 3.11 (p. 13) |
+| `CartesianPiSigma/ModelReducts.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446), §2.10 (p. 447) |
+| `CartesianPiSigma/ModelCom.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 2021, §§2.8–2.10 |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
@@ -33,3 +38,8 @@ and C1b's files. No code is adapted.
    presupposes.
 2. C1b's departures from Huber's reduction, and a β-rule of the second
    projection that also takes the typing of its redex.
+3. A model for consistency: closed terms, related by an untyped
+   reduction at the points 0 and 1 only, where every cofibration holds
+   or fails and `com` in `bool` is its base; Σ relates second
+   projections at every term equal to the first projection of the
+   left side.

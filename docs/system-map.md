@@ -427,7 +427,10 @@ batch adapts code.
   `CartesianPiSigma.md`: C1b's rules over terms with Π and Σ, which it
   restates, with the paper's equations of `com` in Π and Σ. Its Safe is
   for Huber's typed weak-head reduction, as C1b's, with his rules for
-  application and projections (arXiv 1607.04156v2, §2, p. 3).
+  application and projections (arXiv 1607.04156v2, §2, p. 3). Its
+  consistency is by a model of closed terms over the points 0 and 1,
+  related by an untyped reduction, since C1b's model of values has no
+  values for functions (decided 2026-10-21).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
