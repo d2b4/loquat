@@ -506,7 +506,7 @@ Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat.
 From Loquat.MLTTTarget.Algorithmic Require ConvProperties ConvWeakening
   TypingWeakening ConvSoundness TypingSoundness ConvConv ConvSymmetry
   ConvTransitivity IntermediateConv IntermediateNeu IntermediateTyping
-  IntermediateInstance.
+  IntermediateInstance ConvCompleteness TypingCompleteness.
 
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -533,3 +533,9 @@ Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateTyping.IntermediateW
 Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateTyping.IntermediateWfTypingProperties.TypingIntProperties.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTypeIntProperties.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.IntermediateInstance.IntermediateTypingProperties.RedTermIntProperties.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvCompleteness.algo_conv_ty_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvCompleteness.algo_conv_tm_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_wf_ctx_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_wf_ty_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_infer_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_check_complete.

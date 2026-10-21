@@ -287,7 +287,8 @@ identical theories/MLTTTarget/GenericDerivedComp.v theories/MLTTUniverses/Generi
 identical theories/MLTTTarget/GenericDeterminism.v theories/MLTTUniverses/GenericDeterminism.v  imports D5's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk and more
 identical theories/MLTTTarget/GenericTyping.v theories/MLTTUniverses/GenericTyping.v  imports D5's Syntax/All
 
-# D3 and D5, Algorithmic/ (2): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, AlgorithmicJudgments and DeclarativeTyping.
+# D3 and D5, Algorithmic/ (3): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, AlgorithmicJudgments and DeclarativeTyping.
+identical theories/MLTTTarget/Algorithmic/ConvCompleteness.v theories/MLTTUniverses/Algorithmic/ConvCompleteness.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTTarget/Algorithmic/IntermediateData.v theories/MLTTUniverses/Algorithmic/IntermediateData.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTTarget/Algorithmic/IntermediateNeuStructural.v theories/MLTTUniverses/Algorithmic/IntermediateNeuStructural.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 
