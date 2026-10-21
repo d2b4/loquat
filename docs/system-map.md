@@ -553,3 +553,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's completeness model reuses two of C1a's names, which C1c's
+  syntax and typing also use: `Computations.v` defines `cshift`, the
+  shift of a computation by a stage, and C1a's `Syntax.v` `cshift`,
+  the shift of a cofibration (C1c's `Domain.v`, `ClosedKan.v` and
+  others); `NbeRegular.v` defines `ceq`, pointwise equality of
+  computations, and C1a's `Syntax.v` has the constructor `ceq` of
+  cofibrations. Which one a file sees depends on the order of its
+  imports: `NbePer.v` must export `StageLaws` before `Computations`
+  for its `cshift` to be the computations' one. The semantic
+  judgments of the model, next, hold under cofibration hypotheses and
+  use both C1a's `cshift_ctx` and `ceq` and the computations'. Fix:
+  rename the computations' `cshift`, and `ceq` with its lemmas
+  (`ceq_refl` to `ceq_shift_comp`), to names C1a does not use, in
+  `Computations.v`, `NbePer.v`, `NbeRegular.v` and `NbePerExt.v`,
+  keeping every audited statement but for the renamed constant, and
+  drop the import-order constraint from `NbePer.v`.
