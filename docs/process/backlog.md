@@ -7,12 +7,6 @@ records progress, so a batch does not restate it here (owner request
 of 2026-10-20).
 
 - 2026-10-20: owner request (passed on by another session working
-  for the owner): replace `README.md` with the text the owner approved
-  against `b975663`, whose Contents section still counted two systems
-  and which recommended `make -j` though the Makefile runs dune with
-  `-j4`. Check each factual claim against the repository first, and
-  correct a sentence that is wrong, saying so in the commit.
-- 2026-10-20: owner request (passed on by another session working
   for the owner): D4 and D5 come before the cubical branch, in map
   order. Section 7 starts only when every started row before it, D4
   and D5 included, is finished or blocked (`selecting-work.md`, items
