@@ -16,8 +16,10 @@ here, such as D4 with univalence.
 dropping the output of a deleted file; the top-level `Makefile` wraps it
 and the scripts. Build one file with
 `opam exec --switch=. -- dune build theories/<Dir>/<File>.vo`. The audit
-files are compiled by `scripts/check_assumptions.sh` against dune's
-output. `_CoqProject` lists no files: its two lines point coq-lsp and
+files are loaded against dune's output by rules in `audit/dune`, which
+`scripts/check_assumptions.sh` builds and a plain `dune build` skips;
+dune reruns a load only when its audit file or a compiled theory
+changed, so `make verify` on an unchanged tree reads cached results. `_CoqProject` lists no files: its two lines point coq-lsp and
 other editors at `_build/default/theories` and at `audit/`. Compile
 scratch or truncated copies in a temporary directory outside the
 repository, with those flags and the `_build` path made absolute, never

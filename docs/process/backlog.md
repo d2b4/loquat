@@ -7,20 +7,6 @@ records progress, so a batch does not restate it here (owner request
 of 2026-10-20).
 
 - 2026-10-20: owner request (passed on by another session working
-  for the owner): make a `make verify` with nothing to rebuild fast;
-  the runner's logs of 2026-10-19 and 20 show 65 to 117 s for it.
-  First time each step on an up-to-date tree (toolchain check,
-  `dune build`, `scripts/check_standards.sh`, `scripts/check_map.sh`,
-  `scripts/check_assumptions.sh`) and put the numbers in the commit
-  message. Then make the slowest steps skip work whose inputs have not
-  changed: for the assumption check, which compiles the audit files
-  with `rocq compile` outside dune on every run, the natural form is a
-  dune rule that compiles them and writes their `Print Assumptions`
-  output, rerun only when an audit file or a theory it imports
-  changes (another form if that one does not fit, saying why). The
-  checks must still fail as now: an audit file that fails to compile,
-  and a new axiom, still make `make verify` exit non-zero.
-- 2026-10-20: owner request (passed on by another session working
   for the owner): D4 and D5 come before the cubical branch, in map
   order. Section 7 starts only when every started row before it, D4
   and D5 included, is finished or blocked (`selecting-work.md`, items
@@ -197,5 +183,3 @@ of 2026-10-20).
   `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
   groups come first, since every other group reaches the terms through
   `Syntax/All`.
-- 2026-10-19, reported by a session: `scripts/check_assumptions.sh`
-  exits without printing anything when an audit file fails to compile.

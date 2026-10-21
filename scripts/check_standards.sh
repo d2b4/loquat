@@ -49,55 +49,17 @@ warn() { echo "standards: warning: $*" >&2; }
 
 mapfile -t VFILES < <(find theories audit -name '*.v' | sort)
 
-for f in "${VFILES[@]}"; do
-    # Top-level docstring on line 1 (file-layout.md).
-    head -1 "$f" | grep -q '^(\*\*' || report "$f does not start with a (** ... *) docstring"
-
-    # File size guideline, a warning only (file-layout.md).
-    lines=$(wc -l < "$f")
-    [ "$lines" -le "$MAX_LINES" ] || warn "$f has $lines lines (guideline $MAX_LINES; split by subject, never compress)"
-
-    # Header fields (file-layout.md).
-    hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1 || true)
-    header=$(head -n "${hdr_end:-0}" "$f")
-    for field in Source System Dependencies; do
-        grep -qE "(^|[[:space:].])$field:" <<<"$header" || report "$f header has no '$field:' field"
-    done
-    grep -qE "^ *License: ($LICENSE_ALLOWED)" <<<"$header" ||
-        report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
-
-    # Apache-2.0 files name an existing notice and say what changed (licensing.md).
-    if grep -qE '^ *License: Apache-2\.0' <<<"$header"; then
-        notice=$(grep -oE 'docs/sources/licenses/[A-Za-z0-9._-]+' <<<"$header" | head -n 1 || true)
-        notice=${notice%.}
-        { [ -n "$notice" ] && [ -f "$notice" ]; } ||
-            report "$f is Apache-2.0 but its header names no existing notice in docs/sources/licenses/"
-        grep -qE '^ *Changes:' <<<"$header" ||
-            report "$f is Apache-2.0 but its header has no 'Changes:' line"
-    fi
-
-    # No axioms or parameters in theories/ (proofs.md).
-    case "$f" in
-        theories/*)
-            grep -qE '^ *(Axiom|Axioms|Parameter|Parameters|Conjecture) ' "$f" &&
-                report "$f declares an axiom or parameter"
-            ;;
+# The per-file checks (file-layout.md, licensing.md, proofs.md) and the
+# bodies for the copy check below, in one pass (scripts/file_checks.awk).
+COPIES=()
+while IFS=$'\t' read -r kind msg copy; do
+    case "$kind" in
+        E) report "$msg" ;;
+        W) warn "$msg" ;;
+        I) COPIES+=("$msg"$'\t'"$copy") ;;
     esac
-
-    # Admitted only with the stuck marker (proofs.md).
-    if grep -q 'Admitted\.' "$f" && ! grep -q 'TODO: stuck' "$f"; then
-        report "$f uses Admitted without a 'TODO: stuck' marker"
-    fi
-
-    # Every Defined says on its line why it stays transparent (proofs.md).
-    if grep -qP 'Defined\.(?![ ]+\(\*)' "$f"; then
-        report "$f has a Defined. with no comment after it on its line"
-    fi
-
-    # No trailing whitespace or tabs (file-layout.md).
-    grep -qE '[[:space:]]+$' "$f" && report "$f has trailing whitespace"
-    grep -q $'\t' "$f" && report "$f contains a tab"
-done
+done < <(MAX_LINES="$MAX_LINES" LICENSE_ALLOWED="$LICENSE_ALLOWED" \
+         gawk -f scripts/file_checks.awk "${VFILES[@]}")
 
 # Import table (systems-and-layers.md): a directory imports only itself
 # and the directories its row lists. A library (prefix Lib) lists only
@@ -114,7 +76,9 @@ for dir in theories/*/; do
     while IFS= read -r line; do
         [ -n "$line" ] || continue
         file=${line%%:*}
-        other=$(sed -E 's/.*From Loquat\.([A-Za-z0-9_]+).*/\1/' <<<"$line")
+        # The last "From Loquat.<name>" on the line, as a greedy match finds.
+        rest=${line##*From Loquat.}
+        if [[ $rest =~ ^([A-Za-z0-9_]+) ]]; then other=${BASH_REMATCH[1]}; else other=$line; fi
         [ "$other" = "$sys" ] || [[ " ${SYSTEM_IMPORTS[$sys]} " == *" $other "* ]] ||
             report "$file (system $sys) imports from Loquat.$other"
     done < <(grep -rnE 'From Loquat\.' "$dir" || true)
@@ -146,22 +110,10 @@ for dir in theories/*/; do
     done < <(find "$dir" -name '*.v' | sort | xargs awk -f scripts/declarations.awk | sort -u |
              awk -F'\t' '{c[$1]++; f[$1] = f[$1] " " $2} END {for (k in c) if (c[k] > 1) print k "\t" f[k]}')
 done
-body() {
-    awk 'NR == 1 && /^\(\*\*/ {h = 1} h {if (/\*\)/) h = 0; next}
-         /^(From|Require|Import|Export)[[:space:]]/ || /^[[:space:]]*$/ {next} {print}' "$1"
-}
-declare -A BODY_OF=()
-for f in "${VFILES[@]}"; do
-    case "$f" in theories/*) ;; *) continue ;; esac
-    b=$(body "$f")
-    [ -n "$b" ] || continue
-    h=$(md5sum <<<"$b" | cut -d' ' -f1)
-    if [ -n "${BODY_OF[$h]+set}" ]; then
-        listed identical "${BODY_OF[$h]}" "$f" ||
-            report "$f is identical to ${BODY_OF[$h]} apart from its header and imports"
-    else
-        BODY_OF[$h]=$f
-    fi
+for c in "${COPIES[@]}"; do
+    orig=${c%%$'\t'*} f=${c#*$'\t'}
+    listed identical "$orig" "$f" ||
+        report "$f is identical to $orig apart from its header and imports"
 done
 for k in "${!EXC[@]}"; do
     [ "${EXC[$k]}" = used ] || report "$EXCEPTIONS lists '$k', which is no longer a duplicate"
