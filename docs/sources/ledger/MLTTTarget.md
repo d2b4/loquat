@@ -116,7 +116,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Lift.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lift.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Unit.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Empty.v` and `Nat.v`, with η for unit |
 | `MLTTTarget/LogicalRelation/Introductions/Bool.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Nat.v` and `Empty.v` |
-| `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` and `IdElim.v` |
+| `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` |
+| `MLTTTarget/LogicalRelation/Introductions/SumElim.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/IdElim.v`; split from `Sum.v` |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

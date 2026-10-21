@@ -540,12 +540,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `MLTTTarget/LogicalRelation/Introductions/Sum.v` has 318 lines, over
-  the guideline of 250, and covers two subjects: the type, its code
-  and the injections, and the eliminator. Fixing it keeps D5's
-  introductions split as D3's are, an eliminator in its own file as
-  `Id.v` and `IdElim.v` are. Builds on it: nothing yet; D5's validity
-  will import both halves. Fix: move `RedTmEq_sumElim` into a new
-  `Introductions/SumElim.v` importing `Sum.v`, with its header, ledger
-  row and audit entries.

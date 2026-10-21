@@ -752,7 +752,10 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_in
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inr_gen.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inl.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_inr.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Sum.RedTmEq_sumElim.
+
+From Loquat.MLTTTarget.LogicalRelation.Introductions Require SumElim.
+
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SumElim.RedTmEq_sumElim.
 
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
