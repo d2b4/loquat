@@ -334,7 +334,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
   OpenKanPath OpenKanSigma OpenKanPi TypingInversion Presupposition
   OpenTypeConv OpenInstances OpenIntro OpenFundamental Normalization NormalTrees
-  ClosedComputability ClosedTypes.
+  ClosedComputability ClosedTypes ClosedConversion.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -435,3 +435,6 @@ Print Assumptions Loquat.CartesianPiSigma.ClosedTypes.ccomptyn_fuel.
 Print Assumptions Loquat.CartesianPiSigma.ClosedComputability.bool_const_unique.
 Print Assumptions Loquat.CartesianPiSigma.ClosedComputability.ccomp_dsubst.
 Print Assumptions Loquat.CartesianPiSigma.ClosedTypes.ccompty_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.ClosedConversion.ccomp_conv.
+Print Assumptions Loquat.CartesianPiSigma.ClosedConversion.ccomp_tm_eq.
+Print Assumptions Loquat.CartesianPiSigma.ClosedConversion.ccompty_conv.

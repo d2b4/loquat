@@ -72,6 +72,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalTrees.v` |
 | `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
 | `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |
+| `CartesianPiSigma/ClosedConversion.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13); C1c's `OpenConversion.v` and `OpenTypeConv.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
