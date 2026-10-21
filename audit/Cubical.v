@@ -339,7 +339,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   ClosedFundamental Canonicity Fuel ReadingLaws EvalRen StageLaws EvalStageExt
   EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
   NbeRegular NbePerExt NbePerShift NbePerRen
-  NbeCofinal NbeGlue NbeNePair NbeGlueSigma.
+  NbeCofinal NbeGlue NbeNePair NbeGlueSigma NbeNeApp NbeGluePi.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -510,3 +510,8 @@ Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.crefl_sigma.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.cglue_sigma.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.crb_sigma.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.cdef_sigma.
+Print Assumptions Loquat.CartesianPiSigma.NbeGluePi.cvar_rel.
+Print Assumptions Loquat.CartesianPiSigma.NbeGluePi.crefl_pi.
+Print Assumptions Loquat.CartesianPiSigma.NbeGluePi.cglue_pi.
+Print Assumptions Loquat.CartesianPiSigma.NbeGluePi.crb_pi.
+Print Assumptions Loquat.CartesianPiSigma.NbeGluePi.cdef_pi.

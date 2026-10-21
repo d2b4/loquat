@@ -239,9 +239,8 @@ of 2026-10-20).
   (r3a): `NbeGlue.v` states reflection (`crefl_at`), a one-sided
   gluing law (`cglue_at`), readback (`crb_at`) and eventual
   definedness (`cdef_at`) at one type, with the cases at bool;
-  `NbeGlueSigma.v` has the cases at Σ. Left to do: (r3b) the cases at
-  Π (reflection needs readback at the domain; readback and definedness
-  need reflection of the variable `var 0`); (r3c) the cases at paths
+  `NbeGlueSigma.v` has the cases at Σ, (r3b) `NbeGluePi.v` those at
+  Π. Left to do: (r3c) the cases at paths
   (the endpoints by the gluing law at the component, with the
   endpoint evaluated at the neutral's own closure as the agreeing
   computation, then the line by reflection, related from a stage that
