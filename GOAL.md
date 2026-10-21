@@ -21,21 +21,4 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-C1c (`CartesianPiSigma/`), Dec (absent): the redesign of the
-completeness relations, by owner decision of 2026-10-21 (relayed by
-another session), in parts landed one per batch. (r1) and (r2) have
-landed: `NbePer.v` defines `cper` and `cteq` as one fixpoint, with the
-clause at Σ on neutral readings (`cne_env`) and `cteq` at Σ Kripke in
-renamings and stages; `NbePerLaws.v` proves their PER laws together,
-and `NbePerExt.v`, `NbePerShift.v`, `NbePerRen.v` and `NbeCofinal.v`
-carry the clause (extensionality and the cofinal order each proved
-for `cper` and `cteq` in one induction). Next:
-
-- (r3) one induction on the type for reflection with the gluing law,
-  readback and type readback; then C1c's Dec. If one batch cannot hold
-  it, split it further here (reflection and the gluing law first).
-
-Sources: none adapted; written here, following Abel's habilitation
-thesis (§4.4, p. 46), as the files' headers say. Why: the owner
-unblocked C1c's Dec along the route of the backlog line of
-2026-10-21; the gluing law of (r3) fails at Σ without the new clause.
+(none)

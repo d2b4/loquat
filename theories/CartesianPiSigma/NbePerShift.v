@@ -1,8 +1,9 @@
-(** C1c's relation [cper] of computations (NbePer.v) is closed under
+(** C1c's relations [cper] and [cteq] (NbePer.v) are closed under
     shifting by a stage, at regular environments: shifting commutes
     with evaluation up to the pointwise equality [req] (EvalStage.v),
-    and a neutral reading of the shifted computation is one of the
-    computation at the composite stage.
+    a neutral reading of the shifted computation is one of the
+    computation at the composite stage, and the conjuncts of [cteq]
+    that are Kripke in stages give those of the shifted closures.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
@@ -112,4 +113,98 @@ Proof.
       (comp_eq_papp _ _ _ (comp_eq_sym _ _ (comp_eq_shift_comp sigma tau c' Rc')))
       (creg_papp _ _ (creg_shift _ _ (creg_shift _ _ Rc)))
       (creg_papp _ _ (creg_shift _ _ (creg_shift _ _ Rc'))) (P (dcomp sigma tau) r)).
+Qed.
+
+(** * Shifting by the identity stage, renaming by the identity *)
+
+Lemma ceenv_shift_id rho : cereg rho -> ceenv (cenv_shift dvar rho) rho.
+Proof. intros H k m s; apply rrel_req, (proj2 (H k)), dcomp_id_r. Qed.
+
+Lemma ceenv_ren_id rho : ceenv (cenv_ren (fun n => n) rho) rho.
+Proof. intros k m s; apply rd_ren_id. Qed.
+
+(** * Equality of closures under shifting *)
+
+(** Regularity of environments built from regular ones. *)
+Ltac cregs := repeat first
+  [ assumption | apply cereg_ren | apply cereg_shift | apply cereg_ccons | apply cereg_cne ].
+
+(** Moving a closure shifted by [σ] after [τ] to the composite, and
+    back. *)
+Local Ltac comp_ok := first
+  [ apply ceenv_ren, ceenv_shift_comp; assumption
+  | apply ceenv_ren, ceenv_sym, ceenv_shift_comp; assumption
+  | apply dcomp_assoc | apply seq_sym, dcomp_assoc
+  | apply ceenv_ccons; [apply comp_eq_refl | comp_ok] ].
+
+Theorem cteq_shift A rho delta A' rho' delta' tau :
+  cereg rho -> cereg rho' -> cteq A rho delta A' rho' delta' ->
+  cteq A (cenv_shift tau rho) (dcomp tau delta) A' (cenv_shift tau rho') (dcomp tau delta').
+Proof.
+  intros Gr Gr' H.
+  (* The Kripke conjuncts at the composite stage. *)
+  assert (K1 : forall A A' xi sigma,
+    (forall xi sigma, cteq A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+       A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta')) ->
+    cteq A (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho))) (dcomp sigma (dcomp tau delta))
+      A' (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho'))) (dcomp sigma (dcomp tau delta'))).
+  { intros A0 A0' xi sigma H1.
+    refine (cteq_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H1 xi (dcomp sigma tau))); cregs;
+      comp_ok. }
+  assert (K2 : forall A B B' xi sigma a a',
+    (forall xi sigma a a',
+       cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
+       cteq B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
+         B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta')) ->
+    cper A (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho))) (dcomp sigma (dcomp tau delta))
+      a a' ->
+    cteq B (ccons a (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho))))
+      (dcomp sigma (dcomp tau delta))
+      B' (ccons a' (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho'))))
+      (dcomp sigma (dcomp tau delta'))).
+  { intros A0 B0 B0' xi sigma a a' H2 Ha. destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+    assert (Ha0 : cper A0 (cenv_ren xi (cenv_shift (dcomp sigma tau) rho))
+                    (dcomp (dcomp sigma tau) delta) a a')
+      by (refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Ha); cregs; comp_ok
+          || apply comp_eq_refl).
+    refine (cteq_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H2 xi (dcomp sigma tau) a a' Ha0));
+      cregs; comp_ok. }
+  destruct A as [| A B | A B | A a0 a1], A' as [| A' B' | A' B' | A' a0' a1'];
+    simpl in H |- *; try contradiction; try exact I.
+  - destruct H as (H1 & H2); split.
+    + intros xi sigma; apply K1, H1.
+    + intros xi sigma a a'; apply K2, H2.
+  - destruct H as (_ & _ & H3 & H4); split; [| split; [| split]].
+    + refine (cteq_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H3 (fun n => n) tau)); cregs;
+        first [apply ceenv_ren_id | apply seq_refl].
+    + intros a a' Ha. destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+      assert (Ha0 : cper A (cenv_ren (fun n => n) (cenv_shift tau rho)) (dcomp tau delta) a a')
+        by (refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Ha); cregs;
+            first [apply ceenv_sym, ceenv_ren_id | apply seq_refl | apply comp_eq_refl]).
+      refine (cteq_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H4 (fun n => n) tau a a' Ha0)); cregs;
+        first [apply seq_refl | apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_ren_id]].
+    + intros xi sigma; apply K1, H3.
+    + intros xi sigma a a'; apply K2, H4.
+  - destruct H as (H1 & H2 & H3 & H4 & H5).
+    (* The endpoints of the shifted closure are the shifted endpoints. *)
+    assert (Q : forall t t' r, cper A rho (dscons r delta) (ceval t rho delta) (ceval t' rho' delta') ->
+      cper A (cenv_shift tau rho) (dscons (dsubst tau r) (dcomp tau delta))
+        (ceval t (cenv_shift tau rho) (dcomp tau delta))
+        (ceval t' (cenv_shift tau rho') (dcomp tau delta'))).
+    { intros t t' r E.
+      assert (D : seq (dcomp tau (dscons r delta)) (dscons (dsubst tau r) (dcomp tau delta)))
+        by (intros [| n]; reflexivity).
+      exact (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) (cereg_shift _ _ Gr)
+        (ceenv_refl _) D (comp_eq_eval_shift _ _ _ _ Gr) (comp_eq_eval_shift _ _ _ _ Gr')
+        (creg_eval _ _ _ (cereg_shift _ _ Gr)) (creg_eval _ _ _ (cereg_shift _ _ Gr'))
+        (cper_shift _ _ _ _ _ tau Gr E)). }
+    split; [| split; [| split; [| split]]].
+    + intros sigma r.
+      refine (cteq_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H1 (dcomp sigma tau) r)); cregs;
+        first [apply ceenv_sym, ceenv_shift_comp; assumption
+              | apply dscons_seq, dcomp_assoc].
+    + exact (H1 tau d0).
+    + exact (H1 tau d1).
+    + exact (Q _ _ d0 H4).
+    + exact (Q _ _ d1 H5).
 Qed.

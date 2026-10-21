@@ -235,16 +235,21 @@ of 2026-10-20).
   the conjunct: `apply (proj1 (H x)), P`.
 - 2026-10-21: C1c's Dec goes through a redesign of the completeness
   relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
-  another session working for the owner), in parts tracked in GOAL.md's
-  "Current batch". Left to do: (r3) one induction on the type for
-  reflection with the gluing law, readback and type readback, then
-  Dec. Why the clause: a path neutral applied at a variable `j` is a
-  neutral where `j` is a variable and its type's endpoint where `j` is
-  `0` or `1`, so
-  reflection takes computations that are, at each stage, a neutral
-  reflected at a closure equal to the expected one, or related from
-  that stage on, and needs a gluing law. Every elimination but `csnd`
-  reads one stage; `csnd` reads the first projection at later stages,
-  where the two sides are only related, so the two second projections
-  are neutrals reflected at different closures, which the clause makes
-  equal.
+  another session working for the owner). Landed: (r1), (r2), and
+  (r3a): `NbeGlue.v` states reflection (`crefl_at`), a one-sided
+  gluing law (`cglue_at`), readback (`crb_at`) and eventual
+  definedness (`cdef_at`) at one type, with the cases at bool;
+  `NbeGlueSigma.v` has the cases at Σ. Left to do: (r3b) the cases at
+  Π (reflection needs readback at the domain; readback and definedness
+  need reflection of the variable `var 0`); (r3c) the cases at paths
+  (the endpoints by the gluing law at the component, with the
+  endpoint evaluated at the neutral's own closure as the agreeing
+  computation, then the line by reflection, related from a stage that
+  sends the dimension to an endpoint through the endpoint relation);
+  (r3d) the induction on the type and type readback; then Dec. Why
+  definedness: the gluing law at Σ must tell a neutral pair from the
+  other readings of a related computation, which needs a fuel at which
+  it is defined; whether a computation is ever defined is not
+  decidable. Why one-sided: a neutral path's endpoint is read at the
+  neutral's own closure, stage by stage, and only a fixed related side
+  keeps the second projection's family coherent across stages.
