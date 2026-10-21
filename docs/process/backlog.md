@@ -19,7 +19,11 @@ of 2026-10-20).
   model in which both hold (cubical or simplicial sets, or a
   translation into the cubical branch once C2 has univalence as a
   theorem); none is formalized here, and choosing the route is the
-  owner's.
+  owner's. Owner decision of 2026-10-20 (relayed by another session):
+  D4's Cons waits, with no model route chosen, and D5's Cons waits for
+  the same reason once D5's other cells are done. Neither is selected,
+  and no batch builds toward a model of univalence or resizing until
+  the owner chooses one.
 - 2026-10-20: NumFuzz's Dec is blocked on an owner decision. A
   checker sound and complete for the typing of `NumFuzz/Typing.v`
   needs the type of each injection's other summand, which the syntax
