@@ -548,3 +548,39 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1b and C1c each state notions of C1a's syntax alone, which their
+  own terms do not change, against the standard that a variant does
+  not copy a sibling (`docs/standards/systems-and-layers.md`): the
+  order `cof_le` on cofibration contexts and its laws
+  (`CofStability.v` of both rows), `cshift_ctx` (C1b's `Typing.v`,
+  C1c's `Syntax.v`), the dimension substitutions `dins1` and `dswap`
+  (`Typing.v` of both) with their laws (`Induction.v` of both),
+  `dscons_comp` (`SyntaxLaws.v` of both), and the valuations of
+  dimension variables in the points 0 and 1, `bdim`, `dval`, `deval`,
+  `bcons` and `scof`, with their laws (C1b's `Model.v`, `ModelLaws.v`
+  and `ModelFacts.v`; C1c's `Model.v`, `ModelPathRules.v` and lines
+  25–79 of `ModelValid.v`). Fixing it states each once, where C2 to C4
+  will also find it. Builds on it: every C1b and C1c file from
+  `CofStability.v` and `Typing.v` on, C1b-SNe through C1b's exports,
+  and C2, which will extend C1c. Fix: move them into C1a, the
+  valuations into a new `CartesianInterval/Valuations.v` and the rest
+  into C1a files on substitution and entailment, delete both copies,
+  and import the C1a files where the copies were; if one batch cannot
+  hold it, the valuations first.
+- `CartesianPaths/Restriction.v` states `has_ty_cof_cons`, whose
+  statement is that of `has_ty_cof_weaken` in C1b's `CofStability.v`,
+  which it imports. Fixing it states the notion once in C1b. Builds on
+  it: `Restriction.v`, `CheckerSound.v` and `CheckerComplete.v`, which
+  use it. Fix: delete `has_ty_cof_cons` and use `has_ty_cof_weaken`;
+  C1c has no copy.
+- `CartesianPiSigma/ModelValid.v` has 327 lines, over the guideline of
+  250, and splits by subject: valuations (lines 25–79, which the first
+  entry above moves to C1a), the closing of types and terms by a
+  valuation and a substitution with its laws (lines 80–166), and
+  environments and the semantic judgments (lines 167–327). Fixing it
+  keeps the model that C1c's canonicity and C2's model will extend
+  within the standard. Builds on it: `ModelRules.v`,
+  `ModelPathRules.v`, `ModelKanRules.v`, `ModelSplitRules.v` and
+  `Consistency.v`. Fix: after the first entry, move the closing into a
+  C1c file `ModelClosing.v` that `ModelValid.v` exports.
