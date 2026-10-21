@@ -56,7 +56,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Domain.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9); first written in CartesianPaths_SNe's Evaluation.v, and shared with it |
 | `CartesianPaths/Evaluation.v` | written | CartesianPaths_SNe's Evaluation.v; Kan composition at path types by `com_path` (Angiuli et al., MSCS 2021, §2.10, p. 447) |
-| `CartesianPaths/ReadingLaws.v` | written | The domain of `Domain.v`, first written in CartesianPaths_SNe, and shared with it |
+| `CartesianPaths/ReadingLaws.v` | written | The domain of `Domain.v`, first written in CartesianPaths_SNe, and shared with it, with the laws of stages of both systems' EvalLaws.v |
 | `CartesianPaths/VcomLaws.v` | written | The Kan composition of `Evaluation.v` |
 | `CartesianPaths/EvalLaws.v` | written | CartesianPaths_SNe's EvalLaws.v; Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21) |
 | `CartesianPaths/EvalSubst.v` | written | CartesianPaths_SNe's EvalLaws.v |
@@ -64,6 +64,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/EvalRen.v` | written | Written here, for `EvalTmSubst.v` |
 | `CartesianPaths/EvalTmSubst.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21), evaluation of explicit substitutions |
 | `CartesianPaths/EvalStage.v` | written | CartesianPaths_SNe's Model.v, its lemmas of evaluation at a stage |
+| `CartesianPaths/TypedReadings.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26, and §6.2, p. 27), its well-typed readings, extended with renaming, and shared with it |
 | `CartesianPaths/NbeModel.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26, and §6.2, p. 27), with values typed at the stages that satisfy the cofibration hypotheses |
 | `CartesianPaths/NbeRules.v` | written | CartesianPaths_SNe's ModelRules.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26), at the stages that satisfy the hypotheses; splits read by C1a's decision of entailment |
 | `CartesianPaths/NbeNatural.v` | written | NbeModel.v and NbeRules.v, extended by the naturality of values that the dependent `if` needs; no source |

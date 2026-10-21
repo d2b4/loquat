@@ -39,15 +39,6 @@ Proof. intros H s s' Hs; apply rteq_ren, H, Hs. Qed.
 Lemma rapp_ren xi a r : rd_ren xi (rapp a r) = rapp (rd_ren xi a) r.
 Proof. destruct a; reflexivity. Qed.
 
-Lemma rline_ren xi A r : rty_ren xi (rline A r) = rline (rty_ren xi A) r.
-Proof. destruct A; reflexivity. Qed.
-
-Lemma rend0_ren xi A : rd_ren xi (rend0 A) = rend0 (rty_ren xi A).
-Proof. destruct A; reflexivity. Qed.
-
-Lemma rend1_ren xi A : rd_ren xi (rend1 A) = rend1 (rty_ren xi A).
-Proof. destruct A; reflexivity. Qed.
-
 Lemma rnf_ren xi a : rnf (rd_ren xi a) = tm_ren xi (rnf a).
 Proof. destruct a; reflexivity. Qed.
 

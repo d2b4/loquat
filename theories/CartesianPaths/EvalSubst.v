@@ -19,16 +19,6 @@ Import ListNotations.
 
 (** * Substitution of dimensions *)
 
-Lemma dcomp_dup_seq r sigma sigma' delta tau :
-  seq sigma sigma' ->
-  seq (dcomp (dscons r (dcomp sigma delta)) (dup tau))
-    (dscons r (dcomp sigma' (dcomp delta tau))).
-Proof.
-  intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
-  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
-  apply dsubst_seq, Hs.
-Qed.
-
 Lemma dcomp_subst_seq sigma sigma' delta tau :
   seq sigma sigma' ->
   seq (fun n => dsubst (dcomp sigma delta) (tau n)) (dcomp sigma' (dcomp delta tau)).

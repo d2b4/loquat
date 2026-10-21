@@ -39,11 +39,6 @@ Proof.
     [exact H | apply seq_refl | intros n; symmetry; apply dsubst_id].
 Qed.
 
-Lemma dsubst1_seq r sigma delta :
-  seq (dcomp sigma (dcomp delta (dscons r dvar)))
-    (dscons (dsubst sigma (dsubst delta r)) (dcomp sigma delta)).
-Proof. intros [| n]; reflexivity. Qed.
-
 Lemma eval_dsubst1 t r rho delta sigma :
   erel rho rho ->
   req (eval (tm_dsubst1 r t) rho delta sigma)
@@ -68,6 +63,3 @@ Proof.
   apply evalty_ext;
     [apply erel_venv; auto using seq_refl | apply dsubst1_seq | apply seq_refl].
 Qed.
-
-Lemma dshift_seq r D : seq (dcomp (dscons r D) dshift) D.
-Proof. intros n; reflexivity. Qed.

@@ -123,8 +123,8 @@ From Loquat.CartesianPaths Require NbeModel.
 
 Print Assumptions Loquat.CartesianPaths.EvalStage.eval_dsubst1.
 Print Assumptions Loquat.CartesianPaths.EvalStage.evalty_dsubst1.
-Print Assumptions Loquat.CartesianPaths.NbeModel.rreflect_typed.
-Print Assumptions Loquat.CartesianPaths.NbeModel.rwf_ren.
+Print Assumptions Loquat.CartesianPaths.TypedReadings.rreflect_typed.
+Print Assumptions Loquat.CartesianPaths.TypedReadings.rwf_ren.
 Print Assumptions Loquat.CartesianPaths.NbeModel.typed_shift.
 Print Assumptions Loquat.CartesianPaths.NbeModel.nbe_good_dshift.
 

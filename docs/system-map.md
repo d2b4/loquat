@@ -533,20 +533,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Laws of C1b's domain (`CartesianPaths/Domain.v`) that C1b-SNe now
-  shares are still proved twice, in the same words: the stage laws
-  `dsubst_dcomp`, `dcomp_assoc_seq` and `erel_venv_comp` (both
-  `EvalLaws.v`), `dcomp_dup_seq` (both `EvalSubst.v`), `dshift_seq` and
-  `dsubst1_seq` (C1b's `EvalStage.v`, C1b-SNe's `Model.v`); and the
-  typed readings `rtyped` and `rwf` with `rtyped_req`, `rtyped_rteq`,
-  `rwf_rteq`, `rreflect_typed` and `rtyped_path` (C1b's `NbeModel.v`,
-  lines 36–99, C1b-SNe's `Model.v`, lines 31–92), none of which
-  mentions either system's evaluation or judgments. Fixing it finishes
-  the one domain that C1b's Dec soundness and C1c's evaluation extend.
-  Builds on it: C1b's `Nbe*.v` and `Vcom*.v` files and C1b-SNe's
-  `Completeness.v`, `ModelRules.v` and `Idempotence.v`. Fix: move the
-  stage laws into C1b's `ReadingLaws.v`, and the typed readings with
-  their laws, `rtyped_ren` and `rwf_ren` included, into a C1b file
-  that depends only on `ReadingLaws.v`; have both model files import
-  them.

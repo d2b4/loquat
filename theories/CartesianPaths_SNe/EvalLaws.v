@@ -128,23 +128,6 @@ Qed.
 
 (** * Naturality in the stage *)
 
-Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
-Proof. destruct r; reflexivity. Qed.
-
-Lemma dcomp_assoc_seq sigma sigma' tau delta :
-  seq sigma sigma' -> seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)).
-Proof.
-  intros Hs n; unfold dcomp at 1 3 4; rewrite dsubst_dcomp; apply dsubst_seq, Hs.
-Qed.
-
-Lemma erel_venv_comp rho sigma sigma' tau :
-  erel rho rho -> seq sigma sigma' ->
-  erel (venv (dcomp sigma tau) rho) (venv sigma' (venv tau rho)).
-Proof.
-  intros H Hs n; eapply vrel_trans; [apply vshift_comp, H |].
-  apply vrel_shift; [apply vrel_shift; [apply H | apply seq_refl] | exact Hs].
-Qed.
-
 Lemma eval_nat_all :
   (forall A rho delta tau, erel rho rho ->
      trel (tshift tau (evalty A rho delta)) (evalty A (venv tau rho) (dcomp tau delta))) /\

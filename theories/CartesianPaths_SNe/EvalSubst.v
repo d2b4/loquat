@@ -18,16 +18,6 @@ From Loquat.CartesianPaths_SNe Require Export EvalLaws.
 
 (** * Substitution of dimensions *)
 
-Lemma dcomp_dup_seq r sigma sigma' delta tau :
-  seq sigma sigma' ->
-  seq (dcomp (dscons r (dcomp sigma delta)) (dup tau))
-    (dscons r (dcomp sigma' (dcomp delta tau))).
-Proof.
-  intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
-  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
-  apply dsubst_seq, Hs.
-Qed.
-
 Lemma eval_dsubst_all :
   (forall A rho delta tau, erel rho rho ->
      trel (evalty (ty_dsubst tau A) rho delta) (evalty A rho (dcomp delta tau))) /\

@@ -1,8 +1,10 @@
 (** Equality of readings and of stages for the evaluation of C1b and
     C1b-SNe: readings compared pointwise form an equivalence that
-    reflection, renaming, [if] and readback respect, and stages
-    compared pointwise one that composition and shifting of values
-    respect.
+    reflection, renaming, [if] and readback respect, renaming commutes
+    with the lines and endpoints of readings of types, and stages
+    compared pointwise form one that composition and shifting of values
+    respect, with the laws of composition that evaluation under a
+    binder of a dimension uses.
 
     Source: Written here, following the laws of C1b-SNe's domain, first
     written in CartesianPaths_SNe, extended with renaming. C1b-SNe uses
@@ -60,6 +62,15 @@ Proof. destruct a, b; simpl; intros; try contradiction; auto. Qed.
 
 Lemma rd_ren_req xi a b : req a b -> req (rd_ren xi a) (rd_ren xi b).
 Proof. revert b; induction a; intros []; simpl; intros; try contradiction; [congruence | auto]. Qed.
+
+Lemma rline_ren xi A r : rty_ren xi (rline A r) = rline (rty_ren xi A) r.
+Proof. destruct A; reflexivity. Qed.
+
+Lemma rend0_ren xi A : rd_ren xi (rend0 A) = rend0 (rty_ren xi A).
+Proof. destruct A; reflexivity. Qed.
+
+Lemma rend1_ren xi A : rd_ren xi (rend1 A) = rend1 (rty_ren xi A).
+Proof. destruct A; reflexivity. Qed.
 
 Lemma rreflect_rteq A B e : rteq A B -> req (rreflect A e) (rreflect B e).
 Proof.
@@ -125,6 +136,33 @@ Proof. intros H; exact (dup_ext _ _ H). Qed.
 Lemma dscons_dshift r sigma x : dsubst (dscons r sigma) (dsubst dshift x) = dsubst sigma x.
 Proof. destruct x; reflexivity. Qed.
 
+Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
+Proof. destruct r; reflexivity. Qed.
+
+Lemma dcomp_assoc_seq sigma sigma' tau delta :
+  seq sigma sigma' -> seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)).
+Proof.
+  intros Hs n; unfold dcomp at 1 3 4; rewrite dsubst_dcomp; apply dsubst_seq, Hs.
+Qed.
+
+Lemma dcomp_dup_seq r sigma sigma' delta tau :
+  seq sigma sigma' ->
+  seq (dcomp (dscons r (dcomp sigma delta)) (dup tau))
+    (dscons r (dcomp sigma' (dcomp delta tau))).
+Proof.
+  intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
+  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
+  apply dsubst_seq, Hs.
+Qed.
+
+Lemma dsubst1_seq r sigma delta :
+  seq (dcomp sigma (dcomp delta (dscons r dvar)))
+    (dscons (dsubst sigma (dsubst delta r)) (dcomp sigma delta)).
+Proof. intros [| n]; reflexivity. Qed.
+
+Lemma dshift_seq r D : seq (dcomp (dscons r D) dshift) D.
+Proof. intros n; reflexivity. Qed.
+
 Lemma vrel_sym v w : vrel v w -> vrel w v.
 Proof. intros H s s' Hs; apply req_sym, H, seq_sym, Hs. Qed.
 
@@ -165,6 +203,14 @@ Proof. intros H s s' Hs; apply rd_ren_req, H, Hs. Qed.
 Lemma erel_venv rho rho' sigma sigma' :
   erel rho rho' -> seq sigma sigma' -> erel (venv sigma rho) (venv sigma' rho').
 Proof. intros H Hs n; now apply vrel_shift. Qed.
+
+Lemma erel_venv_comp rho sigma sigma' tau :
+  erel rho rho -> seq sigma sigma' ->
+  erel (venv (dcomp sigma tau) rho) (venv sigma' (venv tau rho)).
+Proof.
+  intros H Hs n; eapply vrel_trans; [apply vshift_comp, H |].
+  apply vrel_shift; [apply vrel_shift; [apply H | apply seq_refl] | exact Hs].
+Qed.
 
 Lemma erel_econs v v' rho rho' :
   vrel v v' -> erel rho rho' -> erel (econs v rho) (econs v' rho').
