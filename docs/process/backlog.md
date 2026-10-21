@@ -234,17 +234,25 @@ of 2026-10-20).
   each conjunct in turn and may take one whose conclusion unifies but
   whose premise is not `P`; the error then names the later step. Name
   the conjunct: `apply (proj1 (H x)), P`.
-- 2026-10-21: C1c's Dec, reflection of neutrals: open design question.
-  A path neutral applied at a variable `j` is a neutral where `j` is a
+- 2026-10-21: C1c's Dec waits on a redesign of the completeness
+  relations of `NbePer.v`; no batch could be planned before it. A path
+  neutral applied at a variable `j` is a neutral where `j` is a
   variable and its type's endpoint where `j` is `0` or `1`, so
-  reflection must take computations that, at each stage, are either a
-  neutral reflected at the expected closure or related from that stage
-  on (the related stages are closed upward). The endpoint clause of
-  `cper` at a path type then needs a gluing law, "related where the
-  neutral is unstable and equal to the endpoint's value elsewhere
-  implies related", and its Σ case fails: `csnd` at one stage reads the
-  first projection at every later stage, where the two sides are only
-  related, so the two second projections are neutrals reflected at
-  different closures. Options to weigh before writing the proof: a
-  `cper` that relates neutrals reflected at equal closures (`cteq`)
-  rather than identical ones, or relations defined stage by stage.
+  reflection takes computations that are, at each stage, a neutral
+  reflected at a closure equal to the expected one, or related from
+  that stage on (stages closed upward). Its endpoint clause then needs
+  a gluing law: related where the neutral is unstable, and equal
+  reading by reading to the endpoint's value elsewhere, implies
+  related. Every elimination but `csnd` reads one stage, so the law
+  holds for them; `csnd` reads the first projection at later stages,
+  where the two sides are only related, so the two second projections
+  are neutrals reflected at different closures, and `cper` as it
+  stands says nothing of a neutral's closure. Proposed route: define
+  `cper` and `cteq` as one fixpoint on the type, and add to `cper` at
+  `Σ A B` that a neutral reading of the computation, at any stage,
+  reflects at a family equal (`cteq`) to `B` read at related first
+  projections; prove the PER laws, `cteq_sym` and `cteq_trans`
+  together; then one induction on the type for reflection with the
+  gluing law, readback and type readback. The other files built on
+  `cper` (`NbePerExt.v`, `NbePerRen.v`, `NbeCofinal.v`, `NbeCtx.v`)
+  must then preserve the new clause.
