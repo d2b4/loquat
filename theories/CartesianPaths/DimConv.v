@@ -16,56 +16,20 @@
     The hypothesis on [σ] is C1a's [entails_unifier]. The right side of
     each equation need not be typed in the same context, since every
     rule of judgmental equality types only its left side, so the
-    context is not substituted. Entailment of a cofibration and of its
-    image is transported through C1a's completeness for the cube model.
+    context is not substituted. The laws of such unifiers are C1a's
+    (Unifiers.v).
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Induction, CartesianInterval.Decision,
-    CartesianInterval.Unify, Stdlib.
+    Dependencies: CartesianPaths.Induction, CartesianInterval.Unifiers,
+    CartesianInterval.Decision, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Unify.
 From Loquat.CartesianPaths Require Export Induction.
+From Loquat.CartesianInterval Require Export Unifiers.
 Import ListNotations.
-
-(** * Cofibrations *)
-
-(** A substitution satisfying [entails_unifier φ σ] fixes, up to [φ],
-    every valuation that satisfies [φ]. *)
-Lemma unifier_sat phi sigma tau :
-  entails_unifier phi sigma -> (forall c, In c phi -> sat tau c) ->
-  forall n, dsubst tau (sigma n) = tau n.
-Proof.
-  intros H Htau n; symmetry; exact (entails_sound _ _ (H n) tau Htau).
-Qed.
-
-Lemma entails_csubst_conv phi sigma a :
-  entails_unifier phi sigma ->
-  entails (a :: phi) (csubst sigma a) /\ entails (csubst sigma a :: phi) a.
-Proof.
-  intros H; split; apply entails_complete; intros tau Htau.
-  - rewrite sat_csubst; apply (sat_ext tau).
-    + intros n; symmetry; apply (unifier_sat phi); auto using in_cons.
-    + apply Htau; now left.
-  - specialize (Htau (csubst sigma a) (or_introl eq_refl)) as Ha.
-    rewrite sat_csubst in Ha; apply (sat_ext _ tau) in Ha; [exact Ha |].
-    intros n; apply (unifier_sat phi); auto using in_cons.
-Qed.
-
-Lemma unifier_cons phi sigma a :
-  entails_unifier phi sigma -> entails_unifier (a :: phi) sigma.
-Proof.
-  intros H n; apply (entails_weaken _ _ (H n)); auto using incl_tl, incl_refl.
-Qed.
-
-Lemma unifier_shift phi sigma :
-  entails_unifier phi sigma -> entails_unifier (cshift_ctx phi) (dup sigma).
-Proof.
-  intros H [| n]; [apply Entailment.E_refl |].
-  exact (entails_subst _ _ (H n) dshift).
-Qed.
 
 (** * Judgments *)
 

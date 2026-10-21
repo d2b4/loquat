@@ -25,3 +25,4 @@ code is adapted.
 | `CartesianInterval/EqnSort.v` | written | Sorting for `Faces.v`, written here |
 | `CartesianInterval/Faces.v` | written | Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); canonicity written here |
 | `CartesianInterval/Instances.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); moved from C1b's `Fundamental.v` for C1b and C1c |
+| `CartesianInterval/Unifiers.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); moved from C1b's `DimConv.v`, `CtxConv.v` and `NormalSystems.v` for C1b and C1c |

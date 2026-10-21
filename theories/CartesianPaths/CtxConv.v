@@ -55,9 +55,6 @@ Proof.
   apply ty_eq_dsubst_conv; [exact (in_ctx_wf _ _ _ _ HG HA) | exact Hth].
 Qed.
 
-Lemma cof_le_nil psi : cof_le psi [].
-Proof. intros c []. Qed.
-
 (** * Judgments *)
 
 Theorem has_ty_unifier psi theta Gamma t A :

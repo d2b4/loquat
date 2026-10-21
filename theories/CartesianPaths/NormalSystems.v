@@ -46,24 +46,6 @@ Qed.
 Lemma nf_tm_abort s : ~ nf_tm s abort.
 Proof. intros H; inversion H as [| | e He |]; subst; inversion He. Qed.
 
-(** The most general unifier of a consistent equation makes it hold,
-    and is entailed by it. *)
-Lemma eqn_unifier e :
-  ~ eqn_absurd e ->
-  exists theta, entails_unifier [eqc e] theta /\ entails [] (csubst theta (eqc e)).
-Proof.
-  intros He.
-  assert (Hin : forall e', In e' [e] -> entails [eqc e] (eqc e'))
-    by (intros e' [<- | []]; apply E_hyp; now left).
-  pose proof (solve_entails [eqc e] [e] dvar Hin ltac:(intros k; apply Entailment.E_refl))
-    as Hs.
-  destruct (solve dvar [e]) as [theta |] eqn:Hsolve; [| contradiction].
-  destruct (solve_unifies [e] dvar theta ltac:(intros k; reflexivity) Hsolve)
-    as (_ & Hun & _).
-  exists theta; split; [exact Hs |].
-  unfold eqc; simpl; rewrite (Hun e (or_introl eq_refl)); apply Entailment.E_refl.
-Qed.
-
 (** Under a consistent equation that entails [α], a tube computable on
     [α] equals a normal form. *)
 Lemma branch_nf psi Gamma a t e :
