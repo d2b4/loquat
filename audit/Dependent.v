@@ -788,7 +788,8 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda Eta
-  Sigma SigmaPair SigmaEta Id IdElim Unit Bool Sum SumElim.
+  Sigma SigmaPair SigmaEta Id IdElim Unit Bool Sum SumElim Decoding LiftCodes
+  CodesUnitBoolSum.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTyEq_nat.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTmEq_zero.
@@ -839,6 +840,25 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sum.VTmEq_inr.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim_inl.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim_inr.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTmEq_cU.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cU.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cNat.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cEmpty.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cProd.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cSig.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Decoding.VTyEq_El_cId.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cU.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cNat.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cEmpty.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cProd.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cSig.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.LiftCodes.VTmEq_cLift_cId.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTyEq_El_cUnit.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTyEq_El_cBool.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTyEq_El_cSum.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cUnit.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cBool.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cSum.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_up.

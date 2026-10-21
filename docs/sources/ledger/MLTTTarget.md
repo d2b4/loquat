@@ -140,6 +140,9 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Bool.v` | written | In the form of `MLTTTarget/Validity/Introductions/Nat.v`, without a successor case |
 | `MLTTTarget/Validity/Introductions/Sum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Pi.v` and `Bool.v` |
 | `MLTTTarget/Validity/Introductions/SumElim.v` | written | In the form of `MLTTTarget/Validity/Introductions/IdElim.v` and `Bool.v`, the branches moved to the right summands' contexts |
+| `MLTTTarget/Validity/Introductions/Decoding.v` | written | `MLTTUniverses/Validity/Introductions/Decoding.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/LiftCodes.v` | written | `MLTTUniverses/Validity/Introductions/LiftCodes.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/CodesUnitBoolSum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Decoding.v` and `LiftCodes.v`, for the codes of unit, booleans and sums |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
