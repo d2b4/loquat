@@ -80,16 +80,6 @@ Proof. intros H; apply (induction_ltof1 _ ty_size P); intros A IH; apply H, IH. 
 
 (** * Laws of substitution of dimensions *)
 
-Lemma dup_dscons rho rho' r n :
-  dsubst (dscons r rho') (dup rho n) = dscons r (fun m => dsubst rho' (rho m)) n.
-Proof.
-  destruct n as [|n]; simpl; [reflexivity |].
-  rewrite dsubst_comp; apply dsubst_ext; reflexivity.
-Qed.
-
-Lemma dup_0 sigma : dup sigma 0 = dvar 0.
-Proof. reflexivity. Qed.
-
 Lemma ty_dsubst_dup_dscons rho rho' r B :
   ty_dsubst (dscons r rho') (ty_dsubst (dup rho) B)
   = ty_dsubst (dscons r (fun m => dsubst rho' (rho m))) B.

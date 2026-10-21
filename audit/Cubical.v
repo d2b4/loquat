@@ -329,7 +329,8 @@ Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.
 (** * CartesianPiSigma (C1c) *)
 
 From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
-  Substitution SubjectReduction ModelCom Consistency Injectivity.
+  Substitution SubjectReduction ModelCom Consistency Injectivity NormalForms
+  OpenStability OpenConversion.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -352,3 +353,10 @@ Print Assumptions Loquat.CartesianPiSigma.Injectivity.ty_eq_inv.
 Print Assumptions Loquat.CartesianPiSigma.Injectivity.pi_eq_inv.
 Print Assumptions Loquat.CartesianPiSigma.Injectivity.sigma_eq_inv.
 Print Assumptions Loquat.CartesianPiSigma.Injectivity.path_eq_inv.
+Print Assumptions Loquat.CartesianPiSigma.NormalForms.normal_ren.
+Print Assumptions Loquat.CartesianPiSigma.OpenStability.ocomp_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.OpenStability.ocompty_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.OpenStability.ocomp_ren.
+Print Assumptions Loquat.CartesianPiSigma.OpenStability.ocompty_ren.
+Print Assumptions Loquat.CartesianPiSigma.OpenConversion.ocomp_conv.
+Print Assumptions Loquat.CartesianPiSigma.OpenConversion.ocomp_tm_eq.

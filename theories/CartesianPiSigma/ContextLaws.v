@@ -9,23 +9,39 @@
     on contexts.
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.SyntaxLaws, Stdlib.
+    Dependencies: CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPiSigma Require Export SyntaxLaws.
+From Loquat.CartesianPiSigma Require Export SubstLaws.
 Import ListNotations.
 
 (** A context after a substitution of dimensions. *)
 Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
 
-Lemma dup_0 sigma : dup sigma 0 = dvar 0.
-Proof. reflexivity. Qed.
-
 Lemma ty_dsubst_dscons_dshift r rho A :
   ty_dsubst (dscons r rho) (ty_dshift A) = ty_dsubst rho A.
 Proof. unfold ty_dshift; rewrite ty_dsubst_comp; now apply ty_dsubst_ext. Qed.
+
+Lemma ty_dsubst_dup_dscons rho rho' r B :
+  ty_dsubst (dscons r rho') (ty_dsubst (dup rho) B)
+  = ty_dsubst (dscons r (fun m => dsubst rho' (rho m))) B.
+Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext, dup_dscons. Qed.
+
+Lemma ty_dsubst1_dup r rho B :
+  ty_dsubst1 r (ty_dsubst (dup rho) B) = ty_dsubst (dscons r rho) B.
+Proof.
+  unfold ty_dsubst1; rewrite ty_dsubst_dup_dscons; apply ty_dsubst_ext.
+  intros [|n]; cbn; [reflexivity | apply dsubst_id].
+Qed.
+
+(** A substitution after another, on a line: the line's variable goes
+    to the image of its dimension term. *)
+Lemma ty_dsubst_dscons_comp delta r rho B :
+  ty_dsubst delta (ty_dsubst (dscons r rho) B)
+  = ty_dsubst (dscons (dsubst delta r) (fun m => dsubst delta (rho m))) B.
+Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [|n]; reflexivity. Qed.
 
 (** * Contexts under a substitution of dimensions *)
 
@@ -96,6 +112,35 @@ Qed.
 
 Lemma ren_ok_shift Gamma B : ren_ok S Gamma (B :: Gamma).
 Proof. intros n A H; now constructor. Qed.
+
+Lemma ty_ren_id A : ty_ren (fun n => n) A = A.
+Proof. rewrite <- (ty_subst_id (ty_ren _ A)), ty_subst_ren; apply ty_subst_id. Qed.
+
+Lemma ren_ok_id Gamma : ren_ok (fun n => n) Gamma Gamma.
+Proof. intros n A H; now rewrite ty_ren_id. Qed.
+
+Lemma ren_ok_comp xi zeta Gamma Delta Theta :
+  ren_ok xi Gamma Delta -> ren_ok zeta Delta Theta ->
+  ren_ok (fun n => zeta (xi n)) Gamma Theta.
+Proof. intros H H' n A HA; rewrite <- ty_ren_comp; now apply H', H. Qed.
+
+Lemma in_ctx_dsubst_inv sigma Gamma n B :
+  in_ctx (dctx sigma Gamma) n B ->
+  exists A, in_ctx Gamma n A /\ B = ty_dsubst sigma A.
+Proof.
+  revert n B; induction Gamma as [|C Gamma IH]; intros n B H;
+    inversion H; subst.
+  - exists (ty_ren S C); split; [constructor | symmetry; apply ty_dsubst_ren].
+  - destruct (IH _ _ H4) as [A' [HA ->]].
+    exists (ty_ren S A'); split; [now constructor | symmetry; apply ty_dsubst_ren].
+Qed.
+
+Lemma ren_ok_dsubst sigma xi Gamma Delta :
+  ren_ok xi Gamma Delta -> ren_ok xi (dctx sigma Gamma) (dctx sigma Delta).
+Proof.
+  intros H n B Hn; apply in_ctx_dsubst_inv in Hn; destruct Hn as [A [HA ->]].
+  rewrite <- ty_dsubst_ren; apply in_ctx_dsubst, H, HA.
+Qed.
 
 (** A type weakened past a bound variable, then renamed under it. *)
 Lemma ty_ren_up_shift xi C :

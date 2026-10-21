@@ -129,3 +129,33 @@ Proof.
     (dscons r dvar)) as H'.
   now rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H'.
 Qed.
+
+(** * Without cofibration hypotheses *)
+
+(** The instances that the computability predicates for open terms
+    use, whose judgments have no cofibration hypotheses. *)
+Corollary wf_ctx_dsubst sigma Gamma :
+  wf_ctx [] Gamma -> wf_ctx [] (dctx sigma Gamma).
+Proof. intros H; exact (proj1 judg_dsubst _ _ H sigma). Qed.
+
+Corollary wf_ty_dsubst sigma Gamma A :
+  wf_ty [] Gamma A -> wf_ty [] (dctx sigma Gamma) (ty_dsubst sigma A).
+Proof. intros H; exact (proj1 (proj2 judg_dsubst) _ _ _ H sigma). Qed.
+
+Corollary has_ty_dsubst sigma Gamma t A :
+  has_ty [] Gamma t A ->
+  has_ty [] (dctx sigma Gamma) (tm_dsubst sigma t) (ty_dsubst sigma A).
+Proof. intros H; exact (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H sigma). Qed.
+
+Corollary ty_eq_dsubst sigma Gamma A B :
+  ty_eq [] Gamma A B ->
+  ty_eq [] (dctx sigma Gamma) (ty_dsubst sigma A) (ty_dsubst sigma B).
+Proof. intros H; exact (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H sigma). Qed.
+
+Corollary tm_eq_dsubst sigma Gamma t u A :
+  tm_eq [] Gamma t u A ->
+  tm_eq [] (dctx sigma Gamma) (tm_dsubst sigma t) (tm_dsubst sigma u)
+    (ty_dsubst sigma A).
+Proof.
+  intros H; exact (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H sigma).
+Qed.

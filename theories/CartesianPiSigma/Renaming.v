@@ -123,3 +123,29 @@ Proof.
   intros H HB.
   exact (proj1 (proj2 (proj2 judg_ren)) _ _ _ _ H _ _ (ren_ok_shift _ _) HB).
 Qed.
+
+(** * Renaming, one judgment at a time *)
+
+Corollary wf_ty_ren phi Gamma Delta xi A :
+  ren_ok xi Gamma Delta -> wf_ctx phi Delta -> wf_ty phi Gamma A ->
+  wf_ty phi Delta (ty_ren xi A).
+Proof. intros Hxi HD H; exact (proj1 (proj2 judg_ren) _ _ _ H _ _ Hxi HD). Qed.
+
+Corollary has_ty_ren phi Gamma Delta xi t A :
+  ren_ok xi Gamma Delta -> wf_ctx phi Delta -> has_ty phi Gamma t A ->
+  has_ty phi Delta (tm_ren xi t) (ty_ren xi A).
+Proof. intros Hxi HD H; exact (proj1 (proj2 (proj2 judg_ren)) _ _ _ _ H _ _ Hxi HD). Qed.
+
+Corollary ty_eq_ren phi Gamma Delta xi A B :
+  ren_ok xi Gamma Delta -> wf_ctx phi Delta -> ty_eq phi Gamma A B ->
+  ty_eq phi Delta (ty_ren xi A) (ty_ren xi B).
+Proof.
+  intros Hxi HD H; exact (proj1 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ H _ _ Hxi HD).
+Qed.
+
+Corollary tm_eq_ren phi Gamma Delta xi t u A :
+  ren_ok xi Gamma Delta -> wf_ctx phi Delta -> tm_eq phi Gamma t u A ->
+  tm_eq phi Delta (tm_ren xi t) (tm_ren xi u) (ty_ren xi A).
+Proof.
+  intros Hxi HD H; exact (proj2 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ _ H _ _ Hxi HD).
+Qed.

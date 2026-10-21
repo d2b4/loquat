@@ -184,6 +184,17 @@ Proof.
   rewrite dsubst_comp; symmetry; apply dsubst_id.
 Qed.
 
+(** A substitution under a binder, then one that fills the binder. *)
+Lemma dup_dscons rho rho' r n :
+  dsubst (dscons r rho') (dup rho n) = dscons r (fun m => dsubst rho' (rho m)) n.
+Proof.
+  destruct n as [|n]; simpl; [reflexivity |].
+  rewrite dsubst_comp; apply dsubst_ext; reflexivity.
+Qed.
+
+Lemma dup_0 sigma : dup sigma 0 = dvar 0.
+Proof. reflexivity. Qed.
+
 (** * Contexts of cofibrations, and two renamings *)
 
 (** Weaken the cofibrations of a context by one dimension variable, to
