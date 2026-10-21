@@ -363,7 +363,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | partial (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face) |
+| C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | absent | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | absent | n/a | partial (decision of equality of terms and of types, by evaluation) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes | absent | absent | absent | absent | absent | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
@@ -413,9 +413,9 @@ batch adapts code.
   stage.
 - C1b's Norm: a term under cofibration hypotheses equals a normal tree
   (Huber, Remark 4.18, p. 23); uniqueness of normal forms is unproved.
-- C1b's Dec is partial: by evaluation, as the experiment on decision
-  below, and gluing (Hu, Jang and Pientka, JFP 2023, §7; why in
-  `Gluing.v`'s header), equality is decided face by face; typing is not.
+- C1b's Dec: equality is decided face by face, by evaluation, as the
+  experiment on decision below, and gluing (Hu, Jang and Pientka, JFP
+  2023, §7; why in `Gluing.v`'s header); typing, by a checker.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without

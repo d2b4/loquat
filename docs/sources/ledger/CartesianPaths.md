@@ -98,6 +98,11 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/FaceDecision.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Inversion.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
 | `CartesianPaths/TypeSplit.v` | written | Angiuli et al., MSCS 31 (2021), §2.4 (systems, p. 440) |
+| `CartesianPaths/SplitCheck.v` | written | Angiuli et al., MSCS 31 (2021), §2.4 (systems, p. 440); for `Checker.v` |
+| `CartesianPaths/Checker.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/CheckerSound.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/CheckerComplete.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/CheckerDecision.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
 | `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,

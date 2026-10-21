@@ -197,11 +197,3 @@ of 2026-10-20).
   `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
-- 2026-10-21: C1b's type checker, the step that would make its Dec
-  `present`, is left to write. A system `tsplit` in inferred position
-  (the head of a path application) gets `TypeSplit.ty_split` of its
-  sides' types, which is not a subterm, so a structural checker
-  cannot re-check it as a type: check instead a boolean condition
-  on the two sides (equal endpoints under both cofibrations, one side
-  inconsistent where the heads differ), with a lemma that it makes
-  the glued type well formed and equal to each side.

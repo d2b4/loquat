@@ -264,6 +264,23 @@ Print Assumptions Loquat.CartesianPaths.Inversion.has_ty_inv.
 Print Assumptions Loquat.CartesianPaths.Inversion.has_ty_absurd.
 Print Assumptions Loquat.CartesianPaths.TypeSplit.ty_split_correct.
 
+From Loquat.CartesianPaths Require SplitCheck CheckerSound CheckerComplete CheckerDecision.
+Print Assumptions Loquat.CartesianPaths.FaceDecision.conv_ty_spec.
+Print Assumptions Loquat.CartesianPaths.FaceDecision.conv_tm_spec.
+Print Assumptions Loquat.CartesianPaths.SplitCheck.split_check_sound.
+Print Assumptions Loquat.CartesianPaths.SplitCheck.split_check_complete.
+Print Assumptions Loquat.CartesianPaths.CheckerSound.checker_sound.
+Print Assumptions Loquat.CartesianPaths.CheckerComplete.checker_complete.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.check_ctx_spec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.check_ty_spec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.check_spec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.infer_sound.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.infer_complete.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianPaths.CheckerDecision.typable_dec.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

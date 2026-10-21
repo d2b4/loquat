@@ -3,7 +3,8 @@
     exactly when, on each face of [φ] that C1a's unification solves,
     their instances at its unifier have the same normal form
     (Decision.v), and the faces it does not solve are inconsistent.
-    So equality of terms, and of types, under [φ] is decidable.
+    So equality of terms, and of types, under [φ] is decidable, and
+    tested by the booleans [conv_tm] and [conv_ty].
 
     Source: Written here, following Sterling and Angiuli,
     Normalization for Cubical Type Theory, LICS 2021, arXiv
@@ -133,6 +134,35 @@ Proof.
   intros HA HB; destruct (Forall_dec _ (face_ty_dec Gamma A B) (choices (map nf phi)))
     as [E | E]; [left | right]; rewrite (ty_eq_on_faces _ _ _ _ HA HB); exact E.
 Defined. (* computes: a decider, run by reduction *)
+
+(** * Boolean tests *)
+
+Definition conv_ty phi Gamma A B : bool :=
+  forallb (fun C => if face_ty_dec Gamma A B C then true else false) (choices (map nf phi)).
+
+Definition conv_tm phi Gamma A t u : bool :=
+  forallb (fun C => if face_tm_dec Gamma A t u C then true else false) (choices (map nf phi)).
+
+Lemma forallb_dec_Forall {X} (P : X -> Prop) (d : forall x, {P x} + {~ P x}) l :
+  forallb (fun x => if d x then true else false) l = true <-> Forall P l.
+Proof.
+  rewrite forallb_forall, Forall_forall; split; intros H x Hx; specialize (H x Hx).
+  - destruct (d x); [assumption | discriminate].
+  - destruct (d x); [reflexivity | contradiction].
+Qed.
+
+Theorem conv_ty_spec phi Gamma A B :
+  wf_ty phi Gamma A -> wf_ty phi Gamma B -> conv_ty phi Gamma A B = true <-> ty_eq phi Gamma A B.
+Proof.
+  intros HA HB; rewrite (ty_eq_on_faces _ _ _ _ HA HB); apply forallb_dec_Forall.
+Qed.
+
+Theorem conv_tm_spec phi Gamma A t u :
+  wf_ty phi Gamma A -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
+  conv_tm phi Gamma A t u = true <-> tm_eq phi Gamma t u A.
+Proof.
+  intros HA Ht Hu; rewrite (tm_eq_on_faces _ _ _ _ _ HA Ht Hu); apply forallb_dec_Forall.
+Qed.
 
 (** * Examples *)
 
