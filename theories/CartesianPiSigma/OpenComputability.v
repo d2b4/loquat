@@ -177,6 +177,32 @@ Proof.
   now intros [H _].
 Qed.
 
+(** * The predicates at the stage itself *)
+
+Lemma ocomp_bool_nf Gamma u :
+  ocomp Gamma TBool u -> exists v, nf_tm SBool v /\ tm_eq [] Gamma u v TBool.
+Proof.
+  intros [_ H]; destruct (H dvar) as (v & Hv & Huv).
+  rewrite dctx_id, tm_dsubst_id in Huv; now exists v.
+Qed.
+
+Lemma ocomp_app Gamma Delta A B u xi a :
+  ocomp Gamma (TPi A B) u -> ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
+  ocomp Delta (ty_ren xi A) a ->
+  ocomp Delta (ty_subst1 a (ty_ren (up_ren xi) B)) (app (tm_ren xi u) a).
+Proof.
+  rewrite ocomp_pi; intros [_ H] Hxi HD Ha; specialize (H dvar xi Delta).
+  rewrite dctx_id, !ty_dsubst_id, tm_dsubst_id in H; exact (H Hxi HD a Ha).
+Qed.
+
+Lemma ocomp_proj Gamma A B u :
+  ocomp Gamma (TSigma A B) u ->
+  ocomp Gamma A (fst u) /\ ocomp Gamma (ty_subst1 (fst u) B) (snd u).
+Proof.
+  rewrite ocomp_sigma; intros [_ H]; specialize (H dvar).
+  rewrite dctx_id, !ty_dsubst_id, tm_dsubst_id in H; exact H.
+Qed.
+
 (** * Examples *)
 
 Example ocomp_true : ocomp [] TBool ttrue.

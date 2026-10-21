@@ -43,6 +43,11 @@ Lemma ty_dsubst_dscons_comp delta r rho B :
   = ty_dsubst (dscons (dsubst delta r) (fun m => dsubst delta (rho m))) B.
 Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [|n]; reflexivity. Qed.
 
+Lemma ty_dsubst_dscons_shift B : ty_dsubst (dscons (dvar 0) dshift) B = B.
+Proof.
+  rewrite <- (ty_dsubst_id B) at 2; apply ty_dsubst_ext; intros [|n]; reflexivity.
+Qed.
+
 (** * Contexts under a substitution of dimensions *)
 
 Lemma dctx_comp sigma tau Gamma :

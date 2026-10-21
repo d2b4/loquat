@@ -175,3 +175,10 @@ Proof. now rewrite ty_subst_ren, ty_ren_subst. Qed.
 Lemma tm_subst_up_shift tau t :
   tm_subst (up tau) (tm_ren S t) = tm_ren S (tm_subst tau t).
 Proof. now rewrite tm_subst_ren, tm_ren_subst. Qed.
+
+(** The family of a Π type weakened past its domain, at its variable. *)
+Lemma ty_subst1_var0_shift B : ty_subst1 (var 0) (ty_ren (up_ren S) B) = B.
+Proof.
+  unfold ty_subst1; rewrite ty_subst_ren; transitivity (ty_subst var B);
+    [apply ty_subst_ext; now intros [|n] | apply ty_subst_id].
+Qed.
