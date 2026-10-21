@@ -902,6 +902,20 @@ Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.normalisi
 Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.ty_norm_type.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.NormalisationType.tm_norm_type.
 
+From Loquat.MLTTTarget.TypingProperties Require Stability ConvCtx.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Stability._stability.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Stability._stability1.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Stability.elimSuccHypTy_conv.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.ConvCtx.stability.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.ConvCtx.stability1.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.ConvCtx.conv_ctx_trans.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.ConvCtx.idElimMotiveCtxConv.
+
+From Loquat.MLTTTarget.TypingProperties Require TypeUniqueness.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.TypeUniqueness.type_uniq.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

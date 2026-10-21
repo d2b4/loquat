@@ -167,6 +167,9 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/ConvProperties.v` | adapted | `MLTTUniverses/Algorithmic/ConvProperties.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/ConvWeakening.v` | adapted | `MLTTUniverses/Algorithmic/ConvWeakening.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/TypingWeakening.v` | adapted | `MLTTUniverses/Algorithmic/TypingWeakening.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/TypingProperties/Stability.v` | adapted | `MLTTUniverses/TypingProperties/Stability.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/ConvCtx.v` | adapted | `MLTTUniverses/TypingProperties/ConvCtx.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/TypeUniqueness.v` | written | `MLTTUniverses/TypingProperties/TypeUniqueness.v`, with the case of the code of sums |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
