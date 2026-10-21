@@ -33,9 +33,3 @@ The dependent ladder (map section 6) may start before sections 2 to 5
 finish, when the repository's owner asks for it. The ladder is the
 collection's goal; the other sections are practice for it, not
 prerequisites.
-
-The cubical branch (map section 7) comes after D3, not after the whole
-ladder (owner decision of 2026-10-19, backlog). Once D3 has no cell
-that can be started, item 4 takes the first unfinished row of section
-7 before D4's and D5's unfinished rows, and returns to them when no
-section 7 cell can be started.

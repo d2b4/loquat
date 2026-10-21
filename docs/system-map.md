@@ -363,9 +363,10 @@ batch adapts code.
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
 
-- The branch does not depend on D3. D3's startable cells come before
-  it, but it does not wait for all of D3; then its rows come before
-  D4's and D5's (`docs/process/selecting-work.md`). The first cells are C1's
+- The branch does not depend on D3. It comes after section 6 in map
+  order, so it starts only when every started row before it, D4 and
+  D5 included, is finished or blocked (owner request of 2026-10-20,
+  backlog). The first cells are C1's
   Spec, Stab and Safe; then C1's Cons, as canonicity by a computability
   argument in the style of Huber ("Canonicity for Cubical Type Theory",
   arXiv 1607.04156, JAR).
