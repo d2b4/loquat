@@ -1,4 +1,4 @@
-(** Pointwise equality and regularity of C1c's computations: [ceq], the
+(** Pointwise equality and regularity of C1c's computations: [comp_eq], the
     pointwise equality [req] of ReadingLaws.v at each fuel and stage, for
     computations and their environments, and regularity ([creg] of
     NbePer.v) of environments; both preserved by shifting by a stage,
@@ -7,10 +7,10 @@
     regular computation.
 
     Source: Written here, following C1c's Fuel.v, whose monotonicity at
-    one fuel gives [ceq], and EvalStageExt.v, whose [eval_vrel] gives
+    one fuel gives [comp_eq], and EvalStageExt.v, whose [eval_vrel] gives
     regularity; lifted to the computations of Computations.v. Why both:
     the relations of NbePer.v ask their computations to be regular, and
-    are compared along [ceq], which renaming respects only up to [req].
+    are compared along [comp_eq], which renaming respects only up to [req].
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbePer, CartesianPiSigma.EvalStageExt,
@@ -24,66 +24,67 @@ From Loquat.CartesianPiSigma Require Export NbePer.
 
 (** * Pointwise equality *)
 
-Definition ceq (c d : comp) : Prop := forall m sigma, req (c m sigma) (d m sigma).
-Definition ceenv (rho rho' : cenv) : Prop := forall k, ceq (rho k) (rho' k).
+Definition comp_eq (c d : comp) : Prop := forall m sigma, req (c m sigma) (d m sigma).
+Definition ceenv (rho rho' : cenv) : Prop := forall k, comp_eq (rho k) (rho' k).
 
-Lemma ceq_refl c : ceq c c.
+Lemma comp_eq_refl c : comp_eq c c.
 Proof. intros m sigma; apply req_refl. Qed.
 
-Lemma ceq_sym c d : ceq c d -> ceq d c.
+Lemma comp_eq_sym c d : comp_eq c d -> comp_eq d c.
 Proof. intros H m sigma; apply req_sym, H. Qed.
 
-Lemma ceq_trans c d e : ceq c d -> ceq d e -> ceq c e.
+Lemma comp_eq_trans c d e : comp_eq c d -> comp_eq d e -> comp_eq c e.
 Proof. intros H1 H2 m sigma; eapply req_trans; [apply H1 | apply H2]. Qed.
 
 Lemma ceenv_refl rho : ceenv rho rho.
-Proof. intros k; apply ceq_refl. Qed.
+Proof. intros k; apply comp_eq_refl. Qed.
 
 Lemma ceenv_sym rho rho' : ceenv rho rho' -> ceenv rho' rho.
-Proof. intros H k; apply ceq_sym, H. Qed.
+Proof. intros H k; apply comp_eq_sym, H. Qed.
 
-Lemma ceq_shift tau c d : ceq c d -> ceq (cshift tau c) (cshift tau d).
+Lemma comp_eq_shift tau c d : comp_eq c d -> comp_eq (comp_shift tau c) (comp_shift tau d).
 Proof. intros H m sigma; apply H. Qed.
 
-Lemma ceq_ren xi c d : ceq c d -> ceq (cren xi c) (cren xi d).
+Lemma comp_eq_ren xi c d : comp_eq c d -> comp_eq (cren xi c) (cren xi d).
 Proof. intros H m sigma; apply req_ren, H. Qed.
 
 Lemma ceenv_shift tau rho rho' : ceenv rho rho' -> ceenv (cenv_shift tau rho) (cenv_shift tau rho').
-Proof. intros H k; apply ceq_shift, H. Qed.
+Proof. intros H k; apply comp_eq_shift, H. Qed.
 
 Lemma ceenv_ren xi rho rho' : ceenv rho rho' -> ceenv (cenv_ren xi rho) (cenv_ren xi rho').
-Proof. intros H k; apply ceq_ren, H. Qed.
+Proof. intros H k; apply comp_eq_ren, H. Qed.
 
-Lemma ceenv_ccons x x' rho rho' : ceq x x' -> ceenv rho rho' -> ceenv (ccons x rho) (ccons x' rho').
+Lemma ceenv_ccons x x' rho rho' :
+  comp_eq x x' -> ceenv rho rho' -> ceenv (ccons x rho) (ccons x' rho').
 Proof. intros Hx H [| k]; [exact Hx | apply H]. Qed.
 
-Lemma ceq_app f f' x x' : ceq f f' -> ceq x x' -> ceq (capp f x) (capp f' x').
+Lemma comp_eq_app f f' x x' : comp_eq f f' -> comp_eq x x' -> comp_eq (capp f x) (capp f' x').
 Proof.
   intros Hf Hx m sigma; destruct (fuel_mono m m (le_n m)) as (_ & Hap & _).
   split; apply Hap; try apply Hf; intros s; apply Hx.
 Qed.
 
-Lemma ceq_fst c d : ceq c d -> ceq (cfst c) (cfst d).
+Lemma comp_eq_fst c d : comp_eq c d -> comp_eq (cfst c) (cfst d).
 Proof. intros H m sigma; apply req_fst, H. Qed.
 
-Lemma ceq_snd c d : ceq c d -> ceq (csnd c) (csnd d).
+Lemma comp_eq_snd c d : comp_eq c d -> comp_eq (csnd c) (csnd d).
 Proof. intros H m sigma; apply req_snd, H. Qed.
 
-Lemma ceq_papp c d r : ceq c d -> ceq (cpapp c r) (cpapp d r).
+Lemma comp_eq_papp c d r : comp_eq c d -> comp_eq (cpapp c r) (cpapp d r).
 Proof.
   intros H m sigma; destruct (fuel_mono m m (le_n m)) as (_ & _ & Hpa & _).
   split; apply Hpa, H.
 Qed.
 
-Lemma ceq_eval t rho rho' delta delta' :
-  ceenv rho rho' -> seq delta delta' -> ceq (ceval t rho delta) (ceval t rho' delta').
+Lemma comp_eq_eval t rho rho' delta delta' :
+  ceenv rho rho' -> seq delta delta' -> comp_eq (ceval t rho delta) (ceval t rho' delta').
 Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
 
 (** * Regularity *)
 
 Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
 
-Lemma creg_shift tau c : creg c -> creg (cshift tau c).
+Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
 Proof. intros H m; apply vrel_shift; [apply H | apply seq_refl]. Qed.
 
 Lemma creg_ren xi c : creg c -> creg (cren xi c).
@@ -122,10 +123,10 @@ Proof. intros H m; apply (proj1 (eval_vrel m)); [intros k; apply H | apply seq_r
 
 (** * Composition of shifts *)
 
-Lemma ceq_shift_comp sigma tau c :
-  creg c -> ceq (cshift sigma (cshift tau c)) (cshift (dcomp sigma tau) c).
+Lemma comp_eq_shift_comp sigma tau c :
+  creg c -> comp_eq (comp_shift sigma (comp_shift tau c)) (comp_shift (dcomp sigma tau) c).
 Proof. intros H m s; apply rrel_req, H, dcomp_assoc. Qed.
 
 Lemma ceenv_shift_comp sigma tau rho :
   cereg rho -> ceenv (cenv_shift sigma (cenv_shift tau rho)) (cenv_shift (dcomp sigma tau) rho).
-Proof. intros H k; apply ceq_shift_comp, H. Qed.
+Proof. intros H k; apply comp_eq_shift_comp, H. Qed.

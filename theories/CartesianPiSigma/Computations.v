@@ -74,9 +74,9 @@ Proof. intros Hr H Hm k; apply (cle_up (rho' k) m); [apply Hr | apply H | exact 
 
 Definition ccons (x : comp) (rho : cenv) : cenv :=
   fun k => match k with 0 => x | S k => rho k end.
-Definition cshift (tau : stage) (c : comp) : comp := fun m => vshift tau (c m).
+Definition comp_shift (tau : stage) (c : comp) : comp := fun m => vshift tau (c m).
 Definition cren (xi : nat -> nat) (c : comp) : comp := fun m => vren xi (c m).
-Definition cenv_shift (tau : stage) (rho : cenv) : cenv := fun k => cshift tau (rho k).
+Definition cenv_shift (tau : stage) (rho : cenv) : cenv := fun k => comp_shift tau (rho k).
 Definition cenv_ren (xi : nat -> nat) (rho : cenv) : cenv := fun k => cren xi (rho k).
 
 Definition ceval (t : tm) (rho : cenv) (delta : stage) : comp :=
@@ -94,7 +94,7 @@ Definition cpapp (c : comp) (r : dim) : comp := fun m sigma => vpapp m (c m sigm
 Lemma cmono_ccons x rho : cmono x -> cenv_mono rho -> cenv_mono (ccons x rho).
 Proof. intros Hx Hr [| k]; [exact Hx | apply Hr]. Qed.
 
-Lemma cmono_shift tau c : cmono c -> cmono (cshift tau c).
+Lemma cmono_shift tau c : cmono c -> cmono (comp_shift tau c).
 Proof. intros H m m' Hm sigma; apply H, Hm. Qed.
 
 Lemma cmono_ren xi c : cmono c -> cmono (cren xi c).
@@ -131,7 +131,7 @@ Qed.
 
 (** * The cofinal order *)
 
-Lemma cle_shift tau c d : cle c d -> cle (cshift tau c) (cshift tau d).
+Lemma cle_shift tau c d : cle c d -> cle (comp_shift tau c) (comp_shift tau d).
 Proof. intros H m; destruct (H m) as (m' & H'); exists m'; intros sigma; apply H'. Qed.
 
 Lemma cle_ren xi c d : cle c d -> cle (cren xi c) (cren xi d).

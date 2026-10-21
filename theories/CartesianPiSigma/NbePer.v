@@ -68,14 +68,14 @@ Fixpoint cper (A : ty) (rho : cenv) (delta : stage) (c c' : comp) {struct A} : P
       forall xi sigma a a',
         cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
         cper B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
-          (capp (cren xi (cshift sigma c)) a) (capp (cren xi (cshift sigma c')) a')
+          (capp (cren xi (comp_shift sigma c)) a) (capp (cren xi (comp_shift sigma c')) a')
   | TSigma A B =>
       cper A rho delta (cfst c) (cfst c') /\
       cper B (ccons (cfst c) rho) delta (csnd c) (csnd c')
   | TPath A a0 a1 =>
       (forall sigma r,
          cper A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
-           (cpapp (cshift sigma c) r) (cpapp (cshift sigma c') r)) /\
+           (cpapp (comp_shift sigma c) r) (cpapp (comp_shift sigma c') r)) /\
       cper A rho (dscons d0 delta) (cpapp c d0) (ceval a0 rho delta) /\
       cper A rho (dscons d0 delta) (cpapp c' d0) (ceval a0 rho delta) /\
       cper A rho (dscons d1 delta) (cpapp c d1) (ceval a1 rho delta) /\
