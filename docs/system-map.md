@@ -426,8 +426,7 @@ batch adapts code.
   for cubical normalization" below: normalization by evaluation, a
   stuck composition read at the canonical faces of its cofibration,
   which C1a computes. The evaluator, its laws under substitution, the
-  model of the judgments that completeness needs and its rules, but
-  congruence of composition and its equation at path types, are
+  model of the judgments that completeness needs and its rules are
   written; the model's `if` needs its values natural (a canonical
   boolean stays itself at later stages), which holds for the rules but
   composition. The fundamental lemma and soundness are not written,

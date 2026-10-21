@@ -69,6 +69,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NbeTypeNatural.v` | written | NbeNatural.v, extended to the readings of types, reflected neutrals and the dependent `if`; no source |
 | `CartesianPaths/VcomTyping.v` | written | for Evaluation.v's `vcom`: typing, tube, trivial direction and canonical booleans on readings; no source |
 | `CartesianPaths/NbeCom.v` | written | NbeRules.v, extended to Kan composition: its typing rule and its equations but congruence and the one for path types; no source |
+| `CartesianPaths/NbeComEq.v` | written | NbeCom.v, extended to congruence of composition and its equation at path types; no source |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

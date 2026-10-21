@@ -160,6 +160,12 @@ Print Assumptions Loquat.CartesianPaths.NbeCom.sem_com_tube.
 Print Assumptions Loquat.CartesianPaths.NbeCom.sem_com_refl.
 Print Assumptions Loquat.CartesianPaths.NbeCom.sem_com_canon.
 
+From Loquat.CartesianPaths Require NbeComEq.
+
+Print Assumptions Loquat.CartesianPaths.NbeComEq.vcom_cof.
+Print Assumptions Loquat.CartesianPaths.NbeComEq.sem_com_cong.
+Print Assumptions Loquat.CartesianPaths.NbeComEq.sem_com_path.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
