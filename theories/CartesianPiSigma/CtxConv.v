@@ -57,6 +57,17 @@ Proof.
   now rewrite tm_subst_id, ty_subst_id in H'.
 Qed.
 
+Theorem ty_eq_unifier psi theta Gamma A B :
+  entails_unifier psi theta -> wf_ctx psi Gamma ->
+  ty_eq [] (dctx theta Gamma) A B -> ty_eq psi Gamma A B.
+Proof.
+  intros Hth HG H.
+  pose proof (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H psi (cof_le_nil psi)) as Hp.
+  pose proof (proj1 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ Hp _ _
+                (subst_ok_unifier _ _ _ Hth HG) HG) as H'.
+  now rewrite !ty_subst_id in H'.
+Qed.
+
 Theorem tm_eq_unifier psi theta Gamma t u A :
   entails_unifier psi theta -> wf_ctx psi Gamma ->
   tm_eq [] (dctx theta Gamma) t u A -> tm_eq psi Gamma t u A.

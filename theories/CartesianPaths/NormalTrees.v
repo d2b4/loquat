@@ -49,9 +49,6 @@ with nf_branches (s : shape) : list cof -> list eqn -> list (list eqn) -> tm -> 
 
 (** * Faces *)
 
-Lemma cof_le_app phi C : cof_le (map eqc C ++ phi) phi.
-Proof. apply cof_le_incl; intros c Hc; apply in_app_iff; now right. Qed.
-
 Theorem ty_eq_unifier psi theta Gamma A B :
   entails_unifier psi theta -> wf_ctx psi Gamma ->
   ty_eq [] (dctx theta Gamma) A B -> ty_eq psi Gamma A B.

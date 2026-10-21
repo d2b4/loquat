@@ -333,7 +333,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
   OpenKanPath OpenKanSigma OpenKanPi TypingInversion Presupposition
-  OpenTypeConv OpenInstances OpenIntro OpenFundamental.
+  OpenTypeConv OpenInstances OpenIntro OpenFundamental Normalization NormalTrees.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -372,6 +372,7 @@ Print Assumptions Loquat.CartesianPiSigma.OpenIf.ocomp_if.
 Print Assumptions Loquat.CartesianPiSigma.DimConv.judg_dsubst_conv.
 Print Assumptions Loquat.CartesianPiSigma.CtxConv.has_ty_unifier.
 Print Assumptions Loquat.CartesianPiSigma.CtxConv.tm_eq_unifier.
+Print Assumptions Loquat.CartesianPiSigma.CtxConv.ty_eq_unifier.
 Print Assumptions Loquat.CartesianPiSigma.NormalSystems.sys_build.
 Print Assumptions Loquat.CartesianPiSigma.NormalSystems.tube_sys.
 Print Assumptions Loquat.CartesianPiSigma.ComPathTyping.kan_ok_path_body.
@@ -416,3 +417,16 @@ Print Assumptions Loquat.CartesianPiSigma.OpenInstances.ocompfam_inst.
 Print Assumptions Loquat.CartesianPiSigma.OpenIntro.ocomp_pair.
 Print Assumptions Loquat.CartesianPiSigma.OpenIntro.ocomp_plam.
 Print Assumptions Loquat.CartesianPiSigma.OpenFundamental.fundamental_open.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.osub_id.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.has_ty_ocomp.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.wf_ty_ocompty.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization_ty.
+Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization_inst.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_unifier.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_nf.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_nf_ty.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.branches_build.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.tree_build.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.normalization_hyp.
+Print Assumptions Loquat.CartesianPiSigma.NormalTrees.normalization_hyp_split.

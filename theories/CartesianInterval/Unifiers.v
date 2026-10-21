@@ -4,7 +4,8 @@
     the list, makes each cofibration equivalent to its image, survives
     extension and a binder of a dimension; one that sends a variable to
     a term the list entails equal to it, and fixes the others, is one;
-    a consistent equation has one that makes it hold; and the empty
+    a consistent equation has one that makes it hold, and so does a
+    face of the normal forms of a list for that list; and the empty
     list is below every list. Instances.v's satisfaction of a list at
     an instance is that of each of its cofibrations in the cube model
     (Semantics.v).
@@ -17,20 +18,21 @@
     published version, §2.3 (dimension substitution, p. 436) and §2.5
     (equality reflection, pp. 440–441), and Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
-    Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v and
-    NormalSystems.v (CartesianPaths) so that C1c states them once with
-    C1b. Entailment of a cofibration and of its image is transported
+    Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v,
+    NormalSystems.v, Restriction.v and NormalTrees.v (CartesianPaths)
+    so that C1c states them once with C1b. Entailment of a cofibration and of its image is transported
     through the completeness of entailment for the cube model
     (Decision.v).
 
     System: CartesianInterval. Layer: syntactic metatheory.
     Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Stability, Stdlib.
+    CartesianInterval.NormalEquiv, CartesianInterval.Instances,
+    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stability Decision.
+From Loquat.CartesianInterval Require Import Stability Decision NormalEquiv.
 From Loquat.CartesianInterval Require Instances.
 Import ListNotations.
 
@@ -104,6 +106,38 @@ Qed.
 Lemma unifier_pin0 psi c :
   entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).
 Proof. intros H [|k]; simpl; [exact H | apply Entailment.E_refl]. Qed.
+
+(** * Faces and their unifiers *)
+
+(** The hypotheses of a face are below it. *)
+Lemma cof_le_app phi C : cof_le (map eqc C ++ phi) phi.
+Proof. apply cof_le_incl; intros c Hc; apply in_app_iff; now right. Qed.
+
+
+(** A choice takes an equation from each disjunction. *)
+Lemma choices_hit Ds C :
+  In C (choices Ds) -> forall D, In D Ds -> exists e, In e D /\ In e C.
+Proof.
+  revert C; induction Ds as [| D0 Ds IH]; intros C HC D HD; [destruct HD |].
+  simpl in HC; apply in_flat_map in HC as (e & He & HC).
+  apply in_map_iff in HC as (C' & <- & HC').
+  destruct HD as [<- | HD].
+  - exists e; split; [exact He | now left].
+  - destruct (IH C' HC' D HD) as (e' & He' & HeC); exists e'; split; [exact He' | now right].
+Qed.
+
+(** The unifier of a choice for [φ] makes [φ] hold. *)
+Lemma unifier_holds phi C theta :
+  In C (choices (map nf phi)) -> unifies theta C ->
+  forall c, In c phi -> entails [] (csubst theta c).
+Proof.
+  intros HC Hth c Hc.
+  destruct (choices_hit _ _ HC (nf c) (in_map _ _ _ Hc)) as (e & He & HeC).
+  assert (Hce : entails [eqc e] c).
+  { apply (proj2 (nf_equiv c [eqc e])), (in_disj _ e); [exact He | apply E_hyp; now left]. }
+  apply (entails_cut_all _ _ (entails_subst _ _ Hce theta)).
+  intros c' [<- | []]; unfold eqc; simpl; rewrite (Hth e HeC); apply Entailment.E_refl.
+Qed.
 
 (** * The unifier of an equation *)
 
