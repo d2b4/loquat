@@ -90,9 +90,9 @@ Proof.
   split; [exact Hs |].
   apply (tm_eq_or _ _ a b); auto.
   - apply (E_trans _ _ _ p); [| exact Hpc'].
-    apply E_split_l; [now apply has_ty_cof_cons | now apply E_hyp; left].
+    apply E_split_l; [now apply has_ty_cof_weaken | now apply E_hyp; left].
   - apply (E_trans _ _ _ q); [| exact Hqc'].
-    apply E_split_r; [now apply has_ty_cof_cons | now apply E_hyp; left].
+    apply E_split_r; [now apply has_ty_cof_weaken | now apply E_hyp; left].
 Qed.
 
 (** * Correctness *)

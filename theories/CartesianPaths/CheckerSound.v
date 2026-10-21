@@ -140,7 +140,7 @@ Proof.
       (wf_ty_cof_cons _ _ _ _ HA') Ht) as Ht'.
     pose proof (use_check _ _ _ _ IHb HG (wf_ty_dsubst1 _ _ _ r HA') Hb) as Hb'.
     apply conv_tm_spec in Hc; [| exact (wf_ty_cof_cons _ _ _ _ (wf_ty_dsubst1 _ _ _ r HA'))
-      | exact (has_ty_dsubst1 (a :: phi) _ _ _ r Ht') | exact (has_ty_cof_cons _ _ _ _ _ Hb')].
+      | exact (has_ty_dsubst1 (a :: phi) _ _ _ r Ht') | exact (has_ty_cof_weaken _ _ _ _ _ Hb')].
     exact (finish_sound _ _ _ _ _ _ (has_ty_kan _ _ _ _ _ _ _ _ (conj HA' (conj Ht' (conj Hb' Hc))))
       (wf_ty_dsubst1 _ _ _ r' HA') Hm H).
   - intros phi Gamma mode T HG Hm H; cbn [tc] in H.
@@ -159,7 +159,7 @@ Proof.
       pose proof (use_check _ _ _ _ IHt HGa (wf_ty_cof_cons _ _ _ _ Hm) Ht) as Ht'.
       pose proof (use_check _ _ _ _ IHu HGb (wf_ty_cof_cons _ _ _ _ Hm) Hu) as Hu'.
       apply conv_tm_spec in Hc; [| now apply wf_ty_cof_cons, wf_ty_cof_cons
-        | now apply has_ty_cof_cons | exact (has_ty_cof_mid _ _ _ _ _ _ Hu')].
+        | now apply has_ty_cof_weaken | exact (has_ty_cof_mid _ _ _ _ _ _ Hu')].
       repeat split; [now apply T_split | exact Hm | congruence].
     + destruct (tc (a :: phi) Gamma t None) as [T1 |] eqn:E1; [| discriminate].
       destruct (tc (b :: phi) Gamma u None) as [T2 |] eqn:E2; [| discriminate].
@@ -171,6 +171,6 @@ Proof.
       pose proof (T_conv _ _ _ _ _ Ht (TE_sym _ _ _ _ HTa)) as Ht'.
       pose proof (T_conv _ _ _ _ _ Hu (TE_sym _ _ _ _ HTb)) as Hu'.
       apply conv_tm_spec in Hc; [| now apply wf_ty_cof_cons, wf_ty_cof_cons
-        | now apply has_ty_cof_cons | exact (has_ty_cof_mid _ _ _ _ _ _ Hu')].
+        | now apply has_ty_cof_weaken | exact (has_ty_cof_mid _ _ _ _ _ _ Hu')].
       repeat split; [now apply T_split | exact HT | discriminate].
 Qed.

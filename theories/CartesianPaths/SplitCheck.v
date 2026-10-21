@@ -78,7 +78,7 @@ Proof.
       [exact (ty_eq_cof_le _ _ _ _ _ HBM (cof_le_mid _ _ _)) |].
     apply TE_sym; exact (ty_eq_cof_le _ _ _ _ _ HAM (cof_le_tl _ _)). }
   assert (Hpq : tm_eq (b :: a :: phi) Gamma p q (ty_dsubst1 r A)).
-  { apply conv_tm_spec; [now apply wf_ty_cof_cons, wf_ty_dsubst1 | now apply has_ty_cof_cons
+  { apply conv_tm_spec; [now apply wf_ty_cof_cons, wf_ty_dsubst1 | now apply has_ty_cof_weaken
       | | exact Hc].
     exact (T_conv _ _ _ _ _ (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hq _ (cof_le_mid _ _ _))
       HBA). }
@@ -87,8 +87,8 @@ Proof.
       | exact (T_conv _ _ _ _ _ Hq HBM) |].
     apply (E_conv _ _ _ _ _ _ Hpq); exact (ty_eq_cof_le _ _ _ _ _ HAM (cof_le_tl _ _)). }
   split; [exact Hs | split].
-  - apply E_split_l; [now apply has_ty_cof_cons | now apply E_hyp; left].
-  - apply E_split_r; [now apply has_ty_cof_cons | now apply E_hyp; left].
+  - apply E_split_l; [now apply has_ty_cof_weaken | now apply E_hyp; left].
+  - apply E_split_r; [now apply has_ty_cof_weaken | now apply E_hyp; left].
 Qed.
 
 Theorem split_check_sound A :
@@ -142,7 +142,7 @@ Proof.
     - apply TE_sym; exact (ty_eq_cof_le _ _ _ _ _ HAC (cof_le_shift _ _ (cof_le_tl _ _))). }
   apply conv_tm_spec.
   - apply wf_ty_cof_cons, wf_ty_dsubst1, HA.
-  - now apply has_ty_cof_cons.
+  - now apply has_ty_cof_weaken.
   - exact (T_conv _ _ _ _ _ (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hq _ (cof_le_mid _ _ _))
       HBA).
   - apply (E_trans _ _ _ c); [exact (tm_eq_cof_le _ _ _ _ _ _ Hpc (cof_le_tl _ _)) |].

@@ -205,7 +205,7 @@ Proof.
     rewrite (IHA _ _ HA), (proj2 IHt _ _ _ HtA (wf_ty_cof_cons _ _ _ _ HA)),
       (proj2 IHb _ _ _ Hb (wf_ty_dsubst1 _ _ _ _ HA)).
     rewrite (proj2 (conv_tm_spec _ _ _ _ _ (wf_ty_cof_cons _ _ _ _ (wf_ty_dsubst1 _ _ _ r HA))
-      (has_ty_dsubst1 (a :: phi) _ _ _ r HtA) (has_ty_cof_cons _ _ _ _ _ Hb)) Htb).
+      (has_ty_dsubst1 (a :: phi) _ _ _ r HtA) (has_ty_cof_weaken _ _ _ _ _ Hb)) Htb).
     reflexivity.
   - split.
     + intros phi Gamma B Ht; destruct (has_ty_inv _ _ _ _ Ht) as (X & [Hbot _] & _).
@@ -229,7 +229,7 @@ Proof.
       assert (Hc : conv_tm (b :: a :: phi) Gamma (ty_split phi a T1 b T2) t u = true).
       { apply conv_tm_spec; [now apply wf_ty_cof_cons, wf_ty_cof_cons | | |
           exact (E_conv _ _ _ _ _ _ Htu HXT)].
-        - exact (T_conv _ _ _ _ _ (has_ty_cof_cons _ _ _ _ _ HtX) HXT).
+        - exact (T_conv _ _ _ _ _ (has_ty_cof_weaken _ _ _ _ _ HtX) HXT).
         - exact (T_conv _ _ _ _ _ (has_ty_cof_mid _ _ _ _ _ _ HuX) HXT). }
       exists (ty_split phi a T1 b T2); split; [| right; exact (rc_trans _ _ _ _ _ HTX HXB)].
       cbn [tc]; rewrite (decide_complete _ _ Hab), E1, E2, Hs, Hc; reflexivity.
@@ -241,7 +241,7 @@ Proof.
       rewrite (proj2 IHt _ _ _ HtA (wf_ty_cof_cons _ _ _ _ HA)),
         (proj2 IHu _ _ _ HuA (wf_ty_cof_cons _ _ _ _ HA)).
       rewrite (proj2 (conv_tm_spec _ _ _ _ _ (wf_ty_cof_cons _ _ _ _ (wf_ty_cof_cons _ _ _ _ HA))
-        (has_ty_cof_cons _ _ _ _ _ HtA) (has_ty_cof_mid _ _ _ _ _ _ HuA))
+        (has_ty_cof_weaken _ _ _ _ _ HtA) (has_ty_cof_mid _ _ _ _ _ _ HuA))
         (tm_eq_rc _ _ _ _ _ _ Htu (rc_cof_le _ _ _ _ _ HXA (cof_le_tl2 _ _ _)))).
       reflexivity.
 Qed.

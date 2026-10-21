@@ -28,13 +28,6 @@ Import ListNotations.
 
 (** * Case analysis on a cofibration *)
 
-Lemma has_ty_cof_cons phi a Gamma t A :
-  has_ty phi Gamma t A -> has_ty (a :: phi) Gamma t A.
-Proof.
-  intros H; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H).
-  apply cof_le_incl, incl_tl, incl_refl.
-Qed.
-
 Lemma wf_ty_cof_cons phi a Gamma A :
   wf_ty phi Gamma A -> wf_ty (a :: phi) Gamma A.
 Proof.
@@ -57,8 +50,8 @@ Proof.
   apply (E_trans _ _ _ (tsplit a t b t)); [now apply E_split_eta |].
   apply (E_trans _ _ _ (tsplit a u b u)); [| apply E_sym; now apply E_split_eta].
   apply E_split; auto using E_hyp, in_eq.
-  apply T_split; auto using has_ty_cof_cons.
-  apply E_refl; auto using has_ty_cof_cons.
+  apply T_split; auto using has_ty_cof_weaken.
+  apply E_refl; auto using has_ty_cof_weaken.
 Qed.
 
 Lemma tm_eq_disj es :
@@ -70,7 +63,7 @@ Proof.
   induction es as [| e es IH]; intros phi Gamma t u A Hes HA Ht Hu He; simpl in Hes.
   - apply (E_trans _ _ _ abort); [| apply E_sym]; now apply E_absurd.
   - apply (tm_eq_or _ _ _ _ _ _ _ Hes HA Ht Hu); [now apply He, in_eq |].
-    apply IH; auto using wf_ty_cof_cons, has_ty_cof_cons, E_hyp, in_eq.
+    apply IH; auto using wf_ty_cof_cons, has_ty_cof_weaken, E_hyp, in_eq.
     intros e' He'; apply (tm_eq_cof_le _ _ _ _ _ _ (He e' (in_cons _ _ _ He'))).
     apply cof_le_incl; intros c [<- | Hc]; [now left | right; now right].
 Qed.
@@ -86,7 +79,7 @@ Proof.
   induction Ds as [| D Ds IH]; intros phi Gamma t u A HD HA Ht Hu HC.
   - exact (HC [] (or_introl eq_refl)).
   - apply (tm_eq_disj D); auto using in_eq.
-    intros e He; apply IH; auto using wf_ty_cof_cons, has_ty_cof_cons.
+    intros e He; apply IH; auto using wf_ty_cof_cons, has_ty_cof_weaken.
     + intros D' HD'; apply (entails_weaken phi); [apply HD; now right |].
       apply incl_tl, incl_refl.
     + intros C HC'; apply (tm_eq_cof_le _ _ _ _ _ _ (HC _ (choices_cons _ _ _ _ He HC'))).

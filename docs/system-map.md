@@ -568,12 +568,6 @@ techniques.
   into C1a files on substitution and entailment, delete both copies,
   and import the C1a files where the copies were; if one batch cannot
   hold it, the valuations first.
-- `CartesianPaths/Restriction.v` states `has_ty_cof_cons`, whose
-  statement is that of `has_ty_cof_weaken` in C1b's `CofStability.v`,
-  which it imports. Fixing it states the notion once in C1b. Builds on
-  it: `Restriction.v`, `CheckerSound.v` and `CheckerComplete.v`, which
-  use it. Fix: delete `has_ty_cof_cons` and use `has_ty_cof_weaken`;
-  C1c has no copy.
 - `CartesianPiSigma/ModelValid.v` has 327 lines, over the guideline of
   250, and splits by subject: valuations (lines 25–79, which the first
   entry above moves to C1a), the closing of types and terms by a

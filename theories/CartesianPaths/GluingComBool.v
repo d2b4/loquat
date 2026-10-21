@@ -77,11 +77,11 @@ Proof.
   - apply (E_trans _ _ _ (tsplit (cshift (eqc e)) t (cshift (disj F)) t));
       [now apply E_split_eta |].
     apply E_split; try (apply E_hyp; now left).
-    + apply T_split; [exact HF | now apply W_bool | now apply has_ty_cof_cons
-        | now apply has_ty_cof_cons |].
-      now apply E_refl, has_ty_cof_cons, has_ty_cof_cons.
+    + apply T_split; [exact HF | now apply W_bool | now apply has_ty_cof_weaken
+        | now apply has_ty_cof_weaken |].
+      now apply E_refl, has_ty_cof_weaken, has_ty_cof_weaken.
     + apply H, in_eq.
-    + apply IH; [apply E_hyp; now left | | now apply has_ty_cof_cons |].
+    + apply IH; [apply E_hyp; now left | | now apply has_ty_cof_weaken |].
       * apply (proj1 judg_cof_le _ _ HG), cof_le_incl, incl_tl, incl_refl.
       * intros e' He'; apply (tm_eq_cof_le _ _ _ _ _ _ (H e' (in_cons _ _ _ He'))).
         apply cof_le_incl; intros c [<- | Hc]; [now left | right; now right].
@@ -110,7 +110,7 @@ Proof.
   assert (HG : wf_ctx psi (dshift_ctx Delta))
     by exact (proj1 judg_cof_le _ _ (wf_ctx_dshift _ _ HD) psi (cof_le_nil _)).
   destruct HK as (_ & Htt & _); cbn [cshift_ctx map] in Htt.
-  assert (Hpt : has_ty psi (dshift_ctx Delta) t TBool) by now apply has_ty_cof_cons.
+  assert (Hpt : has_ty psi (dshift_ctx Delta) t TBool) by now apply has_ty_cof_weaken.
   assert (Ha : entails [] (csubst (dup (face_mgu e)) (cshift a))).
   { rewrite csubst_up_shift.
     exact (entails_shift [] _ (sat_entails_nil _ _ (face_mgu_sat_cof _ _ He))). }
