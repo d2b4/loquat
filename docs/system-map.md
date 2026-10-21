@@ -431,7 +431,9 @@ batch adapts code.
   consistency is by a model of closed terms over the points 0 and 1,
   related by an untyped reduction, since C1b's model of values has no
   values for functions (decided 2026-10-21). The model relates paths
-  by their endpoints only; canonicity waits on a model of open terms.
+  by their endpoints only. Canonicity does not follow from Norm, since
+  a closed normal form may be a stuck `if` or `com`; it takes C1b's
+  route, Huber's computability of closed terms with Π and Σ added.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
