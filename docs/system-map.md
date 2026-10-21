@@ -338,8 +338,8 @@ Notes.
   `audit/Dependent.v`.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
-  substitutions, Safe and weak-head Norm are D3's proofs. Dec and
-  deep Norm can start; Cons waits with D4's (owner, backlog, 2026-10-20).
+  substitutions, Safe and weak-head Norm are D3's proofs. Dec has
+  begun; Cons waits with D4's (owner, backlog, 2026-10-20).
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
