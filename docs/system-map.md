@@ -540,3 +540,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The declarative facts that the neutral conversion of J and of the
+  eliminator of sums needs, read off the typing of both sides (the
+  annotations' and motives' conversions, the branches typed at the
+  left-hand motive), are derived inline in the J and sum cases of
+  D5's `Algorithmic/ConvConv.v` and `Algorithmic/ConvSymmetry.v`, and
+  again as `idElim_neu_facts` and `sumElim_neu_facts` in
+  `Algorithmic/ConvTransitivityBasics.v`; D3 derives J's in its
+  `ConvConv.v`, `ConvSymmetry.v`, `ConvTransitivityBasics.v` and
+  `Checker/ConvInvariantsNeu.v` (`neuIdElimCong_prem1`). Fixing it
+  shortens four over-guideline inductions by about 25 lines a case.
+  Builds on it: D5's `Checker/ConvInvariantsNeu.v`, to be copied from
+  D3's with a sum case, which would derive them again. Fix: move both
+  lemmas to `Algorithmic/ConvConvBasics.v`, with the few facts the
+  other uses add (well-formed annotations, the output types'
+  conversion), and use them in those cases, in D3 and D5.
