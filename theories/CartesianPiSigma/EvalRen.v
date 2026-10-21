@@ -64,7 +64,7 @@ Lemma vreq_ren_reflect xi A rho rho' delta delta' e :
   vreq (vren xi (vreflect A rho delta e)) (vreflect A rho' delta' (tm_ren xi e)).
 Proof.
   intros H Hd sigma; unfold vren, vreflect; rewrite tm_dsubst_ren.
-  apply req_ren_reflect; [apply env_req_venv, H | apply seq_dcomp, Hd].
+  apply req_ren_reflect; [apply env_req_venv, H | exact (dcomp_seq _ _ _ _ (seq_refl _) Hd)].
 Qed.
 
 Lemma rd_ren_fst xi a : rd_ren xi (vfst a) = vfst (rd_ren xi a).
@@ -143,7 +143,7 @@ Proof.
   split; [| split; [| split; [| split; [| split]]]].
   - intros t xi rho rho' delta delta' Hr Hd;
       destruct t as [k | | | C u v1 v2 | t | t u | t u | t | t | t | t r | A r r' a t b | | a t b u];
-      intros sigma; unfold vren; simpl; pose proof (seq_dcomp sigma _ _ Hd) as Hsd.
+      intros sigma; unfold vren; simpl; pose proof (dcomp_seq sigma _ _ _ (seq_refl sigma) Hd) as Hsd.
     + exact (Hr k sigma).
     + apply req_refl.
     + apply req_refl.
@@ -156,7 +156,7 @@ Proof.
     + rewrite rd_ren_fst; apply req_fst, (Hev _ xi _ _ _ _ Hr Hd).
     + eapply req_trans; [apply req_ren_snd | apply req_snd, (Hev _ xi _ _ _ _ Hr Hd)].
     + apply req_path; intros r.
-      apply (Hev _ xi _ _ _ _ (env_req_venv _ _ _ _ Hr) (seq_dscons _ _ _ Hsd)).
+      apply (Hev _ xi _ _ _ _ (env_req_venv _ _ _ _ Hr) (dscons_seq _ _ _ Hsd)).
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, (Hev _ xi _ _ _ _ Hr Hd).
     + destruct A; [| apply (Hev _ xi _ _ _ _ Hr Hd) ..].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
@@ -189,7 +189,7 @@ Proof.
     + destruct (req_ne_inv _ _ _ _ _ Hp) as (rho' & delta' & -> & Hr & Hd).
       destruct A as [| A B | A B | A a0 a1]; simpl; try apply req_refl.
       destruct r; [apply (Hev _ xi _ _ _ _ Hr Hd) | apply (Hev _ xi _ _ _ _ Hr Hd) |].
-      apply req_ren_reflect; [exact Hr | apply seq_dscons, Hd].
+      apply req_ren_reflect; [exact Hr | apply dscons_seq, Hd].
     + destruct (req_lam_inv _ _ _ _ Hp) as (rho' & delta' & -> & _ & _); apply req_refl.
     + destruct (req_pair_inv _ _ _ Hp) as (b1 & b2 & -> & _ & _); apply req_refl.
     + destruct (req_path_inv _ _ Hp) as (g' & -> & Hg); apply Hg.
@@ -254,7 +254,7 @@ Proof.
                  (dscons (dvar 0) (dcomp dshift delta)) (dscons (dvar 0) (dcomp dshift delta'))
                  (fun s => vpapp n (v (dcomp s dshift)) (s 0))
                  (fun s => vpapp n (v' (dcomp s dshift)) (s 0)));
-        [| apply env_req_venv, Hr | apply seq_dscons, seq_dcomp, Hd | intros s; apply Hpa, Hv].
+        [| apply env_req_venv, Hr | exact (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd)) | intros s; apply Hpa, Hv].
       destruct (readback n A _ _ _); reflexivity.
   - intros xi A rho rho' delta delta' Hr Hd; destruct A as [| A B | A B | A a0 a1]; simpl.
     + reflexivity.
@@ -271,11 +271,11 @@ Proof.
          | exact Hd].
       destruct (readback_ty n A _ _), (readback_ty n B _ _); reflexivity.
     + rewrite (Hrt xi A (venv dshift rho) (venv dshift rho') _ _ (env_req_venv _ _ _ _ Hr)
-                 (seq_dscons _ _ _ (seq_dcomp _ _ _ Hd))).
+                 (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd))).
       rewrite (Hrb xi A rho rho' (dscons d0 delta) (dscons d0 delta') (eval n a0 rho delta)
-                 (eval n a0 rho' delta') Hr (seq_dscons _ _ _ Hd) (Hev a0 xi _ _ _ _ Hr Hd)).
+                 (eval n a0 rho' delta') Hr (dscons_seq _ _ _ Hd) (Hev a0 xi _ _ _ _ Hr Hd)).
       rewrite (Hrb xi A rho rho' (dscons d1 delta) (dscons d1 delta') (eval n a1 rho delta)
-                 (eval n a1 rho' delta') Hr (seq_dscons _ _ _ Hd) (Hev a1 xi _ _ _ _ Hr Hd)).
+                 (eval n a1 rho' delta') Hr (dscons_seq _ _ _ Hd) (Hev a1 xi _ _ _ _ Hr Hd)).
       destruct (readback_ty n A _ _), (readback n A _ _ (eval n a0 _ _)),
         (readback n A _ _ (eval n a1 _ _)); reflexivity.
 Qed.

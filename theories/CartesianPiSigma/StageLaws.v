@@ -120,13 +120,9 @@ Proof. intros H; apply rnfo_req, rrel_req, H. Qed.
 
 (** * Stages, values and environments *)
 
-Lemma seq_dcomp2 sigma sigma' delta delta' :
-  seq sigma sigma' -> seq delta delta' -> seq (dcomp sigma delta) (dcomp sigma' delta').
-Proof. intros Hs Hd i; unfold dcomp; rewrite (Hd i); apply dsubst_ext, Hs. Qed.
-
 Lemma vrel_shift v w sigma sigma' :
   vrel v w -> seq sigma sigma' -> vrel (vshift sigma v) (vshift sigma' w).
-Proof. intros H Hs k k' Hk; apply H, seq_dcomp2; assumption. Qed.
+Proof. intros H Hs k k' Hk; apply H, dcomp_seq; assumption. Qed.
 
 Lemma erel_venv rho rho' sigma sigma' :
   erel rho rho' -> seq sigma sigma' -> erel (venv sigma rho) (venv sigma' rho').
@@ -152,7 +148,7 @@ Lemma vrel_reflect A rho rho' delta delta' e :
   erel rho rho' -> seq delta delta' -> vrel (vreflect A rho delta e) (vreflect A rho' delta' e).
 Proof.
   intros H Hd sigma sigma' Hs; unfold vreflect; rewrite (tm_dsubst_ext e _ _ Hs).
-  apply rrel_reflect; [apply erel_venv | apply seq_dcomp2]; assumption.
+  apply rrel_reflect; [apply erel_venv | apply dcomp_seq]; assumption.
 Qed.
 
 Lemma rrel_fst a b : rrel a b -> rrel (vfst a) (vfst b).

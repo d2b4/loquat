@@ -24,13 +24,6 @@ From Loquat.CartesianPiSigma Require Export EvalStageExt.
 
 (** * Composition of stages *)
 
-Lemma seq_dcomp_assoc s s' sigma sigma' tau :
-  seq s s' -> seq sigma sigma' -> seq (dcomp s (dcomp sigma tau)) (dcomp (dcomp s' sigma') tau).
-Proof.
-  intros Hs Hsg i; unfold dcomp; rewrite dsubst_comp; apply dsubst_ext.
-  intros n; rewrite (Hsg n); apply dsubst_ext, Hs.
-Qed.
-
 Lemma erel_venv_comp rho sigma sigma' tau :
   erel rho rho -> seq sigma sigma' ->
   erel (venv (dcomp sigma tau) rho) (venv sigma' (venv tau rho)).
@@ -45,7 +38,7 @@ Proof.
   intros W H Hs k k' Hk; unfold vshift.
   apply rrel_trans with (w (dcomp (dcomp k sigma) tau)).
   - apply W, seq_dcomp_assoc; apply seq_refl.
-  - apply H, seq_dcomp2; assumption.
+  - apply H, dcomp_seq; assumption.
 Qed.
 
 (** * Naturality *)
@@ -63,7 +56,7 @@ Proof.
     assert (Hd : seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)))
       by (apply seq_sym, seq_dcomp_assoc; [apply seq_sym, Hs | apply seq_refl]);
     pose proof (fun u => vrel_shift_nat _ _ _ _ _ (He u) (IH u rho delta tau Hr) Hs) as Hsh.
-  - apply Hr, seq_dcomp2; [exact Hs | apply seq_refl].
+  - apply Hr, dcomp_seq; [exact Hs | apply seq_refl].
   - reflexivity.
   - reflexivity.
   - apply Hif; [exact Hc | exact Hd | apply Hsh ..].
@@ -73,7 +66,7 @@ Proof.
             exact (IH u rho delta tau Hr sigma sigma' Hs)].
   - apply rrel_fst; exact (IH t rho delta tau Hr sigma sigma' Hs).
   - apply rrel_snd; exact (IH t rho delta tau Hr sigma sigma' Hs).
-  - intros x; apply Hev; [exact Hc | apply seq_dscons, Hd | apply seq_refl].
+  - intros x; apply Hev; [exact Hc | apply dscons_seq, Hd | apply seq_refl].
   - assert (Er : dsubst (dcomp sigma tau) (dsubst delta r)
                  = dsubst sigma' (dsubst (dcomp tau delta) r))
       by (rewrite !dsubst_comp; apply dsubst_ext, Hd).

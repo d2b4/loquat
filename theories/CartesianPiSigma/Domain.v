@@ -8,8 +8,8 @@
     Dependent Types and Impredicativity, habilitation thesis, LMU
     München, §3.2 (closures [(λt)ρ], p. 21) and §3.7 (reflected
     neutrals [↑^T e] as values, Fig. 3.6, p. 32), and C1b's Domain.v
-    (CartesianPaths), whose stages, values and path readings these
-    restate. Departures from C1b's domain:
+    (CartesianPaths), whose values and path readings these restate,
+    over the stages of CartesianInterval's Stages.v. Departures from C1b's domain:
     - C1c's [lam] carries no type, so a function cannot be read as a Coq
       function of its argument's reading, which would put readings
       left of an arrow in their own definition; it is read as a closure
@@ -25,22 +25,15 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.Syntax, CartesianInterval.Faces,
-    Stdlib.
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Export Stages.
 From Loquat.CartesianPiSigma Require Export Syntax.
 Import ListNotations.
-
-(** * Stages *)
-
-(** A stage gives each dimension variable a dimension term of the
-    current stage. [dcomp σ τ] substitutes [τ], then [σ]. *)
-Definition stage : Type := nat -> dim.
-
-Definition dcomp (sigma tau : stage) : stage := fun n => dsubst sigma (tau n).
 
 (** * Readings *)
 

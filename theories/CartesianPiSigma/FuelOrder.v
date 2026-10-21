@@ -83,18 +83,6 @@ Qed.
 Lemma env_le_renv xi rho rho' : env_le rho rho' -> env_le (renv xi rho) (renv xi rho').
 Proof. intros H k sigma; apply rle_ren, H. Qed.
 
-(** Stages equal at every variable. *)
-Definition seq (delta delta' : stage) : Prop := forall i, delta i = delta' i.
-
-Lemma seq_refl delta : seq delta delta.
-Proof. intros i; reflexivity. Qed.
-
-Lemma seq_dcomp sigma delta delta' : seq delta delta' -> seq (dcomp sigma delta) (dcomp sigma delta').
-Proof. intros H i; unfold dcomp; now rewrite H. Qed.
-
-Lemma seq_dscons r delta delta' : seq delta delta' -> seq (dscons r delta) (dscons r delta').
-Proof. intros H [| i]; simpl; auto. Qed.
-
 Lemma rle_reflect A rho rho' delta delta' e :
   env_le rho rho' -> seq delta delta' ->
   rle (rreflect A rho delta e) (rreflect A rho' delta' e).
@@ -104,7 +92,7 @@ Lemma vle_reflect A rho rho' delta delta' e :
   env_le rho rho' -> seq delta delta' ->
   vle (vreflect A rho delta e) (vreflect A rho' delta' e).
 Proof.
-  intros H Hd sigma; apply rle_reflect; [apply env_le_venv, H | apply seq_dcomp, Hd].
+  intros H Hd sigma; apply rle_reflect; [apply env_le_venv, H | exact (dcomp_seq _ _ _ _ (seq_refl _) Hd)].
 Qed.
 
 Lemma rle_fst a b : rle a b -> rle (vfst a) (vfst b).

@@ -89,27 +89,6 @@ Proof. intros sigma; apply rsim_refl. Qed.
 Lemma env_sim_refl rho : env_sim (fun n => n) rho rho.
 Proof. intros k; apply vsim_refl. Qed.
 
-(** * Stages *)
-
-Lemma dsubst_sim delta delta' tau r :
-  seq (dcomp delta tau) delta' -> dsubst delta (dsubst tau r) = dsubst delta' r.
-Proof. intros H; rewrite dsubst_comp; apply dsubst_ext, H. Qed.
-
-Lemma csubst_sim delta delta' tau a :
-  seq (dcomp delta tau) delta' -> csubst delta (csubst tau a) = csubst delta' a.
-Proof. intros H; rewrite csubst_comp; apply csubst_ext, H. Qed.
-
-Lemma seq_sim_comp sigma delta delta' tau :
-  seq (dcomp delta tau) delta' -> seq (dcomp (dcomp sigma delta) tau) (dcomp sigma delta').
-Proof. intros H i; unfold dcomp at 1 3; rewrite <- H; symmetry; apply dsubst_comp. Qed.
-
-Lemma seq_sim_cons r delta delta' tau :
-  seq (dcomp delta tau) delta' -> seq (dcomp (dscons r delta) (dup tau)) (dscons r delta').
-Proof.
-  intros H [| i]; unfold dcomp; simpl; [reflexivity |].
-  rewrite dsubst_comp; rewrite <- H; apply dsubst_ext; reflexivity.
-Qed.
-
 (** * Environments *)
 
 Lemma env_sim_venv xi tau rho rho' :

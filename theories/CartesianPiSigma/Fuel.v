@@ -48,7 +48,7 @@ Proof.
   split; [| split; [| split; [| split; [| split]]]].
   - intros t rho rho' delta delta' Hr Hd;
     destruct t as [k | | | C u v1 v2 | t | t u | t u | t | t | t | t r | A r r' a t b | | a t b u];
-    simpl; intros sigma; pose proof (seq_dcomp sigma _ _ Hd) as Hsd.
+    simpl; intros sigma; pose proof (dcomp_seq sigma _ _ _ (seq_refl sigma) Hd) as Hsd.
     + apply Hr.
     + rle_ok.
     + rle_ok.
@@ -59,7 +59,7 @@ Proof.
     + split; apply Hev; assumption.
     + apply rle_fst, Hev; assumption.
     + apply rle_snd, Hev; assumption.
-    + intros r; apply Hev; [apply env_le_venv, Hr | apply seq_dscons, Hsd].
+    + intros r; apply Hev; [apply env_le_venv, Hr | apply dscons_seq, Hsd].
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, Hev; assumption.
     + destruct A; [| apply Hev; assumption ..].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
@@ -88,7 +88,7 @@ Proof.
     + destruct p'; try contradiction; destruct Hp as (<- & Hd & <- & Hp).
       destruct t; try rle_ok.
       destruct r; [apply Hev; assumption | apply Hev; assumption |].
-      apply rle_reflect; [exact Hp | apply seq_dscons; exact Hd].
+      apply rle_reflect; [exact Hp | apply dscons_seq; exact Hd].
     + destruct p'; try contradiction; rle_ok.
     + destruct p'; try contradiction; rle_ok.
     + destruct p'; try contradiction; apply Hp.
@@ -138,7 +138,7 @@ Proof.
       * intros sigma; apply rle_snd, Hv.
     + destruct (readback n A _ _ _) eqn:E1; [| discriminate]; injection E as <-.
       unshelve erewrite (Hrb _ _ _ _ _ _ _ _ _ _ _ E1); [apply env_le_venv, Hr | | | reflexivity].
-      * intros [| i]; [reflexivity | apply seq_dcomp; exact Hd].
+      * intros [| i]; [reflexivity | apply dcomp_seq; [apply seq_refl | exact Hd]].
       * intros sigma; apply Hpa, Hv.
   - intros A rho rho' delta delta' X Hr Hd E;
       destruct A as [| A B | A B | A a0 a1]; simpl in E |- *.
@@ -160,10 +160,10 @@ Proof.
       destruct (readback n A rho _ (eval n a1 rho delta)) eqn:E3; [| discriminate].
       assert (Hs : seq (dscons (dvar 0) (dcomp dshift delta))
                      (dscons (dvar 0) (dcomp dshift delta')))
-        by (apply seq_dscons, seq_dcomp; exact Hd).
+        by exact (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd)).
       rewrite (Hrt _ _ _ _ _ _ (env_le_venv _ _ _ Hr) Hs E1).
-      rewrite (Hrb _ _ _ _ _ _ _ _ Hr (seq_dscons _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E2).
-      rewrite (Hrb _ _ _ _ _ _ _ _ Hr (seq_dscons _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E3).
+      rewrite (Hrb _ _ _ _ _ _ _ _ Hr (dscons_seq _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E2).
+      rewrite (Hrb _ _ _ _ _ _ _ _ Hr (dscons_seq _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E3).
       exact E.
 Qed.
 

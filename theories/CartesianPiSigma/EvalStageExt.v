@@ -40,7 +40,7 @@ Proof.
   split; [| split; [| split; [| split; [| split]]]].
   - intros t rho rho' delta delta' Hr Hd;
       destruct t as [k | | | C u v1 v2 | t | t u | t u | t | t | t | t r | A r r' a t b | | a t b u];
-      intros sigma sigma' Hs; simpl; pose proof (seq_dcomp2 _ _ _ _ Hs Hd) as Hsd.
+      intros sigma sigma' Hs; simpl; pose proof (dcomp_seq _ _ _ _ Hs Hd) as Hsd.
     + apply Hr, Hs.
     + reflexivity.
     + reflexivity.
@@ -53,7 +53,7 @@ Proof.
     + split; apply Hev; assumption.
     + apply rrel_fst, Hev; assumption.
     + apply rrel_snd, Hev; assumption.
-    + intros x; apply Hev; [apply erel_venv; assumption | apply seq_dscons, Hsd | apply seq_refl].
+    + intros x; apply Hev; [apply erel_venv; assumption | apply dscons_seq, Hsd | apply seq_refl].
     + rewrite (dsubst_ext _ _ r Hd), (dsubst_ext _ _ _ Hs); apply Hpa, Hev; assumption.
     + destruct A; [| apply Hev; assumption ..].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
@@ -77,7 +77,7 @@ Proof.
       try discriminate; simpl; try reflexivity.
     + destruct Hp as (<- & Hd & <- & Hr); destruct t; simpl; try reflexivity.
       destruct r; [apply Hev; [exact Hr | exact Hd | apply seq_refl] .. |].
-      apply rrel_reflect; [exact Hr | apply seq_dscons, Hd].
+      apply rrel_reflect; [exact Hr | apply dscons_seq, Hd].
     + apply Hp.
   - intros C rho rho' delta delta' b b' w1 w1' w2 w2' Hr Hd Hb Hw1 Hw2; simpl.
     assert (Hneu : forall e,
@@ -119,8 +119,8 @@ Proof.
       erewrite (Hrb B _ _ _ _ _ _ (erel_econs _ _ _ _ Hf Hr) Hd); [reflexivity |].
       intros s s' Hs; apply rrel_snd, Hv, Hs.
     + erewrite (Hrb A _ _ _ _ _ _ (erel_venv _ _ _ _ Hr (seq_refl dshift))
-                 (seq_dscons _ _ _ (seq_dcomp _ _ _ Hd))); [reflexivity |].
-      intros s s' Hs; rewrite (Hs 0); apply Hpa, Hv, seq_dcomp2; [exact Hs | apply seq_refl].
+                 (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd))); [reflexivity |].
+      intros s s' Hs; rewrite (Hs 0); apply Hpa, Hv, dcomp_seq; [exact Hs | apply seq_refl].
   - intros A rho rho' delta delta' Hr Hd; destruct A as [| A B | A B | A a0 a1]; simpl.
     + reflexivity.
     + assert (Hx : erel (econs (vreflect A (renv S rho) delta (var 0)) (renv S rho))
@@ -134,9 +134,9 @@ Proof.
             assumption).
       rewrite (Hrt A _ _ _ _ Hr Hd), (Hrt B _ _ _ _ Hx Hd); reflexivity.
     + rewrite (Hrt A _ _ _ _ (erel_venv _ _ _ _ Hr (seq_refl dshift))
-                 (seq_dscons _ _ _ (seq_dcomp _ _ _ Hd))).
-      rewrite (Hrb A _ _ _ _ _ _ Hr (seq_dscons d0 _ _ Hd) (Hev a0 _ _ _ _ Hr Hd)).
-      rewrite (Hrb A _ _ _ _ _ _ Hr (seq_dscons d1 _ _ Hd) (Hev a1 _ _ _ _ Hr Hd)).
+                 (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd))).
+      rewrite (Hrb A _ _ _ _ _ _ Hr (dscons_seq d0 _ _ Hd) (Hev a0 _ _ _ _ Hr Hd)).
+      rewrite (Hrb A _ _ _ _ _ _ Hr (dscons_seq d1 _ _ Hd) (Hev a1 _ _ _ _ Hr Hd)).
       reflexivity.
 Qed.
 

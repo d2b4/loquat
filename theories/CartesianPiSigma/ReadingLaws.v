@@ -104,9 +104,6 @@ Proof. intros H k sigma; apply H. Qed.
 Lemma env_req_le' rho rho' : env_req rho rho' -> env_le rho' rho.
 Proof. intros H k sigma; apply H. Qed.
 
-Lemma seq_sym delta delta' : seq delta delta' -> seq delta' delta.
-Proof. intros H i; symmetry; apply H. Qed.
-
 Corollary eval_ext n t rho rho' delta delta' :
   env_req rho rho' -> seq delta delta' -> vreq (eval n t rho delta) (eval n t rho' delta').
 Proof.

@@ -1,0 +1,122 @@
+(** Stages, the substitutions of dimension terms for dimension
+    variables at which the values of C1b, C1b-SNe and C1c are read:
+    their composition, their pointwise equality, and its laws.
+
+    Source: Written here, following the laws of C1b-SNe's domain, first
+    written in CartesianPaths_SNe; moved from C1b's StageLaws.v and
+    Domain.v, with C1c's laws of the same subject from its Domain.v,
+    FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v and
+    Similarity.v, for C1b, C1b-SNe and C1c.
+
+    System: CartesianInterval. Layer: algorithms.
+    Dependencies: CartesianInterval.Syntax.
+
+    License: MIT. *)
+
+From Loquat.CartesianInterval Require Export Syntax.
+
+(** * Stages and their composition *)
+
+(** A stage gives each dimension variable a dimension term of the
+    current stage. [dcomp σ τ] substitutes [τ], then [σ]. *)
+Definition stage : Type := nat -> dim.
+
+Definition dcomp (sigma tau : stage) : stage := fun n => dsubst sigma (tau n).
+
+(** * Equality of stages *)
+
+Definition seq (sigma tau : stage) : Prop := forall n, sigma n = tau n.
+
+Lemma seq_refl sigma : seq sigma sigma.
+Proof. intros n; reflexivity. Qed.
+
+Lemma seq_sym sigma tau : seq sigma tau -> seq tau sigma.
+Proof. intros H n; auto. Qed.
+
+Lemma dsubst_seq sigma tau r : seq sigma tau -> dsubst sigma r = dsubst tau r.
+Proof. intros H; destruct r; simpl; auto. Qed.
+
+Lemma csubst_seq sigma tau a : seq sigma tau -> csubst sigma a = csubst tau a.
+Proof. intros H; exact (csubst_ext _ _ _ H). Qed.
+
+Lemma dcomp_seq sigma sigma' tau tau' :
+  seq sigma sigma' -> seq tau tau' -> seq (dcomp sigma tau) (dcomp sigma' tau').
+Proof. intros H1 H2 n; unfold dcomp; rewrite H2; now apply dsubst_seq. Qed.
+
+Lemma dcomp_assoc sigma tau delta :
+  seq (dcomp (dcomp sigma tau) delta) (dcomp sigma (dcomp tau delta)).
+Proof. intros n; unfold dcomp; now rewrite dsubst_comp. Qed.
+
+Lemma dcomp_id_l sigma : seq (dcomp dvar sigma) sigma.
+Proof. intros n; apply dsubst_id. Qed.
+
+Lemma dcomp_id_r sigma : seq (dcomp sigma dvar) sigma.
+Proof. intros n; reflexivity. Qed.
+
+Lemma dscons_seq r sigma tau : seq sigma tau -> seq (dscons r sigma) (dscons r tau).
+Proof. intros H [| n]; simpl; auto. Qed.
+
+Lemma dup_seq sigma tau : seq sigma tau -> seq (dup sigma) (dup tau).
+Proof. intros H; exact (dup_ext _ _ H). Qed.
+
+Lemma dscons_dshift r sigma x : dsubst (dscons r sigma) (dsubst dshift x) = dsubst sigma x.
+Proof. destruct x; reflexivity. Qed.
+
+Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
+Proof. destruct r; reflexivity. Qed.
+
+Lemma dcomp_assoc_seq sigma sigma' tau delta :
+  seq sigma sigma' -> seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)).
+Proof.
+  intros Hs n; unfold dcomp at 1 3 4; rewrite dsubst_dcomp; apply dsubst_seq, Hs.
+Qed.
+
+Lemma dcomp_dup_seq r sigma sigma' delta tau :
+  seq sigma sigma' ->
+  seq (dcomp (dscons r (dcomp sigma delta)) (dup tau))
+    (dscons r (dcomp sigma' (dcomp delta tau))).
+Proof.
+  intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
+  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
+  apply dsubst_seq, Hs.
+Qed.
+
+Lemma dsubst1_seq r sigma delta :
+  seq (dcomp sigma (dcomp delta (dscons r dvar)))
+    (dscons (dsubst sigma (dsubst delta r)) (dcomp sigma delta)).
+Proof. intros [| n]; reflexivity. Qed.
+
+Lemma dshift_seq r D : seq (dcomp (dscons r D) dshift) D.
+Proof. intros n; reflexivity. Qed.
+
+Lemma seq_dcomp_assoc s s' sigma sigma' tau :
+  seq s s' -> seq sigma sigma' -> seq (dcomp s (dcomp sigma tau)) (dcomp (dcomp s' sigma') tau).
+Proof.
+  intros Hs Hsg i; unfold dcomp; rewrite dsubst_comp; apply dsubst_ext.
+  intros n; rewrite (Hsg n); apply dsubst_ext, Hs.
+Qed.
+
+(** * Stages that compose to a given one *)
+
+(** C1c's similarity of readings (CartesianPiSigma's Similarity.v)
+    relates a closure at the stage [δ] whose term is substituted by [τ]
+    to one at [δ'] when [δ ∘ τ] equals [δ']. *)
+
+Lemma dsubst_sim delta delta' tau r :
+  seq (dcomp delta tau) delta' -> dsubst delta (dsubst tau r) = dsubst delta' r.
+Proof. intros H; rewrite dsubst_comp; apply dsubst_ext, H. Qed.
+
+Lemma csubst_sim delta delta' tau a :
+  seq (dcomp delta tau) delta' -> csubst delta (csubst tau a) = csubst delta' a.
+Proof. intros H; rewrite csubst_comp; apply csubst_ext, H. Qed.
+
+Lemma seq_sim_comp sigma delta delta' tau :
+  seq (dcomp delta tau) delta' -> seq (dcomp (dcomp sigma delta) tau) (dcomp sigma delta').
+Proof. intros H i; unfold dcomp at 1 3; rewrite <- H; symmetry; apply dsubst_comp. Qed.
+
+Lemma seq_sim_cons r delta delta' tau :
+  seq (dcomp delta tau) delta' -> seq (dcomp (dscons r delta) (dup tau)) (dscons r delta').
+Proof.
+  intros H [| i]; unfold dcomp; simpl; [reflexivity |].
+  rewrite dsubst_comp; rewrite <- H; apply dsubst_ext; reflexivity.
+Qed.

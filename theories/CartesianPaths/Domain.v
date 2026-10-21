@@ -19,11 +19,13 @@
       use for other things.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Syntax, Stdlib.
+    Dependencies: CartesianInterval.Stages, CartesianPaths.Syntax,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Export Stages.
 From Loquat.CartesianPaths Require Export Syntax.
 Import ListNotations.
 
@@ -132,12 +134,8 @@ Definition rif (b a1 a2 : rd) (neu : tm -> rd) : rd :=
 
 (** * Values *)
 
-Definition stage : Type := nat -> dim.
 Definition val : Type := stage -> rd.
 Definition tval : Type := stage -> rty.
-
-(** [dcomp σ τ] substitutes [τ], then [σ]. *)
-Definition dcomp (sigma tau : stage) : stage := fun n => dsubst sigma (tau n).
 
 Definition vshift (tau : stage) (v : val) : val := fun sigma => v (dcomp sigma tau).
 Definition tshift (tau : stage) (T : tval) : tval := fun sigma => T (dcomp sigma tau).

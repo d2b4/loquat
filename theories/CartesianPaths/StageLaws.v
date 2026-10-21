@@ -1,12 +1,11 @@
-(** Equality of stages for the evaluation of C1b and C1b-SNe: stages
-    compared pointwise form an equivalence that composition and
-    shifting of values respect, with the laws of composition that
-    evaluation under a binder of a dimension uses, the relations
-    between values, readings of types and environments that read equal
-    stages alike, and readback at equal stages.
+(** Values at equal stages for the evaluation of C1b and C1b-SNe: the
+    relations between values, readings of types and environments that
+    read pointwise equal stages (CartesianInterval's Stages.v) alike,
+    which shifting respects, and readback at equal stages.
 
     Source: Written here, following the laws of C1b-SNe's domain, first
-    written in CartesianPaths_SNe. C1b-SNe uses this file.
+    written in CartesianPaths_SNe; the laws of stages alone moved to
+    CartesianInterval's Stages.v. C1b-SNe uses this file.
 
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.ReadingLaws, Stdlib.
@@ -17,9 +16,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianPaths Require Export ReadingLaws.
 Import ListNotations.
 
-(** * Equality of stages *)
-
-Definition seq (sigma tau : stage) : Prop := forall n, sigma n = tau n.
+(** * Values at equal stages *)
 
 (** [v] and [w] agree on equal stages; [vrel v v] says that [v] reads
     pointwise equal stages alike. *)
@@ -28,68 +25,6 @@ Definition vrel (v w : val) : Prop :=
 Definition trel (T T' : tval) : Prop :=
   forall sigma sigma', seq sigma sigma' -> rteq (T sigma) (T' sigma').
 Definition erel (rho rho' : nat -> val) : Prop := forall n, vrel (rho n) (rho' n).
-
-Lemma seq_refl sigma : seq sigma sigma.
-Proof. intros n; reflexivity. Qed.
-
-Lemma seq_sym sigma tau : seq sigma tau -> seq tau sigma.
-Proof. intros H n; auto. Qed.
-
-Lemma dsubst_seq sigma tau r : seq sigma tau -> dsubst sigma r = dsubst tau r.
-Proof. intros H; destruct r; simpl; auto. Qed.
-
-Lemma csubst_seq sigma tau a : seq sigma tau -> csubst sigma a = csubst tau a.
-Proof. intros H; exact (csubst_ext _ _ _ H). Qed.
-
-Lemma dcomp_seq sigma sigma' tau tau' :
-  seq sigma sigma' -> seq tau tau' -> seq (dcomp sigma tau) (dcomp sigma' tau').
-Proof. intros H1 H2 n; unfold dcomp; rewrite H2; now apply dsubst_seq. Qed.
-
-Lemma dcomp_assoc sigma tau delta :
-  seq (dcomp (dcomp sigma tau) delta) (dcomp sigma (dcomp tau delta)).
-Proof. intros n; unfold dcomp; now rewrite dsubst_comp. Qed.
-
-Lemma dcomp_id_l sigma : seq (dcomp dvar sigma) sigma.
-Proof. intros n; apply dsubst_id. Qed.
-
-Lemma dcomp_id_r sigma : seq (dcomp sigma dvar) sigma.
-Proof. intros n; reflexivity. Qed.
-
-Lemma dscons_seq r sigma tau : seq sigma tau -> seq (dscons r sigma) (dscons r tau).
-Proof. intros H [| n]; simpl; auto. Qed.
-
-Lemma dup_seq sigma tau : seq sigma tau -> seq (dup sigma) (dup tau).
-Proof. intros H; exact (dup_ext _ _ H). Qed.
-
-Lemma dscons_dshift r sigma x : dsubst (dscons r sigma) (dsubst dshift x) = dsubst sigma x.
-Proof. destruct x; reflexivity. Qed.
-
-Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
-Proof. destruct r; reflexivity. Qed.
-
-Lemma dcomp_assoc_seq sigma sigma' tau delta :
-  seq sigma sigma' -> seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)).
-Proof.
-  intros Hs n; unfold dcomp at 1 3 4; rewrite dsubst_dcomp; apply dsubst_seq, Hs.
-Qed.
-
-Lemma dcomp_dup_seq r sigma sigma' delta tau :
-  seq sigma sigma' ->
-  seq (dcomp (dscons r (dcomp sigma delta)) (dup tau))
-    (dscons r (dcomp sigma' (dcomp delta tau))).
-Proof.
-  intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
-  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
-  apply dsubst_seq, Hs.
-Qed.
-
-Lemma dsubst1_seq r sigma delta :
-  seq (dcomp sigma (dcomp delta (dscons r dvar)))
-    (dscons (dsubst sigma (dsubst delta r)) (dcomp sigma delta)).
-Proof. intros [| n]; reflexivity. Qed.
-
-Lemma dshift_seq r D : seq (dcomp (dscons r D) dshift) D.
-Proof. intros n; reflexivity. Qed.
 
 Lemma vrel_sym v w : vrel v w -> vrel w v.
 Proof. intros H s s' Hs; apply req_sym, H, seq_sym, Hs. Qed.
