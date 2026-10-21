@@ -4,7 +4,7 @@
 # A row's key is its ID (D3, C1b-SNe) or, without one, the directory its
 # System cell names. Each entry is printed by `Print Assumptions` in an
 # audit file. Spec cells are not listed: their examples are checked by
-# compiling, not audited. scripts/check_map.sh fails on a present cell
+# compiling, not audited. scripts/check_map.py fails on a present cell
 # other than Spec without a line, on an entry that no audit file prints,
 # and on a line whose cell is neither present nor partial.
 STLC Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst

@@ -1,0 +1,17 @@
+map: row STLC has 19 lines of notes (limit 15)
+map: row STLC_Scoped has 19 lines of notes (limit 15)
+map: row Session has 18 lines of notes (limit 15)
+map: row D4 has 17 lines of notes (limit 15)
+map: audit/cells.txt names STLC Safe without an audit entry
+map: audit/cells.txt names STLC Norm, which the map says is absent
+map: audit/cells.txt names Loquat.STLC_Scoped.Subst.unaudited for STLC_Scoped Stab, which no audit file prints
+map: audit/cells.txt names STLC_Short Safe, which the map does not have
+map: audit/cells.txt names Nowhere Stab, which the map does not have
+map: STLC_Short Stab is present, but audit/cells.txt names no audit entry for it
+map: D3 Safe is present, but audit/cells.txt names no audit entry for it
+map: warning: D4's Stab is partial, behind D3's (present), which D4 is built from
+map: warning: D4's Norm is absent, behind D3's (present), which D4 is built from
+map: warning: D4's Dec is absent, behind D3's (present), which D4 is built from
+map: warning: D5's Safe is absent, behind D3's (present), which D5 is built from
+map: warning: D5's Dec is partial, behind D3's (present), which D5 is built from
+status 1

@@ -6,7 +6,7 @@ with it. These rules keep the obligations visible in the tree, and the
 script checks the header lines and the notice files.
 
 **Every file header ends with a `License:` line** naming a license on
-the allow-list in `scripts/check_standards.sh`: `MIT`, and from
+the allow-list in `scripts/check_standards.py`: `MIT`, and from
 2026-10-18 `Apache-2.0`. A file adapted from another MIT development
 says so and names where the notice is kept: `License: MIT; adapted from
 LogRel-Coq, notice in docs/sources/licenses/LogRel-Coq.txt`.

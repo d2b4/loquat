@@ -1,0 +1,47 @@
+standards: theories/STLC/Apache.v is Apache-2.0 but its header names no existing notice in docs/sources/licenses/
+standards: theories/STLC/Apache.v is Apache-2.0 but its header has no 'Changes:' line
+standards: theories/STLC/ApacheMissing.v is Apache-2.0 but its header names no existing notice in docs/sources/licenses/
+standards: theories/STLC/Axioms.v declares an axiom or parameter
+standards: theories/STLC/BadLicense.v header has no 'License:' line naming one of: MIT|Apache-2\.0
+standards: theories/STLC/Defined.v has a Defined. with no comment after it on its line
+standards: theories/STLC/DefinedTwice.v has a Defined. with no comment after it on its line
+standards: theories/STLC/Empty.v does not start with a (** ... *) docstring
+standards: theories/STLC/Empty.v header has no 'Source:' field
+standards: theories/STLC/Empty.v header has no 'System:' field
+standards: theories/STLC/Empty.v header has no 'Dependencies:' field
+standards: theories/STLC/Empty.v header has no 'License:' line naming one of: MIT|Apache-2\.0
+standards: warning: theories/STLC/Long.v has 261 lines (guideline 250; split by subject, never compress)
+standards: theories/STLC/Long.v uses Admitted without a 'TODO: stuck' marker
+standards: theories/STLC/NoDoc.v does not start with a (** ... *) docstring
+standards: theories/STLC/NoDoc.v header has no 'Source:' field
+standards: theories/STLC/NoDoc.v header has no 'System:' field
+standards: theories/STLC/NoDoc.v header has no 'Dependencies:' field
+standards: theories/STLC/NoDoc.v header has no 'License:' line naming one of: MIT|Apache-2\.0
+standards: theories/STLC/NoFields.v header has no 'Source:' field
+standards: theories/STLC/NoFields.v header has no 'System:' field
+standards: theories/STLC/NoFields.v header has no 'Dependencies:' field
+standards: theories/STLC/NoFields.v header has no 'License:' line naming one of: MIT|Apache-2\.0
+standards: theories/STLC/Tab.v contains a tab
+standards: theories/STLC/Trailing.v has trailing whitespace
+standards: theories/STLC/Unclosed.v header has no 'Source:' field
+standards: theories/STLC/Unclosed.v header has no 'System:' field
+standards: theories/STLC/Unclosed.v header has no 'Dependencies:' field
+standards: theories/STLC/Unclosed.v header has no 'License:' line naming one of: MIT|Apache-2\.0
+standards: theories/STLC/Imports.v (system STLC) imports from Loquat.SystemF
+standards: theories/STLC/Imports.v (system STLC) imports from Loquat.Fuzz
+standards: theories/STLC/Imports.v (system STLC) imports from Loquat.theories/STLC/Imports.v:14:(* From Loquat.*)
+standards: theories/STLC/notes.txt (system STLC) imports from Loquat.Cost
+standards: theories/STLC/Sub/Deep.v (system STLC) imports from Loquat.Session
+standards: theories/Unlisted has no row in SYSTEM_IMPORTS
+standards: NOTICE names docs/sources/licenses/Missing-NOTICE, which is missing
+standards: NOTICE names docs/sources/licenses/Foo-NOTICE., which is missing
+standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason' with no reason
+standards: dup_a is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
+standards: eq_dup is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
+standards: prog_dup is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
+standards: sec_lemma is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
+standards: theories/STLC/Copy1.v is identical to theories/Cost/Copy2.v apart from its header and imports
+standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason', which is no longer a duplicate
+standards: scripts/duplicate-exceptions.txt lists 'name STLC gone', which is no longer a duplicate
+standards: scripts/duplicate-exceptions.txt lists 'identical theories/STLC/A.v theories/Cost/B.v', which is no longer a duplicate
+status 1

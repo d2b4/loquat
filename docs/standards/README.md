@@ -5,10 +5,12 @@ These rules carry out the four commitments of the
 their statements, recorded provenance and a passing build. They say
 little about technique, because each system chooses its own and the
 experiments in
-`docs/experiments/` compare them. `scripts/check_standards.sh` and
+`docs/experiments/` compare them. `scripts/check_standards.py` and
 `scripts/check_assumptions.sh` check the mechanical rules, and
-`make verify` runs both, with `scripts/check_map.sh`, which checks the
-system map's notes and cells.
+`make verify` runs both, with `scripts/check_map.py`, which checks the
+system map's notes and cells, and `scripts/test_checks.py`, which runs
+the two Python checks on the fixtures of `scripts/check-fixtures/`: a
+change to a rule changes a fixture's `expected.txt` with it.
 
 | Rule set | Document | Checked by script |
 | --- | --- | --- |

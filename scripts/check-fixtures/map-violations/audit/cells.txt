@@ -1,0 +1,19 @@
+# Fixture cells.
+
+STLC Stab Loquat.STLC.Subst.typing_subst
+STLC Safe
+STLC Norm Loquat.STLC.Norm.normalization
+STLC_Scoped Stab Loquat.STLC_Scoped.Subst.typing_subst Loquat.STLC_Scoped.Subst.unaudited
+STLC_Short Safe Loquat.STLC.Subst.typing_subst
+Nowhere Stab Loquat.STLC.Subst.typing_subst
+D3 Stab Loquat.MLTTUniverses.Stab.wk
+D3 Norm Loquat.MLTTUniverses.Norm.norm
+D3 Cons Loquat.MLTTUniverses.Cons.cons
+D3 Dec Loquat.MLTTUniverses.Dec.dec
+D4 Stab Loquat.MLTTTarget.Stab.wk
+D4 Safe Loquat.MLTTTarget.Safe.safe
+D5 Stab Loquat.MLTTUnivalence.Stab.wk
+D5 Norm Loquat.MLTTUnivalence.Norm.norm
+D5 Cons Loquat.MLTTUnivalence.Cons.cons
+D5 Bound Loquat.MLTTUnivalence.Bound.bound
+D5 Dec Loquat.MLTTUnivalence.Dec.dec

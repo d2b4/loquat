@@ -1,0 +1,5 @@
+# Fixture cells.
+
+STLC Stab Loquat.STLC.Subst.typing_subst
+STLC Safe Loquat.STLC.Safety.progress
+D1 Stab Loquat.MLTT.Stab.wk

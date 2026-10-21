@@ -2,7 +2,7 @@
 
 **One subject per file, about 250 lines at most,** so that a reader can
 take in a file at once. The 250 is a guideline:
-`scripts/check_standards.sh` warns about a longer file but does not
+`scripts/check_standards.py` warns about a longer file but does not
 fail. Split by concept: syntax, typing, stability lemmas, the logical
 relation, its fundamental lemma. A file over 250 lines that is still one
 subject stays whole, as does an adapted file whose split would lose its

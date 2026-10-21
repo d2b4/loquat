@@ -1,0 +1,2 @@
+map: 14 cells checked, no violations
+status 0

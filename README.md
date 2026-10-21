@@ -34,7 +34,8 @@ make verify    # check the toolchain pins, build, and run the standards, map and
 `make setup` needs `opam`, `git` and `make`. The first run takes tens of
 minutes, because it builds OCaml, Rocq, the Rocq standard library and
 Equations from source. The versions are pinned in `loquat.opam` and
-`loquat.opam.locked`.
+`loquat.opam.locked`. `make verify` also needs `python3`, for its
+standards and map checks.
 
 ## Rules
 

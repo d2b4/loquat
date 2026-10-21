@@ -28,8 +28,9 @@ lock:
 	opam lock --switch='$(OPAM_SWITCH)' ./loquat.opam
 
 verify: toolchain-check build
-	./scripts/check_standards.sh
-	./scripts/check_map.sh
+	python3 scripts/check_standards.py
+	python3 scripts/check_map.py
+	python3 scripts/test_checks.py
 	OPAM_SWITCH='$(OPAM_SWITCH)' ./scripts/check_assumptions.sh
 
 clean:

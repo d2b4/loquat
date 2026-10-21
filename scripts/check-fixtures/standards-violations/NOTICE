@@ -1,0 +1,3 @@
+Fixture notices: docs/sources/licenses/Foo-NOTICE
+And docs/sources/licenses/Missing-NOTICE, and docs/sources/licenses/Foo-NOTICE.
+A path ends at a space, comma, semicolon or parenthesis: (docs/sources/licenses/Foo-NOTICE; docs/sources/licenses/Foo-NOTICE)

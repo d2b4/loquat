@@ -23,3 +23,7 @@
 
 # Scratch files of the Rocq MCP server
 /rocq_mcp_cache_*.v
+
+# Python bytecode
+__pycache__/
+*.pyc

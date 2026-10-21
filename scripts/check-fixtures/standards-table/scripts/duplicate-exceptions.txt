@@ -1,0 +1,2 @@
+# Exceptions of a fixture.
+

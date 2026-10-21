@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Mechanical checks of docs/system-map.md against its own rules and the
+audit files. Exits non-zero if any rule fails, after reporting them all.
+Added by the owner's request of 2026-10-20 (backlog).
+
+Usage: check_map.py [ROOT]. ROOT defaults to the repository that holds
+this script; scripts/test_checks.py passes the trees of
+scripts/check-fixtures/. Standard library only.
+"""
+
+import glob
+import os
+import re
+import sys
+
+MAP = "docs/system-map.md"
+CELLS = "audit/cells.txt"
+# The map's "Notes" rule: a row's notes stay within this many lines.
+MAX_NOTE_LINES = 15
+# Rows built from another row's files, each with the row it follows.
+# A warning names a cell of the base row that is ahead of the row's.
+INHERITS = [("D4", "D3"), ("D5", "D3")]
+PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
+ORDINALS = ["first", "second", "third", "fourth"]
+
+
+def read_lines(path):
+    with open(path, encoding="utf-8", errors="surrogateescape") as f:
+        lines = f.read().split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    return lines
+
+
+def row_key(line):
+    """A table row's key: its ID (`D3`, `C1b-SNe`) or, without one, the
+    directory its System cell names; None for headers and other rows.
+    Also returns the row's cells, split at "|"."""
+    cells = line.split("|")
+    first = cells[1] if len(cells) > 1 else ""
+    if re.fullmatch(r" (System|Column|---|Spec|Stab|Safe|Norm|Cons|Bound|Dec) ", first):
+        return None, cells
+    m = re.match(r" ([A-Z][0-9A-Za-z-]*)\.", first)
+    if m:
+        return m.group(1), cells
+    m = re.search(r"`([A-Za-z0-9_]+)/`", first)
+    return (m.group(1) if m else None), cells
+
+
+def map_cells(lines):
+    """Each cell's state, by "<row key> <property>"."""
+    state = {}
+    for line in lines:
+        if not line.startswith("| "):
+            continue
+        key, cells = row_key(line)
+        if key is None:
+            continue
+        for i, prop in enumerate(PROPERTIES):
+            cell = cells[i + 2].lstrip(" ") if i + 2 < len(cells) else ""
+            state[f"{key} {prop}"] = re.split(r"[ (]", cell)[0]
+    return state
+
+
+def note_lines(lines):
+    """Each row's key with its lines of notes, in map order. A note
+    bullet belongs to the row it starts by naming (the longest key that
+    matches); to the row of the bullet before when it starts "Its"; to
+    the first, second, ... row of its section when it starts "In the
+    first row" or "The second row"; and, in a section with one row, to
+    that row when it starts "The row". Other bullets are the section's."""
+    order, notes = [], {}
+    section = []          # the rows of the current section
+    last = ""             # the owner of the bullet before
+    bullet, count = "", 0
+
+    def flush():
+        nonlocal last, count
+        if count == 0:
+            return
+        text = bullet.removeprefix("- ").replace("`", "")
+        owner = ""
+        ordinal = re.match(r"(In the|The) (first|second|third|fourth) row", text)
+        if re.match(r"Its[^A-Za-z]", text):
+            owner = last
+        elif re.match(r"The row[^A-Za-z]", text) and len(section) == 1:
+            owner = section[0]
+        elif ordinal:
+            for j, word in enumerate(ORDINALS):
+                if word + " row" in text:
+                    owner = section[j] if j < len(section) else ""
+        else:
+            for k in section:
+                if (text.startswith(k) and len(k) > len(owner)
+                        and not re.match(r"[A-Za-z0-9_-]", text[len(k):len(k) + 1])):
+                    owner = k
+        if owner:
+            notes[owner] = notes.get(owner, 0) + count
+            last = owner
+        count = 0
+
+    for line in lines:
+        if line.startswith("## "):
+            flush()
+            section, last = [], ""
+        elif line.startswith("| "):
+            flush()
+            key, _ = row_key(line)
+            if key is not None:
+                section.append(key)
+                order.append(key)
+        elif line.startswith("- "):
+            flush()
+            bullet, count = line, 1
+        elif line.startswith("  ") and count > 0:
+            count += 1
+        else:
+            flush()
+    flush()
+    return [(k, notes.get(k, 0)) for k in order]
+
+
+def run(root):
+    ok = True
+
+    def report(msg):
+        nonlocal ok
+        print(f"map: {msg}", file=sys.stderr)
+        ok = False
+
+    def warn(msg):
+        print(f"map: warning: {msg}", file=sys.stderr)
+
+    lines = read_lines(os.path.join(root, MAP))
+
+    # Notes rule (system-map.md, "Notes").
+    for key, n in note_lines(lines):
+        if n > MAX_NOTE_LINES:
+            report(f"row {key} has {n} lines of notes (limit {MAX_NOTE_LINES})")
+
+    # Every present cell but Spec names audit entries that exist
+    # (system-map.md, "States"), and every line of the cells file names a
+    # present or partial cell.
+    state = map_cells(lines)
+    audited = set()
+    for f in glob.glob(os.path.join(root, "audit", "*.v")):
+        for line in read_lines(f):
+            m = re.fullmatch(r"Print Assumptions ([^ ]+)\.", line)
+            if m:
+                audited.add(m.group(1))
+    named = set()
+    for line in read_lines(os.path.join(root, CELLS)):
+        if line == "" or line.startswith("#"):
+            continue
+        words = line.split(maxsplit=2)
+        key, prop, entries = (words + ["", "", ""])[:3]
+        cell = f"{key} {prop}"
+        s = state.get(cell, "")
+        if s in ("present", "partial"):
+            named.add(cell)
+        elif s == "":
+            report(f"{CELLS} names {cell}, which the map does not have")
+        else:
+            report(f"{CELLS} names {cell}, which the map says is {s}")
+        if not entries:
+            report(f"{CELLS} names {cell} without an audit entry")
+        for e in entries.split():
+            if e not in audited:
+                report(f"{CELLS} names {e} for {cell}, which no audit file prints")
+    for cell, s in state.items():
+        if s == "present" and not cell.endswith(" Spec") and cell not in named:
+            report(f"{cell} is present, but {CELLS} names no audit entry for it")
+
+    # Inheriting rows (warnings only).
+    rank = {"present": 2, "partial": 1}
+    for row, base in INHERITS:
+        for prop in PROPERTIES:
+            b = state.get(f"{base} {prop}") or "absent"
+            r = state.get(f"{row} {prop}") or "absent"
+            if r != "n/a" and rank.get(b, 0) > rank.get(r, 0):
+                warn(f"{row}'s {prop} is {r}, behind {base}'s ({b}), which {row} is built from")
+
+    if ok:
+        print(f"map: {len(state)} cells checked, no violations")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.exit(run(sys.argv[1] if len(sys.argv) > 1 else here))

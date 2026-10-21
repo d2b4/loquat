@@ -1,4 +1,4 @@
-# Intended exceptions to the duplicate check of scripts/check_standards.sh
+# Intended exceptions to the duplicate check of scripts/check_standards.py
 # (standards: systems-and-layers.md, "A variant does not copy a
 # sibling"). One per line, with its reason after the fields:
 #   name <directory under theories/> <declaration name, module-qualified>

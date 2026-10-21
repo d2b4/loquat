@@ -1,0 +1,7 @@
+# Exceptions of a fixture.
+
+name STLC listed_dup  a fixture exception in use
+identical theories/Cost/Copy4.v theories/STLC/Copy3.v  a fixture exception in use
+name STLC no_reason
+name STLC gone  a fixture exception no longer in use
+identical theories/STLC/A.v theories/Cost/B.v  a fixture exception no longer in use

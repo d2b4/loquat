@@ -1,0 +1,3 @@
+# Rows that replace or add to the table of check_standards.py, for this case.
+LibSteps STLC LibRen
+STLC LibSteps STLC_to_SystemT

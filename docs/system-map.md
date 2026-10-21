@@ -18,7 +18,7 @@ on `main` updates the cells it changed.
 
 `audit/cells.txt` names the audit entries of each `present` cell but
 Spec, whose examples are checked by compiling, and of `partial` cells
-where they exist; `scripts/check_map.sh`, run by `make verify`, fails
+where they exist; `scripts/check_map.py`, run by `make verify`, fails
 on a `present` cell without a line there, on an entry no audit file
 prints, and on a line for a cell that is neither (owner request of
 2026-10-20). It also warns when a row built from another's files, D4
@@ -31,7 +31,7 @@ decisions, one line each, with the date, who decided, and where the
 reasoning lives; and open questions. They list no lemmas or files and
 do not explain proofs: the audit files hold the headline theorems, and
 each file's header explains that file. Each row's notes stay within
-15 lines (owner request of 2026-10-20), and `scripts/check_map.sh`
+15 lines (owner request of 2026-10-20), and `scripts/check_map.py`
 fails on a row over the limit. It counts a bullet for the row the
 bullet starts by naming (its ID, or, without one, its directory), for
 the row before when it starts "Its", for the first, second, ... row of

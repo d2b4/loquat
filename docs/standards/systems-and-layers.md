@@ -63,7 +63,7 @@ holds of it unchanged, and never copies a sibling's file; it restates
 only what its own terms or technique change (owner request of
 2026-10-20, after the ladder's copies of LogRel-Coq took about 83
 commits to make and then move into `LibLogRel`).
-`scripts/check_standards.sh` fails when a declaration name is defined
+`scripts/check_standards.py` fails when a declaration name is defined
 in two files of one directory, or when two files under `theories/` are
 identical apart from their headers and imports (a file with nothing
 after its imports only re-exports, and is no copy). Intended
@@ -90,7 +90,7 @@ files sit in semantic metatheory; the translation of terms itself is
 
 ## Import table
 
-`scripts/check_standards.sh` holds its own copy of this table, in
+`scripts/check_standards.py` holds its own copy of this table, in
 `SYSTEM_IMPORTS`, and fails on a directory with no row there. Change the
 two together.
 

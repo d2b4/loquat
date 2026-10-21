@@ -35,7 +35,7 @@ never reviewed comes first, and ties go in map order.
 
 Start from cheap signals, and read only what they point at:
 
-- the line-count warnings of `scripts/check_standards.sh` for the
+- the line-count warnings of `scripts/check_standards.py` for the
   files under review (`make verify` prints dozens);
 - a declaration name, or a statement of the same shape, that appears
   in two files of one system, or in a system and in `LibLogRel`;

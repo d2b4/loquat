@@ -1,0 +1,3 @@
+standards: library LibSteps lists STLC, which is not a library
+standards: row STLC lists the translation STLC_to_SystemT
+status 1
