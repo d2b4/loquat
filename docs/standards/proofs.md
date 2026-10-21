@@ -37,3 +37,12 @@ by a failed proof.
 **Write cases out when automation is brittle.** If a proof by `eauto`
 or `inversion` breaks when a rule is added, replace it with explicit
 cases rather than patching the automation.
+
+**Watch for shelved goals from the generic interface.** In a file of
+the dependent ladder that imports no instance of the generic typing
+properties for its tag, `eapply` of a generic lemma such as
+`convty_wk` or `ty_var0` succeeds and shelves the instance arguments,
+and the proof fails only at `Qed`, with "Attempt to save an incomplete
+proof"; `Unshelve.` before `Qed` shows them. Use the declarative lemma
+there (`typing_wk`, the variable rule) or import the instance
+(2026-10-20).
