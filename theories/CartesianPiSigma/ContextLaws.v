@@ -41,6 +41,13 @@ Proof.
   intros [|n]; cbn; [reflexivity | apply dsubst_id].
 Qed.
 
+Lemma tm_dsubst1_dup r rho t :
+  tm_dsubst1 r (tm_dsubst (dup rho) t) = tm_dsubst (dscons r rho) t.
+Proof.
+  unfold tm_dsubst1; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros n.
+  rewrite dup_dscons; destruct n as [|m]; cbn; [reflexivity | apply dsubst_id].
+Qed.
+
 (** A substitution after another, on a line: the line's variable goes
     to the image of its dimension term. *)
 Lemma ty_dsubst_dscons_comp delta r rho B :

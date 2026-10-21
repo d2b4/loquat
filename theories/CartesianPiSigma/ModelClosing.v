@@ -73,20 +73,6 @@ Proof.
   rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; reflexivity.
 Qed.
 
-Lemma ty_subst1_up v sigma X :
-  ty_subst1 v (ty_subst (up sigma) X) = ty_subst (scons v sigma) X.
-Proof.
-  unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; [reflexivity |].
-  unfold up; cbn; rewrite tm_subst_ren; apply tm_subst_id.
-Qed.
-
-Lemma tm_subst1_up v sigma t :
-  tm_subst1 v (tm_subst (up sigma) t) = tm_subst (scons v sigma) t.
-Proof.
-  unfold tm_subst1; rewrite tm_subst_comp; apply tm_subst_ext; intros [|n]; [reflexivity |].
-  unfold up; cbn; rewrite tm_subst_ren; apply tm_subst_id.
-Qed.
-
 Lemma tm_cl_subst1 rho sigma u t :
   tm_cl rho sigma (tm_subst1 u t)
   = tm_cl rho (scons (tm_cl rho sigma u) sigma) t.

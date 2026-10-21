@@ -333,7 +333,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
   OpenKanPath OpenKanSigma OpenKanPi TypingInversion Presupposition
-  OpenTypeConv.
+  OpenTypeConv OpenInstances OpenIntro OpenFundamental.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -412,3 +412,7 @@ Print Assumptions Loquat.CartesianPiSigma.Presupposition.ty_eq_wf_ty.
 Print Assumptions Loquat.CartesianPiSigma.Presupposition.tm_eq_has_ty.
 Print Assumptions Loquat.CartesianPiSigma.OpenTypeConv.ocompfam_conv.
 Print Assumptions Loquat.CartesianPiSigma.OpenTypeConv.ocompty_conv.
+Print Assumptions Loquat.CartesianPiSigma.OpenInstances.ocompfam_inst.
+Print Assumptions Loquat.CartesianPiSigma.OpenIntro.ocomp_pair.
+Print Assumptions Loquat.CartesianPiSigma.OpenIntro.ocomp_plam.
+Print Assumptions Loquat.CartesianPiSigma.OpenFundamental.fundamental_open.

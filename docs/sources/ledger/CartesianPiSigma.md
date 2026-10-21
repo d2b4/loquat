@@ -65,6 +65,9 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451), equality reflection for dimensions §2.5 (pp. 440–441); C1c's `DimConv.v` and `CtxConv.v` |
 | `CartesianPiSigma/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451) |
 | `CartesianPiSigma/OpenTypeConv.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10); C1c's `OpenConversion.v` |
+| `CartesianPiSigma/OpenInstances.v` | written | Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
+| `CartesianPiSigma/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8); C1b's `OpenFundamental.v` |
+| `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

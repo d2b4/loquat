@@ -176,6 +176,21 @@ Lemma tm_subst_up_shift tau t :
   tm_subst (up tau) (tm_ren S t) = tm_ren S (tm_subst tau t).
 Proof. now rewrite tm_subst_ren, tm_ren_subst. Qed.
 
+(** A substitution under a binder, then of one term for its variable. *)
+Lemma ty_subst1_up v sigma X :
+  ty_subst1 v (ty_subst (up sigma) X) = ty_subst (scons v sigma) X.
+Proof.
+  unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; [reflexivity |].
+  unfold up; cbn; rewrite tm_subst_ren; apply tm_subst_id.
+Qed.
+
+Lemma tm_subst1_up v sigma t :
+  tm_subst1 v (tm_subst (up sigma) t) = tm_subst (scons v sigma) t.
+Proof.
+  unfold tm_subst1; rewrite tm_subst_comp; apply tm_subst_ext; intros [|n]; [reflexivity |].
+  unfold up; cbn; rewrite tm_subst_ren; apply tm_subst_id.
+Qed.
+
 (** The family of a Π type weakened past its domain, at its variable. *)
 Lemma ty_subst1_var0_shift B : ty_subst1 (var 0) (ty_ren (up_ren S) B) = B.
 Proof.
