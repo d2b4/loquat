@@ -25,7 +25,7 @@ Proof.
   intros He Hd [Hr Hg].
   split; [intros n; eapply vrel_trans; [apply vrel_sym, He | apply He] |].
   intros n A HA k Hk.
-  assert (Hk' : Fundamental.sat (dcomp k delta) phi)
+  assert (Hk' : Instances.sat (dcomp k delta) phi)
     by (eapply sat_seq; [| exact Hk]; apply dcomp_seq; [apply seq_refl | apply seq_sym, Hd]).
   eapply rtyped_rteq; [eapply rtyped_req; [apply (Hg _ _ HA _ Hk') | apply He, seq_refl] |].
   apply evalty_ext; [exact He | exact Hd | apply seq_refl].
@@ -36,7 +36,7 @@ Lemma nbe_natural_ext phi Gamma rho rho' delta delta' :
   nbe_natural phi Gamma rho delta -> nbe_natural phi Gamma rho' delta'.
 Proof.
   intros He Hd Hn n A HA k tau Hk.
-  assert (Hk' : Fundamental.sat (dcomp k delta) phi)
+  assert (Hk' : Instances.sat (dcomp k delta) phi)
     by (eapply sat_seq; [| exact Hk]; apply dcomp_seq; [apply seq_refl | apply seq_sym, Hd]).
   eapply rnat_req; [apply (Hn _ _ HA _ tau Hk') | apply He, seq_refl | apply He, seq_refl].
 Qed.

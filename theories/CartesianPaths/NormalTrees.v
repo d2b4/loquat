@@ -69,7 +69,7 @@ Qed.
 Lemma face_solve phi C :
   In C (choices (map nf phi)) ->
   match solve dvar C with
-  | Some theta => Fundamental.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta
+  | Some theta => Instances.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta
   | None => entails (map eqc C ++ phi) cbot
   end.
 Proof.
@@ -89,7 +89,7 @@ Qed.
 Lemma face_unifier phi C :
   In C (choices (map nf phi)) ->
   entails (map eqc C ++ phi) cbot \/
-  exists theta, Fundamental.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta.
+  exists theta, Instances.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta.
 Proof.
   intros HC; pose proof (face_solve phi C HC) as H.
   destruct (solve dvar C) as [theta |]; [right; now exists theta | now left].

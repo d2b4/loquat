@@ -123,7 +123,7 @@ Proof.
     assert (Hgt : glue_env (cshift a :: cshift_ctx phi) (dshift_ctx Gamma)
       (dctx theta (dshift_ctx (dctx k Delta))) (fun n => tm_dsubst theta (tk n))
       (venv theta (venv dshift (venv k rho))) (dcomp theta (dup (dcomp k delta)))).
-    { split; [apply Fundamental.sat_cons; [exact Hs' |] |
+    { split; [apply Instances.sat_cons; [exact Hs' |] |
         split; [exact HD' | split; [apply NbeSemantic.nbe_env_cof, Hn' | exact Hv']]].
       unfold cshift in Hth |- *; rewrite csubst_comp in Hth; rewrite csubst_comp in Hth.
       rewrite csubst_comp; erewrite csubst_ext; [exact Hth |].

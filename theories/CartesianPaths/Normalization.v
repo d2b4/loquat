@@ -41,7 +41,7 @@ Proof. apply judg_wf_ctx. Qed.
 
 (** * The identity substitution is computable *)
 
-Lemma sat_nil rho : Fundamental.sat rho [].
+Lemma sat_nil rho : Instances.sat rho [].
 Proof. intros c []. Qed.
 
 Lemma osub_id Gamma : wf_ctx [] Gamma -> osub var Gamma Gamma.
@@ -88,7 +88,7 @@ Proof. intros H; apply reify_ty, wf_ty_ocompty, H. Qed.
 (** Each instance of a judgment under cofibrations that satisfies
     them has a normal form. *)
 Corollary normalization_inst phi Gamma t A rho :
-  has_ty phi Gamma t A -> Fundamental.sat rho phi ->
+  has_ty phi Gamma t A -> Instances.sat rho phi ->
   exists v, nf_tm (shape_of A) v /\
     tm_eq [] (dctx rho Gamma) (tm_dsubst rho t) v (ty_dsubst rho A).
 Proof.

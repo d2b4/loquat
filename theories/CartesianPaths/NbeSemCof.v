@@ -53,7 +53,7 @@ Definition split_coh phi Gamma t : Prop :=
   forall a t1 b u, t = tsplit a t1 b u ->
   entails phi (cor a b) /\
   forall rho delta, nbe_env phi Gamma rho delta ->
-  forall sigma, Fundamental.sat (dcomp sigma delta) (b :: a :: phi) ->
+  forall sigma, Instances.sat (dcomp sigma delta) (b :: a :: phi) ->
     req (eval t1 rho delta sigma) (eval u rho delta sigma).
 
 Lemma fund_T_split phi Gamma A a t b u :

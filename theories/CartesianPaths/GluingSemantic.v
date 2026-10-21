@@ -42,7 +42,7 @@ Import ListNotations.
     variable of [Γ] at [δ] to a term of [Δ] glued to its value. *)
 Definition glue_env (phi : list cof) (Gamma Delta : list ty) (tau : nat -> tm)
   (rho : nat -> val) (delta : stage) : Prop :=
-  Fundamental.sat delta phi /\ wf_ctx [] Delta /\ nbe_env phi Gamma rho delta /\
+  Instances.sat delta phi /\ wf_ctx [] Delta /\ nbe_env phi Gamma rho delta /\
   forall n A, in_ctx Gamma n A ->
     glue (shape_of A) Delta (ty_subst tau (ty_dsubst delta A)) (tau n) (rho n).
 
@@ -93,7 +93,7 @@ Lemma glue_env_dshift phi Gamma Delta tau rho delta sigma r :
     (fun n => tm_dsubst sigma (tau n)) (venv sigma rho) (dscons r (dcomp sigma delta)).
 Proof.
   intros (Hs & HD & He & H); split; [| split; [| split]].
-  - now apply Fundamental.sat_shift, Fundamental.sat_comp.
+  - now apply Instances.sat_shift, Instances.sat_comp.
   - exact (wf_ctx_dsubst sigma _ HD).
   - exact (nbe_env_dshift _ _ _ _ _ _ He).
   - intros n B Hn; apply in_ctx_dshift_inv in Hn as (A & HA & ->).

@@ -15,6 +15,8 @@ name MLTTSigmaId subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v
 name MLTTSigmaId_WeakJ subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
 name MLTTUniverses pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
 name MLTTTarget pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
+name CartesianInterval sat  different notions: satisfaction of a cofibration in the cube model (Semantics.v) and of a list of cofibrations without hypotheses at an instance of dimensions (Instances.v, moved from C1b, whose files use the name); a file that imports both qualifies one
+name CartesianInterval sat_shift  different notions: the laws under a binder of a dimension of Semantics.v's and Instances.v's satisfaction
 
 # Files restated over different terms. Each rung of the ladder has its
 # own terms (systems-and-layers.md), so a file of one rung cannot import

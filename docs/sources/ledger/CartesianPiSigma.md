@@ -46,6 +46,9 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (1) and 3.11 (pp. 10, 13); C1b's `OpenComputability.v` |
 | `CartesianPiSigma/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
 | `CartesianPiSigma/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
+| `CartesianPiSigma/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Functionality.v` |
+| `CartesianPiSigma/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1b's `OpenSubst.v` and `Fundamental.v` |
+| `CartesianPiSigma/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1b's `OpenIf.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

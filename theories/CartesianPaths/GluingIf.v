@@ -101,7 +101,7 @@ Proof.
     apply E_sym, E_trans with (tif (ty_dsubst k C') c (tm_dsubst k v1') (tm_dsubst k v2')).
     - apply E_if; [now apply TE_refl | exact Huc | apply E_refl, H1k | apply E_refl, H2k].
     - apply E_conv with (ty_subst1 c (ty_dsubst k C')); [exact Hred | apply TE_sym, Hty]. }
-  pose proof (proj1 Su k (Fundamental.sat_comp _ _ _ Hs)) as Tk; cbn in Tk.
+  pose proof (proj1 Su k (Instances.sat_comp _ _ _ Hs)) as Tk; cbn in Tk.
   destruct (eval u rho delta k) as [c | f] eqn:Eb; [| destruct Tk].
   cbn [rnf] in Huk.
   destruct (rif_cases c (eval v1 rho delta k) (eval v2 rho delta k)

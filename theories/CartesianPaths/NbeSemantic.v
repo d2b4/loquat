@@ -54,13 +54,13 @@ Definition sem_has_ty phi Gamma t A : Prop :=
 Definition sem_ty_eq phi Gamma A B : Prop :=
   forall rho delta, nbe_env phi Gamma rho delta ->
   sem_ty phi delta A rho /\ sem_ty phi delta B rho /\
-  forall sigma, Fundamental.sat (dcomp sigma delta) phi ->
+  forall sigma, Instances.sat (dcomp sigma delta) phi ->
     rteq (evalty A rho delta sigma) (evalty B rho delta sigma).
 
 Definition sem_tm_eq phi Gamma t u A : Prop :=
   forall rho delta, nbe_env phi Gamma rho delta ->
   sem_tm phi delta t A rho /\ sem_tm phi delta u A rho /\
-  forall sigma, Fundamental.sat (dcomp sigma delta) phi ->
+  forall sigma, Instances.sat (dcomp sigma delta) phi ->
     req (eval t rho delta sigma) (eval u rho delta sigma).
 
 Lemma nbe_env_cof phi a Gamma rho delta :
@@ -79,7 +79,7 @@ Qed.
 
 Lemma sem_ty_shape phi delta A B rho sigma :
   sem_ty phi delta A rho -> sem_ty phi delta B rho ->
-  Fundamental.sat (dcomp sigma delta) phi ->
+  Instances.sat (dcomp sigma delta) phi ->
   rteq (evalty A rho delta sigma) (evalty B rho delta sigma) ->
   shape_of A = shape_of B.
 Proof.
@@ -90,7 +90,7 @@ Qed.
 
 Lemma sem_tm_conv phi delta t A B rho :
   sem_tm phi delta t A rho -> sem_ty phi delta A rho -> sem_ty phi delta B rho ->
-  (forall sigma, Fundamental.sat (dcomp sigma delta) phi ->
+  (forall sigma, Instances.sat (dcomp sigma delta) phi ->
      rteq (evalty A rho delta sigma) (evalty B rho delta sigma)) ->
   sem_tm phi delta t B rho.
 Proof.
@@ -103,7 +103,7 @@ Qed.
 
 Lemma sem_tm_req phi delta t u A rho :
   sem_tm phi delta t A rho ->
-  (forall sigma, Fundamental.sat (dcomp sigma delta) phi ->
+  (forall sigma, Instances.sat (dcomp sigma delta) phi ->
      req (eval t rho delta sigma) (eval u rho delta sigma)) ->
   sem_tm phi delta u A rho.
 Proof.
@@ -115,7 +115,7 @@ Qed.
 Lemma sem_tm_eq_intro phi Gamma t u A :
   sem_has_ty phi Gamma t A ->
   (forall rho delta, nbe_env phi Gamma rho delta ->
-   forall sigma, Fundamental.sat (dcomp sigma delta) phi ->
+   forall sigma, Instances.sat (dcomp sigma delta) phi ->
      req (eval t rho delta sigma) (eval u rho delta sigma)) ->
   sem_tm_eq phi Gamma t u A.
 Proof.

@@ -33,14 +33,14 @@ Proof.
 Qed.
 
 Lemma sat_line phi sigma delta r :
-  Fundamental.sat (dcomp sigma delta) phi ->
-  Fundamental.sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
+  Instances.sat (dcomp sigma delta) phi ->
+  Instances.sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
 Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
 
 (** The line of a type, read at the stage of its binder. *)
 Lemma sem_line phi Gamma A rho delta sigma r :
   sem_wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A -> nbe_env phi Gamma rho delta ->
-  Fundamental.sat (dcomp sigma delta) phi ->
+  Instances.sat (dcomp sigma delta) phi ->
   rwf (shape_of A) (evalty A (venv sigma rho) (dscons r (dcomp sigma delta)) dvar) /\
   forall tau, tnat (shape_of A) tau
     (evalty A (venv sigma rho) (dscons r (dcomp sigma delta)) dvar)
@@ -57,7 +57,7 @@ Qed.
 (** The body of an abstraction, read at the stage of its binder. *)
 Lemma sem_body phi Gamma t A rho delta sigma r :
   sem_has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A -> nbe_env phi Gamma rho delta ->
-  Fundamental.sat (dcomp sigma delta) phi ->
+  Instances.sat (dcomp sigma delta) phi ->
   rtyped (shape_of A) (evalty A (venv sigma rho) (dscons r (dcomp sigma delta)) dvar)
     (eval t (venv sigma rho) (dscons r (dcomp sigma delta)) dvar) /\
   forall tau, rnat (shape_of A) tau
@@ -75,7 +75,7 @@ Qed.
 (** A type may be read well formed and natural one stage that
     satisfies [φ] at a time. *)
 Lemma sem_ty_pointwise phi delta A rho :
-  (forall sigma, Fundamental.sat (dcomp sigma delta) phi -> sem_ty phi delta A rho) ->
+  (forall sigma, Instances.sat (dcomp sigma delta) phi -> sem_ty phi delta A rho) ->
   sem_ty phi delta A rho.
 Proof.
   intros H; split; [intros sigma Hs | intros sigma tau Hs]; apply (H _ Hs); exact Hs.
@@ -119,7 +119,7 @@ Proof.
   assert (HL' : sem_wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A')
     by (intros ? ? H; apply (HA _ _ H)).
   (* The endpoints' types, at the lines of [A] and [A']. *)
-  assert (EL : forall r sigma, Fundamental.sat (dcomp sigma delta) phi ->
+  assert (EL : forall r sigma, Instances.sat (dcomp sigma delta) phi ->
     rteq (evalty (ty_dsubst1 r A) rho delta sigma) (evalty (ty_dsubst1 r A') rho delta sigma)).
   { intros r sigma Hs; eapply rteq_trans; [apply evalty_dsubst1, Hg |].
     eapply rteq_trans; [| apply rteq_sym, evalty_dsubst1, Hg].

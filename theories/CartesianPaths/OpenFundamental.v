@@ -33,12 +33,12 @@ Proof. unfold tm_dshift; rewrite tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
     instance [ρ] and a computable substitution [τ], is an instance
     and a computable substitution of the judgment under the binder. *)
 Lemma binder_inst phi Gamma rho tau Delta rho' r :
-  Fundamental.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
-  Fundamental.sat (dscons r (fun m => dsubst rho' (rho m))) (cshift_ctx phi) /\
+  Instances.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
+  Instances.sat (dscons r (fun m => dsubst rho' (rho m))) (cshift_ctx phi) /\
   osub (fun n => tm_dsubst rho' (tau n))
     (dctx (dscons r (fun m => dsubst rho' (rho m))) (dshift_ctx Gamma)) (dctx rho' Delta).
 Proof.
-  intros Hs Hos; split; [now apply Fundamental.sat_shift, Fundamental.sat_comp |].
+  intros Hs Hos; split; [now apply Instances.sat_shift, Instances.sat_comp |].
   rewrite dctx_dscons_dshift, <- dctx_comp; now apply osub_dsubst.
 Qed.
 
@@ -63,7 +63,7 @@ Qed.
 (** * The premises of [com] at an instance and a substitution *)
 
 Lemma kan_ok_inst_ctx phi Gamma A r r' a t b rho :
-  kan_ok phi Gamma A r r' a t b -> Fundamental.sat rho phi ->
+  kan_ok phi Gamma A r r' a t b -> Instances.sat rho phi ->
   kan_ok [] (dctx rho Gamma) (ty_dsubst (dup rho) A) (dsubst rho r) (dsubst rho r')
     (csubst rho a) (tm_dsubst (dup rho) t) (tm_dsubst rho b).
 Proof.
@@ -100,10 +100,10 @@ Qed.
 Theorem fundamental_open :
   (forall phi Gamma, wf_ctx phi Gamma -> True) /\
   (forall phi Gamma A, wf_ty phi Gamma A -> forall rho tau Delta,
-     Fundamental.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
+     Instances.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
      ocompty Delta (ty_subst tau (ty_dsubst rho A))) /\
   (forall phi Gamma t A, has_ty phi Gamma t A -> forall rho tau Delta,
-     Fundamental.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
+     Instances.sat rho phi -> osub tau (dctx rho Gamma) Delta ->
      ocomp Delta (ty_subst tau (ty_dsubst rho A)) (tm_subst tau (tm_dsubst rho t))) /\
   (forall phi Gamma A B, ty_eq phi Gamma A B -> True) /\
   (forall phi Gamma t u A, tm_eq phi Gamma t u A -> True).
@@ -148,7 +148,7 @@ Proof.
                      (dctx (fun m => dsubst delta (rho m)) (TBool :: Gamma))
                      (TBool :: dctx delta Delta)).
       { rewrite <- dctx_comp; apply (osub_up _ (dctx delta (dctx rho Gamma))), osub_dsubst, Hos. }
-      pose proof (IHC _ _ _ (Fundamental.sat_comp _ _ _ Hs) Hd) as H.
+      pose proof (IHC _ _ _ (Instances.sat_comp _ _ _ Hs) Hd) as H.
       rewrite ty_dsubst_subst, ty_dsubst_comp; erewrite ty_subst_ext; [exact H |].
       intros [|n]; cbn; [reflexivity | apply tm_dsubst_ren].
     + (* The result type, the motive at the scrutinee. *)
@@ -185,30 +185,30 @@ Proof.
     pose proof (osub_dlift _ _ _ Hos) as Hos'; rewrite dshift_ctx_dsubst in Hos'.
     cbn [tm_dsubst tm_subst]; rewrite ty_dsubst_dsubst1, ty_subst_dsubst1.
     apply ocomp_com; [exact (proj1 Hos) | exact HK | | | ].
-    + exact (IHA _ _ _ (Fundamental.sat_up _ _ Hs) Hos').
+    + exact (IHA _ _ _ (Instances.sat_up _ _ Hs) Hos').
     + intros theta Hth.
       rewrite ty_dsubst_subst, ty_dsubst_comp, tm_dsubst_subst, tm_dsubst_comp.
       apply IHt.
-      * apply Fundamental.sat_cons;
-          [exact (Fundamental.sat_comp _ _ _ (Fundamental.sat_up _ _ Hs)) |].
+      * apply Instances.sat_cons;
+          [exact (Instances.sat_comp _ _ _ (Instances.sat_up _ _ Hs)) |].
         rewrite <- csubst_comp, csubst_up_shift; exact Hth.
       * rewrite <- dctx_comp; exact (osub_dsubst theta _ _ _ Hos').
     + pose proof (IHb rho tau Delta Hs Hos) as H.
       rewrite ty_dsubst_dsubst1, ty_subst_dsubst1 in H; exact H.
   - (* T_abort *)
     intros phi Gamma A Hbot _ _ rho tau Delta Hs Hos; exfalso.
-    exact (Semantics.consistent (Fundamental.sat_entails _ _ _ Hs Hbot)).
+    exact (Semantics.consistent (Instances.sat_entails _ _ _ Hs Hbot)).
   - (* T_split *)
     intros phi Gamma A a t b u Hab HA _ Ht IHt Hu IHu Htu _ rho tau Delta Hs Hos.
     pose proof (has_ty_os phi Gamma rho tau Delta Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ _
                   (T_split _ _ _ _ _ _ _ Hab HA Ht Hu Htu)) as Hsp.
     cbn [tm_dsubst tm_subst] in *.
-    destruct (Decision.entails_nil_or _ _ (Fundamental.sat_entails _ _ _ Hs Hab)) as [Ha | Hb].
+    destruct (Decision.entails_nil_or _ _ (Instances.sat_entails _ _ _ Hs Hab)) as [Ha | Hb].
     + apply ocomp_tm_eq with (tm_subst tau (tm_dsubst rho t));
-        [apply IHt; [now apply Fundamental.sat_cons | exact Hos] | | exact Hsp].
+        [apply IHt; [now apply Instances.sat_cons | exact Hos] | | exact Hsp].
       apply E_sym, E_split_l; [exact Hsp | exact Ha].
     + apply ocomp_tm_eq with (tm_subst tau (tm_dsubst rho u));
-        [apply IHu; [now apply Fundamental.sat_cons | exact Hos] | | exact Hsp].
+        [apply IHu; [now apply Instances.sat_cons | exact Hos] | | exact Hsp].
       apply E_sym, E_split_r; [exact Hsp | exact Hb].
   - (* T_conv *)
     intros phi Gamma t A B Ht IHt HAB _ rho tau Delta Hs Hos.

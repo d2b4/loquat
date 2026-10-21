@@ -49,7 +49,7 @@ Proof.
     + apply (glue_tm_eq _ _ _ _ _ _ (Gt _ _ _ _ Hg) (E_sym _ _ _ _ _ E)).
       exact (glue_env_has_ty _ _ _ _ _ _ Hg _ _ (Hsp' a)).
     + intros sigma; apply req_sym.
-      exact (eval_split_l (a :: phi) _ _ _ _ _ _ _ (Fundamental.sat_comp _ _ _ Ha)
+      exact (eval_split_l (a :: phi) _ _ _ _ _ _ _ (Instances.sat_comp _ _ _ Ha)
         ltac:(apply E_hyp; now left)).
   - (* Otherwise [b] holds there: the second branch, which the first
        equals at the later stages where [a] holds. *)
@@ -64,6 +64,6 @@ Proof.
       exact (glue_env_has_ty _ _ _ _ _ _ Hg _ _ (Hsp' b)).
     + intros sigma; apply req_sym.
       apply (eval_split_r (b :: phi));
-        [exact (Fundamental.sat_comp _ _ _ Hb) | apply E_hyp; now left |].
+        [exact (Instances.sat_comp _ _ _ Hb) | apply E_hyp; now left |].
       intros Hs'; apply Hv; intros c Hc; apply Hs'; simpl in Hc |- *; tauto.
 Qed.

@@ -16,7 +16,8 @@
       the paper's [Γ ⊨ J] quantifies over them.
     - The instances are substitutions of dimensions under which each
       cofibration of the context holds without hypotheses, the paper's
-      substitutions [σ : Γ ⇒ I] for a context of dimension names [I].
+      substitutions [σ : Γ ⇒ I] for a context of dimension names [I]
+      (CartesianInterval's Instances.v).
     - Only the judgments of types and terms are treated, which is what
       canonicity needs: judgmental equalities enter through the closure
       of the predicates under them (Computability.v).
@@ -25,7 +26,8 @@
     Dependencies: CartesianPaths.KanComputability,
     CartesianPaths.Functionality, CartesianPaths.CofStability,
     CartesianPaths.DimLaws,
-    CartesianInterval.Stability, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Instances, CartesianInterval.Stability,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
@@ -33,47 +35,8 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stability Decision.
 From Loquat.CartesianPaths Require Export KanComputability Functionality.
 From Loquat.CartesianPaths Require Import CofStability DimLaws.
+From Loquat.CartesianInterval Require Export Instances.
 Import ListNotations.
-
-(** * Instances satisfying the cofibrations *)
-
-(** [sat ρ φ]: each cofibration of [φ] holds at [ρ] without
-    hypotheses. *)
-Definition sat (rho : nat -> dim) (phi : list cof) : Prop :=
-  forall c, In c phi -> entails [] (csubst rho c).
-
-Lemma sat_le rho phi : sat rho phi -> cof_le [] (map (csubst rho) phi).
-Proof.
-  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c' & <- & Hc'); now apply H.
-Qed.
-
-Lemma sat_entails rho phi a :
-  sat rho phi -> entails phi a -> entails [] (csubst rho a).
-Proof. intros H Ha; exact (entails_le _ _ _ (entails_subst _ _ Ha rho) (sat_le _ _ H)). Qed.
-
-Lemma sat_cons rho phi a :
-  sat rho phi -> entails [] (csubst rho a) -> sat rho (a :: phi).
-Proof. intros H Ha c [<- | Hc]; auto. Qed.
-
-Lemma sat_comp rho sigma phi :
-  sat rho phi -> sat (fun n => dsubst sigma (rho n)) phi.
-Proof.
-  intros H c Hc; rewrite <- csubst_comp; exact (entails_subst _ _ (H c Hc) sigma).
-Qed.
-
-Lemma sat_up rho phi : sat rho phi -> sat (dup rho) (cshift_ctx phi).
-Proof.
-  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
-  destruct Hc as (c' & <- & Hc'); rewrite csubst_up_shift.
-  exact (entails_shift _ _ (H c' Hc')).
-Qed.
-
-Lemma sat_shift rho r phi : sat rho phi -> sat (dscons r rho) (cshift_ctx phi).
-Proof.
-  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
-  destruct Hc as (c' & <- & Hc'); unfold cshift; rewrite csubst_comp.
-  rewrite (csubst_ext _ rho); [apply H, Hc' | reflexivity].
-Qed.
 
 (** * Judgments at an instance *)
 

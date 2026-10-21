@@ -136,7 +136,7 @@ Qed.
 (** The stage [dvar] after [dup δ] satisfies the hypotheses shifted
     past the direction, when [δ] satisfies them. *)
 Lemma sat_dup phi D :
-  Fundamental.sat D phi -> Fundamental.sat (dcomp dvar (dup D)) (cshift_ctx phi).
+  Instances.sat D phi -> Instances.sat (dcomp dvar (dup D)) (cshift_ctx phi).
 Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_up, H]. Qed.
 
 Lemma fund_E_com phi Gamma A A' r r1 r' r1' a a' t t' b b' :
