@@ -91,6 +91,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/StageLaws.v` | written | C1b's `StageLaws.v`; C1c's `ReadingLaws.v` and `EvalRen.v` |
 | `CartesianPiSigma/EvalStageExt.v` | written | C1b's `EvalLaws.v`; C1c's `Evaluation.v` and `Fuel.v` |
 | `CartesianPiSigma/EvalStage.v` | written | C1b's `EvalLaws.v` and `EvalStage.v`; C1c's `EvalStageExt.v` |
+| `CartesianPiSigma/Similarity.v` | written | C1b's `EvalSubst.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8); C1c's `FuelOrder.v` |
+| `CartesianPiSigma/EvalSimilar.v` | written | C1b's `EvalSubst.v`; C1c's `EvalRen.v` and `Similarity.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
