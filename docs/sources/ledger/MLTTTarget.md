@@ -126,6 +126,16 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Expansion.v` | written | `MLTTUniverses/Validity/Expansion.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Var.v` | written | `MLTTUniverses/Validity/Introductions/Var.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Universe.v` | written | `MLTTUniverses/Validity/Introductions/Universe.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Empty.v` | written | `MLTTUniverses/Validity/Introductions/Empty.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Nat.v` | written | `MLTTUniverses/Validity/Introductions/Nat.v`, unchanged but for its imports, which take `elimSuccHypTy_subst` from `TypingProperties/SubstitutionPremises.v` |
+| `MLTTTarget/Validity/Introductions/Pi.v` | written | `MLTTUniverses/Validity/Introductions/Pi.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Lambda.v` | written | `MLTTUniverses/Validity/Introductions/Lambda.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Eta.v` | written | `MLTTUniverses/Validity/Introductions/Eta.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Sigma.v` | written | `MLTTUniverses/Validity/Introductions/Sigma.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/SigmaPair.v` | written | `MLTTUniverses/Validity/Introductions/SigmaPair.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/SigmaEta.v` | written | `MLTTUniverses/Validity/Introductions/SigmaEta.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Id.v` | written | `MLTTUniverses/Validity/Introductions/Id.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/IdElim.v` | written | `MLTTUniverses/Validity/Introductions/IdElim.v`, unchanged but for its imports |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
