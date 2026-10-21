@@ -233,6 +233,10 @@ Print Assumptions Loquat.CartesianPaths.GluingRenaming.glue_ren.
 Print Assumptions Loquat.CartesianPaths.GluingRenaming.rglue_ty_ren.
 Print Assumptions Loquat.CartesianPaths.GluingRenaming.glue_ty_ren.
 
+From Loquat.CartesianPaths Require GluingComBool.
+
+Print Assumptions Loquat.CartesianPaths.GluingComBool.rglue_com_bool.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
