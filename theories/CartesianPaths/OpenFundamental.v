@@ -113,7 +113,7 @@ Proof.
     intros phi Gamma _ _ rho tau Delta Hs Hos; exact (proj1 Hos).
   - (* W_path *)
     intros phi Gamma A a0 a1 HA IHA Ha0 IHa0 Ha1 IHa1 rho tau Delta Hs Hos.
-    pose proof (wf_ty_os phi Gamma rho tau Delta Hs Hos _ (W_path _ _ _ _ _ HA Ha0 Ha1)) as Hw.
+    pose proof (wf_ty_os phi Gamma rho tau Delta Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ (W_path _ _ _ _ _ HA Ha0 Ha1)) as Hw.
     pose proof (IHa0 rho tau Delta Hs Hos) as H0; pose proof (IHa1 rho tau Delta Hs Hos) as H1.
     rewrite ty_dsubst_dsubst1, ty_subst_dsubst1 in H0, H1.
     cbn [ty_dsubst ty_subst] in Hw |- *; rewrite ocompty_path;
@@ -140,7 +140,7 @@ Proof.
     pose proof (IHv1 rho tau Delta Hs Hos) as H1; pose proof (IHv2 rho tau Delta Hs Hos) as H2.
     rewrite ty_dsubst_subst1, ty_subst_subst1 in H1, H2; cbn [tm_dsubst tm_subst] in H1, H2.
     cbn [tm_dsubst tm_subst]; rewrite ty_dsubst_subst1, ty_subst_subst1.
-    apply ocomp_if; [exact (proj1 Hos) | exact (wf_ty_os _ _ _ _ _ Hs Hup _ HC) | | |
+    apply ocomp_if; [exact (proj1 Hos) | exact (wf_ty_os _ _ _ _ _ Hs (osub_ok _ _ _ Hup) (proj1 Hup) _ HC) | | |
       exact Hu' | exact H1 | exact H2].
     + (* The motive at each stage, with its variable reflected. *)
       intros delta.
@@ -158,7 +158,7 @@ Proof.
       rewrite tm_subst_ren; apply tm_subst_id.
   - (* T_plam *)
     intros phi Gamma A t a0 a1 Ht IHt H0 _ H1 _ rho tau Delta Hs Hos.
-    pose proof (has_ty_os phi Gamma rho tau Delta Hs Hos _ _ (T_plam _ _ _ _ _ _ Ht H0 H1)) as Hp.
+    pose proof (has_ty_os phi Gamma rho tau Delta Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ _ (T_plam _ _ _ _ _ _ Ht H0 H1)) as Hp.
     cbn [ty_dsubst ty_subst tm_dsubst tm_subst] in Hp |- *.
     rewrite ocomp_path; split; [exact Hp |]; intros rho' r.
     destruct (binder_inst phi Gamma rho tau Delta rho' r Hs Hos) as [Hs' Hos'].
@@ -200,7 +200,7 @@ Proof.
     exact (Semantics.consistent (Fundamental.sat_entails _ _ _ Hs Hbot)).
   - (* T_split *)
     intros phi Gamma A a t b u Hab HA _ Ht IHt Hu IHu Htu _ rho tau Delta Hs Hos.
-    pose proof (has_ty_os phi Gamma rho tau Delta Hs Hos _ _
+    pose proof (has_ty_os phi Gamma rho tau Delta Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ _
                   (T_split _ _ _ _ _ _ _ Hab HA Ht Hu Htu)) as Hsp.
     cbn [tm_dsubst tm_subst] in *.
     destruct (Decision.entails_nil_or _ _ (Fundamental.sat_entails _ _ _ Hs Hab)) as [Ha | Hb].
@@ -212,5 +212,5 @@ Proof.
       apply E_sym, E_split_r; [exact Hsp | exact Hb].
   - (* T_conv *)
     intros phi Gamma t A B Ht IHt HAB _ rho tau Delta Hs Hos.
-    exact (ocomp_conv _ _ _ _ (IHt rho tau Delta Hs Hos) (ty_eq_os _ _ _ _ _ Hs Hos _ _ HAB)).
+    exact (ocomp_conv _ _ _ _ (IHt rho tau Delta Hs Hos) (ty_eq_os _ _ _ _ _ Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ _ HAB)).
 Qed.

@@ -3,7 +3,7 @@
     substitution of dimensions, extend under the binder of [if]'s
     motive and by a computable boolean, and a judgment holds of its
     image under an instance of dimensions that satisfies its
-    cofibrations followed by such a substitution.
+    cofibrations followed by a well-typed substitution.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §4, the definition of [Γ ⊨ J] before
@@ -64,19 +64,22 @@ Proof.
   - rewrite ty_subst_ren; simpl; erewrite ty_subst_ext; [now apply H | reflexivity].
 Qed.
 
-(** * Judgments at an instance and a computable substitution *)
+(** * Judgments at an instance and a typed substitution *)
 
+(** Only the typing of the substitution is used, so that the gluing
+    of NbE's soundness (GluingSemantic.v) uses these too. *)
 Section Instances.
 
 Variables (phi : list cof) (Gamma : list ty) (rho : nat -> dim) (tau : nat -> tm)
   (Delta : list ty).
-Hypotheses (Hs : sat rho phi) (Hos : osub tau (dctx rho Gamma) Delta).
+Hypotheses (Hs : sat rho phi) (Hok : subst_ok [] tau (dctx rho Gamma) Delta)
+  (HD : wf_ctx [] Delta).
 
 Lemma wf_ty_os A :
   wf_ty phi Gamma A -> wf_ty [] Delta (ty_subst tau (ty_dsubst rho A)).
 Proof.
   intros H; exact (proj1 (proj2 judg_subst) _ _ _ (wf_ty_inst _ _ _ _ H Hs) _ _
-                     (osub_ok _ _ _ Hos) (proj1 Hos)).
+                     Hok HD).
 Qed.
 
 Lemma has_ty_os t A :
@@ -84,7 +87,7 @@ Lemma has_ty_os t A :
   has_ty [] Delta (tm_subst tau (tm_dsubst rho t)) (ty_subst tau (ty_dsubst rho A)).
 Proof.
   intros H; exact (proj1 (proj2 (proj2 judg_subst)) _ _ _ _ (has_ty_inst _ _ _ _ _ H Hs) _ _
-                     (osub_ok _ _ _ Hos) (proj1 Hos)).
+                     Hok HD).
 Qed.
 
 Lemma ty_eq_os A B :
@@ -92,7 +95,7 @@ Lemma ty_eq_os A B :
   ty_eq [] Delta (ty_subst tau (ty_dsubst rho A)) (ty_subst tau (ty_dsubst rho B)).
 Proof.
   intros H; exact (proj1 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _
-                     (ty_eq_inst _ _ _ _ _ H Hs) _ _ (osub_ok _ _ _ Hos) (proj1 Hos)).
+                     (ty_eq_inst _ _ _ _ _ H Hs) _ _ Hok HD).
 Qed.
 
 Lemma tm_eq_os t u A :
@@ -104,7 +107,7 @@ Proof.
   pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) as H1.
   pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ H1 _ (sat_le _ _ Hs)) as H2.
   exact (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ H2 _ _
-           (osub_ok _ _ _ Hos) (proj1 Hos)).
+           Hok HD).
 Qed.
 
 End Instances.
