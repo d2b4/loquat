@@ -207,3 +207,11 @@ of 2026-10-20).
   missed three of six files using a lemma about to be deleted; the
   build found them. Before deleting or renaming a declaration, list
   its uses with `git grep -lw NAME -- theories audit`.
+- 2026-10-21: proof pitfall. `exact (IH _ ltac:(size_tac) ...)`, with
+  the type argument left as `_`, hung the build of C1c's
+  `OpenStability.v`: the tactic runs before the hole is unified, and a
+  `repeat rewrite` on a size of an evar keeps instantiating it. Give the
+  argument explicitly before an `ltac:(...)` that rewrites.
+- 2026-10-21: `up_ren_comp` is stated three times, in C1b's and C1c's
+  `SyntaxLaws.v` and in `Session/RenamingSteps.v`; it mentions only
+  `LibRen`'s `up_ren`, so it belongs in `LibRen/Renamings.v`.
