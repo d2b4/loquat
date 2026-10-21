@@ -74,7 +74,10 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |
 | `CartesianPiSigma/ClosedConversion.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13); C1c's `OpenConversion.v` and `OpenTypeConv.v` |
 | `CartesianPiSigma/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `Restriction.v` |
-| `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6); C1b's `KanComputability.v`; C1c's `OpenKanPath.v` |
+| `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6); C1b's `KanComputability.v` |
+| `CartesianPiSigma/ClosedKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanComputability.v`; C1c's `OpenKanPath.v`; moved from `ClosedKan.v` |
+| `CartesianPiSigma/ClosedKanSigma.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Si-C (pp. 25–26); C1c's `OpenKanSigma.v` |
+| `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPi.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
