@@ -1,0 +1,204 @@
+# Intended exceptions to the duplicate check of scripts/check_standards.sh
+# (standards: systems-and-layers.md, "A variant does not copy a
+# sibling"). One per line, with its reason after the fields:
+#   name <directory under theories/> <declaration name, module-qualified>
+#   identical <file> <file>
+# The check fails on a duplicate not listed here, and on a line here
+# that no longer matches a duplicate.
+name MLTT RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
+name MLTTSigmaId RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
+name MLTTSigmaId_WeakJ RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
+name MLTT ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
+name MLTTSigmaId ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
+name MLTTSigmaId_WeakJ ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
+name MLTTSigmaId subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
+name MLTTSigmaId_WeakJ subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
+name MLTTUniverses pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
+name CartesianPaths_SNe reify  different notions: readback (Evaluation.v) and the headline theorem that computable terms read back (Reflection.v), named as C1b's
+
+# Files restated over different terms: each rung of the ladder has terms
+# the others lack (systems-and-layers.md), so a file that mentions
+# terms is restated in each; one shared copy needs the file generic over
+# the terms, the deduplication the backlog lists.
+identical theories/MLTT/Algorithmic/Bundled.v theories/MLTTSigmaId/Algorithmic/Bundled.v  restated over different terms
+identical theories/MLTT/Algorithmic/BundledInstances.v theories/MLTTSigmaId/Algorithmic/BundledInstances.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvConvAlgo.v theories/MLTTSigmaId/Algorithmic/ConvConvAlgo.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvInvariantsElim.v theories/MLTTSigmaId/Algorithmic/ConvInvariantsElim.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvInvariantsTerm.v theories/MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvSoundness.v theories/MLTTSigmaId/Algorithmic/ConvSoundness.v  restated over different terms
+identical theories/MLTT/Algorithmic/TypingSoundness.v theories/MLTTSigmaId/Algorithmic/TypingSoundness.v  restated over different terms
+identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId/AlgorithmicInstances.v  restated over different terms
+identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId/Checker/Decidability.v  restated over different terms
+identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId/Fundamental/Cases.v  restated over different terms
+identical theories/MLTT/Fundamental/CasesConv.v theories/MLTTSigmaId/Fundamental/CasesConv.v  restated over different terms
+identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId/Fundamental/Definitions.v  restated over different terms
+identical theories/MLTT/GenericAll.v theories/MLTTSigmaId/GenericAll.v  restated over different terms
+identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTSigmaId/GenericTypingRenToWk.v  restated over different terms
+identical theories/MLTT/LogicalRelation/InstKripke.v theories/MLTTSigmaId/LogicalRelation/InstKripke.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Application.v theories/MLTTSigmaId/LogicalRelation/Introductions/Application.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Empty.v theories/MLTTSigmaId/LogicalRelation/Introductions/Empty.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Nat.v theories/MLTTSigmaId/LogicalRelation/Introductions/Nat.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Pi.v theories/MLTTSigmaId/LogicalRelation/Introductions/Pi.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Poly.v theories/MLTTSigmaId/LogicalRelation/Introductions/Poly.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/SimpleArr.v theories/MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Universe.v theories/MLTTSigmaId/LogicalRelation/Introductions/Universe.v  restated over different terms
+identical theories/MLTT/Notations.v theories/MLTTSigmaId/Notations.v  restated over different terms
+identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId/Syntax/Context.v  restated over different terms
+identical theories/MLTT/TypingProperties/Canonicity.v theories/MLTTSigmaId/TypingProperties/Canonicity.v  restated over different terms
+identical theories/MLTT/TypingProperties/DeclarativeBoundaries.v theories/MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v  restated over different terms
+identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId/TypingProperties/Normalisation.v  restated over different terms
+identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId/TypingProperties/NormalisationDefinition.v  restated over different terms
+identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId/TypingProperties/Stability.v  restated over different terms
+identical theories/MLTT/Validity/Escape.v theories/MLTTSigmaId/Validity/Escape.v  restated over different terms
+identical theories/MLTT/Validity/Induction.v theories/MLTTSigmaId/Validity/Induction.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Application.v theories/MLTTSigmaId/Validity/Introductions/Application.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Empty.v theories/MLTTSigmaId/Validity/Introductions/Empty.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Eta.v theories/MLTTSigmaId/Validity/Introductions/Eta.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Pi.v theories/MLTTSigmaId/Validity/Introductions/Pi.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Poly.v theories/MLTTSigmaId/Validity/Introductions/Poly.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId/Validity/Introductions/SimpleArr.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Universe.v theories/MLTTSigmaId/Validity/Introductions/Universe.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Var.v theories/MLTTSigmaId/Validity/Introductions/Var.v  restated over different terms
+identical theories/MLTT/Validity/Irrelevance.v theories/MLTTSigmaId/Validity/Irrelevance.v  restated over different terms
+identical theories/MLTT/Validity/IrrelevancePER.v theories/MLTTSigmaId/Validity/IrrelevancePER.v  restated over different terms
+identical theories/MLTT/Validity/Properties.v theories/MLTTSigmaId/Validity/Properties.v  restated over different terms
+identical theories/MLTT/Validity/Validity.v theories/MLTTSigmaId/Validity/Validity.v  restated over different terms
+identical theories/MLTT/Validity/ValidityTactics.v theories/MLTTSigmaId/Validity/ValidityTactics.v  restated over different terms
+identical theories/MLTT/Validity/ValidityTacticsMore.v theories/MLTTSigmaId/Validity/ValidityTacticsMore.v  restated over different terms
+identical theories/MLTT/Algorithmic/Bundled.v theories/MLTTSigmaId_WeakJ/Algorithmic/Bundled.v  restated over different terms
+identical theories/MLTT/Algorithmic/BundledInstances.v theories/MLTTSigmaId_WeakJ/Algorithmic/BundledInstances.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/ConvCompleteness.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvConvAlgo.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvConvAlgo.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/ConvInstances.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInstances.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/ConvInvariants.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInvariants.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvInvariantsElim.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsElim.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvInvariantsTerm.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsTerm.v  restated over different terms
+identical theories/MLTT/Algorithmic/ConvSoundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvSoundness.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/DeepNormalisation.v theories/MLTTSigmaId_WeakJ/Algorithmic/DeepNormalisation.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/Soundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/Soundness.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/TypingCompleteness.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v  restated over different terms
+identical theories/MLTTSigmaId/Algorithmic/TypingShapes.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingShapes.v  restated over different terms
+identical theories/MLTT/Algorithmic/TypingSoundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingSoundness.v  restated over different terms
+identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId_WeakJ/AlgorithmicInstances.v  restated over different terms
+identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTSigmaId_WeakJ/AutoSubst/AstNotations.v  restated over different terms
+identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/AutoSubst/Extra.v  restated over different terms
+identical theories/MLTTSigmaId/Checker/ConvDecisionClosed.v theories/MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v  restated over different terms
+identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId_WeakJ/Checker/Decidability.v  restated over different terms
+identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v  restated over different terms
+identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId_WeakJ/Fundamental/Cases.v  restated over different terms
+identical theories/MLTT/Fundamental/CasesConv.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v  restated over different terms
+identical theories/MLTTSigmaId/Fundamental/CasesSig.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v  restated over different terms
+identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId_WeakJ/Fundamental/Definitions.v  restated over different terms
+identical theories/MLTT/GenericAll.v theories/MLTTSigmaId_WeakJ/GenericAll.v  restated over different terms
+identical theories/MLTTSigmaId/GenericConsequences.v theories/MLTTSigmaId_WeakJ/GenericConsequences.v  restated over different terms
+identical theories/MLTTSigmaId/GenericDerived.v theories/MLTTSigmaId_WeakJ/GenericDerived.v  restated over different terms
+identical theories/MLTTSigmaId/GenericDerivedComp.v theories/MLTTSigmaId_WeakJ/GenericDerivedComp.v  restated over different terms
+identical theories/MLTTSigmaId/GenericDeterminism.v theories/MLTTSigmaId_WeakJ/GenericDeterminism.v  restated over different terms
+identical theories/MLTTSigmaId/GenericTyping.v theories/MLTTSigmaId_WeakJ/GenericTyping.v  restated over different terms
+identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTSigmaId_WeakJ/GenericTypingRenToWk.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation.v theories/MLTTSigmaId_WeakJ/LogicalRelation.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Def.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Def.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Empty.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Empty.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Helper.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Helper.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/HelperSigId.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Id.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Id.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Nat.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Nat.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Ne.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Ne.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Pi.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Pi.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Prelude.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Sig.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Sig.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Definition/Universe.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v  restated over different terms
+identical theories/MLTT/LogicalRelation/InstKripke.v theories/MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Application.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Nat.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Pi.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Poly.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Poly.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/SimpleArr.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SimpleArr.v  restated over different terms
+identical theories/MLTT/LogicalRelation/Introductions/Universe.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Universe.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Irrelevance.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/IrrelevanceSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/IrrelevanceSigId.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/NeutralLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/NormalRed.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Properties.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Properties.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Reduction.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/ReductionLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Symmetry.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/SymmetryLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/SymmetryLemmas.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Transitivity.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Transitivity.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/TransitivityConsequences.v theories/MLTTSigmaId_WeakJ/LogicalRelation/TransitivityConsequences.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/TransitivityLemmasSigId.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/Weakening.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v  restated over different terms
+identical theories/MLTTSigmaId/LogicalRelation/WeakeningLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/WeakeningLemmas.v  restated over different terms
+identical theories/MLTT/Notations.v theories/MLTTSigmaId_WeakJ/Notations.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/All.v theories/MLTTSigmaId_WeakJ/Syntax/All.v  restated over different terms
+identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId_WeakJ/Syntax/Context.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/NormalFormsRen.v theories/MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTSigmaId_WeakJ/Syntax/Weakening.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTSigmaId_WeakJ/Syntax/WeakeningSimpl.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/ConvCtx.v theories/MLTTSigmaId_WeakJ/TypingProperties/ConvCtx.v  restated over different terms
+identical theories/MLTT/TypingProperties/DeclarativeBoundaries.v theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v  restated over different terms
+identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId_WeakJ/TypingProperties/Normalisation.v  restated over different terms
+identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v  restated over different terms
+identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId_WeakJ/TypingProperties/Stability.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/SubstConsequences.v theories/MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/Substitution.v theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v  restated over different terms
+identical theories/MLTTSigmaId/TypingProperties/TypeInjectivity.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeInjectivity.v  restated over different terms
+identical theories/MLTT/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v  restated over different terms
+identical theories/MLTT/Validity/Induction.v theories/MLTTSigmaId_WeakJ/Validity/Induction.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Application.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Application.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Eta.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Eta.v  restated over different terms
+identical theories/MLTTSigmaId/Validity/Introductions/Id.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Id.v  restated over different terms
+identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v  restated over different terms
+identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Poly.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Poly.v  restated over different terms
+identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v  restated over different terms
+identical theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SimpleArr.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Universe.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Universe.v  restated over different terms
+identical theories/MLTT/Validity/Introductions/Var.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Var.v  restated over different terms
+identical theories/MLTT/Validity/Irrelevance.v theories/MLTTSigmaId_WeakJ/Validity/Irrelevance.v  restated over different terms
+identical theories/MLTT/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v  restated over different terms
+identical theories/MLTT/Validity/Properties.v theories/MLTTSigmaId_WeakJ/Validity/Properties.v  restated over different terms
+identical theories/MLTT/Validity/Validity.v theories/MLTTSigmaId_WeakJ/Validity/Validity.v  restated over different terms
+identical theories/MLTT/Validity/ValidityTactics.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTactics.v  restated over different terms
+identical theories/MLTT/Validity/ValidityTacticsMore.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTacticsMore.v  restated over different terms
+identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTTarget/AutoSubst/AstNotations.v  restated over different terms
+identical theories/MLTT/GenericAll.v theories/MLTTTarget/GenericAll.v  restated over different terms
+identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTTarget/GenericTypingRenToWk.v  restated over different terms
+identical theories/MLTT/Notations.v theories/MLTTTarget/Notations.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/All.v theories/MLTTTarget/Syntax/All.v  restated over different terms
+identical theories/MLTT/Syntax/Context.v theories/MLTTTarget/Syntax/Context.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTTarget/Syntax/Weakening.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTTarget/Syntax/WeakeningSimpl.v  restated over different terms
+identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  restated over different terms
+identical theories/MLTT/AlgorithmicInstances.v theories/MLTTUniverses/AlgorithmicInstances.v  restated over different terms
+identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTUniverses/AutoSubst/AstNotations.v  restated over different terms
+identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst/Extra.v  restated over different terms
+identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v  restated over different terms
+identical theories/MLTTTarget/ExamplesUniverses.v theories/MLTTUniverses/ExamplesUniverses.v  restated over different terms
+identical theories/MLTT/GenericAll.v theories/MLTTUniverses/GenericAll.v  restated over different terms
+identical theories/MLTTTarget/GenericConsequences.v theories/MLTTUniverses/GenericConsequences.v  restated over different terms
+identical theories/MLTTTarget/GenericDerived.v theories/MLTTUniverses/GenericDerived.v  restated over different terms
+identical theories/MLTTTarget/GenericDerivedComp.v theories/MLTTUniverses/GenericDerivedComp.v  restated over different terms
+identical theories/MLTTTarget/GenericDeterminism.v theories/MLTTUniverses/GenericDeterminism.v  restated over different terms
+identical theories/MLTTTarget/GenericTyping.v theories/MLTTUniverses/GenericTyping.v  restated over different terms
+identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTUniverses/GenericTypingRenToWk.v  restated over different terms
+identical theories/MLTT/Notations.v theories/MLTTUniverses/Notations.v  restated over different terms
+identical theories/MLTT/Syntax/Context.v theories/MLTTUniverses/Syntax/Context.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTUniverses/Syntax/Weakening.v  restated over different terms
+identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTUniverses/Syntax/WeakeningSimpl.v  restated over different terms
+identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  restated over different terms
+identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTUniverses/TypingProperties/NormalisationDefinition.v  restated over different terms
+identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v  restated over different terms
+identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v  restated over different terms

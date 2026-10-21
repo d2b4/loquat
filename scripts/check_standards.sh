@@ -120,6 +120,46 @@ while IFS= read -r n; do
     [ -f "docs/sources/licenses/$n" ] || report "NOTICE names docs/sources/licenses/$n, which is missing"
 done < <(grep -oE 'docs/sources/licenses/[^ ,;)]+' NOTICE | sed 's|docs/sources/licenses/||' || true)
 
+# Duplicates (systems-and-layers.md): a declaration name defined in two
+# files of one directory, or two files of theories/ identical apart
+# from their headers and imports, fails unless the exceptions file
+# lists it; a listed exception that no longer occurs fails too. A file
+# with nothing after its imports only re-exports, and is no copy.
+EXCEPTIONS=scripts/duplicate-exceptions.txt
+declare -A EXC=()
+while read -r kind a b _; do
+    EXC["$kind $a $b"]=unused
+done < <(grep -vE '^(#|$)' "$EXCEPTIONS")
+listed() { [ -n "${EXC[$*]+set}" ] && EXC["$*"]=used; }
+for dir in theories/*/; do
+    sys=$(basename "$dir")
+    while IFS=$'\t' read -r name files; do
+        listed name "$sys" "$name" ||
+            report "$name is declared in more than one file of theories/$sys:$files"
+    done < <(find "$dir" -name '*.v' | sort | xargs awk -f scripts/declarations.awk | sort -u |
+             awk -F'\t' '{c[$1]++; f[$1] = f[$1] " " $2} END {for (k in c) if (c[k] > 1) print k "\t" f[k]}')
+done
+body() {
+    awk 'NR == 1 && /^\(\*\*/ {h = 1} h {if (/\*\)/) h = 0; next}
+         /^(From|Require|Import|Export)[[:space:]]/ || /^[[:space:]]*$/ {next} {print}' "$1"
+}
+declare -A BODY_OF=()
+for f in "${VFILES[@]}"; do
+    case "$f" in theories/*) ;; *) continue ;; esac
+    b=$(body "$f")
+    [ -n "$b" ] || continue
+    h=$(md5sum <<<"$b" | cut -d' ' -f1)
+    if [ -n "${BODY_OF[$h]+set}" ]; then
+        listed identical "${BODY_OF[$h]}" "$f" ||
+            report "$f is identical to ${BODY_OF[$h]} apart from its header and imports"
+    else
+        BODY_OF[$h]=$f
+    fi
+done
+for k in "${!EXC[@]}"; do
+    [ "${EXC[$k]}" = used ] || report "$EXCEPTIONS lists '$k', which is no longer a duplicate"
+done
+
 if [ "$status" = 0 ]; then
     echo "standards: ${#VFILES[@]} files checked, no violations"
 fi

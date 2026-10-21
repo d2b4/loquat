@@ -57,6 +57,24 @@ a suffix for the technique (`STLC_LN` for locally nameless, `STLC_NbE`
 for normalization by evaluation), with its own row below and in the
 system map.
 
+**A variant does not copy a sibling.** A new variant, or a new rung,
+imports or extends the library, or the system it extends, for what
+holds of it unchanged, and never copies a sibling's file; it restates
+only what its own terms or technique change (owner request of
+2026-10-20, after the ladder's copies of LogRel-Coq took about 83
+commits to make and then move into `LibLogRel`).
+`scripts/check_standards.sh` fails when a declaration name is defined
+in two files of one directory, or when two files under `theories/` are
+identical apart from their headers and imports (a file with nothing
+after its imports only re-exports, and is no copy). Intended
+exceptions are listed, each with its reason, in
+`scripts/duplicate-exceptions.txt`; on 2026-10-20 they were ten names
+kept as LogRel-Coq has them or naming two notions, and 182 files of D1
+to D5 and D2-W restated over different terms, which the deduplication
+in the backlog removes. A listed exception that no longer occurs fails
+the check, so the list only shrinks unless a batch adds a line with its
+reason.
+
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
 help a reader find where a proof sits; a system may organize its files

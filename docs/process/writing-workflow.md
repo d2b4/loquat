@@ -18,17 +18,22 @@ These steps add a system, or one property of an existing system.
 4. **State before proving.** Write each theorem with a temporary
    `Proof. Admitted.` and a `(* TODO: stuck *)` marker, compile, and fix
    the statement until it says what the map's property says.
-5. **Prove**, choosing the binder representation and proof techniques
+5. **Search before writing a helper.** Before stating a helper lemma,
+   search for its statement with `Search` (through coq-lsp's query, or
+   `rocq_query`), in `LibLogRel` first, then the system's own files and
+   the libraries its row imports; use what is found instead of
+   restating it (owner request of 2026-10-20).
+6. **Prove**, choosing the binder representation and proof techniques
    that suit the system (`docs/standards/binders.md` lists the binder
    options). Step through proofs with coq-lsp.
-6. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
+7. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
    for sections 1 to 5 of the map, `audit/Dependent.v` for section 6,
    `audit/DependentDec.v` for section 6's algorithms, and
    `audit/Cubical.v` for section 7.
-7. **For a variant**, update or write its experiment note in
+8. **For a variant**, update or write its experiment note in
    `docs/experiments/` when the variant reaches the properties of the
    system it is compared with.
-8. **Run `make verify`**, then the review checklist. Commit the files,
+9. **Run `make verify`**, then the review checklist. Commit the files,
    the ledger rows, the audit lines and the updated map cells in one
    commit whose message carries the plan, with "Current batch" in
    `GOAL.md` cleared to `(none)`.

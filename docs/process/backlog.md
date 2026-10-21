@@ -367,19 +367,8 @@ map leaves open. Remove a line when the work it names lands.
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
 - 2026-10-20, owner request (relayed by another session working for
-  the owner), item 2 of five process changes, landed in the order 1, 2,
-  3, 5, 4, one commit each, ahead of other work: a
-  duplicate check at landing. `scripts/check_standards.sh` fails when
-  a declaration name is defined in two files, or when two files are
-  identical apart from their headers and imports, with intended
-  exceptions marked explicitly; the standards say that a new variant
-  imports or extends the library and never copies a sibling; the
-  writing workflow gains a step: before writing a helper lemma, search
-  for its statement with `Search`, LibLogRel first. Evidence: about 83
-  commits copied LogRel-Coq into D1, D2 and D2-W and then moved the
-  copies into LibLogRel; 64b46f1 found 17 D5 files that were D3's but
-  for their headers, and 39524ad found HoistLetIn stated three times.
-- 2026-10-20, owner request (relayed in the same way), item 3: the map
+  the owner), item 3 of five process changes, landed in the order 1, 2,
+  3, 5, 4, one commit each, ahead of other work: the map
   becomes checkable, followed by one cleanup commit. A row's notes over
   the map's "Notes" limit fail `make verify`; a script checks that every
   present cell names audit entries that exist (Stab needs typing_ren:

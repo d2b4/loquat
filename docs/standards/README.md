@@ -13,7 +13,7 @@ experiments in
 | --- | --- | --- |
 | One prover, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins) |
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Partly (header fields, size, whitespace) |
-| Systems, variants, libraries and translations, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table) |
+| Systems, variants, libraries and translations, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table, duplicate names and files) |
 | Binder representations to choose from | [binders.md](binders.md) | No (guidance) |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Partly (axioms, `Admitted`, audit) |
 | How things are named | [naming.md](naming.md) | No (conventions) |
