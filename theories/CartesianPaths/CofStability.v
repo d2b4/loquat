@@ -19,32 +19,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianPaths Require Export Induction.
 Import ListNotations.
 
-(** [cof_le ψ φ]: [ψ] entails every cofibration of [φ]. *)
-Definition cof_le (psi phi : list cof) : Prop :=
-  forall c, In c phi -> entails psi c.
-
-Lemma cof_le_refl phi : cof_le phi phi.
-Proof. intros c Hc; now apply E_hyp. Qed.
-
-Lemma cof_le_incl phi psi : incl phi psi -> cof_le psi phi.
-Proof. intros H c Hc; apply E_hyp; auto. Qed.
-
-Lemma entails_le phi psi a : entails phi a -> cof_le psi phi -> entails psi a.
-Proof. intros H Hle; exact (entails_cut_all _ _ H _ Hle). Qed.
-
-Lemma cof_le_cons phi psi a : cof_le psi phi -> cof_le (a :: psi) (a :: phi).
-Proof.
-  intros H c [<- | Hc]; [now apply E_hyp; left|].
-  apply (entails_weaken psi); [now apply H | intros x Hx; now right].
-Qed.
-
-Lemma cof_le_shift phi psi :
-  cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
-Proof.
-  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
-  destruct Hc as [c' [<- Hc']]; apply entails_shift, H, Hc'.
-Qed.
-
 #[local] Hint Resolve cof_le_cons cof_le_shift entails_le : cofle.
 
 Theorem judg_cof_le :

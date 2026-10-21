@@ -6,7 +6,7 @@
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
     Computer Science 31, 2021, published version, §§2.4–2.13) and the
-    satisfaction of cofibrations of C1a's [Semantics.v].
+    valuations of C1a's [Valuations.v].
 
     A valuation [ρ] sends each dimension variable to [false] (0) or
     [true] (1), and a cofibration holds at [ρ] when C1a's [sat] holds at
@@ -19,51 +19,15 @@
     path from [true] to [false].
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Typing, CartesianInterval.Semantics,
-    CartesianInterval.Unify, Stdlib.
+    Dependencies: CartesianPaths.Typing, CartesianInterval.Valuations,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Export Semantics Unify.
+From Loquat.CartesianInterval Require Export Valuations.
 From Loquat.CartesianPaths Require Export Typing.
 Import ListNotations.
-
-(** * Dimensions and cofibrations at a valuation *)
-
-Definition bdim (z : bool) : dim := if z then d1 else d0.
-
-(** The substitution of constants that a valuation gives. *)
-Definition dval (rho : nat -> bool) (n : nat) : dim := bdim (rho n).
-
-Definition deval (rho : nat -> bool) (r : dim) : bool :=
-  match r with
-  | d0 => false
-  | d1 => true
-  | dvar n => rho n
-  end.
-
-Definition bcons (z : bool) (rho : nat -> bool) (n : nat) : bool :=
-  match n with
-  | 0 => z
-  | S m => rho m
-  end.
-
-(** Decide [sat], for any substitution. *)
-Fixpoint satb (sigma : nat -> dim) (a : cof) : bool :=
-  match a with
-  | ceq r s => dim_eqb (dsubst sigma r) (dsubst sigma s)
-  | cor a b => satb sigma a || satb sigma b
-  | call a => satb (dup sigma) a
-  end.
-
-Lemma satb_spec sigma a : satb sigma a = true <-> sat sigma a.
-Proof.
-  revert sigma; induction a; intros sigma; simpl.
-  - apply dim_eqb_spec.
-  - rewrite orb_true_iff, IHa1, IHa2; reflexivity.
-  - apply IHa.
-Qed.
 
 (** * Values and evaluation *)
 
@@ -143,10 +107,6 @@ Fixpoint sty (A : ty) (rho : nat -> bool) (g : nat -> value) (v : value) :
     for the base [vtrue]. *)
 Definition canon (A : ty) (rho : nat -> bool) (g : nat -> value) : value :=
   coev A rho g vtrue.
-
-(** [ρ] satisfies the cofibrations [φ], and [g] the types [Γ] at [ρ]. *)
-Definition scof (phi : list cof) (rho : nat -> bool) : Prop :=
-  forall c, In c phi -> sat (dval rho) c.
 
 Definition sctx (Gamma : list ty) (rho : nat -> bool) (g : nat -> value) :
   Prop :=

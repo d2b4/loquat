@@ -17,50 +17,6 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianPaths Require Export Model SyntaxLaws.
 Import ListNotations.
 
-(** * Dimensions and cofibrations *)
-
-Lemma dsubst_dval rho r : dsubst (dval rho) r = bdim (deval rho r).
-Proof. now destruct r. Qed.
-
-Lemma bdim_inj z z' : bdim z = bdim z' -> z = z'.
-Proof. now destruct z, z'. Qed.
-
-(** An entailed equation of dimensions holds at every valuation. *)
-Lemma sat_ceq rho r s : sat (dval rho) (ceq r s) -> deval rho r = deval rho s.
-Proof. simpl; rewrite !dsubst_dval; apply bdim_inj. Qed.
-
-Lemma satb_ext sigma tau a :
-  (forall n, sigma n = tau n) -> satb sigma a = satb tau a.
-Proof.
-  intros H; apply eq_true_iff_eq; rewrite !satb_spec; now apply sat_ext.
-Qed.
-
-Lemma satb_csubst rho sigma a :
-  satb (dval rho) (csubst sigma a) = satb (dval (fun n => deval rho (sigma n))) a.
-Proof.
-  apply eq_true_iff_eq; rewrite !satb_spec, sat_csubst; apply sat_ext.
-  intros n; apply dsubst_dval.
-Qed.
-
-Lemma deval_dsubst rho sigma r :
-  deval rho (dsubst sigma r) = deval (fun n => deval rho (sigma n)) r.
-Proof. now destruct r. Qed.
-
-Lemma deval_shift z rho r : deval (bcons z rho) (dshift_dim r) = deval rho r.
-Proof. now destruct r. Qed.
-
-Lemma bcons_ext z rho rho' :
-  (forall n, rho n = rho' n) -> forall n, bcons z rho n = bcons z rho' n.
-Proof. intros H [|n]; simpl; auto. Qed.
-
-Lemma bcons_dup z rho sigma n :
-  deval (bcons z rho) (dup sigma n) = bcons z (fun m => deval rho (sigma m)) n.
-Proof. destruct n; simpl; [reflexivity | apply deval_shift]. Qed.
-
-Lemma satb_shift z rho a :
-  satb (dval (bcons z rho)) (cshift a) = satb (dval rho) a.
-Proof. unfold cshift; rewrite satb_csubst; now apply satb_ext. Qed.
-
 (** * Extensionality *)
 
 Lemma ev_ext_all :

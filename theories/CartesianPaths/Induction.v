@@ -31,20 +31,6 @@ Combined Scheme judg_mut from wf_ctx_mut, wf_ty_mut, has_ty_mut, ty_eq_mut,
 
 (** * The Kan equation of path types *)
 
-Lemma dswap_comp sigma n :
-  dsubst (dup (dup sigma)) (dswap n) = dsubst dswap (dup (dup sigma) n).
-Proof.
-  destruct n as [|[|n]]; simpl; try reflexivity.
-  now destruct (sigma n).
-Qed.
-
-Lemma dins1_comp sigma n :
-  dsubst (dup (dup sigma)) (dins1 n) = dsubst dins1 (dup sigma n).
-Proof.
-  destruct n as [|n]; simpl; try reflexivity.
-  now destruct (sigma n).
-Qed.
-
 Lemma tm_dsubst_com_path sigma A a0 a1 r r' a t b :
   tm_dsubst sigma (com_path A a0 a1 r r' a t b)
   = com_path (ty_dsubst (dup (dup sigma)) A) (tm_dsubst (dup sigma) a0)

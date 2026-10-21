@@ -17,6 +17,7 @@ code is adapted.
 | `CartesianInterval/Entailment.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 438–439); transport rule of Riehl and Shulman 2017; fresh-variable rule written here |
 | `CartesianInterval/Stability.v` | written | Angiuli et al., MSCS 2021, admissible rules of §2.3 (p. 436) and §2.4 (p. 439) |
 | `CartesianInterval/Semantics.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), formulas as sieves on the cube category |
+| `CartesianInterval/Valuations.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), the cube model at substitutions of constants; moved from C1b and C1c |
 | `CartesianInterval/Normal.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
 | `CartesianInterval/NormalEquiv.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
 | `CartesianInterval/Unify.v` | written | Written here: unification of dimension terms |

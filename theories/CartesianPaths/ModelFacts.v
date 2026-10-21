@@ -1,14 +1,14 @@
 (** Facts of the two-point model of C1b that its soundness uses: the
-    valuations and environments of extended and shifted contexts, the
+    environments of extended and shifted contexts, the
     elements of path types, which are singletons, and the value of the
     right side of [com]'s equation in a path type.
 
     Source: Written here, for the model of [Model.v], with the
-    soundness of entailment of C1a's [Semantics.v].
+    valuations of C1a's [Valuations.v].
 
     System: CartesianPaths. Layer: semantic metatheory.
     Dependencies: CartesianPaths.ModelLaws, CartesianPaths.Induction,
-    CartesianInterval.Semantics, Stdlib.
+    CartesianInterval.Valuations, Stdlib.
 
     License: MIT. *)
 
@@ -16,31 +16,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianPaths Require Export ModelLaws Induction.
 Import ListNotations.
 
-(** * Valuations and environments of contexts *)
-
-Lemma sat_satb rho a : sat (dval rho) a <-> satb (dval rho) a = true.
-Proof. symmetry; apply satb_spec. Qed.
-
-Lemma scof_entails phi a rho : entails phi a -> scof phi rho -> sat (dval rho) a.
-Proof. intros H Hphi; exact (entails_sound phi a H (dval rho) Hphi). Qed.
-
-Lemma scof_cons phi a rho : sat (dval rho) a -> scof phi rho -> scof (a :: phi) rho.
-Proof. intros Ha H c [<- | Hc]; auto. Qed.
-
-Lemma scof_shift phi z rho : scof phi rho -> scof (cshift_ctx phi) (bcons z rho).
-Proof.
-  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
-  destruct Hc as [c' [<- Hc']]; apply sat_satb; rewrite satb_shift.
-  now apply sat_satb, H.
-Qed.
-
-Lemma scof_cons_shift phi a z rho :
-  sat (dval rho) a -> scof phi rho ->
-  scof (cshift a :: cshift_ctx phi) (bcons z rho).
-Proof.
-  intros Ha H; apply scof_cons; [| now apply scof_shift].
-  apply sat_satb; rewrite satb_shift; now apply sat_satb.
-Qed.
+(** * Environments of contexts *)
 
 Lemma sctx_shift Gamma z rho g :
   sctx Gamma rho g -> sctx (dshift_ctx Gamma) (bcons z rho) g.

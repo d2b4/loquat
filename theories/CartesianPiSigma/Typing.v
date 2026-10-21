@@ -73,21 +73,6 @@ Definition com_pi (A B : ty) (r r' : dim) (a : cof) (t b : tm) : tm :=
 
 (** * The Kan operation of path types *)
 
-(** Insert a dimension variable at index 1. *)
-Definition dins1 (n : nat) : dim :=
-  match n with
-  | 0 => dvar 0
-  | S k => dvar (S (S k))
-  end.
-
-(** Exchange indices 0 and 1. *)
-Definition dswap (n : nat) : dim :=
-  match n with
-  | 0 => dvar 1
-  | 1 => dvar 0
-  | n => dvar n
-  end.
-
 (** The right side of the paper's equation for [com] in a path type
     (p. 447):
     [Λx.com^{z:r→r'}_A [α ↦ z.t x, (x = 0) ↦ z.a0, (x = 1) ↦ z.a1] (b x)].

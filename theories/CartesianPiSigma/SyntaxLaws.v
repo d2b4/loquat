@@ -77,15 +77,6 @@ Lemma tm_dsubst_up_shift sigma t :
   tm_dsubst (dup sigma) (tm_dshift t) = tm_dshift (tm_dsubst sigma t).
 Proof. unfold tm_dshift; rewrite !tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
 
-(** Substitution commutes with single substitution. *)
-Lemma dscons_comp sigma r n :
-  dsubst sigma (dscons r dvar n)
-  = dsubst (dscons (dsubst sigma r) dvar) (dup sigma n).
-Proof.
-  destruct n as [|n]; simpl; [reflexivity|].
-  rewrite dsubst_comp; symmetry; apply dsubst_id.
-Qed.
-
 Lemma ty_dsubst_dsubst1 sigma r A :
   ty_dsubst sigma (ty_dsubst1 r A)
   = ty_dsubst1 (dsubst sigma r) (ty_dsubst (dup sigma) A).

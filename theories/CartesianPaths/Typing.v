@@ -40,29 +40,7 @@ From Loquat.CartesianInterval Require Export Entailment.
 From Loquat.CartesianPaths Require Export SyntaxDimLaws.
 Import ListNotations.
 
-(** * Contexts *)
-
-(** Weaken the cofibrations of a context by one dimension variable,
-    to go under a binder of a dimension, as [dshift_ctx] of
-    [SyntaxDimLaws.v] weakens its types. *)
-Definition cshift_ctx (phi : list cof) : list cof := map cshift phi.
-
 (** * The Kan operation of path types *)
-
-(** Insert a dimension variable at index 1. *)
-Definition dins1 (n : nat) : dim :=
-  match n with
-  | 0 => dvar 0
-  | S k => dvar (S (S k))
-  end.
-
-(** Exchange indices 0 and 1. *)
-Definition dswap (n : nat) : dim :=
-  match n with
-  | 0 => dvar 1
-  | 1 => dvar 0
-  | n => dvar n
-  end.
 
 (** The right side of the paper's equation for [com] in a path type
     (p. 447):

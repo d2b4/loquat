@@ -8,8 +8,8 @@
     Theory, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), whose
     semantic judgments [Γ ⊨ J] quantify over related substitutions
     [I ⊩ σ = τ : Γ] (p. 16); here at the points 0 and 1 only, so that a
-    stage is a valuation, with C1b's [Model.v] for the valuations and
-    the satisfaction of cofibrations.
+    stage is a valuation, with C1a's [Valuations.v] for the valuations
+    and the satisfaction of cofibrations.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
     Dependencies: CartesianPiSigma.ModelCom, CartesianPiSigma.ContextLaws,
@@ -21,61 +21,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export ModelCom.
 From Loquat.CartesianPiSigma Require Import ContextLaws.
 Import ListNotations.
-
-(** * Valuations *)
-
-Definition dval (rho : nat -> bool) (n : nat) : dim := bdim (rho n).
-
-Definition deval (rho : nat -> bool) (r : dim) : bool :=
-  match r with
-  | d0 => false
-  | d1 => true
-  | dvar n => rho n
-  end.
-
-Definition bcons (z : bool) (rho : nat -> bool) (n : nat) : bool :=
-  match n with
-  | 0 => z
-  | S m => rho m
-  end.
-
-Lemma dsubst_dval rho r : dsubst (dval rho) r = bdim (deval rho r).
-Proof. now destruct r. Qed.
-
-Lemma dval_bcons z rho n :
-  dsubst (dscons (bdim z) dvar) (dup (dval rho) n) = dval (bcons z rho) n.
-Proof. destruct n as [|n]; [reflexivity | unfold dval; cbn; now destruct (rho n)]. Qed.
-
-Lemma dval_shift z rho n : dsubst (dval (bcons z rho)) (dshift n) = dval rho n.
-Proof. reflexivity. Qed.
-
-(** [ρ] satisfies the cofibrations [φ]. *)
-Definition scof (phi : list cof) (rho : nat -> bool) : Prop :=
-  forall c, In c phi -> sat (dval rho) c.
-
-Lemma sat_dval_closed rho a : sat dvar (csubst (dval rho) a) <-> sat (dval rho) a.
-Proof.
-  rewrite sat_csubst; apply sat_ext; intros n; apply dsubst_id.
-Qed.
-
-Lemma scof_entails phi a rho : entails phi a -> scof phi rho -> sat (dval rho) a.
-Proof. intros H Hs; exact (entails_sound _ _ H _ Hs). Qed.
-
-Lemma scof_cbot phi rho : entails phi cbot -> scof phi rho -> False.
-Proof. intros H Hs; discriminate (scof_entails _ _ _ H Hs). Qed.
-
-Lemma scof_cons phi a rho : sat (dval rho) a -> scof phi rho -> scof (a :: phi) rho.
-Proof. intros Ha Hs c [<- | Hc]; auto. Qed.
-
-Lemma sat_shift_bcons z rho a :
-  sat (dval (bcons z rho)) (cshift a) <-> sat (dval rho) a.
-Proof. unfold cshift; rewrite sat_csubst; apply sat_ext; reflexivity. Qed.
-
-Lemma scof_shift phi z rho : scof phi rho -> scof (cshift_ctx phi) (bcons z rho).
-Proof.
-  intros Hs c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc as (c' & <- & Hc).
-  apply sat_shift_bcons, Hs, Hc.
-Qed.
 
 (** * Closing *)
 

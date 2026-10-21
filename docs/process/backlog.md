@@ -202,3 +202,8 @@ of 2026-10-20).
   `pdftotext` is missing too; a session renders pages with Python's
   `pypdfium2` (through `uv run --with pypdfium2`) until poppler is
   installed.
+- 2026-10-21: tool pitfall. On this machine the shell's `grep` wraps
+  ugrep, and `grep -rn NAME --include=*.v .` run from `theories/`
+  missed three of six files using a lemma about to be deleted; the
+  build found them. Before deleting or renaming a declaration, list
+  its uses with `git grep -lw NAME -- theories audit`.

@@ -23,11 +23,12 @@
 
     System: CartesianPiSigma. Layer: semantic metatheory.
     Dependencies: CartesianPiSigma.ModelReduction,
-    CartesianPiSigma.SubstLaws, Stdlib.
+    CartesianPiSigma.SubstLaws, CartesianInterval.Valuations, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
+From Loquat.CartesianInterval Require Export Valuations.
 From Loquat.CartesianPiSigma Require Export ModelReduction SubstLaws.
 Import ListNotations.
 
@@ -65,9 +66,6 @@ Proof.
 Qed.
 
 (** * The relations *)
-
-(** The points of the interval. *)
-Definition bdim (z : bool) : dim := if z then d1 else d0.
 
 Definition is_bool (c : tm) : Prop := c = ttrue \/ c = tfalse.
 

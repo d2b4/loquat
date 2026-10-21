@@ -209,7 +209,7 @@ Inductive in_ctx : list ty -> nat -> ty -> Prop :=
 | in_there Gamma A B n :
     in_ctx Gamma n A -> in_ctx (B :: Gamma) (S n) (ty_ren S A).
 
-(** Weaken the types of a context, and its cofibrations, by one
-    dimension variable, to go under a binder of a dimension. *)
+(** Weaken the types of a context by one dimension variable, to go
+    under a binder of a dimension, as C1a's [cshift_ctx] weakens its
+    cofibrations. *)
 Definition dshift_ctx (Gamma : list ty) : list ty := map ty_dshift Gamma.
-Definition cshift_ctx (phi : list cof) : list cof := map cshift phi.

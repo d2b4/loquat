@@ -31,15 +31,6 @@ Lemma tm_cl_dshift z rho s t :
   tm_cl (bcons z rho) s (tm_dshift t) = tm_cl rho s t.
 Proof. unfold tm_cl, tm_dshift; now rewrite tm_dsubst_comp. Qed.
 
-Lemma bdim_inj z z' : bdim z = bdim z' -> z = z'.
-Proof. now destruct z, z'. Qed.
-
-Lemma deval_entails phi rho r r' :
-  entails phi (ceq r r') -> scof phi rho -> deval rho r = deval rho r'.
-Proof.
-  intros H Hs; apply bdim_inj; rewrite <- !dsubst_dval; exact (scof_entails _ _ _ H Hs).
-Qed.
-
 Lemma sem_plam phi Gamma A t a0 a1 :
   vctx phi Gamma -> vty (cshift_ctx phi) (dshift_ctx Gamma) A A ->
   vtm phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) ->

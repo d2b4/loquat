@@ -2,7 +2,10 @@
     terms, cofibrations closed under equality, disjunction and
     universal quantification over the interval, and the parallel
     substitution of dimension terms for dimension variables, with its
-    laws.
+    laws, the weakening of a context of cofibrations, and the
+    substitutions that insert a variable at index 1 and exchange
+    indices 0 and 1, which the Kan operation of path types uses (§2.10,
+    pp. 446–447).
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -23,6 +26,8 @@
     Dependencies: Stdlib.
 
     License: MIT. *)
+
+From Stdlib Require Import List.
 
 (** * Dimension terms and cofibrations *)
 
@@ -168,4 +173,48 @@ Lemma csubst1_shift r a : csubst1 r (cshift a) = a.
 Proof.
   unfold csubst1, cshift; rewrite csubst_comp.
   rewrite (csubst_ext _ dvar a); [apply csubst_id | reflexivity].
+Qed.
+
+(** Substitution commutes with single substitution. *)
+Lemma dscons_comp sigma r n :
+  dsubst sigma (dscons r dvar n)
+  = dsubst (dscons (dsubst sigma r) dvar) (dup sigma n).
+Proof.
+  destruct n as [|n]; simpl; [reflexivity|].
+  rewrite dsubst_comp; symmetry; apply dsubst_id.
+Qed.
+
+(** * Contexts of cofibrations, and two renamings *)
+
+(** Weaken the cofibrations of a context by one dimension variable, to
+    go under a binder of a dimension. *)
+Definition cshift_ctx (phi : list cof) : list cof := map cshift phi.
+
+(** Insert a dimension variable at index 1. *)
+Definition dins1 (n : nat) : dim :=
+  match n with
+  | 0 => dvar 0
+  | S k => dvar (S (S k))
+  end.
+
+(** Exchange indices 0 and 1. *)
+Definition dswap (n : nat) : dim :=
+  match n with
+  | 0 => dvar 1
+  | 1 => dvar 0
+  | n => dvar n
+  end.
+
+Lemma dswap_comp sigma n :
+  dsubst (dup (dup sigma)) (dswap n) = dsubst dswap (dup (dup sigma) n).
+Proof.
+  destruct n as [|[|n]]; simpl; try reflexivity.
+  now destruct (sigma n).
+Qed.
+
+Lemma dins1_comp sigma n :
+  dsubst (dup (dup sigma)) (dins1 n) = dsubst dins1 (dup sigma n).
+Proof.
+  destruct n as [|n]; simpl; try reflexivity.
+  now destruct (sigma n).
 Qed.
