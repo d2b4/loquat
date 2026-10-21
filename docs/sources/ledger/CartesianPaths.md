@@ -86,6 +86,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingReflection.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, its first two items, p. 34): the gluing relation read stage by stage, glued types, reflection of typed terms and reification of types |
 | `CartesianPaths/GluingRenaming.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (Lemma 7.1, monotonicity, p. 33), in the form of `OpenComputability.v`'s weakening: glued terms and types under renaming of term variables |
 | `CartesianPaths/GluingSemantic.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.4 (Definition 7.4, gluing of substitutions and environments, pp. 35–36; Definition 7.5, semantic judgments, p. 36), with the instances of `OpenFundamental.v`: glued substitutions and the semantic judgments of soundness, with the rules for variables, booleans and conversion |
+| `CartesianPaths/GluingPaths.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the cases of `OpenFundamental.v`: the gluing rules of path formation, abstraction and application |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
