@@ -70,7 +70,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
 | `CartesianPiSigma/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42, Construction 39 (p. 12); C1b's `Normalization.v` |
 | `CartesianPiSigma/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalTrees.v` |
-| `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v`, `OpenTypes.v` and `OpenStability.v` |
+| `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
+| `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

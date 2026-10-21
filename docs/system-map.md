@@ -550,16 +550,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianPiSigma/ClosedComputability.v` has 303 lines, over the
-  guideline of 250, and holds two subjects: the computability of closed
-  terms (`ccomp`) and that of closed types and families (`ccompty`,
-  `ccompfam`), each with its substitution of dimensions. C1c keeps the
-  same two subjects for open terms apart, in `OpenComputability.v` and
-  `OpenTypes.v`. Canonicity, the next C1c batch, adds the fundamental
-  lemma for closed terms on top of this file. Fix: move the "Types"
-  section and the lemmas `ccompfam_dsubst` and `ccompty_dsubst` to a
-  new `ClosedTypes.v` that imports `ClosedComputability.v`, with a
-  header and a ledger row, keeping names and statements, and point
-  `audit/Cubical.v`'s entries for `ccomptyn_fuel` and `ccompty_dsubst`
-  at it.
