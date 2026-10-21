@@ -99,6 +99,21 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/NeutralCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/NeutralCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/NeutralParam.v` | written | `MLTTUniverses/LogicalRelation/NeutralParam.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Neutral.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/InstKripke.v` | written | `MLTTUniverses/LogicalRelation/InstKripke.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Inversion.v` | written | `MLTTUniverses/LogicalRelation/Inversion.v`, with the cases of unit, booleans and sums and their inversions, the case split and clashes as tactics |
+| `MLTTTarget/LogicalRelation/Introductions/Pi.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Pi.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Lambda.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Eta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Eta.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Universe.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Nat.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Empty.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Sigma.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/SigmaPair.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/SigmaEta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Id.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Id.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/IdElim.v` | written | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Codes.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Codes.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Lift.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lift.v`, unchanged but for its imports |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

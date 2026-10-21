@@ -191,7 +191,7 @@ of 2026-10-20).
   and `Introductions/`, `Syntax/`, `TypingProperties/`,
   `Validity/Introductions/`); D2 with D3 and with D5 (`AutoSubst/`,
   `Syntax/`); D3 with D5 (top level, `AutoSubst/`,
-  `LogicalRelation/`, `LogicalRelation/Definition/`, `Syntax/`,
-  `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
+  `LogicalRelation/` and its `Definition/` and `Introductions/`,
+  `Syntax/`, `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
   groups come first, since every other group reaches the terms through
   `Syntax/All`.
