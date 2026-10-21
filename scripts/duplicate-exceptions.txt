@@ -330,6 +330,13 @@ identical theories/MLTTTarget/TypingProperties/SubstitutionBasics.v theories/MLT
 identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 
+# D3 and D5, Fundamental/ (5): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and Validity/Validity.
+identical theories/MLTTTarget/Fundamental/CasesConv.v theories/MLTTUniverses/Fundamental/CasesConv.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more
+identical theories/MLTTTarget/Fundamental/CasesConvCodes.v theories/MLTTUniverses/Fundamental/CasesConvCodes.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more
+identical theories/MLTTTarget/Fundamental/CasesConvSigId.v theories/MLTTUniverses/Fundamental/CasesConvSigId.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more
+identical theories/MLTTTarget/Fundamental/CasesTyping.v theories/MLTTUniverses/Fundamental/CasesTyping.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more
+identical theories/MLTTTarget/Fundamental/Definitions.v theories/MLTTUniverses/Fundamental/Definitions.v  imports D5's GenericAll, Syntax/All, Validity/Introductions/Universe and more
+
 # D3 and D5, Validity/ (6): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/Validity/Escape.v theories/MLTTUniverses/Validity/Escape.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Expansion.v theories/MLTTUniverses/Validity/Expansion.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more

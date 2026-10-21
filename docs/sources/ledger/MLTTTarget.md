@@ -143,6 +143,14 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Decoding.v` | written | `MLTTUniverses/Validity/Introductions/Decoding.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/LiftCodes.v` | written | `MLTTUniverses/Validity/Introductions/LiftCodes.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/CodesUnitBoolSum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Decoding.v` and `LiftCodes.v`, for the codes of unit, booleans and sums |
+| `MLTTTarget/Fundamental/Definitions.v` | written | `MLTTUniverses/Fundamental/Definitions.v`, unchanged but for its imports |
+| `MLTTTarget/Fundamental/CasesTyping.v` | written | `MLTTUniverses/Fundamental/CasesTyping.v`, unchanged but for its imports |
+| `MLTTTarget/Fundamental/CasesConv.v` | written | `MLTTUniverses/Fundamental/CasesConv.v`, unchanged but for its imports |
+| `MLTTTarget/Fundamental/CasesConvSigId.v` | written | `MLTTUniverses/Fundamental/CasesConvSigId.v`, unchanged but for its imports |
+| `MLTTTarget/Fundamental/CasesConvCodes.v` | written | `MLTTUniverses/Fundamental/CasesConvCodes.v`, unchanged but for its imports |
+| `MLTTTarget/Fundamental/CasesUnitBool.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for unit and booleans |
+| `MLTTTarget/Fundamental/CasesSum.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for sums |
+| `MLTTTarget/Fundamental/Fundamental.v` | written | `MLTTUniverses/Fundamental/Fundamental.v`, with the cases of unit, booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

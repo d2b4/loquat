@@ -859,6 +859,10 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTyE
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cUnit.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cBool.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmEq_cLift_cSum.
+
+From Loquat.MLTTTarget.Fundamental Require Fundamental.
+
+Print Assumptions Loquat.MLTTTarget.Fundamental.Fundamental.Fundamental.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_up.
