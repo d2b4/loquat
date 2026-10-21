@@ -533,20 +533,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1b and C1b-SNe state the same laws of C1b's syntax twice:
-  `CartesianPaths_SNe/DimLaws.v` restates, with the same statements,
-  nine lemmas of `CartesianPaths/DimLaws.v` (substitution of dimensions
-  in terms, types and contexts) and six of `CartesianPaths/Computability.v`
-  (the size of types, its induction principle and `dup_dscons`), and
-  `CartesianPaths_SNe/Stability.v` and `Inversion.v` restate lemmas of
-  `CartesianPaths/Induction.v`, `DimStability.v` and `Renaming.v` on
-  contexts and renamings. The variant already imports C1b's syntax
-  (`SyntaxLaws.v`). Fixing it leaves one copy of each law for C1c,
-  which extends C1b's syntax with Π and Σ and must extend these laws
-  once. Fix: move the lemmas of C1b's files that mention no judgment
-  into a syntax-level file of `CartesianPaths/` that both systems
-  import, and drop the variant's copies; lemmas whose statements are
-  the same text but mention each system's own judgments stay.
 - C1b's domain for normalization by evaluation is C1b-SNe's, stated
   again: the readings, their equality and stages, values and their
   shifts (`CartesianPaths/Domain.v`, lines 29–116) are the first part of

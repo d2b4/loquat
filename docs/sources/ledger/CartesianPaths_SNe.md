@@ -21,7 +21,6 @@ theory" (JFP 33, 2023). Written here; no code is adapted.
 | `CartesianPaths_SNe/Stability.v` | written | C1b's `DimStability.v` and `Renaming.v` |
 | `CartesianPaths_SNe/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Fig. 12 (p. 22) |
 | `CartesianPaths_SNe/Inversion.v` | written | The rules of `Typing.v` |
-| `CartesianPaths_SNe/DimLaws.v` | written | C1b's `Computability.v`; σ-calculus |
 | `CartesianPaths_SNe/Computability.v` | written | C1b's `Computability.v`; Huber, arXiv 1607.04156v2, §3 (pp. 5–13) |
 | `CartesianPaths_SNe/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Warning 17 and Definition 18 (p. 8), Fig. 6 (p. 9) |
 | `CartesianPaths_SNe/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Construction 39, Theorems 41 and 42 (p. 12); Huber, Theorem 4.3 (p. 17) |

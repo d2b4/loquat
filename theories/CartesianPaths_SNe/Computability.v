@@ -23,12 +23,12 @@
       path type needs its endpoints computable.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.DimLaws, Stdlib.
+    Dependencies: CartesianPaths_SNe.Inversion, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianPaths_SNe Require Export DimLaws.
+From Loquat.CartesianPaths_SNe Require Export Inversion.
 Import ListNotations.
 
 (** * The predicates *)

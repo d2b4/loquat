@@ -30,29 +30,22 @@
       typing of its left side as premise.
 
     System: CartesianPaths. Layer: specification.
-    Dependencies: CartesianPaths.Syntax, CartesianInterval.Entailment,
-    Stdlib.
+    Dependencies: CartesianPaths.SyntaxDimLaws,
+    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Export Entailment.
-From Loquat.CartesianPaths Require Export Syntax.
+From Loquat.CartesianPaths Require Export SyntaxDimLaws.
 Import ListNotations.
 
 (** * Contexts *)
 
-(** [in_ctx Γ n A]: variable [n] has type [A] in [Γ], weakened past the
-    entries after it. *)
-Inductive in_ctx : list ty -> nat -> ty -> Prop :=
-| in_here Gamma A : in_ctx (A :: Gamma) 0 (ty_ren S A)
-| in_there Gamma A B n :
-    in_ctx Gamma n A -> in_ctx (B :: Gamma) (S n) (ty_ren S A).
-
-(** Weaken the cofibrations and the types of a context by one
-    dimension variable, to go under a binder of a dimension. *)
+(** Weaken the cofibrations of a context by one dimension variable,
+    to go under a binder of a dimension, as [dshift_ctx] of
+    [SyntaxDimLaws.v] weakens its types. *)
 Definition cshift_ctx (phi : list cof) : list cof := map cshift phi.
-Definition dshift_ctx (Gamma : list ty) : list ty := map ty_dshift Gamma.
 
 (** * The Kan operation of path types *)
 

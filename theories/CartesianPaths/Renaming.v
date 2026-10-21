@@ -19,15 +19,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianPaths Require Export CofStability DimStability.
 Import ListNotations.
 
-(** [ren_ok ξ Γ Δ]: [ξ] maps each variable of [Γ] to one of [Δ] of the
-    renamed type. *)
-Definition ren_ok (xi : nat -> nat) (Gamma Delta : list ty) : Prop :=
-  forall n A, in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
-
-Lemma ren_ok_in xi Gamma Delta n A :
-  ren_ok xi Gamma Delta -> in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
-Proof. intros H; apply H. Qed.
-
 Lemma ren_ok_up xi Gamma Delta B :
   ren_ok xi Gamma Delta -> ren_ok (up_ren xi) (B :: Gamma) (ty_ren xi B :: Delta).
 Proof.
@@ -39,13 +30,6 @@ Qed.
 Lemma ren_ok_up_bool xi Gamma Delta :
   ren_ok xi Gamma Delta -> ren_ok (up_ren xi) (TBool :: Gamma) (TBool :: Delta).
 Proof. apply (ren_ok_up xi Gamma Delta TBool). Qed.
-
-Lemma ren_ok_dshift xi Gamma Delta :
-  ren_ok xi Gamma Delta -> ren_ok xi (dshift_ctx Gamma) (dshift_ctx Delta).
-Proof.
-  intros H n B Hn; apply in_ctx_dshift_inv in Hn; destruct Hn as [A [HA ->]].
-  rewrite ty_ren_dshift; apply (in_ctx_dsubst dshift), H, HA.
-Qed.
 
 Lemma wf_ctx_cons_bool phi Delta : wf_ctx phi Delta -> wf_ctx phi (TBool :: Delta).
 Proof. intros H; apply C_cons; [exact H | now apply W_bool]. Qed.
@@ -106,9 +90,6 @@ Proof.
 Qed.
 
 (** * Weakening by a term variable *)
-
-Lemma ren_ok_shift Gamma B : ren_ok S Gamma (B :: Gamma).
-Proof. intros n A H; now constructor. Qed.
 
 Corollary wf_ty_weaken phi Gamma A B :
   wf_ty phi Gamma A -> wf_ctx phi (B :: Gamma) ->

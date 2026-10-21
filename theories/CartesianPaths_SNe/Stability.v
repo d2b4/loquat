@@ -18,34 +18,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianPaths_SNe Require Export Typing.
 Import ListNotations.
 
-(** * Contexts under a substitution of dimension terms *)
-
-Lemma in_ctx_dsubst sigma Gamma n A :
-  in_ctx Gamma n A -> in_ctx (map (ty_dsubst sigma) Gamma) n (ty_dsubst sigma A).
-Proof. induction 1; simpl; rewrite ty_dsubst_ren; now constructor. Qed.
-
-Lemma in_ctx_dshift_inv Gamma n B :
-  in_ctx (dshift_ctx Gamma) n B ->
-  exists A, in_ctx Gamma n A /\ B = ty_dshift A.
-Proof.
-  revert n B; induction Gamma as [|C Gamma IH]; intros n B H;
-    inversion H; subst.
-  - exists (ty_ren S C); split; [constructor | apply ty_ren_dshift].
-  - destruct (IH _ _ H4) as [A' [HA ->]].
-    exists (ty_ren S A'); split; [now constructor | apply ty_ren_dshift].
-Qed.
-
-Lemma dshift_ctx_dsubst sigma Gamma :
-  dshift_ctx (map (ty_dsubst sigma) Gamma)
-  = map (ty_dsubst (dup sigma)) (dshift_ctx Gamma).
-Proof.
-  unfold dshift_ctx; rewrite !map_map; apply map_ext; intros A.
-  symmetry; apply ty_dsubst_up_shift.
-Qed.
-
-Lemma dup_0 sigma : dup sigma 0 = dvar 0.
-Proof. reflexivity. Qed.
-
 (** * Substitution of dimension terms *)
 
 #[local] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_ren
@@ -114,29 +86,8 @@ Proof. intros H; exact (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H sigm
 
 (** * Renaming of term variables *)
 
-(** [ren_ok ξ Γ Δ]: [ξ] maps each variable of [Γ] to one of [Δ] of the
-    renamed type. *)
-Definition ren_ok (xi : nat -> nat) (Gamma Delta : list ty) : Prop :=
-  forall n A, in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
-
-Lemma ren_ok_in xi Gamma Delta n A :
-  ren_ok xi Gamma Delta -> in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
-Proof. intros H; apply H. Qed.
-
-Lemma ren_ok_dshift xi Gamma Delta :
-  ren_ok xi Gamma Delta -> ren_ok xi (dshift_ctx Gamma) (dshift_ctx Delta).
-Proof.
-  intros H n B Hn; apply in_ctx_dshift_inv in Hn; destruct Hn as [A [HA ->]].
-  rewrite ty_ren_dshift; apply (in_ctx_dsubst dshift), H, HA.
-Qed.
-
 Lemma wf_ctx_dshift Delta : wf_ctx Delta -> wf_ctx (dshift_ctx Delta).
 Proof. apply wf_ctx_dsubst. Qed.
-
-(** The motive of [if] is weakened past its bound variable. *)
-Lemma ty_ren_up_shift xi C :
-  ty_ren (up_ren xi) (ty_ren S C) = ty_ren S (ty_ren xi C).
-Proof. rewrite !ty_ren_comp; now apply ty_ren_ext. Qed.
 
 #[local] Hint Resolve ren_ok_in ren_ok_dshift wf_ctx_dshift : ren.
 
@@ -179,9 +130,6 @@ Proof.
 Qed.
 
 (** * Weakening by a term variable *)
-
-Lemma ren_ok_shift Gamma B : ren_ok S Gamma (B :: Gamma).
-Proof. intros n A H; now constructor. Qed.
 
 Corollary wf_ty_weaken Gamma A B :
   wf_ty Gamma A -> wf_ctx (B :: Gamma) -> wf_ty (B :: Gamma) (ty_ren S A).

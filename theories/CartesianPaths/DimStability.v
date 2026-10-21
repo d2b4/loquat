@@ -19,9 +19,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianPaths Require Export Induction.
 Import ListNotations.
 
-Lemma dup_0 sigma : dup sigma 0 = dvar 0.
-Proof. reflexivity. Qed.
-
 (** Normal forms in which the images of hypotheses and goals meet. *)
 #[local] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_subst1
   tm_dsubst_up_shift tm_dsubst_com_path csubst_up_shift dsubst_up_shift
@@ -89,13 +86,6 @@ Lemma cshift_ctx_dsubst1 r phi :
 Proof.
   unfold cshift_ctx; rewrite map_map; rewrite <- (map_id phi) at 2.
   apply map_ext, csubst1_shift.
-Qed.
-
-Lemma dshift_ctx_dsubst1 r Gamma :
-  map (ty_dsubst (dscons r dvar)) (dshift_ctx Gamma) = Gamma.
-Proof.
-  unfold dshift_ctx; rewrite map_map; rewrite <- (map_id Gamma) at 2.
-  apply map_ext, ty_dsubst1_shift.
 Qed.
 
 Corollary has_ty_dsubst1 phi Gamma t A r :

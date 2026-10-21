@@ -18,13 +18,6 @@ Import ListNotations.
 
 (** * Single substitution of a dimension in a context *)
 
-Lemma dshift_ctx_dsubst1 r Gamma :
-  map (ty_dsubst (dscons r dvar)) (dshift_ctx Gamma) = Gamma.
-Proof.
-  unfold dshift_ctx; rewrite map_map.
-  rewrite <- (map_id Gamma) at 2; apply map_ext, ty_dsubst1_shift.
-Qed.
-
 Corollary ty_eq_dsubst1 Gamma A B r :
   ty_eq (dshift_ctx Gamma) A B -> ty_eq Gamma (ty_dsubst1 r A) (ty_dsubst1 r B).
 Proof.

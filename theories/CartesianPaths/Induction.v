@@ -1,7 +1,8 @@
 (** What the stability proofs of C1b share: a combined induction over
     its five judgments, the action of the three substitutions on the
     right side of the Kan equation of path types, and the substitution
-    of dimension terms in a context.
+    of dimension terms in a context of cofibrations (in one of types,
+    in [SyntaxDimLaws.v]).
 
     Source: Written here, for the judgments of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
@@ -84,31 +85,6 @@ Proof.
 Qed.
 
 (** * Contexts under a substitution of dimension terms *)
-
-Lemma in_ctx_dsubst sigma Gamma n A :
-  in_ctx Gamma n A -> in_ctx (map (ty_dsubst sigma) Gamma) n (ty_dsubst sigma A).
-Proof.
-  induction 1; simpl; rewrite ty_dsubst_ren; now constructor.
-Qed.
-
-Lemma in_ctx_dshift_inv Gamma n B :
-  in_ctx (dshift_ctx Gamma) n B ->
-  exists A, in_ctx Gamma n A /\ B = ty_dshift A.
-Proof.
-  revert n B; induction Gamma as [|C Gamma IH]; intros n B H;
-    inversion H; subst.
-  - exists (ty_ren S C); split; [constructor | apply ty_ren_dshift].
-  - destruct (IH _ _ H4) as [A' [HA ->]].
-    exists (ty_ren S A'); split; [now constructor | apply ty_ren_dshift].
-Qed.
-
-Lemma dshift_ctx_dsubst sigma Gamma :
-  dshift_ctx (map (ty_dsubst sigma) Gamma)
-  = map (ty_dsubst (dup sigma)) (dshift_ctx Gamma).
-Proof.
-  unfold dshift_ctx; rewrite !map_map; apply map_ext; intros A.
-  symmetry; apply ty_dsubst_up_shift.
-Qed.
 
 Lemma cshift_ctx_dsubst sigma phi :
   cshift_ctx (map (csubst sigma) phi) = map (csubst (dup sigma)) (cshift_ctx phi).

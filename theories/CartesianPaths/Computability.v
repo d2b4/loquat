@@ -46,44 +46,10 @@ Import ListNotations.
 
 (** * The size of a type *)
 
-(** The number of path types nested in a type, plus one. *)
-Fixpoint ty_size (A : ty) : nat :=
-  match A with
-  | TBool => 1
-  | TPath A _ _ => S (ty_size A)
-  end.
-
-Lemma ty_size_dsubst sigma A : ty_size (ty_dsubst sigma A) = ty_size A.
-Proof. revert sigma; induction A; intros sigma; simpl; auto. Qed.
-
 Lemma ty_size_subst tau A : ty_size (ty_subst tau A) = ty_size A.
 Proof. revert tau; induction A; intros tau; simpl; auto. Qed.
 
-Lemma size_ind (P : ty -> Prop) :
-  (forall A, (forall B, ty_size B < ty_size A -> P B) -> P A) ->
-  forall A, P A.
-Proof. intros H; apply (induction_ltof1 _ ty_size P); intros A IH; apply H, IH. Qed.
-
-(** * Laws of substitution of dimensions *)
-
-Lemma dup_dscons rho rho' r n :
-  dsubst (dscons r rho') (dup rho n) = dscons r (fun m => dsubst rho' (rho m)) n.
-Proof.
-  destruct n as [|n]; simpl; [reflexivity |].
-  rewrite dsubst_comp; apply dsubst_ext; reflexivity.
-Qed.
-
-Lemma ty_dsubst_dup_dscons rho rho' r B :
-  ty_dsubst (dscons r rho') (ty_dsubst (dup rho) B)
-  = ty_dsubst (dscons r (fun m => dsubst rho' (rho m))) B.
-Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext, dup_dscons. Qed.
-
-Lemma ty_dsubst1_dup r rho B :
-  ty_dsubst1 r (ty_dsubst (dup rho) B) = ty_dsubst (dscons r rho) B.
-Proof.
-  unfold ty_dsubst1; rewrite ty_dsubst_dup_dscons.
-  apply ty_dsubst_ext; intros [|n]; simpl; [reflexivity | apply dsubst_id].
-Qed.
+(** * Closed judgments under substitution of dimensions *)
 
 (** Judgments without cofibrations or term variables are stable under
     substitution of dimensions. *)
