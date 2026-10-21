@@ -366,3 +366,50 @@ map leaves open. Remove a line when the work it names lands.
   Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994), Tait
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
+- 2026-10-20, owner request (relayed by another session working for
+  the owner), item 1 of five process changes drawn from a review of
+  the whole history, landed in the order 1, 2, 3, 5, 4, one commit
+  each, ahead of other work: reviews and their fixes
+  (`docs/process/reviewing.md`). A review takes the part with the most
+  commits touching it since its last review, not the one reviewed
+  longest ago; after a review with no findings, the interval before
+  the next one doubles; a fix for a duplicate or a wrong cell greps
+  every sibling (D1, D2, D2-W, D3, D4, D5 and LibLogRel) and fixes
+  every instance in one batch; if coherence defects are numbered, they
+  are never renumbered, and commit subjects cite their IDs. Evidence:
+  reviews d987d8b, 6cfb8f6 and 3f0d0fb found nothing; fixes 7fb44af
+  and e3c2a47 left siblings' copies for 78df8ac and 191da52.
+- 2026-10-20, owner request (relayed in the same way), item 2: a
+  duplicate check at landing. `scripts/check_standards.sh` fails when
+  a declaration name is defined in two files, or when two files are
+  identical apart from their headers and imports, with intended
+  exceptions marked explicitly; the standards say that a new variant
+  imports or extends the library and never copies a sibling; the
+  writing workflow gains a step: before writing a helper lemma, search
+  for its statement with `Search`, LibLogRel first. Evidence: about 83
+  commits copied LogRel-Coq into D1, D2 and D2-W and then moved the
+  copies into LibLogRel; 64b46f1 found 17 D5 files that were D3's but
+  for their headers, and 39524ad found HoistLetIn stated three times.
+- 2026-10-20, owner request (relayed in the same way), item 3: the map
+  becomes checkable, followed by one cleanup commit. A row's notes over
+  the map's "Notes" limit fail `make verify`; a script checks that every
+  present cell names audit entries that exist (Stab needs typing_ren:
+  ba5822c, 710a8c9, e154fd7, bc125ca); a row that inherits from
+  another, as D4 and D5 do from D3, is flagged when a base cell is
+  ahead of it (fixed twice by 616f0a8 and a59dd8a). Evidence: D3's
+  notes regrew within hours of 99b6c03, and section 7's are over the
+  limit.
+- 2026-10-20, owner request (relayed in the same way), item 5, landed
+  after item 3: every `Defined.` carries a comment on its line saying
+  why the proof stays transparent, as
+  `Defined. (* computes: the checker's Dec reduces through it *)`;
+  `docs/standards/proofs.md` says so, `scripts/check_standards.sh`
+  fails on a `Defined.` without one, and one cleanup commit turns each
+  `Defined.` into `Qed.` or gives it its comment, with the computing
+  examples and the evaluated checkers still passing.
+- 2026-10-20, owner request (relayed in the same way), item 4: stop
+  restating progress in files. Progress and status lines leave this
+  backlog, such as the deduplication line's "groups 1 to N", which 62
+  LibLogRel commits rewrote; `git log` records progress.
+- 2026-10-19, reported by a session: `scripts/check_assumptions.sh`
+  exits without printing anything when an audit file fails to compile.
