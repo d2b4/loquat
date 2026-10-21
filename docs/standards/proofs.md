@@ -46,3 +46,11 @@ and the proof fails only at `Qed`, with "Attempt to save an incomplete
 proof"; `Unshelve.` before `Qed` shows them. Use the declarative lemma
 there (`typing_wk`, the variable rule) or import the instance
 (2026-10-20).
+
+**Name a term before an `ltac:(...)` argument that rewrites.** In
+`apply (IH _ ltac:(rewrite ...; lia))`, the tactic runs before the hole
+`_` is unified, and a rewrite on a size of the evar keeps instantiating
+it: the build hangs until it runs out of memory, and coq-lsp, which
+checks the whole file, does too. Give the argument explicitly, or prove
+the side condition as a later goal (`apply (IH A); [lia | ...]`). Hit
+twice in C1c, in `OpenStability.v` and `OpenKanPath.v` (2026-10-21).

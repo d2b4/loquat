@@ -331,7 +331,8 @@ Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.
 From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   Substitution SubjectReduction ModelCom Consistency Injectivity NormalForms
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
-  NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps.
+  NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
+  OpenKanPath.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -385,3 +386,7 @@ Print Assumptions Loquat.CartesianPiSigma.ComPiSigmaSteps.kan_ok_pi_app.
 Print Assumptions Loquat.CartesianPiSigma.ComPiSigmaSteps.com_pi_app.
 Print Assumptions Loquat.CartesianPiSigma.ComPiSigmaSteps.com_sigma_fst.
 Print Assumptions Loquat.CartesianPiSigma.ComPiSigmaSteps.com_sigma_snd.
+Print Assumptions Loquat.CartesianPiSigma.OpenKan.com_bool_nf.
+Print Assumptions Loquat.CartesianPiSigma.OpenKan.kan_comp_bool.
+Print Assumptions Loquat.CartesianPiSigma.OpenKanPath.com_path_tube_ocomp.
+Print Assumptions Loquat.CartesianPiSigma.OpenKanPath.kan_comp_path.

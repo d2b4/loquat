@@ -68,14 +68,6 @@ Proof.
   apply H; now rewrite <- csubst_comp.
 Qed.
 
-(** * Entailment without hypotheses *)
-
-Lemma entails_nil_eq r s : entails [] (ceq r s) -> r = s.
-Proof.
-  intros H; pose proof (entails_sound _ _ H dvar ltac:(intros c [])) as Hs.
-  simpl in Hs; now rewrite !dsubst_id in Hs.
-Qed.
-
 (** * The tube of [com_path] *)
 
 Lemma com_path_tube_computable B a0 a1 a t :

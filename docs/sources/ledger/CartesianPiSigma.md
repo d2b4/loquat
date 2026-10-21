@@ -58,6 +58,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444) |
 | `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianPiSigma/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
+| `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1b's `OpenKan.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

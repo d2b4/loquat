@@ -149,6 +149,14 @@ Proof.
     exact (proj1 (sat_ext _ sigma _ (fun n => eq_refl)) (sat_mono _ sigma _ Hs)).
 Qed.
 
+(** Without hypotheses, an entailed equation of dimensions is an
+    identity. *)
+Corollary entails_nil_eq r s : entails [] (ceq r s) -> r = s.
+Proof.
+  intros H; pose proof (entails_sound _ _ H dvar ltac:(intros c [])) as Hs.
+  simpl in Hs; now rewrite !dsubst_id in Hs.
+Qed.
+
 Theorem entails_dec phi a : {entails phi a} + {~ entails phi a}.
 Proof.
   destruct (decide phi a) eqn:H; [left; now apply decide_sound|].
