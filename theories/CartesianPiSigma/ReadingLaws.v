@@ -2,7 +2,8 @@
     its symmetric part [req] an equivalence; renaming of readings is
     extensional, has an identity and composes, up to [req]; and
     evaluation and readback at one fuel respect equivalent environments
-    and stages equal pointwise.
+    and stages equal pointwise; and readings are equivalent when their
+    parts are, and only then.
 
     Source: Written here, following C1b's ReadingLaws.v
     (CartesianPaths), whose pointwise equality of readings [req]
@@ -135,4 +136,94 @@ Proof.
   - symmetry; eapply Hrt; [apply env_req_le, Hr | exact Hd | exact E1].
   - destruct (readback_ty n A rho' delta') as [Y |] eqn:E2; [| reflexivity].
     rewrite <- E1; eapply Hrt; [apply env_req_le', Hr | apply seq_sym, Hd | exact E2].
+Qed.
+
+(** * Equal readings, by their parts *)
+
+Lemma env_req_refl rho : env_req rho rho.
+Proof. intros k sigma; apply req_refl. Qed.
+
+Lemma req_ren xi a b : req a b -> req (rd_ren xi a) (rd_ren xi b).
+Proof. intros []; split; apply rle_ren; assumption. Qed.
+
+Lemma req_ne A rho rho' delta delta' e :
+  env_req rho rho' -> seq delta delta' -> req (RNe A rho delta e) (RNe A rho' delta' e).
+Proof.
+  intros H Hd; split; simpl; repeat split; intros; try apply H; try apply Hd.
+  symmetry; apply Hd.
+Qed.
+
+Lemma req_lam t rho rho' delta delta' :
+  env_req rho rho' -> seq delta delta' -> req (RLam t rho delta) (RLam t rho' delta').
+Proof.
+  intros H Hd; split; simpl; repeat split; intros; try apply H; try apply Hd.
+  symmetry; apply Hd.
+Qed.
+
+Lemma req_pair a a' b b' : req a a' -> req b b' -> req (RPair a b) (RPair a' b').
+Proof. intros [] []; split; split; assumption. Qed.
+
+Lemma req_path f g : (forall r, req (f r) (g r)) -> req (RPath f) (RPath g).
+Proof. intros H; split; intros r; apply H. Qed.
+
+Lemma req_reflect A rho rho' delta delta' e :
+  env_req rho rho' -> seq delta delta' ->
+  req (rreflect A rho delta e) (rreflect A rho' delta' e).
+Proof.
+  intros H Hd; split; apply rle_reflect;
+    [apply env_req_le, H | exact Hd | apply env_req_le', H | apply seq_sym, Hd].
+Qed.
+
+Lemma req_fst a b : req a b -> req (vfst a) (vfst b).
+Proof. intros []; split; apply rle_fst; assumption. Qed.
+
+Lemma req_snd a b : req a b -> req (vsnd a) (vsnd b).
+Proof. intros []; split; apply rle_snd; assumption. Qed.
+
+(** * Inversion of equal readings *)
+
+Lemma req_nf_inv t b : req (RNf t) b -> b = RNf t.
+Proof. intros []; assumption. Qed.
+
+Lemma req_bot_inv b : req RBot b -> b = RBot.
+Proof. intros [_ H]; destruct b; simpl in H; try contradiction; congruence. Qed.
+
+Lemma req_ne_inv A rho delta e b :
+  req (RNe A rho delta e) b ->
+  exists rho' delta', b = RNe A rho' delta' e /\ env_req rho rho' /\ seq delta delta'.
+Proof.
+  intros [H1 H2]; destruct b; simpl in H1; try contradiction.
+  destruct H1 as (<- & Hd & <- & H1), H2 as (_ & _ & _ & H2).
+  eexists _, _; repeat split; auto.
+Qed.
+
+Lemma req_lam_inv t rho delta b :
+  req (RLam t rho delta) b ->
+  exists rho' delta', b = RLam t rho' delta' /\ env_req rho rho' /\ seq delta delta'.
+Proof.
+  intros [H1 H2]; destruct b; simpl in H1; try contradiction.
+  destruct H1 as (<- & Hd & H1), H2 as (_ & _ & H2).
+  eexists _, _; repeat split; auto.
+Qed.
+
+Lemma req_pair_inv a1 a2 b :
+  req (RPair a1 a2) b -> exists b1 b2, b = RPair b1 b2 /\ req a1 b1 /\ req a2 b2.
+Proof.
+  intros [H1 H2]; destruct b; simpl in H1; try contradiction.
+  destruct H1, H2; exists b1, b2; repeat split; auto.
+Qed.
+
+Lemma req_path_inv f b :
+  req (RPath f) b -> exists g, b = RPath g /\ forall r, req (f r) (g r).
+Proof.
+  intros [H1 H2]; destruct b; simpl in H1; try contradiction.
+  eexists; split; [reflexivity | split; auto].
+Qed.
+
+Lemma rnfo_req a b : req a b -> rnfo a = rnfo b.
+Proof.
+  intros H; destruct (rnfo a) as [x |] eqn:E.
+  - symmetry; exact (rnfo_le _ _ _ (proj1 H) E).
+  - destruct (rnfo b) as [y |] eqn:E'; [| reflexivity].
+    rewrite <- E; exact (rnfo_le _ _ _ (proj2 H) E').
 Qed.
