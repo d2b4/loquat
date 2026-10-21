@@ -21,7 +21,7 @@ for f in audit/*.v; do
     expected=$((expected + $(grep -c '^Print Assumptions ' "$f")))
     targets+=("${f%.v}.out")
 done
-run dune build -j4 "${targets[@]}"
+run dune build -j8 "${targets[@]}"
 output=$(cd _build/default && cat "${targets[@]}")
 closed=$(grep -c '^Closed under the global context$' <<<"$output" || true)
 
