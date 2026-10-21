@@ -138,6 +138,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/IdElim.v` | written | `MLTTUniverses/Validity/Introductions/IdElim.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Unit.v` | written | In the form of `MLTTTarget/Validity/Introductions/Nat.v` and `Empty.v`, with η for unit |
 | `MLTTTarget/Validity/Introductions/Bool.v` | written | In the form of `MLTTTarget/Validity/Introductions/Nat.v`, without a successor case |
+| `MLTTTarget/Validity/Introductions/Sum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Pi.v` and `Bool.v` |
+| `MLTTTarget/Validity/Introductions/SumElim.v` | written | In the form of `MLTTTarget/Validity/Introductions/IdElim.v` and `Bool.v`, the branches moved to the right summands' contexts |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

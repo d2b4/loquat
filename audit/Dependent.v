@@ -788,7 +788,7 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda Eta
-  Sigma SigmaPair SigmaEta Id IdElim Unit Bool.
+  Sigma SigmaPair SigmaEta Id IdElim Unit Bool Sum SumElim.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTyEq_nat.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTmEq_zero.
@@ -832,6 +832,13 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Bool.VTmEq_cBool.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Bool.VTmEq_boolElim.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Bool.VTmEq_boolElim_true.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Bool.VTmEq_boolElim_false.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sum.VTyEq_sum.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sum.VTmEq_cSum.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sum.VTmEq_inl.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sum.VTmEq_inr.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim_inl.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SumElim.VTmEq_sumElim_inr.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_up.
