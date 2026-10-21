@@ -343,7 +343,8 @@ Notes.
 - D5's logical relation is D3's with cases for unit, booleans and
   sums; a sum's summands are related in the sum's context only, as an
   identity type's carrier is; escape, cumulativity, irrelevance,
-  symmetry and transitivity are D3's proofs with these cases.
+  symmetry, transitivity and weakening are D3's proofs with these
+  cases.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
