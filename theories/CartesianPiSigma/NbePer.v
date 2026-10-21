@@ -65,11 +65,14 @@ Proof. intros Hc H. exists m; intros m' Hm. eapply rnfo_le; [apply Hc, Hm | exac
     evaluation's values do. *)
 Definition creg (c : comp) : Prop := cmono c /\ forall m, vrel (c m) (c m).
 
+(** The environment of a reading that is a reflected neutral, and
+    [vbot] for any other reading. *)
+Definition rd_env (a : rd) : nat -> val :=
+  match a with RNe _ rho _ _ => rho | _ => fun _ => vbot end.
+
 (** The environment of the neutral readings of [c] at the stage [σ],
-    fuel by fuel: at a fuel where [c] reads as a reflected neutral, the
-    neutral's environment, and [vbot] elsewhere. *)
-Definition cne_env (c : comp) (sigma : stage) : cenv :=
-  fun k m => match c m sigma with RNe _ rho _ _ => rho k | _ => vbot end.
+    fuel by fuel. *)
+Definition cne_env (c : comp) (sigma : stage) : cenv := fun k m => rd_env (c m sigma) k.
 
 (** [cper A ρ δ c c']: [c] and [c'] are equal at [A]'s instance under
     [ρ] and [δ]; both are regular. [cteq A ρ δ A' ρ' δ']: the closures

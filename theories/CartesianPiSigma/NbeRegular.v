@@ -3,8 +3,10 @@
     computations and their environments, and regularity ([creg] of
     NbePer.v) of environments; both preserved by shifting by a stage,
     renaming, application, the projections, path application and
-    evaluation; and shifting twice is shifting by the composite, for a
-    regular computation.
+    evaluation; shifting twice is shifting by the composite, for a
+    regular computation; and the environment of the neutral readings of
+    a computation ([cne_env] of NbePer.v) is regular when the
+    computation is, and respects [comp_eq] and renaming.
 
     Source: Written here, following C1c's Fuel.v, whose monotonicity at
     one fuel gives [comp_eq], and EvalStageExt.v, whose [eval_vrel] gives
@@ -157,3 +159,43 @@ Qed.
 Lemma ceenv_shift_comp sigma tau rho :
   cereg rho -> ceenv (cenv_shift sigma (cenv_shift tau rho)) (cenv_shift (dcomp sigma tau) rho).
 Proof. intros H k; apply comp_eq_shift_comp, H. Qed.
+
+(** * The environment of neutral readings *)
+
+Lemma rd_env_rle a b k x : rle a b -> rle (rd_env a k x) (rd_env b k x).
+Proof.
+  intros H; destruct a, b; simpl in *; try contradiction; try discriminate; try exact I.
+  destruct H as (_ & _ & _ & H); apply H.
+Qed.
+
+Lemma rd_env_req a b k x : req a b -> req (rd_env a k x) (rd_env b k x).
+Proof. intros (H1 & H2); split; apply rd_env_rle; assumption. Qed.
+
+Lemma rd_env_rrel a b k x x' : rrel a b -> seq x x' -> rrel (rd_env a k x) (rd_env b k x').
+Proof.
+  intros H Hs; destruct a, b; simpl in *; try contradiction; try discriminate; try reflexivity.
+  destruct H as (_ & _ & _ & H); apply H, Hs.
+Qed.
+
+(** A neutral reading is below only a neutral reading of the same type
+    and term, at a pointwise equal stage. *)
+Lemma rle_ne_inv A rho delta e b : rle (RNe A rho delta e) b ->
+  exists rho' delta', b = RNe A rho' delta' e /\ seq delta delta'.
+Proof.
+  destruct b as [| A' rho' delta' e' | | | |]; simpl; try contradiction.
+  intros (-> & Hd & -> & _). exists rho', delta'; split; [reflexivity | exact Hd].
+Qed.
+
+Lemma cereg_cne c sigma : creg c -> cereg (cne_env c sigma).
+Proof.
+  intros (Hm & Hr) k; split.
+  - intros m m' Hl s; apply rd_env_rle, Hm, Hl.
+  - intros m s s' Hs; apply rd_env_rrel; [apply Hr, seq_refl | exact Hs].
+Qed.
+
+Lemma ceenv_cne c d sigma : comp_eq c d -> ceenv (cne_env c sigma) (cne_env d sigma).
+Proof. intros H k m s; apply rd_env_req, H. Qed.
+
+Lemma ceenv_cne_ren xi c sigma :
+  ceenv (cne_env (cren xi c) sigma) (cenv_ren xi (cne_env c sigma)).
+Proof. intros k m s; cbv [cne_env cenv_ren cren vren]; destruct (c m sigma); apply req_refl. Qed.

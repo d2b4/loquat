@@ -23,24 +23,17 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 C1c (`CartesianPiSigma/`), Dec (absent): the redesign of the
 completeness relations, by owner decision of 2026-10-21 (relayed by
-another session), in parts landed one per batch. (r1) has landed:
-`NbePer.v` defines `cper` and `cteq` as one fixpoint, with the clause
-at Σ on neutral readings (`cne_env`) and `cteq` at Σ Kripke in
-renamings and stages; `NbePerLaws.v` proves their laws together
-(`cteq_laws_hold`). Next:
+another session), in parts landed one per batch. (r1) and (r2) have
+landed: `NbePer.v` defines `cper` and `cteq` as one fixpoint, with the
+clause at Σ on neutral readings (`cne_env`) and `cteq` at Σ Kripke in
+renamings and stages; `NbePerLaws.v` proves their PER laws together,
+and `NbePerExt.v`, `NbePerShift.v`, `NbePerRen.v` and `NbeCofinal.v`
+carry the clause (extensionality and the cofinal order each proved
+for `cper` and `cteq` in one induction). Next:
 
-- (r2) restore `NbePerExt.v`, `NbePerRen.v` and `NbeCofinal.v` from
-  8a060ba (`git show 8a060ba:<path>`), with their ledger rows and their
-  lines in `audit/Cubical.v`, each carrying the clause at Σ and the
-  Kripke conjuncts of `cteq` at Σ: laws of `cne_env` under `comp_eq`,
-  shifting, renaming and the cofinal order (it is regular when its
-  computation is: `rrel` on neutrals relates their environments), and
-  `cteq_ext`, `cteq_ren` and a `cteq` law for the cofinal order, each
-  proved with its `cper` law in one induction on the type. If one
-  batch cannot hold all three, restore them one per batch, in that
-  order.
 - (r3) one induction on the type for reflection with the gluing law,
-  readback and type readback; then C1c's Dec.
+  readback and type readback; then C1c's Dec. If one batch cannot hold
+  it, split it further here (reflection and the gluing law first).
 
 Sources: none adapted; written here, following Abel's habilitation
 thesis (§4.4, p. 46), as the files' headers say. Why: the owner

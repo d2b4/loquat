@@ -236,15 +236,11 @@ of 2026-10-20).
 - 2026-10-21: C1c's Dec goes through a redesign of the completeness
   relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
   another session working for the owner), in parts tracked in GOAL.md's
-  "Current batch". Left to do: (r2) restore `NbePerExt.v`,
-  `NbePerRen.v` and `NbeCofinal.v` from 8a060ba, each carrying the
-  clause at Σ (with laws of `cne_env` under pointwise equality,
-  shifting, renaming and the cofinal order, and `cteq_ext`, `cteq_ren`
-  and a `cteq` law for the cofinal order, each proved with its `cper`
-  law in one induction); (r3) one induction on the type for reflection
-  with the gluing law, readback and type readback, then Dec. Why the
-  clause: a path neutral applied at a variable `j` is a neutral where
-  `j` is a variable and its type's endpoint where `j` is `0` or `1`, so
+  "Current batch". Left to do: (r3) one induction on the type for
+  reflection with the gluing law, readback and type readback, then
+  Dec. Why the clause: a path neutral applied at a variable `j` is a
+  neutral where `j` is a variable and its type's endpoint where `j` is
+  `0` or `1`, so
   reflection takes computations that are, at each stage, a neutral
   reflected at a closure equal to the expected one, or related from
   that stage on, and needs a gluing law. Every elimination but `csnd`
