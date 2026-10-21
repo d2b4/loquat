@@ -138,22 +138,17 @@ Notes.
   Norm and Dec are Graded's, with the order reversed in the checker.
 - NumFuzz follows Kellison and Hsu (arXiv 2405.04612v2): Fuzz's types
   with unit, sums, a cartesian product and a monad `M u` graded by
-  rounding error, over let-normal terms. The numbers, the operations
-  and the rounding function are parameters, as in the paper, so the
-  headline theorems stay closed without Flocq (owner decision,
-  backlog, 2026-10-19). Its Bound is the paper's error soundness
-  (Corollary 4.20, p. 22), by a binary logical relation between the
-  ideal and the rounded run instead of the paper's metric semantics,
-  over a metric on numbers given as a relation with its laws. A
-  concrete rounding model can be its own row later.
+  rounding error, over let-normal terms. Numbers, operations and
+  rounding are parameters, as in the paper, so the headline theorems
+  stay closed without Flocq (owner decision, backlog, 2026-10-19); a
+  concrete rounding model can be its own row later. Its Bound is the
+  paper's error soundness (Corollary 4.20, p. 22), by a binary logical
+  relation instead of the paper's metric semantics.
 - NumFuzz's typing is one judgment over types and a sensitivity
-  vector, not Fuzz's two, since the error bound of a sequence depends
-  on a sensitivity; its reduction always rounds, with a given function
-  (decided 2026-10-20 by the batch that wrote its Spec; the reasons and
-  the departures from the paper are in its `Typing.v` header). A
-  sequence binds any term and runs it in place, without Fig. 3's
-  reassociation, so that a reduction of its computation is one of the
-  sequence (decided 2026-10-20 by the batch that wrote Safe).
+  vector, not Fuzz's two; its reduction always rounds, and a sequence
+  runs its bound term in place, without Fig. 3's reassociation
+  (decided 2026-10-20 by the batches that wrote Spec and Safe; the
+  reasons are in `Typing.v`'s header).
 - NumFuzz's Dec waits on an owner decision (backlog, 2026-10-20): a
   complete checker needs annotations the syntax lacks.
 - A literature search on 2026-10-17 found no mechanized soundness
@@ -215,18 +210,15 @@ theory (`literature.md`).
   multiplicative and additive propositions of classical linear logic,
   and processes are typed by one-sided sequents. Forwarding, the
   exponentials and the quantifiers are left out. Contexts are total
-  functions from channels to optional types, so one renaming lemma
-  covers the weakenings, strengthenings and exchanges that reduction
-  performs. Reduction is top-level cut reduction.
+  functions from channels to optional types. Reduction is top-level
+  cut reduction.
 - Its Safe is preservation and communication safety, and its Bound is
   deadlock freedom, about open processes, since its Cons is that no
   process is typed in the empty context, by the two-valued model of
   linear logic. Its Norm is Wadler's top-level cut elimination, whose
-  proof Wadler sketches; the induction written here is for a
-  hereditary predicate with heights.
+  proof Wadler sketches.
 - Its Dec splits a context by the channels that occur on each side,
-  the only split that can succeed, where Linear's checker passes
-  leftover variables on.
+  where Linear's checker passes leftover variables on.
 
 ## 6. Dependent types, toward the target
 
@@ -251,17 +243,13 @@ Notes.
 - D1 is adapted from LogRel-Coq at commit `9ca549d`, with Σ and
   identity types removed (`MLTT/`, ledger file `MLTT.md`); its headline
   theorems are in the sections MLTT (D1) of `audit/Dependent.v` and
-  `audit/DependentDec.v`, and each file's header gives its subject and
-  how it departs from upstream. The route is upstream's: the
-  fundamental lemma of a logical relation over a generic typing
-  interface, at several instances, gives Stab's substitution half,
-  Safe, Norm, Cons and completeness of algorithmic conversion and
-  typing, and so deep normalisation. Progress is not stated apart from
-  subject reduction, since it is weak-head normalisation.
+  `audit/DependentDec.v`. The route is upstream's: a logical relation
+  over a generic typing interface, at several instances. Progress is
+  not stated apart from subject reduction, since it is weak-head
+  normalisation.
 - D1 departs from LogRel-Coq in canonicity, by induction on
   reducibility at `tNat` rather than from deep normalisation, and in
-  its checker: decision procedures into a sum type, by recursion on
-  the derivations of upstream's termination proof, not functions in a
+  its checker: decision procedures into a sum type, not functions in a
   partial-function monad. Its untyped conversion, for the typed
   against untyped conversion experiment, is decided by carrying the
   typed decision across.
@@ -306,14 +294,13 @@ Notes.
   (D3) of `audit/Dependent.v` and `audit/DependentDec.v`.
 - Its logical relation is McTT's model (owner decision, backlog,
   2026-10-19; experiment "Predicative hierarchy for D3's relation"):
-  in `Prop`, by recursion on the level, over LogRel-Coq's cases, so its
-  results are `inhabited` statements. It departs from D2 also in
-  substitution, by induction on derivations (decided 2026-10-19), and
-  in soundness of algorithmic conversion, by uniqueness of types.
+  in `Prop`, by recursion on the level, so its results are `inhabited`
+  statements. It departs from D2 also in substitution, by induction on
+  derivations (decided 2026-10-19), and in soundness of algorithmic
+  conversion, by uniqueness of types.
 - Its Dec decides the declarative judgments in `inhabited`, under
-  `inhabited` preconditions; the intermediate tag's typing and
-  reductions are `inhabited` too (decided 2026-10-20 by the batch that
-  made that tag an instance).
+  `inhabited` preconditions (decided 2026-10-20 by the batch that made
+  the intermediate tag an instance).
 - D4 is D3's judgments over a context that begins with univalence and
   propositional resizing for each level up to a bound, as closed types
   of D3 assumed as variables (decided 2026-10-19 by the batch that
@@ -384,26 +371,14 @@ batch adapts code.
   is decidable and complete for the cube model. It has no reduction,
   so Safe, Norm and Cons do not apply.
 - C1b follows the same paper (§§2.4–2.7, 2.10, 2.13), ledger file
-  `CartesianPaths.md`, with a primitive heterogeneous composition
-  `com` of which coercion and homogeneous composition are instances,
-  as in the paper. Its booleans take the paper's second option, after
-  Cohen et al., so that equality can be decidable: composition in
-  `bool` computes only on constant `true` and `false` (decided
-  2026-10-20 by the batch that wrote its Spec). Types have no systems
-  and no `abort`, which no type former of C1b needs.
-- C1b's Safe is for Huber's typed, deterministic weak-head reduction
-  (arXiv 1607.04156v2, §2), adapted to Cartesian `com` and C1b's
-  booleans.
-- C1b's Cons: consistency, from a model that reads the interval as
-  the two points 0 and 1, where path types are singletons; canonicity,
-  by Huber's argument, for terms without cofibrations or variables of
-  terms in any dimensions. The model cannot show that `bool` has no
-  path from `true` to `false`; canonicity does (Huber's Corollary
-  4.22).
-- C1b's canonicity is judgmental, as Huber's Corollary 4.21 is: its
-  predicates read `bool` up to judgmental equality, not reduction
-  (decided 2026-10-20 by the batch that wrote them; the reason is in
-  `Computability.v`'s header).
+  `CartesianPaths.md`, with a primitive heterogeneous composition `com`.
+  Its booleans take the paper's second option, after Cohen et al., so
+  that equality can be decidable (decided 2026-10-20 by the batch that
+  wrote its Spec). Types have no systems and no `abort`.
+- C1b's Safe is for Huber's typed weak-head reduction (arXiv
+  1607.04156v2, §2). Its Cons is consistency, by a model over the two
+  points 0 and 1, and canonicity, judgmental as Huber's Corollary 4.21
+  is (decided 2026-10-20; the reason is in `Computability.v`'s header).
 - C1's Norm follows Sterling and Angiuli ("Normalization for Cubical
   Type Theory", LICS 2021, arXiv 2101.11479), which proves
   normalization for Cartesian cubical type theory with Π, Σ, paths,
@@ -414,23 +389,12 @@ batch adapts code.
   C1b's Norm extends C1b's computability predicates to open terms,
   with Sterling and Angiuli's stabilized neutrals reflected stage by
   stage.
-- C1b's Norm: a term under cofibration hypotheses equals under them a
-  normal tree, nested systems over the disjunctions of the hypotheses'
-  normal forms, each leaf normalized at the unifier of its face (after
-  Huber's Remark 4.18, arXiv 1607.04156v2, p. 23); types have no
-  systems, so a type has a normal form on each face. A stuck `com` at
-  `bool` is neutral, its tube a system of normal forms, one per
-  equation of its cofibration. Uniqueness of normal forms is not
-  proved, and C1b's Dec waits on it.
-- C1b's Dec takes the route of the experiment "Decision of equality
-  for cubical normalization" below: normalization by evaluation, a
-  stuck composition read at the canonical faces of its cofibration.
-  Completeness is proved without hypotheses, from a model of the
-  judgments under hypotheses whose values are natural. Soundness is
-  not written, so Dec stays absent; it goes by a gluing model (Hu,
-  Jang and Pientka, JFP 2023, §7), not by C1b-SNe's idempotence on
-  Tait normal forms (decided 2026-10-20 by the batch that wrote
-  `Gluing.v`; the reason is in its header).
+- C1b's Norm: a term under cofibration hypotheses equals a normal tree
+  (Huber, Remark 4.18, p. 23); uniqueness of normal forms is unproved.
+- C1b's Dec goes by normalization by evaluation, as in the experiment
+  "Decision of equality for cubical normalization" below; completeness
+  is proved, and soundness, by gluing (Hu, Jang and Pientka, JFP 2023,
+  §7; the reason is in `Gluing.v`'s header), is not.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without
@@ -581,13 +545,6 @@ techniques.
   that depend only on the syntax, have C1b-SNe import them (choosing
   one of each pair of names), and keep in each system only its own
   evaluation, readback and their laws.
-- C1b's notes in section 7 run to about 34 lines, over the map's
-  "Notes" limit of about 15, and explain proofs (how a normal tree is
-  built, what the Dec route proves without hypotheses). Fixing it keeps
-  the map readable as C1c and C2 add their own notes. Fix: cut the
-  notes on C1b's Safe, Cons, Norm and Dec to route, source, departure
-  and dated decisions, one line each, moving any reasoning not already
-  in a file header into the header of the file the decision names.
 - Two files of section 7 are over the line guideline and split by
   subject: `CartesianInterval/Normal.v` (263 lines; its last section,
   from line 150, proves the normal form interderivable with the
