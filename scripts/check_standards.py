@@ -160,14 +160,19 @@ class Checker:
         if any("\t" in l for l in lines):
             self.report(f"{f} contains a tab")
 
+        # An import sentence may run over several lines; it is dropped
+        # through the period that ends it.
         body = []
         in_header = bool(lines) and lines[0].startswith("(**")
+        in_import = False
         for line in lines:
             if in_header:
                 in_header = "*)" not in line
                 continue
-            if re.match(rf"(From|Require|Import|Export){SP}", line) \
-                    or re.fullmatch(rf"{SP}*", line):
+            if in_import or re.match(rf"(From|Require|Import|Export){SP}", line):
+                in_import = not re.search(rf"\.({SP}|$)", line)
+                continue
+            if re.fullmatch(rf"{SP}*", line):
                 continue
             body.append(line)
         return "".join(l + "\n" for l in body)

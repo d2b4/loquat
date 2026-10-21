@@ -176,23 +176,23 @@ of 2026-10-20).
   Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994), Tait
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
-- 2026-10-20, owner request (relayed by another session working for
-  the owner): merge the groups of `scripts/duplicate-exceptions.txt`
+- 2026-10-20, owner request (relayed by another session working for the
+  owner): merge the groups of `scripts/duplicate-exceptions.txt`
   restated over different terms, by making each file generic over the
   terms, as `LibLogRel`'s are, or record in the file why it cannot be.
   None fits one batch, since each needs the modules its lines name
   generic first. The groups, by pair and subdirectory: D1 with D2 and
-  with D2-W (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
-  `LogicalRelation/`, `LogicalRelation/Introductions/`, `Syntax/`,
-  `TypingProperties/`, `Validity/`, `Validity/Introductions/`); D1 with
-  D3 (top level, `Syntax/`, `TypingProperties/`) and with D5 (top level,
-  `Syntax/`); D2 with D2-W (top level, `Algorithmic/`, `AutoSubst/`,
-  `Checker/`, `Fundamental/`, `LogicalRelation/` and its `Definition/`
-  and `Introductions/`, `Syntax/`, `TypingProperties/`,
-  `Validity/Introductions/`); D2 with D3 and with D5 (`AutoSubst/`,
-  `Syntax/`); D3 with D5 (top level, `AutoSubst/`,
+  with D2-W (top level, `Algorithmic/`, `AutoSubst/`, `Checker/`,
+  `Fundamental/`, `LogicalRelation/`, `LogicalRelation/Introductions/`,
+  `Syntax/`, `TypingProperties/`, `Validity/`,
+  `Validity/Introductions/`); D1 with D3 and with D5 (top level,
+  `AutoSubst/`, `Syntax/`, `TypingProperties/`); D2 with D2-W (top
+  level, `Algorithmic/`, `AutoSubst/`, `Checker/`, `Fundamental/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
-  `Syntax/`, `TypingProperties/`, `Validity/` and its
-  `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax
-  groups come first, since every other group reaches the terms through
+  `Syntax/`, `TypingProperties/`, `Validity/Introductions/`); D2 with D3
+  and with D5 (`Syntax/`); D3 with D5 (top level, `AutoSubst/`,
+  `Fundamental/`, `LogicalRelation/` and its `Definition/` and
+  `Introductions/`, `Syntax/`, `TypingProperties/`, `Validity/` and its
+  `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
+  come first, since every other group reaches the terms through
   `Syntax/All`.

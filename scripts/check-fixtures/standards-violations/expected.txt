@@ -41,6 +41,7 @@ standards: eq_dup is declared in more than one file of theories/STLC: theories/S
 standards: prog_dup is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
 standards: sec_lemma is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
 standards: theories/STLC/Copy1.v is identical to theories/Cost/Copy2.v apart from its header and imports
+standards: theories/STLC/Copy5.v is identical to theories/Cost/Copy6.v apart from its header and imports
 standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'name STLC gone', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'identical theories/STLC/A.v theories/Cost/B.v', which is no longer a duplicate

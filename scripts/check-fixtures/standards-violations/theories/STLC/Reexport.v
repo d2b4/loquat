@@ -7,4 +7,5 @@
 
     License: MIT. *)
 
-From Loquat.LibSteps Require Export Steps.
+From Loquat.LibSteps Require Export
+  Steps.

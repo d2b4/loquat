@@ -23,13 +23,12 @@ name MLTTUniverses pair_snd  different notions: a typing lemma of the checker (C
 # deduplication line names the groups left to merge. One comment per
 # group, by pair of systems and subdirectory, says how the terms differ.
 
-# D1 and D2, top level (4): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and DeclarativeInstances.
+# D1 and D2, top level (3): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
-identical theories/MLTT/GenericAll.v theories/MLTTSigmaId/GenericAll.v  imports D1's GenericConsequences, GenericDerived, GenericDerivedComp and more
 identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTSigmaId/GenericTypingRenToWk.v  imports D1's Syntax/All
 identical theories/MLTT/Notations.v theories/MLTTSigmaId/Notations.v  imports D1's AutoSubst/Ast
 
-# D1 and D2, Algorithmic/ (7): D1's terms lack D2's Σ and identity types; these reach them through D1's DeclarativeTyping and Syntax/All.
+# D1 and D2, Algorithmic/ (8): D1's terms lack D2's Σ and identity types; these reach them through D1's DeclarativeTyping and Syntax/All.
 identical theories/MLTT/Algorithmic/Bundled.v theories/MLTTSigmaId/Algorithmic/Bundled.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/BundledInstances.v theories/MLTTSigmaId/Algorithmic/BundledInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/ConvConvAlgo.v theories/MLTTSigmaId/Algorithmic/ConvConvAlgo.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
@@ -37,9 +36,14 @@ identical theories/MLTT/Algorithmic/ConvInvariantsElim.v theories/MLTTSigmaId/Al
 identical theories/MLTT/Algorithmic/ConvInvariantsTerm.v theories/MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/ConvSoundness.v theories/MLTTSigmaId/Algorithmic/ConvSoundness.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/TypingSoundness.v theories/MLTTSigmaId/Algorithmic/TypingSoundness.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
+identical theories/MLTT/Algorithmic/DeepNormalisation.v theories/MLTTSigmaId/Algorithmic/DeepNormalisation.v  imports D1's Algorithmic/BundledInstances, Algorithmic/ConvCompleteness, Algorithmic/IntermediateInstance and more
 
-# D1 and D2, Checker/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and Checker/DecisionBasics.
+# D1 and D2, AutoSubst/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's AutoSubst/Ast, AutoSubst/AstComp and AutoSubst/AstExt.
+identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId/AutoSubst/AstNotations.v  imports D1's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstExt and more
+
+# D1 and D2, Checker/ (2): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and Checker/DecisionBasics.
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId/Checker/Decidability.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
+identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId/Checker/ConvDecisionClosed.v  imports D1's Algorithmic/ConvCompleteness, Algorithmic/DeepNormalisation, Algorithmic/Soundness and more
 
 # D1 and D2, Fundamental/ (3): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and LogicalRelation.
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId/Fundamental/Cases.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
@@ -58,8 +62,9 @@ identical theories/MLTT/LogicalRelation/Introductions/Poly.v theories/MLTTSigmaI
 identical theories/MLTT/LogicalRelation/Introductions/SimpleArr.v theories/MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/LogicalRelation/Introductions/Universe.v theories/MLTTSigmaId/LogicalRelation/Introductions/Universe.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 
-# D1 and D2, Syntax/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's AutoSubst/Extra.
+# D1 and D2, Syntax/ (2): D1's terms lack D2's Σ and identity types; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId/Syntax/Context.v  imports D1's AutoSubst/Extra
+identical theories/MLTT/Syntax/Weakening.v theories/MLTTSigmaId/Syntax/Weakening.v  imports D1's AutoSubst/Extra, Notations, Syntax/Context and more
 
 # D1 and D2, TypingProperties/ (5): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/TypingProperties/Canonicity.v theories/MLTTSigmaId/TypingProperties/Canonicity.v  imports D1's DeclarativeInstances, DeclarativeTyping, LogicalRelation and more
@@ -88,13 +93,12 @@ identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId/
 identical theories/MLTT/Validity/Introductions/Universe.v theories/MLTTSigmaId/Validity/Introductions/Universe.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Introductions/Var.v theories/MLTTSigmaId/Validity/Introductions/Var.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 
-# D1 and D2-W, top level (4): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and DeclarativeInstances.
+# D1 and D2-W, top level (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId_WeakJ/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
-identical theories/MLTT/GenericAll.v theories/MLTTSigmaId_WeakJ/GenericAll.v  imports D1's GenericConsequences, GenericDerived, GenericDerivedComp and more
 identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTSigmaId_WeakJ/GenericTypingRenToWk.v  imports D1's Syntax/All
 identical theories/MLTT/Notations.v theories/MLTTSigmaId_WeakJ/Notations.v  imports D1's AutoSubst/Ast
 
-# D1 and D2-W, Algorithmic/ (7): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's DeclarativeTyping and Syntax/All.
+# D1 and D2-W, Algorithmic/ (8): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's DeclarativeTyping and Syntax/All.
 identical theories/MLTT/Algorithmic/Bundled.v theories/MLTTSigmaId_WeakJ/Algorithmic/Bundled.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/BundledInstances.v theories/MLTTSigmaId_WeakJ/Algorithmic/BundledInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/ConvConvAlgo.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvConvAlgo.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
@@ -102,9 +106,14 @@ identical theories/MLTT/Algorithmic/ConvInvariantsElim.v theories/MLTTSigmaId_We
 identical theories/MLTT/Algorithmic/ConvInvariantsTerm.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInvariantsTerm.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/ConvSoundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvSoundness.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Algorithmic/TypingSoundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingSoundness.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
+identical theories/MLTT/Algorithmic/DeepNormalisation.v theories/MLTTSigmaId_WeakJ/Algorithmic/DeepNormalisation.v  imports D1's Algorithmic/BundledInstances, Algorithmic/ConvCompleteness, Algorithmic/IntermediateInstance and more
 
-# D1 and D2-W, Checker/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and Checker/DecisionBasics.
+# D1 and D2-W, AutoSubst/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's AutoSubst/Ast, AutoSubst/AstComp and AutoSubst/AstExt.
+identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId_WeakJ/AutoSubst/AstNotations.v  imports D1's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstExt and more
+
+# D1 and D2-W, Checker/ (2): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and Checker/DecisionBasics.
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId_WeakJ/Checker/Decidability.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
+identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v  imports D1's Algorithmic/ConvCompleteness, Algorithmic/DeepNormalisation, Algorithmic/Soundness and more
 
 # D1 and D2-W, Fundamental/ (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and LogicalRelation.
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId_WeakJ/Fundamental/Cases.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
@@ -123,8 +132,9 @@ identical theories/MLTT/LogicalRelation/Introductions/Poly.v theories/MLTTSigmaI
 identical theories/MLTT/LogicalRelation/Introductions/SimpleArr.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/LogicalRelation/Introductions/Universe.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Universe.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 
-# D1 and D2-W, Syntax/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's AutoSubst/Extra.
+# D1 and D2-W, Syntax/ (2): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId_WeakJ/Syntax/Context.v  imports D1's AutoSubst/Extra
+identical theories/MLTT/Syntax/Weakening.v theories/MLTTSigmaId_WeakJ/Syntax/Weakening.v  imports D1's AutoSubst/Extra, Notations, Syntax/Context and more
 
 # D1 and D2-W, TypingProperties/ (4): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/TypingProperties/DeclarativeBoundaries.v theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
@@ -152,59 +162,61 @@ identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId_
 identical theories/MLTT/Validity/Introductions/Universe.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Universe.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Introductions/Var.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Var.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 
-# D1 and D3, top level (4): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's Syntax/All and DeclarativeInstances.
+# D1 and D3, top level (3): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTUniverses/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
-identical theories/MLTT/GenericAll.v theories/MLTTUniverses/GenericAll.v  imports D1's GenericConsequences, GenericDerived, GenericDerivedComp and more
 identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTUniverses/GenericTypingRenToWk.v  imports D1's Syntax/All
 identical theories/MLTT/Notations.v theories/MLTTUniverses/Notations.v  imports D1's AutoSubst/Ast
 
-# D1 and D3, Syntax/ (1): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's AutoSubst/Extra.
+# D1 and D3, AutoSubst/ (1): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's AutoSubst/Ast, AutoSubst/AstComp and AutoSubst/AstExt.
+identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTUniverses/AutoSubst/AstNotations.v  imports D1's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstExt and more
+
+# D1 and D3, Syntax/ (2): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTUniverses/Syntax/Context.v  imports D1's AutoSubst/Extra
+identical theories/MLTT/Syntax/Weakening.v theories/MLTTUniverses/Syntax/Weakening.v  imports D1's AutoSubst/Extra, Notations, Syntax/Context and more
 
 # D1 and D3, TypingProperties/ (1): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's Syntax/All.
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTUniverses/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 
-# D1 and D5, top level (4): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's GenericDerivedComp, GenericDeterminism, Syntax/All and DeclarativeInstances.
+# D1 and D5, top level (3): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's GenericDerivedComp, GenericDeterminism, Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTTarget/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
-identical theories/MLTT/GenericAll.v theories/MLTTTarget/GenericAll.v  imports D1's GenericConsequences, GenericDerived, GenericDerivedComp and more
 identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTTarget/GenericTypingRenToWk.v  imports D1's Syntax/All
 identical theories/MLTT/Notations.v theories/MLTTTarget/Notations.v  imports D1's AutoSubst/Ast
 
-# D1 and D5, Syntax/ (1): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's AutoSubst/Extra.
+# D1 and D5, AutoSubst/ (1): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's AutoSubst/Ast, AutoSubst/AstComp and AutoSubst/AstExt.
+identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTTarget/AutoSubst/AstNotations.v  imports D1's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstExt and more
+
+# D1 and D5, Syntax/ (2): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTTarget/Syntax/Context.v  imports D1's AutoSubst/Extra
+identical theories/MLTT/Syntax/Weakening.v theories/MLTTTarget/Syntax/Weakening.v  imports D1's AutoSubst/Extra, Notations, Syntax/Context and more
 
 # D1 and D5, TypingProperties/ (1): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's Syntax/All.
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTTarget/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 
-# D2 and D2-W, top level (6): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericTypingProperties and GenericTypingBundle.
+# D2 and D2-W, top level (5): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericTypingProperties and GenericTypingBundle.
 identical theories/MLTTSigmaId/GenericConsequences.v theories/MLTTSigmaId_WeakJ/GenericConsequences.v  imports D2's GenericTypingBundle, GenericTypingProperties
 identical theories/MLTTSigmaId/GenericDerived.v theories/MLTTSigmaId_WeakJ/GenericDerived.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
 identical theories/MLTTSigmaId/GenericDerivedComp.v theories/MLTTSigmaId_WeakJ/GenericDerivedComp.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
 identical theories/MLTTSigmaId/GenericDeterminism.v theories/MLTTSigmaId_WeakJ/GenericDeterminism.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
 identical theories/MLTTSigmaId/GenericTyping.v theories/MLTTSigmaId_WeakJ/GenericTyping.v  imports D2's Notations, AutoSubst/Ast, AutoSubst/AstComp and more
-identical theories/MLTTSigmaId/LogicalRelation.v theories/MLTTSigmaId_WeakJ/LogicalRelation.v  imports D2's LogicalRelation/Definition/Poly
 
-# D2 and D2-W, Algorithmic/ (7): D2-W's terms add tIdElimComp to D2's; these reach them through D2's DeclarativeInstances and TypingProperties/PropertiesDefinition.
+# D2 and D2-W, Algorithmic/ (6): D2-W's terms add tIdElimComp to D2's; these reach them through D2's DeclarativeInstances and TypingProperties/PropertiesDefinition.
 identical theories/MLTTSigmaId/Algorithmic/ConvCompleteness.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvCompleteness.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTSigmaId/Algorithmic/ConvInstances.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInstances.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTSigmaId/Algorithmic/ConvInvariants.v theories/MLTTSigmaId_WeakJ/Algorithmic/ConvInvariants.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
-identical theories/MLTTSigmaId/Algorithmic/DeepNormalisation.v theories/MLTTSigmaId_WeakJ/Algorithmic/DeepNormalisation.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTSigmaId/Algorithmic/Soundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/Soundness.v  imports D2's AlgorithmicExamples, AlgorithmicInstances, AlgorithmicJudgments and more
 identical theories/MLTTSigmaId/Algorithmic/TypingCompleteness.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingCompleteness.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTSigmaId/Algorithmic/TypingShapes.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingShapes.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 
-# D2 and D2-W, AutoSubst/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AutoSubst/Ast and AutoSubst/AstCompSubst.
-identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTSigmaId_WeakJ/AutoSubst/AstNotations.v  imports D2's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstCompSubst and more
+# D2 and D2-W, AutoSubst/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AutoSubst/Ast and AutoSubst/AstCompSubst.
 identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/AutoSubst/Extra.v  imports D2's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstCompSubst and more
 
-# D2 and D2-W, Checker/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AlgorithmicInstances and AlgorithmicJudgments.
-identical theories/MLTTSigmaId/Checker/ConvDecisionClosed.v theories/MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
+# D2 and D2-W, Checker/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AlgorithmicInstances and AlgorithmicJudgments.
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, GenericAll and more
 
 # D2 and D2-W, Fundamental/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER and Validity/Validity.
 identical theories/MLTTSigmaId/Fundamental/CasesSig.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v  imports D2's GenericAll, Fundamental/Definitions, Validity/Escape and more
 
-# D2 and D2-W, LogicalRelation/ (18): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Induction.
+# D2 and D2-W, LogicalRelation/ (17): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Induction.
 identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v  imports D2's DeclarativeInstances, DeclarativeTyping, GenericAll and more
 identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v  imports D2's GenericAll, LogicalRelation/Induction
@@ -213,7 +225,6 @@ identical theories/MLTTSigmaId/LogicalRelation/IrrelevanceSigId.v theories/MLTTS
 identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/NeutralLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/NormalRed.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v  imports D2's GenericAll, LogicalRelation/Induction
-identical theories/MLTTSigmaId/LogicalRelation/Properties.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Properties.v  imports D2's LogicalRelation/Induction, LogicalRelation/InstKripke, LogicalRelation/TransitivityLemmas
 identical theories/MLTTSigmaId/LogicalRelation/Reduction.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/ReductionLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/Symmetry.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v  imports D2's GenericAll
@@ -241,10 +252,8 @@ identical theories/MLTTSigmaId/LogicalRelation/Definition/Universe.v theories/ML
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v  imports D2's GenericAll, LogicalRelation/Introductions/Poly, LogicalRelation/Introductions/Universe
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v  imports D2's GenericAll, LogicalRelation/Introductions/Poly, LogicalRelation/Introductions/Universe
 
-# D2 and D2-W, Syntax/ (4): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/Context.
-identical theories/MLTTSigmaId/Syntax/All.v theories/MLTTSigmaId_WeakJ/Syntax/All.v  imports D2's Notations, Syntax/Context, Syntax/NormalForms and more
+# D2 and D2-W, Syntax/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/Context.
 identical theories/MLTTSigmaId/Syntax/NormalFormsRen.v theories/MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v  imports D2's Syntax/Context, Syntax/NormalForms, Syntax/NormalFormsCanonical
-identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTSigmaId_WeakJ/Syntax/Weakening.v  imports D2's Notations, Syntax/Context, Syntax/NormalForms and more
 identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTSigmaId_WeakJ/Syntax/WeakeningSimpl.v  imports D2's Notations, Syntax/Context, Syntax/NormalForms and more
 
 # D2 and D2-W, TypingProperties/ (6): D2-W's terms add tIdElimComp to D2's; these reach them through D2's DeclarativeInstances and DeclarativeTyping.
@@ -262,18 +271,10 @@ identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 
-# D2 and D3, AutoSubst/ (1): D3's terms add El and the codes of its universes to D2's; these reach them through D2's AutoSubst/Ast and AutoSubst/AstCompSubst.
-identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTUniverses/AutoSubst/AstNotations.v  imports D2's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstCompSubst and more
-
-# D2 and D3, Syntax/ (2): D3's terms add El and the codes of its universes to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/NormalFormsRen.
-identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTUniverses/Syntax/Weakening.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
+# D2 and D3, Syntax/ (1): D3's terms add El and the codes of its universes to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/NormalFormsRen.
 identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTUniverses/Syntax/WeakeningSimpl.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
 
-# D2 and D5, AutoSubst/ (1): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's AutoSubst/Ast and AutoSubst/AstCompSubst.
-identical theories/MLTTSigmaId/AutoSubst/AstNotations.v theories/MLTTTarget/AutoSubst/AstNotations.v  imports D2's AutoSubst/Ast, AutoSubst/AstComp, AutoSubst/AstCompSubst and more
-
-# D2 and D5, Syntax/ (2): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's Notations, AutoSubst/Extra and Syntax/Context.
-identical theories/MLTTSigmaId/Syntax/Weakening.v theories/MLTTTarget/Syntax/Weakening.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
+# D2 and D5, Syntax/ (1): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's Notations, AutoSubst/Extra and Syntax/Context.
 identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTTarget/Syntax/WeakeningSimpl.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
 
 # D3 and D5, top level (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and GenericTypingProperties.
@@ -325,11 +326,10 @@ identical theories/MLTTTarget/LogicalRelation/Definition/Prelude.v theories/MLTT
 identical theories/MLTTTarget/LogicalRelation/Definition/Sig.v theories/MLTTUniverses/LogicalRelation/Definition/Sig.v  imports D5's GenericAll, LogicalRelation/Definition/Pi, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Universe.v theories/MLTTUniverses/LogicalRelation/Definition/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Prelude, Syntax/All
 
-# D3 and D5, Syntax/ (2): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/Extra.
-identical theories/MLTTTarget/Syntax/All.v theories/MLTTUniverses/Syntax/All.v  imports D5's AutoSubst/Extra, Notations, Syntax/Context and more
+# D3 and D5, Syntax/ (1): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/Extra.
 identical theories/MLTTTarget/Syntax/Lifts.v theories/MLTTUniverses/Syntax/Lifts.v  imports D5's AutoSubst/Extra, Syntax/Context, Syntax/NormalForms and more
 
-# D3 and D5, TypingProperties/ (9): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
+# D3 and D5, TypingProperties/ (10): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
 identical theories/MLTTTarget/TypingProperties/ConvCtx.v theories/MLTTUniverses/TypingProperties/ConvCtx.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTTarget/TypingProperties/Boundary.v theories/MLTTUniverses/TypingProperties/Boundary.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
@@ -339,6 +339,7 @@ identical theories/MLTTTarget/TypingProperties/SubstitutionBasics.v theories/MLT
 identical theories/MLTTTarget/TypingProperties/SubstitutionConv.v theories/MLTTUniverses/TypingProperties/SubstitutionConv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
+identical theories/MLTTTarget/TypingProperties/Stability.v theories/MLTTUniverses/TypingProperties/Stability.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
 # D3 and D5, Fundamental/ (5): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and Validity/Validity.
 identical theories/MLTTTarget/Fundamental/CasesConv.v theories/MLTTUniverses/Fundamental/CasesConv.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more

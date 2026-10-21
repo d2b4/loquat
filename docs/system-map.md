@@ -540,19 +540,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `scripts/check_standards.py`'s copy check drops a file's `From`,
-  `Require`, `Import` and `Export` lines but keeps the continuation
-  lines of a sentence that runs over several lines, so two files whose
-  imports differ only on such a line count as different. D5's
-  `TypingProperties/Stability.v` is D3's but for its imports and is
-  not reported; with the whole sentence dropped, about a dozen pairs
-  among D1 to D5 that `scripts/duplicate-exceptions.txt` does not list
-  are reported (`AutoSubst/AstNotations.v`, `Syntax/Weakening.v`,
-  `Algorithmic/DeepNormalisation.v`, `Checker/ConvDecisionClosed.v`
-  and that `Stability.v`). Fixing it makes the exceptions file, which
-  the owner's request to merge its groups works from, complete. Builds
-  on it: every later D5 file copied from D3's Dec. Fix: drop an
-  import sentence through its closing period, add a fixture for it to
-  `scripts/test_checks.py`, and list the reported pairs in their
-  groups, with the groups' counts.
