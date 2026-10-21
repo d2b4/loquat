@@ -1,14 +1,17 @@
 (** Reflection for C1b's gluing relation (Gluing.v): a well-typed term
     is glued, at a glued type, to its own reflection as a value, and a
     glued type equals its semantic type's readback. The relation is
-    first read at one stage ([rglue]): [glue] holds when the term is
+    first read at one stage ([rglue]), which is invariant under
+    judgmental equality of terms and of types: [glue] holds when the term is
     typed and [rglue] holds at every stage, and conversely for values
     that read pointwise equal stages alike. A type is glued to a
     semantic type when, at every stage, the semantic type has the type's
     shape, its lines are glued types and its endpoints are glued to the
     type's endpoints. Reflection then goes stage by stage: a reflected
     path reads, at [0] and [1], as its type's endpoints, which the
-    term's applications there equal judgmentally. Types are read back by
+    term's applications there equal judgmentally; the reflected term
+    need only equal a typed one, as the readback of an [if] stuck on a
+    neutral does (GluingIf.v). Types are read back by
     their lines, under the dimension they bind, and by their endpoints,
     through Gluing.v's reification of terms.
 
@@ -52,6 +55,21 @@ Proof.
   - intros r; apply (IH _ _ (papp u r)); [apply H | |].
     + eapply E_papp; [exact Huu | apply Entailment.E_refl].
     + eapply T_papp; exact Hu'.
+Qed.
+
+(** Invariance under judgmental equality of types, as Gluing.v's
+    [glue_conv]. *)
+Theorem rglue_conv s Gamma A B u a :
+  rglue s Gamma A u a -> ty_eq [] Gamma A B -> rglue s Gamma B u a.
+Proof.
+  revert Gamma A B u a; induction s as [| s IH]; intros Gamma A B u a Hu HAB;
+    destruct (ty_eq_inv _ _ _ _ HAB) as [Hc | Hh];
+    try (exfalso; exact (consistent Hc)).
+  - destruct A as [| A a0 a1], B as [| B b0 b1]; simpl in *; try easy.
+  - destruct A as [| A a0 a1], B as [| B b0 b1]; simpl in *; try easy.
+    destruct Hh as (HA & _); destruct Hu as [Hu H]; split;
+      [exact (T_conv _ _ _ _ _ Hu HAB) |].
+    intros r; eapply IH; [apply H | exact (ty_eq_dsubst1 _ _ _ _ r HA)].
 Qed.
 
 (** [glue] from [rglue] at every stage. *)
@@ -118,22 +136,35 @@ Definition glue_ty (s : shape) (Gamma : list ty) (A : ty) (T : tval) : Prop :=
   wf_ty [] Gamma A /\
   forall tau, rglue_ty s (dctx tau Gamma) (ty_dsubst tau A) (T tau).
 
+Lemma glue_ty_dsubst sigma s Gamma A T :
+  glue_ty s Gamma A T -> glue_ty s (dctx sigma Gamma) (ty_dsubst sigma A) (tshift sigma T).
+Proof.
+  intros [HA HT]; split; [exact (wf_ty_dsubst sigma _ _ HA) |]; intros tau.
+  rewrite dctx_comp, ty_dsubst_comp; exact (HT (dcomp tau sigma)).
+Qed.
+
 (** * Reflection *)
 
-(** At one stage. *)
-Theorem rglue_reflect s Gamma A T e :
-  rglue_ty s Gamma A T -> has_ty [] Gamma e A -> rglue s Gamma A e (rreflect T e).
+(** At one stage, for a term judgmentally equal to a typed one, which
+    need not be typed itself. *)
+Theorem rglue_reflect_eq s Gamma A T e e' :
+  rglue_ty s Gamma A T -> has_ty [] Gamma e A -> tm_eq [] Gamma e e' A ->
+  rglue s Gamma A e (rreflect T e').
 Proof.
-  revert Gamma A T e; induction s as [| s IH]; intros Gamma [| B a0 a1] [| L e0 e1] e;
-    simpl; try easy; intros HT He; split; try exact He.
-  - apply E_refl, He.
-  - destruct HT as (HL & H0 & H1); intros [| | j]; simpl.
-    + eapply rglue_tm_eq; [exact H0 | apply E_sym; eapply E_papp0; exact He |].
-      eapply T_papp; exact He.
-    + eapply rglue_tm_eq; [exact H1 | apply E_sym; eapply E_papp1; exact He |].
-      eapply T_papp; exact He.
-    + apply IH; [apply HL | eapply T_papp; exact He].
+  revert Gamma A T e e'; induction s as [| s IH]; intros Gamma [| B a0 a1] [| L e0 e1] e e';
+    simpl; try easy; intros HT He Hee; split; [exact He |].
+  destruct HT as (HL & H0 & H1); intros [| | j]; simpl.
+  - eapply rglue_tm_eq; [exact H0 | apply E_sym; eapply E_papp0; exact He |].
+    eapply T_papp; exact He.
+  - eapply rglue_tm_eq; [exact H1 | apply E_sym; eapply E_papp1; exact He |].
+    eapply T_papp; exact He.
+  - apply IH; [apply HL | eapply T_papp; exact He |].
+    eapply E_papp; [exact Hee | apply Entailment.E_refl].
 Qed.
+
+Corollary rglue_reflect s Gamma A T e :
+  rglue_ty s Gamma A T -> has_ty [] Gamma e A -> rglue s Gamma A e (rreflect T e).
+Proof. intros HT He; apply rglue_reflect_eq; [exact HT | exact He | apply E_refl, He]. Qed.
 
 (** A well-typed term is glued, at a glued type, to its reflection at
     each stage. *)
