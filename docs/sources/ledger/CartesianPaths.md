@@ -88,6 +88,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingSemantic.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.4 (Definition 7.4, gluing of substitutions and environments, pp. 35–36; Definition 7.5, semantic judgments, p. 36), with the instances of `OpenFundamental.v`: glued substitutions and the semantic judgments of soundness, with the rules for variables, booleans and conversion |
 | `CartesianPaths/GluingPaths.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the cases of `OpenFundamental.v`: the gluing rules of path formation, abstraction and application |
 | `CartesianPaths/GluingIf.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `OpenIf.v`: the gluing rule of `if`, by its scrutinee's value at each stage |
+| `CartesianPaths/GluingCof.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `NbeSemCof.v`: the gluing rules of `abort` and of a split, by the side that holds at the stage |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
