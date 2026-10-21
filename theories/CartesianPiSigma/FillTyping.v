@@ -9,8 +9,8 @@
     models of Cartesian cubical type theory, Mathematical Structures in
     Computer Science 31, 2021, published version, §2.7 (pp. 442 and
     444), which defines them by [com] and lists the three boundaries of
-    filling (p. 442) that [fill_base], [fill_dsubst1] and [fill_tube]
-    prove here.
+    filling (p. 442), two of which [fill_base] and [fill_tube] prove
+    here; the third is [Induction.v]'s [fill_dsubst1].
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
     Dependencies: CartesianPiSigma.KanTyping, Stdlib.
@@ -41,17 +41,6 @@ Lemma has_ty_fill phi Gamma A r r' a t b :
 Proof.
   intros H; pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_fill _ _ _ _ _ _ _ _ H)) as Hf.
   now rewrite ty_dsubst1_fill in Hf.
-Qed.
-
-Lemma fill_dsubst1 A r a t b s :
-  tm_dsubst1 s (fill A r a t b) = com A r s a t b.
-Proof.
-  unfold fill, tm_dsubst1; cbn [tm_dsubst].
-  change (tm_dsubst (dscons s dvar) (tm_dshift b)) with (tm_dsubst1 s (tm_dshift b)).
-  rewrite tm_dsubst1_shift, csubst1_dshift_dim; unfold cshift; rewrite csubst_comp; cbn.
-  f_equal; [rewrite ty_dsubst_comp | apply csubst_id | rewrite tm_dsubst_comp];
-    try (etransitivity; [| first [apply ty_dsubst_id | apply tm_dsubst_id]];
-         first [apply ty_dsubst_ext | apply tm_dsubst_ext]; intros [|n]; reflexivity).
 Qed.
 
 Lemma tm_dsubst1_fill_tube t : tm_dsubst1 (dvar 0) (tm_dsubst (dup dshift) t) = t.

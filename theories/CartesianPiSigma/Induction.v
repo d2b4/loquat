@@ -75,6 +75,19 @@ Proof.
     (tm_subst_ext _ _ _ (dlift_dup_shift tau)).
 Qed.
 
+(** Filling to [s] is the [com] to [s] (§2.7, p. 442). *)
+Lemma fill_dsubst1 A r a t b s :
+  tm_dsubst1 s (fill A r a t b) = com A r s a t b.
+Proof.
+  unfold fill, tm_dsubst1, tm_dshift; cbn [tm_dsubst].
+  rewrite !ty_dsubst_comp, !tm_dsubst_comp.
+  rewrite (ty_dsubst_ext A _ dvar), (tm_dsubst_ext t _ dvar),
+    (tm_dsubst_ext b _ dvar) by (intros [|n]; reflexivity).
+  rewrite ty_dsubst_id, !tm_dsubst_id.
+  rewrite (csubst1_shift s a : csubst (dscons s dvar) (cshift a) = a).
+  now destruct r.
+Qed.
+
 (** * The Kan equation of Σ types *)
 
 Lemma tm_dsubst_com_sigma sigma A B r r' a t b :

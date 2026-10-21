@@ -548,18 +548,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c states one law of filling twice, under two names:
-  `fill_dsubst1` in `CartesianPiSigma/FillTyping.v` and
-  `tm_dsubst1_fill` in `CartesianPiSigma/ModelReducts.v`, each
-  `tm_dsubst1 s (fill A r a t b) = com A r s a t b`, with separate
-  proofs. The duplicate check compares names, not statements, so it
-  passes. Fixing it leaves one statement of the paper's filling law
-  (§2.7, p. 442) for Norm and Dec to rewrite with. Builds on it:
-  `ComPiSigmaSteps.v`, `ComPiSigmaTyping.v` and `FillTyping.v` use the
-  first, `ModelCom.v` and `ModelKanRules.v` the second, and C1c's
-  coming Norm. Fix: keep `fill_dsubst1`, which `FillTyping.v`'s header
-  cites, in the earliest file both import chains reach (beside
-  `Induction.v`'s `tm_dsubst_fill` if the graph allows), delete
-  `tm_dsubst1_fill`, and rename its uses; grep C1b, C1b-SNe and C1a
-  for the same law stated twice.

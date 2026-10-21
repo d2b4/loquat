@@ -16,12 +16,13 @@
 
     System: CartesianPiSigma. Layer: semantic metatheory.
     Dependencies: CartesianPiSigma.ModelPer, CartesianPiSigma.ModelReducts,
-    Stdlib.
+    CartesianPiSigma.Induction, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianPiSigma Require Export ModelPer ModelReducts.
+From Loquat.CartesianPiSigma Require Import Induction.
 Import ListNotations.
 
 (** * Kan composition *)
@@ -114,7 +115,7 @@ Proof.
     destruct (coe_ok _ _ _ _ z' z' IA LA Hu) as [_ Hc].
     assert (LC : lineq (ty_subst1 (fill A (bdim z') cbot abort u) B)
                    (ty_subst1 (fill A' (bdim z') cbot abort u') B')).
-    { intros w; rewrite !line_inst, !tm_dsubst1_fill.
+    { intros w; rewrite !line_inst, !fill_dsubst1.
       apply HAB; exact (proj1 (coe_ok _ _ _ _ z' w IA LA Hu)). }
     destruct (IB _ _ a a' (app t (fill A (bdim z') cbot abort u))
                 (app t' (fill A' (bdim z') cbot abort u'))
@@ -122,10 +123,10 @@ Proof.
                 (app b' (coe A' (bdim z') (bdim z) u'))
                 z z' LC Eaa) as [Hm _].
     + intros H; contradiction.
-    + rewrite line_inst, tm_dsubst1_fill; apply Hb.
+    + rewrite line_inst, fill_dsubst1; apply Hb.
       exact (proj1 (coe_ok _ _ _ _ z' z IA LA Hu)).
     + intros H; contradiction.
-    + rewrite line_inst, tm_dsubst1_fill in Hm.
+    + rewrite line_inst, fill_dsubst1 in Hm.
       apply (teq_sty _ _ _ _ (HBB z' _ _ Hc)), Hm.
   - eapply sty_expand_l; [apply whs1, WH_com_pi, Ha |].
     apply sty_pi; intros u u' Hu.
@@ -133,16 +134,16 @@ Proof.
     destruct (coe_ok _ _ _ _ z z IA LAA (sty_refl_l _ _ _ (PA z) Hu)) as [Hcc Hc].
     assert (LC : lineq (ty_subst1 (fill A (bdim z) cbot abort u) B)
                    (ty_subst1 (fill A (bdim z) cbot abort u) B)).
-    { intros w; rewrite !line_inst, !tm_dsubst1_fill.
+    { intros w; rewrite !line_inst, !fill_dsubst1.
       apply HBB; exact (proj1 (coe_ok _ _ _ _ z w IA LAA (sty_refl_l _ _ _ (PA z) Hu))). }
     destruct (IB _ _ a a (app t (fill A (bdim z) cbot abort u))
                 (app t (fill A (bdim z) cbot abort u))
                 (app b (coe A (bdim z) (bdim z) u)) (app b (coe A (bdim z) (bdim z) u))
                 z z LC (iff_refl _)) as [_ Hr].
     + intros H; contradiction.
-    + rewrite line_inst, tm_dsubst1_fill; apply Hbb, Hcc.
+    + rewrite line_inst, fill_dsubst1; apply Hbb, Hcc.
     + intros H; contradiction.
-    + rewrite line_inst, tm_dsubst1_fill in Hr.
+    + rewrite line_inst, fill_dsubst1 in Hr.
       assert (Hy := Hbb _ _ (proj2 (PA z) _ _ _ Hc Hu)).
       apply (teq_sty _ _ _ _ (HBB z _ _ Hc)).
       exact (sty_trans _ _ _ _ _ (HBB z _ _ Hcc) Hr Hy).
@@ -185,12 +186,12 @@ Proof.
       eapply sty_expand_r; [apply whs1, WH_snd_beta |].
       assert (LC : lineq (ty_subst1 (fill A (bdim z) a (fst t) (fst b)) B)
                      (ty_subst1 (fill A' (bdim z) a' (fst t') (fst b')) B')).
-      { intros w; rewrite !line_inst, !tm_dsubst1_fill; apply HAB, FX. }
+      { intros w; rewrite !line_inst, !fill_dsubst1; apply HAB, FX. }
       destruct (IB _ _ a a' (snd t) (snd t') (snd b) (snd b') z z' LC Eaa) as [Hm _].
       * intros H; contradiction.
-      * rewrite line_inst, tm_dsubst1_fill; apply Hb2, (proj2 (FX z)).
+      * rewrite line_inst, fill_dsubst1; apply Hb2, (proj2 (FX z)).
       * intros H; contradiction.
-      * rewrite line_inst, tm_dsubst1_fill in Hm.
+      * rewrite line_inst, fill_dsubst1 in Hm.
         apply (teq_sty _ _ _ _ (HBB z' _ _ (proj1 (PA z') _ _ Hv))), Hm.
   - eapply sty_expand_l; [apply whs1, WH_com_sigma, Ha |].
     unfold com_sigma; apply sty_sigma; split.
@@ -199,13 +200,13 @@ Proof.
       eapply sty_expand_l; [apply whs1, WH_snd_beta |].
       assert (LC : lineq (ty_subst1 (fill A (bdim z) a (fst t) (fst b)) B)
                      (ty_subst1 (fill A (bdim z) a (fst t) (fst b)) B)).
-      { intros w; rewrite !line_inst, !tm_dsubst1_fill; apply HBB, FXX. }
+      { intros w; rewrite !line_inst, !fill_dsubst1; apply HBB, FXX. }
       destruct (IB _ _ a a (snd t) (snd t) (snd b) (snd b') z z LC (iff_refl _))
         as [_ Hr].
       * intros H; contradiction.
-      * rewrite line_inst, tm_dsubst1_fill; apply Hb2, (proj2 (FX z)).
+      * rewrite line_inst, fill_dsubst1; apply Hb2, (proj2 (FX z)).
       * intros H; contradiction.
-      * rewrite line_inst, tm_dsubst1_fill in Hr.
+      * rewrite line_inst, fill_dsubst1 in Hr.
         apply (teq_sty _ _ _ _ (HBB z _ _ (proj1 (PA z) _ _ Hv))), Hr.
 Qed.
 

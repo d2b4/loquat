@@ -39,7 +39,7 @@ Proof.
   eapply sty_expand_r; [eapply whs_step; [apply whstep_com_pi | apply whs1, WH_com_tube, Ha] |].
   change (tm_dsubst1 (bdim z') (app t (fill A (bdim z') cbot abort u')))
     with (app (tm_dsubst1 (bdim z') t) (tm_dsubst1 (bdim z') (fill A (bdim z') cbot abort u'))).
-  rewrite tm_dsubst1_fill; apply H.
+  rewrite fill_dsubst1; apply H.
   destruct (coe_ok _ _ _ _ z' z' (com_ok_all A) LA (Tr _ _ _ (Sy _ _ Hu) Hu)) as [_ Hc].
   exact (Tr _ _ _ Hu (Sy _ _ Hc)).
 Qed.
