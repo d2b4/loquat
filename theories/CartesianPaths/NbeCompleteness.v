@@ -53,7 +53,7 @@ Proof.
   pose proof (proj2 (proj2 (proj2 (proj2 judg_wf_ctx))) _ _ _ _ _ H) as HG.
   destruct (proj2 (proj2 (proj2 (proj2 nbe_fundamental))) _ _ _ _ _ H _ _ (env_nbe _ _ HG (fun n => n)))
     as (_ & _ & E).
-  apply E, sat_nil.
+  apply E, Instances.sat_nil.
 Qed.
 
 Theorem nbe_complete_ty Gamma A B : ty_eq [] Gamma A B -> normty Gamma A = normty Gamma B.
@@ -62,5 +62,5 @@ Proof.
   pose proof (proj1 (proj2 (proj2 (proj2 judg_wf_ctx))) _ _ _ _ H) as HG.
   destruct (proj1 (proj2 (proj2 (proj2 nbe_fundamental))) _ _ _ _ H _ _ (env_nbe _ _ HG (fun n => n)))
     as (_ & _ & E).
-  apply E, sat_nil.
+  apply E, Instances.sat_nil.
 Qed.

@@ -1,8 +1,9 @@
 (** Instances of dimensions that satisfy a list of cofibrations: a
     substitution of dimension terms for dimension variables under
-    which each cofibration of the list holds without hypotheses, with
-    its stability under composition, under a binder of a dimension and
-    under extension by a cofibration that holds. The fundamental lemmas
+    which each cofibration of the list holds without hypotheses, as at
+    every substitution for the empty list, with its stability under
+    composition, under a binder of a dimension and under extension by
+    a cofibration that holds. The fundamental lemmas
     of C1b and C1c quantify over these instances.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
@@ -12,7 +13,8 @@
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.4. Moved from C1b's Fundamental.v
-    (CartesianPaths) so that C1c states it once with C1b. The name
+    (CartesianPaths), and its value at the empty list from C1b's and
+    C1c's Normalization.v, so that C1c states it once with C1b. The name
     [sat] is also that of satisfaction in the cube model
     (Semantics.v); a file that imports both qualifies one
     (scripts/duplicate-exceptions.txt).
@@ -30,6 +32,9 @@ Import ListNotations.
     hypotheses. *)
 Definition sat (rho : nat -> dim) (phi : list cof) : Prop :=
   forall c, In c phi -> entails [] (csubst rho c).
+
+Lemma sat_nil rho : sat rho [].
+Proof. intros c []. Qed.
 
 Lemma sat_le rho phi : sat rho phi -> cof_le [] (map (csubst rho) phi).
 Proof.

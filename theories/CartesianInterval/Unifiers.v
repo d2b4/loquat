@@ -19,8 +19,9 @@
     (equality reflection, pp. 440–441), and Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
     Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v,
-    NormalSystems.v, Restriction.v and NormalTrees.v (CartesianPaths)
-    so that C1c states them once with C1b. Entailment of a cofibration and of its image is transported
+    NormalSystems.v, Restriction.v and NormalTrees.v (CartesianPaths),
+    and from C1c's NormalTrees.v (CartesianPiSigma), so that C1c states
+    them once with C1b. Entailment of a cofibration and of its image is transported
     through the completeness of entailment for the cube model
     (Decision.v).
 
@@ -157,4 +158,38 @@ Proof.
     as (_ & Hun & _).
   exists theta; split; [exact Hs |].
   unfold eqc; simpl; rewrite (Hun e (or_introl eq_refl)); apply Entailment.E_refl.
+Qed.
+
+(** * Faces *)
+
+(** On a face of the hypotheses, the unifier that [solve] (Unify.v)
+    computes makes the hypotheses hold and is most general, and where
+    it computes none the face is inconsistent. *)
+Lemma face_solve phi C :
+  In C (choices (map nf phi)) ->
+  match solve dvar C with
+  | Some theta => Instances.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta
+  | None => entails (map eqc C ++ phi) cbot
+  end.
+Proof.
+  intros HC; set (psi := map eqc C ++ phi).
+  assert (HtC : forall e, In e C -> entails psi (eqc e))
+    by (intros e He; apply E_hyp, in_app_iff; left; now apply in_map).
+  pose proof (solve_entails psi C dvar HtC ltac:(intros k; apply Entailment.E_refl))
+    as Hs.
+  destruct (solve dvar C) as [theta |] eqn:Hsolve; [| exact Hs].
+  destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve)
+    as (_ & Hun & _).
+  split; [exact (unifier_holds phi C theta HC Hun) | exact Hs].
+Qed.
+
+(** On a face of the hypotheses, a most general unifier that makes the
+    hypotheses hold, or inconsistency. *)
+Lemma face_unifier phi C :
+  In C (choices (map nf phi)) ->
+  entails (map eqc C ++ phi) cbot \/
+  exists theta, Instances.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta.
+Proof.
+  intros HC; pose proof (face_solve phi C HC) as H.
+  destruct (solve dvar C) as [theta |]; [right; now exists theta | now left].
 Qed.

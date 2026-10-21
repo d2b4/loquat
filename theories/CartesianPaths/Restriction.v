@@ -142,22 +142,16 @@ Proof.
   - intros C HC; set (psi := map eqc C ++ phi).
     assert (Hle : cof_le psi phi)
       by (apply cof_le_incl; intros c Hc; apply in_app_iff; now right).
-    assert (HtC : forall e, In e C -> entails psi (eqc e))
-      by (intros e He; apply E_hyp, in_app_iff; left; now apply in_map).
-    pose proof (solve_entails psi C dvar HtC ltac:(intros k; apply Entailment.E_refl))
-      as Hs.
     pose proof (proj1 (proj2 judg_cof_le) _ _ _ HA psi Hle) as HA'.
     pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht psi Hle) as Ht'.
     pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hu psi Hle) as Hu'.
-    destruct (solve dvar C) as [theta |] eqn:Hsolve.
-    + destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve)
-        as (_ & Hun & _).
-      pose proof (Hinst theta (unifier_holds phi C theta HC Hun)) as Hi.
+    destruct (face_unifier phi C HC) as [Hbot | (theta & Hsat & Hs)].
+    + apply (E_trans _ _ _ abort); [| apply E_sym]; now apply E_absurd.
+    + pose proof (Hinst theta Hsat) as Hi.
       apply (tm_eq_cof_le _ psi) in Hi; [| intros c []].
       apply (E_trans _ _ _ (tm_dsubst theta t)); [now apply tm_eq_dsubst_conv |].
       apply (E_trans _ _ _ (tm_dsubst theta u)).
       * apply E_conv with (ty_dsubst theta A); [exact Hi |].
         apply TE_sym; now apply ty_eq_dsubst_conv.
       * apply E_sym; now apply tm_eq_dsubst_conv.
-    + apply (E_trans _ _ _ abort); [| apply E_sym]; now apply E_absurd.
 Qed.

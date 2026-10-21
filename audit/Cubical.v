@@ -29,12 +29,13 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 
-From Loquat.CartesianInterval Require EqnSort Faces.
+From Loquat.CartesianInterval Require EqnSort Faces Unifiers.
 
 Print Assumptions Loquat.CartesianInterval.EqnSort.sorted_unique.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_sound.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_cover.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_equiv.
+Print Assumptions Loquat.CartesianInterval.Unifiers.face_unifier.
 
 (** * CartesianPaths (C1b) *)
 
@@ -98,7 +99,6 @@ Print Assumptions Loquat.CartesianPaths.Normalization.normalization_inst.
 From Loquat.CartesianPaths Require NormalTrees.
 
 Print Assumptions Loquat.CartesianPaths.NormalTrees.ty_eq_unifier.
-Print Assumptions Loquat.CartesianPaths.NormalTrees.face_unifier.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.face_nf.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.face_nf_ty.
 Print Assumptions Loquat.CartesianPaths.NormalTrees.branches_build.
@@ -424,7 +424,6 @@ Print Assumptions Loquat.CartesianPiSigma.Normalization.wf_ty_ocompty.
 Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization.
 Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization_ty.
 Print Assumptions Loquat.CartesianPiSigma.Normalization.normalization_inst.
-Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_unifier.
 Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_nf.
 Print Assumptions Loquat.CartesianPiSigma.NormalTrees.face_nf_ty.
 Print Assumptions Loquat.CartesianPiSigma.NormalTrees.branches_build.

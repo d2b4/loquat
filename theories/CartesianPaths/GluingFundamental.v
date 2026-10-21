@@ -70,13 +70,13 @@ Proof.
   intros HG; pose proof (env_nbe _ _ HG) as He; revert He.
   remember [] as phi eqn:Ephi; induction HG as [phi | phi Gamma A HG IH HA];
     intros He Delta xi HD Hxi; subst phi.
-  - split; [apply Normalization.sat_nil | split; [exact HD | split; [apply He |]]].
+  - split; [apply Instances.sat_nil | split; [exact HD | split; [apply He |]]].
     intros n A Hn; inversion Hn.
   - assert (Hxi' : ren_ok (fun n => xi (S n)) Gamma Delta).
     { intros n B Hn; rewrite <- ty_ren_comp; exact (Hxi _ _ (in_there _ _ _ _ Hn)). }
     pose proof (IH eq_refl (env_nbe _ _ HG) Delta _ HD Hxi') as Hg.
     pose proof (proj1 (proj2 glue_fundamental) _ _ _ HA _ _ _ _ Hg) as HT.
-    split; [apply Normalization.sat_nil | split; [exact HD | split; [apply He |]]].
+    split; [apply Instances.sat_nil | split; [exact HD | split; [apply He |]]].
     intros n B Hn; inversion Hn; subst; simpl.
     + rewrite shape_of_ren, ty_dsubst_id, ty_subst_ren; rewrite ty_dsubst_id in HT.
       apply (glue_reflect _ _ _ _ (var (xi 0)) HT).

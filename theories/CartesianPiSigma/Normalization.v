@@ -27,9 +27,6 @@ Import ListNotations.
 
 (** * The identity substitution is computable *)
 
-Lemma sat_nil rho : Instances.sat rho [].
-Proof. intros c []. Qed.
-
 Lemma osub_id Gamma : wf_ctx [] Gamma -> osub var Gamma Gamma.
 Proof.
   induction Gamma as [| A Gamma IH]; intros HG.
@@ -38,7 +35,7 @@ Proof.
     pose proof (IH HG') as Hos.
     assert (Hty : forall B, wf_ty [] Gamma B -> ocompty Gamma B).
     { intros B HB; pose proof (proj1 (proj2 fundamental_open) _ _ _ HB dvar var Gamma
-        (sat_nil _) ltac:(rewrite dctx_id; exact Hos)) as H.
+        (Instances.sat_nil _) ltac:(rewrite dctx_id; exact Hos)) as H.
       now rewrite ty_dsubst_id, ty_subst_id in H. }
     split; [exact HG |]; intros n B Hn; rewrite ty_subst_id.
     apply reflect_var; [| now apply T_var].
@@ -51,14 +48,14 @@ Corollary has_ty_ocomp Gamma t A :
   has_ty [] Gamma t A -> ocompty Gamma A /\ ocomp Gamma A t.
 Proof.
   intros H; pose proof (proj1 (proj2 (proj2 fundamental_open)) _ _ _ _ H dvar var Gamma
-    (sat_nil _) ltac:(rewrite dctx_id; exact (osub_id _ (has_ty_wf_ctx _ _ _ _ H)))) as H'.
+    (Instances.sat_nil _) ltac:(rewrite dctx_id; exact (osub_id _ (has_ty_wf_ctx _ _ _ _ H)))) as H'.
   now rewrite ty_dsubst_id, ty_subst_id, tm_dsubst_id, tm_subst_id in H'.
 Qed.
 
 Corollary wf_ty_ocompty Gamma A : wf_ty [] Gamma A -> ocompty Gamma A.
 Proof.
   intros H; pose proof (proj1 (proj2 fundamental_open) _ _ _ H dvar var Gamma
-    (sat_nil _) ltac:(rewrite dctx_id; exact (osub_id _ (wf_ty_wf_ctx _ _ _ H)))) as H'.
+    (Instances.sat_nil _) ltac:(rewrite dctx_id; exact (osub_id _ (wf_ty_wf_ctx _ _ _ H)))) as H'.
   now rewrite ty_dsubst_id, ty_subst_id in H'.
 Qed.
 
