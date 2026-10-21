@@ -171,6 +171,10 @@ From Loquat.CartesianPaths Require VcomNatural.
 Print Assumptions Loquat.CartesianPaths.VcomNatural.tube_canon_hit.
 Print Assumptions Loquat.CartesianPaths.VcomNatural.vcom_nat.
 
+From Loquat.CartesianPaths Require NbeComNatural.
+
+Print Assumptions Loquat.CartesianPaths.NbeComNatural.nat_com.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
