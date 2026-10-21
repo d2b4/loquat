@@ -32,12 +32,12 @@
 
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.Reflection, CartesianPaths.Injectivity,
-    CartesianPaths.ReadingLaws, Stdlib.
+    CartesianPaths.StageLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPaths Require Export Reflection ReadingLaws.
+From Loquat.CartesianPaths Require Export Reflection StageLaws.
 From Loquat.CartesianPaths Require Import Injectivity.
 Import ListNotations.
 

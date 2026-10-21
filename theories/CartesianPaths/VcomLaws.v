@@ -8,14 +8,14 @@
     Faces.v).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Evaluation, CartesianPaths.ReadingLaws,
+    Dependencies: CartesianPaths.Evaluation, CartesianPaths.StageLaws,
     CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
-From Loquat.CartesianPaths Require Export Evaluation ReadingLaws.
+From Loquat.CartesianPaths Require Export Evaluation StageLaws.
 Import ListNotations.
 
 (** * Kan composition respects equality *)

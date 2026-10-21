@@ -32,8 +32,8 @@ function by evaluation (`Evaluation.v`), after Hu, Jang and Pientka
   stage.
 - Readings hold Coq functions and no function extensionality is
   assumed, so readings and stages are compared pointwise
-  (`ReadingLaws.v`), and every law of evaluation holds up to that
-  (`EvalLaws.v`).
+  (`ReadingLaws.v`, `StageLaws.v`), and every law of evaluation holds
+  up to that (`EvalLaws.v`).
 - Completeness (`Completeness.v`) needs no partial equivalence: C1b-SNe
   binds no term variable, so one environment, of reflected variables,
   serves every judgment, and two values are related when their

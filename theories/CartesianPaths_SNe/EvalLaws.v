@@ -6,15 +6,15 @@
     (p. 21), whose evaluation commutes with the modal transformations of
     its domain as this one does with substitutions of dimensions.
     Departure: each law holds up to pointwise equality of stages and
-    readings (C1b's ReadingLaws.v).
+    readings (C1b's StageLaws.v).
 
     System: CartesianPaths_SNe. Layer: algorithms.
     Dependencies: CartesianPaths_SNe.Evaluation,
-    CartesianPaths.ReadingLaws.
+    CartesianPaths.StageLaws.
 
     License: MIT. *)
 
-From Loquat.CartesianPaths Require Export ReadingLaws.
+From Loquat.CartesianPaths Require Export StageLaws.
 From Loquat.CartesianPaths_SNe Require Export Evaluation.
 
 (** * Evaluation respects equality *)
