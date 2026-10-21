@@ -336,7 +336,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   OpenTypeConv OpenInstances OpenIntro OpenFundamental Normalization NormalTrees
   ClosedComputability ClosedTypes ClosedConversion Restriction ClosedKan
   ClosedKanPath ClosedKanSigma ClosedKanPi ClosedSubst ClosedIntro
-  ClosedFundamental Canonicity.
+  ClosedFundamental Canonicity Fuel.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -455,3 +455,6 @@ Print Assumptions Loquat.CartesianPiSigma.ClosedFundamental.ccomp_closed.
 Print Assumptions Loquat.CartesianPiSigma.Canonicity.canonicity.
 Print Assumptions Loquat.CartesianPiSigma.Canonicity.canonicity_disj.
 Print Assumptions Loquat.CartesianPiSigma.Canonicity.no_path_true_false.
+Print Assumptions Loquat.CartesianPiSigma.Fuel.fuel_mono.
+Print Assumptions Loquat.CartesianPiSigma.Fuel.norm_fuel_irrel.
+Print Assumptions Loquat.CartesianPiSigma.Fuel.normty_fuel_irrel.

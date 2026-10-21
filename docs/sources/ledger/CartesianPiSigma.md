@@ -84,6 +84,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |
 | `CartesianPiSigma/Domain.v` | written | Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Domain.v` and `Evaluation.v` |
 | `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |
+| `CartesianPiSigma/FuelOrder.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Domain.v` |
+| `CartesianPiSigma/Fuel.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Evaluation.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
