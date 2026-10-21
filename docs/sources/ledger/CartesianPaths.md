@@ -73,6 +73,10 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/VcomNatural.v` | written | VcomTyping.v and NbeTypeNatural.v, extended to naturality of `vcom` on readings; no source |
 | `CartesianPaths/NbeComNatural.v` | written | NbeCom.v and VcomNatural.v, extended to naturality of composition in the model; no source |
 | `CartesianPaths/NbeEnv.v` | written | NbeModel.v and NbeNatural.v, extended to environments under a further cofibration, a further variable and the stage of a composition's direction; no source |
+| `CartesianPaths/NbeSemantic.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29): the semantic judgments under cofibration hypotheses, with values and types natural, and the rules for variables, booleans, conversion and equivalence |
+| `CartesianPaths/NbeSemCof.v` | written | NbeSemantic.v, extended to the rules for absurd hypotheses and splits; no source |
+| `CartesianPaths/NbeSemPaths.v` | written | CartesianPaths_SNe's Completeness.v (as NbeSemantic.v), its cases for path types, under cofibration hypotheses |
+| `CartesianPaths/NbeSemIf.v` | written | CartesianPaths_SNe's Completeness.v (as NbeSemantic.v), its cases for `if`, with the motive read at a variable |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

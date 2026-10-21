@@ -184,6 +184,22 @@ Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_natural_econs.
 Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_good_dup.
 Print Assumptions Loquat.CartesianPaths.NbeEnv.nbe_natural_dup.
 
+From Loquat.CartesianPaths Require NbeSemantic NbeSemCof NbeSemPaths NbeSemIf.
+
+Print Assumptions Loquat.CartesianPaths.NbeSemantic.rwf_shape.
+Print Assumptions Loquat.CartesianPaths.NbeSemantic.fund_T_conv.
+Print Assumptions Loquat.CartesianPaths.NbeSemantic.fund_E_conv.
+Print Assumptions Loquat.CartesianPaths.NbeSemCof.fund_T_split.
+Print Assumptions Loquat.CartesianPaths.NbeSemCof.fund_TE_split.
+Print Assumptions Loquat.CartesianPaths.NbeSemCof.fund_E_split_r.
+Print Assumptions Loquat.CartesianPaths.NbeSemCof.fund_E_split.
+Print Assumptions Loquat.CartesianPaths.NbeSemPaths.fund_TE_path.
+Print Assumptions Loquat.CartesianPaths.NbeSemPaths.fund_T_plam.
+Print Assumptions Loquat.CartesianPaths.NbeSemPaths.fund_E_papp.
+Print Assumptions Loquat.CartesianPaths.NbeSemIf.nbe_env_motive.
+Print Assumptions Loquat.CartesianPaths.NbeSemIf.fund_T_if.
+Print Assumptions Loquat.CartesianPaths.NbeSemIf.fund_E_if.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
