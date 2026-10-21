@@ -332,7 +332,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   Substitution SubjectReduction ModelCom Consistency Injectivity NormalForms
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
-  OpenKanPath.
+  OpenKanPath OpenKanSigma.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -390,3 +390,6 @@ Print Assumptions Loquat.CartesianPiSigma.OpenKan.com_bool_nf.
 Print Assumptions Loquat.CartesianPiSigma.OpenKan.kan_comp_bool.
 Print Assumptions Loquat.CartesianPiSigma.OpenKanPath.com_path_tube_ocomp.
 Print Assumptions Loquat.CartesianPiSigma.OpenKanPath.kan_comp_path.
+Print Assumptions Loquat.CartesianPiSigma.OpenKanSigma.ocomp_fill.
+Print Assumptions Loquat.CartesianPiSigma.OpenKanSigma.com_sigma_ocomp.
+Print Assumptions Loquat.CartesianPiSigma.OpenKanSigma.kan_comp_sigma.
