@@ -22,6 +22,12 @@ A cell is blocked when it needs a dependency not yet added (Flocq for
 NumFuzz) or a design decision the owner has not made. Record the block
 as a dated line in [backlog.md](backlog.md) and take the next item.
 
+**Work too large for one batch is not blocked.** Write its split into
+GOAL.md's "Current batch" and land the first part; later cycles land
+the others, in order, each leaving `make verify` green. A cell is
+blocked only for the two reasons above: a missing dependency, or an
+owner decision not yet made (owner decision of 2026-10-21).
+
 **Choosing a technique.** Each system chooses its own technique
 ([`../vision.md`](../vision.md), "Discovery over uniformity"). When a
 batch uses a technique the collection has not used, or drops one that

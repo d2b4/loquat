@@ -337,8 +337,8 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   ClosedComputability ClosedTypes ClosedConversion Restriction ClosedKan
   ClosedKanPath ClosedKanSigma ClosedKanPi ClosedSubst ClosedIntro
   ClosedFundamental Canonicity Fuel ReadingLaws EvalRen StageLaws EvalStageExt
-  EvalStage Similarity EvalSimilar Computations NbePer NbeCtx
-  NbeRegular NbePerExt NbePerRen NbeCofinal.
+  EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
+  NbeRegular.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -483,16 +483,12 @@ Print Assumptions Loquat.CartesianPiSigma.Computations.cle_app.
 Print Assumptions Loquat.CartesianPiSigma.Computations.readback_cle.
 Print Assumptions Loquat.CartesianPiSigma.Computations.readback_ty_cle.
 Print Assumptions Loquat.CartesianPiSigma.Computations.readback_comp_unique.
-Print Assumptions Loquat.CartesianPiSigma.NbePer.cteq_claws.
+Print Assumptions Loquat.CartesianPiSigma.NbePerLaws.cteq_laws_hold.
+Print Assumptions Loquat.CartesianPiSigma.NbePerLaws.cteq_claws.
+Print Assumptions Loquat.CartesianPiSigma.NbePerLaws.cteq_sym.
+Print Assumptions Loquat.CartesianPiSigma.NbePerLaws.cteq_trans.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cper_sym.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cper_trans.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cper_teq.
-Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cteq_sym.
-Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cteq_trans.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cenv_per_sym.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cenv_per_trans.
-Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cper_ext.
-Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cteq_ext.
-Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cper_shift.
-Print Assumptions Loquat.CartesianPiSigma.NbePerRen.cper_ren.
-Print Assumptions Loquat.CartesianPiSigma.NbeCofinal.cper_cle.

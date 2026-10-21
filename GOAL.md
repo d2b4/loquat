@@ -21,4 +21,28 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+C1c (`CartesianPiSigma/`), Dec (absent): the redesign of the
+completeness relations, by owner decision of 2026-10-21 (relayed by
+another session), in parts landed one per batch. (r1) has landed:
+`NbePer.v` defines `cper` and `cteq` as one fixpoint, with the clause
+at Σ on neutral readings (`cne_env`) and `cteq` at Σ Kripke in
+renamings and stages; `NbePerLaws.v` proves their laws together
+(`cteq_laws_hold`). Next:
+
+- (r2) restore `NbePerExt.v`, `NbePerRen.v` and `NbeCofinal.v` from
+  8a060ba (`git show 8a060ba:<path>`), with their ledger rows and their
+  lines in `audit/Cubical.v`, each carrying the clause at Σ and the
+  Kripke conjuncts of `cteq` at Σ: laws of `cne_env` under `comp_eq`,
+  shifting, renaming and the cofinal order (it is regular when its
+  computation is: `rrel` on neutrals relates their environments), and
+  `cteq_ext`, `cteq_ren` and a `cteq` law for the cofinal order, each
+  proved with its `cper` law in one induction on the type. If one
+  batch cannot hold all three, restore them one per batch, in that
+  order.
+- (r3) one induction on the type for reflection with the gluing law,
+  readback and type readback; then C1c's Dec.
+
+Sources: none adapted; written here, following Abel's habilitation
+thesis (§4.4, p. 46), as the files' headers say. Why: the owner
+unblocked C1c's Dec along the route of the backlog line of
+2026-10-21; the gluing law of (r3) fails at Σ without the new clause.

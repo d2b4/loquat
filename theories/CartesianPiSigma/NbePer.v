@@ -1,9 +1,8 @@
 (** The relations of C1c's completeness model on computations, by
     recursion on types: [cper], a relation on the computations of one
     type closure (a type, an environment of computations and a stage),
-    and [cteq], an equality of type closures; at a closure equal to
-    some closure, [cper] is a partial equivalence, the same as at that
-    closure.
+    and [cteq], an equality of type closures, defined together. Their
+    laws are in NbePerLaws.v.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
@@ -22,8 +21,13 @@
     - Π is Kripke over renamings of term variables and stages, the
       binders that readback passes; a path relates at every stage and
       dimension, and at [0] and [1] to its type's endpoints. Σ relates
-      the projections. A function's family is read at the left argument,
-      as Abel's [Π A F] reads [F(a)].
+      the projections, and asks of a neutral reading of either side
+      that its family be equal to [B]'s, so that reflection can glue
+      second projections whose first projections are read at later
+      stages (decided 2026-10-21; backlog). The equality of Σ closures
+      is then Kripke too, so that this clause moves between equal
+      closures (NbePerLaws.v). A function's family is read at the left argument, as
+      Abel's [Π A F] reads [F(a)].
     - Related computations are regular, reading pointwise equal stages
       alike, since stages compose only up to pointwise equality, and
       monotone in the fuel, since a neutral path's endpoint is read
@@ -61,8 +65,20 @@ Proof. intros Hc H. exists m; intros m' Hm. eapply rnfo_le; [apply Hc, Hm | exac
     evaluation's values do. *)
 Definition creg (c : comp) : Prop := cmono c /\ forall m, vrel (c m) (c m).
 
+(** The environment of the neutral readings of [c] at the stage [σ],
+    fuel by fuel: at a fuel where [c] reads as a reflected neutral, the
+    neutral's environment, and [vbot] elsewhere. *)
+Definition cne_env (c : comp) (sigma : stage) : cenv :=
+  fun k m => match c m sigma with RNe _ rho _ _ => rho k | _ => vbot end.
+
 (** [cper A ρ δ c c']: [c] and [c'] are equal at [A]'s instance under
-    [ρ] and [δ]; both are regular. *)
+    [ρ] and [δ]; both are regular. [cteq A ρ δ A' ρ' δ']: the closures
+    are equal types; a family is asked to respect [cper] at the left
+    closure, as Abel's [F ∈ A → Per]. At [Σ A B], a neutral reading of
+    either side, at every renaming and stage, reflects at a family
+    equal to [B]'s instance at related first projections: [csnd] reads
+    a neutral's family at first projections read at later stages, and
+    reflection needs that family to be [B]'s. *)
 Fixpoint cper (A : ty) (rho : cenv) (delta : stage) (c c' : comp) {struct A} : Prop :=
   creg c /\ creg c' /\
   match A with
@@ -74,7 +90,12 @@ Fixpoint cper (A : ty) (rho : cenv) (delta : stage) (c c' : comp) {struct A} : P
           (capp (cren xi (comp_shift sigma c)) a) (capp (cren xi (comp_shift sigma c')) a')
   | TSigma A B =>
       cper A rho delta (cfst c) (cfst c') /\
-      cper B (ccons (cfst c) rho) delta (csnd c) (csnd c')
+      cper B (ccons (cfst c) rho) delta (csnd c) (csnd c') /\
+      forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+        d m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
+        forall a a', cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
+        cteq B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
+          B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1
   | TPath A a0 a1 =>
       (forall sigma r,
          cper A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
@@ -83,12 +104,8 @@ Fixpoint cper (A : ty) (rho : cenv) (delta : stage) (c c' : comp) {struct A} : P
       cper A rho (dscons d0 delta) (cpapp c' d0) (ceval a0 rho delta) /\
       cper A rho (dscons d1 delta) (cpapp c d1) (ceval a1 rho delta) /\
       cper A rho (dscons d1 delta) (cpapp c' d1) (ceval a1 rho delta)
-  end.
-
-(** [cteq A ρ δ A' ρ' δ']: the closures are equal types. A family is
-    asked to respect [cper] at the left closure, as Abel's [F ∈ A →
-    Per]. *)
-Fixpoint cteq (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
+  end
+with cteq (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
   (delta' : stage) {struct A} : Prop :=
   match A, A' with
   | TBool, TBool => True
@@ -103,7 +120,14 @@ Fixpoint cteq (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
   | TSigma A B, TSigma A' B' =>
       cteq A rho delta A' rho' delta' /\
       (forall a a', cper A rho delta a a' ->
-         cteq B (ccons a rho) delta B' (ccons a' rho') delta')
+         cteq B (ccons a rho) delta B' (ccons a' rho') delta') /\
+      (forall xi sigma,
+         cteq A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+           A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta')) /\
+      (forall xi sigma a a',
+         cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
+         cteq B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
+           B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta'))
   | TPath A a0 a1, TPath A' a0' a1' =>
       (forall sigma r,
          cteq A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
@@ -114,133 +138,6 @@ Fixpoint cteq (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
       cper A rho (dscons d1 delta) (ceval a1 rho delta) (ceval a1' rho' delta')
   | _, _ => False
   end.
-
-(** * The partial-equivalence laws *)
-
-(** At a closure equal to another, [cper] is the other's relation, and
-    a partial equivalence. *)
-Definition claws (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
-  (delta' : stage) : Prop :=
-  (forall c c', cper A rho delta c c' <-> cper A' rho' delta' c c') /\
-  (forall c c', cper A rho delta c c' -> cper A rho delta c' c) /\
-  (forall c c' c'', cper A rho delta c c' -> cper A rho delta c' c'' ->
-     cper A rho delta c c'').
-
-(** Two closures equal to a third have the same relation. *)
-Lemma claws_move B rho1 delta1 rho2 delta2 B' rho' delta' :
-  (forall rho delta, cteq B rho delta B' rho' delta' -> claws B rho delta B' rho' delta') ->
-  cteq B rho1 delta1 B' rho' delta' -> cteq B rho2 delta2 B' rho' delta' ->
-  forall c c', cper B rho1 delta1 c c' <-> cper B rho2 delta2 c c'.
-Proof.
-  intros L H1 H2 c c'. rewrite (proj1 (L _ _ H1)), (proj1 (L _ _ H2)). reflexivity.
-Qed.
-
-Lemma claws_refl A rho delta A' rho' delta' c c' :
-  claws A rho delta A' rho' delta' -> cper A rho delta c c' -> cper A rho delta c c.
-Proof. intros (_ & S & T) H. eapply T; [exact H | apply S, H]. Qed.
-
-Theorem cteq_claws A : forall rho delta A' rho' delta',
-  cteq A rho delta A' rho' delta' -> claws A rho delta A' rho' delta'.
-Proof.
-  induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1];
-    intros rho delta A' rho' delta' H;
-    destruct A' as [| A' B' | A' B' | A' a0' a1']; try contradiction H.
-  - split; [reflexivity | split].
-    + intros c c' (R & R' & Hc). split; [exact R' | split; [exact R |]].
-      intros sigma. destruct (Hc sigma) as (t & H1 & H2).
-      exists t; split; assumption.
-    + intros c c' c'' (R & _ & H1) (_ & R'' & H2).
-      split; [exact R | split; [exact R'' |]].
-      intros sigma.
-      destruct (H1 sigma) as (t & Ha & Hb), (H2 sigma) as (t' & Hb' & Hc).
-      rewrite (cnf_unique _ _ _ _ Hb Hb') in Ha. exists t'; split; assumption.
-  - destruct H as (HA & HB).
-    assert (LA : forall xi sigma,
-      claws A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-        A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))
-      by (intros; apply IHA, HA).
-    assert (LB : forall xi sigma a a',
-      cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
-      claws B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
-        B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta'))
-      by (intros; apply IHB, HB; assumption).
-    assert (RA : forall xi sigma a a',
-      cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
-      cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a)
-      by (intros xi sigma a a'; apply claws_refl with (1 := LA xi sigma)).
-    split; [split | split].
-    + intros (R & R' & Hf). split; [exact R | split; [exact R' |]].
-      intros xi sigma a a' Ha.
-      pose proof (proj2 (proj1 (LA xi sigma) a a') Ha) as Ha0.
-      apply (proj1 (LB xi sigma a a (RA _ _ _ _ Ha0))), Hf, Ha0.
-    + intros (R & R' & Hf). split; [exact R | split; [exact R' |]].
-      intros xi sigma a a' Ha.
-      pose proof (RA _ _ _ _ Ha) as Haa.
-      apply (proj1 (LB xi sigma a a Haa)), Hf, (proj1 (LA xi sigma)), Ha.
-    + (* [f' a] and [f a'] relate at [B] read at [a'], which is [B] read
-         at [a], since both equal [B'] read at [a]. *)
-      intros f f' (R & R' & Hf). split; [exact R' | split; [exact R |]].
-      intros xi sigma a a' Ha.
-      pose proof (proj1 (proj2 (LA xi sigma)) _ _ Ha) as Ha'.
-      pose proof (proj1 (proj2 (LB _ _ _ _ Ha')) _ _ (Hf xi sigma a' a Ha')) as E.
-      refine (proj1 (claws_move _ _ _ _ _ _ _ _ (fun r d => IHB r d _ _ _)
-        (HB _ _ _ _ Ha') (HB _ _ _ _ (RA _ _ _ _ Ha)) _ _) E).
-    + intros f f' f'' (R & _ & H1) (_ & R'' & H2).
-      split; [exact R | split; [exact R'' |]].
-      intros xi sigma a a' Ha.
-      eapply (proj2 (proj2 (LB _ _ _ _ (RA _ _ _ _ Ha))));
-        [apply H1, (RA _ _ _ _ Ha) | apply H2, Ha].
-  - destruct H as (HA & HB).
-    pose proof (IHA _ _ _ _ _ HA) as LA.
-    assert (RA : forall a a', cper A rho delta a a' -> cper A rho delta a a)
-      by (intros a a'; apply claws_refl with (1 := LA)).
-    assert (MB : forall a1 a2 a', cper A rho delta a1 a' -> cper A rho delta a2 a' ->
-      forall c c', cper B (ccons a1 rho) delta c c' <-> cper B (ccons a2 rho) delta c c')
-      by (intros a1 a2 a' H1 H2; exact (claws_move _ _ _ _ _ _ _ _
-            (fun r d => IHB r d _ _ _) (HB _ _ H1) (HB _ _ H2))).
-    split; [split | split].
-    + intros (R & R' & H1 & H2). split; [exact R | split; [exact R' |]].
-      split; [apply LA, H1 |].
-      apply (proj1 (IHB _ _ _ _ _ (HB _ _ (RA _ _ H1)))), H2.
-    + intros (R & R' & H1 & H2). split; [exact R | split; [exact R' |]].
-      apply (proj1 LA) in H1. split; [exact H1 |].
-      apply (proj1 (IHB _ _ _ _ _ (HB _ _ (RA _ _ H1)))), H2.
-    + intros c c' (R & R' & H1 & H2). split; [exact R' | split; [exact R |]].
-      pose proof (proj1 (proj2 LA) _ _ H1) as H1'.
-      split; [exact H1' |].
-      apply (MB _ _ _ H1 (RA _ _ H1')).
-      apply (proj1 (proj2 (IHB _ _ _ _ _ (HB _ _ H1)))), H2.
-    + intros c c' c'' (R & _ & H1 & H2) (_ & R'' & H3 & H4).
-      split; [exact R | split; [exact R'' |]].
-      split; [eapply (proj2 (proj2 LA)); eassumption |].
-      apply (MB _ _ _ H1 (RA _ _ (proj1 (proj2 LA) _ _ H1))) in H4.
-      eapply (proj2 (proj2 (IHB _ _ _ _ _ (HB _ _ (RA _ _ H1))))); eassumption.
-  - destruct H as (HS & H0 & H1 & Q0 & Q1).
-    pose proof (IHA _ _ _ _ _ H0) as (L0 & S0 & T0).
-    pose proof (IHA _ _ _ _ _ H1) as (L1 & S1 & T1).
-    assert (LS : forall sigma r,
-      claws A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
-        A' (cenv_shift sigma rho') (dscons r (dcomp sigma delta')))
-      by (intros; apply IHA, HS).
-    split; [split | split].
-    + intros (R & R' & P & E0 & E0' & E1 & E1').
-      split; [exact R | split; [exact R' |]].
-      split; [intros sigma r; apply (proj1 (LS sigma r)), P |].
-      repeat split; apply L0 + apply L1; eapply T0 + eapply T1; eassumption.
-    + intros (R & R' & P & E0 & E0' & E1 & E1').
-      split; [exact R | split; [exact R' |]].
-      split; [intros sigma r; apply (proj1 (LS sigma r)), P |].
-      repeat split; (eapply T0; [apply L0; eassumption | apply S0, Q0])
-        + (eapply T1; [apply L1; eassumption | apply S1, Q1]).
-    + intros c c' (R & R' & P & E0 & E0' & E1 & E1').
-      split; [exact R' | split; [exact R |]].
-      split; [intros sigma r; apply (proj1 (proj2 (LS sigma r))), P |].
-      repeat split; assumption.
-    + intros c c' c'' (R & _ & P & E0 & E0' & E1 & E1') (_ & R'' & P' & F0 & F0' & F1 & F1').
-      split; [exact R | split; [exact R'' |]].
-      split; [intros sigma r; eapply (proj2 (proj2 (LS sigma r))); [apply P | apply P'] |].
-      repeat split; assumption.
-Qed.
 
 (** * Examples *)
 
@@ -256,3 +153,9 @@ Qed.
 (** The closure of [bool → bool] is equal to itself. *)
 Example cteq_pi_bool rho delta : cteq (TPi TBool TBool) rho delta (TPi TBool TBool) rho delta.
 Proof. split; intros; exact I. Qed.
+
+(** The closure of [bool × bool] is equal to itself, at every renaming
+    and stage. *)
+Example cteq_sigma_bool rho delta :
+  cteq (TSigma TBool TBool) rho delta (TSigma TBool TBool) rho delta.
+Proof. repeat split; intros; exact I. Qed.

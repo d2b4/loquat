@@ -163,8 +163,8 @@ Notes.
   runs its bound term in place, without Fig. 3's reassociation
   (decided 2026-10-20 by the batches that wrote Spec and Safe; the
   reasons are in `Typing.v`'s header).
-- NumFuzz's Dec waits on an owner decision (backlog, 2026-10-20): a
-  complete checker needs annotations the syntax lacks.
+- NumFuzz's Dec annotates injections and binders, and decides with
+  strict lower bounds (owner decision, backlog, 2026-10-21).
 - A literature search on 2026-10-17 found no mechanized soundness
   proof of Fuzz or NumFuzz, so these rows are planned as new
   mechanizations of the published paper proofs. A mechanization found

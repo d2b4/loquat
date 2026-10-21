@@ -24,19 +24,18 @@ of 2026-10-20).
   the same reason once D5's other cells are done. Neither is selected,
   and no batch builds toward a model of univalence or resizing until
   the owner chooses one.
-- 2026-10-20: NumFuzz's Dec is blocked on an owner decision. A
-  checker sound and complete for the typing of `NumFuzz/Typing.v`
-  needs the type of each injection's other summand, which the syntax
-  does not carry (the paper's algorithmic rule for `inl`, arXiv
-  2405.04612v2, Fig. 10, p. 26, leaves it unexplained), and the types
-  of let-bound and case-bound variables, whose monad grades can be
-  constrained by their uses, so that taking the least grades is not
-  complete; the `s > 0` premises of Let and Case also leave
-  sensitivities with an infimum that no derivation attains. The paper
-  proves only the soundness of its algorithm (Theorem 6.3, p. 27).
-  Options: annotate injections and binders, as `lam` is, and decide
-  with strict lower bounds; or a checker proved sound only, leaving Dec
-  partial.
+- 2026-10-21: owner decision (passed on by another session working
+  for the owner), settling the NumFuzz line of 2026-10-20: NumFuzz's
+  Dec annotates injections and binders, as `lam` already is, and
+  decides with strict lower bounds, for a checker sound and complete
+  for the annotated typing. Why: without annotations a complete checker
+  for `NumFuzz/Typing.v` needs each injection's other summand and the
+  types of let-bound and case-bound variables, whose least grades are
+  not complete, and the `s > 0` premises of Let and Case leave
+  sensitivities with an infimum that no derivation attains; the paper
+  proves only its algorithm's soundness (arXiv 2405.04612v2, Theorem
+  6.3, p. 27). The cell is no longer blocked and is ranked by map
+  order.
 - 2026-10-19: owner decision (passed on by another session working
   for the owner), settling the two NumFuzz lines of 2026-10-18: do not
   use Flocq. The NumFuzz row is unblocked and builds its own model of
@@ -234,25 +233,22 @@ of 2026-10-20).
   each conjunct in turn and may take one whose conclusion unifies but
   whose premise is not `P`; the error then names the later step. Name
   the conjunct: `apply (proj1 (H x)), P`.
-- 2026-10-21: C1c's Dec waits on a redesign of the completeness
-  relations of `NbePer.v`; no batch could be planned before it. A path
-  neutral applied at a variable `j` is a neutral where `j` is a
-  variable and its type's endpoint where `j` is `0` or `1`, so
+- 2026-10-21: C1c's Dec goes through a redesign of the completeness
+  relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
+  another session working for the owner), in parts tracked in GOAL.md's
+  "Current batch". Left to do: (r2) restore `NbePerExt.v`,
+  `NbePerRen.v` and `NbeCofinal.v` from 8a060ba, each carrying the
+  clause at Σ (with laws of `cne_env` under pointwise equality,
+  shifting, renaming and the cofinal order, and `cteq_ext`, `cteq_ren`
+  and a `cteq` law for the cofinal order, each proved with its `cper`
+  law in one induction); (r3) one induction on the type for reflection
+  with the gluing law, readback and type readback, then Dec. Why the
+  clause: a path neutral applied at a variable `j` is a neutral where
+  `j` is a variable and its type's endpoint where `j` is `0` or `1`, so
   reflection takes computations that are, at each stage, a neutral
   reflected at a closure equal to the expected one, or related from
-  that stage on (stages closed upward). Its endpoint clause then needs
-  a gluing law: related where the neutral is unstable, and equal
-  reading by reading to the endpoint's value elsewhere, implies
-  related. Every elimination but `csnd` reads one stage, so the law
-  holds for them; `csnd` reads the first projection at later stages,
+  that stage on, and needs a gluing law. Every elimination but `csnd`
+  reads one stage; `csnd` reads the first projection at later stages,
   where the two sides are only related, so the two second projections
-  are neutrals reflected at different closures, and `cper` as it
-  stands says nothing of a neutral's closure. Proposed route: define
-  `cper` and `cteq` as one fixpoint on the type, and add to `cper` at
-  `Σ A B` that a neutral reading of the computation, at any stage,
-  reflects at a family equal (`cteq`) to `B` read at related first
-  projections; prove the PER laws, `cteq_sym` and `cteq_trans`
-  together; then one induction on the type for reflection with the
-  gluing law, readback and type readback. The other files built on
-  `cper` (`NbePerExt.v`, `NbePerRen.v`, `NbeCofinal.v`, `NbeCtx.v`)
-  must then preserve the new clause.
+  are neutrals reflected at different closures, which the clause makes
+  equal.
