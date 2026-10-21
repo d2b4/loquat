@@ -62,6 +62,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1b's `OpenKan.v` |
 | `CartesianPiSigma/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445) |
 | `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v` |
+| `CartesianPiSigma/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451), equality reflection for dimensions §2.5 (pp. 440–441); C1c's `DimConv.v` and `CtxConv.v` |
+| `CartesianPiSigma/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

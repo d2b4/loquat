@@ -13,9 +13,10 @@
     through [tm_eq_or], and the rules that hold under inconsistent
     cofibrations make the exception. Departure: the families of Π and
     Σ types are compared at each typed argument, not under the binder,
-    since C1c has no lemma that an equality presupposes the typing of
-    its sides, which the symmetry of an equality under the binder would
-    need to convert its context.
+    since the lemma that an equality presupposes the typing of its
+    sides, which the symmetry of an equality under the binder would
+    need to convert its context, is proved from this file
+    (Presupposition.v).
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
     Dependencies: CartesianPiSigma.Substitution,

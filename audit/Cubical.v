@@ -332,7 +332,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   Substitution SubjectReduction ModelCom Consistency Injectivity NormalForms
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
-  OpenKanPath OpenKanSigma OpenKanPi.
+  OpenKanPath OpenKanSigma OpenKanPi TypingInversion Presupposition.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -397,3 +397,15 @@ Print Assumptions Loquat.CartesianPiSigma.OpenKanPi.ocomp_coe.
 Print Assumptions Loquat.CartesianPiSigma.OpenKanPi.com_pi_app_ocomp.
 Print Assumptions Loquat.CartesianPiSigma.OpenKanPi.kan_comp_pi.
 Print Assumptions Loquat.CartesianPiSigma.OpenKanPi.ocomp_com.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.ty_eq_dim.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.tm_eq_dim.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.if_inv.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.com_inv.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.split_inv.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.wf_ty_binder.
+Print Assumptions Loquat.CartesianPiSigma.TypingInversion.has_ty_binder.
+Print Assumptions Loquat.CartesianPiSigma.Presupposition.judg_wf_ctx.
+Print Assumptions Loquat.CartesianPiSigma.Presupposition.judg_presup.
+Print Assumptions Loquat.CartesianPiSigma.Presupposition.has_ty_wf_ty.
+Print Assumptions Loquat.CartesianPiSigma.Presupposition.ty_eq_wf_ty.
+Print Assumptions Loquat.CartesianPiSigma.Presupposition.tm_eq_has_ty.

@@ -1,0 +1,395 @@
+(** Presupposition of C1c's judgments: every judgment presupposes its
+    context; a typed term, its type; an equality of types, both types;
+    and an equality of terms, its type and the typing of both sides.
+    The rules of equality type only their left sides, so the right
+    side of each is typed here, rule by rule: the congruences by
+    conversion, through the inversions and the equality of instances at
+    equal dimensions of TypingInversion.v, and the computation rules
+    by the typing of their reducts (ComPiSigmaTyping.v and
+    ComPathTyping.v for [com]).
+
+    Source: Written here, for the rules of Angiuli, Brunerie, Coquand,
+    Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
+    cubical type theory, Mathematical Structures in Computer Science 31,
+    2021, published version, §§2.1–2.10 and 2.13 (pp. 435–451), which
+    presents judgments whose presuppositions hold by construction. The typing of
+    the body of a path abstraction is carried through conversions
+    inside the induction, since under inconsistent cofibrations its
+    type need not be a path type.
+
+    System: CartesianPiSigma. Layer: syntactic metatheory.
+    Dependencies: CartesianPiSigma.TypingInversion,
+    CartesianPiSigma.ComPiSigmaTyping, CartesianPiSigma.ComPathTyping,
+    CartesianPiSigma.Injectivity, CartesianPiSigma.Functionality,
+    CartesianPiSigma.CtxConv, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianPiSigma Require Export TypingInversion ComPiSigmaTyping ComPathTyping.
+From Loquat.CartesianPiSigma Require Import Injectivity Functionality CtxConv.
+Import ListNotations.
+
+(** * Contexts *)
+
+Lemma judg_wf_ctx :
+  (forall phi Gamma, wf_ctx phi Gamma -> wf_ctx phi Gamma) /\
+  (forall phi Gamma A, wf_ty phi Gamma A -> wf_ctx phi Gamma) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A -> wf_ctx phi Gamma) /\
+  (forall phi Gamma A B, ty_eq phi Gamma A B -> wf_ctx phi Gamma) /\
+  (forall phi Gamma t u A, tm_eq phi Gamma t u A -> wf_ctx phi Gamma).
+Proof. apply judg_mut; intros; auto using C_nil, C_cons. Qed.
+
+Corollary wf_ty_wf_ctx phi Gamma A : wf_ty phi Gamma A -> wf_ctx phi Gamma.
+Proof. apply judg_wf_ctx. Qed.
+
+Corollary has_ty_wf_ctx phi Gamma t A : has_ty phi Gamma t A -> wf_ctx phi Gamma.
+Proof. apply judg_wf_ctx. Qed.
+
+(** * Moving between cofibrations *)
+
+Lemma cof_le_swap phi a a' : entails (a' :: phi) a -> cof_le (a' :: phi) (a :: phi).
+Proof. intros H c [<- | Hc]; [exact H | apply Entailment.E_hyp; now right]. Qed.
+
+Lemma cof_le_swap_shift phi a a' :
+  entails (a' :: phi) a -> cof_le (cshift a' :: cshift_ctx phi) (cshift a :: cshift_ctx phi).
+Proof. intros H; apply cof_le_swap, (entails_shift _ _ H). Qed.
+
+Lemma cof_le_cons_r phi a : cof_le (a :: phi) phi.
+Proof. apply cof_le_incl; intros c Hc; now right. Qed.
+
+(** * The body of a path abstraction *)
+
+(** [plam_typed φ Γ t X]: if [t] is a path abstraction, its body has a
+    type, which equals the line of [X] when [X] is a path type. *)
+Definition plam_typed (phi : list cof) (Gamma : list ty) (t : tm) (X : ty) : Prop :=
+  forall t0, t = plam t0 -> exists A0,
+    has_ty (cshift_ctx phi) (dshift_ctx Gamma) t0 A0 /\
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A0 /\
+    forall A a0 a1, X = TPath A a0 a1 -> ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A0 A.
+
+(** * Presupposition *)
+
+Theorem judg_presup :
+  (forall phi Gamma, wf_ctx phi Gamma -> True) /\
+  (forall phi Gamma A, wf_ty phi Gamma A -> True) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A ->
+     wf_ty phi Gamma A /\ plam_typed phi Gamma t A) /\
+  (forall phi Gamma A B, ty_eq phi Gamma A B -> wf_ty phi Gamma A /\ wf_ty phi Gamma B) /\
+  (forall phi Gamma t u A, tm_eq phi Gamma t u A ->
+     wf_ty phi Gamma A /\ has_ty phi Gamma t A /\ has_ty phi Gamma u A).
+Proof.
+  pose proof (proj1 (proj2 (proj2 (proj2 judg_cof_le)))) as Lty.
+  pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le)))) as Ltm.
+  pose proof (proj1 (proj2 (proj2 judg_cof_le))) as Lhas.
+  apply judg_mut; try (intros; exact I).
+  (* Typing: the type, and a path abstraction's body. *)
+  - (* T_var *)
+    intros phi Gamma n A HG _ Hn; split; [exact (in_ctx_wf _ _ _ _ HG Hn) | intros ? [=]].
+  - (* T_true *)
+    intros phi Gamma HG _; split; [now apply W_bool | intros ? [=]].
+  - (* T_false *)
+    intros phi Gamma HG _; split; [now apply W_bool | intros ? [=]].
+  - (* T_if *)
+    intros phi Gamma C u v1 v2 HC _ Hu _ _ _ _ _; split; [| intros ? [=]].
+    exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu) HC Hu).
+  - (* T_lam *)
+    intros phi Gamma A B t HA _ _ [HB _]; split; [now apply W_pi | intros ? [=]].
+  - (* T_app *)
+    intros phi Gamma A B t u _ [HP _] Hu _; split; [| intros ? [=]].
+    apply wf_pi_inv in HP as [_ HB].
+    exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu) HB Hu).
+  - (* T_pair *)
+    intros phi Gamma A B u v HA _ HB _ _ _ _ _; split; [now apply W_sigma | intros ? [=]].
+  - (* T_fst *)
+    intros phi Gamma A B t _ [HS _]; split; [exact (proj1 (wf_sigma_inv _ _ _ _ HS)) | intros ? [=]].
+  - (* T_snd *)
+    intros phi Gamma A B t Ht [HS _]; split; [| intros ? [=]].
+    apply wf_sigma_inv in HS as [_ HB].
+    exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Ht) HB (T_fst _ _ _ _ _ Ht)).
+  - (* T_plam *)
+    intros phi Gamma A t a0 a1 Ht [HA _] _ (_ & _ & Ha0) _ (_ & _ & Ha1).
+    split; [now apply W_path |].
+    intros t0 [= <-]; exists A; split; [exact Ht | split; [exact HA |]].
+    intros A' b0 b1 [= <- _ _]; now apply TE_refl.
+  - (* T_papp *)
+    intros phi Gamma A a0 a1 t r _ [HP _]; split; [| intros ? [=]].
+    apply wf_path_inv in HP as (HA & _); exact (wf_ty_dsubst1 _ _ _ r HA).
+  - (* T_com *)
+    intros phi Gamma A r r' a t b HA _ _ _ _ _ _ _.
+    split; [exact (wf_ty_dsubst1 _ _ _ r' HA) | intros ? [=]].
+  - (* T_abort *)
+    intros phi Gamma A _ HA _; split; [exact HA | intros ? [=]].
+  - (* T_split *)
+    intros phi Gamma A a t b u _ HA _ _ _ _ _ _ _; split; [exact HA | intros ? [=]].
+  - (* T_conv *)
+    intros phi Gamma t A B _ [_ Hpl] HAB [_ HB]; split; [exact HB |].
+    intros t0 Et; destruct (Hpl t0 Et) as (A0 & Ht0 & HA0 & HE).
+    exists A0; split; [exact Ht0 | split; [exact HA0 |]].
+    intros A' b0 b1 ->; pose proof (wf_path_inv _ _ _ _ _ HB) as (HA' & _).
+    destruct (ty_eq_inv _ _ _ _ HAB) as [Hc | Hh].
+    + apply TE_absurd; [exact (entails_shift _ _ Hc) | exact HA0 | exact HA'].
+    + destruct A as [| | | A1 c0 c1]; try (cbn in Hh; contradiction).
+      destruct Hh as (E & _); exact (TE_trans _ _ _ _ _ (HE _ _ _ eq_refl) E).
+  (* Equality of types: both sides. *)
+  - (* TE_refl *)
+    intros phi Gamma A HA _; now split.
+  - (* TE_sym *)
+    intros phi Gamma A B _ [HA HB]; now split.
+  - (* TE_trans *)
+    intros phi Gamma A B C _ [HA _] _ [_ HC]; now split.
+  - (* TE_pi *)
+    intros phi Gamma A A' B B' HA _ HAA' [_ HA'] _ [HB HB'].
+    split; [now apply W_pi |]; apply W_pi; [exact HA' |].
+    exact (wf_ty_binder _ _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA' (TE_sym _ _ _ _ HAA') _ HB').
+  - (* TE_sigma *)
+    intros phi Gamma A A' B B' HA _ HAA' [_ HA'] _ [HB HB'].
+    split; [now apply W_sigma |]; apply W_sigma; [exact HA' |].
+    exact (wf_ty_binder _ _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA' (TE_sym _ _ _ _ HAA') _ HB').
+  - (* TE_path *)
+    intros phi Gamma A A' a0 a0' a1 a1' HAA' [HA HA'] _ (_ & Ha0 & Ha0') _ (_ & Ha1 & Ha1').
+    split; [now apply W_path |]; apply W_path; [exact HA' | |].
+    + apply T_conv with (ty_dsubst1 d0 A); [exact Ha0' | exact (ty_eq_dsubst1 _ _ _ _ d0 HAA')].
+    + apply T_conv with (ty_dsubst1 d1 A); [exact Ha1' | exact (ty_eq_dsubst1 _ _ _ _ d1 HAA')].
+  - (* TE_absurd *)
+    intros phi Gamma A B _ HA _ HB _; now split.
+  - (* TE_split *)
+    intros phi Gamma A B a b _ HA _ HB _ _ _ _ _; now split.
+  (* Equality of terms: the type and both sides. *)
+  - (* E_refl *)
+    intros phi Gamma t A Ht [HA _]; now repeat split.
+  - (* E_sym *)
+    intros phi Gamma t u A _ (HA & Ht & Hu); now repeat split.
+  - (* E_trans *)
+    intros phi Gamma t u v A _ (HA & Ht & _) _ (_ & _ & Hv); now repeat split.
+  - (* E_conv *)
+    intros phi Gamma t u A B _ (_ & Ht & Hu) HAB [_ HB].
+    repeat split; [exact HB | apply T_conv with A; assumption | apply T_conv with A; assumption].
+  - (* E_if *)
+    intros phi Gamma C C' u u' v1 v1' v2 v2' HCC' [HC HC'] Hu (_ & Hu1 & Hu2)
+      _ (_ & Hv11 & Hv12) _ (_ & Hv21 & Hv22).
+    pose proof (has_ty_wf_ctx _ _ _ _ Hu1) as HG.
+    repeat split; [exact (wf_ty_subst1 _ _ _ _ _ HG HC Hu1) | now apply T_if |].
+    apply T_conv with (ty_subst1 u' C').
+    + apply T_if; [exact HC' | exact Hu2 | |].
+      * apply T_conv with (ty_subst1 ttrue C); [exact Hv12 |].
+        exact (ty_eq_subst1 _ _ _ _ _ _ HG HCC' (T_true _ _ HG)).
+      * apply T_conv with (ty_subst1 tfalse C); [exact Hv22 |].
+        exact (ty_eq_subst1 _ _ _ _ _ _ HG HCC' (T_false _ _ HG)).
+    + apply TE_trans with (ty_subst1 u C').
+      * exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HC' Hu1 Hu)).
+      * exact (TE_sym _ _ _ _ (ty_eq_subst1 _ _ _ _ _ _ HG HCC' Hu1)).
+  - (* E_lam *)
+    intros phi Gamma A B t t' HA _ _ (HB & Ht1 & Ht2).
+    repeat split; [now apply W_pi | now apply T_lam | now apply T_lam].
+  - (* E_app *)
+    intros phi Gamma A B t t' u u' _ (HP & Ht1 & Ht2) Hu (_ & Hu1 & Hu2).
+    pose proof (has_ty_wf_ctx _ _ _ _ Hu1) as HG; apply wf_pi_inv in HP as [_ HB].
+    repeat split; [exact (wf_ty_subst1 _ _ _ _ _ HG HB Hu1) | eapply T_app; eassumption |].
+    apply T_conv with (ty_subst1 u' B); [eapply T_app; eassumption |].
+    exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HB Hu1 Hu)).
+  - (* E_pair *)
+    intros phi Gamma A B u u' v v' HA _ HB _ Hu (_ & Hu1 & Hu2) _ (_ & Hv1 & Hv2).
+    pose proof (has_ty_wf_ctx _ _ _ _ Hu1) as HG.
+    repeat split; [now apply W_sigma | now apply T_pair |].
+    apply T_pair; [exact HA | exact HB | exact Hu2 |].
+    apply T_conv with (ty_subst1 u B); [exact Hv2 |].
+    exact (ty_eq_subst1_arg _ _ _ _ _ _ HG HB Hu1 Hu).
+  - (* E_fst *)
+    intros phi Gamma A B t t' _ (HS & Ht1 & Ht2).
+    repeat split; [exact (proj1 (wf_sigma_inv _ _ _ _ HS)) | eapply T_fst; eassumption
+      | eapply T_fst; eassumption].
+  - (* E_snd *)
+    intros phi Gamma A B t t' Ht (HS & Ht1 & Ht2).
+    pose proof (has_ty_wf_ctx _ _ _ _ Ht1) as HG; apply wf_sigma_inv in HS as [_ HB].
+    repeat split;
+      [exact (wf_ty_subst1 _ _ _ _ _ HG HB (T_fst _ _ _ _ _ Ht1)) | eapply T_snd; eassumption |].
+    apply T_conv with (ty_subst1 (fst t') B); [eapply T_snd; eassumption |].
+    exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HB (T_fst _ _ _ _ _ Ht1)
+                             (E_fst _ _ _ _ _ _ Ht))).
+  - (* E_plam *)
+    intros phi Gamma A t t' a0 a1 Hp [HP _] Ht (_ & _ & Ht2).
+    repeat split; [exact HP | exact Hp |]; apply T_plam; [exact Ht2 | |].
+    + apply E_trans with (tm_dsubst1 d0 t);
+        [exact (E_sym _ _ _ _ _ (tm_eq_dsubst1 _ _ _ _ _ d0 Ht)) |].
+      exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ (E_path_beta _ _ _ _ _ _ d0 Hp))
+               (E_papp0 _ _ _ _ _ _ Hp)).
+    + apply E_trans with (tm_dsubst1 d1 t);
+        [exact (E_sym _ _ _ _ _ (tm_eq_dsubst1 _ _ _ _ _ d1 Ht)) |].
+      exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ (E_path_beta _ _ _ _ _ _ d1 Hp))
+               (E_papp1 _ _ _ _ _ _ Hp)).
+  - (* E_papp *)
+    intros phi Gamma A a0 a1 t t' r r' _ (HP & Ht1 & Ht2) Hr.
+    apply wf_path_inv in HP as (HA & _).
+    repeat split; [exact (wf_ty_dsubst1 _ _ _ r HA) | eapply T_papp; exact Ht1 |].
+    apply T_conv with (ty_dsubst1 r' A); [eapply T_papp; exact Ht2 |].
+    exact (TE_sym _ _ _ _ (ty_eq_dim _ _ _ _ Hr _ HA)).
+  - (* E_com *)
+    intros phi Gamma A A' r r1 r' r1' a a' t t' b b' Hc [HAr' _] HAA' [_ HA']
+      Hrr1 Hrr1' Haa' Ha'a Ht (_ & _ & Ht2) Hb (_ & _ & Hb2).
+    destruct (com_inv _ _ _ _ _ _ _ _ _ Hc) as (HA & _ & _ & Htb).
+    repeat split; [exact HAr' | exact Hc |].
+    (* At [r] the line [A'] at [r1] is the line [A]. *)
+    assert (Hr : ty_eq phi Gamma (ty_dsubst1 r A) (ty_dsubst1 r1 A'))
+      by exact (TE_trans _ _ _ _ _ (ty_eq_dsubst1 _ _ _ _ r HAA') (ty_eq_dim _ _ _ _ Hrr1 _ HA')).
+    apply T_conv with (ty_dsubst1 r1' A').
+    + apply T_com; [exact HA' | | |].
+      * apply T_conv with A; [exact (Lhas _ _ _ _ Ht2 _ (cof_le_swap_shift _ _ _ Ha'a)) |].
+        exact (Lty _ _ _ _ HAA' _ (cof_le_cons_r _ _)).
+      * exact (T_conv _ _ _ _ _ Hb2 Hr).
+      * (* The tube at [r1] is the base: [t'] at [r1] is [t'] at [r], which
+           is [t] at [r], which is [b] and so [b']. *)
+        apply (Ltm (a :: phi)); [| exact (cof_le_swap _ _ _ Ha'a)].
+        apply E_conv with (ty_dsubst1 r A);
+          [| exact (Lty _ _ _ _ Hr _ (cof_le_cons_r _ _))].
+        apply E_trans with (tm_dsubst1 r t');
+          [apply E_sym, (tm_eq_dim _ _ _ _ (entails_le _ _ _ Hrr1 (cof_le_cons_r _ _)) _ _ Ht2) |].
+        apply E_trans with (tm_dsubst1 r t); [exact (E_sym _ _ _ _ _ (tm_eq_dsubst1 (a :: phi) _ _ _ _ r Ht)) |].
+        apply E_trans with b; [exact Htb | exact (Ltm _ _ _ _ _ Hb _ (cof_le_cons_r _ _))].
+    + apply TE_trans with (ty_dsubst1 r' A');
+        [exact (TE_sym _ _ _ _ (ty_eq_dim _ _ _ _ Hrr1' _ HA')) |].
+      exact (TE_sym _ _ _ _ (ty_eq_dsubst1 _ _ _ _ r' HAA')).
+  - (* E_split *)
+    intros phi Gamma A a a' t t' b b' u u' Hs [HA _] Haa' Ha'a Hbb' Hb'b Ht (_ & _ & Ht2)
+      Hu (_ & _ & Hu2).
+    destruct (split_inv _ _ _ _ _ _ _ Hs) as (Hab & _ & _ & Htu).
+    repeat split; [exact HA | exact Hs |].
+    assert (Hle : cof_le (b' :: a' :: phi) (b :: a :: phi)).
+    { intros c [<- | [<- | Hc]].
+      - apply (entails_weaken _ _ Hb'b); intros x [<- | Hx]; [now left | now right; right].
+      - apply (entails_weaken _ _ Ha'a); intros x [<- | Hx]; [now right; left | now right; right].
+      - now apply Entailment.E_hyp; right; right. }
+    apply T_split.
+    + apply (Entailment.E_or_elim _ a b); [| | exact Hab].
+      * apply Entailment.E_or_l, Haa'.
+      * apply Entailment.E_or_r, Hbb'.
+    + exact HA.
+    + exact (Lhas _ _ _ _ Ht2 _ (cof_le_swap _ _ _ Ha'a)).
+    + exact (Lhas _ _ _ _ Hu2 _ (cof_le_swap _ _ _ Hb'b)).
+    + apply E_trans with t; [apply E_sym |].
+      { apply (Ltm _ _ _ _ _ Ht); intros c [<- | Hc]; [| now apply Entailment.E_hyp; right; right].
+        apply (entails_weaken _ _ Ha'a); intros x [<- | Hx]; [now right; left | now right; right]. }
+      apply E_trans with u; [exact (Ltm _ _ _ _ _ Htu _ Hle) |].
+      apply (Ltm _ _ _ _ _ Hu); intros c [<- | Hc]; [| now apply Entailment.E_hyp; right; right].
+      apply (entails_weaken _ _ Hb'b); intros x [<- | Hx]; [now left | now right; right].
+  - (* E_if_true *)
+    intros phi Gamma C v1 v2 Hif [HT _].
+    destruct (if_inv _ _ _ _ _ _ _ Hif) as (_ & _ & Hv1 & _); now repeat split.
+  - (* E_if_false *)
+    intros phi Gamma C v1 v2 Hif [HT _].
+    destruct (if_inv _ _ _ _ _ _ _ Hif) as (_ & _ & _ & Hv2); now repeat split.
+  - (* E_app_beta *)
+    intros phi Gamma A B t u HA _ Ht [HB _] Hu _.
+    pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG.
+    repeat split; [exact (wf_ty_subst1 _ _ _ _ _ HG HB Hu) | apply T_app with A; [now apply T_lam | exact Hu]
+      | exact (has_ty_subst1 _ _ _ _ _ _ HG Ht Hu)].
+  - (* E_lam_eta *)
+    intros phi Gamma A B t Ht [HP _].
+    pose proof (has_ty_wf_ctx _ _ _ _ Ht) as HG; pose proof (wf_pi_inv _ _ _ _ HP) as [HA HB].
+    pose proof (C_cons _ _ _ HG HA) as HG1.
+    repeat split; [exact HP | exact Ht |]; apply T_lam; [exact HA |].
+    rewrite <- (ty_subst1_var0_shift B); eapply T_app;
+      [exact (has_ty_weaken _ _ _ _ _ Ht HG1) | apply T_var; [exact HG1 | constructor]].
+  - (* E_fst_beta *)
+    intros phi Gamma A B u v HA _ HB _ Hu _ Hv _.
+    repeat split; [exact HA | eapply T_fst, T_pair; eassumption | exact Hu].
+  - (* E_snd_beta *)
+    intros phi Gamma A B u v HA _ HB _ Hu _ Hv _.
+    pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG; pose proof (T_pair _ _ _ _ _ _ HA HB Hu Hv) as Hp.
+    repeat split; [exact (wf_ty_subst1 _ _ _ _ _ HG HB Hu) | | exact Hv].
+    apply T_conv with (ty_subst1 (fst (pair u v)) B); [eapply T_snd, Hp |].
+    exact (ty_eq_subst1_arg _ _ _ _ _ _ HG HB (T_fst _ _ _ _ _ Hp)
+             (E_fst_beta _ _ _ _ _ _ HA HB Hu Hv)).
+  - (* E_pair_eta *)
+    intros phi Gamma A B t Ht [HS _]; pose proof (wf_sigma_inv _ _ _ _ HS) as [HA HB].
+    repeat split; [exact HS | exact Ht |].
+    apply T_pair; [exact HA | exact HB | exact (T_fst _ _ _ _ _ Ht) | exact (T_snd _ _ _ _ _ Ht)].
+  - (* E_path_beta *)
+    intros phi Gamma A a0 a1 t r Hp [HP Hpl].
+    destruct (Hpl t eq_refl) as (A0 & Ht0 & _ & HE); specialize (HE _ _ _ eq_refl).
+    pose proof (wf_path_inv _ _ _ _ _ HP) as (HA & _).
+    repeat split; [exact (wf_ty_dsubst1 _ _ _ r HA) | eapply T_papp; exact Hp |].
+    apply T_conv with (ty_dsubst1 r A0);
+      [exact (has_ty_dsubst1 _ _ _ _ r Ht0) | exact (ty_eq_dsubst1 _ _ _ _ r HE)].
+  - (* E_path_eta *)
+    intros phi Gamma A a0 a1 t Ht [HP _].
+    repeat split; [exact HP | exact Ht |].
+    pose proof (has_ty_dshift _ _ _ _ Ht) as Hs; cbn [ty_dshift ty_dsubst] in Hs.
+    apply T_plam.
+    + pose proof (T_papp _ _ _ _ _ _ (dvar 0) Hs) as H; rewrite ty_dsubst1_fill in H; exact H.
+    + unfold tm_dsubst1 at 1; cbn [tm_dsubst]; fold (tm_dsubst1 d0 (tm_dshift t)).
+      rewrite tm_dsubst1_shift; exact (E_papp0 _ _ _ _ _ _ Ht).
+    + unfold tm_dsubst1 at 1; cbn [tm_dsubst]; fold (tm_dsubst1 d1 (tm_dshift t)).
+      rewrite tm_dsubst1_shift; exact (E_papp1 _ _ _ _ _ _ Ht).
+  - (* E_papp0 *)
+    intros phi Gamma A a0 a1 t Ht [HP _]; destruct (wf_path_inv _ _ _ _ _ HP) as (HA & Ha0 & _).
+    repeat split; [exact (wf_ty_dsubst1 _ _ _ d0 HA) | eapply T_papp; exact Ht | exact Ha0].
+  - (* E_papp1 *)
+    intros phi Gamma A a0 a1 t Ht [HP _]; destruct (wf_path_inv _ _ _ _ _ HP) as (HA & _ & Ha1).
+    repeat split; [exact (wf_ty_dsubst1 _ _ _ d1 HA) | eapply T_papp; exact Ht | exact Ha1].
+  - (* E_com_refl *)
+    intros phi Gamma A r r' a t b Hc [HAr' _] Hrr'.
+    destruct (com_inv _ _ _ _ _ _ _ _ _ Hc) as (HA & _ & Hb & _).
+    repeat split; [exact HAr' | exact Hc |].
+    exact (T_conv _ _ _ _ _ Hb (ty_eq_dim _ _ _ _ Hrr' _ HA)).
+  - (* E_com_tube *)
+    intros phi Gamma A r r' a t b Hc [HAr' _] Ha.
+    destruct (com_inv _ _ _ _ _ _ _ _ _ Hc) as (_ & Ht & _ & _).
+    repeat split; [exact HAr' | exact Hc |].
+    exact (has_ty_cof_cut _ _ _ _ _ Ha (has_ty_dsubst1 (a :: phi) _ _ _ r' Ht)).
+  - (* E_com_true *)
+    intros phi Gamma r r' a t b Hc [HT _] _ _ _ _.
+    repeat split; [exact HT | exact Hc | apply T_true, (has_ty_wf_ctx _ _ _ _ Hc)].
+  - (* E_com_false *)
+    intros phi Gamma r r' a t b Hc [HT _] _ _ _ _.
+    repeat split; [exact HT | exact Hc | apply T_false, (has_ty_wf_ctx _ _ _ _ Hc)].
+  - (* E_com_pi *)
+    intros phi Gamma A B r r' a t b Hc [HT _]; repeat split; [exact HT | exact Hc |].
+    exact (has_ty_com_pi _ _ _ _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hc)
+             (com_inv _ _ _ _ _ _ _ _ _ Hc)).
+  - (* E_com_sigma *)
+    intros phi Gamma A B r r' a t b Hc [HT _]; repeat split; [exact HT | exact Hc |].
+    exact (has_ty_com_sigma _ _ _ _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hc)
+             (com_inv _ _ _ _ _ _ _ _ _ Hc)).
+  - (* E_com_path *)
+    intros phi Gamma A a0 a1 r r' a t b Hc [HT _]; repeat split; [exact HT | exact Hc |].
+    exact (has_ty_com_path _ _ _ _ _ _ _ _ _ _ (com_inv _ _ _ _ _ _ _ _ _ Hc)).
+  - (* E_absurd *)
+    intros phi Gamma t A Hbot Ht [HA _]; repeat split; [exact HA | exact Ht | now apply T_abort].
+  - (* E_split_l *)
+    intros phi Gamma A a t b u Hs [HA _] Ha.
+    destruct (split_inv _ _ _ _ _ _ _ Hs) as (_ & Ht & _ & _).
+    repeat split; [exact HA | exact Hs | exact (has_ty_cof_cut _ _ _ _ _ Ha Ht)].
+  - (* E_split_r *)
+    intros phi Gamma A a t b u Hs [HA _] Hb.
+    destruct (split_inv _ _ _ _ _ _ _ Hs) as (_ & _ & Hu & _).
+    repeat split; [exact HA | exact Hs | exact (has_ty_cof_cut _ _ _ _ _ Hb Hu)].
+  - (* E_split_eta *)
+    intros phi Gamma A a t b Ht [HA _] Hab; repeat split; [exact HA | exact Ht |].
+    apply T_split; [exact Hab | exact HA | now apply has_ty_cof_weaken | now apply has_ty_cof_weaken |].
+    apply E_refl, has_ty_cof_weaken, has_ty_cof_weaken, Ht.
+Qed.
+
+(** * Corollaries *)
+
+Corollary has_ty_wf_ty phi Gamma t A : has_ty phi Gamma t A -> wf_ty phi Gamma A.
+Proof. intros H; exact (proj1 (proj1 (proj2 (proj2 judg_presup)) _ _ _ _ H)). Qed.
+
+Corollary ty_eq_wf_ty phi Gamma A B :
+  ty_eq phi Gamma A B -> wf_ty phi Gamma A /\ wf_ty phi Gamma B.
+Proof. apply judg_presup. Qed.
+
+Corollary tm_eq_has_ty phi Gamma t u A :
+  tm_eq phi Gamma t u A -> has_ty phi Gamma t A /\ has_ty phi Gamma u A.
+Proof. intros H; exact (proj2 (proj2 (proj2 (proj2 (proj2 judg_presup))) _ _ _ _ _ H)). Qed.
+
+(** * Examples *)
+
+(** The η-expansion of a variable of a function type is typed. *)
+Example eta_typed :
+  has_ty [] [TPi TBool TBool] (lam (app (tm_ren S (var 0)) (var 0))) (TPi TBool TBool).
+Proof.
+  assert (HG : wf_ctx [] [TPi TBool TBool])
+    by (apply C_cons; [apply C_nil | apply W_pi; repeat constructor]).
+  apply (tm_eq_has_ty _ _ _ _ _ (E_lam_eta _ _ _ _ _ (T_var _ _ _ _ HG (in_here _ _)))).
+Qed.
