@@ -540,3 +540,26 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `CartesianPaths/ReadingLaws.v` has 253 lines, over the guideline of
+  250, and splits by subject: equality of readings and `if` (lines
+  22–91), equality of stages with the relations `seq`, `vrel`, `trel`
+  and `erel` and their laws (lines 92–224, moved there by the fix of
+  the last section 7 review), and readback's respect of both (lines
+  225–253). Fixing it keeps the file that C1b's later Dec work and C1c
+  extend within the standard. Builds on it: C1b's `Gluing.v`,
+  `TypedReadings.v` and `VcomLaws.v`, and C1b-SNe's `EvalLaws.v`, which
+  import it, and through them every evaluation and gluing file of both
+  rows. Fix: move the equality of stages and readback's respect into a
+  C1b file that exports `ReadingLaws.v`, and import it where
+  `ReadingLaws.v` is imported now.
+- Two backlog lines about section 7 are stale in part: the line of
+  2026-10-19 on the cubical branch says that C1's Norm waits on the
+  experiment "Cubical normalization", which was done on 2026-10-20 and
+  after which C1b's Norm became `present`; and the line of 2026-10-20
+  on D4 and D5 says that C1b's started work pauses until every started
+  row before section 7 is finished or blocked, which holds now (D4's
+  and D5's Cons are blocked on the owner, their other cells
+  `present`). Fixing it keeps the backlog to what is blocked or left
+  to do. Builds on it: nothing. Fix: delete the two clauses, keeping
+  the owner's ordering, which the map's section 7 notes cite.
