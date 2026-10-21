@@ -19,13 +19,13 @@
     System: CartesianPaths. Layer: semantic metatheory.
     Dependencies: CartesianPaths.Normalization, CartesianPaths.CtxConv,
     CartesianPaths.Restriction, CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.Normal,
+    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stability Unify Decision Normal.
+From Loquat.CartesianInterval Require Import Stability Unify Decision NormalEquiv.
 From Loquat.CartesianPaths Require Export Normalization CtxConv Restriction.
 Import ListNotations.
 

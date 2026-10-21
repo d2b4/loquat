@@ -153,7 +153,7 @@ Corollary tube_sys Gamma a t :
     (forall c, is_bool c -> sys_const c T -> tm_eq [a] Gamma t c TBool).
 Proof.
   intros HG Ht Hon; apply (sys_build Gamma a t HG Hon); [| | exact Ht].
-  - intros e He; apply (proj2 (Normal.nf_equiv a [eqc e])).
+  - intros e He; apply (proj2 (NormalEquiv.nf_equiv a [eqc e])).
     apply (in_disj _ e); [exact He | apply E_hyp; now left].
-  - apply (proj1 (Normal.nf_equiv a [a])), E_hyp; now left.
+  - apply (proj1 (NormalEquiv.nf_equiv a [a])), E_hyp; now left.
 Qed.

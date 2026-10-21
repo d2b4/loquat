@@ -27,6 +27,7 @@ theory" (JFP 33, 2023). Written here; no code is adapted.
 | `CartesianPaths_SNe/Evaluation.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5 (pp. 17–23); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9) |
 | `CartesianPaths_SNe/ReadingLaws.v` | written | The domain of `Evaluation.v` |
 | `CartesianPaths_SNe/EvalLaws.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21) |
+| `CartesianPaths_SNe/EvalSubst.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21) |
 | `CartesianPaths_SNe/Model.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §§6.1–6.2 (pp. 23–27) |
 | `CartesianPaths_SNe/ModelRules.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §6.4 (p. 28); the rules of `Typing.v` |
 | `CartesianPaths_SNe/WellShaped.v` | written | The rules of `Typing.v` |

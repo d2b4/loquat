@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Normal Unify Decision.
+From Loquat.CartesianInterval Require Import NormalEquiv Unify Decision.
 From Loquat.CartesianPaths Require Export DimConv CofStability.
 Import ListNotations.
 

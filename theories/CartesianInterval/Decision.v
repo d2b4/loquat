@@ -12,12 +12,14 @@
     decidable. The procedure is written here.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Unify, Stdlib.
+    Dependencies: CartesianInterval.Unify, CartesianInterval.NormalEquiv,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Export Unify.
+From Loquat.CartesianInterval Require Import NormalEquiv.
 Import ListNotations.
 
 (** * The procedure *)

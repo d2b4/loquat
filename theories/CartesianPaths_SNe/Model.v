@@ -18,12 +18,12 @@
       universe.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.EvalLaws, Stdlib.
+    Dependencies: CartesianPaths_SNe.EvalSubst, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPaths_SNe Require Export EvalLaws.
+From Loquat.CartesianPaths_SNe Require Export EvalSubst.
 Import ListNotations.
 
 (** * Well-typed readings *)

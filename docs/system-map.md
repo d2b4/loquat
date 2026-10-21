@@ -546,15 +546,6 @@ techniques.
   that depend only on the syntax, have C1b-SNe import them (choosing
   one of each pair of names), and keep in each system only its own
   evaluation, readback and their laws.
-- Two files of section 7 are over the line guideline and split by
-  subject: `CartesianInterval/Normal.v` (263 lines; its last section,
-  from line 150, proves the normal form interderivable with the
-  cofibration) and `CartesianPaths_SNe/EvalLaws.v` (263 lines; its
-  laws of substitution of dimensions and renaming, from line 185, are
-  the subject C1b keeps apart in `EvalSubst.v`). Fixing it keeps the
-  two systems' files matching for the deduplication above. Fix: split
-  each at the named section, with ledger rows, and update module paths
-  in `audit/Cubical.v`.
 - `steps_value_unique`, that a term reduces to at most one value, is
   proved by hand, by the same induction, in `STLC/Canonicity.v`,
   `STLC_Scoped/Canonicity.v`, `STLC_Intrinsic/Canonicity.v` and

@@ -2,7 +2,7 @@
     folds into the stage, and with renaming of term variables, which it
     folds into the environment.
 
-    Source: Written here, following CartesianPaths_SNe's EvalLaws.v
+    Source: Written here, following CartesianPaths_SNe's EvalSubst.v
     (C1b-SNe). Departure: a composition's line, tube and cofibration
     are substituted under its binder, at [dup] of the substitution.
 
