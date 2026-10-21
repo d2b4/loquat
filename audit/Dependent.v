@@ -640,13 +640,20 @@ Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
 
-From Loquat.MLTTTarget.LogicalRelation Require Examples.
+From Loquat.MLTTTarget.LogicalRelation Require Examples Escape Cumulativity.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_U0.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_arr_nat.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_sum_bool_unit.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_inl_true.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Escape.escape.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Escape.escapeTm.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Escape.escape_RedTyEq.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Escape.escape_RedTmEq.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Cumulativity.LogRel_cumu.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Cumulativity.RedTyEq_cumu.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Cumulativity.RedTmEq_cumu.
 
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
