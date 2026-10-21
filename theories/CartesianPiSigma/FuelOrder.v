@@ -143,10 +143,6 @@ Proof.
   destruct Hin as [<- | Hin]; [congruence | exact (IH _ eq_refl _ Hin)].
 Qed.
 
-Lemma forallb_in_ext {A} (g g' : A -> bool) l :
-  (forall x, In x l -> g x = g' x) -> forallb g l = forallb g' l.
-Proof. induction l; simpl; intros H; auto; f_equal; auto. Qed.
-
 Lemma rle_stuck r r' a t t' b b' :
   vle t t' -> rle b b' -> rle (rstuck r r' a t b) (rstuck r r' a t' b').
 Proof.

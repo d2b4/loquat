@@ -24,13 +24,6 @@ Import ListNotations.
 Definition tube_rel (a : cof) (t t' : val) : Prop :=
   forall tau, decide [] (csubst tau (cshift a)) = true -> req (t tau) (t' tau).
 
-Lemma forallb_in_ext {X} (f g : X -> bool) l :
-  (forall x, In x l -> f x = g x) -> forallb f l = forallb g l.
-Proof.
-  induction l as [| x l IH]; simpl; intros H; [reflexivity |].
-  rewrite (H x (or_introl eq_refl)), IH; auto.
-Qed.
-
 Lemma rsys_ext F f g : (forall e, In e F -> f e = g e) -> rsys F f = rsys F g.
 Proof.
   induction F as [| e F IH]; simpl; intros H; [reflexivity |].

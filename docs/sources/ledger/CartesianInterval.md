@@ -23,7 +23,7 @@ code is adapted.
 | `CartesianInterval/Unify.v` | written | Written here: unification of dimension terms |
 | `CartesianInterval/Decision.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) and §1.3 (p. 433); the procedure written here |
 | `CartesianInterval/EqnSort.v` | written | Sorting for `Faces.v`, written here |
-| `CartesianInterval/Faces.v` | written | Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); canonicity written here |
+| `CartesianInterval/Faces.v` | written | Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); canonicity written here; `forallb_in_ext` moved from C1b's `VcomLaws.v` and C1c's `FuelOrder.v` |
 | `CartesianInterval/Instances.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); moved from C1b's `Fundamental.v`, and `sat_nil` from C1b's and C1c's `Normalization.v`, for C1b and C1c |
 | `CartesianInterval/Unifiers.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); moved from C1b's `DimConv.v`, `CtxConv.v`, `KanTyping.v` and `NormalSystems.v`, and `face_solve` and `face_unifier` from C1b's and C1c's `NormalTrees.v`, for C1b and C1c |
 | `CartesianInterval/Stages.v` | written | C1b-SNe's domain; moved from C1b's `Domain.v` and `StageLaws.v`, with C1c's laws of stages, for C1b, C1b-SNe and C1c |

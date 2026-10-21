@@ -43,6 +43,15 @@ Definition faces (a : cof) : list eqn :=
 Definition face_mgu (e : eqn) : nat -> dim :=
   match solve dvar [e] with Some theta => theta | None => dvar end.
 
+(** A test of every element of a list, such as the faces, depends only
+    on its values there. *)
+Lemma forallb_in_ext {A} (f g : A -> bool) l :
+  (forall x, In x l -> f x = g x) -> forallb f l = forallb g l.
+Proof.
+  induction l as [| x l IH]; simpl; intros H; [reflexivity |].
+  rewrite (H x (or_introl eq_refl)), IH; auto.
+Qed.
+
 Lemma orient_sat sigma e : sat sigma (eqc (orient e)) <-> sat sigma (eqc e).
 Proof.
   unfold orient; destruct (_ <? _); unfold eqc; simpl; [split; intros; congruence | tauto].

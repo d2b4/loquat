@@ -554,14 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `forallb_in_ext`, a fact about Stdlib's lists, is proved twice, word
-  for word but for variable names, in `CartesianPaths/VcomLaws.v` and
-  `CartesianPiSigma/FuelOrder.v`. C1b's `RenLaws.v` and C1c's
-  `EvalRen.v`, `StageLaws.v` and `Similarity.v` use it, and the
-  composition at `bool` of C1c's completeness model will again. Fix:
-  keep one copy in `CartesianInterval/Faces.v`, beside `faces`, over
-  which every use iterates (or use Stdlib's lemma, if it has one),
-  delete the other, and grep C1b-SNe.
 - `CartesianPiSigma/EvalRen.v` has 300 lines, over the guideline of
   250, and holds two subjects: the laws of renaming of readings, with
   reflection, the projections and C1b's stuck composition at `bool`
