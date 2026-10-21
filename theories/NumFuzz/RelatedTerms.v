@@ -12,7 +12,8 @@
 
     System: NumFuzz. Layer: semantic metatheory.
     Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Reducibility,
-    NumFuzz.Normalization, NumFuzz.Relation, Fuzz.Grade, Stdlib.
+    NumFuzz.Normalization, NumFuzz.Relation, Fuzz.Grade, LibSteps.Steps,
+    Stdlib.
 
     License: MIT. *)
 
@@ -20,6 +21,7 @@ From Stdlib Require Import List Relations.
 From Loquat.Fuzz Require Import Grade.
 From Loquat.NumFuzz Require Import
   Syntax Typing Reducibility Normalization Relation.
+From Loquat.LibSteps Require Import Steps.
 
 Section RelatedTerms.
 

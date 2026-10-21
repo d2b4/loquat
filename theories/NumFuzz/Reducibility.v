@@ -14,12 +14,13 @@
 
     System: NumFuzz. Layer: semantic metatheory.
     Dependencies: NumFuzz.Syntax, NumFuzz.Sigma, NumFuzz.Typing,
-    NumFuzz.Safety, Stdlib.
+    NumFuzz.Safety, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Relations.
 From Loquat.NumFuzz Require Import Syntax Sigma Typing Safety.
+From Loquat.LibSteps Require Import Steps.
 
 Section Reducibility.
 
@@ -31,20 +32,13 @@ Local Notation steps := (@steps R Ops op_fun rho).
 
 (** * Reduction sequences *)
 
-Lemma steps_trans (a b c : tm) : steps a b -> steps b c -> steps a c.
-Proof. unfold steps. induction 1; [auto | intros; econstructor; eauto]. Qed.
-
 Lemma steps_let (e e' f : tm) : steps e e' -> steps (letin e f) (letin e' f).
-Proof.
-  unfold steps. induction 1; [constructor |].
-  econstructor; [apply S_let; eassumption | assumption].
-Qed.
+Proof. apply (steps_cong (fun x => letin x f)). intros ? ? Hs. apply S_let, Hs. Qed.
 
 Lemma steps_bind (e e' f : tm) :
   steps e e' -> steps (letbind e f) (letbind e' f).
 Proof.
-  unfold steps. induction 1; [constructor |].
-  econstructor; [apply S_bind; eassumption | assumption].
+  apply (steps_cong (fun x => letbind x f)). intros ? ? Hs. apply S_bind, Hs.
 Qed.
 
 (** A result reduces only to itself. *)
