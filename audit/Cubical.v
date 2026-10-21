@@ -200,6 +200,17 @@ Print Assumptions Loquat.CartesianPaths.NbeSemIf.nbe_env_motive.
 Print Assumptions Loquat.CartesianPaths.NbeSemIf.fund_T_if.
 Print Assumptions Loquat.CartesianPaths.NbeSemIf.fund_E_if.
 
+From Loquat.CartesianPaths Require NbeSemCom NbeFundamental NbeCompleteness.
+
+Print Assumptions Loquat.CartesianPaths.NbeSemCom.fund_T_com.
+Print Assumptions Loquat.CartesianPaths.NbeSemCom.fund_E_com.
+Print Assumptions Loquat.CartesianPaths.NbeSemCom.fund_E_com_refl.
+Print Assumptions Loquat.CartesianPaths.NbeSemCom.fund_E_com_canon.
+Print Assumptions Loquat.CartesianPaths.NbeFundamental.nbe_fundamental.
+Print Assumptions Loquat.CartesianPaths.NbeCompleteness.env_nbe.
+Print Assumptions Loquat.CartesianPaths.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianPaths.NbeCompleteness.nbe_complete_ty.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

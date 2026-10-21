@@ -77,6 +77,9 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NbeSemCof.v` | written | NbeSemantic.v, extended to the rules for absurd hypotheses and splits; no source |
 | `CartesianPaths/NbeSemPaths.v` | written | CartesianPaths_SNe's Completeness.v (as NbeSemantic.v), its cases for path types, under cofibration hypotheses |
 | `CartesianPaths/NbeSemIf.v` | written | CartesianPaths_SNe's Completeness.v (as NbeSemantic.v), its cases for `if`, with the motive read at a variable |
+| `CartesianPaths/NbeSemCom.v` | written | NbeCom.v, NbeComEq.v and NbeComNatural.v, read as the rules for composition in the semantic judgments of NbeSemantic.v; no source |
+| `CartesianPaths/NbeFundamental.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29): the fundamental lemma, over C1b's rules |
+| `CartesianPaths/NbeCompleteness.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29): the environment of reflected variables and completeness |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

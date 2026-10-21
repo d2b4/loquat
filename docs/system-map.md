@@ -425,12 +425,12 @@ batch adapts code.
 - C1b's Dec takes the route of the experiment "Decision of equality
   for cubical normalization" below: normalization by evaluation, a
   stuck composition read at the canonical faces of its cofibration,
-  which C1a computes. The evaluator, its laws under substitution, the
-  model of the judgments that completeness needs and its rules are
-  written; the model's `if` needs its values natural (a canonical
-  boolean stays itself at later stages), which holds for every rule.
-  The fundamental lemma and soundness are not written, so Dec stays
-  absent.
+  which C1a computes. Completeness is proved without cofibration
+  hypotheses (equal terms and types have one normal form), from a
+  model of the judgments under hypotheses whose values are natural (a
+  canonical boolean stays itself at later stages), as the model's `if`
+  needs. Soundness, that a term equals its normal form, is not
+  written, so Dec stays absent.
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without
