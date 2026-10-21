@@ -85,7 +85,7 @@ Definition ceval (t : tm) (rho : cenv) (delta : stage) : comp :=
 (** At the stage [σ], [f] applied to [x] read at [σ]. *)
 Definition capp (f x : comp) : comp := fun m sigma => vapp m (f m sigma) (vshift sigma (x m)).
 Definition cfst (c : comp) : comp := fun m sigma => vfst (c m sigma).
-Definition csnd (c : comp) : comp := fun m sigma => vsnd (c m sigma).
+Definition csnd (c : comp) : comp := fun m sigma => vsnd (c m sigma) (vshift sigma (cfst c m)).
 (** At the stage [σ], [c] applied at the dimension [r] read at [σ]. *)
 Definition cpapp (c : comp) (r : dim) : comp := fun m sigma => vpapp m (c m sigma) (dsubst sigma r).
 
@@ -122,7 +122,9 @@ Lemma cmono_fst c : cmono c -> cmono (cfst c).
 Proof. intros H m m' Hm sigma; apply rle_fst, H, Hm. Qed.
 
 Lemma cmono_snd c : cmono c -> cmono (csnd c).
-Proof. intros H m m' Hm sigma; apply rle_snd, H, Hm. Qed.
+Proof.
+  intros H m m' Hm sigma; apply rle_snd; [apply H, Hm | intros s; apply rle_fst, H, Hm].
+Qed.
 
 Lemma cmono_papp c r : cmono c -> cmono (cpapp c r).
 Proof.
@@ -179,7 +181,10 @@ Lemma cle_fst c d : cle c d -> cle (cfst c) (cfst d).
 Proof. intros H m; destruct (H m) as (m' & H'); exists m'; intros sigma; apply rle_fst, H'. Qed.
 
 Lemma cle_snd c d : cle c d -> cle (csnd c) (csnd d).
-Proof. intros H m; destruct (H m) as (m' & H'); exists m'; intros sigma; apply rle_snd, H'. Qed.
+Proof.
+  intros H m; destruct (H m) as (m' & H'); exists m'; intros sigma.
+  apply rle_snd; [apply H' | intros s; apply rle_fst, H'].
+Qed.
 
 Lemma cle_papp c d r : cmono d -> cle c d -> cle (cpapp c r) (cpapp d r).
 Proof.

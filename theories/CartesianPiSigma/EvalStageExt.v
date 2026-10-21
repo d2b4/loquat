@@ -52,7 +52,8 @@ Proof.
       apply vrel_shift; [apply Hev; assumption | exact Hs].
     + split; apply Hev; assumption.
     + apply rrel_fst, Hev; assumption.
-    + apply rrel_snd, Hev; assumption.
+    + apply rrel_snd; [apply Hev; assumption |].
+      apply vrel_shift; [intros s s' Hs'; apply rrel_fst, Hev; assumption | exact Hs].
     + intros x; apply Hev; [apply erel_venv; assumption | apply dscons_seq, Hsd | apply seq_refl].
     + rewrite (dsubst_ext _ _ r Hd), (dsubst_ext _ _ _ Hs); apply Hpa, Hev; assumption.
     + destruct A; [| apply Hev; assumption ..].
@@ -117,7 +118,7 @@ Proof.
         by (intros s s' Hs; apply rrel_fst, Hv, Hs).
       rewrite (Hrb A _ _ _ _ _ _ Hr Hd Hf).
       erewrite (Hrb B _ _ _ _ _ _ (erel_econs _ _ _ _ Hf Hr) Hd); [reflexivity |].
-      intros s s' Hs; apply rrel_snd, Hv, Hs.
+      intros s s' Hs; apply rrel_snd; [apply Hv, Hs | apply vrel_shift; assumption].
     + erewrite (Hrb A _ _ _ _ _ _ (erel_venv _ _ _ _ Hr (seq_refl dshift))
                  (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd))); [reflexivity |].
       intros s s' Hs; rewrite (Hs 0); apply Hpa, Hv, dcomp_seq; [exact Hs | apply seq_refl].

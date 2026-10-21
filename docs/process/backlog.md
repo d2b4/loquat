@@ -234,3 +234,17 @@ of 2026-10-20).
   each conjunct in turn and may take one whose conclusion unifies but
   whose premise is not `P`; the error then names the later step. Name
   the conjunct: `apply (proj1 (H x)), P`.
+- 2026-10-21: C1c's Dec, reflection of neutrals: open design question.
+  A path neutral applied at a variable `j` is a neutral where `j` is a
+  variable and its type's endpoint where `j` is `0` or `1`, so
+  reflection must take computations that, at each stage, are either a
+  neutral reflected at the expected closure or related from that stage
+  on (the related stages are closed upward). The endpoint clause of
+  `cper` at a path type then needs a gluing law, "related where the
+  neutral is unstable and equal to the endpoint's value elsewhere
+  implies related", and its Σ case fails: `csnd` at one stage reads the
+  first projection at every later stage, where the two sides are only
+  related, so the two second projections are neutrals reflected at
+  different closures. Options to weigh before writing the proof: a
+  `cper` that relates neutrals reflected at equal closures (`cteq`)
+  rather than identical ones, or relations defined stage by stage.

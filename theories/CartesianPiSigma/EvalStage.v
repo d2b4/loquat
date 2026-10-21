@@ -65,7 +65,8 @@ Proof.
   - split; [exact (IH t rho delta tau Hr sigma sigma' Hs) |
             exact (IH u rho delta tau Hr sigma sigma' Hs)].
   - apply rrel_fst; exact (IH t rho delta tau Hr sigma sigma' Hs).
-  - apply rrel_snd; exact (IH t rho delta tau Hr sigma sigma' Hs).
+  - apply rrel_snd; [exact (IH t rho delta tau Hr sigma sigma' Hs) |].
+    intros s s' Hs'; apply rrel_fst, (Hsh t), Hs'.
   - intros x; apply Hev; [exact Hc | apply dscons_seq, Hd | apply seq_refl].
   - assert (Er : dsubst (dcomp sigma tau) (dsubst delta r)
                  = dsubst sigma' (dsubst (dcomp tau delta) r))

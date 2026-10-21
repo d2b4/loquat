@@ -105,12 +105,12 @@ Proof.
   - destruct b; try contradiction; reflexivity.
 Qed.
 
-Lemma rle_snd a b : rle a b -> rle (vsnd a) (vsnd b).
+Lemma rle_snd a b x y : rle a b -> vle x y -> rle (vsnd a x) (vsnd b y).
 Proof.
-  destruct a; simpl; intros H; try (subst; simpl; reflexivity); auto.
+  destruct a; simpl; intros H Hx; try (subst; simpl; reflexivity); auto.
   - destruct b; try contradiction; destruct H as (<- & Hd & <- & H).
     destruct t; simpl; auto; apply rle_reflect; try assumption.
-    apply env_le_econs; [apply vle_reflect |]; assumption.
+    apply env_le_econs; assumption.
   - destruct b; try contradiction; reflexivity.
   - destruct b; try contradiction; destruct H; auto.
   - destruct b; try contradiction; reflexivity.

@@ -160,12 +160,12 @@ Proof.
   - destruct H; assumption.
 Qed.
 
-Lemma rrel_snd a b : rrel a b -> rrel (vsnd a) (vsnd b).
+Lemma rrel_snd a b x y : rrel a b -> vrel x y -> rrel (vsnd a x) (vsnd b y).
 Proof.
-  destruct a; intros H; destruct b; simpl in H; try contradiction; try discriminate;
+  destruct a; intros H Hx; destruct b; simpl in H; try contradiction; try discriminate;
     simpl; try reflexivity.
   - destruct H as (<- & Hd & <- & H); destruct t; simpl; try reflexivity.
-    apply rrel_reflect; [apply erel_econs; [apply vrel_reflect |] |]; assumption.
+    apply rrel_reflect; [apply erel_econs |]; assumption.
   - destruct H; assumption.
 Qed.
 

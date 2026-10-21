@@ -67,12 +67,11 @@ Qed.
 Lemma rd_ren_fst xi a : rd_ren xi (vfst a) = vfst (rd_ren xi a).
 Proof. destruct a; try reflexivity; destruct t; try reflexivity; apply rd_ren_reflect. Qed.
 
-Lemma req_ren_snd xi a : req (rd_ren xi (vsnd a)) (vsnd (rd_ren xi a)).
+Lemma req_ren_snd xi a x : req (rd_ren xi (vsnd a x)) (vsnd (rd_ren xi a) (vren xi x)).
 Proof.
   destruct a; try apply req_refl; destruct t; try apply req_refl; simpl vsnd.
   apply req_ren_reflect; [| apply seq_refl].
-  apply env_req_econs; [| apply env_req_refl].
-  apply vreq_ren_reflect; [apply env_req_refl | apply seq_refl].
+  intros [| k] sigma; apply req_refl.
 Qed.
 
 Lemma rnfo_ren xi a : rnfo (rd_ren xi a) = option_map (tm_ren xi) (rnfo a).

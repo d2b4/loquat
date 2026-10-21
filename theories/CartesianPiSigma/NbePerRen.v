@@ -34,7 +34,10 @@ Lemma comp_eq_ren_fst xi c : comp_eq (cren xi (cfst c)) (cfst (cren xi c)).
 Proof. intros m s; unfold cren, cfst, vren; rewrite rd_ren_fst; apply req_refl. Qed.
 
 Lemma comp_eq_ren_snd xi c : comp_eq (cren xi (csnd c)) (csnd (cren xi c)).
-Proof. intros m s; apply req_ren_snd. Qed.
+Proof.
+  intros m s; eapply req_trans; [apply req_ren_snd | apply req_snd; [apply req_refl |]].
+  intros s'; unfold vren, vshift, cfst, cren; rewrite rd_ren_fst; apply req_refl.
+Qed.
 
 Lemma comp_eq_ren_papp xi c r : comp_eq (cren xi (cpapp c r)) (cpapp (cren xi c) r).
 Proof. intros m s; apply (proj1 (proj2 (proj2 (eval_rd_ren m)))), req_refl. Qed.

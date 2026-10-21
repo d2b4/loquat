@@ -58,7 +58,8 @@ Proof.
     + apply Hap; [apply Hev; assumption | apply vle_shift, Hev; assumption].
     + split; apply Hev; assumption.
     + apply rle_fst, Hev; assumption.
-    + apply rle_snd, Hev; assumption.
+    + apply rle_snd; [apply Hev; assumption |].
+      apply vle_shift; intros s; apply rle_fst, Hev; assumption.
     + intros r; apply Hev; [apply env_le_venv, Hr | apply dscons_seq, Hsd].
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, Hev; assumption.
     + destruct A; [| apply Hev; assumption ..].
@@ -135,7 +136,8 @@ Proof.
       unshelve erewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd _ E1); [intros sigma; apply rle_fst, Hv |].
       unshelve erewrite (Hrb _ _ _ _ _ _ _ _ _ Hd _ E2); [| | reflexivity].
       * apply env_le_econs; [intros sigma; apply rle_fst, Hv | exact Hr].
-      * intros sigma; apply rle_snd, Hv.
+      * intros sigma; apply rle_snd; [apply Hv |].
+        apply vle_shift; intros s; apply rle_fst, Hv.
     + destruct (readback n A _ _ _) eqn:E1; [| discriminate]; injection E as <-.
       unshelve erewrite (Hrb _ _ _ _ _ _ _ _ _ _ _ E1); [apply env_le_venv, Hr | | | reflexivity].
       * intros [| i]; [reflexivity | apply dcomp_seq; [apply seq_refl | exact Hd]].

@@ -60,7 +60,8 @@ Proof.
       intros s; apply (Hev _ xi _ _ _ _ Hr Hd).
     + apply req_pair; apply (Hev _ xi _ _ _ _ Hr Hd).
     + rewrite rd_ren_fst; apply req_fst, (Hev _ xi _ _ _ _ Hr Hd).
-    + eapply req_trans; [apply req_ren_snd | apply req_snd, (Hev _ xi _ _ _ _ Hr Hd)].
+    + eapply req_trans; [apply req_ren_snd | apply req_snd; [apply (Hev _ xi _ _ _ _ Hr Hd) |]].
+      intros s; unfold vren, vshift; rewrite rd_ren_fst; apply req_fst, (Hev _ xi _ _ _ _ Hr Hd).
     + apply req_path; intros r.
       apply (Hev _ xi _ _ _ _ (env_req_venv _ _ _ _ Hr) (dscons_seq _ _ _ Hsd)).
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, (Hev _ xi _ _ _ _ Hr Hd).
@@ -152,9 +153,11 @@ Proof.
         by (intros s; unfold vren; rewrite rd_ren_fst; apply req_fst, Hv).
       rewrite (Hrb xi A rho rho' delta delta' _ _ Hr Hd Hf).
       rewrite (Hrb xi B (econs (fun s => vfst (v s)) rho) (econs (fun s => vfst (v' s)) rho')
-                 delta delta' (fun s => vsnd (v s)) (fun s => vsnd (v' s)));
+                 delta delta' (fun s => vsnd (v s) (vshift s (fun s => vfst (v s))))
+                 (fun s => vsnd (v' s) (vshift s (fun s => vfst (v' s)))));
         [| apply env_req_econs; assumption | exact Hd |
-         intros s; eapply req_trans; [apply req_ren_snd | apply req_snd, Hv]].
+         intros s; eapply req_trans;
+           [apply req_ren_snd | apply req_snd; [apply Hv | intros s'; apply Hf]]].
       destruct (readback n A _ _ _), (readback n B _ _ _); reflexivity.
     + rewrite (Hrb xi A (venv dshift rho) (venv dshift rho')
                  (dscons (dvar 0) (dcomp dshift delta)) (dscons (dvar 0) (dcomp dshift delta'))

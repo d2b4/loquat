@@ -68,7 +68,7 @@ Lemma comp_eq_fst c d : comp_eq c d -> comp_eq (cfst c) (cfst d).
 Proof. intros H m sigma; apply req_fst, H. Qed.
 
 Lemma comp_eq_snd c d : comp_eq c d -> comp_eq (csnd c) (csnd d).
-Proof. intros H m sigma; apply req_snd, H. Qed.
+Proof. intros H m sigma; apply req_snd; [apply H | intros s; apply req_fst, H]. Qed.
 
 Lemma comp_eq_papp c d r : comp_eq c d -> comp_eq (cpapp c r) (cpapp d r).
 Proof.
@@ -122,7 +122,8 @@ Qed.
 Lemma creg_snd c : creg c -> creg (csnd c).
 Proof.
   intros (M & H); split; [apply cmono_snd, M |].
-  intros m sigma sigma' Hs; apply rrel_snd, H, Hs.
+  intros m sigma sigma' Hs; apply rrel_snd; [apply H, Hs |].
+  apply vrel_shift; [intros s s' Hs'; apply rrel_fst, H, Hs' | exact Hs].
 Qed.
 
 Lemma creg_papp c r : creg c -> creg (cpapp c r).
@@ -143,6 +144,15 @@ Qed.
 Lemma comp_eq_shift_comp sigma tau c :
   creg c -> comp_eq (comp_shift sigma (comp_shift tau c)) (comp_shift (dcomp sigma tau) c).
 Proof. intros (_ & H) m s; apply rrel_req, H, dcomp_assoc. Qed.
+
+(** The second projection reads its first projection from the shifted
+    stage on. *)
+Lemma comp_eq_shift_snd tau c :
+  creg c -> comp_eq (comp_shift tau (csnd c)) (csnd (comp_shift tau c)).
+Proof.
+  intros (_ & H) m s; apply rrel_req, rrel_snd; [apply H, seq_refl |].
+  intros s1 s2 Hs; apply rrel_fst, H, seq_dcomp_assoc; [exact Hs | apply seq_refl].
+Qed.
 
 Lemma ceenv_shift_comp sigma tau rho :
   cereg rho -> ceenv (cenv_shift sigma (cenv_shift tau rho)) (cenv_shift (dcomp sigma tau) rho).

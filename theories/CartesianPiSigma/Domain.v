@@ -105,12 +105,15 @@ Definition vfst (a : rd) : rd :=
   end.
 
 (** The second projection of a neutral pair is reflected at the
-    family's instance at its first projection. *)
-Definition vsnd (a : rd) : rd :=
+    family's instance at its first projection [x], the value of the
+    pair's first projection from the current stage on. [x] is not
+    [fst e] reflected at every stage: at a stage that sends a dimension
+    of a path application in [e] to an endpoint, the first projection
+    is a value, not a neutral. *)
+Definition vsnd (a : rd) (x : val) : rd :=
   match a with
   | RPair _ c => c
-  | RNe (TSigma A B) rho delta e =>
-      rreflect B (econs (vreflect A rho delta (fst e)) rho) delta (snd e)
+  | RNe (TSigma A B) rho delta e => rreflect B (econs x rho) delta (snd e)
   | RBot => RBot
   | _ => RNf abort
   end.

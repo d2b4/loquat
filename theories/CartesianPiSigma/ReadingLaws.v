@@ -174,8 +174,8 @@ Qed.
 Lemma req_fst a b : req a b -> req (vfst a) (vfst b).
 Proof. intros []; split; apply rle_fst; assumption. Qed.
 
-Lemma req_snd a b : req a b -> req (vsnd a) (vsnd b).
-Proof. intros []; split; apply rle_snd; assumption. Qed.
+Lemma req_snd a b x y : req a b -> vreq x y -> req (vsnd a x) (vsnd b y).
+Proof. intros [] Hx; split; apply rle_snd; try assumption; intros s; apply Hx. Qed.
 
 (** * Inversion of equal readings *)
 

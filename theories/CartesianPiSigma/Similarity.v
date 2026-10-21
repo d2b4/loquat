@@ -161,13 +161,13 @@ Proof.
   - subst; reflexivity.
 Qed.
 
-Lemma rsim_snd a b : rsim a b -> rsim (vsnd a) (vsnd b).
+Lemma rsim_snd a b x y : rsim a b -> vsim x y -> rsim (vsnd a x) (vsnd b y).
 Proof.
-  intros H; destruct a as [t | A rho delta e | t rho delta | a1 a2 | f |]; simpl in H.
+  intros H Hx; destruct a as [t | A rho delta e | t rho delta | a1 a2 | f |]; simpl in H.
   - subst; apply rsim_refl.
   - destruct (rsim_ne_inv _ _ _ _ _ H) as (A' & rho' & delta' & xi & tau & -> & -> & Hr & Hd).
     destruct A'; simpl; try reflexivity.
-    apply rsim_reflect; [apply env_sim_econs; [apply vsim_reflect |] |]; assumption.
+    apply rsim_reflect; [apply env_sim_econs |]; assumption.
   - destruct b; try contradiction; reflexivity.
   - destruct b; try contradiction; apply H.
   - destruct b; try contradiction; reflexivity.

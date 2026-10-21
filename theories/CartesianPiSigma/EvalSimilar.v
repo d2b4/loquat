@@ -64,7 +64,8 @@ Proof.
       intros s; apply (Hev _ xi tau _ _ _ _ Hr Hd).
     + split; apply (Hev _ xi tau _ _ _ _ Hr Hd).
     + apply rsim_fst, (Hev _ xi tau _ _ _ _ Hr Hd).
-    + apply rsim_snd, (Hev _ xi tau _ _ _ _ Hr Hd).
+    + apply rsim_snd; [apply (Hev _ xi tau _ _ _ _ Hr Hd) |].
+      intros s; apply rsim_fst, (Hev _ xi tau _ _ _ _ Hr Hd).
     + intros s.
       apply (Hev _ xi (dup tau) _ _ _ _ (env_sim_venv _ _ _ _ Hr) (seq_sim_cons _ _ _ _ Hsd)).
     + rewrite (dsubst_sim _ _ _ r Hd); apply Hpa, (Hev _ xi tau _ _ _ _ Hr Hd).
@@ -147,9 +148,10 @@ Proof.
                  Hr Hd (fun s => rsim_fst _ _ (Hv s))).
       rewrite (Hrb B (up_ren xi) tau (econs (fun s => vfst (v s)) rho)
                  (econs (fun s => vfst (v' s)) rho') delta delta'
-                 (fun s => vsnd (v s)) (fun s => vsnd (v' s))
+                 (fun s => vsnd (v s) (vshift s (fun s => vfst (v s))))
+                 (fun s => vsnd (v' s) (vshift s (fun s => vfst (v' s))))
                  (env_sim_econs _ _ _ _ _ (fun s => rsim_fst _ _ (Hv s)) Hr) Hd
-                 (fun s => rsim_snd _ _ (Hv s))).
+                 (fun s => rsim_snd _ _ _ _ (Hv s) (fun s' => rsim_fst _ _ (Hv _)))).
       reflexivity.
     + rewrite (Hrb A xi (dup tau) (venv dshift rho) (venv dshift rho')
                  (dscons (dvar 0) (dcomp dshift delta)) (dscons (dvar 0) (dcomp dshift delta'))

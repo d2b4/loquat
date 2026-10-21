@@ -172,8 +172,9 @@ Proof.
   - destruct H as (H1 & H2). split; [exact (IHA _ _ _ _ tau Gr H1) |].
     assert (Gf : cereg (ccons (cfst c) rho))
       by (apply cereg_ccons; [apply creg_fst, Rc | exact Gr]).
-    refine (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gf) _ _ (seq_refl _) (comp_eq_refl _)
-      (comp_eq_refl _) (creg_snd _ (creg_shift _ _ Rc)) (creg_snd _ (creg_shift _ _ Rc'))
+    refine (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gf) _ _ (seq_refl _)
+      (comp_eq_shift_snd _ _ Rc) (comp_eq_shift_snd _ _ Rc')
+      (creg_snd _ (creg_shift _ _ Rc)) (creg_snd _ (creg_shift _ _ Rc'))
       (IHB _ _ _ _ tau Gf H2)).
     + apply cereg_ccons; [apply creg_fst, creg_shift, Rc | apply cereg_shift, Gr].
     + intros [| k]; apply comp_eq_refl.

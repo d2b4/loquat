@@ -65,7 +65,9 @@ Fixpoint eval (n : nat) (t : tm) (rho : nat -> val) (delta : stage) {struct n} :
           let b := eval n u rho delta in
           fun sigma => RPair (a sigma) (b sigma)
       | fst t => let a := eval n t rho delta in fun sigma => vfst (a sigma)
-      | snd t => let a := eval n t rho delta in fun sigma => vsnd (a sigma)
+      | snd t =>
+          let a := eval n t rho delta in
+          fun sigma => vsnd (a sigma) (vshift sigma (fun s => vfst (a s)))
       | plam t =>
           fun sigma =>
             RPath (fun r => eval n t (venv sigma rho) (dscons r (dcomp sigma delta)) dvar)
@@ -175,7 +177,7 @@ with readback (n : nat) (A : ty) (rho : nat -> val) (delta : stage) (v : val)
       | TSigma A B =>
           let a := fun sigma => vfst (v sigma) in
           match readback n A rho delta a,
-                readback n B (econs a rho) delta (fun sigma => vsnd (v sigma)) with
+                readback n B (econs a rho) delta (fun sigma => vsnd (v sigma) (vshift sigma a)) with
           | Some t, Some u => Some (pair t u)
           | _, _ => None
           end
@@ -262,6 +264,19 @@ Proof. reflexivity. Qed.
 Example norm_endpoint :
   norm 5 [TPath (TPi TBool TBool) (lam (var 0)) (lam ttrue)] (TPi TBool TBool)
     (papp (var 0) d1) = Some (lam ttrue).
+Proof. reflexivity. Qed.
+
+(** The second projection of [p j], for a path [p] of pairs, at [0]:
+    its family's endpoint, read at the first projection of [p j]. At the
+    face [j = 0] that projection is [p]'s endpoint's, [true], and not
+    the neutral [fst (p 0)]. *)
+Example norm_snd_endpoint :
+  let X := com TBool d0 d1 (ceq (dvar 1) d0) (var 0) (var 0) in
+  let u := pair ttrue (plam (com TBool d0 d1 (ceq (dvar 1) d0) ttrue ttrue)) in
+  norm 40 [TPath (TSigma TBool (TPath TBool X X)) u u] TBool
+    (papp (snd (papp (var 0) (dvar 0))) d0)
+  = Some (com TBool d0 d1 (cor (ceq (dvar 0) d0) (ceq d0 d1))
+            (tsplit (ceq (dvar 1) d0) ttrue (ceq d0 d1) abort) (fst (papp (var 0) (dvar 0)))).
 Proof. reflexivity. Qed.
 
 (** Coercion along a constant Π type coerces the argument back, then
