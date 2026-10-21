@@ -293,6 +293,10 @@ identical theories/MLTTTarget/Algorithmic/DeepNormalisation.v theories/MLTTUnive
 identical theories/MLTTTarget/Algorithmic/IntermediateData.v theories/MLTTUniverses/Algorithmic/IntermediateData.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 identical theories/MLTTTarget/Algorithmic/IntermediateNeuStructural.v theories/MLTTUniverses/Algorithmic/IntermediateNeuStructural.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, DeclarativeInstances and more
 
+# D3 and D5, Checker/ (2): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, AlgorithmicJudgments and Checker/ConvDecision.
+identical theories/MLTTTarget/Checker/ConvDecisionClosed.v theories/MLTTUniverses/Checker/ConvDecisionClosed.v  imports D5's Checker/ConvDecision, Checker/DeepNormType, GenericAll and more
+identical theories/MLTTTarget/Checker/ConvInvariantsNeu.v theories/MLTTUniverses/Checker/ConvInvariantsNeu.v  imports D5's Algorithmic/NeuElimFacts, DeclarativeInduction, GenericAll and more
+
 # D3 and D5, AutoSubst/ (1): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/AstNotations.
 identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst/Extra.v  imports D5's AutoSubst/AstNotations
 

@@ -550,3 +550,14 @@ Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_ty_type.
 Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dneu_type.
 Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_tm_complete_type.
 Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_ty_complete_type.
+
+From Loquat.MLTTTarget.Checker Require DecisionBasics ConvDecision
+  ConvDecisionClosed.
+
+Print Assumptions Loquat.MLTTTarget.Checker.DecisionBasics.dneu_conv_ty.
+Print Assumptions Loquat.MLTTTarget.Checker.DecisionBasics.dneu_red_conv_ty.
+Print Assumptions Loquat.MLTTTarget.Checker.ConvDecision._conv_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_tm_dec.

@@ -191,6 +191,13 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/DeepNormProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeepNormProperties.v`, unchanged but for its imports |
 | `MLTTTarget/Checker/DeepNormBounds.v` | written | `MLTTUniverses/Checker/DeepNormBounds.v`, with the heights of the derivations of unit, booleans, sums and their codes |
 | `MLTTTarget/Checker/DeepNormType.v` | written | `MLTTUniverses/Checker/DeepNormType.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Checker/DecisionBasics.v` | adapted | `MLTTUniverses/Checker/DecisionBasics.v`, with the unit type in the refutation tactic |
+| `MLTTTarget/Checker/ConvInvariants.v` | adapted | `MLTTUniverses/Checker/ConvInvariants.v`, with the case of sums |
+| `MLTTTarget/Checker/ConvInvariantsNeu.v` | adapted | `MLTTUniverses/Checker/ConvInvariantsNeu.v`, unchanged but for its imports |
+| `MLTTTarget/Checker/ConvInvariantsNeuBoolSum.v` | written | in the form of `MLTTUniverses/Checker/ConvInvariantsNeu.v`, for the eliminators of booleans and sums |
+| `MLTTTarget/Checker/ConvInvariantsTerm.v` | adapted | `MLTTUniverses/Checker/ConvInvariantsTerm.v`, with the injections and the code of sums |
+| `MLTTTarget/Checker/ConvDecision.v` | adapted | `MLTTUniverses/Checker/ConvDecision.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Checker/ConvDecisionClosed.v` | adapted | `MLTTUniverses/Checker/ConvDecisionClosed.v`, unchanged but for its imports |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

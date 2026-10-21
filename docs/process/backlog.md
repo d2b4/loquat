@@ -191,8 +191,8 @@ of 2026-10-20).
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
   `Syntax/`, `TypingProperties/`, `Validity/Introductions/`); D2 with D3
   and with D5 (`Syntax/`); D3 with D5 (top level, `Algorithmic/`,
-  `AutoSubst/`, `Fundamental/`, `LogicalRelation/` and its `Definition/`
-  and `Introductions/`, `Syntax/`, `TypingProperties/`, `Validity/` and
-  its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
+  `AutoSubst/`, `Checker/`, `Fundamental/`, `LogicalRelation/` and its
+  `Definition/` and `Introductions/`, `Syntax/`, `TypingProperties/`,
+  `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
