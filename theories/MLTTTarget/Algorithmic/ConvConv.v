@@ -36,7 +36,8 @@
     MLTTTarget.TypingProperties.ConvCtx,
     MLTTTarget.TypingProperties.TypeUniqueness,
     MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.ConvConvBasics.
+    MLTTTarget.Algorithmic.ConvConvBasics,
+    MLTTTarget.Algorithmic.NeuElimFacts.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -49,7 +50,8 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTTarget.TypingProperties Require Import
   DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness.
-From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics.
+From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics
+  NeuElimFacts.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 
@@ -250,27 +252,11 @@ Section AlgoConvConv.
            [(Γ,, A),, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |-[de] P'],
            [Γ |-[de] hr : P[tRefl A x .: x..]] &
            [Γ |-[de] hr' : P[tRefl A x .: x..]]]])).
-      { uninh; destruct wt as [T hT], wt' as [T' hT'].
-        destruct (termGen' _ _ _ hT) as [(? & [-> wA wx wP wr wy we] & eT)].
-        destruct (termGen' _ _ _ hT') as [(? & [-> wA' wx' wP' wr' wy' we'] & _)].
-        destruct (neu_red_sound dE ltac:(constructor; now eexists)
-          ltac:(constructor; now eexists)) as [ce].
-        destruct (boundary_tm_conv_l ce) as [he1], (boundary_tm_conv_r ce) as [he2].
-        destruct (type_uniq he1 we) as [e1], (type_uniq he2 we') as [e2].
-        destruct (id_ty_inj e1) as [[a1 x1 y1]], (id_ty_inj e2) as [[a2 x2 y2]].
-        pose proof (cA := TypeTrans (TypeSym a1) a2).
-        pose proof (cx := TermConv (TermTrans (TermSym x1) x2) a1).
-        pose proof (wΓ := boundary_tm_ctx wx).
-        destruct (idElimMotiveCtxConv (ctx_refl Γ wΓ) (TypeSym cA)
-          (TermConv (TermSym cx) cA)) as [cΓ].
-        destruct stability as (_ & sTy & _).
-        destruct (sTy _ _ wP' _ cΓ) as [wP''].
-        destruct (algo_conv_sound_ty _ _ _ wP wP'' dP) as [cP].
-        pose proof (hs := idElim_conv_subst wΓ cx (TermReflCong cA cx)).
-        destruct (fst (snd (snd (typing_subst_conv wΓ hs))) _ _ cP) as [cr0].
-        destruct (boundary_ty_conv_l eT) as [wT].
-        constructor; split; try (now eexists); tea.
-        split; tea; now eapply wfTermConv, TypeSym. }
+      { destruct (idElim_neu_facts dE dP wt wt')
+          as [[we we' cA cx _ cPe [wP wP' _ wr _ wr' _]]].
+        destruct (boundary_ty_conv_l cA) as [wA], (boundary_tm_conv_l cx) as [wx],
+          (boundary_ty_conv_l cPe) as [wPe].
+        constructor; split; tea; now split. }
       destruct (IHe Γ' hΓ) as [T' [d c]].
       1,2: destruct h as [[]]; now constructor.
       hd_view (algo_conv_neu_red_whnf d) c.
@@ -316,30 +302,11 @@ Section AlgoConvConv.
            [Γ,, A |-[de] hl' : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑],
            [Γ,, B |-[de] hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] &
            [Γ,, B |-[de] hr' : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑]]])).
-      { uninh; destruct wt as [T hT], wt' as [T' hT'].
-        destruct (termGen' _ _ _ hT) as [(? & [-> wA wB wP wl wr ws] & eT)].
-        destruct (termGen' _ _ _ hT') as [(? & [-> wA' wB' wP' wl' wr' ws'] & _)].
-        destruct (neu_red_sound ds ltac:(constructor; now eexists)
-          ltac:(constructor; now eexists)) as [cs].
-        destruct (boundary_tm_conv_l cs) as [hs1], (boundary_tm_conv_r cs) as [hs2].
-        destruct (type_uniq hs1 ws) as [e1], (type_uniq hs2 ws') as [e2].
-        destruct (sum_ty_inj e1) as [[a1 b1]], (sum_ty_inj e2) as [[a2 b2]].
-        pose proof (cA := TypeTrans (TypeSym a1) a2).
-        pose proof (cB := TypeTrans (TypeSym b1) b2).
-        destruct (fst (stability1 _ _ _ (TypeSumCong cA cB)) _ wP') as [wP''].
-        destruct (algo_conv_sound_ty _ _ _ wP wP'' dP) as [cP].
-        pose proof (wΓ := boundary_tm_ctx ws).
-        destruct (fst (snd (snd (typing_subst_conv (concons wΓ wA)
-          (sumElim_inl_conv_subst wA wB cA cB)))) _ _ cP) as [cl0].
-        destruct (fst (snd (snd (typing_subst_conv (concons wΓ wB)
-          (sumElim_inr_conv_subst wA wB cA cB)))) _ _ cP) as [cr0].
-        destruct (fst (snd (stability1 _ _ _ cA)) _ _ wl') as [wl''].
-        destruct (fst (snd (stability1 _ _ _ cB)) _ _ wr') as [wr''].
-        destruct (boundary_ty_conv_l eT) as [wT].
-        constructor; split; try (now eexists); tea.
-        split; tea.
-        + exact (wfTermConv wl'' (TypeSym cl0)).
-        + exact (wfTermConv wr'' (TypeSym cr0)). }
+      { destruct (sumElim_neu_facts ds dP wt wt')
+          as [[ws ws' cA cB cPs wP wP' [_ wl wl' _ wr wr' _]]].
+        destruct (boundary_ty_conv_l cA) as [wA], (boundary_ty_conv_l cB) as [wB],
+          (boundary_ty_conv_l cPs) as [wPs].
+        constructor; split; tea; now split. }
       destruct (IHs Γ' hΓ) as [T' [d c]].
       1,2: destruct h as [[]]; now constructor.
       hd_view (algo_conv_neu_red_whnf d) c.

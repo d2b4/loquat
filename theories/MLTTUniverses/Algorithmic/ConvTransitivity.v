@@ -38,6 +38,7 @@
     MLTTUniverses.Algorithmic.ConvConvBasics,
     MLTTUniverses.Algorithmic.ConvConv,
     MLTTUniverses.Algorithmic.ConvSymmetry,
+    MLTTUniverses.Algorithmic.NeuElimFacts,
     MLTTUniverses.Algorithmic.ConvTransitivityBasics.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -52,7 +53,7 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
   DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvProperties ConvSoundness
-  ConvConvBasics ConvConv ConvSymmetry ConvTransitivityBasics.
+  ConvConvBasics ConvConv ConvSymmetry NeuElimFacts ConvTransitivityBasics.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 
@@ -272,8 +273,8 @@ Section Transitivity.
         |apply IHP; [..|apply (algo_conv_ty_ctx dP2)]
         |apply IHr; [..|eapply (algo_conv_retype (A := P'[tRefl A' x' .: x'..]));
           [exact dr2|..]]].
-      all: destruct F1 as [[we we' cΓ1 _ [hP hP'1 hP'r hr0 hr'r hr'1 cr1]]].
-      all: destruct F2 as [[_ we2 cΓ2 _ [_ hP2' _ _ hr2r hr2' cr2]]].
+      all: destruct F1 as [[we we' _ _ cΓ1 _ [hP hP'1 hP'r hr0 hr'r hr'1 cr1]]].
+      all: destruct F2 as [[_ we2 _ _ cΓ2 _ [_ hP2' _ _ hr2r hr2' cr2]]].
       all: first [constructor; first [eassumption
         | exact (wfTermConv hr2' (TypeSym cr1)) | exact (TypeSym cr1)]
         | exact (stab_ty (inhabits cΓ1) (inhabits hP2'))].

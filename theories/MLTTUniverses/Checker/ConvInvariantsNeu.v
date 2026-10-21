@@ -30,6 +30,7 @@
     MLTTUniverses.TypingProperties.TypeUniqueness,
     MLTTUniverses.Algorithmic.ConvSoundness,
     MLTTUniverses.Algorithmic.ConvConvBasics,
+    MLTTUniverses.Algorithmic.NeuElimFacts,
     MLTTUniverses.Algorithmic.ConvTransitivityBasics.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -44,7 +45,7 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
   DeclarativeBoundaries Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness
-  ConvConvBasics ConvTransitivityBasics.
+  ConvConvBasics NeuElimFacts ConvTransitivityBasics.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 
@@ -180,22 +181,11 @@ Lemma neuIdElimCong_prem1 {Γ A A' A'' x x' x'' P P' hr hr' y y' y'' e e'} :
   inhabited ([Γ,, A,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |-[de] P]) /\
   inhabited ([Γ,, A,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |-[de] P']).
 Proof.
-  intros dE [[T hT]] [[T' hT']].
-  destruct (termGen' _ _ _ hT) as [(? & [-> wA wx wP wr wy we] & _)].
-  destruct (termGen' _ _ _ hT') as [(? & [-> wA' wx' wP' wr' wy' we'] & _)].
-  split; [now constructor|].
-  destruct (neu_red_sound dE ltac:(constructor; now eexists)
-    ltac:(constructor; now eexists)) as [ce].
-  destruct (boundary_tm_conv_l ce) as [he1], (boundary_tm_conv_r ce) as [he2].
-  destruct (type_uniq he1 we) as [e1], (type_uniq he2 we') as [e2].
-  destruct (id_ty_inj e1) as [[a1 x1 y1]], (id_ty_inj e2) as [[a2 x2 y2]].
-  pose proof (cA := TypeTrans (TypeSym a1) a2).
-  pose proof (cx := TermConv (TermTrans (TermSym x1) x2) a1).
-  pose proof (wΓ := boundary_tm_ctx wx).
-  destruct (idElimMotiveCtxConv (ctx_refl Γ wΓ) (TypeSym cA)
-    (TermConv (TermSym cx) cA)) as [cΓ].
-  destruct stability as (_ & sTy & _).
-  exact (sTy _ _ wP' _ cΓ).
+  intros dE w w'.
+  destruct (idElim_neu_ctx dE w w') as [[_ _ _ _ _ wP']].
+  split; [|now constructor].
+  destruct w as [[T hT]]; destruct (termGen' _ _ _ hT) as [(? & [-> _ _ wP _ _ _] & _)].
+  now constructor.
 Qed.
 
 Lemma neuIdElimCong_prem2 {Γ A A' A'' x x' x'' P P' hr hr' y y' y'' e e'} :
@@ -207,7 +197,7 @@ Lemma neuIdElimCong_prem2 {Γ A A' A'' x x' x'' P P' hr hr' y y' y'' e e'} :
   inhabited ([Γ |-[de] hr' : P[tRefl A x .: x..]]).
 Proof.
   intros dE dP w w'.
-  destruct (idElim_neu_facts dE dP w w') as [[_ _ _ _ [_ _ _ hr0 _ hr1 _]]].
+  destruct (idElim_neu_facts dE dP w w') as [[_ _ _ _ _ _ [_ _ _ hr0 _ hr1 _]]].
   split; now constructor.
 Qed.
 

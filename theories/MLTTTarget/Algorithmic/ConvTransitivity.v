@@ -41,6 +41,7 @@
     MLTTTarget.Algorithmic.ConvConvBasics,
     MLTTTarget.Algorithmic.ConvConv,
     MLTTTarget.Algorithmic.ConvSymmetry,
+    MLTTTarget.Algorithmic.NeuElimFacts,
     MLTTTarget.Algorithmic.ConvTransitivityBasics.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -55,7 +56,7 @@ From Loquat.MLTTTarget.TypingProperties Require Import
   DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvProperties ConvSoundness
-  ConvConvBasics ConvConv ConvSymmetry ConvTransitivityBasics.
+  ConvConvBasics ConvConv ConvSymmetry NeuElimFacts ConvTransitivityBasics.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 
@@ -286,8 +287,8 @@ Section Transitivity.
         |apply IHP; [..|apply (algo_conv_ty_ctx dP2)]
         |apply IHr; [..|eapply (algo_conv_retype (A := P'[tRefl A' x' .: x'..]));
           [exact dr2|..]]].
-      all: destruct F1 as [[we we' cΓ1 _ [hP hP'1 hP'r hr0 hr'r hr'1 cr1]]].
-      all: destruct F2 as [[_ we2 cΓ2 _ [_ hP2' _ _ hr2r hr2' cr2]]].
+      all: destruct F1 as [[we we' _ _ cΓ1 _ [hP hP'1 hP'r hr0 hr'r hr'1 cr1]]].
+      all: destruct F2 as [[_ we2 _ _ cΓ2 _ [_ hP2' _ _ hr2r hr2' cr2]]].
       all: first [constructor; first [eassumption
         | exact (wfTermConv hr2' (TypeSym cr1)) | exact (TypeSym cr1)]
         | exact (stab_ty (inhabits cΓ1) (inhabits hP2'))].
@@ -337,16 +338,19 @@ Section Transitivity.
         |apply IHP; [..|apply (algo_conv_ty_ctx dP2)]
         |apply IHl; [..|eapply (algo_conv_tm_move dl2)]
         |apply IHr; [..|eapply (algo_conv_tm_move dr2)]].
-      all: destruct F1 as [[ws ws' cΓS cΓA cΓB wP wP' _ [wl wl' cl wr wr' cr]]].
-      all: destruct F2 as [[_ ws2 _ _ _ wP'2 wP2 _ [wl'2 wl2 _ wr'2 wr2 _]]].
-      all: first [constructor; first [eassumption | now apply TypeSym]
-        | apply (stab_ty (inhabits cΓS)); now constructor
-        | apply (stab_tm (inhabits cΓA)); now constructor
-        | apply (stab_tm (inhabits cΓB)); now constructor
-        | destruct (stab_tm (inhabits cΓA) (inhabits wl2)) as [h];
-          constructor; exact (wfTermConv h cl)
-        | destruct (stab_tm (inhabits cΓB) (inhabits wr2)) as [h];
-          constructor; exact (wfTermConv h cr)].
+      all: destruct F1 as [[ws ws' cA cB _ wP wP' [_ wl wl' cl wr wr' cr]]].
+      all: destruct F2 as [[_ ws2 _ _ _ wP'2 wP2 [_ wl'2 wl2 _ wr'2 wr2 _]]].
+      all: pose proof (cΓS := ctx_cons_conv (inhabits (TypeSumCong cA cB))).
+      all: pose proof (cΓA := ctx_cons_conv (inhabits cA)).
+      all: pose proof (cΓB := ctx_cons_conv (inhabits cB)).
+      all: first [eassumption | constructor; first [eassumption | now apply TypeSym]
+        | apply (stab_ty cΓS); now constructor
+        | apply (stab_tm cΓA); now constructor
+        | apply (stab_tm cΓB); now constructor
+        | destruct (stab_tm cΓA (inhabits wl2)) as [h];
+          constructor; exact (wfTermConv h (TypeSym cl))
+        | destruct (stab_tm cΓB (inhabits wr2)) as [h];
+          constructor; exact (wfTermConv h (TypeSym cr))].
     - intros * dn IHn A' V wt wt' wv d'.
       inversion d' as [| | | | | | | | |? l2 ? v dn2]; subst; clear d'.
       assert (h : inhabited ([× well_typed (ta := de) Γ n, well_typed (ta := de) Γ n' &
