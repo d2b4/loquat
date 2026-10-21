@@ -554,3 +554,25 @@ techniques.
   two systems' files matching for the deduplication above. Fix: split
   each at the named section, with ledger rows, and update module paths
   in `audit/Cubical.v`.
+- NumFuzz proves again what `LibSteps/Steps.v` proves for any
+  relation: `steps_trans` in `NumFuzz/Reducibility.v` (line 34) by its
+  own induction, and `steps_let` and `steps_bind` (lines 37–49), which
+  are `Steps.steps_cong` at the contexts `letin _ f` and
+  `letbind _ f`. NumFuzz's row in `docs/standards/systems-and-layers.md`
+  already allows `LibSteps`, and Fuzz and Graded use it. Fixing it
+  keeps one proof of each fact; `Normalization.v`, `Fundamental.v` and
+  `RelatedTerms.v` use the three lemmas. Fix: import `LibSteps.Steps`
+  in `Reducibility.v`, state `steps_let` and `steps_bind` as instances
+  of `steps_cong` (or apply it at their uses), drop NumFuzz's
+  `steps_trans`, and grep the other rows of section 3 for the same.
+- `NumFuzz/Inversion.v` declares three lemmas nothing uses, none a
+  headline theorem: `vle_vadd` and `vle_vscale` (lines 27–32), and
+  `rnd_inv` (line 133). The first two, with `vle_vcons` beside them
+  (used once), are facts about the order on grade vectors over any
+  preordered semiring, which belong beside `vle_refl` and `vle_trans`
+  in `LibGrades/Grades.v`. Fixing it removes dead code and gives
+  NumFuzz's Dec, and any later graded row, the order's monotonicity in
+  the library. Fix: delete `rnd_inv`; move `vle_vcons`, and
+  `vle_vadd` and `vle_vscale` only if a use is found or they complete
+  the library's monotonicity facts, into `LibGrades/Grades.v`; grep
+  Graded and Fuzz for inline proofs of the same facts.
