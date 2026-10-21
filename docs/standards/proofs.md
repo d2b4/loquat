@@ -21,7 +21,13 @@ stubbed theorem stays out of the audit until its proof is finished.
 coq-lsp. Keep scripts short; a proof over about twenty tactics gets a
 helper lemma.
 
-**`Defined` for data, `Qed` for propositions.**
+**`Defined` for data, `Qed` for propositions.** Every `Defined.`
+carries a comment on its line saying why the proof stays transparent,
+as `Defined. (* computes: a decider, run by reduction *)` or
+`Defined. (* data: a witness in Type; matches and projections on it
+reduce *)`; a proof of a proposition that nothing reduces through
+closes with `Qed`. `scripts/check_standards.sh` fails on a `Defined.`
+with no comment after it on its line (owner request of 2026-10-20).
 
 **Test the specification.** Every new judgment or reduction relation gets
 an `Example` deriving a concrete instance, before the metatheory about

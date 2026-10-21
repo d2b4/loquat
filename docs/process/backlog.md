@@ -157,13 +157,17 @@ of 2026-10-20).
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
 - 2026-10-20, owner request (relayed by another session working for
-  the owner), item 5 of five process changes, landed after item 3 and
-  before item 4, one commit each: every `Defined.` carries a comment
-  on its line saying why the proof stays transparent, as
-  `Defined. (* computes: the checker's Dec reduces through it *)`;
-  `docs/standards/proofs.md` says so, `scripts/check_standards.sh`
-  fails on a `Defined.` without one, and one cleanup commit turns each
-  `Defined.` into `Qed.` or gives it its comment, with the computing
-  examples and the evaluated checkers still passing.
+  the owner), follow-up 1 of two, after item 5: the line of `AGENTS.md`
+  that names the checks `make verify` runs omits `scripts/check_map.sh`,
+  added in f6839c5; it should name every check the `verify` target
+  runs.
+- 2026-10-20, owner request (relayed in the same way), follow-up 2 of
+  two, after item 5: `scripts/duplicate-exceptions.txt` exempts 182
+  ladder files as restated over different terms. For each group of
+  exempted files, either make the group one file generic over the
+  terms, as `LibLogRel` is, or keep it exempt with one line in the file
+  saying why it cannot import its sibling; merges that do not fit one
+  batch get a dated line here naming their groups. A file stays exempt
+  only with such a reason.
 - 2026-10-19, reported by a session: `scripts/check_assumptions.sh`
   exits without printing anything when an audit file fails to compile.

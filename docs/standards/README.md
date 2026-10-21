@@ -16,7 +16,7 @@ system map's notes and cells.
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Partly (header fields, size, whitespace) |
 | Systems, variants, libraries and translations, and what each may import | [systems-and-layers.md](systems-and-layers.md) | Partly (import table, duplicate names and files) |
 | Binder representations to choose from | [binders.md](binders.md) | No (guidance) |
-| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Partly (axioms, `Admitted`, audit) |
+| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Partly (axioms, `Admitted`, `Defined` comments, audit) |
 | How things are named | [naming.md](naming.md) | No (conventions) |
 | Which licenses apply, and the gate for new sources | [licensing.md](licensing.md) | Partly (header line, notice files) |
 

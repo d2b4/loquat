@@ -89,6 +89,11 @@ for f in "${VFILES[@]}"; do
         report "$f uses Admitted without a 'TODO: stuck' marker"
     fi
 
+    # Every Defined says on its line why it stays transparent (proofs.md).
+    if grep -qP 'Defined\.(?![ ]+\(\*)' "$f"; then
+        report "$f has a Defined. with no comment after it on its line"
+    fi
+
     # No trailing whitespace or tabs (file-layout.md).
     grep -qE '[[:space:]]+$' "$f" && report "$f has trailing whitespace"
     grep -q $'\t' "$f" && report "$f contains a tab"
