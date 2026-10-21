@@ -10,9 +10,9 @@ of 2026-10-20).
   for the owner): D4 and D5 come before the cubical branch, in map
   order. Section 7 starts only when every started row before it, D4
   and D5 included, is finished or blocked (`selecting-work.md`, items
-  4 and 5); C1b's started work pauses until then. A D4 or D5 cell that
-  needs a decision the owner has not made is blocked, and gets a dated
-  line here rather than a choice made for the owner.
+  4 and 5). A D4 or D5 cell that needs a decision the owner has not
+  made is blocked, and gets a dated line here rather than a choice made
+  for the owner.
 - 2026-10-20: D4's Cons is blocked on an owner decision. D3's
   consistency is about the empty context, and D4's judgments hold in a
   context of univalence and resizing, so consistency there needs a
@@ -92,8 +92,7 @@ of 2026-10-20).
   not depend on D3. The owner set no priority for it: a clause placing
   it after D3's startable cells came from the relaying session, not
   the owner, and on 2026-10-20 the owner placed D4 and D5 before the
-  branch (line of that date). C1's Norm is research and waits on the
-  experiment "Cubical normalization" in the map.
+  branch (line of that date).
 - 2026-10-19: candidate work from the owner's theorem-prover research
   (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
   machine-check UniMath's foundations against an explicitly stated,
