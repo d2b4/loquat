@@ -20,7 +20,7 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.FuelOrder, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.EvalRen,
+    CartesianPiSigma.ContextLaws, CartesianPiSigma.RenLaws,
     CartesianInterval.Faces, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
@@ -29,7 +29,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianPiSigma Require Export FuelOrder.
-From Loquat.CartesianPiSigma Require Import SyntaxLaws ContextLaws EvalRen.
+From Loquat.CartesianPiSigma Require Import SyntaxLaws ContextLaws RenLaws.
 
 (** * The relation *)
 

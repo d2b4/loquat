@@ -553,15 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianPiSigma/EvalRen.v` has 300 lines, over the guideline of
-  250, and holds two subjects: the laws of renaming of readings, with
-  reflection, the projections and C1b's stuck composition at `bool`
-  (its sections "Renaming of readings" and "Composition at [bool]"),
-  and the commutation of evaluation with renaming (`eval_rd_ren` and
-  its corollaries). C1b keeps the two apart, in `RenLaws.v` and
-  `EvalRen.v`. `StageLaws.v` and `Similarity.v` import `EvalRen.v`
-  for the first subject alone. Fix: move those two sections to a new
-  `CartesianPiSigma/RenLaws.v` that `EvalRen.v` imports, with a header
-  and a ledger row, keeping names and statements, and import it
-  instead where only its lemmas are used.

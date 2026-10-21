@@ -12,14 +12,14 @@
     closures hold too, which [req] compares only at one stage.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.EvalRen, CartesianPiSigma.SyntaxLaws,
+    Dependencies: CartesianPiSigma.RenLaws, CartesianPiSigma.SyntaxLaws,
     CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
-From Loquat.CartesianPiSigma Require Export EvalRen.
+From Loquat.CartesianPiSigma Require Export RenLaws.
 From Loquat.CartesianPiSigma Require Import SyntaxLaws.
 
 (** * The relations *)

@@ -1,8 +1,7 @@
 (** C1c's evaluation, application, path application, [if] and readback
     commute with renaming of the term variables of readings, up to the
     pointwise equality [req] of ReadingLaws.v; readback renames the
-    normal form it returns. First, renaming commutes with reflection,
-    the projections and C1b's stuck composition at [bool].
+    normal form it returns.
 
     Source: Written here, following C1b's EvalRen.v (CartesianPaths),
     whose statement this restates for C1c's closures and fuel, and Abel,
@@ -14,7 +13,7 @@
     the proof is one induction on it, as Fuel.v's.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.ReadingLaws, CartesianPiSigma.SyntaxLaws,
+    Dependencies: CartesianPiSigma.RenLaws, CartesianPiSigma.SyntaxLaws,
     CartesianInterval.Faces, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
@@ -22,101 +21,8 @@
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.LibRen Require Import Renamings.
-From Loquat.CartesianPiSigma Require Export ReadingLaws.
+From Loquat.CartesianPiSigma Require Export RenLaws.
 From Loquat.CartesianPiSigma Require Import SyntaxLaws.
-
-(** * Renaming of readings *)
-
-Lemma rd_ren_reflect xi A rho delta e :
-  rd_ren xi (rreflect A rho delta e) = rreflect A (renv xi rho) delta (tm_ren xi e).
-Proof. destruct A; reflexivity. Qed.
-
-Lemma env_req_venv xi tau rho rho' :
-  env_req (renv xi rho) rho' -> env_req (renv xi (venv tau rho)) (venv tau rho').
-Proof. intros H k sigma; apply H. Qed.
-
-Lemma env_req_econs xi v v' rho rho' :
-  vreq (vren xi v) v' -> env_req (renv xi rho) rho' ->
-  env_req (renv xi (econs v rho)) (econs v' rho').
-Proof. intros Hv H [| k]; simpl; [exact Hv | apply H]. Qed.
-
-(** Past a binder, the renaming is lifted. *)
-Lemma req_ren_up xi a b :
-  req (rd_ren xi a) b -> req (rd_ren (up_ren xi) (rd_ren S a)) (rd_ren S b).
-Proof.
-  intros H; eapply req_trans; [apply rd_ren_comp |].
-  eapply req_trans; [apply (rd_ren_ext _ (fun n => S (xi n))); reflexivity |].
-  eapply req_trans; [apply req_sym, (rd_ren_comp S xi) |].
-  apply req_ren, H.
-Qed.
-
-Lemma env_req_up xi rho rho' :
-  env_req (renv xi rho) rho' -> env_req (renv (up_ren xi) (renv S rho)) (renv S rho').
-Proof. intros H k sigma; apply req_ren_up, H. Qed.
-
-Lemma req_ren_reflect xi A rho rho' delta delta' e :
-  env_req (renv xi rho) rho' -> seq delta delta' ->
-  req (rd_ren xi (rreflect A rho delta e)) (rreflect A rho' delta' (tm_ren xi e)).
-Proof. rewrite rd_ren_reflect; apply req_reflect. Qed.
-
-Lemma vreq_ren_reflect xi A rho rho' delta delta' e :
-  env_req (renv xi rho) rho' -> seq delta delta' ->
-  vreq (vren xi (vreflect A rho delta e)) (vreflect A rho' delta' (tm_ren xi e)).
-Proof.
-  intros H Hd sigma; unfold vren, vreflect; rewrite tm_dsubst_ren.
-  apply req_ren_reflect; [apply env_req_venv, H | exact (dcomp_seq _ _ _ _ (seq_refl _) Hd)].
-Qed.
-
-Lemma rd_ren_fst xi a : rd_ren xi (vfst a) = vfst (rd_ren xi a).
-Proof. destruct a; try reflexivity; destruct t; try reflexivity; apply rd_ren_reflect. Qed.
-
-Lemma req_ren_snd xi a : req (rd_ren xi (vsnd a)) (vsnd (rd_ren xi a)).
-Proof.
-  destruct a; try apply req_refl; destruct t; try apply req_refl; simpl vsnd.
-  apply req_ren_reflect; [| apply seq_refl].
-  apply env_req_econs; [| apply env_req_refl].
-  apply vreq_ren_reflect; [apply env_req_refl | apply seq_refl].
-Qed.
-
-Lemma rnfo_ren xi a : rnfo (rd_ren xi a) = option_map (tm_ren xi) (rnfo a).
-Proof. destruct a; reflexivity. Qed.
-
-(** ** Composition at [bool] *)
-
-Lemma bool_eqb_ren xi c t : bool_eqb (tm_ren xi c) (tm_ren xi t) = bool_eqb c t.
-Proof. destruct c; simpl; try reflexivity; destruct t; reflexivity. Qed.
-
-Lemma rsys_ext F f g : (forall e, f e = g e) -> rsys F f = rsys F g.
-Proof. intros H; induction F as [| e F IH]; simpl; [reflexivity | now rewrite H, IH]. Qed.
-
-Lemma rsys_ren xi F f :
-  rsys F (fun e => option_map (tm_ren xi) (f e)) = option_map (tm_ren xi) (rsys F f).
-Proof.
-  induction F as [| e F IH]; simpl; [reflexivity |].
-  rewrite IH; destruct (f e), (rsys F f); reflexivity.
-Qed.
-
-Lemma req_ren_stuck xi r r' a t t' b b' :
-  vreq (vren xi t) t' -> req (rd_ren xi b) b' ->
-  req (rd_ren xi (rstuck r r' a t b)) (rstuck r r' a t' b').
-Proof.
-  intros Ht Hb; unfold rstuck; cbv zeta.
-  rewrite <- (rnfo_req _ _ Hb), rnfo_ren.
-  assert (Hf : forall e, rnfo (t' (dup (face_mgu e)))
-                         = option_map (tm_ren xi) (rnfo (t (dup (face_mgu e)))))
-    by (intros e; rewrite <- (rnfo_req _ _ (Ht _)); apply rnfo_ren).
-  rewrite (rsys_ext _ (fun e => rnfo (t' (dup (face_mgu e)))) _ Hf), rsys_ren.
-  destruct (rnfo b) as [bn |]; simpl; [| apply req_refl].
-  destruct (rsys _ _) as [T |]; simpl; [| apply req_refl].
-  rewrite bool_eqb_ren.
-  rewrite (forallb_in_ext
-    (fun e => match rnfo (t' (dup (face_mgu e))) with
-              | Some n => bool_eqb (tm_ren xi bn) n | None => false end)
-    (fun e => match rnfo (t (dup (face_mgu e))) with
-              | Some n => bool_eqb bn n | None => false end));
-    [| intros e _; rewrite Hf; destruct (rnfo _); simpl; [apply bool_eqb_ren | reflexivity]].
-  destruct (_ && _); apply req_refl.
-Qed.
 
 (** * Commutation *)
 
