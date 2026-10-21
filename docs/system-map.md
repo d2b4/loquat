@@ -554,3 +554,46 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1b and C1b-SNe state the same laws of C1b's syntax twice:
+  `CartesianPaths_SNe/DimLaws.v` restates, with the same statements,
+  nine lemmas of `CartesianPaths/DimLaws.v` (substitution of dimensions
+  in terms, types and contexts) and six of `CartesianPaths/Computability.v`
+  (the size of types, its induction principle and `dup_dscons`), and
+  `CartesianPaths_SNe/Stability.v` and `Inversion.v` restate lemmas of
+  `CartesianPaths/Induction.v`, `DimStability.v` and `Renaming.v` on
+  contexts and renamings. The variant already imports C1b's syntax
+  (`SyntaxLaws.v`). Fixing it leaves one copy of each law for C1c,
+  which extends C1b's syntax with Π and Σ and must extend these laws
+  once. Fix: move the lemmas of C1b's files that mention no judgment
+  into a syntax-level file of `CartesianPaths/` that both systems
+  import, and drop the variant's copies; lemmas whose statements are
+  the same text but mention each system's own judgments stay.
+- C1b's domain for normalization by evaluation is C1b-SNe's, stated
+  again: the readings, their equality and stages, values and their
+  shifts (`CartesianPaths/Domain.v`, lines 29–116) are the first part of
+  `CartesianPaths_SNe/Evaluation.v`, word for word but for the names
+  `tval`/`sty` and `econs`/`vcons`, and about thirty lemmas of the two
+  `ReadingLaws.v` files are the same, as are `shape` and `shape_of`
+  in the two `NormalForms.v`. Fixing it lets C1b's Dec soundness and
+  C1c's evaluation extend one domain. Fix: move the readings, stages,
+  values and shapes, with their laws, into files of `CartesianPaths/`
+  that depend only on the syntax, have C1b-SNe import them (choosing
+  one of each pair of names), and keep in each system only its own
+  evaluation, readback and their laws.
+- C1b's notes in section 7 run to about 34 lines, over the map's
+  "Notes" limit of about 15, and explain proofs (how a normal tree is
+  built, what the Dec route proves without hypotheses). Fixing it keeps
+  the map readable as C1c and C2 add their own notes. Fix: cut the
+  notes on C1b's Safe, Cons, Norm and Dec to route, source, departure
+  and dated decisions, one line each, moving any reasoning not already
+  in a file header into the header of the file the decision names.
+- Two files of section 7 are over the line guideline and split by
+  subject: `CartesianInterval/Normal.v` (263 lines; its last section,
+  from line 150, proves the normal form interderivable with the
+  cofibration) and `CartesianPaths_SNe/EvalLaws.v` (263 lines; its
+  laws of substitution of dimensions and renaming, from line 185, are
+  the subject C1b keeps apart in `EvalSubst.v`). Fixing it keeps the
+  two systems' files matching for the deduplication above. Fix: split
+  each at the named section, with ledger rows, and update module paths
+  in `audit/Cubical.v`.
