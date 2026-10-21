@@ -757,6 +757,43 @@ From Loquat.MLTTTarget.LogicalRelation.Introductions Require SumElim.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SumElim.RedTmEq_sumElim.
 
+From Loquat.MLTTTarget.Validity Require Validity Properties Escape Structural
+  Substitution Expansion.
+From Loquat.MLTTTarget.Validity.Introductions Require Var Universe.
+
+Print Assumptions Loquat.MLTTTarget.Validity.Validity.valid_empty.
+Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_irrel.
+Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_sym.
+Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_trans.
+Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_ext.
+Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_wk.
+Print Assumptions Loquat.MLTTTarget.Validity.Escape.VCtx_id.
+Print Assumptions Loquat.MLTTTarget.Validity.Escape.VTyEq_RedTyEq.
+Print Assumptions Loquat.MLTTTarget.Validity.Escape.VTmEq_RedTmEq.
+Print Assumptions Loquat.MLTTTarget.Validity.Escape.VTyEq_escape.
+Print Assumptions Loquat.MLTTTarget.Validity.Escape.VTmEq_escape.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTyEq_sym.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTyEq_trans.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_sym.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_trans.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTyEq_cumu.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_cumu.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_conv.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_ty.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VCtx_snoc.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Var.VTmEq_var.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_U.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
+Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_scons.
+Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_up.
+Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VTyEq_subst1.
+Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VTmEq_subst1.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VCtx_conv_snoc.
+Print Assumptions Loquat.MLTTTarget.Validity.Expansion.VTyEq_red_l.
+Print Assumptions Loquat.MLTTTarget.Validity.Expansion.VTmEq_red_l.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

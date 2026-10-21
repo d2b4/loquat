@@ -118,6 +118,14 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Bool.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Nat.v` and `Empty.v` |
 | `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` |
 | `MLTTTarget/LogicalRelation/Introductions/SumElim.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/IdElim.v`; split from `Sum.v` |
+| `MLTTTarget/Validity/Validity.v` | written | `MLTTUniverses/Validity/Validity.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Escape.v` | written | `MLTTUniverses/Validity/Escape.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Structural.v` | written | `MLTTUniverses/Validity/Structural.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Substitution.v` | written | `MLTTUniverses/Validity/Substitution.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Expansion.v` | written | `MLTTUniverses/Validity/Expansion.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Var.v` | written | `MLTTUniverses/Validity/Introductions/Var.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Universe.v` | written | `MLTTUniverses/Validity/Introductions/Universe.v`, unchanged but for its imports |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
