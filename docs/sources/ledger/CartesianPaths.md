@@ -67,6 +67,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NbeRules.v` | written | CartesianPaths_SNe's ModelRules.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26), at the stages that satisfy the hypotheses; splits read by C1a's decision of entailment |
 | `CartesianPaths/NbeNatural.v` | written | NbeModel.v and NbeRules.v, extended by the naturality of values that the dependent `if` needs; no source |
 | `CartesianPaths/NbeTypeNatural.v` | written | NbeNatural.v, extended to the readings of types, reflected neutrals and the dependent `if`; no source |
+| `CartesianPaths/VcomTyping.v` | written | for Evaluation.v's `vcom`: typing, tube, trivial direction and canonical booleans on readings; no source |
+| `CartesianPaths/NbeCom.v` | written | NbeRules.v, extended to Kan composition: its typing rule and its equations but congruence and the one for path types; no source |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be
