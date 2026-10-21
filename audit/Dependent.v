@@ -916,6 +916,18 @@ From Loquat.MLTTTarget.TypingProperties Require TypeUniqueness.
 
 Print Assumptions Loquat.MLTTTarget.TypingProperties.TypeUniqueness.type_uniq.
 
+From Loquat.MLTTTarget.TypingProperties Require DeepNormDefinition.
+From Loquat.MLTTTarget.Algorithmic Require DeepNormalisation.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormDefinition.dnorm_succ_zero.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormDefinition.dnorm_code_arrow.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormDefinition.dnorm_code_sum.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormDefinition.dnorm_inl_true.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormDefinition.DeepNormInduction.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.algo_conv_dnorm.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.dnorm_tm_complete.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.dnorm_ty_complete.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

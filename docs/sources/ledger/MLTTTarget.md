@@ -186,6 +186,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/IntermediateInstance.v` | adapted | `MLTTUniverses/Algorithmic/IntermediateInstance.v`, with the fields of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/ConvCompleteness.v` | adapted | `MLTTUniverses/Algorithmic/ConvCompleteness.v`, unchanged but for its imports |
 | `MLTTTarget/Algorithmic/TypingCompleteness.v` | written | `MLTTUniverses/Algorithmic/TypingCompleteness.v`, with inferences reduced to booleans |
+| `MLTTTarget/TypingProperties/DeepNormDefinition.v` | adapted | `MLTTUniverses/TypingProperties/DeepNormDefinition.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/DeepNormalisation.v` | adapted | `MLTTUniverses/Algorithmic/DeepNormalisation.v`, unchanged but for its imports |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

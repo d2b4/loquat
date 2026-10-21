@@ -5,9 +5,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/NormalisationDefinition.v at commit
     9ca549d, the record normalising, which is generic over the terms
-    and comes from LibLogRel.NormalisationDefinition. D5's deep
-    normalisation, which D3 states in DeepNormDefinition.v, is not yet
-    written.
+    and comes from LibLogRel.NormalisationDefinition. Deep
+    normalisation is in MLTTTarget.TypingProperties.DeepNormDefinition.
 
     The file is D3's MLTTUniverses.TypingProperties.NormalisationDefinition,
     unchanged but for its imports, which give D5's terms.
