@@ -1,28 +1,53 @@
-(** The domain of C1b's normalization by evaluation: readings of terms
-    and types at one stage, values Kripke over substitutions of
-    dimensions, renaming of the term variables of a reading,
-    reflection of neutral terms, and readback of values as normal
-    forms.
+(** The domain of normalization by evaluation for C1b and C1b-SNe: the
+    shapes of types, readings of terms and types at one stage, values
+    Kripke over substitutions of dimensions, renaming of the term
+    variables of a reading, reflection of neutral terms, [if] on a
+    reading, and readback of values as normal forms.
 
-    Source: Written here, following CartesianPaths_SNe's Evaluation.v
-    (C1b-SNe), whose domain this is, and whose sources are Hu, Jang and
-    Pientka, JFP 33, 2023, §5, and Sterling and Angiuli, arXiv
-    2101.11479v2, Fig. 6. Departures from C1b-SNe:
+    Source: Written here, following Hu, Jang and Pientka, Normalization
+    by evaluation for modal dependent type theory, JFP 33, 2023, §5,
+    and Sterling and Angiuli, Normalization for Cubical Type Theory,
+    arXiv 2101.11479v2, Fig. 6, as the header of CartesianPaths_SNe's
+    Evaluation.v says, where this domain was first written. It depends
+    only on the syntax, so that each system's evaluation extends it.
+    Departures from C1b-SNe's first version:
     - The motive of C1b's [if] binds a term variable, so readings and
       values are renamed ([rd_ren], [vren], [tren]) to be read under the
       binder, where [vvar0] is the bound variable.
-    - The names [econs], [tval] and [readback] stand for C1b-SNe's
-      [vcons], [sty] and [reify], which C1b's Model.v and
-      Reflection.v already use.
+    - The names [econs], [tval] and [readback] replace C1b-SNe's
+      [vcons], [sty] and [reify], which C1b's Model.v and Reflection.v
+      use for other things.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NormalForms, Stdlib.
+    Dependencies: CartesianPaths.Syntax, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPaths Require Export NormalForms.
+From Loquat.CartesianPaths Require Export Syntax.
 Import ListNotations.
+
+(** * Shapes *)
+
+(** The shape of a type: the nesting of its path types. *)
+Inductive shape : Type :=
+| SBool : shape
+| SPath : shape -> shape.
+
+Fixpoint shape_of (A : ty) : shape :=
+  match A with
+  | TBool => SBool
+  | TPath A _ _ => SPath (shape_of A)
+  end.
+
+Lemma shape_of_dsubst sigma A : shape_of (ty_dsubst sigma A) = shape_of A.
+Proof. revert sigma; induction A; intros sigma; simpl; f_equal; auto. Qed.
+
+Lemma shape_of_ren xi A : shape_of (ty_ren xi A) = shape_of A.
+Proof. induction A; simpl; f_equal; auto. Qed.
+
+Lemma shape_of_subst tau A : shape_of (ty_subst tau A) = shape_of A.
+Proof. revert tau; induction A; intros tau; simpl; f_equal; auto. Qed.
 
 (** * Readings *)
 
@@ -94,6 +119,15 @@ Fixpoint rreflect (A : rty) (e : tm) : rd :=
         | d1 => e1
         | dvar j => rreflect (L (dvar j)) (papp e (dvar j))
         end)
+  end.
+
+(** [if] on a reading: a neutral scrutinee [e] gives [neu e]. *)
+Definition rif (b a1 a2 : rd) (neu : tm -> rd) : rd :=
+  match b with
+  | RNf ttrue => a1
+  | RNf tfalse => a2
+  | RNf e => neu e
+  | RPath _ => RNf abort
   end.
 
 (** * Values *)

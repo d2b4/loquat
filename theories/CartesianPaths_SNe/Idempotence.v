@@ -64,7 +64,7 @@ Qed.
 
 Definition reflects (D : list shape) (rho : nat -> val) : Prop :=
   forall n s, nth_error D n = Some s ->
-  exists T : sty, (forall sigma, rshape s (T sigma)) /\
+  exists T : tval, (forall sigma, rshape s (T sigma)) /\
     forall sigma, rho n sigma = rreflect (T sigma) (var n).
 
 Lemma reflects_venv D rho tau : reflects D rho -> reflects D (venv tau rho).
@@ -75,7 +75,7 @@ Qed.
 
 Lemma env_reflects Gamma xi n s :
   nth_error (map shape_of Gamma) n = Some s ->
-  exists T : sty, (forall sigma, rshape s (T sigma)) /\
+  exists T : tval, (forall sigma, rshape s (T sigma)) /\
     forall sigma, env Gamma xi n sigma = rreflect (T sigma) (var (xi n)).
 Proof.
   revert xi n; induction Gamma as [| A Gamma IH]; intros xi [| n] Hn; simpl in Hn;
@@ -111,10 +111,10 @@ Theorem eval_normal :
        req (eval e rho delta sigma) (rreflect A (tm_dsubst (dcomp sigma delta) e))) /\
   (forall s v, nf s v -> forall D, wsh D v s ->
      forall rho delta, erel rho rho -> reflects D rho -> isren delta ->
-     reify s (eval v rho delta) = tm_dsubst delta v) /\
+     readback s (eval v rho delta) = tm_dsubst delta v) /\
   (forall A, nfty A -> forall D, wshty D A ->
      forall rho delta, erel rho rho -> reflects D rho -> isren delta ->
-     reifyty (shape_of A) (evalty A rho delta) = ty_dsubst delta A).
+     readback_ty (shape_of A) (evalty A rho delta) = ty_dsubst delta A).
 Proof.
   apply normal_mut.
   - (* ne_var *)
@@ -140,26 +140,26 @@ Proof.
     destruct (eval e rho delta sigma) as [e' |] eqn:Ee; simpl in Heq;
       [subst e' | contradiction].
     rewrite eval_if; cbv zeta; rewrite Ee, rif_ne by exact Hne.
-    exists (evalty (ty_ren S C) (vcons vdummy rho) delta sigma).
+    exists (evalty (ty_ren S C) (econs vdummy rho) delta sigma).
     split; [rewrite <- (shape_of_ren S C); apply evalty_rshape |].
     rewrite shape_of_ren.
     (* The motive and the branches are read at the stage as themselves. *)
-    replace (reifyty (shape_of C) (tshift sigma (evalty (ty_ren S C) (vcons vdummy rho) delta)))
+    replace (readback_ty (shape_of C) (tshift sigma (evalty (ty_ren S C) (econs vdummy rho) delta)))
       with (ty_dsubst (dcomp sigma delta) C).
-    2:{ rewrite <- (IHC _ HC0 _ _ He' (reflects_venv _ _ _ Hr) HX); apply reifyty_ext.
+    2:{ rewrite <- (IHC _ HC0 _ _ He' (reflects_venv _ _ _ Hr) HX); apply readback_ty_ext.
         intros k; apply rteq_sym.
         eapply rteq_trans;
-          [apply (evalty_nat _ _ _ _ (erel_vcons _ _ _ _ vrel_dummy He)), seq_refl |].
+          [apply (evalty_nat _ _ _ _ (erel_econs _ _ _ _ vrel_dummy He)), seq_refl |].
         eapply rteq_trans; [apply evalty_ext; [| apply seq_refl | apply seq_refl] |].
         2: apply evalty_motive, He'.
         intros [| n]; [intros ? ? _; reflexivity | apply vrel_shift; [apply He | apply seq_refl]]. }
-    replace (reify (shape_of C) (vshift sigma (eval v1 rho delta)))
+    replace (readback (shape_of C) (vshift sigma (eval v1 rho delta)))
       with (tm_dsubst (dcomp sigma delta) v1).
-    2:{ rewrite <- (IH1 _ Hw1 _ _ He' (reflects_venv _ _ _ Hr) HX); apply reify_ext; intros k.
+    2:{ rewrite <- (IH1 _ Hw1 _ _ He' (reflects_venv _ _ _ Hr) HX); apply readback_ext; intros k.
         apply req_sym, (eval_nat v1 rho delta sigma He), seq_refl. }
-    replace (reify (shape_of C) (vshift sigma (eval v2 rho delta)))
+    replace (readback (shape_of C) (vshift sigma (eval v2 rho delta)))
       with (tm_dsubst (dcomp sigma delta) v2).
-    2:{ rewrite <- (IH2 _ Hw2 _ _ He' (reflects_venv _ _ _ Hr) HX); apply reify_ext; intros k.
+    2:{ rewrite <- (IH2 _ Hw2 _ _ He' (reflects_venv _ _ _ Hr) HX); apply readback_ext; intros k.
         apply req_sym, (eval_nat v2 rho delta sigma He), seq_refl. }
     simpl; rewrite ty_dsubst_ren; apply req_refl.
   - (* nf_true *) reflexivity.
@@ -176,7 +176,7 @@ Proof.
     simpl; f_equal.
     pose proof (erel_venv _ _ dshift dshift He (seq_refl _)) as He'.
     rewrite <- (IH _ Hw' _ _ He' (reflects_venv _ _ _ Hr) (isren_dup _ Hd)).
-    apply reify_ext; intros k; apply req_sym.
+    apply readback_ext; intros k; apply req_sym.
     eapply req_trans; [apply eval_stage, He' |].
     apply eval_ext; [| apply seq_sym, dup_stage_seq | apply seq_refl].
     intros n; apply vrel_sym, erel_venv_comp; [exact He | apply seq_refl].
@@ -187,7 +187,7 @@ Proof.
     simpl; f_equal.
     + pose proof (erel_venv _ _ dshift dshift He (seq_refl _)) as He'.
       rewrite <- (IHA _ HwA _ _ He' (reflects_venv _ _ _ Hr) (isren_dup _ Hd)).
-      apply reifyty_ext; intros k; apply rteq_sym.
+      apply readback_ty_ext; intros k; apply rteq_sym.
       eapply rteq_trans; [apply evalty_stage, He' |].
       apply evalty_ext; [| apply seq_sym, dup_stage_seq | apply seq_refl].
       intros n; apply vrel_sym, erel_venv_comp; [exact He | apply seq_refl].

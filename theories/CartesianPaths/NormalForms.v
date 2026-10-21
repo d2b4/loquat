@@ -1,6 +1,5 @@
 (** Normal and neutral forms of C1b, with the systems of normal forms
-    that the tube of a neutral Kan composition at [bool] carries, and
-    the shapes of types that index them.
+    that the tube of a neutral Kan composition at [bool] carries.
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2: the normal
@@ -26,37 +25,15 @@
       be stable under the unifier of its equation.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Computability,
+    Dependencies: CartesianPaths.Computability, CartesianPaths.Domain,
     CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Normal.
-From Loquat.CartesianPaths Require Export Computability.
+From Loquat.CartesianPaths Require Export Computability Domain.
 Import ListNotations.
-
-(** * Shapes *)
-
-(** The shape of a type: the nesting of its path types. *)
-Inductive shape : Type :=
-| SBool : shape
-| SPath : shape -> shape.
-
-Fixpoint shape_of (A : ty) : shape :=
-  match A with
-  | TBool => SBool
-  | TPath A _ _ => SPath (shape_of A)
-  end.
-
-Lemma shape_of_dsubst sigma A : shape_of (ty_dsubst sigma A) = shape_of A.
-Proof. revert sigma; induction A; intros sigma; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_ren xi A : shape_of (ty_ren xi A) = shape_of A.
-Proof. induction A; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_subst tau A : shape_of (ty_subst tau A) = shape_of A.
-Proof. revert tau; induction A; intros tau; simpl; f_equal; auto. Qed.
 
 (** * Systems all of whose branches are one constant *)
 

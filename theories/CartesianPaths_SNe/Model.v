@@ -91,10 +91,10 @@ Proof. destruct a; simpl; [tauto | eauto]. Qed.
 
 (** * Well-typed values *)
 
-Definition typed (s : shape) (T : sty) (v : val) : Prop :=
+Definition typed (s : shape) (T : tval) (v : val) : Prop :=
   forall sigma, rtyped s (T sigma) (v sigma).
 
-Definition wf (s : shape) (T : sty) : Prop := forall sigma, rwf s (T sigma).
+Definition wf (s : shape) (T : tval) : Prop := forall sigma, rwf s (T sigma).
 
 (** An environment fits [Γ] when its values read pointwise equal
     stages alike and each is well typed at its variable's type. *)

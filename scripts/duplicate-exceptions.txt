@@ -14,7 +14,6 @@ name MLTTSigmaId_WeakJ ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and V
 name MLTTSigmaId subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
 name MLTTSigmaId_WeakJ subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
 name MLTTUniverses pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
-name CartesianPaths_SNe reify  different notions: readback (Evaluation.v) and the headline theorem that computable terms read back (Reflection.v), named as C1b's
 
 # Files restated over different terms. Each rung of the ladder has its
 # own terms (systems-and-layers.md), so a file of one rung cannot import

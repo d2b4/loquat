@@ -36,9 +36,9 @@ Proof. intros H Hw s s' Hs; eapply rteq_trans; [apply H | apply Hw, Hs]. Qed.
 (** The motive of an [if], weakened past the variable it binds. *)
 Lemma evalty_motive C rho delta sigma :
   erel rho rho ->
-  rteq (evalty (ty_ren S C) (vcons vdummy rho) delta sigma) (evalty C rho delta sigma).
+  rteq (evalty (ty_ren S C) (econs vdummy rho) delta sigma) (evalty C rho delta sigma).
 Proof.
-  intros He; apply (evalty_ren C S _ delta (erel_vcons _ _ _ _ vrel_dummy He)), seq_refl.
+  intros He; apply (evalty_ren C S _ delta (erel_econs _ _ _ _ vrel_dummy He)), seq_refl.
 Qed.
 
 (** * The rules *)

@@ -1,5 +1,5 @@
-(** Normal and neutral forms of C1b-SNe, and the shapes of types that
-    index them.
+(** Normal and neutral forms of C1b-SNe, indexed by the shapes of
+    types of C1b's Domain.v.
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2: the normal
@@ -22,30 +22,12 @@
       branches.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.Stability.
+    Dependencies: CartesianPaths_SNe.Stability, CartesianPaths.Domain.
 
     License: MIT. *)
 
+From Loquat.CartesianPaths Require Export Domain.
 From Loquat.CartesianPaths_SNe Require Export Stability.
-
-(** * Shapes *)
-
-(** The shape of a type: the nesting of its path types. *)
-Inductive shape : Type :=
-| SBool : shape
-| SPath : shape -> shape.
-
-Fixpoint shape_of (A : ty) : shape :=
-  match A with
-  | TBool => SBool
-  | TPath A _ _ => SPath (shape_of A)
-  end.
-
-Lemma shape_of_dsubst sigma A : shape_of (ty_dsubst sigma A) = shape_of A.
-Proof. revert sigma; induction A; intros sigma; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_ren xi A : shape_of (ty_ren xi A) = shape_of A.
-Proof. induction A; simpl; f_equal; auto. Qed.
 
 (** * Normal and neutral forms *)
 

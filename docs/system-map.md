@@ -534,18 +534,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1b's domain for normalization by evaluation is C1b-SNe's, stated
-  again: the readings, their equality and stages, values and their
-  shifts (`CartesianPaths/Domain.v`, lines 29–116) are the first part of
-  `CartesianPaths_SNe/Evaluation.v`, word for word but for the names
-  `tval`/`sty` and `econs`/`vcons`, and about thirty lemmas of the two
-  `ReadingLaws.v` files are the same, as are `shape` and `shape_of`
-  in the two `NormalForms.v`. Fixing it lets C1b's Dec soundness and
-  C1c's evaluation extend one domain. Fix: move the readings, stages,
-  values and shapes, with their laws, into files of `CartesianPaths/`
-  that depend only on the syntax, have C1b-SNe import them (choosing
-  one of each pair of names), and keep in each system only its own
-  evaluation, readback and their laws.
 - `steps_value_unique`, that a term reduces to at most one value, is
   proved by hand, by the same induction, in `STLC/Canonicity.v`,
   `STLC_Scoped/Canonicity.v`, `STLC_Intrinsic/Canonicity.v` and

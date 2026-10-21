@@ -7,7 +7,7 @@
     (p. 21), whose evaluation commutes with the modal transformations of
     its domain as this one does with substitutions of dimensions.
     Departure: each law holds up to pointwise equality of stages and
-    readings (ReadingLaws.v).
+    readings (C1b's ReadingLaws.v).
 
     System: CartesianPaths_SNe. Layer: algorithms.
     Dependencies: CartesianPaths_SNe.EvalLaws.
@@ -43,7 +43,7 @@ Proof.
   - (* var *) apply H, Hs.
   - (* tif *)
     rewrite shape_of_dsubst; apply if_req0; auto.
-    apply H; auto using erel_vcons, vrel_dummy.
+    apply H; auto using erel_econs, vrel_dummy.
   - (* plam *)
     intros r; eapply req_trans;
       [apply (H _ _ (dup tau)); [apply erel_venv; auto using seq_refl | apply seq_refl] |].
@@ -78,7 +78,7 @@ Proof.
   - (* var *) apply H, Hs.
   - (* tif *)
     rewrite shape_of_ren; apply if_req0; auto.
-    eapply trel_trans; [apply H; auto using erel_vcons, vrel_dummy |].
+    eapply trel_trans; [apply H; auto using erel_econs, vrel_dummy |].
     apply evalty_ext; [intros [| n]; [apply vrel_dummy | apply H3] | apply seq_refl].
   - (* plam *)
     intros r; eapply req_trans;

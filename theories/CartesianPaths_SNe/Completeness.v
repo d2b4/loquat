@@ -130,7 +130,7 @@ Proof.
         | apply vrel_pointwise; [exact E1 | apply eval_ext; auto using seq_refl]
         | apply vrel_pointwise; [exact E2 | apply eval_ext; auto using seq_refl]
         | apply seq_refl].
-      apply trel_pointwise; [| apply evalty_ext; auto using erel_vcons, vrel_dummy, seq_refl].
+      apply trel_pointwise; [| apply evalty_ext; auto using erel_econs, vrel_dummy, seq_refl].
       intros k; eapply rteq_trans; [apply evalty_motive, He |].
       eapply rteq_trans; [apply EC | apply rteq_sym, evalty_motive, He].
   - (* E_plam *)
@@ -231,14 +231,14 @@ Proof. apply judg_mut; intros; auto using C_nil, C_cons. Qed.
 
 Theorem completeness Gamma t u A : tm_eq Gamma t u A -> norm Gamma A t = norm Gamma A u.
 Proof.
-  intros H; apply reify_ext; intros sigma.
+  intros H; apply readback_ext; intros sigma.
   apply (proj2 (proj2 (proj2 (proj2 fundamental_model))) _ _ _ _ H),
     env_good, (proj2 (proj2 (proj2 (proj2 judg_wf_ctx))) _ _ _ _ H).
 Qed.
 
 Theorem completeness_ty Gamma A B : ty_eq Gamma A B -> normty Gamma A = normty Gamma B.
 Proof.
-  intros H; unfold normty; rewrite (ty_eq_shape_of _ _ _ H); apply reifyty_ext; intros sigma.
+  intros H; unfold normty; rewrite (ty_eq_shape_of _ _ _ H); apply readback_ty_ext; intros sigma.
   apply (proj1 (proj2 (proj2 (proj2 fundamental_model))) _ _ _ H),
     env_good, (proj1 (proj2 (proj2 (proj2 judg_wf_ctx))) _ _ _ H).
 Qed.

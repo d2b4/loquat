@@ -1,8 +1,8 @@
-(** Kan composition and [if] on readings respect equality: [vcom]
+(** Kan composition on readings respects equality: [vcom]
     reads its tube only at stages where the tube's cofibration holds,
     so tubes equal there give equal compositions.
 
-    Source: Written here, for Evaluation.v's [vcom] and [rif]; the
+    Source: Written here, for Evaluation.v's [vcom]; the
     tube of a stuck composition is read at the unifiers of the faces
     of its cofibration, which satisfy it (CartesianInterval's
     Faces.v).
@@ -17,16 +17,6 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianPaths Require Export Evaluation ReadingLaws.
 Import ListNotations.
-
-(** * [if] *)
-
-Lemma rif_req b b' a1 a1' a2 a2' n n' :
-  req b b' -> req a1 a1' -> req a2 a2' -> (forall e, req (n e) (n' e)) ->
-  req (rif b a1 a2 n) (rif b' a1' a2' n').
-Proof.
-  destruct b, b'; simpl; intros; try contradiction; subst; [| reflexivity].
-  destruct t0; auto.
-Qed.
 
 (** * Kan composition respects equality *)
 

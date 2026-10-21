@@ -24,14 +24,14 @@
       with the other values renamed.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Domain, CartesianInterval.Faces,
+    Dependencies: CartesianPaths.NormalForms, CartesianInterval.Faces,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
-From Loquat.CartesianPaths Require Export Domain.
+From Loquat.CartesianPaths Require Export NormalForms.
 Import ListNotations.
 
 (** * Kan composition *)
@@ -84,15 +84,6 @@ Fixpoint vcom (s : shape) (T : tval) (r r' : dim) (a : cof) (t b : val) : rd :=
   end.
 
 (** * Evaluation *)
-
-(** [if] on a reading: a neutral scrutinee [e] gives [neu e]. *)
-Definition rif (b a1 a2 : rd) (neu : tm -> rd) : rd :=
-  match b with
-  | RNf ttrue => a1
-  | RNf tfalse => a2
-  | RNf e => neu e
-  | RPath _ => RNf abort
-  end.
 
 (** [eval t ρ δ]: [t]'s term variables valued by [ρ], its dimension
     variables by the terms [δ] of the current stage. The motive of a

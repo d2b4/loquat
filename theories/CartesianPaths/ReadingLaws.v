@@ -1,10 +1,12 @@
-(** Equality of readings and of stages for C1b's evaluation: readings
-    compared pointwise form an equivalence that reflection, renaming
-    and readback respect, and stages compared pointwise one that
-    composition and shifting of values respect.
+(** Equality of readings and of stages for the evaluation of C1b and
+    C1b-SNe: readings compared pointwise form an equivalence that
+    reflection, renaming, [if] and readback respect, and stages
+    compared pointwise one that composition and shifting of values
+    respect.
 
-    Source: Written here, following CartesianPaths_SNe's ReadingLaws.v
-    (C1b-SNe), extended with renaming.
+    Source: Written here, following the laws of C1b-SNe's domain, first
+    written in CartesianPaths_SNe, extended with renaming. C1b-SNe uses
+    this file.
 
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.Domain, Stdlib.
@@ -64,6 +66,16 @@ Proof.
   revert B e; induction A as [| L IH a0 a1]; intros [| L' a0' a1'] e;
     simpl; try contradiction; auto.
   intros (HL & H0 & H1) [| | j]; auto.
+Qed.
+
+(** * [if] *)
+
+Lemma rif_req b b' a1 a1' a2 a2' n n' :
+  req b b' -> req a1 a1' -> req a2 a2' -> (forall e, req (n e) (n' e)) ->
+  req (rif b a1 a2 n) (rif b' a1' a2' n').
+Proof.
+  destruct b, b'; simpl; intros; try contradiction; subst; [| reflexivity].
+  destruct t0; auto.
 Qed.
 
 (** * Equality of stages *)
