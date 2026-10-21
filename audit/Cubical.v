@@ -337,7 +337,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   ClosedComputability ClosedTypes ClosedConversion Restriction ClosedKan
   ClosedKanPath ClosedKanSigma ClosedKanPi ClosedSubst ClosedIntro
   ClosedFundamental Canonicity Fuel ReadingLaws EvalRen StageLaws EvalStageExt
-  EvalStage Similarity EvalSimilar.
+  EvalStage Similarity EvalSimilar Computations.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -475,3 +475,10 @@ Print Assumptions Loquat.CartesianPiSigma.EvalSimilar.eval_dsubst_sim.
 Print Assumptions Loquat.CartesianPiSigma.EvalSimilar.readback_sim.
 Print Assumptions Loquat.CartesianPiSigma.EvalSimilar.readback_ty_ren.
 Print Assumptions Loquat.CartesianPiSigma.EvalSimilar.readback_ty_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.Computations.cmono_eval.
+Print Assumptions Loquat.CartesianPiSigma.Computations.cmono_app.
+Print Assumptions Loquat.CartesianPiSigma.Computations.cle_eval.
+Print Assumptions Loquat.CartesianPiSigma.Computations.cle_app.
+Print Assumptions Loquat.CartesianPiSigma.Computations.readback_cle.
+Print Assumptions Loquat.CartesianPiSigma.Computations.readback_ty_cle.
+Print Assumptions Loquat.CartesianPiSigma.Computations.readback_comp_unique.
