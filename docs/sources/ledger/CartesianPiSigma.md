@@ -55,6 +55,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanSystems.v` |
 | `CartesianPiSigma/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanTyping.v` |
 | `CartesianPiSigma/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `ComPathTyping.v` |
+| `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
