@@ -7,6 +7,23 @@ records progress, so a batch does not restate it here (owner request
 of 2026-10-20).
 
 - 2026-10-20: owner request (passed on by another session working
+  for the owner): rewrite `scripts/check_standards.sh`,
+  `scripts/check_map.sh` and their awk programs (`file_checks.awk`,
+  `declarations.awk`, `map-cells.awk`, `map-notes.awk`) as Python
+  scripts under `scripts/`, standard library only, keeping every rule
+  and the text of every message, the map warnings included, with the
+  Makefile's `verify` calling them; `check_assumptions.sh` and
+  `audit/dune` stay unless they use those programs. Before removing
+  the old scripts, show that old and new give the same combined output
+  and exit status on the tree and on planted violations covering every
+  rule of both checks, and commit those cases as fixtures with a test
+  runner, standard library only, that `make verify` runs. Add one
+  sentence to the README's Build section saying `make verify` also
+  needs `python3`. Update the docs under `docs/` that name the old
+  scripts, but not `AGENTS.md`, which the owner updates; say which of
+  its lines need changing. The commit message gives timings before and
+  after, and what the comparison covered.
+- 2026-10-20: owner request (passed on by another session working
   for the owner): D4 and D5 come before the cubical branch, in map
   order. Section 7 starts only when every started row before it, D4
   and D5 included, is finished or blocked (`selecting-work.md`, items
