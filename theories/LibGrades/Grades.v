@@ -9,9 +9,11 @@
     (Quantitative Program Reasoning with Graded Modal Types, ICFP 2019);
     moved on 2026-10-20 from `Graded/Semiring.v`, whose vectors Fuzz
     had restated, with the laws [add_zero_r] and [add_swap] that
-    Graded's usage substitution and Fuzz's metric had each proved. The
-    order reads [r ≤ s] as "a variable declared [r] may be used as [s]
-    says" in Graded, and as "sensitivity [r] is at most [s]" in Fuzz.
+    Graded's usage substitution and Fuzz's metric had each proved, and
+    with the monotonicity of the order under sums, scaling and [vcons]
+    that NumFuzz stated until 2026-10-20. The order reads [r ≤ s] as
+    "a variable declared [r] may be used as [s] says" in Graded, and as
+    "sensitivity [r] is at most [s]" in Fuzz.
 
     System: LibGrades. Layer: specification.
     Dependencies: Stdlib.
@@ -96,6 +98,15 @@ Proof. intros H1 H2 y. eapply le_trans; eauto. Qed.
 
 Lemma vle_eq g d : (forall y, g y = d y) -> vle g d.
 Proof. intros H y. rewrite H. apply le_refl. Qed.
+
+Lemma vle_vadd g g' d d' : vle g g' -> vle d d' -> vle (vadd g d) (vadd g' d').
+Proof. intros H1 H2 y. apply add_mono; [apply H1 | apply H2]. Qed.
+
+Lemma vle_vscale r g g' : vle g g' -> vle (vscale r g) (vscale r g').
+Proof. intros H y. apply mul_mono; [apply le_refl | apply H]. Qed.
+
+Lemma vle_vcons r g g' : vle g g' -> vle (vcons r g) (vcons r g').
+Proof. intros H [|y]; [apply le_refl | apply H]. Qed.
 
 (** The vector of the variables under a binder. *)
 Definition vtail (g : vec) : vec := fun y => g (S y).

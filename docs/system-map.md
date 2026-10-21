@@ -555,14 +555,3 @@ techniques.
   two systems' files matching for the deduplication above. Fix: split
   each at the named section, with ledger rows, and update module paths
   in `audit/Cubical.v`.
-- `NumFuzz/Inversion.v` declares three lemmas nothing uses, none a
-  headline theorem: `vle_vadd` and `vle_vscale` (lines 27–32), and
-  `rnd_inv` (line 133). The first two, with `vle_vcons` beside them
-  (used once), are facts about the order on grade vectors over any
-  preordered semiring, which belong beside `vle_refl` and `vle_trans`
-  in `LibGrades/Grades.v`. Fixing it removes dead code and gives
-  NumFuzz's Dec, and any later graded row, the order's monotonicity in
-  the library. Fix: delete `rnd_inv`; move `vle_vcons`, and
-  `vle_vadd` and `vle_vscale` only if a use is found or they complete
-  the library's monotonicity facts, into `LibGrades/Grades.v`; grep
-  Graded and Fuzz for inline proofs of the same facts.

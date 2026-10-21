@@ -22,18 +22,6 @@ From Loquat.Fuzz Require Sensitivity.
 From Loquat.NumFuzz Require Import Syntax Typing.
 Import ListNotations.
 
-(** * Order on vectors *)
-
-Lemma vle_vadd (g g' d d' : vec) :
-  vle g g' -> vle d d' -> vle (vadd g d) (vadd g' d').
-Proof. intros H1 H2 y. apply add_mono; [apply H1 | apply H2]. Qed.
-
-Lemma vle_vscale s (g g' : vec) : vle g g' -> vle (vscale s g) (vscale s g').
-Proof. intros H y. apply mul_mono; [apply le_refl | apply H]. Qed.
-
-Lemma vle_vcons r (g g' : vec) : vle g g' -> vle (vcons r g) (vcons r g').
-Proof. intros H [|y]; [apply le_refl | apply H]. Qed.
-
 (** The results are values. *)
 Lemma result_value {R Ops} (v : tm R Ops) : result v -> value v.
 Proof. destruct 1; constructor; assumption. Qed.
@@ -55,7 +43,7 @@ Proof.
   - destruct (IHhas_type Et) as [? [? _]]. discriminate.
   - destruct (IHhas_type Et) as [B [-> HB]].
     exists B. split; [reflexivity |].
-    eapply T_weak; [exact HB | now apply vle_vcons].
+    eapply T_weak; [exact HB | now apply Grades.vle_vcons].
 Qed.
 
 Lemma wpair_inv G g (v w : tm) T : has_type G g (wpair v w) T ->
@@ -128,14 +116,6 @@ Proof.
   - destruct (IHhas_type Et) as [r [A' [-> [Hv HA]]]].
     exists r, A'. split; [reflexivity |].
     split; [exact Hv | eapply T_weak; eassumption].
-Qed.
-
-Lemma rnd_inv G g (v : tm) T : has_type G g (rnd v) T ->
-  exists r, T = TMon r TNum.
-Proof.
-  intros H. remember (rnd v) as t eqn:Et.
-  induction H; try discriminate Et; eauto.
-  destruct (IHhas_type Et) as [r' E]. injection E as -> ->. eauto.
 Qed.
 
 (** * Canonical forms *)

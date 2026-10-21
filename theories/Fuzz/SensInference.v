@@ -108,21 +108,20 @@ Proof.
   - assert (E : le_b (uvec t 0) gone = true) by apply le_b_spec, (Hle 0).
     rewrite E, Ho. split; [reflexivity |]. intros y. apply (Hle (S y)).
   - rewrite Ho1, Ho2. split; [reflexivity |].
-    intros y. apply add_mono; [apply Hle1 | apply Hle2].
+    apply Grades.vle_vadd; assumption.
   - rewrite Ho1, Ho2. split; [reflexivity |].
-    intros y. apply add_mono; [apply Hle1 | apply Hle2].
+    apply Grades.vle_vadd; assumption.
   - assert (E0 : le_b (uvec u 0) gone = true) by apply le_b_spec, (Hle2 0).
     assert (E1 : le_b (uvec u 1) gone = true) by apply le_b_spec, (Hle2 1).
     rewrite Ho1, E0, E1, Ho2. split; [reflexivity |].
     intros y. apply add_mono; [apply Hle1 | apply (Hle2 (S (S y)))].
-  - split; [exact Ho |]. intros y.
-    apply mul_mono; [apply le_refl | apply Hle].
+  - split; [exact Ho |]. apply Grades.vle_vscale, Hle.
   - assert (E : le_b (uvec u 0) s = true) by apply le_b_spec, (Hle2 0).
     rewrite Ho1, E, Ho2. split; [reflexivity |].
     intros y. apply add_mono; [apply Hle1 | apply (Hle2 (S y))].
   - split; [reflexivity | apply Grades.vle_refl].
   - rewrite Ho1, Ho2. split; [reflexivity |].
-    intros y. apply add_mono; [apply Hle1 | apply Hle2].
+    apply Grades.vle_vadd; assumption.
   - split; [exact Ho | eapply Grades.vle_trans; eauto].
 Qed.
 
