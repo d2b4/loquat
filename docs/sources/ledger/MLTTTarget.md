@@ -151,6 +151,10 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Fundamental/CasesUnitBool.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for unit and booleans |
 | `MLTTTarget/Fundamental/CasesSum.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for sums |
 | `MLTTTarget/Fundamental/Fundamental.v` | written | `MLTTUniverses/Fundamental/Fundamental.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/TypingProperties/SubstitutionConv.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionConv.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/TypeConstructors.v` | adapted | `MLTTUniverses/TypingProperties/TypeConstructors.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/TypingProperties/Boundary.v` | written | `MLTTUniverses/TypingProperties/Boundary.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/SubjectReduction.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v`, with the cases of booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

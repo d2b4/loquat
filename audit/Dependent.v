@@ -872,6 +872,20 @@ Print Assumptions Loquat.MLTTTarget.Validity.Structural.VCtx_conv_snoc.
 Print Assumptions Loquat.MLTTTarget.Validity.Expansion.VTyEq_red_l.
 Print Assumptions Loquat.MLTTTarget.Validity.Expansion.VTmEq_red_l.
 
+From Loquat.MLTTTarget.TypingProperties Require SubstitutionConv
+  TypeConstructors Boundary SubjectReduction.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.SubstitutionConv.typing_subst_conv.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.SubstitutionConv.typing_subst1_conv.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.TypeConstructors.RedTyEq_hd_view.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.TypeConstructors.ty_conv_inj.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.TypeConstructors.sum_ty_inj.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Boundary.boundary_ty_conv.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Boundary.boundary_tm_conv.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Boundary.boundary_tm.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.SubjectReduction.subject_reduction.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.SubjectReduction.subject_reduction_type.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

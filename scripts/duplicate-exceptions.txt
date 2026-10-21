@@ -324,9 +324,11 @@ identical theories/MLTTTarget/LogicalRelation/Definition/Universe.v theories/MLT
 identical theories/MLTTTarget/Syntax/All.v theories/MLTTUniverses/Syntax/All.v  imports D5's AutoSubst/Extra, Notations, Syntax/Context and more
 identical theories/MLTTTarget/Syntax/Lifts.v theories/MLTTUniverses/Syntax/Lifts.v  imports D5's AutoSubst/Extra, Syntax/Context, Syntax/NormalForms and more
 
-# D3 and D5, TypingProperties/ (4): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and DeclarativeInstances.
+# D3 and D5, TypingProperties/ (6): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
+identical theories/MLTTTarget/TypingProperties/Boundary.v theories/MLTTUniverses/TypingProperties/Boundary.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTTarget/TypingProperties/SubstitutionBasics.v theories/MLTTUniverses/TypingProperties/SubstitutionBasics.v  imports D5's DeclarativeInstances, DeclarativeTyping, GenericAll and more
+identical theories/MLTTTarget/TypingProperties/SubstitutionConv.v theories/MLTTUniverses/TypingProperties/SubstitutionConv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 
