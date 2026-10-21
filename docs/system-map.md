@@ -550,3 +550,30 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1b and C1c each prove `face_solve` and `face_unifier`, word for
+  word, in `CartesianPaths/NormalTrees.v` and
+  `CartesianPiSigma/NormalTrees.v`, and `sat_nil` in both systems'
+  `Normalization.v`. They are about C1a's notions alone (`solve`,
+  `choices`, `Instances.sat`, `entails_unifier`), from lemmas in
+  `CartesianInterval/Unify.v` and `Unifiers.v`. The duplicate check
+  compares names within one system, so it passes. Fixing it leaves one
+  statement in C1a, which C1c's coming Dec, and C2's normalization,
+  would otherwise restate a third time. C1b's `FaceDecision.v`,
+  `GluingComBool.v`, `GluingFundamental.v` and `NbeCompleteness.v` use
+  them. Fix: move `face_solve` and `face_unifier` to
+  `CartesianInterval/Unifiers.v` and `sat_nil` to
+  `CartesianInterval/Instances.v`, keeping names and statements, and
+  delete the four copies; grep C1b-SNe for the same lemmas.
+- `CartesianPiSigma/ClosedComputability.v` has 303 lines, over the
+  guideline of 250, and holds two subjects: the computability of closed
+  terms (`ccomp`) and that of closed types and families (`ccompty`,
+  `ccompfam`), each with its substitution of dimensions. C1c keeps the
+  same two subjects for open terms apart, in `OpenComputability.v` and
+  `OpenTypes.v`. Canonicity, the next C1c batch, adds the fundamental
+  lemma for closed terms on top of this file. Fix: move the "Types"
+  section and the lemmas `ccompfam_dsubst` and `ccompty_dsubst` to a
+  new `ClosedTypes.v` that imports `ClosedComputability.v`, with a
+  header and a ledger row, keeping names and statements, and point
+  `audit/Cubical.v`'s entries for `ccomptyn_fuel` and `ccompty_dsubst`
+  at it.
