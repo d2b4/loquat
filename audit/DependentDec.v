@@ -539,3 +539,14 @@ Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_wf_ctx_c
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_wf_ty_complete.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_infer_complete.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingCompleteness.algo_check_complete.
+
+From Loquat.MLTTTarget.TypingProperties Require DeepNormProperties.
+From Loquat.MLTTTarget.Checker Require DeepNormType.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormProperties.dnf_whnf.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.DeepNormProperties.dnf_det.
+Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_tm_type.
+Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_ty_type.
+Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dneu_type.
+Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_tm_complete_type.
+Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_ty_complete_type.
