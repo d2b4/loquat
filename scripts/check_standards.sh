@@ -128,12 +128,14 @@ done < <(grep -oE 'docs/sources/licenses/[^ ,;)]+' NOTICE | sed 's|docs/sources/
 # Duplicates (systems-and-layers.md): a declaration name defined in two
 # files of one directory, or two files of theories/ identical apart
 # from their headers and imports, fails unless the exceptions file
-# lists it; a listed exception that no longer occurs fails too. A file
-# with nothing after its imports only re-exports, and is no copy.
+# lists it with a reason; a listed exception that no longer occurs, or
+# one with no reason, fails too. A file with nothing after its imports
+# only re-exports, and is no copy.
 EXCEPTIONS=scripts/duplicate-exceptions.txt
 declare -A EXC=()
-while read -r kind a b _; do
+while read -r kind a b reason; do
     EXC["$kind $a $b"]=unused
+    [ -n "$reason" ] || report "$EXCEPTIONS lists '$kind $a $b' with no reason"
 done < <(grep -vE '^(#|$)' "$EXCEPTIONS")
 listed() { [ -n "${EXC[$*]+set}" ] && EXC["$*"]=used; }
 for dir in theories/*/; do

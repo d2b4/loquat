@@ -63,9 +63,9 @@ of 2026-10-20).
   and how. What remains: what is left of `AutoSubst/Extra.v`,
   `Syntax/WeakeningLemmas.v` and `WeakeningSimpl.v` mentions term
   constructors or AutoSubst tactics, and the files after them need the
-  typing judgments made generic over the terms. The files of D1 to D5
-  and D2-W that `scripts/duplicate-exceptions.txt` lists as restated
-  over different terms are the copies left to remove.
+  typing judgments made generic over the terms. The copies left to
+  remove are the groups of `scripts/duplicate-exceptions.txt` that the
+  merge line of 2026-10-20 names.
 - 2026-10-19: owner decision (passed on by another session working
   for the owner): Loquat supports homotopy type theory, with univalence
   that computes and higher inductive types, through a cubical branch,
@@ -161,13 +161,23 @@ of 2026-10-20).
   that names the checks `make verify` runs omits `scripts/check_map.sh`,
   added in f6839c5; it should name every check the `verify` target
   runs.
-- 2026-10-20, owner request (relayed in the same way), follow-up 2 of
-  two, after item 5: `scripts/duplicate-exceptions.txt` exempts 182
-  ladder files as restated over different terms. For each group of
-  exempted files, either make the group one file generic over the
-  terms, as `LibLogRel` is, or keep it exempt with one line in the file
-  saying why it cannot import its sibling; merges that do not fit one
-  batch get a dated line here naming their groups. A file stays exempt
-  only with such a reason.
+- 2026-10-20, owner request (relayed by another session working for
+  the owner): merge the groups of `scripts/duplicate-exceptions.txt`
+  restated over different terms, by making each file generic over the
+  terms, as `LibLogRel`'s are, or record in the file why it cannot be.
+  None fits one batch, since each needs the modules its lines name
+  generic first. The groups, by pair and subdirectory: D1 with D2 and
+  with D2-W (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
+  `LogicalRelation/`, `LogicalRelation/Introductions/`, `Syntax/`,
+  `TypingProperties/`, `Validity/`, `Validity/Introductions/`); D1 with
+  D3 (top level, `Syntax/`, `TypingProperties/`) and with D4 (top level,
+  `Syntax/`); D2 with D2-W (top level, `Algorithmic/`, `AutoSubst/`,
+  `Checker/`, `Fundamental/`, `LogicalRelation/` and its `Definition/`
+  and `Introductions/`, `Syntax/`, `TypingProperties/`,
+  `Validity/Introductions/`); D2 with D3 and with D4 (`AutoSubst/`,
+  `Syntax/`); D3 with D4 (top level, `AutoSubst/`,
+  `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
+  groups come first, since every other group reaches the terms through
+  `Syntax/All`.
 - 2026-10-19, reported by a session: `scripts/check_assumptions.sh`
   exits without printing anything when an audit file fails to compile.

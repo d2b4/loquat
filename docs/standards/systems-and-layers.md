@@ -71,9 +71,13 @@ exceptions are listed, each with its reason, in
 `scripts/duplicate-exceptions.txt`; on 2026-10-20 they were ten names
 kept as LogRel-Coq has them or naming two notions, and 182 files of D1
 to D5 and D2-W restated over different terms, which the deduplication
-in the backlog removes. A listed exception that no longer occurs fails
-the check, so the list only shrinks unless a batch adds a line with its
-reason.
+in the backlog removes. A copied file is exempt only with a reason it
+cannot import its sibling: the files restated over different terms
+are grouped by pair of systems and subdirectory, each group with a
+line saying how the terms differ and each file with the modules of its
+own rung it imports (owner request of 2026-10-20). A listed exception
+with no reason, or one that no longer occurs, fails the check, so the
+list only shrinks unless a batch adds a line with its reason.
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
