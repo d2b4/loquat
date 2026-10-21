@@ -434,6 +434,9 @@ batch adapts code.
   by their endpoints only. Canonicity does not follow from Norm, since
   a closed normal form may be a stuck `if` or `com`; it takes C1b's
   route, Huber's computability of closed terms with Π and Σ added.
+- C1c's Dec normalizes by evaluation into closures, by recursion on a
+  fuel, since its `lam` and `pair` carry no types (decided 2026-10-21;
+  why in `Evaluation.v`'s header).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

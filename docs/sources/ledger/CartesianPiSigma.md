@@ -82,6 +82,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
 | `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17); C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
 | `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |
+| `CartesianPiSigma/Domain.v` | written | Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Domain.v` and `Evaluation.v` |
+| `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
