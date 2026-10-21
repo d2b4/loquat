@@ -211,6 +211,13 @@ Print Assumptions Loquat.CartesianPaths.NbeCompleteness.env_nbe.
 Print Assumptions Loquat.CartesianPaths.NbeCompleteness.nbe_complete.
 Print Assumptions Loquat.CartesianPaths.NbeCompleteness.nbe_complete_ty.
 
+From Loquat.CartesianPaths Require Gluing.
+
+Print Assumptions Loquat.CartesianPaths.Gluing.glue_dsubst.
+Print Assumptions Loquat.CartesianPaths.Gluing.glue_tm_eq.
+Print Assumptions Loquat.CartesianPaths.Gluing.glue_conv.
+Print Assumptions Loquat.CartesianPaths.Gluing.glue_reify.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection

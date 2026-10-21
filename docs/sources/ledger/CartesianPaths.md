@@ -80,6 +80,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/NbeSemCom.v` | written | NbeCom.v, NbeComEq.v and NbeComNatural.v, read as the rules for composition in the semantic judgments of NbeSemantic.v; no source |
 | `CartesianPaths/NbeFundamental.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29): the fundamental lemma, over C1b's rules |
 | `CartesianPaths/NbeCompleteness.v` | written | CartesianPaths_SNe's Completeness.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29): the environment of reflected variables and completeness |
+| `CartesianPaths/Gluing.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.2 (p. 30) and §7.3.2 (Theorem 7.2, p. 34): a Kripke gluing relation over substitutions of dimensions, in the shape of OpenComputability.v, with reification |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

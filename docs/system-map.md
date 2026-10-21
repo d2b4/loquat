@@ -424,13 +424,13 @@ batch adapts code.
   proved, and C1b's Dec waits on it.
 - C1b's Dec takes the route of the experiment "Decision of equality
   for cubical normalization" below: normalization by evaluation, a
-  stuck composition read at the canonical faces of its cofibration,
-  which C1a computes. Completeness is proved without cofibration
-  hypotheses (equal terms and types have one normal form), from a
-  model of the judgments under hypotheses whose values are natural (a
-  canonical boolean stays itself at later stages), as the model's `if`
-  needs. Soundness, that a term equals its normal form, is not
-  written, so Dec stays absent.
+  stuck composition read at the canonical faces of its cofibration.
+  Completeness is proved without hypotheses, from a model of the
+  judgments under hypotheses whose values are natural. Soundness is
+  not written, so Dec stays absent; it goes by a gluing model (Hu,
+  Jang and Pientka, JFP 2023, §7), not by C1b-SNe's idempotence on
+  Tait normal forms (decided 2026-10-20 by the batch that wrote
+  `Gluing.v`; the reason is in its header).
 - C1b-SNe is that experiment's variant (ledger file
   `CartesianPaths_SNe.md`): C1b's syntax, with its own judgments for
   booleans with a non-dependent `if` and path types, without
