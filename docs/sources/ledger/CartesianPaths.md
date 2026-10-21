@@ -96,6 +96,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingFundamental.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), as `NbeFundamental.v` |
 | `CartesianPaths/Decision.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, soundness, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianPaths/FaceDecision.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianPaths/Inversion.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/TypeSplit.v` | written | Angiuli et al., MSCS 31 (2021), §2.4 (systems, p. 440) |
 | `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,

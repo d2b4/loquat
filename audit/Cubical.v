@@ -259,6 +259,11 @@ Print Assumptions Loquat.CartesianPaths.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianPaths.FaceDecision.tm_eq_hyp_dec.
 Print Assumptions Loquat.CartesianPaths.FaceDecision.ty_eq_hyp_dec.
 
+From Loquat.CartesianPaths Require Inversion TypeSplit.
+Print Assumptions Loquat.CartesianPaths.Inversion.has_ty_inv.
+Print Assumptions Loquat.CartesianPaths.Inversion.has_ty_absurd.
+Print Assumptions Loquat.CartesianPaths.TypeSplit.ty_split_correct.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
