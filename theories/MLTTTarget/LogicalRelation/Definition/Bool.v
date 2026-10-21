@@ -32,7 +32,7 @@ Section Bool.
   Inductive BoolPropEq : term -> term -> Prop :=
   | trueReq : BoolPropEq tTrue tTrue
   | falseReq : BoolPropEq tFalse tFalse
-  | neReq {n n'} :
+  | boolNeReq {n n'} :
       [Γ |- n : tBool] -> [Γ |- n' : tBool] -> [Γ |- n ~ n' : tBool] ->
       BoolPropEq n n'.
 

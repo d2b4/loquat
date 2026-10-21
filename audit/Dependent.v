@@ -641,7 +641,7 @@ Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
 
 From Loquat.MLTTTarget.LogicalRelation Require Examples Escape Cumulativity
-  Irrelevance Symmetry.
+  Irrelevance Symmetry Transitivity.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Examples.red_U0.
@@ -663,6 +663,11 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Symmetry.RedTyEq_sym.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Symmetry.LogRel_tm_sym.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Symmetry.RedTmEq_sym.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Symmetry.LogRel_irrel_right.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Transitivity.LogRel_trans.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Transitivity.RedTyEq_trans.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Transitivity.LogRel_tm_trans.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Transitivity.LogRel_PER.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Transitivity.RedTmEq_trans.
 
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 

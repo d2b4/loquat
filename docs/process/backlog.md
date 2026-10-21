@@ -191,14 +191,7 @@ of 2026-10-20).
   and `Introductions/`, `Syntax/`, `TypingProperties/`,
   `Validity/Introductions/`); D2 with D3 and with D5 (`AutoSubst/`,
   `Syntax/`); D3 with D5 (top level, `AutoSubst/`,
-  `LogicalRelation/Definition/`, `Syntax/`, `TypingProperties/`); D4
-  with D5 (`AxiomsTyping.v`). The syntax
+  `LogicalRelation/`, `LogicalRelation/Definition/`, `Syntax/`,
+  `TypingProperties/`); D4 with D5 (`AxiomsTyping.v`). The syntax
   groups come first, since every other group reaches the terms through
   `Syntax/All`.
-- 2026-10-20: in D5, the neutral cases of booleans and sums
-  (`MLTTTarget/LogicalRelation/Definition/Bool.v`, `Sum.v`) reuse the
-  constructor name `neReq`, so a file adapted from D3 that applies
-  `neReq` for identity types gets the sums' constructor; D5's
-  `SymmetryCases.v` names that case by position instead. Renaming the
-  new constructors (`boolNeReq`, `sumNeReq`) would remove the trap
-  for the transitivity and reduction files still to come.

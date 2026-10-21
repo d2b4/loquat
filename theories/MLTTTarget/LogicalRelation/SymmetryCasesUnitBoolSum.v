@@ -73,7 +73,7 @@ Section SymmetryCasesUnitBoolSum.
     Proof.
       intros [?????? hA' hA'' hB' hB'' hc hc' hd hd' hab
         |?????? hA' hA'' hB' hB'' hc hc' hd hd' hab|n n' hn hn' hnn'].
-      all: [> apply inlReq|apply inrReq|apply neReq]; cbn;
+      all: [> apply inlReq|apply inrReq|apply sumNeReq]; cbn;
         try assumption.
       all: try solve [etransitivity;
         [symmetry; first [exact hlhs|exact hrhs]|eassumption]].

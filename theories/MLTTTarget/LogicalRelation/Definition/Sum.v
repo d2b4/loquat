@@ -65,7 +65,7 @@ Section Sum.
       [Γ |- SumRedTy_rhsL SA ≅ B'] -> [Γ |- SumRedTy_rhsL SA ≅ B''] ->
       RR b b' ->
       SumPropEq (tInr A' B' b) (tInr A'' B'' b')
-  | neReq {n n'} :
+  | sumNeReq {n n'} :
       [Γ |- n : SumRedTy_outTy SA] ->
       [Γ |- n' : SumRedTy_outTy SA] ->
       [Γ |- n ~ n' : SumRedTy_outTy SA] ->

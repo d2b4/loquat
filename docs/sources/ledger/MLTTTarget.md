@@ -81,9 +81,14 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Escape.v` | written | `MLTTUniverses/LogicalRelation/Escape.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/Cumulativity.v` | written | `MLTTUniverses/LogicalRelation/Cumulativity.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/Irrelevance.v` | written | `MLTTUniverses/LogicalRelation/Irrelevance.v`, with the cases of unit, booleans and sums |
-| `MLTTTarget/LogicalRelation/SymmetryCases.v` | written | `MLTTUniverses/LogicalRelation/SymmetryCases.v`, unchanged but for its imports and the neutral case of identity types named by position |
+| `MLTTTarget/LogicalRelation/SymmetryCases.v` | written | `MLTTUniverses/LogicalRelation/SymmetryCases.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/SymmetryCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/SymmetryCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Symmetry.v` | written | `MLTTUniverses/LogicalRelation/Symmetry.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/TransitivityCases.v` | written | `MLTTUniverses/LogicalRelation/TransitivityCases.v`, with the cases of unit, booleans and sums in `LR_rel_equiv` |
+| `MLTTTarget/LogicalRelation/TransitivityCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/TransitivityCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
+| `MLTTTarget/LogicalRelation/TransitivityParam.v` | written | `MLTTUniverses/LogicalRelation/TransitivityParam.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/TransitivityParts.v` | written | `MLTTUniverses/LogicalRelation/TransitivityParts.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Transitivity.v` | written | `MLTTUniverses/LogicalRelation/Transitivity.v`, with the cases of unit, booleans and sums |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

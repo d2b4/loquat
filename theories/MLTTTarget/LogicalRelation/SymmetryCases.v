@@ -10,8 +10,7 @@
     domain and codomain flipped in place of their reducibility proofs.
     The file is D3's MLTTUniverses.LogicalRelation.SymmetryCases,
     unchanged but for its imports, which give D5's terms and
-    judgments, and for naming the neutral case of identity types by its
-    position, since D5's sums reuse the name neReq; the new cases are in
+    judgments; the new cases are in
     MLTTTarget.LogicalRelation.SymmetryCasesUnitBoolSum.
 
     System: MLTTTarget. Layer: semantic metatheory.
@@ -214,7 +213,7 @@ Section SymmetryCases.
       - apply reflReq; cbn; try assumption.
         1,2: etransitivity; [symmetry; exact hty|assumption].
         all: eapply RT_swap; eassumption.
-      - constructor 2; cbn.
+      - apply neReq; cbn.
         1,2: eapply ty_conv; [eassumption|apply IdRedTy_eq].
         eapply convneu_conv; [symmetry; exact hnn'|apply IdRedTy_eq].
     Qed.
