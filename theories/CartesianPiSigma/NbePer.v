@@ -25,7 +25,9 @@
       the projections. A function's family is read at the left argument,
       as Abel's [Π A F] reads [F(a)].
     - Related computations are regular, reading pointwise equal stages
-      alike, since stages compose only up to pointwise equality.
+      alike, since stages compose only up to pointwise equality, and
+      monotone in the fuel, since a neutral path's endpoint is read
+      with one fuel less than the path (NbeCofinal.v).
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.Computations, CartesianPiSigma.StageLaws,
@@ -54,9 +56,10 @@ Proof. intros Hc H. exists m; intros m' Hm. eapply rnfo_le; [apply Hc, Hm | exac
 
 (** * The relations *)
 
-(** A computation is regular when at each fuel it reads pointwise equal
-    stages alike (StageLaws.v), as evaluation's values do. *)
-Definition creg (c : comp) : Prop := forall m, vrel (c m) (c m).
+(** A computation is regular when it is monotone in the fuel and at
+    each fuel reads pointwise equal stages alike (StageLaws.v), as
+    evaluation's values do. *)
+Definition creg (c : comp) : Prop := cmono c /\ forall m, vrel (c m) (c m).
 
 (** [cper A ρ δ c c']: [c] and [c'] are equal at [A]'s instance under
     [ρ] and [δ]; both are regular. *)
@@ -244,7 +247,9 @@ Qed.
 (** The constant [true] relates to itself at [bool], at every closure. *)
 Example cper_true rho delta : cper TBool rho delta (fun _ => vtrue) (fun _ => vtrue).
 Proof.
-  split; [intros m; apply (vrel_nf ttrue) | split; [intros m; apply (vrel_nf ttrue) |]].
+  assert (R : creg (fun _ => vtrue))
+    by (split; [intros m m' _ sigma; apply rle_refl | intros m; apply (vrel_nf ttrue)]).
+  split; [exact R | split; [exact R |]].
   intros sigma; exists ttrue; split; exists 0; reflexivity.
 Qed.
 

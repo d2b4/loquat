@@ -8,7 +8,7 @@
 
     Source: Written here, following C1c's Fuel.v, whose monotonicity at
     one fuel gives [comp_eq], and EvalStageExt.v, whose [eval_vrel] gives
-    regularity; lifted to the computations of Computations.v. Why both:
+    regularity with Computations.v's monotonicity; lifted to the computations of Computations.v. Why both:
     the relations of NbePer.v ask their computations to be regular, and
     are compared along [comp_eq], which renaming respects only up to [req].
 
@@ -85,10 +85,16 @@ Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
 Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
 
 Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
-Proof. intros H m; apply vrel_shift; [apply H | apply seq_refl]. Qed.
+Proof.
+  intros (M & H); split; [apply cmono_shift, M |].
+  intros m; apply vrel_shift; [apply H | apply seq_refl].
+Qed.
 
 Lemma creg_ren xi c : creg c -> creg (cren xi c).
-Proof. intros H m sigma sigma' Hs; apply rrel_ren, H, Hs. Qed.
+Proof.
+  intros (M & H); split; [apply cmono_ren, M |].
+  intros m sigma sigma' Hs; apply rrel_ren, H, Hs.
+Qed.
 
 Lemma cereg_shift tau rho : cereg rho -> cereg (cenv_shift tau rho).
 Proof. intros H k; apply creg_shift, H. Qed.
@@ -101,31 +107,42 @@ Proof. intros Hx H [| k]; [exact Hx | apply H]. Qed.
 
 Lemma creg_app f x : creg f -> creg x -> creg (capp f x).
 Proof.
-  intros Hf Hx m sigma sigma' Hs; apply (proj1 (proj2 (eval_vrel m))).
+  intros (Mf & Hf) (Mx & Hx); split; [apply cmono_app; assumption |].
+  intros m sigma sigma' Hs; apply (proj1 (proj2 (eval_vrel m))).
   - apply Hf, Hs.
   - apply vrel_shift; [apply Hx | exact Hs].
 Qed.
 
 Lemma creg_fst c : creg c -> creg (cfst c).
-Proof. intros H m sigma sigma' Hs; apply rrel_fst, H, Hs. Qed.
+Proof.
+  intros (M & H); split; [apply cmono_fst, M |].
+  intros m sigma sigma' Hs; apply rrel_fst, H, Hs.
+Qed.
 
 Lemma creg_snd c : creg c -> creg (csnd c).
-Proof. intros H m sigma sigma' Hs; apply rrel_snd, H, Hs. Qed.
+Proof.
+  intros (M & H); split; [apply cmono_snd, M |].
+  intros m sigma sigma' Hs; apply rrel_snd, H, Hs.
+Qed.
 
 Lemma creg_papp c r : creg c -> creg (cpapp c r).
 Proof.
-  intros H m sigma sigma' Hs; unfold cpapp; rewrite (dsubst_seq _ _ r Hs).
+  intros (M & H); split; [apply cmono_papp, M |].
+  intros m sigma sigma' Hs; unfold cpapp; rewrite (dsubst_seq _ _ r Hs).
   apply (proj1 (proj2 (proj2 (eval_vrel m)))), H, Hs.
 Qed.
 
 Lemma creg_eval t rho delta : cereg rho -> creg (ceval t rho delta).
-Proof. intros H m; apply (proj1 (eval_vrel m)); [intros k; apply H | apply seq_refl]. Qed.
+Proof.
+  intros H; split; [apply cmono_eval; intros k; apply H |].
+  intros m; apply (proj1 (eval_vrel m)); [intros k; apply H | apply seq_refl].
+Qed.
 
 (** * Composition of shifts *)
 
 Lemma comp_eq_shift_comp sigma tau c :
   creg c -> comp_eq (comp_shift sigma (comp_shift tau c)) (comp_shift (dcomp sigma tau) c).
-Proof. intros H m s; apply rrel_req, H, dcomp_assoc. Qed.
+Proof. intros (_ & H) m s; apply rrel_req, H, dcomp_assoc. Qed.
 
 Lemma ceenv_shift_comp sigma tau rho :
   cereg rho -> ceenv (cenv_shift sigma (cenv_shift tau rho)) (cenv_shift (dcomp sigma tau) rho).

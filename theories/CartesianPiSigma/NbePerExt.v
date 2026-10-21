@@ -141,7 +141,7 @@ Lemma comp_eq_eval_shift t rho delta tau :
   cereg rho ->
   comp_eq (comp_shift tau (ceval t rho delta)) (ceval t (cenv_shift tau rho) (dcomp tau delta)).
 Proof.
-  intros H m s; apply rrel_req, (eval_nat m t (cat rho m) delta tau (fun k => H k m)), seq_refl.
+  intros H m s; apply rrel_req, (eval_nat m t (cat rho m) delta tau (fun k => proj2 (H k) m)), seq_refl.
 Qed.
 
 Theorem cper_shift A : forall rho delta c c' tau, cereg rho -> cper A rho delta c c' ->
