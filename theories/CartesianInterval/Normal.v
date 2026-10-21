@@ -25,6 +25,9 @@ Definition eqn : Type := (dim * dim)%type.
 
 Definition eqc (e : eqn) : cof := ceq (fst e) (snd e).
 
+(** An equation that entails [0 = 1]. *)
+Definition eqn_absurd (e : eqn) : Prop := entails [eqc e] cbot.
+
 Fixpoint disj (es : list eqn) : cof :=
   match es with
   | [] => cbot

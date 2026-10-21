@@ -45,9 +45,6 @@ Fixpoint sys_const (c T : tm) : Prop :=
   | _ => False
   end.
 
-(** An equation that entails [0 = 1]. *)
-Definition eqn_absurd (e : eqn) : Prop := entails [eqc e] cbot.
-
 (** * Normal and neutral forms *)
 
 Inductive ne : tm -> Prop :=

@@ -54,6 +54,17 @@ Proof.
   symmetry; apply csubst_up_shift.
 Qed.
 
+Lemma cshift_ctx_dsubst sigma phi :
+  cshift_ctx (map (csubst sigma) phi) = map (csubst (dup sigma)) (cshift_ctx phi).
+Proof. apply map_cshift_csubst. Qed.
+
+Lemma cshift_ctx_dsubst1 r phi :
+  map (csubst (dscons r dvar)) (cshift_ctx phi) = phi.
+Proof.
+  unfold cshift_ctx; rewrite map_map; rewrite <- (map_id phi) at 2.
+  apply map_ext, csubst1_shift.
+Qed.
+
 Theorem entails_subst phi a :
   entails phi a ->
   forall sigma, entails (map (csubst sigma) phi) (csubst sigma a).

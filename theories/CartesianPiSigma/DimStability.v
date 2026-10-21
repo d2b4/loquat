@@ -88,13 +88,6 @@ Proof. intros H; exact (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H dshift). Qed
 
 (** * Substitution of one dimension term *)
 
-Lemma cshift_ctx_dsubst1 r phi :
-  map (csubst (dscons r dvar)) (cshift_ctx phi) = phi.
-Proof.
-  unfold cshift_ctx; rewrite map_map; rewrite <- (map_id phi) at 2.
-  apply map_ext, csubst1_shift.
-Qed.
-
 Corollary has_ty_dsubst1 phi Gamma t A r :
   has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
   has_ty phi Gamma (tm_dsubst1 r t) (ty_dsubst1 r A).

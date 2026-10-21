@@ -69,9 +69,3 @@ Proof.
         now apply tm_dsubst_ext).
   now rewrite (ty_subst_ext _ _ _ E1), !(tm_subst_ext _ _ _ E2).
 Qed.
-
-(** * Contexts under a substitution of dimension terms *)
-
-Lemma cshift_ctx_dsubst sigma phi :
-  cshift_ctx (map (csubst sigma) phi) = map (csubst (dup sigma)) (cshift_ctx phi).
-Proof. apply map_cshift_csubst. Qed.
