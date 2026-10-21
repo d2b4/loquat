@@ -213,3 +213,10 @@ of 2026-10-20).
   the system's own modules: re-exported, C1a's `Entailment.E_refl`
   shadows the system's `E_refl`, and `Semantics.sat` the satisfaction
   of `Instances.sat`, and every later proof that names them breaks.
+- 2026-10-21: proof pitfall, in C1c's `Fuel.v`. `erewrite (L _ _ E)`
+  whose placeholders are proofs leaves them shelved, and the bullets
+  after it then miscount; write `unshelve erewrite`, whose shelved
+  goals come first. And `apply L, H` fails when `L`'s premise is a
+  definition that unfolds to a `forall` (`seq`, `env_le`): Rocq tries
+  to unify `H`'s conclusion with the unfolded body; write
+  `apply L; exact H`.

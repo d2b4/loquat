@@ -86,6 +86,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |
 | `CartesianPiSigma/FuelOrder.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Domain.v` |
 | `CartesianPiSigma/Fuel.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Evaluation.v` |
+| `CartesianPiSigma/ReadingLaws.v` | written | C1b's `ReadingLaws.v`; C1c's `Fuel.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
