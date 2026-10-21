@@ -549,12 +549,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianPiSigma/ModelValid.v` has 272 lines, over the guideline of
-  250, and splits by subject: the closing of types and terms by a
-  valuation and a substitution with its laws (lines 25–111), and
-  environments and the semantic judgments (lines 112–272). Fixing it
-  keeps the model that C1c's canonicity and C2's model will extend
-  within the standard. Builds on it: `ModelRules.v`,
-  `ModelPathRules.v`, `ModelKanRules.v`, `ModelSplitRules.v` and
-  `Consistency.v`. Fix: move the closing into a C1c file
-  `ModelClosing.v` that `ModelValid.v` exports.
