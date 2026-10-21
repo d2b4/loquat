@@ -80,6 +80,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Examples.v` | written | Two of the examples of `MLTTUniverses/LogicalRelation/Examples.v`, and a sum of the booleans and unit with a left injection into it |
 | `MLTTTarget/LogicalRelation/Escape.v` | written | `MLTTUniverses/LogicalRelation/Escape.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/Cumulativity.v` | written | `MLTTUniverses/LogicalRelation/Cumulativity.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Irrelevance.v` | written | `MLTTUniverses/LogicalRelation/Irrelevance.v`, with the cases of unit, booleans and sums |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
