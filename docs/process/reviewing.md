@@ -9,19 +9,27 @@ decision of 2026-10-19.
 
 ## When a review is due
 
-A review is due when five commits have landed on `main` since the last
-commit whose subject begins `Review:`, counting from the commit that
-added this file. `git log --format=%s` answers the question, so
-nothing records the count. A review is not due while the map's
-"Coherence defects" section has three or more open entries: those are
-fixed first. So at most one batch in six is a review.
+A review is due when enough commits have landed on `main` since the
+last commit whose subject begins `Review:`: five, doubled once for
+each review in the unbroken run of reviews, counting back from the
+last, whose commit body says it found nothing. So after one empty
+review the interval is ten, after two twenty, and a review with
+findings brings it back to five (owner request of 2026-10-20, since
+reviews on a fixed schedule kept finding nothing). `git log` answers
+the question, so nothing records the count; a review that finds
+nothing says `Findings: none.` in its body. A review is not due while
+the map's "Coherence defects" section has three or more open entries:
+those are fixed first.
 
 ## What one review covers
 
 One section of the [system map](../system-map.md), or, in section 6,
 one system (D1, D2, D2-W, D3, D4 or D5) or the library `LibLogRel`:
-the one whose last `Review:` commit naming it is oldest. One never
-reviewed counts as oldest, and ties go in map order.
+the one with the most commits touching its directories under
+`theories/` since its last `Review:` commit
+(`git log --oneline <that commit>..main -- <its directories> | wc -l`),
+so that review follows the work (owner request of 2026-10-20). One
+never reviewed comes first, and ties go in map order.
 
 ## How to look
 
@@ -68,7 +76,8 @@ map's "Coherence defects" section, saying what is wrong, the files
 involved, what fixing it gains, what builds on it (so that the cost of
 waiting shows), and a fix sized to one batch. The commit's subject is
 `Review: <section or system>`, and its body lists the findings, or
-says that nothing was found. A review that finds nothing still counts.
+says `Findings: none.` A review that finds nothing still counts, and
+doubles the interval before the next.
 
 ## Fixing a finding
 
@@ -79,3 +88,12 @@ the audit files list them, so compare their statements before and
 after, and check that the assumption audit still prints "Closed under
 the global context" for each. The commit names any other statement
 that changed, and why. The fix removes the finding's entry.
+
+A fix for a duplicate or a wrong cell does not stop at the part
+reviewed: it greps every sibling (in section 6, D1, D2, D2-W, D3, D4,
+D5 and `LibLogRel`; elsewhere, the rows of the section and the
+libraries they import) for the same defect and fixes every instance in
+the same batch, so that the next review does not find the sibling's
+copy (owner request of 2026-10-20). If the entries of "Coherence
+defects" are numbered, a number is never reused or changed, and the
+commit subject of a fix cites the number it fixes.
