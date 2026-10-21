@@ -1,0 +1,108 @@
+# The audit entries of each present or partial cell of
+# docs/system-map.md, one line per cell:
+#   <row key> <property> <entry> ...
+# A row's key is its ID (D3, C1b-SNe) or, without one, the directory its
+# System cell names. Each entry is printed by `Print Assumptions` in an
+# audit file. Spec cells are not listed: their examples are checked by
+# compiling, not audited. scripts/check_map.sh fails on a present cell
+# other than Spec without a line, on an entry that no audit file prints,
+# and on a line whose cell is neither present nor partial.
+STLC Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst
+STLC Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC.Determinism.step_deterministic
+STLC Norm Loquat.STLC.Normalization.normalization
+STLC Cons Loquat.STLC.Canonicity.canonicity Loquat.STLC.Canonicity.canonicity_arr
+STLC Dec Loquat.STLC.Checker.infer_sound Loquat.STLC.Checker.infer_complete Loquat.STLC.Checker.check_correct Loquat.STLC.Checker.has_type_dec
+SystemT Stab Loquat.SystemT.Substitution.typing_ren Loquat.SystemT.Substitution.typing_subst
+SystemT Safe Loquat.SystemT.Safety.preservation Loquat.SystemT.Safety.progress Loquat.SystemT.Safety.type_safety Loquat.SystemT.Determinism.step_deterministic
+SystemT Norm Loquat.SystemT.Normalization.normalization
+SystemT Cons Loquat.SystemT.Canonicity.canonicity Loquat.SystemT.Canonicity.canonicity_unique
+SystemT Dec Loquat.SystemT.Checker.infer_sound Loquat.SystemT.Checker.infer_complete Loquat.SystemT.Checker.check_correct Loquat.SystemT.Checker.has_type_dec
+STLC_Intrinsic Stab Loquat.STLC_Intrinsic.Syntax.ren Loquat.STLC_Intrinsic.Syntax.subst
+STLC_Intrinsic Safe Loquat.STLC_Intrinsic.Safety.progress Loquat.STLC_Intrinsic.Safety.type_safety Loquat.STLC_Intrinsic.Determinism.step_deterministic
+STLC_Intrinsic Norm Loquat.STLC_Intrinsic.Normalization.normalization
+STLC_Intrinsic Cons Loquat.STLC_Intrinsic.Canonicity.canonicity Loquat.STLC_Intrinsic.Canonicity.canonicity_arr
+STLC_Intrinsic Dec Loquat.STLC_Intrinsic.Checker.elab_sound Loquat.STLC_Intrinsic.Checker.elab_complete Loquat.STLC_Intrinsic.Checker.check_correct Loquat.STLC_Intrinsic.Checker.typable_dec
+STLC_Scoped Stab Loquat.STLC_Scoped.Substitution.typing_ren Loquat.STLC_Scoped.Substitution.typing_subst Loquat.STLC_Scoped.Substitution.typing_subst1
+STLC_Scoped Safe Loquat.STLC_Scoped.Safety.preservation Loquat.STLC_Scoped.Safety.progress Loquat.STLC_Scoped.Safety.type_safety Loquat.STLC_Scoped.Determinism.step_deterministic
+STLC_Scoped Norm Loquat.STLC_Scoped.Normalization.normalization
+STLC_Scoped Cons Loquat.STLC_Scoped.Canonicity.canonicity Loquat.STLC_Scoped.Canonicity.canonicity_arr
+STLC_Scoped Dec Loquat.STLC_Scoped.Checker.infer_sound Loquat.STLC_Scoped.Checker.infer_complete Loquat.STLC_Scoped.Checker.check_correct Loquat.STLC_Scoped.Checker.has_type_dec
+STLC_NbE Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst Loquat.STLC_NbE.ConvStability.conv_ren Loquat.STLC_NbE.ConvStability.conv_subst
+STLC_NbE Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC_NbE.ConvStability.step_conv
+STLC_NbE Norm Loquat.STLC_NbE.LogicalRelation.reflect_reify Loquat.STLC_NbE.Normalization.fundamental Loquat.STLC_NbE.Normalization.nbe_sound Loquat.STLC_NbE.Normalization.normalization Loquat.STLC_NbE.Checker.norm_correct
+STLC_NbE Cons Loquat.STLC_NbE.Canonicity.canonicity Loquat.STLC_NbE.Canonicity.canonicity_arr
+STLC_NbE Dec Loquat.STLC_NbE.Checker.infer_sound Loquat.STLC_NbE.Checker.infer_complete Loquat.STLC_NbE.Checker.check_correct Loquat.STLC_NbE.Checker.has_type_dec
+SystemF Stab Loquat.SystemF.Substitution.typing_subst_ty Loquat.SystemF.Substitution.typing_ren Loquat.SystemF.Substitution.typing_subst
+SystemF Safe Loquat.SystemF.Safety.preservation Loquat.SystemF.Safety.progress Loquat.SystemF.Safety.type_safety
+SystemF Norm Loquat.SystemF.Normalization.normalization
+SystemF Cons Loquat.SystemF.Consistency.consistency Loquat.SystemF.Consistency.canonicity_bool
+SystemF Dec Loquat.SystemF.Checker.infer_sound Loquat.SystemF.Checker.infer_complete Loquat.SystemF.Checker.check_correct Loquat.SystemF.Checker.has_type_dec
+Linear Stab Loquat.Linear.Substitution.typing_weaken_at Loquat.Linear.Substitution.typing_strengthen Loquat.Linear.Substitution.typing_subst
+Linear Safe Loquat.Linear.Safety.preservation Loquat.Linear.Safety.progress Loquat.Linear.Safety.type_safety
+Linear Norm Loquat.Linear.Normalization.normalization
+Linear Bound Loquat.Linear.Bound.usage Loquat.Linear.Bound.step_size Loquat.Linear.Bound.steps_bound
+Linear Dec Loquat.Linear.Checker.infer_sound Loquat.Linear.Checker.infer_complete Loquat.Linear.Checker.check_correct Loquat.Linear.Checker.has_type_dec
+Graded Stab Loquat.Graded.Substitution.typing_ren Loquat.Graded.Substitution.typing_subst Loquat.Graded.UsageSubst.usage_weaken_at Loquat.Graded.UsageSubst.usage_subst_at
+Graded Safe Loquat.Graded.Safety.preservation Loquat.Graded.Safety.progress Loquat.Graded.Safety.type_safety Loquat.Graded.Determinism.step_deterministic
+Graded Norm Loquat.Graded.Normalization.normalization
+Graded Bound Loquat.Graded.Bound.usage_preservation Loquat.Graded.Bound.usage_steps
+Graded Dec Loquat.Graded.Checker.infer_sound Loquat.Graded.Checker.infer_complete Loquat.Graded.UsageInference.usage_inference Loquat.Graded.Checker.check_correct Loquat.Graded.Checker.check_dec
+Fuzz Stab Loquat.Fuzz.Substitution.typing_ren Loquat.Fuzz.Substitution.typing_subst
+Fuzz Safe Loquat.Fuzz.Safety.preservation Loquat.Fuzz.Safety.progress Loquat.Fuzz.Safety.type_safety Loquat.Fuzz.Determinism.step_deterministic
+Fuzz Norm Loquat.Fuzz.Normalization.normalization
+Fuzz Bound Loquat.Fuzz.Bound.metric_preservation Loquat.Fuzz.Bound.sensitivity_num
+Fuzz Dec Loquat.Fuzz.SensInference.sens_inference Loquat.Fuzz.Checker.infer_sound Loquat.Fuzz.Checker.infer_complete Loquat.Fuzz.Checker.check_correct Loquat.Fuzz.Checker.check_dec
+NumFuzz Stab Loquat.NumFuzz.Weakening.typing_weaken_at Loquat.NumFuzz.Weakening.typing_weaken Loquat.NumFuzz.Substitution.typing_subst_at Loquat.NumFuzz.Substitution.typing_subst1 Loquat.NumFuzz.Substitution.typing_subst2
+NumFuzz Safe Loquat.NumFuzz.Safety.preservation Loquat.NumFuzz.Safety.progress Loquat.NumFuzz.Safety.step_deterministic
+NumFuzz Norm Loquat.NumFuzz.Normalization.fundamental Loquat.NumFuzz.Normalization.normalization Loquat.NumFuzz.Normalization.normalization_mon
+NumFuzz Bound Loquat.NumFuzz.Fundamental.metric_preservation Loquat.NumFuzz.Bound.error_soundness Loquat.NumFuzz.Bound.error_sensitivity
+Cost Stab Loquat.Cost.Substitution.typing_ren Loquat.Cost.Substitution.typing_subst
+Cost Safe Loquat.Cost.Safety.preservation Loquat.Cost.Safety.progress Loquat.Cost.Safety.exec_preservation Loquat.Cost.Safety.exec_progress Loquat.Cost.Safety.type_safety Loquat.Cost.Determinism.step_deterministic
+Cost Norm Loquat.Cost.Normalization.normalization Loquat.Cost.Normalization.exec_normalization
+Cost Cons Loquat.Cost.Canonicity.canonicity Loquat.Cost.Canonicity.exec_canonicity
+Cost Bound Loquat.Cost.Bound.cost_bound
+Cost Dec Loquat.Cost.Checker.infer_sound Loquat.Cost.Checker.infer_complete Loquat.Cost.Checker.check_correct Loquat.Cost.Checker.has_type_dec
+AARA Stab Loquat.AARA.Substitution.typing_app Loquat.AARA.Substitution.typing_subst
+AARA Safe Loquat.AARA.Safety.preservation Loquat.AARA.Safety.progress Loquat.AARA.Safety.type_safety
+AARA Bound Loquat.AARA.Bound.cost_bound Loquat.AARA.Bound.call_bound
+AARA Dec Loquat.AARA.Checker.check_correct Loquat.AARA.Checker.has_type_dec
+Session Stab Loquat.Session.Renaming.typing_ren
+Session Safe Loquat.Session.Safety.preservation Loquat.Session.Safety.comm_safe
+Session Norm Loquat.Session.RenamingSteps.step_ren Loquat.Session.Hereditary.hn_ren Loquat.Session.Normalization.cut_HN Loquat.Session.Normalization.typed_HN Loquat.Session.Normalization.top_cut_elim Loquat.Session.Normalization.pass_cut_elim
+Session Cons Loquat.Session.Progress.no_closed
+Session Bound Loquat.Session.Progress.progress Loquat.Session.Progress.deadlock_freedom
+Session Dec Loquat.Session.Renaming.occurs_iff Loquat.Session.Checker.check_sound Loquat.Session.Checker.check_complete Loquat.Session.Checker.check_correct Loquat.Session.Checker.has_type_dec
+D1 Stab Loquat.MLTT.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTT.TypingProperties.Substitution._typing_subst Loquat.MLTT.TypingProperties.Substitution.TypingSubstLogRel
+D1 Safe Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_closed Loquat.MLTT.TypingProperties.SubjectReduction.subject_reduction_type_closed
+D1 Norm Loquat.MLTT.Fundamental.Fundamental.Fundamental Loquat.MLTT.TypingProperties.Normalisation._tm_norm Loquat.MLTT.TypingProperties.Normalisation._ty_norm Loquat.MLTT.TypingProperties.Normalisation.NormalisationLogRel Loquat.MLTT.Algorithmic.DeepNormalisation.algo_conv_dnorm Loquat.MLTT.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_tm_closed Loquat.MLTT.Algorithmic.DeepNormalisation.dnorm_ty_closed
+D1 Cons Loquat.MLTT.TypingProperties.Consistency.no_neutral_empty_ctx_closed Loquat.MLTT.TypingProperties.Consistency.consistency_closed Loquat.MLTT.TypingProperties.Canonicity.nat_canonicity
+D1 Dec Loquat.MLTT.Checker.ConvDecisionClosed.conv_ty_dec_closed Loquat.MLTT.Checker.ConvDecisionClosed.conv_tm_dec_closed Loquat.MLTT.Checker.Decidability.typing_dec Loquat.MLTT.Checker.Decidability.well_typed_dec Loquat.MLTT.Checker.Decidability.wf_ty_dec Loquat.MLTT.Checker.Decidability.wf_ctx_dec
+D2 Stab Loquat.MLTTSigmaId.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTTSigmaId.TypingProperties.Substitution._typing_subst Loquat.MLTTSigmaId.TypingProperties.Substitution.TypingSubstLogRel
+D2 Safe Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_closed Loquat.MLTTSigmaId.TypingProperties.SubjectReduction.subject_reduction_type_closed
+D2 Norm Loquat.MLTTSigmaId.Fundamental.Fundamental.Fundamental Loquat.MLTTSigmaId.TypingProperties.Normalisation._tm_norm Loquat.MLTTSigmaId.TypingProperties.Normalisation._ty_norm Loquat.MLTTSigmaId.TypingProperties.Normalisation.NormalisationLogRel Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.algo_conv_dnorm Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_tm_closed Loquat.MLTTSigmaId.Algorithmic.DeepNormalisation.dnorm_ty_closed
+D2 Cons Loquat.MLTTSigmaId.TypingProperties.Consistency.no_neutral_empty_ctx_closed Loquat.MLTTSigmaId.TypingProperties.Consistency.consistency_closed Loquat.MLTTSigmaId.TypingProperties.Canonicity.nat_canonicity
+D2 Dec Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.conv_ty_dec_closed Loquat.MLTTSigmaId.Checker.ConvDecisionClosed.conv_tm_dec_closed Loquat.MLTTSigmaId.Checker.Decidability.typing_dec Loquat.MLTTSigmaId.Checker.Decidability.well_typed_dec Loquat.MLTTSigmaId.Checker.Decidability.wf_ty_dec Loquat.MLTTSigmaId.Checker.Decidability.wf_ctx_dec
+D3 Stab Loquat.MLTTUniverses.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1 Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst_conv Loquat.MLTTUniverses.TypingProperties.SubstitutionConv.typing_subst1_conv
+D3 Safe Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction_type
+D3 Norm Loquat.MLTTUniverses.Fundamental.Fundamental.Fundamental Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_conv_norm Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_conv_norm Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_norm Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_norm Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.algo_conv_dnorm Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.dnorm_tm_complete Loquat.MLTTUniverses.Algorithmic.DeepNormalisation.dnorm_ty_complete
+D3 Cons Loquat.MLTTUniverses.TypingProperties.Consistency.no_neutral_empty_ctx Loquat.MLTTUniverses.TypingProperties.Consistency.consistency Loquat.MLTTUniverses.TypingProperties.Canonicity.nat_red_canonicity Loquat.MLTTUniverses.TypingProperties.Canonicity.nat_canonicity
+D3 Dec Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_ty_dec Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_tm_dec Loquat.MLTTUniverses.Checker.Decidability.typing_dec Loquat.MLTTUniverses.Checker.Decidability.well_typed_dec Loquat.MLTTUniverses.Checker.Decidability.wf_ty_dec Loquat.MLTTUniverses.Checker.Decidability.wf_ctx_dec
+D4 Stab Loquat.MLTTUniverses.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1 Loquat.MLTTUnivalence.Weakening.ty_ua_axiom Loquat.MLTTUnivalence.Weakening.ty_resize_axiom Loquat.MLTTUnivalence.Examples.ty_ua_center_wk Loquat.MLTTUnivalence.Metatheory.ty_ua_center_subst
+D4 Safe Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction Loquat.MLTTUniverses.TypingProperties.SubjectReduction.subject_reduction_type Loquat.MLTTUnivalence.Metatheory.red_ua_redex
+D4 Norm Loquat.MLTTUniverses.TypingProperties.Normalisation.ty_norm Loquat.MLTTUniverses.TypingProperties.Normalisation.tm_norm Loquat.MLTTUnivalence.Metatheory.norm_ua_center Loquat.MLTTUnivalence.Metatheory.whne_ua_center
+D4 Dec Loquat.MLTTUnivalence.Decidability.d4_wf_ctx_dec Loquat.MLTTUnivalence.Decidability.d4_wf_ty_dec Loquat.MLTTUnivalence.Decidability.d4_typing_dec Loquat.MLTTUnivalence.Decidability.d4_well_typed_dec Loquat.MLTTUnivalence.Decidability.d4_conv_ty_dec Loquat.MLTTUnivalence.Decidability.d4_conv_tm_dec Loquat.MLTTUnivalence.Decidability.not_ty_ua_var_nat Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat
+D5 Stab Loquat.MLTTTarget.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTTTarget.AxiomsWeakening.ty_ua_axiom Loquat.MLTTTarget.AxiomsWeakening.ty_resize_axiom Loquat.MLTTTarget.TypingProperties.Examples.ty_sum_elim_wk Loquat.MLTTTarget.TypingProperties.Examples.conv_unit_eta_wk Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk
+D2-W Stab Loquat.MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution._typing_subst Loquat.MLTTSigmaId_WeakJ.TypingProperties.Substitution.TypingSubstLogRel
+D2-W Safe Loquat.MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction.subject_reduction_closed Loquat.MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction.subject_reduction_type_closed
+D2-W Norm Loquat.MLTTSigmaId_WeakJ.Fundamental.Fundamental.Fundamental Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation._tm_norm Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation._ty_norm Loquat.MLTTSigmaId_WeakJ.TypingProperties.Normalisation.NormalisationLogRel Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.algo_conv_dnorm Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.CompleteAlgoNormalisation Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_tm_closed Loquat.MLTTSigmaId_WeakJ.Algorithmic.DeepNormalisation.dnorm_ty_closed
+D2-W Cons Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.tr_typing Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistency_closed
+D2-W Dec Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_ty_dec_closed Loquat.MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed.conv_tm_dec_closed Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.typing_dec Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.well_typed_dec Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ty_dec Loquat.MLTTSigmaId_WeakJ.Checker.Decidability.wf_ctx_dec
+C1a Stab Loquat.CartesianInterval.Stability.entails_weaken Loquat.CartesianInterval.Stability.entails_subst Loquat.CartesianInterval.Stability.entails_cut
+C1a Dec Loquat.CartesianInterval.Decision.decide_sound Loquat.CartesianInterval.Decision.decide_complete Loquat.CartesianInterval.Decision.entails_complete Loquat.CartesianInterval.Decision.entails_dec
+C1b Stab Loquat.CartesianPaths.CofStability.judg_cof_le Loquat.CartesianPaths.CofStability.has_ty_cof_cut Loquat.CartesianPaths.DimStability.judg_dsubst Loquat.CartesianPaths.DimStability.has_ty_dsubst1 Loquat.CartesianPaths.Renaming.judg_ren Loquat.CartesianPaths.Renaming.has_ty_weaken Loquat.CartesianPaths.Substitution.judg_subst Loquat.CartesianPaths.Substitution.has_ty_subst1 Loquat.CartesianPaths.DimConv.judg_dsubst_conv
+C1b Safe Loquat.CartesianPaths.SubjectReduction.red_tm_eq Loquat.CartesianPaths.SubjectReduction.reds_tm_eq Loquat.CartesianPaths.SubjectReduction.red_det
+C1b Norm Loquat.CartesianPaths.OpenFundamental.fundamental_open Loquat.CartesianPaths.Normalization.normalization Loquat.CartesianPaths.Normalization.normalization_ty Loquat.CartesianPaths.Normalization.normalization_inst Loquat.CartesianPaths.NormalTrees.face_nf_ty Loquat.CartesianPaths.NormalTrees.normalization_hyp Loquat.CartesianPaths.NormalTrees.normalization_hyp_split
+C1b Cons Loquat.CartesianPaths.Consistency.judg_sound Loquat.CartesianPaths.Consistency.consistency Loquat.CartesianPaths.Fundamental.fundamental Loquat.CartesianPaths.Canonicity.canonicity Loquat.CartesianPaths.Canonicity.canonicity_disj Loquat.CartesianPaths.Canonicity.no_path_true_false
+C1b-SNe Stab Loquat.CartesianPaths_SNe.Stability.judg_dsubst Loquat.CartesianPaths_SNe.Stability.judg_ren
+C1b-SNe Norm Loquat.CartesianPaths_SNe.Normalization.fundamental Loquat.CartesianPaths_SNe.Normalization.normalization Loquat.CartesianPaths_SNe.Normalization.normalization_ty
+C1b-SNe Dec Loquat.CartesianPaths_SNe.Completeness.completeness Loquat.CartesianPaths_SNe.Completeness.completeness_ty Loquat.CartesianPaths_SNe.Decision.norm_sound Loquat.CartesianPaths_SNe.Decision.normty_sound Loquat.CartesianPaths_SNe.Decision.tm_eq_norm Loquat.CartesianPaths_SNe.Decision.ty_eq_normty Loquat.CartesianPaths_SNe.Decision.tm_eq_dec Loquat.CartesianPaths_SNe.Decision.ty_eq_dec

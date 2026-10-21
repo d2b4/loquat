@@ -29,7 +29,8 @@ These steps add a system, or one property of an existing system.
 7. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
    for sections 1 to 5 of the map, `audit/Dependent.v` for section 6,
    `audit/DependentDec.v` for section 6's algorithms, and
-   `audit/Cubical.v` for section 7.
+   `audit/Cubical.v` for section 7. A cell that becomes `present` gets
+   a line in `audit/cells.txt` naming its audit entries.
 8. **For a variant**, update or write its experiment note in
    `docs/experiments/` when the variant reaches the properties of the
    system it is compared with.

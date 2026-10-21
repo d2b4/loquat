@@ -367,19 +367,9 @@ map leaves open. Remove a line when the work it names lands.
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.
 - 2026-10-20, owner request (relayed by another session working for
-  the owner), item 3 of five process changes, landed in the order 1, 2,
-  3, 5, 4, one commit each, ahead of other work: the map
-  becomes checkable, followed by one cleanup commit. A row's notes over
-  the map's "Notes" limit fail `make verify`; a script checks that every
-  present cell names audit entries that exist (Stab needs typing_ren:
-  ba5822c, 710a8c9, e154fd7, bc125ca); a row that inherits from
-  another, as D4 and D5 do from D3, is flagged when a base cell is
-  ahead of it (fixed twice by 616f0a8 and a59dd8a). Evidence: D3's
-  notes regrew within hours of 99b6c03, and section 7's are over the
-  limit.
-- 2026-10-20, owner request (relayed in the same way), item 5, landed
-  after item 3: every `Defined.` carries a comment on its line saying
-  why the proof stays transparent, as
+  the owner), item 5 of five process changes, landed after item 3 and
+  before item 4, one commit each: every `Defined.` carries a comment
+  on its line saying why the proof stays transparent, as
   `Defined. (* computes: the checker's Dec reduces through it *)`;
   `docs/standards/proofs.md` says so, `scripts/check_standards.sh`
   fails on a `Defined.` without one, and one cleanup commit turns each

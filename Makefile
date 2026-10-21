@@ -29,6 +29,7 @@ lock:
 
 verify: toolchain-check build
 	./scripts/check_standards.sh
+	./scripts/check_map.sh
 	OPAM_SWITCH='$(OPAM_SWITCH)' ./scripts/check_assumptions.sh
 
 clean:

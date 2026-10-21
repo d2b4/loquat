@@ -7,7 +7,8 @@ little about technique, because each system chooses its own and the
 experiments in
 `docs/experiments/` compare them. `scripts/check_standards.sh` and
 `scripts/check_assumptions.sh` check the mechanical rules, and
-`make verify` runs both.
+`make verify` runs both, with `scripts/check_map.sh`, which checks the
+system map's notes and cells.
 
 | Rule set | Document | Checked by script |
 | --- | --- | --- |
