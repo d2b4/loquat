@@ -226,6 +226,13 @@ Print Assumptions Loquat.CartesianPaths.GluingReflection.rglue_reflect.
 Print Assumptions Loquat.CartesianPaths.GluingReflection.glue_reflect.
 Print Assumptions Loquat.CartesianPaths.GluingReflection.glue_ty_reify.
 
+From Loquat.CartesianPaths Require GluingRenaming.
+
+Print Assumptions Loquat.CartesianPaths.GluingRenaming.rglue_ren.
+Print Assumptions Loquat.CartesianPaths.GluingRenaming.glue_ren.
+Print Assumptions Loquat.CartesianPaths.GluingRenaming.rglue_ty_ren.
+Print Assumptions Loquat.CartesianPaths.GluingRenaming.glue_ty_ren.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
