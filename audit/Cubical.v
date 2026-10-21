@@ -284,11 +284,14 @@ Print Assumptions Loquat.CartesianPaths.CheckerDecision.typable_dec.
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
-  Normalization Completeness Idempotence Decision.
+  Normalization Completeness Idempotence Decision SubjectReduction.
 
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianPaths_SNe.Stability.judg_ren.
 Print Assumptions Loquat.CartesianPaths_SNe.Inversion.ty_eq_inv.
+Print Assumptions Loquat.CartesianPaths_SNe.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianPaths_SNe.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianPaths_SNe.SubjectReduction.red_det.
 Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reflect.
 Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reflect_stabilized.
 Print Assumptions Loquat.CartesianPaths_SNe.Reflection.reify.
