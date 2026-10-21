@@ -101,6 +101,14 @@ Proof.
     (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H rho) _ (sat_le _ _ Hs)).
 Qed.
 
+Lemma tm_eq_inst phi Gamma t u A rho :
+  tm_eq phi Gamma t u A -> sat rho phi ->
+  tm_eq [] (map (ty_dsubst rho) Gamma) (tm_dsubst rho t) (tm_dsubst rho u) (ty_dsubst rho A).
+Proof.
+  intros H Hs; exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _
+    (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) _ (sat_le _ _ Hs)).
+Qed.
+
 Lemma kan_ok_inst phi A r r' a t b rho :
   kan_ok phi [] A r r' a t b -> sat rho phi ->
   kan_ok [] [] (ty_dsubst (dup rho) A) (dsubst rho r) (dsubst rho r')

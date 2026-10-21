@@ -63,6 +63,27 @@ Proof.
   now rewrite !ty_subst_id in H'.
 Qed.
 
+(** On a face of the hypotheses, the unifier that C1a's [solve]
+    computes makes the hypotheses hold and is most general, and where
+    it computes none the face is inconsistent. *)
+Lemma face_solve phi C :
+  In C (choices (map nf phi)) ->
+  match solve dvar C with
+  | Some theta => Fundamental.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta
+  | None => entails (map eqc C ++ phi) cbot
+  end.
+Proof.
+  intros HC; set (psi := map eqc C ++ phi).
+  assert (HtC : forall e, In e C -> entails psi (eqc e))
+    by (intros e He; apply E_hyp, in_app_iff; left; now apply in_map).
+  pose proof (solve_entails psi C dvar HtC ltac:(intros k; apply Entailment.E_refl))
+    as Hs.
+  destruct (solve dvar C) as [theta |] eqn:Hsolve; [| exact Hs].
+  destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve)
+    as (_ & Hun & _).
+  split; [exact (unifier_holds phi C theta HC Hun) | exact Hs].
+Qed.
+
 (** On a face of the hypotheses, a most general unifier that makes the
     hypotheses hold, or inconsistency. *)
 Lemma face_unifier phi C :
@@ -70,15 +91,8 @@ Lemma face_unifier phi C :
   entails (map eqc C ++ phi) cbot \/
   exists theta, Fundamental.sat theta phi /\ entails_unifier (map eqc C ++ phi) theta.
 Proof.
-  intros HC; set (psi := map eqc C ++ phi).
-  assert (HtC : forall e, In e C -> entails psi (eqc e))
-    by (intros e He; apply E_hyp, in_app_iff; left; now apply in_map).
-  pose proof (solve_entails psi C dvar HtC ltac:(intros k; apply Entailment.E_refl))
-    as Hs.
-  destruct (solve dvar C) as [theta |] eqn:Hsolve; [right | now left].
-  destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve)
-    as (_ & Hun & _).
-  exists theta; split; [exact (unifier_holds phi C theta HC Hun) | exact Hs].
+  intros HC; pose proof (face_solve phi C HC) as H.
+  destruct (solve dvar C) as [theta |]; [right; now exists theta | now left].
 Qed.
 
 (** A term has a normal form on each face of its hypotheses. *)

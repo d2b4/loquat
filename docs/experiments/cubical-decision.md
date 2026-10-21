@@ -89,5 +89,6 @@ C1b-SNe's Dec is partial: it decides equality, not yet typing.
 C1b's Dec later took its soundness from a gluing model instead of from
 Norm and idempotence (the reason is in `CartesianPaths/Gluing.v`'s
 header), which needs no uniqueness of the normal forms of tubes. With
-it, C1b decides equality under no cofibration hypotheses (2026-10-21);
-judgments under hypotheses stay open.
+it, C1b decides equality under no cofibration hypotheses, and under
+hypotheses by deciding it on each face that unification solves
+(2026-10-21), without the normal trees of C1b's Norm.

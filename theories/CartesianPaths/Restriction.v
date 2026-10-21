@@ -1,7 +1,9 @@
 (** Judgments of C1b under a restriction, from their instances: two
     terms typed in a context of cofibrations [φ], without term
     variables, are judgmentally equal there when every substitution of
-    dimensions that makes [φ] hold makes them equal.
+    dimensions that makes [φ] hold makes them equal. Equalities of
+    terms, and of types, under [φ] follow from those on each face of
+    [φ].
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23): a judgment under
@@ -10,7 +12,8 @@
     one equation from the normal form of each cofibration of [φ], and
     the substitution of a face is its most general unifier, both from
     C1a ([Decision.v], [Normal.v], [Unify.v]); the cases are joined by
-    systems, through [E_split_eta] and [E_split].
+    systems, through [E_split_eta] and [E_split], and for types by
+    [TE_split].
 
     System: CartesianPaths. Layer: syntactic metatheory.
     Dependencies: CartesianPaths.DimConv, CartesianPaths.CofStability,
@@ -87,6 +90,44 @@ Proof.
     + intros D' HD'; apply (entails_weaken phi); [apply HD; now right |].
       apply incl_tl, incl_refl.
     + intros C HC'; apply (tm_eq_cof_le _ _ _ _ _ _ (HC _ (choices_cons _ _ _ _ He HC'))).
+      apply cof_le_incl; intros c Hc; simpl in Hc; destruct Hc as [<- | Hc].
+      * apply in_app_iff; right; now left.
+      * apply in_app_iff in Hc as [Hc | Hc]; apply in_app_iff; [now left |].
+        right; now right.
+Qed.
+
+(** Two types equal at each choice of one equation from each
+    disjunction are equal, likewise. *)
+Lemma ty_eq_cof_le phi psi Gamma A B :
+  ty_eq phi Gamma A B -> cof_le psi phi -> ty_eq psi Gamma A B.
+Proof. intros H; apply (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H). Qed.
+
+Lemma ty_eq_disj es :
+  forall phi Gamma A B, entails phi (disj es) -> wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+  (forall e, In e es -> ty_eq (eqc e :: phi) Gamma A B) ->
+  ty_eq phi Gamma A B.
+Proof.
+  induction es as [| e es IH]; intros phi Gamma A B Hes HA HB He; simpl in Hes.
+  - now apply TE_absurd.
+  - apply (TE_split _ _ _ _ _ _ Hes HA HB); [now apply He, in_eq |].
+    apply IH; auto using wf_ty_cof_cons, E_hyp, in_eq.
+    intros e' He'; apply (ty_eq_cof_le _ _ _ _ _ (He e' (in_cons _ _ _ He'))).
+    apply cof_le_incl; intros c [<- | Hc]; [now left | right; now right].
+Qed.
+
+Lemma ty_eq_choices Ds :
+  forall phi Gamma A B, (forall D, In D Ds -> entails phi (disj D)) ->
+  wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+  (forall C, In C (choices Ds) -> ty_eq (map eqc C ++ phi) Gamma A B) ->
+  ty_eq phi Gamma A B.
+Proof.
+  induction Ds as [| D Ds IH]; intros phi Gamma A B HD HA HB HC.
+  - exact (HC [] (or_introl eq_refl)).
+  - apply (ty_eq_disj D); auto using in_eq.
+    intros e He; apply IH; auto using wf_ty_cof_cons.
+    + intros D' HD'; apply (entails_weaken phi); [apply HD; now right |].
+      apply incl_tl, incl_refl.
+    + intros C HC'; apply (ty_eq_cof_le _ _ _ _ _ (HC _ (choices_cons _ _ _ _ He HC'))).
       apply cof_le_incl; intros c Hc; simpl in Hc; destruct Hc as [<- | Hc].
       * apply in_app_iff; right; now left.
       * apply in_app_iff in Hc as [Hc | Hc]; apply in_app_iff; [now left |].

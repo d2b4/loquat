@@ -252,6 +252,13 @@ Print Assumptions Loquat.CartesianPaths.Decision.ty_eq_normty.
 Print Assumptions Loquat.CartesianPaths.Decision.tm_eq_dec.
 Print Assumptions Loquat.CartesianPaths.Decision.ty_eq_dec.
 
+From Loquat.CartesianPaths Require FaceDecision.
+
+Print Assumptions Loquat.CartesianPaths.FaceDecision.tm_eq_on_faces.
+Print Assumptions Loquat.CartesianPaths.FaceDecision.ty_eq_on_faces.
+Print Assumptions Loquat.CartesianPaths.FaceDecision.tm_eq_hyp_dec.
+Print Assumptions Loquat.CartesianPaths.FaceDecision.ty_eq_hyp_dec.
+
 (** * CartesianPaths_SNe (C1b-SNe) *)
 
 From Loquat.CartesianPaths_SNe Require Stability Inversion Reflection
