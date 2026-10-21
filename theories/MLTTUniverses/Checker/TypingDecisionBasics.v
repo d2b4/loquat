@@ -181,4 +181,4 @@ Proof.
   intros hA hB.
   refine (fst (snd (snd (snd (snd _conv_dec)))) _ _ _ B hA hB).
   apply dnorm_ty_type; destruct hA as [hA']; exact (dnorm_ty_complete hA').
-Defined.
+Defined. (* computes: a decider, run by reduction *)

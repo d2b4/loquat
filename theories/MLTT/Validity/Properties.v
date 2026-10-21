@@ -156,7 +156,7 @@ Lemma embValidTy@{u i j k l} {Γ Γ' l l' A A'}
 Proof.
   constructor; intros ???? [pack]%(validTyExt VA _).
   exists pack; now eapply LR_embedding.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma embValidTyOne @{u i j k l} {Γ Γ' l A A'}
     {VΓ : [VR@{i j k l}| ||-v Γ ≅ Γ']}
@@ -164,5 +164,5 @@ Lemma embValidTyOne @{u i j k l} {Γ Γ' l A A'}
     typeValidity@{u i j k l} Γ Γ' VΓ one A A' (*[Γ ||-v<one> A |VΓ]*).
 Proof.
   destruct l; tea; now eapply (embValidTy Oi).
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 End Properties.

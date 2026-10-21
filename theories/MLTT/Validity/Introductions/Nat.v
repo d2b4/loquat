@@ -46,7 +46,7 @@ Set Printing Primitive Projection Parameters.
 Lemma natValid {Γ Γ' l} (VΓ : [||-v Γ ≅ Γ']) : [Γ ||-v<l> tNat | VΓ].
 Proof.
   unshelve econstructor; intros; now eapply natRed.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma natValidU {Γ} (VΓ : [||-v Γ]):  [Γ ||-v<one> tNat : U | VΓ | UValid VΓ].
 Proof.

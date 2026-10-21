@@ -166,7 +166,7 @@ Proof.
   - apply section_compose ; tea.
     apply section_S.
   - now apply section_up.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma wk_section {Γ Δ} (ρ : Γ ≤ Δ) (t : term) :
   t⟨ρ⟩⟨section_wk ρ⟩ = t.

@@ -24,7 +24,7 @@ From Loquat.MLTTUniverses.AutoSubst Require Import Ast.
 Lemma up_term_term (sigma : nat -> term) : nat -> term.
 Proof.
 exact (scons (tRel var_zero) (funcomp (ren_term shift) sigma)).
-Defined.
+Defined. (* computes: an operation on substitutions, applied in terms *)
 
 Fixpoint subst_term (sigma_term : nat -> term) (s : term) {struct s} :
 term :=

@@ -20,7 +20,7 @@ From Loquat.STLC_Scoped Require Import Syntax Typing.
 (** * Type equality *)
 
 Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
-Proof. decide equality. Defined.
+Proof. decide equality. Defined. (* computes: a decider, run by reduction *)
 
 (** * Synthesis and checking *)
 
@@ -129,4 +129,4 @@ Proof.
   destruct (check G t A) eqn:E.
   - left. now apply check_correct.
   - right. intros H. apply check_correct in H. congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

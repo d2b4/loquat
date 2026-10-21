@@ -149,7 +149,7 @@ Section SymmetrySigId.
     Proof.
       split; intros [?? ?%symIsLRPair]; econstructor; tea.
       all: eapply redtmwf_conv; tea; apply ParamRedTy.eq.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition symSigRedTmEq {t u} : SigRedTmEq (Pair := Pair) (Fst := Fst) (Snd := Snd) ΣA t u <≈> SigRedTmEq (Pair := Pair) (Fst := Fst) (Snd := Snd) symΣ u t.
     Proof.
@@ -177,7 +177,7 @@ Section SymmetrySigId.
     * constructor.
       1: intros ?? ?%ihdom; eapply ihdom; cbn in *; now symmetry.
       intros ??? ?%ihdom ?%ihdom; eapply ihdom; cbn in *; now etransitivity.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   #[local] Instance : PER _ := IA.(IdRedTy.tyPER).
   #[local] Instance : PER _ := symId.(IdRedTy.tyPER).

@@ -160,7 +160,7 @@ Section Reduction.
     assert [Γ |- t : U] by (eapply ty_conv; [now eapply redtm_ty_src| now escape]).
     destruct ru as [nf]; exists nf; tea.
     now eapply red_redtmwf_trans.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redPiRedTm {Γ l A B t u} {h : [Γ ||-Π<l> A ≅ B]} :
     [Γ |- t ⤳* u : A] ->
@@ -170,7 +170,7 @@ Section Reduction.
     intros redtu ru; pose proof (whredL_conv (LRPi' h)).
     destruct ru as [nf]; exists nf; tea.
     now eapply red_redtmwf_trans.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redSigRedTm {Γ l A B t u} {h : [Γ ||-Σ<l> A ≅ B]} :
     [Γ |- t ⤳* u : A] ->
@@ -180,7 +180,7 @@ Section Reduction.
     intros redtu ru; pose proof (whredL_conv (LRSig' h)).
     destruct ru as [nf]; exists nf; tea.
     now eapply red_redtmwf_trans.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redSubstLeftTmEq {Γ A B t u v l} (RA : [Γ ||-<l> A ≅ B]) :
     [Γ ||-<l> u ≅ v : A | RA] ->

@@ -73,7 +73,7 @@ Section TransitivityCases.
       neRedTy_neR := neRedTy_neR _ _ _ h' ;
       neRedTy_eq := _ |}.
     etransitivity; [apply neRedTy_eq|rewrite <- e; apply neRedTy_eq].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma neRedTmEq_trans {Γ T T' t u v} :
     [Γ |- T' ≅ T] -> neRedTmEq Γ T t u -> neRedTmEq Γ T' u v ->
@@ -151,7 +151,7 @@ Section TransitivityCases.
       IdRedTy_redR := IdRedTy_redR _ _ _ IB ; IdRedTy_eq := _ |}.
     etransitivity; [apply IdRedTy_eq|].
     unfold IdRedTy_outTy in e; rewrite <- e; apply IdRedTy_eq.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma IdPropEq_whnf {Γ A B} {IA : IdRedTy Γ A B} {RT n n'} :
     IdPropEq IA RT n n' -> inhabited (whnf n) /\ inhabited (whnf n').

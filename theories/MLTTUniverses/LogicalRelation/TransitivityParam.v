@@ -35,7 +35,7 @@ Section TransitivityParam.
       eqdom := _ ; eq := _ |}.
     - etransitivity; [apply eqdom|rewrite <- eD; apply eqdom].
     - etransitivity; [apply eq|rewrite <- eD, <- eC; apply eq].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   (** What the induction gives about the relations [RA], [RB] of the
       first type's parts and [RA'], [RB'] of the second's: the domains'

@@ -53,7 +53,7 @@ Proof.
   - intros ?? w; now rewrite (isType_uniq w SigType).
   - intros ??? w; now rewrite (isType_uniq w IdType).
   - intros ? ne w; now rewrite (isType_uniq w (NeType ne)).
-Defined.
+Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 (** ** Inversion principles at a type former *)
 

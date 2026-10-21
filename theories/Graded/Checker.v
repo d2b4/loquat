@@ -33,7 +33,7 @@ Implicit Types (G : @ctx R) (t u : @tm R) (g d : @vec R) (A B : @ty R).
 (** * Type synthesis *)
 
 Definition ty_eq_dec A B : {A = B} + {A <> B}.
-Proof. decide equality; apply gr_eq_dec. Defined.
+Proof. decide equality; apply gr_eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 (** Grades are written on the terms, so every term synthesizes, and an
     eliminator also compares its grade with the one in its argument's
@@ -144,14 +144,14 @@ Proof.
   intros Hlen. destruct (check gs G t A) eqn:E.
   - left. now apply (check_correct gs G t A Hlen).
   - right. intros H. apply (check_correct gs G t A Hlen) in H. congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 End Checker.
 
 (** * The instances *)
 
 Definition lin_eq_dec (a b : lin) : {a = b} + {a <> b}.
-Proof. decide equality. Defined.
+Proof. decide equality. Defined. (* computes: a decider, run by reduction *)
 
 Definition linear_le_dec (a b : linear) : {gle a b} + {~ gle a b}.
 Proof.
@@ -159,7 +159,7 @@ Proof.
   destruct (lin_eq_dec a Many); [left; now left |].
   destruct (lin_eq_dec a b); [left; now right |].
   right. tauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition affine_le_dec (a b : affine) : {gle a b} + {~ gle a b}.
 Proof.
@@ -168,7 +168,7 @@ Proof.
   destruct (lin_eq_dec a b); [left; now right; left |].
   destruct (lin_eq_dec a One), (lin_eq_dec b Zero);
     [left; now right; right | right; tauto ..].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition counting_le_dec (a b : counting) : {gle a b} + {~ gle a b} :=
   Nat.eq_dec a b.

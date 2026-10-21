@@ -45,6 +45,6 @@ Section LogRelRecFoldLemmas.
   Lemma redTyRecFwd@{i j k l} {l Γ U0 U1 A B} (h : [Γ ||-U<l> U0 ≅ U1]) :
     [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B] ->
     [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B].
-  Proof. exact (LogRelFold.redTyRecFwd h). Defined.
+  Proof. exact (LogRelFold.redTyRecFwd h). Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End LogRelRecFoldLemmas.

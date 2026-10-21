@@ -37,11 +37,11 @@ Module neRedTy.
 
   Definition whredL `{GenericTypingProperties} {Γ : context} {A B : term} :
     neRedTy Γ A B -> [Γ |- A ↘ ].
-  Proof. intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined.
+  Proof. intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{GenericTypingProperties} {Γ : context} {A B : term} :
     neRedTy Γ A B -> [Γ |- B ↘ ].
-  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined.
+  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End neRedTy.
 
@@ -62,11 +62,11 @@ Module neRedTmEq.
 
   Definition whredL `{GenericTypingProperties} {Γ : context} {t u A B : term} {R : [ Γ ||-ne A ≅ B]} :
     neRedTmEq R t u -> [Γ |- t ↘  R.(neRedTy.tyL)].
-  Proof.  intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined.
+  Proof.  intros []; econstructor; tea; constructor; now eapply convneu_whne. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{GenericTypingProperties} {Γ : context} {t u A B : term} {R : [ Γ ||-ne A ≅ B]} :
     neRedTmEq R t u -> [Γ |- u ↘  R.(neRedTy.tyL)].
-  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined.
+  Proof. intros []; econstructor; tea; constructor; eapply convneu_whne; now symmetry. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End neRedTmEq.
 
@@ -92,7 +92,7 @@ Module NeNf.
     intros []; econstructor.
     1: now eapply redtmwf_refl.
     constructor; now eapply convneu_whne.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{GenericTypingProperties} {Γ : context} {t u A : term} :
     NeNf.RedTmEq Γ A t u -> [Γ |- u ↘  A].
@@ -100,7 +100,7 @@ Module NeNf.
     intros []; econstructor.
     1: now eapply redtmwf_refl.
     constructor; eapply convneu_whne; now symmetry.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End NeNf.
 
@@ -114,4 +114,4 @@ Instance NeNfWhRedTm `{GenericTypingProperties} {Γ A} (posA : isPosType A) : Wh
   |}.
 Next Obligation.
   destruct h; now eapply convtm_convneu.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)

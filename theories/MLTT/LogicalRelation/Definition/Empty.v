@@ -42,10 +42,10 @@ Module EmptyRedTy.
   Context `{ta : tag} `{WfType ta} `{RedType ta}.
 
   Definition whredL {Γ A B} : EmptyRedTy Γ A B -> [Γ |- A ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
+  Proof. intros []; econstructor; tea; constructor. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR {Γ A B} : EmptyRedTy Γ A B -> [Γ |- B ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
+  Proof. intros []; econstructor; tea; constructor. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   End EmptyRedTy.
 End EmptyRedTy.
@@ -73,12 +73,12 @@ Section EmptyRedTmEq.
     Definition whredL {Γ t u} : EmptyRedTmEq Γ t u -> [Γ |- t ↘ tEmpty].
     Proof.
       intros []; econstructor; tea; unshelve eapply NeNf.whredL; cycle 3; tea.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition whredR {Γ t u} : EmptyRedTmEq Γ t u -> [Γ |- u ↘ tEmpty].
     Proof.
       intros []; econstructor; tea; unshelve eapply NeNf.whredR; cycle 3; tea.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
   End  Def.
 
 End EmptyRedTmEq.

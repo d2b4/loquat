@@ -314,6 +314,6 @@ Section ConvDecision.
       + no_conv ; apply HmB.
         match goal with H : ConvNeuAlg _ _ _ _ |- _ =>
           now erewrite <- (dneu_conv_ty _ _ _ _ _ Hm H) end.
-  Defined.
+  Defined. (* computes: a decider, run by reduction *)
 
 End ConvDecision.

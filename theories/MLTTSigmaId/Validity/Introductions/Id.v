@@ -105,7 +105,7 @@ Context `{GenericTypingProperties}.
     idElimMotiveCtxEqStmt Γ Γ' A A' x x'.
   Proof.
     now eapply validSnoc, idElimMotiveCtxIdValid.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 
   Lemma idElimMotiveScons2Valid {Γ Γ' l A A' x x' y y' e e'}

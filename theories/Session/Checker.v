@@ -220,7 +220,7 @@ Proof.
   intros Hn. destruct (check n G P) eqn:E.
   - left. apply (check_sound _ _ _ Hn E).
   - right. intros Ht. rewrite (check_complete _ _ _ Hn Ht) in E. discriminate.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)
 

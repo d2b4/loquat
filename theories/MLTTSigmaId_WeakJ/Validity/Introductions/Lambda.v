@@ -77,7 +77,7 @@ Context `{GenericTypingProperties}.
     Unshelve.
     2: now eapply irrLRCum; tea; symmetry; rewrite <-e1,<-e3; eapply R.(PolyRed.shpRed).
     all: tea.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma lamPiRedTm
   {Γ Γ' F F' G G' l}
@@ -100,7 +100,7 @@ Proof.
   eapply irrLREq.
   2: now unshelve eapply (validTmExt (lrefl Vtt')).
   cbn; now rewrite eq_subst_2.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma lamPiRedTm'
   {Γ Γ' F F' G G' l}
@@ -122,7 +122,7 @@ Proof.
   Unshelve. 1-3: irrValid.
   1: now symmetry.
   tea.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma eq_subst_3 t a ρ σ : t[up_term_term σ][a .: ρ >> tRel] = t[up_term_term σ⟨ρ⟩][a..].
 Proof.

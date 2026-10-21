@@ -105,7 +105,7 @@ Qed.
 Lemma upRen_term_term (xi : nat -> nat) : nat -> nat.
 Proof.
 exact (up_ren xi).
-Defined.
+Defined. (* computes: an operation on substitutions, applied in terms *)
 
 Fixpoint ren_term (xi_term : nat -> nat) (s : term) {struct s} : term :=
   match s with
@@ -131,7 +131,7 @@ Fixpoint ren_term (xi_term : nat -> nat) (s : term) {struct s} : term :=
 Lemma up_term_term (sigma : nat -> term) : nat -> term.
 Proof.
 exact (scons (tRel var_zero) (funcomp (ren_term shift) sigma)).
-Defined.
+Defined. (* computes: an operation on substitutions, applied in terms *)
 
 Fixpoint subst_term (sigma_term : nat -> term) (s : term) {struct s} :
 term :=

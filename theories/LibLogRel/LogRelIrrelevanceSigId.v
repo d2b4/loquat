@@ -80,7 +80,7 @@ Section IrrelevanceSigId.
   Proof.
     intros; split; intros [? red ?%irrIsLRPair]; econstructor; tea.
     all: revert red; cbn; now rewrite eqdom, eqcod.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma irrΣ : irr (LRSig' ΣA) (LRSig' ΣA').
   Proof.

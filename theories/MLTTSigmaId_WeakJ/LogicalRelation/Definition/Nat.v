@@ -61,7 +61,7 @@ Section NatRedTmEq.
     Proof.
       intros [| |?? []]; split; constructor.
       all: eapply convneu_whne; eassumption + now symmetry.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   End Def.
 
@@ -83,7 +83,7 @@ Lemma NatRedEqInduction : NatRedEqInductionType.
 Proof.
   intros PRedEq PPropEq **; split;
     now apply (LogRelNat.NatRedTmEq._NatRedEqInduction PRedEq PPropEq).
-Defined.
+Defined. (* computes: an eliminator, which reduces on constructors *)
 
 End NatRedTmEq.
 End NatRedTmEq.

@@ -71,7 +71,7 @@ Proof.
   assert [Γ |- t : U] by (eapply ty_conv; [gen_typing| now escape]).
   destruct ru as [nf]; exists nf; tea.
   now eapply red_redtmwf_trans.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma redPiRedTm {Γ l A B t u} {h : [Γ ||-Π<l> A ≅ B]} :
   [Γ |- t ⤳* u : A] ->
@@ -81,7 +81,7 @@ Proof.
   intros redtu ru; pose proof (whredL_conv (LRPi' h)).
   destruct ru as [nf]; exists nf; tea.
   now eapply red_redtmwf_trans.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma redSubstLeftTmEq {Γ A B t u v l} (RA : [Γ ||-<l> A ≅ B]) :
   [Γ ||-<l> u ≅ v : A | RA] ->
@@ -168,14 +168,14 @@ Lemma redFwdURedTm {Γ l l' A B t} {h : [Γ ||-U<l> A ≅ B]}
 Proof.
   destruct Rt; econstructor; cbn; tea.
   eapply redtmwf_refl; gtyping.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma redFwdPiRedTm {Γ l A B t} {ΠA : [Γ ||-Π<l> A ≅ B]}
   (Rt : PiRedTm ΠA t) : PiRedTm ΠA (PiRedTmEq.nf Rt).
 Proof.
   destruct Rt; econstructor; cbn; tea.
   cbn in *; eapply redtmwf_refl; gtyping.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma redTmFwd {Γ l A B t u} {RA : [Γ ||-<l> A ≅ B]}
   (Rtu : [Γ ||-<l> t ≅ u : A | RA]) :

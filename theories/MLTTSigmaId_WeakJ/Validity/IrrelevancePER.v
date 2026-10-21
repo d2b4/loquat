@@ -60,7 +60,7 @@ Proof.
   constructor.
   - intros; now eapply symValidTy.
   - intros; now eapply transValidTy.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma irrSubst {Γ0 Γ0' Γ1 Γ1'} {VΓ0 : [||-v Γ0 ≅ Γ0']} {VΓ1 : [||-v Γ1 ≅ Γ1']} :
   [||-v Γ0 ≅ Γ1] ->

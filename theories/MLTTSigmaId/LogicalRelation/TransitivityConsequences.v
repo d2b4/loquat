@@ -40,7 +40,7 @@ Set Universe Polymorphism.
 #[export] Existing Instance TypeHeadLaws_term.
 
 Instance perLRTy `{GenericTypingProperties} {Γ l} : PER (LRAdequate Γ (LogRel l)).
-Proof. exact LogRelTransitivityConsequences.perLRTy. Defined.
+Proof. exact LogRelTransitivityConsequences.perLRTy. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Instance perLRTm `{GenericTypingProperties} {Γ l A B} (RAB : [Γ ||-<l> A ≅ B]) :
   PER (RAB.(LRPack.eqTm)).

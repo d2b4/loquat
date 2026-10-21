@@ -26,7 +26,7 @@ Inductive ty : Type :=
 | TArr : ty -> ty -> ty.
 
 Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
-Proof. decide equality. Defined.
+Proof. decide equality. Defined. (* computes: a decider, run by reduction *)
 
 Definition ctx := list ty.
 

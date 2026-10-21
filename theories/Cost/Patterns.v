@@ -19,7 +19,7 @@ From Loquat.Cost Require Import Syntax.
 (** * Type equality *)
 
 Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
-Proof. decide equality. apply Nat.eq_dec. Defined.
+Proof. decide equality. apply Nat.eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 (** * Patterns *)
 

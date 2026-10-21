@@ -35,7 +35,7 @@ Proof.
   - left; exact I.
   - right; intros [].
   - left; exact I.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition le_b (r s : grade) : bool := if gle_dec r s then true else false.
 

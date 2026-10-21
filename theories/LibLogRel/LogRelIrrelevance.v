@@ -184,7 +184,7 @@ Section Irrelevance.
     split; intros [? hred]; econstructor.
     2,4: now eapply irrIsLRFun.
     all: revert hred; cbn; now rewrite eqdom, eqcod.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma irrΠ : irr (LRPi' ΠA) (LRPi' ΠA').
   Proof.

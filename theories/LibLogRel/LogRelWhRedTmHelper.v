@@ -91,7 +91,7 @@ Section WhRedTmHelper.
     isLRFun (Lam := Lam) ΠA t -> whnf t.
   Proof.
     intros [|?]; [exact whnf_Lam | now eapply NeNf_whnfL].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition PiRedTm_whred {Γ : list term} {A B t : term}
     {ΠA : PiRedTyPack (Prod := Prod) Γ A B}
@@ -129,7 +129,7 @@ Section WhRedTmHelper.
     isLRPair (Pair := Pair) ΣA t -> whnf t.
   Proof.
     intros [|?]; [exact whnf_Pair | now eapply NeNf_whnfL].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition SigRedTm_whred {Γ : list term} {A B t : term}
     {ΣA : SigRedTyPack (Sig := Sig) Γ A B}
@@ -168,14 +168,14 @@ Section WhRedTmHelper.
     LogRelId.IdRedTmEq.IdPropEq (Refl := Refl) IA t u -> whnf t.
   Proof.
     intros [|?? []]; [exact whnf_Refl | now eapply NeNf_whnfL].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition IdPropEq_whnfR {Γ : list term} {A B t u : term}
     {IA : IdRedTyPack.IdRedTyPack (Id := Id) Γ A B} :
     LogRelId.IdRedTmEq.IdPropEq (Refl := Refl) IA t u -> whnf u.
   Proof.
     intros [|?? []]; [exact whnf_Refl | now eapply NeNf_whnfR].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition IdRedTmEq_whredL {Γ : list term} {A B t u : term}
     {IA : IdRedTyPack.IdRedTyPack (Id := Id) Γ A B}
@@ -205,28 +205,28 @@ Section WhRedTmHelper.
     whnf t.
   Proof.
     intros [| |?? []]; [exact whnf_Zero | exact whnf_Succ | now eapply NeNf_whnfL].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition NatPropEq_whnfR {Γ : list term} {t u : term} :
     NatRedTmEq.NatPropEq (term := term) (Nat := Nat) (Zero := Zero) (Succ := Succ) Γ t u ->
     whnf u.
   Proof.
     intros [| |?? []]; [exact whnf_Zero | exact whnf_Succ | now eapply NeNf_whnfR].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition NatRedTmEq_whredL {Γ : list term} {t u : term} :
     NatRedTmEq.NatRedTmEq (term := term) (Nat := Nat) (Zero := Zero) (Succ := Succ) Γ t u ->
     TermRedWhnf whnf Γ Nat t.
   Proof.
     intros []; econstructor; tea; now eapply NatPropEq_whnfL.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition NatRedTmEq_whredR {Γ : list term} {t u : term} :
     NatRedTmEq.NatRedTmEq (term := term) (Nat := Nat) (Zero := Zero) (Succ := Succ) Γ t u ->
     TermRedWhnf whnf Γ Nat u.
   Proof.
     intros []; econstructor; tea; now eapply NatPropEq_whnfR.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition NatRedTmEqWhRed {Γ} :
     WhRedTmRel (whnf := whnf) Γ Nat
@@ -236,7 +236,7 @@ Section WhRedTmHelper.
     - intros t u; exact NatRedTmEq_whredL.
     - intros t u; exact NatRedTmEq_whredR.
     - intros t u []; cbn; assumption.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End WhRedTmHelper.
 

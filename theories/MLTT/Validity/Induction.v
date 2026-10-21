@@ -37,7 +37,7 @@ Section Inductions.
     forall {Γ Γ' vSubstExt} (VΓ : VR Γ Γ' vSubstExt), P VΓ.
   Proof.
     fix ih 4; destruct VΓ; [exact hε | apply hsnoc; apply ih].
-  Defined.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Theorem validity_rect
     (P : forall {Γ Γ' : context}, [||-v Γ ≅ Γ'] -> Type)
@@ -49,7 +49,7 @@ Section Inductions.
     apply VR_rect.
     - apply hε.
     - intros *; apply hsnoc.
-  Defined.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Import EqNotations.
 
@@ -68,7 +68,7 @@ Section Inductions.
     pattern Γ, Γ', VΓ; apply validity_rect.
     - exists eq_refl; reflexivity.
     - intros; do 5 eexists; exists eq_refl; reflexivity.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma invValidityEmpty (VΓ : [||-v ε]) : VΓ = validEmpty.
   Proof.

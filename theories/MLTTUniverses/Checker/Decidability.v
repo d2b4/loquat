@@ -62,7 +62,7 @@ Proof.
   - left ; exact (check_sound hA H).
   - right ; intros [Ht].
     destruct (algo_check_complete Γ A t Ht) as [H'] ; exact (H H').
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Whether a term has a type is decidable, and the decision gives
     one. *)
@@ -75,7 +75,7 @@ Proof.
   - right ; intros A [Ht].
     destruct (algo_infer_complete Γ A t Ht) as [[A' [HA' _]]].
     exact (H A' HA').
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition wf_ty_dec Γ A :
   inhabited ([|-[de] Γ]) -> dec (inhabited ([Γ |-[de] A])).
@@ -85,7 +85,7 @@ Proof.
   - left ; exact (wf_sound wΓ H).
   - right ; intros [HA].
     destruct (algo_wf_ty_complete Γ A HA) as [H'] ; exact (H H').
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition wf_ctx_dec Γ : dec (inhabited ([|-[de] Γ])).
 Proof.
@@ -96,4 +96,4 @@ Proof.
     destruct (wf_ty_dec Γ A wΓ) as [HA|HA].
     + left ; destruct wΓ as [wΓ'], HA as [HA'] ; now do 2 constructor.
     + right ; intros [H] ; inversion H ; subst ; eauto using inhabits.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

@@ -42,7 +42,7 @@ Context `{GenericTypingProperties}.
 Lemma emptyValid {Γ Γ' l} (VΓ : [||-v Γ ≅ Γ']) : [Γ ||-v<l> tEmpty | VΓ].
 Proof.
   constructor; intros; now apply emptyRed.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma emptyValidU {Γ Γ'} (VΓ : [||-v Γ ≅ Γ']):  [Γ ||-v<one> tEmpty : U | VΓ | UValid VΓ].
 Proof.

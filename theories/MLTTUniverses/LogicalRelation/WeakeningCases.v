@@ -37,7 +37,7 @@ Section WeakeningCases.
     destruct h as [te red code]; exists te⟨ρ⟩.
     - exact (redtmwf_wk ρ wfΔ red).
     - apply isCode_ren; exact code.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   (** Reducibly equal codes stay so, when the relation of their level
       is stable under the weakening. *)
@@ -75,7 +75,7 @@ Section WeakeningCases.
     - exact (convneu_wk ρ wfΔ neL).
     - exact (convneu_wk ρ wfΔ neR).
     - exact (convty_wk ρ wfΔ eq).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma neRedTy_ty_wk {A B} (neA : neRedTy Γ A B) :
     neRedTy_ty (neRedTy_wk neA) = (neRedTy_ty neA)⟨ρ⟩.

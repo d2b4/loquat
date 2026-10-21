@@ -55,16 +55,16 @@ Module PiRedTmEq.
     intros [?? isfun]; econstructor; tea; destruct isfun.
     1: gtyping.
     constructor; now eapply convneu_whne.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredL `{GenericTypingProperties}
     {Γ : context} {A B} {ΠA : PiRedTyPack Γ A B} {t u : term} :
     PiRedTmEq ΠA t u -> [Γ |- t ↘  outTy ΠA].
-  Proof. intros []; now eapply whred. Defined.
+  Proof. intros []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{GenericTypingProperties}
     {Γ : context} {A B} {ΠA : PiRedTyPack Γ A B} {t u : term} :
     PiRedTmEq ΠA t u -> [Γ |- u ↘  outTy ΠA].
-  Proof. intros []; now eapply whred. Defined.
+  Proof. intros []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End PiRedTmEq.

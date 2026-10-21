@@ -29,23 +29,23 @@ Section Empty.
 Context `{GenericTypingProperties}.
 
 Lemma emptyRedTy {Γ} : [|- Γ] -> [Γ ||-Empty tEmpty ≅ tEmpty].
-Proof. intros; constructor; eapply redtywf_refl; gen_typing. Defined.
+Proof. intros; constructor; eapply redtywf_refl; gen_typing. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma emptyRed {Γ l} : [|- Γ] -> [Γ ||-<l> tEmpty].
-Proof. intros; now apply LREmpty_, emptyRedTy. Defined.
+Proof. intros; now apply LREmpty_, emptyRedTy. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma emptyURedTm {Δ l} (wfΔ : [|-Δ]) : URedTm l Δ tEmpty.
 Proof.
   exists tEmpty; [| constructor].
   eapply redtmwf_refl; gen_typing.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma emptyTermRed {Δ} (wfΔ : [|-Δ]) : [Δ ||-<one> tEmpty : U | LRU_ (redUOneCtx wfΔ)].
 Proof.
   unshelve eexists (emptyURedTm wfΔ) (emptyURedTm wfΔ); cbn.
   1: gtyping.
   now eapply (emptyRed (l:=zero)).
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Section EmptyElimRedEq.
   Context {Γ l P Q}

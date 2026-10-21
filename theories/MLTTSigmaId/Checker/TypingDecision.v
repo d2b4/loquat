@@ -54,7 +54,7 @@ Import DeclarativeTypingProperties AlgorithmicTypingData AlgorithmicTypedConvDat
 Definition term_eq_dec (t u : term) : {t = u} + {t <> u}.
 Proof.
   decide equality ; first [apply Nat.eq_dec | decide equality].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition in_ctx_dec Γ n :
   (∑ d, in_ctx Γ n d) + (forall d, in_ctx Γ n d -> False).
@@ -66,7 +66,7 @@ Proof.
     + destruct (IH n) as [[d Hd]|Hn].
       * left ; eexists ; now constructor.
       * right ; intros d H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** ** Inferred types are unique *)
 
@@ -100,7 +100,7 @@ Proof.
     destruct (ty_norm HwA) as [A' HA' wA'].
     left ; exists A' ; now econstructor.
   - right ; intros A' H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Inference of a given weak-head normal type. *)
 Definition infer_red_is_dec Γ t T :
@@ -114,7 +114,7 @@ Proof.
     + right ; intros H ; apply HT.
       now eapply infer_red_det.
   - right ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition check_dec Γ t A :
   [|-[de] Γ] -> [Γ |-[de] A] -> infer_dec (fun A => [Γ |-[al] t ▹ A]) ->
@@ -128,7 +128,7 @@ Proof.
       apply Hc.
       now erewrite <- (infer_det _ _ _ _ HA' ltac:(eassumption)).
   - right ; intros H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** A term that is not canonical is a type when it infers the
     universe. *)
@@ -141,7 +141,7 @@ Proof.
   - left ; now constructor.
   - right ; intros Hw ; inversion Hw ; subst ; eauto.
     all: apply Hcan ; constructor.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Refutes an algorithmic typing judgment of a term whose head no
     rule allows. *)
@@ -361,4 +361,4 @@ Proof.
     1: exact (fst (IHe Γ HΓ)).
     + left ; exists P[e .: y..] ; now constructor.
     + right ; intros T H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

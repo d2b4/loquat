@@ -82,7 +82,7 @@ Section IdRedTy.
     - exact IA.(IdRedTyPack.lhsRed).
     - exact IA.(IdRedTyPack.rhsRed).
     - exact IA.(IdRedTyPack.tyPER).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition toPack@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B)
     : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := Id)) Γ A B.
@@ -93,13 +93,13 @@ Section IdRedTy.
     - exact IA.(lhsRed).
     - exact IA.(rhsRed).
     - exact IA.(IdRedTy.tyPER).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition to@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B)
     : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := Id)) (LogRel@{i j k l} l) (toPack IA).
   Proof.
     econstructor; apply IA.(tyRed).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma beta_pack@{i j k l} {Γ l A B}
     {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := Id)) Γ A B}

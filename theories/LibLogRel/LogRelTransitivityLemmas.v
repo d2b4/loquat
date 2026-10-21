@@ -246,7 +246,7 @@ Section Transitivity.
       destruct ΠAB, ΠBC; econstructor; tea; cbn in *; subst.
       1,2: now etransitivity.
       now eapply transPolyRed.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     #[local]
     Definition piRedTmLeft {t} : PiRedTm (Lam := Lam) ΠAB t -> PiRedTm (Lam := Lam) transΠ t.
@@ -255,7 +255,7 @@ Section Transitivity.
       destruct isfun as [???? eqbody|]; constructor; tea.
       intros; unshelve eapply irrLR, eqbody; tea.
       now eapply irrLR.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     #[local]
     Definition piRedTmRight {t} : PiRedTm (Lam := Lam) ΠBC t -> PiRedTm (Lam := Lam) transΠ t.
@@ -275,7 +275,7 @@ Section Transitivity.
         unshelve eapply irrLR, eqbody; tea.
         now eapply irrLR, (symLR _).(symRedTm).
       - eapply convneu_conv; tea; cbn; rewrite eqΠ; symmetry; apply ParamRedTy.eq.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition transLRΠ : trans@{i j k l i' j' k' l' v} (LRPi' ΠAB) (LRPi' ΠBC).
     Proof.

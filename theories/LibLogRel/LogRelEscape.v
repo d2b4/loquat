@@ -95,7 +95,7 @@ Section Escapes.
   Proof.
     unshelve econstructor; intros ?? lr; caseLR lr;
       try first [now eapply whredtyL | now eapply whredtyR | now eapply whredty_conv].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   #[local] Hint Extern 0 (WhRedTyRel _ (LRAdequate _ (LogRel _))) =>
     notypeclasses refine whredTyLR : typeclass_instances.
@@ -104,7 +104,7 @@ Section Escapes.
     WhRedTmRel (whnf := whnf) Γ (whredtyL RAB).(tyred_whnf) (RAB.(LRPack.eqTm)).
   Proof.
     caseLR RAB; intros; typeclasses eauto.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma whredL_conv {Γ l A B} (lr : [Γ ||-<l> A ≅ B]) :
     [Γ |- A ≅ (whredtyL lr).(tyred_whnf)].

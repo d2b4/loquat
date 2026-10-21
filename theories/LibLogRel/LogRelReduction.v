@@ -147,21 +147,21 @@ Section Reduction.
   Proof.
     destruct Rt; econstructor; cbn; tea.
     eapply redtmwf_refl, tmr_wf_r; tea.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redFwdPiRedTm {Γ l A B t} {ΠA : [Γ ||-Π<l> A ≅ B]}
     (Rt : PiRedTm (Lam := Lam) ΠA t) : PiRedTm (Lam := Lam) ΠA (PiRedTmEq.nf Rt).
   Proof.
     destruct Rt; econstructor; cbn; tea.
     cbn in *; eapply redtmwf_refl, tmr_wf_r; tea.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redFwdSigRedTm {Γ l A B t} {ΣA : [Γ ||-Σ<l> A ≅ B]}
     (Rt : SigRedTm (Pair := Pair) ΣA t) : SigRedTm (Pair := Pair) ΣA (SigRedTmEq.nf Rt).
   Proof.
     destruct Rt; econstructor; cbn; tea.
     cbn in *; eapply redtmwf_refl, tmr_wf_r; tea.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redTmFwd {Γ l A B t u} {RA : [Γ ||-<l> A ≅ B]}
     (Rtu : [Γ ||-<l> t ≅ u : A | RA]) :

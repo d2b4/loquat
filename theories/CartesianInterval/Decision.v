@@ -151,4 +151,4 @@ Theorem entails_dec phi a : {entails phi a} + {~ entails phi a}.
 Proof.
   destruct (decide phi a) eqn:H; [left; now apply decide_sound|].
   right; intros He; apply decide_complete in He; congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

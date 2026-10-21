@@ -105,7 +105,7 @@ Module ParamRedTyPack.
     {Γ : list term} {A dom cod : term} :
     (forall a b, isType (T a b)) ->
     ParamTy (T:=T) Γ A dom cod -> TypeRedWhnf isType Γ A.
-  Proof. intros h []; econstructor; tea; apply h. Defined.
+  Proof. intros h []; econstructor; tea; apply h. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Record ParamRedTyPack {term : Set} {RenT : Ren1 (nat -> nat) term term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
@@ -147,7 +147,7 @@ Module ParamRedTyPack.
     {Γ : list term} {A B : term} :
     (forall a b, isType (T a b)) ->
     ParamRedTyPack (T:=T) Γ A B -> TypeRedWhnf isType Γ A.
-  Proof. intros h []; now eapply whred. Defined.
+  Proof. intros h []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR0 {term : Set} {RenT : Ren1 (nat -> nat) term term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
@@ -157,7 +157,7 @@ Module ParamRedTyPack.
     {Γ : list term} {A B : term} :
     (forall a b, isType (T a b)) ->
     ParamRedTyPack (T:=T) Γ A B -> TypeRedWhnf isType Γ B.
-  Proof. intros h []; now eapply whred. Defined.
+  Proof. intros h []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End ParamRedTyPack.
 

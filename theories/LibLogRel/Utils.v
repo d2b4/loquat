@@ -150,12 +150,12 @@ Section ReflexiveTransitiveClosure.
   | rtc_step {x y z} : R x y -> reflTransClos y z -> reflTransClos x z.
 
   #[global] Instance rtc_reflexive : Reflexive reflTransClos.
-  Proof. constructor; apply rtc_refl. Defined.
+  Proof. constructor; apply rtc_refl. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   #[global] Instance rtc_transitive : Transitive reflTransClos.
   Proof.
     intros ?? z r; induction r in z |- *.
     + easy.
     + intros ?%IHr. eapply rtc_step; eassumption.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 End ReflexiveTransitiveClosure.

@@ -44,7 +44,7 @@ Section WeakeningParam.
       apply wfc_cons; [exact wfΔ|exact (wft_wk ρ wfΔ dtyR)].
     - exact (convty_wk ρ wfΔ edom).
     - rewrite <- 2!hT; exact (convty_wk ρ wfΔ e).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wk_prod' A' B' : (tProd A' B')⟨ρ⟩ = tProd A'⟨ρ⟩ B'⟨wk_up A' ρ⟩.
   Proof. symmetry; apply wk_prod. Qed.

@@ -41,14 +41,14 @@ Lemma natURedTm {Δ} (wfΔ : [|-Δ]) : URedTm zero Δ tNat.
 Proof.
   exists tNat; [| constructor].
   eapply redtmwf_refl; gen_typing.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma natTermRed {Δ} (wfΔ : [|-Δ]) : [Δ ||-<one> tNat : U | LRU_ (redUOneCtx wfΔ)].
 Proof.
   unshelve econstructor; try now eapply natURedTm.
   1: cbn; gtyping.
   eapply redTyRecBwd; now eapply natRed.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma zeroRed {Γ l A B} {NN : [Γ ||-Nat A ≅ B]} : [Γ ||-<l> tZero : _ | LRNat_ l NN].
 Proof.
@@ -56,7 +56,7 @@ Proof.
   exists tZero tZero.
   1-3: gtyping.
   constructor.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma succRed {Γ l A A' n n'} {NN : [Γ ||-Nat A ≅ A']} :
   [Γ ||-<l> n ≅ n' : _ | LRNat_ l NN] ->
@@ -67,7 +67,7 @@ Proof.
   1,2: eapply redtmwf_refl; eapply ty_succ; gen_typing.
   + eapply convtm_succ; eapply convtm_exp; gen_typing.
   + now constructor.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma elimSuccHypTy_subst {P} σ :
   elimSuccHypTy P[up_term_term σ] = (elimSuccHypTy P)[σ].

@@ -53,7 +53,7 @@ Section LogRelRecFoldLemmas.
     (* Employ using to specify the universe level l instead of generating a fresh one *)
     induction lt using TypeLevelLt_rect@{l}.
     cbn. easy.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redTyRecBwd@{i j k l} {l Γ U0 U1 A B} (h : URedTy (term := term) (U := U) l Γ U0 U1) :
     [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B] ->
@@ -63,14 +63,14 @@ Section LogRelRecFoldLemmas.
     (* Employ using to specify the universe level l instead of generating a fresh one *)
     pattern level, l , lt; induction lt using TypeLevelLt_rect@{l}.
     cbn. easy.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redTmRecFwd@{i j k l} {l Γ U0 U1 A B t u} (h : URedTy (term := term) (U := U) l Γ U0 U1)
     (RAB : [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B]) :
     [RAB | _ ||- t ≅ u : _] -> [redTyRecFwd@{i j k l} h RAB | _ ||- t ≅ u : _].
   Proof.
     destruct h as [? []]; now cbn.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redTmRecBwd@{i j k l} {l Γ U0 U1 A B t u} (h : URedTy (term := term) (U := U) l Γ U0 U1)
     (RAB : [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B]) :

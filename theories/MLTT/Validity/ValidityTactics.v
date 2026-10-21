@@ -50,7 +50,7 @@ Proof.
   constructor.
   - intros; now eapply symValidTm.
   - intros; now eapply transValidTm.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Instance packed_valid_tmPER `{GenericTypingProperties} l : PER (packed_valid_tm l) :=
   packed_ciper_per.
@@ -108,7 +108,7 @@ Ltac2 valid_tm_matcher ty pfopt :=
 
 Definition ureflValidTy `{GenericTypingProperties} {Γ Γ' l A B} {VΓ : [||-v Γ ≅ Γ']} (VΓ' := urefl VΓ) :
   [Γ ||-v<l> A ≅ B | VΓ] -> [_ ||-v<l> B ≅ B | VΓ'].
-Proof. apply ureflValidTy. Defined.
+Proof. apply ureflValidTy. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Ltac2 valid_tm_rel st h c :=
   lazy_match! c with

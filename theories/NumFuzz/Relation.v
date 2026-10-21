@@ -58,7 +58,7 @@ Proof.
   - left. reflexivity.
   - intros a b c r s [-> | ->] [-> | ->]; auto.
     destruct r; right; reflexivity.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Section Relation.
 

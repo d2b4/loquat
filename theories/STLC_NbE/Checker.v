@@ -168,7 +168,7 @@ Proof.
   destruct (check G t A) eqn:E.
   - left. now apply check_correct.
   - right. intros H. apply check_correct in H. congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Normalization as a function on terms *)
 

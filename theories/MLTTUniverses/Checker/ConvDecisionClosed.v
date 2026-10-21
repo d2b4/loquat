@@ -45,7 +45,7 @@ Proof.
   intros HA HB.
   exact (fst (snd (snd (snd (snd _conv_dec)))) _ _ (dnorm_ty_complete_type HA)
     B (inhabits HA) (inhabits HB)).
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition algo_conv_tm_dec Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec ([Γ |-[al] t ≅ u : A]).
@@ -53,7 +53,7 @@ Proof.
   intros Ht Hu.
   exact (fst _conv_dec _ _ _ (dnorm_tm_complete_type Ht)
     u (inhabits Ht) (inhabits Hu)).
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** With soundness and completeness of algorithmic conversion,
     declarative conversion between well-formed types, and between
@@ -66,7 +66,7 @@ Proof.
   destruct (algo_conv_ty_dec Γ A B HA HB) as [Hc|Hc].
   - left; exact (algo_conv_sound_ty _ _ _ HA HB Hc).
   - right; intros [Hc']; destruct (algo_conv_ty_complete Hc') as [c]; exact (Hc c).
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition conv_tm_dec Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec (inhabited ([Γ |-[de] t ≅ u : A])).
@@ -75,4 +75,4 @@ Proof.
   destruct (algo_conv_tm_dec Γ A t u Ht Hu) as [Hc|Hc].
   - left; exact (algo_conv_sound_tm _ _ _ _ Ht Hu Hc).
   - right; intros [Hc']; destruct (algo_conv_tm_complete Hc') as [c]; exact (Hc c).
-Defined.
+Defined. (* computes: a decider, run by reduction *)

@@ -176,7 +176,7 @@ Proof.
   destruct (check G t A q) eqn:E.
   - left. now apply check_sound.
   - right. intros H. apply check_complete in H. congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 End Checker.
 

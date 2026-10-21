@@ -54,7 +54,7 @@ Section Def.
   Proof.
     intros [|?? []]; split; constructor.
     all: eapply convneu_whne; eassumption + now symmetry.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 End Def.
 End IdRedTmEq.
 

@@ -26,13 +26,13 @@ Definition nnq_eq_dec (a b : nnq) : {a = b} + {a <> b}.
 Proof.
   destruct (Qc_eq_dec (nval a) (nval b)) as [H | H];
     [left; now apply nnq_eq | right; intros ->; now apply H].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition grade_eq_dec (r s : grade) : {r = s} + {r <> s}.
-Proof. decide equality. apply nnq_eq_dec. Defined.
+Proof. decide equality. apply nnq_eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 Definition ty_eq_dec A B : {A = B} + {A <> B}.
-Proof. decide equality; apply grade_eq_dec. Defined.
+Proof. decide equality; apply grade_eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 (** * Type synthesis *)
 
@@ -154,7 +154,7 @@ Proof.
   intros Hlen. destruct (check gs G t A) eqn:E.
   - left. now apply (check_correct gs G t A Hlen).
   - right. intros H. apply (check_correct gs G t A Hlen) in H. congruence.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)
 

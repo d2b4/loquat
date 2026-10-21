@@ -139,7 +139,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     - eapply HSig.
       all: intros; eapply HRec.
     - eapply HId; intros; eapply HRec.
-  Defined.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Definition LR_rec@{i j k} := LR_rect@{i j k Set}.
 
@@ -184,7 +184,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     - intros; eapply (HPi _ _ _ _ (ParamRedTy.from HAad)); eauto.
     - intros; eapply (HSig _ _ _ _ (ParamRedTy.from HAad)); eauto.
     - intros; eapply (HId _ _ _ _ (IdRedTy.from IAad)) ; eauto.
-  Defined.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Notation PolyHypTyUr P Γ ΠA G :=
     ((forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ]), P (ΠA.(PolyRed.shpRed) ρ h)) ->
@@ -222,7 +222,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     intros HU Hne HPi HNat HEmpty HSig HId l Γ A B lr.
     apply (LR_rect_LogRelRec@{i j k l o} (fun l Γ A B _ lr => P l Γ A B (LRbuild lr))).
     all: auto.
-  Defined.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Theorem LR_case_TyUr@{i j k l o}
     (P : forall {l Γ A B}, [LogRel@{i j k l} l | Γ ||- A ≅ B] -> Type@{o}) :
@@ -248,7 +248,7 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
 
     forall (l : TypeLevel) (Γ : list term) (A B : term) (lr : [LogRel@{i j k l} l | Γ ||- A ≅ B]),
       P lr.
-  Proof. intros; now apply LR_rect_TyUr. Defined.
+  Proof. intros; now apply LR_rect_TyUr. Defined. (* computes: an eliminator, which reduces on constructors *)
 
 End Inductions.
 

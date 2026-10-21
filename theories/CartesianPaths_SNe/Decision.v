@@ -43,17 +43,17 @@ Qed.
 (** * Equality of syntax *)
 
 Definition dim_dec (r s : dim) : {r = s} + {r <> s}.
-Proof. decide equality; apply Nat.eq_dec. Defined.
+Proof. decide equality; apply Nat.eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 Definition cof_dec (a b : cof) : {a = b} + {a <> b}.
-Proof. decide equality; apply dim_dec. Defined.
+Proof. decide equality; apply dim_dec. Defined. (* computes: a decider, run by reduction *)
 
 Fixpoint ty_dec (A B : ty) {struct A} : {A = B} + {A <> B}
 with tm_dec (t u : tm) {struct t} : {t = u} + {t <> u}.
 Proof.
   - decide equality.
   - decide equality; first [apply Nat.eq_dec | apply dim_dec | apply cof_dec].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Decision of equality *)
 
@@ -78,14 +78,14 @@ Theorem tm_eq_dec Gamma t u A :
 Proof.
   intros Ht Hu; destruct (tm_dec (norm Gamma A t) (norm Gamma A u)) as [E | E];
     [left | right]; rewrite (tm_eq_norm _ _ _ _ Ht Hu); exact E.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Theorem ty_eq_dec Gamma A B :
   wf_ty Gamma A -> wf_ty Gamma B -> {ty_eq Gamma A B} + {~ ty_eq Gamma A B}.
 Proof.
   intros HA HB; destruct (ty_dec (normty Gamma A) (normty Gamma B)) as [E | E];
     [left | right]; rewrite (ty_eq_normty _ _ _ HA HB); exact E.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)
 

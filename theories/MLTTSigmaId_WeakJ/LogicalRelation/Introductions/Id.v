@@ -37,13 +37,13 @@ Section IdRed.
     1,2: eapply redtywf_refl; escape; gtyping.
     1: escape; gtyping.
     typeclasses eauto.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma IdRed {Γ l A A' t t' u u'} (RA : [Γ ||-<l> A ≅ A']) :
       [RA | Γ ||- t ≅ t' : _] ->
       [RA | Γ ||- u ≅ u' : _] ->
       [Γ ||-<l> tId A t u ≅ tId A' t' u'].
-  Proof. intros; apply LRId'; now eapply IdRed0. Defined.
+  Proof. intros; apply LRId'; now eapply IdRed0. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 
   Lemma IdCongRedU@{i j k l} {Γ l A A' t t' u u'}

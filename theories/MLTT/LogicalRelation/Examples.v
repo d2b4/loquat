@@ -22,7 +22,7 @@ Import WeakDeclarativeTypingProperties.
 Definition lr_nat : [ ε ||-< zero > tNat ].
 Proof.
   apply LRNat_; constructor; apply redtywf_refl; exact (wfTypeNat connil).
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Example lr_zero : [ ε ||-< zero > tZero : tNat | lr_nat ].
 Proof.

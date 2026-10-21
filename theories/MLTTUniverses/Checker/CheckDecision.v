@@ -37,7 +37,7 @@ Import DeclarativeTypingData AlgorithmicTypingData AlgorithmicTypedConvData.
 Definition term_eq_dec (t u : term) : {t = u} + {t <> u}.
 Proof.
   decide equality ; first [apply Nat.eq_dec | decide equality].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** ** Inferred types are unique *)
 
@@ -63,7 +63,7 @@ Proof.
   - destruct (ty_whnf (inf_ty wΓ HA)) as [A' rA wA'].
     left ; exists A' ; now econstructor.
   - right ; intros A' H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Inference of a given weak-head normal type. *)
 Definition infer_red_is_dec Γ t T :
@@ -76,7 +76,7 @@ Proof.
     + now left.
     + right ; intros H ; apply HT ; now eapply infer_red_det.
   - right ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Inference of a universe, at the level it gives. *)
 Definition infer_univ_dec Γ t :
@@ -90,7 +90,7 @@ Proof.
   all: try solve [right ; intros l H ;
     pose proof (infer_red_det _ _ _ _ HT H) ; congruence].
   left ; eexists ; exact HT.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition check_dec Γ t A :
   inhabited ([|-[de] Γ]) -> inhabited ([Γ |-[de] A]) ->
@@ -103,7 +103,7 @@ Proof.
       apply Hc.
       now erewrite <- (infer_det _ _ _ _ HA' ltac:(eassumption)).
   - right ; intros H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** ** Refutations *)
 

@@ -67,7 +67,7 @@ Section PackedIPER.
     - intros ?? w; exists (symmetry w.(dfst)); apply isym; exact (w.(dsnd)).
     - intros ??? w w' ; exists (transitivity w.(dfst) w'.(dfst)).
       eapply itrans ; [exact w.(dsnd) | exact w'.(dsnd)].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 End PackedIPER.
 
 (* Special case where the family B is constant
@@ -89,7 +89,7 @@ Section PackedCIPER.
     - intros ?? w; exists (symmetry w.(dfst)); apply isym; exact (w.(dsnd)).
     - intros ??? w w' ; exists (transitivity w.(dfst) w'.(dfst)).
       eapply itrans ; [exact w.(dsnd) | exact w'.(dsnd)].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 End PackedCIPER.
 
 Arguments packed_ciper {_} _ {_} _.

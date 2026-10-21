@@ -52,7 +52,7 @@ Section Symmetry.
     * intros; now unshelve eapply symRed, ihdom.
     * intros; (unshelve eapply symRed, ihcod); tea.
       now eapply symRedTm.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition symParamRedTy {T Γ l A A'} (ΠA : ParamRedTy T Γ l A A')
     (ihdom: forall (Δ : context) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ]), sym (PolyRed.shpRed ΠA ρ h))
@@ -64,7 +64,7 @@ Section Symmetry.
     5,6: eassumption.
     1,2: now symmetry.
     now eapply symPoly.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Section SymΠ.
     Context {Γ l A A'} (ΠA : [Γ ||-Π<l> A ≅ A'])
@@ -95,7 +95,7 @@ Section Symmetry.
     Proof.
       split; intros [?? ?%symIsLRFun]; econstructor; tea.
       all: eapply redtmwf_conv; tea; apply ParamRedTy.eq.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition symPiRedTmEq {t u} : PiRedTmEq ΠA t u <≈> PiRedTmEq symΠ u t.
     Proof.
@@ -113,7 +113,7 @@ Section Symmetry.
     intros []; unshelve econstructor.
     3,4: tea.
     now symmetry.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma symNeNf {Γ t u A} : [Γ ||-NeNf t ≅ u : A] -> [Γ ||-NeNf u ≅ t : A].
   Proof.

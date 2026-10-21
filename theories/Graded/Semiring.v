@@ -55,13 +55,13 @@ Definition linear : semiring.
 Proof.
   refine {| gr := lin; gzero := Zero; gone := One; gadd := lin_add;
             gmul := lin_mul; gle := lin_le |}; intros; lin_cases.
-Defined.
+Defined. (* data: a semiring, whose operations compute *)
 
 Definition affine : semiring.
 Proof.
   refine {| gr := lin; gzero := Zero; gone := One; gadd := lin_add;
             gmul := lin_mul; gle := aff_le |}; intros; lin_cases.
-Defined.
+Defined. (* data: a semiring, whose operations compute *)
 
 (** Exact counting: a variable graded [n] is used exactly [n] times. *)
 Definition counting : semiring.
@@ -69,4 +69,4 @@ Proof.
   refine {| gr := nat; gzero := 0; gone := 1; gadd := Nat.add;
             gmul := Nat.mul; gle := eq |}; intros;
     subst; auto with arith; try ring; congruence.
-Defined.
+Defined. (* data: a semiring, whose operations compute *)

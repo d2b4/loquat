@@ -137,7 +137,7 @@ Section TransitivitySigId.
       destruct ΣAB, ΣBC; econstructor; tea; cbn in *; subst.
       1,2: now etransitivity.
       now eapply transPolyRed.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     #[local]
     Definition sigRedTmLeft {t} : SigRedTm (Pair := Pair) ΣAB t -> SigRedTm (Pair := Pair) transΣ t.
@@ -148,7 +148,7 @@ Section TransitivitySigId.
       unshelve eapply PairLRPair; tea.
       - intros ; now unshelve eapply irrLR, rfst.
       - intros ; now unshelve eapply irrLR, rsnd.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     #[local]
     Definition sigRedTmRight {t} : SigRedTm (Pair := Pair) ΣBC t -> SigRedTm (Pair := Pair) transΣ t.
@@ -165,7 +165,7 @@ Section TransitivitySigId.
       unshelve eapply PAB.(PolyRed.posRed).
       2: unshelve eapply (symLR _).(symRedTm), irrLR, rfst.
       all: gtyping.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition transLRΣ : trans (LRSig' ΣAB) (LRSig' ΣBC).
     Proof.
@@ -222,7 +222,7 @@ Section TransitivitySigId.
     - cbn; constructor.
       + intros ?? ?%(irrLR tyRed) ; eapply (irrLR _ tyRed); now symmetry.
       + intros ??? ?%(irrLR tyRed) ?%(irrLR tyRed); eapply (irrLR _ tyRed); now etransitivity.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition transIdPropEq {t u v} : IdPropEq IAB t u -> IdPropEq IBC u v -> IdPropEq transId t v.
   Proof.

@@ -38,6 +38,6 @@ Section PolyValidity.
     exists A A' B B'; tea.
     1,2: econstructor; tea; eapply redtywf_refl; eauto.
     eauto.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End PolyValidity.

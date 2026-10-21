@@ -145,7 +145,7 @@ Proof.
     escape.
     eapply ty_conv; [ eapply ty_pair; tea| now symmetry].
   + now unshelve now eapply mkPair_isLRPair; eapply irrLR.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma pairCongRed {Γ A A' B B' a a' b b' l}
   (RΣ0 : [Γ ||-<l> tSig A B ≅ tSig A' B'])

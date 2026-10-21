@@ -35,7 +35,7 @@ Definition neu {l Γ A B} : [Γ |- A] -> [Γ |- B] -> [ Γ |- A ~ B : U] -> [Γ 
 Proof.
   intros; apply LRne_.
   exists A B ; tea; gtyping.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma neU {l l' Γ A B n n'} (h : [Γ ||-U<l> A ≅ B]) :
   [Γ |- n : A] ->
@@ -45,7 +45,7 @@ Proof.
   intros; exists n.
   * eapply redtmwf_conv; tea; now eapply redtmwf_refl.
   * now eapply NeType, convneu_whne.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Definition reflect {l Γ A B} (RA : [Γ ||-<l> A ≅ B]) :=
  forall n n',
@@ -112,7 +112,7 @@ Proof.
   intros. exists n; cbn.
   - now eapply redtmwf_refl, ty_conv.
   - constructor; now eapply convneu_conv.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma reflect_Pi
   (ihdom : forall (Δ : context) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ]),
@@ -165,7 +165,7 @@ Proof.
   intros. exists n; cbn.
   - now eapply redtmwf_refl, ty_conv.
   - constructor; now eapply convneu_conv.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 #[local]
 Definition hconv_fst

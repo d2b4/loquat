@@ -29,7 +29,7 @@ Instance whredTyLR `{GenericTypingProperties} {Γ l} : WhRedTyRel Γ (LRAdequate
 Proof.
   unshelve econstructor; intros ?? lr; caseLR lr;
     try first [now eapply whredtyL | now eapply whredtyR | now eapply whredty_conv].
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Instance whredTmLR `{GenericTypingProperties} {Γ A B l} (RAB : [Γ ||-<l> A ≅ B]) :
   WhRedTmRel Γ (whredtyL RAB).(tyred_whnf) (RAB.(LRPack.eqTm)).
@@ -37,7 +37,7 @@ Proof.
   caseLR RAB; intros; try typeclasses eauto.
   - apply URedTmEqWhRedRel.
   - apply neRedTmWhRedTm.
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 
 Section Inversions.

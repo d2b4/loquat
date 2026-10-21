@@ -19,7 +19,7 @@ Import ListNotations.
 (** * Enumerating sharings *)
 
 Definition ty_eq_dec (A B : ty) : {A = B} + {A <> B}.
-Proof. decide equality; apply Nat.eq_dec. Defined.
+Proof. decide equality; apply Nat.eq_dec. Defined. (* computes: a decider, run by reduction *)
 
 Definition ty_eqb (A B : ty) : bool := if ty_eq_dec A B then true else false.
 

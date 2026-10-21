@@ -44,11 +44,11 @@ Module URedTy.
 
   Definition whredL `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :
     URedTy l Γ A B -> [Γ |- A ↘ ].
-  Proof. intros []; timeout 1 gen_typing. Defined.
+  Proof. intros []; timeout 1 gen_typing. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta} {l} {Γ : context} {A B : term} :
     URedTy l Γ A B -> [Γ |- B ↘ ].
-  Proof. intros []; timeout 1 gen_typing. Defined.
+  Proof. intros []; timeout 1 gen_typing. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End URedTy.
 
@@ -97,21 +97,21 @@ Module URedTm.
   Definition whred `{ta : tag} `{Typing ta} `{RedTerm ta}
     {l} {Γ : context} {t: term} :
     URedTm l Γ t -> [Γ |- t ↘  U].
-  Proof. intros []; gtyping. Defined.
+  Proof. intros []; gtyping. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredL `{ta : tag} `{WfContext ta} `{WfType ta}
     `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
     {l} {rec : forall l', l' << l -> RedRel}
     {Γ : context} {t u A B : term} {R : [Γ ||-U<l> A ≅ B]} :
     URedTmEq rec Γ A B R t u -> [Γ |- t ↘  U].
-  Proof. intros []; now eapply whred. Defined.
+  Proof. intros []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR `{ta : tag} `{WfContext ta} `{WfType ta}
     `{Typing ta} `{ConvTerm ta} `{RedType ta} `{RedTerm ta}
     {l} {rec : forall l', l' << l -> RedRel}
     {Γ : context} {t u A B : term} {R : [Γ ||-U<l> A ≅ B]} :
     URedTmEq rec Γ A B R t u -> [Γ |- u ↘  U].
-  Proof. intros []; now eapply whred. Defined.
+  Proof. intros []; now eapply whred. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 End URedTm.
 

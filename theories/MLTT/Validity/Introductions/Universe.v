@@ -34,7 +34,7 @@ Section Universe.
 Context `{GenericTypingProperties} {Γ Γ' : context}.
 
 Lemma UValid (VΓ : [||-v Γ ≅ Γ' ]) : [Γ ||-v<one> U | VΓ].
-Proof.  unshelve econstructor; intros; now eapply LRU_, redUOneCtx. Defined.
+Proof.  unshelve econstructor; intros; now eapply LRU_, redUOneCtx. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma univValid {A A' l} l' {VΓ : [||-v Γ ≅ Γ']}
   {VU : [Γ ||-v<l> U | VΓ]}

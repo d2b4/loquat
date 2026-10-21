@@ -43,14 +43,14 @@ Definition algo_conv_ty_dec Γ A B :
 Proof.
   intros HA HB.
   eapply _conv_dec ; [now eapply dnorm_ty_closed | now split].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition algo_conv_tm_dec Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec ([Γ |-[al] t ≅ u : A]).
 Proof.
   intros Ht Hu.
   eapply _conv_dec ; [now eapply dnorm_tm_closed | now split].
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** With soundness and completeness of algorithmic conversion,
     declarative conversion between well-formed types, and between
@@ -64,7 +64,7 @@ Proof.
   - left ; now eapply algo_conv_ty_sound_closed.
   - right ; intros Hc'.
     now eapply Hc, algo_conv_ty_complete_closed.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition conv_tm_dec_closed Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec ([Γ |-[de] t ≅ u : A]).
@@ -74,4 +74,4 @@ Proof.
   - left ; now eapply algo_conv_tm_sound_closed.
   - right ; intros Hc'.
     now eapply Hc, algo_conv_tm_complete_closed.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

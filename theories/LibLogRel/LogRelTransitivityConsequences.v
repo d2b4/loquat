@@ -113,7 +113,7 @@ Section TransitivityConsequences.
     constructor.
     - intros A B RAB; exact (symLR RAB).(symRed).
     - intros A B C RAB RBC; exact (transLR RAB RBC).(transRed).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma lreflRedTm  {Γ l A B} {RAB : [Γ ||-<l> A ≅ B]} {t u} : [Γ ||-<l> t ≅ u : _ | RAB] -> [Γ ||-<l> t ≅ t : _ | RAB].
   Proof. intros Rtu; eapply irrLR, (transLR RAB _).(transRedTm); tea; now eapply (symLR _).(symRedTm). Qed.

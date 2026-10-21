@@ -45,7 +45,7 @@ Section Weakenings.
   Definition wkStmt@{i j k l} l := (forall Γ A B (R : [LogRel@{i j k l} l | Γ ||- A ≅ B]), kripke R).
 
   Lemma wkU {Γ Δ l A B} (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) (h : [Γ ||-U<l> A ≅ B]) : [Δ ||-U<l> A⟨ρ⟩ ≅ B⟨ρ⟩].
-  Proof. destruct h; econstructor; tea; change U with U⟨ρ⟩; gen_typing. Defined.
+  Proof. destruct h; econstructor; tea; change U with U⟨ρ⟩; gen_typing. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkURedTerm {Γ Δ l t} (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) :
     URedTm l Γ t -> URedTm l Δ t⟨ρ⟩.
@@ -53,7 +53,7 @@ Section Weakenings.
     intros [te]. exists te⟨ρ⟩; change U with U⟨ρ⟩.
     - gen_typing.
     - apply isType_ren; assumption.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkLRU {l}
     (ih : forall l', l' << l -> wkStmt l')
@@ -99,15 +99,15 @@ Section Weakenings.
     1: gtyping.
     1: rewrite <- 2!wkT; gtyping.
     now eapply wkPoly.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkΠ  {Γ Δ A B l} (ρ : Δ ≤ Γ) (wfΔ : [|- Δ]) (ΠA : [Γ ||-Π< l > A ≅ B]) :
     [Δ ||-Π< l > A⟨ρ⟩ ≅ B⟨ρ⟩].
-  Proof. eapply wkParamRedTy; tea; intros; now rewrite wk_prod. Defined.
+  Proof. eapply wkParamRedTy; tea; intros; now rewrite wk_prod. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkΣ  {Γ Δ A B l} (ρ : Δ ≤ Γ) (wfΔ : [|- Δ]) (ΣA : [Γ ||-Σ< l > A ≅ B]) :
     [Δ ||-Σ< l > A⟨ρ⟩ ≅ B⟨ρ⟩].
-  Proof. eapply wkParamRedTy; tea; intros; now rewrite wk_sig. Defined.
+  Proof. eapply wkParamRedTy; tea; intros; now rewrite wk_sig. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wk_isLRFun {Γ l A B} (ΠA : [Γ ||-Π< l > A ≅ B]) {t Δ} (ρ : Δ ≤ Γ) (wfΔ : [|- Δ]) :
     isLRFun ΠA t -> isLRFun (wkΠ ρ wfΔ ΠA) t⟨ρ⟩.
@@ -129,7 +129,7 @@ Section Weakenings.
     exists (nf⟨ρ⟩); cbn; try change (tProd _ _) with ((outTyL ΠA)⟨ρ⟩).
     + now eapply redtmwf_wk.
     + now apply wk_isLRFun.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkLRΠ {Γ l A B} (ΠA : [Γ ||-Π< l > A ≅ B]) : kripke (LRPi' ΠA).
   Proof.
@@ -172,7 +172,7 @@ Section Weakenings.
     unshelve eexists (nf⟨ρ⟩); try (cbn; rewrite wk_sig).
     + now eapply redtmwf_wk.
     + apply wk_isLRPair; assumption.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkLRΣ {Γ l A B} (ΣA : [Γ ||-Σ< l > A ≅ B]) : kripke (LRSig' ΣA).
   Proof.
@@ -211,7 +211,7 @@ Section Weakenings.
     - eapply wkRedTm; now destruct IA.
     - eapply wkRedTm; now destruct IA.
     - apply perLRTm.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma wkNeNfEq {Γ Δ k k' A} (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) :
     [Γ ||-NeNf k ≅ k' : A] -> [Δ ||-NeNf k⟨ρ⟩ ≅ k'⟨ρ⟩ : A⟨ρ⟩].

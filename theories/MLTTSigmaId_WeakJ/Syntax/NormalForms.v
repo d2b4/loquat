@@ -112,22 +112,22 @@ Inductive isId : term -> Type :=
   | NeId {n} : whne n -> isId n.
 
 Definition isPosType_isType t (i : isPosType t) : isType t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isPosType_isType : isPosType >-> isType.
 
 Definition isType_whnf t (i : isType t) : whnf t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isType_whnf : isType >-> whnf.
 
 Definition isFun_whnf t (i : isFun t) : whnf t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isFun_whnf : isFun >-> whnf.
 
 Definition isPair_whnf t (i : isPair t) : whnf t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isPair_whnf : isPair >-> whnf.
 

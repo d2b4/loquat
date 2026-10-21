@@ -31,7 +31,7 @@ Proof.
   constructor.
   - intros A B RAB; exact (symLR RAB).(symRed).
   - intros A B C RAB RBC; exact (transLR RAB RBC).(transRed).
-Defined.
+Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Section Consequences.
 Context `{GenericTypingProperties}.

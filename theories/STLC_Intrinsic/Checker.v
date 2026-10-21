@@ -232,4 +232,4 @@ Proof.
     + right. intros t0 H0. subst r. rewrite elab_complete in E.
       injection E as <- _. now rewrite cast_same in Ec.
   - right. intros t0 H0. subst r. now rewrite elab_complete in E.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

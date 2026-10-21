@@ -57,7 +57,7 @@ Section NeutralCases.
     - etransitivity; [exact h|symmetry; exact h].
     - etransitivity; [symmetry; exact h|exact h].
     - apply (convty_el (l := j)); apply convtm_convneu; [constructor|exact h].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma LR_neu {l rec Γ a a' j} :
     isLift a = false -> isLift a' = false ->

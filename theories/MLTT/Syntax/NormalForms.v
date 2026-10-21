@@ -91,17 +91,17 @@ Inductive isNat : term -> Type :=
   | NeNat {n} : whne n -> isNat n.
 
 Definition isPosType_isType t (i : isPosType t) : isType t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isPosType_isType : isPosType >-> isType.
 
 Definition isType_whnf t (i : isType t) : whnf t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isType_whnf : isType >-> whnf.
 
 Definition isFun_whnf t (i : isFun t) : whnf t.
-Proof. destruct i; now constructor. Defined.
+Proof. destruct i; now constructor. Defined. (* data: a witness in Set; matches and projections on it reduce *)
 
 Coercion isFun_whnf : isFun >-> whnf.
 

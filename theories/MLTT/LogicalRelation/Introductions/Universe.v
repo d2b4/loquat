@@ -28,12 +28,12 @@ Section UniverseReducibility.
   Lemma redUOneCtx {Γ} : [|- Γ] -> [Γ ||-U<one> U ≅ U].
   Proof.
     intros ; econstructor; [easy| gen_typing|eapply redtywf_refl; gen_typing].
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma redUOne {Γ l A} : [Γ ||-<l> A] -> [Γ ||-U<one> U ≅ U].
   Proof.
     intros ?%escape; eapply redUOneCtx; gen_typing.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma UnivEq'@{i j k l} {Γ A B l} (rU : [ LogRel@{i j k l} l | Γ ||- U ≅ U ]) (rA : [ LogRel@{i j k l} l | Γ ||- A ≅ B : U | rU])
     : [ LogRel@{i j k l} zero | Γ ||- A ≅ B].

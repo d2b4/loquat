@@ -61,21 +61,21 @@ Section PolyRed.
     unshelve econstructor; intros.
     - econstructor; unshelve eapply PolyRedPack.shpAd; cycle 2; tea.
     - econstructor; unshelve eapply PolyRedPack.posAd; cycle 2; tea.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition toPack@{i j k l} (PA : PolyRed@{i j k l}) : PolyRedPack@{k} Γ shp shp' pos pos'.
   Proof.
     unshelve econstructor.
     - now eapply shpRed.
     - intros; now eapply posRed.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition toAd@{i j k l} (PA : PolyRed@{i j k l}) : PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) (toPack PA).
   Proof.
     unshelve econstructor; intros.
     - eapply LRAd.adequate; eapply posRed.
     - eapply LRAd.adequate; eapply shpRed.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Lemma eta@{i j k l} (PA : PolyRed@{i j k l}) : from (toAd PA) = PA.
   Proof. destruct PA; reflexivity. Qed.
@@ -132,7 +132,7 @@ Section ParamRedTy.
     - eapply ParamRedTyPack.eqdom.
     - eapply ParamRedTyPack.eq.
     - now eapply PolyRed.from.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition toPack@{i j k l} (PA : ParamRedTy@{i j k l}) :
     ParamRedTyPack@{k} (T:=T) Γ A B.
@@ -143,7 +143,7 @@ Section ParamRedTy.
     - apply eqdom.
     - now eapply eq.
     - exact (PolyRed.toPack PA).
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition toAd@{i j k l} (PA : ParamRedTy@{i j k l}) :
     PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) (toPack PA) :=

@@ -114,7 +114,7 @@ Section SigTmValidity.
     2: constructor.
     pose proof (Vuσσ := liftSubst' VF Vσ); instValid Vσ ; instValid Vuσσ; escape;
       eapply redtmwf_refl; cbn; now eapply ty_sig.
-  Defined.
+  Defined. (* data: a witness in Type; matches and projections on it reduce *)
   End Lemmas.
 
   Context {Γ Γ' F  F' G  G'} {VΓ : [||-v Γ ≅ Γ']}

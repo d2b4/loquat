@@ -63,7 +63,7 @@ Proof.
   - left ; now eapply algo_check_sound_closed.
   - right ; intros Ht.
     now eapply H, algo_check_complete_closed.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 (** Whether a term has a type is decidable, and the decision gives
     one. *)
@@ -76,7 +76,7 @@ Proof.
     now eapply algo_infer_sound_closed.
   - right ; intros A (A'&HA'&_)%algo_infer_complete_closed.
     now eapply H.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition wf_ty_dec Γ A :
   [|-[de] Γ] -> dec ([Γ |-[de] A]).
@@ -86,7 +86,7 @@ Proof.
   - left ; now eapply algo_wf_ty_sound_closed.
   - right ; intros HA.
     now eapply H, algo_wf_ty_complete_closed.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition wf_ctx_dec Γ : dec ([|-[de] Γ]).
 Proof.
@@ -97,4 +97,4 @@ Proof.
     destruct (wf_ty_dec Γ A HΓ) as [HA|HA].
     + left ; now constructor.
     + right ; intros H ; inversion H ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

@@ -48,10 +48,10 @@ Module NatRedTy.
   Context `{ta : tag} `{WfType ta} `{RedType ta}.
 
   Definition whredL {Γ A B} : NatRedTy Γ A B -> [Γ |- A ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
+  Proof. intros []; econstructor; tea; constructor. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   Definition whredR {Γ A B} : NatRedTy Γ A B -> [Γ |- B ↘].
-  Proof. intros []; econstructor; tea; constructor. Defined.
+  Proof. intros []; econstructor; tea; constructor. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   End NatRedTy.
 
@@ -82,7 +82,7 @@ Section NatRedTmEq.
     Proof.
       intros [| |?? []]; split; constructor.
       all: eapply convneu_whne; eassumption + now symmetry.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition whnfL {t u} : NatPropEq Γ t u -> whnf t.
     Proof. intros []%NatPropEq_isNat; now eapply isNat_whnf. Qed.
@@ -93,12 +93,12 @@ Section NatRedTmEq.
     Definition whredL {t u} : NatRedTmEq Γ t u -> [Γ |- t ↘ tNat].
     Proof.
       intros []; econstructor; tea; now eapply whnfL.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
     Definition whredR {t u} : NatRedTmEq Γ t u -> [Γ |- u ↘ tNat].
     Proof.
       intros []; econstructor; tea; now eapply whnfR.
-    Defined.
+    Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
   End Def.
 
@@ -120,7 +120,7 @@ Lemma NatRedEqInduction : NatRedEqInductionType.
 Proof.
   intros PRedEq PPropEq **; split;
     now apply (LogRelNat.NatRedTmEq._NatRedEqInduction PRedEq PPropEq).
-Defined.
+Defined. (* computes: an eliminator, which reduces on constructors *)
 
 End NatRedTmEq.
 End NatRedTmEq.

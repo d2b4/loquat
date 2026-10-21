@@ -84,7 +84,7 @@ Proof.
     now eapply al_ual_typing.
   - right ; intros A HA'.
     eapply HA, ual_al_typing ; eassumption.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition ual_wf_ty_dec Γ A :
   [|-[de] Γ] -> dec ([Γ |-[ual] A]).
@@ -94,7 +94,7 @@ Proof.
   - left ; now eapply al_ual_typing.
   - right ; intros HA'.
     eapply HA, ual_al_typing ; eassumption.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
 
 Definition ual_check_dec Γ t A :
   [|-[de] Γ] -> [Γ |-[de] A] -> dec ([Γ |-[ual] t ◃ A]).
@@ -104,4 +104,4 @@ Proof.
   - left ; now eapply al_ual_typing.
   - right ; intros Ht'.
     eapply Ht, ual_al_typing ; eassumption.
-Defined.
+Defined. (* computes: a decider, run by reduction *)

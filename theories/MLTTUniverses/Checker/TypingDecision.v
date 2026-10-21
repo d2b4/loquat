@@ -231,4 +231,4 @@ Proof.
     destruct (infer_univ_dec Γ a wΓ (fst (IHa Γ wΓ))) as [[l Ha]|Ha].
     + left ; exists (U (S l)) ; now constructor.
     + right ; intros T H ; inversion H ; subst ; eauto.
-Defined.
+Defined. (* computes: a decider, run by reduction *)
