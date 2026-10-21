@@ -365,7 +365,7 @@ batch adapts code.
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
-| C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | present (subject reduction, determinism) | absent | absent | n/a | absent |
+| C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | present (subject reduction, determinism) | absent | present (consistency, in a model of closed terms) | n/a | absent |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
@@ -430,7 +430,8 @@ batch adapts code.
   application and projections (arXiv 1607.04156v2, §2, p. 3). Its
   consistency is by a model of closed terms over the points 0 and 1,
   related by an untyped reduction, since C1b's model of values has no
-  values for functions (decided 2026-10-21).
+  values for functions (decided 2026-10-21). The model relates paths
+  by their endpoints only; canonicity waits on a model of open terms.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

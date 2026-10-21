@@ -197,3 +197,8 @@ of 2026-10-20).
   `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
+- 2026-10-21: tool defect. Rendering a PDF page with the editor's file
+  reader fails, since `pdftoppm` is not installed on this machine, and
+  `pdftotext` is missing too; a session renders pages with Python's
+  `pypdfium2` (through `uv run --with pypdfium2`) until poppler is
+  installed.

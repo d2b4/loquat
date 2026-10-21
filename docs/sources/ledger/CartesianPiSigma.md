@@ -31,6 +31,12 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ModelPer.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (p. 10), Lemma 3.11 (p. 13) |
 | `CartesianPiSigma/ModelReducts.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446), §2.10 (p. 447) |
 | `CartesianPiSigma/ModelCom.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 2021, §§2.8–2.10 |
+| `CartesianPiSigma/ModelValid.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16) [3] |
+| `CartesianPiSigma/ModelRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.8 (p. 17), Lemma 4.9 (p. 18), Lemma 4.10 (p. 19) |
+| `CartesianPiSigma/ModelPathRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.13 (p. 20) |
+| `CartesianPiSigma/ModelKanRules.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), proof of Theorem 4.3 (p. 28) |
+| `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.15 (p. 21) |
+| `CartesianPiSigma/Consistency.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Corollary 4.22 (p. 29); C1b's `Consistency.v` [3] |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
@@ -43,3 +49,7 @@ and C1b's files. No code is adapted.
    or fails and `com` in `bool` is its base; Σ relates second
    projections at every term equal to the first projection of the
    left side.
+   Validity follows Huber's Definition 4.1 over valuations into the
+   two points and pairs of related closing substitutions; a typed
+   `com` or system also records the agreement of its parts, as C1b's
+   `Consistency.v` does.
