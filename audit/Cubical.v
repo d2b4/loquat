@@ -337,7 +337,8 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   ClosedComputability ClosedTypes ClosedConversion Restriction ClosedKan
   ClosedKanPath ClosedKanSigma ClosedKanPi ClosedSubst ClosedIntro
   ClosedFundamental Canonicity Fuel ReadingLaws EvalRen StageLaws EvalStageExt
-  EvalStage Similarity EvalSimilar Computations NbePer NbeCtx.
+  EvalStage Similarity EvalSimilar Computations NbePer NbeCtx
+  NbeRegular NbePerExt.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -490,3 +491,6 @@ Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cteq_sym.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cteq_trans.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cenv_per_sym.
 Print Assumptions Loquat.CartesianPiSigma.NbeCtx.cenv_per_trans.
+Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cper_ext.
+Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cteq_ext.
+Print Assumptions Loquat.CartesianPiSigma.NbePerExt.cper_shift.

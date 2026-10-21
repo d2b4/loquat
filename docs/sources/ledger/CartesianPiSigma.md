@@ -97,6 +97,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Computations.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Fuel.v` |
 | `CartesianPiSigma/NbePer.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeCtx.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianPiSigma/NbeRegular.v` | written | C1c's `Fuel.v` and `EvalStageExt.v` |
+| `CartesianPiSigma/NbePerExt.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeRegular.v` and `EvalStage.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
