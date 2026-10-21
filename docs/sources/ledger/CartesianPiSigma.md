@@ -24,8 +24,12 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1b's `DimStability.v` |
 | `CartesianPiSigma/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Renaming.v` |
 | `CartesianPiSigma/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Substitution.v` |
+| `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3); C1b's `Reduction.v` [2] |
+| `CartesianPiSigma/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
    the Σ type be one, as LogRel-Coq's rules do, which the paper
    presupposes.
+2. C1b's departures from Huber's reduction, and a β-rule of the second
+   projection that also takes the typing of its redex.
