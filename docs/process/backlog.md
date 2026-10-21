@@ -229,3 +229,8 @@ of 2026-10-20).
   leaves, not those of `t2` on one goal; parenthesize `(t2; [a | b])`.
   And `ltac:(lia)` as an argument runs before the placeholders around it
   are unified, so give the bound it proves explicitly.
+- 2026-10-21: proof pitfall, in C1c's `NbePer.v`. `apply H, P` where
+  `H` concludes a conjunction (as `claws`, an iff and two laws) tries
+  each conjunct in turn and may take one whose conclusion unifies but
+  whose premise is not `P`; the error then names the later step. Name
+  the conjunct: `apply (proj1 (H x)), P`.
