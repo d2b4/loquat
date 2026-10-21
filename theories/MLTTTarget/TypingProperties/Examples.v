@@ -2,7 +2,8 @@
     well-typed substitutions, context conversion and reduction to
     weak-head normal form, and of stability under weakening, among them
     for pairs, reflexivity, η for pairs, codes, the decoding of a
-    lifted variable, the eliminator of sums and η for unit.
+    lifted variable, the eliminator of sums and η for unit, and under
+    substitution, for the eliminator of sums.
 
     Source: Written here, following the generic interface of LogRel-Coq
     (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à
@@ -14,7 +15,8 @@
     MLTTTarget.Examples, MLTTTarget.ExamplesUniverses,
     MLTTTarget.ExamplesUnitBoolSum,
     MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance, Stdlib.
+    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
+    MLTTTarget.TypingProperties.Substitution, Stdlib.
 
     License: MIT. *)
 
@@ -23,7 +25,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances Examples ExamplesUniverses ExamplesUnitBoolSum.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance.
+  WeakDeclarativeInstance Substitution.
 Import DeclarativeTypingData.
 
 (** Substituting zero for the one variable of [ε ,, ℕ] is a well-typed
@@ -123,4 +125,16 @@ Proof.
   intros Γ.
   assert (HΓ : [ |-[ de ] Γ ]) by exact (concons connil wf_unit).
   apply typing_wk; [exact conv_unit_eta | exact (concons HΓ (wfTypeEmpty HΓ))].
+Qed.
+
+(** Case analysis on a sum stays typed when an injection is substituted
+    for its variable. *)
+Example ty_sum_elim_subst :
+  [ ε |-[ de ] (tSumElim tNat tBool tBool tFalse (tRel 0) (tRel 0))[(tInl tNat tBool tZero)..]
+      : tBool[(tInl tNat tBool tZero)..] ].
+Proof.
+  assert (Hl : [ ε |-[ de ] tInl tNat tBool tZero : tSum tNat tBool ])
+    by (constructor; now repeat constructor).
+  destruct (typing_subst1 _ _ _ Hl) as (_ & htm & _).
+  exact (htm _ _ ty_sum_elim).
 Qed.

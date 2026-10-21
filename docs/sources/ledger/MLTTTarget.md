@@ -56,7 +56,10 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file [17] |
 | `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file |
 | `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v`, from the same file [18] |
-| `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit |
+| `MLTTTarget/TypingProperties/SubstitutionBasics.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionBasics.v`, unchanged but for its imports, from LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d` |
+| `MLTTTarget/TypingProperties/SubstitutionPremises.v` | written | The lemmas and tactics before the induction of `MLTTUniverses/TypingProperties/Substitution.v` [20] |
+| `MLTTTarget/TypingProperties/Substitution.v` | written | `MLTTUniverses/TypingProperties/Substitution.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit, and substitution into the eliminator of sums |
 | `MLTTTarget/Axioms.v` | written | `MLTTUnivalence/Axioms.v`, restated over D5's terms: HoTT book sections 3.5 and 4.4 and Theorem 5.8.4 |
 | `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface |
 | `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
@@ -83,3 +86,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 17. `MLTTTarget/TypingProperties/DeclarativeProperties.v`: the cases of unit, booleans, sums and their codes written here
 18. `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v`: the fields of unit, booleans, sums and their codes written here
 19. `MLTTTarget/AxiomsWeakening.v`: where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D5
+20. `MLTTTarget/TypingProperties/SubstitutionPremises.v`: `elimSuccHypTy_subst` from LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`; the equation for the branches of the eliminator of sums written here

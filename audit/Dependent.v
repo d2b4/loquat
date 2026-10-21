@@ -620,6 +620,12 @@ Print Assumptions Loquat.MLTTTarget.GenericDeterminism.redtmwf_det.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.ty_sum_elim_wk.
 Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.conv_unit_eta_wk.
 
+From Loquat.MLTTTarget.TypingProperties Require Substitution.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Substitution.typing_subst.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Substitution.typing_subst1.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Examples.ty_sum_elim_subst.
+
 From Loquat.MLTTTarget Require Axioms AxiomsTyping AxiomsWeakening
   ExamplesAxioms.
 

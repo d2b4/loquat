@@ -246,7 +246,7 @@ first rung on (`vision.md`).
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
-| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | partial (weakening) | absent | absent | absent | n/a | absent |
+| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | absent | absent | absent | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
 Notes.
@@ -335,9 +335,10 @@ Notes.
   D5's terms (formers decided 2026-10-19 by the batch that wrote them).
   Its headline theorems are in the section MLTTTarget (D5) of
   `audit/Dependent.v`.
-- D5's Stab is `partial`: stability under weakening is proved, and
-  stability under substitution can follow D3's proof by induction on
-  derivations. Its Safe, Norm, Cons and Dec wait on it.
+- D5's Stab under substitution is D3's proof by induction on
+  derivations, with the cases of unit, booleans and sums; functionality
+  in convertible substitutions, which D3 proves with its logical
+  relation, waits on D5's. Its Safe, Norm, Cons and Dec can start.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
