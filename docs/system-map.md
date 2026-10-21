@@ -549,3 +549,29 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- C1b and C1c each state three notions of C1a's syntax alone, against
+  the standard that a variant does not copy a sibling
+  (`docs/standards/systems-and-layers.md`): `eqn_absurd` on C1a's
+  equations (`NormalForms.v` of both), and the laws
+  `cshift_ctx_dsubst` (`Induction.v` of both) and `cshift_ctx_dsubst1`
+  (`DimStability.v` of both) of C1a's `cshift_ctx`. The earlier fix
+  that moved `cshift_ctx` and the valuations into C1a left them.
+  Fixing it states each once, where C2 to C4 will also find it. Builds
+  on it: C1b's `NormalSystems.v`, `KanTyping.v` and
+  `CheckerComplete.v`, both rows' `DimStability.v`, and C1c's coming
+  Norm and Dec. Fix: move `eqn_absurd` into `CartesianInterval/Normal.v`
+  and the two laws into `CartesianInterval/Stability.v`, beside
+  `map_cshift_csubst`, delete both copies, and import where needed.
+- Two laws of `LibRen`'s `up_ren` alone are stated in the systems
+  rather than in `LibRen/Renamings.v`: `up_ren_ren`, its pointwise
+  composition law, in the `Sigma.v` of SystemT, Linear, Graded, Fuzz,
+  NumFuzz and Cost, six times verbatim; and `up_ren_comp`, its
+  composition law, in C1b's and C1c's `SyntaxLaws.v` and in
+  `Session/RenamingSteps.v` (moved here from the backlog). Fixing it states
+  each once, beside `up_ren_ext`, for every later system over
+  `LibRen`. Builds on it: those nine files and the files that use the
+  laws (each row's `Sigma.v` proofs, C1c's `OpenComputability.v`).
+  Fix: add both laws to `LibRen/Renamings.v` and delete the nine
+  copies; `LibLogRel`'s `up_ren_ren` is over
+  AutoSubst's own `up_ren` and stays.
