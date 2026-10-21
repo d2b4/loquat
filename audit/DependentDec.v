@@ -504,7 +504,7 @@ Print Assumptions Loquat.MLTTUnivalence.Decidability.typing_dec_ua_var_nat.
 (** * MLTTTarget (D5), algorithms *)
 
 From Loquat.MLTTTarget.Algorithmic Require ConvProperties ConvWeakening
-  TypingWeakening ConvSoundness TypingSoundness.
+  TypingWeakening ConvSoundness TypingSoundness ConvConv.
 
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_det.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvProperties.algo_conv_tm_el.
@@ -519,3 +519,4 @@ Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingSoundness.algo_infer_uniqu
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingSoundness.algo_context_sound.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingSoundness.algo_typing_sound.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.TypingSoundness.inf_conv_decl.
+Print Assumptions Loquat.MLTTTarget.Algorithmic.ConvConv.algo_conv_conv.

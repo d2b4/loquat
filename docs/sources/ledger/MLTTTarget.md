@@ -172,6 +172,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/TypeUniqueness.v` | written | `MLTTUniverses/TypingProperties/TypeUniqueness.v`, with the case of the code of sums |
 | `MLTTTarget/Algorithmic/ConvSoundness.v` | adapted | `MLTTUniverses/Algorithmic/ConvSoundness.v`, with the cases of unit, booleans, sums and their codes, and the substitution of the branches of the eliminator of sums |
 | `MLTTTarget/Algorithmic/TypingSoundness.v` | adapted | `MLTTUniverses/Algorithmic/TypingSoundness.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Algorithmic/ConvConvBasics.v` | written | `MLTTUniverses/Algorithmic/ConvConvBasics.v`, with the positive types of booleans and sums |
+| `MLTTTarget/Algorithmic/ConvConv.v` | adapted | `MLTTUniverses/Algorithmic/ConvConv.v`, with the cases of unit, booleans, sums and their codes |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
