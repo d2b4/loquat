@@ -374,7 +374,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   side `com_u` of the composition in `TU l` (`ComU.v`), whose
   remaining piece is the coercion of the identity's proof along the
   line of `is_equiv`, with C3's typing of Kan systems and of the other
-  right sides of `com`, and presupposition; (n3) normal forms and the
+  right sides of `com`, and presupposition, split into (n2a) to (n2c),
+  C3's typing of Kan systems, of the other right sides of `com` and of
+  Glue types, with the inversion of well-formedness (`Inversion.v`)
+  in place of C3's `Injectivity.v`, landed 2026-10-22; (n2d) the
+  typing of `com_u`; and (n2e) presupposition; (n3) normal forms and the
   computability of open terms, with clauses at `TU l` and `TEl a`;
   (n4) the fundamental lemma and normalization. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically
@@ -385,4 +389,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   syntactic argument over codes or injectivity from the model, as
   LogRel-Coq and McTT get it. Presupposition itself uses only the
   inversion of well-formedness (`wf_pi_inv` and the like), which holds
-  in C4 as it does in C3.
+  in C4 as it does in C3, but for one case: C3's `E_path_beta` takes
+  the typing of `plam t` at `TPath A a0 a1`, and its presupposition
+  inverts the equality of that type with the one `T_plam` gives
+  (`PathInversion.v`'s `path_eq_inv_any`), which (n2e) cannot do in C4
+  without the same injectivity; restating C4's `E_path_beta` with the
+  typing of the body, as C4's `T_plam` premises, is one way out
+  (found 2026-10-22, planning (n2)).

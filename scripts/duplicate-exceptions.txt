@@ -452,7 +452,7 @@ identical theories/CartesianCircle/OpenIntro.v theories/CartesianPiSigma/OpenInt
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv
 
-# C3 and C4, top level (8): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution and CofStability, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
+# C3 and C4, top level (14): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping and TypingInversion, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianUniverses/ContextLaws.v  imports C4's SubstLaws
@@ -461,3 +461,9 @@ identical theories/CartesianCircle/ComGlue.v theories/CartesianUniverses/ComGlue
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianUniverses/ComGlueLaws.v  imports C4's ComLaws
 identical theories/CartesianCircle/CtxConv.v theories/CartesianUniverses/CtxConv.v  imports C4's DimConv, Substitution and CofStability
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v  imports C4's Substitution
+identical theories/CartesianCircle/KanTyping.v theories/CartesianUniverses/KanTyping.v  imports C4's KanSystems and DimConv
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  imports C4's DimConv and KanTyping
+identical theories/CartesianCircle/ComPathTyping.v theories/CartesianUniverses/ComPathTyping.v  imports C4's KanTyping
+identical theories/CartesianCircle/FiberTyping.v theories/CartesianUniverses/FiberTyping.v  imports C4's FillTyping, EquivTyping, ComGlueLaws and Functionality
+identical theories/CartesianCircle/WeakGlueTyping.v theories/CartesianUniverses/WeakGlueTyping.v  imports C4's FiberTyping
+identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianUniverses/ComGlueTyping.v  imports C4's WeakGlueTyping, TypingInversion and ComGlueLaws

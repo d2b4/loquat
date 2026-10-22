@@ -39,3 +39,17 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EquivTyping.v` | written | C3's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
 | `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` and `IdentityEquiv.v` |
+| `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
+| `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianUniverses/KanTyping.v` | written | C3's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianUniverses/FillTyping.v` | written | C3's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442 and 444) |
+| `CartesianUniverses/TypingInversion.v` | written | C3's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |
+| `CartesianUniverses/Functionality.v` | written | C3's `Functionality.v`, with the rules of the universes and codes; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianUniverses/ComPathTyping.v` | written | C3's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianUniverses/ComPiSigmaTyping.v` | written | C3's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianUniverses/ComPiSigmaSteps.v` | written | C3's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianUniverses/FiberTyping.v` | written | C3's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448) |
+| `CartesianUniverses/WeakGlueTyping.v` | written | C3's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
+| `CartesianUniverses/ComGlueTyping.v` | written | C3's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
+| `CartesianUniverses/GlueTyping.v` | written | C3's `GlueTyping.v`, without its `ty_subst1_shift` (C4's `IdentitySquare.v`); Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
+| `CartesianUniverses/CircleTyping.v` | written | C3's `CircleTyping.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
