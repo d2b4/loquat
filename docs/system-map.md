@@ -554,9 +554,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `NbeKanPiBody.v`, at 448 lines, holds two subjects: the evaluation
-  laws `cper_l_app_ren` and `cper_r_app_ren`, which use no section
-  variable, and the body of `com_pi`. Fixing it moves the two laws to
-  `NbeKanPiLaws.v` beside `cper_l_app_com_pi` and `cper_r_app_com_pi`,
-  whose subject they share; later Π work (r9c-6, `E_com_pi`) finds
-  them with the other laws of application at Π.

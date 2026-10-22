@@ -6,7 +6,8 @@
     a Π type, read at the shifted environments of [cper]'s renamings
     and stages, gives the domain and the family there; and a type
     renamed is the type under the environment read through the
-    renaming.
+    renaming, and a renamed function applied under an environment is
+    the function under the environment's tail applied.
 
     Source: Written here, for the case of Π types of the Kan predicate
     (NbeKan.v), which follows C1c's OpenKanPi.v ([kan_comp_pi]), after
@@ -16,14 +17,14 @@
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeKanSigmaLaws, CartesianPiSigma.NbeBeta,
     CartesianPiSigma.Typing, CartesianPiSigma.SubstLaws,
-    CartesianInterval.Semantics, Stdlib.
+    CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Semantics.
 From Loquat.CartesianPiSigma Require Export NbeKanSigmaLaws.
-From Loquat.CartesianPiSigma Require Import Typing NbeBeta SubstLaws.
+From Loquat.CartesianPiSigma Require Import Typing NbeBeta SubstLaws EvalSimilar.
 
 (** * The body of [com_pi] *)
 
@@ -83,6 +84,32 @@ Proof.
       | apply comp_eq_app; [apply comp_eq_sym, comp_eq_eval_kripke, G | apply comp_eq_refl] |].
     apply (cper_r_ccof _ _ _ _ _ _ G0 ltac:(apply creg_app; [apply creg_eval, G1 | exact Re])
       (ccof_sym _ _ (ccof_app_lam _ _ _ _ G1 Re)) P).
+Qed.
+
+(** * Applications of renamed functions *)
+
+(** A renamed function applied, under an environment, is the function
+    under the environment's tail applied. *)
+Lemma cper_l_app_ren Y rho0 delta0 u w E D d : cereg rho0 -> cereg E -> creg d ->
+  cper Y rho0 delta0 (capp (ceval u (fun k => E (S k)) D) (ceval w E D)) d ->
+  cper Y rho0 delta0 (ceval (app (tm_ren S u) w) E D) d.
+Proof.
+  intros G0 GE Rd P.
+  apply (cper_l_ccof _ _ _ (capp (ceval (tm_ren S u) E D) (ceval w E D)));
+    [exact G0 | apply creg_eval, GE | apply ccof_sym, ccof_eval_app, GE |].
+  refine (cper_l_sim _ _ _ _ _ _ G0 (creg_app _ _ (creg_eval _ _ _ GE) (creg_eval _ _ _ GE)) _ P).
+  intros m s; apply (proj1 (proj2 (eval_sim m))); [apply eval_ren_sim | apply vsim_refl].
+Qed.
+
+Lemma cper_r_app_ren Y rho0 delta0 c u w E D : cereg rho0 -> cereg E -> creg c ->
+  cper Y rho0 delta0 c (capp (ceval u (fun k => E (S k)) D) (ceval w E D)) ->
+  cper Y rho0 delta0 c (ceval (app (tm_ren S u) w) E D).
+Proof.
+  intros G0 GE Rc P.
+  apply (cper_r_ccof _ _ _ _ (capp (ceval (tm_ren S u) E D) (ceval w E D)));
+    [exact G0 | apply creg_eval, GE | apply ccof_sym, ccof_eval_app, GE |].
+  refine (cper_r_sim _ _ _ _ _ _ G0 (creg_app _ _ (creg_eval _ _ _ GE) (creg_eval _ _ _ GE)) _ P).
+  intros m s; apply (proj1 (proj2 (eval_sim m))); [apply eval_ren_sim | apply vsim_refl].
 Qed.
 
 (** * Renamed types *)

@@ -16,41 +16,14 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeKanPiLaws, CartesianPiSigma.NbeBeta,
-    CartesianPiSigma.EvalSimilar, CartesianPiSigma.Typing,
-    CartesianInterval.Semantics, Stdlib.
+    CartesianPiSigma.Typing, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Semantics.
 From Loquat.CartesianPiSigma Require Export NbeKanPiLaws.
-From Loquat.CartesianPiSigma Require Import Typing NbeBeta EvalSimilar.
-
-(** * Applications of renamed functions *)
-
-(** A renamed function applied, under an environment, is the function
-    under the environment's tail applied. *)
-Lemma cper_l_app_ren Y rho0 delta0 u w E D d : cereg rho0 -> cereg E -> creg d ->
-  cper Y rho0 delta0 (capp (ceval u (fun k => E (S k)) D) (ceval w E D)) d ->
-  cper Y rho0 delta0 (ceval (app (tm_ren S u) w) E D) d.
-Proof.
-  intros G0 GE Rd P.
-  apply (cper_l_ccof _ _ _ (capp (ceval (tm_ren S u) E D) (ceval w E D)));
-    [exact G0 | apply creg_eval, GE | apply ccof_sym, ccof_eval_app, GE |].
-  refine (cper_l_sim _ _ _ _ _ _ G0 (creg_app _ _ (creg_eval _ _ _ GE) (creg_eval _ _ _ GE)) _ P).
-  intros m s; apply (proj1 (proj2 (eval_sim m))); [apply eval_ren_sim | apply vsim_refl].
-Qed.
-
-Lemma cper_r_app_ren Y rho0 delta0 c u w E D : cereg rho0 -> cereg E -> creg c ->
-  cper Y rho0 delta0 c (capp (ceval u (fun k => E (S k)) D) (ceval w E D)) ->
-  cper Y rho0 delta0 c (ceval (app (tm_ren S u) w) E D).
-Proof.
-  intros G0 GE Rc P.
-  apply (cper_r_ccof _ _ _ _ (capp (ceval (tm_ren S u) E D) (ceval w E D)));
-    [exact G0 | apply creg_eval, GE | apply ccof_sym, ccof_eval_app, GE |].
-  refine (cper_r_sim _ _ _ _ _ _ G0 (creg_app _ _ (creg_eval _ _ _ GE) (creg_eval _ _ _ GE)) _ P).
-  intros m s; apply (proj1 (proj2 (eval_sim m))); [apply eval_ren_sim | apply vsim_refl].
-Qed.
+From Loquat.CartesianPiSigma Require Import Typing NbeBeta.
 
 (** * The premises of the body *)
 
