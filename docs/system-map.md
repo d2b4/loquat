@@ -585,3 +585,20 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C2's `OpenConversion.v` (`CartesianGlue/`) states `ocomp_conv`
+  with the premises that the context and both types are well formed,
+  and `OpenIntro.v` asks its path type well formed, each because C2
+  had no presupposition (both headers say so; so does the backlog's
+  pitfall line of 2026-10-22 on `ocomp_conv`). `Presupposition.v` now
+  proves `ty_eq_wf_ty` and `has_ty_wf_ty` (and `EquivTyping.v`'s
+  `judg_wf_ctx` gives the context), and imports no file of the open computability, so
+  `OpenConversion.v` can import it. Fixing it removes the premises at
+  `ocomp_conv`'s twelve uses (`OpenKanSigma.v`, `OpenKanPi.v`,
+  `OpenIntro.v`, `OpenIf.v`, `OpenKanGlue.v`, `OpenTypeEq.v`), brings
+  `OpenKanSigma.v`, `OpenKanPi.v` and `OpenIntro.v` nearer to C1c's
+  copies, which differ from them by these premises, and spares the
+  coming fundamental lemma (n10b, n10c) the same premises. The fix:
+  keep `ocomp_conv_n` as it is, derive the premises inside
+  `ocomp_conv` from `Presupposition.v`, drop them from `ocomp_conv`'s
+  statement, `OpenIntro.v`'s lemmas and their callers, and update the
+  two headers and the backlog's pitfall line.
