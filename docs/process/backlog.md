@@ -200,59 +200,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
   CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
   its shift; the converse is `entails_unshift`.
-- 2026-10-22: plan for C2's Norm, split into parts that each leave
-  `make verify` green, following C1c's route (Huber's computability
-  of open terms at every substitution of dimensions, judged under no
-  cofibration hypotheses; Glue types as Huber's rules Gl-C and Gl-E,
-  arXiv 1607.04156v2, p. 7). (n2) landed 2026-10-22, with the predicates'
-  closure under dimensions and renaming: a Glue type's
-  shape records its cofibration, and the parts of a normal Glue type
-  and of a normal `glue` under the cofibration are left as given, since
-  C2's types have no systems (`NormalForms.v`'s header); whether
-  normal forms should show them normal is open. (n3) landed
-  2026-10-22; its conversion asked both types well formed until C2
-  had presupposition (the premises dropped 2026-10-22), and a type's
-  normal type has a shape below its own (`ReflectionTypes.v`). (n4)
-  landed 2026-10-22. (n5), judgments at a unifier and normal systems,
-  landed 2026-10-22. (n6a), the premises of `com` and the typing of
-  the Kan equations of path, Σ and Π types, landed 2026-10-22. (n6b),
-  the typing of `com_glue`, landed 2026-10-22. (n7), computability of
-  `com` at `bool`, path, Σ and Π types, landed 2026-10-22. (n8) is split
-  in three: (n8a), computability of `glue` and `unglue`, landed
-  2026-10-22. (n8b) is split in three: (n8b1), the fiber steps
-  (computable systems, the computable fiber type and `com` in it, by
-  OpenKanSigma.v's `kan_comp_sigma_parts` since the fiber is larger
-  than the Glue type, `contr_extend` and `glue_to_fiber`), landed
-  2026-10-22. (n8b2), weak glue and the incoherent composition,
-  landed 2026-10-22. (n8b3), `kan_comp_glue`, and (n8c), `com` at
-  every type, landed 2026-10-22. (n9) is split in three: (n9a), equality from instances in
-  any context and the inversion of path types under any hypotheses
-  (`PathInversion.v`), landed 2026-10-22. (n9b) is split in two:
-  (n9b1), a repair of the Spec, landed 2026-10-22: the β rules of
-  `unglue` and the congruence of `glue` ask `T_glue`'s premises at the
-  type's equivalence, since the typing of `glue a t u` alone, by a
-  conversion through `TE_glue_face`, let them equate `fst e0 true` and
-  `fst e1 true` for any two equivalences of `bool` (`Typing.v`'s
-  header). (n9b2), presupposition (`Presupposition.v`), landed
-  2026-10-22. (n9c), C1c's `ocompty_conv`, is dropped: in C2 it needs
-  the fundamental lemma, since a Glue type on a cofibration that holds
-  equals its partial type but is computable only with its base, so the
-  fundamental lemma's clause for type equality is the equivalence of
-  the two sides' computability, by induction on the derivation
-  (`OpenTypeEq.v`'s header). (n10) is split in four: (n10a), instances
-  under binders (`OpenInstances.v`) and that clause's cases for a
-  binder's type, Π and Σ types (`OpenTypeEq.v`), landed 2026-10-22.
-  (n10b), its cases for path and Glue types, systems and absurdity
-  (`OpenTypeEqGlue.v`), landed 2026-10-22, with the term clause
-  `ofund_tm`; the path and Glue cases take `ofund_tm` of the right
-  side's terms, so (n10c)'s clause for an equality of terms gives it
-  for both sides. (n10c), the fundamental lemma
-  (`OpenFundamental.v`), with the term clause's cases one lemma per
-  typing rule (`OpenTerms.v`, `OpenTermsPiSigma.v`,
-  `OpenTermsGlue.v`), landed 2026-10-22; its clause for an equality of
-  types gives both sides' computability, not their equivalence, since
-  `E_if` judges its motive only through an equality. Left: (n10d)
-  normalization, at the identity and by normal trees.
+- 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
+  parts of a normal Glue type and of a normal `glue` under the
+  cofibration are left as given, since C2's types have no systems
+  (`NormalForms.v`'s header); whether normal forms should show them
+  normal is open, and uniqueness of normal forms is unproved.
 - 2026-10-22: pitfall. In a `rewrite <- (lemma a)` whose right side
   is the variable `a`, every `a` in the goal is rewritten; state the
   instance with `pose proof` instead (`ComGlueTyping.v`'s

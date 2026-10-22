@@ -613,7 +613,9 @@ From Loquat.CartesianGlue Require CofStability DimStability Renaming
   Substitution DimConv SubjectReduction EquivTyping Injectivity
   TypingInversion ComPathTyping ComPiSigmaTyping ComGlueTyping OpenKanPi
   OpenGlueRules OpenIntro OpenFiber OpenWeakGlue OpenKanGlue Restriction
-  PathInversion GlueTyping Presupposition OpenInstances OpenTypeEq.
+  PathInversion GlueTyping Presupposition OpenInstances OpenTypeEq
+  OpenTypeEqGlue OpenTerms OpenTermsGlue OpenFundamental Normalization
+  NormalTrees.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -668,6 +670,27 @@ Print Assumptions Loquat.CartesianGlue.OpenInstances.ocompfam_inst.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_binder.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_pi_eq.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_sigma_eq.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_path_eq.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_glue_eq.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_glue_face.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_split.
+Print Assumptions Loquat.CartesianGlue.OpenTerms.ofund_tm_eq.
+Print Assumptions Loquat.CartesianGlue.OpenTermsGlue.ofund_ty_glue.
+Print Assumptions Loquat.CartesianGlue.OpenTermsGlue.ofund_tm_glue.
+Print Assumptions Loquat.CartesianGlue.OpenTermsGlue.ofund_tm_unglue.
+Print Assumptions Loquat.CartesianGlue.OpenFundamental.fundamental_open.
+Print Assumptions Loquat.CartesianGlue.Normalization.osub_id.
+Print Assumptions Loquat.CartesianGlue.Normalization.has_ty_ocomp.
+Print Assumptions Loquat.CartesianGlue.Normalization.wf_ty_ocompty.
+Print Assumptions Loquat.CartesianGlue.Normalization.normalization.
+Print Assumptions Loquat.CartesianGlue.Normalization.normalization_ty.
+Print Assumptions Loquat.CartesianGlue.Normalization.normalization_inst.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.face_nf.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.face_nf_ty.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.branches_build.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.tree_build.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.normalization_hyp.
+Print Assumptions Loquat.CartesianGlue.NormalTrees.normalization_hyp_split.
 
 (** * Certificates of the Dec cells *)
 
