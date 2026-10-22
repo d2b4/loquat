@@ -142,6 +142,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeKanFill.v` | written | C1c's `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
 | `CartesianPiSigma/NbeKanSigmaLaws.v` | written | for `NbeKanSigma.v`, which follows C1c's `OpenKanSigma.v` (`kan_comp_sigma`) |
 | `CartesianPiSigma/NbeKanSigma.v` | written | C1c's `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Si-C, pp. 25–26 |
+| `CartesianPiSigma/NbeKanPiLaws.v` | written | for the case of Π of the Kan predicate, after C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

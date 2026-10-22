@@ -99,3 +99,10 @@ also goes into its standards.
   stage `σ` reads its scrutinee at `dcomp dvar σ`, not at `σ`; compare
   readings at pointwise equal stages by `rrel_req` on a regular
   computation, not by `rle`.
+- 2026-10-21, in C1c's `NbeKanFill.v` and `NbeKanPiLaws.v`. The
+  tactic `cregs` (`NbePerShift.v`) repeats `apply cereg_shift` and its
+  kin, so `ltac:(cregs)` given as an argument whose type still holds
+  an evar (`cereg ?rho`, from an `_` before it) loops until the memory
+  cap kills the build. State each regularity fact with `assert ... by
+  cregs` and pass its name; likewise give a seq proof by `ltac:` only
+  once both its stages are fixed.

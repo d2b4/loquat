@@ -112,6 +112,10 @@ Proof.
     destruct (dshift_dim_neq (dsubst sigma r)); auto.
 Qed.
 
+(** The false cofibration holds at no stage. *)
+Lemma sat_cbot_any sigma : ~ sat sigma cbot.
+Proof. intros H; discriminate H. Qed.
+
 (** The false cofibration is not entailed by the empty context. *)
 Corollary consistent : ~ entails [] cbot.
 Proof.

@@ -256,8 +256,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   under `ρ` against `B` under `u` consed to `ρ`, on each side) as
   hypotheses. Left
   to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-5) `ckan_at` at Π likewise, from the
-  filler of the coercion of the argument;
+  composition, split as (r9c-5b) `ckan_at` at Π likewise, from the
+  filler of the coercion of the argument, whose laws `NbeKanPiLaws.v`
+  holds (r9c-5a): `com` at Π applied to an argument is the body of
+  `com_pi` under it (`cper_l_app_com_pi`, `cper_r_app_com_pi`), the
+  domain and family of the line at a renaming and stage
+  (`cteq_pi_line_dom`, `cteq_pi_line_fam`), and the coercion's filler
+  (`fill_coe_kan`); left: the body's premises (the tube and base
+  applied to the filler and the coercion, by `cteq_pi_line_fam` and the
+  family's instance) and its conclusions read back at the argument;
   (r9c-6) every type, by induction on the size of the line at
   judgment level: for a line valid in a context `Δ` and substitutions
   related at `Δ` at every point of the line (they may vary along it,
