@@ -125,7 +125,14 @@ two together.
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
 | `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
+| `LibCert` | nothing |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session |
 
+`LibCert` holds the certificates of the map's columns, a `Decider`
+for Dec (owner request of 2026-10-22). `Certificates` gives one
+certificate for each `present` cell they cover, from the cell's
+theorems, so it imports the systems it certifies, and nothing imports
+it but the audit.
 `STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
 so it imports STLC's files and adds conversion, normal forms and
 normalization by evaluation.

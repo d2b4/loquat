@@ -142,7 +142,8 @@ Notes.
   checks types only and a separate usage judgment over grade vectors
   says how each variable is used; its Dec infers the vector a term
   uses rather than guessing one, for semirings with decidable equality
-  and order.
+  and order, and its certificate's domain is the grade vectors as long
+  as the context.
 - Fuzz is the terminating core of Reed and Pierce's calculus: numbers,
   `⊸`, `⊗` and `!s`, without recursive types, sums or general
   recursion, so its metric relation needs no step indexing.
@@ -232,7 +233,9 @@ theory (`literature.md`).
   linear logic. Its Norm is Wadler's top-level cut elimination, whose
   proof Wadler sketches.
 - Its Dec splits a context by the channels that occur on each side,
-  where Linear's checker passes leftover variables on.
+  where Linear's checker passes leftover variables on; its
+  certificate's domain is the contexts whose channels lie below a
+  bound.
 
 ## 6. Dependent types, toward the target
 
@@ -584,5 +587,8 @@ techniques.
   when it is not `True`; `J` is the relation actually decided
   (NumFuzz's annotated typing, Intrinsic's erasure). Then
   `scripts/check_map.py` fails on a `present` Dec cell that names no
-  such certificate over its system's own judgment. A batch too large
-  for this lands the library and part of the cells first.
+  such certificate over its system's own judgment. Left, in parts:
+  (d2) the dependent rows, one `Decider` per judgment, the
+  presuppositions in `Dom` (`LibCert`'s `decider_on` builds one from
+  D1's decisions, which take them as arguments); (d3) the cubical rows,
+  the `check_map.py` rule, and this entry's removal.

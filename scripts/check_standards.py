@@ -48,6 +48,8 @@ SYSTEM_IMPORTS = {
     "CartesianPaths_SNe": "CartesianPaths CartesianInterval",
     "CartesianPiSigma": "CartesianInterval LibRen",
     "CartesianGlue": "CartesianInterval LibRen",
+    "LibCert": "",
+    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"

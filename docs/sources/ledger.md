@@ -20,6 +20,8 @@ The rows are kept in the files of `ledger/`, one per system:
   SystemF, Linear, Graded, Fuzz, NumFuzz, Cost, AARA, Session) and their
   libraries LibSteps, LibGrades and LibRen.
 - [`ledger/LibLogRel.md`](ledger/LibLogRel.md): the library LibLogRel.
+- [`ledger/Certificates.md`](ledger/Certificates.md): the library
+  LibCert and the certificates of the map's cells, `Certificates`.
 - [`ledger/MLTT.md`](ledger/MLTT.md): D1.
 - [`ledger/MLTTSigmaId.md`](ledger/MLTTSigmaId.md): D2.
 - [`ledger/MLTTUniverses.md`](ledger/MLTTUniverses.md): D3.

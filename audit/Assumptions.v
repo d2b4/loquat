@@ -300,3 +300,21 @@ Print Assumptions Loquat.Session.Normalization.cut_HN.
 Print Assumptions Loquat.Session.Normalization.typed_HN.
 Print Assumptions Loquat.Session.Normalization.top_cut_elim.
 Print Assumptions Loquat.Session.Normalization.pass_cut_elim.
+
+(** * Certificates of the Dec cells *)
+
+From Loquat.Certificates Require DecNonDependent.
+
+Print Assumptions Loquat.Certificates.DecNonDependent.stlc_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.systemt_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.stlc_intrinsic_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.stlc_scoped_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.stlc_nbe_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.systemf_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.linear_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.graded_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.fuzz_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.numfuzz_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.cost_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.aara_dec.
+Print Assumptions Loquat.Certificates.DecNonDependent.session_dec.
