@@ -595,4 +595,22 @@ techniques.
   `scripts/check_map.py` fails on a `present` Dec cell that names no
   such certificate over its system's own judgment. Left, in parts:
   (d3) the cubical rows, the `check_map.py` rule, and this entry's
-  removal.
+  removal. Since d2's conversion deciders keep their presuppositions
+  in the index type (`ConvTyIn`, `ConvTmIn`) with `Dom` `True`, the
+  rule accepts as index type only the judgment's plain input or an
+  input record that `LibCert` defines, so that no certificate hides a
+  restriction in an index type the rule does not inspect; C1c's
+  bidirectional fragment shows in `Dom` or in such a record.
+- C2's `Injectivity.v` (`CartesianGlue/`) proves `cof_prime`,
+  `cof_prime_nil` and `cof_le_cons_r`, facts of C1a's entailment that
+  mention no term; `cof_le_cons_r` generalizes C1a's `cof_le_cut`
+  (`Stability.v`, the case ψ = φ). Fixing it puts them beside
+  `cof_le_cut` and `entails_nil_or` in `CartesianInterval/`, where
+  C1c's and C3's inversions under hypotheses can use them, and trims
+  C2's file, at 356 lines. Nothing else builds on them yet; C2's Norm
+  (n9, backlog) will. The fix: move the three to
+  `CartesianInterval/` (`cof_le_cons_r` to `Stability.v`; the other
+  two to a file that sees both `Semantics.consistent` and
+  `Decision.entails_nil_or`, which `Decision.v` does not), state
+  `cof_le_cut` through `cof_le_cons_r`, and grep C1b, C1c and C2 for
+  other proofs of the same facts.
