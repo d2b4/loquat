@@ -391,16 +391,15 @@ identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverse
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more
 
-# C1c and C2, top level (7): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
+# C1c and C2, top level (6): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
-identical theories/CartesianGlue/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v  imports C2's OpenKan
 identical theories/CartesianGlue/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v  imports C2's OpenSubst, CofStability, Injectivity and KanTyping
 identical theories/CartesianGlue/OpenIntro.v theories/CartesianPiSigma/OpenIntro.v  imports C2's OpenInstances, OpenConversion and Presupposition
 
-# C2 and C3, top level (21): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping and ReflectionTypes, whose cases the proofs cover unchanged.
+# C2 and C3, top level (24): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes and OpenKan, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -422,8 +421,11 @@ identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restrict
 identical theories/CartesianCircle/PathInversion.v theories/CartesianGlue/PathInversion.v  imports C3's Restriction and Injectivity
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianGlue/ComPiSigmaSteps.v  imports C3's ComPiSigmaTyping and Injectivity
 identical theories/CartesianCircle/OpenSubst.v theories/CartesianGlue/OpenSubst.v  imports C3's ReflectionTypes and Functionality
+identical theories/CartesianCircle/OpenKanPath.v theories/CartesianGlue/OpenKanPath.v  imports C3's OpenKan
+identical theories/CartesianCircle/OpenKanSigma.v theories/CartesianGlue/OpenKanSigma.v  imports C3's OpenKan and ComPiSigmaSteps
+identical theories/CartesianCircle/OpenKanPi.v theories/CartesianGlue/OpenKanPi.v  imports C3's OpenKanPath and OpenKanSigma
 
-# C1c and C3, top level (9): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv and Functionality. C2's copies are listed above with C3's.
+# C1c and C3, top level (10): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality and OpenKan. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C3's SubstLaws
 identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v  imports C3's DimConv, Substitution and CofStability
 identical theories/CartesianCircle/KanSystems.v theories/CartesianPiSigma/KanSystems.v  imports C3's Injectivity and CofStability
@@ -433,6 +435,7 @@ identical theories/CartesianCircle/FillTyping.v theories/CartesianPiSigma/FillTy
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v  imports C3's KanTyping
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianPiSigma/ComPiSigmaTyping.v  imports C3's FillTyping, Injectivity and Functionality
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianPiSigma/ComPiSigmaSteps.v  imports C3's ComPiSigmaTyping and Injectivity
+identical theories/CartesianCircle/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v  imports C3's OpenKan
 
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv

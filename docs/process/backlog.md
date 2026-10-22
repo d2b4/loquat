@@ -334,10 +334,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   landed 2026-10-22; (b2) the Glue clause, conversion, reflection and
   substitution (`OpenGlue.v` to `OpenSubst.v`, `NormalSystems.v`,
   `ComPiSigmaSteps.v`), landed 2026-10-22, with normal systems at
-  `bool` only. Left: (b3) the Kan operations
-  (`OpenKan.v` to `OpenKanGlue.v`), with normal systems at the circle
-  for its compositions; (c) the fundamental lemma and normalization
-  (`OpenIf.v` to `NormalTrees.v`).
+  `bool` only; (b3a) the Kan operations at `bool`, the circle, path, Σ
+  and Π types (`OpenKan.v` to `OpenKanPi.v`), with normal systems at
+  the circle for its compositions, landed 2026-10-22. Left: (b3b) the
+  Kan operation at Glue types and the induction on types
+  (`OpenInstances.v` to `OpenKanGlue.v`), whose induction takes the
+  circle's case, `kan_comp_s1`; (c) the fundamental lemma and
+  normalization (`OpenIf.v` to `NormalTrees.v`).
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems

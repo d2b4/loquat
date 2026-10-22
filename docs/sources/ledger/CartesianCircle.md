@@ -62,3 +62,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenSubst.v` | written | C2's `OpenSubst.v`; Huber, arXiv 1607.04156v2, §4 (pp. 16–17) |
 | `CartesianCircle/NormalSystems.v` | written | C2's `NormalSystems.v`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/ComPiSigmaSteps.v` | written | C2's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianCircle/OpenKan.v` | written | C2's `OpenKan.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Appendix C, Fig. 12 (p. 22) |
+| `CartesianCircle/OpenKanPath.v` | written | C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23) |
+| `CartesianCircle/OpenKanSigma.v` | written | C2's `OpenKanSigma.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (pp. 23, 25–26) |
+| `CartesianCircle/OpenKanPi.v` | written | C2's `OpenKanPi.v`; Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 25) |
