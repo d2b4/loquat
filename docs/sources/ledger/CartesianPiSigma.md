@@ -155,6 +155,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeFundMotive.v` | written | C1c's motives of the fundamental lemma, after C1b's `NbeFundamental.v` (`split_coh`, `com_coh`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.7, p. 29, published version |
 | `CartesianPiSigma/NbeFundamental.v` | written | C1b's `NbeFundamental.v` (`nbe_fundamental`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.7, p. 29, published version |
 | `CartesianPiSigma/NbeCompleteness.v` | written | C1b's `NbeCompleteness.v` (`nbe_complete`, `nbe_complete_ty`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.8, p. 29, published version |
+| `CartesianPiSigma/Gluing.v` | written | C1b's `Gluing.v` (`glue`, `glue_dsubst`), with the clauses at Π and Σ of `OpenComputability.v`; Hu, Jang and Pientka, JFP 2023, §7.1–7.2, from p. 30, published version; partial over a fuel |
+| `CartesianPiSigma/GluingConv.v` | written | C1b's `Gluing.v` (`glue_tm_eq`, `glue_conv`), as `OpenConversion.v` extends C1b's; Hu, Jang and Pientka, JFP 2023, §7.2, from p. 30, published version |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

@@ -297,7 +297,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeFundamental.v` the fundamental lemma (`cfundamental`); (r10c,
   2026-10-22) `NbeCompleteness.v` completeness of normalization
   without cofibration hypotheses; left: soundness by gluing, as C1b's
-  `Gluing*.v`, and the decision. The semantic
+  `Gluing*.v`, and the decision, split as (g1) the relation, (g2)
+  renaming, glued types, reflection and reification, (g3) glued
+  environments, semantic judgments and the rules of variables,
+  `bool`, Π and Σ, (g4) paths, `if`, splits and `abort`, (g5)
+  composition, by induction on the size of the line, (g6) the
+  fundamental lemma, soundness of `norm` and the decision; (g1,
+  2026-10-22) `Gluing.v` the relation, partial
+  over a fuel (it constrains only defined readings, so it is closed
+  downward in `rle`), recursive on shapes, Kripke over renamings at Π
+  and Σ (Σ's second projection is glued at every renaming and every
+  value glued to the first, which reflection of a neutral pair needs),
+  and `GluingConv.v` its closure under conversion and judgmental
+  equality. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
