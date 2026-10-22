@@ -553,3 +553,31 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c derives right reflexivity inline four times: from `cteq X E D
+  X' E' D'` and `cper X E D c c'`, `cper X E D c' c'` (and its move to
+  `X' E' D'`) is built as `cper_trans` of `cper_sym` in
+  `NbeKanSigma.v`'s `sigma_fill_refl_r`, `NbeKanPiBody.v`'s
+  `pi_fill_refl_r`, and `NbeKanPi.v`'s `pi_arg_tube` and
+  `pi_arg_base`; `NbeCtx.v` states only the left `cper_refl`. Fixing
+  it states `cper_refl_r` (and the moved form) beside `cper_refl`,
+  uses it at the four places, and greps C1b's files for the same
+  pattern; the induction over lines (r9c-6) and the rules at every
+  type relate fillers to themselves on each side again.
+- C1c moves a family between arguments related to a common one inline:
+  `NbeKanPi.v`'s `pi_fam_move` states it for Π's family, while
+  `NbeKanPiBody.v`'s `pi_to_line` and `pi_to_fam` build the same
+  `cteq_trans` of `cteq_sym` from `cteq_pi_line_fam`, and
+  `NbeKanSigma.v`'s `sigma_to_line` and `sigma_snd_out` from the
+  family part of `HL`. Fixing it states one law in `NbeCtx.v`: for a
+  family related pointwise at related arguments (`cteq B (ccons W E) D
+  B' (ccons W' E') D` whenever `cper A E D W W'`), two arguments
+  related to a common one give `cteq` families on one side, and makes
+  the five places use it; r9c-6 moves families along arguments at
+  every Π and Σ in the line.
+- `NbeKanPiBody.v`, at 448 lines, holds two subjects: the evaluation
+  laws `cper_l_app_ren` and `cper_r_app_ren`, which use no section
+  variable, and the body of `com_pi`. Fixing it moves the two laws to
+  `NbeKanPiLaws.v` beside `cper_l_app_com_pi` and `cper_r_app_com_pi`,
+  whose subject they share; later Π work (r9c-6, `E_com_pi`) finds
+  them with the other laws of application at Π.
