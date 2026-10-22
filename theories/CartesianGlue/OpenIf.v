@@ -53,7 +53,6 @@ Proof.
   destruct Hu as [_ Hu]; destruct (Hu delta) as (w & Hw & Huw).
   (* A branch, where the scrutinee is a constant [c]. *)
   assert (Hbranch : forall c v,
-    wf_ty [] (dctx delta Delta) (ty_subst1 c (ty_dsubst delta C)) ->
     tm_eq [] (dctx delta Delta) (tm_dsubst delta u) c TBool ->
     ocomp (dctx delta Delta) (ty_subst1 c (ty_dsubst delta C)) (tm_dsubst delta v) ->
     tm_eq [] (dctx delta Delta)
@@ -62,21 +61,21 @@ Proof.
     ocomp (dctx delta Delta) (ty_subst1 (tm_dsubst delta u) (ty_dsubst delta C))
       (tif (ty_dsubst delta C) (tm_dsubst delta u) (tm_dsubst delta v1)
          (tm_dsubst delta v2))).
-  { intros c v Hwc Huc Hv Hred.
+  { intros c v Huc Hv Hred.
     assert (Hty : ty_eq [] (dctx delta Delta) (ty_subst1 (tm_dsubst delta u) (ty_dsubst delta C))
                     (ty_subst1 c (ty_dsubst delta C)))
       by exact (ty_eq_subst1_arg _ _ _ _ _ _ HDd HCd Hud Huc).
     apply ocomp_tm_eq with (tm_dsubst delta v); [exact HCud | | | exact Hif].
-    - apply (ocomp_conv _ _ _ _ HDd Hwc (proj2 (ocompty_wf _ _ HCud)) (TE_sym _ _ _ _ Hty) Hv).
+    - apply (ocomp_conv _ _ _ _ HDd (TE_sym _ _ _ _ Hty) Hv).
     - apply E_sym, E_trans with (tif (ty_dsubst delta C) c (tm_dsubst delta v1)
                                    (tm_dsubst delta v2)).
       + apply E_if; [now apply TE_refl | exact Huc
           | apply E_refl, (ocomp_typed _ _ _ H1d) | apply E_refl, (ocomp_typed _ _ _ H2d)].
       + apply E_conv with (ty_subst1 c (ty_dsubst delta C)); [exact Hred | apply TE_sym, Hty]. }
   inversion Hw as [| | n Hn | | | | |]; subst.
-  - left; apply (Hbranch ttrue v1 (proj2 (ocompty_wf _ _ HCtd)) Huw H1d), E_if_true, T_if;
+  - left; apply (Hbranch ttrue v1 Huw H1d), E_if_true, T_if;
       [exact HCd | apply T_true, HDd | exact (ocomp_typed _ _ _ H1d) | exact (ocomp_typed _ _ _ H2d)].
-  - left; apply (Hbranch tfalse v2 (proj2 (ocompty_wf _ _ HCfd)) Huw H2d), E_if_false, T_if;
+  - left; apply (Hbranch tfalse v2 Huw H2d), E_if_false, T_if;
       [exact HCd | apply T_false, HDd | exact (ocomp_typed _ _ _ H1d) | exact (ocomp_typed _ _ _ H2d)].
   - right.
     destruct (reify_ty _ _ (HC delta)) as (N & HN & HsN & HCN).

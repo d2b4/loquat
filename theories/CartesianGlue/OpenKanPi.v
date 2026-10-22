@@ -6,8 +6,7 @@
     is a [com] with the empty tube, so it is computable when [com] is.
 
     Source: Written here, following C1c's OpenKanPi.v
-    (CartesianPiSigma), with C2's [ocomp_conv], which asks both types
-    well formed (OpenConversion.v), for the equation of [com] in Π types
+    (CartesianPiSigma), for the equation of [com] in Π types
     of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version, §2.9
@@ -115,8 +114,7 @@ Proof.
   unfold ty_dsubst1 in Hcp; cbn [ty_dsubst] in Hcp.
   apply ocomp_tm_eq with (com (ty_subst1 F B) r r' a (app t F) (app b (coe A r' r u))).
   - exact (HBr _ Hu).
-  - exact (ocomp_conv _ _ _ _ HG (proj2 (ocompty_wf _ _ (HBr _ Hc')))
-      (proj2 (ocompty_wf _ _ (HBr _ Hu))) HBe Hcom).
+  - exact (ocomp_conv _ _ _ _ HG HBe Hcom).
   - apply E_sym, com_pi_app; assumption.
   - exact (T_app _ _ _ _ _ _ Hcp Hu').
 Qed.

@@ -6,8 +6,9 @@
     first; filling is computable when [com] is at the weakened line.
 
     Source: Written here, following C1c's OpenKanSigma.v
-    (CartesianPiSigma), with C2's [ocomp_conv], which asks both types
-    well formed (OpenConversion.v), for the equation of [com] in Σ types
+    (CartesianPiSigma), with [com] asked at the types no larger than
+    either component ([kan_comp_sigma_parts]), for the equation of
+    [com] in Σ types
     of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version, §2.8
@@ -98,10 +99,9 @@ Proof.
     apply ocomp_proj in Hton as [H1 H2].
     pose proof (wf_ctx_dsubst theta _ HG1) as HGt; cbn [map cshift_ctx] in HGt.
     rewrite ty_dsubst_subst1.
-    destruct (ocompfam_stage _ _ _ theta Hfam HGt) as (_ & HBt & Heq).
     apply ocomp_conv with (ty_subst1 (fst (tm_dsubst theta t)) (ty_dsubst theta B));
-      [exact HGt | exact (proj2 (ocompty_wf _ _ (HBt _ H1))) |
-       exact (proj2 (ocompty_wf _ _ (HBt _ (ocomp_dsubst theta _ _ _ HF)))) | | exact H2].
+      [exact HGt | | exact H2].
+    destruct (ocompfam_stage _ _ _ theta Hfam HGt) as (_ & _ & Heq).
     apply Heq; [exact H1 | exact (ocomp_dsubst theta _ _ _ HF) |].
     pose proof (fill_tube _ _ _ _ _ _ _ _ HK1) as Ht; cbn [cshift_ctx map] in Ht.
     pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ Ht theta) as Ht'.
@@ -113,13 +113,11 @@ Proof.
     assert (HK1r : kan_ok [] Gamma A r r a (fst t) (fst b)) by exact HK1.
     pose proof (ocompfam_stage _ _ _ (dscons r dvar) Hfam) as Hr0;
       rewrite dctx_dscons_dshift, dctx_id in Hr0.
-    destruct (Hr0 HG) as (_ & HBr0 & Heq); fold (ty_dsubst1 r A) (ty_dsubst1 r B) in HBr0, Heq.
+    destruct (Hr0 HG) as (_ & _ & Heq); fold (ty_dsubst1 r A) (ty_dsubst1 r B) in Heq.
     pose proof (E_com_refl _ _ _ _ _ _ _ _ (has_ty_kan _ _ _ _ _ _ _ _ HK1r)
       (Entailment.E_refl _ r)) as Hrefl.
     pose proof (IHA A (le_n _) Gamma r r a (fst t) (fst b) HG HK1r HA Hon1 Hb1) as Hc.
-    apply ocomp_conv with (ty_subst1 (fst b) (ty_dsubst1 r B));
-      [exact HG | exact (proj2 (ocompty_wf _ _ (HBr0 _ Hb1))) |
-       exact (proj2 (ocompty_wf _ _ (HBr0 _ Hc))) | | exact Hb2].
+    apply ocomp_conv with (ty_subst1 (fst b) (ty_dsubst1 r B)); [exact HG | | exact Hb2].
     apply Heq; [exact Hb1 | exact Hc | apply E_sym, Hrefl]. }
   pose proof (IHB (ty_subst1 F B) ltac:(rewrite ty_size_subst1; lia) Gamma r r' a
     (snd t) (snd b) HG (kan_ok_sigma_snd _ _ _ _ _ _ _ _ _ HG HK) (HBf _ HF) Hon2 Hb2') as Hsnd.
@@ -127,8 +125,7 @@ Proof.
   pose proof (HBreq _ _ Hfst Hc1 Hf) as HBe.
   apply ocomp_tm_eq with (com (ty_subst1 F B) r r' a (snd t) (snd b)).
   - exact (HBr _ Hfst).
-  - exact (ocomp_conv _ _ _ _ HG (proj2 (ocompty_wf _ _ (HBr _ Hc1)))
-      (proj2 (ocompty_wf _ _ (HBr _ Hfst))) (TE_sym _ _ _ _ HBe) Hsnd).
+  - exact (ocomp_conv _ _ _ _ HG (TE_sym _ _ _ _ HBe) Hsnd).
   - apply E_conv with (ty_subst1 (com A r r' a (fst t) (fst b)) (ty_dsubst1 r' B));
       [| exact (TE_sym _ _ _ _ HBe)].
     apply E_sym, com_sigma_snd; assumption.

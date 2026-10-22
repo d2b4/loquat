@@ -37,27 +37,26 @@ Import ListNotations.
 (** A computable substitution for a context extended by [A'] is one for
     the context extended by a type [A] equal to it. *)
 Lemma osub_binder phi Gamma A A' rho tau Delta :
-  wf_ty phi Gamma A -> wf_ty phi Gamma A' -> ty_eq phi Gamma A' A -> sat rho phi ->
+  ty_eq phi Gamma A' A -> sat rho phi ->
   osub tau (dctx rho (A' :: Gamma)) Delta -> osub tau (dctx rho (A :: Gamma)) Delta.
 Proof.
-  intros HA HA' E Hs Hos; pose proof (osub_tail _ _ _ _ Hos) as Hos'.
+  intros E Hs Hos; pose proof (osub_tail _ _ _ _ Hos) as Hos'.
   destruct Hos as [HD H]; split; [exact HD |]; intros n C Hn; cbn [map] in Hn.
   inversion Hn as [? ? | ? ? C' ? Hm]; subst.
   - pose proof (H _ _ (in_here _ _)) as H0; rewrite ty_subst_ren in H0 |- *.
     pose proof (osub_ok _ _ _ Hos') as Hok.
-    exact (ocomp_conv _ _ _ _ HD (wf_ty_os _ _ _ _ _ Hs Hok HD _ HA')
-             (wf_ty_os _ _ _ _ _ Hs Hok HD _ HA) (ty_eq_os _ _ _ _ _ Hs Hok HD _ _ E) H0).
+    exact (ocomp_conv _ _ _ _ HD (ty_eq_os _ _ _ _ _ Hs Hok HD _ _ E) H0).
   - exact (H _ _ (in_there _ _ _ _ Hm)).
 Qed.
 
 (** The computability of a type under a binder passes to a binder of an
     equal type. *)
 Lemma ofund_ty_binder phi Gamma A A' B :
-  wf_ty phi Gamma A -> wf_ty phi Gamma A' -> ty_eq phi Gamma A' A ->
+  ty_eq phi Gamma A' A ->
   ofund_ty phi (A :: Gamma) B -> ofund_ty phi (A' :: Gamma) B.
 Proof.
-  intros HA HA' E H rho tau Delta Hs Hos.
-  exact (H _ _ _ Hs (osub_binder _ _ _ _ _ _ _ HA HA' E Hs Hos)).
+  intros E H rho tau Delta Hs Hos.
+  exact (H _ _ _ Hs (osub_binder _ _ _ _ _ _ _ E Hs Hos)).
 Qed.
 
 (** * The parts of a family *)
@@ -142,11 +141,11 @@ Proof.
   split; intros H.
   - destruct (ofund_ty_pi_parts _ _ _ _ H) as [H1 H2].
     apply ofund_ty_pi; [exact HA' | exact HB'' | now apply IA |].
-    apply (ofund_ty_binder _ _ A); [exact HA | exact HA' | exact (TE_sym _ _ _ _ EA) |].
+    apply (ofund_ty_binder _ _ A); [exact (TE_sym _ _ _ _ EA) |].
     now apply IB.
   - destruct (ofund_ty_pi_parts _ _ _ _ H) as [H1 H2].
     apply ofund_ty_pi; [exact HA | exact HB | now apply IA |].
-    apply IB, (ofund_ty_binder _ _ A'); [exact HA' | exact HA | exact EA | exact H2].
+    apply IB, (ofund_ty_binder _ _ A'); [exact EA | exact H2].
 Qed.
 
 Theorem ofund_ty_sigma_eq phi Gamma A A' B B' :
@@ -162,11 +161,11 @@ Proof.
   split; intros H.
   - destruct (ofund_ty_sigma_parts _ _ _ _ H) as [H1 H2].
     apply ofund_ty_sigma; [exact HA' | exact HB'' | now apply IA |].
-    apply (ofund_ty_binder _ _ A); [exact HA | exact HA' | exact (TE_sym _ _ _ _ EA) |].
+    apply (ofund_ty_binder _ _ A); [exact (TE_sym _ _ _ _ EA) |].
     now apply IB.
   - destruct (ofund_ty_sigma_parts _ _ _ _ H) as [H1 H2].
     apply ofund_ty_sigma; [exact HA | exact HB | now apply IA |].
-    apply IB, (ofund_ty_binder _ _ A'); [exact HA' | exact HA | exact EA | exact H2].
+    apply IB, (ofund_ty_binder _ _ A'); [exact EA | exact H2].
 Qed.
 
 (** * Examples *)

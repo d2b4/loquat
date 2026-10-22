@@ -205,13 +205,12 @@ Proof.
   assert (Hfun : ocomp Gamma (TPi T (ty_ren S B)) (equiv_fun f))
     by (unfold equiv in Hfc; exact (proj1 (ocomp_proj _ _ _ _ Hfc))).
   destruct (glue_to_fiber_parts [] Gamma a T f B g v Hw Ha (ocomp_typed _ _ _ Hg)
-    (ocomp_typed _ _ _ Hv) Ev) as (_ & HP & HgT & Hp).
+    (ocomp_typed _ _ _ Hv) Ev) as (_ & _ & _ & Hp).
   destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (_ & _ & Hf).
   unfold glue_to_fiber; apply ocomp_pair;
     [exact (ocompty_hfiber _ _ _ _ _ HTc HB0 Hfun Hv) | exact (ocomp_glue_face _ _ _ _ _ _ Hg Ha) |].
   rewrite hfiber_path_ty.
-  pose proof (wf_ty_subst1 _ _ _ _ _ HG HP HgT) as HwP; rewrite hfiber_path_ty in HwP.
-  apply (ocomp_plam _ _ _ _ _ HG HwP Hp); intros rho r.
+  apply (ocomp_plam _ _ _ _ _ HG Hp); intros rho r.
   rewrite ty_dsubst_dscons_dshift; unfold tm_dshift; rewrite tm_dsubst_dscons_dshift.
   split; [exact (HB rho) |].
   exact (ocomp_dsubst rho _ _ _ (ocomp_unglue_any _ _ _ _ _ _ HA Hg Hf)).

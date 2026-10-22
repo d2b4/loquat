@@ -76,8 +76,7 @@ Proof.
   pose proof (proj2 (ocompty_wf _ _ (ocompty_dsubst theta _ _ HA))) as HwG.
   cbn [ty_dsubst] in HwG.
   apply ocomp_conv with (ty_dsubst theta T);
-    [exact (wf_ty_wf_ctx _ _ _ HwG) | exact (proj2 (ocompty_wf _ _ (proj1 (HT theta Ha)))) |
-     exact HwG | exact (TE_sym _ _ _ _ (TE_glue_face _ _ _ _ _ _ HwG Ha)) |].
+    [exact (wf_ty_wf_ctx _ _ _ HwG) | exact (TE_sym _ _ _ _ (TE_glue_face _ _ _ _ _ _ HwG Ha)) |].
   rewrite <- dctx_dshift, dctx_comp; fold nu.
   rewrite Eth, Etm, tm_dsubst_fill, fill_dsubst1.
   pose proof (kan_ok_dsubst nu _ _ _ _ _ _ _ _ (kan_ok_glue_line _ _ _ _ _ _ _ _ _ _ _ Hk)) as Hkn.

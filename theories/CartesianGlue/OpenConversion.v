@@ -15,17 +15,19 @@
     p. 13). At Glue types: a Glue type whose cofibration holds is
     converted through its [T]; two others through Huber's Gl-E
     (Injectivity.v's [glue_eq]), with the annotations of [unglue] moved
-    along it (OpenGlue.v). Departure from C1c's: conversion asks both types to be
-    well formed, since a Glue type's equality with its [T] asks it, and
-    C2 has no lemma that an equality of types presupposes them.
+    along it (OpenGlue.v). The induction carries both types well
+    formed, since a Glue type's equality with its [T] asks it; the
+    theorem takes them from the equality, by Presupposition.v.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenGlue, Stdlib.
+    Dependencies: CartesianGlue.OpenGlue, CartesianGlue.Presupposition,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianGlue Require Export OpenGlue.
+From Loquat.CartesianGlue Require Import Presupposition.
 Import ListNotations.
 
 (** * Conversion *)
@@ -132,9 +134,11 @@ Qed.
 
 (** Invariance under judgmental equality of types. *)
 Theorem ocomp_conv Gamma A B u :
-  wf_ctx [] Gamma -> wf_ty [] Gamma A -> wf_ty [] Gamma B ->
-  ty_eq [] Gamma A B -> ocomp Gamma A u -> ocomp Gamma B u.
-Proof. apply ocomp_conv_n with (n := S (ty_size A + ty_size B)); lia. Qed.
+  wf_ctx [] Gamma -> ty_eq [] Gamma A B -> ocomp Gamma A u -> ocomp Gamma B u.
+Proof.
+  intros HG HAB; destruct (ty_eq_wf_ty _ _ _ _ HAB) as [HwA HwB].
+  apply ocomp_conv_n with (n := S (ty_size A + ty_size B)); [lia | assumption..].
+Qed.
 
 (** * Judgmental equality *)
 
@@ -199,8 +203,7 @@ Proof.
                   (ty_subst1 (fst (tm_dsubst rho u)) (ty_dsubst rho B))
                   (ty_subst1 (fst (tm_dsubst rho v)) (ty_dsubst rho B))).
     { apply HF3; [exact H1 | exact Hf | eapply E_fst; exact Huv']. }
-    apply (ocomp_conv _ _ _ _ HG' (proj2 (ocompty_wf _ _ (HF2 _ H1)))
-             (proj2 (ocompty_wf _ _ (HF2 _ Hf))) E).
+    apply (ocomp_conv _ _ _ _ HG' E).
     apply (IH (ty_subst1 (fst (tm_dsubst rho u)) (ty_dsubst rho B)))
       with (snd (tm_dsubst rho u)).
     + rewrite ty_size_subst1, ty_size_dsubst; cbn [ty_size]; lia.

@@ -210,8 +210,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and of a normal `glue` under the cofibration are left as given, since
   C2's types have no systems (`NormalForms.v`'s header); whether
   normal forms should show them normal is open. (n3) landed
-  2026-10-22; its conversion asks both types well formed, as C2 has
-  no presupposition yet (n9 may drop the hypotheses), and a type's
+  2026-10-22; its conversion asked both types well formed until C2
+  had presupposition (the premises dropped 2026-10-22), and a type's
   normal type has a shape below its own (`ReflectionTypes.v`). (n4)
   landed 2026-10-22. (n5), judgments at a unifier and normal systems,
   landed 2026-10-22. (n6a), the premises of `com` and the typing of
@@ -245,13 +245,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Left: (n10b) its cases for path and Glue types, systems and
   absurdity; (n10c) the fundamental lemma; (n10d) normalization, at
   the identity and by normal trees.
-- 2026-10-22: pitfall. C1c's files of C2's Norm mostly compile over
-  C2 unchanged, but C2's `ocomp_conv` also asks both types well
-  formed (no presupposition yet), so each use needs them, usually
-  from `ocompty_wf` of a computable type at hand (`OpenKanSigma.v`).
-  In a `rewrite <- (lemma a)` whose right side is the variable `a`,
-  every `a` in the goal is rewritten; state the instance with
-  `pose proof` instead (`ComGlueTyping.v`'s `entails_all_shift`).
+- 2026-10-22: pitfall. In a `rewrite <- (lemma a)` whose right side
+  is the variable `a`, every `a` in the goal is rewritten; state the
+  instance with `pose proof` instead (`ComGlueTyping.v`'s
+  `entails_all_shift`).
 - 2026-10-22: pitfall. In C2, `injection` of an equation between two
   `hfiber`s, or `cbn [ty_subst]` after unfolding `ty_subst1`, reduces
   the path component into its parts, so the component no longer
