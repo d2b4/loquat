@@ -1,0 +1,236 @@
+(** The equations that unfold the relations of C2's model
+    (Model.v), type former by type former, with a face of a Glue type
+    on either side of an equality of types, and examples.
+
+    Source: Written here, following C1c's Model.v (CartesianPiSigma),
+    whose unfolding equations these extend with those of Glue types,
+    and through it Huber, Canonicity for Cubical Type Theory, arXiv
+    1607.04156v2, §3 (pp. 6–8): the rules Gl-C and Gl-E (p. 7) and
+    the case Gl-C of elements (p. 8), with the departures that
+    Model.v's header lists.
+
+    System: CartesianGlue. Layer: semantic metatheory.
+    Dependencies: CartesianGlue.Model, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List Lia.
+From Loquat.CartesianInterval Require Decision InstanceLaws.
+From Loquat.CartesianGlue Require Export Model.
+Import ListNotations.
+
+Ltac teq_fold :=
+  match goal with |- exists n, ?x = S n /\ _ => exists (pred x); split; [cbn [ty_msize]; lia |] end.
+
+Ltac size_le := cbn [ty_msize] in *; rewrite ?ty_msize_subst1, ?ty_msize_dsubst1, ?ty_msize_equiv in *; lia.
+
+(** * Unfolding *)
+
+(** A face, on the left or on the right. *)
+Lemma teq_face_l a T f B A' :
+  sat dvar a ->
+  teq (TGlue a T f B) A' <-> teq B B /\ sty (equiv T B) f f /\ teq T A'.
+Proof.
+  intros Ha; rewrite teq_unfold; cbn [teqn]; rewrite (face_glue _ _ _ _ Ha).
+  split.
+  - intros (n & En & HB & Hf & HT); split; [| split].
+    + apply (teq_of _ _ _ HB); size_le.
+    + apply (sty_of _ _ _ _ Hf); size_le.
+    + apply (teq_of _ _ _ HT); size_le.
+  - intros (HB & Hf & HT); teq_fold; split; [| split].
+    + apply (teqn_of _ _ _ HB); size_le.
+    + apply (stmn_of _ _ _ _ Hf); size_le.
+    + apply (teqn_of _ _ _ HT); size_le.
+Qed.
+
+Lemma teq_face_r A a' T' f' B' :
+  face A = None -> sat dvar a' ->
+  teq A (TGlue a' T' f' B') <-> teq B' B' /\ sty (equiv T' B') f' f' /\ teq A T'.
+Proof.
+  intros HA Ha; rewrite teq_unfold; cbn [teqn]; rewrite HA, (face_glue _ _ _ _ Ha).
+  split.
+  - intros (n & En & HB & Hf & HT); split; [| split].
+    + apply (teq_of _ _ _ HB); size_le.
+    + apply (sty_of _ _ _ _ Hf); size_le.
+    + apply (teq_of _ _ _ HT); size_le.
+  - intros (HB & Hf & HT); teq_fold; split; [| split].
+    + apply (teqn_of _ _ _ HB); size_le.
+    + apply (stmn_of _ _ _ _ Hf); size_le.
+    + apply (teqn_of _ _ _ HT); size_le.
+Qed.
+
+Lemma teq_bool : teq TBool TBool.
+Proof. exact I. Qed.
+
+Lemma teq_pi A B A' B' :
+  teq (TPi A B) (TPi A' B') <->
+  teq A A' /\
+  forall u u', sty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B').
+Proof.
+  rewrite teq_unfold; cbn [teqn face].
+  split.
+  - intros (n & En & HA & HB); split.
+    + apply (teq_of _ _ _ HA); size_le.
+    + intros u u' Hu; eapply teq_of;
+        [apply HB; eapply stmn_of; [exact Hu | size_le] | size_le].
+  - intros [HA HB]; teq_fold; split.
+    + apply (teqn_of _ _ _ HA); size_le.
+    + intros u u' Hu; eapply teqn_of;
+        [apply HB; eapply sty_of; [exact Hu | size_le] | size_le].
+Qed.
+
+Lemma teq_sigma A B A' B' :
+  teq (TSigma A B) (TSigma A' B') <->
+  teq A A' /\
+  forall u u', sty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B').
+Proof.
+  rewrite teq_unfold; cbn [teqn face].
+  split.
+  - intros (n & En & HA & HB); split.
+    + apply (teq_of _ _ _ HA); size_le.
+    + intros u u' Hu; eapply teq_of;
+        [apply HB; eapply stmn_of; [exact Hu | size_le] | size_le].
+  - intros [HA HB]; teq_fold; split.
+    + apply (teqn_of _ _ _ HA); size_le.
+    + intros u u' Hu; eapply teqn_of;
+        [apply HB; eapply sty_of; [exact Hu | size_le] | size_le].
+Qed.
+
+Lemma teq_path A a0 a1 A' a0' a1' :
+  teq (TPath A a0 a1) (TPath A' a0' a1') <->
+  (forall z, teq (ty_dsubst1 (bdim z) A) (ty_dsubst1 (bdim z) A')) /\
+  sty (ty_dsubst1 d0 A) a0 a0' /\ sty (ty_dsubst1 d1 A) a1 a1'.
+Proof.
+  rewrite teq_unfold; cbn [teqn face].
+  split.
+  - intros (n & En & HA & H0 & H1); split; [| split].
+    + intros z; apply (teq_of _ _ _ (HA z)); size_le.
+    + apply (sty_of _ _ _ _ H0); size_le.
+    + apply (sty_of _ _ _ _ H1); size_le.
+  - intros (HA & H0 & H1); teq_fold; split; [| split].
+    + intros z; apply (teqn_of _ _ _ (HA z)); size_le.
+    + apply (stmn_of _ _ _ _ H0); size_le.
+    + apply (stmn_of _ _ _ _ H1); size_le.
+Qed.
+
+(** Two Glue types off their cofibrations are equal when their bases
+    are. *)
+Lemma teq_glue a T f B a' T' f' B' :
+  ~ sat dvar a -> ~ sat dvar a' ->
+  teq (TGlue a T f B) (TGlue a' T' f' B') <-> teq B B'.
+Proof.
+  intros Ha Ha'; rewrite teq_unfold; cbn [teqn].
+  rewrite (face_glue_off _ _ _ _ Ha), (face_glue_off _ _ _ _ Ha').
+  split.
+  - intros (n & En & H); apply (teq_of _ _ _ H); size_le.
+  - intros H; teq_fold; apply (teqn_of _ _ _ H); size_le.
+Qed.
+
+Lemma sty_bool t t' :
+  sty TBool t t' <-> exists c, NormalForms.is_bool c /\ whsteps t c /\ whsteps t' c.
+Proof. reflexivity. Qed.
+
+Lemma sty_pi A B t t' :
+  sty (TPi A B) t t' <->
+  forall u u', sty A u u' -> sty (ty_subst1 u B) (app t u) (app t' u').
+Proof.
+  unfold sty at 1; cbn [ty_msize stmn].
+  split; intros H u u' Hu.
+  - eapply sty_of;
+      [apply H; eapply stmn_of; [exact Hu | size_le] | size_le].
+  - eapply stmn_of;
+      [apply H; eapply sty_of; [exact Hu | size_le] | size_le].
+Qed.
+
+Lemma sty_sigma A B t t' :
+  sty (TSigma A B) t t' <->
+  sty A (fst t) (fst t') /\
+  forall u, sty A u (fst t) -> sty (ty_subst1 u B) (snd t) (snd t').
+Proof.
+  unfold sty at 1; cbn [ty_msize stmn].
+  split; intros [H1 H2]; split.
+  - apply (sty_of _ _ _ _ H1); size_le.
+  - intros u Hu; eapply sty_of;
+      [apply H2; eapply stmn_of; [exact Hu | size_le] | size_le].
+  - apply (stmn_of _ _ _ _ H1); size_le.
+  - intros u Hu; eapply stmn_of;
+      [apply H2; eapply sty_of; [exact Hu | size_le] | size_le].
+Qed.
+
+Lemma sty_path A a0 a1 t t' :
+  sty (TPath A a0 a1) t t' <->
+  sty (ty_dsubst1 d0 A) (papp t d0) a0 /\ sty (ty_dsubst1 d0 A) (papp t' d0) a0 /\
+  sty (ty_dsubst1 d1 A) (papp t d1) a1 /\ sty (ty_dsubst1 d1 A) (papp t' d1) a1.
+Proof.
+  unfold sty at 1; cbn [ty_msize stmn].
+  split; intros (H1 & H2 & H3 & H4); repeat split;
+    first [ apply (sty_of _ _ _ _ H1) | apply (sty_of _ _ _ _ H2)
+          | apply (sty_of _ _ _ _ H3) | apply (sty_of _ _ _ _ H4)
+          | apply (stmn_of _ _ _ _ H1) | apply (stmn_of _ _ _ _ H2)
+          | apply (stmn_of _ _ _ _ H3) | apply (stmn_of _ _ _ _ H4) ]; size_le.
+Qed.
+
+(** At a Glue type whose cofibration holds, terms are equal as at its
+    partial type; otherwise, when both reduce to [glue]s whose bases
+    are equal at its base. *)
+Lemma sty_glue_face a T f B t t' :
+  sat dvar a -> sty (TGlue a T f B) t t' <-> sty T t t'.
+Proof.
+  intros Ha; unfold sty at 1; cbn [ty_msize stmn].
+  rewrite (proj2 (InstanceLaws.decide_nil a) Ha).
+  split; intros H; [apply (sty_of _ _ _ _ H) | apply (stmn_of _ _ _ _ H)]; size_le.
+Qed.
+
+Lemma sty_glue a T f B t t' :
+  ~ sat dvar a ->
+  sty (TGlue a T f B) t t' <-> exists u u', glue_red t u /\ glue_red t' u' /\ sty B u u'.
+Proof.
+  intros Ha; unfold sty at 1; cbn [ty_msize stmn].
+  destruct (Decision.decide [] a) eqn:E;
+    [exact (False_ind _ (Ha (proj1 (InstanceLaws.decide_nil a) E))) |].
+  split; intros (u & u' & Hu & Hu' & H); exists u, u'; (split; [exact Hu | split; [exact Hu' |]]);
+    [apply (sty_of _ _ _ _ H) | apply (stmn_of _ _ _ _ H)]; size_le.
+Qed.
+
+(** Equal types without faces have the same head. *)
+Definition same_head (A A' : ty) : Prop :=
+  match A, A' with
+  | TBool, TBool | TPi _ _, TPi _ _ | TSigma _ _, TSigma _ _
+  | TPath _ _ _, TPath _ _ _ | TGlue _ _ _ _, TGlue _ _ _ _ => True
+  | _, _ => False
+  end.
+
+Lemma teq_head A A' : face A = None -> face A' = None -> teq A A' -> same_head A A'.
+Proof.
+  intros HA HA'; rewrite teq_unfold; intros (n & _ & H); cbn [teqn] in H.
+  rewrite HA, HA' in H; destruct A, A'; cbn; tauto.
+Qed.
+
+(** * Examples *)
+
+Example sty_true : sty TBool ttrue ttrue.
+Proof. exists ttrue; repeat split; [now left | apply whs_refl..]. Qed.
+
+(** [true] and [false] are not equal in the model. *)
+Example sty_true_false : ~ sty TBool ttrue tfalse.
+Proof.
+  intros (c & Hc & H1 & H2).
+  assert (E1 := whsteps_nf_unique _ _ _ (whs_refl _) H1 whnf_true).
+  assert (E2 := whsteps_nf_unique _ _ _ (whs_refl _) H2 whnf_false).
+  destruct Hc as [-> | ->]; [discriminate E2 | discriminate E1];
+    auto using whnf_true, whnf_false.
+Qed.
+
+(** [glue (0 = 1 ↦ abort)(true)] is equal to itself at the Glue type
+    on [0 = 1], by its base; on [1 = 1], [true] is equal to itself at
+    the Glue type of [bool] as at [bool]. *)
+Example sty_glue_true : sty glue_bot glue_true glue_true.
+Proof.
+  apply sty_glue; [exact sat_cbot |].
+  assert (H : glue_red glue_true ttrue) by (exists cbot, abort; split; [exact sat_cbot | apply whs_refl]).
+  exists ttrue, ttrue; split; [exact H | split; [exact H | exact sty_true]].
+Qed.
+
+Example sty_glue_ctop : sty (TGlue ctop TBool abort TBool) ttrue ttrue.
+Proof. apply sty_glue_face; [exact sat_ctop | exact sty_true]. Qed.

@@ -210,11 +210,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and that no neutral form is typed without variables of terms, a
   technique C1c did not use (its batch adds a line to the map's
   "Experiments"). (c1), the untyped reduction with the rules of Glue
-  (`ModelReduction.v`), landed 2026-10-22. Left: (c2) the model's
-  relations (`Model.v`, `ModelPer.v`), where the equality of types
-  must read a Glue type whose cofibration holds as its partial type on
-  either side, so its fuel must bound both sides or the types be first
-  reduced; (c3) the reducts and Kan composition in the model, `com_glue`
+  (`ModelReduction.v`), landed 2026-10-22; (c2a) the relations
+  (`Model.v`, `ModelUnfold.v`), landed 2026-10-22: a Glue type whose cofibration holds
+  reads as its partial type on either side, keeping its base and
+  equivalence, and the fuel of `teq` bounds both sides. C1c's model
+  `ty_size` is C2's `ty_msize` there, since NormalForms.v's `ty_size`
+  is another measure (rename it when adapting C1c's model files), and
+  `is_bool` is `NormalForms.is_bool`. Left: (c2b)
+  their closure under reduction and their PER and transport properties
+  (`ModelPer.v`), where the induction for `core` must cover a face
+  unfolded on the right, so it runs on the sum of the two sides'
+  sizes or quantifies over the right side; (c3) the reducts and Kan composition in the model, `com_glue`
   included (`ModelReducts.v`, `ModelCom.v`); (c4) closing and validity
   (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
   consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity

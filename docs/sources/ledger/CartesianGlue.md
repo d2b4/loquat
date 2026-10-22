@@ -77,6 +77,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v` |
 | `CartesianGlue/OpenFundamental.v` | written | C1c's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28) |
 | `CartesianGlue/ModelReduction.v` | written | C1c's `ModelReduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4) |
+| `CartesianGlue/Model.v` | written | C1c's `Model.v`; Huber, arXiv 1607.04156v2, §2 (p. 3) and §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7) |
+| `CartesianGlue/ModelUnfold.v` | written | C1c's `Model.v`, its unfolding equations; Huber, arXiv 1607.04156v2, §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, case Gl-C of elements on p. 8) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
