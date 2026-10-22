@@ -99,10 +99,6 @@ Qed.
 
 (** * β *)
 
-(** The stage of an instance at [r] is the stage extended by [r]'s value. *)
-Lemma seq_dsubst1 delta r : seq (dscons (dsubst delta r) delta) (dcomp delta (dscons r dvar)).
-Proof. intros [|n]; reflexivity. Qed.
-
 Theorem csem_path_beta phi Gamma A a0 a1 t r :
   csem_has_ty phi Gamma (plam t) (TPath A a0 a1) ->
   csem_tm_eq phi Gamma (papp (plam t) r) (tm_dsubst1 r t) (ty_dsubst1 r A).

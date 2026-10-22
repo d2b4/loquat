@@ -553,27 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Laws that mention only `CartesianInterval`'s notions are still
-  proved in system files of section 7, two of them restating a law of
-  `CartesianInterval/Stages.v`: C1b's `seq_dvar_l`
-  (`CartesianPaths/VcomNatural.v`) is `dcomp_id_l`, and C1c's
-  `seq_dscons_dshift` (`CartesianPiSigma/NbeSemPath.v`) is
-  `dshift_seq`. The others are entailment laws (C1b's `cof_le_cut`,
-  `entails_or_r` and `entails_or_l` in `TypeSplit.v`, `cof_le_mid` in
-  `SplitCheck.v`, `entails_unshift` in `CheckerComplete.v`; C1c's
-  `cof_le_swap` and `cof_le_swap_shift` in `Presupposition.v`), laws of
-  instances (C1b's `sat_refine` in `NbeNatural.v` and
-  `sat_entails_nil` in `GluingComBool.v`), laws of stages (C1b's
-  `dcomp_subst_seq` in `EvalSubst.v`; C1c's `seq_dsubst1` in
-  `NbeSemPathLam.v` and `seq_line` in `NbeNePath.v`), of the cube model
-  (C1c's `sat_cbot`, `sat_ctop` in `ModelReduction.v` and `sat_dec` in
-  `ModelReducts.v`), and of substitution (C1b's `csubst_dscons_cshift`
-  in `VcomLaws.v`; C1c's `dsubst_shift_dim` and `csubst_shift2` in
-  `ModelReducts.v`). Fixing it lets C2 to C4 find each law in the
-  library, beside `InstanceLaws.v`, instead of restating it. C1c's
-  remaining cofibration rules (r9b, composition) build on the laws of
-  instances and stages. Fix: replace the two restatements by the
-  library's laws, then move each other lemma to the `CartesianInterval`
-  file of its subject (`Stability.v`, `InstanceLaws.v`, `Stages.v`,
-  `Semantics.v`, `Syntax.v`), minding the names C1b shadows.

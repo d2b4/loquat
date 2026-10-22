@@ -38,9 +38,6 @@ Import ListNotations.
 
 (** * Faces *)
 
-Lemma sat_entails_nil theta a : Semantics.sat theta a -> entails [] (csubst theta a).
-Proof. intros H; apply entails_complete; intros sigma _; apply sat_csubst, sat_mono, H. Qed.
-
 (** Under a face of [α], weakened by the direction of composition, the
     face's unifier, which leaves the direction alone, is entailed. *)
 Lemma face_unifier_shift a e :

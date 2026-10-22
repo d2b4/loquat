@@ -19,13 +19,13 @@
       points 0 and 1 (C1b's [Model.v] reads [com] in [bool] alike).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Examples, CartesianInterval.Semantics,
+    Dependencies: CartesianPiSigma.Examples, CartesianInterval.Valuations,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Export Semantics.
+From Loquat.CartesianInterval Require Export Valuations.
 From Loquat.CartesianPiSigma Require Export Examples.
 Import ListNotations.
 
@@ -137,12 +137,6 @@ Lemma whsteps_papp t t' r : whsteps t t' -> whsteps (papp t r) (papp t' r).
 Proof. induction 1; eauto using whsteps, whstep. Qed.
 
 (** * Examples *)
-
-Lemma sat_cbot : ~ sat dvar cbot.
-Proof. discriminate. Qed.
-
-Lemma sat_ctop : sat dvar ctop.
-Proof. reflexivity. Qed.
 
 (** [if true then false else true] reduces to [false]. *)
 Example whsteps_if_true : whsteps (tif TBool ttrue tfalse ttrue) tfalse.

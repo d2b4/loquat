@@ -14,8 +14,8 @@
     Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for a
     context of dimension names before Theorem 4.3 (pp. 16–17), as
     Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v,
-    NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v and VcomTyping.v
-    (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v
+    NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v
+    and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v
     and NbeSemSplit.v (CartesianPiSigma), so that each law is stated
     once. The name [sat] is also that of satisfaction in the cube model
     (Semantics.v), which this file qualifies.
@@ -58,6 +58,9 @@ Proof.
   rewrite decide_nil, Semantics.sat_csubst. apply Semantics.sat_ext; intros n; apply dsubst_id.
 Qed.
 
+Lemma sat_entails_nil theta a : Semantics.sat theta a -> entails [] (csubst theta a).
+Proof. intros H; apply entails_complete; intros sigma _; apply Semantics.sat_csubst, Semantics.sat_mono, H. Qed.
+
 (** Cofibrations true at the same points are decided alike. *)
 Lemma decide_iff a a' :
   (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> decide [] a = decide [] a'.
@@ -79,6 +82,13 @@ Proof. intros H c' Hc; apply H; right; exact Hc. Qed.
 
 Lemma sat_seq rho rho' phi : seq rho rho' -> sat rho phi -> sat rho' phi.
 Proof. intros E H c Hc. rewrite <- (csubst_seq _ _ c E). apply H, Hc. Qed.
+
+Lemma sat_refine phi delta sigma tau :
+  sat (dcomp sigma delta) phi -> sat (dcomp (dcomp tau sigma) delta) phi.
+Proof.
+  intros H; eapply sat_seq; [apply seq_sym, dcomp_assoc |].
+  exact (sat_comp _ _ _ H).
+Qed.
 
 Lemma sat_unshift rho r phi :
   sat (dscons r rho) (cshift_ctx phi) -> sat rho phi.

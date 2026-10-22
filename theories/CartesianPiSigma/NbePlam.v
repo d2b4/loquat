@@ -144,7 +144,7 @@ Proof.
     (csim_papp _ _ _ (fun m => eval_dsubst_sim m u dshift (cat rs m) (dscons r ds))) _).
   refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) (comp_eq_refl a)
     (comp_eq_papp _ _ r (comp_eq_trans _ _ _ (comp_eq_eval_shift _ _ _ _ G')
-       (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_dscons_dshift r ds)))))
+       (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r ds)))))
     Ra (creg_papp _ _ (creg_eval _ _ _ Gs)) Q).
 Qed.
 

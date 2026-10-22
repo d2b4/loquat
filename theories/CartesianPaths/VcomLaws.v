@@ -30,12 +30,6 @@ Proof.
   rewrite (H e (or_introl eq_refl)), IH; auto.
 Qed.
 
-Lemma csubst_dscons_cshift r a : csubst (dscons r dvar) (cshift a) = a.
-Proof.
-  unfold cshift; rewrite csubst_comp; transitivity (csubst dvar a); [| apply csubst_id].
-  apply csubst_ext; intros n; reflexivity.
-Qed.
-
 (** A face's unifier makes the cofibration hold. *)
 Lemma face_tube a e :
   In e (faces a) -> decide [] (csubst (dup (face_mgu e)) (cshift a)) = true.

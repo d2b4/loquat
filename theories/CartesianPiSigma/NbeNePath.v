@@ -73,10 +73,6 @@ Proof.
     apply (proj1 (proj2 (proj2 (fuel_mono m m (le_n m))))); assumption.
 Qed.
 
-Lemma seq_line tau sigma delta r r' : dsubst tau r = r' ->
-  seq (dscons r' (dcomp (dcomp tau sigma) delta)) (dcomp tau (dscons r (dcomp sigma delta))).
-Proof. intros E [| n]; [exact (eq_sym E) | exact (dcomp_assoc tau sigma delta n)]. Qed.
-
 (** * Path applications of neutral paths *)
 
 (** At a dimension variable, a neutral path reads the neutral applied

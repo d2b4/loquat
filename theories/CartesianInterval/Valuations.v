@@ -150,3 +150,17 @@ Lemma scof_cons_shift phi a z rho :
 Proof.
   intros Ha H; apply scof_cons; [now apply sat_shift_bcons | now apply scof_shift].
 Qed.
+
+(** * Satisfaction decided *)
+
+Lemma sat_dec sigma a : sat sigma a \/ ~ sat sigma a.
+Proof.
+  destruct (satb sigma a) eqn:E; [left; apply satb_spec, E |].
+  right; intros H; apply satb_spec in H; congruence.
+Qed.
+
+Lemma sat_cbot : ~ sat dvar cbot.
+Proof. discriminate. Qed.
+
+Lemma sat_ctop : sat dvar ctop.
+Proof. reflexivity. Qed.

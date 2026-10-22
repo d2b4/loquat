@@ -57,12 +57,6 @@ Qed.
 
 (** * Inconsistent cofibrations *)
 
-Lemma entails_unshift phi : entails (cshift_ctx phi) cbot -> entails phi cbot.
-Proof.
-  intros H; pose proof (entails_subst _ _ H (dscons d0 dvar)) as H'.
-  rewrite cshift_ctx_dsubst1 in H'; exact H'.
-Qed.
-
 Lemma tm_eq_absurd phi Gamma t u A :
   entails phi cbot -> has_ty phi Gamma t A -> has_ty phi Gamma u A -> tm_eq phi Gamma t u A.
 Proof.

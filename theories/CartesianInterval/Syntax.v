@@ -229,3 +229,22 @@ Proof.
   destruct n as [|n]; simpl; try reflexivity.
   now destruct (sigma n).
 Qed.
+
+(** * Shifts undone *)
+
+Lemma csubst_dscons_cshift r a : csubst (dscons r dvar) (cshift a) = a.
+Proof.
+  unfold cshift; rewrite csubst_comp; transitivity (csubst dvar a); [| apply csubst_id].
+  apply csubst_ext; intros n; reflexivity.
+Qed.
+
+Lemma dsubst_shift_dim e r : dsubst (dscons e dvar) (dshift_dim r) = r.
+Proof. now destruct r. Qed.
+
+(** Two shifts undone by instances of the variables they skip. *)
+Lemma csubst_shift2 r' e a :
+  csubst (dscons r' dvar) (csubst (dup (dscons e dvar)) (cshift (cshift a))) = a.
+Proof.
+  unfold cshift; rewrite !csubst_comp.
+  rewrite (csubst_ext _ dvar); [apply csubst_id | reflexivity].
+Qed.

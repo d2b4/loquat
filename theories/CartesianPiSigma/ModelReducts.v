@@ -24,16 +24,6 @@ Import ListNotations.
 
 (** * Cofibrations at a point *)
 
-Lemma sat_dec sigma a : sat sigma a \/ ~ sat sigma a.
-Proof.
-  revert sigma; induction a as [r s | a IHa b IHb | a IHa]; intros sigma; simpl.
-  - destruct (dim_eqb (dsubst sigma r) (dsubst sigma s)) eqn:E;
-      [left; now apply dim_eqb_spec | right; intros H; apply dim_eqb_spec in H;
-       rewrite H in E; discriminate].
-  - destruct (IHa sigma), (IHb sigma); tauto.
-  - apply IHa.
-Qed.
-
 (** * The instances of the reducts of [com] *)
 
 (** Applying the reduct of [com] in a Π type to [u]. *)
@@ -56,18 +46,6 @@ Proof.
   rewrite !tm_subst_id; unfold ty_subst1; cbn [scons]; f_equal.
   apply ty_subst_ext; intros [|n]; [exact EF | reflexivity].
 Qed.
-
-(** The endpoints of the reduct of [com] in a path type, when its
-    cofibration fails. *)
-Lemma csubst_shift2 r' e a :
-  csubst (dscons r' dvar) (csubst (dup (dscons e dvar)) (cshift (cshift a))) = a.
-Proof.
-  unfold cshift; rewrite !csubst_comp.
-  rewrite (csubst_ext _ dvar); [apply csubst_id | reflexivity].
-Qed.
-
-Lemma dsubst_shift_dim e r : dsubst (dscons e dvar) (dshift_dim r) = r.
-Proof. now destruct r. Qed.
 
 Lemma whsteps_com_path0 A a0 a1 r r' a t b :
   ~ sat dvar a ->

@@ -37,24 +37,6 @@ Fixpoint ty_split (phi : list cof) (a : cof) (A : ty) (b : cof) (B : ty) : ty :=
 
 (** * Cofibrations *)
 
-Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
-Proof. intros Ha c [<- | Hc]; [exact Ha | now apply E_hyp]. Qed.
-
-(** Of [a ∨ b], if one side is inconsistent the other holds. *)
-Lemma entails_or_r phi a b :
-  entails phi (cor a b) -> entails (a :: phi) cbot -> entails phi b.
-Proof.
-  intros Hab Ha; apply (E_or_elim _ a b); [| now apply E_hyp; left | exact Hab].
-  now apply Entailment.E_absurd.
-Qed.
-
-Lemma entails_or_l phi a b :
-  entails phi (cor a b) -> entails (b :: phi) cbot -> entails phi a.
-Proof.
-  intros Hab Hb; apply (E_or_elim _ a b); [now apply E_hyp; left | | exact Hab].
-  now apply Entailment.E_absurd.
-Qed.
-
 (** A side whose cofibration holds is a type of the context. *)
 Lemma side_cut phi Gamma a A C :
   entails phi a -> wf_ty (a :: phi) Gamma A -> ty_eq (a :: phi) Gamma A C ->

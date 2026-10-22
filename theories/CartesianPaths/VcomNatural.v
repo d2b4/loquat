@@ -79,9 +79,6 @@ Proof.
   rewrite Hn in Hq. destruct (v k''); simpl in Hq; [now subst | contradiction].
 Qed.
 
-Lemma seq_dvar_l k : seq (dcomp dvar k) k.
-Proof. intros n; apply dsubst_id. Qed.
-
 (** * Naturality of composition *)
 
 Lemma vcom_nat s T r r' a t b tau :
@@ -119,7 +116,7 @@ Proof.
            assert (E2 := Hab tau Ha'); rewrite E1 in E2.
            assert (E3 : b tau = RNf c)
              by (destruct (b tau); simpl in E2; [now subst | contradiction]).
-           assert (Hq := Hb _ _ (seq_dvar_l tau)); rewrite E3 in Hq.
+           assert (Hq := Hb _ _ (dcomp_id_l tau)); rewrite E3 in Hq.
            destruct (b (dcomp dvar tau)); simpl in Hq; [now subst | contradiction].
         -- rewrite Ha'. apply (nat_canon t _ _ _ c Ht Hc Ht0 E).
            intros n; rewrite (com_stage_seq _ tau n). destruct n; reflexivity.

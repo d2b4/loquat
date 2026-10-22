@@ -62,9 +62,6 @@ Qed.
 
 (** * Related substitutions under a dimension binder *)
 
-Lemma seq_dscons_dshift r delta : seq (dcomp (dscons r delta) dshift) delta.
-Proof. intros n; reflexivity. Qed.
-
 Lemma csub_per_dlift Gamma delta tau rho tau' rho' r : cereg rho -> cereg rho' ->
   csub_per Gamma delta tau rho tau' rho' ->
   csub_per (dshift_ctx Gamma) (dscons r delta) (dlift tau) rho (dlift tau') rho'.
@@ -76,9 +73,9 @@ Proof.
   refine (cper_csim _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') _ _ _).
   - intros m; apply eval_dsubst_sim.
   - intros m; apply eval_dsubst_sim.
-  - refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_sym _ _ (seq_dscons_dshift r delta))
-      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_dscons_dshift r delta)))
-      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_dscons_dshift r delta)))
+  - refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta))
+      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta)))
+      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta)))
       (creg_eval _ _ _ G) (creg_eval _ _ _ G') H2).
 Qed.
 

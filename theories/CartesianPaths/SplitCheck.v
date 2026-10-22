@@ -41,9 +41,6 @@ Fixpoint split_ok_b (phi : list cof) (Gamma : list ty) (a : cof) (A : ty) (b : c
 
 (** * Soundness *)
 
-Lemma cof_le_mid phi a b : cof_le (b :: a :: phi) (b :: phi).
-Proof. apply cof_le_incl; intros c [<- | Hc]; [now left | now right; right]. Qed.
-
 (** The consistent side [d] of [c ∨ d] is the glue. *)
 Lemma pick_side phi Gamma c d X Y :
   entails phi d -> entails (c :: phi) cbot ->

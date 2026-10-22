@@ -48,13 +48,6 @@ Proof. apply judg_wf_ctx. Qed.
 
 (** * Moving between cofibrations *)
 
-Lemma cof_le_swap phi a a' : entails (a' :: phi) a -> cof_le (a' :: phi) (a :: phi).
-Proof. intros H c [<- | Hc]; [exact H | apply Entailment.E_hyp; now right]. Qed.
-
-Lemma cof_le_swap_shift phi a a' :
-  entails (a' :: phi) a -> cof_le (cshift a' :: cshift_ctx phi) (cshift a :: cshift_ctx phi).
-Proof. intros H; apply cof_le_swap, (entails_shift _ _ H). Qed.
-
 (** * The body of a path abstraction *)
 
 (** [plam_typed φ Γ t X]: if [t] is a path abstraction, its body has a

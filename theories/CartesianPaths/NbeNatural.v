@@ -62,13 +62,6 @@ Definition nbe_natural (phi : list cof) (Gamma : list ty) (rho : nat -> val)
   (delta : stage) : Prop :=
   forall n A, in_ctx Gamma n A -> natural phi delta (shape_of A) (rho n).
 
-Lemma sat_refine phi delta sigma tau :
-  sat (dcomp sigma delta) phi -> sat (dcomp (dcomp tau sigma) delta) phi.
-Proof.
-  intros H; eapply sat_seq; [apply seq_sym, dcomp_assoc |].
-  exact (sat_comp _ _ _ H).
-Qed.
-
 Lemma natural_vrel phi delta s v w :
   natural phi delta s v -> vrel v w -> natural phi delta s w.
 Proof.

@@ -120,3 +120,18 @@ Proof.
   intros H [| i]; unfold dcomp; simpl; [reflexivity |].
   rewrite dsubst_comp; rewrite <- H; apply dsubst_ext; reflexivity.
 Qed.
+
+(** * Further equalities of composed stages *)
+
+Lemma dcomp_subst_seq sigma sigma' delta tau :
+  seq sigma sigma' ->
+  seq (fun n => dsubst (dcomp sigma delta) (tau n)) (dcomp sigma' (dcomp delta tau)).
+Proof. intros Hs n; unfold dcomp at 2 3; rewrite dsubst_dcomp; apply dsubst_seq, Hs. Qed.
+
+(** The stage of an instance at [r] is the stage extended by [r]'s value. *)
+Lemma seq_dsubst1 delta r : seq (dscons (dsubst delta r) delta) (dcomp delta (dscons r dvar)).
+Proof. intros [|n]; reflexivity. Qed.
+
+Lemma seq_line tau sigma delta r r' : dsubst tau r = r' ->
+  seq (dscons r' (dcomp (dcomp tau sigma) delta)) (dcomp tau (dscons r (dcomp sigma delta))).
+Proof. intros E [| n]; [exact (eq_sym E) | exact (dcomp_assoc tau sigma delta n)]. Qed.

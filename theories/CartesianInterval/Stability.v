@@ -172,3 +172,39 @@ Proof.
   intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
   destruct Hc as [c' [<- Hc']]; apply entails_shift, H, Hc'.
 Qed.
+
+Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
+Proof. intros Ha c [<- | Hc]; [exact Ha | now apply E_hyp]. Qed.
+
+Lemma cof_le_mid phi a b : cof_le (b :: a :: phi) (b :: phi).
+Proof. apply cof_le_incl; intros c [<- | Hc]; [now left | now right; right]. Qed.
+
+Lemma cof_le_swap phi a a' : entails (a' :: phi) a -> cof_le (a' :: phi) (a :: phi).
+Proof. intros H c [<- | Hc]; [exact H | apply Entailment.E_hyp; now right]. Qed.
+
+Lemma cof_le_swap_shift phi a a' :
+  entails (a' :: phi) a -> cof_le (cshift a' :: cshift_ctx phi) (cshift a :: cshift_ctx phi).
+Proof. intros H; apply cof_le_swap, (entails_shift _ _ H). Qed.
+
+(** * Inconsistent hypotheses *)
+
+(** Of [a ∨ b], if one side is inconsistent the other holds. *)
+Lemma entails_or_r phi a b :
+  entails phi (cor a b) -> entails (a :: phi) cbot -> entails phi b.
+Proof.
+  intros Hab Ha; apply (E_or_elim _ a b); [| now apply E_hyp; left | exact Hab].
+  now apply Entailment.E_absurd.
+Qed.
+
+Lemma entails_or_l phi a b :
+  entails phi (cor a b) -> entails (b :: phi) cbot -> entails phi a.
+Proof.
+  intros Hab Hb; apply (E_or_elim _ a b); [now apply E_hyp; left | | exact Hab].
+  now apply Entailment.E_absurd.
+Qed.
+
+Lemma entails_unshift phi : entails (cshift_ctx phi) cbot -> entails phi cbot.
+Proof.
+  intros H; pose proof (entails_subst _ _ H (dscons d0 dvar)) as H'.
+  rewrite cshift_ctx_dsubst1 in H'; exact H'.
+Qed.
