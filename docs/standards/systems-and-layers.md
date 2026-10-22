@@ -126,7 +126,7 @@ two together.
 | `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, and D1 to D5 with D2-W |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, and C1a to C1c with C1b-SNe |
 
 `LibCert` holds the certificates of the map's columns, a `Decider`
 for Dec (owner request of 2026-10-22). `Certificates` gives one

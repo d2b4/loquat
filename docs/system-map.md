@@ -21,7 +21,10 @@ Spec, whose examples are checked by compiling, and of `partial` cells
 where they exist; `scripts/check_map.py`, run by `make verify`, fails
 on a `present` cell without a line there, on an entry no audit file
 prints, and on a line for a cell that is neither (owner request of
-2026-10-20). It also warns when a row built from another's files, D4
+2026-10-20). A `present` Dec cell names one certificate of
+`Certificates`, a record of `LibCert` over its system's own judgment,
+whose domain holds any restriction of what it decides; the check
+fails otherwise (owner request of 2026-10-22). It also warns when a row built from another's files, D4
 or D5 from D3, has a cell behind the base row's.
 
 **Notes.** A row's notes, under its section's table, say only what the
@@ -446,6 +449,12 @@ batch adapts code.
   `Evaluation.v`'s header). So typing is decided only for terms whose
   `lam`, pairs, `abort` and systems stand in checking positions
   (decided 2026-10-22 by the batch that wrote the checker).
+- The Dec certificates of this section's rows decide each judgment
+  itself, a proposition, on the domain of well-formed contexts, and of
+  well-formed types for typing; a conversion's inputs carry the
+  derivations of its sides and type. C1c's domain of well-formedness
+  and typing is also its bidirectional fragment (`LibCert`'s
+  `PropDeciders.v`, written 2026-10-22).
 - C2 follows the same paper (§2.11), ledger file `CartesianGlue.md`:
   C1c's rules with those of Glue types, restated over its own terms.
   It is one row, not split into sub-rows, since it adds one type
@@ -575,32 +584,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The meaning of the Dec column is not checked: a `present` Dec cell
-  names its theorems in `audit/cells.txt`, but nothing checks that they
-  decide that system's own typing judgment (owner request of
-  2026-10-22, backlog). Fixing it makes the column's meaning a type,
-  so new rows cannot drift from it; every later `present` Dec cell
-  (C2's, C3's, C4's) builds on it, and the certificates for Cons and
-  Norm (backlog) follow its shape. The fix, wrappers only, with no new
-  proofs: a new library file with
-  `Record Decider {I} (Dom J : I -> Prop) := { decide : I -> bool;
-  decide_correct : forall i, Dom i -> (decide i = true <-> J i) }`,
-  and for the dependent and cubical rows a bundle of one `Decider` per
-  judgment whose `Dom` holds the presuppositions (well-formed context
-  and types); one wrapper definition per `present` Dec cell, built
-  from its existing theorems, and named in `cells.txt`; `Dom` is
-  `True` or a predicate of the system's Spec, named in the map's notes
-  when it is not `True`; `J` is the relation actually decided
-  (NumFuzz's annotated typing, Intrinsic's erasure). Then
-  `scripts/check_map.py` fails on a `present` Dec cell that names no
-  such certificate over its system's own judgment. Left, in parts:
-  (d3) the cubical rows, the `check_map.py` rule, and this entry's
-  removal. Since d2's conversion deciders keep their presuppositions
-  in the index type (`ConvTyIn`, `ConvTmIn`) with `Dom` `True`, the
-  rule accepts as index type only the judgment's plain input or an
-  input record that `LibCert` defines, so that no certificate hides a
-  restriction in an index type the rule does not inspect; C1c's
-  bidirectional fragment shows in `Dom` or in such a record.
 - C2's `Injectivity.v` (`CartesianGlue/`) proves `cof_prime`,
   `cof_prime_nil` and `cof_le_cons_r`, facts of C1a's entailment that
   mention no term; `cof_le_cons_r` generalizes C1a's `cof_le_cut`

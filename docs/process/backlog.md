@@ -236,5 +236,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   cells fit no common shape: Stab about 7 of 24, Safe about 7 of 23,
   Bound none of 7), a signature record per system, an all-columns
   bundle with optional fields (an absent field certifies nothing),
-  and type classes for the new certificates. Left: the Cons and Norm
-  certificates, after the Dec defect is fixed.
+  and type classes for the new certificates. The Dec defect was fixed
+  on 2026-10-22, with its `check_map.py` rule. Left: the Cons and Norm
+  certificates.

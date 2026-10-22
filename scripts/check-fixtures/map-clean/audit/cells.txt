@@ -3,3 +3,5 @@
 STLC Stab Loquat.STLC.Subst.typing_subst
 STLC Safe Loquat.STLC.Safety.progress
 D1 Stab Loquat.MLTT.Stab.wk
+STLC Dec Loquat.STLC.Checker.check_correct Loquat.Certificates.Dec.stlc_dec
+D1 Dec Loquat.Certificates.Dec.D1.deciders

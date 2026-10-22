@@ -21,6 +21,14 @@ MAX_NOTE_LINES = 15
 # A warning names a cell of the base row that is ahead of the row's.
 INHERITS = [("D4", "D3"), ("D5", "D3")]
 PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
+# The certificates of the Dec column (owner request of 2026-10-22): the
+# records of LibCert a certificate's type may have, the input records
+# of LibCert its index type may be, and the rows whose judgment is
+# another directory's.
+CERT_RECORDS = ["Decider", "TypeDeciders", "PropDeciders"]
+CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
+CERT_DIRS = "theories/Certificates"
+JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's
 ORDINALS = ["first", "second", "third", "fourth"]
 
 
@@ -45,6 +53,58 @@ def row_key(line):
         return m.group(1), cells
     m = re.search(r"`([A-Za-z0-9_]+)/`", first)
     return (m.group(1) if m else None), cells
+
+
+def row_dirs(lines):
+    """Each row's directory, the first that its System cell names."""
+    dirs = {}
+    for line in lines:
+        if line.startswith("| "):
+            key, cells = row_key(line)
+            m = re.search(r"`([A-Za-z0-9_]+)/`", cells[1])
+            if key is not None and m:
+                dirs[key] = m.group(1)
+    return dirs
+
+
+def stated_type(text):
+    """The type a definition states: from its first ":" outside
+    brackets to its ":=" or its closing ".", outside brackets."""
+    depth, start = 0, None
+    for i, c in enumerate(text):
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif depth == 0 and start is None and c == ":" and text[i + 1] != "=":
+            start = i + 1
+        elif depth == 0 and start is not None and (
+                text.startswith(":=", i) or (c == "." and text[i + 1:i + 2] in ("", " ", "\n"))):
+            return text[start:i]
+    return None
+
+
+def certificate(root, entry):
+    """The type stated by the certificate [entry] names, with the
+    Import lines of the Module it sits in; None if not found."""
+    parts = entry.split(".")
+    if len(parts) < 4 or parts[:2] != ["Loquat", "Certificates"]:
+        return None
+    path = os.path.join(root, CERT_DIRS, parts[2] + ".v")
+    if not os.path.exists(path):
+        return None
+    text = "\n".join(read_lines(path))
+    modules, name = parts[3:-1], parts[-1]
+    imports = ""
+    for mod in modules:
+        m = re.search(rf"^Module {re.escape(mod)}\.\n(.*?)^End {re.escape(mod)}\.", text, re.S | re.M)
+        if not m:
+            return None
+        text = m.group(1)
+        imports += " ".join(re.findall(r"^Import [^.]*(?:\.[A-Za-z][^.]*)*\.", text, re.M))
+    m = re.search(rf"^Definition {re.escape(name)}\b(.*)", text, re.S | re.M)
+    ty = stated_type(m.group(1)) if m else None
+    return None if ty is None else (" ".join(ty.split()), imports)
 
 
 def map_cells(lines):
@@ -149,12 +209,14 @@ def run(root):
             if m:
                 audited.add(m.group(1))
     named = set()
+    cell_entries = {}
     for line in read_lines(os.path.join(root, CELLS)):
         if line == "" or line.startswith("#"):
             continue
         words = line.split(maxsplit=2)
         key, prop, entries = (words + ["", "", ""])[:3]
         cell = f"{key} {prop}"
+        cell_entries.setdefault(cell, []).extend(entries.split())
         s = state.get(cell, "")
         if s in ("present", "partial"):
             named.add(cell)
@@ -170,6 +232,35 @@ def run(root):
     for cell, s in state.items():
         if s == "present" and not cell.endswith(" Spec") and cell not in named:
             report(f"{cell} is present, but {CELLS} names no audit entry for it")
+
+    # A present Dec cell names one certificate, whose stated type is a
+    # record of LibCert, indexed only by an input record of LibCert,
+    # over its own system's judgment (owner request of 2026-10-22).
+    dirs = row_dirs(lines)
+    for cell, entries in sorted(cell_entries.items()):
+        if not cell.endswith(" Dec") or state.get(cell) != "present":
+            continue
+        certs = [e for e in entries if e.startswith("Loquat.Certificates.")]
+        if len(certs) != 1:
+            report(f"{cell} names {len(certs)} certificates in {CELLS}, not one")
+            continue
+        found = certificate(root, certs[0])
+        if found is None:
+            report(f"{cell}'s certificate {certs[0]} states no type in {CERT_DIRS}")
+            continue
+        ty, imports = found
+        head = ty.split()[0] if ty else ""
+        if head not in CERT_RECORDS:
+            report(f"{cell}'s certificate has type {head}, not a record of LibCert")
+        for idx in re.findall(r"\bI := *\(?([A-Za-z_.@]+)", ty):
+            if idx not in CERT_INPUTS:
+                report(f"{cell}'s certificate is indexed by {idx}, not an input record of LibCert")
+        if re.search(r"@ *(?:\w+\.)*(?:" + "|".join(CERT_RECORDS) + r")\b", ty) or "{|" in ty:
+            report(f"{cell}'s certificate gives its index type with @ or a record pattern")
+        key = cell[:-len(" Dec")]
+        d = JUDGMENT_OF.get(key, dirs.get(key, key))
+        if not re.search(rf"\bLoquat\.{re.escape(d)}\.", ty + " " + imports):
+            report(f"{cell}'s certificate does not name a judgment of {d}")
 
     # Inheriting rows (warnings only).
     rank = {"present": 2, "partial": 1}

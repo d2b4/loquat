@@ -184,6 +184,17 @@ Ended.
   continued, line 16.
   continued, line 17.
 
+## 7. Certificates
+
+| System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C1a. Not a record (`CartesianInterval/`) | present | absent | absent | absent | absent | n/a | present |
+| C1b. A custom index (`CartesianPaths/`) | present | absent | absent | absent | absent | n/a | present |
+| C1c. Another system's judgment (`CartesianPiSigma/`) | present | absent | absent | absent | absent | n/a | present |
+| C2. No such definition (`CartesianGlue/`) | present | absent | absent | absent | absent | n/a | present |
+| C3. Two certificates (`Circle/`) | present | absent | absent | absent | absent | n/a | present |
+| C4. An explicit index (`Universes/`) | present | absent | absent | absent | absent | n/a | present |
+
 ## Coherence defects
 
 None.

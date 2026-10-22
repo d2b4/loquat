@@ -630,3 +630,12 @@ Print Assumptions Loquat.CartesianGlue.Injectivity.pi_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.sigma_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.path_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.glue_eq_inv.
+
+(** * Certificates of the Dec cells *)
+
+From Loquat.Certificates Require DecCubical.
+
+Print Assumptions Loquat.Certificates.DecCubical.c1a_dec.
+Print Assumptions Loquat.Certificates.DecCubical.c1b_deciders.
+Print Assumptions Loquat.Certificates.DecCubical.c1b_sne_deciders.
+Print Assumptions Loquat.Certificates.DecCubical.c1c_deciders.

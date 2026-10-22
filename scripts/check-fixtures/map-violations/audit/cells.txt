@@ -17,3 +17,9 @@ D5 Norm Loquat.MLTTUnivalence.Norm.norm
 D5 Cons Loquat.MLTTUnivalence.Cons.cons
 D5 Bound Loquat.MLTTUnivalence.Bound.bound
 D5 Dec Loquat.MLTTUnivalence.Dec.dec
+C1a Dec Loquat.Certificates.Bad.c1a
+C1b Dec Loquat.Certificates.Bad.c1b
+C1c Dec Loquat.Certificates.Bad.c1c
+C2 Dec Loquat.Certificates.Bad.c2
+C3 Dec Loquat.Certificates.Bad.c3a Loquat.Certificates.Bad.c3b
+C4 Dec Loquat.Certificates.Bad.c4
