@@ -117,3 +117,7 @@ also goes into its standards.
   a definition like `id_bool := lam (var 0)` folded as an argument, so
   a `match goal` on `app (lam (var 0)) _` misses it; match the
   constant itself, or `unfold` it first.
+- 2026-10-22, in `Certificates/DecDependent.v`. A judgment notation of
+  `LibLogRel` as the argument of a function, `inhabited [Γ |-[de] A]`,
+  is a syntax error in D3's files; write `inhabited ([Γ |-[de] A])`, as
+  D3's own statements do.
