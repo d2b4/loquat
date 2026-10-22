@@ -49,7 +49,7 @@ Lemma gline_fam k xi phi Gamma Gamma' A B u :
 Proof.
   intros H Hxi Hu Gu; unfold gline in *.
   assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
-    by (erewrite map_ext; [apply map_id | intros; apply csubst_id]).
+    by apply map_csubst_id.
   assert (EA : ty_ren xi (ty_dsubst dvar (ty_subst var (ty_dsubst dvar A))) = ty_ren xi A)
     by now rewrite ty_dsubst_id, ty_subst_id, ty_dsubst_id.
   assert (Hxi' : ren_ok xi (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma'))

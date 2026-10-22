@@ -14,12 +14,13 @@
     tube, so [com_path] has the endpoints of the left side's type.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.KanTyping, Stdlib.
+    Dependencies: CartesianPiSigma.KanTyping, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export KanTyping.
+From Loquat.CartesianInterval Require Import Stages.
 Import ListNotations.
 
 (** * The [com] under [Λx] *)
@@ -98,12 +99,12 @@ Proof.
     map (ty_dsubst (dscons r' (dscons d0 dvar))) (dshift_ctx (dshift_ctx Gamma)) = Gamma).
   { destruct (ctx_dsubst_shift2 (dscons r' (dscons d0 dvar)) dvar phi Gamma
       (fun n => eq_refl)) as [-> ->].
-    split; (erewrite map_ext; [apply map_id | intros; first [apply csubst_id | apply ty_dsubst_id]]). }
+    split; [apply map_csubst_id | apply dctx_id]. }
   assert (Hctx1 : map (csubst (dscons r' (dscons d1 dvar))) (cshift_ctx (cshift_ctx phi)) = phi /\
     map (ty_dsubst (dscons r' (dscons d1 dvar))) (dshift_ctx (dshift_ctx Gamma)) = Gamma).
   { destruct (ctx_dsubst_shift2 (dscons r' (dscons d1 dvar)) dvar phi Gamma
       (fun n => eq_refl)) as [-> ->].
-    split; (erewrite map_ext; [apply map_id | intros; first [apply csubst_id | apply ty_dsubst_id]]). }
+    split; [apply map_csubst_id | apply dctx_id]. }
   pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ HE0
     (dscons r' (dscons d0 dvar))) as HE0'.
   pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ HE1

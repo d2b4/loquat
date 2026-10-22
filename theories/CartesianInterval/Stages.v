@@ -124,8 +124,11 @@ Qed.
 
 (** * Further equalities of composed stages *)
 
-(** Lists of cofibrations under pointwise equal and composed
-    substitutions of dimensions. *)
+(** Lists of cofibrations under the identity, pointwise equal and
+    composed substitutions of dimensions. *)
+Lemma map_csubst_id phi : map (csubst dvar) phi = phi.
+Proof. rewrite <- (map_id phi) at 2; apply map_ext, csubst_id. Qed.
+
 Lemma map_csubst_ext zeta zeta' phi :
   (forall n, zeta n = zeta' n) -> map (csubst zeta) phi = map (csubst zeta') phi.
 Proof. intros H; apply map_ext; intros c; apply csubst_ext, H. Qed.

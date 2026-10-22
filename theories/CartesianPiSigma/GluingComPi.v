@@ -42,7 +42,7 @@ Lemma gline_ren xi phi Gamma Gamma' A :
 Proof.
   intros Hxi HD H; unfold gline in *.
   assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
-    by (erewrite map_ext; [apply map_id | intros; apply csubst_id]).
+    by apply map_csubst_id.
   assert (Hxi' : ren_ok xi (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma'))
     by (rewrite dctx_id; exact (ren_ok_dshift _ _ _ Hxi)).
   rewrite <- Ep in HD; pose proof (gkv_kripke _ _ _ _ _ _ H dvar xi _ Hxi' HD) as K.

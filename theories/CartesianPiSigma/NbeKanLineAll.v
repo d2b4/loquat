@@ -54,7 +54,7 @@ Proof.
   intros HK.
   assert (H : forall z, csem_ty_eq (map (csubst z) phi) (dctx z Gamma) (ty_dsubst z A) (ty_dsubst z A'))
     by (destruct A; exact (proj1 HK)).
-  specialize (H dvar); rewrite dctx_id, !ty_dsubst_id, (map_ext _ _ csubst_id), map_id in H; exact H.
+  specialize (H dvar); rewrite dctx_id, !ty_dsubst_id, map_csubst_id in H; exact H.
 Qed.
 
 (** * The predicate at every valid line *)

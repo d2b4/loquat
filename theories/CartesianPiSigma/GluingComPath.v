@@ -159,7 +159,7 @@ Proof.
   pose proof (gline_com_path _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HP) HL) as HL'.
   unfold gline in HL; cbn [gkv] in HL; destruct HL as (_ & G0 & G1).
   assert (Ep : map (csubst dvar) (cshift_ctx phi) = cshift_ctx phi)
-    by (erewrite map_ext; [apply map_id | intros; apply csubst_id]).
+    by apply map_csubst_id.
   rewrite Ep, tm_dsubst_id, tm_subst_id, ty_dsubst_id, ty_subst_id in G0, G1.
   apply (IH HL' _ _ _ _ _ HK'); [| exact (glued_com_path_base _ _ _ _ _ _ _ Hb' Gb)].
   exact (glued_com_path_tube _ _ _ _ _ _ _ HP Ht Gt G0 G1).

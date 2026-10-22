@@ -14,12 +14,12 @@
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
     Dependencies: CartesianPiSigma.KanSystems, CartesianPiSigma.DimConv,
-    CartesianInterval.Unify, Stdlib.
+    CartesianInterval.Unify, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Unify.
+From Loquat.CartesianInterval Require Import Unify Stages.
 From Loquat.CartesianPiSigma Require Export KanSystems DimConv.
 Import ListNotations.
 
@@ -103,8 +103,7 @@ Proof.
   destruct (ctx_dsubst_shift2 sigma (fun n => dvar (S (S n))) phi Gamma H) as [-> ->].
   destruct (ctx_dsubst_shift2 dvar (fun n => dvar (S (S n))) phi Gamma
     (fun n => eq_refl)) as [<- <-].
-  split; [rewrite <- (map_id (cshift_ctx _)) at 2 | rewrite <- (map_id (dshift_ctx _)) at 2];
-    apply map_ext; [apply csubst_id | apply ty_dsubst_id].
+  split; [apply map_csubst_id | apply dctx_id].
 Qed.
 
 (** * The parts of [com_path] *)
@@ -138,7 +137,7 @@ Proof.
     (fun n => eq_refl)) as [-> ->].
   destruct (ctx_dsubst_shift2 dvar (fun n => dvar (S (S n))) phi Gamma
     (fun n => eq_refl)) as [<- <-].
-  split; (erewrite map_ext; [apply map_id | intros; first [apply csubst_id | apply ty_dsubst_id]]).
+  split; [apply map_csubst_id | apply dctx_id].
 Qed.
 
 (** Where [x] is an endpoint [c], the type of the endpoint at [c],
