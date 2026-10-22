@@ -115,35 +115,6 @@ Qed.
 
 (** * Readings from some fuel on *)
 
-(** [g] reads the normal form [x] from some fuel on; [cnf c σ x] is
-    [evnf (fun m => c m σ) x]. *)
-Definition evnf (g : nat -> rd) (x : tm) : Prop :=
-  exists m, forall m', m <= m' -> rnfo (g m') = Some x.
-
-Lemma evnf_sandwich f g x : (forall n, rle (f n) (g n)) -> (forall n, rle (g n) (f (S n))) ->
-  evnf f x <-> evnf g x.
-Proof.
-  intros H1 H2; split; intros (m & H).
-  - exists m; intros m' Hm; apply (rnfo_le _ _ _ (H1 m')), H, Hm.
-  - exists (S m); intros [| m'] Hm; [lia |]; apply (rnfo_le _ _ _ (H2 m')), H; lia.
-Qed.
-
-Lemma evnf_succ g x : evnf g x <-> evnf (fun n => g (S n)) x.
-Proof.
-  split; intros (m & H); [exists m; intros m' Hm; apply H; lia |].
-  exists (S m); intros [| m'] Hm; [lia |]; apply H; lia.
-Qed.
-
-Lemma evnf_ext f g x : (forall n, rnfo (f n) = rnfo (g n)) -> evnf f x -> evnf g x.
-Proof. intros E (m & H); exists m; intros m' Hm; rewrite <- E; apply H, Hm. Qed.
-
-Lemma evnf_unique g x y : evnf g x -> evnf g y -> x = y.
-Proof.
-  intros (m & H) (m' & H').
-  pose proof (H _ (Nat.le_max_l m m')) as E; rewrite (H' _ (Nat.le_max_r m m')) in E.
-  congruence.
-Qed.
-
 (** Finitely many readings that each settle from some fuel on settle
     together. *)
 Lemma ev_forall {X} (F : list X) (P : X -> nat -> Prop) :

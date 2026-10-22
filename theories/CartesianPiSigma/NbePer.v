@@ -47,16 +47,39 @@ From Loquat.CartesianPiSigma Require Export StageLaws Computations.
 
 (** * Normal forms at [bool] *)
 
-(** [c] reads [t] at the stage [σ] with every fuel from some fuel on. *)
-Definition cnf (c : comp) (sigma : stage) (t : tm) : Prop :=
-  exists m, forall m', m <= m' -> rnfo (c m' sigma) = Some t.
+(** [g] reads the normal form [x] from some fuel on. *)
+Definition evnf (g : nat -> rd) (x : tm) : Prop :=
+  exists m, forall m', m <= m' -> rnfo (g m') = Some x.
 
-Lemma cnf_unique c sigma t t' : cnf c sigma t -> cnf c sigma t' -> t = t'.
+Lemma evnf_sandwich f g x : (forall n, rle (f n) (g n)) -> (forall n, rle (g n) (f (S n))) ->
+  evnf f x <-> evnf g x.
+Proof.
+  intros H1 H2; split; intros (m & H).
+  - exists m; intros m' Hm; apply (rnfo_le _ _ _ (H1 m')), H, Hm.
+  - exists (S m); intros [| m'] Hm; [lia |]; apply (rnfo_le _ _ _ (H2 m')), H; lia.
+Qed.
+
+Lemma evnf_succ g x : evnf g x <-> evnf (fun n => g (S n)) x.
+Proof.
+  split; intros (m & H); [exists m; intros m' Hm; apply H; lia |].
+  exists (S m); intros [| m'] Hm; [lia |]; apply H; lia.
+Qed.
+
+Lemma evnf_ext f g x : (forall n, rnfo (f n) = rnfo (g n)) -> evnf f x -> evnf g x.
+Proof. intros E (m & H); exists m; intros m' Hm; rewrite <- E; apply H, Hm. Qed.
+
+Lemma evnf_unique g x y : evnf g x -> evnf g y -> x = y.
 Proof.
   intros (m & H) (m' & H').
-  pose proof (H _ (Nat.le_max_l m m')) as E. pose proof (H' _ (Nat.le_max_r m m')) as E'.
+  pose proof (H _ (Nat.le_max_l m m')) as E; rewrite (H' _ (Nat.le_max_r m m')) in E.
   congruence.
 Qed.
+
+(** [c] reads [t] at the stage [σ] with every fuel from some fuel on. *)
+Definition cnf (c : comp) (sigma : stage) (t : tm) : Prop := evnf (fun m => c m sigma) t.
+
+Lemma cnf_unique c sigma t t' : cnf c sigma t -> cnf c sigma t' -> t = t'.
+Proof. apply evnf_unique. Qed.
 
 Lemma cnf_mono c sigma m t : cmono c -> rnfo (c m sigma) = Some t -> cnf c sigma t.
 Proof. intros Hc H. exists m; intros m' Hm. eapply rnfo_le; [apply Hc, Hm | exact H]. Qed.
