@@ -553,3 +553,29 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Facts about instances of the interval's cofibrations, which mention
+  no term or type, are proved in system files of section 7, some in
+  two systems: that a satisfied context cannot entail `⊥` is C1b's
+  `sat_absurd` (`CartesianPaths/NbeRules.v`) and C1c's
+  `sat_entails_bot` (`CartesianPiSigma/NbeSemForm.v`); that an
+  entailed equation of dimensions holds at a satisfying stage is C1b's
+  `stage_dim_eq` (`CartesianPaths/NbeCom.v`, at a composed stage) and
+  C1c's `sat_entails_eq` (`CartesianPiSigma/NbeSemPath.v`); C1b's
+  `split_stage` (`NbeRules.v`: at a stage satisfying `a ∨ b`, either
+  `a` is decided true there, or it is decided false and `b` holds) is
+  redone inline in C1c's `csem_split` (`NbeSemSplit.v`); and C1c's
+  `entails_nil_comp` (`NbeSplit.v`, a cofibration holding at a stage
+  holds at every later one) and `sat_tl` (`NbeSemSplit.v`), and C1b's
+  `sat_seq` (`NbeModel.v`), are single-system copies of the same kind.
+  Fixing it states each fact once, in `CartesianInterval/`, where C1c's
+  remaining cofibration rules (r9b, and composition) and C2 to C4 can
+  use them. C1c's split rules and their part (r9b) build on it. Fix:
+  add `CartesianInterval/InstanceLaws.v` (importing `Instances` and
+  `Decision`) with one statement of each fact, use it in the files
+  named, and remove the copies; grep C1b-SNe's and C1b's other files
+  (`sat_unshift`, `sat_dup`, `sat_line`, `decide_iff`, `decide_nil`
+  and its variants in `VcomTyping.v`, `entails_bot_cons`,
+  `cof_le_tl2`) for more interval-only lemmas and move those that
+  mention only `CartesianInterval`'s notions, minding the names C1b
+  shadows.
