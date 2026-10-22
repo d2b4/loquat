@@ -61,6 +61,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445); C1c's `OpenKanSigma.v` |
 | `CartesianGlue/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1c's `OpenKanPi.v`, without its `ocomp_com` |
 | `CartesianGlue/OpenGlueRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.16 (3) and (5) (pp. 21–22) |
+| `CartesianGlue/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, Cases Si-C (p. 7) and Pa-C (p. 8); C1c's `OpenIntro.v`, without presupposition |
+| `CartesianGlue/OpenFiber.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, Cases Si-C and Pa-C (pp. 7–8) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

@@ -1,5 +1,6 @@
 (** Computability of C2's Kan operation at Σ types, for open terms,
-    given it at smaller types: [com] is [com_sigma], a pair whose first
+    given it at smaller types, or at the types no larger than either
+    component: [com] is [com_sigma], a pair whose first
     component is a [com] in the line of the first components and whose
     second is a [com] in the line of the second, over the filling of the
     first; filling is computable when [com] is at the weakened line.
@@ -52,7 +53,8 @@ Qed.
 (** * The components of [com_sigma], at one stage *)
 
 Lemma com_sigma_ocomp Gamma A B r r' a t b :
-  (forall C, ty_size C < ty_size (TSigma A B) -> kan_comp C) ->
+  (forall C, ty_size C <= ty_size A -> kan_comp C) ->
+  (forall C, ty_size C <= ty_size B -> kan_comp C) ->
   wf_ctx [] Gamma -> kan_ok [] Gamma (TSigma A B) r r' a t b ->
   ocompty (dshift_ctx Gamma) (TSigma A B) ->
   ocomp_on (cshift a) (dshift_ctx Gamma) (TSigma A B) t ->
@@ -61,7 +63,7 @@ Lemma com_sigma_ocomp Gamma A B r r' a t b :
   ocomp Gamma (ty_subst1 (fst (com_sigma A B r r' a t b)) (ty_dsubst1 r' B))
     (snd (com_sigma A B r r' a t b)).
 Proof.
-  intros IH HG HK HtyA Hton Hb.
+  intros IHA IHB HG HK HtyA Hton Hb.
   pose proof (wf_ctx_dshift _ _ HG) as HG1.
   pose proof HtyA as Hfam; rewrite ocompty_sigma in Hfam; destruct Hfam as (_ & _ & Hfam).
   pose proof (ocompfam_stage _ _ _ dvar Hfam) as Hid; rewrite dctx_id, !ty_dsubst_id in Hid.
@@ -79,7 +81,7 @@ Proof.
   pose proof (has_ty_com_sigma _ _ _ _ _ _ _ _ _ HG HK) as Hcs.
   unfold ty_dsubst1 in Hcs; cbn [ty_dsubst] in Hcs; fold (ty_dsubst1 r' A) (ty_dsubst1 r' B) in Hcs.
   (* The first component: a [com] in the line [A]. *)
-  pose proof (IH A ltac:(simpl; lia) Gamma r r' a (fst t) (fst b) HG HK1 HA Hon1 Hb1) as Hc1.
+  pose proof (IHA A (le_n _) Gamma r r' a (fst t) (fst b) HG HK1 HA Hon1 Hb1) as Hc1.
   pose proof (com_sigma_fst _ _ _ _ _ _ _ _ _ HG HK) as Hf.
   assert (Hfst : ocomp Gamma (ty_dsubst1 r' A) (fst (com_sigma A B r r' a t b)))
     by exact (ocomp_tm_eq _ _ _ _ HAr Hc1 (E_sym _ _ _ _ _ Hf) (T_fst _ _ _ _ _ Hcs)).
@@ -87,7 +89,7 @@ Proof.
   (* The second: a [com] in the line [B] over the filling [F] of the
      first. *)
   pose proof (ocomp_fill Gamma A r r' a (fst t) (fst b)
-    (IH (ty_dsubst (dup dshift) A) ltac:(rewrite ty_size_dsubst; simpl; lia)) HG HK1 HA Hon1 Hb1)
+    (IHA (ty_dsubst (dup dshift) A) ltac:(rewrite ty_size_dsubst; lia)) HG HK1 HA Hon1 Hb1)
     as HF.
   set (F := fill A r a (fst t) (fst b)) in *.
   assert (Hon2 : ocomp_on (cshift a) (dshift_ctx Gamma) (ty_subst1 F B) (snd t)).
@@ -114,12 +116,12 @@ Proof.
     destruct (Hr0 HG) as (_ & HBr0 & Heq); fold (ty_dsubst1 r A) (ty_dsubst1 r B) in HBr0, Heq.
     pose proof (E_com_refl _ _ _ _ _ _ _ _ (has_ty_kan _ _ _ _ _ _ _ _ HK1r)
       (Entailment.E_refl _ r)) as Hrefl.
-    pose proof (IH A ltac:(simpl; lia) Gamma r r a (fst t) (fst b) HG HK1r HA Hon1 Hb1) as Hc.
+    pose proof (IHA A (le_n _) Gamma r r a (fst t) (fst b) HG HK1r HA Hon1 Hb1) as Hc.
     apply ocomp_conv with (ty_subst1 (fst b) (ty_dsubst1 r B));
       [exact HG | exact (proj2 (ocompty_wf _ _ (HBr0 _ Hb1))) |
        exact (proj2 (ocompty_wf _ _ (HBr0 _ Hc))) | | exact Hb2].
     apply Heq; [exact Hb1 | exact Hc | apply E_sym, Hrefl]. }
-  pose proof (IH (ty_subst1 F B) ltac:(rewrite ty_size_subst1; simpl; lia) Gamma r r' a
+  pose proof (IHB (ty_subst1 F B) ltac:(rewrite ty_size_subst1; lia) Gamma r r' a
     (snd t) (snd b) HG (kan_ok_sigma_snd _ _ _ _ _ _ _ _ _ HG HK) (HBf _ HF) Hon2 Hb2') as Hsnd.
   unfold F in Hsnd; rewrite ty_dsubst1_subst1, fill_dsubst1 in Hsnd.
   pose proof (HBreq _ _ Hfst Hc1 Hf) as HBe.
@@ -135,10 +137,14 @@ Qed.
 
 (** * [com] at a Σ type *)
 
-Theorem kan_comp_sigma A B :
-  (forall C, ty_size C < ty_size (TSigma A B) -> kan_comp C) -> kan_comp (TSigma A B).
+(** From [com] at the types no larger than either component, as the
+    fiber of an equivalence needs (OpenFiber.v), whose path component
+    is no smaller than the Glue type that composes in it. *)
+Theorem kan_comp_sigma_parts A B :
+  (forall C, ty_size C <= ty_size A -> kan_comp C) ->
+  (forall C, ty_size C <= ty_size B -> kan_comp C) -> kan_comp (TSigma A B).
 Proof.
-  intros IH Gamma r r' a t b HG HK HtyA Hton Hb.
+  intros IHA IHB Gamma r r' a t b HG HK HtyA Hton Hb.
   pose proof (has_ty_kan _ _ _ _ _ _ _ _ HK) as Hcom.
   (* A Σ type: [com] is [com_sigma], whose components the lemma above
      makes computable at every stage. *)
@@ -161,6 +167,13 @@ Proof.
     by (intros s C; rewrite ty_dsubst1_dup, ty_dsubst_comp; apply ty_dsubst_ext;
         intros [|n]; reflexivity).
   unfold ty_dsubst1 at 1 in Hbr; rewrite Hc in Hbr; rewrite !Hc.
-  apply com_sigma_ocomp; [| apply wf_ctx_dsubst, HG | exact Kr | exact Hty | exact Hr | exact Hbr].
-  intros C HC; apply IH; cbn [ty_size] in HC |- *; rewrite !ty_size_dsubst in HC; exact HC.
+  apply com_sigma_ocomp; [| | apply wf_ctx_dsubst, HG | exact Kr | exact Hty | exact Hr | exact Hbr].
+  - intros C HC; apply IHA; rewrite ty_size_dsubst in HC; exact HC.
+  - intros C HC; apply IHB; rewrite ty_size_dsubst in HC; exact HC.
+Qed.
+
+Corollary kan_comp_sigma A B :
+  (forall C, ty_size C < ty_size (TSigma A B) -> kan_comp C) -> kan_comp (TSigma A B).
+Proof.
+  intros IH; apply kan_comp_sigma_parts; intros C HC; apply IH; cbn [ty_size]; lia.
 Qed.

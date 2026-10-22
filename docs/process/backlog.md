@@ -219,7 +219,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the typing of `com_glue`, landed 2026-10-22. (n7), computability of
   `com` at `bool`, path, Σ and Π types, landed 2026-10-22. (n8) is split
   in three: (n8a), computability of `glue` and `unglue`, landed
-  2026-10-22. Left: (n8b) of `com` at Glue types; (n8c) of `com` at
+  2026-10-22. (n8b) is split in three: (n8b1), the fiber steps
+  (computable systems, the computable fiber type and `com` in it, by
+  OpenKanSigma.v's `kan_comp_sigma_parts` since the fiber is larger
+  than the Glue type, `contr_extend` and `glue_to_fiber`), landed
+  2026-10-22. Left: (n8b2) weak glue and the incoherent composition;
+  (n8b3) `kan_comp_glue`, the aligned composition; (n8c) of `com` at
   every type, C1c's `ocomp_com`; (n9) presupposition, whose conversion of a path type
   under hypotheses needs an inversion that `Injectivity.v` gives only
   under cofibrations with the disjunction property (faces of the
@@ -233,6 +238,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   In a `rewrite <- (lemma a)` whose right side is the variable `a`,
   every `a` in the goal is rewritten; state the instance with
   `pose proof` instead (`ComGlueTyping.v`'s `Hall`).
+- 2026-10-22: pitfall. In C2, `injection` of an equation between two
+  `hfiber`s, or `cbn [ty_subst]` after unfolding `ty_subst1`, reduces
+  the path component into its parts, so the component no longer
+  matches the goal; state the component's equation and prove it by
+  `cbn` and the parts' equations (`OpenFiber.v`'s `ocompty_hfiber`), or
+  rewrite the goal back with the folded lemma (`ocomp_contr_path`).
 - 2026-10-22: owner request (passed on by another session working
   for the owner): typed certificates for the system map's columns,
   starting with Dec. The owner's words, in order: "In loquat I am

@@ -612,7 +612,7 @@ Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.typable_dec.
 From Loquat.CartesianGlue Require CofStability DimStability Renaming
   Substitution DimConv SubjectReduction EquivTyping Injectivity
   TypingInversion ComPathTyping ComPiSigmaTyping ComGlueTyping OpenKanPi
-  OpenGlueRules.
+  OpenGlueRules OpenIntro OpenFiber.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -644,6 +644,13 @@ Print Assumptions Loquat.CartesianGlue.OpenKanSigma.kan_comp_sigma.
 Print Assumptions Loquat.CartesianGlue.OpenKanPi.kan_comp_pi.
 Print Assumptions Loquat.CartesianGlue.OpenGlueRules.ocomp_unglue_any.
 Print Assumptions Loquat.CartesianGlue.OpenGlueRules.ocomp_glue_intro.
+Print Assumptions Loquat.CartesianGlue.OpenKanSigma.kan_comp_sigma_parts.
+Print Assumptions Loquat.CartesianGlue.OpenIntro.ocomp_pair.
+Print Assumptions Loquat.CartesianGlue.OpenIntro.ocomp_plam.
+Print Assumptions Loquat.CartesianGlue.OpenFiber.ocompty_hfiber.
+Print Assumptions Loquat.CartesianGlue.OpenFiber.kan_comp_hfiber.
+Print Assumptions Loquat.CartesianGlue.OpenFiber.ocomp_contr_extend.
+Print Assumptions Loquat.CartesianGlue.OpenFiber.ocomp_glue_to_fiber.
 
 (** * Certificates of the Dec cells *)
 

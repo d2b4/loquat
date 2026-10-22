@@ -75,6 +75,20 @@ Proof. unfold tm_dsubst1; cbn; f_equal; exact (tm_dsubst1_shift r p). Qed.
 
 (** * Extension of a partial element of a contractible type *)
 
+(** The premises of the [com] of [contr_extend]. *)
+Lemma kan_ok_contr_extend phi Gamma A c b x :
+  wf_ty phi Gamma A -> has_ty phi Gamma c (contractible A) -> has_ty (b :: phi) Gamma x A ->
+  kan_ok phi Gamma (ty_dshift A) d0 d1 b (papp (tm_dshift (app (snd c) x)) (dvar 0)) (fst c).
+Proof.
+  intros HA Hc Hx.
+  assert (Hp : has_ty (b :: phi) Gamma (app (snd c) x) (TPath (ty_dshift A) (fst c) x))
+    by (apply has_ty_contr_path; [apply has_ty_cof_weaken |]; assumption).
+  split; [exact (proj1 (proj2 judg_dsubst) _ _ _ HA dshift) |].
+  split; [exact (has_ty_papp_shift _ _ _ _ _ _ Hp) |].
+  split; [rewrite ty_dsubst1_shift; exact (T_fst _ _ _ _ _ Hc) |].
+  rewrite papp_shift_end; exact (E_papp0 _ _ _ _ _ _ Hp).
+Qed.
+
 (** [contr_extend] is an element of [A] that is [x] where [b] holds. *)
 Lemma has_ty_contr_extend phi Gamma A c b x :
   wf_ty phi Gamma A -> has_ty phi Gamma c (contractible A) -> has_ty (b :: phi) Gamma x A ->
@@ -84,12 +98,7 @@ Proof.
   intros HA Hc Hx.
   assert (Hp : has_ty (b :: phi) Gamma (app (snd c) x) (TPath (ty_dshift A) (fst c) x))
     by (apply has_ty_contr_path; [apply has_ty_cof_weaken |]; assumption).
-  assert (Hk : kan_ok phi Gamma (ty_dshift A) d0 d1 b
-    (papp (tm_dshift (app (snd c) x)) (dvar 0)) (fst c)).
-  { split; [exact (proj1 (proj2 judg_dsubst) _ _ _ HA dshift) |].
-    split; [exact (has_ty_papp_shift _ _ _ _ _ _ Hp) |].
-    split; [rewrite ty_dsubst1_shift; exact (T_fst _ _ _ _ _ Hc) |].
-    rewrite papp_shift_end; exact (E_papp0 _ _ _ _ _ _ Hp). }
+  pose proof (kan_ok_contr_extend _ _ _ _ _ _ HA Hc Hx) as Hk.
   pose proof (has_ty_kan _ _ _ _ _ _ _ _ Hk) as H.
   unfold contr_extend, hcom; split; [now rewrite ty_dsubst1_shift in H |].
   apply has_ty_cof_weaken with (a := b) in H.
