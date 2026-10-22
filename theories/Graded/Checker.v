@@ -173,7 +173,7 @@ Defined. (* computes: a decider, run by reduction *)
 Definition counting_le_dec (a b : counting) : {gle a b} + {~ gle a b} :=
   Nat.eq_dec a b.
 
-(** * Examples, at the linear grades *)
+(** * Examples, at the linear, affine and counting grades *)
 
 (** [dup] of `Graded/Typing.v` is closed, uses its argument once and
     the box's contents any number of times. *)
@@ -192,4 +192,22 @@ Proof. reflexivity. Qed.
 Example discard_accepted :
   @check affine lin_eq_dec affine_le_dec [] [] (lam one_aff TUnit unit)
     (TArr one_aff TUnit TUnit) = true.
+Proof. reflexivity. Qed.
+
+(** At the counting grades a variable is used exactly as often as its
+    grade says: boxing an argument at grade 2 uses it twice, so the
+    abstraction must declare 2, and declaring 3 is rejected. *)
+Definition two : counting := 2.
+Definition three : counting := 3.
+
+Example count_exact_accepted :
+  @check counting Nat.eq_dec counting_le_dec []
+    [] (lam two TUnit (box two (var 0)))
+    (TArr two TUnit (TBox two TUnit)) = true.
+Proof. reflexivity. Qed.
+
+Example count_inexact_rejected :
+  @check counting Nat.eq_dec counting_le_dec []
+    [] (lam three TUnit (box two (var 0)))
+    (TArr three TUnit (TBox two TUnit)) = false.
 Proof. reflexivity. Qed.
