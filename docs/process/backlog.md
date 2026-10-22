@@ -240,10 +240,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`ckan`: congruence, `E_com_tube` and `E_com_refl` for a line, with
   the left side's agreement of tube and base as a premise), `com` at
   Π, Σ and path types cofinal with its right side, and the predicate
-  at `bool`. Left
+  at `bool`; (r9c-3b) `NbeKanPathLaws.v` and `NbeKanPath.v` the predicate at a path type
+  from it at the line with its two dimensions exchanged. Left
   to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-3b) the predicate at paths, from it at
-  smaller types, as `OpenKanPath.v`'s `kan_comp_path`; (r9c-4) at Σ;
+  composition, split as (r9c-4) the predicate at Σ;
   (r9c-5) at Π, which needs the family's validity in the context
   extended by the domain, as application does; (r9c-6) every type, by
   induction on the size of the line, the

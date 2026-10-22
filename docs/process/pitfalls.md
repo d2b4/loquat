@@ -54,6 +54,17 @@ also goes into its standards.
   check the choice with `Print`.
 - 2026-10-21. `destruct (dec _ _)` does not find the arguments in the
   goal; match `context [dec ?a ?b]` and destruct that.
+- 2026-10-21, in C1c's `NbeKanPath.v`. A `refine` term with many
+  placeholders and an argument `ltac:(cregs)` (or any `ltac:` that
+  searches) can loop in elaboration until the build is killed for
+  memory; prove the side facts first with `assert ... by cregs` and
+  pass their names, and refine with placeholders for the goals that
+  remain.
+- 2026-10-21, in C1c's `NbeKanPath.v`. `apply (L _ ...) in H` with
+  `L` an iff whose two sides differ only by a type transform
+  (`cper_swap`: `ty_dsubst dswap Y` against `Y`) may match `H` with
+  the other side, taking `Y` to be `H`'s type, and rewrite in the
+  wrong direction; give `Y` explicitly.
 
 ## Exports and shadowing
 

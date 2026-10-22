@@ -47,7 +47,7 @@ Proof.
     cper (ty_subst (dlift tau) A) (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
       (cpapp (comp_shift sigma c) r)
       (cpapp (comp_shift sigma (ceval (plam (tm_subst (dlift tau1) t)) rho1 delta)) r)).
-  { intros tau1 rho1 G1 E1 sigma r; apply cper_plam_line; [exact G | exact G1 |].
+  { intros tau1 rho1 G1 E1 sigma r; apply cper_plam_line; [cregs | exact G | exact G1 |].
     apply (proj2 Ht); [apply Instances.sat_shift, Instances.sat_comp, Hs
                       | apply cereg_shift, G | apply cereg_shift, G1 |].
     apply csub_per_dlift; [apply cereg_shift, G | apply cereg_shift, G1 |].
@@ -90,7 +90,7 @@ Proof.
   pose proof (Hl _ _ _ _ _ Hs G G' E) as Pl.
   pose proof (proj2 HP _ _ _ _ _ Hs G G' E) as PT; cbn [ty_subst tm_subst] in Pl, PT |- *.
   refine (cper_path_of_line _ _ _ _ _ _ _ _ _ _ _ _ _ G PT Pl (creg_eval _ _ _ G') _).
-  intros sigma r; apply cper_plam_line; [exact G | exact G' |].
+  intros sigma r; apply cper_plam_line; [cregs | exact G | exact G' |].
   apply H; [apply Instances.sat_shift, Instances.sat_comp, Hs
             | apply cereg_shift, G | apply cereg_shift, G' |].
   apply csub_per_dlift; [apply cereg_shift, G | apply cereg_shift, G' |].

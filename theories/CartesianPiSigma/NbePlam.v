@@ -62,24 +62,23 @@ Qed.
 (** * Paths from their lines *)
 
 (** The line of an evaluated path abstraction, at every stage and
-    dimension, is its body's evaluation there. *)
-Lemma cper_plam_line A t t' rho rho' delta sigma r : cereg rho -> cereg rho' ->
-  cper A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
-    (ceval t (cenv_shift sigma rho) (dscons r (dcomp sigma delta)))
+    dimension, is its body's evaluation there, at any type closure. *)
+Lemma cper_plam_line X rho0 delta0 t t' rho rho' delta sigma r :
+  cereg rho0 -> cereg rho -> cereg rho' ->
+  cper X rho0 delta0 (ceval t (cenv_shift sigma rho) (dscons r (dcomp sigma delta)))
     (ceval t' (cenv_shift sigma rho') (dscons r (dcomp sigma delta))) ->
-  cper A (cenv_shift sigma rho) (dscons r (dcomp sigma delta))
-    (cpapp (comp_shift sigma (ceval (plam t) rho delta)) r)
+  cper X rho0 delta0 (cpapp (comp_shift sigma (ceval (plam t) rho delta)) r)
     (cpapp (comp_shift sigma (ceval (plam t') rho' delta)) r).
 Proof.
-  intros G G' P.
+  intros G0 G G' P.
   assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
   assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _)
+  refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _)
     (comp_eq_papp _ _ _ (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G)))
     (comp_eq_papp _ _ _ (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G')))
     (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G)))
     (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G'))) _).
-  exact (cper_cle _ _ _ _ _ _ _ _ G1 G1 (cenv_cof_refl _)
+  exact (cper_cle _ _ _ _ _ _ _ _ G0 G0 (cenv_cof_refl _)
     (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G1)) (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G1'))
     (creg_papp _ _ (creg_eval _ _ _ G1)) (creg_papp _ _ (creg_eval _ _ _ G1')) P).
 Qed.
