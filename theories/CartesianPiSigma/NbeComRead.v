@@ -246,6 +246,28 @@ Proof.
   exact (face_mgu_factor e s (faces_proper _ _ He) Hse j).
 Qed.
 
+(** A stuck composition whose base and tube on every face read a
+    boolean reads it. *)
+Lemma com_stuck_back sigma x : dsubst (dcomp sigma delta) r <> dsubst (dcomp sigma delta) r' ->
+  ~ Semantics.sat (dcomp sigma delta) a -> x = ttrue \/ x = tfalse -> cnf cb sigma x ->
+  (forall e, In e (faces (csubst (dcomp sigma delta) a)) ->
+     cnf (ctube t rho delta (face_stage e sigma) (dvar 0)) dvar x) ->
+  cnf c sigma x.
+Proof.
+  intros Er Ea Hx Hbx Hf.
+  destruct (ev_forall (faces (csubst (dcomp sigma delta) a))
+    (fun e n => rnfo (eval n t (venv dshift (venv sigma (cat rho (S n))))
+                     (dup (dcomp sigma delta)) (dup (face_mgu e))) = Some x)) as (m1 & H1).
+  { intros e He; destruct (Hf e He) as (m & Hm); exists m; intros m' Hm'.
+    apply (rnfo_le _ _ _ (proj1 (com_face_le m' sigma e))), Hm, Hm'. }
+  destruct Hbx as (m2 & H2).
+  exists (S (Nat.max m1 m2)); intros [| m'] Hm'; [lia |].
+  rewrite com_at_stuck by assumption.
+  rewrite (rstuck_canon_back _ _ _ _ _ x Hx); [reflexivity | |].
+  - apply (rnfo_le _ _ _ (base_le m' _)), H2; lia.
+  - intros e He; apply H1; [lia | exact He].
+Qed.
+
 Lemma com_stable : cstable c.
 Proof.
   intros sigma s x Hx H.
@@ -273,28 +295,16 @@ Proof.
     destruct (stage_cases (dcomp (dcomp s sigma) delta)) as [Er' | [(Er' & Ea') | (Er' & Ea')]].
     + apply (com_read_refl _ _ Er'), (proj2 base_bool _ s x Hx Hbx).
     + apply (com_read_tube _ _ Er' Ea'), Hit, Ea'.
-    + destruct (ev_forall (faces (csubst (dcomp (dcomp s sigma) delta) a))
-        (fun e n => rnfo (eval n t (venv dshift (venv (dcomp s sigma) (cat rho (S n))))
-                         (dup (dcomp (dcomp s sigma) delta)) (dup (face_mgu e))) = Some x))
-        as (m1 & H1).
-      { intros e He.
-        assert (Hc : cnf (ctube t rho delta (face_stage e (dcomp s sigma)) (dvar 0)) dvar x).
-        { apply (evnf_ext (fun m => ctube t rho delta
-                   (dcomp (dcomp (fun i => dup (face_mgu e) (S i)) s) sigma) (dvar 0) m dvar)).
-          - intros n; apply rnfo_rrel, ctube_seq; [exact G | | apply seq_refl].
-            apply (dcomp_assoc_seq _ _ _ _ (seq_refl _)).
-          - apply Hit.
-            refine (proj1 (sat_ext _ _ _ _) (face_stage_sat (dcomp s sigma) e He)); intros i.
-            apply (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_assoc_seq _ _ _ _ (seq_refl _)))
-                     (seq_refl delta)). }
-        destruct Hc as (m & Hm); exists m; intros m' Hm'.
-        apply (rnfo_le _ _ _ (proj1 (com_face_le m' (dcomp s sigma) e))), Hm, Hm'. }
-      destruct (proj2 base_bool _ s x Hx Hbx) as (m2 & H2).
-      exists (S (Nat.max m1 m2)); intros [| m'] Hm'; [lia |].
-      rewrite com_at_stuck by assumption.
-      rewrite (rstuck_canon_back _ _ _ _ _ x Hx); [reflexivity | |].
-      * apply (rnfo_le _ _ _ (base_le m' _)), H2; lia.
-      * intros e He; apply H1; [lia | exact He].
+    + apply (com_stuck_back _ _ Er' Ea' Hx (proj2 base_bool _ s x Hx Hbx)).
+      intros e He.
+      apply (evnf_ext (fun m => ctube t rho delta
+               (dcomp (dcomp (fun i => dup (face_mgu e) (S i)) s) sigma) (dvar 0) m dvar)).
+      * intros n; apply rnfo_rrel, ctube_seq; [exact G | | apply seq_refl].
+        apply (dcomp_assoc_seq _ _ _ _ (seq_refl _)).
+      * apply Hit.
+        refine (proj1 (sat_ext _ _ _ _) (face_stage_sat (dcomp s sigma) e He)); intros i.
+        apply (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_assoc_seq _ _ _ _ (seq_refl _)))
+                 (seq_refl delta)).
 Qed.
 
 End OneSide.

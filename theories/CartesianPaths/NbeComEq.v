@@ -22,13 +22,6 @@ Import ListNotations.
 
 (** * Equivalent cofibrations *)
 
-Lemma faces_iff a a' :
-  (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> faces a = faces a'.
-Proof.
-  intros H; apply faces_equiv; apply entails_complete; intros rho Hr;
-    apply H, Hr; left; reflexivity.
-Qed.
-
 (** [vcom] reads equivalent cofibrations alike. *)
 Lemma vcom_cof s T r r' a a' t b :
   (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') ->
@@ -46,20 +39,6 @@ Proof.
         [apply req_refl |].
       intros rho; unfold cshift; rewrite !sat_csubst; apply H.
     + intros tau; apply req_refl.
-Qed.
-
-(** Cofibrations equivalent under [φ] are equivalent at a stage that
-    satisfies [φ]. *)
-Lemma stage_iff phi D a a' :
-  sat D phi -> entails (a :: phi) a' -> entails (a' :: phi) a ->
-  forall rho, Semantics.sat rho (csubst D a) <-> Semantics.sat rho (csubst D a').
-Proof.
-  intros Hs H1 H2 rho.
-  assert (Hp : forall c, In c phi -> Semantics.sat (fun n => dsubst rho (D n)) c).
-  { intros c Hc; apply sat_csubst, (entails_sound _ _ (Hs c Hc)); intros _ []. }
-  rewrite !sat_csubst; split; intros Ha;
-    [apply (entails_sound _ _ H1) | apply (entails_sound _ _ H2)];
-    intros c [<- | Hc]; auto.
 Qed.
 
 (** * Congruence *)

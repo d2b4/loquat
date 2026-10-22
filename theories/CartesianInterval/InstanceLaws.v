@@ -5,7 +5,8 @@
     pointwise equality, along later stages, after a binder of a
     dimension, and without its head; no instance satisfies hypotheses
     that entail [0 = 1], one makes dimensions equal that the hypotheses
-    equate, and at one that satisfies hypotheses entailing [a ∨ b],
+    equate and cofibrations equivalent that they make equivalent, and
+    at one that satisfies hypotheses entailing [a ∨ b],
     either [a] is decided true or it is decided false and [b] holds.
     The NbE models of C1b and C1c read their splits and compositions
     through these laws.
@@ -112,6 +113,20 @@ Lemma sat_line phi sigma delta r :
   sat (dcomp sigma delta) phi ->
   sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
 Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
+
+(** Cofibrations equivalent under [φ] are equivalent at a stage that
+    satisfies [φ]. *)
+Lemma stage_iff phi D a a' :
+  sat D phi -> entails (a :: phi) a' -> entails (a' :: phi) a ->
+  forall rho, Semantics.sat rho (csubst D a) <-> Semantics.sat rho (csubst D a').
+Proof.
+  intros Hs H1 H2 rho.
+  assert (Hp : forall c, In c phi -> Semantics.sat (fun n => dsubst rho (D n)) c).
+  { intros c Hc; apply Semantics.sat_csubst, (Semantics.entails_sound _ _ (Hs c Hc)); intros _ []. }
+  rewrite !Semantics.sat_csubst; split; intros Ha;
+    [apply (Semantics.entails_sound _ _ H1) | apply (Semantics.entails_sound _ _ H2)];
+    intros c [<- | Hc]; auto.
+Qed.
 
 (** No stage satisfies hypotheses that entail [0 = 1]. *)
 Lemma sat_absurd rho phi : sat rho phi -> entails phi cbot -> False.

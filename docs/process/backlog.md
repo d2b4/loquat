@@ -230,10 +230,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeComStage.v`, `NbeComRead.v` and `NbeComBool.v` a composition at `bool` on computations: with one
   direction and cofibration, related bases, and tubes related where
   the cofibration holds and agreeing there with the bases at the
-  source, two compositions are related at `bool`. Left to do: the
-  rest of the fundamental lemma by groups of rules, (r9c) composition,
-  split as (r9c-2) the rules `T_com`, `E_com`, `E_com_refl` and
-  `E_com_tube` at `bool`, and `E_com_true` and `E_com_false`; (r9c-3)
+  source, two compositions are related at `bool`; (r9c-2)
+  `NbeSemComPrem.v` and `NbeSemComBool.v` the rules `T_com`, `E_com`,
+  `E_com_refl` and `E_com_tube` along the line `bool`, and
+  `E_com_true` and `E_com_false`, where the congruence and the
+  equations take the premises of `T_com` (the left side's, for
+  `E_com`) as premises, so (r10) must carry them as for splits. Left
+  to do: the rest of the fundamental lemma by groups of rules, (r9c)
+  composition, split as (r9c-3)
   a Kan predicate of the model and its case at paths; (r9c-4) at Σ;
   (r9c-5) at Π, which needs the family's validity in the context
   extended by the domain, as application does; (r9c-6) every type, by

@@ -134,6 +134,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeComStage.v` | written | C1b's `NbeComNatural.v` and `VcomNatural.v`; Huber, arXiv 1607.04156v2, p. 23 (faces, before Remark 4.18) |
 | `CartesianPiSigma/NbeComRead.v` | written | C1b's `VcomNatural.v` |
 | `CartesianPiSigma/NbeComBool.v` | written | C1b's `NbeComNatural.v` |
+| `CartesianPiSigma/NbeSemComPrem.v` | written | C1b's `NbeSemCom.v` (`sem_com_premises`) and `NbeComEq.v` (`vcom_cof`) |
+| `CartesianPiSigma/NbeSemComBool.v` | written | C1b's `NbeSemCom.v` |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

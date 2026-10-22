@@ -2,9 +2,10 @@
     normal form, each oriented, without trivial or absurd ones, sorted
     without repeats. Each face entails the cofibration, the faces cover
     it, and cofibrations that entail each other have the same faces, so
-    the faces are a canonical form of a cofibration up to entailment. A
-    stage that satisfies the cofibration satisfies one of its faces,
-    and factors through that face's unifier.
+    the faces are a canonical form of a cofibration up to entailment, or
+    up to the stages that satisfy it. A stage that satisfies the
+    cofibration satisfies one of its faces, and factors through that
+    face's unifier.
 
     Source: Written here, for C1b's normalization function
     (CartesianPaths' Evaluation.v), which reads the tube of a stuck
@@ -244,6 +245,14 @@ Proof.
   - apply sorted_unique; [unfold faces; rewrite Ha; apply sort_sorted |
       unfold faces; rewrite Hb; apply sort_sorted |].
     intros e; split; [apply (faces_incl a) | apply (faces_incl b)]; assumption.
+Qed.
+
+(** Cofibrations true at the same stages have the same faces. *)
+Lemma faces_iff a a' :
+  (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> faces a = faces a'.
+Proof.
+  intros H; apply faces_equiv; apply entails_complete; intros rho Hr;
+    apply H, Hr; left; reflexivity.
 Qed.
 
 (** * Faces and later stages *)
