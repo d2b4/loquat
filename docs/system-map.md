@@ -553,13 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's `GluingSemantic.v` has 264 lines, over the guideline of 250,
-  and two subjects: glued substitutions (`glue_env`, its instances and
-  its closure under substitutions of dimensions, renaming and
-  extension, about 105 lines) and the glued judgments with the rules
-  of variables, `bool` and conversion. Fixing it keeps each file under
-  the guideline before (g5) and (g6) add to the glued judgments. The
-  fix moves the section "Glued substitutions" to a new file
-  `GluingEnv.v`, which `GluingSemantic.v` exports so that its users
-  change no imports, with a header and a ledger row.

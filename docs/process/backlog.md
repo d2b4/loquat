@@ -313,9 +313,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `GluingTypes.v` glued types (closures of semantic types, with
   regular values, so invariant under pointwise equal stages), and
   `GluingReflection.v` reflection and reification together, by
-  induction on shapes; (g3, 2026-10-22) `GluingSemantic.v` glued
+  induction on shapes; (g3, 2026-10-22) `GluingEnv.v` glued
   environments (regular values, not NbE's model, since glued types are
-  closures), the glued judgments, shown at the identity stage, and the
+  closures), `GluingSemantic.v` the glued judgments, shown at the identity stage, and the
   rules of variables, `bool` and conversion (shapes by
   `NormalForms.v`'s `ty_eq_shape`), and `GluingPiSigma.v` those of Π
   and Σ; (g4a, 2026-10-22) a reading glued at `bool` is a normal form
