@@ -555,3 +555,7 @@ Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_snd.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_fst_beta.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_snd_beta.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_pair_eta.
+
+From Loquat.CartesianPiSigma Require NbeFundamental.
+
+Print Assumptions Loquat.CartesianPiSigma.NbeFundamental.cfundamental.

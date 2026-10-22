@@ -293,8 +293,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   every substitution of dimensions, and `NbeValid.v` its laws under
   absurd and split hypotheses, symmetry, transitivity and formation,
   with `ckva` (absurd hypotheses or `ckv`) for equalities of types;
-  left: (r10b) the fundamental lemma, (r10c) completeness, then
-  soundness and the decision. The semantic
+  (r10b, 2026-10-22) `NbeFundMotive.v` the motives and
+  `NbeFundamental.v` the fundamental lemma (`cfundamental`); left:
+  (r10c) completeness, then soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`

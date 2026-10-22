@@ -152,6 +152,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeKanPi.v` | written | C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
 | `CartesianPiSigma/NbeValidSubst.v` | written | the validity of substitutions of LogRel-Coq's logical relation (Adjedj et al., CPP 2024), as C1c's `NbeSubst.v` reads it |
 | `CartesianPiSigma/NbeValid.v` | written | C1c's `NbeSemForm.v`, its rules lifted to every substitution of dimensions as `DimStability.v`'s `judg_dsubst` lifts the typing rules |
+| `CartesianPiSigma/NbeFundMotive.v` | written | C1c's motives of the fundamental lemma, after C1b's `NbeFundamental.v` (`split_coh`, `com_coh`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.7, p. 29, as C1b cites it |
+| `CartesianPiSigma/NbeFundamental.v` | written | C1b's `NbeFundamental.v` (`nbe_fundamental`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.7, p. 29, as C1b cites it |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

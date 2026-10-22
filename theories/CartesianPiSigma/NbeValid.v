@@ -35,12 +35,6 @@ Import ListNotations.
 Lemma csem_ctx_absurd phi Gamma : entails phi cbot -> csem_ctx phi Gamma.
 Proof. intros Hb delta Hs; exfalso; exact (sat_absurd _ _ Hs Hb). Qed.
 
-Lemma entails_cshift_bot phi : entails (cshift_ctx phi) cbot -> entails phi cbot.
-Proof.
-  intros H; pose proof (Stability.entails_subst _ _ H (dscons d0 dvar)) as H'.
-  rewrite Stability.cshift_ctx_dsubst1 in H'; exact H'.
-Qed.
-
 (** Every type is valid under absurd hypotheses. *)
 Lemma ckv_absurd_self A : forall phi Gamma, entails phi cbot -> ckv phi Gamma A A.
 Proof.
