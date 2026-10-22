@@ -34,12 +34,6 @@ Lemma ty_if_inst tau delta c C :
   = ty_subst1 (tm_subst tau (tm_dsubst delta c)) (ty_subst (up tau) (ty_dsubst delta C)).
 Proof. now rewrite ty_dsubst_subst1, ty_subst_subst1. Qed.
 
-Lemma ty_subst1_up u tau C : ty_subst1 u (ty_subst (up tau) C) = ty_subst (scons u tau) C.
-Proof.
-  unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; cbn; [reflexivity |].
-  rewrite tm_subst_ren; apply tm_subst_id.
-Qed.
-
 (** [rif] on a normal form: a branch, or the neutral case. *)
 Lemma rif_cases c a1 a2 neu :
   (c = ttrue /\ rif (RNf c) a1 a2 neu = a1) \/ (c = tfalse /\ rif (RNf c) a1 a2 neu = a2) \/

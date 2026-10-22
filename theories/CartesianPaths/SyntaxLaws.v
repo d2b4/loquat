@@ -152,3 +152,9 @@ Proof. symmetry; apply ty_dsubst_ren. Qed.
 
 Lemma tm_ren_dshift xi t : tm_ren xi (tm_dshift t) = tm_dshift (tm_ren xi t).
 Proof. symmetry; apply tm_dsubst_ren. Qed.
+
+Lemma tm_dsubst_dup_ins1 x u : tm_dsubst (dup (dscons x dvar)) (tm_dsubst dins1 u) = u.
+Proof.
+  rewrite tm_dsubst_comp; etransitivity; [| apply tm_dsubst_id].
+  apply tm_dsubst_ext; intros [|n]; reflexivity.
+Qed.

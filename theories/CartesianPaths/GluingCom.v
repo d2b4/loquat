@@ -50,12 +50,6 @@ Proof.
   now rewrite csubst1_shift.
 Qed.
 
-Lemma tm_dsubst_dup_ins1 x u : tm_dsubst (dup (dscons x dvar)) (tm_dsubst dins1 u) = u.
-Proof.
-  rewrite tm_dsubst_comp; etransitivity; [| apply tm_dsubst_id].
-  apply tm_dsubst_ext; intros [|n]; reflexivity.
-Qed.
-
 Lemma tube_com_path x a0 a1 a t :
   tm_dsubst (dup (dscons x dvar)) (com_path_tube a0 a1 a t)
   = tsplit (cshift a) (papp t (dshift_dim x))

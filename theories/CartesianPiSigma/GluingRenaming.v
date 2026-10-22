@@ -29,24 +29,6 @@ From Loquat.CartesianPiSigma Require Import EvalRen Renaming DimStability Contex
   SyntaxLaws ReadingLaws RenLaws.
 Import ListNotations.
 
-(** * Laws of renaming *)
-
-Lemma req_vapp n f f' x : req f f' -> req (vapp n f x) (vapp n f' x).
-Proof.
-  intros [H H']; split;
-    [exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ H (vle_refl x))
-    | exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ H' (vle_refl x))].
-Qed.
-
-Lemma ty_ren_up_comp xi zeta B :
-  ty_ren (up_ren zeta) (ty_ren (up_ren xi) B) = ty_ren (up_ren (fun n => zeta (xi n))) B.
-Proof. rewrite ty_ren_comp; apply ty_ren_ext; intros n; apply up_ren_comp. Qed.
-
-Lemma ty_ren_up_id B : ty_ren (up_ren (fun n => n)) B = B.
-Proof.
-  rewrite <- (ty_ren_id B) at 2; apply ty_ren_ext; intros [| n]; reflexivity.
-Qed.
-
 (** * Renaming *)
 
 Theorem rglue_ren s : forall Delta Delta' xi T u a,

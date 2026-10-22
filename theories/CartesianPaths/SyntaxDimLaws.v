@@ -160,6 +160,17 @@ Proof.
     exists (ty_ren S A'); split; [now constructor | apply ty_ren_dshift].
 Qed.
 
+Lemma in_ctx_dsubst_inv sigma Gamma n B :
+  in_ctx (dctx sigma Gamma) n B ->
+  exists A, in_ctx Gamma n A /\ B = ty_dsubst sigma A.
+Proof.
+  revert n B; induction Gamma as [|C Gamma IH]; intros n B H;
+    inversion H; subst.
+  - exists (ty_ren S C); split; [apply in_here | symmetry; apply ty_dsubst_ren].
+  - destruct (IH _ _ H4) as (A' & HA' & ->).
+    exists (ty_ren S A'); split; [now constructor | symmetry; apply ty_dsubst_ren].
+Qed.
+
 Lemma dshift_ctx_dsubst sigma Gamma :
   dshift_ctx (map (ty_dsubst sigma) Gamma)
   = map (ty_dsubst (dup sigma)) (dshift_ctx Gamma).
@@ -191,6 +202,13 @@ Lemma ren_ok_dshift xi Gamma Delta :
 Proof.
   intros H n B Hn; apply in_ctx_dshift_inv in Hn; destruct Hn as [A [HA ->]].
   rewrite ty_ren_dshift; apply (in_ctx_dsubst dshift), H, HA.
+Qed.
+
+Lemma ren_ok_dctx xi Gamma Delta sigma :
+  ren_ok xi Gamma Delta -> ren_ok xi (dctx sigma Gamma) (dctx sigma Delta).
+Proof.
+  intros H n B Hn; destruct (in_ctx_dsubst_inv _ _ _ _ Hn) as [A [HA ->]].
+  rewrite <- ty_dsubst_ren; apply (in_ctx_dsubst sigma), H, HA.
 Qed.
 
 Lemma ren_ok_shift Gamma B : ren_ok S Gamma (B :: Gamma).

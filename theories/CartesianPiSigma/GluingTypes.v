@@ -70,15 +70,6 @@ Proof. destruct s; intros [H _]; exact H. Qed.
 
 (** * Pointwise equal closures *)
 
-Lemma env_req_sym rho rho' : env_req rho rho' -> env_req rho' rho.
-Proof. intros H k sigma; apply req_sym, H. Qed.
-
-Lemma env_req_renv xi rho rho' : env_req rho rho' -> env_req (renv xi rho) (renv xi rho').
-Proof. intros H k sigma; apply req_ren, H. Qed.
-
-Lemma env_req_cons x rho rho' : env_req rho rho' -> env_req (econs x rho) (econs x rho').
-Proof. intros H [| k] sigma; [apply req_refl | apply H]. Qed.
-
 Theorem rglue_ty_ext s : forall Delta T A rho rho' delta delta',
   env_req rho rho' -> seq delta delta' ->
   rglue_ty s Delta T A rho delta -> rglue_ty s Delta T A rho' delta'.

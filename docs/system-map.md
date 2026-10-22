@@ -554,20 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c's gluing files hold laws that mention no gluing:
-  `GluingTypes.v`'s `env_req_sym`, `env_req_renv` and `env_req_cons`,
-  `GluingReflection.v`'s `env_req_renv_id` (under a heading, "The line
-  of a glued path type, at a fresh dimension", that describes none of
-  the lemmas after it), and `GluingRenaming.v`'s `req_vapp`,
-  `ty_ren_up_comp` and `ty_ren_up_id`. They are laws of `env_req` and
-  `req` (`ReadingLaws.v`, beside `env_req_refl`; `RenLaws.v`, beside
-  `env_req_econs`, for those with `renv`) and of renaming
-  (`ContextLaws.v`, beside `ty_ren_id`). Fixing it lets (g3) to (g6)
-  of the C1c Dec backlog entry, and the completeness files, find them
-  beside the notions. The fix moves them, drops the stray heading, and
-  greps C1b's `Gluing*.v` (C1b-SNe has none) for laws of syntax or
-  readings of the same kind (C1b's `GluingRenaming.v` has `has_ty_ren`
-  and `tm_eq_ren`).
 - C1c's laws of glued types are split between `GluingTypes.v` and
   `GluingReflection.v`: the latter's section "Parts of glued types,
   without renaming" (`glue_ty_ext` and `glue_ty_wf_ctx`, `glue_ty`'s
@@ -578,5 +564,4 @@ techniques.
   domains, families and lines are glued types, and not on reflection.
   Fixing it keeps one file for the laws of `glue_ty`, which (g3)'s
   glued environments build on. The fix moves the section, about 50
-  lines, to the end of `GluingTypes.v`, after the entry above has
-  moved its `env_req` laws out, so the file stays under 250 lines.
+  lines, to the end of `GluingTypes.v`, which stays under 250 lines.

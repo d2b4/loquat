@@ -143,6 +143,25 @@ Proof. intros k sigma; apply req_refl. Qed.
 Lemma req_ren xi a b : req a b -> req (rd_ren xi a) (rd_ren xi b).
 Proof. intros []; split; apply rle_ren; assumption. Qed.
 
+Lemma env_req_sym rho rho' : env_req rho rho' -> env_req rho' rho.
+Proof. intros H k sigma; apply req_sym, H. Qed.
+
+Lemma env_req_renv xi rho rho' : env_req rho rho' -> env_req (renv xi rho) (renv xi rho').
+Proof. intros H k sigma; apply req_ren, H. Qed.
+
+Lemma env_req_renv_id rho : env_req (renv (fun n => n) rho) rho.
+Proof. intros k z; apply rd_ren_id. Qed.
+
+Lemma env_req_cons x rho rho' : env_req rho rho' -> env_req (econs x rho) (econs x rho').
+Proof. intros H [| k] sigma; [apply req_refl | apply H]. Qed.
+
+Lemma req_vapp n f f' x : req f f' -> req (vapp n f x) (vapp n f' x).
+Proof.
+  intros [H H']; split;
+    [exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ H (vle_refl x))
+    | exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ H' (vle_refl x))].
+Qed.
+
 Lemma req_ne A rho rho' delta delta' e :
   env_req rho rho' -> seq delta delta' -> req (RNe A rho delta e) (RNe A rho' delta' e).
 Proof.

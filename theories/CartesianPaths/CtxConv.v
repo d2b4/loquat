@@ -34,17 +34,6 @@ Proof.
     inversion HG; subst; apply wf_ty_weaken; auto.
 Qed.
 
-Lemma in_ctx_dsubst_inv sigma Gamma n B :
-  in_ctx (dctx sigma Gamma) n B ->
-  exists A, in_ctx Gamma n A /\ B = ty_dsubst sigma A.
-Proof.
-  revert n B; induction Gamma as [|C Gamma IH]; intros n B H;
-    inversion H; subst.
-  - exists (ty_ren S C); split; [apply in_here | symmetry; apply ty_dsubst_ren].
-  - destruct (IH _ _ H4) as (A' & HA' & ->).
-    exists (ty_ren S A'); split; [now constructor | symmetry; apply ty_dsubst_ren].
-Qed.
-
 (** Each variable of [Γ], at the image of its type under [θ]. *)
 Lemma subst_ok_unifier psi theta Gamma :
   entails_unifier psi theta -> wf_ctx psi Gamma ->

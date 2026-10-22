@@ -58,9 +58,6 @@ Qed.
 
 (** * The environment of a context *)
 
-Lemma ty_ren_as_subst xi A : ty_ren xi A = ty_subst (fun n => var (xi n)) A.
-Proof. rewrite <- (ty_subst_id A) at 1; now rewrite ty_ren_subst. Qed.
-
 (** A renaming of a context's variables is glued to the context's
     environment of reflected variables (Evaluation.v's [env]). *)
 Lemma glue_env_env Gamma : wf_ctx [] Gamma ->

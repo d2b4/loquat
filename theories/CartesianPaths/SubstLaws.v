@@ -152,3 +152,12 @@ Qed.
 Lemma ty_subst_up_shift tau A :
   ty_subst (up tau) (ty_ren S A) = ty_ren S (ty_subst tau A).
 Proof. now rewrite ty_subst_ren, ty_ren_subst. Qed.
+
+Lemma ty_subst1_up u tau C : ty_subst1 u (ty_subst (up tau) C) = ty_subst (scons u tau) C.
+Proof.
+  unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; cbn; [reflexivity |].
+  rewrite tm_subst_ren; apply tm_subst_id.
+Qed.
+
+Lemma ty_ren_as_subst xi A : ty_ren xi A = ty_subst (fun n => var (xi n)) A.
+Proof. rewrite <- (ty_subst_id A) at 1; now rewrite ty_ren_subst. Qed.

@@ -136,6 +136,15 @@ Proof. rewrite <- (ty_subst_id (ty_ren _ A)), ty_subst_ren; apply ty_subst_id. Q
 Lemma tm_ren_id u : tm_ren (fun n => n) u = u.
 Proof. rewrite <- (tm_subst_id (tm_ren _ u)), tm_subst_ren; apply tm_subst_id. Qed.
 
+Lemma ty_ren_up_id B : ty_ren (up_ren (fun n => n)) B = B.
+Proof.
+  rewrite <- (ty_ren_id B) at 2; apply ty_ren_ext; intros [| n]; reflexivity.
+Qed.
+
+Lemma ty_ren_up_comp xi zeta B :
+  ty_ren (up_ren zeta) (ty_ren (up_ren xi) B) = ty_ren (up_ren (fun n => zeta (xi n))) B.
+Proof. rewrite ty_ren_comp; apply ty_ren_ext; intros n; apply up_ren_comp. Qed.
+
 Lemma ren_ok_id Gamma : ren_ok (fun n => n) Gamma Gamma.
 Proof. intros n A H; now rewrite ty_ren_id. Qed.
 

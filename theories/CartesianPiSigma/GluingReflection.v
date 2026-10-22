@@ -46,9 +46,6 @@ Qed.
 Lemma glue_ty_wf_ctx s Delta T A rho delta : glue_ty s Delta T A rho delta -> wf_ctx [] Delta.
 Proof. intros H; exact (wf_ty_wf_ctx _ _ _ (rglue_ty_wf _ _ _ _ _ _ (glue_ty_base _ _ _ _ _ _ H))). Qed.
 
-Lemma env_req_renv_id rho : env_req (renv (fun n => n) rho) rho.
-Proof. intros k z; apply rd_ren_id. Qed.
-
 Lemma glue_ty_dom0 k s1 s2 Delta T1 T2 A1 A2 rho delta :
   glue_ty (sbind k s1 s2) Delta (tbind k T1 T2) (tbind k A1 A2) rho delta ->
   glue_ty s1 Delta T1 A1 rho delta.

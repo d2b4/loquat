@@ -27,25 +27,6 @@ From Loquat.CartesianPaths Require Import Gluing GluingReflection Renaming
   CtxConv RenLaws.
 Import ListNotations.
 
-Lemma ren_ok_dctx xi Gamma Delta sigma :
-  ren_ok xi Gamma Delta -> ren_ok xi (dctx sigma Gamma) (dctx sigma Delta).
-Proof.
-  intros H n B Hn; destruct (in_ctx_dsubst_inv _ _ _ _ Hn) as [A [HA ->]].
-  rewrite <- ty_dsubst_ren; apply (in_ctx_dsubst sigma), H, HA.
-Qed.
-
-Lemma has_ty_ren xi Gamma Delta t A :
-  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> has_ty [] Gamma t A ->
-  has_ty [] Delta (tm_ren xi t) (ty_ren xi A).
-Proof. intros Hxi HD H; exact (proj1 (proj2 (proj2 judg_ren)) _ _ _ _ H _ _ Hxi HD). Qed.
-
-Lemma tm_eq_ren xi Gamma Delta t u A :
-  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> tm_eq [] Gamma t u A ->
-  tm_eq [] Delta (tm_ren xi t) (tm_ren xi u) (ty_ren xi A).
-Proof.
-  intros Hxi HD H; exact (proj2 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ _ H _ _ Hxi HD).
-Qed.
-
 (** * Terms *)
 
 (** At one stage. *)

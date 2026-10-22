@@ -89,6 +89,18 @@ Proof.
   | eapply E_split_eta ]; rnorm; eauto with ren.
 Qed.
 
+Lemma has_ty_ren xi Gamma Delta t A :
+  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> has_ty [] Gamma t A ->
+  has_ty [] Delta (tm_ren xi t) (ty_ren xi A).
+Proof. intros Hxi HD H; exact (proj1 (proj2 (proj2 judg_ren)) _ _ _ _ H _ _ Hxi HD). Qed.
+
+Lemma tm_eq_ren xi Gamma Delta t u A :
+  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> tm_eq [] Gamma t u A ->
+  tm_eq [] Delta (tm_ren xi t) (tm_ren xi u) (ty_ren xi A).
+Proof.
+  intros Hxi HD H; exact (proj2 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ _ H _ _ Hxi HD).
+Qed.
+
 (** * Weakening by a term variable *)
 
 Corollary wf_ty_weaken phi Gamma A B :
