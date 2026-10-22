@@ -30,10 +30,21 @@ Import ListNotations.
 
 (** * The incoherent composition *)
 
-(** The incoherent composition has the type of the composition. *)
-Lemma has_ty_icom_glue phi Gamma a T f B r r' c t b :
+(** The premises of the steps of the incoherent composition: the
+    [com] of the [unglue]s, the tube [g] and its [unglue], and the
+    fiber of [g]. *)
+Lemma icom_glue_parts phi Gamma a T f B r r' c t b :
   kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
-  has_ty phi Gamma (icom_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
+  kan_ok phi Gamma B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b) /\
+  has_ty (cor c (ceq r r') :: phi) Gamma (tsplit c (tm_dsubst1 r' t) (ceq r r') b)
+    (TGlue (csubst1 r' a) (ty_dsubst1 r' T) (tm_dsubst1 r' f) (ty_dsubst1 r' B)) /\
+  tm_eq (cor c (ceq r r') :: phi) Gamma
+    (unglue (csubst1 r' a) (tm_dsubst1 r' f) (tsplit c (tm_dsubst1 r' t) (ceq r r') b))
+    (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) (ty_dsubst1 r' B) /\
+  has_ty (cor c (ceq r r') :: csubst1 r' a :: phi) Gamma
+    (glue_to_fiber (csubst1 r' a) (tm_dsubst1 r' f) (tsplit c (tm_dsubst1 r' t) (ceq r r') b))
+    (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f))
+       (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b))).
 Proof.
   intros Hk; pose proof Hk as (HL & Ht & Hb & Etb).
   destruct (wf_glue_inv _ _ _ _ _ _ HL) as (HB & HT & Hf).
@@ -45,18 +56,19 @@ Proof.
   assert (HG' : wf_ty phi Gamma (TGlue a' T' f' B')) by exact (wf_ty_dsubst1 _ _ _ r' HL).
   destruct (wf_glue_inv _ _ _ _ _ _ HGr) as (HBr & HTr & Hfr).
   destruct (wf_glue_inv _ _ _ _ _ _ HG') as (HB' & HT' & Hf').
-  unfold icom_glue; cbv zeta; fold a' f' B' T'.
   set (b' := com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)).
   set (d := cor c (ceq r r')); set (g := tsplit c (tm_dsubst1 r' t) (ceq r r') b).
   (* the composition [b'] of the [unglue]s *)
-  assert (Hb' : has_ty phi Gamma b' B').
-  { apply T_com; [exact HB | apply (T_unglue _ _ _ T); [eapply has_ty_incl; [exact Hf | inc] | exact Ht] |
-      exact (T_unglue _ _ _ _ _ _ _ Hfr Hb) |].
+  assert (HkB : kan_ok phi Gamma B r r' c (unglue a f t)
+    (unglue (csubst1 r a) (tm_dsubst1 r f) b)).
+  { split; [exact HB |]; split; [apply (T_unglue _ _ _ T); [eapply has_ty_incl; [exact Hf | inc] | exact Ht] |
+      split; [exact (T_unglue _ _ _ _ _ _ _ Hfr Hb) |]].
     change (tm_dsubst1 r (unglue a f t)) with
       (unglue (csubst1 r a) (tm_dsubst1 r f) (tm_dsubst1 r t)).
     eapply E_unglue; [exact (has_ty_dsubst1 (c :: phi) _ _ _ r Ht) |
       apply E_hyp; now left | apply E_hyp; now left |
       apply Typing.E_refl; eapply has_ty_incl; [exact Hfr | inc] | exact Etb]. }
+  pose proof (has_ty_kan _ _ _ _ _ _ _ _ HkB) as Hb'; fold b' in Hb'.
   (* the tube [g] of the incoherent composition *)
   assert (Hrr : forall psi, incl phi psi -> entails psi (ceq r r') ->
     ty_eq psi Gamma (ty_dsubst1 r (TGlue a T f B)) (ty_dsubst1 r' (TGlue a T f B))).
@@ -102,16 +114,31 @@ Proof.
                (has_ty_incl _ (a :: cshift_ctx psi) _ _ _ Hf ltac:(inc))) as E.
              unfold ty_dsubst1 at 1 in E; rewrite ty_dsubst_equiv in E; exact E.
         * apply E_sym, E_com_refl; [eapply has_ty_incl; [exact Hb' | inc] | exact Hr]. }
-  assert (HA : wf_ty (a' :: phi) Gamma (hfiber T' B' (equiv_fun f') b')).
-  { apply hfiber_wf; [exact HT' | eapply wf_ty_incl; [exact HB' | inc] |
-      exact (T_fst _ _ _ _ _ Hf') | eapply has_ty_incl; [exact Hb' | inc]]. }
   assert (Hx : has_ty (d :: a' :: phi) Gamma (glue_to_fiber a' f' g)
     (hfiber T' B' (equiv_fun f') b')).
   { apply has_ty_glue_to_fiber; [eapply wf_ty_incl; [exact HG' | inc] | apply E_hyp; simpl; tauto |
       eapply has_ty_incl; [exact Hg | inc] | eapply has_ty_incl; [exact Hb' | inc] |
       eapply tm_eq_incl; [exact Eu | inc]]. }
+  split; [exact HkB | split; [exact Hg | split; [exact Eu | exact Hx]]].
+Qed.
+
+(** The incoherent composition has the type of the composition. *)
+Lemma has_ty_icom_glue phi Gamma a T f B r r' c t b :
+  kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
+  has_ty phi Gamma (icom_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
+Proof.
+  intros Hk; destruct (icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ Hk) as (HkB & Hg & Eu & Hx).
+  pose proof (has_ty_kan _ _ _ _ _ _ _ _ HkB) as Hb'.
+  pose proof (wf_ty_dsubst1 _ _ _ r' (proj1 Hk)) as HG'.
+  destruct (wf_glue_inv _ _ _ _ _ _ HG') as (HB' & HT' & Hf').
+  assert (HA : wf_ty (csubst1 r' a :: phi) Gamma
+    (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f))
+       (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)))).
+  { apply hfiber_wf; [exact HT' | eapply wf_ty_incl; [exact HB' | inc] |
+      exact (T_fst _ _ _ _ _ Hf') | eapply has_ty_incl; [exact Hb' | inc]]. }
   destruct (has_ty_contr_extend _ _ _ _ _ _ HA
-    (has_ty_equiv_contr _ _ _ _ _ _ Hf' (has_ty_incl phi (a' :: phi) _ _ _ Hb' ltac:(inc))) Hx) as [Hh Eh].
+    (has_ty_equiv_contr _ _ _ _ _ _ Hf' (has_ty_incl phi (_ :: phi) _ _ _ Hb' ltac:(inc))) Hx)
+    as [Hh Eh].
   exact (has_ty_wglue _ _ _ _ _ _ _ _ _ _ HG' Hh Hb' Hg Eu Eh).
 Qed.
 

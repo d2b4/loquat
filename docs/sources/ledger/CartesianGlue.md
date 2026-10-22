@@ -63,6 +63,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenGlueRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.16 (3) and (5) (pp. 21–22) |
 | `CartesianGlue/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, Cases Si-C (p. 7) and Pa-C (p. 8); C1c's `OpenIntro.v`, without presupposition |
 | `CartesianGlue/OpenFiber.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, Cases Si-C and Pa-C (pp. 7–8) |
+| `CartesianGlue/OpenWeakGlue.v` | written | Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

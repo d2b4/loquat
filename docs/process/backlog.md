@@ -223,8 +223,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (computable systems, the computable fiber type and `com` in it, by
   OpenKanSigma.v's `kan_comp_sigma_parts` since the fiber is larger
   than the Glue type, `contr_extend` and `glue_to_fiber`), landed
-  2026-10-22. Left: (n8b2) weak glue and the incoherent composition;
-  (n8b3) `kan_comp_glue`, the aligned composition; (n8c) of `com` at
+  2026-10-22. (n8b2), weak glue and the incoherent composition,
+  landed 2026-10-22. Left: (n8b3) `kan_comp_glue`, the aligned composition; (n8c) of `com` at
   every type, C1c's `ocomp_com`; (n9) presupposition, whose conversion of a path type
   under hypotheses needs an inversion that `Injectivity.v` gives only
   under cofibrations with the disjunction property (faces of the
