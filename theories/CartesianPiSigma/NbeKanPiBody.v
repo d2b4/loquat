@@ -165,9 +165,8 @@ Lemma pi_to_line s x W X Y :
 Proof.
   intros D HW P.
   pose proof (cper_refl _ _ _ _ _ _ _ _ (pi_line_dom s x) (pi_fill s x)) as Fr.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _
-    (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma s x _ _ HW)
-    (cteq_sym _ _ _ _ _ _ (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma s x _ _ Fr))) as S.
+  pose proof (cteq_fam_common _ _ _ _ _ _ _ _ _ _
+    (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma s x) Fr HW) as S.
   apply (proj2 (cper_teq _ _ _ _ _ _ _ _ (HF F s x (pi_fill_refl s x)))).
   exact (proj1 (cper_teq _ _ _ _ _ _ _ _ S) P).
 Qed.
@@ -427,9 +426,8 @@ Proof.
   apply (cper_r_eq _ _ _ _ _ (ceval (var 0) (ccons e' Ex') D0)) in F2;
     [| exact Gd | apply creg_eval, Ge' | apply comp_eq_shift_id, creg_eval, Ge'].
   apply (cper_r_ccof _ _ _ _ _ e') in F2; [| exact Gd | exact Re' | exact (ccof_var 0 _ D0 Ge')].
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _
-    (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma dvar y _ _ F2)
-    (cteq_sym _ _ _ _ _ _ (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma dvar y _ _ He1))) as S.
+  pose proof (cteq_fam_common _ _ _ _ _ _ _ _ _ _
+    (cteq_pi_line_fam A B A' B' rho rho' delta G G' HL xi sigma dvar y) He1 F2) as S.
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ S)) in P.
   exact (cper_ext _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Re Gd) Ge
     (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_shift_id _ Gx)) Q (comp_eq_refl _) (comp_eq_refl _) RX RY P).

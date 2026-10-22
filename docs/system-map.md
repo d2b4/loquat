@@ -554,17 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c moves a family between arguments related to a common one inline:
-  `NbeKanPi.v`'s `pi_fam_move` states it for Π's family, while
-  `NbeKanPiBody.v`'s `pi_to_line` and `pi_to_fam` build the same
-  `cteq_trans` of `cteq_sym` from `cteq_pi_line_fam`, and
-  `NbeKanSigma.v`'s `sigma_to_line` and `sigma_snd_out` from the
-  family part of `HL`. Fixing it states one law in `NbeCtx.v`: for a
-  family related pointwise at related arguments (`cteq B (ccons W E) D
-  B' (ccons W' E') D` whenever `cper A E D W W'`), two arguments
-  related to a common one give `cteq` families on one side, and makes
-  the five places use it; r9c-6 moves families along arguments at
-  every Π and Σ in the line.
 - `NbeKanPiBody.v`, at 448 lines, holds two subjects: the evaluation
   laws `cper_l_app_ren` and `cper_r_app_ren`, which use no section
   variable, and the body of `com_pi`. Fixing it moves the two laws to

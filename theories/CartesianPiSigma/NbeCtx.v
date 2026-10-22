@@ -52,6 +52,13 @@ Corollary cteq_refl A rho delta A' rho' delta' :
   cteq A rho delta A' rho' delta' -> cteq A rho delta A rho delta.
 Proof. intros H; eapply cteq_trans; [exact H | apply cteq_sym, H]. Qed.
 
+(** A family related at related arguments is one type at two arguments
+    related to a common one. *)
+Corollary cteq_fam_common A rho delta B B' rho' D e e' W :
+  (forall W W', cper A rho delta W W' -> cteq B (ccons W rho) D B' (ccons W' rho') D) ->
+  cper A rho delta e e' -> cper A rho delta W e' -> cteq B (ccons W rho) D B (ccons e rho) D.
+Proof. intros HB He HW; exact (cteq_trans _ _ _ _ _ _ _ _ _ (HB _ _ HW) (cteq_sym _ _ _ _ _ _ (HB _ _ He))). Qed.
+
 (** * Environments of a context *)
 
 Definition ctl (rho : cenv) : cenv := fun k => rho (S k).

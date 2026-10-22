@@ -107,8 +107,7 @@ Lemma pi_fam_move xi sigma e e' W X Y :
   cper B (ccons e (Ex xi sigma)) (dcomp sigma (dscons y delta)) X Y.
 Proof.
   intros He HW P.
-  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (cteq_trans _ _ _ _ _ _ _ _ _ (pi_fam _ _ _ _ HW)
-    (cteq_sym _ _ _ _ _ _ (pi_fam _ _ _ _ He)))) P).
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (cteq_fam_common _ _ _ _ _ _ _ _ _ _ (pi_fam xi sigma) He HW)) P).
 Qed.
 
 (** ** The argument at the target *)

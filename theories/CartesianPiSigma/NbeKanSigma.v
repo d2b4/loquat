@@ -135,7 +135,7 @@ Lemma sigma_to_line sigma x e X Y :
   cper A E D e (ceval F E D) -> cper B (ccons e E) D X Y -> cper (ty_subst1 F B) E D X Y.
 Proof.
   intros E D He P.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ (HL sigma x) (cteq_sym _ _ _ _ _ _ (HL sigma x))) as S.
+  pose proof (cteq_refl _ _ _ _ _ _ (HL sigma x)) as S.
   apply (proj2 (cper_teq _ _ _ _ _ _ _ _ (HF F sigma x (sigma_fill_refl sigma x)))).
   exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (proj1 (proj2 S) _ _ He)) P).
 Qed.
@@ -263,7 +263,7 @@ Proof.
   assert (R1 : creg (ceval K1t rho delta)) by apply creg_eval, G.
   apply (proj1 (cper_at_id _ _ _ _ _ _ G)) in P.
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ (HF F dvar y (sigma_fill_refl dvar y)))) in P.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ (HL dvar y) (cteq_sym _ _ _ _ _ _ (HL dvar y))) as S.
+  pose proof (cteq_refl _ _ _ _ _ _ (HL dvar y)) as S.
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ (proj1 (proj2 S) _ _ sigma_fill_target))) in P.
   apply (proj2 (cper_at_id_cons _ _ _ _ _ _ _ G R1)) in P.
   exact (cper_cle _ _ _ _ _ _ _ _ (cereg_ccons _ _ R1 G) (cereg_ccons _ _ (creg_fst _ sigma_creg) G)
