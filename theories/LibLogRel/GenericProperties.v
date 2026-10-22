@@ -17,16 +17,13 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments.
+    LibLogRel.GenericJudgments, LibLogRel.Syntax.ContextAccess.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Tactics JudgmentNotations GenericJudgments.
-
-(** Contexts as the systems write them. *)
-Local Notation "'ε'" := (@nil _).
-Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
+From Loquat.LibLogRel.Syntax Require Import ContextAccess.
 
 (** ** Properties of the abstract interface *)
 

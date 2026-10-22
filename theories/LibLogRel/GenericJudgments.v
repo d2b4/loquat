@@ -21,7 +21,7 @@
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
     LibLogRel.JudgmentNotations,
     LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.AutoSubst.SubstNotations,
+    LibLogRel.AutoSubst.SubstNotations, LibLogRel.Syntax.ContextAccess,
     LibLogRel.Syntax.SubstitutionLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -30,11 +30,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.LibLogRel Require Import Utils Tactics JudgmentNotations.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
-From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
-
-(** Contexts as the systems write them. *)
-Local Notation "'ε'" := (@nil _).
-Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
+From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws ContextAccess.
 
 (** ** Generic definitions *)
 
