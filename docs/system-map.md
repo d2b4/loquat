@@ -553,3 +553,14 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+- `Graded/Checker.v` declares `counting_le_dec` (line 173), the
+  decider of the order at the counting grades, which nothing uses and
+  which is no headline theorem: the file's examples run the checker at
+  the linear and affine grades only. The map's notes say the linear,
+  affine and counting systems are instances of one proof, and Graded's
+  Dec holds for semirings with decidable equality and order; fixing it
+  makes the counting instance of Dec run, as the other two do. Nothing
+  builds on it. Fix: add an `Example` that runs `check` at the counting
+  grades with `Nat.eq_dec` and `counting_le_dec`, one accepted and one
+  rejected for using a variable other than its exact count; grep
+  `Fuzz/` and `NumFuzz/` for deciders that no example or proof uses.
