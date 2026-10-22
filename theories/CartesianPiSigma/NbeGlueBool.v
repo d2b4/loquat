@@ -1,6 +1,6 @@
 (** The statements of NbeGlue.v at [bool]: reflection, gluing,
     readback and eventual definedness. A computation related at [bool]
-    is stable (NbePer.v), so reflection asks its neutrals to be neither
+    reads only normal forms and is stable (NbePer.v), so reflection asks its neutrals to be neither
     [true] nor [false]: at a stage where both sides read a neutral,
     nothing is known of later stages.
 
@@ -49,24 +49,48 @@ Proof.
   apply (cnf_mono _ _ m _ Hc); rewrite Hm; reflexivity.
 Qed.
 
+(** A computation that reads a neutral at [bool] reads normal forms. *)
+Lemma cneu_rnfs rho delta c sigma e : cneu TBool rho delta c sigma e ->
+  forall m, rnfs (c m sigma).
+Proof.
+  intros (A1 & rho1 & delta1 & _ & T & (H & _)) m.
+  destruct A1; simpl in T; try contradiction.
+  destruct (H m) as (m' & L); apply (rnfs_le _ _ L); right; eexists; reflexivity.
+Qed.
+
+Lemma rnfs_unshift c sigma : creg c -> (forall m s, rnfs (comp_shift sigma c m s)) ->
+  forall m, rnfs (c m sigma).
+Proof.
+  intros (_ & Rc) B m.
+  exact (rnfs_rrel _ _ (Rc m _ _ (seq_sym _ _ (dcomp_id_l sigma))) (B m dvar)).
+Qed.
+
 Lemma crefl_bool : crefl_at TBool.
 Proof.
   intros rho delta c c' _ _ Rc Rc' H.
-  assert (P : forall sigma, exists t, cnf c sigma t /\ cnf c' sigma t /\
+  assert (P : forall sigma, (forall m, rnfs (c m sigma)) /\ (forall m, rnfs (c' m sigma)) /\
+    exists t, cnf c sigma t /\ cnf c' sigma t /\
     (t = ttrue \/ t = tfalse -> cstable (comp_shift sigma c) /\ cstable (comp_shift sigma c'))).
   { intros sigma; destruct (H sigma) as [(e & Ne & N & N') | (_ & _ & S & S' & P)].
-    - exists e; split; [eapply cneu_bool; eauto; apply Rc |].
+    - split; [exact (cneu_rnfs _ _ _ _ _ N) | split; [exact (cneu_rnfs _ _ _ _ _ N') |]].
+      exists e; split; [eapply cneu_bool; eauto; apply Rc |].
       split; [eapply cneu_bool; eauto; apply Rc' | intros He; contradiction].
-    - destruct (P dvar) as (t & Ht & Ht').
+    - split; [exact (rnfs_unshift _ _ Rc (proj1 S)) |].
+      split; [exact (rnfs_unshift _ _ Rc' (proj1 S')) |].
+      destruct (P dvar) as (t & Ht & Ht').
       exists t; split; [apply cnf_unshift; assumption |].
-      split; [apply cnf_unshift; assumption | intros _; split; assumption]. }
+      split; [apply cnf_unshift; assumption | intros _; exact (conj (proj2 S) (proj2 S'))]. }
   split; [exact Rc | split; [exact Rc' |]].
-  split; [| split; [| intros sigma; destruct (P sigma) as (t & H1 & H2 & _); exists t; split; assumption]];
-    intros sigma s t Ht Hc; destruct (P sigma) as (t' & H1 & H2 & H3).
-  - rewrite <- (cnf_unique _ _ _ _ Hc H1) in H3.
+  split; [split | split; [split |]].
+  - intros m sigma; apply (P sigma).
+  - intros sigma s t Ht Hc; destruct (P sigma) as (_ & _ & t' & H1 & _ & H3).
+    rewrite <- (cnf_unique _ _ _ _ Hc H1) in H3.
     exact (cstable_unshift _ _ _ _ Rc (proj1 (H3 Ht)) Ht Hc).
-  - rewrite <- (cnf_unique _ _ _ _ Hc H2) in H3.
+  - intros m sigma; apply (P sigma).
+  - intros sigma s t Ht Hc; destruct (P sigma) as (_ & _ & t' & _ & H2 & H3).
+    rewrite <- (cnf_unique _ _ _ _ Hc H2) in H3.
     exact (cstable_unshift _ _ _ _ Rc' (proj2 (H3 Ht)) Ht Hc).
+  - intros sigma; destruct (P sigma) as (_ & _ & t & H1 & H2 & _); exists t; split; assumption.
 Qed.
 
 Lemma cglue_bool : cglue_at TBool.
@@ -81,8 +105,13 @@ Proof.
     - exact (cnf_below _ _ _ _ _ (proj1 Rc) Ax Hx).
     - rewrite (cnf_unique _ _ _ _ Hx (cneu_bool _ _ _ _ _ (proj1 Rx) Nx)).
       exact (cneu_bool _ _ _ _ _ (proj1 Rc) N). }
+  assert (B : forall m sigma, rnfs (c m sigma)).
+  { intros m sigma; destruct (H sigma) as (x & (_ & _ & Bx & _ & _) & Ax).
+    destruct Ax as [(L & _) | (e & N & _)].
+    - destruct (L m) as (m' & L'); exact (rnfs_le _ _ L' (proj1 Bx m' dvar)).
+    - exact (cneu_rnfs _ _ _ _ _ N m). }
   split; [exact Rc | split; [exact Rd |]].
-  split; [exact (cstable_same _ _ Q Sd) | split; [exact Sd | exact Q]].
+  split; [exact (cbool_same _ _ Q B Sd) | split; [exact Sd | exact Q]].
 Qed.
 
 Lemma crb_bool : crb_at TBool.

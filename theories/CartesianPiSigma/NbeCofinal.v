@@ -124,9 +124,11 @@ Proof.
     |intros A'' rho1 rho1' delta1 rho2 rho2' delta2 G1 G1' G2 G2' E1 E2 H;
      destruct A'' as [| A' B' | A' B' | A' a0' a1']; try contradiction H]).
   - destruct H as (S & S' & H).
-    assert (ES : forall x y, creg x -> creg y -> ccof x y -> cstable x -> cstable y)
-      by (intros x y Rx Ry (L1 & L2); apply cstable_cnf; intros;
-          eapply cnf_cle; [apply Ry | exact L1 | assumption | apply Rx | exact L2 | assumption]).
+    assert (ES : forall x y, creg x -> creg y -> ccof x y -> cbool x -> cbool y).
+    { intros x y Rx Ry (L1 & L2) Bx; apply (cbool_cnf x); [| | | exact Bx]; intros.
+      - eapply cnf_cle; [apply Ry | exact L1 | assumption].
+      - eapply cnf_cle; [apply Rx | exact L2 | assumption].
+      - destruct (L2 m) as (m' & L); exact (rnfs_le _ _ (L sigma) (proj1 Bx m' sigma)). }
     split; [exact (ES _ _ Rc Rd Hd S) | split; [exact (ES _ _ Rc' Rd' Hd' S') |]].
     intros sigma. destruct (H sigma) as (t & H1 & H2).
     exists t; split; [eapply cnf_cle; [apply Rd | apply Hd | exact H1]

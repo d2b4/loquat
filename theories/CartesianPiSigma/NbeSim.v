@@ -43,6 +43,13 @@ Proof.
     [rewrite <- (rnfo_sim _ _ (H m' sigma)) | rewrite (rnfo_sim _ _ (H m' sigma))]; auto.
 Qed.
 
+Lemma rnfs_sim a b : rsim a b -> rnfs a <-> rnfs b.
+Proof.
+  intros H; destruct a, b; simpl in H; try contradiction; try discriminate;
+    split; intros X; destruct X as [X | (t' & X)]; try discriminate;
+    first [left; reflexivity | right; eexists; reflexivity].
+Qed.
+
 (** Kripke closures of regular environments are regular. *)
 Local Lemma cereg_kripke xi sigma rho : cereg rho -> cereg (cenv_ren xi (cenv_shift sigma rho)).
 Proof. intros G; apply cereg_ren, cereg_shift, G. Qed.
@@ -66,11 +73,17 @@ Proof.
   - (* cper at bool *)
     pose proof (fun sigma t => cnf_sim _ _ sigma t Hc) as E.
     pose proof (fun sigma t => cnf_sim _ _ sigma t Hc') as E'.
+    pose proof (fun m sigma => rnfs_sim _ _ (Hc m sigma)) as B.
+    pose proof (fun m sigma => rnfs_sim _ _ (Hc' m sigma)) as B'.
     split; intros (S & S' & H); (split; [| split]);
-      [exact (cstable_cnf _ _ (fun s t => proj1 (E s t)) (fun s t => proj2 (E s t)) S)
-      | exact (cstable_cnf _ _ (fun s t => proj1 (E' s t)) (fun s t => proj2 (E' s t)) S')
-      | | exact (cstable_cnf _ _ (fun s t => proj2 (E s t)) (fun s t => proj1 (E s t)) S)
-      | exact (cstable_cnf _ _ (fun s t => proj2 (E' s t)) (fun s t => proj1 (E' s t)) S') |];
+      [exact (cbool_cnf _ _ (fun s t => proj1 (E s t)) (fun s t => proj2 (E s t))
+                (fun m s => proj1 (B m s) (proj1 S m s)) S)
+      | exact (cbool_cnf _ _ (fun s t => proj1 (E' s t)) (fun s t => proj2 (E' s t))
+                (fun m s => proj1 (B' m s) (proj1 S' m s)) S')
+      | | exact (cbool_cnf _ _ (fun s t => proj2 (E s t)) (fun s t => proj1 (E s t))
+                  (fun m s => proj2 (B m s) (proj1 S m s)) S)
+      | exact (cbool_cnf _ _ (fun s t => proj2 (E' s t)) (fun s t => proj1 (E' s t))
+                (fun m s => proj2 (B' m s) (proj1 S' m s)) S') |];
       intros sigma; destruct (H sigma) as (t & H1 & H2); exists t;
       rewrite E, E' in *; auto.
   - (* cper at Π *)

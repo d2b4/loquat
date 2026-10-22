@@ -72,8 +72,11 @@ Proof.
   assert (N : forall rho0 sigma, cnf (ceval t rho0 delta) sigma t)
     by (intros rho0 sigma; exists 1; intros [| m] Hm; try (inversion Hm; fail);
         destruct Ht as [-> | ->]; reflexivity).
-  assert (S : forall rho0, cstable (ceval t rho0 delta))
-    by (intros rho0 sigma s t' _ H; rewrite <- (cnf_unique _ _ _ _ (N rho0 sigma) H); apply N).
+  assert (S : forall rho0, cbool (ceval t rho0 delta)).
+  { intros rho0; split.
+    - intros [| m] sigma; [left; reflexivity | right; exists t].
+      destruct Ht as [-> | ->]; reflexivity.
+    - intros sigma s t' _ H; rewrite <- (cnf_unique _ _ _ _ (N rho0 sigma) H); apply N. }
   split; [apply S | split; [apply S |]].
   intros sigma; exists t; split; apply N.
 Qed.

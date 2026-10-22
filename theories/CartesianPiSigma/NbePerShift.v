@@ -36,7 +36,7 @@ Proof.
     intros rho delta c c' tau Gr (Rc & Rc' & H);
     (split; [apply creg_shift, Rc | split; [apply creg_shift, Rc' |]]).
   - destruct H as (S & S' & H).
-    split; [apply cstable_shift; assumption | split; [apply cstable_shift; assumption |]].
+    split; [apply cbool_shift; assumption | split; [apply cbool_shift; assumption |]].
     intros sigma; exact (H (dcomp sigma tau)).
   - (* Shifting by [σ] after [τ] is shifting by their composite. *)
     intros xi sigma a a' Ha. destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').

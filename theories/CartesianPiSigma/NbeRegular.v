@@ -2,12 +2,13 @@
     pointwise equality [req] of ReadingLaws.v at each fuel and stage, for
     computations and their environments, and regularity ([creg] of
     NbePer.v) of environments and of computations related by [cper];
-    stability at [bool] ([cstable] of NbePer.v) under shifting; both preserved by shifting by a stage,
-    renaming, application, the projections, path application and
-    evaluation; shifting twice is shifting by the composite, for a
-    regular computation; and the environment of the neutral readings of
-    a computation ([cne_env] of NbePer.v) is regular when the
-    computation is, and respects [comp_eq] and renaming.
+    both preserved by shifting by a stage, renaming, application, the
+    projections, path application and evaluation; shifting twice is
+    shifting by the composite, for a regular computation; the
+    environment of the neutral readings of a computation ([cne_env] of
+    NbePer.v) is regular when the computation is, and respects
+    [comp_eq] and renaming; and the behaviour at [bool] ([cbool] of
+    NbePer.v) under shifting and along equal normal forms.
 
     Source: Written here, following C1c's Fuel.v, whose monotonicity at
     one fuel gives [comp_eq], and EvalStageExt.v, whose [eval_vrel] gives
@@ -90,7 +91,7 @@ Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
 Lemma cper_reg A rho delta c c' : cper A rho delta c c' -> creg c /\ creg c'.
 Proof. destruct A; intros (R & R' & _); split; assumption. Qed.
 
-(** * Stability at [bool] *)
+(** * Booleans *)
 
 Lemma cnf_seq c sigma sigma' t : creg c -> seq sigma sigma' -> cnf c sigma t -> cnf c sigma' t.
 Proof.
@@ -98,23 +99,41 @@ Proof.
   rewrite <- (Hm m' Hl); symmetry; apply rnfo_rrel, Hc, Hs.
 Qed.
 
-Lemma cstable_shift tau c : creg c -> cstable c -> cstable (comp_shift tau c).
+Lemma rnfs_le a b : rle a b -> rnfs b -> rnfs a.
 Proof.
-  intros R S sigma s t Ht H.
+  intros H [-> | (t & ->)]; destruct a; simpl in H; try contradiction; try discriminate;
+    first [left; reflexivity | right; eexists; reflexivity].
+Qed.
+
+Lemma rnfs_rrel a b : rrel a b -> rnfs b -> rnfs a.
+Proof.
+  intros H [-> | (t & ->)]; destruct a; simpl in H; try contradiction; try discriminate;
+    first [left; reflexivity | right; eexists; reflexivity].
+Qed.
+
+Lemma cbool_shift tau c : creg c -> cbool c -> cbool (comp_shift tau c).
+Proof.
+  intros R (B & S); split; [intros m sigma; apply B |].
+  intros sigma s t Ht H.
   exact (cnf_seq _ _ _ _ R (seq_sym _ _ (dcomp_assoc s sigma tau)) (S _ s _ Ht H)).
 Qed.
 
-(** Computations that read the same normal forms are stable alike. *)
-Lemma cstable_cnf c d : (forall sigma t, cnf c sigma t -> cnf d sigma t) ->
-  (forall sigma t, cnf d sigma t -> cnf c sigma t) -> cstable c -> cstable d.
-Proof. intros H1 H2 S sigma s t Ht H; apply H1, S, H2, H; exact Ht. Qed.
-
-(** A computation that reads at each stage the normal form of a stable
-    one is stable. *)
-Lemma cstable_same c d : (forall sigma, exists t, cnf c sigma t /\ cnf d sigma t) ->
-  cstable d -> cstable c.
+(** Computations that read the same normal forms behave alike at
+    [bool], when both read only normal forms. *)
+Lemma cbool_cnf c d : (forall sigma t, cnf c sigma t -> cnf d sigma t) ->
+  (forall sigma t, cnf d sigma t -> cnf c sigma t) -> (forall m sigma, rnfs (d m sigma)) ->
+  cbool c -> cbool d.
 Proof.
-  intros H S sigma s t Ht Hc.
+  intros H1 H2 B (_ & S); split; [exact B |].
+  intros sigma s t Ht H; apply H1, S, H2, H; exact Ht.
+Qed.
+
+(** A computation that reads only normal forms, at each stage those of
+    one that behaves as a boolean, behaves as one. *)
+Lemma cbool_same c d : (forall sigma, exists t, cnf c sigma t /\ cnf d sigma t) ->
+  (forall m sigma, rnfs (c m sigma)) -> cbool d -> cbool c.
+Proof.
+  intros H B (_ & S); split; [exact B |]; intros sigma s t Ht Hc.
   destruct (H sigma) as (t1 & H1 & H1'). rewrite <- (cnf_unique _ _ _ _ Hc H1) in H1'.
   destruct (H (dcomp s sigma)) as (t2 & H2 & H2').
   rewrite (cnf_unique _ _ _ _ (S _ s _ Ht H1') H2'); exact H2.

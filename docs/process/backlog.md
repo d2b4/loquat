@@ -264,7 +264,10 @@ of 2026-10-20).
   `bool` asks each side to be stable (`cstable` of `NbePer.v`: a
   computation reading `true` or `false` at a stage reads it at every
   later stage), and reflection asks its neutrals to be neither, with
-  the cases at `bool` moved to `NbeGlueBool.v`. Left to do: the rest of
+  the cases at `bool` moved to `NbeGlueBool.v`; (r5d-0b) it asks too
+  that each side read only normal forms (`cbool`), since `vif` reads a
+  closure, pair or path as `abort` but the normal form `abort` as a
+  neutral `if`, and related scrutinees must give the same neutral. Left to do: the rest of
   the fundamental lemma by groups of rules, (r5d-1) `if`, (r6) Π, (r7) Σ,
   (r8) paths, (r9) the other cofibration rules, coercion and
   composition; then (r10) soundness and the decision. Why closed under
@@ -282,7 +285,14 @@ of 2026-10-20).
   reads `true`, the result must be related from that stage on (the
   second case of reflection), which asks the scrutinee to read `true`
   at every later stage, and readings at different stages are otherwise
-  unrelated; a neutral may still become canonical later. Why
+  unrelated; a neutral may still become canonical later. How (r5d-1)
+  goes: by `crefl` at `C[u·τ]`; at a stage where the scrutinee reads
+  `true`, relate each side to the branch by `cglue` (the fuel at which
+  `if` reads the branch varies with the stage, so `ccof`, uniform in
+  the stage, does not apply), then the branches by their premise; at a
+  neutral scrutinee, `cneu` at `C[up τ]` under the scrutinee consed to
+  the shifted environment, with the readbacks of the motive and the
+  branches made equal by `crbty_rel` and `crb_rel`. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not

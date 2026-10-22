@@ -48,7 +48,7 @@ Proof. intros m s; apply eval_vren. Qed.
 (** * Renaming of term variables *)
 
 (** Renaming fixes [true] and [false], so it keeps stability. *)
-Lemma cstable_ren xi c : cmono c -> cstable c -> cstable (cren xi c).
+Local Lemma cstable_ren xi c : cmono c -> cstable c -> cstable (cren xi c).
 Proof.
   intros M S sigma s t Ht (m & Hm).
   assert (Et : tm_ren xi t = t) by (destruct Ht as [-> | ->]; reflexivity).
@@ -60,6 +60,13 @@ Proof.
   exists k; intros k' Hl; unfold cren, vren; rewrite rnfo_ren, (Hk k' Hl); simpl; f_equal; exact Et.
 Qed.
 
+Lemma cbool_ren xi c : cmono c -> cbool c -> cbool (cren xi c).
+Proof.
+  intros M (B & S); split; [| exact (cstable_ren xi c M S)].
+  intros m sigma; unfold cren, vren; destruct (B m sigma) as [-> | (t & ->)];
+    [left | right; eexists]; reflexivity.
+Qed.
+
 Theorem cper_ren A : forall rho delta c c' xi, cereg rho -> cper A rho delta c c' ->
   cper A (cenv_ren xi rho) delta (cren xi c) (cren xi c').
 Proof.
@@ -67,7 +74,8 @@ Proof.
     intros rho delta c c' xi Gr (Rc & Rc' & H);
     (split; [apply creg_ren, Rc | split; [apply creg_ren, Rc' |]]).
   - destruct H as (S & S' & H).
-    split; [apply cstable_ren; [apply Rc | exact S] | split; [apply cstable_ren; [apply Rc' | exact S'] |]].
+    split; [apply cbool_ren; [apply Rc | exact S] |].
+    split; [apply cbool_ren; [apply Rc' | exact S'] |].
     intros sigma. destruct (H sigma) as (t & (m & Ht) & (m' & Ht')).
     exists (tm_ren xi t); split; [exists m | exists m']; intros k Hk;
       unfold cren, vren; rewrite rnfo_ren; [rewrite (Ht k Hk) | rewrite (Ht' k Hk)]; reflexivity.
