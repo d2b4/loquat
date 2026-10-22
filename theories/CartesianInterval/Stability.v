@@ -177,8 +177,11 @@ Lemma cof_le_shift phi psi :
   cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
 Proof. exact (cof_le_csubst psi phi dshift). Qed.
 
+Lemma cof_le_cons_r psi phi a : cof_le psi phi -> entails psi a -> cof_le psi (a :: phi).
+Proof. intros H Ha c [<- | Hc]; [exact Ha | exact (H c Hc)]. Qed.
+
 Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
-Proof. intros Ha c [<- | Hc]; [exact Ha | now apply E_hyp]. Qed.
+Proof. exact (cof_le_cons_r phi phi a (cof_le_refl phi)). Qed.
 
 Lemma cof_le_mid phi a b : cof_le (b :: a :: phi) (b :: phi).
 Proof. apply cof_le_incl; intros c [<- | Hc]; [now left | now right; right]. Qed.

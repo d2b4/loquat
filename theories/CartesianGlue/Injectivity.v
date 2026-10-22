@@ -24,12 +24,12 @@
 
     System: CartesianGlue. Layer: syntactic metatheory.
     Dependencies: CartesianGlue.EquivTyping,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Semantics Decision.
+From Loquat.CartesianInterval Require Decision.
 From Loquat.CartesianGlue Require Export EquivTyping.
 Import ListNotations.
 
@@ -51,20 +51,6 @@ Proof.
   exact (proj1 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ HB _ _
     (subst_ok_one _ _ _ _ HG Hv) HG).
 Qed.
-
-(** * Cofibrations that decide their disjunctions *)
-
-(** Consistent cofibrations that entail a side of each disjunction
-    they entail. *)
-Definition cof_prime (psi : list cof) : Prop :=
-  ~ entails psi cbot /\
-  forall a b, entails psi (cor a b) -> entails psi a \/ entails psi b.
-
-Lemma cof_prime_nil : cof_prime [].
-Proof. split; [exact Semantics.consistent | exact Decision.entails_nil_or]. Qed.
-
-Lemma cof_le_cons_r psi phi a : cof_le psi phi -> entails psi a -> cof_le psi (a :: phi).
-Proof. intros H Ha c [<- | Hc]; [exact Ha | exact (H c Hc)]. Qed.
 
 (** * The view of an equality of types *)
 
@@ -269,7 +255,8 @@ Proof.
 Qed.
 
 Theorem ty_eq_inv phi Gamma A B :
-  ty_eq phi Gamma A B -> forall psi, cof_prime psi -> cof_le psi phi -> head_eq psi Gamma A B.
+  ty_eq phi Gamma A B ->
+  forall psi, Decision.cof_prime psi -> cof_le psi phi -> head_eq psi Gamma A B.
 Proof.
   pose proof (proj1 (proj2 judg_cof_le)) as Lwf.
   pose proof (proj1 (proj2 (proj2 (proj2 judg_cof_le)))) as Lty.
@@ -326,22 +313,22 @@ Qed.
 
 Corollary pi_eq_inv Gamma A B A' B' :
   ty_eq [] Gamma (TPi A B) (TPi A' B') -> fam_eq [] Gamma A B A' B'.
-Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ cof_prime_nil (cof_le_refl _)). Qed.
+Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ Decision.cof_prime_nil (cof_le_refl _)). Qed.
 
 Corollary sigma_eq_inv Gamma A B A' B' :
   ty_eq [] Gamma (TSigma A B) (TSigma A' B') -> fam_eq [] Gamma A B A' B'.
-Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ cof_prime_nil (cof_le_refl _)). Qed.
+Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ Decision.cof_prime_nil (cof_le_refl _)). Qed.
 
 Corollary path_eq_inv Gamma A a0 a1 B b0 b1 :
   ty_eq [] Gamma (TPath A a0 a1) (TPath B b0 b1) -> path_eq [] Gamma A a0 a1 B b0 b1.
-Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ cof_prime_nil (cof_le_refl _)). Qed.
+Proof. intros H; exact (ty_eq_inv _ _ _ _ H _ Decision.cof_prime_nil (cof_le_refl _)). Qed.
 
 Corollary glue_eq_inv Gamma a T f B a' T' f' B' :
   ~ entails [] a -> ~ entails [] a' ->
   ty_eq [] Gamma (TGlue a T f B) (TGlue a' T' f' B') ->
   glue_eq [] Gamma a T f B a' T' f' B'.
 Proof.
-  intros Ha Ha' H; pose proof (ty_eq_inv _ _ _ _ H _ cof_prime_nil (cof_le_refl _)) as H'.
+  intros Ha Ha' H; pose proof (ty_eq_inv _ _ _ _ H _ Decision.cof_prime_nil (cof_le_refl _)) as H'.
   unfold head_eq in H'; now rewrite (whd_glue_out _ _ _ _ _ Ha), (whd_glue_out _ _ _ _ _ Ha') in H'.
 Qed.
 
@@ -351,6 +338,6 @@ Qed.
 Example glue_pi_neq a T f B A0 B0 :
   ~ entails [] a -> ~ ty_eq [] [] (TGlue a T f B) (TPi A0 B0).
 Proof.
-  intros Ha H; pose proof (ty_eq_inv _ _ _ _ H _ cof_prime_nil (cof_le_refl _)) as H'.
+  intros Ha H; pose proof (ty_eq_inv _ _ _ _ H _ Decision.cof_prime_nil (cof_le_refl _)) as H'.
   unfold head_eq in H'; rewrite (whd_glue_out _ _ _ _ _ Ha) in H'; exact H'.
 Qed.

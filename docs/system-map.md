@@ -584,16 +584,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's `Injectivity.v` (`CartesianGlue/`) proves `cof_prime`,
-  `cof_prime_nil` and `cof_le_cons_r`, facts of C1a's entailment that
-  mention no term; `cof_le_cons_r` generalizes C1a's `cof_le_cut`
-  (`Stability.v`, the case ψ = φ). Fixing it puts them beside
-  `cof_le_cut` and `entails_nil_or` in `CartesianInterval/`, where
-  C1c's and C3's inversions under hypotheses can use them, and trims
-  C2's file, at 356 lines. Nothing else builds on them yet; C2's Norm
-  (n9, backlog) will. The fix: move the three to
-  `CartesianInterval/` (`cof_le_cons_r` to `Stability.v`; the other
-  two to a file that sees both `Semantics.consistent` and
-  `Decision.entails_nil_or`, which `Decision.v` does not), state
-  `cof_le_cut` through `cof_le_cons_r`, and grep C1b, C1c and C2 for
-  other proofs of the same facts.

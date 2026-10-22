@@ -2,7 +2,8 @@
     into conjunctions of equations, unifies each, and checks the goal's
     normal form under the unifier, proved sound and complete for the
     rules. Entailment so coincides with entailment in the cube model,
-    and without hypotheses it has the disjunction property.
+    and without hypotheses it has the disjunction property, which
+    with consistency makes no hypotheses prime.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -153,6 +154,15 @@ Proof.
     [left | right]; apply entails_complete; intros sigma _;
     exact (proj1 (sat_ext _ sigma _ (fun n => eq_refl)) (sat_mono _ sigma _ Hs)).
 Qed.
+
+(** Consistent cofibrations that entail a side of each disjunction
+    they entail; no hypotheses are such. *)
+Definition cof_prime (psi : list cof) : Prop :=
+  ~ entails psi cbot /\
+  forall a b, entails psi (cor a b) -> entails psi a \/ entails psi b.
+
+Lemma cof_prime_nil : cof_prime [].
+Proof. split; [exact consistent | exact entails_nil_or]. Qed.
 
 (** Without hypotheses, an entailed equation of dimensions is an
     identity. *)
