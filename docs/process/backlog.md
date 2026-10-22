@@ -226,9 +226,20 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemSplit.v` `E_split_r` and `E_split`, which take the cover, the
   second branch's typing and the branches' equation where both
   cofibrations hold as premises (C1b takes `split_coh`), so (r10) must
-  carry them from `T_split` through conversion. Left to do: the
-  rest of the fundamental lemma by groups of rules, (r9c) coercion and
-  composition; then (r10)
+  carry them from `T_split` through conversion; (r9c-1)
+  `NbeComStage.v`, `NbeComRead.v` and `NbeComBool.v` a composition at `bool` on computations: with one
+  direction and cofibration, related bases, and tubes related where
+  the cofibration holds and agreeing there with the bases at the
+  source, two compositions are related at `bool`. Left to do: the
+  rest of the fundamental lemma by groups of rules, (r9c) composition,
+  split as (r9c-2) the rules `T_com`, `E_com`, `E_com_refl` and
+  `E_com_tube` at `bool`, and `E_com_true` and `E_com_false`; (r9c-3)
+  a Kan predicate of the model and its case at paths; (r9c-4) at Σ;
+  (r9c-5) at Π, which needs the family's validity in the context
+  extended by the domain, as application does; (r9c-6) every type, by
+  induction on the line, the
+  rules at every type and `E_com_pi`, `E_com_sigma`, `E_com_path`;
+  then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s

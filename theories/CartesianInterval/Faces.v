@@ -2,7 +2,9 @@
     normal form, each oriented, without trivial or absurd ones, sorted
     without repeats. Each face entails the cofibration, the faces cover
     it, and cofibrations that entail each other have the same faces, so
-    the faces are a canonical form of a cofibration up to entailment.
+    the faces are a canonical form of a cofibration up to entailment. A
+    stage that satisfies the cofibration satisfies one of its faces,
+    and factors through that face's unifier.
 
     Source: Written here, for C1b's normalization function
     (CartesianPaths' Evaluation.v), which reads the tube of a stuck
@@ -242,6 +244,29 @@ Proof.
   - apply sorted_unique; [unfold faces; rewrite Ha; apply sort_sorted |
       unfold faces; rewrite Hb; apply sort_sorted |].
     intros e; split; [apply (faces_incl a) | apply (faces_incl b)]; assumption.
+Qed.
+
+(** * Faces and later stages *)
+
+(** A stage that satisfies a proper equation factors through its
+    unifier. *)
+Lemma face_mgu_factor e tau :
+  proper e = true -> sat tau (eqc e) ->
+  forall n, dsubst tau (face_mgu e n) = tau n.
+Proof.
+  intros He Hs n. destruct (face_mgu_dassign e He) as (m & w & _ & Ee & Hu).
+  rewrite Hu; unfold dassign. destruct (Nat.eqb_spec n m) as [-> | _]; [| reflexivity].
+  destruct Ee as [-> | ->]; unfold eqc in Hs; simpl in Hs; congruence.
+Qed.
+
+(** A stage that satisfies a cofibration that does not hold
+    satisfies one of its faces. *)
+Lemma faces_hit a tau :
+  decide [] a = false -> sat tau a ->
+  exists e, In e (faces a) /\ sat tau (eqc e).
+Proof.
+  intros Ha Hs. apply sat_disj.
+  apply (entails_sound _ _ (faces_cover a Ha)); intros c [<- | []]; exact Hs.
 Qed.
 
 (** * Examples *)
