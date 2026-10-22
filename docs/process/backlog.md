@@ -217,3 +217,24 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   hypotheses' normal form may supply it), and a
   type equal to a computable type; (n10) the fundamental lemma and
   normalization, at the identity and by normal trees.
+- 2026-10-22: owner request (passed on by another session working
+  for the owner): typed certificates for the system map's columns,
+  starting with Dec. The owner's words, in order: "In loquat I am
+  wondering if there should be some sort of a certificate showing that
+  a particular theory is decidable, like a record type or type class.
+  Can you help me think about this?"; "Before we do that, can you
+  consider how this applies to the other columns in the table as
+  well? What should the bundle look like? Will it be useful even when
+  all columns of the table aren't filled in?"; "Can you please
+  investigate and try to pin down the scope before we hand off". The
+  scope that session proposed, not the owner's words: Dec first,
+  recorded as a coherence defect in the map, with its `check_map.py`
+  rule; later, Cons as two parameterized definitions (consistency,
+  canonicity) and Norm as "closed terms halt" and "equal to a normal
+  form", with named variants, D3 and D5 instantiating `LibLogRel`'s
+  normalisation classes; out of scope: Safe, Stab and Bound (their
+  cells fit no common shape: Stab about 7 of 24, Safe about 7 of 23,
+  Bound none of 7), a signature record per system, an all-columns
+  bundle with optional fields (an absent field certifies nothing),
+  and type classes for the new certificates. Left: the Cons and Norm
+  certificates, after the Dec defect is fixed.

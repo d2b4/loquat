@@ -565,3 +565,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The meaning of the Dec column is not checked: a `present` Dec cell
+  names its theorems in `audit/cells.txt`, but nothing checks that they
+  decide that system's own typing judgment (owner request of
+  2026-10-22, backlog). Fixing it makes the column's meaning a type,
+  so new rows cannot drift from it; every later `present` Dec cell
+  (C2's, C3's, C4's) builds on it, and the certificates for Cons and
+  Norm (backlog) follow its shape. The fix, wrappers only, with no new
+  proofs: a new library file with
+  `Record Decider {I} (Dom J : I -> Prop) := { decide : I -> bool;
+  decide_correct : forall i, Dom i -> (decide i = true <-> J i) }`,
+  and for the dependent and cubical rows a bundle of one `Decider` per
+  judgment whose `Dom` holds the presuppositions (well-formed context
+  and types); one wrapper definition per `present` Dec cell, built
+  from its existing theorems, and named in `cells.txt`; `Dom` is
+  `True` or a predicate of the system's Spec, named in the map's notes
+  when it is not `True`; `J` is the relation actually decided
+  (NumFuzz's annotated typing, Intrinsic's erasure). Then
+  `scripts/check_map.py` fails on a `present` Dec cell that names no
+  such certificate over its system's own judgment. A batch too large
+  for this lands the library and part of the cells first.
