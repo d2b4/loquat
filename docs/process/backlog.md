@@ -217,7 +217,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   related after every substitution of dimensions (`ModelKripke.v`),
   landed 2026-10-22, answering the design question below; (c3b) what
   `com` asks, closed under substitution, and the cases of tubes,
-  `bool` and Π, with the right line without a face (`ModelCom.v`),
+  `bool` and Π, with the right line without a face (`ModelCom.v`,
+  `ModelComPi.v`),
   landed 2026-10-22; (c3c) the cases of Σ and path types
   (`ModelComSigma.v`, `ModelComPath.v`), landed 2026-10-22. Left: (c3d)
   faces on the right, `com_glue`, and the induction over every line; (c4) closing and validity

@@ -4,7 +4,7 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §4: Theorem 4.19 (p. 23), that
-    compositions are computable, read through [ModelCom.v]; the
+    compositions are computable, read through [ModelComAll.v]; the
     equations of [com] with its reduct as in the proof of soundness
     (p. 28). Departures:
     - A cofibration under a valuation into the points 0 and 1 holds or

@@ -1,12 +1,12 @@
-(** Kan composition in C2's model (Model.v), second part: the case of
+(** Kan composition in C2's model (Model.v), third part: the case of
     Σ types, given [com_ok] at smaller lines, with the right line
     without a face.
 
-    Source: Written here, following C1c's ModelCom.v (CartesianPiSigma),
+    Source: Written here, following C1c's ModelComSigma.v (CartesianPiSigma),
     whose [com_ok_sigma] this restates over any dimensions, and through
     it Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
     §4, Theorem 4.19 (p. 23), through the reduction rule of composition
-    in Σ types (Angiuli et al., MSCS 31, 2021, §2.9, p. 445, which C2's
+    in Σ types (Angiuli et al., MSCS 31, 2021, §2.8, p. 445, which C2's
     [com_sigma] follows). Departures from C1c's: the dimensions are
     any, so a tube's cofibration may hold after a substitution though
     not before, where the filling of the first components is their

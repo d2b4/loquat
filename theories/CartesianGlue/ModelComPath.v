@@ -1,8 +1,8 @@
-(** Kan composition in C2's model (Model.v), third part: the case of
+(** Kan composition in C2's model (Model.v), fourth part: the case of
     path types, given [com_ok] at smaller lines, with the right line
     without a face.
 
-    Source: Written here, following C1c's ModelCom.v (CartesianPiSigma),
+    Source: Written here, following C1c's ModelComPath.v (CartesianPiSigma),
     whose [com_ok_path] this restates over any dimensions, and C2's
     OpenKanPath.v, whose algebra of [com_path] at instances it follows;
     through them Huber, Canonicity for Cubical Type Theory, arXiv

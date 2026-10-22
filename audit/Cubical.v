@@ -329,7 +329,7 @@ Print Assumptions Loquat.CartesianPaths_SNe.CheckerDecision.typable_dec.
 (** * CartesianPiSigma (C1c) *)
 
 From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
-  Substitution SubjectReduction ModelCom Consistency Injectivity NormalForms
+  Substitution SubjectReduction ModelComAll Consistency Injectivity NormalForms
   OpenStability OpenConversion ReflectionTypes Functionality OpenIf DimConv CtxConv
   NormalSystems ComPathTyping FillTyping ComPiSigmaTyping ComPiSigmaSteps OpenKan
   OpenKanPath OpenKanSigma OpenKanPi TypingInversion Presupposition
@@ -358,7 +358,7 @@ Print Assumptions Loquat.CartesianPiSigma.SubjectReduction.red_det.
 Print Assumptions Loquat.CartesianPiSigma.ModelReduction.whstep_det.
 Print Assumptions Loquat.CartesianPiSigma.ModelPer.sty_whstep.
 Print Assumptions Loquat.CartesianPiSigma.ModelPer.core_all.
-Print Assumptions Loquat.CartesianPiSigma.ModelCom.com_ok_all.
+Print Assumptions Loquat.CartesianPiSigma.ModelComAll.com_ok_all.
 Print Assumptions Loquat.CartesianPiSigma.Consistency.judg_sound.
 Print Assumptions Loquat.CartesianPiSigma.Consistency.consistency.
 Print Assumptions Loquat.CartesianPiSigma.Injectivity.ty_eq_inv.
@@ -615,7 +615,7 @@ From Loquat.CartesianGlue Require CofStability DimStability Renaming
   OpenGlueRules OpenIntro OpenFiber OpenWeakGlue OpenKanGlue Restriction
   PathInversion GlueTyping Presupposition OpenInstances OpenTypeEq
   OpenTypeEqGlue OpenTerms OpenTermsGlue OpenFundamental Normalization
-  NormalTrees ModelPer ModelKripke ModelCom ModelComSigma
+  NormalTrees ModelPer ModelKripke ModelCom ModelComPi ModelComSigma
   ModelComPath.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
@@ -697,7 +697,7 @@ Print Assumptions Loquat.CartesianGlue.ModelPerFaces.teq_face_r_any.
 Print Assumptions Loquat.CartesianGlue.ModelPer.core_all.
 Print Assumptions Loquat.CartesianGlue.ModelKripke.kcore_all.
 Print Assumptions Loquat.CartesianGlue.ModelCom.com_ksty.
-Print Assumptions Loquat.CartesianGlue.ModelCom.com_ok_pi.
+Print Assumptions Loquat.CartesianGlue.ModelComPi.com_ok_pi.
 Print Assumptions Loquat.CartesianGlue.ModelComSigma.com_ok_sigma.
 Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 

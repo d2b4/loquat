@@ -594,19 +594,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's `ModelCom.v` (`CartesianGlue/`) has 266 lines, over the
-  guideline of 250, and its Π case (`inst_fill_family`, `com_ok_pi`,
-  84 lines) is a subject of its own, as the Σ and path cases already
-  are in `ModelComSigma.v` and `ModelComPath.v`; C1c's `ModelCom.v`
-  (`CartesianPiSigma/`, 283 lines) holds its Π, Σ and path cases in
-  one file. Fixing it brings both under the guideline and gives C2's
-  coming Glue case and induction over every line (Cons part (c3d))
-  room in `ModelCom.v`. What builds on it: C2's `ModelComSigma.v` and
-  `ModelComPath.v` and C1c's `ModelKanRules.v` and later model files,
-  through imports only. The fix: move C2's section "Π types" into a
-  new `ModelComPi.v`; move C1c's `com_ok_pi`, `com_ok_sigma` and
-  `com_ok_path` into `ModelComPi.v`, `ModelComSigma.v` and
-  `ModelComPath.v`, and `com_ok_all` with its corollaries and examples
-  into a new `ModelComAll.v` that imports them, which C1c's
-  `ModelValid.v` and `ModelKanRules.v` then import; headers, ledger
-  rows and the duplicate exceptions follow, and no statement changes.

@@ -10,13 +10,13 @@
     and the satisfaction of cofibrations.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelCom, CartesianPiSigma.ModelClosing,
+    Dependencies: CartesianPiSigma.ModelComAll, CartesianPiSigma.ModelClosing,
     CartesianPiSigma.ContextLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPiSigma Require Export ModelCom ModelClosing.
+From Loquat.CartesianPiSigma Require Export ModelComAll ModelClosing.
 From Loquat.CartesianPiSigma Require Import ContextLaws.
 Import ListNotations.
 
