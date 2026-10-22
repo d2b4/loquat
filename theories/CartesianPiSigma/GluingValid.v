@@ -23,13 +23,13 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.GluingSim, CartesianPiSigma.ContextLaws,
-    Stdlib.
+    CartesianPiSigma.SubstInstances, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export GluingSim.
-From Loquat.CartesianPiSigma Require Import ContextLaws.
+From Loquat.CartesianPiSigma Require Import ContextLaws SubstInstances.
 Import ListNotations.
 
 (** * The validity *)
@@ -58,6 +58,11 @@ Fixpoint gkv (phi : list cof) (Gamma : list ty) (A : ty) (Delta : list ty)
       glued_has_ty (map (csubst zeta) phi) Delta (tm_subst sigma (tm_dsubst zeta a1))
         (ty_subst sigma (ty_dsubst zeta (ty_dsubst1 d1 A1)))
   end.
+
+(** [gline φ Γ A]: the line [A], a type of [Γ] under [φ] and one more
+    dimension, is valid at the identity. *)
+Definition gline (phi : list cof) (Gamma : list ty) (A : ty) : Prop :=
+  gkv (cshift_ctx phi) (dshift_ctx Gamma) A (dshift_ctx Gamma) dvar var.
 
 (** * Pointwise equal substitutions *)
 
@@ -129,6 +134,44 @@ Proof.
     rewrite map_csubst_comp, ty_inst_comp, tm_inst_comp in G; exact G.
   - pose proof (glued_has_ty_ren xi _ _ _ _ _ (glued_has_ty_dsubst zeta' _ _ _ _ H1') Hxi) as G.
     rewrite map_csubst_comp, ty_inst_comp, tm_inst_comp in G; exact G.
+Qed.
+
+(** * Instances *)
+
+(** An instance [A[ζ][σ]] is valid at [ζ'] and [σ'] when [A] is valid
+    at the composite substitutions. *)
+Theorem gkv_inst A : forall phi phi' Gamma Gamma' Delta zeta sigma zeta' sigma',
+  phi' = map (csubst zeta) phi ->
+  gkv phi Gamma A Delta (dcomp zeta' zeta)
+    (fun n => tm_subst sigma' (tm_dsubst zeta' (sigma n))) ->
+  gkv phi' Gamma' (ty_subst sigma (ty_dsubst zeta A)) Delta zeta' sigma'.
+Proof.
+  induction A as [| A1 IH1 B IHB | A1 IH1 B IHB | A1 IH1 a0 a1];
+    intros phi phi' Gamma Gamma' Delta zeta sigma zeta' sigma' -> H;
+    cbn [gkv ty_dsubst ty_subst] in H |- *; try easy.
+  1, 2: destruct H as [H1 H2]; split; [exact (IH1 _ _ _ _ _ _ _ _ _ eq_refl H1) |];
+    intros zeta'' xi Delta' Hxi HD u Hu Gu;
+    assert (Ez : forall n, dcomp zeta'' (dcomp zeta' zeta) n = dcomp (dcomp zeta'' zeta') zeta n)
+      by (intros n; unfold dcomp; apply dsubst_comp);
+    rewrite map_csubst_comp, <- (map_csubst_ext _ _ _ Ez) in HD, Hu, Gu;
+    rewrite ty_inst_inst in Hu, Gu;
+    refine (IHB _ _ _ _ _ _ _ _ _ eq_refl _);
+    refine (gkv_ext _ _ _ _ _ _ _ _ Ez _ (H2 _ _ _ Hxi HD u Hu Gu));
+    intros [| n]; [reflexivity |]; cbn [scons up];
+    rewrite tm_dsubst_ren, tm_subst_ren; apply tm_inst_comp.
+  destruct H as (H1 & H0 & H1'); rewrite map_csubst_comp, !tm_inst_inst; split; [| split].
+  - (* The line, under the dimension. *)
+    refine (IH1 _ _ _ _ _ _ _ _ _ (cshift_ctx_dsubst zeta phi) _).
+    refine (gkv_ext _ _ _ _ _ _ _ _ (fun n => eq_sym (dcomp_dup_dup_seq zeta' zeta n)) _ H1).
+    intros n; unfold dlift at 1; rewrite <- tm_subst_dshift, <- tm_dsubst_up_shift; reflexivity.
+  - replace (ty_dsubst1 d0 (ty_subst (dlift sigma) (ty_dsubst (dup zeta) A1)))
+      with (ty_subst sigma (ty_dsubst zeta (ty_dsubst1 d0 A1)))
+      by now rewrite ty_dsubst_dsubst1, ty_subst_dsubst1.
+    rewrite ty_inst_inst; exact H0.
+  - replace (ty_dsubst1 d1 (ty_subst (dlift sigma) (ty_dsubst (dup zeta) A1)))
+      with (ty_subst sigma (ty_dsubst zeta (ty_dsubst1 d1 A1)))
+      by now rewrite ty_dsubst_dsubst1, ty_subst_dsubst1.
+    rewrite ty_inst_inst; exact H1'.
 Qed.
 
 (** * Examples *)

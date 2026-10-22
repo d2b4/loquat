@@ -21,12 +21,13 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.GluingEnv, CartesianPiSigma.EvalStage,
-    Stdlib.
+    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export GluingEnv.
+From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianPiSigma Require Import EvalStage.
 Import ListNotations.
 
@@ -82,6 +83,28 @@ Lemma glued_bot phi Gamma Delta tau rho delta t A n :
 Proof.
   intros Hg Ht; apply rglue_bot; [now rewrite shape_of_subst, shape_of_dsubst |].
   exact (glue_env_has_ty _ _ _ _ _ _ Hg _ _ Ht).
+Qed.
+
+(** A judgment holds under hypotheses that entail its own. *)
+Lemma glued_has_ty_cof_le phi psi Gamma t A :
+  glued_has_ty phi Gamma t A -> cof_le psi phi -> glued_has_ty psi Gamma t A.
+Proof.
+  intros H Hle Delta tau rho delta (Hs & Hg); apply H.
+  exact (conj (InstanceLaws.sat_cof_le _ _ _ Hle Hs) Hg).
+Qed.
+
+(** A term whose evaluation with one more step of fuel is that of a
+    term it equals is glued when that term is. *)
+Lemma glued_has_ty_unfold phi Gamma t u A :
+  has_ty phi Gamma t A -> tm_eq phi Gamma t u A ->
+  (forall n rho delta, eval (S n) t rho delta = eval n u rho delta) ->
+  glued_has_ty phi Gamma u A -> glued_has_ty phi Gamma t A.
+Proof.
+  intros Ht E Hev Gu; apply glued_has_ty_intro; intros Delta tau rho delta Hg [| n];
+    [exact (glued_bot _ _ _ _ _ _ _ _ _ Hg Ht) |].
+  rewrite Hev; exact (rglue_tm_eq _ _ _ _ _ _ (glued_at _ _ _ _ _ _ _ _ n Gu Hg)
+    (E_sym _ _ _ _ _ (glue_env_tm_eq _ _ _ _ _ _ Hg _ _ _ E))
+    (glue_env_has_ty _ _ _ _ _ _ Hg _ _ Ht)).
 Qed.
 
 (** * Variables, booleans and conversion *)

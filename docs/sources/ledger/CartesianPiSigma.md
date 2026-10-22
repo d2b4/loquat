@@ -17,7 +17,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.13 (p. 451); C1b's `Typing.v` [1] |
 | `CartesianPiSigma/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.7–2.10 |
 | `CartesianPiSigma/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1b's `SyntaxLaws.v`; `inst_inst` moved from `GluingValid.v` |
-| `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v`; `scons_ext`, `ty_inst_comp` and `tm_inst_comp` moved from `GluingValid.v` |
+| `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v` |
+| `CartesianPiSigma/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; `scons_ext`, `ty_inst_comp` and `tm_inst_comp` moved from `SubstLaws.v`, earlier from `GluingValid.v` |
 | `CartesianPiSigma/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1b's `SyntaxDimLaws.v`, the part on contexts |
 | `CartesianPiSigma/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1b's `Induction.v` |
 | `CartesianPiSigma/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1b's `CofStability.v` |
@@ -171,6 +172,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingComBool.v` | written | C1b's `GluingComBool.v` (`tube_face`, `rglue_com_bool`) and `GluingSemCom.v` (`glued_T_com`, at the line `bool`); Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version; the stuck `com` may be out of fuel |
 | `CartesianPiSigma/GluingSim.v` | written | the gluing under `Similarity.v`'s `rsim`, and the glued judgments of terms under substitution of dimensions and renaming, by `EvalSimilar.v`'s `eval_dsubst_sim` and `eval_ren_sim`; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingValid.v` | written | C1c's `NbeKanLine.v` (`ckv`), stated for the glued judgments at syntactic substitutions, with `OpenComputability.v`'s Kripke quantification; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
+| `CartesianPiSigma/GluingComPath.v` | written | C1b's `GluingCom.v` (`rglue_com`, its case at path types), stated on the glued judgments with the rule at the inner line as a premise; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

@@ -141,6 +141,20 @@ Proof.
   split; (erewrite map_ext; [apply map_id | intros; first [apply csubst_id | apply ty_dsubst_id]]).
 Qed.
 
+(** Where [x] is an endpoint [c], the type of the endpoint at [c],
+    under [z] and [x], is the line [A']. *)
+Lemma ty_eq_com_path_end phi Gamma A psi c :
+  wf_ty (cshift_ctx (cshift_ctx phi)) (dshift_ctx (dshift_ctx Gamma)) (ty_dsubst dswap A) ->
+  incl (cshift_ctx (cshift_ctx phi)) psi -> entails psi (ceq (dvar 1) c) ->
+  ty_eq psi (dshift_ctx (dshift_ctx Gamma)) (ty_dsubst1 c (ty_dsubst (dup dins1) A))
+    (ty_dsubst dswap A).
+Proof.
+  intros HA Hi Hc; apply TE_sym.
+  replace (ty_dsubst1 c (ty_dsubst (dup dins1) A)) with (ty_dsubst (dpin1 c) (ty_dsubst dswap A))
+    by dext.
+  apply ty_eq_dsubst_conv; [eapply wf_ty_incl; [exact HA | exact Hi] | now apply unifier_pin1].
+Qed.
+
 (** The parts of [com_path] that its line and tube give, under [z] and
     [x]: the line [A'], and the tube, which is an endpoint where [x] is
     one. *)
@@ -171,14 +185,7 @@ Proof.
   assert (Hc : csubst dins1 (cshift a) = cshift (cshift a))
     by (unfold cshift; rewrite !csubst_comp; now apply csubst_ext).
   rewrite Hc in Ht'; split; [exact HA' |].
-  assert (E3 : forall c, ty_dsubst (dpin1 c) (ty_dsubst dswap A)
-    = ty_dsubst1 c (ty_dsubst (dup dins1) A)) by (intros c; dext).
-  assert (Hpin : forall psi c, incl (cshift_ctx (cshift_ctx phi)) psi ->
-    entails psi (ceq (dvar 1) c) ->
-    ty_eq psi (dshift_ctx (dshift_ctx Gamma)) (ty_dsubst1 c (ty_dsubst (dup dins1) A))
-      (ty_dsubst dswap A)).
-  { intros psi c Hi Hc'; apply TE_sym; rewrite <- E3; apply ty_eq_dsubst_conv;
-      [eapply wf_ty_incl; [exact HA' | exact Hi] | now apply unifier_pin1]. }
+  pose proof (fun psi c => ty_eq_com_path_end phi Gamma A psi c HA') as Hpin.
   assert (HD : ty_dsubst1 (dvar 1) (ty_dsubst (dup dins1) A) = ty_dsubst dswap A) by dext.
   pose proof (fun psi => Hpin psi d0) as H0; pose proof (fun psi => Hpin psi d1) as H1.
   pose proof (split3_typed _ _ _ _ _ _ _ _ _ HA' HD H0 H1 Ht' Ha0' Ha1') as HT.

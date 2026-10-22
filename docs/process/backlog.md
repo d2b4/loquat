@@ -361,7 +361,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   under renaming and substitution of dimensions (`gkv_kripke`). Next,
   (g5c): `T_com` at path lines, with the line `A[ζ][σ]` and `gkv` as
   premises, so that the induction on the line's size can use the
-  family at `F · σ`. The clauses at Π
+  family at `F · σ`. (g5c, 2026-10-22) `GluingComPath.v` the rule at
+  a path line (`glued_com_rule_path`), from the rule at the line of
+  the `com` under `Λx` in `com_path`, with the line valid at the
+  identity (`gline`), the inner line's validity by `GluingValid.v`'s
+  `gkv_inst` (an instance is valid when its type is at the composite
+  substitutions). Next, (g5d): Σ, the second line `B[F/x]` valid by
+  `gkv_inst` at `F · id`, then (g5e) Π, and every line by induction
+  on its size, as `forall φ Γ, gline φ Γ A -> glued_com_rule φ Γ A`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

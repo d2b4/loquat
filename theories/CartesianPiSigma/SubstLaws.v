@@ -224,21 +224,3 @@ Proof.
   rewrite tm_ren_subst; apply tm_subst_ext; intros [| n]; [reflexivity |].
   unfold up; cbn; rewrite !tm_ren_comp; now apply tm_ren_ext.
 Qed.
-
-(** Pointwise equal substitutions extended by one term. *)
-Lemma scons_ext (u : tm) sigma sigma' :
-  (forall n, sigma n = sigma' n) -> forall n, scons u sigma n = scons u sigma' n.
-Proof. intros H [| n]; [reflexivity | apply H]. Qed.
-
-(** An instance renamed and substituted is an instance. *)
-Lemma ty_inst_comp xi zeta' sigma zeta A :
-  ty_ren xi (ty_dsubst zeta' (ty_subst sigma (ty_dsubst zeta A)))
-  = ty_subst (fun n => tm_ren xi (tm_dsubst zeta' (sigma n))) (ty_dsubst (dcomp zeta' zeta) A).
-Proof. rewrite ty_dsubst_subst, ty_ren_subst, ty_dsubst_comp; reflexivity. Qed.
-
-Lemma tm_inst_comp xi zeta' sigma zeta t :
-  tm_ren xi (tm_dsubst zeta' (tm_subst sigma (tm_dsubst zeta t)))
-  = tm_subst (fun n => tm_ren xi (tm_dsubst zeta' (sigma n))) (tm_dsubst (dcomp zeta' zeta) t).
-Proof.
-  rewrite (proj2 dsubst_subst_all), (proj2 ren_subst_all), tm_dsubst_comp; reflexivity.
-Qed.
