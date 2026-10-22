@@ -216,15 +216,40 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   equivalence, and the fuel of `teq` bounds both sides. C1c's model
   `ty_size` is C2's `ty_msize` there, since NormalForms.v's `ty_size`
   is another measure (rename it when adapting C1c's model files), and
-  `is_bool` is `NormalForms.is_bool`. Left: (c2b)
-  their closure under reduction and their PER and transport properties
-  (`ModelPer.v`), where the induction for `core` must cover a face
-  unfolded on the right, so it runs on the sum of the two sides'
-  sizes or quantifies over the right side; (c3) the reducts and Kan composition in the model, `com_glue`
+  `is_bool` is `NormalForms.is_bool`; (c2b) their closure under
+  reduction and their PER and transport properties (`ModelExpand.v`,
+  `ModelPerFaces.v`, `ModelPer.v`), landed 2026-10-22: a face may be
+  read on the right of any type, and `core` runs an inner induction on
+  the right type. Left: (c3) the reducts and Kan composition in the model, `com_glue`
   included (`ModelReducts.v`, `ModelCom.v`); (c4) closing and validity
   (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
   consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity
   (`Canonicity.v`).
+- 2026-10-22: finding, met planning C2's Cons part (c3): the model of
+  c2a and c2b, which relates closed terms at the points 0 and 1 only,
+  cannot validate `com` in lines of Glue types. Two lines equal at
+  both points may have different transports: ua(not), the line
+  `Glue (z = 0 ↦ (bool, not)) bool`, against the constant line `bool`;
+  and against the same line with the identity in place of `not`, which
+  also agrees at the generic point while Glue types off their faces
+  compare only their bases. C1c's model is not affected, since without
+  Glue its transports depend on the endpoints alone. Huber's model
+  (arXiv 1607.04156v2, §3) is Kripke over substitutions of dimension
+  names, and its rule Gl-E (p. 7) compares the equivalences wherever
+  the cofibration holds; C2's open computability (`OpenComputability.v`)
+  is Kripke over dimension substitutions too. So (c3) waits on a
+  revision of the relations: on terms with free dimension variables,
+  quantified over every substitution of dimensions (bool by reduction
+  at each instance, as reduction is not stable under them), Glue
+  types off their faces related with their equivalences compared at
+  every instance where the cofibration holds, `com_goal` for any
+  dimensions `r` and `r'` and lines compared at the generic point, and
+  judgments closed by substitutions of dimensions for dimension
+  variables, not by valuations in {0, 1}. `ModelExpand.v`,
+  `ModelPerFaces.v` and `ModelPer.v` (c2b) are proved for the points
+  model; their face peeling and inner induction are to carry over to
+  each instance. Not yet checked: that the reading of a face as its
+  partial type keeps transitivity once equivalences are compared.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
