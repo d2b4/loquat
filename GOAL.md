@@ -21,4 +21,40 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+NumFuzz (`NumFuzz/`), Dec (absent): a checker for the annotated typing
+decided with strict lower bounds (owner decision, backlog,
+2026-10-21), in parts landed one per batch, each leaving `make verify`
+green:
+
+- (n1) has landed: `NumFuzz/Bounds.v` holds lower bounds on
+  sensitivities, attained (`ge`) or strict (`gt`), their satisfaction
+  `sat` and its decider, and sums and maxima, each exact (`sat_badd`,
+  `sat_bmax`); `NumFuzz/ScaledBounds.v` the product of a scale bound
+  with a bound (`sat_bmul`), the bound `bdiv` on the scales [t] for
+  which [t * s] meets a bound, the common scale of finitely many
+  coordinates (`common_scale`, with `scaled_below` for the
+  coordinates of [s * u + d]) and finite choice (`fin_choice`). Next:
+- (n2) `NumFuzz/Annotated.v`: annotated terms, in which injections
+  carry the other summand and `letpair`, `case`, `letbox`, `letbind`
+  and `letin` the types of the variables they bind; their erasure, and
+  their typing, which is `has_type` of the erasure with the
+  annotations agreeing.
+- (n3) `NumFuzz/Checker.v`: one synthesis for every annotated term,
+  returning a bounded type and a list of bounds, one per variable of
+  the context; checking at a type is synthesis and a membership test.
+  A bounded type is a type whose monad grades are bounds where `T_sub`
+  may raise them, with a leaf for an exact type (a variable's or an
+  annotation's); a case meets its branches' bounded types. With every
+  bound variable's type annotated, the grades a term may take form a
+  product: each rule that scales picks its scale by `common_scale`
+  over the vector's coordinates and the monad grade together, so a
+  synthesized bounded type and vector hold together. Soundness: every
+  type in the bounded type, at every vector meeting the bounds.
+- (n4) its completeness, and `check_dec` deciding the annotated typing
+  at a given vector; the map's cell to present.
+
+Sources: none adapted; written here, following the paper's bottom-up
+algorithm (arXiv 2405.04612v2, §6.1, Fig. 10, p. 26) and its
+algorithmic soundness (Theorem 6.3, p. 27). Why: NumFuzz is the first
+unfinished row in map order, and the owner unblocked its Dec on
+2026-10-21.
