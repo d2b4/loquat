@@ -704,7 +704,7 @@ Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
-  Substitution DimConv.
+  Substitution DimConv SubjectReduction.
 
 Print Assumptions Loquat.CartesianCircle.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianCircle.CofStability.has_ty_cof_cut.
@@ -715,6 +715,9 @@ Print Assumptions Loquat.CartesianCircle.Renaming.has_ty_weaken.
 Print Assumptions Loquat.CartesianCircle.Substitution.judg_subst.
 Print Assumptions Loquat.CartesianCircle.Substitution.has_ty_subst1.
 Print Assumptions Loquat.CartesianCircle.DimConv.judg_dsubst_conv.
+Print Assumptions Loquat.CartesianCircle.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianCircle.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianCircle.SubjectReduction.red_det.
 
 (** * Certificates of the Dec cells *)
 
