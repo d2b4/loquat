@@ -50,26 +50,33 @@ Definition csem_tm_eq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : P
 Definition csem_has_ty (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   csem_tm_eq phi Gamma t t A.
 
-(** [bool] is a type in every valid context. *)
-Example csem_wf_bool phi Gamma : csem_ctx phi Gamma -> csem_wf_ty phi Gamma TBool.
-Proof. intros HG; split; [exact HG | intros; exact I]. Qed.
+(** [bool] is a type in the empty context. *)
+Example csem_wf_bool_nil : csem_wf_ty [] [] TBool.
+Proof. split; [intros delta _; exact I | intros; exact I]. Qed.
 
 (** * Related environments *)
 
-Lemma cenv_per_refl_l Gamma delta rho rho' :
-  cctx Gamma delta -> cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho rho.
-Proof. intros HG H; eapply cenv_per_trans; [exact HG | exact H | apply cenv_per_sym; assumption]. Qed.
+Lemma cenv_per_refl_l Gamma delta rho rho' : cctx Gamma delta -> cereg rho -> cereg rho' ->
+  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho rho.
+Proof.
+  intros HG G G' H; eapply cenv_per_trans; [exact HG | exact G | exact G' | exact G | exact H |].
+  apply cenv_per_sym; assumption.
+Qed.
 
-Lemma cenv_per_refl_r Gamma delta rho rho' :
-  cctx Gamma delta -> cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'.
-Proof. intros HG H; eapply cenv_per_trans; [exact HG | apply cenv_per_sym; eassumption | exact H]. Qed.
+Lemma cenv_per_refl_r Gamma delta rho rho' : cctx Gamma delta -> cereg rho -> cereg rho' ->
+  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'.
+Proof.
+  intros HG G G' H; eapply cenv_per_trans; [exact HG | exact G' | exact G | exact G' | | exact H].
+  apply cenv_per_sym; assumption.
+Qed.
 
 (** * Equivalence and conversion *)
 
 Lemma csem_ty_sym phi Gamma A B : csem_ty_eq phi Gamma A B -> csem_ty_eq phi Gamma B A.
 Proof.
   intros (HG & H); split; [exact HG |]; intros delta rho rho' Hs Gr Gr' E.
-  apply cteq_sym, H; [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply HG, Hs | exact E]].
+  apply cteq_sym, H; [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply HG, Hs | ..]];
+    assumption.
 Qed.
 
 Lemma csem_ty_trans phi Gamma A B C :
@@ -77,7 +84,8 @@ Lemma csem_ty_trans phi Gamma A B C :
 Proof.
   intros (HG & H) (_ & H'); split; [exact HG |]; intros delta rho rho' Hs Gr Gr' E.
   eapply cteq_trans; [apply H; eassumption |].
-  apply H'; [exact Hs | exact Gr' | exact Gr' | eapply cenv_per_refl_r; [apply HG, Hs | exact E]].
+  apply H'; [exact Hs | exact Gr' | exact Gr' | apply (cenv_per_refl_r _ _ rho); [apply HG, Hs | ..]];
+    assumption.
 Qed.
 
 Lemma csem_ty_wf_l phi Gamma A B : csem_ty_eq phi Gamma A B -> csem_wf_ty phi Gamma A.
@@ -93,7 +101,8 @@ Lemma csem_wf_lr phi Gamma A delta rho rho' : csem_wf_ty phi Gamma A ->
   cteq A rho' delta A rho delta.
 Proof.
   intros (HG & H) Hs Gr Gr' E.
-  apply H; [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply HG, Hs | exact E]].
+  apply H; [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply HG, Hs | ..]];
+    assumption.
 Qed.
 
 Lemma csem_tm_sym phi Gamma t u A : csem_tm_eq phi Gamma t u A -> csem_tm_eq phi Gamma u t A.
@@ -101,7 +110,8 @@ Proof.
   intros (HA & H); split; [exact HA |]; intros delta rho rho' Hs Gr Gr' E.
   pose proof (csem_wf_lr _ _ _ _ _ _ HA Hs Gr Gr' E) as T.
   apply (cper_teq _ _ _ _ _ _ _ _ T), (cper_sym _ _ _ _ _ _ _ _ T), H;
-    [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply (proj1 HA), Hs | exact E]].
+    [exact Hs | exact Gr' | exact Gr | apply cenv_per_sym; [apply (proj1 HA), Hs | ..]];
+    assumption.
 Qed.
 
 Lemma csem_tm_trans phi Gamma t u v A :
@@ -111,7 +121,8 @@ Proof.
   pose proof (csem_wf_lr _ _ _ _ _ _ HA Hs Gr Gr' E) as T.
   eapply (cper_trans _ _ _ _ _ _ _ _ _ (cteq_sym _ _ _ _ _ _ T)); [apply H; eassumption |].
   apply (cper_teq _ _ _ _ _ _ _ _ T), H';
-    [exact Hs | exact Gr' | exact Gr' | eapply cenv_per_refl_r; [apply (proj1 HA), Hs | exact E]].
+    [exact Hs | exact Gr' | exact Gr' | apply (cenv_per_refl_r _ _ rho); [apply (proj1 HA), Hs | ..]];
+    assumption.
 Qed.
 
 Lemma csem_tm_conv phi Gamma t u A B :
@@ -120,7 +131,7 @@ Proof.
   intros (HA & H) HB; split; [apply (csem_ty_wf_r _ _ _ _ HB) |].
   intros delta rho rho' Hs Gr Gr' E.
   apply (cper_teq _ _ _ _ _ _ _ _ (proj2 HB _ _ _ Hs Gr Gr
-                                     (cenv_per_refl_l _ _ _ _ (proj1 HA _ Hs) E))), H;
+                                     (cenv_per_refl_l _ _ _ _ (proj1 HA _ Hs) Gr Gr' E))), H;
     assumption.
 Qed.
 
@@ -151,14 +162,14 @@ Proof.
   assert (Rc : creg (fun _ : nat => vreflect A (env Gamma (fun k => xi (S k))) dvar (var (xi 0))))
     by (apply (cereg_cconst _ (erel_env (A :: Gamma) xi) 0)).
   split; [exact E |].
-  apply (crefl A); [exact Gr | exact (HA _ _ E) | exact Rc | exact Rc |].
+  apply (crefl A); [exact Gr | exact (HA _ _ Gr Gr E) | exact Rc | exact Rc |].
   intros sigma; left; exists (var (xi 0)).
   assert (C : cneu A (cenv_shift sigma (cconst (env Gamma (fun k => xi (S k))))) (dcomp sigma dvar)
                 (fun _ : nat => vreflect A (env Gamma (fun k => xi (S k))) dvar (var (xi 0)))
                 sigma (var (xi 0))).
   { exists A, (cenv_shift sigma (cconst (env Gamma (fun k => xi (S k))))), (dcomp sigma dvar).
     split; [apply cereg_shift, Gr |].
-    split; [exact (cteq_shift _ _ _ _ _ _ sigma Gr Gr (HA _ _ E)) |].
+    split; [exact (cteq_shift _ _ _ _ _ _ sigma Gr Gr (HA _ _ Gr Gr E)) |].
     exact (rcof_refl _). }
   split; exact C.
 Qed.

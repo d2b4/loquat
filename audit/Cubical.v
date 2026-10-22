@@ -340,7 +340,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
   NbeRegular NbePerExt NbePerShift NbePerRen
   NbeCofinal NbeGlue NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
-  NbeReify NbeSemJudg.
+  NbeReify NbeSemJudg NbeSemForm.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -526,3 +526,12 @@ Print Assumptions Loquat.CartesianPiSigma.NbeReify.crbty_rel.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.cenv_per_env.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.csem_complete.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.csem_complete_ty.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ctx_cons.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_true.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_false.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_pi.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_sigma.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_absurd.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_tm_absurd.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_split.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_tm_split.

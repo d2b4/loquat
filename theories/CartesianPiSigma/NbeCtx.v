@@ -13,12 +13,13 @@
     consider.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePerLaws, Stdlib.
+    Dependencies: CartesianPiSigma.NbePerLaws,
+    CartesianPiSigma.NbeRegular, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianPiSigma Require Export NbePerLaws.
+From Loquat.CartesianPiSigma Require Export NbePerLaws NbeRegular.
 Import ListNotations.
 
 (** * Partial equivalence *)
@@ -62,32 +63,42 @@ Fixpoint cenv_per (Gamma : list ty) (delta : stage) (rho rho' : cenv) : Prop :=
       cper A (ctl rho) delta (rho 0) (rho' 0)
   end.
 
-(** [Γ] is valid at [δ]: each type, read under equal environments of
-    the context before it, gives equal closures, as Abel's [⊨ Γ, T]. *)
+(** [Γ] is valid at [δ]: each type, read under equal regular
+    environments of the context before it, gives equal closures, as
+    Abel's [⊨ Γ, T]. *)
 Fixpoint cctx (Gamma : list ty) (delta : stage) : Prop :=
   match Gamma with
   | nil => True
   | A :: Gamma =>
       cctx Gamma delta /\
-      forall rho rho', cenv_per Gamma delta rho rho' -> cteq A rho delta A rho' delta
+      forall rho rho', cereg rho -> cereg rho' -> cenv_per Gamma delta rho rho' ->
+        cteq A rho delta A rho' delta
   end.
 
-Theorem cenv_per_sym Gamma delta rho rho' :
-  cctx Gamma delta -> cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho.
+Lemma cereg_ctl rho : cereg rho -> cereg (ctl rho).
+Proof. intros G k; apply G. Qed.
+
+Theorem cenv_per_sym Gamma delta rho rho' : cctx Gamma delta -> cereg rho -> cereg rho' ->
+  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho.
 Proof.
-  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' HG H; [exact I |].
-  destruct HG as (HG & HA), H as (H1 & H2). split; [apply IH; assumption |].
-  apply (cper_teq _ _ _ _ _ _ _ _ (HA _ _ H1)), (cper_sym _ _ _ _ _ _ _ _ (HA _ _ H1)), H2.
+  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' HG G G' H; [exact I |].
+  destruct HG as (HG & HA), H as (H1 & H2).
+  pose proof (HA _ _ (cereg_ctl _ G) (cereg_ctl _ G') H1) as T.
+  split; [apply IH; [| apply cereg_ctl | apply cereg_ctl |]; assumption |].
+  apply (cper_teq _ _ _ _ _ _ _ _ T), (cper_sym _ _ _ _ _ _ _ _ T), H2.
 Qed.
 
 Theorem cenv_per_trans Gamma delta rho rho' rho'' :
-  cctx Gamma delta -> cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'' ->
+  cctx Gamma delta -> cereg rho -> cereg rho' -> cereg rho'' ->
+  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'' ->
   cenv_per Gamma delta rho rho''.
 Proof.
   revert rho rho' rho''; induction Gamma as [| A Gamma IH];
-    intros rho rho' rho'' HG H H'; [exact I |].
+    intros rho rho' rho'' HG G G' G'' H H'; [exact I |].
   destruct HG as (HG & HA), H as (H1 & H2), H' as (H1' & H2').
-  split; [eapply IH; eassumption |].
-  eapply (cper_trans _ _ _ _ _ _ _ _ _ (HA _ _ H1)); [exact H2 |].
-  apply (cper_teq _ _ _ _ _ _ _ _ (HA _ _ H1)), H2'.
+  pose proof (HA _ _ (cereg_ctl _ G) (cereg_ctl _ G') H1) as T.
+  split; [eapply IH; [| apply cereg_ctl, G | apply cereg_ctl, G' | apply cereg_ctl, G'' | |];
+          eassumption |].
+  eapply (cper_trans _ _ _ _ _ _ _ _ _ T); [exact H2 |].
+  apply (cper_teq _ _ _ _ _ _ _ _ T), H2'.
 Qed.

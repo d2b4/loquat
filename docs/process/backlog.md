@@ -233,6 +233,23 @@ of 2026-10-20).
   each conjunct in turn and may take one whose conclusion unifies but
   whose premise is not `P`; the error then names the later step. Name
   the conjunct: `apply (proj1 (H x)), P`.
+- 2026-10-21: proof pitfall, in C1c's `NbeSemForm.v`. `apply IH`
+  fails to unify a goal `cenv_per Γ δ (ctl (cenv_shift τ ρ)) …` with
+  the conclusion `cenv_per Γ δ (cenv_shift τ (ctl ρ)) …`, though the
+  two are convertible through the `Fixpoint`; `exact (IH _ _ G H)`
+  succeeds. And a lemma name already used in another file of the
+  system (`sat_cbot`, in `ModelReduction.v`) fails `make verify`'s
+  standards check; grep the system's directory before naming.
+- 2026-10-21: design note for C1c's (r5). The semantic rules of
+  variables need `cper` at `ty_ren S A`, and the path endpoints there
+  compare `ceval (tm_ren ξ a)` with `ceval a` under the environment
+  read through `ξ`, which `Similarity.v` relates only up to `rsim`.
+  `rsim` picks its renaming per reading, so a neutral read at
+  different fuels may carry different renamings, and an environment
+  relation with one renaming for every fuel does not follow; a route
+  must fix that first (for example a similarity indexed by one
+  renaming and one substitution of dimensions, or a lemma that `cteq`
+  depends on an environment only at the free variables of the type).
 - 2026-10-21: C1c's Dec goes through a redesign of the completeness
   relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
   another session working for the owner). Landed: (r1), (r2), and
@@ -246,10 +263,12 @@ of 2026-10-20).
   four at every type, by induction on the type, and type readback;
   (r4) `NbeSemJudg.v` the semantic judgments under cofibration
   hypotheses, the environment of a context, and completeness from
-  semantic equality. Left to do: the fundamental lemma by groups of
-  rules, (r5) variables and booleans, (r6) Π, (r7) Σ, (r8) paths,
-  (r9) cofibration rules, coercion and composition; then (r10)
-  soundness and the decision. (r5) needs first `cper` and `cteq` at a
+  semantic equality; (r5a) `NbeSemForm.v` the rules of contexts, of
+  `bool`'s formation and constants, of Π and Σ formation, and of
+  absurd and split hypotheses. Left to do: the rest of the fundamental
+  lemma by groups of rules, (r5) variables and `if`, (r6) Π, (r7) Σ,
+  (r8) paths, (r9) the other cofibration rules, coercion and
+  composition; then (r10) soundness and the decision. (r5) needs first `cper` and `cteq` at a
   renamed type (the variable rule's `ty_ren S A`), and the rules with
   `ty_subst1` and β need evaluation of a substituted term related to
   evaluation under the evaluated substitution: no file has either, and
