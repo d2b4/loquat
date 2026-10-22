@@ -1,9 +1,8 @@
 (** The clause of C2's fundamental lemma of open terms for an equality
-    of types, for path and Glue types, systems and absurdity: the
-    computability of the two sides at every instance and computable
-    substitution ([ofund_ty]) passes between them, given it for the
-    parts of the equality, and for its terms the term clause
-    [ofund_tm].
+    of types, for path and Glue types: the computability of the two
+    sides at every instance and computable substitution ([ofund_ty])
+    passes between them, given it for the parts of the equality, and
+    for its terms the term clause [ofund_tm].
 
     Source: Written here, beside Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose
@@ -210,41 +209,4 @@ Proof.
   intros rho tau Delta Hs Hos.
   apply (proj2 (ofund_ty_glue_parts _ _ _ _ _ _ HG) _ _ _); [| exact Hos].
   exact (sat_cons _ _ _ Hs (sat_entails _ _ _ Hs Ha)).
-Qed.
-
-(** * Systems and absurdity *)
-
-(** No instance satisfies absurd hypotheses. *)
-Theorem ofund_ty_absurd phi Gamma A B :
-  entails phi cbot -> ofund_ty phi Gamma A <-> ofund_ty phi Gamma B.
-Proof.
-  intros Hb; split; intros _ rho tau Delta Hs _;
-    destruct (InstanceLaws.sat_absurd _ _ Hs Hb).
-Qed.
-
-(** Computability under hypotheses holds under more. *)
-Lemma ofund_ty_cons phi Gamma a A :
-  ofund_ty phi Gamma A -> ofund_ty (a :: phi) Gamma A.
-Proof. intros H rho tau Delta Hs; exact (H rho tau Delta (InstanceLaws.sat_tl _ _ _ Hs)). Qed.
-
-(** Computability under each side of a disjunction that holds. *)
-Lemma ofund_ty_or phi Gamma a b A :
-  entails phi (cor a b) -> ofund_ty (a :: phi) Gamma A -> ofund_ty (b :: phi) Gamma A ->
-  ofund_ty phi Gamma A.
-Proof.
-  intros Hab Ha Hb rho tau Delta Hs.
-  destruct (InstanceLaws.split_stage _ _ _ _ Hs Hab) as [[_ Hs'] | [_ Hs']];
-    [exact (Ha _ _ _ Hs') | exact (Hb _ _ _ Hs')].
-Qed.
-
-(** Two types equal by [TE_split]'s premises, passing computability
-    both ways under each side of the disjunction, pass it both ways. *)
-Theorem ofund_ty_split phi Gamma a b A B :
-  entails phi (cor a b) ->
-  (ofund_ty (a :: phi) Gamma A <-> ofund_ty (a :: phi) Gamma B) ->
-  (ofund_ty (b :: phi) Gamma A <-> ofund_ty (b :: phi) Gamma B) ->
-  ofund_ty phi Gamma A <-> ofund_ty phi Gamma B.
-Proof.
-  intros Hab Ia Ib; split; intros H; apply (ofund_ty_or _ _ a b _ Hab);
-    first [apply Ia | apply Ib]; apply ofund_ty_cons, H.
 Qed.

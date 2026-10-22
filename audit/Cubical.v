@@ -673,7 +673,6 @@ Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_sigma_eq.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_path_eq.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_glue_eq.
 Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_glue_face.
-Print Assumptions Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_split.
 Print Assumptions Loquat.CartesianGlue.OpenTerms.ofund_tm_eq.
 Print Assumptions Loquat.CartesianGlue.OpenTermsGlue.ofund_ty_glue.
 Print Assumptions Loquat.CartesianGlue.OpenTermsGlue.ofund_tm_glue.
