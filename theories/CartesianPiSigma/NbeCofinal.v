@@ -9,8 +9,9 @@
     application, whose argument is read at the function's fuel,
     preserves the order.
 
-    Source: Written here, following C1c's NbePerExt.v, whose [cper_ext]
-    this restates for the cofinal order in place of pointwise equality.
+    Source: Written here, following the induction of C1c's NbeSim.v,
+    whose invariance under similarity gives NbePerExt.v's [cper_ext] at
+    pointwise equality; restated here for the cofinal order.
     Why: a neutral path's endpoint is its type's endpoint evaluated with
     one fuel less (Evaluation.v's [vpapp]), so reflection of neutrals
     relates computations only up to this order.

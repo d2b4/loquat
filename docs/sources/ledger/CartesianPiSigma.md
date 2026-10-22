@@ -99,10 +99,10 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbePerLaws.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeCtx.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeRegular.v` | written | C1c's `Fuel.v` and `EvalStageExt.v` |
-| `CartesianPiSigma/NbePerExt.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeRegular.v` |
+| `CartesianPiSigma/NbePerExt.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSim.v` |
 | `CartesianPiSigma/NbePerShift.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbePerExt.v` and `EvalStage.v` |
 | `CartesianPiSigma/NbePerRen.v` | written | C1c's `NbePerShift.v` and `EvalRen.v` |
-| `CartesianPiSigma/NbeCofinal.v` | written | C1c's `NbePerExt.v` and `Computations.v` |
+| `CartesianPiSigma/NbeCofinal.v` | written | C1c's `NbeSim.v` and `Computations.v` |
 | `CartesianPiSigma/NbeGlue.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeNePair.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Domain.v` |
 | `CartesianPiSigma/NbeGlueSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |

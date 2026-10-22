@@ -1,7 +1,7 @@
 (** Pointwise equality and regularity of C1c's computations: [comp_eq], the
     pointwise equality [req] of ReadingLaws.v at each fuel and stage, for
     computations and their environments, and regularity ([creg] of
-    NbePer.v) of environments; both preserved by shifting by a stage,
+    NbePer.v) of environments and of computations related by [cper]; both preserved by shifting by a stage,
     renaming, application, the projections, path application and
     evaluation; shifting twice is shifting by the composite, for a
     regular computation; and the environment of the neutral readings of
@@ -85,6 +85,9 @@ Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
 (** * Regularity *)
 
 Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
+
+Lemma cper_reg A rho delta c c' : cper A rho delta c c' -> creg c /\ creg c'.
+Proof. destruct A; intros (R & R' & _); split; assumption. Qed.
 
 Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
 Proof.
