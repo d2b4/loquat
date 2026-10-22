@@ -267,8 +267,13 @@ of 2026-10-20).
   the cases at `bool` moved to `NbeGlueBool.v`; (r5d-0b) it asks too
   that each side read only normal forms (`cbool`), since `vif` reads a
   closure, pair or path as `abort` but the normal form `abort` as a
-  neutral `if`, and related scrutinees must give the same neutral. Left to do: the rest of
-  the fundamental lemma by groups of rules, (r5d-1) `if`, (r6) Π, (r7) Σ,
+  neutral `if`, and related scrutinees must give the same neutral;
+  (r5d-1) `NbeNeIf.v` the readings of an evaluated `if`, and
+  `NbeSemMotive.v`, `NbeSemIfStage.v` and `NbeSemIf.v` the rules
+  `E_if`, `E_if_true` and `E_if_false` (the computation rules by
+  `ccof`, since a constant scrutinee makes the fuel uniform in the
+  stage). Left to do: the rest of
+  the fundamental lemma by groups of rules, (r6) Π, (r7) Σ,
   (r8) paths, (r9) the other cofibration rules, coercion and
   composition; then (r10) soundness and the decision. Why closed under
   substitution: relating evaluation of a substituted term to
@@ -286,7 +291,7 @@ of 2026-10-20).
   second case of reflection), which asks the scrutinee to read `true`
   at every later stage, and readings at different stages are otherwise
   unrelated; a neutral may still become canonical later. How (r5d-1)
-  goes: by `crefl` at `C[u·τ]`; at a stage where the scrutinee reads
+  went: by `crefl` at `C[u·τ]`; at a stage where the scrutinee reads
   `true`, relate each side to the branch by `cglue` (the fuel at which
   `if` reads the branch varies with the stage, so `ccof`, uniform in
   the stage, does not apply), then the branches by their premise; at a
