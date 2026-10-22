@@ -51,3 +51,7 @@ published version). No code is adapted.
 | `CartesianCircle/PathInversion.v` | written | C2's `PathInversion.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/CircleTyping.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21); the typing of `com`'s right sides as in C2's `ComPiSigmaTyping.v` |
 | `CartesianCircle/Presupposition.v` | written | C2's `Presupposition.v`, with the circle's rules through `CircleTyping.v`; Angiuli et al., MSCS 2021, §§2.1–2.11 and 2.13 (pp. 435–451) |
+| `CartesianCircle/NormalForms.v` | written | C2's `NormalForms.v`, with the circle's forms after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/OpenComputability.v` | written | C2's `OpenComputability.v`; Huber, arXiv 1607.04156v2, §3; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/OpenTypes.v` | written | C2's `OpenTypes.v`; Huber, arXiv 1607.04156v2, §3; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/OpenStability.v` | written | C2's `OpenStability.v`; Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10) |

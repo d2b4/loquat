@@ -327,12 +327,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`CtxConv.v` to `TypingInversion.v`), landed 2026-10-22; (a2) the
   typing of `com`'s right sides and presupposition (`FillTyping.v` to
   `Presupposition.v`), with the typing of `s1ind_com` in
-  `CircleTyping.v`, landed 2026-10-22. Left: (b) normal forms
-  and the computability of open terms (`NormalForms.v`,
-  `OpenComputability.v` to `OpenKanGlue.v`), with a predicate for the
-  circle whose values are `base`, `loop` and Sterling and Angiuli's
-  `fhcom` (arXiv 2101.11479v2, Fig. 10, p. 21); (c) the fundamental
-  lemma and normalization (`OpenIf.v` to `NormalTrees.v`).
+  `CircleTyping.v`, landed 2026-10-22; (b1) normal forms, with the
+  circle's `base`, `loop` and Sterling and Angiuli's `fhcom` (arXiv
+  2101.11479v2, Fig. 10, p. 21), and the computability of open terms
+  and types and its stability (`NormalForms.v` to `OpenStability.v`),
+  landed 2026-10-22. Left: (b2) the Glue clause, conversion,
+  reflection and substitution (`OpenGlue.v` to `OpenSubst.v`,
+  `NormalSystems.v`, `ComPiSigmaSteps.v`); (b3) the Kan operations
+  (`OpenKan.v` to `OpenKanGlue.v`); (c) the fundamental lemma and
+  normalization (`OpenIf.v` to `NormalTrees.v`).
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
