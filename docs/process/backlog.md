@@ -246,7 +246,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`OpenTypeEqGlue.v`), landed 2026-10-22, with the term clause
   `ofund_tm`; the path and Glue cases take `ofund_tm` of the right
   side's terms, so (n10c)'s clause for an equality of terms gives it
-  for both sides. Left: (n10c) the fundamental lemma; (n10d)
+  for both sides. (n10c), the fundamental lemma
+  (`OpenFundamental.v`), with the term clause's cases one lemma per
+  typing rule (`OpenTerms.v`, `OpenTermsPiSigma.v`,
+  `OpenTermsGlue.v`), landed 2026-10-22; its clause for an equality of
+  types gives both sides' computability, not their equivalence, since
+  `E_if` judges its motive only through an equality. Left: (n10d)
   normalization, at the identity and by normal trees.
 - 2026-10-22: pitfall. In a `rewrite <- (lemma a)` whose right side
   is the variable `a`, every `a` in the goal is rewritten; state the
