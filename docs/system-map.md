@@ -553,3 +553,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The identity law of lists of cofibrations, `map (csubst dvar) φ = φ`
+  (at `dvar` or at `dcomp dvar dvar`), has no lemma: it is proved
+  inline by `map_ext`, `map_id` and `csubst_id` in C1b's
+  `KanTyping.v` (twice) and `ComPathTyping.v` (twice), in C1c's
+  `KanTyping.v` (twice), `ComPathTyping.v` (twice), `GluingComPath.v`,
+  `GluingComSigma.v`, `GluingComPi.v` and `NbeKanLineAll.v`. It
+  mentions only the interval, so it belongs in CartesianInterval's
+  `Stages.v` (214 lines), beside `map_csubst_ext` and
+  `map_csubst_comp`. Fixing it states the law once for both systems
+  before C1c's (g5e-2), whose induction on the line meets lines at
+  every instance `A[ζ][σ]` and so more of these equations. The fix
+  adds `map_csubst_id` to `Stages.v` and uses it at each inline proof
+  (in `KanTyping.v`, together with `dctx_id` or `ty_dsubst_id` for
+  the types), keeping C1b's and C1c's `KanTyping.v` identical.
