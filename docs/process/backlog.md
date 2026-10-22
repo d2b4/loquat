@@ -281,9 +281,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   semantic judgments are not closed under them), and proves its cases
   at `bool`, path types and Σ (the family's instance by
   `csem_motive`); `NbeKanLinePi.v` (r9c-6d, 2026-10-22) its case at Π;
-  left: (r9c-6e) every pair with `ckv`, by induction on the size of
-  the line;
-  then (r10)
+  `NbeKanLineAll.v` (r9c-6e, 2026-10-22) every pair with `ckv`, by
+  induction on the size of the line, the right family's validity by
+  context conversion (`csem_ty_ctx_conv`); left: (r9c-7) the rules of
+  composition at every type, from `ckan_line_ckv`; then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s

@@ -16,7 +16,8 @@
     the validity, the hypotheses of the predicate moved along a step of
     the line, a renaming and a weakening, its case at a line with a
     dimension inserted, and the cases at [bool], at path types and at
-    Σ; NbeKanLinePi.v proves the case at Π.
+    Σ; NbeKanLinePi.v proves the case at Π, and NbeKanLineAll.v the
+    predicate at every valid line.
 
     Source: Written here, following C1c's OpenKan.v, whose Kan property
     of every type ([kan_comp]) is proved by induction on the type, after

@@ -1,9 +1,10 @@
 (** The semantic rules of C1c's completeness model for contexts, for
     [bool] and its constants, for the formation and congruence of [Π]
-    and [Σ] types, and for judgments under absurd or split cofibration
-    hypotheses (NbeSemJudg.v states the judgments). Related
-    substitutions stay related at a shifted stage and under a renaming
-    of their environments, where the hypotheses still hold.
+    and [Σ] types, for context conversion, and for judgments under
+    absurd or split cofibration hypotheses (NbeSemJudg.v states the
+    judgments). Related substitutions stay related at a shifted stage
+    and under a renaming of their environments, where the hypotheses
+    still hold.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
@@ -136,6 +137,22 @@ Proof.
     destruct (csem_kripke _ _ _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
     apply HA; assumption.
   - intros xi sigma a a' Ha; exact (csem_family _ _ _ _ _ _ _ _ _ _ _ _ _ _ HB Hs G G' E Ha).
+Qed.
+
+(** * Context conversion *)
+
+(** Types equal in [Γ] extended by [A] are equal in [Γ] extended by a
+    type equal to [A]. *)
+Lemma csem_ty_ctx_conv phi Gamma A A' B B' :
+  csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
+  csem_ty_eq phi (A' :: Gamma) B B'.
+Proof.
+  intros HA (_ & HB); pose proof (csem_ty_wf_r _ _ _ _ HA) as (HG & HA').
+  split; [intros delta Hs; split; [exact (HG _ Hs) | intros; apply HA'; assumption] |].
+  intros delta tau rho tau' rho' Hs G G' (E1 & E2).
+  apply HB; [exact Hs | exact G | exact G' | split; [exact E1 |]].
+  refine (proj2 (cper_teq _ _ _ _ _ _ _ _ (proj2 HA _ _ _ _ _ Hs G G _)) E2).
+  exact (csub_per_refl_l _ _ _ _ _ _ (HG _ Hs) G G' E1).
 Qed.
 
 (** * Absurd and split hypotheses *)
