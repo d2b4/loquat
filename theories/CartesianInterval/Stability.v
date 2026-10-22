@@ -166,12 +166,16 @@ Proof. apply cof_le_incl, incl_tl, incl_refl. Qed.
 Lemma cof_le_tl2 phi a b : cof_le (b :: a :: phi) phi.
 Proof. apply cof_le_incl, incl_tl, incl_tl, incl_refl. Qed.
 
+Lemma cof_le_csubst psi phi sigma : cof_le psi phi ->
+  cof_le (map (csubst sigma) psi) (map (csubst sigma) phi).
+Proof.
+  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c0 & <- & Hc).
+  exact (entails_subst _ _ (H _ Hc) sigma).
+Qed.
+
 Lemma cof_le_shift phi psi :
   cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
-Proof.
-  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
-  destruct Hc as [c' [<- Hc']]; apply entails_shift, H, Hc'.
-Qed.
+Proof. exact (cof_le_csubst psi phi dshift). Qed.
 
 Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
 Proof. intros Ha c [<- | Hc]; [exact Ha | now apply E_hyp]. Qed.

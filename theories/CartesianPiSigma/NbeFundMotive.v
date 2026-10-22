@@ -104,19 +104,12 @@ Qed.
 
 (** * Weakening of hypotheses *)
 
-Lemma cof_le_csubst psi phi zeta : Stability.cof_le psi phi ->
-  Stability.cof_le (map (csubst zeta) psi) (map (csubst zeta) phi).
-Proof.
-  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c0 & <- & Hc).
-  exact (Stability.entails_subst _ _ (H _ Hc) zeta).
-Qed.
-
 Lemma ckv_le A : forall psi phi Gamma A', Stability.cof_le psi phi ->
   ckv phi Gamma A A' -> ckv psi Gamma A A'.
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1]; intros psi phi Gamma A' Hle HK;
     pose proof (ckv_dc _ _ _ _ HK) as H; destruct HK as (_ & K);
-    (split; [intros zeta; exact (csem_ty_le _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (H zeta)) |]);
+    (split; [intros zeta; exact (csem_ty_le _ _ _ _ _ (Stability.cof_le_csubst _ _ zeta Hle) (H zeta)) |]);
     destruct A'; simpl in K |- *; try contradiction; try exact I.
   1, 2: split; [exact (IHA _ _ _ _ Hle (proj1 K)) | exact (IHB _ _ _ _ Hle (proj2 K))].
   exact (IHA _ _ _ _ (Stability.cof_le_shift _ _ Hle) K).
