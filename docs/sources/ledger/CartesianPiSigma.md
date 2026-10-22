@@ -116,6 +116,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeSimClo.v` | written | C1c's `Similarity.v` |
 | `CartesianPiSigma/NbeSim.v` | written | C1c's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeSemVar.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianPiSigma/NbeSubst.v` | written | LogRel-Coq's `Validity/Validity.v` at the pinned commit (`eqSubst`); Abel, habilitation thesis, §4.4 (p. 46) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

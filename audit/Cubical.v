@@ -340,7 +340,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
   NbeRegular NbePerExt NbePerShift NbePerRen
   NbeCofinal NbeGlue NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
-  NbeReify NbeSemJudg NbeSemForm.
+  NbeReify NbeSemJudg NbeSemForm NbeSimClo NbeSim NbeSubst NbeSemVar.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -535,3 +535,7 @@ Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_absurd.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_tm_absurd.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_ty_split.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemForm.csem_tm_split.
+Print Assumptions Loquat.CartesianPiSigma.NbeSim.cper_cteq_sim.
+Print Assumptions Loquat.CartesianPiSigma.NbeSubst.csub_per_sym.
+Print Assumptions Loquat.CartesianPiSigma.NbeSubst.csub_per_trans.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemVar.csem_var.

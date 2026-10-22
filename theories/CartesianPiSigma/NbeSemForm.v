@@ -2,14 +2,15 @@
     [bool] and its constants, for the formation and congruence of [Π]
     and [Σ] types, and for judgments under absurd or split cofibration
     hypotheses (NbeSemJudg.v states the judgments). Related
-    environments stay related at a shifted stage and under a renaming,
-    where the hypotheses still hold.
+    substitutions stay related at a shifted stage and under a renaming
+    of their environments, where the hypotheses still hold.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
     München, §4.4 (p. 46): valid contexts, and the semantic judgments
     over related environments, whose rules for function types read the
-    family under the environment extended by related arguments.
+    family under the environment extended by related arguments, here
+    the family substituted by the lifted substitution (NbeSubst.v).
     Departures: C1c's relations at [Π] and [Σ] are Kripke in the stage
     and in renamings, so the rules read the judgments of the components
     at every shifted and renamed environment; and a stage that
@@ -30,41 +31,21 @@ From Loquat.CartesianInterval Require Import Entailment.
 From Loquat.CartesianPiSigma Require Export NbeSemJudg.
 Import ListNotations.
 
-(** * Related environments at a shifted stage and under a renaming *)
-
-Lemma cenv_per_shift Gamma delta rho rho' tau : cereg rho ->
-  cenv_per Gamma delta rho rho' ->
-  cenv_per Gamma (dcomp tau delta) (cenv_shift tau rho) (cenv_shift tau rho').
-Proof.
-  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' G H; [exact I |].
-  destruct H as (H1 & H2); split.
-  - exact (IH _ _ (cereg_ctl _ G) H1).
-  - exact (cper_shift A _ _ _ _ tau (cereg_ctl _ G) H2).
-Qed.
-
-Lemma cenv_per_ren Gamma delta rho rho' xi : cereg rho ->
-  cenv_per Gamma delta rho rho' ->
-  cenv_per Gamma delta (cenv_ren xi rho) (cenv_ren xi rho').
-Proof.
-  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' G H; [exact I |].
-  destruct H as (H1 & H2); split.
-  - exact (IH _ _ (cereg_ctl _ G) H1).
-  - exact (cper_ren A _ _ _ _ xi (cereg_ctl _ G) H2).
-Qed.
+(** * Related substitutions at a shifted stage and under a renaming *)
 
 (** The premises of a judgment hold again at a shifted stage, under a
-    renaming. *)
-Lemma csem_kripke phi Gamma delta rho rho' xi sigma :
-  Instances.sat delta phi -> cereg rho -> cereg rho' -> cenv_per Gamma delta rho rho' ->
+    renaming of the environments. *)
+Lemma csem_kripke phi Gamma delta tau rho tau' rho' xi sigma :
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
   Instances.sat (dcomp sigma delta) phi /\
   cereg (cenv_ren xi (cenv_shift sigma rho)) /\ cereg (cenv_ren xi (cenv_shift sigma rho')) /\
-  cenv_per Gamma (dcomp sigma delta) (cenv_ren xi (cenv_shift sigma rho))
-    (cenv_ren xi (cenv_shift sigma rho')).
+  csub_per Gamma (dcomp sigma delta) tau (cenv_ren xi (cenv_shift sigma rho))
+    tau' (cenv_ren xi (cenv_shift sigma rho')).
 Proof.
   intros Hs G G' E.
   split; [exact (Instances.sat_comp _ sigma _ Hs) |].
-  split; [cregs |]. split; [cregs |].
-  apply cenv_per_ren; [cregs |]; apply cenv_per_shift; assumption.
+  split; [apply cereg_ren, cereg_shift, G |]. split; [apply cereg_ren, cereg_shift, G' |].
+  apply csub_per_kripke; assumption.
 Qed.
 
 (** * Contexts *)
@@ -95,59 +76,60 @@ Qed.
 Lemma csem_true phi Gamma : csem_ctx phi Gamma -> csem_has_ty phi Gamma ttrue TBool.
 Proof.
   intros HG; split; [apply csem_bool, HG |].
-  intros delta rho rho' _ G G' _; apply cper_const; [left; reflexivity | exact G | exact G'].
+  intros delta tau rho tau' rho' _ G G' _; apply cper_const; [left; reflexivity | exact G | exact G'].
 Qed.
 
 Lemma csem_false phi Gamma : csem_ctx phi Gamma -> csem_has_ty phi Gamma tfalse TBool.
 Proof.
   intros HG; split; [apply csem_bool, HG |].
-  intros delta rho rho' _ G G' _; apply cper_const; [right; reflexivity | exact G | exact G'].
+  intros delta tau rho tau' rho' _ G G' _; apply cper_const; [right; reflexivity | exact G | exact G'].
 Qed.
 
 (** * [Π] and [Σ] types *)
 
-(** The family, read under the environments extended by related
-    arguments at a shifted stage and under a renaming. *)
-Lemma csem_family phi Gamma A B B' delta rho rho' xi sigma a a' :
+(** The family, substituted by the lifted substitutions and read under
+    the environments extended by related arguments at a shifted stage
+    and under a renaming. *)
+Lemma csem_family phi Gamma A B B' delta tau rho tau' rho' xi sigma a a' :
   csem_ty_eq phi (A :: Gamma) B B' ->
-  Instances.sat delta phi -> cereg rho -> cereg rho' -> cenv_per Gamma delta rho rho' ->
-  cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
-  cteq B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
-    B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta).
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+  cper (ty_subst tau A) (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
+  cteq (ty_subst (up tau) B) (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
+    (ty_subst (up tau') B') (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta).
 Proof.
   intros (_ & HB) Hs G G' E Ha.
-  destruct (csem_kripke _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
+  destruct (csem_kripke _ _ _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
   destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
   apply HB; [exact Hs' | apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
-  split; [exact E1 | exact Ha].
+  exact (csub_per_up _ _ _ _ _ _ _ _ _ G1 G1' E1 Ha).
 Qed.
 
 Lemma csem_ty_pi phi Gamma A A' B B' :
   csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
   csem_ty_eq phi Gamma (TPi A B) (TPi A' B').
 Proof.
-  intros (HG & HA) HB; split; [exact HG |]; intros delta rho rho' Hs G G' E; split.
+  intros (HG & HA) HB; split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' E; split.
   - intros xi sigma.
-    destruct (csem_kripke _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
+    destruct (csem_kripke _ _ _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
     apply HA; assumption.
-  - intros xi sigma a a' Ha; exact (csem_family _ _ _ _ _ _ _ _ _ _ _ _ HB Hs G G' E Ha).
+  - intros xi sigma a a' Ha; exact (csem_family _ _ _ _ _ _ _ _ _ _ _ _ _ _ HB Hs G G' E Ha).
 Qed.
 
 Lemma csem_ty_sigma phi Gamma A A' B B' :
   csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
   csem_ty_eq phi Gamma (TSigma A B) (TSigma A' B').
 Proof.
-  intros (HG & HA) HB; split; [exact HG |]; intros delta rho rho' Hs G G' E.
+  intros (HG & HA) HB; split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' E.
   split; [apply HA; assumption |].
   split.
   { intros a a' Ha; destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
     apply (proj2 HB); [exact Hs | apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
-    split; [exact E | exact Ha]. }
+    exact (csub_per_up _ _ _ _ _ _ _ _ _ G G' E Ha). }
   split.
   - intros xi sigma.
-    destruct (csem_kripke _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
+    destruct (csem_kripke _ _ _ _ _ _ _ xi sigma Hs G G' E) as (Hs' & G1 & G1' & E1).
     apply HA; assumption.
-  - intros xi sigma a a' Ha; exact (csem_family _ _ _ _ _ _ _ _ _ _ _ _ HB Hs G G' E Ha).
+  - intros xi sigma a a' Ha; exact (csem_family _ _ _ _ _ _ _ _ _ _ _ _ _ _ HB Hs G G' E Ha).
 Qed.
 
 (** * Absurd and split hypotheses *)
@@ -170,14 +152,14 @@ Lemma csem_ty_absurd phi Gamma A B :
   csem_ctx phi Gamma -> entails phi cbot -> csem_ty_eq phi Gamma A B.
 Proof.
   intros HG Hb; split; [exact HG |].
-  intros delta rho rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
+  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
 Qed.
 
 Lemma csem_tm_absurd phi Gamma t u A :
   csem_ctx phi Gamma -> entails phi cbot -> csem_tm_eq phi Gamma t u A.
 Proof.
   intros HG Hb; split; [apply csem_ty_absurd; assumption |].
-  intros delta rho rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
+  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
 Qed.
 
 Lemma csem_ty_split phi Gamma A B a b :
@@ -186,7 +168,7 @@ Lemma csem_ty_split phi Gamma A B a b :
   csem_ty_eq phi Gamma A B.
 Proof.
   intros HG Hab (_ & Ha) (_ & Hb); split; [exact HG |].
-  intros delta rho rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
+  intros delta tau rho tau' rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
     [apply Ha, H | apply Hb, H].
 Qed.
 
@@ -196,6 +178,6 @@ Lemma csem_tm_split phi Gamma t u A a b :
   csem_tm_eq phi Gamma t u A.
 Proof.
   intros HG Hab (Wa & Ha) (Wb & Hb); split; [exact (csem_ty_split _ _ _ _ _ _ HG Hab Wa Wb) |].
-  intros delta rho rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
+  intros delta tau rho tau' rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
     [apply Ha, H | apply Hb, H].
 Qed.

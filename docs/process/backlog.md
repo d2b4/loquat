@@ -257,29 +257,24 @@ of 2026-10-20).
   `bool`'s formation and constants, of Π and Σ formation, and of
   absurd and split hypotheses; (r5b) `NbeSim.v` the invariance of
   `cper` and `cteq` under similarity of closures and computations, with
-  witnesses fuel by fuel, and `NbeSemVar.v` the rule of variables.
-  Left to do: the rest of the fundamental lemma by groups of rules,
-  (r5c) `if`, (r6) Π, (r7) Σ, (r8) paths, (r9) the other cofibration
-  rules, coercion and composition; then (r10) soundness and the
-  decision. The rules with `ty_subst1` and β (from (r5c) on) need
-  evaluation of a substituted term related to evaluation under the
-  evaluated substitution: no file has it, and `Similarity.v`'s
-  relation covers renaming of closures, not substitution of terms.
-- 2026-10-21: design note for C1c's (r5c). Relating evaluation of a
-  substituted term to evaluation under the evaluated substitution
-  looks hard with fuel: a closure built at fuel `m` holds the
-  substitution's values at `m`, while the substituted closure
-  evaluates them later with other fuel, so neither reading is below
-  the other. A route that avoids it: semantic judgments closed under
-  substitution, as LogRel-Coq's validity is, relating `t[σ]` under `ρ`
-  to `t[σ']` under `ρ'` at `A[σ]` under `ρ`, for pairs `(σ, ρ)` and
-  `(σ', ρ')` related at the context. The motive premise of `if` then
-  relates `C[up σ]` under `b :: ρ` to `C[u[σ] · σ]` under `ρ`, and the
-  body premise of β gives `t[up σ]` against `t[u[σ] · σ]` likewise;
-  `up σ` needs evaluation of renamed terms (`EvalSimilar.v`) and
-  `NbeSim.v`. It changes the judgments of `NbeSemJudg.v`, and so
-  `NbeSemForm.v` and `NbeSemVar.v`; completeness takes `σ` the
-  identity. Why
+  witnesses fuel by fuel, and `NbeSemVar.v` the rule of variables;
+  (r5c) `NbeSubst.v` related pairs of substitutions and environments,
+  and the judgments of `NbeSemJudg.v` closed under substitution, with
+  `NbeSemForm.v` and `NbeSemVar.v` under them. Left to do: the rest of
+  the fundamental lemma by groups of rules, (r5d) `if`, (r6) Π, (r7) Σ,
+  (r8) paths, (r9) the other cofibration rules, coercion and
+  composition; then (r10) soundness and the decision. Why closed under
+  substitution: relating evaluation of a substituted term to
+  evaluation under the evaluated substitution looks hard with fuel (a
+  closure built at fuel `m` holds the substitution's values at `m`,
+  while the substituted closure evaluates them later with other fuel),
+  and closed judgments avoid it: the motive premise of `if` relates
+  `C[up σ]` under `b :: ρ` to `C[u[σ] · σ]` under `ρ`, and the body
+  premise of β `t[up σ]` to `t[u[σ] · σ]` likewise. A rule whose
+  premise is under a binder of a dimension (paths, coercion,
+  composition) needs `dlift` of related substitutions, by
+  `EvalSimilar.v`'s `eval_dsubst_sim` and `NbeSim.v`, as `csub_per_wk`
+  does for `up`. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not
