@@ -28,13 +28,14 @@
     CartesianPiSigma.GluingPaths, CartesianPiSigma.DimConv,
     CartesianPiSigma.OpenInstances, CartesianInterval.Stability,
     CartesianInterval.Decision, CartesianInterval.Faces,
+    CartesianInterval.Unifiers,
     CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Stability Decision Faces.
+From Loquat.CartesianInterval Require Import Stability Decision Faces Unifiers.
 From Loquat.CartesianInterval Require Instances InstanceLaws Entailment.
 From Loquat.CartesianPiSigma Require Export GluingSemantic.
 From Loquat.CartesianPiSigma Require Import ComFaces KanTyping EvalStage CofStability CtxConv

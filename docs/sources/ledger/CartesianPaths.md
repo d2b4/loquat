@@ -37,7 +37,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6, 3.8 and 3.11 |
 | `CartesianPaths/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the rules of `Typing.v` |
 | `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447) |
-| `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the parts of `com_path` at a dimension moved from `GluingCom.v` |
 | `CartesianPaths/KanComputability.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6) |
 | `CartesianPaths/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
 | `CartesianPaths/Fundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Lemma 4.10 (p. 19), Theorem 4.19 (1) (p. 23), §3 (p. 6) |
@@ -90,6 +90,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingPaths.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the cases of `OpenFundamental.v`: the gluing rules of path formation, abstraction and application |
 | `CartesianPaths/GluingIf.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `OpenIf.v`: the gluing rule of `if`, by its scrutinee's value at each stage |
 | `CartesianPaths/GluingCof.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `NbeSemCof.v`: the gluing rules of `abort` and of a split, by the side that holds at the stage |
+| `CartesianPaths/ComFaces.v` | written | moved from `GluingComBool.v` (`tm_eq_faces`, `tm_eq_rsys`), which mention no gluing |
 | `CartesianPaths/GluingComBool.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case analysis of `OpenKan.v`'s `com_bool_nf` and the induction over faces of `NormalSystems.v`'s `sys_build`: the gluing of `com` at `bool`, with a stuck `com`'s tube the system of its readings at the unifiers of its faces |
 | `CartesianPaths/GluingCom.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the case of path types of `OpenKan.v`'s `ocomp_com` and the cases of the tube of its `com_path_tube_ocomp`: the gluing of `com` at every shape, at one stage, by induction on the shape |
 | `CartesianPaths/GluingSemCom.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), with the premises of `NbeSemCom.v`'s `fund_T_com`: the gluing rule of `com`, from `GluingCom.v`'s `rglue_com` at each stage under the direction of composition |

@@ -5,8 +5,9 @@
     extension and a binder of a dimension; one that sends a variable to
     a term the list entails equal to it, and fixes the others, is one;
     a consistent equation has one that makes it hold, and so does a
-    face of the normal forms of a list for that list; and the empty
-    list is below every list. Instances.v's satisfaction of a list at
+    face of the normal forms of a list for that list, and the unifier
+    of a face of a cofibration (Faces.v) for that face weakened by a
+    direction; and the empty list is below every list. Instances.v's satisfaction of a list at
     an instance is that of each of its cofibrations in the cube model
     (Semantics.v).
     Judgments under cofibrations are recovered from their instance at
@@ -19,21 +20,22 @@
     (equality reflection, pp. 440–441), and Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
     Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v,
-    NormalSystems.v, Restriction.v and NormalTrees.v (CartesianPaths),
-    and from C1c's NormalTrees.v (CartesianPiSigma), so that C1c states
+    NormalSystems.v, Restriction.v, NormalTrees.v and GluingComBool.v
+    (CartesianPaths), and from C1c's NormalTrees.v and ComFaces.v
+    (CartesianPiSigma), so that C1c states
     them once with C1b. Entailment of a cofibration and of its image is transported
     through the completeness of entailment for the cube model
     (Decision.v).
 
     System: CartesianInterval. Layer: syntactic metatheory.
     Dependencies: CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Instances,
+    CartesianInterval.NormalEquiv, CartesianInterval.Faces, CartesianInterval.Instances,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stability Decision NormalEquiv.
+From Loquat.CartesianInterval Require Import Stability Decision NormalEquiv Faces.
 From Loquat.CartesianInterval Require Instances.
 Import ListNotations.
 
@@ -192,4 +194,15 @@ Lemma face_unifier phi C :
 Proof.
   intros HC; pose proof (face_solve phi C HC) as H.
   destruct (solve dvar C) as [theta |]; [right; now exists theta | now left].
+Qed.
+
+(** Under a face of [α], weakened by the direction of composition, the
+    face's unifier, which leaves the direction alone, is entailed. *)
+Lemma face_unifier_shift a e :
+  In e (faces a) -> entails_unifier [cshift (eqc e)] (dup (face_mgu e)).
+Proof.
+  intros He k; apply entails_complete; intros sigma Hs.
+  specialize (Hs _ (or_introl eq_refl)); apply sat_csubst in Hs.
+  destruct k as [|k]; cbn; [reflexivity |].
+  rewrite dsubst_comp; exact (eq_sym (face_mgu_factor e _ (faces_proper _ _ He) Hs k)).
 Qed.

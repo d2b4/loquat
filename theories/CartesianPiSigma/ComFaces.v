@@ -1,13 +1,14 @@
-(** The faces of a stuck composition at [bool] in C1c: under a face of
-    its cofibration, weakened by the direction of composition, the
-    face's unifier is entailed; two terms equal on each face of a
-    disjunction so weakened are equal; and a term equal on each face
+(** The faces of a stuck composition at [bool] in C1c: two terms
+    equal on each face of a disjunction weakened by the direction of
+    composition are equal; and a term equal on each face
     to the face's term equals the system of those terms (Domain.v's
     [rsys]), the tube of the stuck composition that evaluation reads.
 
     Source: Written here, following the lemmas of C1b's GluingComBool.v
     (CartesianPaths) that mention no gluing, with [rsys] partial as
-    C1c's readings are.
+    C1c's readings are. The unifier of a face weakened by the
+    direction, [face_unifier_shift], is CartesianInterval's
+    (Unifiers.v).
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.Restriction, CartesianPiSigma.CtxConv,
@@ -21,17 +22,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Semantics Stability NormalEquiv Faces.
 From Loquat.CartesianPiSigma Require Import Restriction CtxConv CofStability Domain.
 Import ListNotations.
-
-(** Under a face of [α], weakened by the direction of composition, the
-    face's unifier, which leaves the direction alone, is entailed. *)
-Lemma face_unifier_shift a e :
-  In e (faces a) -> entails_unifier [cshift (eqc e)] (dup (face_mgu e)).
-Proof.
-  intros He k; apply entails_complete; intros sigma Hs.
-  specialize (Hs _ (or_introl eq_refl)); apply sat_csubst in Hs.
-  destruct k as [|k]; cbn; [reflexivity |].
-  rewrite dsubst_comp; exact (eq_sym (face_mgu_factor e _ (faces_proper _ _ He) Hs k)).
-Qed.
 
 (** Two terms equal on each face of a disjunction weakened by the
     direction of composition are equal. *)

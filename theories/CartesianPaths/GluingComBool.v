@@ -24,7 +24,8 @@
     Dependencies: CartesianPaths.Gluing, CartesianPaths.GluingReflection,
     CartesianPaths.KanTyping, CartesianPaths.VcomNatural,
     CartesianPaths.Restriction, CartesianPaths.CtxConv,
-    CartesianPaths.DimConv, CartesianInterval.Faces,
+    CartesianPaths.DimConv, CartesianPaths.ComFaces,
+    CartesianInterval.Faces,
     CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
@@ -33,56 +34,8 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Semantics Stability Decision Faces Unify Normal
   NormalEquiv.
 From Loquat.CartesianPaths Require Import Gluing GluingReflection KanTyping VcomNatural
-  Restriction CtxConv DimConv.
+  Restriction CtxConv DimConv ComFaces.
 Import ListNotations.
-
-(** * Faces *)
-
-(** Under a face of [α], weakened by the direction of composition, the
-    face's unifier, which leaves the direction alone, is entailed. *)
-Lemma face_unifier_shift a e :
-  In e (faces a) -> entails_unifier [cshift (eqc e)] (dup (face_mgu e)).
-Proof.
-  intros He k; apply entails_complete; intros sigma Hs.
-  specialize (Hs _ (or_introl eq_refl)); apply sat_csubst in Hs.
-  destruct k as [|k]; cbn; [reflexivity |].
-  rewrite dsubst_comp; exact (eq_sym (face_mgu_factor e _ (faces_proper _ _ He) Hs k)).
-Qed.
-
-(** Two terms equal on each face of a disjunction weakened by the
-    direction of composition are equal. *)
-Lemma tm_eq_faces F psi Gamma t u :
-  entails psi (cshift (disj F)) -> wf_ctx psi Gamma ->
-  has_ty psi Gamma t TBool -> has_ty psi Gamma u TBool ->
-  (forall e, In e F -> tm_eq (cshift (eqc e) :: psi) Gamma t u TBool) ->
-  tm_eq psi Gamma t u TBool.
-Proof.
-  intros HF HG Ht Hu H; rewrite cshift_disj in HF.
-  apply (tm_eq_disj _ _ _ _ _ _ HF (W_bool _ _ HG) Ht Hu).
-  intros e' He'; apply in_map_iff in He' as (e & <- & He); exact (H e He).
-Qed.
-
-(** A term equal to [f e] on each face [e] equals the system of the
-    [f e]. *)
-Lemma tm_eq_rsys F f psi Gamma t :
-  entails psi (cshift (disj F)) -> wf_ctx psi Gamma -> has_ty psi Gamma t TBool ->
-  (forall e, In e F -> tm_eq (cshift (eqc e) :: psi) Gamma t (f e) TBool) ->
-  tm_eq psi Gamma t (rsys F f) TBool.
-Proof.
-  revert psi; induction F as [| e F IH]; intros psi HF HG Ht H; cbn [rsys disj] in HF |- *.
-  - now apply E_absurd.
-  - apply (E_trans _ _ _ (tsplit (cshift (eqc e)) t (cshift (disj F)) t));
-      [now apply E_split_eta |].
-    apply E_split; try (apply E_hyp; now left).
-    + apply T_split; [exact HF | now apply W_bool | now apply has_ty_cof_weaken
-        | now apply has_ty_cof_weaken |].
-      now apply E_refl, has_ty_cof_weaken, has_ty_cof_weaken.
-    + apply H, in_eq.
-    + apply IH; [apply E_hyp; now left | | now apply has_ty_cof_weaken |].
-      * apply (proj1 judg_cof_le _ _ HG), cof_le_tl.
-      * intros e' He'; apply (tm_eq_cof_le _ _ _ _ _ _ (H e' (in_cons _ _ _ He'))).
-        apply cof_le_incl; intros c [<- | Hc]; [now left | right; now right].
-Qed.
 
 (** * One stage *)
 

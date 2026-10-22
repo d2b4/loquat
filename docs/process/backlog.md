@@ -417,13 +417,3 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
   CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
   its shift; the converse is `entails_unshift`.
-- 2026-10-22: for the next review of section 7. The fix of the defect
-  on laws without gluing in C1c's gluing files moved C1b's siblings
-  `ty_if_inst`, `rif_cases` and `ty_line_inst`, but left C1b's
-  `GluingCom.v` section "The parts of `com_path` at `x`"
-  (`ty_line_swap`, `cof_com_path`, `tube_com_path`, `base_com_path`,
-  `kan_ok_com_path`, `tube_com_path_ends`) and `GluingComBool.v`'s
-  `face_unifier_shift`, `tm_eq_faces`, `tm_eq_rsys` and `tube_face`,
-  which mention no gluing either: their home, `KanTyping.v`'s "The
-  parts of `com_path`", would go over 250 lines with them, so the
-  review should decide whether they get a file of their own.

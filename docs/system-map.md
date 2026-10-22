@@ -554,24 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `face_unifier_shift` is stated and proved word for word in C1b's
-  `GluingComBool.v` and C1c's `ComFaces.v`, and mentions only the
-  interval (`faces`, `face_mgu`, `entails_unifier`, `cshift`), so it
-  belongs in the library, in CartesianInterval's `Unifiers.v`, section
-  "Faces and their unifiers" (195 lines). C1b's `GluingComBool.v`
-  also keeps `tm_eq_faces` and `tm_eq_rsys`, and `GluingCom.v` the
-  section "The parts of `com_path` at `x`" (`ty_line_swap` to
-  `tube_com_path_ends`, about 80 lines), none of which mention gluing:
-  the backlog line of 2026-10-22 for this review left their home open.
-  C1c has since given its own face laws a file, `ComFaces.v`, and C1b
-  has a `ComPathTyping.v` (145 lines) about `com_path`. Fixing it keeps
-  one statement of the face unifier for both systems and leaves C1b's
-  gluing files with gluing only, as C1c's are, before C1b's gluing is
-  compared with C1c's (g5) and (g6). The fix moves `face_unifier_shift`
-  to `Unifiers.v` and drops both copies, moves C1b's `tm_eq_faces` and
-  `tm_eq_rsys` to a new C1b `ComFaces.v` (header and ledger row, as
-  C1c's), moves the `com_path` section to `ComPathTyping.v` (about 225
-  lines with it), and removes the backlog line.
 - C1c's `GluingValid.v` holds laws that mention no gluing: the
   interval's `map_csubst_ext` and `map_csubst_comp` (lists of
   cofibrations under pointwise equal and composed substitutions of
