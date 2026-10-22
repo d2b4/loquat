@@ -31,3 +31,11 @@ published version). No code is adapted.
 | `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/Reduction.v` | written | C2's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianCircle/SubjectReduction.v` | written | C2's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
+| `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441) |
+| `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
+| `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7) |
+| `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
+| `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
+| `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianCircle/TypingInversion.v` | written | C2's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |
