@@ -388,9 +388,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   identity, the glued judgments (`glued_has_ty_of`). (g6b, 2026-10-22)
   `Decision.v` soundness of `norm` at every fuel that returns a normal
   form, and the decision of equality without hypotheses, searching
-  the fuels (Stdlib's `ConstructiveEpsilon`); Dec is partial. Next:
-  the decision under cofibration hypotheses, face by face, as C1b's
-  `FaceDecision.v`, then the checker, as C1b's `Checker*.v`. The clauses at Π
+  the fuels (Stdlib's `ConstructiveEpsilon`); Dec is partial. (g6c,
+  2026-10-22) `FaceDecision.v` the decision under cofibration
+  hypotheses, face by face, each face tested by equality at its
+  instance. Next: the checker, as C1b's `Checker*.v`; C1b's checker
+  tests conversion by booleans (`conv_ty`), which C1c lacks, since its
+  normalization needs a typing to find its fuel: the checker may take
+  a fuel, or test conversion only on types it has already checked. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

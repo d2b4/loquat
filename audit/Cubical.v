@@ -593,3 +593,10 @@ Print Assumptions Loquat.CartesianPiSigma.Decision.tm_eq_norm.
 Print Assumptions Loquat.CartesianPiSigma.Decision.ty_eq_normty.
 Print Assumptions Loquat.CartesianPiSigma.Decision.tm_eq_dec.
 Print Assumptions Loquat.CartesianPiSigma.Decision.ty_eq_dec.
+
+From Loquat.CartesianPiSigma Require FaceDecision.
+
+Print Assumptions Loquat.CartesianPiSigma.FaceDecision.tm_eq_on_faces.
+Print Assumptions Loquat.CartesianPiSigma.FaceDecision.ty_eq_on_faces.
+Print Assumptions Loquat.CartesianPiSigma.FaceDecision.tm_eq_hyp_dec.
+Print Assumptions Loquat.CartesianPiSigma.FaceDecision.ty_eq_hyp_dec.

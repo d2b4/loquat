@@ -74,7 +74,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
 | `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |
 | `CartesianPiSigma/ClosedConversion.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13); C1c's `OpenConversion.v` and `OpenTypeConv.v` |
-| `CartesianPiSigma/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `Restriction.v` |
+| `CartesianPiSigma/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `Restriction.v`, with its lemmas for types |
 | `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6); C1b's `KanComputability.v` |
 | `CartesianPiSigma/ClosedKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanComputability.v`; C1c's `OpenKanPath.v`; moved from `ClosedKan.v` |
 | `CartesianPiSigma/ClosedKanSigma.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Si-C (pp. 25–26); C1c's `OpenKanSigma.v` |
@@ -180,6 +180,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingFundamental.v` | written | C1b's `GluingFundamental.v` (`glue_fundamental`) and C1c's `OpenFundamental.v` (motives at every computable substitution), with the type's validity (`gkv`) in the motive; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/SyntaxDec.v` | written | C1b's `SyntaxDec.v` |
 | `CartesianPiSigma/Decision.v` | written | C1b's `Decision.v` and `GluingFundamental.v` (`glue_env_env`), with a search for a sufficient fuel; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.5, p. 36, published version; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
+| `CartesianPiSigma/FaceDecision.v` | written | C1b's `FaceDecision.v`, each face tested by equality at its instance; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
