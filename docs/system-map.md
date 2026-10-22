@@ -554,3 +554,19 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- C1c's `NbePerExt.v` proves by its own induction on the type
+  (`cper_cteq_ext`) that `cper` and `cteq` respect pointwise equality
+  of computations and environments and of stages, a special case of
+  `NbeSim.v`'s `cper_cteq_sim`: readings equal pointwise (`req`) are
+  similar (`rsim`) with the identity renaming and substitution, so
+  `comp_eq` gives `csim`, and `ceenv` with `seq` gives `cclo_sim`.
+  Fixing it removes about 130 lines and one of three inductions of
+  the same shape (the third, `NbeCofinal.v`'s, is for another order).
+  Builds on it: `NbeCofinal.v`, `NbePerShift.v`, `NbePerRen.v` and the
+  model's files after them use `cper_ext` and `cteq_ext`. Fix: move
+  `cper_reg` before `NbeSimClo.v` (into `NbeRegular.v`), have
+  `NbeSimClo.v` import `NbeRegular.v` in place of `NbePerExt.v`,
+  prove that `req` gives `rsim`, and derive `cper_cteq_ext`,
+  `cper_ext` and `cteq_ext` in `NbePerExt.v` from `cper_cteq_sim`,
+  keeping their statements.
