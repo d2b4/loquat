@@ -554,12 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c reads an applied path abstraction twice: `NbePlam.v`'s
-  `cper_plam_line` (both sides of a relation) and `NbeKanPathLaws.v`'s
-  `cper_l_plam` and `cper_r_plam` (one side each), the first being the
-  other two in sequence. Fixing it moves the one-sided lemmas into
-  `NbePlam.v` and proves `cper_plam_line` from them, or replaces its
-  two uses in `NbeSemPathLam.v`.
 - CartesianInterval states one law twice: `Syntax.v`'s
   `dsubst_shift_dim` (moved there by 18f2733) and `Entailment.v`'s
   `csubst1_dshift_dim` are the same statement, and C1c's

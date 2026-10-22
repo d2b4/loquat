@@ -189,33 +189,7 @@ Proof.
   apply comp_eq_eval; [apply ceenv_refl | intros n; reflexivity].
 Qed.
 
-(** A path abstraction applied at a dimension is its body there. *)
-Lemma cper_l_plam Y rho0 delta0 d u rho tau delta w : cereg rho0 -> cereg rho ->
-  cper Y rho0 delta0 (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))) d ->
-  cper Y rho0 delta0 (cpapp (comp_shift tau (ceval (plam u) rho delta)) w) d.
-Proof.
-  intros G0 G P; assert (G1 : cereg (cenv_shift tau rho)) by cregs.
-  apply (cper_l_eq _ _ _ (cpapp (ceval (plam u) (cenv_shift tau rho) (dcomp tau delta)) w));
-    [exact G0 | apply creg_papp, creg_shift, creg_eval, G
-    | apply comp_eq_papp, comp_eq_sym, comp_eq_eval_shift, G |].
-  apply (cper_l_ccof _ _ _ (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))));
-    [exact G0 | apply creg_papp, creg_eval, G1 | apply ccof_sym, ccof_papp_plam, G1 | exact P].
-Qed.
-
 (** * The line with its dimensions exchanged *)
-
-(** The right side of a relation, applied to [Λx]. *)
-Lemma cper_r_plam Y rho0 delta0 c u rho tau delta w : cereg rho0 -> cereg rho ->
-  cper Y rho0 delta0 c (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))) ->
-  cper Y rho0 delta0 c (cpapp (comp_shift tau (ceval (plam u) rho delta)) w).
-Proof.
-  intros G0 G P; assert (G1 : cereg (cenv_shift tau rho)) by cregs.
-  apply (cper_r_eq _ _ _ _ (cpapp (ceval (plam u) (cenv_shift tau rho) (dcomp tau delta)) w));
-    [exact G0 | apply creg_papp, creg_shift, creg_eval, G
-    | apply comp_eq_papp, comp_eq_sym, comp_eq_eval_shift, G |].
-  apply (cper_r_ccof _ _ _ _ (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))));
-    [exact G0 | apply creg_papp, creg_eval, G1 | apply ccof_sym, ccof_papp_plam, G1 | exact P].
-Qed.
 
 Lemma cper_swap Y rho0 z w s c c' : cereg rho0 ->
   cper (ty_dsubst dswap Y) rho0 (dscons z (dscons w s)) c c' <->

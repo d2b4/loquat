@@ -61,6 +61,32 @@ Qed.
 
 (** * Paths from their lines *)
 
+(** A path abstraction applied at a dimension is its body there, on
+    either side of a relation. *)
+Lemma cper_l_plam Y rho0 delta0 d u rho tau delta w : cereg rho0 -> cereg rho ->
+  cper Y rho0 delta0 (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))) d ->
+  cper Y rho0 delta0 (cpapp (comp_shift tau (ceval (plam u) rho delta)) w) d.
+Proof.
+  intros G0 G P; assert (G1 : cereg (cenv_shift tau rho)) by cregs.
+  apply (cper_l_eq _ _ _ (cpapp (ceval (plam u) (cenv_shift tau rho) (dcomp tau delta)) w));
+    [exact G0 | apply creg_papp, creg_shift, creg_eval, G
+    | apply comp_eq_papp, comp_eq_sym, comp_eq_eval_shift, G |].
+  apply (cper_l_ccof _ _ _ (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))));
+    [exact G0 | apply creg_papp, creg_eval, G1 | apply ccof_sym, ccof_papp_plam, G1 | exact P].
+Qed.
+
+Lemma cper_r_plam Y rho0 delta0 c u rho tau delta w : cereg rho0 -> cereg rho ->
+  cper Y rho0 delta0 c (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))) ->
+  cper Y rho0 delta0 c (cpapp (comp_shift tau (ceval (plam u) rho delta)) w).
+Proof.
+  intros G0 G P; assert (G1 : cereg (cenv_shift tau rho)) by cregs.
+  apply (cper_r_eq _ _ _ _ (cpapp (ceval (plam u) (cenv_shift tau rho) (dcomp tau delta)) w));
+    [exact G0 | apply creg_papp, creg_shift, creg_eval, G
+    | apply comp_eq_papp, comp_eq_sym, comp_eq_eval_shift, G |].
+  apply (cper_r_ccof _ _ _ _ (ceval u (cenv_shift tau rho) (dscons w (dcomp tau delta))));
+    [exact G0 | apply creg_papp, creg_eval, G1 | apply ccof_sym, ccof_papp_plam, G1 | exact P].
+Qed.
+
 (** The line of an evaluated path abstraction, at every stage and
     dimension, is its body's evaluation there, at any type closure. *)
 Lemma cper_plam_line X rho0 delta0 t t' rho rho' delta sigma r :
@@ -71,16 +97,7 @@ Lemma cper_plam_line X rho0 delta0 t t' rho rho' delta sigma r :
     (cpapp (comp_shift sigma (ceval (plam t') rho' delta)) r).
 Proof.
   intros G0 G G' P.
-  assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
-  assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _)
-    (comp_eq_papp _ _ _ (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G)))
-    (comp_eq_papp _ _ _ (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G')))
-    (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G)))
-    (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G'))) _).
-  exact (cper_cle _ _ _ _ _ _ _ _ G0 G0 (cenv_cof_refl _)
-    (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G1)) (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G1'))
-    (creg_papp _ _ (creg_eval _ _ _ G1)) (creg_papp _ _ (creg_eval _ _ _ G1')) P).
+  exact (cper_l_plam _ _ _ _ _ _ _ _ _ G0 G (cper_r_plam _ _ _ _ _ _ _ _ _ G0 G' P)).
 Qed.
 
 (** A path related to another at its line agrees with its endpoints. *)
