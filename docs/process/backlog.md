@@ -204,9 +204,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `make verify` green, following C1c's route (Huber's computability
   of open terms at every substitution of dimensions, judged under no
   cofibration hypotheses; Glue types as Huber's rules Gl-C and Gl-E,
-  arXiv 1607.04156v2, p. 7). Left: (n2) normal and neutral forms
-  with Glue, and the computability predicates of open terms; (n3)
-  reflection and reification; (n4) functionality, computable
+  arXiv 1607.04156v2, p. 7). (n2) landed 2026-10-22, with the predicates'
+  closure under dimensions and renaming: a Glue type's
+  shape records its cofibration, and the parts of a normal Glue type
+  and of a normal `glue` under the cofibration are left as given, since
+  C2's types have no systems (`NormalForms.v`'s header); whether
+  normal forms should show them normal is open. Left: (n3)
+  closure under judgmental equality, reflection and reification,
+  with the normal type of a Glue type whose cofibration holds that of
+  its `T`, so of another shape; (n4) functionality, computable
   substitutions and `if`; (n5) judgments at a unifier and normal
   systems; (n6) the premises of `com` and the typing of the Kan
   equations, `com_glue` among them; (n7) computability of `com` at

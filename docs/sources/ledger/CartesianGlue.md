@@ -33,6 +33,10 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
 | `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed |
 | `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7); C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |
+| `CartesianGlue/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `NormalForms.v` and `Model.v` (the size of types) |
+| `CartesianGlue/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8); C1c's `OpenComputability.v` |
+| `CartesianGlue/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-C (p. 7); C1c's `OpenTypes.v` |
+| `CartesianGlue/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1c's `OpenStability.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
