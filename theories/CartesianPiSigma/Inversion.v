@@ -113,16 +113,30 @@ Proof.
   exact (wf_ty_binder _ _ _ _ HG HA E _ HB').
 Qed.
 
+(** Two types of one binding head, each pair of them either
+    inconsistent or equal as families, before and after the shift
+    under the domain, have equal parts. *)
+Lemma binder_parts :
+  wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B ->
+  wf_ty phi Gamma A' -> wf_ty phi (A' :: Gamma) B' ->
+  entails phi cbot \/ fam_eq phi Gamma A B A' B' ->
+  entails phi cbot \/
+    fam_eq phi (A :: Gamma) (ty_ren S A) (ty_ren (up_ren S) B) (ty_ren S A')
+      (ty_ren (up_ren S) B') ->
+  ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
+Proof.
+  intros HA HB HA' HB' [Hbot | [EA _]] I; [now apply binder_absurd |].
+  split; [exact EA |].
+  destruct I as [Hbot | Hf]; [now apply binder_absurd | exact (fam_eq_binder _ _ _ _ _ _ HA Hf)].
+Qed.
+
 Theorem pi_inj :
   ty_eq phi Gamma (TPi A B) (TPi A' B') -> ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
 Proof.
   intros E; destruct (ty_eq_wf_ty _ _ _ _ E) as [[HA HB]%wf_pi_inv [HA' HB']%wf_pi_inv].
-  pose proof (wf_ty_wf_ctx _ _ _ HA) as HG.
-  destruct (ty_eq_inv _ _ _ _ E) as [Hbot | [EA _]]; [now apply binder_absurd |].
-  split; [exact EA |].
-  pose proof (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) (C_cons _ _ _ HG HA) E) as E'.
-  destruct (ty_eq_inv _ _ _ _ E') as [Hbot | Hf]; [now apply binder_absurd |].
-  exact (fam_eq_binder _ _ _ _ _ _ HA Hf).
+  pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA) as HG'.
+  exact (binder_parts HA HB HA' HB' (ty_eq_inv _ _ _ _ E)
+    (ty_eq_inv _ _ _ _ (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) HG' E))).
 Qed.
 
 Theorem sigma_inj :
@@ -130,12 +144,9 @@ Theorem sigma_inj :
   ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
 Proof.
   intros E; destruct (ty_eq_wf_ty _ _ _ _ E) as [[HA HB]%wf_sigma_inv [HA' HB']%wf_sigma_inv].
-  pose proof (wf_ty_wf_ctx _ _ _ HA) as HG.
-  destruct (ty_eq_inv _ _ _ _ E) as [Hbot | [EA _]]; [now apply binder_absurd |].
-  split; [exact EA |].
-  pose proof (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) (C_cons _ _ _ HG HA) E) as E'.
-  destruct (ty_eq_inv _ _ _ _ E') as [Hbot | Hf]; [now apply binder_absurd |].
-  exact (fam_eq_binder _ _ _ _ _ _ HA Hf).
+  pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA) as HG'.
+  exact (binder_parts HA HB HA' HB' (ty_eq_inv _ _ _ _ E)
+    (ty_eq_inv _ _ _ _ (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) HG' E))).
 Qed.
 
 End Heads.

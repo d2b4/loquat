@@ -553,16 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's `Inversion.v` proves `pi_inj` and `sigma_inj` with the same
-  nine-line proof: from the well-formedness of both sides, the view
-  `ty_eq_inv` of the equation and of its renaming under the domain,
-  each either inconsistent (`binder_absurd`) or a `fam_eq`, gives the
-  domains and the families under the binder equal. Fixing it states
-  that step once; `lam_inv`, `pair_inv` and the checker's rules of
-  application and projections build on the two theorems, and C2 to
-  C4, built from C1c's files, inherit both copies. The fix adds one
-  lemma to the file's `Heads` section, from the two disjunctions
-  `ty_eq_inv` gives and the four well-formedness facts to the two
-  equalities, and proves `pi_inj` and `sigma_inj` from it, their
-  statements unchanged.
