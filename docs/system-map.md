@@ -554,11 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c's `NbeComBool.v` proves `cper_bool_l` and `cper_bool_r`, the
-  reflexivity of `cper` at `bool` on each side, which are `NbeCtx.v`'s
-  `cper_refl` at `TBool` (whose `cteq` is `True`), with `cper_sym` for
-  the right side. Fixing it uses those in `cper_com_bool` and removes
-  the two lemmas.
 - C1c states the extensionality of `rsys` twice, `RenLaws.v`'s
   `rsys_ext` (for all equations) and `NbeComStage.v`'s `rsys_ext_in`
   (for the faces in the list), the second covering the first; and the

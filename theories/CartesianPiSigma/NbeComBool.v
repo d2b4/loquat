@@ -12,7 +12,7 @@
     (NbeComStage.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeComRead,
+    Dependencies: CartesianPiSigma.NbeComRead, CartesianPiSigma.NbeCtx,
     CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
@@ -20,21 +20,10 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Faces Semantics.
 From Loquat.CartesianPiSigma Require Export NbeComRead.
+From Loquat.CartesianPiSigma Require Import NbeCtx.
 Import ListNotations.
 
 (** * Two compositions *)
-
-Lemma cper_bool_l rho delta c c' : cper TBool rho delta c c' -> cper TBool rho delta c c.
-Proof.
-  intros (R & _ & B & _ & N); split; [exact R | split; [exact R | split; [exact B | split]]];
-    [exact B |]; intros sigma; destruct (N sigma) as (x & H & _); eauto.
-Qed.
-
-Lemma cper_bool_r rho delta c c' : cper TBool rho delta c c' -> cper TBool rho delta c' c'.
-Proof.
-  intros (_ & R & _ & B & N); split; [exact R | split; [exact R | split; [exact B | split]]];
-    [exact B |]; intros sigma; destruct (N sigma) as (x & _ & H); eauto.
-Qed.
 
 (** Compositions at [bool] along one direction and under one
     cofibration, whose bases are related, whose tubes are related where
@@ -54,13 +43,16 @@ Theorem cper_com_bool r r' a t t' b b' rho rho' delta : cereg rho -> cereg rho' 
     (ceval (com TBool r r' a t' b') rho' delta).
 Proof.
   intros G G' Hb Ht Htb Htb'.
-  pose proof (cper_bool_l _ _ _ _ Hb) as Hbl; pose proof (cper_bool_r _ _ _ _ Hb) as Hbr.
+  assert (Q : cteq TBool rho delta TBool rho delta) by exact I.
+  pose proof (cper_refl _ _ _ _ _ _ _ _ Q Hb) as Hbl.
+  pose proof (cper_refl _ _ _ _ _ _ _ _ Q (cper_sym _ _ _ _ _ _ _ _ Q Hb)) as Hbr.
   assert (Htl : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
     cper TBool rho delta (ctube t rho delta sigma x) (ctube t rho delta sigma x))
-    by (intros sigma x Ha; exact (cper_bool_l _ _ _ _ (Ht sigma x Ha))).
+    by (intros sigma x Ha; exact (cper_refl _ _ _ _ _ _ _ _ Q (Ht sigma x Ha))).
   assert (Htr : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
     cper TBool rho delta (ctube t' rho' delta sigma x) (ctube t' rho' delta sigma x))
-    by (intros sigma x Ha; exact (cper_bool_r _ _ _ _ (Ht sigma x Ha))).
+    by (intros sigma x Ha;
+        exact (cper_refl _ _ _ _ _ _ _ _ Q (cper_sym _ _ _ _ _ _ _ _ Q (Ht sigma x Ha)))).
   split; [apply creg_eval, G |]; split; [apply creg_eval, G' |].
   split; [split; [exact (com_rnfs _ _ _ _ _ _ _ G Hbl Htl)
                  | exact (com_stable _ _ _ _ _ _ _ G Hbl Htl Htb)] |].
