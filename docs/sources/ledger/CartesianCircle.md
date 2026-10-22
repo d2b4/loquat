@@ -1,0 +1,21 @@
+# Source ledger: CartesianCircle
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## CartesianCircle
+
+C3, C2 with the circle, the third row of map section 7. Written here,
+following Sterling and Angiuli, "Normalization for Cubical Type Theory"
+(LICS 2021, arXiv 2101.11479v2), for the circle, and C2's files, which
+follow Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
+"Syntax and models of Cartesian cubical type theory" (MSCS 31, 2021,
+published version). No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `CartesianCircle/Syntax.v` | written | C2's `Syntax.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
+| `CartesianCircle/Equivalences.v` | written | C2's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianCircle/ComGlue.v` | written | C2's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
+| `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21) |
+| `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |

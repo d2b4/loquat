@@ -125,6 +125,7 @@ two together.
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
 | `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianCircle` | `CartesianInterval`, as an extension, and `LibRen` |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, and C1a to C1c with C1b-SNe |
 
@@ -193,7 +194,8 @@ terms are C1b's with more constructors, so it restates C1b's syntax
 and judgments over its own terms and imports C1a, as C1b does.
 `CartesianGlue` is C2, which extends C1c with Glue types; for the
 same reason it restates C1c's syntax and judgments over its own terms
-and imports C1a.
+and imports C1a. `CartesianCircle` is C3, which extends C2 with the
+circle, and restates C2's syntax and judgments in the same way.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

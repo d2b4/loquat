@@ -411,3 +411,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v  imports C2's OpenKan
 identical theories/CartesianGlue/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v  imports C2's OpenSubst, CofStability, Injectivity and KanTyping
 identical theories/CartesianGlue/OpenIntro.v theories/CartesianPiSigma/OpenIntro.v  imports C2's OpenInstances, OpenConversion and Presupposition
+
+# C2 and C3, top level (2): C3's terms add the circle to C2's (systems-and-layers.md); these reach them through C3's Syntax.
+identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
+identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
