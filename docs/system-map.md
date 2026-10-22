@@ -351,6 +351,12 @@ Notes.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
+- The Dec certificates of this section's rows decide each declarative
+  judgment up to `inhabited`, on the domain of well-formed contexts,
+  and of well-formed types for typing; a conversion's inputs carry
+  the derivations of its sides, since D3's procedures take them as
+  data (decided 2026-10-22 by the batch that wrote them; why in
+  `LibCert`'s `TypeDeciders.v`).
 
 ## 7. Cubical type theory
 
@@ -588,7 +594,5 @@ techniques.
   (NumFuzz's annotated typing, Intrinsic's erasure). Then
   `scripts/check_map.py` fails on a `present` Dec cell that names no
   such certificate over its system's own judgment. Left, in parts:
-  (d2) the dependent rows, one `Decider` per judgment, the
-  presuppositions in `Dom` (`LibCert`'s `decider_on` builds one from
-  D1's decisions, which take them as arguments); (d3) the cubical rows,
-  the `check_map.py` rule, and this entry's removal.
+  (d3) the cubical rows, the `check_map.py` rule, and this entry's
+  removal.
