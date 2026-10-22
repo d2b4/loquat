@@ -186,12 +186,6 @@ Lemma rsim_stuck r r' a t t' b b' :
   vsim t t' -> rsim b b' -> rsim (rstuck r r' a t b) (rstuck r r' a t' b').
 Proof.
   intros Ht Hb.
-  assert (Hf : forall e, rnfo (t (dup (face_mgu e))) = rnfo (t' (dup (face_mgu e))))
-    by (intros e; apply rnfo_sim, Ht).
   replace (rstuck r r' a t b) with (rstuck r r' a t' b'); [apply rsim_refl |].
-  unfold rstuck; cbv zeta; rewrite (rnfo_sim _ _ Hb), (rsys_ext _ _ _ Hf).
-  destruct (rnfo b') as [bn |]; [| reflexivity].
-  destruct (rsys _ _); [| reflexivity].
-  erewrite (forallb_in_ext _ _ (faces a)); [reflexivity |].
-  intros e _; simpl; rewrite Hf; reflexivity.
+  apply rstuck_ext; [symmetry; apply rnfo_sim, Hb | intros e _; symmetry; apply rnfo_sim, Ht].
 Qed.

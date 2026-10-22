@@ -553,14 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c states the extensionality of `rsys` twice, `RenLaws.v`'s
-  `rsys_ext` (for all equations) and `NbeComStage.v`'s `rsys_ext_in`
-  (for the faces in the list), the second covering the first; and the
-  equation of two stuck compositions whose base and faces read alike,
-  `NbeComStage.v`'s `rstuck_ext`, is proved again inline in
-  `StageLaws.v`'s `rrel_stuck` and `Similarity.v`'s `rsim_stuck`.
-  Fixing it states `rsys_ext` once, for the faces in the list, and
-  `rstuck_ext` beside it in `RenLaws.v`, from which `rrel_stuck` and
-  `rsim_stuck` follow; the composition at other lines reads stuck
-  compositions through them.

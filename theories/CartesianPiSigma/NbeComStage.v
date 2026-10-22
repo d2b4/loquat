@@ -2,9 +2,9 @@
     its unfolding at one fuel, its tube read at a later stage of the
     direction and the outer dimensions as the tube at that stage, up to
     one fuel, readings that settle from some fuel on, and a stuck
-    composition, which depends only on the normal forms of its base and
-    of its tube on the faces of its cofibration, and reads a boolean
-    only when they all read it.
+    composition, which reads a normal form when its base and its tube
+    on the faces of its cofibration do, and a boolean only when they
+    all read it.
 
     Source: Written here, following C1b's NbeComNatural.v and
     VcomNatural.v (CartesianPaths), whose tube at a later stage and
@@ -129,30 +129,11 @@ Qed.
 
 (** * Stuck compositions *)
 
-Lemma rsys_ext_in F f g : (forall e, In e F -> f e = g e) -> rsys F f = rsys F g.
-Proof.
-  induction F as [| e F IH]; intros H; simpl; [reflexivity |].
-  rewrite (H e (or_introl eq_refl)), IH; [reflexivity |]; intros e' He; apply H; right; exact He.
-Qed.
-
 Lemma rsys_defined F f : (forall e, In e F -> f e <> None) -> exists T, rsys F f = Some T.
 Proof.
   induction F as [| e F IH]; intros H; simpl; [eauto |].
   destruct (f e) eqn:E; [| exfalso; exact (H e (or_introl eq_refl) E)].
   destruct IH as (T & ->); [intros e' He; apply H; right; exact He | eauto].
-Qed.
-
-(** A stuck composition depends only on the normal forms of its base
-    and of its tube on the faces. *)
-Lemma rstuck_ext R R' A T T' bv bv' : rnfo bv = rnfo bv' ->
-  (forall e, In e (faces A) -> rnfo (T (dup (face_mgu e))) = rnfo (T' (dup (face_mgu e)))) ->
-  rstuck R R' A T bv = rstuck R R' A T' bv'.
-Proof.
-  intros Hb Hf; unfold rstuck; cbv zeta; rewrite Hb, (rsys_ext_in _ _ _ Hf).
-  destruct (rnfo bv') as [bn |]; [| reflexivity].
-  destruct (rsys _ _); [| reflexivity].
-  erewrite (forallb_in_ext _ _ (faces A)); [reflexivity |].
-  intros e He; rewrite (Hf e He); reflexivity.
 Qed.
 
 Lemma rstuck_some R R' A T bv xb : rnfo bv = Some xb ->

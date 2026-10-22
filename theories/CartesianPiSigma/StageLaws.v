@@ -180,18 +180,7 @@ Lemma rrel_stuck r r' a t t' b b' :
   vrel t t' -> rrel b b' -> rrel (rstuck r r' a t b) (rstuck r r' a t' b').
 Proof.
   intros Ht Hb.
-  assert (Hf : forall e, rnfo (t (dup (face_mgu e))) = rnfo (t' (dup (face_mgu e))))
-    by (intros e; apply rnfo_rrel, Ht, seq_refl).
-  assert (E : rstuck r r' a t b = rstuck r r' a t' b').
-  { unfold rstuck; cbv zeta; rewrite (rnfo_rrel _ _ Hb).
-    rewrite (rsys_ext _ (fun e => rnfo (t (dup (face_mgu e)))) _ Hf).
-    destruct (rnfo b') as [bn |]; [| reflexivity].
-    destruct (rsys _ _); [| reflexivity].
-    rewrite (forallb_in_ext
-      (fun e => match rnfo (t (dup (face_mgu e))) with
-                | Some n => bool_eqb bn n | None => false end)
-      (fun e => match rnfo (t' (dup (face_mgu e))) with
-                | Some n => bool_eqb bn n | None => false end));
-      [reflexivity | intros e _; rewrite Hf; reflexivity]. }
+  assert (E : rstuck r r' a t b = rstuck r r' a t' b')
+    by (apply rstuck_ext; [apply rnfo_rrel, Hb | intros e _; apply rnfo_rrel, Ht, seq_refl]).
   rewrite E; destruct (rstuck_nf r r' a t' b') as [-> | (x & ->)]; reflexivity.
 Qed.

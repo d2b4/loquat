@@ -1,7 +1,8 @@
 (** Renaming of the term variables of C1c's readings commutes with
     reflection, the projections and C1b's stuck composition at [bool],
     up to the pointwise equality [req] of ReadingLaws.v, and respects
-    it; the laws that EvalRen.v's commutation of evaluation with
+    it; a stuck composition depends only on the normal forms of its
+    base and of its tube on the faces; the laws that EvalRen.v's commutation of evaluation with
     renaming uses.
 
     Source: Written here, following C1b's RenLaws.v (CartesianPaths),
@@ -82,8 +83,24 @@ Proof. destruct a; reflexivity. Qed.
 Lemma bool_eqb_ren xi c t : bool_eqb (tm_ren xi c) (tm_ren xi t) = bool_eqb c t.
 Proof. destruct c; simpl; try reflexivity; destruct t; reflexivity. Qed.
 
-Lemma rsys_ext F f g : (forall e, f e = g e) -> rsys F f = rsys F g.
-Proof. intros H; induction F as [| e F IH]; simpl; [reflexivity | now rewrite H, IH]. Qed.
+Lemma rsys_ext F f g : (forall e, In e F -> f e = g e) -> rsys F f = rsys F g.
+Proof.
+  induction F as [| e F IH]; intros H; simpl; [reflexivity |].
+  rewrite (H e (or_introl eq_refl)), IH; [reflexivity |]; intros e' He; apply H; right; exact He.
+Qed.
+
+(** A stuck composition depends only on the normal forms of its base
+    and of its tube on the faces. *)
+Lemma rstuck_ext R R' A T T' bv bv' : rnfo bv = rnfo bv' ->
+  (forall e, In e (faces A) -> rnfo (T (dup (face_mgu e))) = rnfo (T' (dup (face_mgu e)))) ->
+  rstuck R R' A T bv = rstuck R R' A T' bv'.
+Proof.
+  intros Hb Hf; unfold rstuck; cbv zeta; rewrite Hb, (rsys_ext _ _ _ Hf).
+  destruct (rnfo bv') as [bn |]; [| reflexivity].
+  destruct (rsys _ _); [| reflexivity].
+  erewrite (forallb_in_ext _ _ (faces A)); [reflexivity |].
+  intros e He; rewrite (Hf e He); reflexivity.
+Qed.
 
 Lemma rsys_ren xi F f :
   rsys F (fun e => option_map (tm_ren xi) (f e)) = option_map (tm_ren xi) (rsys F f).
@@ -101,7 +118,7 @@ Proof.
   assert (Hf : forall e, rnfo (t' (dup (face_mgu e)))
                          = option_map (tm_ren xi) (rnfo (t (dup (face_mgu e)))))
     by (intros e; rewrite <- (rnfo_req _ _ (Ht _)); apply rnfo_ren).
-  rewrite (rsys_ext _ (fun e => rnfo (t' (dup (face_mgu e)))) _ Hf), rsys_ren.
+  rewrite (rsys_ext _ (fun e => rnfo (t' (dup (face_mgu e)))) _ (fun e _ => Hf e)), rsys_ren.
   destruct (rnfo b) as [bn |]; simpl; [| apply req_refl].
   destruct (rsys _ _) as [T |]; simpl; [| apply req_refl].
   rewrite bool_eqb_ren.
