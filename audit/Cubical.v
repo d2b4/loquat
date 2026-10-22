@@ -719,6 +719,22 @@ Print Assumptions Loquat.CartesianCircle.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianCircle.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianCircle.SubjectReduction.red_det.
 
+From Loquat.CartesianCircle Require OpenKan OpenKanGlue OpenS1ind OpenTermsCircle
+  OpenFundamental Normalization NormalTrees.
+
+Print Assumptions Loquat.CartesianCircle.OpenKan.kan_comp_s1.
+Print Assumptions Loquat.CartesianCircle.OpenKanGlue.ocomp_com.
+Print Assumptions Loquat.CartesianCircle.OpenS1ind.s1ind_stage.
+Print Assumptions Loquat.CartesianCircle.OpenS1ind.ocomp_s1ind.
+Print Assumptions Loquat.CartesianCircle.OpenTermsCircle.ofund_tm_s1ind.
+Print Assumptions Loquat.CartesianCircle.OpenFundamental.fundamental_open.
+Print Assumptions Loquat.CartesianCircle.Normalization.normalization.
+Print Assumptions Loquat.CartesianCircle.Normalization.normalization_ty.
+Print Assumptions Loquat.CartesianCircle.Normalization.normalization_inst.
+Print Assumptions Loquat.CartesianCircle.NormalTrees.face_nf_ty.
+Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp.
+Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp_split.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical.

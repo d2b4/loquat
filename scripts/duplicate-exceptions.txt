@@ -397,7 +397,7 @@ identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
 
-# C2 and C3, top level (29): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan and OpenConversion, whose cases the proofs cover unchanged.
+# C2 and C3, top level (36): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion and OpenFundamental, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -427,6 +427,13 @@ identical theories/CartesianCircle/OpenIntro.v theories/CartesianGlue/OpenIntro.
 identical theories/CartesianCircle/OpenGlueRules.v theories/CartesianGlue/OpenGlueRules.v  imports C3's Reflection
 identical theories/CartesianCircle/OpenFiber.v theories/CartesianGlue/OpenFiber.v  imports C3's OpenIntro, OpenKanPi, OpenGlueRules, FiberTyping, ComGlueLaws, Injectivity and Functionality
 identical theories/CartesianCircle/OpenWeakGlue.v theories/CartesianGlue/OpenWeakGlue.v  imports C3's OpenFiber, ComGlueTyping and ComGlueLaws
+identical theories/CartesianCircle/OpenTypeEq.v theories/CartesianGlue/OpenTypeEq.v  imports C3's OpenInstances, OpenConversion, Presupposition and Injectivity
+identical theories/CartesianCircle/OpenTypeEqGlue.v theories/CartesianGlue/OpenTypeEqGlue.v  imports C3's OpenTypeEq
+identical theories/CartesianCircle/OpenTerms.v theories/CartesianGlue/OpenTerms.v  imports C3's OpenTypeEqGlue and OpenIf
+identical theories/CartesianCircle/OpenTermsPiSigma.v theories/CartesianGlue/OpenTermsPiSigma.v  imports C3's OpenTerms, OpenKanGlue and KanTyping
+identical theories/CartesianCircle/OpenTermsGlue.v theories/CartesianGlue/OpenTermsGlue.v  imports C3's OpenTermsPiSigma and IdentityEquiv
+identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normalization.v  imports C3's OpenFundamental and Restriction
+identical theories/CartesianCircle/NormalTrees.v theories/CartesianGlue/NormalTrees.v  imports C3's Normalization, CtxConv and KanSystems
 
 # C1c and C3, top level (12): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst and OpenConversion. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C3's SubstLaws

@@ -73,3 +73,13 @@ published version). No code is adapted.
 | `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianCircle/OpenKanGlue.v` | written | C2's `OpenKanGlue.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Fig. 11 (p. 21); C2's `OpenIf.v` |
+| `CartesianCircle/OpenIf.v` | written | C2's `OpenIf.v`; Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
+| `CartesianCircle/OpenTypeEq.v` | written | C2's `OpenTypeEq.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTypeEqGlue.v` | written | C2's `OpenTypeEqGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3, Remark 4.2 (5) (p. 17) |
+| `CartesianCircle/OpenTerms.v` | written | C2's `OpenTerms.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTermsPiSigma.v` | written | C2's `OpenTermsPiSigma.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTermsGlue.v` | written | C2's `OpenTermsGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTermsCircle.v` | written | C2's `OpenTerms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
+| `CartesianCircle/OpenFundamental.v` | written | C2's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), proof (p. 28) |
+| `CartesianCircle/Normalization.v` | written | C2's `Normalization.v`; Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42 (p. 12) |
+| `CartesianCircle/NormalTrees.v` | written | C2's `NormalTrees.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

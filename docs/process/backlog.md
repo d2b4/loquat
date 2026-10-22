@@ -320,30 +320,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Options seen: compare Glue types by their base and, at each face of
   their cofibration, by `T` and `f`, with a readback that is sound only
   up to those parts; or systems in types.
-- 2026-10-22: plan for C3's Norm, split as C2's files go (49 files,
-  about 8,800 lines in C2), each part leaving `make verify` green:
-  (a1) conversion of contexts, equivalences, injectivity of type
-  formers, Kan systems, identity fibers and the inversion of typing
-  (`CtxConv.v` to `TypingInversion.v`), landed 2026-10-22; (a2) the
-  typing of `com`'s right sides and presupposition (`FillTyping.v` to
-  `Presupposition.v`), with the typing of `s1ind_com` in
-  `CircleTyping.v`, landed 2026-10-22; (b1) normal forms, with the
-  circle's `base`, `loop` and Sterling and Angiuli's `fhcom` (arXiv
-  2101.11479v2, Fig. 10, p. 21), and the computability of open terms
-  and types and its stability (`NormalForms.v` to `OpenStability.v`),
-  landed 2026-10-22; (b2) the Glue clause, conversion, reflection and
-  substitution (`OpenGlue.v` to `OpenSubst.v`, `NormalSystems.v`,
-  `ComPiSigmaSteps.v`), landed 2026-10-22, with normal systems at
-  `bool` only; (b3a) the Kan operations at `bool`, the circle, path, Σ
-  and Π types (`OpenKan.v` to `OpenKanPi.v`), with normal systems at
-  the circle for its compositions, landed 2026-10-22; (b3b) the Kan
-  operation at Glue types and the induction on types
-  (`OpenInstances.v` to `OpenKanGlue.v`), whose induction takes the
-  circle's case, landed 2026-10-22; (c1) the circle's computability
-  made inductive and the computability of `ind` (`OpenS1ind.v`),
-  landed 2026-10-22. Left: (c2) the fundamental lemma and
-  normalization (`OpenIf.v` to `NormalTrees.v`), with the circle's
-  rules.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
