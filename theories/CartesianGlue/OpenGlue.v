@@ -1,67 +1,27 @@
 (** Laws of C2's computability predicates for open terms at Glue
     types (OpenComputability.v), for closure under judgmental equality
-    (OpenConversion.v) and reflection (Reflection.v): judgments at an
-    instance of dimensions that satisfies their cofibrations; a Glue
-    type whose cofibration holds has the computable elements of its
-    [T]; an
+    (OpenConversion.v) and reflection (Reflection.v): a Glue type whose
+    cofibration holds has the computable elements of its [T]; an
     annotation of [unglue] survives a substitution of dimensions and
     moves along an equality of Glue types; [unglue] at an annotation is
     typed and congruent; and the function of a computable equivalence
     sends computable elements to computable ones.
 
-    Source: Written here, following C1c's OpenSubst.v
-    (CartesianPiSigma), whose judgments at an instance these restate
-    for C2, and Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, §3, Case Gl-C (p. 8), whose
+    Source: Written here, following Huber, Canonicity for Cubical Type
+    Theory, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), whose
     quantification over the annotations of [unglue] these laws serve,
     and rule Gl-E (p. 7), as Injectivity.v's [glue_eq] states it.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.OpenStability,
-    CartesianInterval.Instances, Stdlib.
+    CartesianGlue.Restriction, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianGlue Require Export OpenStability.
+From Loquat.CartesianGlue Require Export OpenStability Restriction.
 From Loquat.CartesianInterval Require Export Instances.
 Import ListNotations.
-
-(** * Judgments at an instance *)
-
-(** As C1c's OpenSubst.v states them, at an instance of dimensions that
-    satisfies the cofibrations (CartesianInterval's Instances.v). *)
-
-Lemma wf_ty_inst phi Gamma A rho :
-  wf_ty phi Gamma A -> sat rho phi -> wf_ty [] (dctx rho Gamma) (ty_dsubst rho A).
-Proof.
-  intros H Hs; exact (proj1 (proj2 judg_cof_le) _ _ _
-    (proj1 (proj2 judg_dsubst) _ _ _ H rho) _ (sat_le _ _ Hs)).
-Qed.
-
-Lemma has_ty_inst phi Gamma t A rho :
-  has_ty phi Gamma t A -> sat rho phi ->
-  has_ty [] (dctx rho Gamma) (tm_dsubst rho t) (ty_dsubst rho A).
-Proof.
-  intros H Hs; exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _
-    (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H rho) _ (sat_le _ _ Hs)).
-Qed.
-
-Lemma ty_eq_inst phi Gamma A B rho :
-  ty_eq phi Gamma A B -> sat rho phi ->
-  ty_eq [] (dctx rho Gamma) (ty_dsubst rho A) (ty_dsubst rho B).
-Proof.
-  intros H Hs; exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _
-    (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H rho) _ (sat_le _ _ Hs)).
-Qed.
-
-Lemma tm_eq_inst phi Gamma t u A rho :
-  tm_eq phi Gamma t u A -> sat rho phi ->
-  tm_eq [] (dctx rho Gamma) (tm_dsubst rho t) (tm_dsubst rho u) (ty_dsubst rho A).
-Proof.
-  intros H Hs; exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _
-    (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) _ (sat_le _ _ Hs)).
-Qed.
 
 (** * Glue types *)
 

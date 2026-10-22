@@ -225,11 +225,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   than the Glue type, `contr_extend` and `glue_to_fiber`), landed
   2026-10-22. (n8b2), weak glue and the incoherent composition,
   landed 2026-10-22. (n8b3), `kan_comp_glue`, and (n8c), `com` at
-  every type, landed 2026-10-22. Left: (n9) presupposition, whose
-  conversion of a path type under hypotheses needs an inversion that `Injectivity.v` gives only
-  under cofibrations with the disjunction property (faces of the
-  hypotheses' normal form may supply it), and a
-  type equal to a computable type; (n10) the fundamental lemma and
+  every type, landed 2026-10-22. (n9) is split in three: (n9a), equality from instances in
+  any context and the inversion of path types under any hypotheses
+  (`PathInversion.v`), landed 2026-10-22. Left: (n9b) presupposition,
+  whose case of conversion at a path abstraction can carry an equality
+  of the abstraction's type with a path type, since under hypotheses a
+  Glue type may equal a path type, and invert it by `PathInversion.v`;
+  (n9c) a type equal to a computable type; (n10) the fundamental lemma and
   normalization, at the identity and by normal trees.
 - 2026-10-22: pitfall. C1c's files of C2's Norm mostly compile over
   C2 unchanged, but C2's `ocomp_conv` also asks both types well
