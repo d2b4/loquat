@@ -46,6 +46,12 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
 | `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v` |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
+| `CartesianGlue/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanSystems.v` |
+| `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v` |
+| `CartesianGlue/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `ComPathTyping.v` |
+| `CartesianGlue/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); C1c's `FillTyping.v` |
+| `CartesianGlue/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaTyping.v` |
+| `CartesianGlue/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaSteps.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

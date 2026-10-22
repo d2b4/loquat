@@ -214,8 +214,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   no presupposition yet (n9 may drop the hypotheses), and a type's
   normal type has a shape below its own (`ReflectionTypes.v`). (n4)
   landed 2026-10-22. (n5), judgments at a unifier and normal systems,
-  landed 2026-10-22. Left: (n6) the premises of `com` and the typing of the Kan
-  equations, `com_glue` among them; (n7) computability of `com` at
+  landed 2026-10-22. (n6a), the premises of `com` and the typing of
+  the Kan equations of path, Σ and Π types, landed 2026-10-22. Left:
+  (n6b) the typing of `com_glue`; (n7) computability of `com` at
   `bool`, path, Σ and Π types; (n8) of `glue`, `unglue` and `com` at
   Glue types; (n9) presupposition, whose conversion of a path type
   under hypotheses needs an inversion that `Injectivity.v` gives only
