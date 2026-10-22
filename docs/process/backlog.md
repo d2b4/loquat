@@ -212,8 +212,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   normal forms should show them normal is open. (n3) landed
   2026-10-22; its conversion asks both types well formed, as C2 has
   no presupposition yet (n9 may drop the hypotheses), and a type's
-  normal type has a shape below its own (`ReflectionTypes.v`). Left: (n4) functionality, computable
-  substitutions and `if`; (n5) judgments at a unifier and normal
+  normal type has a shape below its own (`ReflectionTypes.v`). (n4)
+  landed 2026-10-22. Left: (n5) judgments at a unifier and normal
   systems; (n6) the premises of `com` and the typing of the Kan
   equations, `com_glue` among them; (n7) computability of `com` at
   `bool`, path, Σ and Π types; (n8) of `glue`, `unglue` and `com` at

@@ -2,8 +2,8 @@
     types (OpenComputability.v), for closure under judgmental equality
     (OpenConversion.v) and reflection (Reflection.v): judgments at an
     instance of dimensions that satisfies their cofibrations; a Glue
-    type whose
-    cofibration holds has the computable elements of its [T]; an
+    type whose cofibration holds has the computable elements of its
+    [T]; an
     annotation of [unglue] survives a substitution of dimensions and
     moves along an equality of Glue types; [unglue] at an annotation is
     typed and congruent; and the function of a computable equivalence
