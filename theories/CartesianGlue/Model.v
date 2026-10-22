@@ -1,7 +1,9 @@
-(** A model of C2 in closed terms over the two-point interval: the
-    size of types, and equality of closed types and of closed terms at
-    a type, by recursion on a bound of the sizes. ModelUnfold.v has the
-    equations that unfold them.
+(** A model of C2 in terms without variables of terms: the size of
+    types, and equality of such types and of such terms at a type, by
+    recursion on a bound of the sizes. Dimension variables may occur
+    free; a cofibration holds when it holds of them as they stand
+    ([sat dvar]). ModelUnfold.v has the equations that unfold the
+    relations.
 
     Source: Written here, following C1c's Model.v (CartesianPiSigma),
     whose relations this file extends with Glue types, and through it
@@ -11,8 +13,21 @@
     reduction of a Glue type whose cofibration is 1 to its partial type
     (§2, p. 3) the reading of faces below follows. Departures, besides
     C1c's (terms related by the untyped reduction of
-    [ModelReduction.v], only at the points 0 and 1, by recursion on a
-    bound that [teqn_fuel] and [stmn_fuel] show irrelevant):
+    [ModelReduction.v], by recursion on a bound that [teqn_fuel] and
+    [stmn_fuel] show irrelevant):
+    - Unlike C1c's, the relations are not only at the points 0 and 1:
+      dimension variables may occur free, and path types and their
+      elements are compared at every dimension. With Glue, a line of
+      types is not determined by its ends (the backlog's finding of
+      2026-10-22), so the composition of the next parts compares
+      lines with their variable free.
+    - Two Glue types off their cofibrations are equal when their bases
+      are, their cofibrations hold after the same substitutions of
+      dimensions, and after each substitution where they hold, their
+      partial types, their equivalence types and their equivalences
+      are equal, as Huber's rule Gl-E (p. 7) asks; the relations are
+      not Kripke as Huber's are, as quantifying over substitutions is
+      left to the lines and the closing of the next parts.
     - A Glue type whose cofibration holds, decided by C1a's
       [decide []], is read as its partial type, on either side of an
       equality of types, and keeps its base equal to itself and its
@@ -137,6 +152,7 @@ Fixpoint stmn (n : nat) (A : ty) (t t' : tm) {struct n} : Prop :=
           stmn n A (fst t) (fst t') /\
           forall u, stmn n A u (fst t) -> stmn n (ty_subst1 u B) (snd t) (snd t')
       | TPath A a0 a1 =>
+          (forall r, stmn n (ty_dsubst1 r A) (papp t r) (papp t' r)) /\
           stmn n (ty_dsubst1 d0 A) (papp t d0) a0 /\
           stmn n (ty_dsubst1 d0 A) (papp t' d0) a0 /\
           stmn n (ty_dsubst1 d1 A) (papp t d1) a1 /\
@@ -163,9 +179,16 @@ Fixpoint teqn (n : nat) (A A' : ty) {struct n} : Prop :=
               teqn n A A' /\
               forall u u', stmn n A u u' -> teqn n (ty_subst1 u B) (ty_subst1 u' B')
           | TPath A a0 a1, TPath A' a0' a1' =>
-              (forall z, teqn n (ty_dsubst1 (bdim z) A) (ty_dsubst1 (bdim z) A')) /\
+              (forall r, teqn n (ty_dsubst1 r A) (ty_dsubst1 r A')) /\
               stmn n (ty_dsubst1 d0 A) a0 a0' /\ stmn n (ty_dsubst1 d1 A) a1 a1'
-          | TGlue _ _ _ B, TGlue _ _ _ B' => teqn n B B'
+          | TGlue a T f B, TGlue a' T' f' B' =>
+              teqn n B B' /\
+              (forall tau, sat dvar (csubst tau a) <-> sat dvar (csubst tau a')) /\
+              forall tau, sat dvar (csubst tau a) ->
+                teqn n (ty_dsubst tau T) (ty_dsubst tau T') /\
+                teqn n (equiv (ty_dsubst tau T) (ty_dsubst tau B))
+                  (equiv (ty_dsubst tau T') (ty_dsubst tau B')) /\
+                stmn n (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (tm_dsubst tau f) (tm_dsubst tau f')
           | _, _ => False
           end
       end
@@ -217,14 +240,26 @@ Proof.
                               <-> teqn m (ty_subst1 u B) (ty_subst1 u' B'))
       by (intros u u'; apply IH; rewrite !ty_msize_subst1; lia).
     rewrite (IH m A A') by lia; setoid_rewrite SA; setoid_rewrite IB; reflexivity.
-  - assert (IZ : forall z, teqn n (ty_dsubst1 (bdim z) A) (ty_dsubst1 (bdim z) A')
-                           <-> teqn m (ty_dsubst1 (bdim z) A) (ty_dsubst1 (bdim z) A'))
-      by (intros z; apply IH; rewrite !ty_msize_dsubst1; lia).
+  - assert (IZ : forall r, teqn n (ty_dsubst1 r A) (ty_dsubst1 r A')
+                           <-> teqn m (ty_dsubst1 r A) (ty_dsubst1 r A'))
+      by (intros r; apply IH; rewrite !ty_msize_dsubst1; lia).
     setoid_rewrite IZ.
     rewrite (stmn_fuel n m (ty_dsubst1 d0 A)), (stmn_fuel n m (ty_dsubst1 d1 A))
       by (rewrite ty_msize_dsubst1; lia).
     reflexivity.
-  - apply IH; lia.
+  - rewrite (IH m B B') by lia.
+    assert (I1 : forall tau, teqn n (ty_dsubst tau T) (ty_dsubst tau T')
+                             <-> teqn m (ty_dsubst tau T) (ty_dsubst tau T'))
+      by (intros tau; apply IH; rewrite !ty_msize_dsubst; lia).
+    assert (I2 : forall tau,
+      teqn n (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (equiv (ty_dsubst tau T') (ty_dsubst tau B'))
+      <-> teqn m (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (equiv (ty_dsubst tau T') (ty_dsubst tau B')))
+      by (intros tau; apply IH; rewrite !ty_msize_equiv, !ty_msize_dsubst; lia).
+    assert (I3 : forall tau u u',
+      stmn n (equiv (ty_dsubst tau T) (ty_dsubst tau B)) u u'
+      <-> stmn m (equiv (ty_dsubst tau T) (ty_dsubst tau B)) u u')
+      by (intros tau; apply stmn_fuel; rewrite ty_msize_equiv, !ty_msize_dsubst; lia).
+    setoid_rewrite I1; setoid_rewrite I2; setoid_rewrite I3; reflexivity.
 Qed.
 
 (** Equality of closed types, and of closed terms at a type. *)

@@ -71,8 +71,10 @@ Proof.
   - rewrite !sty_path.
     destruct (IH (ty_dsubst1 d0 A) ltac:(size_le) _ _ a0 (WH_papp _ _ d0 Hs)) as [E0 _].
     destruct (IH (ty_dsubst1 d1 A) ltac:(size_le) _ _ a1 (WH_papp _ _ d1 Hs)) as [E1 _].
-    split; split; intros (H1 & H2 & H3 & H4); repeat split;
-      first [assumption | apply E0; assumption | apply E1; assumption].
+    assert (ER := fun r x => IH (ty_dsubst1 r A) ltac:(size_le) _ _ x (WH_papp _ _ r Hs)).
+    split; split; intros (H0 & H1 & H2 & H3 & H4);
+      (split; [intros r; specialize (H0 r); destruct (ER r (papp t' r)); tauto |]);
+      repeat split; first [assumption | apply E0; assumption | apply E1; assumption].
   - destruct (sat_dec dvar a) as [Ha | Ha].
     + rewrite !(sty_glue_face a T f B _ _ Ha); apply IH; [size_le | exact Hs].
     + rewrite !(sty_glue a T f B _ _ Ha).

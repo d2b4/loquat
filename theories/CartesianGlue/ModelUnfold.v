@@ -23,7 +23,7 @@ Import ListNotations.
 Ltac teq_fold :=
   match goal with |- exists n, ?x = S n /\ _ => exists (pred x); split; [cbn [ty_msize]; lia |] end.
 
-Ltac size_le := cbn [ty_msize] in *; rewrite ?ty_msize_subst1, ?ty_msize_dsubst1, ?ty_msize_equiv in *; lia.
+Ltac size_le := cbn [ty_msize] in *; rewrite ?ty_msize_subst1, ?ty_msize_dsubst1, ?ty_msize_equiv, ?ty_msize_dsubst in *; lia.
 
 (** * Unfolding *)
 
@@ -99,7 +99,7 @@ Qed.
 
 Lemma teq_path A a0 a1 A' a0' a1' :
   teq (TPath A a0 a1) (TPath A' a0' a1') <->
-  (forall z, teq (ty_dsubst1 (bdim z) A) (ty_dsubst1 (bdim z) A')) /\
+  (forall r, teq (ty_dsubst1 r A) (ty_dsubst1 r A')) /\
   sty (ty_dsubst1 d0 A) a0 a0' /\ sty (ty_dsubst1 d1 A) a1 a1'.
 Proof.
   rewrite teq_unfold; cbn [teqn face].
@@ -115,16 +115,32 @@ Proof.
 Qed.
 
 (** Two Glue types off their cofibrations are equal when their bases
-    are. *)
+    are, their cofibrations hold at the same instances, and at each
+    instance where they hold, their partial types, equivalence types
+    and equivalences are. *)
 Lemma teq_glue a T f B a' T' f' B' :
   ~ sat dvar a -> ~ sat dvar a' ->
-  teq (TGlue a T f B) (TGlue a' T' f' B') <-> teq B B'.
+  teq (TGlue a T f B) (TGlue a' T' f' B') <->
+  teq B B' /\
+  (forall tau, sat dvar (csubst tau a) <-> sat dvar (csubst tau a')) /\
+  forall tau, sat dvar (csubst tau a) ->
+    teq (ty_dsubst tau T) (ty_dsubst tau T') /\
+    teq (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (equiv (ty_dsubst tau T') (ty_dsubst tau B')) /\
+    sty (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (tm_dsubst tau f) (tm_dsubst tau f').
 Proof.
   intros Ha Ha'; rewrite teq_unfold; cbn [teqn].
   rewrite (face_glue_off _ _ _ _ Ha), (face_glue_off _ _ _ _ Ha').
   split.
-  - intros (n & En & H); apply (teq_of _ _ _ H); size_le.
-  - intros H; teq_fold; apply (teqn_of _ _ _ H); size_le.
+  - intros (n & En & HB & Hc & HT); split; [apply (teq_of _ _ _ HB); size_le |].
+    split; [exact Hc |]; intros tau Ht; destruct (HT tau Ht) as (H1 & H2 & H3).
+    split; [apply (teq_of _ _ _ H1); size_le | split].
+    + apply (teq_of _ _ _ H2); size_le.
+    + apply (sty_of _ _ _ _ H3); size_le.
+  - intros (HB & Hc & HT); teq_fold; split; [apply (teqn_of _ _ _ HB); size_le |].
+    split; [exact Hc |]; intros tau Ht; destruct (HT tau Ht) as (H1 & H2 & H3).
+    split; [apply (teqn_of _ _ _ H1); size_le | split].
+    + apply (teqn_of _ _ _ H2); size_le.
+    + apply (stmn_of _ _ _ _ H3); size_le.
 Qed.
 
 Lemma sty_bool t t' :
@@ -160,11 +176,15 @@ Qed.
 
 Lemma sty_path A a0 a1 t t' :
   sty (TPath A a0 a1) t t' <->
+  (forall r, sty (ty_dsubst1 r A) (papp t r) (papp t' r)) /\
   sty (ty_dsubst1 d0 A) (papp t d0) a0 /\ sty (ty_dsubst1 d0 A) (papp t' d0) a0 /\
   sty (ty_dsubst1 d1 A) (papp t d1) a1 /\ sty (ty_dsubst1 d1 A) (papp t' d1) a1.
 Proof.
   unfold sty at 1; cbn [ty_msize stmn].
-  split; intros (H1 & H2 & H3 & H4); repeat split;
+  split; intros (H0 & H1 & H2 & H3 & H4);
+    (split; [intros r; first [apply (sty_of _ _ _ _ (H0 r)) | apply (stmn_of _ _ _ _ (H0 r))];
+             size_le |]);
+    repeat split;
     first [ apply (sty_of _ _ _ _ H1) | apply (sty_of _ _ _ _ H2)
           | apply (sty_of _ _ _ _ H3) | apply (sty_of _ _ _ _ H4)
           | apply (stmn_of _ _ _ _ H1) | apply (stmn_of _ _ _ _ H2)
@@ -234,3 +254,13 @@ Qed.
 
 Example sty_glue_ctop : sty (TGlue ctop TBool abort TBool) ttrue ttrue.
 Proof. apply sty_glue_face; [exact sat_ctop | exact sty_true]. Qed.
+
+(** A line of Glue types with a face at 0 only, such as ua(not), is not
+    equal to [bool] with its variable free, though it may be at 0 and
+    at 1. *)
+Example teq_glue_line_bool f :
+  ~ teq (TGlue (ceq (dvar 0) d0) TBool f TBool) TBool.
+Proof.
+  intros H; assert (Ha : ~ sat dvar (ceq (dvar 0) d0)) by (cbn; discriminate).
+  exact (teq_head _ TBool (face_glue_off _ _ _ _ Ha) eq_refl H).
+Qed.

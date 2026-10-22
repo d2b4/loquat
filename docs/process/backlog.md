@@ -237,19 +237,27 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (arXiv 1607.04156v2, §3) is Kripke over substitutions of dimension
   names, and its rule Gl-E (p. 7) compares the equivalences wherever
   the cofibration holds; C2's open computability (`OpenComputability.v`)
-  is Kripke over dimension substitutions too. So (c3) waits on a
-  revision of the relations: on terms with free dimension variables,
-  quantified over every substitution of dimensions (bool by reduction
-  at each instance, as reduction is not stable under them), Glue
-  types off their faces related with their equivalences compared at
-  every instance where the cofibration holds, `com_goal` for any
-  dimensions `r` and `r'` and lines compared at the generic point, and
-  judgments closed by substitutions of dimensions for dimension
-  variables, not by valuations in {0, 1}. `ModelExpand.v`,
-  `ModelPerFaces.v` and `ModelPer.v` (c2b) are proved for the points
-  model; their face peeling and inner induction are to carry over to
-  each instance. Not yet checked: that the reading of a face as its
-  partial type keeps transitivity once equivalences are compared.
+  is Kripke over dimension substitutions too. Revised by (c2r),
+  landed 2026-10-22: the relations hold of terms with free dimension
+  variables, compare path types and their elements at every
+  dimension, and compare two Glue types off their faces as Gl-E does,
+  with cofibrations that hold at the same instances and equal partial
+  types, equivalence types and equivalences at each instance where
+  they hold; the PER properties of c2b carried over. They are not
+  Kripke: (c3) states `com_goal` for any dimensions `r` and `r'`,
+  with the line, the tube and the base related after every
+  substitution of dimensions, and (c4) closes judgments by
+  substitutions of dimensions for dimension variables, not by
+  valuations in {0, 1}. Not yet checked: that this suffices for
+  `com_glue`, whose case with the cofibration holding at `r'` only
+  needs the model's contractibility of fibers; and whether the
+  recursive calls of `com` at instances of a line (C1c's `com_ok_pi`
+  at the line of `fill`) need the relations stable under
+  substitutions of dimensions, which instance-level relations do not
+  give, since reduction is not stable under them (`WH_com_bool`
+  asks a cofibration to fail). If they do, each clause quantifies
+  over substitutions, as Huber's do, and `core` is proved for the
+  quantified relations rather than instance by instance.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems

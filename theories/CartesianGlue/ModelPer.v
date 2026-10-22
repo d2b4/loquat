@@ -11,7 +11,10 @@
     ModelPerFaces.v's [core_face]; for a left type without a face, an
     inner induction on the right type peels the right type's faces
     ([core_at_face]), and the cases below take types without faces,
-    head by head.
+    head by head. Path types are compared at every dimension, and two
+    Glue types off their faces at every instance where their
+    cofibrations hold, so the induction also covers those instances
+    of the partial and equivalence types ([core_glue]).
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.ModelPerFaces, Stdlib.
@@ -135,49 +138,73 @@ Lemma core_path A a0 a1 A' :
 Proof.
   intros IH EA' HA; destruct A' as [| | | A' a0' a1' |]; no_mixed HA.
   apply teq_path in HA as (HZ & H0 & H1).
-  destruct (IH (ty_dsubst1 d0 A) ltac:(size_le) _ (HZ false)) as (E0 & S0 & T0 & P0).
-  destruct (IH (ty_dsubst1 d1 A) ltac:(size_le) _ (HZ true)) as (E1 & S1 & T1 & P1).
+  assert (IZ : forall r, core_at (ty_dsubst1 r A) (ty_dsubst1 r A'))
+    by (intros r; apply IH; [size_le | exact (HZ r)]).
+  assert (ER : forall r t t', sty (ty_dsubst1 r A) t t' <-> sty (ty_dsubst1 r A') t t')
+    by (intros r; apply (IZ r)).
+  destruct (IZ d0) as (E0 & S0 & T0 & P0).
+  destruct (IZ d1) as (E1 & S1 & T1 & P1).
   split; [| split; [| split]].
   - intros t t'; rewrite !sty_path.
-    rewrite !(rel_end _ _ _ _ _ E0 P0 H0), !(rel_end _ _ _ _ _ E1 P1 H1); reflexivity.
+    rewrite !(rel_end _ _ _ _ _ E0 P0 H0), !(rel_end _ _ _ _ _ E1 P1 H1).
+    split; intros (HR & R); (split; [intros r; apply ER, HR | exact R]).
   - apply teq_path; split; [| split].
-    + intros z; destruct (IH (ty_dsubst1 (bdim z) A) ltac:(size_le) _ (HZ z))
-        as (_ & S & _); exact S.
+    + intros r; destruct (IZ r) as (_ & S & _); exact S.
     + apply E0, (proj1 P0), H0.
     + apply E1, (proj1 P1), H1.
   - apply trans_lift; intros A'' EA'' H; destruct A'' as [| | | A'' a0'' a1'' |];
       no_mixed H.
     apply teq_path in H as (HZ' & H0' & H1').
     apply teq_path; split; [| split].
-    + intros z; destruct (IH (ty_dsubst1 (bdim z) A) ltac:(size_le) _ (HZ z))
-        as (_ & _ & T & _); exact (T _ (HZ' z)).
+    + intros r; destruct (IZ r) as (_ & _ & T & _); exact (T _ (HZ' r)).
     + apply E0 in H0'; exact (proj2 P0 _ _ _ H0 H0').
     + apply E1 in H1'; exact (proj2 P1 _ _ _ H1 H1').
-  - split; intros t t'; [rewrite !sty_path; tauto |].
-    intros t''; rewrite !sty_path; tauto.
+  - split.
+    + intros t t'; rewrite !sty_path; intros (HR & R); split; [| tauto].
+      intros r; destruct (IZ r) as (_ & _ & _ & [Ps _]); exact (Ps _ _ (HR r)).
+    + intros t t' t''; rewrite !sty_path; intros (HR & R) (HR' & R'); split; [| tauto].
+      intros r; destruct (IZ r) as (_ & _ & _ & [_ Pt]); exact (Pt _ _ _ (HR r) (HR' r)).
 Qed.
 
 (** A Glue type off its cofibration: equality at it is that of the
     bases of the [glue]s its terms reduce to. *)
 Lemma core_glue a T f B A' :
-  ~ sat dvar a -> core B -> face A' = None -> teq (TGlue a T f B) A' ->
-  core_at (TGlue a T f B) A'.
+  ~ sat dvar a -> (forall C, ty_msize C < ty_msize (TGlue a T f B) -> core C) ->
+  face A' = None -> teq (TGlue a T f B) A' -> core_at (TGlue a T f B) A'.
 Proof.
-  intros Ha IB EA' HA.
+  intros Ha IH EA' HA.
   assert (EA : face (TGlue a T f B) = None) by (apply face_glue_off, Ha).
   destruct A' as [| | | | a' T' f' B']; no_mixed HA.
   pose proof (face_none_glue _ _ _ _ EA') as Ha'.
-  rewrite (teq_glue _ _ _ _ _ _ _ _ Ha Ha') in HA.
-  destruct (IB _ HA) as (E & S & Tr & [Ps Pt]).
+  rewrite (teq_glue _ _ _ _ _ _ _ _ Ha Ha') in HA; destruct HA as (HB & Hc & HT).
+  destruct (IH B ltac:(size_le) _ HB) as (E & S & Tr & [Ps Pt]).
+  assert (IT : forall tau, sat dvar (csubst tau a) ->
+    core_at (ty_dsubst tau T) (ty_dsubst tau T') /\
+    core_at (equiv (ty_dsubst tau T) (ty_dsubst tau B)) (equiv (ty_dsubst tau T') (ty_dsubst tau B'))).
+  { intros tau Ht; destruct (HT tau Ht) as (H1 & H2 & _).
+    split; apply IH; first [size_le | assumption]. }
   assert (G := fun t t' => sty_glue a T f B t t' Ha).
   split; [| split; [| split]].
   - intros t t'; rewrite G, (sty_glue _ _ _ _ _ _ Ha').
     split; intros (u & u' & H1 & H2 & H3); exists u, u';
       (split; [exact H1 | split; [exact H2 | apply E, H3]]).
-  - apply teq_glue; auto.
+  - apply teq_glue; [exact Ha' | exact Ha |]; split; [exact S |].
+    split; [intros tau; symmetry; apply Hc |]; intros tau Ht'.
+    assert (Ht : sat dvar (csubst tau a)) by (apply Hc, Ht').
+    destruct (HT tau Ht) as (_ & _ & H3).
+    destruct (IT tau Ht) as [(_ & ST & _) (EE & SE & _ & [PEs _])].
+    split; [exact ST | split; [exact SE |]].
+    apply EE, PEs, H3.
   - apply trans_lift; intros A'' EA'' H; destruct A'' as [| | | | a'' T'' f'' B'']; no_mixed H.
     pose proof (face_none_glue _ _ _ _ EA'') as Ha''.
-    rewrite (teq_glue _ _ _ _ _ _ _ _ Ha' Ha'') in H; apply teq_glue; auto.
+    rewrite (teq_glue _ _ _ _ _ _ _ _ Ha' Ha'') in H; destruct H as (HB' & Hc' & HT').
+    apply teq_glue; [exact Ha | exact Ha'' |]; split; [apply Tr, HB' |].
+    split; [intros tau; rewrite Hc; apply Hc' |]; intros tau Ht.
+    assert (Ht' : sat dvar (csubst tau a')) by (apply Hc, Ht).
+    destruct (HT tau Ht) as (_ & _ & H3); destruct (HT' tau Ht') as (H1' & H2' & H3').
+    destruct (IT tau Ht) as [(_ & _ & TT & _) (EE & _ & TE & [_ PEt])].
+    split; [exact (TT _ H1') | split; [exact (TE _ H2') |]].
+    exact (PEt _ _ _ H3 (proj2 (EE _ _) H3')).
   - split.
     + intros t t'; rewrite !G; intros (u & u' & H1 & H2 & H3); exists u', u; auto.
     + intros t t' t''; rewrite !G; intros (u & u1 & H1 & H2 & H3) (u2 & u' & H1' & H2' & H3').
@@ -199,7 +226,7 @@ Proof.
   - exact (core_pi _ _ _ IH EA' HA).
   - exact (core_sigma _ _ _ IH EA' HA).
   - exact (core_path _ _ _ _ IH EA' HA).
-  - apply core_glue; [exact (face_none_glue _ _ _ _ EA) | apply IH; size_le | exact EA' | exact HA].
+  - exact (core_glue _ _ _ _ _ (face_none_glue _ _ _ _ EA) IH EA' HA).
 Qed.
 
 (** * Consequences *)
@@ -231,6 +258,7 @@ Proof. intros H; exact (proj2 (teq_per _ _ H) t t' t''). Qed.
 (** Symmetry at a Glue type off its cofibration. *)
 Example sty_glue_true_sym : sty glue_bot glue_true (app (lam (var 0)) glue_true).
 Proof.
-  assert (H : teq glue_bot glue_bot) by (apply teq_glue; [apply sat_cbot.. | exact teq_bool]).
+  assert (H : teq glue_bot glue_bot) by (apply teq_glue; [apply sat_cbot.. |];
+     split; [exact teq_bool | split; [reflexivity | intros tau Ht; destruct (sat_cbot Ht)]]).
   exact (sty_sym _ _ _ _ H sty_glue_true_beta).
 Qed.
