@@ -234,8 +234,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   conversion through `TE_glue_face`, let them equate `fst e0 true` and
   `fst e1 true` for any two equivalences of `bool` (`Typing.v`'s
   header). (n9b2), presupposition (`Presupposition.v`), landed
-  2026-10-22. Left: (n9c) a type equal to a computable type; (n10) the fundamental lemma and
-  normalization, at the identity and by normal trees.
+  2026-10-22. (n9c), C1c's `ocompty_conv`, is dropped: in C2 it needs
+  the fundamental lemma, since a Glue type on a cofibration that holds
+  equals its partial type but is computable only with its base, so the
+  fundamental lemma's clause for type equality is the equivalence of
+  the two sides' computability, by induction on the derivation
+  (`OpenTypeEq.v`'s header). (n10) is split in four: (n10a), instances
+  under binders (`OpenInstances.v`) and that clause's cases for a
+  binder's type, Π and Σ types (`OpenTypeEq.v`), landed 2026-10-22.
+  Left: (n10b) its cases for path and Glue types, systems and
+  absurdity; (n10c) the fundamental lemma; (n10d) normalization, at
+  the identity and by normal trees.
 - 2026-10-22: pitfall. C1c's files of C2's Norm mostly compile over
   C2 unchanged, but C2's `ocomp_conv` also asks both types well
   formed (no presupposition yet), so each use needs them, usually

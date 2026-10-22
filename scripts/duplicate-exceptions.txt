@@ -394,7 +394,7 @@ identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTypin
 # C1b and C2, top level (1): C2's terms add Π, Σ and Glue types to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C2's KanSystems and DimConv. C1c's copy is in the next group, since the check pairs each copy with the first in file order.
 identical theories/CartesianGlue/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C2's KanSystems and DimConv
 
-# C1c and C2, top level (14): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
+# C1c and C2, top level (15): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C2's SubstLaws
@@ -409,3 +409,4 @@ identical theories/CartesianGlue/ComPiSigmaSteps.v theories/CartesianPiSigma/Com
 identical theories/CartesianGlue/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v  imports C2's DimConv and KanTyping
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
 identical theories/CartesianGlue/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v  imports C2's OpenKan
+identical theories/CartesianGlue/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v  imports C2's OpenSubst, CofStability, Injectivity and KanTyping

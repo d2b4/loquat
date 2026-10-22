@@ -613,7 +613,7 @@ From Loquat.CartesianGlue Require CofStability DimStability Renaming
   Substitution DimConv SubjectReduction EquivTyping Injectivity
   TypingInversion ComPathTyping ComPiSigmaTyping ComGlueTyping OpenKanPi
   OpenGlueRules OpenIntro OpenFiber OpenWeakGlue OpenKanGlue Restriction
-  PathInversion GlueTyping Presupposition.
+  PathInversion GlueTyping Presupposition OpenInstances OpenTypeEq.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -664,6 +664,10 @@ Print Assumptions Loquat.CartesianGlue.Presupposition.judg_presup.
 Print Assumptions Loquat.CartesianGlue.Presupposition.has_ty_wf_ty.
 Print Assumptions Loquat.CartesianGlue.Presupposition.ty_eq_wf_ty.
 Print Assumptions Loquat.CartesianGlue.Presupposition.tm_eq_has_ty.
+Print Assumptions Loquat.CartesianGlue.OpenInstances.ocompfam_inst.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_binder.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_pi_eq.
+Print Assumptions Loquat.CartesianGlue.OpenTypeEq.ofund_ty_sigma_eq.
 
 (** * Certificates of the Dec cells *)
 
