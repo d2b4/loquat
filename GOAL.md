@@ -33,12 +33,12 @@ green:
   with a bound (`sat_bmul`), the bound `bdiv` on the scales [t] for
   which [t * s] meets a bound, the common scale of finitely many
   coordinates (`common_scale`, with `scaled_below` for the
-  coordinates of [s * u + d]) and finite choice (`fin_choice`). Next:
-- (n2) `NumFuzz/Annotated.v`: annotated terms, in which injections
-  carry the other summand and `letpair`, `case`, `letbox`, `letbind`
-  and `letin` the types of the variables they bind; their erasure, and
-  their typing, which is `has_type` of the erasure with the
-  annotations agreeing.
+  coordinates of [s * u + d]) and finite choice (`fin_choice`).
+- (n2) has landed: `NumFuzz/Annotated.v` holds annotated terms `atm`
+  (injections carry the other summand; `aletpair`, `acase`, `aletbox`,
+  `aletbind` and `aletin` the types they bind), `erase`, and the
+  annotated typing `atyped`, with `atyped_erase` and `typed_annotate`
+  relating it to `has_type`. Next:
 - (n3) `NumFuzz/Checker.v`: one synthesis for every annotated term,
   returning a bounded type and a list of bounds, one per variable of
   the context; checking at a type is synthesis and a membership test.

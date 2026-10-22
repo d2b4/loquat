@@ -224,6 +224,7 @@ the paper; no code adapted.
 | `NumFuzz/Bound.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Corollary 4.20, p. 22, from the fundamental lemma in place of Lemmas 4.18 and 4.19, pp. 21-22 |
 | `NumFuzz/Bounds.v` | written | strict and attained lower bounds on sensitivities, for the strict bounds of the owner decision of 2026-10-21 (`docs/process/backlog.md`), extending the least sensitivities of Kellison and Hsu, arXiv 2405.04612v2, §6.1, Fig. 10, p. 26 |
 | `NumFuzz/ScaledBounds.v` | written | products and scales of the bounds of `NumFuzz/Bounds.v`, the common scale and finite choice, written here on 2026-10-21 |
+| `NumFuzz/Annotated.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the annotations of §6.1, Fig. 10, p. 26, extended to injections and to the variables eliminators bind by the owner decision of 2026-10-21 (`docs/process/backlog.md`); typing rules as in `NumFuzz/Typing.v` |
 
 ## Cost
 

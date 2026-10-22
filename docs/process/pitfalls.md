@@ -38,6 +38,15 @@ also goes into its standards.
   with `cereg` conjuncts splits them down to `cmono` goals; split
   explicitly.
 
+- 2026-10-21, in NumFuzz's `Bounds.v`. Importing `Qcanon` opens
+  `Qc_scope`, so `x < n` on naturals and literals such as `2` in a
+  rational expression are read in `Qc`; open `nat_scope` for the
+  natural-number part and write rational expressions as `(...)%Q`.
+  `lra` and `nra` do not see through `Qc`: unfold `Qcle` and `Qclt`,
+  rewrite `this (x + y)` and `this (x * y)` by `Qred_correct`, and
+  name a quotient with its product as a hypothesis, since `nra` treats
+  `/ x` as an atom (the `to_q` tactic there does this).
+
 ## Exports and shadowing
 
 - 2026-10-21. A C1a file that C1b's or C1c's files export
