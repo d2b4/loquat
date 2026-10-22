@@ -553,3 +553,29 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c states twice that a computation reads a normal form from some
+  fuel on: `cnf` (`CartesianPiSigma/NbePer.v`, at a stage) and `evnf`
+  (`NbeComStage.v`, of any sequence of readings), whose `cnf c σ x` is
+  `evnf (fun m => c m σ) x` unfolded; `NbeComStage.v`'s `evnf_unique`,
+  used nowhere, restates `NbePer.v`'s `cnf_unique`. Fixing it defines
+  `cnf` through `evnf`, with `evnf` and its laws (`evnf_sandwich`,
+  `evnf_succ`, `evnf_ext`, `evnf_unique`) in `NbePer.v` or
+  `NbeBoolLaws.v`, and `cnf_unique` as `evnf_unique`'s instance; the
+  composition at Σ, Π and paths (r9c-3 to r9c-6) reads its readings
+  through these.
+- C1c's `NbeComBool.v` proves `cper_bool_l` and `cper_bool_r`, the
+  reflexivity of `cper` at `bool` on each side, which are `NbeCtx.v`'s
+  `cper_refl` at `TBool` (whose `cteq` is `True`), with `cper_sym` for
+  the right side. Fixing it uses those in `cper_com_bool` and removes
+  the two lemmas.
+- C1c states the extensionality of `rsys` twice, `RenLaws.v`'s
+  `rsys_ext` (for all equations) and `NbeComStage.v`'s `rsys_ext_in`
+  (for the faces in the list), the second covering the first; and the
+  equation of two stuck compositions whose base and faces read alike,
+  `NbeComStage.v`'s `rstuck_ext`, is proved again inline in
+  `StageLaws.v`'s `rrel_stuck` and `Similarity.v`'s `rsim_stuck`.
+  Fixing it states `rsys_ext` once, for the faces in the list, and
+  `rstuck_ext` beside it in `RenLaws.v`, from which `rrel_stuck` and
+  `rsim_stuck` follow; the composition at other lines reads stuck
+  compositions through them.
