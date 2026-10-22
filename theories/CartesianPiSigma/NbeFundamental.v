@@ -21,8 +21,8 @@
     CartesianPiSigma.NbeSemCom, CartesianPiSigma.NbeSemComTypes,
     CartesianPiSigma.NbeSemComBool, CartesianPiSigma.NbeSemForm,
     CartesianPiSigma.Induction, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
+    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.DimStability,
+    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
@@ -31,7 +31,7 @@ From Loquat.CartesianInterval Require Stability Entailment.
 From Loquat.CartesianPiSigma Require Export NbeFundMotive.
 From Loquat.CartesianPiSigma Require Import NbeSemVar NbeSemIf NbeSemPi NbeSemSigma NbeSemPath
   NbeSemPathLam NbeSemSplit NbeSemCom NbeSemComTypes NbeSemComBool NbeSemForm Induction
-  ContextLaws SyntaxLaws.
+  ContextLaws SyntaxLaws DimStability.
 Import ListNotations.
 
 (** * The fundamental lemma *)
@@ -218,12 +218,12 @@ Proof.
     intros phi Gamma r r' a t b _ (Hc & _ & Hcoh) _ Ht1 _ Hb1.
     destruct (Hcoh _ _ _ _ _ _ eq_refl) as (_ & Ht & Hb & Htb); split; [| exact (proj2 Hc)].
     clear Hc Hcoh; intros zeta; cprep zeta.
-    eapply csem_com_bool_canon; [left; reflexivity | ..]; cdnorm; eauto.
+    eapply csem_com_bool_canon; [left; reflexivity | ..]; dnorm; eauto.
   - (* E_com_false *)
     intros phi Gamma r r' a t b _ (Hc & _ & Hcoh) _ Ht1 _ Hb1.
     destruct (Hcoh _ _ _ _ _ _ eq_refl) as (_ & Ht & Hb & Htb); split; [| exact (proj2 Hc)].
     clear Hc Hcoh; intros zeta; cprep zeta.
-    eapply csem_com_bool_canon; [right; reflexivity | ..]; cdnorm; eauto.
+    eapply csem_com_bool_canon; [right; reflexivity | ..]; dnorm; eauto.
   - (* E_com_pi *)
     intros phi Gamma A B r r' a t b _ (Hc & _ & Hcoh).
     destruct (Hcoh _ _ _ _ _ _ eq_refl) as (KA & Ht & Hb & Htb); split; [| exact (proj2 Hc)].

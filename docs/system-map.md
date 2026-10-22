@@ -554,16 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c restates `DimStability.v`'s normal forms: `NbeFundMotive.v`'s
-  rewrite database `cdnorm` lists the same fifteen lemmas as
-  `DimStability.v`'s local database `dnorm` (its comment says so), its
-  tactic `cdnorm` is `dnorm`, and the second loop of its `cprep` is
-  `dprep`. Fixing it keeps one list of the normal forms of dimension
-  substitution, so a lemma added to it reaches both proofs. `cprep` and
-  `csem` serve every case of `NbeFundamental.v`, and soundness by
-  gluing will instantiate motives at substitutions of dimensions again.
-  The fix exports `DimStability.v`'s database, imports it in
-  `NbeFundMotive.v`, and defines `cprep` by its first loop and `dprep`.
 - C1c's `NbeValid.v` declares `ckva_l` and `ckva_r` (each side of a
   valid-or-absurd pair of types is valid alone), and nothing uses them;
   they are not headline theorems. The fix deletes them.

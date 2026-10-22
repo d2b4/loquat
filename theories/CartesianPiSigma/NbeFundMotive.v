@@ -8,7 +8,7 @@
     composition ([ccom_coh]), which the rules reading a split or a
     composition ask and their typing premise does not give. The
     tactics at the end instantiate the motives of a rule's premises at
-    a substitution of dimensions, as DimStability.v's [dprep] does.
+    a substitution of dimensions, ending with DimStability.v's [dprep].
 
     Source: Written here, following C1b's NbeFundamental.v
     (CartesianPaths), whose typing yields [split_coh] and [com_coh], and
@@ -19,8 +19,8 @@
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeValid, CartesianPiSigma.NbeSemForm,
     CartesianPiSigma.ContextLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.Induction, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
+    CartesianPiSigma.Induction, CartesianPiSigma.DimStability,
+    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
@@ -28,7 +28,8 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Stability.
 From Loquat.CartesianInterval Require Import Entailment.
 From Loquat.CartesianPiSigma Require Export NbeValid.
-From Loquat.CartesianPiSigma Require Import NbeSemForm ContextLaws SyntaxLaws Induction.
+From Loquat.CartesianPiSigma Require Import NbeSemForm ContextLaws SyntaxLaws Induction
+  DimStability.
 Import ListNotations.
 
 (** * The motives *)
@@ -176,15 +177,6 @@ Qed.
 
 (** * Instances at a substitution of dimensions *)
 
-(** The normal forms of DimStability.v, as a database of their own. *)
-#[export] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_subst1
-  tm_dsubst_subst1 ty_dsubst_ren tm_dsubst_ren tm_dsubst_up_shift
-  tm_dsubst_com_pi tm_dsubst_com_sigma tm_dsubst_com_path csubst_up_shift dsubst_up_shift
-  cshift_ctx_dsubst dshift_ctx_dsubst dup_0 : cdnorm.
-
-Ltac cdnorm := repeat progress (cbn [map ty_dsubst tm_dsubst csubst dsubst] in *;
-  autorewrite with cdnorm in *).
-
 (** Keep the semantic part of each motive, read a valid pair as its
     equality at every substitution of dimensions, then instantiate
     every hypothesis at [σ], and those under a binder of a dimension at
@@ -196,15 +188,11 @@ Ltac cprep sigma :=
   | K : ckv _ _ _ _ |- _ => pose proof (ckv_dc _ _ _ _ K); clear K
   | H : cvctx _ _ |- _ => pose proof (cvctx_csem _ _ H); clear H
   end;
-  repeat match goal with
-  | IH : forall s : nat -> dim, _ |- _ =>
-      generalize (IH sigma) (IH (dup sigma)); clear IH
-  | H : entails _ _ |- _ => generalize (Stability.entails_subst _ _ H sigma); clear H
-  end; intros; cdnorm.
+  dprep sigma.
 
 (** The semantic part of a case: instantiate, apply the rule. *)
 Ltac csem rule := let zeta := fresh "zeta" in
-  intros zeta; cprep zeta; eapply rule; cdnorm; eauto.
+  intros zeta; cprep zeta; eapply rule; dnorm; eauto.
 
 Ltac ctyping := apply cv_typing_intro; [| intros * E; discriminate E ..].
 

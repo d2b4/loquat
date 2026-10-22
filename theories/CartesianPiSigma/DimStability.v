@@ -20,8 +20,9 @@ From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export Induction.
 Import ListNotations.
 
-(** Normal forms in which the images of hypotheses and goals meet. *)
-#[local] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_subst1
+(** Normal forms in which the images of hypotheses and goals meet;
+    NbeFundMotive.v's motives meet in them too. *)
+#[export] Hint Rewrite ty_dsubst_dsubst1 tm_dsubst_dsubst1 ty_dsubst_subst1
   tm_dsubst_subst1 ty_dsubst_ren tm_dsubst_ren tm_dsubst_up_shift
   tm_dsubst_com_pi tm_dsubst_com_sigma tm_dsubst_com_path csubst_up_shift dsubst_up_shift
   cshift_ctx_dsubst dshift_ctx_dsubst dup_0 : dnorm.
