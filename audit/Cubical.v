@@ -600,3 +600,11 @@ Print Assumptions Loquat.CartesianPiSigma.FaceDecision.tm_eq_on_faces.
 Print Assumptions Loquat.CartesianPiSigma.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianPiSigma.FaceDecision.tm_eq_hyp_dec.
 Print Assumptions Loquat.CartesianPiSigma.FaceDecision.ty_eq_hyp_dec.
+
+From Loquat.CartesianPiSigma Require CheckerDecision.
+
+Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.infer_dec.
+Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.typable_dec.

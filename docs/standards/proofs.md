@@ -28,6 +28,10 @@ as `Defined. (* computes: a decider, run by reduction *)` or
 reduce *)`; a proof of a proposition that nothing reduces through
 closes with `Qed`. `scripts/check_standards.py` fails on a `Defined.`
 with no comment after it on its line (owner request of 2026-10-20).
+Inside such a definition, take the parts of a proposition proved by
+`Qed` with projections (`proj1 H`), not by `destruct` or an
+intro pattern: a match on an opaque proof that wraps the data stops
+its reduction (found 2026-10-22 in C1c's checker).
 
 **Test the specification.** Every new judgment or reduction relation gets
 an `Example` deriving a concrete instance, before the metatheory about

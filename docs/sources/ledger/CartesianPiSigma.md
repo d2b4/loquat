@@ -185,6 +185,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/CheckerCases.v` | written | C1b's `Checker.v`, `CheckerSound.v` and `CheckerComplete.v`, as a decider carrying its typings; Angiuli et al., MSCS 2021, §§2.4–2.13 |
 | `CartesianPiSigma/CheckerRules.v` | written | C1b's `Checker.v`, `CheckerSound.v` and `CheckerComplete.v`, as a decider carrying its typings; Angiuli et al., MSCS 2021, §§2.4–2.13 |
 | `CartesianPiSigma/Checker.v` | written | C1b's `Checker.v`, `CheckerSound.v` and `CheckerComplete.v`, as a decider carrying its typings; Angiuli et al., MSCS 2021, §§2.4–2.13 |
+| `CartesianPiSigma/CheckerDecision.v` | written | C1b's `CheckerDecision.v`; Angiuli et al., MSCS 2021, §§2.4–2.13 |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

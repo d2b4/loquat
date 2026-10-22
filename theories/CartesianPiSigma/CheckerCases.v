@@ -54,7 +54,8 @@ Definition formed (phi : list cof) (Gamma : list ty) (A : ty) : Type :=
 Definition check_inferred phi Gamma t A :
   wf_ty phi Gamma A -> inferred phi Gamma t -> checked phi Gamma t A.
 Proof.
-  intros HA [[T [HT Hp]] | N]; [| right; apply N].
+  intros HA [[T HTp] | N]; [| right; apply N].
+  pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
   destruct (ty_eq_hyp_dec _ _ _ _ (has_ty_wf_ty _ _ _ _ HT) HA) as [E | NE].
   - left; exact (T_conv _ _ _ _ _ HT E).
   - right; intros H; exact (NE (Hp _ H)).

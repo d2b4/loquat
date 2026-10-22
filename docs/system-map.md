@@ -365,7 +365,7 @@ batch adapts code.
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
-| C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms; canonicity) | n/a | partial (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face) |
+| C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
 | C2. C1 with Glue types, so that univalence holds as a theorem | absent | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
@@ -424,20 +424,19 @@ batch adapts code.
   normalization by evaluation (the experiment "Decision of equality
   for cubical normalization" below); typing, by a checker.
 - C1c follows the same paper (§§2.8–2.9), ledger file
-  `CartesianPiSigma.md`: C1b's rules over terms with Π and Σ, which it
-  restates, with the paper's equations of `com` in Π and Σ. Its Safe is
-  for Huber's typed weak-head reduction, as C1b's, with his rules for
-  application and projections (arXiv 1607.04156v2, §2, p. 3). Its
-  consistency is by a model of closed terms over the points 0 and 1,
-  related by an untyped reduction, since C1b's model of values has no
-  values for functions (decided 2026-10-21). The model relates paths
-  by their endpoints only. Canonicity does not follow from Norm, since
-  a closed normal form may be a stuck `if` or `com`; it takes C1b's
-  route, Huber's computability of closed terms with Π and Σ added.
-- C1c's Dec normalizes by evaluation into closures, by recursion on a
-  fuel, since its `lam` and `pair` carry no types (decided 2026-10-21;
-  why in `Evaluation.v`'s header). Partial: the decision of typing,
-  by a checker, is to come.
+  `CartesianPiSigma.md`: C1b's rules over terms with Π and Σ, and the
+  paper's equations of `com` in Π and Σ. Its Safe is for Huber's typed
+  weak-head reduction, with his rules for application and projections
+  (arXiv 1607.04156v2, §2, p. 3). Its consistency is by a model of
+  closed terms over the points 0 and 1, related by an untyped
+  reduction, since C1b's model of values has no values for functions
+  (decided 2026-10-21); the model relates paths by their endpoints.
+  Canonicity takes C1b's route, Huber's computability of closed terms.
+- C1c's Dec normalizes by evaluation into closures, by a fuel, since
+  its `lam` and `pair` carry no types (decided 2026-10-21; why in
+  `Evaluation.v`'s header). So typing is decided only for terms whose
+  `lam`, pairs, `abort` and systems stand in checking positions
+  (decided 2026-10-22 by the batch that wrote the checker).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

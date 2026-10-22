@@ -49,6 +49,14 @@ with bidir (t : tm) (c : bool) : bool :=
 
 (** * The decider *)
 
+(** The two sides of a conjunction of booleans, by projections, so
+    that the decider reduces without matching on proofs. *)
+Lemma andb_l {a b : bool} : a && b = true -> a = true.
+Proof. intros H; exact (proj1 (andb_prop _ _ H)). Qed.
+
+Lemma andb_r {a b : bool} : a && b = true -> b = true.
+Proof. intros H; exact (proj2 (andb_prop _ _ H)). Qed.
+
 (** A term's decision in mode [c]: checking if [c], else inference;
     an inferred type is checked by conversion. *)
 Definition in_mode (t : tm) (c : bool) : Type := if c then checks t else infers t.
@@ -61,10 +69,10 @@ with tc (t : tm) : forall c, bidir t c = true -> in_mode t c.
 Proof.
   - destruct A as [| A B | A B | A a0 a1]; cbn; intros H.
     + intros phi Gamma HG; left; now apply W_bool.
-    + apply andb_prop in H as [HA HB]; exact (form_pi _ _ (form A HA) (form B HB)).
-    + apply andb_prop in H as [HA HB]; exact (form_sigma _ _ (form A HA) (form B HB)).
-    + apply andb_prop in H as [[HA H0]%andb_prop H1].
-      exact (form_path _ _ _ (form A HA) (tc a0 true H0) (tc a1 true H1)).
+    + exact (form_pi _ _ (form A (andb_l H)) (form B (andb_r H))).
+    + exact (form_sigma _ _ (form A (andb_l H)) (form B (andb_r H))).
+    + exact (form_path _ _ _ (form A (andb_l (andb_l H))) (tc a0 true (andb_r (andb_l H)))
+               (tc a1 true (andb_r H))).
   - destruct t as [n | | | C u v1 v2 | t | t u | u v | t | t | t | t r | A r r' a t b | | a t b u];
       intros c H; cbn in H.
     + exact (by_mode _ c (fun phi Gamma HG => infer_var phi Gamma n HG)).
@@ -72,21 +80,20 @@ Proof.
                inleft (exist _ TBool (principal_bool _ _ _ HG (or_introl eq_refl))))).
     + exact (by_mode tfalse c (fun phi Gamma HG =>
                inleft (exist _ TBool (principal_bool _ _ _ HG (or_intror eq_refl))))).
-    + apply andb_prop in H as [[[HC Hu]%andb_prop H1]%andb_prop H2].
-      exact (by_mode _ c (infer_if _ _ _ _ (form C HC) (tc u true Hu) (tc v1 true H1)
-                            (tc v2 true H2))).
+    + exact (by_mode _ c (infer_if _ _ _ _ (form C (andb_l (andb_l (andb_l H))))
+                            (tc u true (andb_r (andb_l (andb_l H))))
+                            (tc v1 true (andb_r (andb_l H))) (tc v2 true (andb_r H)))).
     + destruct c; cbn in H; [exact (check_lam _ (tc t true H)) | discriminate].
-    + apply andb_prop in H as [Ht Hu].
-      exact (by_mode _ c (infer_app _ _ (tc t false Ht) (tc u true Hu))).
+    + exact (by_mode _ c (infer_app _ _ (tc t false (andb_l H)) (tc u true (andb_r H)))).
     + destruct c; cbn in H; [| discriminate].
-      apply andb_prop in H as [Hu Hv]; exact (check_pair _ _ (tc u true Hu) (tc v true Hv)).
+      exact (check_pair _ _ (tc u true (andb_l H)) (tc v true (andb_r H))).
     + exact (by_mode _ c (infer_fst _ (tc t false H))).
     + exact (by_mode _ c (infer_snd _ (tc t false H))).
     + destruct c; [exact (check_plam _ (tc t true H)) | exact (infer_plam _ (tc t false H))].
     + exact (by_mode _ c (infer_papp _ r (tc t false H))).
-    + apply andb_prop in H as [[HA Ht]%andb_prop Hb].
-      exact (by_mode _ c (infer_com _ _ _ _ _ _ (form A HA) (tc t true Ht) (tc b true Hb))).
+    + exact (by_mode _ c (infer_com _ _ _ _ _ _ (form A (andb_l (andb_l H)))
+                            (tc t true (andb_r (andb_l H))) (tc b true (andb_r H)))).
     + destruct c; [exact check_abort | discriminate].
     + destruct c; cbn in H; [| discriminate].
-      apply andb_prop in H as [Ht Hu]; exact (check_split _ _ _ _ (tc t true Ht) (tc u true Hu)).
+      exact (check_split _ _ _ _ (tc t true (andb_l H)) (tc u true (andb_r H))).
 Defined. (* computes: a decider, run by reduction *)
