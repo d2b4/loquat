@@ -242,9 +242,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`OpenTypeEq.v`'s header). (n10) is split in four: (n10a), instances
   under binders (`OpenInstances.v`) and that clause's cases for a
   binder's type, Π and Σ types (`OpenTypeEq.v`), landed 2026-10-22.
-  Left: (n10b) its cases for path and Glue types, systems and
-  absurdity; (n10c) the fundamental lemma; (n10d) normalization, at
-  the identity and by normal trees.
+  (n10b), its cases for path and Glue types, systems and absurdity
+  (`OpenTypeEqGlue.v`), landed 2026-10-22, with the term clause
+  `ofund_tm`; the path and Glue cases take `ofund_tm` of the right
+  side's terms, so (n10c)'s clause for an equality of terms gives it
+  for both sides. Left: (n10c) the fundamental lemma; (n10d)
+  normalization, at the identity and by normal trees.
 - 2026-10-22: pitfall. In a `rewrite <- (lemma a)` whose right side
   is the variable `a`, every `a` in the goal is rewritten; state the
   instance with `pose proof` instead (`ComGlueTyping.v`'s

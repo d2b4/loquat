@@ -71,6 +71,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11 and 2.13 (pp. 435–451); C1c's `Presupposition.v`, with the body of a path abstraction carried with an equality of its type to a path type, inverted by `PathInversion.v` |
 | `CartesianGlue/OpenInstances.v` | written | C1c's `OpenInstances.v`, unchanged; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17) |
 | `CartesianGlue/OpenTypeEq.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28); C1c's `OpenFundamental.v`, its cases of Π and Σ types |
+| `CartesianGlue/OpenTypeEqGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), Remark 4.2 (5) (p. 17); `OpenTypeEq.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
