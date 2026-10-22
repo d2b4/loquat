@@ -585,19 +585,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C2's `ComGlueTyping.v` (`CartesianGlue/`) proves `tm_eq_dim_cof`,
-  that a term of a line typed under a cofibration `α` of the line has
-  equal instances at `r` and `r'` under `α⟨r/z⟩` and `r = r'`, by
-  repeating the proof of `TypingInversion.v`'s `tm_eq_dim` (a fresh
-  unifier for `x = r` and one for `x = r'`). `tm_eq_dim` is its case
-  at `α` = `ctop`, after weakening by `ctop` and cutting it. Fixing it
-  keeps one proof of the fresh-unifier step, so that C2's Norm (n8:
-  `com` at Glue types) and C3, copied from C2's files, do not copy the
-  second. `TypingInversion.v` is identical in C1c (`CartesianPiSigma/`)
-  and C2, in the C1c and C2 group of
-  `scripts/duplicate-exceptions.txt`; `tm_eq_dim` has uses in C2's
-  `ComGlueTyping.v` and C1c's `Presupposition.v`. The fix:
-  move `tm_eq_dim_cof` into the `Fresh` section of both copies of
-  `TypingInversion.v`, keeping them identical, derive `tm_eq_dim`
-  from it there, and grep C1b, C1c and C2 for other proofs that
-  repeat the fresh-unifier step of `tm_eq_dim` or `ty_eq_dim`.

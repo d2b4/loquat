@@ -1,6 +1,7 @@
 (** Three syntactic tools for the presupposition of C2's judgments:
     instances of a type or a term at two dimension terms that the
-    cofibrations make equal are equal; the typing of [if], [com] and
+    cofibrations make equal are equal, and of a term also under a
+    cofibration of its line; the typing of [if], [com] and
     [split] gives the typing of their parts, through any conversion of
     the type; and a judgment under a binder holds under a binder of an
     equal type.
@@ -21,12 +22,12 @@
 
     System: CartesianGlue. Layer: syntactic metatheory.
     Dependencies: CartesianGlue.DimConv, CartesianGlue.KanTyping,
-    CartesianInterval.Unify, Stdlib.
+    CartesianInterval.Unify, CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Unify.
+From Loquat.CartesianInterval Require Import Unify NormalEquiv.
 From Loquat.CartesianGlue Require Export DimConv KanTyping.
 Import ListNotations.
 
@@ -88,21 +89,47 @@ Proof.
   exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ E _ psi_at_r).
 Qed.
 
-Theorem tm_eq_dim t A :
-  has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
-  tm_eq phi Gamma (tm_dsubst1 r t) (tm_dsubst1 r' t) (ty_dsubst1 r A).
+End Fresh.
+
+(** [tm_eq_dim] for a term of a line typed under a cofibration [α] of
+    the line: under [α⟨r/z⟩] and [r = r'], its instances at [r] and
+    [r'] are equal. Under [x = r] at a fresh [x], [α⟨r/z⟩] weakened is
+    [α] at [x]. *)
+Lemma tm_eq_dim_cof phi Gamma r r' a t A :
+  entails phi (ceq r r') ->
+  has_ty (a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  tm_eq (csubst1 r a :: phi) Gamma (tm_dsubst1 r t) (tm_dsubst1 r' t) (ty_dsubst1 r A).
 Proof.
-  intros Ht; pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht psi (cof_le_tl _ _)) as Ht'.
-  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ fresh_r)) as E1.
-  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ fresh_r')) as E2.
+  intros Hr Ht; set (phi0 := csubst1 r a :: phi).
+  assert (Hr0 : entails phi0 (ceq r r')) by (eapply entails_le; [exact Hr | apply cof_le_tl]).
+  set (psi := ceq (dvar 0) (dshift_dim r) :: cshift_ctx phi0).
+  assert (Ha : entails psi a).
+  { rewrite <- (csubst1_var0_up_shift a).
+    apply (Entailment.E_transport _ _ (dshift_dim r));
+      [apply Entailment.dim_conv_sym, Entailment.E_hyp; now left |].
+    apply Entailment.E_hyp; right; left; unfold cshift; now rewrite csubst_csubst1. }
+  assert (Ht' : has_ty psi (dshift_ctx Gamma) t A).
+  { apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht).
+    intros x [<- | Hx]; [exact Ha | apply Entailment.E_hyp; right; right; exact Hx]. }
+  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ _ _ (fresh_r phi0 r))) as E1.
+  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ _ _ (fresh_r' _ _ _ Hr0))) as E2.
   rewrite tm_dsubst_fresh in E1, E2.
   pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _
     (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ E1) E2) (dscons r dvar)) as E.
   rewrite dshift_ctx_dsubst1, !tm_dsubst_dscons_dshift, !tm_dsubst_id in E.
-  exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ E _ psi_at_r).
+  exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ E _ (psi_at_r _ _)).
 Qed.
 
-End Fresh.
+(** At the cofibration that always holds. *)
+Theorem tm_eq_dim phi Gamma r r' (Hr : entails phi (ceq r r')) t A :
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  tm_eq phi Gamma (tm_dsubst1 r t) (tm_dsubst1 r' t) (ty_dsubst1 r A).
+Proof.
+  intros Ht; pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht (ctop :: cshift_ctx phi)
+    (cof_le_tl _ _)) as Ht'.
+  apply (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ (tm_eq_dim_cof _ _ _ _ _ _ _ Hr Ht')).
+  intros c [<- | Hc]; [apply Entailment.E_refl | now apply Entailment.E_hyp].
+Qed.
 
 (** * Inversion of typing *)
 

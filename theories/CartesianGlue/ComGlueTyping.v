@@ -30,34 +30,6 @@ Import ListNotations.
 
 (** * The incoherent composition *)
 
-(** [TypingInversion.v]'s [tm_eq_dim] for a term of a line typed under
-    a cofibration [α] of the line: under [α⟨r/z⟩] and [r = r'], its
-    instances at [r] and [r'] are equal. Under [x = r] at a fresh [x],
-    [α⟨r/z⟩] weakened is [α] at [x]. *)
-Lemma tm_eq_dim_cof phi Gamma r r' a t A :
-  entails phi (ceq r r') ->
-  has_ty (a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
-  tm_eq (csubst1 r a :: phi) Gamma (tm_dsubst1 r t) (tm_dsubst1 r' t) (ty_dsubst1 r A).
-Proof.
-  intros Hr Ht; set (phi0 := csubst1 r a :: phi).
-  assert (Hr0 : entails phi0 (ceq r r')) by (eapply entails_le; [exact Hr | apply cof_le_tl]).
-  set (psi := ceq (dvar 0) (dshift_dim r) :: cshift_ctx phi0).
-  assert (Ha : entails psi a).
-  { rewrite <- (csubst1_var0_up_shift a).
-    apply (E_transport _ _ (dshift_dim r)); [apply dim_conv_sym, E_hyp; now left |].
-    apply E_hyp; right; left; unfold cshift; now rewrite csubst_csubst1. }
-  assert (Ht' : has_ty psi (dshift_ctx Gamma) t A).
-  { apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht).
-    intros x [<- | Hx]; [exact Ha | apply E_hyp; right; right; exact Hx]. }
-  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ _ _ (fresh_r phi0 r))) as E1.
-  pose proof (tm_eq_dsubst_conv _ _ _ _ _ Ht' (fresh_unifier _ _ _ (fresh_r' _ _ _ Hr0))) as E2.
-  rewrite tm_dsubst_fresh in E1, E2.
-  pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _
-    (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ E1) E2) (dscons r dvar)) as E.
-  rewrite dshift_ctx_dsubst1, !tm_dsubst_dscons_dshift, !tm_dsubst_id in E.
-  exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ E _ (psi_at_r _ _)).
-Qed.
-
 (** The incoherent composition has the type of the composition. *)
 Lemma has_ty_icom_glue phi Gamma a T f B r r' c t b :
   kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
