@@ -34,13 +34,13 @@ Proof.
   split.
   - split; [exact (proj1 (proj1 Hu)) |]; intros delta tau rho tau' rho' Hs G G' E.
     rewrite !ty_subst_subst1, !ty_subst1_up.
-    exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ HCl Hs G G' E
+    exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ _ HCl Hs G G' E
              (if_scrut _ _ _ _ Huu _ _ _ _ _ Hs G G' E)).
   - intros delta tau rho tau' rho' Hs G G' E.
     rewrite ty_subst_subst1, ty_subst1_up; cbn [tm_subst].
     pose proof (csub_per_refl_l _ _ _ _ _ _ (proj1 (proj1 Hu) _ Hs) G G' E) as El.
     apply crefl; [exact G | | apply creg_eval, G | apply creg_eval, G' |].
-    { exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ HCl Hs G G El
+    { exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ _ HCl Hs G G El
                (if_scrut _ _ _ _ Huu _ _ _ _ _ Hs G G El)). }
     intros sigma.
     destruct (if_scrut _ _ _ _ Hu _ _ _ _ _ Hs G G' E) as (_ & _ & _ & _ & Hsame).

@@ -123,6 +123,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeSemMotive.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSubst.v` |
 | `CartesianPiSigma/NbeSemIfStage.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeSemIf.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeBeta.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `EvalStage.v` |
+| `CartesianPiSigma/NbeSemPi.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

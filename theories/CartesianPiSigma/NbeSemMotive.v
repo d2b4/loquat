@@ -1,7 +1,7 @@
-(** The motive of [if] in C1c's completeness model: its instances
-    move between a computation consed to the environment and a term
-    substituted into the motive, by related substitutions weakened on
-    one side; related substitutions at a shifted stage; and
+(** Families in C1c's completeness model, as the motive of [if] or a
+    function's codomain: their instances move between a computation
+    consed to the environment and a term substituted into the family,
+    by related substitutions weakened on one side; related substitutions at a shifted stage; and
     computations that read one normal form, or one constant, at [bool].
 
     Source: Written here, following Abel, Normalization by Evaluation:
@@ -41,17 +41,18 @@ Proof.
     intros m; apply eval_ren_sim.
 Qed.
 
-(** The lifted substitution under a computation related at [bool] to
-    the term that the other substitution conses. *)
-Lemma csub_per_up_l Gamma delta tau rho tau' rho' x s : cereg rho -> cereg rho' ->
-  csub_per Gamma delta tau rho tau' rho' -> cper TBool rho delta x (ceval s rho' delta) ->
-  csub_per (TBool :: Gamma) delta (up tau) (ccons x rho) (scons s tau') rho'.
+(** The lifted substitution under a computation related at the
+    substituted type to the term that the other substitution conses. *)
+Lemma csub_per_up_l Gamma A delta tau rho tau' rho' x s : cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' -> cper (ty_subst tau A) rho delta x (ceval s rho' delta) ->
+  csub_per (A :: Gamma) delta (up tau) (ccons x rho) (scons s tau') rho'.
 Proof.
   intros G G' H Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rs).
   assert (G1 : cereg (ccons x rho)) by (apply cereg_ccons; assumption).
   split; [exact (csub_per_wk_l _ _ _ _ _ _ _ G G' Rx H) |].
-  change (cper TBool rho delta (ceval (var 0) (ccons x rho) delta) (ceval s rho' delta)).
-  apply (cper_cle TBool rho rho delta x (ceval s rho' delta)); auto using creg_eval.
+  change (stl (up tau)) with (fun k => tm_ren S (tau k)).
+  rewrite <- ty_ren_subst; apply cper_ty_ren; [exact G1 |].
+  apply (cper_cle _ rho rho delta x (ceval s rho' delta)); auto using creg_eval.
   - split; apply cenv_le_refl.
   - apply ccof_sym, (ccof_var 0 _ _ G1).
   - split; apply cle_refl.
@@ -105,30 +106,31 @@ Qed.
 
 (** The motive under a computation consed to the environment is its
     instance at a term related to the computation. *)
-Lemma csem_motive phi Gamma C C' delta tau rho tau' rho' x s :
-  csem_ty_eq phi (TBool :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
-  csub_per Gamma delta tau rho tau' rho' -> cper TBool rho delta x (ceval s rho' delta) ->
+Lemma csem_motive phi Gamma A C C' delta tau rho tau' rho' x s :
+  csem_ty_eq phi (A :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' -> cper (ty_subst tau A) rho delta x (ceval s rho' delta) ->
   cteq (ty_subst (up tau) C) (ccons x rho) delta (ty_subst (scons s tau') C') rho' delta.
 Proof.
   intros (_ & HC) Hs G G' E Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & _).
   apply HC; [exact Hs | apply cereg_ccons; assumption | exact G' |].
-  exact (csub_per_up_l _ _ _ _ _ _ _ _ G G' E Hx).
+  exact (csub_per_up_l _ _ _ _ _ _ _ _ _ G G' E Hx).
 Qed.
 
 (** The motive under related computations consed to the environments. *)
-Lemma csem_motive_up phi Gamma C C' delta tau rho tau' rho' x x' :
-  csem_ty_eq phi (TBool :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
-  csub_per Gamma delta tau rho tau' rho' -> cper TBool rho delta x x' ->
+Lemma csem_motive_up phi Gamma A C C' delta tau rho tau' rho' x x' :
+  csem_ty_eq phi (A :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' -> cper (ty_subst tau A) rho delta x x' ->
   cteq (ty_subst (up tau) C) (ccons x rho) delta (ty_subst (up tau') C') (ccons x' rho') delta.
 Proof.
   intros (_ & HC) Hs G G' E Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rx').
   apply HC; [exact Hs | apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
-  exact (csub_per_up _ _ _ _ _ _ TBool _ _ G G' E Hx).
+  exact (csub_per_up _ _ _ _ _ _ A _ _ G G' E Hx).
 Qed.
 
-(** The motive at terms related at [bool]. *)
-Lemma csem_motive_scons phi Gamma C C' delta tau rho tau' rho' s s' :
-  csem_ty_eq phi (TBool :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
-  csub_per Gamma delta tau rho tau' rho' -> cper TBool rho delta (ceval s rho delta) (ceval s' rho' delta) ->
+(** The motive at terms related at its domain. *)
+Lemma csem_motive_scons phi Gamma A C C' delta tau rho tau' rho' s s' :
+  csem_ty_eq phi (A :: Gamma) C C' -> Instances.sat delta phi -> cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' ->
+  cper (ty_subst tau A) rho delta (ceval s rho delta) (ceval s' rho' delta) ->
   cteq (ty_subst (scons s tau) C) rho delta (ty_subst (scons s' tau') C') rho' delta.
 Proof. intros (_ & HC) Hs G G' E Hx; apply HC; [exact Hs | exact G | exact G' | split; assumption]. Qed.

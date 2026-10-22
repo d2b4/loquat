@@ -79,7 +79,7 @@ Proof.
     by exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) (comp_eq_refl _) Eb
                 (creg_shift _ _ (creg_eval _ _ _ G)) (creg_eval _ _ _ G1) H).
   split; [exact Hx |].
-  apply (csem_motive_scons phi Gamma C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
+  apply (csem_motive_scons phi Gamma TBool C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
   exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) Eb Eb
            (creg_eval _ _ _ G1) (creg_eval _ _ _ G1) H).
 Qed.
@@ -95,7 +95,7 @@ Proof.
   destruct (if_scrut_at sigma) as (Hx & _).
   destruct if_scrut as (Rb & _ & (_ & St) & _).
   pose proof (comp_eq_eval_shift (tm_subst tau u) rho delta sigma G) as Eb.
-  apply (csem_motive_scons phi Gamma C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
+  apply (csem_motive_scons phi Gamma TBool C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
   apply (cper_sym TBool _ _ TBool (cenv_shift sigma rho) (dcomp sigma delta) _ _ I).
   apply cper_bool_const; [exact Ht | exact G1 | apply creg_eval, G1 | |].
   - exact (proj1 (proj1 (proj2 (proj2 (cper_refl TBool _ _ TBool (cenv_shift sigma rho)
@@ -166,7 +166,7 @@ Proof.
                  (ceval t (cenv_shift sigma rho) (dcomp sigma delta))).
   { apply cper_bool_const; [exact Ht | exact G1 | exact Rx | apply (proj1 (proj1 (proj2 (proj2 Hxx)))) |].
     intros s; exists 0; reflexivity. }
-  pose proof (csem_motive phi Gamma C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l Hx)
+  pose proof (csem_motive phi Gamma TBool C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l Hx)
     as Tl.
   pose proof (proj2 Hv _ _ _ _ _ Hs1 G1 G1' E1) as Hd.
   rewrite ty_subst_subst1, ty_subst1_up in Hd.
@@ -180,7 +180,7 @@ Proof.
               (creg_shift _ _ (creg_eval _ _ _ G)) (creg_shift _ _ (creg_eval _ _ _ G')) Hd);
       apply comp_eq_sym, comp_eq_eval_shift; assumption. }
   exact (crb_rel _ _ _ _ _ _ _ _ Gx Gx'
-           (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G1 G1' E1 Hxx) Hd1).
+           (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G1 G1' E1 Hxx) Hd1).
 Qed.
 
 (** Where both scrutinees read the neutral [e] at the stage [σ], both
@@ -198,14 +198,14 @@ Proof.
   pose proof (cper_rnf (var 0) (cenv_ren S (cenv_shift sigma rho)) (dcomp sigma delta)) as Hv0.
   destruct (cper_reg _ _ _ _ _ Hv0) as (Rv0 & _).
   destruct (crbty_rel _ _ _ _ _ _ (cereg_ccons _ _ Rv0 G2) (cereg_ccons _ _ Rv0 G2')
-              (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G2 G2' E2 Hv0)) as (TC & HT & HT').
+              (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G2 G2' E2 Hv0)) as (TC & HT & HT').
   destruct (if_branch_rb sigma ttrue v1 v1' (or_introl (conj eq_refl (conj eq_refl eq_refl))))
     as (t1 & H1 & H1').
   destruct (if_branch_rb sigma tfalse v2 v2' (or_intror (conj eq_refl (conj eq_refl eq_refl))))
     as (t2 & H2 & H2').
-  pose proof (cteq_sym _ _ _ _ _ _ (csem_motive phi Gamma C C _ _ _ _ _ _ _
+  pose proof (cteq_sym _ _ _ _ _ _ (csem_motive phi Gamma TBool C C _ _ _ _ _ _ _
                 (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l Hx)) as Te.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ Te (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G1 G1' E1
+  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ Te (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G1 G1' E1
                 (cper_shift _ _ _ _ _ sigma G if_scrut))) as Te'.
   exists (tif TC e t1 t2); split; [intros [H | H]; discriminate |]; split.
   - exact (cneu_if _ _ _ _ _ _ _ _ _ _ _ _ _ _ G He (cnf_rnf _ _ _ Rb (proj1 Bb) Hc) HT H1 H2 Te).

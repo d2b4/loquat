@@ -234,10 +234,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemMotive.v`, `NbeSemIfStage.v` and `NbeSemIf.v` the rules
   `E_if`, `E_if_true` and `E_if_false` (the computation rules by
   `ccof`, since a constant scrutinee makes the fuel uniform in the
-  stage). Left to do: the rest of
-  the fundamental lemma by groups of rules, (r6) Π, (r7) Σ,
+  stage); (r6) `NbeBeta.v` and `NbeSemPi.v` the rules of Π. Left to
+  do: the rest of the fundamental lemma by groups of rules, (r7) Σ,
   (r8) paths, (r9) the other cofibration rules, coercion and
-  composition; then (r10) soundness and the decision. Why closed under
+  composition; then (r10) soundness and the decision. The semantic
+  rule of application asks the family's validity in the context
+  extended by the domain, which `E_app` does not give and `Π`'s
+  validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
+  under the argument consed to `ρ` is the substitution lemma the
+  closed judgments avoid); the second projection will ask the same.
+  (r10) must supply it, by a typing whose rules carry these
+  premises, equivalent to `Typing.v`'s by presupposition, or by
+  induction on a measure that covers the presupposed derivations. Why closed under
   substitution: relating evaluation of a substituted term to
   evaluation under the evaluated substitution looks hard with fuel (a
   closure built at fuel `m` holds the substitution's values at `m`,
