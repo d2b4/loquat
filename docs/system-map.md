@@ -554,16 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c derives right reflexivity inline four times: from `cteq X E D
-  X' E' D'` and `cper X E D c c'`, `cper X E D c' c'` (and its move to
-  `X' E' D'`) is built as `cper_trans` of `cper_sym` in
-  `NbeKanSigma.v`'s `sigma_fill_refl_r`, `NbeKanPiBody.v`'s
-  `pi_fill_refl_r`, and `NbeKanPi.v`'s `pi_arg_tube` and
-  `pi_arg_base`; `NbeCtx.v` states only the left `cper_refl`. Fixing
-  it states `cper_refl_r` (and the moved form) beside `cper_refl`,
-  uses it at the four places, and greps C1b's files for the same
-  pattern; the induction over lines (r9c-6) and the rules at every
-  type relate fillers to themselves on each side again.
 - C1c moves a family between arguments related to a common one inline:
   `NbeKanPi.v`'s `pi_fam_move` states it for Π's family, while
   `NbeKanPiBody.v`'s `pi_to_line` and `pi_to_fam` build the same

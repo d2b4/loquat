@@ -42,6 +42,10 @@ Corollary cper_refl A rho delta A' rho' delta' c c' :
   cteq A rho delta A' rho' delta' -> cper A rho delta c c' -> cper A rho delta c c.
 Proof. intros H; apply (claws_refl _ _ _ _ _ _ _ c' (cteq_claws _ _ _ _ _ _ H)). Qed.
 
+Corollary cper_refl_r A rho delta A' rho' delta' c c' :
+  cteq A rho delta A' rho' delta' -> cper A rho delta c c' -> cper A rho delta c' c'.
+Proof. intros H P; exact (cper_trans _ _ _ _ _ _ _ _ _ H (cper_sym _ _ _ _ _ _ _ _ H P) P). Qed.
+
 (** * Equality of type closures *)
 
 Corollary cteq_refl A rho delta A' rho' delta' :

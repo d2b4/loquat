@@ -206,7 +206,7 @@ Proof.
     G1 G (ceenv_shift_id _ G) Q) in T;
     [| apply comp_eq_eval; [apply ceenv_shift_id, G | exact Q]
      | apply comp_eq_eval; [apply ceenv_shift_id, G' | exact Q] | apply creg_eval, G | apply creg_eval, G'].
-  pose proof (cper_trans _ _ _ _ _ _ _ _ _ pi_cteq_y (cper_sym _ _ _ _ _ _ _ _ pi_cteq_y T) T) as T'.
+  pose proof (cper_refl_r _ _ _ _ _ _ _ _ pi_cteq_y T) as T'.
   (* the other side's filler at the target is its argument *)
   assert (RF : creg (ceval F' (ccons e' (Ex' xi sigma)) (dscons y0 D0))) by apply creg_eval, Ge'.
   pose proof (pi_at_target xi sigma e e' _ (ceval F' (ccons e' (Ex' xi sigma)) (dscons y0 D0)) He
@@ -243,7 +243,7 @@ Proof.
   pose proof (P2F _ _ (K Hr0)) as P1.
   (* the base, related to itself at Π at the target *)
   pose proof Hb as Hb0; rewrite Hr in Hb0.
-  pose proof (cper_trans _ _ _ _ _ _ _ _ _ pi_cteq_y (cper_sym _ _ _ _ _ _ _ _ pi_cteq_y Hb0) Hb0) as T'.
+  pose proof (cper_refl_r _ _ _ _ _ _ _ _ pi_cteq_y Hb0) as T'.
   (* the other side's coercion along the trivial direction is its argument *)
   assert (Eq1 : dsubst (dcomp dvar D0) r1 = y0)
     by (unfold y0, D0; rewrite !dsubst_dcomp, dsubst_id, <- Er, Hr; reflexivity).

@@ -116,9 +116,8 @@ Lemma sigma_fill_refl_r sigma x :
   let E := cenv_shift sigma rho' in let D := dscons x (dcomp sigma delta) in
   cper A' E D (ceval F' E D) (ceval F' E D).
 Proof.
-  pose proof (proj1 (FK sigma x)) as P; cbv zeta in P |- *.
-  pose proof (cper_sym _ _ _ _ _ _ _ _ (sigma_line_fst sigma x) P) as S.
-  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (sigma_line_fst sigma x)) (cper_trans _ _ _ _ _ _ _ _ _ (sigma_line_fst sigma x) S P)).
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (sigma_line_fst sigma x))
+    (cper_refl_r _ _ _ _ _ _ _ _ (sigma_line_fst sigma x) (proj1 (FK sigma x)))).
 Qed.
 
 Lemma sigma_line_snd sigma x : cteq (ty_subst1 F B) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))

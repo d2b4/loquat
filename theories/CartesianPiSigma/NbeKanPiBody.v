@@ -143,10 +143,8 @@ Lemma pi_fill_refl_r s x :
   let E := Es' s in let D := dscons x (dcomp s D0) in
   cper (ty_ren S A') E D (ceval F' E D) (ceval F' E D).
 Proof.
-  pose proof (proj1 (FK s x)) as P; cbv zeta in P |- *.
-  pose proof (cper_sym _ _ _ _ _ _ _ _ (pi_line_dom_ren s x) P) as S.
   exact (proj1 (cper_teq _ _ _ _ _ _ _ _ (pi_line_dom_ren s x))
-    (cper_trans _ _ _ _ _ _ _ _ _ (pi_line_dom_ren s x) S P)).
+    (cper_refl_r _ _ _ _ _ _ _ _ (pi_line_dom_ren s x) (proj1 (FK s x)))).
 Qed.
 
 (** The line of the body, [B[F/x]], against the other side's. *)
