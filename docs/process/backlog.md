@@ -385,10 +385,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and glued at its type's instance) and `GluingFundamental.v` the
   lemma at each of them (`glue_fundamental`), the type of a `wf_ty`
   valid there (`gkv`), which `T_com` reads for its line; at the
-  identity, the glued judgments (`glued_has_ty_of`). Next, (g6b):
-  soundness of `norm` at the environment of reflected variables and
-  the decision without hypotheses, as C1b's `Decision.v`; then the
-  decision under cofibration hypotheses and the checker. The clauses at Π
+  identity, the glued judgments (`glued_has_ty_of`). (g6b, 2026-10-22)
+  `Decision.v` soundness of `norm` at every fuel that returns a normal
+  form, and the decision of equality without hypotheses, searching
+  the fuels (Stdlib's `ConstructiveEpsilon`); Dec is partial. Next:
+  the decision under cofibration hypotheses, face by face, as C1b's
+  `FaceDecision.v`, then the checker, as C1b's `Checker*.v`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

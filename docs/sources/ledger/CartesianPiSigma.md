@@ -178,6 +178,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingCom.v` | written | C1b's `GluingCom.v` (`rglue_com`, by induction on the line) and C1c's `NbeKanLineAll.v` (induction on the size of the line), stated on the glued judgments at every valid line; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingSubst.v` | written | C1c's `OpenSubst.v` (`osub`, computable substitutions), stated for the glued judgments with substitutions of dimensions; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingFundamental.v` | written | C1b's `GluingFundamental.v` (`glue_fundamental`) and C1c's `OpenFundamental.v` (motives at every computable substitution), with the type's validity (`gkv`) in the motive; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
+| `CartesianPiSigma/SyntaxDec.v` | written | C1b's `SyntaxDec.v` |
+| `CartesianPiSigma/Decision.v` | written | C1b's `Decision.v` and `GluingFundamental.v` (`glue_env_env`), with a search for a sufficient fuel; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.5, p. 36, published version; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

@@ -104,7 +104,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/CheckerSound.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
 | `CartesianPaths/CheckerComplete.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
 | `CartesianPaths/CheckerDecision.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
-| `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v` |
+| `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v`; `dim_dec` and `cof_dec` moved to CartesianInterval's `SyntaxDec.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,
    Coquand, Huber and Mörtberg, so that judgmental equality can be

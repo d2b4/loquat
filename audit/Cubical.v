@@ -583,3 +583,13 @@ Print Assumptions Loquat.CartesianPiSigma.GluingCom.glued_com_rule_all.
 Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glue_fundamental.
 Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glued_wf_ty_of.
 Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glued_has_ty_of.
+
+From Loquat.CartesianPiSigma Require Decision.
+
+Print Assumptions Loquat.CartesianPiSigma.Decision.glue_env_env.
+Print Assumptions Loquat.CartesianPiSigma.Decision.norm_sound.
+Print Assumptions Loquat.CartesianPiSigma.Decision.normty_sound.
+Print Assumptions Loquat.CartesianPiSigma.Decision.tm_eq_norm.
+Print Assumptions Loquat.CartesianPiSigma.Decision.ty_eq_normty.
+Print Assumptions Loquat.CartesianPiSigma.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianPiSigma.Decision.ty_eq_dec.
