@@ -119,12 +119,6 @@ Qed.
 Definition ckva (phi : list cof) (Gamma : list ty) (A A' : ty) : Prop :=
   entails phi cbot \/ ckv phi Gamma A A'.
 
-Lemma ckva_l phi Gamma A A' : ckva phi Gamma A A' -> ckv phi Gamma A A.
-Proof. intros [H | H]; [exact (ckv_absurd_self _ _ _ H) | exact (ckv_l _ _ _ _ H)]. Qed.
-
-Lemma ckva_r phi Gamma A A' : ckva phi Gamma A A' -> ckv phi Gamma A' A'.
-Proof. intros [H | H]; [exact (ckv_absurd_self _ _ _ H) | exact (ckv_r _ _ _ _ H)]. Qed.
-
 Lemma ckva_sym phi Gamma A A' : ckva phi Gamma A A' -> ckva phi Gamma A' A.
 Proof. intros [H | H]; [left; exact H | right; exact (ckv_sym _ _ _ _ H)]. Qed.
 

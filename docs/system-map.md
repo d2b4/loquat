@@ -553,7 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's `NbeValid.v` declares `ckva_l` and `ckva_r` (each side of a
-  valid-or-absurd pair of types is valid alone), and nothing uses them;
-  they are not headline theorems. The fix deletes them.
