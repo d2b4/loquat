@@ -262,9 +262,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `com_pi` under it (`cper_l_app_com_pi`, `cper_r_app_com_pi`), the
   domain and family of the line at a renaming and stage
   (`cteq_pi_line_dom`, `cteq_pi_line_fam`), and the coercion's filler
-  (`fill_coe_kan`); left: the body's premises (the tube and base
-  applied to the filler and the coercion, by `cteq_pi_line_fam` and the
-  family's instance) and its conclusions read back at the argument;
+  (`fill_coe_kan`); (r9c-5b-1) `NbeKanPiBody.v` the body's premises
+  (its line `B[F/x]`, the base applied to the coercion of the argument
+  and the tube to the filler, and their agreement), its conclusions
+  from the predicate at `B[F/x]`, and the body related at the family
+  (`pi_body`); left (r9c-5b-2): the conclusions read back at the
+  argument by `cper_l_app_com_pi` and `cper_r_app_com_pi`, and
+  `ckan_at_pi`;
   (r9c-6) every type, by induction on the size of the line at
   judgment level: for a line valid in a context `Δ` and substitutions
   related at `Δ` at every point of the line (they may vary along it,
@@ -309,4 +313,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   it is defined; whether a computation is ever defined is not
   decidable. Why one-sided: a neutral path's endpoint is read at the
   neutral's own closure, stage by stage, and only a fixed related side
-  keeps the second projection's family coherent across stages.
+  keeps the second projection's family coherent across stages.- 2026-10-22: pitfall. In C1c, an `ltac:(… cregs)` argument of an
+  `apply (lemma … ltac:(…)) in H` runs before the lemma's target
+  computation is known, so `cregs` (`NbePerShift.v`) works on an evar
+  goal and grows without bound: the build was killed by its memory
+  cap, and coq-lsp ran out of memory on the file. Give the target
+  explicitly, or rewrite the goal with `eapply` and solve the `creg`
+  goal after the `comp_eq` goal has fixed it.

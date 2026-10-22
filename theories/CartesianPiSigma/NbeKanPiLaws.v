@@ -160,8 +160,9 @@ Qed.
 
 (** The filler of the coercion of an argument, at each point of the
     line, from the predicate at the domain weakened past the argument
-    and the filler's dimension. *)
-Lemma fill_coe_kan r' xi sigma e e' :
+    and the filler's dimension, the right side's from its own
+    direction [r1'], equal to [r'] at the stage. *)
+Lemma fill_coe_kan r' r1' xi sigma e e' : dsubst delta r' = dsubst delta r1' ->
   let Ex := cenv_ren xi (cenv_shift sigma rho) in
   let Ex' := cenv_ren xi (cenv_shift sigma rho') in
   cper A Ex (dcomp sigma (dscons (dsubst delta r') delta)) e e' ->
@@ -172,12 +173,12 @@ Lemma fill_coe_kan r' xi sigma e e' :
   let E := cenv_shift sigma2 (ccons e Ex) in
   let D := dscons y (dcomp sigma2 (dcomp sigma delta)) in
   cper (ty_ren S A) E D (ceval (fill (ty_ren S A) r' cbot abort (var 0)) E D)
-    (ceval (fill (ty_ren S A') r' cbot abort (var 0)) (cenv_shift sigma2 (ccons e' Ex')) D) /\
+    (ceval (fill (ty_ren S A') r1' cbot abort (var 0)) (cenv_shift sigma2 (ccons e' Ex')) D) /\
   (dsubst (dcomp sigma2 (dcomp sigma delta)) r' = y ->
    cper (ty_ren S A) E D (ceval (fill (ty_ren S A) r' cbot abort (var 0)) E D)
      (comp_shift sigma2 (ceval (var 0) (ccons e' Ex') (dcomp sigma delta)))).
 Proof.
-  intros Ex Ex' He Kf sigma2 y E D.
+  intros Er' Ex Ex' He Kf sigma2 y E D.
   destruct (cper_reg _ _ _ _ _ He) as (Re & Re').
   assert (Gx : cereg Ex) by (unfold Ex; cregs).
   assert (Gx' : cereg Ex') by (unfold Ex'; cregs).
@@ -197,8 +198,9 @@ Proof.
     apply (cper_r_ccof _ _ _ _ e' _ Gx (creg_eval _ _ _ Ga') (ccof_sym _ _ (ccof_var 0 _ (dcomp sigma delta) Ga'))).
     refine (cper_ext _ _ _ _ _ _ _ _ _ Gx Gx (ceenv_refl _) _ (comp_eq_refl _) (comp_eq_refl _) Re Re' He).
     intros [| n]; [symmetry; apply dsubst_dcomp | reflexivity]. }
-  pose proof (fill_kan (ty_ren S A) (ty_ren S A') r' r' cbot cbot abort abort (var 0) (var 0)
-    (ccons e Ex) (ccons e' Ex') (dcomp sigma delta) Ga Ga' eq_refl (fun _ => iff_refl _) HLa Hba
+  pose proof (fill_kan (ty_ren S A) (ty_ren S A') r' r1' cbot cbot abort abort (var 0) (var 0)
+    (ccons e Ex) (ccons e' Ex') (dcomp sigma delta) Ga Ga'
+    ltac:(rewrite !dsubst_dcomp, Er'; reflexivity) (fun _ => iff_refl _) HLa Hba
     (fun s x H => False_rect _ (sat_cbot_any _ H)) (fun s H => False_rect _ (sat_cbot_any _ H)) Kf sigma2 y) as P; cbv zeta in P.
   split; [exact (proj1 P) | exact (proj2 (proj2 P))].
 Qed.
