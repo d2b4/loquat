@@ -172,6 +172,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
+- 2026-10-21: citation to correct. The headers of C1c's
+  `NbeSemPi.v`, `NbeSemSigma.v`, `NbeNeIf.v`, `NbeSemIfStage.v` and
+  `NbeSemIf.v`, and their rows in `docs/sources/ledger/CartesianPiSigma.md`,
+  cite Abel's habilitation thesis "§4.5 (p. 47)" for semantic typing
+  justifying the typing rules; the thesis's PDF (page 47 as printed)
+  puts that sentence at the end of §4.4, before §4.5's heading, which
+  is about candidate spaces. Check each file's use and cite §4.4, p. 47
+  where it is that sentence.
 - 2026-10-21: tool defect. Rendering a PDF page with the editor's file
   reader fails, since `pdftoppm` is not installed on this machine, and
   `pdftotext` is missing too; a session renders pages with Python's
@@ -210,9 +218,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `E_if`, `E_if_true` and `E_if_false` (the computation rules by
   `ccof`, since a constant scrutinee makes the fuel uniform in the
   stage); (r6) `NbeBeta.v` and `NbeSemPi.v` the rules of Π; (r7)
-  `NbeSemSigma.v` those of Σ. Left to do: the rest of the fundamental
-  lemma by groups of rules, (r8) paths, (r9) the other cofibration rules, coercion and
-  composition; then (r10) soundness and the decision. The semantic
+  `NbeSemSigma.v` those of Σ; (r8a) `NbeSemPath.v` path formation,
+  application at a dimension and the endpoint equations. Left to do:
+  the rest of the fundamental lemma by groups of rules, (r8b) `plam`
+  congruence, path β and η, (r9) the other cofibration rules, coercion
+  and composition; then (r10) soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`

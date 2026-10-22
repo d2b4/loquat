@@ -341,7 +341,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   NbeRegular NbePerExt NbePerShift NbePerRen
   NbeCofinal NbeGlue NbeGlueBool NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
   NbeReify NbeSemJudg NbeSemForm NbeSimClo NbeSim NbeSubst NbeSemVar
-  NbeSemIf NbeBeta NbeSemPi NbeSemSigma.
+  NbeSemIf NbeBeta NbeSemPi NbeSemSigma NbeSemPath.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
