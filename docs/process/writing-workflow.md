@@ -44,3 +44,7 @@ next session starts from the stuck point: keep its `Admitted` with the
 marker and what was tried, add a line to [backlog.md](backlog.md), and
 leave the theorem out of the audit
 ([`../standards/proofs.md`](../standards/proofs.md)).
+
+A trap met on the way, in a tactic, a tool or a model's definitions,
+gets a dated line in [pitfalls.md](pitfalls.md); a defect in a script
+or tool gets one in [backlog.md](backlog.md).

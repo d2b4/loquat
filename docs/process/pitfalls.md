@@ -1,0 +1,68 @@
+# Pitfalls
+
+Dated lines for traps met while writing proofs or running tools, so
+that a later session avoids them. They are grouped by tool or subject.
+A pitfall goes here, not in [backlog.md](backlog.md), which holds work,
+blocked items, decisions and defects in scripts or tools (owner
+decision of 2026-10-21). A pitfall that holds for the whole repository
+also goes into its standards.
+
+## Rocq tactics
+
+- 2026-10-21, in C1c's `Fuel.v`. `erewrite (L _ _ E)` whose
+  placeholders are proofs leaves them shelved, and the bullets after
+  it then miscount; write `unshelve erewrite`, whose shelved goals
+  come first. And `apply L, H` fails when `L`'s premise is a
+  definition that unfolds to a `forall` (`seq`, `env_le`): Rocq tries
+  to unify `H`'s conclusion with the unfolded body; write
+  `apply L; exact H`.
+- 2026-10-21, in C1c's `EvalSimilar.v` and `Computations.v`. `simpl`
+  unfolds a relation defined by `Fixpoint` on its first reading
+  (`rsim`, `rle`) once that reading is a constructor, so
+  `apply rsim_refl` then fails on the equation left; a local
+  `first [apply rsim_refl | reflexivity]` covers both. In
+  `t1; t2; [a | b]` the selector counts every goal that `t1; t2`
+  leaves, not those of `t2` on one goal; parenthesize `(t2; [a | b])`.
+  And `ltac:(lia)` as an argument runs before the placeholders around
+  it are unified, so give the bound it proves explicitly.
+- 2026-10-21, in C1c's `NbePer.v`. `apply H, P` where `H` concludes a
+  conjunction (as `claws`, an iff and two laws) tries each conjunct in
+  turn and may take one whose conclusion unifies but whose premise is
+  not `P`; the error then names the later step. Name the conjunct:
+  `apply (proj1 (H x)), P`.
+- 2026-10-21, in C1c's `NbeSemForm.v`. `apply IH` fails to unify a
+  goal `cenv_per Γ δ (ctl (cenv_shift τ ρ)) …` with the conclusion
+  `cenv_per Γ δ (cenv_shift τ (ctl ρ)) …`, though the two are
+  convertible through the `Fixpoint`; `exact (IH _ _ G H)` succeeds.
+- 2026-10-21, in C1c's `NbeSemIfStage.v`. `repeat split` on a goal
+  with `cereg` conjuncts splits them down to `cmono` goals; split
+  explicitly.
+
+## Exports and shadowing
+
+- 2026-10-21. A C1a file that C1b's or C1c's files export
+  (`Instances.v`, `Unifiers.v`) must `Import`, not `Export`, C1a's
+  `Stability`, `Decision` or `Semantics`, and be exported after the
+  system's own modules: re-exported, C1a's `Entailment.E_refl` shadows
+  the system's `E_refl`, and `Semantics.sat` the satisfaction of
+  `Instances.sat`, and every later proof that names them breaks.
+
+## Grep and tooling
+
+- 2026-10-21. On this machine the shell's `grep` wraps ugrep, and
+  `grep -rn NAME --include=*.v .` run from `theories/` missed three of
+  six files using a lemma about to be deleted; the build found them.
+  Before deleting or renaming a declaration, list its uses with
+  `git grep -lw NAME -- theories audit`.
+- 2026-10-21, in C1c's `NbeSemForm.v`. A lemma name already used in
+  another file of the system (`sat_cbot`, in `ModelReduction.v`)
+  fails `make verify`'s standards check; grep the system's directory
+  before naming.
+
+## C1c's evaluation model
+
+- 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
+  `vshift τ v σ` is `v (dcomp σ τ)`, so an eliminator evaluated at the
+  stage `σ` reads its scrutinee at `dcomp dvar σ`, not at `σ`; compare
+  readings at pointwise equal stages by `rrel_req` on a regular
+  computation, not by `rle`.

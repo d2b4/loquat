@@ -16,4 +16,5 @@ and what each step leaves behind.
 
 Open work is the map's `absent` cells and the dated lines in
 [backlog.md](backlog.md). The standards and this directory say how to
-do work, not which work to do.
+do work, not which work to do. Traps met in proofs and tools are
+dated lines in [pitfalls.md](pitfalls.md).
