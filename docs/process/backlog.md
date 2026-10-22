@@ -240,16 +240,6 @@ of 2026-10-20).
   succeeds. And a lemma name already used in another file of the
   system (`sat_cbot`, in `ModelReduction.v`) fails `make verify`'s
   standards check; grep the system's directory before naming.
-- 2026-10-21: design note for C1c's (r5). The semantic rules of
-  variables need `cper` at `ty_ren S A`, and the path endpoints there
-  compare `ceval (tm_ren ξ a)` with `ceval a` under the environment
-  read through `ξ`, which `Similarity.v` relates only up to `rsim`.
-  `rsim` picks its renaming per reading, so a neutral read at
-  different fuels may carry different renamings, and an environment
-  relation with one renaming for every fuel does not follow; a route
-  must fix that first (for example a similarity indexed by one
-  renaming and one substitution of dimensions, or a lemma that `cteq`
-  depends on an environment only at the free variables of the type).
 - 2026-10-21: C1c's Dec goes through a redesign of the completeness
   relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
   another session working for the owner). Landed: (r1), (r2), and
@@ -265,15 +255,31 @@ of 2026-10-20).
   hypotheses, the environment of a context, and completeness from
   semantic equality; (r5a) `NbeSemForm.v` the rules of contexts, of
   `bool`'s formation and constants, of Π and Σ formation, and of
-  absurd and split hypotheses. Left to do: the rest of the fundamental
-  lemma by groups of rules, (r5) variables and `if`, (r6) Π, (r7) Σ,
-  (r8) paths, (r9) the other cofibration rules, coercion and
-  composition; then (r10) soundness and the decision. (r5) needs first `cper` and `cteq` at a
-  renamed type (the variable rule's `ty_ren S A`), and the rules with
-  `ty_subst1` and β need evaluation of a substituted term related to
-  evaluation under the evaluated substitution: no file has either, and
-  `Similarity.v`'s relation covers renaming of closures, not
-  substitution of terms. Why
+  absurd and split hypotheses; (r5b) `NbeSim.v` the invariance of
+  `cper` and `cteq` under similarity of closures and computations, with
+  witnesses fuel by fuel, and `NbeSemVar.v` the rule of variables.
+  Left to do: the rest of the fundamental lemma by groups of rules,
+  (r5c) `if`, (r6) Π, (r7) Σ, (r8) paths, (r9) the other cofibration
+  rules, coercion and composition; then (r10) soundness and the
+  decision. The rules with `ty_subst1` and β (from (r5c) on) need
+  evaluation of a substituted term related to evaluation under the
+  evaluated substitution: no file has it, and `Similarity.v`'s
+  relation covers renaming of closures, not substitution of terms.
+- 2026-10-21: design note for C1c's (r5c). Relating evaluation of a
+  substituted term to evaluation under the evaluated substitution
+  looks hard with fuel: a closure built at fuel `m` holds the
+  substitution's values at `m`, while the substituted closure
+  evaluates them later with other fuel, so neither reading is below
+  the other. A route that avoids it: semantic judgments closed under
+  substitution, as LogRel-Coq's validity is, relating `t[σ]` under `ρ`
+  to `t[σ']` under `ρ'` at `A[σ]` under `ρ`, for pairs `(σ, ρ)` and
+  `(σ', ρ')` related at the context. The motive premise of `if` then
+  relates `C[up σ]` under `b :: ρ` to `C[u[σ] · σ]` under `ρ`, and the
+  body premise of β gives `t[up σ]` against `t[u[σ] · σ]` likewise;
+  `up σ` needs evaluation of renamed terms (`EvalSimilar.v`) and
+  `NbeSim.v`. It changes the judgments of `NbeSemJudg.v`, and so
+  `NbeSemForm.v` and `NbeSemVar.v`; completeness takes `σ` the
+  identity. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not

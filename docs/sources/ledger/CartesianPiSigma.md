@@ -113,6 +113,9 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeReify.v` | written | Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianPiSigma/NbeSemJudg.v` | written | Abel, habilitation thesis, §4.4 (p. 46), §4.5 (p. 48) |
 | `CartesianPiSigma/NbeSemForm.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianPiSigma/NbeSimClo.v` | written | C1c's `Similarity.v` |
+| `CartesianPiSigma/NbeSim.v` | written | C1c's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianPiSigma/NbeSemVar.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
