@@ -108,6 +108,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeGlueSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeNeApp.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
 | `CartesianPiSigma/NbeGluePi.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeNePath.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
+| `CartesianPiSigma/NbeGluePath.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
