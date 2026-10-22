@@ -397,7 +397,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   decider that carries its typings, for terms whose `lam`, `pair`,
   `abort` and `tsplit` stand in checking positions, split as (k1)
   inversion of typing, (k2) the decider, (k3) the decision without
-  preconditions. (k1, 2026-10-22) `Inversion.v`. The clauses at Π
+  preconditions. (k1, 2026-10-22) `Inversion.v`. (k2, 2026-10-22)
+  `CheckerCases.v`, `CheckerRules.v` and `Checker.v` (`form`, `tc`). The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

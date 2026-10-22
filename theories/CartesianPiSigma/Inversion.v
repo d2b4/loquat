@@ -69,25 +69,6 @@ Definition typed_as (phi : list cof) (Gamma : list ty) (t : tm) (X : ty) : Prop 
       tm_eq (b :: a :: phi) Gamma t u X
   end.
 
-Lemma typed_as_has_ty phi Gamma t X : typed_as phi Gamma t X -> has_ty phi Gamma t X.
-Proof.
-  destruct t; cbn.
-  - intros [HG Hn]; now apply T_var.
-  - intros [HG ->]; now apply T_true.
-  - intros [HG ->]; now apply T_false.
-  - intros (HC & Hu & H1 & H2 & ->); now apply T_if.
-  - intros (A & B & -> & HA & Ht); now apply T_lam.
-  - intros (A & B & Ht & Hu & ->); eapply T_app; eassumption.
-  - intros (A & B & -> & HA & HB & Hu & Hv); now apply T_pair.
-  - intros (B & Ht); eapply T_fst; exact Ht.
-  - intros (A & B & Ht & ->); eapply T_snd; exact Ht.
-  - intros (A & a0 & a1 & -> & Ht & H0 & H1); now apply T_plam.
-  - intros (A & a0 & a1 & Ht & ->); eapply T_papp; exact Ht.
-  - intros [Hk ->]; now apply has_ty_kan.
-  - intros [Hbot HX]; now apply T_abort.
-  - intros (Hab & HX & Ht & Hu & Htu); now apply T_split.
-Qed.
-
 Theorem has_ty_inv phi Gamma t B :
   has_ty phi Gamma t B -> exists X, typed_as phi Gamma t X /\ ty_eq phi Gamma X B.
 Proof.
