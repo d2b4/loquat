@@ -2,7 +2,7 @@
     cofibrations: a judgment made under [φ] holds under any [ψ] that
     entails every cofibration of [φ]. Weakening, exchange and
     contraction of cofibrations, and the cut of an entailed one, are
-    instances.
+    instances. Two terms equal on each side of a disjunction are equal.
 
     Source: Written here, following the admissible weakening, exchange
     and substitution for cofibrations of Angiuli, Brunerie, Coquand,
@@ -72,4 +72,19 @@ Corollary has_ty_cof_cut phi a Gamma t A :
 Proof.
   intros Ha H; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H).
   intros c [<- | Hc]; [exact Ha | now apply E_hyp].
+Qed.
+
+(** Two terms equal on each side of a disjunction are equal. *)
+Lemma tm_eq_or phi Gamma a b t u A :
+  entails phi (cor a b) -> wf_ty phi Gamma A ->
+  has_ty phi Gamma t A -> has_ty phi Gamma u A ->
+  tm_eq (a :: phi) Gamma t u A -> tm_eq (b :: phi) Gamma t u A ->
+  tm_eq phi Gamma t u A.
+Proof.
+  intros Hab HA Ht Hu Ha Hb.
+  apply (E_trans _ _ _ (tsplit a t b t)); [now apply E_split_eta |].
+  apply (E_trans _ _ _ (tsplit a u b u)); [| apply E_sym; now apply E_split_eta].
+  apply E_split; auto using E_hyp, in_eq.
+  apply T_split; auto using has_ty_cof_weaken.
+  apply Typing.E_refl; auto using has_ty_cof_weaken.
 Qed.

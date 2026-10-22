@@ -394,8 +394,9 @@ identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTypin
 # C1b and C1c, top level (1): C1c's terms add Π and Σ to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C1c's KanSystems and DimConv.
 identical theories/CartesianPaths/KanTyping.v theories/CartesianPiSigma/KanTyping.v  imports C1c's KanSystems and DimConv
 
-# C1c and C2, top level (4): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
+# C1c and C2, top level (5): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C2's SubstLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
+identical theories/CartesianGlue/CtxConv.v theories/CartesianPiSigma/CtxConv.v  imports C2's DimConv, Substitution and CofStability

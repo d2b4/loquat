@@ -24,7 +24,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1c's `ContextLaws.v` |
 | `CartesianGlue/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1c's `Induction.v` |
 | `CartesianGlue/ComGlueLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449); C1c's `Induction.v`, the laws of `com_pi` |
-| `CartesianGlue/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1c's `CofStability.v` |
+| `CartesianGlue/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1c's `CofStability.v`, with C1c's `Injectivity.tm_eq_or` |
 | `CartesianGlue/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1c's `DimStability.v` |
 | `CartesianGlue/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Renaming.v` |
 | `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
@@ -44,6 +44,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Functionality.v` |
 | `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1c's `OpenSubst.v` |
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
+| `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v` |
+| `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
