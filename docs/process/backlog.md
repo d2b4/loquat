@@ -288,16 +288,22 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `E_com_tube` at every line, the line with `ckv` as a premise, which
   (r10) must supply from typing at every substitution of dimensions
   (`judg_dsubst`); (r9c-8, 2026-10-22) `NbeSemComTypes.v`
-  `E_com_pi`, `E_com_sigma` and `E_com_path`, likewise; left: (r10)
+  `E_com_pi`, `E_com_sigma` and `E_com_path`, likewise; (r10a,
+  2026-10-22) `NbeValidSubst.v` `ckv` under substitutions semantic at
+  every substitution of dimensions, and `NbeValid.v` its laws under
+  absurd and split hypotheses, symmetry, transitivity and formation,
+  with `ckva` (absurd hypotheses or `ckv`) for equalities of types;
+  left: (r10b) the fundamental lemma, (r10c) completeness, then
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
   under the argument consed to `ρ` is the substitution lemma the
   closed judgments avoid); the second projection asks the same.
-  (r10) must supply it, by a typing whose rules carry these
-  premises, equivalent to `Typing.v`'s by presupposition, or by
-  induction on a measure that covers the presupposed derivations. Why closed under
+  (r10) supplies it from motives that hold at every substitution of
+  dimensions and give each judgment's type `ckv`, whose cases at Π and
+  Σ carry the family (decided 2026-10-22 by (r10a), over a second
+  typing or a measure on derivations). Why closed under
   substitution: relating evaluation of a substituted term to
   evaluation under the evaluated substitution looks hard with fuel (a
   closure built at fuel `m` holds the substitution's values at `m`,
@@ -325,7 +331,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   it is defined; whether a computation is ever defined is not
   decidable. Why one-sided: a neutral path's endpoint is read at the
   neutral's own closure, stage by stage, and only a fixed related side
-  keeps the second projection's family coherent across stages.- 2026-10-22: pitfall. In C1c, an `ltac:(… cregs)` argument of an
+  keeps the second projection's family coherent across stages.
+- 2026-10-22: pitfall. In C1c, an `ltac:(… cregs)` argument of an
   `apply (lemma … ltac:(…)) in H` runs before the lemma's target
   computation is known, so `cregs` (`NbePerShift.v`) works on an evar
   goal and grows without bound: the build was killed by its memory
