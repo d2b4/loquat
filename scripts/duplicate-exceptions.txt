@@ -452,10 +452,12 @@ identical theories/CartesianCircle/OpenIntro.v theories/CartesianPiSigma/OpenInt
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv
 
-# C3 and C4, top level (6): C4's terms add the universes and their codes to C3's (systems-and-layers.md); these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences and ComLaws. C2's and C1c's copies are listed above with C3's.
+# C3 and C4, top level (8): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution and CofStability, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianUniverses/ContextLaws.v  imports C4's SubstLaws
 identical theories/CartesianCircle/Equivalences.v theories/CartesianUniverses/Equivalences.v  imports C4's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianUniverses/ComGlue.v  imports C4's Equivalences
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianUniverses/ComGlueLaws.v  imports C4's ComLaws
+identical theories/CartesianCircle/CtxConv.v theories/CartesianUniverses/CtxConv.v  imports C4's DimConv, Substitution and CofStability
+identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v  imports C4's Substitution

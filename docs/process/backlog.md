@@ -366,10 +366,23 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   decision of equality meet Glue types as C2's do, and wait on the
   owner's answers to the design questions of 2026-10-22 for C2's Cons
   part (c3d) and C2's Dec, above.
-- 2026-10-22: for C4's Norm, found writing its Spec: the typing of
-  the right side `com_u` of the composition in `TU l` (`ComU.v`) needs
-  the identity equivalence typed at any type (`IdentityEquiv.v`), which
-  C3 types only at bool (`IdentityFibers.v`), and the typing of the
-  coercion of its proof along a line of `is_equiv`. C4's Stab did not
-  need it (2026-10-22), since `E_com_U` types only its left side; C3
-  types the right sides of `com` with its presupposition, toward Norm.
+- 2026-10-22: plan for C4's Norm, split into parts that each leave
+  `make verify` green, after C3's: (n1) context conversion, equal types
+  of equivalences and the identity equivalence typed at any type
+  (`CtxConv.v`, `EquivTyping.v`, `IdentitySquare.v`,
+  `IdentityTyping.v`), landed 2026-10-22; (n2) the typing of the right
+  side `com_u` of the composition in `TU l` (`ComU.v`), whose
+  remaining piece is the coercion of the identity's proof along the
+  line of `is_equiv`, with C3's typing of Kan systems and of the other
+  right sides of `com`, and presupposition; (n3) normal forms and the
+  computability of open terms, with clauses at `TU l` and `TEl a`;
+  (n4) the fundamental lemma and normalization. Open question for
+  (n2): C3's `Injectivity.v` inverts equalities of types syntactically
+  (its `head_eq`), and its Kan systems, Glue and Π/Σ typing import it;
+  in C4 `TE_El` equates `TEl a` and `TEl a'` for codes equal in `TU l`,
+  which β and the lifts' equations reach, so two types of different
+  heads may be equal through `TEl`, and that inversion needs either a
+  syntactic argument over codes or injectivity from the model, as
+  LogRel-Coq and McTT get it. Presupposition itself uses only the
+  inversion of well-formedness (`wf_pi_inv` and the like), which holds
+  in C4 as it does in C3.
