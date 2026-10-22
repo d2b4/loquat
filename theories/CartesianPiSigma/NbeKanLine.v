@@ -13,7 +13,7 @@
     components, at every substitution of dimensions ([ckv]); the
     typing rules have it, since typing is closed under them
     (DimStability.v's [judg_dsubst]). This file states the predicate, the validity and the
-    cases at [bool] and at path types.
+    cases at [bool], at path types and at Σ.
 
     Source: Written here, following C1c's OpenKan.v, whose Kan property
     of every type ([kan_comp]) is proved by induction on the type, after
@@ -22,7 +22,8 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanPath, CartesianPiSigma.NbeSemPath,
+    Dependencies: CartesianPiSigma.NbeKanPath, CartesianPiSigma.NbeKanSigma,
+    CartesianPiSigma.NbeSemPath,
     CartesianPiSigma.SubstLaws, CartesianInterval.Instances,
     CartesianInterval.InstanceLaws,
     CartesianInterval.Stages, Stdlib.
@@ -33,7 +34,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianPiSigma Require Export NbeKanPath.
-From Loquat.CartesianPiSigma Require Import NbeSemPath SubstLaws.
+From Loquat.CartesianPiSigma Require Import NbeSemPath NbeKanSigma SubstLaws.
 Import ListNotations.
 
 (** * Validity at every substitution of dimensions *)
@@ -80,7 +81,23 @@ Definition ckan_line (phi : list cof) (Gamma : list ty) (A A' : ty) : Prop :=
 Lemma ckan_line_bool phi Gamma A' : ckan_line phi Gamma TBool A'.
 Proof. intros delta tau rho tau' rho' G G' _ _; exact (ckan_bool _ _ _ _ G G'). Qed.
 
-(** * The case at path types *)
+(** * The cases at path types and Σ *)
+
+(** Substitutions related at every point of a line under shifted
+    environments stay related under environments shifted twice. *)
+Lemma csub_per_line_shift Gamma delta tau rho tau' rho' sigma s x : cereg rho -> cereg rho' ->
+  (forall sigma x, csub_per Gamma (dscons x (dcomp sigma delta)) tau (cenv_shift sigma rho)
+     tau' (cenv_shift sigma rho')) ->
+  csub_per Gamma (dscons x (dcomp (dcomp s sigma) delta)) tau (cenv_shift s (cenv_shift sigma rho))
+    tau' (cenv_shift s (cenv_shift sigma rho')).
+Proof.
+  intros G G' Ht.
+  exact (csub_per_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ (cereg_shift _ _ G))
+    (cereg_shift _ _ G') (cereg_shift _ _ (cereg_shift _ _ G'))
+    (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G'))
+    (seq_refl _) (Ht (dcomp s sigma) x)).
+Qed.
+
 
 (** Cofibrations hold after a substitution of dimensions where they
     hold at the stage that reads it. *)
@@ -115,8 +132,47 @@ Proof.
   - assert (G1 : cereg (cenv_shift s (cenv_shift sigma rho))) by (apply cereg_shift, cereg_shift, G).
     assert (G1' : cereg (cenv_shift s (cenv_shift sigma rho'))) by (apply cereg_shift, cereg_shift, G').
     apply (csub_per_dsubst _ _ _ _ _ _ _ _ G1 G1' (seq_dswap_stage x y s sigma delta)).
-    apply (csub_per_dlift _ _ _ _ _ _ _ G1 G1').
-    exact (csub_per_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G1 (cereg_shift _ _ G') G1'
-      (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G'))
-      (seq_refl _) (Ht (dcomp s sigma) x)).
+    exact (csub_per_dlift _ _ _ _ _ _ _ G1 G1' (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht)).
+Qed.
+
+
+(** The stage of a line with a dimension inserted at index 1, read
+    without it. *)
+Lemma seq_dup_stage x y s sigma delta :
+  seq (dscons x (dcomp (dcomp s sigma) delta))
+    (dcomp (dscons x (dcomp s (dscons y (dcomp sigma delta)))) (dup dshift)).
+Proof. intros [| n]; try reflexivity; exact (dsubst_dcomp s sigma (delta n)). Qed.
+
+(** A Σ type is Kan where its first component is, also with a
+    dimension inserted, and its family is, the family valid on each
+    side. *)
+Lemma ckan_line_sigma phi Gamma A B A' B' :
+  ckan_line phi Gamma A A' ->
+  ckan_line (map (csubst (dup dshift)) phi) (map (ty_dsubst (dup dshift)) Gamma)
+    (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A') ->
+  ckan_line phi (A :: Gamma) B B' ->
+  csem_wf_ty phi (A :: Gamma) B -> csem_wf_ty phi (A' :: Gamma) B' ->
+  ckan_line phi Gamma (TSigma A B) (TSigma A' B').
+Proof.
+  intros KA KA1 KB HB HB' delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
+  apply ckan_at_sigma; [exact G | exact G' | exact (KA _ _ _ _ _ G G' Hs Ht) | | | |].
+  - intros sigma y; rewrite !ty_dsubst_subst.
+    apply KA1; [apply cereg_shift, G | apply cereg_shift, G' | |]; intros s x.
+    + apply sat_map_csubst.
+      exact (InstanceLaws.sat_seq _ _ _ (seq_dup_stage x y s sigma delta) (Hs (dcomp s sigma) x)).
+    + apply (csub_per_dsubst _ _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G))
+        (cereg_shift _ _ (cereg_shift _ _ G')) (seq_dup_stage x y s sigma delta)).
+      exact (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht).
+  - intros u u' Hu; rewrite !ty_subst1_up.
+    apply KB; [exact G | exact G' | exact Hs |]; intros sigma x; split; [apply Ht | apply Hu].
+  - intros u sigma x E D Hu; rewrite ty_subst1_up; apply cteq_sym.
+    assert (GE : cereg E) by apply cereg_shift, G.
+    assert (GE' : cereg (cenv_shift sigma rho')) by apply cereg_shift, G'.
+    refine (csem_motive _ _ _ _ _ _ _ _ _ _ _ _ HB (Hs sigma x) GE GE _ Hu).
+    exact (csub_per_refl_l _ _ _ _ _ _ (proj1 (proj1 HB D (Hs sigma x))) GE GE' (Ht sigma x)).
+  - intros u sigma x E D Hu; rewrite ty_subst1_up; apply cteq_sym.
+    assert (GE : cereg (cenv_shift sigma rho)) by apply cereg_shift, G.
+    assert (GE' : cereg E) by apply cereg_shift, G'.
+    refine (csem_motive _ _ _ _ _ _ _ _ _ _ _ _ HB' (Hs sigma x) GE' GE' _ Hu).
+    exact (csub_per_refl_r _ _ _ _ _ _ (proj1 (proj1 HB' D (Hs sigma x))) GE GE' (Ht sigma x)).
 Qed.
