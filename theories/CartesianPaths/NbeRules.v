@@ -2,8 +2,8 @@
     at the stages that satisfy the cofibration hypotheses: conversion,
     path types, abstraction and application of paths with η, a split
     by a disjunction and its reading where one side is entailed, and
-    absurd hypotheses. The dependent [if] and
-    composition are not yet here.
+    absurd hypotheses. The rule for the dependent [if] is in
+    NbeNatural.v, and those for composition are in NbeCom.v.
 
     Source: Written here, following CartesianPaths_SNe's ModelRules.v
     (C1b-SNe), whose sources are Hu, Jang and Pientka, Normalization by

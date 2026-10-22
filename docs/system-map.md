@@ -608,18 +608,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-- Two headers in section 7 say a part is not yet written that a later
-  file of the same system now holds. C4's `ComLaws.v`
-  (`CartesianUniverses/`) leaves out C3's combined induction "which
-  C4's judgments are not yet stated for"; C4's `Typing.v` states them
-  and its `Induction.v` holds that induction. C1b's `NbeRules.v`
-  (`CartesianPaths/`) says "The dependent [if] and composition are not
-  yet here"; the model's rule for [if] is in `NbeNatural.v` and its
-  composition in `NbeCom.v`. Fixing it keeps each header saying what
-  its file holds and where the rest is. Nothing builds on it, since
-  only comments change. The fix: point `ComLaws.v`'s header at
-  `Induction.v` and `NbeRules.v`'s at `NbeNatural.v` and `NbeCom.v`,
-  and grep every section 7 header for "not yet", "later" and "to come"
-  to catch any other claim like these.

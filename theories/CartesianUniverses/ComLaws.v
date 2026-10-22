@@ -10,9 +10,9 @@
     that of path types in §2.10, p. 447; the equation of the eliminator
     of the circle on a composition is Sterling and Angiuli's, arXiv
     2101.11479v2, Fig. 11 (p. 21); C3's [Induction.v] (CartesianCircle),
-    without its combined induction over the judgments, which C4's
-    judgments are not yet stated for. The laws of the Glue forms are in
-    [ComGlueLaws.v].
+    without its combined induction over the judgments, which comes after
+    C4's judgments ([Typing.v]) in C4's [Induction.v]. The laws of the
+    Glue forms are in [ComGlueLaws.v].
 
     System: CartesianUniverses. Layer: syntax.
     Dependencies: CartesianUniverses.KanEquations,
