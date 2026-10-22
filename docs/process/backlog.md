@@ -233,11 +233,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   type's equivalence, since the typing of `glue a t u` alone, by a
   conversion through `TE_glue_face`, let them equate `fst e0 true` and
   `fst e1 true` for any two equivalences of `bool` (`Typing.v`'s
-  header). Left: (n9b2) presupposition,
-  whose case of conversion at a path abstraction can carry an equality
-  of the abstraction's type with a path type, since under hypotheses a
-  Glue type may equal a path type, and invert it by `PathInversion.v`;
-  (n9c) a type equal to a computable type; (n10) the fundamental lemma and
+  header). (n9b2), presupposition (`Presupposition.v`), landed
+  2026-10-22. Left: (n9c) a type equal to a computable type; (n10) the fundamental lemma and
   normalization, at the identity and by normal trees.
 - 2026-10-22: pitfall. C1c's files of C2's Norm mostly compile over
   C2 unchanged, but C2's `ocomp_conv` also asks both types well

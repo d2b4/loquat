@@ -14,12 +14,13 @@
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.OpenStability,
-    CartesianGlue.Restriction, CartesianInterval.Instances, Stdlib.
+    CartesianGlue.Restriction, CartesianGlue.GlueTyping,
+    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianGlue Require Export OpenStability Restriction.
+From Loquat.CartesianGlue Require Export OpenStability Restriction GlueTyping.
 From Loquat.CartesianInterval Require Export Instances.
 Import ListNotations.
 
@@ -134,9 +135,6 @@ Proof.
 Qed.
 
 (** * Equivalences *)
-
-Lemma ty_subst1_shift v B : ty_subst1 v (ty_ren S B) = B.
-Proof. unfold ty_subst1; rewrite ty_subst_ren; apply ty_subst_id. Qed.
 
 (** The function of a computable equivalence applied to a computable
     element. *)
