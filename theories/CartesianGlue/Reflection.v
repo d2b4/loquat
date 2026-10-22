@@ -229,7 +229,7 @@ Proof.
       intros rho'; rewrite tm_dsubst_comp, dctx_comp, ty_dsubst_comp.
       set (sigma := fun m => dsubst rho' (rho m)).
       assert (Has : entails [] (csubst sigma a))
-        by (unfold sigma; rewrite <- csubst_comp; exact (entails_holds _ rho' Ha)).
+        by (unfold sigma; rewrite <- csubst_comp; exact (entails_subst _ _ Ha rho')).
       pose proof (wf_ty_dsubst sigma _ _ Hw) as Hws; cbn [ty_dsubst] in Hws.
       destruct (Hst sigma) as [Hc | (n & Hn & Hen)].
       + left; cbn [ty_dsubst] in Hc; exact (ocomp_glue_face _ _ _ _ _ _ Hc Has).

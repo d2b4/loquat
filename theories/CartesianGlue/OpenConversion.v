@@ -113,13 +113,15 @@ Proof.
     destruct (wf_glue_inv _ _ _ _ _ _ HwB) as (HwB0' & HwT' & _).
     rewrite ocomp_glue in Hu |- *; destruct Hu as (_ & HT & HU).
     split; [exact Hs | split].
-    + intros rho Ha'; pose proof (sat_entails rho _ _ (sat_one _ _ Ha') Ha'a) as Ha.
-      refine (IH _ _ _ _ _ (wf_ctx_dsubst rho _ HG) (wf_ty_inst _ _ _ _ HwT (sat_one _ _ Ha))
-                (wf_ty_inst _ _ _ _ HwT' (sat_one _ _ Ha')) (ty_eq_inst _ _ _ _ _ ET (sat_one _ _ Ha)) (HT rho Ha));
+    + intros rho Ha'; pose proof (sat_cons _ _ _ (sat_nil rho) Ha') as Hsa'.
+      pose proof (sat_entails rho _ _ Hsa' Ha'a) as Ha.
+      pose proof (sat_cons _ _ _ (sat_nil rho) Ha) as Hsa.
+      refine (IH _ _ _ _ _ (wf_ctx_dsubst rho _ HG) (wf_ty_inst _ _ _ _ HwT Hsa)
+                (wf_ty_inst _ _ _ _ HwT' Hsa') (ty_eq_inst _ _ _ _ _ ET Hsa) (HT rho Ha));
         rewrite ?ty_size_dsubst; lia.
     + intros rho xi Delta Hxi HD Hn' a'' f'' Hf.
       assert (Hn0 : ~ entails [] (csubst rho a))
-        by (intros H; apply Hn'; exact (sat_entails rho _ _ (sat_one _ _ H) Haa')).
+        by (intros H; apply Hn'; exact (sat_entails rho _ _ (sat_cons _ _ _ (sat_nil rho) H) Haa')).
       pose proof (HU rho xi Delta Hxi HD Hn0 a'' f''
                     (glue_ann_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hh' Hxi HD Hf)) as Hc.
       refine (IH _ _ _ _ _ HD _ _ _ Hc); [rewrite ?ty_size_ren, ?ty_size_dsubst; lia | | |].

@@ -32,20 +32,6 @@ Import ListNotations.
 (** As C1c's OpenSubst.v states them, at an instance of dimensions that
     satisfies the cofibrations (CartesianInterval's Instances.v). *)
 
-Lemma entails_holds a rho : entails [] a -> entails [] (csubst rho a).
-Proof. intros H; exact (entails_subst _ _ H rho). Qed.
-
-(** A cofibration that holds at an instance is satisfied there. *)
-Lemma sat_one rho a : entails [] (csubst rho a) -> sat rho [a].
-Proof. intros H; exact (sat_cons _ _ _ (sat_nil rho) H). Qed.
-
-(** From one hypothesis to an equivalent one. *)
-Lemma entails_swap a b c : entails [a] b -> entails [b] c -> entails [a] c.
-Proof.
-  intros Hab Hbc; apply (entails_cut _ _ _ Hab).
-  apply (entails_le _ _ _ Hbc), cof_le_incl; intros x [<- | []]; now left.
-Qed.
-
 Lemma wf_ty_inst phi Gamma A rho :
   wf_ty phi Gamma A -> sat rho phi -> wf_ty [] (dctx rho Gamma) (ty_dsubst rho A).
 Proof.
@@ -93,7 +79,7 @@ Lemma ocomp_glue_holds Gamma a T f B u :
 Proof.
   intros Ha Hu HT; rewrite ocomp_glue; split; [exact Hu | split].
   - intros rho _; exact (ocomp_dsubst rho _ _ _ HT).
-  - intros rho xi Delta _ _ Hn; exfalso; exact (Hn (entails_holds _ rho Ha)).
+  - intros rho xi Delta _ _ Hn; exfalso; exact (Hn (entails_subst _ _ Ha rho)).
 Qed.
 
 (** A type is a Glue type whose cofibration holds, or is its own head. *)
@@ -118,7 +104,7 @@ Proof.
   intros (Haa' & Ha'a & _ & _ & EE & Ef) Hxi HD (H1 & H2 & H3 & H4).
   pose proof (entails_subst _ _ Haa' rho) as Haa''; cbn [map] in Haa''.
   pose proof (entails_subst _ _ Ha'a rho) as Ha'a''; cbn [map] in Ha'a''.
-  assert (Ha''a : entails [a''] (csubst rho a)) by exact (entails_swap _ _ _ H2 Ha'a'').
+  assert (Ha''a : entails [a''] (csubst rho a)) by exact (entails_le _ _ _ Ha'a'' (cof_le_swap [] _ _ H2)).
   assert (EE' : forall c, cof_le [c] [csubst rho a] ->
     ty_eq [c] Delta (equiv (ty_ren xi (ty_dsubst rho T)) (ty_ren xi (ty_dsubst rho B)))
       (equiv (ty_ren xi (ty_dsubst rho T')) (ty_ren xi (ty_dsubst rho B')))).
@@ -128,7 +114,7 @@ Proof.
     apply (ty_eq_ren _ _ Delta xi _ _ Hxi (wf_ctx_hyp _ _ HD)) in E.
     rewrite !ty_ren_equiv in E.
     exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ E _ Hc). }
-  split; [exact (entails_swap _ _ _ Haa'' H1) | split; [exact Ha''a | split]].
+  split; [exact (entails_le _ _ _ H1 (cof_le_swap [] _ _ Haa'')) | split; [exact Ha''a | split]].
   - pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ Ef rho) as E1.
     cbn [map] in E1; rewrite ty_dsubst_equiv in E1.
     apply (tm_eq_ren _ _ Delta xi _ _ _ Hxi (wf_ctx_hyp _ _ HD)) in E1.

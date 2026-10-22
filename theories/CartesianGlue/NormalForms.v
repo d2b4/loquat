@@ -268,14 +268,6 @@ Qed.
 
 (** * Examples *)
 
-(** [x = 0], for the dimension variable [x] of index 0, is not
-    entailed. *)
-Lemma not_entails_x0 : ~ entails [] (ceq (dvar 0) d0).
-Proof.
-  intros H; apply entails_sound in H.
-  specialize (H (fun _ => d1) (fun _ Hc => match Hc with end)); discriminate.
-Qed.
-
 (** The η-long normal form of a variable of [bool → bool]. *)
 Example nf_eta_pi_example :
   nf_tm (SPi SBool SBool) (lam (app (var 1) (var 0))).
@@ -286,7 +278,7 @@ Proof. repeat constructor. Qed.
 
 (** A Glue type over [bool] along [x = 0], whatever its parts there. *)
 Example nfty_glue_example f : nfty (TGlue (ceq (dvar 0) d0) TBool f TBool).
-Proof. constructor; [exact not_entails_x0 | constructor]. Qed.
+Proof. constructor; [(intros H%Decision.entails_nil_eq; discriminate) | constructor]. Qed.
 
 (** The η-long normal form of a variable of that Glue type, and the
     neutral [unglue] in it. *)
@@ -294,8 +286,8 @@ Example nf_glue_example f :
   nf_tm (SGlue (ceq (dvar 0) d0) SBool SBool)
     (glue (ceq (dvar 0) d0) (var 0) (unglue (ceq (dvar 0) d0) f (var 0))).
 Proof.
-  constructor; [exact not_entails_x0 |].
-  do 2 constructor; [exact not_entails_x0 | constructor].
+  constructor; [(intros H%Decision.entails_nil_eq; discriminate) |].
+  do 2 constructor; [(intros H%Decision.entails_nil_eq; discriminate) | constructor].
 Qed.
 
 (** Where the cofibration holds, a normal form of [T] is one of the Glue

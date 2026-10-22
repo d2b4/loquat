@@ -46,7 +46,7 @@ Lemma shape_le_dsubst sigma s s' :
 Proof.
   intros H; revert sigma; induction H; intros sigma; cbn [shape_dsubst];
     try (now constructor).
-  apply sle_glue_face; [exact (entails_holds _ sigma H) | apply IHshape_le].
+  apply sle_glue_face; [exact (entails_subst _ _ H sigma) | apply IHshape_le].
 Qed.
 
 (** Normal forms move down. *)
