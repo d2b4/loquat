@@ -234,15 +234,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemMotive.v`, `NbeSemIfStage.v` and `NbeSemIf.v` the rules
   `E_if`, `E_if_true` and `E_if_false` (the computation rules by
   `ccof`, since a constant scrutinee makes the fuel uniform in the
-  stage); (r6) `NbeBeta.v` and `NbeSemPi.v` the rules of Π. Left to
-  do: the rest of the fundamental lemma by groups of rules, (r7) Σ,
-  (r8) paths, (r9) the other cofibration rules, coercion and
+  stage); (r6) `NbeBeta.v` and `NbeSemPi.v` the rules of Π; (r7)
+  `NbeSemSigma.v` those of Σ. Left to do: the rest of the fundamental
+  lemma by groups of rules, (r8) paths, (r9) the other cofibration rules, coercion and
   composition; then (r10) soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
   under the argument consed to `ρ` is the substitution lemma the
-  closed judgments avoid); the second projection will ask the same.
+  closed judgments avoid); the second projection asks the same.
   (r10) must supply it, by a typing whose rules carry these
   premises, equivalent to `Typing.v`'s by presupposition, or by
   induction on a measure that covers the presupposed derivations. Why closed under

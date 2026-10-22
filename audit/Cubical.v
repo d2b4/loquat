@@ -341,7 +341,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   NbeRegular NbePerExt NbePerShift NbePerRen
   NbeCofinal NbeGlue NbeGlueBool NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
   NbeReify NbeSemJudg NbeSemForm NbeSimClo NbeSim NbeSubst NbeSemVar
-  NbeSemIf NbeBeta NbeSemPi.
+  NbeSemIf NbeBeta NbeSemPi NbeSemSigma.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -548,3 +548,9 @@ Print Assumptions Loquat.CartesianPiSigma.NbeSemPi.csem_lam.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemPi.csem_app.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemPi.csem_app_beta.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemPi.csem_lam_eta.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_pair.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_fst.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_snd.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_fst_beta.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_snd_beta.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_pair_eta.
