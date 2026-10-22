@@ -123,7 +123,7 @@ Notes.
 | Linear λ-calculus (multiplicative, `Linear/`) | present | present | present (closed terms) | present (CBV, size decrease) | n/a | present (usage, step bound) | present |
 | Graded λ-calculus over a semiring of grades (`Graded/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (usage preserved by reduction) | present (usage inference) |
 | Fuzz-style sensitivity types (`Fuzz/`) | present | present | present | present (weak, CBV, Tait) | n/a | present (metric preservation) | present (sensitivity inference) |
-| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | present (preservation, progress, determinism) | present (weak, CBV, Tait) | n/a | present (error soundness, binary logical relation) | absent |
+| NumFuzz-style rounding-error types (`NumFuzz/`) | present | present (weakening, substitution of values) | present (preservation, progress, determinism) | present (weak, CBV, Tait) | n/a | present (error soundness, binary logical relation) | present (annotated typing, strict bounds) |
 
 Notes.
 - Bound is the resource property. For the linear and graded calculi,

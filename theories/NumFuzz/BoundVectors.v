@@ -114,3 +114,20 @@ Qed.
 
 Lemma sat_gt0 s : sat s (gt q0) -> s <> gzero.
 Proof. intros H ->. discriminate H. Qed.
+
+(** * Meeting scaled bounds *)
+
+Lemma sat_scaled s c a u b d : sat s c -> sat a u -> sat b d ->
+  sat (gadd (gmul s a) b) (badd (bmul c u) d).
+Proof.
+  intros Hs Ha Hb. apply sat_badd. exists (gmul s a), b.
+  split; [|split; [exact Hb | apply le_refl]].
+  apply sat_bmul. exists s, a. split; [exact Hs|].
+  split; [exact Ha | apply le_refl].
+Qed.
+
+Lemma sat_pos s : s <> gzero -> sat s (gt q0).
+Proof.
+  destruct s as [a|]; cbn; intros H; [|exact I].
+  apply nnq_pos. intros ->. apply H. reflexivity.
+Qed.

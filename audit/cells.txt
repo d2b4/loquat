@@ -56,6 +56,7 @@ NumFuzz Stab Loquat.NumFuzz.Weakening.typing_weaken_at Loquat.NumFuzz.Weakening.
 NumFuzz Safe Loquat.NumFuzz.Safety.preservation Loquat.NumFuzz.Safety.progress Loquat.NumFuzz.Safety.step_deterministic
 NumFuzz Norm Loquat.NumFuzz.Normalization.fundamental Loquat.NumFuzz.Normalization.normalization Loquat.NumFuzz.Normalization.normalization_mon
 NumFuzz Bound Loquat.NumFuzz.Fundamental.metric_preservation Loquat.NumFuzz.Bound.error_soundness Loquat.NumFuzz.Bound.error_sensitivity
+NumFuzz Dec Loquat.NumFuzz.CheckerSound.synth_sound Loquat.NumFuzz.CheckerSound.check_sound Loquat.NumFuzz.CheckerComplete.synth_complete Loquat.NumFuzz.CheckerComplete.check_correct Loquat.NumFuzz.CheckerComplete.check_dec
 Cost Stab Loquat.Cost.Substitution.typing_ren Loquat.Cost.Substitution.typing_subst
 Cost Safe Loquat.Cost.Safety.preservation Loquat.Cost.Safety.progress Loquat.Cost.Safety.exec_preservation Loquat.Cost.Safety.exec_progress Loquat.Cost.Safety.type_safety Loquat.Cost.Determinism.step_deterministic
 Cost Norm Loquat.Cost.Normalization.normalization Loquat.Cost.Normalization.exec_normalization

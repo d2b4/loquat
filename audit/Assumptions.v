@@ -208,7 +208,8 @@ Print Assumptions Loquat.Fuzz.Checker.check_dec.
 (** * NumFuzz *)
 
 From Loquat.NumFuzz Require Weakening Substitution Safety Normalization
-  Fundamental Bound Bounds ScaledBounds Annotated CheckerSound.
+  Fundamental Bound Bounds ScaledBounds Annotated CheckerSound
+  CheckerComplete.
 
 Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken_at.
 Print Assumptions Loquat.NumFuzz.Weakening.typing_weaken.
@@ -234,6 +235,9 @@ Print Assumptions Loquat.NumFuzz.Annotated.atyped_erase.
 Print Assumptions Loquat.NumFuzz.Annotated.typed_annotate.
 Print Assumptions Loquat.NumFuzz.CheckerSound.synth_sound.
 Print Assumptions Loquat.NumFuzz.CheckerSound.check_sound.
+Print Assumptions Loquat.NumFuzz.CheckerComplete.synth_complete.
+Print Assumptions Loquat.NumFuzz.CheckerComplete.check_correct.
+Print Assumptions Loquat.NumFuzz.CheckerComplete.check_dec.
 
 (** * Cost *)
 

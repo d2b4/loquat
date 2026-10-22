@@ -21,38 +21,4 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-NumFuzz (`NumFuzz/`), Dec (absent): a checker for the annotated typing
-decided with strict lower bounds (owner decision, backlog,
-2026-10-21), in parts landed one per batch, each leaving `make verify`
-green:
-
-- (n1) has landed: `NumFuzz/Bounds.v` holds lower bounds on
-  sensitivities, attained (`ge`) or strict (`gt`), their satisfaction
-  `sat` and its decider, and sums and maxima, each exact (`sat_badd`,
-  `sat_bmax`); `NumFuzz/ScaledBounds.v` the product of a scale bound
-  with a bound (`sat_bmul`), the bound `bdiv` on the scales [t] for
-  which [t * s] meets a bound, the common scale of finitely many
-  coordinates (`common_scale`, with `scaled_below` for the
-  coordinates of [s * u + d]) and finite choice (`fin_choice`).
-- (n2) has landed: `NumFuzz/Annotated.v` holds annotated terms `atm`
-  (injections carry the other summand; `aletpair`, `acase`, `aletbox`,
-  `aletbind` and `aletin` the types they bind), `erase`, and the
-  annotated typing `atyped`, with `atyped_erase` and `typed_annotate`
-  relating it to `has_type`.
-- (n3) has landed: `NumFuzz/BoundedTypes.v` holds bounded types
-  `bty` (membership `bin`, decided by `bin_dec`; `blift` for the types
-  `T_sub` reaches from an exact one; the shapes `arr_of`, `with_of`,
-  `mon_of`, `bang_of`; meets `bmeet`); `NumFuzz/BoundVectors.v`
-  vectors of bounds `bvec`, functions met on the context by `vsat`,
-  and their splitting (`split_add`, `split_mul`, `split_scaled`);
-  `NumFuzz/Checker.v` synthesis `synth` and `check` at a type and a
-  vector; `NumFuzz/CheckerSound.v` their soundness (`synth_sound`,
-  `check_sound`). Next:
-- (n4) its completeness, and `check_dec` deciding the annotated typing
-  at a given vector; the map's cell to present.
-
-Sources: none adapted; written here, following the paper's bottom-up
-algorithm (arXiv 2405.04612v2, §6.1, Fig. 10, p. 26) and its
-algorithmic soundness (Theorem 6.3, p. 27). Why: NumFuzz is the first
-unfinished row in map order, and the owner unblocked its Dec on
-2026-10-21.
+(none)
