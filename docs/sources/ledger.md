@@ -37,6 +37,8 @@ The rows are kept in the files of `ledger/`, one per system:
   stabilized neutrals.
 - [`ledger/CartesianPiSigma.md`](ledger/CartesianPiSigma.md): C1c, C1b
   with Π and Σ types.
+- [`ledger/CartesianGlue.md`](ledger/CartesianGlue.md): C2, C1c with
+  Glue types.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new

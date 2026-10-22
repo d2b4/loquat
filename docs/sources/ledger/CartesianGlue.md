@@ -1,0 +1,25 @@
+# Source ledger: CartesianGlue
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## CartesianGlue
+
+C2, C1c with Glue types, the second row of map section 7. Written
+here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
+2021, published version), and C1c's files. No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `CartesianGlue/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.11 (p. 447), §2.13 (p. 451); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); σ-calculus; C1c's `Syntax.v` [1] |
+| `CartesianGlue/Equivalences.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (p. 447), §2.13 (p. 451); C1c's `Typing.v` [2] |
+| `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 447) |
+
+1. `unglue` carries the cofibration and the equivalence of its
+   argument's type, as Sterling and Angiuli's takes them as implicit
+   arguments.
+2. C1c's departures; and the introduction rule of Glue asks that the
+   Glue type be a type, which the paper presupposes. The paper's
+   equation of `com` in Glue types (pp. 448–450) is not yet a rule.

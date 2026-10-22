@@ -47,6 +47,7 @@ SYSTEM_IMPORTS = {
     "CartesianPaths": "CartesianInterval LibRen",
     "CartesianPaths_SNe": "CartesianPaths CartesianInterval",
     "CartesianPiSigma": "CartesianInterval LibRen",
+    "CartesianGlue": "CartesianInterval LibRen",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"
