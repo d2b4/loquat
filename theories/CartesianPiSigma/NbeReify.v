@@ -1,6 +1,6 @@
 (** Reflection, gluing, readback and eventual definedness in C1c's
     completeness model at every type, by induction on the type from
-    their cases at [bool], [Σ], [Π] and path types (NbeGlue.v,
+    their cases at [bool], [Σ], [Π] and path types (NbeGlueBool.v,
     NbeGlueSigma.v, NbeGluePi.v, NbeGluePath.v); and type readback:
     equal type closures read back to one normal type.
 
@@ -15,12 +15,13 @@
     readback at its component.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGluePath, Stdlib.
+    Dependencies: CartesianPiSigma.NbeGlueBool, CartesianPiSigma.NbeGluePath,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianPiSigma Require Export NbeGluePath.
+From Loquat.CartesianPiSigma Require Export NbeGlueBool NbeGluePath.
 
 (** * At every type *)
 

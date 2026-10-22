@@ -1,13 +1,14 @@
 (** Reflection, gluing and readback in C1c's completeness model, stated
-    at one type, with their cases at [bool]: [crefl_at A], computations
-    that at each stage read the same neutral at closures equal to the
-    expected one, or are related from that stage on, are related;
+    at one type: [crefl_at A], computations that at each stage read the
+    same neutral, other than [true] and [false], at closures equal to
+    the expected one, or are related from that stage on, are related;
     [cglue_at A], a computation that at each stage agrees with one
     related to a fixed related computation is related to it; [crb_at A],
     related computations read back alike; and [cdef_at A], related
     computations are defined at each stage at some fuel. The neutral
     readings and the agreement of readings they use are defined here
-    too; the cases at [Σ] are in NbeGlueSigma.v.
+    too; the cases at [bool] are in NbeGlueBool.v, those at [Σ] in
+    NbeGlueSigma.v.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
@@ -67,13 +68,14 @@ Definition crb (A : ty) (rho : cenv) (delta : stage) (c : comp) (t : tm) : Prop 
 
 (** * The statements at one type *)
 
-(** Reflection: computations that at each stage read the same neutral
-    at closures equal to the expected one, or are related from that
-    stage on, are related. *)
+(** Reflection: computations that at each stage read the same neutral,
+    other than [true] and [false], at closures equal to the expected
+    one, or are related from that stage on, are related. *)
 Definition crefl_at (A : ty) : Prop := forall rho delta c c',
   cereg rho -> cteq A rho delta A rho delta -> creg c -> creg c' ->
   (forall sigma,
-     (exists e, cneu A (cenv_shift sigma rho) (dcomp sigma delta) c sigma e /\
+     (exists e, ~ (e = ttrue \/ e = tfalse) /\
+                cneu A (cenv_shift sigma rho) (dcomp sigma delta) c sigma e /\
                 cneu A (cenv_shift sigma rho) (dcomp sigma delta) c' sigma e) \/
      cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c)
        (comp_shift sigma c')) ->
@@ -100,67 +102,6 @@ Definition crb_at (A : ty) : Prop := forall rho delta A' rho' delta' c c',
 Definition cdef_at (A : ty) : Prop := forall rho delta c c',
   cereg rho -> cteq A rho delta A rho delta -> cper A rho delta c c' ->
   forall sigma, exists m, c m sigma <> RBot.
-
-(** * At [bool] *)
-
-Lemma cnf_below c d sigma sigma' t : cmono c ->
-  (forall m, exists m', rle (d m sigma') (c m' sigma)) -> cnf d sigma' t -> cnf c sigma t.
-Proof.
-  intros Hc H (m & Hm). destruct (H m) as (m' & Hl).
-  apply (cnf_mono _ _ m' _ Hc), (rnfo_le _ _ _ Hl), Hm, le_n.
-Qed.
-
-Lemma cnf_unshift c sigma t : creg c -> cnf (comp_shift sigma c) dvar t -> cnf c sigma t.
-Proof.
-  intros (_ & Hc) (m & Hm); exists m; intros m' Hl.
-  rewrite <- (Hm m' Hl); symmetry; apply rnfo_rrel, Hc, dcomp_id_l.
-Qed.
-
-Lemma cneu_bool rho delta c sigma e : cmono c -> cneu TBool rho delta c sigma e -> cnf c sigma e.
-Proof.
-  intros Hc (A1 & rho1 & delta1 & _ & T & _ & H).
-  destruct A1; simpl in T; try contradiction.
-  destruct (H 0) as (m & Hm); simpl in Hm.
-  apply (cnf_mono _ _ m _ Hc); rewrite Hm; reflexivity.
-Qed.
-
-Lemma crefl_bool : crefl_at TBool.
-Proof.
-  intros rho delta c c' _ _ Rc Rc' H.
-  split; [exact Rc | split; [exact Rc' |]]; intros sigma.
-  destruct (H sigma) as [(e & N & N') | (_ & _ & P)].
-  - exists e; split; eapply cneu_bool; eauto; [apply Rc | apply Rc'].
-  - destruct (P dvar) as (t & Ht & Ht').
-    exists t; split; apply cnf_unshift; assumption.
-Qed.
-
-Lemma cglue_bool : cglue_at TBool.
-Proof.
-  intros rho delta c d _ _ Rc Hd H.
-  split; [exact Rc | split; [apply (cper_reg _ _ _ _ _ Hd) |]]; intros sigma.
-  destruct (H sigma) as (x & (Rx & _ & Px) & Ax).
-  destruct (Px dvar) as (t & Hx & Hd').
-  exists t; split; [| apply cnf_unshift; [apply (cper_reg _ _ _ _ _ Hd) | exact Hd']].
-  destruct Ax as [(_ & Ax) | (e & N & Nx)].
-  - exact (cnf_below _ _ _ _ _ (proj1 Rc) Ax Hx).
-  - rewrite (cnf_unique _ _ _ _ Hx (cneu_bool _ _ _ _ _ (proj1 Rx) Nx)).
-    exact (cneu_bool _ _ _ _ _ (proj1 Rc) N).
-Qed.
-
-Lemma crb_bool : crb_at TBool.
-Proof.
-  intros rho delta A' rho' delta' c c' _ _ T (_ & _ & P).
-  destruct A'; simpl in T; try contradiction.
-  destruct (P dvar) as (t & (m & Hm) & (m' & Hm')).
-  exists t; split; [exists (S m) | exists (S m')]; simpl; [apply Hm | apply Hm']; lia.
-Qed.
-
-Lemma cdef_bool : cdef_at TBool.
-Proof.
-  intros rho delta c c' _ _ (_ & _ & P) sigma.
-  destruct (P sigma) as (t & (m & Hm) & _). exists m; intros E.
-  specialize (Hm m (le_n m)); rewrite E in Hm; discriminate.
-Qed.
 
 (** * Agreement of readings and of neutral readings *)
 

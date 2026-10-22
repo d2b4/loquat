@@ -164,7 +164,7 @@ Proof.
     split; [apply cereg_shift, Gr |].
     split; [exact (cteq_shift _ _ _ _ _ _ sigma Gr Gr (HA _ _ Gr Gr E)) |].
     exact (rcof_refl _). }
-  split; exact C.
+  split; [intros [He | He]; discriminate | split; exact C].
 Qed.
 
 (** * Completeness from semantic equality *)

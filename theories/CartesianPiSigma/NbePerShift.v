@@ -35,7 +35,9 @@ Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1];
     intros rho delta c c' tau Gr (Rc & Rc' & H);
     (split; [apply creg_shift, Rc | split; [apply creg_shift, Rc' |]]).
-  - intros sigma; exact (H (dcomp sigma tau)).
+  - destruct H as (S & S' & H).
+    split; [apply cstable_shift; assumption | split; [apply cstable_shift; assumption |]].
+    intros sigma; exact (H (dcomp sigma tau)).
   - (* Shifting by [σ] after [τ] is shifting by their composite. *)
     intros xi sigma a a' Ha. destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
     assert (G1 : cereg (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho))))

@@ -61,11 +61,12 @@ Proof.
     destruct A' as [| A' B' | A' B' | A' a0' a1']; try contradiction H.
   - split; [split; [reflexivity | split] |
       split; [exact I | split; intros A'' rho'' delta'' H''; exact H'']].
-    + intros c c' (R & R' & Hc). split; [exact R' | split; [exact R |]].
+    + intros c c' (R & R' & S & S' & Hc). split; [exact R' | split; [exact R |]].
+      split; [exact S' | split; [exact S |]].
       intros sigma. destruct (Hc sigma) as (t & H1 & H2).
       exists t; split; assumption.
-    + intros c c' c'' (R & _ & H1) (_ & R'' & H2).
-      split; [exact R | split; [exact R'' |]].
+    + intros c c' c'' (R & _ & S & _ & H1) (_ & R'' & _ & S'' & H2).
+      split; [exact R | split; [exact R'' |]]. split; [exact S | split; [exact S'' |]].
       intros sigma.
       destruct (H1 sigma) as (t & Ha & Hb), (H2 sigma) as (t' & Hb' & Hc).
       rewrite (cnf_unique _ _ _ _ Hb Hb') in Ha. exists t'; split; assumption.

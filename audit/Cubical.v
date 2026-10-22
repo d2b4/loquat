@@ -339,7 +339,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   ClosedFundamental Canonicity Fuel ReadingLaws EvalRen StageLaws EvalStageExt
   EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
   NbeRegular NbePerExt NbePerShift NbePerRen
-  NbeCofinal NbeGlue NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
+  NbeCofinal NbeGlue NbeGlueBool NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
   NbeReify NbeSemJudg NbeSemForm NbeSimClo NbeSim NbeSubst NbeSemVar.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
@@ -503,10 +503,10 @@ Print Assumptions Loquat.CartesianPiSigma.NbeCofinal.cper_cteq_cle.
 Print Assumptions Loquat.CartesianPiSigma.NbeCofinal.cper_cle.
 Print Assumptions Loquat.CartesianPiSigma.NbeCofinal.cteq_cle.
 Print Assumptions Loquat.CartesianPiSigma.NbePerShift.cteq_shift.
-Print Assumptions Loquat.CartesianPiSigma.NbeGlue.crefl_bool.
-Print Assumptions Loquat.CartesianPiSigma.NbeGlue.cglue_bool.
-Print Assumptions Loquat.CartesianPiSigma.NbeGlue.crb_bool.
-Print Assumptions Loquat.CartesianPiSigma.NbeGlue.cdef_bool.
+Print Assumptions Loquat.CartesianPiSigma.NbeGlueBool.crefl_bool.
+Print Assumptions Loquat.CartesianPiSigma.NbeGlueBool.cglue_bool.
+Print Assumptions Loquat.CartesianPiSigma.NbeGlueBool.crb_bool.
+Print Assumptions Loquat.CartesianPiSigma.NbeGlueBool.cdef_bool.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.crefl_sigma.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.cglue_sigma.
 Print Assumptions Loquat.CartesianPiSigma.NbeGlueSigma.crb_sigma.

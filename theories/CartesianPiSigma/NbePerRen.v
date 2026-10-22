@@ -47,13 +47,28 @@ Proof. intros m s; apply eval_vren. Qed.
 
 (** * Renaming of term variables *)
 
+(** Renaming fixes [true] and [false], so it keeps stability. *)
+Lemma cstable_ren xi c : cmono c -> cstable c -> cstable (cren xi c).
+Proof.
+  intros M S sigma s t Ht (m & Hm).
+  assert (Et : tm_ren xi t = t) by (destruct Ht as [-> | ->]; reflexivity).
+  assert (H0 : rnfo (c m sigma) = Some t).
+  { specialize (Hm m (le_n m)); unfold cren, vren in Hm; rewrite rnfo_ren in Hm.
+    destruct (rnfo (c m sigma)) as [t0 |]; [| discriminate]; f_equal.
+    injection Hm; destruct Ht as [-> | ->]; destruct t0; try discriminate; reflexivity. }
+  destruct (S sigma s t Ht (cnf_mono _ _ _ _ M H0)) as (k & Hk).
+  exists k; intros k' Hl; unfold cren, vren; rewrite rnfo_ren, (Hk k' Hl); simpl; f_equal; exact Et.
+Qed.
+
 Theorem cper_ren A : forall rho delta c c' xi, cereg rho -> cper A rho delta c c' ->
   cper A (cenv_ren xi rho) delta (cren xi c) (cren xi c').
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1];
     intros rho delta c c' xi Gr (Rc & Rc' & H);
     (split; [apply creg_ren, Rc | split; [apply creg_ren, Rc' |]]).
-  - intros sigma. destruct (H sigma) as (t & (m & Ht) & (m' & Ht')).
+  - destruct H as (S & S' & H).
+    split; [apply cstable_ren; [apply Rc | exact S] | split; [apply cstable_ren; [apply Rc' | exact S'] |]].
+    intros sigma. destruct (H sigma) as (t & (m & Ht) & (m' & Ht')).
     exists (tm_ren xi t); split; [exists m | exists m']; intros k Hk;
       unfold cren, vren; rewrite rnfo_ren; [rewrite (Ht k Hk) | rewrite (Ht' k Hk)]; reflexivity.
   - (* Renaming by [ξ'] after [ξ] is renaming by their composite. *)

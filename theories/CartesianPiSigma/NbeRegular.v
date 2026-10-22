@@ -1,7 +1,8 @@
 (** Pointwise equality and regularity of C1c's computations: [comp_eq], the
     pointwise equality [req] of ReadingLaws.v at each fuel and stage, for
     computations and their environments, and regularity ([creg] of
-    NbePer.v) of environments and of computations related by [cper]; both preserved by shifting by a stage,
+    NbePer.v) of environments and of computations related by [cper];
+    stability at [bool] ([cstable] of NbePer.v) under shifting; both preserved by shifting by a stage,
     renaming, application, the projections, path application and
     evaluation; shifting twice is shifting by the composite, for a
     regular computation; and the environment of the neutral readings of
@@ -88,6 +89,36 @@ Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
 
 Lemma cper_reg A rho delta c c' : cper A rho delta c c' -> creg c /\ creg c'.
 Proof. destruct A; intros (R & R' & _); split; assumption. Qed.
+
+(** * Stability at [bool] *)
+
+Lemma cnf_seq c sigma sigma' t : creg c -> seq sigma sigma' -> cnf c sigma t -> cnf c sigma' t.
+Proof.
+  intros (_ & Hc) Hs (m & Hm); exists m; intros m' Hl.
+  rewrite <- (Hm m' Hl); symmetry; apply rnfo_rrel, Hc, Hs.
+Qed.
+
+Lemma cstable_shift tau c : creg c -> cstable c -> cstable (comp_shift tau c).
+Proof.
+  intros R S sigma s t Ht H.
+  exact (cnf_seq _ _ _ _ R (seq_sym _ _ (dcomp_assoc s sigma tau)) (S _ s _ Ht H)).
+Qed.
+
+(** Computations that read the same normal forms are stable alike. *)
+Lemma cstable_cnf c d : (forall sigma t, cnf c sigma t -> cnf d sigma t) ->
+  (forall sigma t, cnf d sigma t -> cnf c sigma t) -> cstable c -> cstable d.
+Proof. intros H1 H2 S sigma s t Ht H; apply H1, S, H2, H; exact Ht. Qed.
+
+(** A computation that reads at each stage the normal form of a stable
+    one is stable. *)
+Lemma cstable_same c d : (forall sigma, exists t, cnf c sigma t /\ cnf d sigma t) ->
+  cstable d -> cstable c.
+Proof.
+  intros H S sigma s t Ht Hc.
+  destruct (H sigma) as (t1 & H1 & H1'). rewrite <- (cnf_unique _ _ _ _ Hc H1) in H1'.
+  destruct (H (dcomp s sigma)) as (t2 & H2 & H2').
+  rewrite (cnf_unique _ _ _ _ (S _ s _ Ht H1') H2'); exact H2.
+Qed.
 
 Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
 Proof.

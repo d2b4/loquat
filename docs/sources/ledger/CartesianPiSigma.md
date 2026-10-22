@@ -104,6 +104,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbePerRen.v` | written | C1c's `NbePerShift.v` and `EvalRen.v` |
 | `CartesianPiSigma/NbeCofinal.v` | written | C1c's `NbeSim.v` and `Computations.v` |
 | `CartesianPiSigma/NbeGlue.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeGlueBool.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeNePair.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Domain.v` |
 | `CartesianPiSigma/NbeGlueSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeNeApp.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |

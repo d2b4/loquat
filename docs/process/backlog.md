@@ -260,8 +260,12 @@ of 2026-10-20).
   witnesses fuel by fuel, and `NbeSemVar.v` the rule of variables;
   (r5c) `NbeSubst.v` related pairs of substitutions and environments,
   and the judgments of `NbeSemJudg.v` closed under substitution, with
-  `NbeSemForm.v` and `NbeSemVar.v` under them. Left to do: the rest of
-  the fundamental lemma by groups of rules, (r5d) `if`, (r6) Π, (r7) Σ,
+  `NbeSemForm.v` and `NbeSemVar.v` under them; (r5d-0) `cper` at
+  `bool` asks each side to be stable (`cstable` of `NbePer.v`: a
+  computation reading `true` or `false` at a stage reads it at every
+  later stage), and reflection asks its neutrals to be neither, with
+  the cases at `bool` moved to `NbeGlueBool.v`. Left to do: the rest of
+  the fundamental lemma by groups of rules, (r5d-1) `if`, (r6) Π, (r7) Σ,
   (r8) paths, (r9) the other cofibration rules, coercion and
   composition; then (r10) soundness and the decision. Why closed under
   substitution: relating evaluation of a substituted term to
@@ -274,7 +278,11 @@ of 2026-10-20).
   premise is under a binder of a dimension (paths, coercion,
   composition) needs `dlift` of related substitutions, by
   `EvalSimilar.v`'s `eval_dsubst_sim` and `NbeSim.v`, as `csub_per_wk`
-  does for `up`. Why
+  does for `up`. Why stable: at a stage where the scrutinee of `if`
+  reads `true`, the result must be related from that stage on (the
+  second case of reflection), which asks the scrutinee to read `true`
+  at every later stage, and readings at different stages are otherwise
+  unrelated; a neutral may still become canonical later. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not

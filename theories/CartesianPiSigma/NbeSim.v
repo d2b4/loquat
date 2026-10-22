@@ -64,8 +64,15 @@ Proof.
      destruct B as [| X2 Y2 | X2 Y2 | X2 b0 b1]; try (simpl in Hh2; contradiction); clear Hh2;
      cbn [cteq]; try tauto]).
   - (* cper at bool *)
-    split; intros H sigma; destruct (H sigma) as (t & H1 & H2); exists t;
-      rewrite (cnf_sim _ _ _ _ Hc), (cnf_sim _ _ _ _ Hc') in *; auto.
+    pose proof (fun sigma t => cnf_sim _ _ sigma t Hc) as E.
+    pose proof (fun sigma t => cnf_sim _ _ sigma t Hc') as E'.
+    split; intros (S & S' & H); (split; [| split]);
+      [exact (cstable_cnf _ _ (fun s t => proj1 (E s t)) (fun s t => proj2 (E s t)) S)
+      | exact (cstable_cnf _ _ (fun s t => proj1 (E' s t)) (fun s t => proj2 (E' s t)) S')
+      | | exact (cstable_cnf _ _ (fun s t => proj2 (E s t)) (fun s t => proj1 (E s t)) S)
+      | exact (cstable_cnf _ _ (fun s t => proj2 (E' s t)) (fun s t => proj1 (E' s t)) S') |];
+      intros sigma; destruct (H sigma) as (t & H1 & H2); exists t;
+      rewrite E, E' in *; auto.
   - (* cper at Π *)
     assert (EX : forall xi sigma a a', creg a -> creg a' ->
       cper X (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' <->

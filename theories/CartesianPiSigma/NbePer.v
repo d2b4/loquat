@@ -17,7 +17,10 @@
     - Relations are on the computations of Computations.v, not on
       values: the fuel an application needs may differ from stage to
       stage. At [bool], two computations relate when, at each stage,
-      both eventually read the same normal form.
+      both eventually read the same normal form, and each reads [true]
+      or [false] at a stage only if it reads it at every later stage,
+      so that [if] selects a branch from the stage its scrutinee is
+      canonical on.
     - Π is Kripke over renamings of term variables and stages, the
       binders that readback passes; a path relates at every stage and
       dimension, and at [0] and [1] to its type's endpoints. Σ relates
@@ -65,6 +68,12 @@ Proof. intros Hc H. exists m; intros m' Hm. eapply rnfo_le; [apply Hc, Hm | exac
     evaluation's values do. *)
 Definition creg (c : comp) : Prop := cmono c /\ forall m, vrel (c m) (c m).
 
+(** A computation is stable at [bool] when it reads [true] or [false]
+    at a stage only if it reads it at every later stage: a scrutinee
+    that selects a branch at a stage selects it from that stage on. *)
+Definition cstable (c : comp) : Prop :=
+  forall sigma s t, t = ttrue \/ t = tfalse -> cnf c sigma t -> cnf c (dcomp s sigma) t.
+
 (** The environment of a reading that is a reflected neutral, and
     [vbot] for any other reading. *)
 Definition rd_env (a : rd) : nat -> val :=
@@ -85,7 +94,7 @@ Definition cne_env (c : comp) (sigma : stage) : cenv := fun k m => rd_env (c m s
 Fixpoint cper (A : ty) (rho : cenv) (delta : stage) (c c' : comp) {struct A} : Prop :=
   creg c /\ creg c' /\
   match A with
-  | TBool => forall sigma, exists t, cnf c sigma t /\ cnf c' sigma t
+  | TBool => cstable c /\ cstable c' /\ forall sigma, exists t, cnf c sigma t /\ cnf c' sigma t
   | TPi A B =>
       forall xi sigma a a',
         cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
@@ -149,7 +158,9 @@ Example cper_true rho delta : cper TBool rho delta (fun _ => vtrue) (fun _ => vt
 Proof.
   assert (R : creg (fun _ => vtrue))
     by (split; [intros m m' _ sigma; apply rle_refl | intros m; apply (vrel_nf ttrue)]).
-  split; [exact R | split; [exact R |]].
+  assert (S : cstable (fun _ => vtrue))
+    by (intros sigma s t _ (m & H); exists m; exact H).
+  split; [exact R | split; [exact R |]]. split; [exact S | split; [exact S |]].
   intros sigma; exists ttrue; split; exists 0; reflexivity.
 Qed.
 
