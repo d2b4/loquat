@@ -553,3 +553,35 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `docs/process/backlog.md` keeps two NumFuzz lines whose work has
+  landed: the owner decision of 2026-10-19 (no Flocq; the row builds
+  its own abstract model of rounding) and that of 2026-10-21 (Dec
+  annotates injections and binders and decides with strict lower
+  bounds; the cell is unblocked). The backlog's rule removes a line
+  when its work lands, but section 3's notes cite both ("owner
+  decision, backlog, 2026-10-19", "backlog, 2026-10-21") and eight
+  NumFuzz headers (`Bounds.v`, `ScaledBounds.v`, `Annotated.v`,
+  `BoundedTypes.v`, `BoundedTypesComplete.v`, `BoundVectors.v`,
+  `Checker.v`, `CheckerComplete.v`) cite `docs/process/backlog.md` for
+  the second, so removing them would leave the citations pointing at
+  nothing. Fixing it keeps the backlog to open work, and puts each
+  decision's reason where it is read. Nothing builds on it. Fix: state
+  each decision's reason in the map's notes (the first's is there; the
+  second's is in `Annotated.v`'s and `Bounds.v`'s headers), cite them
+  as "owner decision of 2026-10-19" and "of 2026-10-21" without the
+  backlog path, and remove both lines, keeping as its own line only
+  the 2026-10-19 line's open check of the paper's venue (PLDI 2024, as
+  relayed); grep `docs/` and `theories/` of sections 1 to 5 for other
+  citations of backlog lines whose work has landed.
+- `NumFuzz/Checker.v` has 279 lines, over the guideline of 250, and
+  holds a subject besides synthesis: `is_value` and `is_value_spec`,
+  the decider of `value` from `NumFuzz/Syntax.v`. Moving them beside
+  `value` puts the decider with the predicate it decides, where
+  reduction and safety proofs could use it, and brings the file near
+  the guideline. `NumFuzz/CheckerSound.v` and `CheckerComplete.v`
+  use `is_value_spec`.
+  Fix: move both into `NumFuzz/Syntax.v` (205 lines), after
+  `value_subst`, and drop them from `Checker.v`; check
+  `scripts/check_standards.py`'s line-count warnings for section 3
+  afterwards.
