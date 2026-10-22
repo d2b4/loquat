@@ -167,6 +167,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingPaths.v` | written | C1b's `GluingPaths.v` (`glued_W_path`, `glued_T_plam`, `glued_T_papp`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version |
 | `CartesianPiSigma/GluingCof.v` | written | C1b's `GluingCof.v` (`glued_T_abort`, `glued_T_split`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version; only the branch decided at the identity stage is read |
 | `CartesianPiSigma/GluingIf.v` | written | C1b's `GluingIf.v` (`glued_T_if`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version; the scrutinee's reading is normal by the gluing at `bool` |
+| `CartesianPiSigma/ComFaces.v` | written | C1b's `GluingComBool.v` (`face_unifier_shift`, `tm_eq_faces`, `tm_eq_rsys`), the lemmas that mention no gluing, with `rsys` partial |
+| `CartesianPiSigma/GluingComBool.v` | written | C1b's `GluingComBool.v` (`tube_face`, `rglue_com_bool`) and `GluingSemCom.v` (`glued_T_com`, at the line `bool`); Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version; the stuck `com` may be out of fuel |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

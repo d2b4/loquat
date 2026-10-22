@@ -323,7 +323,23 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `abort`, `GluingPaths.v` the rules of paths and `GluingCof.v` those
   of `abort` and splits; (g4b, 2026-10-22) `GluingReflection.v` a
   glued type equal to its readback (`glue_reify_ty`), for the motive of
-  a neutral `if`, and `GluingIf.v` the rule `T_if`. The clauses at Π
+  a neutral `if`, and `GluingIf.v` the rule `T_if`. (g5) is split as (g5a) `com` at `bool`; (g5b) the glued
+  judgments closed under substitution of dimensions (the gluing
+  invariant under `Similarity.v`'s `rsim`, with `EvalSimilar.v`'s
+  `eval_dsubst_sim`), and a glued validity of lines, as NbE's `ckv`:
+  the endpoints of path types glued, and at Π and Σ the family's
+  instance `B[u/x]` valid at every glued `u`. Why: `com_sigma` and
+  `com_pi` evaluate the line `B[F/x]` as such, and a path type's
+  endpoints `a0[F/x]` are read in `com_path`'s tube, while the glued
+  judgments evaluate a term under the environment, not its
+  substitution instance, so are not closed under substitution of
+  terms; (g5c) the rule `T_com` at `bool` and path lines from it;
+  (g5d) its case at Σ; (g5e) its case at Π, and every line by
+  induction on the line's size; (g6)'s motives then give each
+  judgment's type that validity at every glued substitution; (g5a,
+  2026-10-22) `ComFaces.v` the faces of a stuck composition, and
+  `GluingComBool.v` `com` at `bool` at one stage, the glued tube
+  (`glued_tube`) and `T_com` at the line `bool`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
