@@ -384,8 +384,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   2026-10-22, and (n2e2) the inversion of the codes' typing and
   presupposition (`CodeInversion.v`, `Presupposition.v`), landed
   2026-10-22; (n3) normal forms and the
-  computability of open terms, with clauses at `TU l` and `TEl a`;
-  (n4) the fundamental lemma and normalization. Open question for
+  computability of open terms, with clauses at `TU l` and `TEl a`,
+  split into (n3a) normal and neutral forms with codes
+  (`NormalForms.v`), landed 2026-10-22; (n3b) the computability of
+  open types and terms McTT's way, as D3's relation (in `Prop`, by
+  recursion on the level, each case taking its term predicate as
+  argument), since C3's fuel bounded by the size of a type does not
+  bound the decoding of a code, with C3's quantification over
+  substitutions of dimensions and renamings; (n3c) its conversion,
+  reflection and reification; and (n3d) its Kan operations;
+  (n4) the fundamental lemma and normalization, which, as the shape of
+  `TEl a` is read off the code `a`, gives a normal form at the shape
+  of a normal type equal to the given one. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically
   (its `head_eq`), and its Kan systems, Glue and Π/Σ typing import it;
   in C4 `TE_El` equates `TEl a` and `TEl a'` for codes equal in `TU l`,
