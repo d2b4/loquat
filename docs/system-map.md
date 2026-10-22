@@ -554,13 +554,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's `Decision.v` searches the fuels twice with the same ten-line
-  proof, in `norm_found` and `normty_found`: from `exists n, f n <>
-  None`, Stdlib's `constructive_indefinite_ground_description_nat`
-  gives a value of `f` at some fuel. Fixing it states the search once
-  for any `f : nat -> option X`, before C1c's checker, which, as the
-  backlog's C1c Dec entry says, may need a fuel too. The fix adds one
-  definition, from `exists n v, f n = Some v` to `{v | exists n, f n
-  = Some v}`, to C1c's `Fuel.v` (204 lines), and proves both
-  `norm_found` and `normty_found` from it in one line each.

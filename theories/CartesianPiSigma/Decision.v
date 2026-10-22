@@ -16,7 +16,7 @@
     LICS 2021, arXiv 2101.11479v2, Corollary 47 (decidability of
     equality), p. 12, with completeness from NbeCompleteness.v.
     Departure from C1b: normalization is by a fuel, so the decision
-    searches for one (Stdlib's [ConstructiveEpsilon]), which the
+    searches for one (Fuel.v's [fuel_search]), which the
     completeness of normalization guarantees to exist.
 
     System: CartesianPiSigma. Layer: algorithms.
@@ -30,7 +30,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List ConstructiveEpsilon.
+From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianPiSigma Require Export GluingFundamental NbeCompleteness SyntaxDec.
 From Loquat.CartesianPiSigma Require Import GluingReflection Fuel EvalStageExt Presupposition
@@ -114,27 +114,13 @@ Qed.
 Definition norm_found Gamma A t : has_ty [] Gamma t A ->
   {v | exists n, norm n Gamma A t = Some v}.
 Proof.
-  intros H.
-  assert (Ex : exists n, norm n Gamma A t <> None).
-  { destruct (nbe_norm _ _ _ H) as (v & n & E); exists n; rewrite E; discriminate. }
-  assert (Hd : forall n, {norm n Gamma A t <> None} + {~ norm n Gamma A t <> None}).
-  { intros n; destruct (norm n Gamma A t); [left; discriminate | right; tauto]. }
-  destruct (constructive_indefinite_ground_description_nat _ Hd Ex) as [n Hn].
-  destruct (norm n Gamma A t) as [v |] eqn:E; [exact (exist _ v (ex_intro _ n E)) |].
-  exfalso; exact (Hn eq_refl).
+  intros H; apply fuel_search; destruct (nbe_norm _ _ _ H) as (v & n & E); now exists n, v.
 Defined. (* computes: a search, run by reduction *)
 
 Definition normty_found Gamma A : wf_ty [] Gamma A ->
   {T | exists n, normty n Gamma A = Some T}.
 Proof.
-  intros H.
-  assert (Ex : exists n, normty n Gamma A <> None).
-  { destruct (nbe_norm_ty _ _ H) as (T & n & E); exists n; rewrite E; discriminate. }
-  assert (Hd : forall n, {normty n Gamma A <> None} + {~ normty n Gamma A <> None}).
-  { intros n; destruct (normty n Gamma A); [left; discriminate | right; tauto]. }
-  destruct (constructive_indefinite_ground_description_nat _ Hd Ex) as [n Hn].
-  destruct (normty n Gamma A) as [T |] eqn:E; [exact (exist _ T (ex_intro _ n E)) |].
-  exfalso; exact (Hn eq_refl).
+  intros H; apply fuel_search; destruct (nbe_norm_ty _ _ H) as (T & n & E); now exists n, T.
 Defined. (* computes: a search, run by reduction *)
 
 (** * Decision of equality *)

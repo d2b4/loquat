@@ -1,7 +1,8 @@
 (** Monotonicity of C1c's evaluation, application, [if] and readback in
     the fuel and in the environment, with stages equal pointwise, and its
     corollary: a normal form found with some fuel is found with every
-    larger fuel, so any two fuels that suffice give the same normal form.
+    larger fuel, so any two fuels that suffice give the same normal form;
+    and the search of the fuels for one that suffices.
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
@@ -9,7 +10,7 @@
     its graph, so a result is unique by determinism of the graph; here
     the fuel of Evaluation.v stands for the graph, and uniqueness is
     monotonicity. The proof is by induction on the smaller fuel, for all
-    the functions at once.
+    the functions at once. The search is Stdlib's [ConstructiveEpsilon].
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.FuelOrder,
@@ -17,7 +18,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import Arith Lia.
+From Stdlib Require Import Arith Lia ConstructiveEpsilon.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianPiSigma Require Export FuelOrder Evaluation.
 
@@ -202,3 +203,19 @@ Proof.
   - rewrite (normty_mono _ _ _ _ _ H Ex) in Ey; congruence.
   - rewrite (normty_mono _ _ _ _ _ H Ey) in Ex; congruence.
 Qed.
+
+(** * Search *)
+
+(** A value found at some fuel is found by searching the fuels in
+    order (Stdlib's [ConstructiveEpsilon]). *)
+Definition fuel_search {X} (f : nat -> option X) :
+  (exists n v, f n = Some v) -> {v | exists n, f n = Some v}.
+Proof.
+  intros Ex.
+  assert (Hd : forall n, {f n <> None} + {~ f n <> None}).
+  { intros n; destruct (f n); [left; discriminate | right; tauto]. }
+  destruct (constructive_indefinite_ground_description_nat _ Hd) as [n Hn].
+  { destruct Ex as (n & v & E); exists n; rewrite E; discriminate. }
+  destruct (f n) as [v |] eqn:E; [exact (exist _ v (ex_intro _ n E)) |].
+  exfalso; exact (Hn eq_refl).
+Defined. (* computes: a search, run by reduction *)
