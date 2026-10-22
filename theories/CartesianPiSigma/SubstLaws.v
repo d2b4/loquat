@@ -208,3 +208,18 @@ Proof.
   unfold ty_subst1; rewrite ty_subst_ren; transitivity (ty_subst var B);
     [apply ty_subst_ext; now intros [|n] | apply ty_subst_id].
 Qed.
+
+(** A renaming under the binder of a substitution's image. *)
+Lemma ty_ren_up_subst xi tau A :
+  ty_ren (up_ren xi) (ty_subst (up tau) A) = ty_subst (up (fun n => tm_ren xi (tau n))) A.
+Proof.
+  rewrite ty_ren_subst; apply ty_subst_ext; intros [| n]; [reflexivity |].
+  unfold up; cbn; rewrite !tm_ren_comp; now apply tm_ren_ext.
+Qed.
+
+Lemma tm_ren_up_subst xi tau t :
+  tm_ren (up_ren xi) (tm_subst (up tau) t) = tm_subst (up (fun n => tm_ren xi (tau n))) t.
+Proof.
+  rewrite tm_ren_subst; apply tm_subst_ext; intros [| n]; [reflexivity |].
+  unfold up; cbn; rewrite !tm_ren_comp; now apply tm_ren_ext.
+Qed.

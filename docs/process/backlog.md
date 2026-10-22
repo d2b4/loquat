@@ -313,7 +313,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `GluingTypes.v` glued types (closures of semantic types, with
   regular values, so invariant under pointwise equal stages), and
   `GluingReflection.v` reflection and reification together, by
-  induction on shapes. The clauses at Π and Σ ask their arguments to
+  induction on shapes; (g3, 2026-10-22) `GluingSemantic.v` glued
+  environments (regular values, not NbE's model, since glued types are
+  closures), the glued judgments, shown at the identity stage, and the
+  rules of variables, `bool` and conversion (shapes by
+  `NormalForms.v`'s `ty_eq_shape`), and `GluingPiSigma.v` those of Π
+  and Σ. The clauses at Π and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
   rule of application asks the family's validity in the context

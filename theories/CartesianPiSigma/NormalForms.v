@@ -62,6 +62,18 @@ Proof. revert xi; induction A; intros xi; simpl; f_equal; auto. Qed.
 Lemma shape_of_subst tau A : shape_of (ty_subst tau A) = shape_of A.
 Proof. revert tau; induction A; intros tau; simpl; f_equal; auto. Qed.
 
+(** Equal types have one shape, unless the cofibrations of the context
+    are inconsistent. *)
+Lemma ty_eq_shape phi Gamma A B :
+  ty_eq phi Gamma A B -> entails phi cbot \/ shape_of A = shape_of B.
+Proof.
+  induction 1; try (now left); try (now right);
+    repeat match goal with H : _ \/ _ |- _ => destruct H end; try (now left);
+    try (right; simpl; congruence).
+  - left; now apply Stability.entails_unshift.
+  - left; now apply (E_or_elim _ a b).
+Qed.
+
 (** * Systems all of whose branches are one constant *)
 
 (** [sys_const c T]: each branch of the system [T] is [c], or [abort]. *)

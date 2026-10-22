@@ -160,6 +160,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingRenaming.v` | written | C1b's `GluingRenaming.v` (`rglue_ren`, `glue_ren`); Hu, Jang and Pientka, JFP 2023, §7.3.1, p. 33, published version |
 | `CartesianPiSigma/GluingTypes.v` | written | C1b's `GluingReflection.v` (`rglue_ty`, `glue_ty`, `glue_ty_dsubst`), with closures of semantic types; Hu, Jang and Pientka, JFP 2023, §7.2, from p. 30, published version |
 | `CartesianPiSigma/GluingReflection.v` | written | C1b's `GluingReflection.v` (`rglue_reflect`, `glue_reflect`, `glue_reify`); Hu, Jang and Pientka, JFP 2023, §7.3.2, Theorem 7.2, p. 34, published version |
+| `CartesianPiSigma/GluingSemantic.v` | written | C1b's `GluingSemantic.v` (`glue_env`, `glued_wf_ty`, `glued_has_ty`, the rules of variables, booleans and conversion); Hu, Jang and Pientka, JFP 2023, §7.4, Definitions 7.4 (p. 35) and 7.5 (p. 36), published version; environments regular, not in NbE's model |
+| `CartesianPiSigma/GluingPiSigma.v` | written | the rules of Π and Σ in `GluingSemantic.v`'s judgments; Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version, with `Gluing.v`'s clauses at Π and Σ |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
