@@ -56,6 +56,10 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/FiberTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448) |
 | `CartesianGlue/WeakGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.11 (p. 448) |
 | `CartesianGlue/ComGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
+| `CartesianGlue/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1c's `OpenKan.v` |
+| `CartesianGlue/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPath.v` |
+| `CartesianGlue/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445); C1c's `OpenKanSigma.v` |
+| `CartesianGlue/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1c's `OpenKanPi.v`, without its `ocomp_com` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
