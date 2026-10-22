@@ -50,6 +50,9 @@ Proof. revert sigma; induction A; intros sigma; simpl; auto. Qed.
 Lemma ty_size_subst tau A : ty_size (ty_subst tau A) = ty_size A.
 Proof. revert tau; induction A; intros tau; simpl; auto. Qed.
 
+Lemma ty_size_ren xi A : ty_size (ty_ren xi A) = ty_size A.
+Proof. revert xi; induction A; intros xi; simpl; auto. Qed.
+
 Lemma ty_size_dsubst1 r A : ty_size (ty_dsubst1 r A) = ty_size A.
 Proof. apply ty_size_dsubst. Qed.
 

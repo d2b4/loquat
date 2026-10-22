@@ -374,11 +374,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   rule at a Π line (`glued_com_rule_pi`), from the rules at the domain
   weakened past an argument, at the coercion filler's line and at the
   family's instances `B[u · ↑]`, the family valid at the filler by
-  `GluingComSigma.v`'s `gline_fam`. Next, (g5e-2): every line, by
-  induction on the line with the motive at all its instances
-  `A[ζ][σ]` (each case's premises are instances of the parts:
-  `A[dswap]`, `A[dup dshift]`, `A[↑]`, `B[u/x]`, `B[u · ↑]`), as
-  `forall φ Γ, gline φ Γ A' -> glued_com_rule φ Γ A'`. The clauses at Π
+  `GluingComSigma.v`'s `gline_fam`. (g5e-2, 2026-10-22)
+  `GluingCom.v` the rule at every valid line (`glued_com_rule_all`),
+  by induction on `Model.v`'s `ty_size`, which substitutions and
+  renamings keep, so each case's premises at instances of the parts
+  (`A[dswap]`, `A[dup dshift]`, `A[↑]`, `B[u/x]`, `B[u · ↑]`) need no
+  motive at instances. Next, (g6): the fundamental lemma of the glued
+  judgments, soundness of `norm` and the decision. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

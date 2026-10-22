@@ -175,6 +175,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingComPath.v` | written | C1b's `GluingCom.v` (`rglue_com`, its case at path types), stated on the glued judgments with the rule at the inner line as a premise; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingComSigma.v` | written | C1c's `NbeKanSigma.v` (the case of Σ types), stated on the glued judgments with the rules at the first line, the filler's line and the second line's instances as premises; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingComPi.v` | written | C1c's `NbeKanPi.v` (the case of Π types), stated on the glued judgments with the rules at the weakened domain, the coercion filler's line and the family's instances as premises; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
+| `CartesianPiSigma/GluingCom.v` | written | C1b's `GluingCom.v` (`rglue_com`, by induction on the line) and C1c's `NbeKanLineAll.v` (induction on the size of the line), stated on the glued judgments at every valid line; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

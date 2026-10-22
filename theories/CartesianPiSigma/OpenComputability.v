@@ -40,9 +40,6 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianPiSigma Require Export NormalForms Injectivity.
 Import ListNotations.
 
-Lemma ty_size_ren xi A : ty_size (ty_ren xi A) = ty_size A.
-Proof. revert xi; induction A; intros xi; simpl; auto. Qed.
-
 (** A renaming after a substitution of dimensions after a renaming. *)
 Lemma ty_ren_dsubst_ren xi zeta rho A :
   ty_ren xi (ty_dsubst rho (ty_ren zeta A))
