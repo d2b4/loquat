@@ -553,3 +553,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's `NbeRegular.v` is at 254 lines, over the guideline, and splits
+  by subject: its section "Booleans" holds the laws of normal forms
+  and of `cbool` at `bool` (`cnf_seq`, `rnfs_le`, `rnfs_rrel`,
+  `cbool_shift`, `cbool_cnf`, `cbool_same`, about 45 lines, grown by
+  (r5d-0) and (r5d-0b)), and after them, under the same header, the
+  regularity of shifted, renamed, applied, projected and evaluated
+  computations, which belongs under "Regularity". Fixing it brings the
+  file under the guideline and its headers in line with its contents.
+  Builds on it: `NbeSimClo.v` and every later `Nbe*.v` file through
+  `NbeSim.v`; `NbeGlueBool.v`, `NbePerShift.v`, `NbeCofinal.v`,
+  `NbeSim.v`, `NbeNeIf.v` and `NbeSemMotive.v` use the laws at `bool`.
+  Fix: move the laws at `bool` to a new file after `NbeRegular.v`
+  (with a header, a ledger row, and `NbeSimClo.v` exporting it in
+  place of `NbeRegular.v`), move the regularity laws under
+  "Regularity", and keep every statement.
