@@ -585,3 +585,18 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C2's `OpenTypeEqGlue.v` (`CartesianGlue/`) proves clauses for the
+  rules `TE_absurd` and `TE_split` (`ofund_ty_absurd`,
+  `ofund_ty_split`, with its helpers `ofund_ty_cons` and
+  `ofund_ty_or`), and its header names "systems and absurdity" among
+  its subjects, but `OpenFundamental.v`'s `fundamental_open` uses none
+  of them: both rules carry the well-formedness of their two types as
+  premises, so the lemma answers them from the induction hypotheses.
+  `ofund_ty_split` is listed in `audit/Cubical.v` as if it were a case
+  of the lemma. Fixing it removes four declarations that nothing uses
+  and an audit line, and leaves the file on the subject its header
+  names first, path and Glue types. Nothing builds on them. The fix:
+  delete the four lemmas and the section "Systems and absurdity",
+  `ofund_ty_split`'s line in `audit/Cubical.v`, and the words in the
+  file's header (`InstanceLaws` stays imported, for the path and Glue
+  clauses).
