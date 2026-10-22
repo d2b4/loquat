@@ -181,6 +181,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/SyntaxDec.v` | written | C1b's `SyntaxDec.v` |
 | `CartesianPiSigma/Decision.v` | written | C1b's `Decision.v` and `GluingFundamental.v` (`glue_env_env`), with a search for a sufficient fuel; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.5, p. 36, published version; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
 | `CartesianPiSigma/FaceDecision.v` | written | C1b's `FaceDecision.v`, each face tested by equality at its instance; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianPiSigma/Inversion.v` | written | C1b's `Inversion.v`, with the rules of Π and Σ; the families of equal Π and Σ types under the binder, from C1c's `Injectivity.v`; Angiuli et al., MSCS 2021, §§2.4–2.13 |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

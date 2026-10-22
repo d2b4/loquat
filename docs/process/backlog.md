@@ -393,8 +393,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   hypotheses, face by face, each face tested by equality at its
   instance. Next: the checker, as C1b's `Checker*.v`; C1b's checker
   tests conversion by booleans (`conv_ty`), which C1c lacks, since its
-  normalization needs a typing to find its fuel: the checker may take
-  a fuel, or test conversion only on types it has already checked. The clauses at Π
+  normalization needs a typing to find its fuel; so C1c's checker is a
+  decider that carries its typings, for terms whose `lam`, `pair`,
+  `abort` and `tsplit` stand in checking positions, split as (k1)
+  inversion of typing, (k2) the decider, (k3) the decision without
+  preconditions. (k1, 2026-10-22) `Inversion.v`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
