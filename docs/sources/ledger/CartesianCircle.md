@@ -39,3 +39,15 @@ published version). No code is adapted.
 | `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `CartesianCircle/TypingInversion.v` | written | C2's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |
+| `CartesianCircle/FillTyping.v` | written | C2's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444) |
+| `CartesianCircle/Functionality.v` | written | C2's `Functionality.v`, with the circle's rules; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianCircle/FiberTyping.v` | written | C2's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448) |
+| `CartesianCircle/WeakGlueTyping.v` | written | C2's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
+| `CartesianCircle/ComGlueTyping.v` | written | C2's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
+| `CartesianCircle/GlueTyping.v` | written | C2's `GlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
+| `CartesianCircle/ComPathTyping.v` | written | C2's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianCircle/ComPiSigmaTyping.v` | written | C2's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianCircle/Restriction.v` | written | C2's `Restriction.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/PathInversion.v` | written | C2's `PathInversion.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/CircleTyping.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21); the typing of `com`'s right sides as in C2's `ComPiSigmaTyping.v` |
+| `CartesianCircle/Presupposition.v` | written | C2's `Presupposition.v`, with the circle's rules through `CircleTyping.v`; Angiuli et al., MSCS 2021, §§2.1–2.11 and 2.13 (pp. 435–451) |

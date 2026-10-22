@@ -331,12 +331,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   about 8,800 lines in C2), each part leaving `make verify` green:
   (a1) conversion of contexts, equivalences, injectivity of type
   formers, Kan systems, identity fibers and the inversion of typing
-  (`CtxConv.v` to `TypingInversion.v`), landed 2026-10-22. Left: (a2)
-  the typing of `com`'s right sides and presupposition (`FillTyping.v`,
-  `Functionality.v`, `FiberTyping.v`, `WeakGlueTyping.v`,
-  `ComGlueTyping.v`, `GlueTyping.v`, `ComPathTyping.v`,
-  `ComPiSigmaTyping.v`, `PathInversion.v`, `Restriction.v`,
-  `Presupposition.v`), with the typing of `s1ind_com`; (b) normal forms
+  (`CtxConv.v` to `TypingInversion.v`), landed 2026-10-22; (a2) the
+  typing of `com`'s right sides and presupposition (`FillTyping.v` to
+  `Presupposition.v`), with the typing of `s1ind_com` in
+  `CircleTyping.v`, landed 2026-10-22. Left: (b) normal forms
   and the computability of open terms (`NormalForms.v`,
   `OpenComputability.v` to `OpenKanGlue.v`), with a predicate for the
   circle whose values are `base`, `loop` and Sterling and Angiuli's
