@@ -610,7 +610,8 @@ Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.infer_dec.
 Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.typable_dec.
 
 From Loquat.CartesianGlue Require CofStability DimStability Renaming
-  Substitution DimConv SubjectReduction EquivTyping Injectivity.
+  Substitution DimConv SubjectReduction EquivTyping Injectivity
+  TypingInversion ComPathTyping ComPiSigmaTyping ComGlueTyping.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -630,6 +631,12 @@ Print Assumptions Loquat.CartesianGlue.Injectivity.pi_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.sigma_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.path_eq_inv.
 Print Assumptions Loquat.CartesianGlue.Injectivity.glue_eq_inv.
+Print Assumptions Loquat.CartesianGlue.TypingInversion.ty_eq_dim.
+Print Assumptions Loquat.CartesianGlue.TypingInversion.tm_eq_dim.
+Print Assumptions Loquat.CartesianGlue.ComPathTyping.has_ty_com_path.
+Print Assumptions Loquat.CartesianGlue.ComPiSigmaTyping.has_ty_com_sigma.
+Print Assumptions Loquat.CartesianGlue.ComPiSigmaTyping.has_ty_com_pi.
+Print Assumptions Loquat.CartesianGlue.ComGlueTyping.has_ty_com_glue.
 
 (** * Certificates of the Dec cells *)
 
