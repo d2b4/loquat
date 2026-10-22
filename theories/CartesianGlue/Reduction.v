@@ -187,7 +187,7 @@ Inductive reds (phi : list cof) (Gamma : list ty) : tm -> tm -> ty -> Prop :=
 (** On its cofibration [0 = 1], [glue (0 = 1 ↦ abort)(true)] reduces to
     [abort]. *)
 Example red_glue_true_face : red [cbot] [] glue_true abort glue_bot.
-Proof. exact (R_glue_face _ _ _ _ _ _ _ _ (glue_true_typed _) (cbot_hyp [])). Qed.
+Proof. exact (R_glue_face _ _ _ _ _ _ _ _ (glue_true_typed _) (entails_head [] cbot)). Qed.
 
 (** Off it, [unglue] of it reduces to [true]. *)
 Example red_unglue_glue_true :

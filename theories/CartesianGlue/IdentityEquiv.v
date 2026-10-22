@@ -258,9 +258,9 @@ Proof.
     ty_eq phi [] TBool (ty_dsubst1 d0 ua_id)).
   { intros phi H; apply TE_sym, TE_glue_face; [apply glue_id_typed | exact H]. }
   apply T_com; [apply glue_id_typed | | |].
-  - apply T_abort; [apply cbot_hyp | apply glue_id_typed].
+  - apply T_abort; [apply entails_head | apply glue_id_typed].
   - eapply T_conv; [apply T_true, C_nil | apply Hface, Entailment.E_refl].
-  - apply tm_eq_absurd; [apply cbot_hyp | apply T_abort; [apply cbot_hyp | apply glue_id_typed] |].
+  - apply tm_eq_absurd; [apply entails_head | apply T_abort; [apply entails_head | apply glue_id_typed] |].
     eapply T_conv; [apply T_true, C_nil | apply Hface, Entailment.E_refl].
 Qed.
 

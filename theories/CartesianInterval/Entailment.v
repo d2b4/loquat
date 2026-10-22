@@ -64,6 +64,10 @@ Inductive entails : list cof -> cof -> Prop :=
     entails phi (call (cor (ceq (dvar 0) (dshift_dim r)) a)) ->
     entails phi (call a).
 
+(** The newest hypothesis is entailed. *)
+Lemma entails_head phi a : entails (a :: phi) a.
+Proof. apply E_hyp; now left. Qed.
+
 (** * Equality of dimension terms *)
 
 (** The paper's [Ψ; φ ⊢ r ≡ r' : 𝕀], which equality reflection makes

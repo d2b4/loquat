@@ -31,9 +31,6 @@ Proof. apply T_true, C_nil. Qed.
 Lemma false_closed phi : has_ty phi [] tfalse TBool.
 Proof. apply T_false, C_nil. Qed.
 
-Lemma cbot_hyp phi : entails (cbot :: phi) cbot.
-Proof. apply E_hyp; now left. Qed.
-
 (** Under [0 = 1] any two terms of a type are equal. *)
 Lemma tm_eq_absurd phi Gamma t u A :
   entails phi cbot -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
@@ -128,22 +125,22 @@ Example coe_sigma_typed :
 Proof.
   apply (T_com [] [] sigma_bool d0 d1 cbot abort).
   - apply ty_sigma_bool.
-  - apply T_abort; [apply cbot_hyp | apply ty_sigma_bool].
+  - apply T_abort; [apply entails_head | apply ty_sigma_bool].
   - apply pair_tf_typed.
-  - apply tm_eq_absurd; [apply cbot_hyp | | apply pair_tf_typed].
-    apply T_abort; [apply cbot_hyp | apply ty_sigma_bool].
+  - apply tm_eq_absurd; [apply entails_head | | apply pair_tf_typed].
+    apply T_abort; [apply entails_head | apply ty_sigma_bool].
 Qed.
 
 (** A component of the tube [abort] of a coercion in [bool × bool] is
     a boolean under [0 = 1]. *)
 Lemma fst_abort phi : has_ty (cbot :: phi) [] (fst abort) TBool.
 Proof.
-  apply (T_fst _ _ _ TBool), T_abort; [apply cbot_hyp | apply ty_sigma_bool].
+  apply (T_fst _ _ _ TBool), T_abort; [apply entails_head | apply ty_sigma_bool].
 Qed.
 
 Lemma snd_abort phi : has_ty (cbot :: phi) [] (snd abort) TBool.
 Proof.
-  apply (T_snd _ _ TBool TBool), T_abort; [apply cbot_hyp | apply ty_sigma_bool].
+  apply (T_snd _ _ TBool TBool), T_abort; [apply entails_head | apply ty_sigma_bool].
 Qed.
 
 (** Coercion of [(true, false)] in [bool × bool] computes, through the
@@ -168,17 +165,17 @@ Proof.
       * apply ty_bool_closed.
       * apply fst_abort.
       * apply (T_fst _ _ _ TBool), pair_tf_typed.
-      * apply tm_eq_absurd; [apply cbot_hyp | apply fst_abort |].
+      * apply tm_eq_absurd; [apply entails_head | apply fst_abort |].
         apply (T_fst _ _ _ TBool), pair_tf_typed.
-    + apply tm_eq_absurd; [apply cbot_hyp | apply fst_abort | apply true_closed].
+    + apply tm_eq_absurd; [apply entails_head | apply fst_abort | apply true_closed].
   - apply E_com_false; [| |exact Hsnd].
     + apply T_com.
       * apply ty_bool_closed.
       * apply snd_abort.
       * apply (T_snd _ _ TBool TBool), pair_tf_typed.
-      * apply tm_eq_absurd; [apply cbot_hyp | apply snd_abort |].
+      * apply tm_eq_absurd; [apply entails_head | apply snd_abort |].
         apply (T_snd _ _ TBool TBool), pair_tf_typed.
-    + apply tm_eq_absurd; [apply cbot_hyp | apply snd_abort | apply false_closed].
+    + apply tm_eq_absurd; [apply entails_head | apply snd_abort | apply false_closed].
 Qed.
 
 (** Coercion of the identity along the constant line [bool → bool]
@@ -188,10 +185,10 @@ Example coe_pi_typed :
 Proof.
   apply (T_com [] [] (TPi TBool TBool) d0 d1 cbot abort).
   - apply ty_pi_bool.
-  - apply T_abort; [apply cbot_hyp | apply ty_pi_bool].
+  - apply T_abort; [apply entails_head | apply ty_pi_bool].
   - apply id_bool_typed.
-  - apply tm_eq_absurd; [apply cbot_hyp | | apply id_bool_typed].
-    apply T_abort; [apply cbot_hyp | apply ty_pi_bool].
+  - apply tm_eq_absurd; [apply entails_head | | apply id_bool_typed].
+    apply T_abort; [apply entails_head | apply ty_pi_bool].
 Qed.
 
 Example coe_pi :
@@ -206,10 +203,10 @@ Lemma coe_var_typed phi r r' :
 Proof.
   apply (T_com _ _ TBool r r' cbot abort).
   - apply W_bool, ctx_bool.
-  - apply T_abort; [apply cbot_hyp | apply W_bool, ctx_bool].
+  - apply T_abort; [apply entails_head | apply W_bool, ctx_bool].
   - apply var0_bool.
-  - apply tm_eq_absurd; [apply cbot_hyp | | apply var0_bool].
-    apply T_abort; [apply cbot_hyp | apply W_bool, ctx_bool].
+  - apply tm_eq_absurd; [apply entails_head | | apply var0_bool].
+    apply T_abort; [apply entails_head | apply W_bool, ctx_bool].
 Qed.
 
 Lemma id_bool_typed1 phi : has_ty phi [TBool] id_bool (TPi TBool TBool).
@@ -224,7 +221,7 @@ Example com_pi_typed :
   has_ty [] [] (com_pi TBool TBool d0 d1 cbot abort id_bool) (TPi TBool TBool).
 Proof.
   assert (Habort : has_ty [cbot] [TBool] abort (TPi TBool TBool)).
-  { apply T_abort; [apply cbot_hyp|].
+  { apply T_abort; [apply entails_head|].
     apply W_pi; apply W_bool;
       [apply ctx_bool | apply C_cons; [apply ctx_bool | apply W_bool, ctx_bool]]. }
   assert (Htube : forall r, has_ty [cbot] [TBool]
@@ -238,5 +235,5 @@ Proof.
   apply T_lam; [apply ty_bool_closed|].
   apply (T_com _ _ TBool d0 d1 cbot);
     [apply W_bool, ctx_bool | apply Htube | apply Hbase |].
-  apply tm_eq_absurd; [apply cbot_hyp | apply Htube | apply Hbase].
+  apply tm_eq_absurd; [apply entails_head | apply Htube | apply Hbase].
 Qed.

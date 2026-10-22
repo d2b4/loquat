@@ -63,11 +63,8 @@ Proof. unfold equiv, contractible, hfiber; cbn; wf_auto. Qed.
     [bool]. *)
 Definition glue_bot : ty := TGlue cbot TBool abort TBool.
 
-Lemma cbot_hyp phi : entails (cbot :: phi) cbot.
-Proof. apply E_hyp; now left. Qed.
-
 Lemma abort_equiv phi : has_ty (cbot :: phi) [] abort (equiv TBool TBool).
-Proof. apply T_abort; [apply cbot_hyp | apply equiv_bool_typed]. Qed.
+Proof. apply T_abort; [apply entails_head | apply equiv_bool_typed]. Qed.
 
 Example glue_bot_typed phi : wf_ty phi [] glue_bot.
 Proof. apply W_glue; [wf_auto | wf_auto | apply abort_equiv]. Qed.
@@ -88,10 +85,10 @@ Definition glue_true : tm := glue cbot abort ttrue.
 Example glue_true_typed phi : has_ty phi [] glue_true glue_bot.
 Proof.
   apply T_glue; [apply glue_bot_typed | apply T_true, C_nil | |].
-  - apply T_abort; [apply cbot_hyp | wf_auto].
-  - apply tm_eq_absurd; [apply cbot_hyp | | apply T_true, C_nil].
+  - apply T_abort; [apply entails_head | wf_auto].
+  - apply tm_eq_absurd; [apply entails_head | | apply T_true, C_nil].
     eapply app_at; [apply (T_fst _ _ _ _ _ (abort_equiv phi)) | | reflexivity].
-    apply T_abort; [apply cbot_hyp | wf_auto].
+    apply T_abort; [apply entails_head | wf_auto].
 Qed.
 
 (** [unglue] of it is [true], by β. *)
@@ -107,10 +104,10 @@ Proof. exact (E_glue_eta _ _ _ _ _ _ _ (glue_true_typed [])). Qed.
 (** On its cofibration the Glue type is its partial type, and its
     elements are their partial elements. *)
 Example glue_bot_face : ty_eq [cbot] [] glue_bot TBool.
-Proof. apply TE_glue_face; [apply glue_bot_typed | apply cbot_hyp]. Qed.
+Proof. apply TE_glue_face; [apply glue_bot_typed | apply entails_head]. Qed.
 
 Example glue_true_face : tm_eq [cbot] [] glue_true abort glue_bot.
-Proof. apply E_glue_face; [apply glue_true_typed | apply cbot_hyp]. Qed.
+Proof. apply E_glue_face; [apply glue_true_typed | apply entails_head]. Qed.
 
 (** [unglue] at an element of the Glue type is a boolean. *)
 Example unglue_typed phi : has_ty phi [] (unglue cbot abort glue_true) TBool.
@@ -153,9 +150,9 @@ Proof.
   assert (Hb : has_ty [] ctx_equiv ttrue (ty_dsubst1 d0 ua_bool)).
   { eapply T_conv; [apply T_true, ctx_equiv_wf | apply TE_sym, ua_bool_end0]. }
   apply T_com; [apply ua_bool_typed | | exact Hb |].
-  - apply T_abort; [apply cbot_hyp | apply glue_equiv_typed].
-  - apply tm_eq_absurd; [apply cbot_hyp | | ].
-    + apply T_abort; [apply cbot_hyp | apply glue_equiv_typed].
+  - apply T_abort; [apply entails_head | apply glue_equiv_typed].
+  - apply tm_eq_absurd; [apply entails_head | | ].
+    + apply T_abort; [apply entails_head | apply glue_equiv_typed].
     + eapply T_conv; [apply T_true, ctx_equiv_wf | apply TE_sym, TE_glue_face;
         [apply glue_equiv_typed | apply Entailment.E_refl]].
 Qed.
