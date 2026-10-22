@@ -1,6 +1,6 @@
 (** The Kan predicate of C1c's completeness model (NbeKan.v) at a
     path type, from it at the line of the path type with its two
-    dimensions exchanged: [com] at a path type is [com_path], whose
+    dimensions exchanged, at the shifted environments: [com] at a path type is [com_path], whose
     applications to a dimension are compositions in the line, with the
     left side's tube applied on [α] and the endpoints on [x = 0] and
     [x = 1]; their tubes and bases are related by gluing splits
@@ -223,7 +223,10 @@ Qed.
 
 (** * The composition under [Λx] *)
 
-Hypothesis IH : ckan X.
+(** The predicate at the line, with its two dimensions exchanged, at
+    the shifted environments, over each dimension of the path. *)
+Hypothesis IH : forall sigma y, ckan_at X (ty_dsubst dswap A') (cenv_shift sigma rho)
+  (cenv_shift sigma rho') (dscons y (dcomp sigma delta)).
 
 (** The premises of the composition under [Λx] hold at every stage
     and dimension, so the predicate at the line applies to it. *)
@@ -248,10 +251,9 @@ Proof.
   assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
   assert (Eq' : dsubst D (dshift_dim r') = q') by apply dsubst_dscons_shift.
   assert (Eq : dsubst D (dshift_dim r) = dsubst (dcomp sigma delta) r) by apply dsubst_dscons_shift.
-  pose proof (IH (ty_dsubst dswap A') (dshift_dim r) (dshift_dim r1) (dshift_dim r') (dshift_dim r1')
+  pose proof (IH sigma y (dshift_dim r) (dshift_dim r1) (dshift_dim r') (dshift_dim r1')
     (com_path_cof a) (com_path_cof a') (com_path_tube a0 a1 a t) (com_path_tube a0' a1' a' t')
-    (com_path_base b) (com_path_base b') (cenv_shift sigma rho) (cenv_shift sigma rho') D G1 G1')
-    as P.
+    (com_path_base b) (com_path_base b')) as P; fold D in P.
   rewrite Eq', Eq in P; apply P; clear P.
   - unfold D; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er; reflexivity.
   - unfold D, q'; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er'; reflexivity.
@@ -517,13 +519,23 @@ Qed.
 End Path.
 
 (** The predicate at a path type follows from it at the line, with
-    the two dimensions exchanged. *)
-Theorem ckan_path A a0 a1 : ckan (ty_dsubst dswap A) -> ckan (TPath A a0 a1).
+    the two dimensions exchanged, at the shifted environments. *)
+Theorem ckan_at_path A A' a0 a1 a0' a1' rho rho' delta : cereg rho -> cereg rho' ->
+  (forall sigma y, ckan_at (ty_dsubst dswap A) (ty_dsubst dswap A') (cenv_shift sigma rho)
+     (cenv_shift sigma rho') (dscons y (dcomp sigma delta))) ->
+  ckan_at (TPath A a0 a1) (TPath A' a0' a1') rho rho' delta.
 Proof.
-  intros IH A'' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb.
-  destruct A'' as [| | | A' a0' a1']; try (exfalso; exact (HL dvar d0)).
+  intros G G' IH r r1 r' r1' a a' t t' b b' Er Er' Ea HL Hb Ht Htb.
   exact (path_kan A A' a0 a1 a0' a1' r r1 r' r1' a a' t t' b b' rho rho' delta
     G G' Er Er' Ea HL Hb Ht Htb IH).
+Qed.
+
+Theorem ckan_path A a0 a1 : ckan (ty_dsubst dswap A) -> ckan (TPath A a0 a1).
+Proof.
+  intros IH A'' rho rho' delta G G'.
+  destruct A'' as [| | | A' a0' a1'];
+    try (intros r r1 r' r1' a a' t t' b b' Er Er' Ea HL; exfalso; exact (HL dvar d0)).
+  apply ckan_at_path; [exact G | exact G' |]; intros sigma y; apply IH; cregs.
 Qed.
 
 (** * Examples *)

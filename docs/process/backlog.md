@@ -241,12 +241,24 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the left side's agreement of tube and base as a premise), `com` at
   Π, Σ and path types cofinal with its right side, and the predicate
   at `bool`; (r9c-3b) `NbeKanPathLaws.v` and `NbeKanPath.v` the predicate at a path type
-  from it at the line with its two dimensions exchanged. Left
+  from it at the line with its two dimensions exchanged;
+  (r9c-4a) `ckan` split into `ckan_at`, one pair of lines,
+  environments and stage, and the path case asks it only at the
+  line's shifted environments. Why: `ckan` quantifies over every
+  environment, and at Σ it cannot be proved there, since the second
+  component's line `B[F/x]` under `ρ` must be read as `B` under `F`
+  consed to `ρ`, the substitution lemma of evaluation the closed
+  judgments avoid; Π's line `B[F/x]` is the same. Left
   to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-4) the predicate at Σ;
-  (r9c-5) at Π, which needs the family's validity in the context
-  extended by the domain, as application does; (r9c-6) every type, by
-  induction on the size of the line, the
+  composition, split as (r9c-4b) `ckan_at` at Σ from it at the first
+  line, the filler's line and the second line, with the family's
+  instance at the filler (`B[F/x]` under `ρ` against `B` under `F`
+  consed to `ρ`, on each side) as hypotheses; (r9c-5) at Π likewise;
+  (r9c-6) every type, by induction on the size of the line at
+  judgment level: for a line valid in a context `Δ` and substitutions
+  related at `Δ` at every point of the line (they may vary along it,
+  as `F` consed to `τ` does), `ckan_at` holds, the family's instance
+  coming from its validity by `csem_motive`; then the
   rules at every type and `E_com_pi`, `E_com_sigma`, `E_com_path`,
   which replace `NbeSemComBool.v`'s rules at `bool`;
   then (r10)

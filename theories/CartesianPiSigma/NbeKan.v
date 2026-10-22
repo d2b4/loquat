@@ -31,14 +31,14 @@ Import ListNotations.
 
 (** * The predicate *)
 
-(** [ckan A]: compositions in the line [A], whose dimension [0] is the
-    direction of composition, are related at the target, to their tube
-    at the target where the cofibration holds, and to their base along
-    a trivial direction. The right side may differ from the left in its
-    line, its directions and its cofibration, as the congruence
-    [E_com] allows. *)
-Definition ckan (A : ty) : Prop :=
-  forall A' r r1 r' r1' a a' t t' b b' rho rho' delta, cereg rho -> cereg rho' ->
+(** [ckan_at A A' ρ ρ' δ]: compositions in the lines [A] under [ρ] and
+    [A'] under [ρ'], whose dimension [0] is the direction of
+    composition, are related at the target, to their tube at the target
+    where the cofibration holds, and to their base along a trivial
+    direction. The right side may differ from the left in its
+    directions and its cofibration, as the congruence [E_com] allows. *)
+Definition ckan_at (A A' : ty) (rho rho' : cenv) (delta : stage) : Prop :=
+  forall r r1 r' r1' a a' t t' b b',
   dsubst delta r = dsubst delta r1 -> dsubst delta r' = dsubst delta r1' ->
   (forall sigma, Semantics.sat (dcomp sigma delta) a <-> Semantics.sat (dcomp sigma delta) a') ->
   (forall sigma x, cteq A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
@@ -57,6 +57,15 @@ Definition ckan (A : ty) : Prop :=
      (ceval (com A r r' a t b) rho delta) (ceval t' rho' (dscons (dsubst delta r') delta))) /\
   (dsubst delta r = dsubst delta r' -> cper A rho (dscons (dsubst delta r') delta)
      (ceval (com A r r' a t b) rho delta) (ceval b' rho' delta)).
+
+(** [ckan A]: the line [A] is Kan at every right side, environments
+    and stage. A line whose type has a family, at Σ or Π, is asked
+    [ckan_at] only where its family can be read at the filler, since
+    relating [B[F/x]] under [ρ] to [B] under [F] consed to [ρ] is the
+    substitution lemma of evaluation that the semantic judgments avoid
+    (NbeSubst.v). *)
+Definition ckan (A : ty) : Prop :=
+  forall A' rho rho' delta, cereg rho -> cereg rho' -> ckan_at A A' rho rho' delta.
 
 (** * Unfolding [com] at Π, Σ and path types *)
 
@@ -177,7 +186,7 @@ End Bool.
 
 Theorem ckan_bool : ckan TBool.
 Proof.
-  intros A' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HA Hb Ht Htb.
+  intros A' rho rho' delta G G' r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
   assert (EA : A' = TBool)
     by (specialize (HA dvar d0); destruct A'; simpl in HA; first [reflexivity | contradiction]).
   subst A'.
