@@ -553,3 +553,30 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's gluing files hold laws that mention no gluing:
+  `GluingPaths.v`'s `ty_line_inst` and `tm_line_inst` (a line of a
+  path type under a substitution of terms, read at a dimension), and
+  `GluingIf.v`'s `vif_nf` (the readings of an `if` at a normal form of
+  `bool`), which states again, as one disjunction, the three cases of
+  `NbeNeIf.v`'s `vif_true`, `vif_false` and `vif_ne`. The first two
+  are laws of substitution (`ContextLaws.v`, beside `ty_dsubst1_dup`
+  and `tm_dsubst1_dup`, from which they are proved); the readings of
+  `vif` belong in one file that both `GluingIf.v` and `NbeNeIf.v`
+  import (`EvalStage.v`, or a file of laws of `Evaluation.v`), since
+  the gluing files do not import the completeness model. Fixing it
+  keeps one statement of `vif`'s readings for (g5)'s composition and
+  (g6)'s fundamental lemma in the C1c Dec backlog entry. The fix moves
+  the two substitution laws, moves `vif_true`, `vif_false` and
+  `vif_ne` with `vif_nf` (or derives the three from `vif_nf`), and
+  greps C1b's `Gluing*.v` for laws of syntax or readings of the same
+  kind.
+- C1c's `GluingSemantic.v` has 264 lines, over the guideline of 250,
+  and two subjects: glued substitutions (`glue_env`, its instances and
+  its closure under substitutions of dimensions, renaming and
+  extension, about 105 lines) and the glued judgments with the rules
+  of variables, `bool` and conversion. Fixing it keeps each file under
+  the guideline before (g5) and (g6) add to the glued judgments. The
+  fix moves the section "Glued substitutions" to a new file
+  `GluingEnv.v`, which `GluingSemantic.v` exports so that its users
+  change no imports, with a header and a ledger row.
