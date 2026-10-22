@@ -1,0 +1,74 @@
+(** The right sides of the Kan equations of C4's Σ, Π and path types
+    and of the eliminator of the circle on a composition, which C3
+    defines with its judgments, apart from them here so that their laws
+    under the three substitutions ([ComLaws.v]) come before C4's
+    judgments. The right side of the equation of [com] in Glue types is
+    in [ComGlue.v].
+
+    Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
+    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
+    type theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.8 (Σ types, p. 445), §2.9 (Π types, p. 446)
+    and §2.10 (path types, p. 447), and Sterling and Angiuli,
+    Normalization for Cubical Type Theory, LICS 2021, arXiv
+    2101.11479v2, Fig. 11 (p. 21); C3's [Typing.v] (CartesianCircle),
+    whose definitions these are, over C4's terms.
+
+    System: CartesianUniverses. Layer: syntax.
+    Dependencies: CartesianUniverses.Syntax.
+
+    License: MIT. *)
+
+From Loquat.CartesianUniverses Require Export Syntax.
+
+(** * The Kan operations of Π and Σ types *)
+
+(** The right side of the paper's equation for [com] in a Σ type
+    (p. 445): [(com^{z:r→r'}_A (α ↦ z.fst t)(fst b),
+    com^{y:r→r'}_{B⟨y/z⟩[F/x]} (α ↦ z.snd t)(snd b))], where [F] is
+    [fill^{z:r→y}_A (α ↦ z.fst t)(fst b)]. The second line's variable
+    [y] takes the index 0 of [z]. *)
+Definition com_sigma (A B : ty) (r r' : dim) (a : cof) (t b : tm) : tm :=
+  pair (com A r r' a (fst t) (fst b))
+    (com (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b)).
+
+(** The right side of the paper's equation for [com] in a Π type
+    (p. 446): [λa.com^{y:r→r'}_{B⟨y/z⟩[F/x]}
+    (α ↦ y.t⟨y/z⟩ F)(b (coe^{z:r'→r}_A(a)))], where [F] is
+    [fill^{z:r'→y}_A (a)], the filler of the coercion of [a] from [r']
+    to [y]. Under [λa] the terms are weakened past [a], index 0. *)
+Definition com_pi (A B : ty) (r r' : dim) (a : cof) (t b : tm) : tm :=
+  let F := fill (ty_ren S A) r' cbot abort (var 0) in
+  lam (com (ty_subst (scons F (fun n => var (S n))) B) r r' a
+         (app (tm_ren S t) F)
+         (app (tm_ren S b) (coe (ty_ren S A) r' r (var 0)))).
+
+(** * The Kan operation of path types *)
+
+(** The right side of the paper's equation for [com] in a path type
+    (p. 447):
+    [Λx.com^{z:r→r'}_A [α ↦ z.t x, (x = 0) ↦ z.a0, (x = 1) ↦ z.a1] (b x)].
+    Under [Λx] the dimensions are [x] then those of the left side; under
+    the inner [z] they are [z], [x], then those of the left side. *)
+Definition com_path (A : ty) (a0 a1 : tm) (r r' : dim) (a : cof)
+  (t b : tm) : tm :=
+  plam (com (ty_dsubst dswap A) (dshift_dim r) (dshift_dim r')
+          (cor (cshift a) (cor (ceq (dvar 0) d0) (ceq (dvar 0) d1)))
+          (tsplit (cshift (cshift a)) (papp (tm_dsubst dins1 t) (dvar 1))
+             (cor (ceq (dvar 1) d0) (ceq (dvar 1) d1))
+             (tsplit (ceq (dvar 1) d0) (tm_dsubst dins1 a0)
+                (ceq (dvar 1) d1) (tm_dsubst dins1 a1)))
+          (papp (tm_dshift b) (dvar 0))).
+
+(** * The eliminator of the circle on a composition *)
+
+(** The right side of Sterling and Angiuli's equation for [ind_S1] on
+    [hcom_S1] (Fig. 11, p. 21):
+    [com^{z:r→r'}_{C(fill^{z}(α ↦ t)(u))} (α ↦ z.ind_S1(C, b, l, t)) (ind_S1(C, b, l, u))],
+    where [fill^{z}] is the filling of the composition in [S1]. Under
+    the binder [z], index 0, the motive, [b] and [l] are weakened past
+    it. *)
+Definition s1ind_com (C : ty) (b l : tm) (r r' : dim) (a : cof) (t u : tm) : tm :=
+  com (ty_subst1 (fill TS1 r a t u) (ty_dshift C)) r r' a
+    (s1ind (ty_dshift C) (tm_dshift b) (tm_dsubst (dup dshift) l) t)
+    (s1ind C b l u).

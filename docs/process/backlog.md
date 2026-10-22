@@ -370,14 +370,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `make verify` green: (s1) the syntax, C3's with the universes `TU l`,
   the decoding `TEl a` and D3's codes and lifts, codes for each of C3's
   type formers (`Syntax.v`), landed 2026-10-22; (s2) the laws of
-  substitution and contexts and the shared induction, C3's extended
-  (`SyntaxLaws.v` to `Induction.v`); (s3) the composition of the
+  substitution and contexts, of filling and of the right sides of the
+  Kan equations, C3's (`SyntaxLaws.v` to `ComGlueLaws.v`, the right
+  sides apart from the judgments in `KanEquations.v`), landed
+  2026-10-22; (s3) the composition of the
   universe, the paper's Glue type along a system of codes over
   `α ∨ r = r'` (Angiuli et al., MSCS 2021, §2.12, p. 450), with its
   equivalences (`ComU.v`); (s4) the judgments, C3's with the rules of
   the universes after D3's (`DeclarativeTyping.v`: formation, codes,
   the decoding of each code, lifts commuting with codes) and the
   equation of `com` in `TU l`, with examples (`Typing.v`,
-  `Examples.v`). Open for (s3): the paper's equivalence `e` is a
+  `Examples.v`), and the combined induction over the judgments that
+  C3's `Induction.v` has (`Induction.v`). Open for (s3): the paper's equivalence `e` is a
   transport of the identity's along the line of `coe`, which needs
   C3's `isEquiv` (`Equivalences.v`) at a line of codes.
