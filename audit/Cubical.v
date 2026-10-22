@@ -610,7 +610,7 @@ Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.infer_dec.
 Print Assumptions Loquat.CartesianPiSigma.CheckerDecision.typable_dec.
 
 From Loquat.CartesianGlue Require CofStability DimStability Renaming
-  Substitution DimConv.
+  Substitution DimConv SubjectReduction.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -621,3 +621,6 @@ Print Assumptions Loquat.CartesianGlue.Renaming.has_ty_weaken.
 Print Assumptions Loquat.CartesianGlue.Substitution.judg_subst.
 Print Assumptions Loquat.CartesianGlue.Substitution.has_ty_subst1.
 Print Assumptions Loquat.CartesianGlue.DimConv.judg_dsubst_conv.
+Print Assumptions Loquat.CartesianGlue.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianGlue.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianGlue.SubjectReduction.red_det.
