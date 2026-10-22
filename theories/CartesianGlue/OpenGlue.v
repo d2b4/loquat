@@ -63,12 +63,6 @@ Proof.
     (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) _ (sat_le _ _ Hs)).
 Qed.
 
-Lemma wf_ty_hyp a Gamma A : wf_ty [] Gamma A -> wf_ty [a] Gamma A.
-Proof. intros H; exact (proj1 (proj2 judg_cof_le) _ _ _ H _ (cof_le_tl _ _)). Qed.
-
-Lemma wf_ctx_hyp a Gamma : wf_ctx [] Gamma -> wf_ctx [a] Gamma.
-Proof. intros H; exact (proj1 judg_cof_le _ _ H _ (cof_le_tl _ _)). Qed.
-
 (** * Glue types *)
 
 (** Where its cofibration holds, a Glue type has the elements of its
@@ -111,13 +105,13 @@ Proof.
   { intros c Hc.
     pose proof (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ EE rho) as E.
     cbn [map] in E; rewrite !ty_dsubst_equiv in E.
-    apply (ty_eq_ren _ _ Delta xi _ _ Hxi (wf_ctx_hyp _ _ HD)) in E.
+    apply (ty_eq_ren _ _ Delta xi _ _ Hxi (wf_ctx_cof_weaken _ _ _ HD)) in E.
     rewrite !ty_ren_equiv in E.
     exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ E _ Hc). }
   split; [exact (entails_le _ _ _ H1 (cof_le_swap [] _ _ Haa'')) | split; [exact Ha''a | split]].
   - pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ Ef rho) as E1.
     cbn [map] in E1; rewrite ty_dsubst_equiv in E1.
-    apply (tm_eq_ren _ _ Delta xi _ _ _ Hxi (wf_ctx_hyp _ _ HD)) in E1.
+    apply (tm_eq_ren _ _ Delta xi _ _ _ Hxi (wf_ctx_cof_weaken _ _ _ HD)) in E1.
     rewrite ty_ren_equiv in E1.
     apply E_trans with (tm_ren xi (tm_dsubst rho f')); [exact E1 |].
     apply E_conv with (equiv (ty_ren xi (ty_dsubst rho T')) (ty_ren xi (ty_dsubst rho B')));

@@ -585,17 +585,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-
-- C2's `OpenGlue.v` (`CartesianGlue/`) proves `wf_ty_hyp` and
-  `wf_ctx_hyp`, that a type or context well formed under no
-  hypotheses is well formed under one, `[a]`. They are the cases at
-  `phi` = `[]` of `CofStability.v`'s `wf_ty_cof_cons` and
-  `Renaming.v`'s `wf_ctx_cof_weaken`, which weaken under any `phi`.
-  Fixing it keeps one lemma for each weakening, so that C2's Norm
-  (n9, n10) and C3, copied from C2's files, do not reach for the
-  special cases. Their uses are `Reflection.v`'s `TE_glue_face` step
-  (`wf_ty_hyp`) and `OpenGlue.v`'s renaming of a Glue type's
-  annotation (`wf_ctx_hyp`, twice); C1b and C1c have no such lemma.
-  The fix: replace the three uses by the general lemmas at `[]`,
-  delete both, and grep section 7's rows for other lemmas stated at
-  `[]` that a lemma over any `phi` covers.

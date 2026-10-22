@@ -302,7 +302,7 @@ Proof.
       assert (HuT : has_ty [a] Gamma u T).
       { apply T_conv with (TGlue a T f B);
           [exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hu0 _ (cof_le_tl _ _)) |].
-        apply TE_glue_face; [exact (wf_ty_hyp _ _ _ Hw) | exact Haa]. }
+        apply TE_glue_face; [exact (wf_ty_cof_cons _ _ _ _ Hw) | exact Haa]. }
       apply E_trans with (glue a u (unglue a f u)); [exact (E_glue_eta _ _ _ _ _ _ _ Hu0) |].
       apply E_glue; [| exact Haa | exact Haa | now apply Typing.E_refl | exact Huv].
       apply T_glue; [exact Hw | exact (T_unglue _ _ _ _ _ _ _ Hf Hu0) | exact HuT |].
