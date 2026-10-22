@@ -553,3 +553,35 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c moves one side of a relation along cofinal, similar or equal
+  computations inline about 25 times, as `cper_cle` with
+  `cenv_cof_refl` and `ccof_refl`, `cper_csim` with `csim_refl`, or
+  `cper_ext` with `ceenv_refl`, `seq_refl` and `comp_eq_refl`
+  (`NbeSemSigma.v`, `NbeSemPi.v`, `NbeSemSplit.v`, `NbeSemPath.v`,
+  `NbeSemPathLam.v`, `NbePlam.v`, `NbeSemIfStage.v`, `NbeSemComPrem.v`,
+  `NbeSemComBool.v`, `NbeKan.v`), while `NbeKanPathLaws.v` states the
+  six one-sided forms (`cper_l_ccof`, `cper_r_ccof`, `cper_l_sim`,
+  `cper_r_sim`, `cper_l_eq`, `cper_r_eq`) only for the path case.
+  Fixing it moves the six into a file that sees `NbeCofinal.v` and
+  `NbeSubst.v` (as `NbePlam.v` does) and uses them at the inline
+  sites, each a shorter proof; the composition at Σ, Π and every type
+  (r9c-4 to r9c-6) moves relations along the same computations.
+- C1c reads an applied path abstraction twice: `NbePlam.v`'s
+  `cper_plam_line` (both sides of a relation) and `NbeKanPathLaws.v`'s
+  `cper_l_plam` and `cper_r_plam` (one side each), the first being the
+  other two in sequence. Fixing it moves the one-sided lemmas into
+  `NbePlam.v` and proves `cper_plam_line` from them, or replaces its
+  two uses in `NbeSemPathLam.v`.
+- CartesianInterval states one law twice: `Syntax.v`'s
+  `dsubst_shift_dim` (moved there by 18f2733) and `Entailment.v`'s
+  `csubst1_dshift_dim` are the same statement, and C1c's
+  `NbeKanPathLaws.v` proves the general form, `dsubst_dscons_shift`,
+  for any stage in place of `dvar`; that file also holds six more laws
+  that mention only the interval (`sat_cshift`, `seq_dcomp_dscons2`,
+  `sat_line_stage`, `seq_line_stage`, `seq_line_stage1`,
+  `sat_tube_stage`), the kind 18f2733 moved to the library. Fixing it
+  keeps one of the two names, as an instance of `dsubst_dscons_shift`
+  in `Syntax.v`, and moves the stage and satisfaction laws to
+  `Stages.v` and `Semantics.v`; C2 to C4 and the rest of C1c's Dec find
+  them there. The fix greps C1b's and C1c's files for further copies.
