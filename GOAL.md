@@ -21,12 +21,4 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-C1c (CartesianPiSigma), Dec in progress, Spec to Cons present; states
-unchanged. Selecting-work item 4, part r9c-6c of the backlog's plan for
-C1c's Dec: `NbeKanLine.v` gains `ckan_line_sigma`, `ckan_line` at Σ
-from it at the first component, at the first component with a
-dimension inserted (`dup dshift`), and at the family, with the
-family's instance by `csem_motive` from the family's validity on each
-side. Sources: none new (Huber, arXiv 1607.04156v2, Theorem 4.19 (1),
-p. 23). Why: the next part of r9c-6, which every rule of composition
-at a type other than `bool` waits on.
+(none)
