@@ -15,7 +15,7 @@
     arXiv 2405.04612v2, §6.1, Fig. 10, p. 26), which infers a type and
     the least sensitivities of a term; here synthesis returns bounds,
     attained or strict, for the annotated typing of NumFuzz.Annotated,
-    as the owner decided on 2026-10-21 (docs/process/backlog.md).
+    as the owner decided on 2026-10-21.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Bounds,

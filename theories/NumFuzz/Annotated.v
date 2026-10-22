@@ -8,11 +8,11 @@
     annotation.
 
     Source: Written here, for the annotations of the owner decision of
-    2026-10-21 (docs/process/backlog.md), which extend those of the
-    algorithmic rules of Kellison and Hsu (Numerical Fuzz: A Type
-    System for Rounding Error Analysis, arXiv 2405.04612v2, §6.1,
-    Fig. 10, p. 26) to injections and to the variables that
-    eliminators bind; the typing rules are those of NumFuzz.Typing.
+    2026-10-21, which extend those of the algorithmic rules of Kellison
+    and Hsu (Numerical Fuzz: A Type System for Rounding Error Analysis,
+    arXiv 2405.04612v2, §6.1, Fig. 10, p. 26) to injections and to the
+    variables that eliminators bind; the typing rules are those of
+    NumFuzz.Typing.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: NumFuzz.Syntax, NumFuzz.Typing, Fuzz.Grade,

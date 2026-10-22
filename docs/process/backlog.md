@@ -25,35 +25,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the same reason once D5's other cells are done. Neither is selected,
   and no batch builds toward a model of univalence or resizing until
   the owner chooses one.
-- 2026-10-21: owner decision (passed on by another session working
-  for the owner), settling the NumFuzz line of 2026-10-20: NumFuzz's
-  Dec annotates injections and binders, as `lam` already is, and
-  decides with strict lower bounds, for a checker sound and complete
-  for the annotated typing. Why: without annotations a complete checker
-  for `NumFuzz/Typing.v` needs each injection's other summand and the
-  types of let-bound and case-bound variables, whose least grades are
-  not complete, and the `s > 0` premises of Let and Case leave
-  sensitivities with an infimum that no derivation attains; the paper
-  proves only its algorithm's soundness (arXiv 2405.04612v2, Theorem
-  6.3, p. 27). The cell is no longer blocked and is ranked by map
-  order.
-- 2026-10-19: owner decision (passed on by another session working
-  for the owner), settling the two NumFuzz lines of 2026-10-18: do not
-  use Flocq. The NumFuzz row is unblocked and builds its own model of
-  rounding, abstractly: the reals, or whatever ordered field the
-  soundness argument needs, and a rounding function with its
-  relative-error bound are hypotheses or section variables, so the
-  headline theorems stay closed under the global context (Stdlib's
-  `Reals` carries axioms and would fail the assumptions check). The
-  paper is Kellison and Hsu, "Numerical Fuzz: a type system for
-  rounding error analysis" (arXiv 2405.04612, 2024; the venue, PLDI
-  2024, is as relayed and not yet checked here). Before planning the
-  row, read the paper to confirm that its soundness argument needs only
-  a rounding function with a relative-error bound and not IEEE
-  arithmetic, and split the row into sub-nodes if needed. A concrete
-  model of the hypotheses, such as fixed-precision rounding, can come
-  later as its own row. Read on 2026-10-20 (arXiv 2405.04612v2, §4,
-  pp. 12-22): no IEEE arithmetic is needed, and the row is not split.
+- 2026-10-19: check the venue of Kellison and Hsu, "Numerical Fuzz: a
+  type system for rounding error analysis" (arXiv 2405.04612), which
+  NumFuzz follows: PLDI 2024 is as relayed by the owner and not yet
+  checked here.
 - 2026-10-19: owner decision (passed on by another session working
   for the owner), settling the decision on D3's relation of the same
   day and the experiment's open choice: D3 takes the McTT route. The

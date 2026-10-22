@@ -6,8 +6,7 @@
     monad grade together ([common_scale]).
 
     Source: Written here, for the strict lower bounds of the owner
-    decision of 2026-10-21 (docs/process/backlog.md), as
-    NumFuzz.Bounds.
+    decision of 2026-10-21, as NumFuzz.Bounds.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: NumFuzz.Typing, NumFuzz.Bounds, NumFuzz.ScaledBounds,

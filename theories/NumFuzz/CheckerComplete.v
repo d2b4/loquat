@@ -5,10 +5,10 @@
 
     Source: Written here, for the checker of NumFuzz.Checker; Kellison
     and Hsu (Numerical Fuzz: A Type System for Rounding Error Analysis,
-    arXiv 2405.04612v2, Theorem 6.3, p. 27) prove only their
-    algorithm's soundness, and the annotations and strict bounds of
-    the owner decision of 2026-10-21 (docs/process/backlog.md) make
-    this checker complete for the annotated typing.
+    arXiv 2405.04612v2, Theorem 6.3, p. 27) prove only their algorithm's
+    soundness, and the annotations and strict bounds of the owner
+    decision of 2026-10-21 make this checker complete for the annotated
+    typing.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Bounds,

@@ -8,11 +8,11 @@
     NumFuzz.ScaledBounds.
 
     Source: Written here, for the strict lower bounds of the owner
-    decision of 2026-10-21 (docs/process/backlog.md), which extend the
-    least sensitivities of the bottom-up inference of Kellison and Hsu
-    (Numerical Fuzz: A Type System for Rounding Error Analysis, arXiv
-    2405.04612v2, §6.1, Fig. 10, p. 26), whose rules for [letin] and
-    [case] take [s > 0] in the declarative system.
+    decision of 2026-10-21, which extend the least sensitivities of the
+    bottom-up inference of Kellison and Hsu (Numerical Fuzz: A Type
+    System for Rounding Error Analysis, arXiv 2405.04612v2, §6.1, Fig.
+    10, p. 26), whose rules for [letin] and [case] take [s > 0] in the
+    declarative system.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: Fuzz.Grade, Fuzz.SensInference, Stdlib.

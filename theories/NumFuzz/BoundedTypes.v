@@ -6,9 +6,8 @@
     types meet in the types both hold.
 
     Source: Written here, for the strict lower bounds of the owner
-    decision of 2026-10-21 (docs/process/backlog.md), as
-    NumFuzz.Bounds; equality of grades is decided by Fuzz.Checker's
-    decider.
+    decision of 2026-10-21, as NumFuzz.Bounds; equality of grades is
+    decided by Fuzz.Checker's decider.
 
     System: NumFuzz. Layer: algorithms.
     Dependencies: NumFuzz.Syntax, NumFuzz.Bounds, Fuzz.Grade,
