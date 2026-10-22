@@ -340,7 +340,7 @@ From Loquat.CartesianPiSigma Require CofStability DimStability Renaming
   EvalStage Similarity EvalSimilar Computations NbePer NbePerLaws NbeCtx
   NbeRegular NbePerExt NbePerShift NbePerRen
   NbeCofinal NbeGlue NbeNePair NbeGlueSigma NbeNeApp NbeGluePi NbeNePath NbeGluePath
-  NbeReify.
+  NbeReify NbeSemJudg.
 
 Print Assumptions Loquat.CartesianPiSigma.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianPiSigma.CofStability.has_ty_cof_cut.
@@ -523,3 +523,6 @@ Print Assumptions Loquat.CartesianPiSigma.NbeGluePath.crb_path.
 Print Assumptions Loquat.CartesianPiSigma.NbeGluePath.cdef_path.
 Print Assumptions Loquat.CartesianPiSigma.NbeReify.creify.
 Print Assumptions Loquat.CartesianPiSigma.NbeReify.crbty_rel.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.cenv_per_env.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.csem_complete.
+Print Assumptions Loquat.CartesianPiSigma.NbeSemJudg.csem_complete_ty.

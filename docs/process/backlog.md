@@ -243,8 +243,18 @@ of 2026-10-20).
   Π, (r3c) `NbeNePath.v` and `NbeGluePath.v` those at paths (the
   endpoints by the gluing law at the component, the line by
   reflection or gluing at the component), and (r3d) `NbeReify.v` all
-  four at every type, by induction on the type, and type readback.
-  Left to do: Dec. Why
+  four at every type, by induction on the type, and type readback;
+  (r4) `NbeSemJudg.v` the semantic judgments under cofibration
+  hypotheses, the environment of a context, and completeness from
+  semantic equality. Left to do: the fundamental lemma by groups of
+  rules, (r5) variables and booleans, (r6) Π, (r7) Σ, (r8) paths,
+  (r9) cofibration rules, coercion and composition; then (r10)
+  soundness and the decision. (r5) needs first `cper` and `cteq` at a
+  renamed type (the variable rule's `ty_ren S A`), and the rules with
+  `ty_subst1` and β need evaluation of a substituted term related to
+  evaluation under the evaluated substitution: no file has either, and
+  `Similarity.v`'s relation covers renaming of closures, not
+  substitution of terms. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not
