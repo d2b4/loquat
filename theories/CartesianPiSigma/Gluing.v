@@ -1,8 +1,8 @@
 (** A Kripke gluing relation between C1c's terms, judged under no
     cofibration hypotheses, and the readings and values of its
     evaluation (Domain.v), toward the soundness of normalization by
-    evaluation. A term is glued to a reading at [bool] when the reading,
-    if a normal form, is judgmentally equal to the term; at Π when each
+    evaluation. A term is glued to a reading at [bool] when the reading
+    is out of fuel or a normal form judgmentally equal to the term; at Π when each
     application of the term, after any renaming, to a term glued to a
     regular value is glued to the reading applied to the value, at every fuel;
     at Σ when its projections are glued to the reading's; and at a path
@@ -48,12 +48,19 @@ Import ListNotations.
 
 (** * The relation *)
 
+(** A reading that [bool]'s elimination reads as a constant or a
+    neutral: a normal form, or out of fuel. *)
+Definition rnormal (a : rd) : Prop := match a with RNf _ | RBot => True | _ => False end.
+
+Lemma rnormal_le a b : rle a b -> rnormal b -> rnormal a.
+Proof. destruct a, b; simpl; easy. Qed.
+
 (** [rglue s Δ T u a]: [u] has type [T] in [Δ] and is glued to the
     reading [a] at the shape [s]. *)
 Fixpoint rglue (s : shape) (Delta : list ty) (T : ty) (u : tm) (a : rd) {struct s} : Prop :=
   has_ty [] Delta u T /\
   match s, T with
-  | SBool, TBool => forall t, rnfo a = Some t -> tm_eq [] Delta u t TBool
+  | SBool, TBool => rnormal a /\ forall t, rnfo a = Some t -> tm_eq [] Delta u t TBool
   | SPi s1 s2, TPi T1 T2 =>
       forall xi Delta', ren_ok xi Delta Delta' -> wf_ctx [] Delta' ->
       forall b x, vrel x x ->
@@ -95,7 +102,8 @@ Proof.
   induction s as [| s1 IH1 s2 IH2 | s1 IH1 s2 IH2 | s1 IH1]; intros Delta T u a b Hab;
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl; try easy; intros [Hu H];
     split; try exact Hu.
-  - intros t Ht; apply H; exact (rnfo_le _ _ _ Hab Ht).
+  - split; [exact (rnormal_le _ _ Hab (proj1 H)) |].
+    intros t Ht; apply H; exact (rnfo_le _ _ _ Hab Ht).
   - intros xi Delta' Hxi HD b' x Hxr Hx n; eapply IH2; [| exact (H _ _ Hxi HD _ _ Hxr Hx n)].
     exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ (rle_ren xi _ _ Hab) (vle_refl x)).
   - destruct H as [H1 H2]; split; [exact (IH1 _ _ _ _ _ (rle_fst _ _ Hab) H1) |].
@@ -131,7 +139,7 @@ Proof.
   induction s as [| s1 IH1 s2 IH2 | s1 IH1 s2 IH2 | s1 IH1]; intros Delta T u Hs Hu;
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl in Hs; try discriminate;
     simpl; split; try exact Hu.
-  - intros t Ht; discriminate.
+  - split; [exact I | intros t Ht; discriminate].
   - injection Hs as E1 E2; intros xi Delta' Hxi HD b x _ Hx n.
     pose proof (rglue_typed _ _ _ _ _ (Hx dvar)) as Hb.
     rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.
@@ -158,6 +166,6 @@ Qed.
 (** [true] is glued to its value at [bool]. *)
 Example glue_true : glue SBool [] TBool ttrue vtrue.
 Proof.
-  intros sigma; simpl; split; [now repeat constructor |].
+  intros sigma; simpl; split; [now repeat constructor | split; [exact I |]].
   intros t Ht; injection Ht as <-; now repeat constructor.
 Qed.

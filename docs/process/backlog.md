@@ -318,7 +318,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   closures), the glued judgments, shown at the identity stage, and the
   rules of variables, `bool` and conversion (shapes by
   `NormalForms.v`'s `ty_eq_shape`), and `GluingPiSigma.v` those of Π
-  and Σ. The clauses at Π and Σ ask their arguments to
+  and Σ; (g4a, 2026-10-22) a reading glued at `bool` is a normal form
+  or out of fuel (`rnormal`, Gluing.v), since `vif` reads any other as
+  `abort`, `GluingPaths.v` the rules of paths and `GluingCof.v` those
+  of `abort` and splits. Left in (g4): (g4b) `T_if`, which needs a
+  glued type's readback equal to it (type reification, by induction on
+  shapes, beside `GluingReflection.v`), for the motive of a neutral
+  `if`. The clauses at Π and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
   rule of application asks the family's validity in the context

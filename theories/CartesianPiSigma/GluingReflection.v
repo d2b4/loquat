@@ -60,9 +60,10 @@ Proof.
     destruct G0 as [HT G0]; try contradiction;
     try (destruct n as [| m]; [discriminate |]).
   (* bool *)
-  - split; [exact He |]; intros t Ht; injection Ht as <-; exact (E_refl _ _ _ _ He).
+  - split; [exact He | split; [exact I |]]; intros t Ht; injection Ht as <-.
+    exact (E_refl _ _ _ _ He).
   - pose proof (Hu dvar) as H; rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in H.
-    exact (proj2 H t Hr).
+    exact (proj2 (proj2 H) t Hr).
   (* Π *)
   - split; [exact He |]; intros xi Delta' Hxi HD b x Hxr Hx n.
     pose proof (glue_ty_fam true _ _ _ _ _ _ _ _ _ _ _ _ _ G Hxi HD Hxr Hx) as GF.

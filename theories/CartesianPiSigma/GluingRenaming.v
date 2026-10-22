@@ -39,9 +39,10 @@ Proof.
     intros Delta Delta' xi T u a Hxi HD Hu;
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl in *; try easy;
     destruct Hu as [Hu H]; split; try exact (has_ty_ren _ _ _ _ _ _ Hxi HD Hu).
-  - intros t Ht; rewrite rnfo_ren in Ht.
+  - split; [destruct a; simpl in *; easy |].
+    intros t Ht; rewrite rnfo_ren in Ht.
     destruct (rnfo a) as [t0 |]; simpl in Ht; [| discriminate].
-    injection Ht as <-; exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD (H t0 eq_refl)).
+    injection Ht as <-; exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD (proj2 H t0 eq_refl)).
   - intros zeta Delta'' Hz HD' b x Hxr Hx n.
     rewrite ty_ren_up_comp, tm_ren_comp, ty_ren_comp in *.
     eapply rglue_req; [apply req_vapp, rd_ren_comp |].

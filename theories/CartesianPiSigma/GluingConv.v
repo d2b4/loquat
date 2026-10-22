@@ -82,7 +82,7 @@ Proof.
   induction s as [| s1 IH1 s2 IH2 | s1 IH1 s2 IH2 | s1 IH1]; intros Delta T u u' a Hu Huu Hu';
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl in *; try easy;
     destruct Hu as [Hu0 H]; split; try exact Hu'.
-  - intros t Ht; exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) (H t Ht)).
+  - split; [exact (proj1 H) |]; intros t Ht; exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) (proj2 H t Ht)).
   - intros xi Delta' Hxi HD b x Hxr Hx n.
     pose proof (rglue_typed _ _ _ _ _ (Hx dvar)) as Hb.
     rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.

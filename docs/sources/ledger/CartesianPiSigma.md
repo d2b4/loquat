@@ -162,6 +162,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingReflection.v` | written | C1b's `GluingReflection.v` (`rglue_reflect`, `glue_reflect`, `glue_reify`); Hu, Jang and Pientka, JFP 2023, §7.3.2, Theorem 7.2, p. 34, published version |
 | `CartesianPiSigma/GluingSemantic.v` | written | C1b's `GluingSemantic.v` (`glue_env`, `glued_wf_ty`, `glued_has_ty`, the rules of variables, booleans and conversion); Hu, Jang and Pientka, JFP 2023, §7.4, Definitions 7.4 (p. 35) and 7.5 (p. 36), published version; environments regular, not in NbE's model |
 | `CartesianPiSigma/GluingPiSigma.v` | written | the rules of Π and Σ in `GluingSemantic.v`'s judgments; Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version, with `Gluing.v`'s clauses at Π and Σ |
+| `CartesianPiSigma/GluingPaths.v` | written | C1b's `GluingPaths.v` (`glued_W_path`, `glued_T_plam`, `glued_T_papp`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version |
+| `CartesianPiSigma/GluingCof.v` | written | C1b's `GluingCof.v` (`glued_T_abort`, `glued_T_split`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version; only the branch decided at the identity stage is read |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

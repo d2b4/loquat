@@ -56,19 +56,6 @@ Lemma rglue_sigma_intro s1 s2 Delta T1 T2 u a :
   rglue (SSigma s1 s2) Delta (TSigma T1 T2) u a.
 Proof. intros Hu H1 H2; split; [exact Hu | exact (conj H1 H2)]. Qed.
 
-Lemma shape_of_subst1 u B : shape_of (ty_subst1 u B) = shape_of B.
-Proof. apply shape_of_subst. Qed.
-
-(** The glued value of a term, at the identity stage. *)
-Lemma glued_at phi Gamma Delta tau rho delta t A n :
-  glued_has_ty phi Gamma t A -> glue_env phi Gamma Delta tau rho delta ->
-  rglue (shape_of A) Delta (ty_subst tau (ty_dsubst delta A))
-    (tm_subst tau (tm_dsubst delta t)) (eval n t rho delta dvar).
-Proof.
-  intros Ht Hg; pose proof (Ht _ _ _ _ Hg n dvar) as G.
-  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in G; exact G.
-Qed.
-
 (** * Formation *)
 
 Lemma glued_W_bind k phi Gamma A B :

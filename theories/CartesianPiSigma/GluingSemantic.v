@@ -184,6 +184,16 @@ Proof.
   exact (H _ _ _ _ (glue_env_dsubst sigma _ _ _ _ _ _ Hg) n).
 Qed.
 
+(** The glued value of a term, at the identity stage. *)
+Lemma glued_at phi Gamma Delta tau rho delta t A n :
+  glued_has_ty phi Gamma t A -> glue_env phi Gamma Delta tau rho delta ->
+  rglue (shape_of A) Delta (ty_subst tau (ty_dsubst delta A))
+    (tm_subst tau (tm_dsubst delta t)) (eval n t rho delta dvar).
+Proof.
+  intros Ht Hg; pose proof (Ht _ _ _ _ Hg n dvar) as G.
+  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in G; exact G.
+Qed.
+
 (** The value out of fuel. *)
 Lemma glued_bot phi Gamma Delta tau rho delta t A n :
   glue_env phi Gamma Delta tau rho delta -> has_ty phi Gamma t A ->
@@ -213,14 +223,16 @@ Qed.
 Lemma glued_T_true phi Gamma : glued_has_ty phi Gamma ttrue TBool.
 Proof.
   apply glued_has_ty_intro; intros Delta tau rho delta (_ & HD & _) n.
-  split; [apply T_true, HD |]; intros t Ht; destruct n; [discriminate |].
+  split; [apply T_true, HD | split; [destruct n; exact I |]]; intros t Ht; destruct n;
+    [discriminate |].
   injection Ht as <-; apply E_refl, T_true, HD.
 Qed.
 
 Lemma glued_T_false phi Gamma : glued_has_ty phi Gamma tfalse TBool.
 Proof.
   apply glued_has_ty_intro; intros Delta tau rho delta (_ & HD & _) n.
-  split; [apply T_false, HD |]; intros t Ht; destruct n; [discriminate |].
+  split; [apply T_false, HD | split; [destruct n; exact I |]]; intros t Ht; destruct n;
+    [discriminate |].
   injection Ht as <-; apply E_refl, T_false, HD.
 Qed.
 

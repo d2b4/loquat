@@ -62,6 +62,12 @@ Proof. revert xi; induction A; intros xi; simpl; f_equal; auto. Qed.
 Lemma shape_of_subst tau A : shape_of (ty_subst tau A) = shape_of A.
 Proof. revert tau; induction A; intros tau; simpl; f_equal; auto. Qed.
 
+Lemma shape_of_subst1 u B : shape_of (ty_subst1 u B) = shape_of B.
+Proof. apply shape_of_subst. Qed.
+
+Lemma shape_of_dsubst1 r A : shape_of (ty_dsubst1 r A) = shape_of A.
+Proof. apply shape_of_dsubst. Qed.
+
 (** Equal types have one shape, unless the cofibrations of the context
     are inconsistent. *)
 Lemma ty_eq_shape phi Gamma A B :
