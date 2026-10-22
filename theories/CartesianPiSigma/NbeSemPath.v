@@ -76,23 +76,46 @@ Proof.
   exact (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ G G G' G' (ceenv_refl _) Q (ceenv_refl _) Q).
 Qed.
 
-(** * Related substitutions under a dimension binder *)
+(** * Related substitutions along a substitution of dimensions *)
 
-Lemma csub_per_dlift Gamma delta tau rho tau' rho' r : cereg rho -> cereg rho' ->
-  csub_per Gamma delta tau rho tau' rho' ->
-  csub_per (dshift_ctx Gamma) (dscons r delta) (dlift tau) rho (dlift tau') rho'.
+(** Related substitutions stay related under equal environments and
+    stages. *)
+Lemma csub_per_ext Gamma delta delta2 tau rho rho2 tau' rho' rho2' :
+  cereg rho -> cereg rho2 -> cereg rho' -> cereg rho2' -> ceenv rho rho2 -> ceenv rho' rho2' ->
+  seq delta delta2 -> csub_per Gamma delta tau rho tau' rho' -> csub_per Gamma delta2 tau rho2 tau' rho2'.
 Proof.
-  intros G G'; revert tau tau'; induction Gamma as [| A Gamma IH]; intros tau tau' H; [exact I |].
+  intros G G2 G' G2' E E' Q; revert tau tau'; induction Gamma as [| A Gamma IH]; intros tau tau' H;
+    [exact I |].
   destruct H as (H1 & H2); split; [apply IH, H1 |].
-  change (stl (dlift tau)) with (dlift (stl tau)).
-  rewrite ty_subst_dshift; unfold ty_dshift; apply cper_ty_dsubst; [exact G |].
+  exact (cper_ext _ _ _ _ _ _ _ _ _ G G2 E Q (comp_eq_eval _ _ _ _ _ E Q) (comp_eq_eval _ _ _ _ _ E' Q)
+    (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') H2).
+Qed.
+
+(** Related substitutions at a stage [E] are related at the context
+    substituted by [ζ], substituted by [ζ] themselves, at any stage
+    that reads [E] after [ζ]. *)
+Lemma csub_per_dsubst Gamma E delta zeta tau rho tau' rho' : cereg rho -> cereg rho' ->
+  seq E (dcomp delta zeta) -> csub_per Gamma E tau rho tau' rho' ->
+  csub_per (map (ty_dsubst zeta) Gamma) delta (fun n => tm_dsubst zeta (tau n)) rho
+    (fun n => tm_dsubst zeta (tau' n)) rho'.
+Proof.
+  intros G G' Q; revert tau tau'; induction Gamma as [| A Gamma IH]; intros tau tau' H; [exact I |].
+  destruct H as (H1 & H2); split; [apply IH, H1 |].
+  change (stl (fun n => tm_dsubst zeta (tau n))) with (fun n => tm_dsubst zeta (stl tau n)).
+  rewrite <- ty_dsubst_subst; apply cper_ty_dsubst; [exact G |].
   refine (cper_csim _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') _ _ _).
   - intros m; apply eval_dsubst_sim.
   - intros m; apply eval_dsubst_sim.
-  - refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta))
-      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta)))
-      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r delta)))
-      (creg_eval _ _ _ G) (creg_eval _ _ _ G') H2).
+  - exact (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) Q (comp_eq_eval _ _ _ _ _ (ceenv_refl _) Q)
+      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) Q) (creg_eval _ _ _ G) (creg_eval _ _ _ G') H2).
+Qed.
+
+(** Under a dimension binder. *)
+Corollary csub_per_dlift Gamma delta tau rho tau' rho' r : cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' ->
+  csub_per (dshift_ctx Gamma) (dscons r delta) (dlift tau) rho (dlift tau') rho'.
+Proof.
+  intros G G'; exact (csub_per_dsubst _ _ _ _ _ _ _ _ G G' (seq_sym _ _ (dshift_seq r delta))).
 Qed.
 
 (** A judgment at an instance of a line of types relates at the line,

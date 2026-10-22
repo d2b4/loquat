@@ -275,7 +275,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   as `F` consed to `τ` does), `ckan_at` holds, the family's instance
   coming from its validity by `csem_motive`; then the
   rules at every type and `E_com_pi`, `E_com_sigma`, `E_com_path`,
-  which replace `NbeSemComBool.v`'s rules at `bool`;
+  which replace `NbeSemComBool.v`'s rules at `bool`; `NbeKanLine.v` (r9c-6a/b, 2026-10-22) states it
+  as `ckan_line`, takes the line's validity at every substitution of
+  dimensions (`ckv`, since the semantic judgments are not closed under
+  them), and proves its cases at `bool` and path types; left: (r9c-6c)
+  the case of Σ from `ckan_at_sigma`, the family's instance by
+  `csem_motive`, (r9c-6d) of Π from `ckan_at_pi`, (r9c-6e) every pair
+  with `ckv`, by induction on the size of the line;
   then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
