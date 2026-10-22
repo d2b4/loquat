@@ -553,3 +553,25 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's `NbeFundMotive.v` holds an interval-only law again, of the kind
+  b7f35c6 and 1e9a31a moved: `cof_le_csubst` (an inclusion of
+  cofibration lists holds at every substitution of dimensions), which
+  mentions only `CartesianInterval/` and belongs in its `Stability.v`
+  beside `cof_le_shift`. Fixing it lets C2's files weaken hypotheses
+  under substitutions of dimensions without restating it. `ckv_le` uses
+  it. The fix moves it, and greps C1b's and C1b-SNe's files for a
+  proof of the same law by `in_map_iff` and `entails_subst`.
+- C1c restates `DimStability.v`'s normal forms: `NbeFundMotive.v`'s
+  rewrite database `cdnorm` lists the same fifteen lemmas as
+  `DimStability.v`'s local database `dnorm` (its comment says so), its
+  tactic `cdnorm` is `dnorm`, and the second loop of its `cprep` is
+  `dprep`. Fixing it keeps one list of the normal forms of dimension
+  substitution, so a lemma added to it reaches both proofs. `cprep` and
+  `csem` serve every case of `NbeFundamental.v`, and soundness by
+  gluing will instantiate motives at substitutions of dimensions again.
+  The fix exports `DimStability.v`'s database, imports it in
+  `NbeFundMotive.v`, and defines `cprep` by its first loop and `dprep`.
+- C1c's `NbeValid.v` declares `ckva_l` and `ckva_r` (each side of a
+  valid-or-absurd pair of types is valid alone), and nothing uses them;
+  they are not headline theorems. The fix deletes them.
