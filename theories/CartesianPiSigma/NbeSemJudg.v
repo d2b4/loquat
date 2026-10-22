@@ -23,13 +23,15 @@
       each side reads back to the common normal form.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianPiSigma.NbeReify,
+    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.Stability,
+    CartesianPiSigma.NbeReify,
     CartesianPiSigma.NbeSubst, CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianInterval Require Instances InstanceLaws Stability.
 From Loquat.CartesianPiSigma Require Export NbeReify NbeSubst.
 From Loquat.CartesianPiSigma Require Import SubstLaws.
 Import ListNotations.
@@ -126,6 +128,27 @@ Proof.
   apply (cper_teq _ _ _ _ _ _ _ _ (proj2 HB _ _ _ _ _ Hs Gr Gr
                                      (csub_per_refl_l _ _ _ _ _ _ (proj1 HA _ Hs) Gr Gr' E))), H;
     assumption.
+Qed.
+
+(** * Stronger hypotheses *)
+
+(** A judgment under hypotheses holds under any that entail them. *)
+Lemma csem_ctx_le psi phi Gamma :
+  Stability.cof_le psi phi -> csem_ctx phi Gamma -> csem_ctx psi Gamma.
+Proof. intros Hle H delta Hs; exact (H _ (InstanceLaws.sat_cof_le _ _ _ Hle Hs)). Qed.
+
+Lemma csem_ty_le psi phi Gamma A B :
+  Stability.cof_le psi phi -> csem_ty_eq phi Gamma A B -> csem_ty_eq psi Gamma A B.
+Proof.
+  intros Hle (HG & H); split; [exact (csem_ctx_le _ _ _ Hle HG) |].
+  intros delta tau rho tau' rho' Hs; exact (H _ _ _ _ _ (InstanceLaws.sat_cof_le _ _ _ Hle Hs)).
+Qed.
+
+Lemma csem_tm_le psi phi Gamma t u A :
+  Stability.cof_le psi phi -> csem_tm_eq phi Gamma t u A -> csem_tm_eq psi Gamma t u A.
+Proof.
+  intros Hle (HA & H); split; [exact (csem_ty_le _ _ _ _ _ Hle HA) |].
+  intros delta tau rho tau' rho' Hs; exact (H _ _ _ _ _ (InstanceLaws.sat_cof_le _ _ _ Hle Hs)).
 Qed.
 
 (** * The environment of a context *)

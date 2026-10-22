@@ -80,6 +80,10 @@ Proof. intros H; unfold dcomp; rewrite <- csubst_comp; exact (entails_subst _ _ 
 Lemma sat_tl rho c phi : sat rho (c :: phi) -> sat rho phi.
 Proof. intros H c' Hc; apply H; right; exact Hc. Qed.
 
+(** A stage that satisfies hypotheses satisfies what they entail. *)
+Lemma sat_cof_le rho psi phi : cof_le psi phi -> sat rho psi -> sat rho phi.
+Proof. intros H Hs c Hc; exact (sat_entails _ _ _ Hs (H c Hc)). Qed.
+
 Lemma sat_seq rho rho' phi : seq rho rho' -> sat rho phi -> sat rho' phi.
 Proof. intros E H c Hc. rewrite <- (csubst_seq _ _ c E). apply H, Hc. Qed.
 

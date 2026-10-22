@@ -222,11 +222,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   application at a dimension and the endpoint equations; (r8b)
   `NbePlam.v` and `NbeSemPathLam.v` the typing rule of `plam`, its
   congruence, path β and η; (r9a) `NbeSplit.v` and `NbeSemSplit.v`
-  the rules `T_split`, `E_split_l` and `E_split_eta`. Left to do: the
-  rest of the fundamental lemma by groups of rules, (r9b) `E_split`
-  and `E_split_r`, which read the branches' equation where both
-  cofibrations hold and so need it carried from the split's typing
-  (C1b's `split_coh`), (r9c) coercion and composition; then (r10)
+  the rules `T_split`, `E_split_l` and `E_split_eta`; (r9b)
+  `NbeSemSplit.v` `E_split_r` and `E_split`, which take the cover, the
+  second branch's typing and the branches' equation where both
+  cofibrations hold as premises (C1b takes `split_coh`), so (r10) must
+  carry them from `T_split` through conversion. Left to do: the
+  rest of the fundamental lemma by groups of rules, (r9c) coercion and
+  composition; then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
