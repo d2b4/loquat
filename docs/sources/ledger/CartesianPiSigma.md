@@ -99,6 +99,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbePerLaws.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeCtx.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeRegular.v` | written | C1c's `Fuel.v` and `EvalStageExt.v` |
+| `CartesianPiSigma/NbeBoolLaws.v` | written | C1c's `StageLaws.v`; moved out of `NbeRegular.v` |
 | `CartesianPiSigma/NbePerExt.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSim.v` |
 | `CartesianPiSigma/NbePerShift.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbePerExt.v` and `EvalStage.v` |
 | `CartesianPiSigma/NbePerRen.v` | written | C1c's `NbePerShift.v` and `EvalRen.v` |

@@ -14,14 +14,14 @@
     may differ from fuel to fuel (backlog, 2026-10-21).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeRegular, CartesianPiSigma.EvalSimilar,
+    Dependencies: CartesianPiSigma.NbeBoolLaws, CartesianPiSigma.EvalSimilar,
     LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith.
 From Loquat.LibRen Require Import Renamings.
-From Loquat.CartesianPiSigma Require Export NbeRegular EvalSimilar.
+From Loquat.CartesianPiSigma Require Export NbeBoolLaws EvalSimilar.
 
 (** * Similarity of computations and of closures *)
 
