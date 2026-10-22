@@ -28,3 +28,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Typing.v` | written | C3's `Typing.v`; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Examples.v` | written | Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Induction.v` | written | C3's `Induction.v`, its combined induction |
+| `CartesianUniverses/CofStability.v` | written | C3's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
+| `CartesianUniverses/DimStability.v` | written | C3's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `CartesianUniverses/Renaming.v` | written | C3's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianUniverses/Substitution.v` | written | C3's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianUniverses/DimConv.v` | written | C3's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

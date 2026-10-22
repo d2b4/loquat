@@ -735,6 +735,21 @@ Print Assumptions Loquat.CartesianCircle.NormalTrees.face_nf_ty.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp_split.
 
+(** * CartesianUniverses (C4) *)
+
+From Loquat.CartesianUniverses Require CofStability DimStability Renaming
+  Substitution DimConv.
+
+Print Assumptions Loquat.CartesianUniverses.CofStability.judg_cof_le.
+Print Assumptions Loquat.CartesianUniverses.CofStability.has_ty_cof_cut.
+Print Assumptions Loquat.CartesianUniverses.DimStability.judg_dsubst.
+Print Assumptions Loquat.CartesianUniverses.DimStability.has_ty_dsubst1.
+Print Assumptions Loquat.CartesianUniverses.Renaming.judg_ren.
+Print Assumptions Loquat.CartesianUniverses.Renaming.has_ty_weaken.
+Print Assumptions Loquat.CartesianUniverses.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianUniverses.Substitution.has_ty_subst1.
+Print Assumptions Loquat.CartesianUniverses.DimConv.judg_dsubst_conv.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical.

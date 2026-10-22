@@ -366,8 +366,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   decision of equality meet Glue types as C2's do, and wait on the
   owner's answers to the design questions of 2026-10-22 for C2's Cons
   part (c3d) and C2's Dec, above.
-- 2026-10-22: for C4's Stab, found writing its Spec: the typing of
+- 2026-10-22: for C4's Norm, found writing its Spec: the typing of
   the right side `com_u` of the composition in `TU l` (`ComU.v`) needs
   the identity equivalence typed at any type (`IdentityEquiv.v`), which
   C3 types only at bool (`IdentityFibers.v`), and the typing of the
-  coercion of its proof along a line of `is_equiv`.
+  coercion of its proof along a line of `is_equiv`. C4's Stab did not
+  need it (2026-10-22), since `E_com_U` types only its left side; C3
+  types the right sides of `com` with its presupposition, toward Norm.
