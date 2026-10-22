@@ -553,15 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `NumFuzz/Checker.v` has 279 lines, over the guideline of 250, and
-  holds a subject besides synthesis: `is_value` and `is_value_spec`,
-  the decider of `value` from `NumFuzz/Syntax.v`. Moving them beside
-  `value` puts the decider with the predicate it decides, where
-  reduction and safety proofs could use it, and brings the file near
-  the guideline. `NumFuzz/CheckerSound.v` and `CheckerComplete.v`
-  use `is_value_spec`.
-  Fix: move both into `NumFuzz/Syntax.v` (205 lines), after
-  `value_subst`, and drop them from `Checker.v`; check
-  `scripts/check_standards.py`'s line-count warnings for section 3
-  afterwards.

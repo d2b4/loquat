@@ -30,35 +30,6 @@ From Loquat.NumFuzz Require Import Syntax Typing Bounds ScaledBounds
   Annotated BoundedTypes BoundVectors.
 Import ListNotations.
 
-(** * Values *)
-
-Section Values.
-
-Context {R Ops : Type}.
-
-Fixpoint is_value (t : tm R Ops) : bool :=
-  match t with
-  | var _ | unit | const _ | lam _ _ => true
-  | wpair v w | tpair v w => is_value v && is_value w
-  | inl v | inr v | box _ v | rnd v | ret v => is_value v
-  | letbind (rnd v) _ => is_value v
-  | _ => false
-  end.
-
-Lemma is_value_spec t : is_value t = true <-> value t.
-Proof.
-  split.
-  - induction t; cbn; intros H; try discriminate;
-      rewrite ?andb_true_iff in H;
-      repeat match goal with H : _ /\ _ |- _ => destruct H end;
-      try (constructor; auto; fail).
-    destruct t1; try discriminate. specialize (IHt1 H).
-    inversion IHt1; subst. constructor; assumption.
-  - induction 1; cbn; rewrite ?andb_true_iff; auto.
-Qed.
-
-End Values.
-
 (** * Synthesis *)
 
 Section Checker.

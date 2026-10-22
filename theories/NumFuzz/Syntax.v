@@ -1,7 +1,8 @@
 (** Syntax of NumFuzz, the sensitivity calculus for rounding error:
     types with a graded monad of rounding error, let-normal de Bruijn
     terms over a set of numbers and a signature of operations, the
-    syntactic values, renaming and parallel substitution.
+    syntactic values and their decider, renaming and parallel
+    substitution.
 
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2, §3.1,
@@ -25,6 +26,7 @@
 
     License: MIT. *)
 
+From Stdlib Require Import Bool.
 From Loquat.Fuzz Require Import Grade.
 From Loquat.LibRen Require Export Renamings.
 
@@ -193,6 +195,29 @@ Proof. induction 1; simpl; constructor; auto. Qed.
 Lemma value_subst sigma v :
   (forall x, value (sigma x)) -> value v -> value (subst sigma v).
 Proof. intros Hs. induction 1; simpl; try constructor; auto. Qed.
+
+(** * Deciding values *)
+
+Fixpoint is_value (t : tm) : bool :=
+  match t with
+  | var _ | unit | const _ | lam _ _ => true
+  | wpair v w | tpair v w => is_value v && is_value w
+  | inl v | inr v | box _ v | rnd v | ret v => is_value v
+  | letbind (rnd v) _ => is_value v
+  | _ => false
+  end.
+
+Lemma is_value_spec t : is_value t = true <-> value t.
+Proof.
+  split.
+  - induction t; cbn; intros H; try discriminate;
+      rewrite ?andb_true_iff in H;
+      repeat match goal with H : _ /\ _ |- _ => destruct H end;
+      try (constructor; auto; fail).
+    destruct t1; try discriminate. specialize (IHt1 H).
+    inversion IHt1; subst. constructor; assumption.
+  - induction 1; cbn; rewrite ?andb_true_iff; auto.
+Qed.
 
 End Terms.
 

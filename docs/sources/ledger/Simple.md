@@ -208,7 +208,7 @@ the paper; no code adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `NumFuzz/Syntax.v` | written | Kellison and Hsu, arXiv 2405.04612v2, §3.1, Fig. 1, p. 7, with the annotations of Fig. 10, p. 26; σ-calculus as in `Fuzz/Syntax.v` |
+| `NumFuzz/Syntax.v` | written | Kellison and Hsu, arXiv 2405.04612v2, §3.1, Fig. 1, p. 7, with the annotations of Fig. 10, p. 26; σ-calculus as in `Fuzz/Syntax.v`; the decider of values written here on 2026-10-21 |
 | `NumFuzz/Typing.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21, with sequences typed as in Lemma 4.15, p. 20, and without the reassociation step; sensitivity vectors as in `Fuzz/Sensitivity.v` |
 | `NumFuzz/Examples.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, Fig. 3, p. 10, and Definition 4.16, p. 21; moved out of `NumFuzz/Typing.v` on 2026-10-20 |
 | `NumFuzz/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
@@ -222,12 +222,12 @@ the paper; no code adapted.
 | `NumFuzz/RelatedTerms.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.16, p. 21, and the proof of Corollary 4.20, p. 22; related terms and substitutions as in `Fuzz/Relation.v` |
 | `NumFuzz/Fundamental.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.11, p. 17, and §4.3, pp. 16-20, by the relation of `NumFuzz/Relation.v` in place of the metric semantics; as `Fuzz/Bound.v` |
 | `NumFuzz/Bound.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Corollary 4.20, p. 22, from the fundamental lemma in place of Lemmas 4.18 and 4.19, pp. 21-22 |
-| `NumFuzz/Bounds.v` | written | strict and attained lower bounds on sensitivities, for the strict bounds of the owner decision of 2026-10-21 (`docs/process/backlog.md`), extending the least sensitivities of Kellison and Hsu, arXiv 2405.04612v2, §6.1, Fig. 10, p. 26 |
+| `NumFuzz/Bounds.v` | written | strict and attained lower bounds on sensitivities, for the strict bounds of the owner decision of 2026-10-21, extending the least sensitivities of Kellison and Hsu, arXiv 2405.04612v2, §6.1, Fig. 10, p. 26 |
 | `NumFuzz/ScaledBounds.v` | written | products and scales of the bounds of `NumFuzz/Bounds.v`, the common scale and finite choice, written here on 2026-10-21 |
-| `NumFuzz/Annotated.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the annotations of §6.1, Fig. 10, p. 26, extended to injections and to the variables eliminators bind by the owner decision of 2026-10-21 (`docs/process/backlog.md`); typing rules as in `NumFuzz/Typing.v` |
+| `NumFuzz/Annotated.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the annotations of §6.1, Fig. 10, p. 26, extended to injections and to the variables eliminators bind by the owner decision of 2026-10-21; typing rules as in `NumFuzz/Typing.v` |
 | `NumFuzz/BoundedTypes.v` | written | types whose monad grades are the bounds of `NumFuzz/Bounds.v`, their shapes and meets, for the checker of `NumFuzz/Checker.v`, written here on 2026-10-21 |
 | `NumFuzz/BoundVectors.v` | written | vectors of the bounds of `NumFuzz/Bounds.v` and their splitting at one scale, for the checker of `NumFuzz/Checker.v`, written here on 2026-10-21 |
-| `NumFuzz/Checker.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the bottom-up algorithm of §6.1, Fig. 10, p. 26, here returning bounds for the annotated typing of `NumFuzz/Annotated.v`, as the owner decided on 2026-10-21 (`docs/process/backlog.md`) |
+| `NumFuzz/Checker.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the bottom-up algorithm of §6.1, Fig. 10, p. 26, here returning bounds for the annotated typing of `NumFuzz/Annotated.v`, as the owner decided on 2026-10-21 |
 | `NumFuzz/CheckerSound.v` | written | Kellison and Hsu, arXiv 2405.04612v2, algorithmic soundness, Theorem 6.3, p. 27, for the checker of `NumFuzz/Checker.v` |
 | `NumFuzz/BoundedTypesComplete.v` | written | completeness of the shapes and meets of `NumFuzz/BoundedTypes.v`, and closure under `T_sub`, for the checker of `NumFuzz/Checker.v`, written here on 2026-10-21 |
 | `NumFuzz/CheckerComplete.v` | written | completeness of the checker of `NumFuzz/Checker.v` and the decision of the annotated typing, written here on 2026-10-21; the paper (arXiv 2405.04612v2, Theorem 6.3, p. 27) proves only soundness |
