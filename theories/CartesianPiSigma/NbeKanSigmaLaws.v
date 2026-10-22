@@ -68,28 +68,17 @@ Lemma cper_at_id X rho0 x delta0 c c' : cereg rho0 ->
   cper X rho0 (dscons x delta0) c c' <->
   cper X (cenv_shift dvar rho0) (dscons x (dcomp dvar delta0)) c c'.
 Proof.
-  intros G0; assert (G1 : cereg (cenv_shift dvar rho0)) by cregs.
-  assert (Q : seq (dscons x (dcomp dvar delta0)) (dscons x delta0)) by apply dscons_seq, dcomp_id_l.
-  split; intros P; destruct (cper_reg _ _ _ _ _ P) as (R & R').
-  - exact (cper_ext X _ _ _ _ _ _ _ _ G0 G1 (ceenv_sym _ _ (ceenv_shift_id _ G0)) (seq_sym _ _ Q)
-      (comp_eq_refl _) (comp_eq_refl _) R R' P).
-  - exact (cper_ext X _ _ _ _ _ _ _ _ G1 G0 (ceenv_shift_id _ G0) Q
-      (comp_eq_refl _) (comp_eq_refl _) R R' P).
+  intros G0; apply cper_ext_iff; [exact G0 | cregs | apply ceenv_sym, ceenv_shift_id, G0 |].
+  apply seq_sym, dscons_seq, dcomp_id_l.
 Qed.
 
 Lemma cper_at_id_cons X rho0 e x delta0 c c' : cereg rho0 -> creg e ->
   cper X (ccons e rho0) (dscons x delta0) c c' <->
   cper X (ccons e (cenv_shift dvar rho0)) (dscons x (dcomp dvar delta0)) c c'.
 Proof.
-  intros G0 Re; assert (G1 : cereg (cenv_shift dvar rho0)) by cregs.
-  assert (Ee : ceenv (ccons e (cenv_shift dvar rho0)) (ccons e rho0))
-    by (apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_shift_id, G0]).
-  assert (Q : seq (dscons x (dcomp dvar delta0)) (dscons x delta0)) by apply dscons_seq, dcomp_id_l.
-  split; intros P; destruct (cper_reg _ _ _ _ _ P) as (R & R').
-  - exact (cper_ext X _ _ _ _ _ _ _ _ (cereg_ccons _ _ Re G0) (cereg_ccons _ _ Re G1)
-      (ceenv_sym _ _ Ee) (seq_sym _ _ Q) (comp_eq_refl _) (comp_eq_refl _) R R' P).
-  - exact (cper_ext X _ _ _ _ _ _ _ _ (cereg_ccons _ _ Re G1) (cereg_ccons _ _ Re G0)
-      Ee Q (comp_eq_refl _) (comp_eq_refl _) R R' P).
+  intros G0 Re; apply cper_ext_iff; [apply cereg_ccons, G0; exact Re | cregs | |].
+  - apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_sym, ceenv_shift_id, G0].
+  - apply seq_sym, dscons_seq, dcomp_id_l.
 Qed.
 
 (** The filler at the target is the composition. *)

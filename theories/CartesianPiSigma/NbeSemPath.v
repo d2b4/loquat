@@ -60,6 +60,22 @@ Proof.
     (cclo_sim_dsubst_r A tau rho delta) (cclo_sim_dsubst_r B tau' rho' delta')).
 Qed.
 
+(** The same, at a stage [E'] equal to [E] after [τ]. *)
+Corollary cper_ty_dsubst_seq A tau rho E E' c c' : cereg rho -> seq (dcomp E tau) E' ->
+  cper (ty_dsubst tau A) rho E c c' <-> cper A rho E' c c'.
+Proof.
+  intros G Q; rewrite (cper_ty_dsubst _ _ _ _ _ _ G).
+  exact (cper_ext_iff _ _ _ _ _ _ _ G G (ceenv_refl _) Q).
+Qed.
+
+Corollary cteq_ty_dsubst_seq A A' tau rho rho' E E' : cereg rho -> cereg rho' ->
+  seq (dcomp E tau) E' ->
+  cteq (ty_dsubst tau A) rho E (ty_dsubst tau A') rho' E <-> cteq A rho E' A' rho' E'.
+Proof.
+  intros G G' Q; rewrite (cteq_ty_dsubst _ _ _ _ _ _ _ _ G G').
+  exact (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ G G G' G' (ceenv_refl _) Q (ceenv_refl _) Q).
+Qed.
+
 (** * Related substitutions under a dimension binder *)
 
 Lemma csub_per_dlift Gamma delta tau rho tau' rho' r : cereg rho -> cereg rho' ->

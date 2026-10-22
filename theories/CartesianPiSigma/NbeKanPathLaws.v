@@ -165,22 +165,9 @@ Qed.
 Lemma cper_swap Y rho0 z w s c c' : cereg rho0 ->
   cper (ty_dsubst dswap Y) rho0 (dscons z (dscons w s)) c c' <->
   cper Y rho0 (dscons w (dscons z s)) c c'.
-Proof.
-  intros G0; rewrite (cper_ty_dsubst _ _ _ _ _ _ G0).
-  split; intros P; destruct (cper_reg _ _ _ _ _ P) as (R & R');
-    refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) _ (comp_eq_refl _) (comp_eq_refl _) R R' P);
-    intros [| [| n]]; reflexivity.
-Qed.
+Proof. intros G0; apply (cper_ty_dsubst_seq _ _ _ _ _ _ _ G0); intros [| [| n]]; reflexivity. Qed.
 
 Lemma cteq_swap Y Y' rho0 rho0' z w s : cereg rho0 -> cereg rho0' ->
   cteq (ty_dsubst dswap Y) rho0 (dscons z (dscons w s)) (ty_dsubst dswap Y') rho0' (dscons z (dscons w s)) <->
   cteq Y rho0 (dscons w (dscons z s)) Y' rho0' (dscons w (dscons z s)).
-Proof.
-  intros G0 G0'; rewrite (cteq_ty_dsubst _ _ _ _ _ _ _ _ G0 G0').
-  assert (Q : seq (dcomp (dscons z (dscons w s)) dswap) (dscons w (dscons z s)))
-    by (intros [| [| n]]; reflexivity).
-  split; intros P.
-  - exact (cteq_ext _ _ _ _ _ _ _ _ _ _ G0 G0 G0' G0' (ceenv_refl _) Q (ceenv_refl _) Q P).
-  - exact (cteq_ext _ _ _ _ _ _ _ _ _ _ G0 G0 G0' G0' (ceenv_refl _) (seq_sym _ _ Q)
-      (ceenv_refl _) (seq_sym _ _ Q) P).
-Qed.
+Proof. intros G0 G0'; apply (cteq_ty_dsubst_seq _ _ _ _ _ _ _ G0 G0'); intros [| [| n]]; reflexivity. Qed.

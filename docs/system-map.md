@@ -554,18 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c states one law at two stage substitutions:
-  `NbeKanPathLaws.v`'s `cper_swap` and `cteq_swap` (at `dswap`) and
-  `NbeKanFill.v`'s `cper_dup` and `cteq_dup` (at `dup dshift`) are
-  each `cper_ty_dsubst` (`NbeSemPath.v`) followed by both directions of
-  `cper_ext` or `cteq_ext` along `seq (dcomp E tau) E'`, and
-  `NbeKanSigmaLaws.v`'s `cper_at_id` and `cper_at_id_cons` prove both
-  directions of `cper_ext` inline too. Fixing it states the iff forms
-  of `cper_ext` and `cteq_ext` once, and the law for any `tau` with
-  `seq (dcomp E tau) E'` beside `cper_ty_dsubst`, and makes the six
-  instances of them (or replaces their uses); the case at Π and the
-  induction over lines (r9c-5b, r9c-6) move lines along stages the
-  same way.
 - C1c holds interval-only laws again, of the kind fdb107a moved to
   CartesianInterval: `NbeKanFill.v`'s `seq_dup` and
   `sat_cshift_dscons` (the latter `Semantics.v`'s `sat_cshift` at

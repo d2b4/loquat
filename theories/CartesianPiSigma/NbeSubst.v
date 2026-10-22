@@ -120,6 +120,27 @@ Proof.
   exact (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) H (comp_eq_refl d) R2 Rd P).
 Qed.
 
+(** Both relations at equal environments and stages, both ways. *)
+Corollary cper_ext_iff A rho rho' delta delta' c c' : cereg rho -> cereg rho' ->
+  ceenv rho rho' -> seq delta delta' -> cper A rho delta c c' <-> cper A rho' delta' c c'.
+Proof.
+  intros G G' E Q; split; intros P; destruct (cper_reg _ _ _ _ _ P) as (R & R').
+  - exact (cper_ext A _ _ _ _ _ _ _ _ G G' E Q (comp_eq_refl _) (comp_eq_refl _) R R' P).
+  - exact (cper_ext A _ _ _ _ _ _ _ _ G' G (ceenv_sym _ _ E) (seq_sym _ _ Q)
+      (comp_eq_refl _) (comp_eq_refl _) R R' P).
+Qed.
+
+Corollary cteq_ext_iff A A' rho1 rho1' delta1 delta1' rho2 rho2' delta2 delta2' :
+  cereg rho1 -> cereg rho1' -> cereg rho2 -> cereg rho2' ->
+  ceenv rho1 rho1' -> seq delta1 delta1' -> ceenv rho2 rho2' -> seq delta2 delta2' ->
+  cteq A rho1 delta1 A' rho2 delta2 <-> cteq A rho1' delta1' A' rho2' delta2'.
+Proof.
+  intros G1 G1' G2 G2' E1 Q1 E2 Q2; split; intros P.
+  - exact (cteq_ext A _ _ _ _ _ _ _ _ _ G1 G1' G2 G2' E1 Q1 E2 Q2 P).
+  - exact (cteq_ext A _ _ _ _ _ _ _ _ _ G1' G1 G2' G2 (ceenv_sym _ _ E1) (seq_sym _ _ Q1)
+      (ceenv_sym _ _ E2) (seq_sym _ _ Q2) P).
+Qed.
+
 (** Evaluation of a variable reads the environment, from fuel [1] on. *)
 Lemma ccof_var n rho delta : cereg rho -> ccof (ceval (var n) rho delta) (rho n).
 Proof.
