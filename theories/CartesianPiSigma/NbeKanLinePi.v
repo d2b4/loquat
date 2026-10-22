@@ -17,12 +17,13 @@
     Dependencies: CartesianPiSigma.NbeKanLine, CartesianPiSigma.NbeKanPi,
     CartesianPiSigma.NbeSemMotive, CartesianPiSigma.NbeSemPath,
     CartesianPiSigma.SubstLaws,
-    CartesianInterval.Stages, Stdlib.
+    CartesianInterval.Stages, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
+From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeKanLine.
 From Loquat.CartesianPiSigma Require Import NbeKanPi NbeSemMotive NbeSemPath SubstLaws.
 Import ListNotations.
@@ -49,7 +50,7 @@ Proof.
   assert (GX : cereg X) by (apply cereg_ren, cereg_shift, G).
   assert (GS : cereg (cenv_shift s X)) by (apply cereg_shift, GX).
   assert (GE : cereg E) by (apply cereg_shift, cereg_ccons; assumption).
-  pose proof (sat_line_comp _ _ sigma Hs s x) as HsD.
+  pose proof (InstanceLaws.sat_line_comp _ _ sigma Hs s x) as HsD.
   assert (HG : csctx Gamma D) by exact (proj1 (proj1 HB D HsD)).
   assert (Qw : csub_per Gamma D (fun k => tm_ren S (tau k)) E tau (cenv_shift s X)).
   { refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ GE GS GS (ceenv_shift_ccons s e _) (ceenv_refl _) (seq_refl _)
@@ -86,12 +87,13 @@ Proof.
     assert (GX' : cereg (cenv_ren xi (cenv_shift sigma rho'))) by (apply cereg_ren, cereg_shift, G').
   - intros s x; rewrite !ty_ren_subst.
     exact (ckan_line_dup _ _ _ _ KA1 _ _ _ _ _ (cereg_ccons _ _ R GX) (cereg_ccons _ _ R' GX')
-      (sat_line_comp _ _ _ Hs)
+      (InstanceLaws.sat_line_comp _ _ _ Hs)
       (csub_per_line_wk _ _ _ _ _ _ _ _ GX GX' R R' (csub_per_line_kripke _ _ _ _ _ _ xi sigma G G' Ht)) s x).
   - intros u s x; exact (ckan_line_pi_fam _ _ _ _ _ _ _ HB G Hs Htl xi sigma e u s x R).
   - intros u s x; exact (ckan_line_pi_fam _ _ _ _ _ _ _ HB' G' Hs Htr xi sigma e' u s x R').
   - intros u u' Hu; rewrite !ty_subst_scons_up_shift.
-    apply KB; [apply cereg_ccons; assumption | apply cereg_ccons; assumption | exact (sat_line_comp _ _ _ Hs) |].
+    apply KB; [apply cereg_ccons; assumption | apply cereg_ccons; assumption |
+      exact (InstanceLaws.sat_line_comp _ _ _ Hs) |].
     intros s x; split.
     + exact (csub_per_line_wk _ _ _ _ _ _ _ _ GX GX' R R' (csub_per_line_kripke _ _ _ _ _ _ xi sigma G G' Ht) s x).
     + pose proof (Hu s x) as H; cbn zeta in H; rewrite ty_ren_subst in H; exact H.

@@ -124,6 +124,16 @@ Lemma sat_line phi sigma delta r :
   sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
 Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
 
+(** Hypotheses that hold at every stage of a line hold at every stage
+    of a step [σ] of it. *)
+Lemma sat_line_comp phi delta sigma :
+  (forall s x, sat (dscons x (dcomp s delta)) phi) ->
+  forall s x, sat (dscons x (dcomp s (dcomp sigma delta))) phi.
+Proof.
+  intros Hs s x.
+  exact (sat_seq _ _ _ (dscons_seq _ _ _ (dcomp_assoc s sigma delta)) (Hs (dcomp s sigma) x)).
+Qed.
+
 (** A cofibration shifted past one or two dimensions holds at a stage
     extended by them exactly where it holds at the stage. *)
 Lemma sat_line_stage sigma tau y D c :

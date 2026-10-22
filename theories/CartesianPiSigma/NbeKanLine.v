@@ -102,16 +102,6 @@ Proof.
     (seq_refl _) (Ht (dcomp s sigma) x)).
 Qed.
 
-(** The hypotheses of [ckan_line] hold along a step [σ] of the line
-    and a renaming [ξ]. *)
-Lemma sat_line_comp phi delta sigma :
-  (forall s x, Instances.sat (dscons x (dcomp s delta)) phi) ->
-  forall s x, Instances.sat (dscons x (dcomp s (dcomp sigma delta))) phi.
-Proof.
-  intros Hs s x.
-  exact (InstanceLaws.sat_seq _ _ _ (dscons_seq _ _ _ (dcomp_assoc s sigma delta)) (Hs (dcomp s sigma) x)).
-Qed.
-
 Lemma csub_per_line_kripke Gamma delta tau rho tau' rho' xi sigma : cereg rho -> cereg rho' ->
   (forall s x, csub_per Gamma (dscons x (dcomp s delta)) tau (cenv_shift s rho) tau' (cenv_shift s rho')) ->
   forall s x, csub_per Gamma (dscons x (dcomp s (dcomp sigma delta))) tau

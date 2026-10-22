@@ -553,12 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-- C1c's `NbeKanLine.v` holds an interval-only law again, of the kind
-  b7f35c6 moved: `sat_line_comp` (cofibrations that hold at every stage
-  of a line hold at every stage of a step of it), `InstanceLaws.v`'s
-  `sat_seq` at `dcomp_assoc`, mentioning only `Instances.sat`,
-  `dscons` and `dcomp`. Fixing it states the law in
-  `CartesianInterval/InstanceLaws.v`, uses it from `NbeKanLinePi.v`,
-  and greps C1b's and C1c's other files for the same shape.
