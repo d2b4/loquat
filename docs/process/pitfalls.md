@@ -46,8 +46,21 @@ also goes into its standards.
   rewrite `this (x + y)` and `this (x * y)` by `Qred_correct`, and
   name a quotient with its product as a hypothesis, since `nra` treats
   `/ x` as an atom (the `to_q` tactic there does this).
+- 2026-10-21, in NumFuzz's `BoundedTypes.v`. A `Fixpoint` over two
+  inductive arguments whose body matches on the second picks the first
+  as its structural argument when both are guarded, and then a branch
+  that ignores the first (`bin T (bexact A)`) does not reduce, so
+  `apply` and `exact` of its unfolding fail. Give `{struct B}`, and
+  check the choice with `Print`.
+- 2026-10-21. `destruct (dec _ _)` does not find the arguments in the
+  goal; match `context [dec ?a ?b]` and destruct that.
 
 ## Exports and shadowing
+
+- 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
+  constructors `fst`, `snd`, `inl` and `inr`, which shadow the pair
+  projections and sum injections of `Datatypes`; write
+  `Datatypes.fst` where a pair is meant.
 
 - 2026-10-21. A C1a file that C1b's or C1c's files export
   (`Instances.v`, `Unifiers.v`) must `Import`, not `Export`, C1a's

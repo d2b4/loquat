@@ -139,7 +139,8 @@ Graded's usage substitution and NumFuzz's substitution share.
 `NumFuzz` imports Fuzz's sensitivities, `Fuzz/Grade.v` and their
 semiring instance in `Fuzz/Sensitivity.v`, the weighted sums of
 distances in `Fuzz/Metric.v`, and the decider of their order in
-`Fuzz/SensInference.v`, rather than restating them.
+`Fuzz/SensInference.v` and of their equality in `Fuzz/Checker.v`,
+rather than restating them.
 `LibRen` holds the lifting of a renaming of de Bruijn indices under a
 binder, and its extensionality, which nine systems with unscoped terms
 stated alike until 2026-10-20.

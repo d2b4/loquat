@@ -38,18 +38,16 @@ green:
   (injections carry the other summand; `aletpair`, `acase`, `aletbox`,
   `aletbind` and `aletin` the types they bind), `erase`, and the
   annotated typing `atyped`, with `atyped_erase` and `typed_annotate`
-  relating it to `has_type`. Next:
-- (n3) `NumFuzz/Checker.v`: one synthesis for every annotated term,
-  returning a bounded type and a list of bounds, one per variable of
-  the context; checking at a type is synthesis and a membership test.
-  A bounded type is a type whose monad grades are bounds where `T_sub`
-  may raise them, with a leaf for an exact type (a variable's or an
-  annotation's); a case meets its branches' bounded types. With every
-  bound variable's type annotated, the grades a term may take form a
-  product: each rule that scales picks its scale by `common_scale`
-  over the vector's coordinates and the monad grade together, so a
-  synthesized bounded type and vector hold together. Soundness: every
-  type in the bounded type, at every vector meeting the bounds.
+  relating it to `has_type`.
+- (n3) has landed: `NumFuzz/BoundedTypes.v` holds bounded types
+  `bty` (membership `bin`, decided by `bin_dec`; `blift` for the types
+  `T_sub` reaches from an exact one; the shapes `arr_of`, `with_of`,
+  `mon_of`, `bang_of`; meets `bmeet`); `NumFuzz/BoundVectors.v`
+  vectors of bounds `bvec`, functions met on the context by `vsat`,
+  and their splitting (`split_add`, `split_mul`, `split_scaled`);
+  `NumFuzz/Checker.v` synthesis `synth` and `check` at a type and a
+  vector; `NumFuzz/CheckerSound.v` their soundness (`synth_sound`,
+  `check_sound`). Next:
 - (n4) its completeness, and `check_dec` deciding the annotated typing
   at a given vector; the map's cell to present.
 

@@ -225,6 +225,10 @@ the paper; no code adapted.
 | `NumFuzz/Bounds.v` | written | strict and attained lower bounds on sensitivities, for the strict bounds of the owner decision of 2026-10-21 (`docs/process/backlog.md`), extending the least sensitivities of Kellison and Hsu, arXiv 2405.04612v2, §6.1, Fig. 10, p. 26 |
 | `NumFuzz/ScaledBounds.v` | written | products and scales of the bounds of `NumFuzz/Bounds.v`, the common scale and finite choice, written here on 2026-10-21 |
 | `NumFuzz/Annotated.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the annotations of §6.1, Fig. 10, p. 26, extended to injections and to the variables eliminators bind by the owner decision of 2026-10-21 (`docs/process/backlog.md`); typing rules as in `NumFuzz/Typing.v` |
+| `NumFuzz/BoundedTypes.v` | written | types whose monad grades are the bounds of `NumFuzz/Bounds.v`, their shapes and meets, for the checker of `NumFuzz/Checker.v`, written here on 2026-10-21 |
+| `NumFuzz/BoundVectors.v` | written | vectors of the bounds of `NumFuzz/Bounds.v` and their splitting at one scale, for the checker of `NumFuzz/Checker.v`, written here on 2026-10-21 |
+| `NumFuzz/Checker.v` | written | Kellison and Hsu, arXiv 2405.04612v2, the bottom-up algorithm of §6.1, Fig. 10, p. 26, here returning bounds for the annotated typing of `NumFuzz/Annotated.v`, as the owner decided on 2026-10-21 (`docs/process/backlog.md`) |
+| `NumFuzz/CheckerSound.v` | written | Kellison and Hsu, arXiv 2405.04612v2, algorithmic soundness, Theorem 6.3, p. 27, for the checker of `NumFuzz/Checker.v` |
 
 ## Cost
 
