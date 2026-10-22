@@ -200,6 +200,25 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
   CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
   its shift; the converse is `entails_unshift`.
+- 2026-10-22: plan for C2's Cons, split into parts that each leave
+  `make verify` green. Consistency by C1c's model of closed terms over
+  the points 0 and 1, related by an untyped reduction, extended with
+  Glue: at a point, a Glue type whose cofibration holds is read as its
+  partial type, and otherwise its elements are related by `unglue` at
+  its base. Canonicity not by C1c's closed computability but from C2's
+  normalization, consistency at the instances of a consistent face,
+  and that no neutral form is typed without variables of terms, a
+  technique C1c did not use (its batch adds a line to the map's
+  "Experiments"). (c1), the untyped reduction with the rules of Glue
+  (`ModelReduction.v`), landed 2026-10-22. Left: (c2) the model's
+  relations (`Model.v`, `ModelPer.v`), where the equality of types
+  must read a Glue type whose cofibration holds as its partial type on
+  either side, so its fuel must bound both sides or the types be first
+  reduced; (c3) the reducts and Kan composition in the model, `com_glue`
+  included (`ModelReducts.v`, `ModelCom.v`); (c4) closing and validity
+  (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
+  consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity
+  (`Canonicity.v`).
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
