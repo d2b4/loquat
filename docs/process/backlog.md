@@ -378,7 +378,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   C3's typing of Kan systems, of the other right sides of `com` and of
   Glue types, with the inversion of well-formedness (`Inversion.v`)
   in place of C3's `Injectivity.v`, landed 2026-10-22; (n2d) the
-  typing of `com_u`; and (n2e) presupposition; (n3) normal forms and the
+  typing of `com_u` (`IsEquivTyping.v`, `ComUTyping.v`), landed
+  2026-10-22; and (n2e) presupposition; (n3) normal forms and the
   computability of open terms, with clauses at `TU l` and `TEl a`;
   (n4) the fundamental lemma and normalization. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically

@@ -53,3 +53,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/ComGlueTyping.v` | written | C3's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
 | `CartesianUniverses/GlueTyping.v` | written | C3's `GlueTyping.v`, without its `ty_subst1_shift` (C4's `IdentitySquare.v`); Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `CartesianUniverses/CircleTyping.v` | written | C3's `CircleTyping.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
+| `CartesianUniverses/IsEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443) |
+| `CartesianUniverses/ComUTyping.v` | written | Angiuli et al., MSCS 2021, §2.12 (p. 450) |
