@@ -366,21 +366,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   decision of equality meet Glue types as C2's do, and wait on the
   owner's answers to the design questions of 2026-10-22 for C2's Cons
   part (c3d) and C2's Dec, above.
-- 2026-10-22: plan for C4's Spec, split into parts that each leave
-  `make verify` green: (s1) the syntax, C3's with the universes `TU l`,
-  the decoding `TEl a` and D3's codes and lifts, codes for each of C3's
-  type formers (`Syntax.v`), landed 2026-10-22; (s2) the laws of
-  substitution and contexts, of filling and of the right sides of the
-  Kan equations, C3's (`SyntaxLaws.v` to `ComGlueLaws.v`, the right
-  sides apart from the judgments in `KanEquations.v`), landed
-  2026-10-22; (s3) the composition of the universe, the paper's Glue
-  type along a system of codes over `α ∨ r = r'` (Angiuli et al., MSCS
-  2021, §2.12, p. 450), with its equivalences (`IdentityEquiv.v`,
-  `ComU.v`), landed 2026-10-22; (s4) the judgments, C3's with the rules
-  of the universes after D3's (`DeclarativeTyping.v`: formation, codes,
-  the decoding of each code, lifts commuting with codes) and the
-  equation of `com` in `TU l`, with examples (`Typing.v`,
-  `Examples.v`), and the combined induction over the judgments that
-  C3's `Induction.v` has (`Induction.v`). Open for (s4) and Stab: the
-  typing of the right side `com_u` needs the identity equivalence typed
-  at any type, which C3 types only at bool (`IdentityFibers.v`).
+- 2026-10-22: for C4's Stab, found writing its Spec: the typing of
+  the right side `com_u` of the composition in `TU l` (`ComU.v`) needs
+  the identity equivalence typed at any type (`IdentityEquiv.v`), which
+  C3 types only at bool (`IdentityFibers.v`), and the typing of the
+  coercion of its proof along a line of `is_equiv`.

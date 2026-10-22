@@ -25,3 +25,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/ComGlueLaws.v` | written | C3's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
 | `CartesianUniverses/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450); C3's `IdentityFibers.v` |
 | `CartesianUniverses/ComU.v` | written | Angiuli et al., MSCS 2021, §2.12 (p. 450) |
+| `CartesianUniverses/Typing.v` | written | C3's `Typing.v`; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
+| `CartesianUniverses/Examples.v` | written | Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
+| `CartesianUniverses/Induction.v` | written | C3's `Induction.v`, its combined induction |
