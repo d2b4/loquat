@@ -47,10 +47,10 @@ Proof.
   - now apply T_clift, T_cU.
   - now apply T_clift, T_cbool.
   - now apply T_clift, T_cs1.
-  - now apply T_clift.
-  - now apply T_clift.
-  - now apply T_clift.
-  - now apply T_clift.
+  - now apply T_clift, T_cpi.
+  - now apply T_clift, T_csigma.
+  - now apply T_clift, T_cpath.
+  - now apply T_clift, T_cglue.
   - now apply T_clift.
 Qed.
 

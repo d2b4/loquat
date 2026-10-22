@@ -27,11 +27,15 @@ Import ListNotations.
 (** * Weak glue *)
 
 Lemma papp_shift_plam psi Gamma B x y u :
-  has_ty psi Gamma (plam (tm_dshift u)) (TPath (ty_dshift B) x y) ->
+  has_ty psi Gamma (plam (tm_dshift u)) (TPath (ty_dshift B) x y) -> has_ty psi Gamma u B ->
   tm_eq (cshift_ctx psi) (dshift_ctx Gamma) (papp (tm_dshift (plam (tm_dshift u))) (dvar 0))
     (tm_dshift u) (ty_dshift B).
 Proof.
-  intros H; pose proof (E_path_beta _ _ _ _ _ _ (dvar 0) (has_ty_dshift _ _ _ _ H)) as E.
+  intros H Hu; assert (Hb : has_ty (cshift_ctx (cshift_ctx psi)) (dshift_ctx (dshift_ctx Gamma))
+    (tm_dsubst (dup dshift) (tm_dshift u)) (ty_dsubst (dup dshift) (ty_dshift B))).
+  { rewrite tm_dsubst_up_shift, ty_dsubst_up_shift.
+    exact (has_ty_dshift _ _ _ _ (has_ty_dshift _ _ _ _ Hu)). }
+  pose proof (E_path_beta _ _ _ _ _ _ (dvar 0) (has_ty_dshift _ _ _ _ H) Hb) as E.
   now rewrite tm_dsubst1_fill_tube, ty_dsubst1_fill in E.
 Qed.
 
@@ -81,8 +85,10 @@ Proof.
     assert (Ev' : tm_eq (c :: a :: phi) Gamma (unglue a f g) b B) by (eapply tm_eq_incl; [exact Ev | inc]).
     pose proof (fiber_snd_eq _ _ _ _ _ _ _ _ _ HG' Hca Hg' Hb' Ev' Eh) as Es.
     destruct (glue_to_fiber_parts _ _ _ _ _ _ _ _ HG' Hca Hg' Hb' Ev') as (_ & _ & _ & Hp).
+    assert (Hu' : has_ty (c :: a :: phi) Gamma (unglue a f g) B)
+      by (eapply has_ty_incl; [exact Hu | inc]).
     eapply tm_eq_incl; [exact (E_trans _ _ _ _ _ _ (tm_eq_papp_shift _ _ _ _ _ _ _ Es)
-      (papp_shift_plam _ _ _ _ _ _ Hp)) | inc]. }
+      (papp_shift_plam _ _ _ _ _ _ Hp Hu')) | inc]. }
   split; [exact HB' |]; split; [exact Ht |]; split; [now rewrite ty_dsubst1_shift |].
   rewrite tm_dsubst1_split, ty_dsubst1_shift; unfold P, U;
     rewrite papp_shift_end, tm_dsubst1_shift.

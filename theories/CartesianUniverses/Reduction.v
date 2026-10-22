@@ -18,8 +18,10 @@
       rules of [com] by its type do.
     - A lift of a code of a type former reduces to that code with its
       code arguments lifted, by the equations [E_lift_*] of
-      [Typing.v], each taking the typing of the redex as its equation
-      does; a lift reduces in its argument otherwise.
+      [Typing.v], each taking the premises of the code's typing rule
+      as its equation does; a lift reduces in its argument otherwise.
+    - The β step of paths takes the typing of the body, as [E_path_beta]
+      does, beside C3's typing of the redex.
     Codes are values: a code is a type in [U l] read by [TEl], and, as
     C3 has no reduction of types, C4 does not reduce [TEl] of a code to
     the type it decodes to, so no rule reduces [com] at [TEl a].
@@ -75,6 +77,7 @@ Inductive red (phi : list cof) (Gamma : list ty) : tm -> tm -> ty -> Prop :=
 (* Paths *)
 | R_path_beta A a0 a1 t r :
     has_ty phi Gamma (plam t) (TPath A a0 a1) ->
+    has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
     red phi Gamma (papp (plam t) r) (tm_dsubst1 r t) (ty_dsubst1 r A)
 | R_papp A a0 a1 t t' r :
     red phi Gamma t t' (TPath A a0 a1) ->
@@ -173,16 +176,19 @@ Inductive red (phi : list cof) (Gamma : list ty) : tm -> tm -> ty -> Prop :=
 | R_lift_s1 l :
     wf_ctx phi Gamma -> red phi Gamma (clift (cs1 l)) (cs1 (S l)) (TU (S l))
 | R_lift_pi l a b :
-    has_ty phi Gamma (cpi a b) (TU l) ->
+    has_ty phi Gamma a (TU l) -> has_ty phi (TEl a :: Gamma) b (TU l) ->
     red phi Gamma (clift (cpi a b)) (cpi (clift a) (clift b)) (TU (S l))
 | R_lift_sigma l a b :
-    has_ty phi Gamma (csigma a b) (TU l) ->
+    has_ty phi Gamma a (TU l) -> has_ty phi (TEl a :: Gamma) b (TU l) ->
     red phi Gamma (clift (csigma a b)) (csigma (clift a) (clift b)) (TU (S l))
 | R_lift_path l a a0 a1 :
-    has_ty phi Gamma (cpath a a0 a1) (TU l) ->
+    has_ty (cshift_ctx phi) (dshift_ctx Gamma) a (TU l) ->
+    has_ty phi Gamma a0 (TEl (tm_dsubst1 d0 a)) ->
+    has_ty phi Gamma a1 (TEl (tm_dsubst1 d1 a)) ->
     red phi Gamma (clift (cpath a a0 a1)) (cpath (clift a) a0 a1) (TU (S l))
 | R_lift_glue l c t f b :
-    has_ty phi Gamma (cglue c t f b) (TU l) ->
+    has_ty phi Gamma b (TU l) -> has_ty (c :: phi) Gamma t (TU l) ->
+    has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) ->
     red phi Gamma (clift (cglue c t f b)) (cglue c (clift t) f (clift b))
       (TU (S l))
 | R_clift l a a' :

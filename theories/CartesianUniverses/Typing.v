@@ -18,9 +18,16 @@
     [U (S l)] that commute with the codes and leave the decoding
     unchanged, so that cumulativity is by lifts, not by subtyping.
     Departures from D3's rules, beside C3's:
-    - The decoding of a code of a type former, and the commuting of a
-      lift with it, take the typing of the code as premise, as C3's
-      equations of [com] take the typing of their left side.
+    - The decoding of a code of a type former takes the typing of the
+      code as premise, as C3's equations of [com] take the typing of
+      their left side. The commuting of a lift with a code of a type
+      former takes instead the premises of the code's typing rule, so
+      that both sides are typed in the same universe; the code's typing
+      alone gives its parts only in a universe equal to [U l], whose
+      level, like the line of a path type equal to another, only a
+      model inverts. For the same reason, the β rule of paths, which
+      in C3 takes the typing of the path abstraction, takes the typing
+      of its body too, as [T_plam] does.
     - A code of a Glue type takes a code [t] of [U l] and an
       equivalence from [El t] to the decoding of its base, under its
       cofibration, and decodes to the Glue type; its lift lifts [t] and
@@ -327,6 +334,7 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
 (* Paths *)
 | E_path_beta phi Gamma A a0 a1 t r :
     has_ty phi Gamma (plam t) (TPath A a0 a1) ->
+    has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
     tm_eq phi Gamma (papp (plam t) r) (tm_dsubst1 r t) (ty_dsubst1 r A)
 | E_path_eta phi Gamma A a0 a1 t :
     has_ty phi Gamma t (TPath A a0 a1) ->
@@ -428,16 +436,19 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
 | E_lift_s1 phi Gamma l :
     wf_ctx phi Gamma -> tm_eq phi Gamma (clift (cs1 l)) (cs1 (S l)) (TU (S l))
 | E_lift_pi phi Gamma l a b :
-    has_ty phi Gamma (cpi a b) (TU l) ->
+    has_ty phi Gamma a (TU l) -> has_ty phi (TEl a :: Gamma) b (TU l) ->
     tm_eq phi Gamma (clift (cpi a b)) (cpi (clift a) (clift b)) (TU (S l))
 | E_lift_sigma phi Gamma l a b :
-    has_ty phi Gamma (csigma a b) (TU l) ->
+    has_ty phi Gamma a (TU l) -> has_ty phi (TEl a :: Gamma) b (TU l) ->
     tm_eq phi Gamma (clift (csigma a b)) (csigma (clift a) (clift b)) (TU (S l))
 | E_lift_path phi Gamma l a a0 a1 :
-    has_ty phi Gamma (cpath a a0 a1) (TU l) ->
+    has_ty (cshift_ctx phi) (dshift_ctx Gamma) a (TU l) ->
+    has_ty phi Gamma a0 (TEl (tm_dsubst1 d0 a)) ->
+    has_ty phi Gamma a1 (TEl (tm_dsubst1 d1 a)) ->
     tm_eq phi Gamma (clift (cpath a a0 a1)) (cpath (clift a) a0 a1) (TU (S l))
 | E_lift_glue phi Gamma l c t f b :
-    has_ty phi Gamma (cglue c t f b) (TU l) ->
+    has_ty phi Gamma b (TU l) -> has_ty (c :: phi) Gamma t (TU l) ->
+    has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) ->
     tm_eq phi Gamma (clift (cglue c t f b)) (cglue c (clift t) f (clift b)) (TU (S l))
 (* Cofibrations *)
 | E_absurd phi Gamma t A :

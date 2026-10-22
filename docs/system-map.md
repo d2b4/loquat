@@ -492,6 +492,10 @@ batch adapts code.
   `com` in `TU l` to its Glue type; codes are values, and `TEl` of a
   code does not reduce, as C3 reduces no types (decided 2026-10-22 by
   the batch that wrote Safe; the reason is in `Reduction.v`'s header).
+  Its `E_path_beta` takes the typing of the body, and its lifts'
+  equations the premises of the codes' typing rules, so that
+  presupposition needs no injectivity (decided 2026-10-22 by the batch
+  that restated them; the reason is in `Typing.v`'s header).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

@@ -379,7 +379,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Glue types, with the inversion of well-formedness (`Inversion.v`)
   in place of C3's `Injectivity.v`, landed 2026-10-22; (n2d) the
   typing of `com_u` (`IsEquivTyping.v`, `ComUTyping.v`), landed
-  2026-10-22; and (n2e) presupposition; (n3) normal forms and the
+  2026-10-22; and (n2e) presupposition, split into (n2e1) the
+  restating of `E_path_beta` and of the lifts' equations, below, landed
+  2026-10-22, and (n2e2) the inversion of the codes' typing and
+  presupposition; (n3) normal forms and the
   computability of open terms, with clauses at `TU l` and `TEl a`;
   (n4) the fundamental lemma and normalization. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically
@@ -396,4 +399,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`PathInversion.v`'s `path_eq_inv_any`), which (n2e) cannot do in C4
   without the same injectivity; restating C4's `E_path_beta` with the
   typing of the body, as C4's `T_plam` premises, is one way out
-  (found 2026-10-22, planning (n2)).
+  (found 2026-10-22, planning (n2)). The lifts' equations `E_lift_pi`
+  to `E_lift_glue` met the same question for the levels of universes,
+  and (n2e1) took that way out for all five rules.
