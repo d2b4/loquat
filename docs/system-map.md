@@ -565,3 +565,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's and C2's `Examples.v` each prove `cbot_hyp`,
+  `entails (cbot :: phi) cbot`, a fact of C1a's entailment that
+  mentions no term. Fixing it states it once, in the library both
+  import; C2's examples use it eight times and C1c's once, and C3 and
+  C4, built from C2's files, would inherit both copies. The fix proves
+  the general `entails (a :: phi) a` once in `CartesianInterval`'s
+  `Entailment.v` and uses it in both files in place of `cbot_hyp`.
+- C2's `IdentityEquiv.v` has 271 lines, over the guideline of 250, and
+  splits by subject: the contraction of the identity's homotopy fibers
+  (`sq_at`, `centre`, `contraction`, the context `ctx_fib` and the laws
+  of the square, up to `contraction_typed`), and the identity
+  equivalence with the line of Glue types along it (`id_equiv`,
+  `id_equiv_typed`, `glue_id_typed`, `ua_id`). Fixing it keeps each
+  file to one subject; C2's Norm and Cons examples of univalence would
+  build on the second. The fix moves the first into a file of its own,
+  with a header and a ledger row, which `IdentityEquiv.v` imports.
