@@ -159,8 +159,30 @@ Proof.
     exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_shift _ _) (wf_ctx_cof_weaken _ _ _ HG1) Htb).
 Qed.
 
-(** At [r'] the filler is [a] itself, so the body has the codomain at
-    [a]. *)
+(** At [r'] the filler is [a] itself, so the body's type is the
+    codomain at [a]. *)
+Lemma ty_eq_pi_body phi Gamma A B r r' a t b :
+  wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
+  ty_eq phi (ty_dsubst1 r' A :: Gamma)
+    (ty_dsubst1 r' (ty_subst (scons (fill (ty_ren S A) r' cbot abort (var 0))
+       (fun n => var (S n))) B))
+    (ty_dsubst1 r' B).
+Proof.
+  intros HG H.
+  pose proof (has_ty_kan _ _ _ _ r' _ _ _ (kan_ok_pi_arg _ _ _ _ _ _ r' _ _ _ HG H)) as Hid.
+  pose proof (E_com_refl _ _ _ _ _ _ _ _ Hid (Entailment.E_refl _ _)) as HE.
+  rewrite <- ty_ren_dsubst1 in Hid, HE.
+  rewrite ty_subst_scons_shift, ty_dsubst1_subst1, <- ty_ren_dsubst1, fill_dsubst1.
+  destruct H as (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
+  unfold ty_dsubst1 in HPr; cbn [ty_dsubst] in HPr; apply wf_pi_inv in HPr as [HAr HBr].
+  fold (ty_dsubst1 r' A) (ty_dsubst1 r' B) in HAr, HBr; pose proof (C_cons _ _ _ HG HAr) as HG1.
+  eapply TE_trans;
+    [eapply ty_eq_subst1_arg with (u' := var 0); [exact HG1 | | exact Hid | exact HE] |].
+  - apply (wf_ty_ren _ _ _ _ _ (ren_ok_up _ _ _ _ (ren_ok_shift _ _))); [| exact HBr].
+    apply C_cons; [exact HG1 | exact (wf_ty_weaken _ _ _ _ HAr HG1)].
+  - rewrite ty_subst1_var0_shift; apply TE_refl, HBr.
+Qed.
+
 Theorem has_ty_pi_body phi Gamma A B r r' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
   let F := fill (ty_ren S A) r' cbot abort (var 0) in
@@ -171,19 +193,7 @@ Theorem has_ty_pi_body phi Gamma A B r r' a t b :
 Proof.
   intros HG H F.
   pose proof (has_ty_kan _ _ _ _ r' _ _ _ (kan_ok_pi_body _ _ _ _ _ _ _ _ _ HG H)) as Hbody.
-  pose proof (has_ty_kan _ _ _ _ r' _ _ _ (kan_ok_pi_arg _ _ _ _ _ _ r' _ _ _ HG H)) as Hid.
-  pose proof (E_com_refl _ _ _ _ _ _ _ _ Hid (Entailment.E_refl _ _)) as HE.
-  rewrite <- ty_ren_dsubst1 in Hid, HE.
-  rewrite ty_subst_scons_shift, ty_dsubst1_subst1, <- ty_ren_dsubst1, fill_dsubst1 in Hbody.
-  destruct H as (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  unfold ty_dsubst1 in HPr; cbn [ty_dsubst] in HPr; apply wf_pi_inv in HPr as [HAr HBr].
-  fold (ty_dsubst1 r' A) (ty_dsubst1 r' B) in HAr, HBr; pose proof (C_cons _ _ _ HG HAr) as HG1.
-  rewrite ty_subst_scons_shift; eapply T_conv; [exact Hbody |].
-  eapply TE_trans;
-    [eapply ty_eq_subst1_arg with (u' := var 0); [exact HG1 | | exact Hid | exact HE] |].
-  - apply (wf_ty_ren _ _ _ _ _ (ren_ok_up _ _ _ _ (ren_ok_shift _ _))); [| exact HBr].
-    apply C_cons; [exact HG1 | exact (wf_ty_weaken _ _ _ _ HAr HG1)].
-  - rewrite ty_subst1_var0_shift; apply TE_refl, HBr.
+  exact (T_conv _ _ _ _ _ Hbody (ty_eq_pi_body _ _ _ _ _ _ _ _ _ HG H)).
 Qed.
 
 Theorem has_ty_com_pi phi Gamma A B r r' a t b :

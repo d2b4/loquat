@@ -370,11 +370,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Σ line (`glued_com_rule_sigma`), from the rules at the first line,
   at the filler's line `A[dup dshift]` and at the second line's
   instances `B[u/x]`, the second line valid at the filler by
-  `gkv_inst` at `F · id`. Next, (g5e) Π, from the rules at the
-  coercion filler's line and at the instances of the family, and then
-  every line, by induction on the line with the motive at all its
-  instances `A[ζ][σ]` (each case's premises are instances of the
-  parts: `A[dswap]`, `A[dup dshift]`, `B[u/x]`), as
+  `gkv_inst` at `F · id`. (g5e-1, 2026-10-22) `GluingComPi.v` the
+  rule at a Π line (`glued_com_rule_pi`), from the rules at the domain
+  weakened past an argument, at the coercion filler's line and at the
+  family's instances `B[u · ↑]`, the family valid at the filler by
+  `GluingComSigma.v`'s `gline_fam`. Next, (g5e-2): every line, by
+  induction on the line with the motive at all its instances
+  `A[ζ][σ]` (each case's premises are instances of the parts:
+  `A[dswap]`, `A[dup dshift]`, `A[↑]`, `B[u/x]`, `B[u · ↑]`), as
   `forall φ Γ, gline φ Γ A' -> glued_com_rule φ Γ A'`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a

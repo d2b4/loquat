@@ -20,7 +20,8 @@
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.GluingComPath,
     CartesianPiSigma.ComPiSigmaTyping, CartesianPiSigma.Induction,
-    CartesianPiSigma.GluingPiSigma, CartesianPiSigma.Injectivity,
+    CartesianPiSigma.GluingPiSigma, CartesianPiSigma.GluingTypes,
+    CartesianPiSigma.Injectivity,
     CartesianPiSigma.Functionality, CartesianPiSigma.DimStability,
     CartesianPiSigma.CofStability, CartesianPiSigma.ContextLaws,
     CartesianPiSigma.Presupposition, Stdlib.
@@ -29,8 +30,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export GluingComPath.
-From Loquat.CartesianPiSigma Require Import ComPiSigmaTyping Induction GluingPiSigma Injectivity
-  Functionality DimStability CofStability ContextLaws Presupposition.
+From Loquat.CartesianPiSigma Require Import ComPiSigmaTyping Induction GluingPiSigma GluingTypes
+  Injectivity Functionality DimStability CofStability ContextLaws Presupposition.
 Import ListNotations.
 
 (** * The lines of a Σ line *)
@@ -38,28 +39,43 @@ Import ListNotations.
 Lemma gline_sigma_fst phi Gamma A B : gline phi Gamma (TSigma A B) -> gline phi Gamma A.
 Proof. intros H; exact (proj1 H). Qed.
 
-(** The second line, instantiated at a glued term of the first. *)
-Lemma gline_sigma_snd phi Gamma A B u :
+(** The family of a Π or Σ line, renamed by [ξ] and instantiated at a
+    glued term of the domain. *)
+Lemma gline_fam k xi phi Gamma Gamma' A B u :
+  gline phi Gamma (tbind k A B) -> ren_ok xi Gamma Gamma' ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma') u (ty_ren xi A) ->
+  glued_has_ty (cshift_ctx phi) (dshift_ctx Gamma') u (ty_ren xi A) ->
+  gline phi Gamma' (ty_subst (scons u (fun n => var (xi n))) B).
+Proof.
+  intros H Hxi Hu Gu; unfold gline in *.
+  assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
+    by (erewrite map_ext; [apply map_id | intros; apply csubst_id]).
+  assert (EA : ty_ren xi (ty_dsubst dvar (ty_subst var (ty_dsubst dvar A))) = ty_ren xi A)
+    by now rewrite ty_dsubst_id, ty_subst_id, ty_dsubst_id.
+  assert (Hxi' : ren_ok xi (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma'))
+    by (rewrite dctx_id; exact (ren_ok_dshift _ _ _ Hxi)).
+  assert (HD : wf_ctx (map (csubst (dcomp dvar dvar)) (cshift_ctx phi)) (dshift_ctx Gamma'))
+    by (rewrite Ep; exact (has_ty_wf_ctx _ _ _ _ Hu)).
+  rewrite <- Ep, <- EA in Hu, Gu.
+  assert (K : gkv (cshift_ctx phi) (A :: dshift_ctx Gamma) B (dshift_ctx Gamma') (dcomp dvar dvar)
+                (scons u (fun n => tm_ren xi (tm_dsubst dvar (var n)))))
+    by (destruct k; exact (proj2 H dvar xi _ Hxi' HD u Hu Gu)).
+  rewrite <- (ty_dsubst_id B).
+  apply (gkv_inst B _ _ (A :: dshift_ctx Gamma) _ _ _ _ _ _ (eq_sym Ep)).
+  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); [intros n; reflexivity |].
+  intros [| n]; cbn [scons]; [now rewrite tm_dsubst_id, tm_subst_id | reflexivity].
+Qed.
+
+(** The second line of a Σ line, instantiated at a glued term of the
+    first. *)
+Corollary gline_sigma_snd phi Gamma A B u :
   gline phi Gamma (TSigma A B) ->
   has_ty (cshift_ctx phi) (dshift_ctx Gamma) u A ->
   glued_has_ty (cshift_ctx phi) (dshift_ctx Gamma) u A ->
   gline phi Gamma (ty_subst1 u B).
 Proof.
-  intros H Hu Gu; unfold gline in *; cbn [gkv] in H; destruct H as [_ H].
-  assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
-    by (erewrite map_ext; [apply map_id | intros; apply csubst_id]).
-  assert (EA : ty_ren (fun n => n) (ty_dsubst dvar (ty_subst var (ty_dsubst dvar A))) = A)
-    by now rewrite ty_ren_id, ty_dsubst_id, ty_subst_id, ty_dsubst_id.
-  assert (Hxi : ren_ok (fun n => n) (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma))
-    by (rewrite dctx_id; apply ren_ok_id).
-  assert (HD : wf_ctx (map (csubst (dcomp dvar dvar)) (cshift_ctx phi)) (dshift_ctx Gamma))
-    by (rewrite Ep; exact (has_ty_wf_ctx _ _ _ _ Hu)).
-  rewrite <- Ep, <- EA in Hu, Gu.
-  pose proof (H dvar _ _ Hxi HD u Hu Gu) as K.
-  unfold ty_subst1; rewrite <- (ty_dsubst_id B).
-  apply (gkv_inst B _ _ (A :: dshift_ctx Gamma) _ _ _ _ _ _ (eq_sym Ep)).
-  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); [intros n; reflexivity |].
-  intros [| n]; cbn [scons]; [now rewrite tm_dsubst_id, tm_subst_id | reflexivity].
+  intros H Hu Gu; rewrite <- (ty_ren_id A) in Hu, Gu.
+  exact (gline_fam false _ _ _ _ _ _ _ H (ren_ok_id _) Hu Gu).
 Qed.
 
 (** The line of a filler. *)
