@@ -118,6 +118,16 @@ Proof.
   intros G G'; exact (csub_per_dsubst _ _ _ _ _ _ _ _ G G' (seq_sym _ _ (dshift_seq r delta))).
 Qed.
 
+(** A computation related at a line at the stage that reads a
+    direction is related at the line's instance there. *)
+Lemma cper_line_dsubst1 r A delta tau rho c c' : cereg rho ->
+  cper (ty_subst (dlift tau) A) rho (dscons (dsubst delta r) delta) c c' <->
+  cper (ty_subst tau (ty_dsubst1 r A)) rho delta c c'.
+Proof.
+  intros G; rewrite ty_subst_dsubst1; unfold ty_dsubst1; symmetry.
+  exact (cper_ty_dsubst_seq _ _ _ _ _ _ _ G (seq_sym _ _ (seq_dsubst1 _ r))).
+Qed.
+
 (** A judgment at an instance of a line of types relates at the line,
     at the stage that reads the instance's dimension. *)
 Lemma cper_dsubst1_line r phi Gamma A a a' delta tau rho tau' rho' :
@@ -126,11 +136,8 @@ Lemma cper_dsubst1_line r phi Gamma A a a' delta tau rho tau' rho' :
   cper (ty_subst (dlift tau) A) rho (dscons (dsubst delta r) delta)
     (ceval (tm_subst tau a) rho delta) (ceval (tm_subst tau' a') rho' delta).
 Proof.
-  intros Ha Hs G G' E; pose proof (proj2 Ha _ _ _ _ _ Hs G G' E) as P.
-  rewrite ty_subst_dsubst1 in P; unfold ty_dsubst1 in P; apply (cper_ty_dsubst _ _ _ _ _ _ G) in P.
-  destruct (cper_reg _ _ _ _ _ P) as (R & R').
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) _ (comp_eq_refl _) (comp_eq_refl _) R R' P).
-  intros [|n]; reflexivity.
+  intros Ha Hs G G' E.
+  exact (proj2 (cper_line_dsubst1 r A delta tau rho _ _ G) (proj2 Ha _ _ _ _ _ Hs G G' E)).
 Qed.
 
 (** * Formation *)

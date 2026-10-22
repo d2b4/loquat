@@ -555,18 +555,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C1c states one conversion twice: `NbeSemCom.v`'s
-  `cper_line_dsubst1` relates a computation at a line, at the stage
-  that reads a direction, to the same computation at the line's
-  instance there (an iff), while `NbeSemPath.v`'s `cper_dsubst1_line`
-  proves one direction of it again, for evaluated terms, by its own
-  route through `cper_ty_dsubst` and `cper_ext`. It follows in one step,
-  `proj2 (cper_line_dsubst1 r A delta tau rho _ _ G) (proj2 Ha _ _ _ _ _ Hs G G' E)`.
-  Fixing it moves the iff to `NbeSemPath.v`, beside `cper_ty_dsubst_seq`
-  which its proof uses, derives `cper_dsubst1_line` from it, and greps
-  C1b's `Nbe*.v` files for the same pair. `NbeSemComPrem.v`,
-  `NbeSemPathLam.v` and `NbeSemCom.v` use the lemma; (r10) will read
-  judgments at instances of lines again.
 - C1c's `NbeKanLine.v` holds an interval-only law again, of the kind
   b7f35c6 moved: `sat_line_comp` (cofibrations that hold at every stage
   of a line hold at every stage of a step of it), `InstanceLaws.v`'s

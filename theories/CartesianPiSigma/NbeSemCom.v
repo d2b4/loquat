@@ -37,16 +37,6 @@ Import ListNotations.
 
 (** * The line at its instances *)
 
-(** A computation related at the line at the stage that reads a
-    direction is related at the line's instance there. *)
-Lemma cper_line_dsubst1 r A delta tau rho c c' : cereg rho ->
-  cper (ty_subst (dlift tau) A) rho (dscons (dsubst delta r) delta) c c' <->
-  cper (ty_subst tau (ty_dsubst1 r A)) rho delta c c'.
-Proof.
-  intros G; rewrite ty_subst_dsubst1; unfold ty_dsubst1; symmetry.
-  exact (cper_ty_dsubst_seq _ _ _ _ _ _ _ G (seq_sym _ _ (seq_dsubst1 _ r))).
-Qed.
-
 (** The line's instance at a direction is valid. *)
 Lemma ckv_wf_dsubst1 phi Gamma A A' r : ckv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
   csem_wf_ty phi Gamma (ty_dsubst1 r A).
