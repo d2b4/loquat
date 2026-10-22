@@ -339,7 +339,21 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   judgment's type that validity at every glued substitution; (g5a,
   2026-10-22) `ComFaces.v` the faces of a stuck composition, and
   `GluingComBool.v` `com` at `bool` at one stage, the glued tube
-  (`glued_tube`) and `T_com` at the line `bool`. The clauses at Π
+  (`glued_tube`) and `T_com` at the line `bool`.
+  (g5b-1, 2026-10-22) `GluingSim.v` the gluing invariant under
+  `rsim` and the glued judgments of terms closed under substitution
+  of dimensions (`glued_has_ty_dsubst`). Next, (g5b-2): the validity
+  of a line is stated at a glued syntactic substitution `σ` of its
+  context, by recursion on the type, not on instances: at a path type
+  its line at `σ` lifted past the dimension (glued by
+  `glued_has_ty_dsubst` at `dshift`) and its endpoints' instances
+  glued, and at Π and Σ the domain at `σ` and the family at
+  `u · σ[ξ]` for every renaming `ξ` of the context and every glued
+  `u` (Kripke, since `com_pi`'s body is under `λ`; the glued
+  judgments of terms are closed under renaming by `EvalSimilar.v`'s
+  `eval_ren_sim`, as under dimensions); the family's instance
+  `B[F/x]` is then the
+  family at `F · id`, with no substitution lemma of evaluation. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic

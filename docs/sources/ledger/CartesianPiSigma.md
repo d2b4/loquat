@@ -169,6 +169,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingIf.v` | written | C1b's `GluingIf.v` (`glued_T_if`); Hu, Jang and Pientka, JFP 2023, §7.4, Definition 7.5, p. 36, published version; the scrutinee's reading is normal by the gluing at `bool` |
 | `CartesianPiSigma/ComFaces.v` | written | C1b's `GluingComBool.v` (`face_unifier_shift`, `tm_eq_faces`, `tm_eq_rsys`), the lemmas that mention no gluing, with `rsys` partial |
 | `CartesianPiSigma/GluingComBool.v` | written | C1b's `GluingComBool.v` (`tube_face`, `rglue_com_bool`) and `GluingSemCom.v` (`glued_T_com`, at the line `bool`); Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version; the stuck `com` may be out of fuel |
+| `CartesianPiSigma/GluingSim.v` | written | the gluing under `Similarity.v`'s `rsim`, and the glued judgments of terms under substitution of dimensions, by `EvalSimilar.v`'s `eval_dsubst_sim`; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of
