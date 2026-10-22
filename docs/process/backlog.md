@@ -235,14 +235,20 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `E_com_refl` and `E_com_tube` along the line `bool`, and
   `E_com_true` and `E_com_false`, where the congruence and the
   equations take the premises of `T_com` (the left side's, for
-  `E_com`) as premises, so (r10) must carry them as for splits. Left
+  `E_com`) as premises, so (r10) must carry them as for splits;
+  (r9c-3a) `NbeKan.v` a Kan predicate of the model on computations
+  (`ckan`: congruence, `E_com_tube` and `E_com_refl` for a line, with
+  the left side's agreement of tube and base as a premise), `com` at
+  Π, Σ and path types cofinal with its right side, and the predicate
+  at `bool`. Left
   to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-3)
-  a Kan predicate of the model and its case at paths; (r9c-4) at Σ;
+  composition, split as (r9c-3b) the predicate at paths, from it at
+  smaller types, as `OpenKanPath.v`'s `kan_comp_path`; (r9c-4) at Σ;
   (r9c-5) at Π, which needs the family's validity in the context
   extended by the domain, as application does; (r9c-6) every type, by
-  induction on the line, the
-  rules at every type and `E_com_pi`, `E_com_sigma`, `E_com_path`;
+  induction on the size of the line, the
+  rules at every type and `E_com_pi`, `E_com_sigma`, `E_com_path`,
+  which replace `NbeSemComBool.v`'s rules at `bool`;
   then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
