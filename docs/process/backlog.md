@@ -224,9 +224,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   OpenKanSigma.v's `kan_comp_sigma_parts` since the fiber is larger
   than the Glue type, `contr_extend` and `glue_to_fiber`), landed
   2026-10-22. (n8b2), weak glue and the incoherent composition,
-  landed 2026-10-22. Left: (n8b3) `kan_comp_glue`, the aligned composition; (n8c) of `com` at
-  every type, C1c's `ocomp_com`; (n9) presupposition, whose conversion of a path type
-  under hypotheses needs an inversion that `Injectivity.v` gives only
+  landed 2026-10-22. (n8b3), `kan_comp_glue`, and (n8c), `com` at
+  every type, landed 2026-10-22. Left: (n9) presupposition, whose
+  conversion of a path type under hypotheses needs an inversion that `Injectivity.v` gives only
   under cofibrations with the disjunction property (faces of the
   hypotheses' normal form may supply it), and a
   type equal to a computable type; (n10) the fundamental lemma and
@@ -237,7 +237,7 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   from `ocompty_wf` of a computable type at hand (`OpenKanSigma.v`).
   In a `rewrite <- (lemma a)` whose right side is the variable `a`,
   every `a` in the goal is rewritten; state the instance with
-  `pose proof` instead (`ComGlueTyping.v`'s `Hall`).
+  `pose proof` instead (`ComGlueTyping.v`'s `entails_all_shift`).
 - 2026-10-22: pitfall. In C2, `injection` of an equation between two
   `hfiber`s, or `cbn [ty_subst]` after unfolding `ty_subst1`, reduces
   the path component into its parts, so the component no longer

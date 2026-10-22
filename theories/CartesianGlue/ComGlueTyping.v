@@ -144,37 +144,53 @@ Qed.
 
 (** * The aligned composition *)
 
-(** The right side of the Kan equation of Glue types has the type of
-    its left side. Where [∀z.α] holds, the line is [T] all along, the
-    tube's second part is [T]'s filler, and both parts are in the Glue
-    type by its face rule. *)
-Theorem has_ty_com_glue phi Gamma a T f B r r' c t b :
-  kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
-  has_ty phi Gamma (com_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
+(** Where [∀z.α] holds, [α] holds at the fresh dimension. *)
+Lemma entails_all_shift a psi : entails (cshift (call a) :: psi) a.
 Proof.
-  intros Hk; unfold com_glue; apply has_ty_icom_glue.
-  pose proof Hk as (HL & Ht & Hb & Etb).
+  pose proof (E_all_elim (cshift (call a) :: psi) (csubst (dup dshift) a) (dvar 0)
+    (E_hyp _ _ (in_eq _ _))) as H.
+  now rewrite csubst1_var0_up_shift in H.
+Qed.
+
+(** Where [∀z.α] holds, the line is [T] all along, and the composition's
+    premises hold in [T]. *)
+Lemma kan_ok_glue_line phi Gamma a T f B r r' c t b :
+  kan_ok phi Gamma (TGlue a T f B) r r' c t b -> kan_ok (call a :: phi) Gamma T r r' c t b.
+Proof.
+  intros Hk; pose proof Hk as (HL & Ht & Hb & Etb).
   destruct (wf_glue_inv _ _ _ _ _ _ HL) as (HB & HT & Hf).
   assert (HGr : wf_ty phi Gamma
     (TGlue (csubst1 r a) (ty_dsubst1 r T) (tm_dsubst1 r f) (ty_dsubst1 r B)))
     by exact (wf_ty_dsubst1 _ _ _ r HL).
-  assert (Hall : forall psi, entails (cshift (call a) :: psi) a).
-  { intros psi; pose proof (E_all_elim (cshift (call a) :: psi) (csubst (dup dshift) a) (dvar 0)
-      (E_hyp _ _ (in_eq _ _))) as H.
-    now rewrite csubst1_var0_up_shift in H. }
   set (phi1 := call a :: phi).
   assert (Hra : forall psi, incl phi1 psi -> entails psi (csubst1 r a))
     by (intros psi Hi; apply E_all_elim, E_hyp, Hi; now left).
-  assert (HkT : kan_ok phi1 Gamma T r r' c t b).
-  { split; [apply (proj1 (proj2 judg_cof_le) _ _ _ HT);
-      apply cof_le_cons_r; [apply cof_le_tl | apply Hall] |].
-    split; [apply (T_conv _ _ _ _ _ (has_ty_incl _ (cshift c :: cshift_ctx phi1) _ _ _ Ht ltac:(inc)));
-      apply TE_glue_face; [eapply wf_ty_incl; [exact HL | inc] |];
-      apply (entails_le _ _ _ (Hall (cshift_ctx phi))), cof_le_incl; inc |].
-    split; [apply (T_conv _ _ _ _ _ (has_ty_incl _ phi1 _ _ _ Hb ltac:(inc)));
-      apply TE_glue_face; [eapply wf_ty_incl; [exact HGr | inc] | apply Hra; inc] |].
-    apply (E_conv _ _ _ _ _ _ (tm_eq_incl _ (c :: phi1) _ _ _ _ Etb ltac:(inc))).
-    apply TE_glue_face; [eapply wf_ty_incl; [exact HGr | inc] | apply Hra; inc]. }
+  split; [apply (proj1 (proj2 judg_cof_le) _ _ _ HT);
+    apply cof_le_cons_r; [apply cof_le_tl | apply entails_all_shift] |].
+  split; [apply (T_conv _ _ _ _ _ (has_ty_incl _ (cshift c :: cshift_ctx phi1) _ _ _ Ht ltac:(inc)));
+    apply TE_glue_face; [eapply wf_ty_incl; [exact HL | inc] |];
+    apply (entails_le _ _ _ (entails_all_shift _ (cshift_ctx phi))), cof_le_incl; inc |].
+  split; [apply (T_conv _ _ _ _ _ (has_ty_incl _ phi1 _ _ _ Hb ltac:(inc)));
+    apply TE_glue_face; [eapply wf_ty_incl; [exact HGr | inc] | apply Hra; inc] |].
+  apply (E_conv _ _ _ _ _ _ (tm_eq_incl _ (c :: phi1) _ _ _ _ Etb ltac:(inc))).
+  apply TE_glue_face; [eapply wf_ty_incl; [exact HGr | inc] | apply Hra; inc].
+Qed.
+
+(** The premises of the incoherent composition that [com_glue] is: the
+    tube's second part is [T]'s filler where [∀z.α] holds, in the Glue
+    type by its face rule. *)
+Lemma kan_ok_com_glue phi Gamma a T f B r r' c t b :
+  kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
+  kan_ok phi Gamma (TGlue a T f B) r r' (cor c (call a))
+    (tsplit (cshift c) t (cshift (call a)) (fill T r c t b)) b.
+Proof.
+  intros Hk; pose proof (kan_ok_glue_line _ _ _ _ _ _ _ _ _ _ _ Hk) as HkT.
+  pose proof Hk as (HL & Ht & Hb & Etb).
+  assert (HGr : wf_ty phi Gamma
+    (TGlue (csubst1 r a) (ty_dsubst1 r T) (tm_dsubst1 r f) (ty_dsubst1 r B)))
+    by exact (wf_ty_dsubst1 _ _ _ r HL).
+  assert (Hra : forall psi, incl (call a :: phi) psi -> entails psi (csubst1 r a))
+    by (intros psi Hi; apply E_all_elim, E_hyp, Hi; now left).
   set (u := tsplit (cshift c) t (cshift (call a)) (fill T r c t b)).
   assert (Hu : has_ty (cshift (cor c (call a)) :: cshift_ctx phi) (dshift_ctx Gamma) u
     (TGlue a T f B)).
@@ -183,11 +199,11 @@ Proof.
     - apply (T_conv _ _ _ T);
         [eapply has_ty_incl; [exact (has_ty_fill _ _ _ _ _ _ _ _ HkT) | inc] |].
       apply TE_sym, TE_glue_face; [eapply wf_ty_incl; [exact HL | inc] |].
-      apply (entails_le _ _ _ (Hall (cshift_ctx phi))), cof_le_incl; inc.
+      apply (entails_le _ _ _ (entails_all_shift _ (cshift_ctx phi))), cof_le_incl; inc.
     - apply E_sym, (E_conv _ _ _ _ T);
         [eapply tm_eq_incl; [exact (fill_tube _ _ _ _ _ _ _ _ HkT) | inc] |].
       apply TE_sym, TE_glue_face; [eapply wf_ty_incl; [exact HL | inc] |].
-      apply (entails_le _ _ _ (Hall (cshift_ctx phi))), cof_le_incl; inc. }
+      apply (entails_le _ _ _ (entails_all_shift _ (cshift_ctx phi))), cof_le_incl; inc. }
   split; [exact HL |]; split; [exact Hu |]; split; [exact Hb |].
   pose proof (has_ty_dsubst1 (cor c (call a) :: phi) _ _ _ r Hu) as Hur.
   unfold u in Hur |- *; rewrite tm_dsubst1_split in Hur |- *.
@@ -200,4 +216,13 @@ Proof.
     + apply (E_conv _ _ _ _ (ty_dsubst1 r T));
         [eapply tm_eq_incl; [exact (fill_base _ _ _ _ _ _ _ _ HkT) | inc] |].
       apply TE_sym, TE_glue_face; [eapply wf_ty_incl; [exact HGr | inc] | apply Hra; inc].
+Qed.
+
+(** The right side of the Kan equation of Glue types has the type of
+    its left side. *)
+Theorem has_ty_com_glue phi Gamma a T f B r r' c t b :
+  kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
+  has_ty phi Gamma (com_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
+Proof.
+  intros Hk; apply has_ty_icom_glue; exact (kan_ok_com_glue _ _ _ _ _ _ _ _ _ _ _ Hk).
 Qed.
