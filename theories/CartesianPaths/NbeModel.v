@@ -19,28 +19,15 @@
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.EvalStage, CartesianPaths.TypedReadings,
     CartesianPaths.Fundamental, CartesianPaths.Induction,
-    CartesianInterval.Syntax, Stdlib.
+    CartesianInterval.Syntax, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Export InstanceLaws.
 From Loquat.CartesianPaths Require Export EvalStage TypedReadings.
 From Loquat.CartesianPaths Require Import Fundamental Induction.
 Import ListNotations.
-
-(** * Stages that satisfy the hypotheses *)
-
-Lemma sat_seq rho rho' phi : seq rho rho' -> sat rho phi -> sat rho' phi.
-Proof. intros E H c Hc. rewrite <- (csubst_seq _ _ c E). apply H, Hc. Qed.
-
-Lemma sat_unshift rho r phi :
-  sat (dscons r rho) (cshift_ctx phi) -> sat rho phi.
-Proof.
-  intros H c Hc. assert (Hc' : In (cshift c) (cshift_ctx phi))
-    by (apply in_map, Hc).
-  specialize (H _ Hc'). unfold cshift in H; rewrite csubst_comp in H.
-  rewrite (csubst_ext _ rho) in H; [exact H | reflexivity].
-Qed.
 
 (** * Well-typed values *)
 

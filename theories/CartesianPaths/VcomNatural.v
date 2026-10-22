@@ -187,7 +187,7 @@ Proof.
         by (intros c E [-> | ->]; rewrite dsubst_dcomp, E; reflexivity).
       pose proof (HTw k) as H1; pose proof (HTw (dcomp k' k)) as H2; pose proof (HTn k k') as H3.
       destruct (decide [] (csubst k (cshift a))) eqn:Ha.
-      * assert (Ha2 := decide_refine k k' _ Ha). unfold vtube; rewrite Ha, Ha2.
+      * assert (Ha2 := decide_complete _ _ (entails_nil_comp _ k' k (decide_sound _ _ Ha))). unfold vtube; rewrite Ha, Ha2.
         pose proof (Htt k Ha) as H4; pose proof (Htt _ Ha2) as H5; pose proof (Htn k k' Ha) as H6.
         destruct (t k), (t (dcomp k' k)); simpl in H4, H5; try contradiction.
         simpl; rewrite dsubst_dcomp. apply H6.

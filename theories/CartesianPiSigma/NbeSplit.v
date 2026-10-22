@@ -12,28 +12,18 @@
     a later one; gluing asks agreement at each stage only.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
+    Dependencies: CartesianInterval.InstanceLaws,
     CartesianInterval.Decision, CartesianPiSigma.NbeReify,
     CartesianPiSigma.NbeNeIf, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeReify NbeNeIf.
 Import ListNotations.
 
 (** * Readings of an evaluated split *)
-
-(** A cofibration that holds at a stage holds at every later one. *)
-Lemma entails_nil_comp a sigma delta : entails [] (csubst delta a) ->
-  entails [] (csubst (dcomp sigma delta) a).
-Proof.
-  intros H; exact (Instances.sat_comp delta sigma [a] (fun c Hc => match Hc with
-    | or_introl E => eq_ind a (fun c => entails [] (csubst delta c)) H c E
-    | or_intror F => match F with end end) a (or_introl eq_refl)).
-Qed.
 
 (** At a stage, a split reads the branch its first cofibration selects
     there, with one fuel less. *)

@@ -74,9 +74,6 @@ Lemma tm_eq_rc phi Gamma t u X B :
   tm_eq phi Gamma t u X -> ty_eq_rc phi Gamma X B -> tm_eq phi Gamma t u B.
 Proof. intros Ht [<- | H]; [exact Ht | exact (E_conv _ _ _ _ _ _ Ht H)]. Qed.
 
-Lemma cof_le_tl2 phi a b : cof_le (b :: a :: phi) phi.
-Proof. apply cof_le_incl, incl_tl, incl_tl, incl_refl. Qed.
-
 (** * Completeness *)
 
 Definition tc_complete t : Prop :=

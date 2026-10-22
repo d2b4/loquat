@@ -122,16 +122,6 @@ Proof.
   exact (proj2 (sem_com_stage _ _ _ _ r' _ _ _ _ _ He Hp Hs) (sat_entails _ _ _ Hs Ha)).
 Qed.
 
-(** Dimensions equal under [φ] are equal at a stage that satisfies
-    [φ]. *)
-Lemma stage_dim_eq phi delta sigma r r' :
-  sat (dcomp sigma delta) phi -> entails phi (ceq r r') ->
-  dsubst sigma (dsubst delta r) = dsubst sigma (dsubst delta r').
-Proof.
-  intros Hs Hr. apply decide_nil_eq, decide_complete. rewrite <- !dsubst_dcomp.
-  exact (sat_entails _ _ _ Hs Hr).
-Qed.
-
 (** Along a trivial direction, the composition is its base
     ([E_com_refl]). *)
 Lemma sem_com_refl phi delta A r r' a t b rho sigma :
@@ -142,7 +132,7 @@ Lemma sem_com_refl phi delta A r r' a t b rho sigma :
   req (eval (com A r r' a t b) rho delta sigma) (eval b rho delta sigma).
 Proof.
   intros He Hb Hs Hr. rewrite (shape_of_dsubst _ A : shape_of (ty_dsubst1 r A) = _) in Hb.
-  assert (E := stage_dim_eq _ _ _ _ _ Hs Hr).
+  assert (E := sat_entails_eq _ _ _ _ Hs Hr); rewrite !dsubst_dcomp in E.
   assert (Hw : req (eval b rho delta (dcomp dvar sigma)) (eval b rho delta sigma))
     by (apply (eval_ext b _ _ _ _ He (seq_refl _)), dcomp_id_l).
   simpl; rewrite <- E. eapply req_trans; [| exact Hw].

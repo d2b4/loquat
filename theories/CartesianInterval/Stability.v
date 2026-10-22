@@ -93,6 +93,14 @@ Corollary entails_shift phi a :
   entails phi a -> entails (map cshift phi) (cshift a).
 Proof. intros H; exact (entails_subst phi a H dshift). Qed.
 
+Lemma entails_cshift_bot phi :
+  entails phi cbot -> entails (cshift_ctx phi) cbot.
+Proof. intros H; exact (entails_shift _ _ H). Qed.
+
+(** Absurd hypotheses stay absurd when one is added. *)
+Lemma entails_bot_cons phi a : entails phi cbot -> entails (a :: phi) cbot.
+Proof. intros H; exact (entails_weaken _ _ H _ (incl_tl _ (incl_refl _))). Qed.
+
 (** * Cut *)
 
 Lemma entails_cut_all psi b :
@@ -154,6 +162,9 @@ Qed.
 
 Lemma cof_le_tl phi a : cof_le (a :: phi) phi.
 Proof. apply cof_le_incl, incl_tl, incl_refl. Qed.
+
+Lemma cof_le_tl2 phi a b : cof_le (b :: a :: phi) phi.
+Proof. apply cof_le_incl, incl_tl, incl_tl, incl_refl. Qed.
 
 Lemma cof_le_shift phi psi :
   cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).

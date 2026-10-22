@@ -19,7 +19,7 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianInterval.Instances,
-    CartesianInterval.Semantics, CartesianInterval.Entailment,
+    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
     CartesianPiSigma.NbeSemJudg, CartesianPiSigma.NbeSemForm,
     CartesianPiSigma.NbeSemPi,
     CartesianPiSigma.SubstLaws, CartesianPiSigma.ContextLaws,
@@ -28,8 +28,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Instances Semantics.
-From Loquat.CartesianInterval Require Import Entailment.
+From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianInterval Require Import Entailment InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeSemJudg.
 From Loquat.CartesianPiSigma Require Import SubstLaws ContextLaws EvalStage NbeSemForm NbeSemPi.
 Import ListNotations.
@@ -149,16 +149,6 @@ Proof.
   - exists (S m); intros sigma.
     apply (proj1 (proj2 (proj2 (fuel_mono m m (le_n m))))).
     apply eval_le; [lia | apply cat_le; [exact G | lia]].
-Qed.
-
-(** Dimensions equal under the hypotheses are equal at a stage that
-    satisfies them. *)
-Lemma sat_entails_eq delta phi r r' : Instances.sat delta phi -> entails phi (ceq r r') ->
-  dsubst delta r = dsubst delta r'.
-Proof.
-  intros Hs He; pose proof (Instances.sat_entails _ _ _ Hs He) as H.
-  pose proof (Semantics.entails_sound _ _ H dvar ltac:(intros c [])) as E.
-  cbn in E; rewrite !dsubst_id in E; exact E.
 Qed.
 
 (** The instance of a valid line of types at a dimension is valid. *)

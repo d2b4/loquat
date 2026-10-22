@@ -25,36 +25,6 @@ From Loquat.CartesianInterval Require Import Decision Faces Semantics Unify.
 From Loquat.CartesianPaths Require Export NbeModel.
 Import ListNotations.
 
-(** * Decisions without hypotheses *)
-
-Lemma decide_nil a : decide [] a = true <-> Semantics.sat dvar a.
-Proof.
-  split; [| apply sat_dvar_decide].
-  intros H; exact (entails_sound _ _ (decide_sound _ _ H) dvar ltac:(intros c [])).
-Qed.
-
-Lemma decide_nil_eq r s : decide [] (ceq r s) = true -> r = s.
-Proof. intros H; apply decide_nil in H; simpl in H; now rewrite !dsubst_id in H. Qed.
-
-Lemma decide_nil_or a b :
-  decide [] (cor a b) = true -> decide [] a = true \/ decide [] b = true.
-Proof. rewrite !decide_nil; simpl; tauto. Qed.
-
-Lemma decide_nil_or_l a b : decide [] a = true -> decide [] (cor a b) = true.
-Proof. rewrite !decide_nil; simpl; tauto. Qed.
-
-Lemma decide_nil_or_r a b : decide [] b = true -> decide [] (cor a b) = true.
-Proof. rewrite !decide_nil; simpl; tauto. Qed.
-
-Lemma decide_csubst k a : decide [] (csubst k a) = true <-> Semantics.sat k a.
-Proof.
-  rewrite decide_nil, sat_csubst. apply sat_ext; intros n; apply dsubst_id.
-Qed.
-
-Lemma decide_refine k k' a :
-  decide [] (csubst k a) = true -> decide [] (csubst (dcomp k' k) a) = true.
-Proof. rewrite !decide_csubst; apply sat_mono. Qed.
-
 (** * Stages of the direction of composition *)
 
 (** A reading at the direction [R], of a line or tube over the

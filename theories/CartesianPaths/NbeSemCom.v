@@ -133,12 +133,6 @@ Proof.
   intros rho delta Hg sigma _; apply sem_com_path, Hg.
 Qed.
 
-(** The stage [dvar] after [dup δ] satisfies the hypotheses shifted
-    past the direction, when [δ] satisfies them. *)
-Lemma sat_dup phi D :
-  Instances.sat D phi -> Instances.sat (dcomp dvar (dup D)) (cshift_ctx phi).
-Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_up, H]. Qed.
-
 Lemma fund_E_com phi Gamma A A' r r1 r' r1' a a' t t' b b' :
   sem_has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A) ->
   sem_ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A A' ->

@@ -54,32 +54,12 @@ Qed.
 
 (** * Hypotheses *)
 
-(** No stage satisfies absurd hypotheses. *)
-Lemma sat_absurd rho phi : sat rho phi -> entails phi cbot -> False.
-Proof. intros Hs H. exact (consistent (sat_entails _ _ _ Hs H)). Qed.
-
 Lemma sem_absurd phi delta s T v :
   entails phi cbot -> typed phi delta s T v.
 Proof. intros H sigma Hs. exfalso. exact (sat_absurd _ _ Hs H). Qed.
 
 Lemma wf_absurd phi delta s T : entails phi cbot -> wf phi delta s T.
 Proof. intros H sigma Hs. exfalso. exact (sat_absurd _ _ Hs H). Qed.
-
-(** At a stage where [a ∨ b] holds, a split reads its first branch
-    where [a] holds there, and its second otherwise, where [b] does. *)
-Lemma split_stage rho phi a b :
-  sat rho phi -> entails phi (cor a b) ->
-  (decide [] (csubst rho a) = true /\ sat rho (a :: phi)) \/
-  (decide [] (csubst rho a) = false /\ sat rho (b :: phi)).
-Proof.
-  intros Hs Hab. destruct (decide [] (csubst rho a)) eqn:E.
-  - left. split; [reflexivity |].
-    apply sat_cons; [exact Hs | apply decide_sound, E].
-  - right. split; [reflexivity |]. apply sat_cons; [exact Hs |].
-    destruct (entails_nil_or _ _ (sat_entails _ _ _ Hs Hab)) as [Ha | Hb];
-      [| exact Hb].
-    rewrite (decide_complete [] (csubst rho a) Ha) in E. discriminate.
-Qed.
 
 Lemma sem_split phi delta s T a t b u rho :
   entails phi (cor a b) ->

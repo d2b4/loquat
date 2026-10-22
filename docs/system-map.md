@@ -554,28 +554,26 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Facts about instances of the interval's cofibrations, which mention
-  no term or type, are proved in system files of section 7, some in
-  two systems: that a satisfied context cannot entail `⊥` is C1b's
-  `sat_absurd` (`CartesianPaths/NbeRules.v`) and C1c's
-  `sat_entails_bot` (`CartesianPiSigma/NbeSemForm.v`); that an
-  entailed equation of dimensions holds at a satisfying stage is C1b's
-  `stage_dim_eq` (`CartesianPaths/NbeCom.v`, at a composed stage) and
-  C1c's `sat_entails_eq` (`CartesianPiSigma/NbeSemPath.v`); C1b's
-  `split_stage` (`NbeRules.v`: at a stage satisfying `a ∨ b`, either
-  `a` is decided true there, or it is decided false and `b` holds) is
-  redone inline in C1c's `csem_split` (`NbeSemSplit.v`); and C1c's
-  `entails_nil_comp` (`NbeSplit.v`, a cofibration holding at a stage
-  holds at every later one) and `sat_tl` (`NbeSemSplit.v`), and C1b's
-  `sat_seq` (`NbeModel.v`), are single-system copies of the same kind.
-  Fixing it states each fact once, in `CartesianInterval/`, where C1c's
-  remaining cofibration rules (r9b, and composition) and C2 to C4 can
-  use them. C1c's split rules and their part (r9b) build on it. Fix:
-  add `CartesianInterval/InstanceLaws.v` (importing `Instances` and
-  `Decision`) with one statement of each fact, use it in the files
-  named, and remove the copies; grep C1b-SNe's and C1b's other files
-  (`sat_unshift`, `sat_dup`, `sat_line`, `decide_iff`, `decide_nil`
-  and its variants in `VcomTyping.v`, `entails_bot_cons`,
-  `cof_le_tl2`) for more interval-only lemmas and move those that
-  mention only `CartesianInterval`'s notions, minding the names C1b
-  shadows.
+- Laws that mention only `CartesianInterval`'s notions are still
+  proved in system files of section 7, two of them restating a law of
+  `CartesianInterval/Stages.v`: C1b's `seq_dvar_l`
+  (`CartesianPaths/VcomNatural.v`) is `dcomp_id_l`, and C1c's
+  `seq_dscons_dshift` (`CartesianPiSigma/NbeSemPath.v`) is
+  `dshift_seq`. The others are entailment laws (C1b's `cof_le_cut`,
+  `entails_or_r` and `entails_or_l` in `TypeSplit.v`, `cof_le_mid` in
+  `SplitCheck.v`, `entails_unshift` in `CheckerComplete.v`; C1c's
+  `cof_le_swap` and `cof_le_swap_shift` in `Presupposition.v`), laws of
+  instances (C1b's `sat_refine` in `NbeNatural.v` and
+  `sat_entails_nil` in `GluingComBool.v`), laws of stages (C1b's
+  `dcomp_subst_seq` in `EvalSubst.v`; C1c's `seq_dsubst1` in
+  `NbeSemPathLam.v` and `seq_line` in `NbeNePath.v`), of the cube model
+  (C1c's `sat_cbot`, `sat_ctop` in `ModelReduction.v` and `sat_dec` in
+  `ModelReducts.v`), and of substitution (C1b's `csubst_dscons_cshift`
+  in `VcomLaws.v`; C1c's `dsubst_shift_dim` and `csubst_shift2` in
+  `ModelReducts.v`). Fixing it lets C2 to C4 find each law in the
+  library, beside `InstanceLaws.v`, instead of restating it. C1c's
+  remaining cofibration rules (r9b, composition) build on the laws of
+  instances and stages. Fix: replace the two restatements by the
+  library's laws, then move each other lemma to the `CartesianInterval`
+  file of its subject (`Stability.v`, `InstanceLaws.v`, `Stages.v`,
+  `Semantics.v`, `Syntax.v`), minding the names C1b shadows.

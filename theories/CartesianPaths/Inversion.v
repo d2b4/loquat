@@ -83,13 +83,6 @@ Qed.
 
 (** * Retyping under inconsistent cofibrations *)
 
-Lemma entails_cshift_bot phi :
-  entails phi cbot -> entails (cshift_ctx phi) cbot.
-Proof. intros H; exact (entails_shift _ _ H). Qed.
-
-Lemma entails_bot_cons phi a : entails phi cbot -> entails (a :: phi) cbot.
-Proof. intros H; exact (entails_weaken _ _ H _ (incl_tl _ (incl_refl _))). Qed.
-
 Lemma wf_ty_subst1 phi Gamma C u :
   wf_ty phi (TBool :: Gamma) C -> has_ty phi Gamma u TBool ->
   wf_ty phi Gamma (ty_subst1 u C).

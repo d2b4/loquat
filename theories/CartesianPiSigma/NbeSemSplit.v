@@ -19,7 +19,7 @@
       carry; C1b carries it as [split_coh]. They are not here.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
+    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.Decision, CartesianPiSigma.NbeSplit,
     CartesianPiSigma.NbeSemPathLam, CartesianPiSigma.NbeSemForm,
     CartesianPiSigma.NbeSemPi, Stdlib.
@@ -28,15 +28,12 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeSplit NbeSemPathLam.
 From Loquat.CartesianPiSigma Require Import NbeSemForm NbeSemPi.
 Import ListNotations.
 
 (** * The split's typing *)
-
-Lemma sat_tl delta c phi : Instances.sat delta (c :: phi) -> Instances.sat delta phi.
-Proof. intros H c' Hc; apply H; right; exact Hc. Qed.
 
 (** Where the second cofibration holds, a split is related to its
     second branch at the closure of either side. *)
@@ -72,17 +69,14 @@ Proof.
   intros Hab HA Ht Hu Htu; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
   cbn [tm_subst].
   pose proof (proj2 HA _ _ _ _ _ Hs G G' E) as T.
-  destruct (entails_dec [] (csubst delta a)) as [Ha | Ha].
-  - exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _)
+  destruct (split_stage _ _ _ _ Hs Hab) as [[Ea Hs1] | [_ Hs1]].
+  - pose proof (decide_sound _ _ Ea) as Ha.
+    exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _)
       (ccof_sym _ _ (ccof_split_l _ _ b (tm_subst tau u) _ _ G Ha))
       (ccof_sym _ _ (ccof_split_l _ _ b (tm_subst tau' u) _ _ G' Ha))
       (creg_eval _ _ _ G) (creg_eval _ _ _ G')
-      (proj2 Ht _ _ _ _ _ (Instances.sat_cons _ _ _ Hs Ha) G G' E)).
-  - assert (Hb : entails [] (csubst delta b)).
-    { destruct (entails_nil_or _ _ (Instances.sat_entails _ _ _ Hs Hab)) as [H | H];
-        [contradiction | exact H]. }
-    pose proof (Instances.sat_cons _ _ _ Hs Hb) as Hs1.
-    pose proof (proj1 HA _ Hs) as C.
+      (proj2 Ht _ _ _ _ _ Hs1 G G' E)).
+  - pose proof (proj1 HA _ Hs) as C.
     pose proof (csem_split_side _ _ _ _ _ _ _ _ _ _ HA Hu Htu Hs1 G
       (csub_per_refl_l _ _ _ _ _ _ C G G' E)) as L.
     pose proof (csem_split_side _ _ _ _ _ _ _ _ _ _ HA Hu Htu Hs1 G'

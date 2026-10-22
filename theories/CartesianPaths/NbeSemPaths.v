@@ -32,11 +32,6 @@ Proof.
   intros [Hg Hn]; split; [apply nbe_good_dshift, Hg | apply nbe_natural_dshift; [apply Hg | exact Hn]].
 Qed.
 
-Lemma sat_line phi sigma delta r :
-  Instances.sat (dcomp sigma delta) phi ->
-  Instances.sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
-Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
-
 (** The line of a type, read at the stage of its binder. *)
 Lemma sem_line phi Gamma A rho delta sigma r :
   sem_wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A -> nbe_env phi Gamma rho delta ->
@@ -182,7 +177,8 @@ Lemma fund_E_papp phi Gamma A a0 a1 t t' r r' :
   sem_tm_eq phi Gamma (papp t r) (papp t' r') (ty_dsubst1 r A).
 Proof.
   intros Ht Hr; apply sem_tm_eq_intro; [apply (fund_T_papp _ _ _ a0 a1); intros ? ? Hg; apply (Ht _ _ Hg) |].
-  intros rho delta Hg sigma Hs; simpl; rewrite (stage_dim_eq _ _ _ _ _ Hs Hr).
+  intros rho delta Hg sigma Hs; simpl.
+  pose proof (sat_entails_eq _ _ _ _ Hs Hr) as E; rewrite !dsubst_dcomp in E; rewrite E.
   apply rapp_req, (Ht _ _ Hg), Hs.
 Qed.
 

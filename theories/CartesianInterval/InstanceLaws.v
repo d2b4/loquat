@@ -1,0 +1,126 @@
+(** Laws of decisions without hypotheses and of the instances that
+    satisfy a list of cofibrations, which mention no term or type: a
+    cofibration is decided true without hypotheses exactly where the
+    generic point satisfies it; an instance satisfies a list up to
+    pointwise equality, along later stages, after a binder of a
+    dimension, and without its head; no instance satisfies hypotheses
+    that entail [0 = 1], one makes dimensions equal that the hypotheses
+    equate, and at one that satisfies hypotheses entailing [a ∨ b],
+    either [a] is decided true or it is decided false and [b] holds.
+    The NbE models of C1b and C1c read their splits and compositions
+    through these laws.
+
+    Source: Written here, following Huber, Canonicity for Cubical Type
+    Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for a
+    context of dimension names before Theorem 4.3 (pp. 16–17), as
+    Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v,
+    NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v and VcomTyping.v
+    (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v
+    and NbeSemSplit.v (CartesianPiSigma), so that each law is stated
+    once. The name [sat] is also that of satisfaction in the cube model
+    (Semantics.v), which this file qualifies.
+
+    System: CartesianInterval. Layer: algorithms.
+    Dependencies: CartesianInterval.Instances, CartesianInterval.Faces,
+    CartesianInterval.Stages, CartesianInterval.Semantics, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Faces Stages.
+From Loquat.CartesianInterval Require Semantics.
+From Loquat.CartesianInterval Require Import Instances.
+Import ListNotations.
+
+(** * Decisions without hypotheses *)
+
+Lemma decide_nil a : decide [] a = true <-> Semantics.sat dvar a.
+Proof.
+  split; [| apply sat_dvar_decide].
+  intros H; exact (Semantics.entails_sound _ _ (decide_sound _ _ H) dvar ltac:(intros c [])).
+Qed.
+
+Lemma decide_nil_eq r s : decide [] (ceq r s) = true -> r = s.
+Proof. intros H; apply decide_nil in H; simpl in H; now rewrite !dsubst_id in H. Qed.
+
+Lemma decide_nil_or a b :
+  decide [] (cor a b) = true -> decide [] a = true \/ decide [] b = true.
+Proof. rewrite !decide_nil; simpl; tauto. Qed.
+
+Lemma decide_nil_or_l a b : decide [] a = true -> decide [] (cor a b) = true.
+Proof. rewrite !decide_nil; simpl; tauto. Qed.
+
+Lemma decide_nil_or_r a b : decide [] b = true -> decide [] (cor a b) = true.
+Proof. rewrite !decide_nil; simpl; tauto. Qed.
+
+Lemma decide_csubst k a : decide [] (csubst k a) = true <-> Semantics.sat k a.
+Proof.
+  rewrite decide_nil, Semantics.sat_csubst. apply Semantics.sat_ext; intros n; apply dsubst_id.
+Qed.
+
+(** Cofibrations true at the same points are decided alike. *)
+Lemma decide_iff a a' :
+  (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> decide [] a = decide [] a'.
+Proof.
+  intros H. destruct (decide [] a) eqn:Ea, (decide [] a') eqn:Ea'; auto.
+  - apply decide_nil, H, decide_nil in Ea; congruence.
+  - apply decide_nil, H, decide_nil in Ea'; congruence.
+Qed.
+
+(** A cofibration that holds at a stage holds at every later one. *)
+Lemma entails_nil_comp a sigma delta : entails [] (csubst delta a) ->
+  entails [] (csubst (dcomp sigma delta) a).
+Proof. intros H; unfold dcomp; rewrite <- csubst_comp; exact (entails_subst _ _ H sigma). Qed.
+
+(** * Stages that satisfy hypotheses *)
+
+Lemma sat_tl rho c phi : sat rho (c :: phi) -> sat rho phi.
+Proof. intros H c' Hc; apply H; right; exact Hc. Qed.
+
+Lemma sat_seq rho rho' phi : seq rho rho' -> sat rho phi -> sat rho' phi.
+Proof. intros E H c Hc. rewrite <- (csubst_seq _ _ c E). apply H, Hc. Qed.
+
+Lemma sat_unshift rho r phi :
+  sat (dscons r rho) (cshift_ctx phi) -> sat rho phi.
+Proof.
+  intros H c Hc. assert (Hc' : In (cshift c) (cshift_ctx phi))
+    by (apply in_map, Hc).
+  specialize (H _ Hc'). unfold cshift in H; rewrite csubst_comp in H.
+  rewrite (csubst_ext _ rho) in H; [exact H | reflexivity].
+Qed.
+
+(** The stage [dvar] after [dup δ] satisfies the hypotheses shifted
+    past the direction, when [δ] satisfies them. *)
+Lemma sat_dup phi D : sat D phi -> sat (dcomp dvar (dup D)) (cshift_ctx phi).
+Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_up, H]. Qed.
+
+Lemma sat_line phi sigma delta r :
+  sat (dcomp sigma delta) phi ->
+  sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
+Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
+
+(** No stage satisfies hypotheses that entail [0 = 1]. *)
+Lemma sat_absurd rho phi : sat rho phi -> entails phi cbot -> False.
+Proof. intros Hs H. exact (Semantics.consistent (sat_entails _ _ _ Hs H)). Qed.
+
+(** Dimensions equal under the hypotheses are equal at a stage that
+    satisfies them. *)
+Lemma sat_entails_eq rho phi r r' : sat rho phi -> entails phi (ceq r r') ->
+  dsubst rho r = dsubst rho r'.
+Proof. intros Hs He; apply decide_nil_eq, decide_complete, (sat_entails _ _ _ Hs He). Qed.
+
+(** At a stage where [a ∨ b] holds, [a] is decided true there and
+    holds, or it is decided false and [b] holds. *)
+Lemma split_stage rho phi a b :
+  sat rho phi -> entails phi (cor a b) ->
+  (decide [] (csubst rho a) = true /\ sat rho (a :: phi)) \/
+  (decide [] (csubst rho a) = false /\ sat rho (b :: phi)).
+Proof.
+  intros Hs Hab. destruct (decide [] (csubst rho a)) eqn:E.
+  - left. split; [reflexivity |].
+    apply sat_cons; [exact Hs | apply decide_sound, E].
+  - right. split; [reflexivity |]. apply sat_cons; [exact Hs |].
+    destruct (entails_nil_or _ _ (sat_entails _ _ _ Hs Hab)) as [Ha | Hb];
+      [| exact Hb].
+    rewrite (decide_complete [] (csubst rho a) Ha) in E. discriminate.
+Qed.

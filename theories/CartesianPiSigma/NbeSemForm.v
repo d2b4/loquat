@@ -15,19 +15,17 @@
     and in renamings, so the rules read the judgments of the components
     at every shifted and renamed environment; and a stage that
     satisfies the hypotheses satisfies one side of an entailed
-    disjunction (C1a's Decision.v), and none satisfies [0 = 1] (C1a's
-    Semantics.v).
+    disjunction, and none satisfies [0 = 1] (C1a's InstanceLaws.v).
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.Decision, CartesianInterval.Semantics,
-    CartesianPiSigma.NbeSemJudg, Stdlib.
+    CartesianInterval.InstanceLaws, CartesianPiSigma.NbeSemJudg, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Instances Decision Semantics.
-From Loquat.CartesianInterval Require Import Entailment.
+From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianInterval Require Import Entailment InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeSemJudg.
 Import ListNotations.
 
@@ -142,32 +140,18 @@ Qed.
 
 (** * Absurd and split hypotheses *)
 
-(** No stage satisfies hypotheses that entail [0 = 1]. *)
-Lemma sat_entails_bot delta phi : Instances.sat delta phi -> entails phi cbot -> False.
-Proof. intros Hs H; exact (Semantics.consistent (Instances.sat_entails _ _ _ Hs H)). Qed.
-
-(** A stage that satisfies hypotheses that entail a disjunction
-    satisfies one of its sides with them. *)
-Lemma sat_split delta phi a b : Instances.sat delta phi -> entails phi (cor a b) ->
-  Instances.sat delta (a :: phi) \/ Instances.sat delta (b :: phi).
-Proof.
-  intros Hs H.
-  destruct (Decision.entails_nil_or _ _ (Instances.sat_entails _ _ _ Hs H)) as [Ha | Hb];
-    [left | right]; apply Instances.sat_cons; assumption.
-Qed.
-
 Lemma csem_ty_absurd phi Gamma A B :
   csem_ctx phi Gamma -> entails phi cbot -> csem_ty_eq phi Gamma A B.
 Proof.
   intros HG Hb; split; [exact HG |].
-  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
+  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_absurd _ _ Hs Hb).
 Qed.
 
 Lemma csem_tm_absurd phi Gamma t u A :
   csem_ctx phi Gamma -> entails phi cbot -> csem_tm_eq phi Gamma t u A.
 Proof.
   intros HG Hb; split; [apply csem_ty_absurd; assumption |].
-  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_entails_bot _ _ Hs Hb).
+  intros delta tau rho tau' rho' Hs; exfalso; exact (sat_absurd _ _ Hs Hb).
 Qed.
 
 Lemma csem_ty_split phi Gamma A B a b :
@@ -176,7 +160,7 @@ Lemma csem_ty_split phi Gamma A B a b :
   csem_ty_eq phi Gamma A B.
 Proof.
   intros HG Hab (_ & Ha) (_ & Hb); split; [exact HG |].
-  intros delta tau rho tau' rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
+  intros delta tau rho tau' rho' Hs; destruct (split_stage _ _ _ _ Hs Hab) as [[_ H] | [_ H]];
     [apply Ha, H | apply Hb, H].
 Qed.
 
@@ -186,6 +170,6 @@ Lemma csem_tm_split phi Gamma t u A a b :
   csem_tm_eq phi Gamma t u A.
 Proof.
   intros HG Hab (Wa & Ha) (Wb & Hb); split; [exact (csem_ty_split _ _ _ _ _ _ HG Hab Wa Wb) |].
-  intros delta tau rho tau' rho' Hs; destruct (sat_split _ _ _ _ Hs Hab) as [H | H];
+  intros delta tau rho tau' rho' Hs; destruct (split_stage _ _ _ _ Hs Hab) as [[_ H] | [_ H]];
     [apply Ha, H | apply Hb, H].
 Qed.

@@ -22,14 +22,6 @@ Import ListNotations.
 
 (** * Equivalent cofibrations *)
 
-Lemma decide_iff a a' :
-  (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> decide [] a = decide [] a'.
-Proof.
-  intros H. destruct (decide [] a) eqn:Ea, (decide [] a') eqn:Ea'; auto.
-  - apply decide_nil, H, decide_nil in Ea; congruence.
-  - apply decide_nil, H, decide_nil in Ea'; congruence.
-Qed.
-
 Lemma faces_iff a a' :
   (forall rho, Semantics.sat rho a <-> Semantics.sat rho a') -> faces a = faces a'.
 Proof.
@@ -89,7 +81,8 @@ Lemma sem_com_cong phi delta A A' r r1 r' r1' a a' t t' b b' rho sigma :
   req (eval (com A r r' a t b) rho delta sigma) (eval (com A' r1 r1' a' t' b') rho delta sigma).
 Proof.
   intros He ES HA Hr Hr' Ha Ha' Ht Hb Hs. cbn [eval]. rewrite <- ES.
-  rewrite (stage_dim_eq _ _ _ _ _ Hs Hr), (stage_dim_eq _ _ _ _ _ Hs Hr').
+  pose proof (sat_entails_eq _ _ _ _ Hs Hr) as E; pose proof (sat_entails_eq _ _ _ _ Hs Hr') as E'.
+  rewrite !dsubst_dcomp in E, E'; rewrite E, E'.
   assert (Hphi : forall tau, sat (dcomp tau (dup (dcomp sigma delta))) (cshift_ctx phi))
     by (intros tau; exact (sat_comp _ tau _ (sat_up _ _ Hs))).
   eapply req_trans; [apply vcom_ext | apply vcom_cof, (stage_iff phi); assumption].
