@@ -223,8 +223,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the right type; (c3a) the steps from the reducts of `com`
   (`ModelReducts.v`), landed 2026-10-22; (c3r) the domain of a Π type
   related after every substitution of dimensions (`ModelKripke.v`),
-  landed 2026-10-22, answering the design question below. Left: (c3) Kan composition in
-  the model, `com_glue` included (`ModelCom.v`); (c4) closing and validity
+  landed 2026-10-22, answering the design question below; (c3b) what
+  `com` asks, closed under substitution, and the cases of tubes,
+  `bool` and Π, with the right line without a face (`ModelCom.v`),
+  landed 2026-10-22. Left: (c3c) the cases of Σ and path types; (c3d)
+  faces on the right, `com_glue`, and the induction over every line; (c4) closing and validity
   (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
   consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity
   (`Canonicity.v`).
@@ -296,6 +299,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   cofibration are left as given, since C2's types have no systems
   (`NormalForms.v`'s header); whether normal forms should show them
   normal is open, and uniqueness of normal forms is unproved.
+- 2026-10-22: pitfall. `IH _ ltac:(size_le)`, with the type left to
+  unification, runs `lia` on an evar and does not terminate (met in
+  C2's `ModelPer.v`); name the type, `IH (ty_dsubst sigma A)
+  ltac:(size_le)`.
 - 2026-10-22: pitfall. In a `rewrite <- (lemma a)` whose right side
   is the variable `a`, every `a` in the goal is rewritten; state the
   instance with `pose proof` instead (`ComGlueTyping.v`'s

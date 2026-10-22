@@ -84,6 +84,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ModelPer.v` | written | C1c's `ModelPer.v`; Huber, arXiv 1607.04156v2, §3 (Lemma 3.8, p. 10) |
 | `CartesianGlue/ModelKripke.v` | written | C1c's `ModelPer.v`, its consequences of `core_all`; Huber, arXiv 1607.04156v2, §3 (pp. 6–8) |
 | `CartesianGlue/ModelReducts.v` | written | C1c's `ModelReducts.v`; Angiuli et al., MSCS 31, 2021, §2.7 (p. 442), §2.9 (p. 446), §2.10 (p. 447), §2.11 (p. 448), through C2's `ComGlue.v` |
+| `CartesianGlue/ModelCom.v` | written | C1c's `ModelCom.v`, its cases of tubes, `bool` and Π; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.9 (p. 446) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
