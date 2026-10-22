@@ -576,3 +576,10 @@ Print Assumptions Loquat.CartesianPiSigma.GluingRenaming.rglue_ren.
 Print Assumptions Loquat.CartesianPiSigma.GluingTypes.rglue_ty_ext.
 Print Assumptions Loquat.CartesianPiSigma.GluingTypes.glue_ty_dsubst.
 Print Assumptions Loquat.CartesianPiSigma.GluingReflection.glue_reflect_reify.
+
+From Loquat.CartesianPiSigma Require GluingFundamental.
+
+Print Assumptions Loquat.CartesianPiSigma.GluingCom.glued_com_rule_all.
+Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glue_fundamental.
+Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glued_wf_ty_of.
+Print Assumptions Loquat.CartesianPiSigma.GluingFundamental.glued_has_ty_of.

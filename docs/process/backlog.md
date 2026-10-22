@@ -380,7 +380,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   renamings keep, so each case's premises at instances of the parts
   (`A[dswap]`, `A[dup dshift]`, `A[↑]`, `B[u/x]`, `B[u · ↑]`) need no
   motive at instances. Next, (g6): the fundamental lemma of the glued
-  judgments, soundness of `norm` and the decision. The clauses at Π
+  judgments, soundness of `norm` and the decision. (g6a, 2026-10-22)
+  `GluingSubst.v` glued substitutions (`ζ` and `σ`, each `σ n` typed
+  and glued at its type's instance) and `GluingFundamental.v` the
+  lemma at each of them (`glue_fundamental`), the type of a `wf_ty`
+  valid there (`gkv`), which `T_com` reads for its line; at the
+  identity, the glued judgments (`glued_has_ty_of`). Next, (g6b):
+  soundness of `norm` at the environment of reflected variables and
+  the decision without hypotheses, as C1b's `Decision.v`; then the
+  decision under cofibration hypotheses and the checker. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
