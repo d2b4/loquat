@@ -173,6 +173,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/GluingSim.v` | written | the gluing under `Similarity.v`'s `rsim`, and the glued judgments of terms under substitution of dimensions and renaming, by `EvalSimilar.v`'s `eval_dsubst_sim` and `eval_ren_sim`; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingValid.v` | written | C1c's `NbeKanLine.v` (`ckv`), stated for the glued judgments at syntactic substitutions, with `OpenComputability.v`'s Kripke quantification; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 | `CartesianPiSigma/GluingComPath.v` | written | C1b's `GluingCom.v` (`rglue_com`, its case at path types), stated on the glued judgments with the rule at the inner line as a premise; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
+| `CartesianPiSigma/GluingComSigma.v` | written | C1c's `NbeKanSigma.v` (the case of Σ types), stated on the glued judgments with the rules at the first line, the filler's line and the second line's instances as premises; Hu, Jang and Pientka, JFP 2023, §7.5, Theorem 7.4, p. 36, published version |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

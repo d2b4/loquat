@@ -174,6 +174,19 @@ Proof.
     rewrite ty_inst_inst; exact H1'.
 Qed.
 
+(** A type valid at the identity is valid at the identity under a
+    substitution of dimensions. *)
+Corollary gkv_dsubst zeta phi phi' Gamma Gamma' A Delta Delta' :
+  phi' = map (csubst zeta) phi -> gkv phi Gamma A Delta dvar var ->
+  ren_ok (fun n => n) (dctx zeta Delta) Delta' -> wf_ctx phi' Delta' ->
+  gkv phi' Gamma' (ty_dsubst zeta A) Delta' dvar var.
+Proof.
+  intros -> H Hxi HD; pose proof (gkv_kripke _ _ _ _ _ _ H zeta _ _ Hxi HD) as K.
+  rewrite <- (ty_subst_id (ty_dsubst zeta A)).
+  apply (gkv_inst A _ _ Gamma _ _ _ _ _ _ eq_refl).
+  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); intros n; [symmetry; apply dsubst_id | reflexivity].
+Qed.
+
 (** * Examples *)
 
 (** [bool] is valid everywhere. *)

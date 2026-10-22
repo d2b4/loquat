@@ -58,16 +58,8 @@ Proof.
                  (dshift_ctx (dshift_ctx Gamma)) dvar var)
     by (refine (gkv_ext _ _ _ _ _ _ _ _ _ _ H); intros [| n]; reflexivity).
   destruct (ctx_dsubst_fix2 dswap phi Gamma (fun n => eq_refl)) as [Hsw1 Hsw2].
-  assert (HD' : wf_ctx (map (csubst (dcomp dswap dvar)) (cshift_ctx (cshift_ctx phi)))
-                  (dshift_ctx (dshift_ctx Gamma)))
-    by (change (dcomp dswap dvar) with dswap; rewrite Hsw1; exact (wf_ctx_dshift _ _ HD)).
-  assert (Hxi : ren_ok (fun n => n) (dctx dswap (dshift_ctx (dshift_ctx Gamma)))
-                  (dshift_ctx (dshift_ctx Gamma)))
-    by (rewrite Hsw2; apply ren_ok_id).
-  pose proof (gkv_kripke _ _ _ _ _ _ H' dswap _ _ Hxi HD') as K.
-  unfold gline; rewrite <- (ty_subst_id (ty_dsubst dswap A)).
-  apply (gkv_inst A _ _ (dshift_ctx (dshift_ctx Gamma)) _ _ _ _ _ _ (eq_sym Hsw1)).
-  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); intros n; [symmetry; apply dsubst_id | reflexivity].
+  apply (gkv_dsubst dswap _ _ _ _ _ _ _ (eq_sym Hsw1) H');
+    [rewrite Hsw2; apply ren_ok_id | exact (wf_ctx_dshift _ _ HD)].
 Qed.
 
 (** The tube of the [com] under [Λx] is glued. *)
