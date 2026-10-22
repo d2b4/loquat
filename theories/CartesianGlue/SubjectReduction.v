@@ -37,7 +37,8 @@ Proof.
   - apply (T_fst _ _ _ B), T_pair; assumption.
   - now apply (T_fst _ _ _ B).
   - now apply T_snd with A.
-  - eapply T_unglue; eassumption.
+  - match goal with Hw : wf_ty _ _ (TGlue ?a ?T ?f ?B) |- _ =>
+      apply (T_unglue _ _ a T f B); [inversion Hw; assumption | now apply T_glue] end.
   - eapply T_unglue; eassumption.
   - eapply T_unglue; eassumption.
 Qed.

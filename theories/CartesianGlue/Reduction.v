@@ -48,7 +48,9 @@
       [glue] on its cofibration is taken at the Glue type, which
       equals [T] there.
     - [unglue] reduces off its cofibration only when [φ] does not
-      entail it, as the paper's rules ask [φ ≠ 1].
+      entail it, as the paper's rules ask [φ ≠ 1]; its β-rule takes
+      the premises of [T_glue] at the equivalence of [unglue], as
+      [E_unglue_beta] does (Typing.v).
 
     System: CartesianGlue. Layer: specification.
     Dependencies: CartesianGlue.Examples, CartesianInterval.Semantics,
@@ -154,8 +156,9 @@ Inductive red (phi : list cof) (Gamma : list ty) : tm -> tm -> ty -> Prop :=
     has_ty phi Gamma (glue a t u) (TGlue a T f B) -> entails phi a ->
     red phi Gamma (glue a t u) t (TGlue a T f B)
 | R_unglue_beta a T f B t u :
-    has_ty (a :: phi) Gamma f (equiv T B) ->
-    has_ty phi Gamma (glue a t u) (TGlue a T f B) -> ~ entails phi a ->
+    wf_ty phi Gamma (TGlue a T f B) ->
+    has_ty phi Gamma u B -> has_ty (a :: phi) Gamma t T ->
+    tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B -> ~ entails phi a ->
     red phi Gamma (unglue a f (glue a t u)) u B
 | R_unglue_face a T f B g :
     has_ty (a :: phi) Gamma f (equiv T B) ->
@@ -193,8 +196,8 @@ Proof. exact (R_glue_face _ _ _ _ _ _ _ _ (glue_true_typed _) (entails_head [] c
 Example red_unglue_glue_true :
   red [] [] (unglue cbot abort glue_true) ttrue TBool.
 Proof.
-  exact (R_unglue_beta [] [] cbot TBool abort TBool abort ttrue (abort_equiv [])
-           (glue_true_typed []) Semantics.consistent).
+  exact (R_unglue_beta [] [] cbot TBool abort TBool abort ttrue (glue_bot_typed [])
+           (T_true _ _ (C_nil _)) (abort_bool []) (glue_true_fun []) Semantics.consistent).
 Qed.
 
 (** Coercion along the line of Glue types of an equivalence reduces to

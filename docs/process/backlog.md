@@ -227,7 +227,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   landed 2026-10-22. (n8b3), `kan_comp_glue`, and (n8c), `com` at
   every type, landed 2026-10-22. (n9) is split in three: (n9a), equality from instances in
   any context and the inversion of path types under any hypotheses
-  (`PathInversion.v`), landed 2026-10-22. Left: (n9b) presupposition,
+  (`PathInversion.v`), landed 2026-10-22. (n9b) is split in two:
+  (n9b1), a repair of the Spec, landed 2026-10-22: the β rules of
+  `unglue` and the congruence of `glue` ask `T_glue`'s premises at the
+  type's equivalence, since the typing of `glue a t u` alone, by a
+  conversion through `TE_glue_face`, let them equate `fst e0 true` and
+  `fst e1 true` for any two equivalences of `bool` (`Typing.v`'s
+  header). Left: (n9b2) presupposition,
   whose case of conversion at a path abstraction can carry an equality
   of the abstraction's type with a path type, since under hypotheses a
   Glue type may equal a path type, and invert it by `PathInversion.v`;

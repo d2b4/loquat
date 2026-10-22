@@ -54,17 +54,21 @@ Qed.
 
 (** * [glue] *)
 
-(** [glue a t b] is computable when [t] is where [a] holds and [b] is:
-    where [a] holds it equals [t], and its [unglue] at any annotation
-    equals [b]. *)
+(** [glue a t b] is computable when [t] is where [a] holds, [b] is,
+    and [f] takes [t] to [b] where [a] holds: where [a] holds it equals
+    [t], and its [unglue] at any annotation equals [b]. *)
 Theorem ocomp_glue_intro Gamma a T f B t b :
-  ocompty Gamma (TGlue a T f B) -> has_ty [] Gamma (glue a t b) (TGlue a T f B) ->
+  ocompty Gamma (TGlue a T f B) -> has_ty [a] Gamma t T ->
+  tm_eq [a] Gamma (app (equiv_fun f) t) b B ->
   (forall rho, entails [] (csubst rho a) ->
    ocomp (dctx rho Gamma) (ty_dsubst rho T) (tm_dsubst rho t)) ->
   ocomp Gamma B b -> ocomp Gamma (TGlue a T f B) (glue a t b).
 Proof.
-  intros HA Hg Ht Hb; destruct (proj1 (ocompty_glue _ _ _ _ _) HA) as (HG & Hw & HB & HT).
+  intros HA HtT Etb Ht Hb; destruct (proj1 (ocompty_glue _ _ _ _ _) HA) as (HG & Hw & HB & HT).
+  pose proof (T_glue _ _ _ _ _ _ _ _ Hw (ocomp_typed _ _ _ Hb) HtT Etb) as Hg.
   pose proof (fun rho => has_ty_dsubst rho _ _ _ Hg) as Hgr.
+  pose proof (fun rho => proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ HtT rho) as HtTr.
+  pose proof (fun rho => proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ Etb rho) as Etbr.
   pose proof (fun rho => wf_ty_dsubst rho _ _ Hw) as Hwr.
   cbn [ty_dsubst tm_dsubst] in Hgr, Hwr.
   apply ocomp_glue; split; [exact Hg | split].
@@ -87,6 +91,9 @@ Proof.
         (glue (csubst rho a) (tm_ren xi (tm_dsubst rho t)) (tm_ren xi (tm_dsubst rho b)))).
       * apply E_sym; eapply E_unglue; [exact Hgx | exact H1 | exact H2 | exact H3 |].
         now apply Typing.E_refl.
-      * exact (E_unglue_beta _ _ _ _ _ _ _ _ Hgx).
+      * pose proof (wf_ctx_cof_weaken _ (csubst rho a) _ HD) as HDa.
+        exact (E_unglue_beta _ _ _ _ _ _ _ _ Hwx
+          (has_ty_ren _ _ _ _ _ _ Hxi HD (has_ty_dsubst rho _ _ _ (ocomp_typed _ _ _ Hb)))
+          (has_ty_ren _ _ _ _ _ _ Hxi HDa (HtTr rho)) (tm_eq_ren _ _ _ _ _ _ _ Hxi HDa (Etbr rho))).
     + exact (has_ty_unglue_ann _ _ _ _ _ _ _ _ Hwx (conj H1 (conj H2 (conj H3 H4))) Hgx).
 Qed.

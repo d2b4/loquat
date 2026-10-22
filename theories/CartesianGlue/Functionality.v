@@ -190,10 +190,11 @@ Proof.
       | apply IHt; eauto with fsubst | exact Hbb].
   - (* T_glue *)
     intros phi Gamma a T f B t u Hw _ Hu IHu Ht IHt Htu _ tau tau' Delta Hs HD.
-    pose proof (has_ty_subst _ _ (glue a t u) (TGlue a T f B) tau Delta
-      (T_glue _ _ _ _ _ _ _ _ Hw Hu Ht Htu) (subst_eq_ok _ _ _ _ _ Hs) HD) as Hl.
-    cbn [ty_subst tm_subst] in *; eapply E_glue; [exact Hl | apply E_hyp; now left
-      | apply E_hyp; now left | apply IHt; eauto with fsubst | now apply IHu].
+    pose proof (wf_ty_subst _ _ _ tau Delta Hw (subst_eq_ok _ _ _ _ _ Hs) HD) as Hw'.
+    pose proof (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ Htu tau Delta
+      (subst_ok_cof _ a _ _ _ (subst_eq_ok _ _ _ _ _ Hs)) (wf_ctx_cof_weaken _ _ _ HD)) as Htu'.
+    cbn [ty_subst tm_subst] in *; eapply E_glue; [exact Hw' | apply E_hyp; now left
+      | apply E_hyp; now left | apply IHt; eauto with fsubst | now apply IHu | exact Htu'].
   - (* T_unglue *)
     intros phi Gamma a T f B g Hf IHf Hg IHg tau tau' Delta Hs HD.
     pose proof (has_ty_subst _ _ _ _ tau Delta Hg (subst_eq_ok _ _ _ _ _ Hs) HD) as Hg'.

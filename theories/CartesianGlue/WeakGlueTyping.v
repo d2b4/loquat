@@ -98,6 +98,46 @@ Proof.
        eapply tm_eq_incl; [exact Ev | inc]].
 Qed.
 
+(** Where [α] holds, the equivalence takes the first component of [h]
+    to the base of [wglue]: its [com] is the tube there, the fiber's
+    path at [0], which ends at the image of the first component. *)
+Lemma wglue_fun_eq phi Gamma a T f B h b c g :
+  wf_ty phi Gamma (TGlue a T f B) ->
+  has_ty (a :: phi) Gamma h (hfiber T B (equiv_fun f) b) ->
+  has_ty phi Gamma b B ->
+  has_ty (c :: phi) Gamma g (TGlue a T f B) ->
+  tm_eq (c :: phi) Gamma (unglue a f g) b B ->
+  tm_eq (c :: a :: phi) Gamma h (glue_to_fiber a f g) (hfiber T B (equiv_fun f) b) ->
+  tm_eq (a :: phi) Gamma (app (equiv_fun f) (fst h))
+    (hcom B d1 d0 (cor a c)
+       (tsplit (cshift a) (papp (tm_dshift (snd h)) (dvar 0))
+          (cshift c) (tm_dshift (unglue a f g)))
+       b) B.
+Proof.
+  intros HG Hh Hb Hg Ev Eh.
+  assert (Hs : has_ty (a :: phi) Gamma (snd h)
+    (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) b))
+    by (rewrite <- hfiber_path_ty; exact (T_snd _ _ _ _ _ Hh)).
+  pose proof (E_papp0 _ _ _ _ _ _ Hs) as Es0; rewrite ty_dsubst1_shift in Es0.
+  pose proof (kan_ok_wglue _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hg Ev Eh) as Hk.
+  set (P := papp (tm_dshift (snd h)) (dvar 0)) in Hk; set (U := tm_dshift (unglue a f g)) in Hk.
+  pose proof (proj1 (proj2 Hk)) as Ht.
+  pose proof (has_ty_dsubst1 (cor a c :: phi) _ _ _ d0 Ht) as Ht0.
+  rewrite tm_dsubst1_split, ty_dsubst1_shift in Ht0; unfold P, U in Ht0;
+    rewrite papp_shift_end, tm_dsubst1_shift in Ht0.
+  pose proof (has_ty_kan _ _ _ _ _ _ _ _ Hk) as Hcom.
+  assert (Hac : entails (a :: phi) (cor a c)) by (apply E_or_l, E_hyp; now left).
+  assert (Hcom' := has_ty_cof_weaken _ a _ _ _ Hcom).
+  pose proof (E_com_tube _ _ _ _ _ _ _ _ Hcom' Hac) as E.
+  rewrite tm_dsubst1_split, ty_dsubst1_shift in E; unfold P, U in E;
+    rewrite papp_shift_end, tm_dsubst1_shift in E.
+  assert (Ht0' := proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht0 (a :: phi)
+    (cof_le_cons_r _ _ _ (cof_le_tl _ _) Hac)).
+  apply E_sym, (E_trans _ _ _ _ _ _ E).
+  apply (E_trans _ _ _ (papp (snd h) d0)); [| exact Es0].
+  apply E_split_l; [exact Ht0' | apply E_hyp; now left].
+Qed.
+
 (** [wglue (α ↦ h) (b) (β ↦ g)] is in the Glue type when [h] is in the
     fiber over [b] where [α] holds, [g] is in the Glue type with
     [unglue g] equal to [b] where [β] holds, and [h] is [g]'s fiber
@@ -111,28 +151,10 @@ Lemma has_ty_wglue phi Gamma a T f B h b c g :
   tm_eq (c :: a :: phi) Gamma h (glue_to_fiber a f g) (hfiber T B (equiv_fun f) b) ->
   has_ty phi Gamma (wglue a f B h b c g) (TGlue a T f B).
 Proof.
-  intros HG Hh Hb Hg Ev Eh; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
-  assert (Hs : has_ty (a :: phi) Gamma (snd h)
-    (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) b))
-    by (rewrite <- hfiber_path_ty; exact (T_snd _ _ _ _ _ Hh)).
-  pose proof (E_papp0 _ _ _ _ _ _ Hs) as Es0; rewrite ty_dsubst1_shift in Es0.
-  pose proof (kan_ok_wglue _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hg Ev Eh) as Hk.
-  set (P := papp (tm_dshift (snd h)) (dvar 0)) in Hk; set (U := tm_dshift (unglue a f g)) in Hk.
-  pose proof (proj1 (proj2 Hk)) as Ht.
-  pose proof (has_ty_dsubst1 (cor a c :: phi) _ _ _ d0 Ht) as Ht0.
-  rewrite tm_dsubst1_split, ty_dsubst1_shift in Ht0; unfold P, U in Ht0;
-    rewrite papp_shift_end, tm_dsubst1_shift in Ht0.
-  pose proof (has_ty_kan _ _ _ _ _ _ _ _ Hk) as Hcom.
+  intros HG Hh Hb Hg Ev Eh.
+  pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_wglue _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hg Ev Eh))
+    as Hcom.
   unfold wglue, hcom; apply T_glue;
     [exact HG | now rewrite ty_dsubst1_shift in Hcom | exact (T_fst _ _ _ _ _ Hh) |].
-  assert (Hac : entails (a :: phi) (cor a c)) by (apply E_or_l, E_hyp; now left).
-  assert (Hcom' := has_ty_cof_weaken _ a _ _ _ Hcom).
-  pose proof (E_com_tube _ _ _ _ _ _ _ _ Hcom' Hac) as E.
-  rewrite tm_dsubst1_split, ty_dsubst1_shift in E; unfold P, U in E;
-    rewrite papp_shift_end, tm_dsubst1_shift in E.
-  assert (Ht0' := proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht0 (a :: phi)
-    (cof_le_cons_r _ _ _ (cof_le_tl _ _) Hac)).
-  apply E_sym, (E_trans _ _ _ _ _ _ E).
-  apply (E_trans _ _ _ (papp (snd h) d0)); [| exact Es0].
-  apply E_split_l; [exact Ht0' | apply E_hyp; now left].
+  exact (wglue_fun_eq _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hg Ev Eh).
 Qed.

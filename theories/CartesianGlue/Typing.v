@@ -45,6 +45,13 @@
       equivalence to be typed, which the paper presupposes, so that
       the equivalence that [unglue] carries is typed where the
       stability of typing under equal dimensions needs it.
+    - The β rule of [unglue] and the congruence of [glue] ask the
+      premises of the introduction rule of Glue at the equivalence of
+      the type they are taken at, where the paper presupposes the
+      typing of [glue]. The typing of [glue a t u] alone does not
+      suffice: where [a] holds, a conversion through [TE_glue_face]
+      gives it the Glue type of any equivalence [f], and the β rule
+      would then equate [u] with [f t] for every such [f].
     The paper's equation of [com] in Glue types (pp. 448–449) has its
     right side, [com_glue], in [ComGlue.v].
 
@@ -268,9 +275,10 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
     tm_eq (a :: phi) Gamma t t' A -> tm_eq (b :: phi) Gamma u u' A ->
     tm_eq phi Gamma (tsplit a t b u) (tsplit a' t' b' u') A
 | E_glue phi Gamma a a' T f B t t' u u' :
-    has_ty phi Gamma (glue a t u) (TGlue a T f B) ->
+    wf_ty phi Gamma (TGlue a T f B) ->
     entails (a :: phi) a' -> entails (a' :: phi) a ->
     tm_eq (a :: phi) Gamma t t' T -> tm_eq phi Gamma u u' B ->
+    tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B ->
     tm_eq phi Gamma (glue a t u) (glue a' t' u') (TGlue a T f B)
 | E_unglue phi Gamma a a' T f f' B g g' :
     has_ty phi Gamma g (TGlue a T f B) ->
@@ -323,7 +331,9 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
     has_ty phi Gamma g (TGlue a T f B) -> entails phi a ->
     tm_eq phi Gamma (unglue a f g) (app (equiv_fun f) g) B
 | E_unglue_beta phi Gamma a T f B t u :
-    has_ty phi Gamma (glue a t u) (TGlue a T f B) ->
+    wf_ty phi Gamma (TGlue a T f B) ->
+    has_ty phi Gamma u B -> has_ty (a :: phi) Gamma t T ->
+    tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B ->
     tm_eq phi Gamma (unglue a f (glue a t u)) u B
 | E_glue_eta phi Gamma a T f B g :
     has_ty phi Gamma g (TGlue a T f B) ->

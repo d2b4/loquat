@@ -36,7 +36,12 @@ its reduction (found 2026-10-22 in C1c's checker).
 **Test the specification.** Every new judgment or reduction relation gets
 an `Example` deriving a concrete instance, before the metatheory about
 it. A specification error found by an example is cheaper than one found
-by a failed proof.
+by a failed proof. A computation rule that takes the typing of an
+introduction form as its premise, where the reduct needs that form's
+own premises, is a common such error: a conversion can give the form a
+type whose annotations the premises never related, as C2's β rule of
+`unglue` showed (backlog, 2026-10-22). Take the introduction rule's
+premises instead.
 
 **Write cases out when automation is brittle.** If a proof by `eauto`
 or `inversion` breaks when a rule is added, replace it with explicit

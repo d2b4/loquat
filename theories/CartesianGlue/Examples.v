@@ -82,19 +82,30 @@ Qed.
 (** [glue (0 = 1 ↦ abort)(true)], an element of the Glue type. *)
 Definition glue_true : tm := glue cbot abort ttrue.
 
+Lemma abort_bool phi : has_ty (cbot :: phi) [] abort TBool.
+Proof. apply T_abort; [apply entails_head | wf_auto]. Qed.
+
+(** Under [0 = 1], the equivalence takes [abort] to [true]. *)
+Lemma glue_true_fun phi :
+  tm_eq (cbot :: phi) [] (app (equiv_fun abort) abort) ttrue TBool.
+Proof.
+  apply tm_eq_absurd; [apply entails_head | | apply T_true, C_nil].
+  eapply app_at; [apply (T_fst _ _ _ _ _ (abort_equiv phi)) | apply abort_bool | reflexivity].
+Qed.
+
 Example glue_true_typed phi : has_ty phi [] glue_true glue_bot.
 Proof.
-  apply T_glue; [apply glue_bot_typed | apply T_true, C_nil | |].
-  - apply T_abort; [apply entails_head | wf_auto].
-  - apply tm_eq_absurd; [apply entails_head | | apply T_true, C_nil].
-    eapply app_at; [apply (T_fst _ _ _ _ _ (abort_equiv phi)) | | reflexivity].
-    apply T_abort; [apply entails_head | wf_auto].
+  apply T_glue;
+    [apply glue_bot_typed | apply T_true, C_nil | apply abort_bool | apply glue_true_fun].
 Qed.
 
 (** [unglue] of it is [true], by β. *)
 Example glue_true_unglue :
   tm_eq [] [] (unglue cbot abort glue_true) ttrue TBool.
-Proof. exact (E_unglue_beta _ _ _ _ _ _ _ _ (glue_true_typed [])). Qed.
+Proof.
+  apply (E_unglue_beta _ _ _ TBool);
+    [apply glue_bot_typed | apply T_true, C_nil | apply abort_bool | apply glue_true_fun].
+Qed.
 
 (** η: it is the [glue] of its own [unglue]. *)
 Example glue_true_eta :

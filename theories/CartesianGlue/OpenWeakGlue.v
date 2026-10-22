@@ -73,7 +73,8 @@ Proof.
   pose proof (kan_ok_wglue _ _ _ _ _ _ _ _ _ _ Hw Hh Hb Hg Ev Eh) as Hk.
   pose proof (HBc dvar) as HB0; rewrite dctx_id, ty_dsubst_id in HB0.
   unfold wglue; apply ocomp_glue_intro;
-    [exact HA | exact (has_ty_wglue _ _ _ _ _ _ _ _ _ _ Hw Hh Hb Hg Ev Eh) | |].
+    [exact HA | exact (T_fst _ _ _ _ _ Hh) | exact (wglue_fun_eq _ _ _ _ _ _ _ _ _ _ Hw Hh Hb Hg Ev Eh)
+      | |].
   - (* Where [α] holds, the fiber's first component. *)
     intros rho Ha; specialize (Hhc rho Ha); rewrite ty_dsubst_hfiber in Hhc.
     unfold hfiber in Hhc; cbn [tm_dsubst]; exact (proj1 (ocomp_proj _ _ _ _ Hhc)).
