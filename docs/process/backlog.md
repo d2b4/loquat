@@ -413,6 +413,29 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (found 2026-10-22, planning (n2)). The lifts' equations `E_lift_pi`
   to `E_lift_glue` met the same question for the levels of universes,
   and (n2e1) took that way out for all five rules.
+- 2026-10-22: design question for C4's Norm part (n3b), found planning
+  it; (n3b) and the parts after it wait on its answer (owner decision
+  requested). C3's computability recurs on the syntax of the type, and
+  C4's `TEl a` has no syntax to recur on: its terms are those of the
+  type the code `a` decodes to, which judgmental equality alone fixes
+  (`TE_El_*`, and `E_papp0`, `E_papp1` for a neutral line of codes at
+  an endpoint). A relation in D3's shape, each case taking its term
+  predicate as argument, needs each type to have one head: for
+  irrelevance, and for transitivity of equal types, as LogRel-Coq
+  gets them from deterministic weak-head reduction. Options seen, none
+  tried in Rocq: (i) heads of `TEl a` by C4's weak-head reduction of
+  codes, which reaches no boundary of a neutral line of codes, so that
+  reduction needs typed endpoint steps, unique only up to equality,
+  which `red_det` loses, or neutral codes that carry their boundary,
+  Sterling and Angiuli's stabilized neutrals (arXiv 2101.11479v2),
+  which changes (n3a)'s neutral forms; (ii) heads by judgmental
+  equality, with the no-confusion and injectivity of type formers
+  (`TEl` included) from a model, as the open question for (n2) above
+  says, of the kind C2's Cons needs and whose design questions wait on
+  the owner; (iii) McTT's route itself, evaluation into a domain where
+  a code's decoding is its value, Kripke over substitutions of
+  dimensions as C1b's normalization by evaluation, which meets C2's
+  Dec question on reading back Glue types, since C4 has them.
 - 2026-10-22: pitfall. `rewrite <- !L` with an `L : f x = g (f' x)`
   whose left side `f x` names a definition that also unfolds inside
   `g (f' x)` (C4's `is_equiv_subst1`, where `is_equiv` appears on both
