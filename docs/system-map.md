@@ -554,19 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c moves one side of a relation along cofinal, similar or equal
-  computations inline about 25 times, as `cper_cle` with
-  `cenv_cof_refl` and `ccof_refl`, `cper_csim` with `csim_refl`, or
-  `cper_ext` with `ceenv_refl`, `seq_refl` and `comp_eq_refl`
-  (`NbeSemSigma.v`, `NbeSemPi.v`, `NbeSemSplit.v`, `NbeSemPath.v`,
-  `NbeSemPathLam.v`, `NbePlam.v`, `NbeSemIfStage.v`, `NbeSemComPrem.v`,
-  `NbeSemComBool.v`, `NbeKan.v`), while `NbeKanPathLaws.v` states the
-  six one-sided forms (`cper_l_ccof`, `cper_r_ccof`, `cper_l_sim`,
-  `cper_r_sim`, `cper_l_eq`, `cper_r_eq`) only for the path case.
-  Fixing it moves the six into a file that sees `NbeCofinal.v` and
-  `NbeSubst.v` (as `NbePlam.v` does) and uses them at the inline
-  sites, each a shorter proof; the composition at Σ, Π and every type
-  (r9c-4 to r9c-6) moves relations along the same computations.
 - C1c reads an applied path abstraction twice: `NbePlam.v`'s
   `cper_plam_line` (both sides of a relation) and `NbeKanPathLaws.v`'s
   `cper_l_plam` and `cper_r_plam` (one side each), the first being the

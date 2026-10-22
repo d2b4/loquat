@@ -202,8 +202,7 @@ Proof.
   { refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) _ (comp_eq_refl _) _ R _ P);
       [intros [|n]; [destruct b |]; reflexivity | destruct b; apply comp_eq_refl | destruct b; exact R']. }
   change (tm_subst tau (papp t (dend b))) with (papp (tm_subst tau t) (dend b)).
-  destruct b; (refine (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _) _ (ccof_refl _)
-    (creg_eval _ _ _ G) R' P1); apply ccof_sym;
+  destruct b; (refine (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G) _ P1); apply ccof_sym;
     first [exact (ccof_eval_papp _ d0 _ _ G) | exact (ccof_eval_papp _ d1 _ _ G)]).
 Qed.
 

@@ -67,8 +67,7 @@ Proof.
   pose proof (com_bool_cof r r' r1 r1' a a' (tm_subst (dlift tau') t') (tm_subst tau' b') rho' delta
     (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr) (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr')
     (InstanceLaws.stage_iff _ _ _ _ Hs Ha Ha')) as Ec.
-  exact (cper_ext TBool rho rho delta delta _ _ _ _ G G (ceenv_refl _) (seq_refl _)
-    (comp_eq_refl _) Ec (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
+  exact (cper_r_eq _ _ _ _ _ _ G (creg_eval _ _ _ G') Ec P).
 Qed.
 
 Theorem csem_com_bool_refl phi Gamma r r' a t b :
@@ -157,6 +156,5 @@ Proof.
   rewrite Sx.
   assert (Ec : comp_eq (ceval x rho delta) (ceval x rho' delta))
     by (intros [| m] s; destruct Hx as [-> | ->]; apply req_refl).
-  exact (cper_ext TBool rho rho delta delta _ _ _ _ G G (ceenv_refl _) (seq_refl _)
-    (comp_eq_refl _) Ec (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
+  exact (cper_r_eq _ _ _ _ _ _ G (creg_eval _ _ _ G') Ec P).
 Qed.

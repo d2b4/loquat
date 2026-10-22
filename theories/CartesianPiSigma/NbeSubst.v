@@ -5,7 +5,8 @@
     under the left environment; validity of a context for them; their
     symmetry and transitivity, their Kripke and weakening laws, the
     lifted substitution [up], and the identity substitution, at which
-    the relation is NbeCtx.v's relation of environments.
+    the relation is NbeCtx.v's relation of environments; and moving one
+    side of a relation along cofinal, similar or equal computations.
 
     Source: Written here, following the validity of LogRel-Coq's
     logical relation (Adjedj, Lennon-Bertrand, Maillard, Pédrot and
@@ -56,6 +57,51 @@ Proof.
   refine (proj2 (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G G _ Rc Rc' Rd Rd' Hc Hc') H).
   intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
   split; [reflexivity | split; [intros i; reflexivity | intros k s; apply rsim_refl]].
+Qed.
+
+(** Moving one side of a relation along cofinal, similar and equal
+    computations, under one environment and stage. *)
+
+Lemma cper_r_ccof X rho0 delta0 c d d' : cereg rho0 -> creg d' -> ccof d d' ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c d'.
+Proof.
+  intros G0 R' H P; destruct (cper_reg _ _ _ _ _ P) as (Rc & _).
+  exact (cper_cle _ _ _ _ _ _ _ _ G0 G0 (cenv_cof_refl _) (ccof_refl c) H Rc R' P).
+Qed.
+
+Lemma cper_r_sim X rho0 delta0 c d d' : cereg rho0 -> creg d' -> csim d' d ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c d'.
+Proof.
+  intros G0 R' H P; destruct (cper_reg _ _ _ _ _ P) as (Rc & _).
+  exact (cper_csim _ _ _ _ _ _ _ G0 Rc R' (csim_refl c) H P).
+Qed.
+
+Lemma cper_r_eq X rho0 delta0 c d d' : cereg rho0 -> creg d' -> comp_eq d d' ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c d'.
+Proof.
+  intros G0 R' H P; destruct (cper_reg _ _ _ _ _ P) as (Rc & _).
+  exact (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) (comp_eq_refl c) H Rc R' P).
+Qed.
+
+Lemma cper_l_ccof X rho0 delta0 c c2 d : cereg rho0 -> creg c2 -> ccof c c2 ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c2 d.
+Proof.
+  intros G0 R2 H P; destruct (cper_reg _ _ _ _ _ P) as (_ & Rd).
+  exact (cper_cle _ _ _ _ _ _ _ _ G0 G0 (cenv_cof_refl _) H (ccof_refl d) R2 Rd P).
+Qed.
+
+Lemma cper_l_sim X rho0 delta0 c c2 d : cereg rho0 -> creg c2 -> csim c2 c ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c2 d.
+Proof.
+  intros G0 R2 H P; destruct (cper_reg _ _ _ _ _ P) as (_ & Rd).
+  exact (cper_csim _ _ _ _ _ _ _ G0 R2 Rd H (csim_refl d) P).
+Qed.
+
+Lemma cper_l_eq X rho0 delta0 c c2 d : cereg rho0 -> creg c2 -> comp_eq c c2 ->
+  cper X rho0 delta0 c d -> cper X rho0 delta0 c2 d.
+Proof.
+  intros G0 R2 H P; destruct (cper_reg _ _ _ _ _ P) as (_ & Rd).
+  exact (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) H (comp_eq_refl d) R2 Rd P).
 Qed.
 
 (** Evaluation of a variable reads the environment, from fuel [1] on. *)

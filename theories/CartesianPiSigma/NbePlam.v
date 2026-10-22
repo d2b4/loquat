@@ -124,27 +124,24 @@ Qed.
 
 (** At every stage and dimension, the η-expansion of an evaluated term
     applied there is the term applied there. *)
-Lemma cper_eta_line X rho0 delta0 a u rho' delta sigma r : cereg rho0 -> cereg rho' -> creg a ->
+Lemma cper_eta_line X rho0 delta0 a u rho' delta sigma r : cereg rho0 -> cereg rho' ->
   cper X rho0 delta0 a (cpapp (comp_shift sigma (ceval u rho' delta)) r) ->
   cper X rho0 delta0 a
     (cpapp (comp_shift sigma (ceval (plam (papp (tm_dshift u) (dvar 0))) rho' delta)) r).
 Proof.
-  intros G0 G' Ra Q.
+  intros G0 G' Q.
   set (rs := cenv_shift sigma rho'); set (ds := dcomp sigma delta).
   assert (Gs : cereg rs) by (unfold rs; cregs).
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) (comp_eq_refl a)
-    (comp_eq_papp _ _ r (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G'))) Ra
-    (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G'))) _).
-  refine (cper_cle _ _ _ _ _ _ _ _ G0 G0 (cenv_cof_refl _) (ccof_refl a)
+  refine (cper_r_eq _ _ _ _ _ _ G0 (creg_papp _ _ (creg_shift _ _ (creg_eval _ _ _ G')))
+    (comp_eq_papp _ _ r (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G'))) _).
+  refine (cper_r_ccof _ _ _ _ _ _ G0 (creg_papp _ _ (creg_eval _ _ _ Gs))
     (ccof_trans _ _ _ (ccof_sym _ _ (ccof_eval_papp (tm_dshift u) (dvar 0) _ (dscons r ds) Gs))
-       (ccof_sym _ _ (ccof_papp_plam _ _ _ _ Gs)))
-    Ra (creg_papp _ _ (creg_eval _ _ _ Gs)) _).
-  refine (cper_csim _ _ _ _ _ _ _ G0 Ra (creg_papp _ _ (creg_eval _ _ _ Gs)) (csim_refl a)
+       (ccof_sym _ _ (ccof_papp_plam _ _ _ _ Gs))) _).
+  refine (cper_r_sim _ _ _ _ _ _ G0 (creg_papp _ _ (creg_eval _ _ _ Gs))
     (csim_papp _ _ _ (fun m => eval_dsubst_sim m u dshift (cat rs m) (dscons r ds))) _).
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G0 G0 (ceenv_refl _) (seq_refl _) (comp_eq_refl a)
+  exact (cper_r_eq _ _ _ _ _ _ G0 (creg_papp _ _ (creg_eval _ _ _ Gs))
     (comp_eq_papp _ _ r (comp_eq_trans _ _ _ (comp_eq_eval_shift _ _ _ _ G')
-       (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r ds)))))
-    Ra (creg_papp _ _ (creg_eval _ _ _ Gs)) Q).
+       (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dshift_seq r ds))))) Q).
 Qed.
 
 (** * Examples *)

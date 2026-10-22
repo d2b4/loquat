@@ -36,9 +36,7 @@ Proof.
   change (ty_subst (stl (fun k => tm_ren S (tau k))) A)
     with (ty_subst (fun k => tm_ren S (stl tau k)) A).
   rewrite <- ty_ren_subst; apply cper_ty_ren; [exact G1 |].
-  refine (cper_csim _ _ _ _ _ _ _ G (creg_eval _ _ _ G1) (creg_eval _ _ _ G') _
-            (csim_refl _) H2);
-    intros m; apply eval_ren_sim.
+  refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ G1) _ H2); intros m; apply eval_ren_sim.
 Qed.
 
 (** The lifted substitution under a computation related at the
@@ -47,15 +45,12 @@ Lemma csub_per_up_l Gamma A delta tau rho tau' rho' x s : cereg rho -> cereg rho
   csub_per Gamma delta tau rho tau' rho' -> cper (ty_subst tau A) rho delta x (ceval s rho' delta) ->
   csub_per (A :: Gamma) delta (up tau) (ccons x rho) (scons s tau') rho'.
 Proof.
-  intros G G' H Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rs).
+  intros G G' H Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & _).
   assert (G1 : cereg (ccons x rho)) by (apply cereg_ccons; assumption).
   split; [exact (csub_per_wk_l _ _ _ _ _ _ _ G G' Rx H) |].
   change (stl (up tau)) with (fun k => tm_ren S (tau k)).
   rewrite <- ty_ren_subst; apply cper_ty_ren; [exact G1 |].
-  apply (cper_cle _ rho rho delta x (ceval s rho' delta)); auto using creg_eval.
-  - split; apply cenv_le_refl.
-  - apply ccof_sym, (ccof_var 0 _ _ G1).
-  - split; apply cle_refl.
+  exact (cper_l_ccof _ rho _ _ _ _ G (creg_eval _ _ _ G1) (ccof_sym _ _ (ccof_var 0 _ _ G1)) Hx).
 Qed.
 
 (** * Computations reading a constant *)

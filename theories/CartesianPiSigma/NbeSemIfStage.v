@@ -76,8 +76,7 @@ Proof.
   pose proof (comp_eq_eval_shift (tm_subst tau u) rho delta sigma G) as Eb.
   assert (Hx : cper TBool (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma b)
                  (ceval (tm_subst tau u) (cenv_shift sigma rho) (dcomp sigma delta)))
-    by exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) (comp_eq_refl _) Eb
-                (creg_shift _ _ (creg_eval _ _ _ G)) (creg_eval _ _ _ G1) H).
+    by exact (cper_r_eq _ _ _ _ _ _ G1 (creg_eval _ _ _ G1) Eb H).
   split; [exact Hx |].
   apply (csem_motive_scons phi Gamma TBool C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
   exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) Eb Eb

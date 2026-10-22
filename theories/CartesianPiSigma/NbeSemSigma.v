@@ -151,9 +151,9 @@ Theorem csem_fst_beta phi Gamma A B u v :
 Proof.
   intros _ _ (HA & H) _; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
   cbn [tm_subst].
-  exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _)
+  exact (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G)
            (ccof_sym _ _ (ccof_trans _ _ _ (ccof_eval_fst _ _ _ G) (ccof_fst_pair _ _ _ _ G)))
-           (ccof_refl _) (creg_eval _ _ _ G) (creg_eval _ _ _ G') (H _ _ _ _ _ Hs G G' E)).
+           (H _ _ _ _ _ Hs G G' E)).
 Qed.
 
 Theorem csem_snd_beta phi Gamma A B u v :
@@ -163,9 +163,9 @@ Theorem csem_snd_beta phi Gamma A B u v :
 Proof.
   intros _ _ _ (HB & H); split; [exact HB |]; intros delta tau rho tau' rho' Hs G G' E.
   cbn [tm_subst].
-  exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _)
+  exact (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G)
            (ccof_sym _ _ (ccof_trans _ _ _ (ccof_eval_snd _ _ _ G) (ccof_snd_pair _ _ _ _ G)))
-           (ccof_refl _) (creg_eval _ _ _ G) (creg_eval _ _ _ G') (H _ _ _ _ _ Hs G G' E)).
+           (H _ _ _ _ _ Hs G G' E)).
 Qed.
 
 Theorem csem_pair_eta phi Gamma A B t :
@@ -180,14 +180,11 @@ Proof.
   assert (Rd : creg d) by apply creg_eval, G'.
   split; [exact Rc | split; [exact Rd |]].
   split; [| split].
-  - exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _) (ccof_refl _)
-             (ccof_sym _ _ (ccof_trans _ _ _ (ccof_fst_pair _ _ _ _ G') (ccof_eval_fst _ _ _ G')))
-             (creg_fst _ Rc) (creg_fst _ Rd) P1).
+  - exact (cper_r_ccof _ _ _ _ _ _ G (creg_fst _ Rd)
+             (ccof_sym _ _ (ccof_trans _ _ _ (ccof_fst_pair _ _ _ _ G') (ccof_eval_fst _ _ _ G'))) P1).
   - destruct (cper_reg _ _ _ _ _ P1) as (Rf & _).
-    exact (cper_cle _ _ _ _ _ _ _ _ (cereg_ccons _ _ Rf G) (cereg_ccons _ _ Rf G) (cenv_cof_refl _)
-             (ccof_refl _)
-             (ccof_sym _ _ (ccof_trans _ _ _ (ccof_snd_pair _ _ _ _ G') (ccof_eval_snd _ _ _ G')))
-             (creg_snd _ Rc) (creg_snd _ Rd) P2).
+    exact (cper_r_ccof _ _ _ _ _ _ (cereg_ccons _ _ Rf G) (creg_snd _ Rd)
+             (ccof_sym _ _ (ccof_trans _ _ _ (ccof_snd_pair _ _ _ _ G') (ccof_eval_snd _ _ _ G'))) P2).
   - intros d0 xi sigma m A1 B1 rho1 delta1 e [-> | ->] Hd.
     + exact (P3 c xi sigma m A1 B1 rho1 delta1 e (or_introl eq_refl) Hd).
     + exfalso; exact (ceval_pair_ne _ _ _ _ _ _ _ _ _ _ Hd).

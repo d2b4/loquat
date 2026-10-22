@@ -62,12 +62,11 @@ Proof.
       by (destruct b; assumption).
     pose proof (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Hb Hs G G El) as P.
     rewrite tm_subst_dsubst1 in P; unfold tm_dsubst1 in P.
-    refine (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _) (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G))
-      (ccof_refl _) (creg_papp _ _ (creg_eval _ _ _ G)) (creg_eval _ _ _ G) _).
-    refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_refl _)
+    refine (cper_l_ccof _ _ _ _ _ _ G (creg_papp _ _ (creg_eval _ _ _ G))
+      (ccof_sym _ _ (ccof_papp_plam _ _ _ _ G)) _).
+    refine (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ G)
       (comp_eq_eval _ rho rho (dcomp delta (dscons (dend b) dvar)) (dscons (dend b) delta)
-         (ceenv_refl _) _)
-      (comp_eq_refl _) (creg_eval _ _ _ G) (creg_eval _ _ _ G) _);
+         (ceenv_refl _) _) _);
       [destruct b; intros [|n]; reflexivity |].
     refine (cper_csim_r _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G)
       (fun m => eval_dsubst_sim m _ _ _ _) (csim_refl _) _).
@@ -118,12 +117,10 @@ Proof.
       (comp_eq_papp _ _ _ (comp_eq_shift_id _ Rc)) (comp_eq_papp _ _ _ (comp_eq_shift_id _ Rc'))
       (creg_papp _ _ Rc) (creg_papp _ _ Rc') L).
     intros [|n]; [reflexivity | apply (dcomp_id_l delta n)]. }
-  refine (cper_csim _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') (csim_refl _)
-    (fun m => eval_dsubst_sim m u' _ _ _) _).
-  refine (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
+  refine (cper_r_sim _ _ _ _ _ _ G (creg_eval _ _ _ G') (fun m => eval_dsubst_sim m u' _ _ _) _).
+  refine (cper_r_eq _ _ _ _ _ _ G (creg_eval u' rho' (dcomp delta (dscons r dvar)) G')
     (comp_eq_eval u' rho' rho' (dscons (dsubst delta r) delta) _ (ceenv_refl _)
-       (seq_dsubst1 delta r))
-    (creg_eval _ _ _ G) (creg_eval u' rho' (dcomp delta (dscons r dvar)) G') _).
+       (seq_dsubst1 delta r)) _).
   exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _)
     (ccof_sym _ _ (ccof_eval_papp _ _ _ _ G)) (ccof_papp_plam _ _ _ _ G')
     (creg_eval _ _ _ G) (creg_eval _ _ _ G') L1).
@@ -142,9 +139,8 @@ Proof.
     with (plam (papp (tm_subst (dlift tau') (tm_dshift t)) (dvar 0))).
   rewrite tm_subst_dshift; cbn [ty_subst] in P, PT |- *.
   refine (cper_path_of_line _ _ _ _ _ _ _ _ _ _ _ _ _ G PT P (creg_eval _ _ _ G') _).
-  intros sigma r; destruct P as (Rc & _ & L & _).
-  exact (cper_eta_line _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G'
-    (creg_papp _ _ (creg_shift _ _ Rc)) (L sigma r)).
+  intros sigma r; destruct P as (_ & _ & L & _).
+  exact (cper_eta_line _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G' (L sigma r)).
 Qed.
 
 (** * Examples *)

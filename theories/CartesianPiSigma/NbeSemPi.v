@@ -25,9 +25,6 @@ From Loquat.CartesianPiSigma Require Export NbeBeta NbeSemMotive.
 From Loquat.CartesianPiSigma Require Import SubstLaws NbeSemVar.
 Import ListNotations.
 
-Lemma ccof_refl c : ccof c c.
-Proof. split; apply cle_refl. Qed.
-
 (** * The family at an argument *)
 
 Lemma csem_wf_subst1 phi Gamma A B u :
@@ -124,9 +121,7 @@ Proof.
   pose proof (proj2 Ht _ _ _ _ _ Hs Ga G' (csub_per_up_l _ _ _ _ _ _ _ _ _ G G' E Pa)) as P.
   apply (cper_teq _ _ _ _ _ _ _ _ (csem_family_at _ _ _ _ _ _ _ _ _ _ (proj1 Ht) Hu Hs G G' E)).
   cbn [tm_subst]; rewrite tm_subst_subst1, tm_subst1_up.
-  exact (cper_cle _ _ _ _ _ _ _ _ Ga Ga (cenv_cof_refl _)
-           (ccof_sym _ _ (ccof_eval_beta _ _ _ _ G)) (ccof_refl _)
-           (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
+  exact (cper_l_ccof _ _ _ _ _ _ Ga (creg_eval _ _ _ G) (ccof_sym _ _ (ccof_eval_beta _ _ _ _ G)) P).
 Qed.
 
 Theorem csem_lam_eta phi Gamma A B t :
@@ -140,12 +135,9 @@ Proof.
   split; [exact Rf | split; [apply creg_eval, G' |]].
   intros xi sigma a a' Ha.
   set (r := tm_subst tau' t); set (rho1 := cenv_ren xi (cenv_shift sigma rho')).
-  set (f := ceval (tm_subst tau t) rho delta).
   assert (G1 : cereg rho1) by (unfold rho1; cregs).
   assert (Ra' : creg a') by apply (cper_reg _ _ _ _ _ Ha).
   assert (Ga : cereg (ccons a' rho1)) by cregs.
-  assert (Rl : creg (capp (cren xi (comp_shift sigma f)) a))
-    by (apply creg_app; [apply creg_ren, creg_shift, creg_eval, G | apply (cper_reg _ _ _ _ _ Ha)]).
   pose proof (P xi sigma a a' Ha) as Q.
   set (rhoL := ccons a (cenv_ren xi (cenv_shift sigma rho))).
   assert (GL : cereg rhoL) by (unfold rhoL; destruct (cper_reg _ _ _ _ _ Ha); cregs).
@@ -155,23 +147,21 @@ Proof.
   (* The right side: from the shifted λ to the λ under the shifted
      environment, its body, the application of the renamed function to
      the argument, and the function under the shifted environment. *)
-  refine (cper_ext _ rhoL rhoL _ _ _ (capp (ceval (lam w) rho1 (dcomp sigma delta)) a') _ _ GL GL
-            (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
+  refine (cper_r_eq _ _ _ _ (capp (ceval (lam w) rho1 (dcomp sigma delta)) a') _ GL _
             (comp_eq_app _ _ _ _ (comp_eq_sym _ _ (comp_eq_eval_kripke _ xi sigma rho' delta G'))
-               (comp_eq_refl a')) Rl _ _).
+               (comp_eq_refl a')) _).
   { apply creg_app; [apply creg_ren, creg_shift, creg_eval, G' | exact Ra']. }
-  refine (cper_cle _ rhoL rhoL _ _ (capp (ceval (tm_ren S r) (ccons a' rho1) (dcomp sigma delta)) a')
-            _ _ GL GL (cenv_cof_refl _) (ccof_refl _) _ Rl (creg_app _ _ (creg_eval _ _ _ G1) Ra') _).
+  refine (cper_r_ccof _ _ _ _ (capp (ceval (tm_ren S r) (ccons a' rho1) (dcomp sigma delta)) a')
+            _ GL (creg_app _ _ (creg_eval _ _ _ G1) Ra') _ _).
   { eapply ccof_trans;
       [exact (ccof_app _ _ _ _ RF RF Ra' (creg_eval (var 0) _ (dcomp sigma delta) Ga) (ccof_refl _)
                 (ccof_sym _ _ (ccof_var 0 _ _ Ga))) |].
     eapply ccof_trans; [exact (ccof_sym _ _ (ccof_eval_app _ _ _ _ Ga)) |].
     exact (ccof_sym _ _ (ccof_app_lam _ _ _ _ G1 Ra')). }
-  refine (cper_csim _ _ _ _ _ _ _ GL Rl (creg_app _ _ RF Ra') (csim_refl _) _ _).
+  refine (cper_r_sim _ _ _ _ _ _ GL (creg_app _ _ RF Ra') _ _).
   { intros m s; apply (proj1 (proj2 (eval_sim m))); [apply eval_ren_sim | apply vsim_refl]. }
-  exact (cper_ext _ _ _ _ _ _ _ _ _ GL GL (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
-           (comp_eq_app _ _ _ _ (comp_eq_eval_kripke _ xi sigma rho' delta G') (comp_eq_refl a'))
-           Rl (creg_app _ _ (creg_eval _ _ _ G1) Ra') Q).
+  exact (cper_r_eq _ _ _ _ _ _ GL (creg_app _ _ (creg_eval _ _ _ G1) Ra')
+           (comp_eq_app _ _ _ _ (comp_eq_eval_kripke _ xi sigma rho' delta G') (comp_eq_refl a')) Q).
 Qed.
 
 (** * Examples *)

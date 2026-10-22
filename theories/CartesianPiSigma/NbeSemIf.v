@@ -67,11 +67,9 @@ Proof.
   pose proof (H _ _ _ _ _ Hs G G' E) as H1; revert H1; cbn [tm_subst].
   replace (tm_subst tau' t) with t by (destruct Hv as [(-> & _) | (-> & _)]; reflexivity).
   replace (tm_subst tau t) with t by (destruct Hv as [(-> & _) | (-> & _)]; reflexivity).
-  apply (cper_cle _ rho rho); auto using creg_eval.
-  - split; apply cenv_le_refl.
-  - split; apply cle_refl.
-  - apply ccof_if_const; [exact G' |].
-    destruct Hv as [(-> & ->) | (-> & ->)]; [left | right]; split; reflexivity.
+  intros H1; refine (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G') _ H1).
+  apply ccof_if_const; [exact G' |].
+  destruct Hv as [(-> & ->) | (-> & ->)]; [left | right]; split; reflexivity.
 Qed.
 
 Theorem csem_if_true phi Gamma C v1 v2 :

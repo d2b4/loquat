@@ -94,9 +94,8 @@ Theorem csem_split_l phi Gamma A a t b u :
 Proof.
   intros (HA & H) Ha; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
   pose proof (H _ _ _ _ _ Hs G G' E) as P; cbn [tm_subst] in P |- *.
-  exact (cper_cle _ _ _ _ _ _ _ _ G G (cenv_cof_refl _) (ccof_refl _)
-    (ccof_split_l _ _ _ _ _ _ G' (Instances.sat_entails _ _ _ Hs Ha))
-    (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
+  exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G')
+    (ccof_split_l _ _ _ _ _ _ G' (Instances.sat_entails _ _ _ Hs Ha)) P).
 Qed.
 
 Theorem csem_split_eta phi Gamma A a t b :

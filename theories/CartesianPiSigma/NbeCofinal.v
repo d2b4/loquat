@@ -29,11 +29,17 @@ From Loquat.CartesianPiSigma Require Export NbePerExt.
 Definition ccof (c d : comp) : Prop := cle c d /\ cle d c.
 Definition cenv_cof (rho rho' : cenv) : Prop := cenv_le rho rho' /\ cenv_le rho' rho.
 
+Lemma ccof_refl c : ccof c c.
+Proof. split; apply cle_refl. Qed.
+
 Lemma ccof_sym c d : ccof c d -> ccof d c.
 Proof. intros []; split; assumption. Qed.
 
 Lemma cenv_cof_sym rho rho' : cenv_cof rho rho' -> cenv_cof rho' rho.
 Proof. intros []; split; assumption. Qed.
+
+Lemma cenv_cof_refl rho : cenv_cof rho rho.
+Proof. split; apply cenv_le_refl. Qed.
 
 Lemma cenv_mono_reg rho : cereg rho -> cenv_mono rho.
 Proof. intros H k; apply H. Qed.

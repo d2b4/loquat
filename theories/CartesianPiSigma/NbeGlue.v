@@ -105,9 +105,6 @@ Definition cdef_at (A : ty) : Prop := forall rho delta c c',
 
 (** * Agreement of readings and of neutral readings *)
 
-Lemma cenv_cof_refl rho : cenv_cof rho rho.
-Proof. split; apply cenv_le_refl. Qed.
-
 Lemma rcof_env f g :
   rcof f g -> cenv_cof (fun k m => rd_env (f m) k) (fun k m => rd_env (g m) k).
 Proof.
