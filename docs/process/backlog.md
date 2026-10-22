@@ -200,3 +200,20 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
   CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
   its shift; the converse is `entails_unshift`.
+- 2026-10-22: plan for C2's Norm, split into parts that each leave
+  `make verify` green, following C1c's route (Huber's computability
+  of open terms at every substitution of dimensions, judged under no
+  cofibration hypotheses; Glue types as Huber's rules Gl-C and Gl-E,
+  arXiv 1607.04156v2, p. 7). Left: (n2) normal and neutral forms
+  with Glue, and the computability predicates of open terms; (n3)
+  reflection and reification; (n4) functionality, computable
+  substitutions and `if`; (n5) judgments at a unifier and normal
+  systems; (n6) the premises of `com` and the typing of the Kan
+  equations, `com_glue` among them; (n7) computability of `com` at
+  `bool`, path, Σ and Π types; (n8) of `glue`, `unglue` and `com` at
+  Glue types; (n9) presupposition, whose conversion of a path type
+  under hypotheses needs an inversion that `Injectivity.v` gives only
+  under cofibrations with the disjunction property (faces of the
+  hypotheses' normal form may supply it), and a
+  type equal to a computable type; (n10) the fundamental lemma and
+  normalization, at the identity and by normal trees.

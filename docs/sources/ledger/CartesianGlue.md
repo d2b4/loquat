@@ -31,6 +31,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
 | `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3); Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
+| `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed |
+| `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7); C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
