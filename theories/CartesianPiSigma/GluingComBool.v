@@ -138,9 +138,6 @@ End Stage.
 
 (** * The tube of a glued substitution *)
 
-Lemma erel_venv_id rho : erel rho rho -> erel (venv dvar rho) rho.
-Proof. intros H k s s' Hs; apply H, Hs. Qed.
-
 (** A glued substitution, under the direction of composition and at a
     stage [θ] where the cofibration [α] holds, glues the tube's
     context. *)

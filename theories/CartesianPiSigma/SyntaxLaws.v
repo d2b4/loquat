@@ -14,11 +14,13 @@
     JFP 1991).
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.Syntax, LibRen.Renamings, Stdlib.
+    Dependencies: CartesianPiSigma.Syntax, LibRen.Renamings,
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Loquat.CartesianPiSigma Require Export Syntax.
+From Loquat.CartesianInterval Require Import Stages.
 
 Scheme ty_mut := Induction for ty Sort Prop
   with tm_mut := Induction for tm Sort Prop.
@@ -153,3 +155,9 @@ Proof. symmetry; apply ty_dsubst_ren. Qed.
 
 Lemma tm_ren_dshift xi t : tm_ren xi (tm_dshift t) = tm_dshift (tm_ren xi t).
 Proof. symmetry; apply tm_dsubst_ren. Qed.
+
+(** Two renamings and substitutions of dimensions, one after the other. *)
+Lemma inst_inst xi' zeta'' xi zeta' (t : tm) :
+  tm_ren xi' (tm_dsubst zeta'' (tm_ren xi (tm_dsubst zeta' t)))
+  = tm_ren (fun n => xi' (xi n)) (tm_dsubst (dcomp zeta'' zeta') t).
+Proof. rewrite tm_dsubst_ren, tm_ren_comp, tm_dsubst_comp; reflexivity. Qed.

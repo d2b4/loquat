@@ -61,14 +61,6 @@ Fixpoint gkv (phi : list cof) (Gamma : list ty) (A : ty) (Delta : list ty)
 
 (** * Pointwise equal substitutions *)
 
-Lemma map_csubst_ext zeta zeta' phi :
-  (forall n, zeta n = zeta' n) -> map (csubst zeta) phi = map (csubst zeta') phi.
-Proof. intros H; apply map_ext; intros c; apply csubst_ext, H. Qed.
-
-Lemma scons_ext (u : tm) sigma sigma' :
-  (forall n, sigma n = sigma' n) -> forall n, scons u sigma n = scons u sigma' n.
-Proof. intros H [| n]; [reflexivity | apply H]. Qed.
-
 Theorem gkv_ext A : forall phi Gamma Delta zeta zeta' sigma sigma',
   (forall n, zeta n = zeta' n) -> (forall n, sigma n = sigma' n) ->
   gkv phi Gamma A Delta zeta sigma -> gkv phi Gamma A Delta zeta' sigma'.
@@ -93,29 +85,6 @@ Proof.
 Qed.
 
 (** * Renaming and substitution of dimensions *)
-
-Lemma map_csubst_comp zeta' zeta phi :
-  map (csubst zeta') (map (csubst zeta) phi) = map (csubst (dcomp zeta' zeta)) phi.
-Proof. rewrite map_map; apply map_ext; intros c; apply csubst_comp. Qed.
-
-(** An instance renamed and substituted is an instance. *)
-Lemma ty_inst_comp xi zeta' sigma zeta A :
-  ty_ren xi (ty_dsubst zeta' (ty_subst sigma (ty_dsubst zeta A)))
-  = ty_subst (fun n => tm_ren xi (tm_dsubst zeta' (sigma n))) (ty_dsubst (dcomp zeta' zeta) A).
-Proof. rewrite ty_dsubst_subst, ty_ren_subst, ty_dsubst_comp; reflexivity. Qed.
-
-Lemma tm_inst_comp xi zeta' sigma zeta t :
-  tm_ren xi (tm_dsubst zeta' (tm_subst sigma (tm_dsubst zeta t)))
-  = tm_subst (fun n => tm_ren xi (tm_dsubst zeta' (sigma n))) (tm_dsubst (dcomp zeta' zeta) t).
-Proof.
-  rewrite (proj2 dsubst_subst_all), (proj2 ren_subst_all), tm_dsubst_comp; reflexivity.
-Qed.
-
-(** Two renamings and substitutions of dimensions, one after the other. *)
-Lemma inst_inst xi' zeta'' xi zeta' (t : tm) :
-  tm_ren xi' (tm_dsubst zeta'' (tm_ren xi (tm_dsubst zeta' t)))
-  = tm_ren (fun n => xi' (xi n)) (tm_dsubst (dcomp zeta'' zeta') t).
-Proof. rewrite tm_dsubst_ren, tm_ren_comp, tm_dsubst_comp; reflexivity. Qed.
 
 Theorem gkv_kripke A : forall phi Gamma Delta zeta sigma,
   gkv phi Gamma A Delta zeta sigma ->

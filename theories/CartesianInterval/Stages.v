@@ -8,13 +8,15 @@
     FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v,
     Similarity.v, NbeKanPathLaws.v, NbeComStage.v, NbeKanFill.v,
     NbeKanPiLaws.v, NbeKanPath.v and NbeKanLine.v, and C1b's NbeEnv.v, EvalSubst.v
-    and NbeComNatural.v, for C1b, C1b-SNe and C1c.
+    and NbeComNatural.v, and the laws of lists of cofibrations under
+    stages from C1c's GluingValid.v, for C1b, C1b-SNe and C1c.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Syntax.
+    Dependencies: CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 
+From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Export Syntax.
 
 (** * Stages and their composition *)
@@ -121,6 +123,16 @@ Proof.
 Qed.
 
 (** * Further equalities of composed stages *)
+
+(** Lists of cofibrations under pointwise equal and composed
+    substitutions of dimensions. *)
+Lemma map_csubst_ext zeta zeta' phi :
+  (forall n, zeta n = zeta' n) -> map (csubst zeta) phi = map (csubst zeta') phi.
+Proof. intros H; apply map_ext; intros c; apply csubst_ext, H. Qed.
+
+Lemma map_csubst_comp zeta' zeta phi :
+  map (csubst zeta') (map (csubst zeta) phi) = map (csubst (dcomp zeta' zeta)) phi.
+Proof. rewrite map_map; apply map_ext; intros c; apply csubst_comp. Qed.
 
 Lemma dcomp_subst_seq sigma sigma' delta tau :
   seq sigma sigma' ->

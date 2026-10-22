@@ -553,18 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's `GluingValid.v` holds laws that mention no gluing: the
-  interval's `map_csubst_ext` and `map_csubst_comp` (lists of
-  cofibrations under pointwise equal and composed substitutions of
-  dimensions; CartesianInterval's `Stability.v`, beside
-  `cshift_ctx_dsubst`, has 214 lines), and C1c's `scons_ext`,
-  `ty_inst_comp`, `tm_inst_comp` and `inst_inst` (laws of renaming and
-  the two substitutions; `SubstLaws.v`, or `RenLaws.v` if
-  `SubstLaws.v`'s 225 lines would pass 250). `GluingComBool.v`'s
-  `erel_venv_id` is a law of `StageLaws.v`'s `erel`, beside
-  `erel_venv`. Fixing it keeps those laws where (g6)'s fundamental
-  lemma and C1c's other files find them without importing the gluing.
-  The fix moves the seven lemmas, changing no statement, and greps the
-  gluing files of C1c for other laws of `csubst` lists or of
-  substitutions that the moves make redundant.

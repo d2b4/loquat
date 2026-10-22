@@ -16,8 +16,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.13 (p. 451); σ-calculus; C1b's `Syntax.v` |
 | `CartesianPiSigma/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.13 (p. 451); C1b's `Typing.v` [1] |
 | `CartesianPiSigma/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.7–2.10 |
-| `CartesianPiSigma/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1b's `SyntaxLaws.v` |
-| `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v` |
+| `CartesianPiSigma/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1b's `SyntaxLaws.v`; `inst_inst` moved from `GluingValid.v` |
+| `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v`; `scons_ext`, `ty_inst_comp` and `tm_inst_comp` moved from `GluingValid.v` |
 | `CartesianPiSigma/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1b's `SyntaxDimLaws.v`, the part on contexts |
 | `CartesianPiSigma/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1b's `Induction.v` |
 | `CartesianPiSigma/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1b's `CofStability.v` |
@@ -89,7 +89,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ReadingLaws.v` | written | C1b's `ReadingLaws.v`; C1c's `Fuel.v` |
 | `CartesianPiSigma/EvalRen.v` | written | C1b's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21); C1c's `Fuel.v` |
 | `CartesianPiSigma/RenLaws.v` | written | C1b's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21); split from C1c's `EvalRen.v` |
-| `CartesianPiSigma/StageLaws.v` | written | C1b's `StageLaws.v`; C1c's `ReadingLaws.v` and `EvalRen.v` |
+| `CartesianPiSigma/StageLaws.v` | written | C1b's `StageLaws.v`; C1c's `ReadingLaws.v` and `EvalRen.v`; `erel_venv_id` moved from `GluingComBool.v` |
 | `CartesianPiSigma/EvalStageExt.v` | written | C1b's `EvalLaws.v`; C1c's `Evaluation.v` and `Fuel.v` |
 | `CartesianPiSigma/EvalStage.v` | written | C1b's `EvalLaws.v` and `EvalStage.v`; C1c's `EvalStageExt.v` |
 | `CartesianPiSigma/Similarity.v` | written | C1b's `EvalSubst.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8); C1c's `FuelOrder.v` |

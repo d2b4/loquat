@@ -128,6 +128,9 @@ Lemma erel_venv rho rho' sigma sigma' :
   erel rho rho' -> seq sigma sigma' -> erel (venv sigma rho) (venv sigma' rho').
 Proof. intros H Hs k; apply vrel_shift; [apply H | exact Hs]. Qed.
 
+Lemma erel_venv_id rho : erel rho rho -> erel (venv dvar rho) rho.
+Proof. intros H k s s' Hs; apply H, Hs. Qed.
+
 Lemma erel_econs v v' rho rho' :
   vrel v v' -> erel rho rho' -> erel (econs v rho) (econs v' rho').
 Proof. intros Hv H [| k]; simpl; auto. Qed.
