@@ -556,6 +556,10 @@ Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_fst_beta.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_snd_beta.
 Print Assumptions Loquat.CartesianPiSigma.NbeSemSigma.csem_pair_eta.
 
-From Loquat.CartesianPiSigma Require NbeFundamental.
+From Loquat.CartesianPiSigma Require NbeFundamental NbeCompleteness.
 
 Print Assumptions Loquat.CartesianPiSigma.NbeFundamental.cfundamental.
+Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm_ty.

@@ -14,7 +14,7 @@
     (CartesianPaths), whose typing yields [split_coh] and [com_coh], and
     Hu, Jang and Pientka, Normalization by evaluation for modal
     dependent type theory, JFP 33, 2023, §6.4, Theorem 6.7
-    (fundamental), p. 29, as C1b's file cites it.
+    (fundamental), p. 29, published version.
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeValid, CartesianPiSigma.NbeSemForm,

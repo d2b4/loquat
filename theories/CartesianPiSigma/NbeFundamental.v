@@ -11,7 +11,7 @@
     Source: Written here, following C1b's NbeFundamental.v
     (CartesianPaths), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §6.4,
-    Theorem 6.7 (fundamental), p. 29, as C1b's file cites it.
+    Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeFundMotive, CartesianPiSigma.NbeSemVar,

@@ -294,8 +294,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   absurd and split hypotheses, symmetry, transitivity and formation,
   with `ckva` (absurd hypotheses or `ckv`) for equalities of types;
   (r10b, 2026-10-22) `NbeFundMotive.v` the motives and
-  `NbeFundamental.v` the fundamental lemma (`cfundamental`); left:
-  (r10c) completeness, then soundness and the decision. The semantic
+  `NbeFundamental.v` the fundamental lemma (`cfundamental`); (r10c,
+  2026-10-22) `NbeCompleteness.v` completeness of normalization
+  without cofibration hypotheses; left: soundness by gluing, as C1b's
+  `Gluing*.v`, and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
@@ -340,3 +342,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   cap, and coq-lsp ran out of memory on the file. Give the target
   explicitly, or rewrite the goal with `eapply` and solve the `creg`
   goal after the `comp_eq` goal has fixed it.
+- 2026-10-22: pitfall. In C1c, `destruct` of a `ckv` hypothesis at a
+  constructor (`ckv phi Gamma (TPi A B) (TPi A' B')`) leaves its
+  components as unfolded `fix` terms, which `match goal` patterns on
+  `ckv _ _ _ _` do not see; take them with `ckv_pi_inv`,
+  `ckv_sigma_inv` or `ckv_path_inv` (NbeFundMotive.v), and a
+  composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
+  CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
+  its shift; the converse is `entails_unshift`.
