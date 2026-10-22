@@ -1,13 +1,13 @@
 (** C1c's gluing relation (Gluing.v) under similarity of readings
-    (Similarity.v), and the glued judgments of terms
-    (GluingSemantic.v) closed under substitution of dimensions. A term
-    glued to a reading is glued to every reading similar to it, either
-    way, since application, path application and the projections
-    preserve similarity and similar readings have the same normal form.
-    The value of a term substituted by [σ] is similar to the term's
-    value at the stage composed with [σ] (EvalSimilar.v), and a glued
+    (Similarity.v), and the glued judgments of terms (GluingSemantic.v)
+    closed under substitution of dimensions and renaming. A term glued
+    to a reading is glued to every reading similar to it, either way,
+    since application, path application and the projections preserve
+    similarity and similar readings have the same normal form. The
+    value of a term substituted by [σ] is similar to the term's value
+    at the stage composed with [σ] (EvalSimilar.v), and a glued
     substitution of a context substituted by [σ] glues the context at
-    that stage.
+    that stage; and so for renaming.
 
     Source: Written here, toward Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.5
@@ -85,4 +85,27 @@ Proof.
   pose proof (H _ _ _ _ (glue_env_unsubst _ _ _ _ _ _ _ Hg) n) as G.
   rewrite shape_of_dsubst, ty_dsubst_comp, tm_dsubst_comp.
   exact (glue_sim _ _ _ _ _ _ (eval_dsubst_sim n t sigma rho delta) G).
+Qed.
+
+(** * Renaming *)
+
+(** A glued substitution of a context renamed by [ξ] glues the
+    context read through [ξ]. *)
+Lemma glue_env_unren xi phi Gamma Gamma' Delta tau rho delta :
+  glue_env phi Gamma' Delta tau rho delta -> ren_ok xi Gamma Gamma' ->
+  glue_env phi Gamma Delta (fun n => tau (xi n)) (fun n => rho (xi n)) delta.
+Proof.
+  intros (Hs & HD & Hr & H) Hxi; split; [exact Hs | split; [exact HD | split; [intros k; apply Hr |]]].
+  intros n A HA; pose proof (H _ _ (Hxi n A HA)) as G.
+  rewrite shape_of_ren, ty_dsubst_ren, ty_subst_ren in G; exact G.
+Qed.
+
+Theorem glued_has_ty_ren xi phi Gamma Gamma' t A :
+  glued_has_ty phi Gamma t A -> ren_ok xi Gamma Gamma' ->
+  glued_has_ty phi Gamma' (tm_ren xi t) (ty_ren xi A).
+Proof.
+  intros H Hxi Delta tau rho delta Hg n.
+  pose proof (H _ _ _ _ (glue_env_unren _ _ _ _ _ _ _ _ Hg Hxi) n) as G.
+  rewrite shape_of_ren, ty_dsubst_ren, ty_subst_ren, tm_dsubst_ren, tm_subst_ren.
+  exact (glue_sim _ _ _ _ _ _ (eval_ren_sim n t xi rho delta) G).
 Qed.

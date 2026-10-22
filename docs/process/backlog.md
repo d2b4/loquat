@@ -353,7 +353,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   judgments of terms are closed under renaming by `EvalSimilar.v`'s
   `eval_ren_sim`, as under dimensions); the family's instance
   `B[F/x]` is then the
-  family at `F · id`, with no substitution lemma of evaluation. The clauses at Π
+  family at `F · id`, with no substitution lemma of evaluation.
+  (g5b-2, 2026-10-22) `GluingSim.v` the glued judgments of terms
+  closed under renaming, and `GluingValid.v` the validity (`gkv`, at a
+  substitution of dimensions `ζ` and a syntactic substitution `σ`),
+  invariant under pointwise equal substitutions (`gkv_ext`) and closed
+  under renaming and substitution of dimensions (`gkv_kripke`). Next,
+  (g5c): `T_com` at path lines, with the line `A[ζ][σ]` and `gkv` as
+  premises, so that the induction on the line's size can use the
+  family at `F · σ`. The clauses at Π
   and Σ ask their arguments to
   be regular (`vrel x x`), since a family's glued type extends a
   regular environment by the argument. The semantic
