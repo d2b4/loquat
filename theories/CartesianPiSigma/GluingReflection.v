@@ -4,7 +4,9 @@
     value equals the value's readback at the closure, whenever the
     readback is defined. The two are proved together, by induction on
     the shape: reflection at Π reads back its argument, and reification
-    at Π reflects the bound variable.
+    at Π reflects the bound variable. A glued type equals its readback,
+    whenever defined, by reflection of the bound variable at Π and Σ
+    and reification of the endpoints at path types.
 
     Source: Written here, following C1b's GluingReflection.v
     (CartesianPaths), whose [rglue_reflect], [glue_reflect] and
@@ -171,3 +173,54 @@ Corollary glue_reify s Delta T A rho delta u v n t :
   glue_ty s Delta T A rho delta -> glue s Delta T u v -> vrel v v ->
   readback n A rho delta v = Some t -> tm_eq [] Delta u t T.
 Proof. exact (proj2 (glue_reflect_reify s) Delta T A rho delta u v n t). Qed.
+
+(** * Reification of types *)
+
+(** A glued type's readback is equal to it: at Π and Σ the family is
+    read back under its domain's variable reflected, which is glued. *)
+Theorem glue_reify_ty s : forall Delta T A rho delta n T',
+  glue_ty s Delta T A rho delta -> readback_ty n A rho delta = Some T' -> ty_eq [] Delta T T'.
+Proof.
+  induction s as [| s1 IH1 s2 IH2 | s1 IH1 s2 IH2 | s1 IH1];
+    intros Delta T A rho delta n T' G Hr;
+    pose proof (glue_ty_base _ _ _ _ _ _ G) as G0;
+    destruct T as [| T1 T2 | T1 T2 | T1 t0 t1], A as [| A1 A2 | A1 A2 | A1 a0 a1];
+    destruct G0 as [HT G0]; try contradiction;
+    destruct n as [| m]; simpl in Hr; try discriminate.
+  (* bool *)
+  1: injection Hr as <-; exact (TE_refl _ _ _ HT).
+  (* Π and Σ *)
+  1, 2: destruct (readback_ty m A1 rho delta) as [A1' |] eqn:E1; [| discriminate];
+    destruct (readback_ty m A2 _ delta) as [A2' |] eqn:E2; [| discriminate];
+    injection Hr as <-;
+    pose proof (glue_ty_wf_ctx _ _ _ _ _ _ G) as HD.
+  1: pose proof (glue_ty_dom0 true _ _ _ _ _ _ _ _ _ G) as GD.
+  2: pose proof (glue_ty_dom0 false _ _ _ _ _ _ _ _ _ G) as GD.
+  1, 2: pose proof (rglue_ty_wf _ _ _ _ _ _ (glue_ty_base _ _ _ _ _ _ GD)) as HT1;
+    pose proof (C_cons _ _ _ HD HT1) as HD';
+    pose proof (vrel_reflect A1 _ _ delta delta (var 0) (erel_renv S _ _ (proj1 G)) (seq_refl _))
+      as Hxr.
+  1: pose proof (glue_ty_dom true _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_shift _ _) HD') as GS.
+  2: pose proof (glue_ty_dom false _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_shift _ _) HD') as GS.
+  1, 2: pose proof (glue_reflect _ _ _ _ _ _ (var 0) GS
+      (T_var _ _ _ _ HD' (in_here _ _))) as Hx.
+  1: pose proof (glue_ty_fam true _ _ _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_shift _ _) HD' Hxr Hx) as GF.
+  2: pose proof (glue_ty_fam false _ _ _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_shift _ _) HD' Hxr Hx) as GF.
+  1, 2: rewrite ty_subst1_var0_shift in GF.
+  1: apply TE_pi.
+  4: apply TE_sigma.
+  1, 4: exact HT1.
+  1, 3: exact (IH1 _ _ _ _ _ _ _ GD E1).
+  1, 2: exact (IH2 _ _ _ _ _ _ _ GF E2).
+  (* paths *)
+  destruct (readback_ty m A1 _ _) as [A1' |] eqn:E1; [| discriminate].
+  destruct (readback m A1 rho (dscons d0 delta) _) as [u0 |] eqn:E2; [| discriminate].
+  destruct (readback m A1 rho (dscons d1 delta) _) as [u1 |] eqn:E3; [| discriminate].
+  injection Hr as <-.
+  destruct (glue_ty_ends _ _ _ _ _ _ _ _ _ _ G) as [H0 H1].
+  pose proof (fun a => proj1 (eval_vrel m) a rho rho delta delta (proj1 G) (seq_refl _)) as Hv.
+  apply TE_path.
+  - exact (IH1 _ _ _ _ _ _ _ (glue_ty_line _ _ _ _ _ _ _ _ _ _ G) E1).
+  - exact (glue_reify _ _ _ _ _ _ _ _ _ _ (glue_ty_at _ _ _ _ _ _ _ _ _ _ d0 G) (H0 m) (Hv _) E2).
+  - exact (glue_reify _ _ _ _ _ _ _ _ _ _ (glue_ty_at _ _ _ _ _ _ _ _ _ _ d1 G) (H1 m) (Hv _) E3).
+Qed.
