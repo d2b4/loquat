@@ -339,8 +339,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the circle for its compositions, landed 2026-10-22; (b3b) the Kan
   operation at Glue types and the induction on types
   (`OpenInstances.v` to `OpenKanGlue.v`), whose induction takes the
-  circle's case, landed 2026-10-22. Left: (c) the fundamental lemma
-  and normalization (`OpenIf.v` to `NormalTrees.v`).
+  circle's case, landed 2026-10-22; (c1) the circle's computability
+  made inductive and the computability of `ind` (`OpenS1ind.v`),
+  landed 2026-10-22. Left: (c2) the fundamental lemma and
+  normalization (`OpenIf.v` to `NormalTrees.v`), with the circle's
+  rules.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems

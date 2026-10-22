@@ -476,7 +476,11 @@ batch adapts code.
   its argument has no counterpart, since here coercion is `com` with
   the empty tube. Its Safe is for Huber's typed weak-head reduction
   with C2's rules, where `ind` reduces by Sterling and Angiuli's
-  equations and `base`, `loop` and their `fhcom` are values.
+  equations and `base`, `loop` and their `fhcom` are values. Its
+  computability at the circle is inductive, as their `[S1]` (Fig. 10,
+  p. 21), so that `ind` is computable by induction on it (decided
+  2026-10-22 by the batch that proved it; why in
+  `OpenComputability.v`'s header).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

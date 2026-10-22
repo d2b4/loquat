@@ -256,7 +256,5 @@ Proof.
         apply TE_glue; [exact HwG' | exact H1 | exact H2 | now apply TE_refl | exact H3
           | now apply TE_refl].
   - rewrite ocomp_s1 in *; destruct Hu as [_ Hu]; split; [exact Hv |]; intros rho.
-    destruct (Hu rho) as (w & Hw & Huw); exists w; split; [exact Hw |].
-    apply E_trans with (tm_dsubst rho u); [| exact Huw].
-    apply E_sym; exact (tm_eq_dsubst rho _ _ _ _ Huv).
+    exact (s1v_tm_eq _ _ _ (tm_eq_dsubst rho _ _ _ _ Huv) (Hu rho)).
 Qed.

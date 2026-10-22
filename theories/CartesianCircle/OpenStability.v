@@ -79,6 +79,39 @@ Qed.
 
 (** * Typed renaming *)
 
+Lemma kan_ok_ren_s1 xi Gamma Delta r r' a T b :
+  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> kan_ok [] Gamma TS1 r r' a T b ->
+  kan_ok [] Delta TS1 r r' a (tm_ren xi T) (tm_ren xi b).
+Proof.
+  intros Hxi HD (_ & HT & Hb & HTb); pose proof (wf_ctx_dshift _ _ HD) as HDs.
+  split; [| split; [| split]].
+  - now apply W_s1.
+  - exact (has_ty_ren _ _ _ _ _ _ (ren_ok_dshift _ _ _ Hxi) (wf_ctx_cof_weaken _ _ _ HDs) HT).
+  - exact (has_ty_ren _ _ _ _ _ _ Hxi HD Hb).
+  - rewrite <- tm_ren_dsubst1.
+    exact (tm_eq_ren _ _ _ _ _ _ _ Hxi (wf_ctx_cof_weaken _ _ _ HD) HTb).
+Qed.
+
+Lemma s1v_ren Gamma u :
+  s1v Gamma u -> forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
+  s1v Delta (tm_ren xi u).
+Proof.
+  induction 1 as [Gamma u H | Gamma u i H | Gamma u e He H
+    | Gamma u r r' a T b Hr Ha HT Hb Hk H HTs IHT Hbs IHb]; intros xi Delta Hxi HD;
+    pose proof (tm_eq_ren _ _ _ _ _ _ _ Hxi HD H) as H'; cbn [tm_ren ty_ren] in H'.
+  - now apply s1v_base.
+  - now apply (s1v_loop _ _ i).
+  - apply (s1v_ne _ _ (tm_ren xi e)); [now apply ne_ren | exact H'].
+  - apply (s1v_fhcom _ _ r r' a (tm_ren xi T) (tm_ren xi b));
+      [exact Hr | exact Ha | now apply normal_ren | now apply nf_ren
+      | exact (kan_ok_ren_s1 _ _ _ _ _ _ _ _ Hxi HD Hk) | exact H' | |].
+    + intros rho Hrho; rewrite tm_dsubst_ren; apply IHT; [exact Hrho | |].
+      * exact (ren_ok_dsubst _ _ _ _ (ren_ok_dshift _ _ _ Hxi)).
+      * exact (wf_ctx_dsubst _ _ (wf_ctx_dshift _ _ HD)).
+    + intros rho; rewrite tm_dsubst_ren; apply IHb;
+        [exact (ren_ok_dsubst _ _ _ _ Hxi) | exact (wf_ctx_dsubst _ _ HD)].
+Qed.
+
 Theorem ocomp_ren xi Gamma Delta A u :
   ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
   ocomp Gamma A u -> ocomp Delta (ty_ren xi A) (tm_ren xi u).
@@ -116,9 +149,8 @@ Proof.
       rewrite tm_dsubst_ren, tm_ren_comp, !ty_ren_dsubst_ren in *.
       exact (HB _ _ _ (ren_ok_comp _ _ _ _ _ (ren_ok_dsubst rho _ _ _ Hxi) Hz) HT' Ha a' f' Hf).
   - rewrite ocomp_s1 in *; destruct Hu' as [_ H]; split; [exact Hs |].
-    intros rho; destruct (H rho) as (v & Hv & Huv).
-    exists (tm_ren xi v); split; [now apply nf_ren |]; rewrite tm_dsubst_ren.
-    exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_dsubst rho _ _ _ Hxi) (wf_ctx_dsubst rho _ HD) Huv).
+    intros rho; rewrite tm_dsubst_ren.
+    exact (s1v_ren _ _ (H rho) _ _ (ren_ok_dsubst rho _ _ _ Hxi) (wf_ctx_dsubst rho _ HD)).
 Qed.
 
 Lemma ocompfam_ren xi Gamma Delta A B :

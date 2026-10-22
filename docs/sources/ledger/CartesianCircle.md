@@ -72,3 +72,4 @@ published version). No code is adapted.
 | `CartesianCircle/OpenFiber.v` | written | C2's `OpenFiber.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (pp. 7–8) |
 | `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianCircle/OpenKanGlue.v` | written | C2's `OpenKanGlue.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 |
+| `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Fig. 11 (p. 21); C2's `OpenIf.v` |

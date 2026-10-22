@@ -1,8 +1,8 @@
 (** Computability predicates for normalization of C3, for open terms
-    judged under no cofibration hypotheses: C2's, and at the circle, as
-    at [bool], a term is computable when it is typed and, after every
-    substitution of dimensions, equal to a normal form. Computability
-    of types is in OpenTypes.v.
+    judged under no cofibration hypotheses: C2's, and at the circle a
+    term is computable when it is typed and, after every substitution
+    of dimensions, [s1v], which gives a normal form there, as the clause
+    at [bool] asks. Computability of types is in OpenTypes.v.
 
     Source: Written here, following C2's OpenComputability.v
     (CartesianGlue), whose predicates these restate for C3's
@@ -11,16 +11,21 @@
     Sterling and Angiuli (Normalization for Cubical Type Theory, LICS
     2021, arXiv 2101.11479v2, Fig. 10, p. 21) define the circle's
     computability as a quotient-inductive type of [base], [loop],
-    their [fhcom] and [lift]; here, as at [bool], the clause asks only
-    for a normal form at each stage, whose structure NormalForms.v
-    gives.
+    their [fhcom] and [lift]; here it is the inductive [s1v], one
+    stage at a time: a term equal to [base], to [loop] at a variable,
+    to a neutral form, or to a normal [fhcom] whose tube, where its
+    cofibration holds, and cap are [s1v] at every stage. So each stage
+    has a normal form, as at [bool], and the eliminator [ind] is
+    computable by induction on [s1v] (OpenS1ind.v), which a clause
+    asking only for normal forms would not give.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.NormalForms, Stdlib.
+    Dependencies: CartesianCircle.NormalForms, CartesianCircle.KanTyping,
+    Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianCircle Require Export NormalForms.
+From Loquat.CartesianCircle Require Export NormalForms KanTyping.
 Import ListNotations.
 
 (** A renaming after a substitution of dimensions after a renaming. *)
@@ -33,6 +38,45 @@ Lemma ty_ren_dsubst_ren_up xi zeta rho A :
   ty_ren (up_ren xi) (ty_dsubst rho (ty_ren (up_ren zeta) A))
   = ty_ren (up_ren (fun n => xi (zeta n))) (ty_dsubst rho A).
 Proof. rewrite ty_ren_dsubst_ren; apply ty_ren_ext, up_ren_comp. Qed.
+
+(** * The circle at one stage *)
+
+(** [s1v Γ u]: at the stage [Γ], [u] is equal to [base], to [loop] at a
+    variable, to a neutral form, or to a normal [fhcom] whose tube where
+    its cofibration holds and whose cap are [s1v] at every stage. *)
+Inductive s1v : list ty -> tm -> Prop :=
+| s1v_base Gamma u : tm_eq [] Gamma u tbase TS1 -> s1v Gamma u
+| s1v_loop Gamma u i : tm_eq [] Gamma u (tloop (dvar i)) TS1 -> s1v Gamma u
+| s1v_ne Gamma u e : ne e -> tm_eq [] Gamma u e TS1 -> s1v Gamma u
+| s1v_fhcom Gamma u r r' a T b :
+    r <> r' -> ~ entails [] a ->
+    nf_sys SS1 (Normal.nf (cshift a)) T -> nf_tm SS1 b ->
+    kan_ok [] Gamma TS1 r r' a T b ->
+    tm_eq [] Gamma u (com TS1 r r' a T b) TS1 ->
+    (forall rho, entails [] (csubst rho (cshift a)) ->
+       s1v (dctx rho (dshift_ctx Gamma)) (tm_dsubst rho T)) ->
+    (forall rho, s1v (dctx rho Gamma) (tm_dsubst rho b)) ->
+    s1v Gamma u.
+
+Lemma s1v_nf Gamma u : s1v Gamma u -> exists v, nf_tm SS1 v /\ tm_eq [] Gamma u v TS1.
+Proof.
+  intros [? ? H | ? ? i H | ? ? e He H | ? ? r r' a T b Hr Ha HT Hb _ H _ _].
+  - exists tbase; split; [apply nf_base | exact H].
+  - exists (tloop (dvar i)); split; [apply nf_loop | exact H].
+  - exists e; split; [now apply nf_ne_s1 | exact H].
+  - exists (com TS1 r r' a T b); split; [now apply nf_fhcom | exact H].
+Qed.
+
+Lemma s1v_tm_eq Gamma u u' : tm_eq [] Gamma u u' TS1 -> s1v Gamma u -> s1v Gamma u'.
+Proof.
+  intros E Hu; revert E;
+    destruct Hu as [? ? H | ? ? i H | ? ? e He H | ? ? r r' a T b Hr Ha HT Hb Hk H HTs Hbs];
+    intros E; pose proof (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ E) H) as H'.
+  - now apply s1v_base.
+  - now apply (s1v_loop _ _ i).
+  - now apply (s1v_ne _ _ e).
+  - now apply (s1v_fhcom _ _ r r' a T b).
+Qed.
 
 (** * The predicates *)
 
@@ -80,9 +124,7 @@ Fixpoint ocompn (n : nat) (Gamma : list ty) (A : ty) (u : tm) : Prop :=
              (tm_ren xi (tm_dsubst rho f)) (ty_ren xi (ty_dsubst rho B)) a' f' ->
            ocompn n Delta (ty_ren xi (ty_dsubst rho B))
              (unglue a' f' (tm_ren xi (tm_dsubst rho u))))
-      | TS1 =>
-          forall rho, exists v,
-            nf_tm SS1 v /\ tm_eq [] (dctx rho Gamma) (tm_dsubst rho u) v TS1
+      | TS1 => forall rho, s1v (dctx rho Gamma) (tm_dsubst rho u)
       end
   end.
 
@@ -138,9 +180,7 @@ Proof. reflexivity. Qed.
 
 Lemma ocomp_s1 Gamma u :
   ocomp Gamma TS1 u <->
-  has_ty [] Gamma u TS1 /\
-  forall rho, exists v,
-    nf_tm SS1 v /\ tm_eq [] (dctx rho Gamma) (tm_dsubst rho u) v TS1.
+  has_ty [] Gamma u TS1 /\ forall rho, s1v (dctx rho Gamma) (tm_dsubst rho u).
 Proof. reflexivity. Qed.
 
 Lemma ocomp_pi Gamma A B u :
@@ -225,12 +265,12 @@ Proof.
   rewrite dctx_id, tm_dsubst_id in Huv; now exists v.
 Qed.
 
+Lemma ocomp_s1_v Gamma u : ocomp Gamma TS1 u -> s1v Gamma u.
+Proof. intros [_ H]; specialize (H dvar); now rewrite dctx_id, tm_dsubst_id in H. Qed.
+
 Lemma ocomp_s1_nf Gamma u :
   ocomp Gamma TS1 u -> exists v, nf_tm SS1 v /\ tm_eq [] Gamma u v TS1.
-Proof.
-  intros [_ H]; destruct (H dvar) as (v & Hv & Huv).
-  rewrite dctx_id, tm_dsubst_id in Huv; now exists v.
-Qed.
+Proof. intros H; exact (s1v_nf _ _ (ocomp_s1_v _ _ H)). Qed.
 
 Lemma ocomp_app Gamma Delta A B u xi a :
   ocomp Gamma (TPi A B) u -> ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
@@ -278,16 +318,20 @@ Proof.
   intros rho; exists ttrue; split; [constructor | repeat constructor].
 Qed.
 
-(** [loop] at a variable is computable: at a stage that sends the
-    variable to another, it is normal, and at one that sends it to an
-    endpoint, it is equal to [base]. *)
-Example ocomp_loop : ocomp [] TS1 (tloop (dvar 0)).
+(** [loop] is computable: at a stage that sends its dimension to a
+    variable, it is normal, and at one that sends it to an endpoint, it
+    is equal to [base]. *)
+Lemma ocomp_loop_at Gamma r : wf_ctx [] Gamma -> ocomp Gamma TS1 (tloop r).
 Proof.
-  apply ocomp_s1; split; [repeat constructor |].
-  intros rho; cbn [tm_dsubst dsubst]; destruct (rho 0) as [| | i].
-  - exists tbase; split; [apply nf_base | apply E_loop_end; [constructor |]].
+  intros HG; apply ocomp_s1; split; [now apply T_loop |].
+  intros rho; pose proof (wf_ctx_dsubst rho _ HG) as HGr.
+  cbn [tm_dsubst]; destruct (dsubst rho r) as [| | i].
+  - apply s1v_base, E_loop_end; [exact HGr |].
     apply Entailment.E_or_l, Entailment.E_refl.
-  - exists tbase; split; [apply nf_base | apply E_loop_end; [constructor |]].
+  - apply s1v_base, E_loop_end; [exact HGr |].
     apply Entailment.E_or_r, Entailment.E_refl.
-  - exists (tloop (dvar i)); split; [apply nf_loop | apply E_refl; repeat constructor].
+  - apply (s1v_loop _ _ i), E_refl, T_loop, HGr.
 Qed.
+
+Example ocomp_loop : ocomp [] TS1 (tloop (dvar 0)).
+Proof. apply ocomp_loop_at; constructor. Qed.

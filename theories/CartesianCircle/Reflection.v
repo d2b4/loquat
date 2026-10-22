@@ -304,8 +304,8 @@ Proof.
       exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hu0 _ (cof_le_tl _ _)).
   - intros Gamma e _ He Hst; split; [exact He |]; intros rho.
     destruct (Hst rho) as [Hc | (n & Hn & Hen)].
-    + now apply ocomp_s1_nf.
-    + exists n; split; [now apply nf_ne_s1 | exact Hen].
+    + now apply ocomp_s1_v.
+    + exact (s1v_ne _ _ n Hn Hen).
   - intros Gamma u _; apply ocomp_s1_nf.
 Qed.
 
