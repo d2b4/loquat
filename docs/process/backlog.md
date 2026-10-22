@@ -240,6 +240,13 @@ of 2026-10-20).
   succeeds. And a lemma name already used in another file of the
   system (`sat_cbot`, in `ModelReduction.v`) fails `make verify`'s
   standards check; grep the system's directory before naming.
+- 2026-10-21: proof pitfall, in C1c's `NbeNeIf.v` and
+  `NbeSemIfStage.v`. `vshift τ v σ` is `v (dcomp σ τ)`, so an
+  eliminator evaluated at the stage `σ` reads its scrutinee at
+  `dcomp dvar σ`, not at `σ`; compare readings at pointwise equal
+  stages by `rrel_req` on a regular computation, not by `rle`. And
+  `repeat split` on a goal with `cereg` conjuncts splits them down to
+  `cmono` goals; split explicitly.
 - 2026-10-21: C1c's Dec goes through a redesign of the completeness
   relations of `NbePer.v` (owner decision of 2026-10-21, passed on by
   another session working for the owner). Landed: (r1), (r2), and
