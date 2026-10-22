@@ -313,12 +313,6 @@ Qed.
 
 (** * The path *)
 
-(** The stage of the line at [s] over the target of the composition. *)
-Lemma seq_target sigma s :
-  seq (dscons s (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta)))
-    (dscons s (dcomp sigma (dscons (dsubst delta r') delta))).
-Proof. intros [| [| n]]; [reflexivity | apply dsubst_dcomp | reflexivity]. Qed.
-
 (** A relation of the body of [Λx] at [s] is one of the path applied
     at [s]. *)
 Lemma lift_line u env sigma s R : cereg env ->
@@ -332,7 +326,7 @@ Proof.
   apply (cper_swap A _ _ _ _ _ _ G1) in P.
   pose proof (cper_l_plam _ _ _ _ _ _ _ _ _ G1 Ge P) as P1.
   destruct (cper_reg _ _ _ _ _ P1) as (R1 & R2).
-  exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_target sigma s)
+  exact (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_dscons_dcomp_dsubst sigma s delta r')
     (comp_eq_refl _) (comp_eq_refl _) R1 R2 P1).
 Qed.
 
@@ -487,7 +481,7 @@ Proof.
   pose proof (proj1 (proj2 (proj2 S)) sigma s) as S1.
   destruct (cper_reg _ _ _ _ _ S1) as (R1 & R2).
   pose proof (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _)
-    (fun n => eq_sym (seq_target sigma s n)) (comp_eq_refl _) (comp_eq_refl _) R1 R2 S1) as S2.
+    (fun n => eq_sym (seq_dscons_dcomp_dsubst sigma s delta r' n)) (comp_eq_refl _) (comp_eq_refl _) R1 R2 S1) as S2.
   apply (cper_swap A _ _ _ _ _ _ G1) in S2.
   pose proof (cper_l_base _ _ _ _ _ _ _ _ _ G1 G' S2) as S3.
   exact (cper_trans _ _ _ _ _ _ _ _ _ (line_teq sigma _ s) P3 S3).

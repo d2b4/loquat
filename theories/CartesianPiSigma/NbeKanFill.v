@@ -53,15 +53,6 @@ Proof.
     apply comp_eq_eval; [apply ceenv_refl | exact Q | apply ceenv_refl | apply seq_sym, Q].
 Qed.
 
-(** The stages of the weakened line, over a point [z] of its direction
-    and a point [y] of the filler, are those of the line at [z]. *)
-Lemma seq_dup sigma2 z y s :
-  seq (dcomp (dscons z (dcomp sigma2 (dscons y s))) (dup dshift)) (dscons z (dcomp sigma2 s)).
-Proof. intros [| n]; reflexivity. Qed.
-
-Lemma sat_cshift_dscons y s a : Semantics.sat (dscons y s) (cshift a) <-> Semantics.sat s a.
-Proof. unfold cshift; rewrite sat_csubst; reflexivity. Qed.
-
 (** * The filler *)
 
 Section Fill.
@@ -134,7 +125,7 @@ Proof.
     assert (Gc' : cereg (cenv_shift (dcomp sigma2 sigma) rho')) by cregs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
     assert (G2' : cereg (cenv_shift sigma2 (cenv_shift sigma rho'))) by cregs.
-    unfold D; rewrite (cteq_ty_dsubst_seq _ _ _ _ _ _ _ G2 G2' (seq_dup _ _ _ _)).
+    unfold D; rewrite (cteq_ty_dsubst_seq _ _ _ _ _ _ _ G2 G2' (seq_dcomp_dup_dshift _ _ _ _)).
     exact (cteq_ext _ _ _ _ _ _ _ _ _ _ Gc G2 Gc' G2'
       (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (dscons_seq _ _ _ (dcomp_assoc _ _ _))
       (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) (dscons_seq _ _ _ (dcomp_assoc _ _ _))
@@ -155,9 +146,9 @@ Proof.
   - intros sigma2 z Hs; unfold D in Hs; rewrite InstanceLaws.sat_line_stage in Hs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
     assert (G2' : cereg (cenv_shift sigma2 (cenv_shift sigma rho'))) by cregs.
-    unfold ctube, D; rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G2 (seq_dup _ _ _ _)).
-    rewrite (cper_l_dsubst _ _ _ _ _ _ _ _ _ G2 G2 ltac:(apply creg_eval, G2') (seq_dup _ _ _ _)).
-    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G2 G2' ltac:(apply creg_eval, G2) (seq_dup _ _ _ _)).
+    unfold ctube, D; rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G2 (seq_dcomp_dup_dshift _ _ _ _)).
+    rewrite (cper_l_dsubst _ _ _ _ _ _ _ _ _ G2 G2 ltac:(apply creg_eval, G2') (seq_dcomp_dup_dshift _ _ _ _)).
+    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G2 G2' ltac:(apply creg_eval, G2) (seq_dcomp_dup_dshift _ _ _ _)).
     apply fill_line_move, (Ht _ _ Hs).
   - intros sigma2 Hs; unfold D in Hs; rewrite InstanceLaws.sat_line_stage in Hs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
@@ -170,11 +161,11 @@ Proof.
       by (apply dscons_seq, dcomp_assoc).
     assert (Rb : creg (ceval (tm_dshift b) (cenv_shift sigma2 (cenv_shift sigma rho)) (dcomp sigma2 D)))
       by (apply creg_eval, G2).
-    rewrite Eq; unfold ctube, D; rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G2 (seq_dup _ _ _ _)).
+    rewrite Eq; unfold ctube, D; rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G2 (seq_dcomp_dup_dshift _ _ _ _)).
     apply (cper_r_eq _ _ _ _ _ _ G2 ltac:(apply creg_shift, creg_eval, G1)
       (comp_eq_sym _ _ (comp_eq_eval_shift _ _ _ _ G1))).
     unfold tm_dshift in Rb |- *; unfold D in Rb.
-    rewrite (cper_l_dsubst _ _ _ _ _ _ _ _ _ G2 G2 Rb (seq_dup _ _ _ _)).
+    rewrite (cper_l_dsubst _ _ _ _ _ _ _ _ _ G2 G2 Rb (seq_dcomp_dup_dshift _ _ _ _)).
     rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G2 G2 ltac:(apply creg_eval, G2)
       (fun n => eq_refl : dcomp (dcomp sigma2 (dscons y (dcomp sigma delta))) dshift n
                           = dcomp sigma2 (dcomp sigma delta) n)).
@@ -191,7 +182,7 @@ Proof.
     assert (R : creg (ceval (fill A r a t b) (cenv_shift sigma rho) D)) by (apply creg_eval, G1).
     unfold fill in R |- *; split; [exact P1 | split].
     + intros Ha.
-      assert (Ha' : Semantics.sat D (cshift a)) by (unfold D; apply sat_cshift_dscons, Ha).
+      assert (Ha' : Semantics.sat D (cshift a)) by (unfold D; apply sat_cshift, Ha).
       specialize (P2 Ha').
       rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' R QD) in P2; exact P2.
     + intros Ey.

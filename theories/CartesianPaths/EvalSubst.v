@@ -19,14 +19,6 @@ Import ListNotations.
 
 (** * Substitution of dimensions *)
 
-Lemma dup_dcomp_seq sigma sigma' delta tau :
-  seq sigma sigma' ->
-  seq (dcomp (dup (dcomp sigma delta)) (dup tau)) (dup (dcomp sigma' (dcomp delta tau))).
-Proof.
-  intros Hs n; unfold dcomp at 1; rewrite dup_comp.
-  apply dup_seq, dcomp_subst_seq, Hs.
-Qed.
-
 Lemma eval_dsubst_all :
   (forall A rho delta tau, erel rho rho ->
      trel (evalty (ty_dsubst tau A) rho delta) (evalty A rho (dcomp delta tau))) /\

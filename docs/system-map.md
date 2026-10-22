@@ -553,12 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c holds interval-only laws again, of the kind fdb107a moved to
-  CartesianInterval: `NbeKanFill.v`'s `seq_dup` and
-  `sat_cshift_dscons` (the latter `Semantics.v`'s `sat_cshift` at
-  `dscons y s`, by conversion), `NbeKanPiLaws.v`'s
-  `seq_kripke_point` and `NbeKanPath.v`'s `seq_target`. Fixing it
-  moves the stage laws to `Stages.v`, replaces `sat_cshift_dscons` by
-  `sat_cshift`, and greps C1b's and C1c's files for further copies; C2
-  to C4 and the rest of C1c's Dec find them in the library.

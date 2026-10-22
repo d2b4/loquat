@@ -47,13 +47,6 @@ Proof.
   rewrite !dsubst_comp; apply dsubst_seq; intros j; cbn; apply dsubst_seq, Hm.
 Qed.
 
-Lemma com_stage_shift k D :
-  seq (dcomp k (dup D)) (dscons (k 0) (dcomp (fun n => k (S n)) D)).
-Proof.
-  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
-  rewrite dsubst_comp; apply dsubst_seq; intros j; reflexivity.
-Qed.
-
 (** The tube of a composition read at [σ], at a stage [k] of the
     direction and the outer dimensions, is the tube at [k 0] and the
     stage [k ∘ σ]. *)
@@ -68,7 +61,7 @@ Proof.
     by (apply erel_venv; [apply erel_venv |]; auto using seq_refl).
   eapply rrel_trans; [apply eval_stage, He' |].
   apply (proj1 (eval_vrel n)); [apply com_env_shift, He | | apply seq_refl].
-  intros i; rewrite (com_stage_shift k _ i); destruct i; [reflexivity |]; cbn [dscons].
+  intros i; rewrite (dcomp_dup_r_seq k _ i); destruct i; [reflexivity |]; cbn [dscons].
   symmetry; apply (dcomp_assoc_seq _ _ _ _ (seq_refl _)).
 Qed.
 

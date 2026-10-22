@@ -117,13 +117,6 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
   (HL : forall sigma x, cteq (TPi A B) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
      (TPi A' B') (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
 
-Lemma seq_kripke_point sigma sigma2 x :
-  seq (dcomp dvar (dscons x (dcomp (dcomp sigma2 sigma) delta)))
-    (dscons x (dcomp sigma2 (dcomp sigma delta))).
-Proof.
-  intros [| n]; [apply dsubst_id | exact (eq_trans (dsubst_id _) (dcomp_assoc sigma2 sigma delta n))].
-Qed.
-
 (** The domain at a point of the line, under the environment of a
     renaming and stage, shifted. *)
 Lemma cteq_pi_line_dom xi sigma sigma2 x :
@@ -136,8 +129,8 @@ Proof.
   assert (GE : cereg (cenv_shift sigma2 (cenv_ren xi (cenv_shift sigma rho)))) by cregs.
   assert (GE' : cereg (cenv_shift sigma2 (cenv_ren xi (cenv_shift sigma rho')))) by cregs.
   exact (cteq_ext _ _ _ _ _ _ _ _ _ _ G0 GE G0' GE'
-    (ceenv_kripke_shift _ _ _ _ G) (seq_kripke_point _ _ _)
-    (ceenv_kripke_shift _ _ _ _ G') (seq_kripke_point _ _ _) T).
+    (ceenv_kripke_shift _ _ _ _ G) (dcomp_id_dscons_seq _ _ _ _)
+    (ceenv_kripke_shift _ _ _ _ G') (dcomp_id_dscons_seq _ _ _ _) T).
 Qed.
 
 (** The family at related points of the domain there. *)
@@ -157,12 +150,12 @@ Proof.
   assert (G0' : cereg E0') by (unfold E0'; cregs).
   assert (P0 : cper A E0 D0 u u').
   { refine (cper_ext _ _ _ _ _ _ _ _ _ GE G0 (ceenv_sym _ _ (ceenv_kripke_shift _ _ _ _ G))
-      (seq_sym _ _ (seq_kripke_point _ _ _)) (comp_eq_refl _) (comp_eq_refl _) Ru Ru' P). }
+      (seq_sym _ _ (dcomp_id_dscons_seq _ _ _ _)) (comp_eq_refl _) (comp_eq_refl _) Ru Ru' P). }
   pose proof (proj2 (HL (dcomp sigma2 sigma) x) xi dvar u u' P0) as T.
   exact (cteq_ext _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ru G0) (cereg_ccons _ _ Ru GE)
     (cereg_ccons _ _ Ru' G0') (cereg_ccons _ _ Ru' GE')
-    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_kripke_shift _ _ _ _ G)) (seq_kripke_point _ _ _)
-    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_kripke_shift _ _ _ _ G')) (seq_kripke_point _ _ _) T).
+    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_kripke_shift _ _ _ _ G)) (dcomp_id_dscons_seq _ _ _ _)
+    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_kripke_shift _ _ _ _ G')) (dcomp_id_dscons_seq _ _ _ _) T).
 Qed.
 
 (** The filler of the coercion of an argument, at each point of the

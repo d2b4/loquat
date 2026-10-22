@@ -33,13 +33,6 @@ Combined Scheme judg_mut from wf_ctx_mut, wf_ty_mut, has_ty_mut, ty_eq_mut,
 
 (** * Filling *)
 
-Lemma dup_shift_comp sigma n :
-  dsubst (dup (dup sigma)) (dup dshift n) = dsubst (dup dshift) (dup sigma n).
-Proof.
-  destruct n as [|n]; simpl; try reflexivity.
-  now destruct (sigma n).
-Qed.
-
 Lemma tm_dsubst_fill sigma A r a t b :
   tm_dsubst (dup sigma) (fill A r a t b)
   = fill (ty_dsubst (dup sigma) A) (dsubst sigma r) (csubst sigma a)

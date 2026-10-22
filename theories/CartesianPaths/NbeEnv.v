@@ -86,10 +86,6 @@ Qed.
 
 (** * The stage of a composition's direction *)
 
-Lemma dup_dscons_seq sigma delta :
-  seq (dscons (dvar 0) (dcomp (dcomp dshift sigma) delta)) (dup (dcomp sigma delta)).
-Proof. intros [| n]; [reflexivity |]; unfold dcomp at 1; cbn; apply dsubst_dcomp. Qed.
-
 Lemma nbe_good_dup phi Gamma rho delta sigma :
   nbe_good phi Gamma rho delta ->
   nbe_good (cshift_ctx phi) (dshift_ctx Gamma) (venv dshift (venv sigma rho))

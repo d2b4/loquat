@@ -28,9 +28,6 @@ Proof.
   rewrite dsubst_comp; apply dsubst_seq; intros j; cbn; destruct (k j); cbn; auto.
 Qed.
 
-Lemma com_stage_shift k D : seq (dcomp (dup k) (dup D)) (dup (dcomp k D)).
-Proof. intros n; unfold dcomp at 1; now rewrite dup_comp. Qed.
-
 (** Read at a later stage [k], the line and the tube of a composition
     read at [σ] are those read at [k ∘ σ]. *)
 Lemma com_line_shift A rho delta sigma k :
@@ -43,7 +40,7 @@ Proof.
     by (apply erel_venv; [apply erel_venv |]; auto using seq_refl).
   eapply trel_trans; [apply evalty_nat, He' |].
   apply evalty_ext; [apply com_env_shift, He |].
-  intros n; rewrite com_stage_shift; apply dup_seq, seq_sym, dcomp_assoc.
+  intros n; rewrite dcomp_dup_dup_seq; apply dup_seq, seq_sym, dcomp_assoc.
 Qed.
 
 Lemma com_tube_shift t rho delta sigma k :
@@ -56,7 +53,7 @@ Proof.
     by (apply erel_venv; [apply erel_venv |]; auto using seq_refl).
   eapply vrel_trans; [apply eval_nat, He' |].
   apply eval_ext; [apply com_env_shift, He |].
-  intros n; rewrite com_stage_shift; apply dup_seq, seq_sym, dcomp_assoc.
+  intros n; rewrite dcomp_dup_dup_seq; apply dup_seq, seq_sym, dcomp_assoc.
 Qed.
 
 (** At a later stage [k] and a direction [x], the line and the tube

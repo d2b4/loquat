@@ -6,7 +6,9 @@
     written in CartesianPaths_SNe; moved from C1b's StageLaws.v and
     Domain.v, with C1c's laws of the same subject from its Domain.v,
     FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v,
-    Similarity.v and NbeKanPathLaws.v, for C1b, C1b-SNe and C1c.
+    Similarity.v, NbeKanPathLaws.v, NbeComStage.v, NbeKanFill.v,
+    NbeKanPiLaws.v and NbeKanPath.v, and C1b's NbeEnv.v, EvalSubst.v
+    and NbeComNatural.v, for C1b, C1b-SNe and C1c.
 
     System: CartesianInterval. Layer: algorithms.
     Dependencies: CartesianInterval.Syntax.
@@ -142,3 +144,46 @@ Lemma seq_line_stage sigma tau y z D :
   seq (dscons z (dscons (dsubst sigma y) (dcomp (dcomp sigma tau) D)))
     (dscons z (dcomp sigma (dscons y (dcomp tau D)))).
 Proof. intros [| [| n]]; [reflexivity | reflexivity | apply (dcomp_assoc _ _ _ n)]. Qed.
+
+(** * Stages under one or two more variables *)
+
+Lemma dup_dscons_seq sigma delta :
+  seq (dscons (dvar 0) (dcomp (dcomp dshift sigma) delta)) (dup (dcomp sigma delta)).
+Proof. intros [| n]; [reflexivity |]; unfold dcomp at 1; cbn; apply dsubst_dcomp. Qed.
+
+Lemma dcomp_dup_dup_seq k D : seq (dcomp (dup k) (dup D)) (dup (dcomp k D)).
+Proof. intros n; unfold dcomp at 1; now rewrite dup_comp. Qed.
+
+Lemma dup_dcomp_seq sigma sigma' delta tau :
+  seq sigma sigma' ->
+  seq (dcomp (dup (dcomp sigma delta)) (dup tau)) (dup (dcomp sigma' (dcomp delta tau))).
+Proof.
+  intros Hs n; rewrite dcomp_dup_dup_seq.
+  apply dup_seq, dcomp_subst_seq, Hs.
+Qed.
+
+Lemma dcomp_dup_r_seq k D :
+  seq (dcomp k (dup D)) (dscons (k 0) (dcomp (fun n => k (S n)) D)).
+Proof.
+  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
+  rewrite dsubst_comp; apply dsubst_seq; intros j; reflexivity.
+Qed.
+
+(** The stages of a line weakened under [dup dshift], over a point [z]
+    of its direction and a point [y] of a filler, are those of the
+    line at [z]. *)
+Lemma seq_dcomp_dup_dshift sigma z y s :
+  seq (dcomp (dscons z (dcomp sigma (dscons y s))) (dup dshift)) (dscons z (dcomp sigma s)).
+Proof. intros [| n]; reflexivity. Qed.
+
+Lemma dcomp_id_dscons_seq x sigma tau delta :
+  seq (dcomp dvar (dscons x (dcomp (dcomp sigma tau) delta)))
+    (dscons x (dcomp sigma (dcomp tau delta))).
+Proof.
+  intros [| n]; [apply dsubst_id | exact (eq_trans (dsubst_id _) (dcomp_assoc sigma tau delta n))].
+Qed.
+
+Lemma seq_dscons_dcomp_dsubst sigma s delta r :
+  seq (dscons s (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta)))
+    (dscons s (dcomp sigma (dscons (dsubst delta r) delta))).
+Proof. intros [| [| n]]; [reflexivity | apply dsubst_dcomp | reflexivity]. Qed.

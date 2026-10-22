@@ -137,6 +137,13 @@ Proof.
   rewrite !dsubst_comp; apply dsubst_ext; reflexivity.
 Qed.
 
+Lemma dup_shift_comp sigma n :
+  dsubst (dup (dup sigma)) (dup dshift n) = dsubst (dup dshift) (dup sigma n).
+Proof.
+  destruct n as [|n]; simpl; try reflexivity.
+  now destruct (sigma n).
+Qed.
+
 Lemma csubst_comp sigma tau a :
   csubst sigma (csubst tau a) = csubst (fun n => dsubst sigma (tau n)) a.
 Proof.
