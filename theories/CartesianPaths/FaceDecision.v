@@ -17,13 +17,13 @@
     Dependencies: CartesianPaths.Decision, CartesianPaths.NormalTrees,
     CartesianPaths.Fundamental, CartesianPaths.Examples,
     CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
+    CartesianInterval.Decision,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Unify NormalEquiv Decision.
+From Loquat.CartesianInterval Require Import Unify Decision.
 From Loquat.CartesianPaths Require Export Decision.
 From Loquat.CartesianPaths Require Import NormalTrees Fundamental Examples.
 Import ListNotations.
@@ -56,13 +56,6 @@ Definition face_ty_dec Gamma A B C : {face_ty Gamma A B C} + {~ face_ty Gamma A 
 Proof.
   unfold face_ty; destruct (solve dvar C) as [theta |]; [apply ty_dec | now left].
 Defined. (* computes: a decider, run by reduction *)
-
-(** The normal form of each cofibration of [φ] holds under [φ]. *)
-Lemma entails_nf_all phi : forall D, In D (map nf phi) -> entails phi (disj D).
-Proof.
-  intros D HD; apply in_map_iff in HD as (c & <- & Hc).
-  apply (proj1 (nf_equiv c phi)), E_hyp, Hc.
-Qed.
 
 (** * Equality of terms *)
 

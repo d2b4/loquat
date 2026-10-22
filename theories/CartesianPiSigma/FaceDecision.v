@@ -22,13 +22,13 @@
     CartesianPiSigma.OpenSubst, CartesianPiSigma.CtxConv,
     CartesianPiSigma.Presupposition, CartesianPiSigma.CofStability,
     CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.NormalEquiv, CartesianInterval.Decision,
+    CartesianInterval.Decision,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Unify Unifiers NormalEquiv Decision Stability.
+From Loquat.CartesianInterval Require Import Unify Unifiers Decision Stability.
 From Loquat.CartesianPiSigma Require Export Decision.
 From Loquat.CartesianPiSigma Require Import Restriction OpenSubst CtxConv Presupposition
   CofStability.
@@ -79,13 +79,6 @@ Proof.
   destruct (IH (fun y Hy => d y (or_intror Hy))) as [Hl | Hl]; [left; now constructor |].
   right; intros H; inversion H; contradiction.
 Defined. (* computes: a decider, run by reduction *)
-
-(** The normal form of each cofibration of [φ] holds under [φ]. *)
-Lemma entails_nf_all phi : forall D, In D (map nf phi) -> entails phi (disj D).
-Proof.
-  intros D HD; apply in_map_iff in HD as (c & <- & Hc).
-  apply (proj1 (nf_equiv c phi)), Entailment.E_hyp, Hc.
-Qed.
 
 (** * Equality of terms *)
 

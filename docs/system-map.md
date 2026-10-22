@@ -555,16 +555,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `entails_nf_all` (the normal form of each cofibration of `φ` holds
-  under `φ`) is stated and proved identically in C1b's and C1c's
-  `FaceDecision.v`, and its proof appears inline again in
-  CartesianInterval's `Decision.v`, in `decide_sound`. It mentions
-  only the interval, so it belongs in CartesianInterval's
-  `Decision.v` (164 lines), which both `FaceDecision.v` files
-  import. Fixing it states the law once, before C1c's checker, which
-  decides equality under hypotheses in the same way. The fix moves
-  the lemma to `Decision.v` before `decide_sound`, uses it there, and
-  deletes both copies.
 - C1c's `Decision.v` searches the fuels twice with the same ten-line
   proof, in `norm_found` and `normty_found`: from `exists n, f n <>
   None`, Stdlib's `constructive_indefinite_ground_description_nat`

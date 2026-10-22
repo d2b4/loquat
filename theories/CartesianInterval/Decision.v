@@ -96,13 +96,18 @@ Proof.
   - intros _; now apply E_absurd.
 Qed.
 
+(** The normal form of each cofibration of [φ] holds under [φ]. *)
+Lemma entails_nf_all phi : forall D, In D (map nf phi) -> entails phi (disj D).
+Proof.
+  intros D HD; apply in_map_iff in HD as (c & <- & Hc).
+  apply (proj1 (nf_equiv c phi)), E_hyp, Hc.
+Qed.
+
 Theorem decide_sound phi a : decide phi a = true -> entails phi a.
 Proof.
-  intros H; apply (entails_split a (map nf phi)).
-  - intros D HD; apply in_map_iff in HD as (c & <- & Hc).
-    apply (proj1 (nf_equiv c phi)), E_hyp, Hc.
-  - intros C HC; apply branch_ok_entails.
-    unfold decide in H; rewrite forallb_forall in H; auto.
+  intros H; apply (entails_split a (map nf phi)); [apply entails_nf_all |].
+  intros C HC; apply branch_ok_entails.
+  unfold decide in H; rewrite forallb_forall in H; auto.
 Qed.
 
 (** * Completeness *)
