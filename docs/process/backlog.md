@@ -217,9 +217,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   landed 2026-10-22. (n6a), the premises of `com` and the typing of
   the Kan equations of path, Σ and Π types, landed 2026-10-22. (n6b),
   the typing of `com_glue`, landed 2026-10-22. (n7), computability of
-  `com` at `bool`, path, Σ and Π types, landed 2026-10-22. Left: (n8)
-  of `glue`, `unglue` and `com` at Glue types, and of `com` at every
-  type, C1c's `ocomp_com`; (n9) presupposition, whose conversion of a path type
+  `com` at `bool`, path, Σ and Π types, landed 2026-10-22. (n8) is split
+  in three: (n8a), computability of `glue` and `unglue`, landed
+  2026-10-22. Left: (n8b) of `com` at Glue types; (n8c) of `com` at
+  every type, C1c's `ocomp_com`; (n9) presupposition, whose conversion of a path type
   under hypotheses needs an inversion that `Injectivity.v` gives only
   under cofibrations with the disjunction property (faces of the
   hypotheses' normal form may supply it), and a
