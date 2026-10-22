@@ -127,6 +127,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeSemPi.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeSemSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeSemPath.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianPiSigma/NbePlam.v` | written | C1c's `NbeBeta.v` |
+| `CartesianPiSigma/NbeSemPathLam.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
 
 1. C1b's departures; and a rule with a premise in a context extended
    by `A` also asks that `A` be a type, and pairing that the family of

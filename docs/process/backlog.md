@@ -219,10 +219,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `ccof`, since a constant scrutinee makes the fuel uniform in the
   stage); (r6) `NbeBeta.v` and `NbeSemPi.v` the rules of Π; (r7)
   `NbeSemSigma.v` those of Σ; (r8a) `NbeSemPath.v` path formation,
-  application at a dimension and the endpoint equations. Left to do:
-  the rest of the fundamental lemma by groups of rules, (r8b) `plam`
-  congruence, path β and η, (r9) the other cofibration rules, coercion
-  and composition; then (r10) soundness and the decision. The semantic
+  application at a dimension and the endpoint equations; (r8b)
+  `NbePlam.v` and `NbeSemPathLam.v` the typing rule of `plam`, its
+  congruence, path β and η. Left to do: the rest of the fundamental lemma by groups of
+  rules, (r9) the other cofibration rules, coercion and composition;
+  then (r10) soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`
