@@ -49,16 +49,6 @@ Proof.
     intros k s; apply (cat_le rho m (S (S m)) G ltac:(lia) k).
 Qed.
 
-(** Similar computations relate alike: the converse of [cper_csim]. *)
-Corollary cper_csim_r A rho delta c c' d d' : cereg rho -> creg d -> creg d' ->
-  csim c d -> csim c' d' -> cper A rho delta c c' -> cper A rho delta d d'.
-Proof.
-  intros G Rd Rd' Hc Hc' H; destruct (cper_reg _ _ _ _ _ H) as (Rc & Rc').
-  refine (proj1 (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G G _ Rc Rc' Rd Rd' Hc Hc') H).
-  intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k s; apply rsim_refl]].
-Qed.
-
 (** * Paths from their lines *)
 
 (** A path abstraction applied at a dimension is its body there, on

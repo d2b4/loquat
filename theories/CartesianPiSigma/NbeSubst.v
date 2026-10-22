@@ -49,14 +49,30 @@ Proof.
   split; intros H; destruct (cper_reg _ _ _ _ _ H) as (R & R'); apply (E R R'), H.
 Qed.
 
+(** Similar computations are related alike. *)
+Lemma cper_csim_iff A rho delta c c' d d' : cereg rho -> creg c -> creg c' -> creg d -> creg d' ->
+  csim c d -> csim c' d' -> cper A rho delta c c' <-> cper A rho delta d d'.
+Proof.
+  intros G Rc Rc' Rd Rd' Hc Hc'.
+  refine (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G G _ Rc Rc' Rd Rd' Hc Hc').
+  intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
+  split; [reflexivity | split; [intros i; reflexivity | intros k s; apply rsim_refl]].
+Qed.
+
 (** [cper] relates computations similar to related ones. *)
 Corollary cper_csim A rho delta c c' d d' : cereg rho -> creg c -> creg c' ->
   csim c d -> csim c' d' -> cper A rho delta d d' -> cper A rho delta c c'.
 Proof.
   intros G Rc Rc' Hc Hc' H; destruct (cper_reg _ _ _ _ _ H) as (Rd & Rd').
-  refine (proj2 (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G G _ Rc Rc' Rd Rd' Hc Hc') H).
-  intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k s; apply rsim_refl]].
+  exact (proj2 (cper_csim_iff A rho delta c c' d d' G Rc Rc' Rd Rd' Hc Hc') H).
+Qed.
+
+(** The converse of [cper_csim]. *)
+Corollary cper_csim_r A rho delta c c' d d' : cereg rho -> creg d -> creg d' ->
+  csim c d -> csim c' d' -> cper A rho delta c c' -> cper A rho delta d d'.
+Proof.
+  intros G Rd Rd' Hc Hc' H; destruct (cper_reg _ _ _ _ _ H) as (Rc & Rc').
+  exact (proj1 (cper_csim_iff A rho delta c c' d d' G Rc Rc' Rd Rd' Hc Hc') H).
 Qed.
 
 (** Moving one side of a relation along cofinal, similar and equal

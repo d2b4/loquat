@@ -27,16 +27,6 @@ Import ListNotations.
 
 (** * Moving between a stage and its weakening *)
 
-(** Similar computations are related alike. *)
-Lemma cper_csim_iff Y rho0 delta0 c c' d d' : cereg rho0 -> creg c -> creg c' -> creg d -> creg d' ->
-  csim c d -> csim c' d' -> cper Y rho0 delta0 c c' <-> cper Y rho0 delta0 d d'.
-Proof.
-  intros G0 Rc Rc' Rd Rd' Hc Hc'.
-  refine (proj1 (cper_cteq_sim Y) _ _ _ _ _ _ _ _ _ G0 G0 _ Rc Rc' Rd Rd' Hc Hc').
-  intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k s; apply rsim_refl]].
-Qed.
-
 (** A term with its dimensions substituted by [τ] reads, at a stage,
     as the term at that stage after [τ]. *)
 Lemma cper_l_dsubst Y rho0 delta0 d u tau rho2 E E' : cereg rho0 -> cereg rho2 -> creg d ->

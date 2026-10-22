@@ -554,14 +554,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c states one law three times: `NbeSubst.v`'s `cper_csim`,
-  `NbePlam.v`'s `cper_csim_r` (its converse) and `NbeKanFill.v`'s
-  `cper_csim_iff` (the two together) each build the identity Kripke
-  witness of `cper_cteq_sim` inline. Fixing it states
-  `cper_csim_iff` once in `NbeSubst.v`, proves `cper_csim` and
-  `cper_csim_r` from it there (or replaces their uses), and drops the
-  other copies; the composition at Π and every type (r9c-5b, r9c-6)
-  moves relations along similar computations again.
 - C1c states one law at two stage substitutions:
   `NbeKanPathLaws.v`'s `cper_swap` and `cteq_swap` (at `dswap`) and
   `NbeKanFill.v`'s `cper_dup` and `cteq_dup` (at `dup dshift`) are
