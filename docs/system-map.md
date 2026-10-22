@@ -554,16 +554,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-
-- C1c's `NbeKanLine.v` holds interval-only laws again, of the kind
-  fdb107a and 9b4b000 moved to `CartesianInterval/`: `sat_map_csubst`
-  (cofibrations hold after a substitution of dimensions where they
-  hold at the stage that reads it, beside `Instances.v`'s `sat_shift`
-  and `InstanceLaws.v`'s `sat_unshift`), and the stage laws
-  `seq_dswap_stage` and `seq_dup_stage`, the latter `Stages.v`'s
-  `seq_dcomp_dup_dshift` up to `dcomp_assoc`. Fixing it moves
-  `sat_map_csubst` to `InstanceLaws.v`, states the two stage laws in
-  `Stages.v` (or derives `seq_dup_stage` there from
-  `seq_dcomp_dup_dshift`), and greps C1b's and C1c's other files for
-  the same shapes. The case of Π (r9c-6d) reads the line's stage with
-  a dimension inserted again, so it would state a third copy.

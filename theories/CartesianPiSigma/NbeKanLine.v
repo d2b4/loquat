@@ -99,22 +99,6 @@ Proof.
 Qed.
 
 
-(** Cofibrations hold after a substitution of dimensions where they
-    hold at the stage that reads it. *)
-Lemma sat_map_csubst D zeta phi :
-  Instances.sat (dcomp D zeta) phi -> Instances.sat D (map (csubst zeta) phi).
-Proof.
-  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c0 & <- & Hc0).
-  rewrite csubst_comp; exact (H c0 Hc0).
-Qed.
-
-(** The stage of the line of a path type, read with the dimensions of
-    the line and of the path exchanged. *)
-Lemma seq_dswap_stage x y s sigma delta :
-  seq (dscons (dsubst s y) (dscons x (dcomp (dcomp s sigma) delta)))
-    (dcomp (dscons x (dcomp s (dscons y (dcomp sigma delta)))) dswap).
-Proof. intros [| [| n]]; try reflexivity; exact (dsubst_dcomp s sigma (delta n)). Qed.
-
 (** A path type is Kan where its line, with the dimensions of the line
     and of the path exchanged, is. *)
 Lemma ckan_line_path phi Gamma A A' a0 a1 a0' a1' :
@@ -126,22 +110,15 @@ Proof.
   apply ckan_at_path; [exact G | exact G' |]; intros sigma y.
   rewrite !ty_dsubst_subst.
   apply IH; [apply cereg_shift, G | apply cereg_shift, G' | |]; intros s x.
-  - apply sat_map_csubst.
-    exact (InstanceLaws.sat_seq _ _ _ (seq_dswap_stage x y s sigma delta)
+  - apply InstanceLaws.sat_map_csubst.
+    exact (InstanceLaws.sat_seq _ _ _ (seq_dcomp_dswap x y s sigma delta)
       (Instances.sat_shift _ (dsubst s y) _ (Hs (dcomp s sigma) x))).
   - assert (G1 : cereg (cenv_shift s (cenv_shift sigma rho))) by (apply cereg_shift, cereg_shift, G).
     assert (G1' : cereg (cenv_shift s (cenv_shift sigma rho'))) by (apply cereg_shift, cereg_shift, G').
-    apply (csub_per_dsubst _ _ _ _ _ _ _ _ G1 G1' (seq_dswap_stage x y s sigma delta)).
+    apply (csub_per_dsubst _ _ _ _ _ _ _ _ G1 G1' (seq_dcomp_dswap x y s sigma delta)).
     exact (csub_per_dlift _ _ _ _ _ _ _ G1 G1' (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht)).
 Qed.
 
-
-(** The stage of a line with a dimension inserted at index 1, read
-    without it. *)
-Lemma seq_dup_stage x y s sigma delta :
-  seq (dscons x (dcomp (dcomp s sigma) delta))
-    (dcomp (dscons x (dcomp s (dscons y (dcomp sigma delta)))) (dup dshift)).
-Proof. intros [| n]; try reflexivity; exact (dsubst_dcomp s sigma (delta n)). Qed.
 
 (** A Σ type is Kan where its first component is, also with a
     dimension inserted, and its family is, the family valid on each
@@ -158,10 +135,11 @@ Proof.
   apply ckan_at_sigma; [exact G | exact G' | exact (KA _ _ _ _ _ G G' Hs Ht) | | | |].
   - intros sigma y; rewrite !ty_dsubst_subst.
     apply KA1; [apply cereg_shift, G | apply cereg_shift, G' | |]; intros s x.
-    + apply sat_map_csubst.
-      exact (InstanceLaws.sat_seq _ _ _ (seq_dup_stage x y s sigma delta) (Hs (dcomp s sigma) x)).
+    + apply InstanceLaws.sat_map_csubst.
+      exact (InstanceLaws.sat_seq _ _ _ (seq_dcomp_dup_dshift_assoc x y s sigma delta)
+        (Hs (dcomp s sigma) x)).
     + apply (csub_per_dsubst _ _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G))
-        (cereg_shift _ _ (cereg_shift _ _ G')) (seq_dup_stage x y s sigma delta)).
+        (cereg_shift _ _ (cereg_shift _ _ G')) (seq_dcomp_dup_dshift_assoc x y s sigma delta)).
       exact (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht).
   - intros u u' Hu; rewrite !ty_subst1_up.
     apply KB; [exact G | exact G' | exact Hs |]; intros sigma x; split; [apply Ht | apply Hu].

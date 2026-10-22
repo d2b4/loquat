@@ -19,7 +19,7 @@
     Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v,
     NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v
     and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v,
-    NbeSemSplit.v and NbeKanPathLaws.v (CartesianPiSigma), so that each law is stated
+    NbeSemSplit.v, NbeKanPathLaws.v and NbeKanLine.v (CartesianPiSigma), so that each law is stated
     once. The name [sat] is also that of satisfaction in the cube model
     (Semantics.v), which this file qualifies.
 
@@ -104,6 +104,14 @@ Proof.
     by (apply in_map, Hc).
   specialize (H _ Hc'). unfold cshift in H; rewrite csubst_comp in H.
   rewrite (csubst_ext _ rho) in H; [exact H | reflexivity].
+Qed.
+
+(** Cofibrations hold after a substitution of dimensions where they
+    hold at the stage that reads it. *)
+Lemma sat_map_csubst D zeta phi : sat (dcomp D zeta) phi -> sat D (map (csubst zeta) phi).
+Proof.
+  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c0 & <- & Hc0).
+  rewrite csubst_comp; exact (H c0 Hc0).
 Qed.
 
 (** The stage [dvar] after [dup δ] satisfies the hypotheses shifted

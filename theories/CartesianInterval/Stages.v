@@ -7,7 +7,7 @@
     Domain.v, with C1c's laws of the same subject from its Domain.v,
     FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v,
     Similarity.v, NbeKanPathLaws.v, NbeComStage.v, NbeKanFill.v,
-    NbeKanPiLaws.v and NbeKanPath.v, and C1b's NbeEnv.v, EvalSubst.v
+    NbeKanPiLaws.v, NbeKanPath.v and NbeKanLine.v, and C1b's NbeEnv.v, EvalSubst.v
     and NbeComNatural.v, for C1b, C1b-SNe and C1c.
 
     System: CartesianInterval. Layer: algorithms.
@@ -175,6 +175,19 @@ Qed.
 Lemma seq_dcomp_dup_dshift sigma z y s :
   seq (dcomp (dscons z (dcomp sigma (dscons y s))) (dup dshift)) (dscons z (dcomp sigma s)).
 Proof. intros [| n]; reflexivity. Qed.
+
+(** The same, at a stage composed of two. *)
+Lemma seq_dcomp_dup_dshift_assoc x y s sigma delta :
+  seq (dscons x (dcomp (dcomp s sigma) delta))
+    (dcomp (dscons x (dcomp s (dscons y (dcomp sigma delta)))) (dup dshift)).
+Proof. intros [| n]; [reflexivity | exact (dsubst_dcomp s sigma (delta n))]. Qed.
+
+(** The stage of a line of path types, read with the dimensions of the
+    line and of the path exchanged. *)
+Lemma seq_dcomp_dswap x y s sigma delta :
+  seq (dscons (dsubst s y) (dscons x (dcomp (dcomp s sigma) delta)))
+    (dcomp (dscons x (dcomp s (dscons y (dcomp sigma delta)))) dswap).
+Proof. intros [| [| n]]; try reflexivity; exact (dsubst_dcomp s sigma (delta n)). Qed.
 
 Lemma dcomp_id_dscons_seq x sigma tau delta :
   seq (dcomp dvar (dscons x (dcomp (dcomp sigma tau) delta)))
