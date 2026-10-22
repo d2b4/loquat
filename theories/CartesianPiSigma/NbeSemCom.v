@@ -1,0 +1,168 @@
+(** The semantic rules of Kan composition at every line in C1c's
+    completeness model: the typing rule [T_com], its congruence
+    [E_com], and its boundary equations [E_com_refl] and [E_com_tube].
+    The line is asked to be valid at every substitution of dimensions
+    ([ckv], NbeKanLine.v), so that it is Kan ([ckan_line_ckv],
+    NbeKanLineAll.v); the premises of [T_com] give the hypotheses of
+    the Kan predicate (NbeSemComPrem.v), and its conclusions, read at
+    the instance of the line at the target, are the rules. As for a
+    split (NbeSemSplit.v), the congruence and the equations take the
+    left side's agreement of tube and base as a premise; (r10) carries
+    it from [T_com]. These rules replace the ones at [bool] alone that
+    NbeSemComBool.v held.
+
+    Source: Written here, following C1b's NbeSemCom.v (CartesianPaths),
+    whose rules this file restates at every line of C1c's semantic
+    judgments (NbeSemJudg.v), and Huber, Canonicity for Cubical Type
+    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23): compositions
+    are computable, and forced equal where the cofibration holds and
+    where the directions agree.
+
+    System: CartesianPiSigma. Layer: algorithms.
+    Dependencies: CartesianPiSigma.NbeKanLineAll, CartesianPiSigma.NbeSemComPrem,
+    CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemMotive,
+    CartesianPiSigma.ContextLaws, CartesianPiSigma.SubstLaws,
+    CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Semantics Instances InstanceLaws Stability.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianPiSigma Require Export NbeKanLineAll NbeSemComPrem.
+From Loquat.CartesianPiSigma Require Import NbeSemPath NbeSemMotive ContextLaws SubstLaws EvalSimilar.
+Import ListNotations.
+
+(** * The line at its instances *)
+
+(** A computation related at the line at the stage that reads a
+    direction is related at the line's instance there. *)
+Lemma cper_line_dsubst1 r A delta tau rho c c' : cereg rho ->
+  cper (ty_subst (dlift tau) A) rho (dscons (dsubst delta r) delta) c c' <->
+  cper (ty_subst tau (ty_dsubst1 r A)) rho delta c c'.
+Proof.
+  intros G; rewrite ty_subst_dsubst1; unfold ty_dsubst1; symmetry.
+  exact (cper_ty_dsubst_seq _ _ _ _ _ _ _ G (seq_sym _ _ (seq_dsubst1 _ r))).
+Qed.
+
+(** The line's instance at a direction is valid. *)
+Lemma ckv_wf_dsubst1 phi Gamma A A' r : ckv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+  csem_wf_ty phi Gamma (ty_dsubst1 r A).
+Proof.
+  intros K; pose proof (ckv_eq _ _ _ _ (ckv_dsubst _ (dscons r dvar) _ _ _ K)) as H.
+  rewrite Stability.cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H; exact (csem_ty_wf_l _ _ _ _ H).
+Qed.
+
+(** * Compositions at one stage *)
+
+(** Under the premises of [E_com], the compositions are related at
+    every pair of related substitutions, and the left one is related to
+    the right tube where the cofibration holds and to the right base
+    where the directions agree. *)
+Lemma csem_com_at phi Gamma A A' r r1 r' r1' a a' t t' b b' delta tau rho tau' rho' :
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+  entails phi (ceq r r1) -> entails phi (ceq r' r1') ->
+  entails (a :: phi) a' -> entails (a' :: phi) a ->
+  csem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t t' A ->
+  csem_tm_eq phi Gamma b b' (ty_dsubst1 r A) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+  let c := ceval (tm_subst tau (com A r r' a t b)) rho delta in
+  cper (ty_subst tau (ty_dsubst1 r' A)) rho delta c
+    (ceval (tm_subst tau' (com A' r1 r1' a' t' b')) rho' delta) /\
+  (Semantics.sat delta a -> cper (ty_subst tau (ty_dsubst1 r' A)) rho delta c
+     (ceval (tm_subst tau' (tm_dsubst1 r' t')) rho' delta)) /\
+  (dsubst delta r = dsubst delta r' -> cper (ty_subst tau (ty_dsubst1 r' A)) rho delta c
+     (ceval (tm_subst tau' b') rho' delta)).
+Proof.
+  intros K Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E c; subst c; cbn [tm_subst].
+  assert (Hl : forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (cshift_ctx phi))
+    by (intros sigma x; exact (Instances.sat_shift _ x _ (Instances.sat_comp _ sigma _ Hs))).
+  assert (El : forall sigma x, csub_per (dshift_ctx Gamma) (dscons x (dcomp sigma delta)) (dlift tau)
+    (cenv_shift sigma rho) (dlift tau') (cenv_shift sigma rho'))
+    by (intros sigma x; exact (csub_per_dlift _ _ _ _ _ _ x (cereg_shift _ _ G) (cereg_shift _ _ G')
+          (csub_per_shift _ _ _ _ _ _ sigma G G' E))).
+  destruct (ckan_line_ckv _ _ _ _ K _ _ _ _ _ G G' Hl El r r1 r' r1' a a' (tm_subst (dlift tau) t)
+    (tm_subst (dlift tau') t') (tm_subst tau b) (tm_subst tau' b')) as (C1 & C2 & C3).
+  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr).
+  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr').
+  - intros sigma; pose proof (InstanceLaws.stage_iff _ _ _ _ Hs Ha Ha' sigma) as H.
+    rewrite !Semantics.sat_csubst in H; exact H.
+  - intros sigma x; exact (proj2 (ckv_eq _ _ _ _ K) _ _ _ _ _ (Hl sigma x) (cereg_shift _ _ G)
+      (cereg_shift _ _ G') (El sigma x)).
+  - exact (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Hb Hs G G' E).
+  - exact (com_tube_rel _ _ _ _ _ _ _ _ _ _ Hs G G' E A Ht).
+  - exact (com_adj_rel _ _ _ _ _ _ _ _ _ _ _ Hs G G' E A Htb).
+  - pose proof (cper_line_dsubst1 r' A delta tau rho) as L.
+    split; [| split]; [| intros H; specialize (C2 H) | intros H; exact (proj1 (L _ _ G) (C3 H))];
+      apply (proj1 (L _ _ G)); [exact C1 |].
+    rewrite tm_subst_dsubst1; unfold tm_dsubst1.
+    destruct (cper_reg _ _ _ _ _ C2) as (R & R').
+    refine (cper_csim _ _ _ _ _ _ _ G R (creg_eval _ _ _ G') (csim_refl _)
+      (fun m => eval_dsubst_sim m _ _ _ _) _).
+    exact (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
+      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_dsubst1 _ r')) R (creg_eval _ _ _ G') C2).
+Qed.
+
+(** * The rules *)
+
+(** Congruence, with the left side's agreement of tube and base as a
+    premise. *)
+Theorem csem_com_cong phi Gamma A A' r r1 r' r1' a a' t t' b b' :
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  entails phi (ceq r r1) -> entails phi (ceq r' r1') ->
+  entails (a :: phi) a' -> entails (a' :: phi) a ->
+  csem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t t' A ->
+  csem_tm_eq phi Gamma b b' (ty_dsubst1 r A) ->
+  csem_tm_eq phi Gamma (com A r r' a t b) (com A' r1 r1' a' t' b') (ty_dsubst1 r' A).
+Proof.
+  intros K Htb Hr Hr' Ha Ha' Ht Hb; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  exact (proj1 (csem_com_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ K Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E)).
+Qed.
+
+Theorem csem_com phi Gamma A r r' a t b :
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
+  csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  csem_has_ty phi Gamma b (ty_dsubst1 r A) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  csem_has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
+Proof.
+  intros K Ht Hb Htb; apply csem_com_cong; try assumption; try apply E_refl;
+    apply E_hyp; left; reflexivity.
+Qed.
+
+Theorem csem_com_refl phi Gamma A r r' a t b :
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
+  csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  csem_has_ty phi Gamma b (ty_dsubst1 r A) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  entails phi (ceq r r') ->
+  csem_tm_eq phi Gamma (com A r r' a t b) b (ty_dsubst1 r' A).
+Proof.
+  intros K Ht Hb Htb Hr; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  assert (Ha : entails (a :: phi) a) by (apply E_hyp; left; reflexivity).
+  refine (proj2 (proj2 (csem_com_at _ _ _ _ r r r' r' a a _ _ _ _ _ _ _ _ _ K (E_refl _ _) (E_refl _ _)
+    Ha Ha Ht Hb Htb Hs G G' E)) _).
+  exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr).
+Qed.
+
+Theorem csem_com_tube phi Gamma A r r' a t b :
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
+  csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  csem_has_ty phi Gamma b (ty_dsubst1 r A) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  entails phi a ->
+  csem_tm_eq phi Gamma (com A r r' a t b) (tm_dsubst1 r' t) (ty_dsubst1 r' A).
+Proof.
+  intros K Ht Hb Htb Ha; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  assert (Ha' : entails (a :: phi) a) by (apply E_hyp; left; reflexivity).
+  refine (proj1 (proj2 (csem_com_at _ _ _ _ r r r' r' a a _ _ _ _ _ _ _ _ _ K (E_refl _ _) (E_refl _ _)
+    Ha' Ha' Ht Hb Htb Hs G G' E)) _).
+  apply InstanceLaws.decide_csubst, decide_complete, (Instances.sat_entails _ _ _ Hs Ha).
+Qed.

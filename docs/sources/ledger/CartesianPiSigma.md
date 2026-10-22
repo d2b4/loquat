@@ -136,6 +136,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeComBool.v` | written | C1b's `NbeComNatural.v` |
 | `CartesianPiSigma/NbeSemComPrem.v` | written | C1b's `NbeSemCom.v` (`sem_com_premises`) and `NbeComEq.v` (`vcom_cof`) |
 | `CartesianPiSigma/NbeSemComBool.v` | written | C1b's `NbeSemCom.v` |
+| `CartesianPiSigma/NbeSemCom.v` | written | C1b's `NbeSemCom.v`, at every line; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
 | `CartesianPiSigma/NbeKan.v` | written | C1c's `OpenKan.v` (`kan_comp`) |
 | `CartesianPiSigma/NbeKanPathLaws.v` | written | for `NbeKanPath.v`, which follows C1c's `OpenKanPath.v` (`kan_comp_path`) |
 | `CartesianPiSigma/NbeKanPath.v` | written | C1c's `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23, case Pa-C, p. 26 |

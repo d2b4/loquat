@@ -283,8 +283,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `csem_motive`); `NbeKanLinePi.v` (r9c-6d, 2026-10-22) its case at Π;
   `NbeKanLineAll.v` (r9c-6e, 2026-10-22) every pair with `ckv`, by
   induction on the size of the line, the right family's validity by
-  context conversion (`csem_ty_ctx_conv`); left: (r9c-7) the rules of
-  composition at every type, from `ckan_line_ckv`; then (r10)
+  context conversion (`csem_ty_ctx_conv`); (r9c-7, 2026-10-22)
+  `NbeSemCom.v` the rules `T_com`, `E_com`, `E_com_refl` and
+  `E_com_tube` at every line, the line with `ckv` as a premise, which
+  (r10) must supply from typing at every substitution of dimensions
+  (`judg_dsubst`); left: (r9c-8) `E_com_pi`, `E_com_sigma` and
+  `E_com_path`; then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
