@@ -9,7 +9,9 @@
     face of a Glue type is read on the left first ([teqn]); this file
     shows that it may be read on the right of any type
     ([teq_face_r_any]), and that transitivity into types without faces
-    gives transitivity into any type ([trans_lift]).
+    gives transitivity into any type ([trans_lift]), and what [core]
+    at every instance gives after every substitution of dimensions
+    ([kcore]), as the domain of a Π type asks.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.ModelExpand, CartesianInterval.Decision,
@@ -113,4 +115,32 @@ Proof.
   - apply teq_face_l; auto.
   - intros A'' H; rewrite (teq_face_l _ _ _ _ _ Ha) in H; apply Tr, H.
   - exact P.
+Qed.
+
+(** * After every substitution of dimensions *)
+
+Definition ksty_per (A : ty) : Prop :=
+  (forall t t', ksty A t t' -> ksty A t' t) /\
+  (forall t t' t'', ksty A t t' -> ksty A t' t'' -> ksty A t t'').
+
+Lemma ksty_refl_l A t t' : ksty_per A -> ksty A t t' -> ksty A t t.
+Proof. intros [Hs Ht] H; exact (Ht _ _ _ H (Hs _ _ H)). Qed.
+
+Lemma ksty_refl_r A t t' : ksty_per A -> ksty A t t' -> ksty A t' t'.
+Proof. intros [Hs Ht] H; exact (Ht _ _ _ (Hs _ _ H) H). Qed.
+
+(** What [core] at every instance gives for [kteq] and [ksty], as the
+    domain of a Π type asks. *)
+Lemma kcore A A' :
+  (forall sigma, core (ty_dsubst sigma A)) -> kteq A A' ->
+  (forall t t', ksty A t t' <-> ksty A' t t') /\ kteq A' A /\
+  (forall A'', kteq A' A'' -> kteq A A'') /\ ksty_per A.
+Proof.
+  intros IC HA; assert (C := fun sigma => IC sigma _ (HA sigma)).
+  unfold ksty, kteq; split; [| split; [| split; [| split]]].
+  - intros t t'; split; intros H sigma; apply (proj1 (C sigma)), H.
+  - intros sigma; apply (C sigma).
+  - intros A'' H sigma; apply (C sigma), H.
+  - intros t t' H sigma; apply (C sigma), H.
+  - intros t t' t'' H1 H2 sigma; exact (proj2 (proj2 (proj2 (proj2 (C sigma)))) _ _ _ (H1 sigma) (H2 sigma)).
 Qed.

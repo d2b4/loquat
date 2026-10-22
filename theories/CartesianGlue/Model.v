@@ -28,6 +28,14 @@
       are equal, as Huber's rule Gl-E (p. 7) asks; the relations are
       not Kripke as Huber's are, as quantifying over substitutions is
       left to the lines and the closing of the next parts.
+    - The domain of a Π type asks for arguments related, and two Π
+      types for domains equal, after every substitution of dimensions
+      ([ksty], [kteq]), as all of Huber's relations do; the other
+      clauses stay at the instance. Kan composition in a Π type
+      relates [fill], whose base is shifted past the line's variable,
+      and an argument related only at the instance need not stay
+      related under the shift, since reduction is not stable under
+      substitutions ([WH_com_bool] asks a cofibration to fail).
     - A Glue type whose cofibration holds, decided by C1a's
       [decide []], is read as its partial type, on either side of an
       equality of types, and keeps its base equal to itself and its
@@ -146,7 +154,7 @@ Fixpoint stmn (n : nat) (A : ty) (t t' : tm) {struct n} : Prop :=
       match A with
       | TBool => exists c, NormalForms.is_bool c /\ whsteps t c /\ whsteps t' c
       | TPi A B =>
-          forall u u', stmn n A u u' ->
+          forall u u', (forall sigma, stmn n (ty_dsubst sigma A) (tm_dsubst sigma u) (tm_dsubst sigma u')) ->
             stmn n (ty_subst1 u B) (app t u) (app t' u')
       | TSigma A B =>
           stmn n A (fst t) (fst t') /\
@@ -175,7 +183,11 @@ Fixpoint teqn (n : nat) (A A' : ty) {struct n} : Prop :=
       | None, None =>
           match A, A' with
           | TBool, TBool => True
-          | TPi A B, TPi A' B' | TSigma A B, TSigma A' B' =>
+          | TPi A B, TPi A' B' =>
+              (forall sigma, teqn n (ty_dsubst sigma A) (ty_dsubst sigma A')) /\
+              forall u u', (forall sigma, stmn n (ty_dsubst sigma A) (tm_dsubst sigma u) (tm_dsubst sigma u')) ->
+                teqn n (ty_subst1 u B) (ty_subst1 u' B')
+          | TSigma A B, TSigma A' B' =>
               teqn n A A' /\
               forall u u', stmn n A u u' -> teqn n (ty_subst1 u B) (ty_subst1 u' B')
           | TPath A a0 a1, TPath A' a0' a1' =>
@@ -202,7 +214,8 @@ Proof.
   destruct A as [| A B | A B | A a0 a1 | a T f B]; cbn [ty_msize] in Hn, Hm;
     intros t t'; cbn [stmn].
   - reflexivity.
-  - assert (IA := IH m A ltac:(lia) ltac:(lia)).
+  - assert (IA : forall sigma u u', stmn n (ty_dsubst sigma A) u u' <-> stmn m (ty_dsubst sigma A) u u')
+      by (intros sigma; apply IH; rewrite ty_msize_dsubst; lia).
     assert (IB : forall u t t', stmn n (ty_subst1 u B) t t' <-> stmn m (ty_subst1 u B) t t')
       by (intros u; apply IH; rewrite ty_msize_subst1; lia).
     setoid_rewrite IA; setoid_rewrite IB; reflexivity.
@@ -230,11 +243,15 @@ Proof.
     rewrite (IH m B' B'), (stmn_fuel n m (equiv T' B')), (IH m A T') by lia; reflexivity. }
   destruct A as [| A B | A B | A a0 a1 | a T f B], A' as [| A' B' | A' B' | A' a0' a1' | a' T' f' B'];
     cbn [ty_msize] in Hn, Hm; try reflexivity.
-  - assert (SA : forall u u', stmn n A u u' <-> stmn m A u u') by (apply stmn_fuel; lia).
+  - assert (SA : forall sigma u u', stmn n (ty_dsubst sigma A) u u' <-> stmn m (ty_dsubst sigma A) u u')
+      by (intros sigma; apply stmn_fuel; rewrite ty_msize_dsubst; lia).
+    assert (IA : forall sigma, teqn n (ty_dsubst sigma A) (ty_dsubst sigma A')
+                               <-> teqn m (ty_dsubst sigma A) (ty_dsubst sigma A'))
+      by (intros sigma; apply IH; rewrite !ty_msize_dsubst; lia).
     assert (IB : forall u u', teqn n (ty_subst1 u B) (ty_subst1 u' B')
                               <-> teqn m (ty_subst1 u B) (ty_subst1 u' B'))
       by (intros u u'; apply IH; rewrite !ty_msize_subst1; lia).
-    rewrite (IH m A A') by lia; setoid_rewrite SA; setoid_rewrite IB; reflexivity.
+    setoid_rewrite IA; setoid_rewrite SA; setoid_rewrite IB; reflexivity.
   - assert (SA : forall u u', stmn n A u u' <-> stmn m A u u') by (apply stmn_fuel; lia).
     assert (IB : forall u u', teqn n (ty_subst1 u B) (ty_subst1 u' B')
                               <-> teqn m (ty_subst1 u B) (ty_subst1 u' B'))
@@ -265,6 +282,12 @@ Qed.
 (** Equality of closed types, and of closed terms at a type. *)
 Definition teq (A A' : ty) : Prop := teqn (ty_msize A + ty_msize A') A A'.
 Definition sty (A : ty) (t t' : tm) : Prop := stmn (ty_msize A) A t t'.
+
+(** The relations after every substitution of dimensions, which the
+    domain of a Π type asks. *)
+Definition kteq (A A' : ty) : Prop := forall sigma, teq (ty_dsubst sigma A) (ty_dsubst sigma A').
+Definition ksty (A : ty) (t t' : tm) : Prop :=
+  forall sigma, sty (ty_dsubst sigma A) (tm_dsubst sigma t) (tm_dsubst sigma t').
 
 Lemma teqn_of n A A' : teq A A' -> ty_msize A + ty_msize A' <= n -> teqn n A A'.
 Proof. intros H Hn; exact (proj1 (teqn_fuel _ n A A' (le_n _) Hn) H). Qed.

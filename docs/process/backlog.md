@@ -221,7 +221,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `ModelPerFaces.v`, `ModelPer.v`), landed 2026-10-22: a face may be
   read on the right of any type, and `core` runs an inner induction on
   the right type; (c3a) the steps from the reducts of `com`
-  (`ModelReducts.v`), landed 2026-10-22. Left: (c3) Kan composition in
+  (`ModelReducts.v`), landed 2026-10-22; (c3r) the domain of a Π type
+  related after every substitution of dimensions (`ModelKripke.v`),
+  landed 2026-10-22, answering the design question below. Left: (c3) Kan composition in
   the model, `com_glue` included (`ModelCom.v`); (c4) closing and validity
   (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
   consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity
@@ -276,7 +278,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `t`; (ii) instance-level relations with lines compared at every
   dimension, a fresh variable standing for the line's own, which
   needs a bound on the free dimension variables of types and terms,
-  absent from C2's syntax.
+  absent from C2's syntax. Answered by (c3r), landed 2026-10-22: only
+  the Π clauses are Kripke, an argument related and two domains equal
+  after every substitution (`ksty`, `kteq`), and the other clauses
+  stay at the instance, so expansion is unchanged. Plan for (c3), not
+  yet checked in Rocq: `com_goal` asks the lines `kteq`, the base
+  `ksty`, the tubes related after every substitution where the
+  cofibration holds, and the cofibrations equivalent after every
+  substitution; it concludes at the instance, and after every
+  substitution by applying it to the substituted data, which have the
+  same size. Σ needs no Kripke clause: `fst` of a `ksty` base is
+  `ksty`, since `fst` commutes with substitution. A face read on the
+  right of the line (`∀z.α` holding) needs an induction on the sum of
+  the two lines' sizes, as `teqn`'s fuel bounds.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems

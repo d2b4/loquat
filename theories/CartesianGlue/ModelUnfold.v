@@ -65,19 +65,19 @@ Proof. exact I. Qed.
 
 Lemma teq_pi A B A' B' :
   teq (TPi A B) (TPi A' B') <->
-  teq A A' /\
-  forall u u', sty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B').
+  kteq A A' /\
+  forall u u', ksty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B').
 Proof.
-  rewrite teq_unfold; cbn [teqn face].
+  rewrite teq_unfold; cbn [teqn face]; unfold kteq, ksty.
   split.
   - intros (n & En & HA & HB); split.
-    + apply (teq_of _ _ _ HA); size_le.
+    + intros sigma; apply (teq_of _ _ _ (HA sigma)); size_le.
     + intros u u' Hu; eapply teq_of;
-        [apply HB; eapply stmn_of; [exact Hu | size_le] | size_le].
+        [apply HB; intros sigma; eapply stmn_of; [exact (Hu sigma) | size_le] | size_le].
   - intros [HA HB]; teq_fold; split.
-    + apply (teqn_of _ _ _ HA); size_le.
+    + intros sigma; apply (teqn_of _ _ _ (HA sigma)); size_le.
     + intros u u' Hu; eapply teqn_of;
-        [apply HB; eapply sty_of; [exact Hu | size_le] | size_le].
+        [apply HB; intros sigma; eapply sty_of; [exact (Hu sigma) | size_le] | size_le].
 Qed.
 
 Lemma teq_sigma A B A' B' :
@@ -149,14 +149,14 @@ Proof. reflexivity. Qed.
 
 Lemma sty_pi A B t t' :
   sty (TPi A B) t t' <->
-  forall u u', sty A u u' -> sty (ty_subst1 u B) (app t u) (app t' u').
+  forall u u', ksty A u u' -> sty (ty_subst1 u B) (app t u) (app t' u').
 Proof.
-  unfold sty at 1; cbn [ty_msize stmn].
+  unfold sty at 1; cbn [ty_msize stmn]; unfold ksty.
   split; intros H u u' Hu.
   - eapply sty_of;
-      [apply H; eapply stmn_of; [exact Hu | size_le] | size_le].
+      [apply H; intros sigma; eapply stmn_of; [exact (Hu sigma) | size_le] | size_le].
   - eapply stmn_of;
-      [apply H; eapply sty_of; [exact Hu | size_le] | size_le].
+      [apply H; intros sigma; eapply sty_of; [exact (Hu sigma) | size_le] | size_le].
 Qed.
 
 Lemma sty_sigma A B t t' :

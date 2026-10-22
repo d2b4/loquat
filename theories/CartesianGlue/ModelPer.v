@@ -14,7 +14,9 @@
     head by head. Path types are compared at every dimension, and two
     Glue types off their faces at every instance where their
     cofibrations hold, so the induction also covers those instances
-    of the partial and equivalence types ([core_glue]).
+    of the partial and equivalence types ([core_glue]), and the
+    domain of a Π type, related after every substitution of
+    dimensions, at each of its instances ([core_pi]).
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.ModelPerFaces, Stdlib.
@@ -47,16 +49,16 @@ Proof.
       auto using whnf_true, whnf_false.
 Qed.
 
-(** The family of a Π or Σ type equal to another sends equal terms to
-    equal types. *)
-Lemma family_eq A B B' :
-  sty_per A ->
+(** The family of a Π or Σ type equal to another sends terms equal
+    at its domain, [ksty] for Π and [sty] for Σ, to equal types. *)
+Lemma family_eq (R : tm -> tm -> Prop) B B' :
+  (forall u u', R u u' -> R u' u') ->
   (forall u, core (ty_subst1 u B)) ->
-  (forall u u', sty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B')) ->
-  forall u u', sty A u u' -> teq (ty_subst1 u B) (ty_subst1 u' B).
+  (forall u u', R u u' -> teq (ty_subst1 u B) (ty_subst1 u' B')) ->
+  forall u u', R u u' -> teq (ty_subst1 u B) (ty_subst1 u' B).
 Proof.
   intros PA IB HBB u u' Hu.
-  destruct (IB u' _ (HBB u' u' (sty_refl_r _ _ _ PA Hu))) as (_ & S1 & _).
+  destruct (IB u' _ (HBB u' u' (PA _ _ Hu))) as (_ & S1 & _).
   destruct (IB u _ (HBB u u' Hu)) as (_ & _ & T1 & _).
   exact (T1 _ S1).
 Qed.
@@ -67,15 +69,15 @@ Lemma core_pi A B A' :
 Proof.
   intros IH EA' HA; destruct A' as [| A' B' | | |]; no_mixed HA.
   apply teq_pi in HA as [HAA HBB].
-  destruct (IH A ltac:(size_le) A' HAA) as (EA & SA & TA & PA).
+  destruct (kcore A A' (fun sigma => IH (ty_dsubst sigma A) ltac:(size_le)) HAA) as (EA & SA & TA & PA).
   assert (IB : forall u, core (ty_subst1 u B)) by (intros u; apply IH; size_le).
-  assert (BB := family_eq _ _ _ PA IB HBB).
+  assert (BB := family_eq _ _ _ (fun u u' => ksty_refl_r A u u' PA) IB HBB).
   split; [| split; [| split]].
   - intros t t'; rewrite !sty_pi; split; intros H u u' Hu.
     + apply EA in Hu as Hu'.
-      destruct (IB u _ (HBB u u (sty_refl_l _ _ _ PA Hu'))) as (E & _).
+      destruct (IB u _ (HBB u u (ksty_refl_l _ _ _ PA Hu'))) as (E & _).
       apply E, H, Hu'.
-    + destruct (IB u _ (HBB u u (sty_refl_l _ _ _ PA Hu))) as (E & _).
+    + destruct (IB u _ (HBB u u (ksty_refl_l _ _ _ PA Hu))) as (E & _).
       apply E, H, EA, Hu.
   - apply teq_pi; split; [exact SA |]; intros u u' Hu; apply EA in Hu.
     destruct (IB u' _ (HBB u' u (proj1 PA _ _ Hu))) as (_ & S & _); exact S.
@@ -83,7 +85,7 @@ Proof.
     apply teq_pi in H as [HA'' HB''].
     apply teq_pi; split; [apply TA, HA'' |]; intros u u' Hu.
     destruct (IB u _ (HBB u u' Hu)) as (_ & _ & T & _).
-    apply T, HB'', EA, (sty_refl_r _ _ _ PA Hu).
+    apply T, HB'', EA, (ksty_refl_r _ _ _ PA Hu).
   - split.
     + intros t t' H; apply sty_pi; intros u u' Hu.
       assert (Hu' := proj1 PA _ _ Hu); rewrite sty_pi in H.
@@ -92,7 +94,7 @@ Proof.
     + intros t t' t'' H1 H2; apply sty_pi; intros u u' Hu.
       rewrite sty_pi in H1, H2.
       destruct (IB u _ (BB u u' Hu)) as (E & _ & _ & [_ Ht]).
-      apply (Ht _ _ _ (H1 u u' Hu)), E, H2, (sty_refl_r _ _ _ PA Hu).
+      apply (Ht _ _ _ (H1 u u' Hu)), E, H2, (ksty_refl_r _ _ _ PA Hu).
 Qed.
 
 Lemma core_sigma A B A' :
@@ -103,7 +105,7 @@ Proof.
   apply teq_sigma in HA as [HAA HBB].
   destruct (IH A ltac:(size_le) A' HAA) as (EA & SA & TA & PA).
   assert (IB : forall u, core (ty_subst1 u B)) by (intros u; apply IH; size_le).
-  assert (BB := family_eq _ _ _ PA IB HBB).
+  assert (BB := family_eq _ _ _ (fun u u' => sty_refl_r A u u' PA) IB HBB).
   split; [| split; [| split]].
   - intros t t'; rewrite !sty_sigma; split; intros [H1 H2]; (split; [apply EA, H1 |]);
       intros u Hu.
