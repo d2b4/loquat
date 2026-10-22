@@ -242,8 +242,9 @@ of 2026-10-20).
   `NbeGlueSigma.v` has the cases at Σ, (r3b) `NbeGluePi.v` those at
   Π, (r3c) `NbeNePath.v` and `NbeGluePath.v` those at paths (the
   endpoints by the gluing law at the component, the line by
-  reflection or gluing at the component). Left to do: (r3d) the
-  induction on the type and type readback; then Dec. Why
+  reflection or gluing at the component), and (r3d) `NbeReify.v` all
+  four at every type, by induction on the type, and type readback.
+  Left to do: Dec. Why
   definedness: the gluing law at Σ must tell a neutral pair from the
   other readings of a related computation, which needs a fuel at which
   it is defined; whether a computation is ever defined is not
