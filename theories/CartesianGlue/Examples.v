@@ -1,13 +1,16 @@
 (** Examples of the judgments of C2 that C1c does not have: the type of
-    equivalences of [bool] with itself is a type, and the Glue type of
+    equivalences of [bool] with itself is a type; the Glue type of
     [bool] along the cofibration [0 = 1], where any term is an
-    equivalence, has its introduction, elimination, β, η and boundary.
+    equivalence, has its introduction, elimination, β, η and boundary;
+    and for a variable [e] of that type, coercion along the line of
+    Glue types that univalence makes of [e] is typed and computes by
+    the equation of [com] in Glue types.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.7 (pp. 442–443) and §2.11 (p. 447), whose
-    rules [Typing.v] states; C1c's [Examples.v] has examples of the
+    published version, §2.7 (pp. 442–443) and §2.11 (pp. 447–449),
+    whose rules [Typing.v] states; C1c's [Examples.v] has examples of the
     rules C2 shares with C1c.
 
     System: CartesianGlue. Layer: specification.
@@ -112,3 +115,53 @@ Proof. apply E_glue_face; [apply glue_true_typed | apply cbot_hyp]. Qed.
 (** [unglue] at an element of the Glue type is a boolean. *)
 Example unglue_typed phi : has_ty phi [] (unglue cbot abort glue_true) TBool.
 Proof. exact (T_unglue _ _ _ _ _ _ _ (glue_true_typed phi)). Qed.
+
+(** * The line of Glue types of an equivalence *)
+
+(** In the context of a variable [e : equiv bool bool], [bool] glued to
+    itself along [e] on any cofibration is a type. *)
+Definition ctx_equiv : list ty := [equiv TBool TBool].
+
+Lemma ctx_equiv_wf phi : wf_ctx phi ctx_equiv.
+Proof. unfold ctx_equiv, equiv, contractible, hfiber; cbn; wf_auto. Qed.
+
+Lemma glue_equiv_typed phi a :
+  wf_ty phi ctx_equiv (TGlue a TBool (var 0) TBool).
+Proof.
+  unfold ctx_equiv, equiv, contractible, hfiber.
+  apply W_glue; cbn; wf_auto.
+Qed.
+
+(** The line [z ↦ Glue (z = 0 ↦ (bool, e)) (bool)], which univalence
+    makes of an equivalence: at [0] it is [bool] glued along [e], and
+    at [1] it is [bool]. *)
+Definition ua_bool : ty := TGlue (ceq (dvar 0) d0) TBool (var 0) TBool.
+
+Example ua_bool_typed : wf_ty [] (dshift_ctx ctx_equiv) ua_bool.
+Proof. apply glue_equiv_typed. Qed.
+
+Example ua_bool_end0 : ty_eq [] ctx_equiv (ty_dsubst1 d0 ua_bool) TBool.
+Proof. apply TE_glue_face; [apply glue_equiv_typed | apply Entailment.E_refl]. Qed.
+
+(** Coercion of [true] along the line, a composition in a Glue type,
+    and the equation that computes it. *)
+Definition coe_ua_true : tm := coe ua_bool d0 d1 ttrue.
+
+Example coe_ua_true_typed :
+  has_ty [] ctx_equiv coe_ua_true (ty_dsubst1 d1 ua_bool).
+Proof.
+  assert (Hb : has_ty [] ctx_equiv ttrue (ty_dsubst1 d0 ua_bool)).
+  { eapply T_conv; [apply T_true, ctx_equiv_wf | apply TE_sym, ua_bool_end0]. }
+  apply T_com; [apply ua_bool_typed | | exact Hb |].
+  - apply T_abort; [apply cbot_hyp | apply glue_equiv_typed].
+  - apply tm_eq_absurd; [apply cbot_hyp | | ].
+    + apply T_abort; [apply cbot_hyp | apply glue_equiv_typed].
+    + eapply T_conv; [apply T_true, ctx_equiv_wf | apply TE_sym, TE_glue_face;
+        [apply glue_equiv_typed | apply Entailment.E_refl]].
+Qed.
+
+Example coe_ua_true_com :
+  tm_eq [] ctx_equiv coe_ua_true
+    (com_glue (ceq (dvar 0) d0) TBool (var 0) TBool d0 d1 cbot abort ttrue)
+    (ty_dsubst1 d1 ua_bool).
+Proof. exact (E_com_glue _ _ _ _ _ _ _ _ _ _ _ coe_ua_true_typed). Qed.

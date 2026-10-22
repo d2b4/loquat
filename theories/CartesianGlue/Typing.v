@@ -10,7 +10,8 @@
     (the Kan operation and filling, p. 442), §2.8 (Σ types and their Kan
     operation, p. 445), §2.9 (Π types and their Kan operation, p. 446),
     §2.10 (path types and their Kan operation, pp. 446–447), §2.11
-    (Glue types, p. 447) and §2.13 (booleans, p. 451); C1c's [Typing.v]
+    (Glue types and their Kan operation, pp. 447–449) and §2.13
+    (booleans, p. 451); C1c's [Typing.v]
     with the rules of Glue types added.
 
     The paper's [Ψ; φ; Γ ⊢ J] is [J φ Γ ...]: [Ψ] is implicit, as in
@@ -41,20 +42,19 @@
       type, which the paper presupposes, so that the equivalence [f] is
       typed; and [unglue] is typed only with the cofibration and the
       equivalence of its argument's type (Syntax.v).
-    The paper's equation of [com] in Glue types (pp. 448–450) is not
-    yet a rule: [com] in a line of Glue types is typed but does not
-    compute (the map's notes on C2).
+    The paper's equation of [com] in Glue types (pp. 448–449) has its
+    right side, [com_glue], in [ComGlue.v].
 
     System: CartesianGlue. Layer: specification.
     Dependencies: CartesianGlue.Syntax, CartesianGlue.Equivalences,
-    CartesianInterval.Entailment,
+    CartesianGlue.ComGlue, CartesianInterval.Entailment,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Export Entailment.
-From Loquat.CartesianGlue Require Export Syntax Equivalences.
+From Loquat.CartesianGlue Require Export Syntax Equivalences ComGlue.
 Import ListNotations.
 
 (** * The Kan operations of Π and Σ types *)
@@ -358,6 +358,11 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
       (ty_dsubst1 r' (TPath A a0 a1)) ->
     tm_eq phi Gamma (com (TPath A a0 a1) r r' a t b)
       (com_path A a0 a1 r r' a t b) (ty_dsubst1 r' (TPath A a0 a1))
+| E_com_glue phi Gamma a T f B r r' c t b :
+    has_ty phi Gamma (com (TGlue a T f B) r r' c t b)
+      (ty_dsubst1 r' (TGlue a T f B)) ->
+    tm_eq phi Gamma (com (TGlue a T f B) r r' c t b)
+      (com_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B))
 (* Cofibrations *)
 | E_absurd phi Gamma t A :
     entails phi cbot -> has_ty phi Gamma t A -> tm_eq phi Gamma t abort A

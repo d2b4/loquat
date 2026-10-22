@@ -200,11 +200,3 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composite's first conjunct with `ckv_dc` (NbeValidSubst.v). Also,
   CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
   its shift; the converse is `entails_unshift`.
-- 2026-10-22: left to do. The second part of C2's Spec
-  (`CartesianGlue/`) adds the paper's equation
-  of `com` in Glue types (Angiuli et al., MSCS 2021, §2.11,
-  pp. 448–450, built in steps from weak glue and an incoherent
-  composition) as a rule of `Typing.v`, its right side in a
-  file of its own, and examples of it, among them the identity
-  equivalence and the line of Glue types of an equivalence; then Spec
-  is present.

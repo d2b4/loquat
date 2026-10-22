@@ -366,7 +366,7 @@ batch adapts code.
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
-| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | partial (syntax and typing of Glue types; `com` in Glue types does not yet compute) | absent | absent | absent | absent | n/a | absent |
+| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | absent | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type | absent | absent | absent | absent | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way | absent | absent | absent | absent | absent | n/a | absent |
 
@@ -441,8 +441,8 @@ batch adapts code.
   C1c's rules with those of Glue types, restated over its own terms.
   It is one row, not split into sub-rows, since it adds one type
   former to C1c (decided 2026-10-22 by the batch that wrote its
-  syntax). Its Spec lands in two parts; the second adds the paper's
-  equation of `com` in Glue types (pp. 448–450) and examples of it. Its
+  syntax). Its Spec has the paper's equation of `com` in Glue types
+  (pp. 448–449), its right side built in the paper's steps. Its
   `unglue` carries the cofibration and the equivalence of its
   argument's type, as Sterling and Angiuli's does implicitly.
 - C2 states univalence without universes, as Sterling and Angiuli do.
