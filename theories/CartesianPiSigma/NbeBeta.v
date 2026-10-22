@@ -25,9 +25,6 @@ From Loquat.CartesianPiSigma Require Import EvalStage.
 
 (** * Evaluated applications *)
 
-Lemma ccof_trans c d e : ccof c d -> ccof d e -> ccof c e.
-Proof. intros (H1 & H2) (H3 & H4); split; eapply cle_trans; eassumption. Qed.
-
 Lemma ccof_eval_app t u rho delta : cereg rho ->
   ccof (ceval (app t u) rho delta) (capp (ceval t rho delta) (ceval u rho delta)).
 Proof.

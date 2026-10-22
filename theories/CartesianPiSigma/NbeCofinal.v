@@ -35,6 +35,9 @@ Proof. split; apply cle_refl. Qed.
 Lemma ccof_sym c d : ccof c d -> ccof d c.
 Proof. intros []; split; assumption. Qed.
 
+Lemma ccof_trans c d e : ccof c d -> ccof d e -> ccof c e.
+Proof. intros [H1 H2] [H3 H4]; split; eapply cle_trans; eassumption. Qed.
+
 Lemma cenv_cof_sym rho rho' : cenv_cof rho rho' -> cenv_cof rho' rho.
 Proof. intros []; split; assumption. Qed.
 

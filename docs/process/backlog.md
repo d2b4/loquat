@@ -248,12 +248,16 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   environment, and at Σ it cannot be proved there, since the second
   component's line `B[F/x]` under `ρ` must be read as `B` under `F`
   consed to `ρ`, the substitution lemma of evaluation the closed
-  judgments avoid; Π's line `B[F/x]` is the same. Left
+  judgments avoid; Π's line `B[F/x]` is the same; (r9c-4b)
+  `NbeKanFill.v` the filler at each point of the line, and
+  `NbeKanSigmaLaws.v` and `NbeKanSigma.v` `ckan_at` at Σ from it at the first line, the
+  filler's line and the lines `B[u/x]` for `u` related along the line,
+  with the family's instance at a term related to itself (`B[u/x]`
+  under `ρ` against `B` under `u` consed to `ρ`, on each side) as
+  hypotheses. Left
   to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-4b) `ckan_at` at Σ from it at the first
-  line, the filler's line and the second line, with the family's
-  instance at the filler (`B[F/x]` under `ρ` against `B` under `F`
-  consed to `ρ`, on each side) as hypotheses; (r9c-5) at Π likewise;
+  composition, split as (r9c-5) `ckan_at` at Π likewise, from the
+  filler of the coercion of the argument;
   (r9c-6) every type, by induction on the size of the line at
   judgment level: for a line valid in a context `Δ` and substitutions
   related at `Δ` at every point of the line (they may vary along it,
