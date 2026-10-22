@@ -172,14 +172,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
-- 2026-10-21: citation to correct. The headers of C1c's
-  `NbeSemPi.v`, `NbeSemSigma.v`, `NbeNeIf.v`, `NbeSemIfStage.v` and
-  `NbeSemIf.v`, and their rows in `docs/sources/ledger/CartesianPiSigma.md`,
-  cite Abel's habilitation thesis "§4.5 (p. 47)" for semantic typing
-  justifying the typing rules; the thesis's PDF (page 47 as printed)
-  puts that sentence at the end of §4.4, before §4.5's heading, which
-  is about candidate spaces. Check each file's use and cite §4.4, p. 47
-  where it is that sentence.
 - 2026-10-21: tool defect. Rendering a PDF page with the editor's file
   reader fails, since `pdftoppm` is not installed on this machine, and
   `pdftotext` is missing too; a session renders pages with Python's

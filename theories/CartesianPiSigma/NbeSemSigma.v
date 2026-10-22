@@ -5,8 +5,9 @@
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47), where semantic typing justifies the typing
-    and equality rules. Departures:
+    München, end of §4.4 (p. 47, read in the thesis's PDF), where
+    semantic typing justifies the typing and equality rules.
+    Departures:
     - Evaluation takes a fuel, so a projection of an evaluated term and
       the projection of its evaluation are related through the cofinal
       order, as a redex and its reduct are.

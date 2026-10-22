@@ -126,8 +126,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeSemIfStage.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeSemIf.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeBeta.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `EvalStage.v` |
-| `CartesianPiSigma/NbeSemPi.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
-| `CartesianPiSigma/NbeSemSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeSemPi.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianPiSigma/NbeSemSigma.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
 | `CartesianPiSigma/NbeSemPath.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
 | `CartesianPiSigma/NbePlam.v` | written | C1c's `NbeBeta.v` |
 | `CartesianPiSigma/NbeSemPathLam.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |

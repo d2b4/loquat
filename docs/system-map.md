@@ -594,25 +594,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-
-
-- C1c's `NbeSemPi.v` and `NbeSemSigma.v` (`CartesianPiSigma/`) credit
-  Abel's habilitation thesis "§4.5 (p. 47), where semantic typing
-  justifies the typing and equality rules", and their rows in
-  `docs/sources/ledger/CartesianPiSigma.md` say §4.5 (p. 47); the
-  thesis's PDF (page 47 as printed) puts that sentence at the end of
-  §4.4, above §4.5's heading, which begins candidate spaces (checked
-  on the rendered page, 2026-10-22). `NbeNeIf.v`, `NbeSemIfStage.v`
-  and `NbeSemIf.v` cite §4.5 (p. 47) for reflection of eliminations,
-  which is §4.5's subject but may fall on a later page. Fixing it
-  makes the credits match the work and closes the backlog line of
-  2026-10-21 ("citation to correct"). Nothing builds on it. The fix:
-  cite "end of §4.4 (p. 47)" in the two headers and rows, as the rows
-  of `NbeSemPath.v` and `NbeSemSplit.v` already do; check on the
-  rendered pages where §4.5 states reflection of an elimination and
-  correct the other three headers and rows to that page; grep C1b's
-  and C2's headers and ledgers for the same citation; remove the
-  backlog line.
 - C2's `ModelCom.v` (`CartesianGlue/`) has 266 lines, over the
   guideline of 250, and its Π case (`inst_fill_family`, `com_ok_pi`,
   84 lines) is a subject of its own, as the Σ and path cases already
