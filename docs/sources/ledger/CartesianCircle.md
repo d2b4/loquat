@@ -55,3 +55,10 @@ published version). No code is adapted.
 | `CartesianCircle/OpenComputability.v` | written | C2's `OpenComputability.v`; Huber, arXiv 1607.04156v2, §3; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/OpenTypes.v` | written | C2's `OpenTypes.v`; Huber, arXiv 1607.04156v2, §3; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/OpenStability.v` | written | C2's `OpenStability.v`; Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10) |
+| `CartesianCircle/OpenGlue.v` | written | C2's `OpenGlue.v`; Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), rule Gl-E (p. 7) |
+| `CartesianCircle/OpenConversion.v` | written | C2's `OpenConversion.v`; Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13) |
+| `CartesianCircle/Reflection.v` | written | C2's `Reflection.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/ReflectionTypes.v` | written | C2's `ReflectionTypes.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/OpenSubst.v` | written | C2's `OpenSubst.v`; Huber, arXiv 1607.04156v2, §4 (pp. 16–17) |
+| `CartesianCircle/NormalSystems.v` | written | C2's `NormalSystems.v`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/ComPiSigmaSteps.v` | written | C2's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
