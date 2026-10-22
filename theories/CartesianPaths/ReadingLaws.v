@@ -87,6 +87,12 @@ Proof.
   destruct t0; auto.
 Qed.
 
+(** [rif] on a normal form: a branch, or the neutral case. *)
+Lemma rif_cases c a1 a2 neu :
+  (c = ttrue /\ rif (RNf c) a1 a2 neu = a1) \/ (c = tfalse /\ rif (RNf c) a1 a2 neu = a2) \/
+  rif (RNf c) a1 a2 neu = neu c.
+Proof. destruct c; simpl; auto. Qed.
+
 (** * Readback respects equality *)
 
 Lemma readback_ext s v w :

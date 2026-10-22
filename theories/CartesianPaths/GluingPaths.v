@@ -26,13 +26,6 @@ From Loquat.CartesianPaths Require Import Gluing GluingReflection GluingSemantic
   OpenFundamental EvalStage.
 Import ListNotations.
 
-(** The image at a glued substitution, after a substitution [σ] of
-    dimensions, of a type under a path's binder, read at [r]. *)
-Lemma ty_line_inst sigma r tau delta A :
-  ty_dsubst1 r (ty_dsubst (dup sigma) (ty_subst (dlift tau) (ty_dsubst (dup delta) A)))
-  = ty_subst (fun n => tm_dsubst sigma (tau n)) (ty_dsubst (dscons r (dcomp sigma delta)) A).
-Proof. now rewrite ty_dsubst1_dup, ty_binder_inst. Qed.
-
 (** An endpoint, after a substitution [σ] of dimensions, is glued at
     one stage to its value there. *)
 Lemma rglue_end phi Gamma Delta tau rho delta sigma A a e :

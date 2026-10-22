@@ -28,18 +28,6 @@ From Loquat.CartesianPaths Require Import Gluing GluingReflection GluingSemantic
   NbeFundamental Functionality.
 Import ListNotations.
 
-(** The image of an instance of [if]'s motive at a glued substitution. *)
-Lemma ty_if_inst tau delta c C :
-  ty_subst tau (ty_dsubst delta (ty_subst1 c C))
-  = ty_subst1 (tm_subst tau (tm_dsubst delta c)) (ty_subst (up tau) (ty_dsubst delta C)).
-Proof. now rewrite ty_dsubst_subst1, ty_subst_subst1. Qed.
-
-(** [rif] on a normal form: a branch, or the neutral case. *)
-Lemma rif_cases c a1 a2 neu :
-  (c = ttrue /\ rif (RNf c) a1 a2 neu = a1) \/ (c = tfalse /\ rif (RNf c) a1 a2 neu = a2) \/
-  rif (RNf c) a1 a2 neu = neu c.
-Proof. destruct c; simpl; auto. Qed.
-
 Lemma glued_T_if phi Gamma C u v1 v2 :
   wf_ty phi (TBool :: Gamma) C -> has_ty phi Gamma u TBool ->
   has_ty phi Gamma v1 (ty_subst1 ttrue C) -> has_ty phi Gamma v2 (ty_subst1 tfalse C) ->

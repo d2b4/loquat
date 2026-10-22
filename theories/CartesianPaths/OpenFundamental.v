@@ -56,6 +56,13 @@ Proof.
   apply tm_dsubst_dscons_dshift.
 Qed.
 
+(** The image under a substitution of terms, after a substitution [σ] of
+    dimensions, of a type under a path's binder, read at [r]. *)
+Lemma ty_line_inst sigma r tau delta A :
+  ty_dsubst1 r (ty_dsubst (dup sigma) (ty_subst (dlift tau) (ty_dsubst (dup delta) A)))
+  = ty_subst (fun n => tm_dsubst sigma (tau n)) (ty_dsubst (dscons r (dcomp sigma delta)) A).
+Proof. now rewrite ty_dsubst1_dup, ty_binder_inst. Qed.
+
 (** * The premises of [com] at an instance and a substitution *)
 
 Lemma kan_ok_inst_ctx phi Gamma A r r' a t b rho :

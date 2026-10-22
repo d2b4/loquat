@@ -45,17 +45,6 @@ Lemma rglue_path_intro s1 Delta T1 t0 t1 u a :
   rglue (SPath s1) Delta (TPath T1 t0 t1) u a.
 Proof. intros Hu H; split; [exact Hu | exact H]. Qed.
 
-(** A line of a path type at a glued substitution, read at [r]. *)
-Lemma ty_line_inst r tau delta A :
-  ty_dsubst1 r (ty_subst (dlift tau) (ty_dsubst (dup delta) A))
-  = ty_subst tau (ty_dsubst (dscons r delta) A).
-Proof. now rewrite <- ty_subst_dsubst1, ty_dsubst1_dup. Qed.
-
-Lemma tm_line_inst r tau delta t :
-  tm_dsubst1 r (tm_subst (dlift tau) (tm_dsubst (dup delta) t))
-  = tm_subst tau (tm_dsubst (dscons r delta) t).
-Proof. now rewrite <- tm_subst_dsubst1, tm_dsubst1_dup. Qed.
-
 (** * Under the binder of a dimension *)
 
 Lemma glue_env_line r phi Gamma Delta tau rho delta :

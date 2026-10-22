@@ -123,6 +123,13 @@ Proof.
   rewrite tm_subst_ren; symmetry; apply tm_subst_id.
 Qed.
 
+(** The image of an instance of [if]'s motive under substitutions of
+    terms and dimensions. *)
+Lemma ty_if_inst tau delta c C :
+  ty_subst tau (ty_dsubst delta (ty_subst1 c C))
+  = ty_subst1 (tm_subst tau (tm_dsubst delta c)) (ty_subst (up tau) (ty_dsubst delta C)).
+Proof. now rewrite ty_dsubst_subst1, ty_subst_subst1. Qed.
+
 Lemma ty_subst_dshift tau A :
   ty_subst (dlift tau) (ty_dshift A) = ty_dshift (ty_subst tau A).
 Proof. unfold ty_dshift; now rewrite ty_dsubst_subst. Qed.

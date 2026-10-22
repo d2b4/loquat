@@ -16,16 +16,17 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.GluingReflection,
-    CartesianPiSigma.EvalStage, CartesianPiSigma.ReadingLaws,
-    CartesianPiSigma.Renaming, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.DimStability, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.Functionality, CartesianPiSigma.Presupposition, Stdlib.
+    CartesianPiSigma.EvalStage, CartesianPiSigma.IfReadings,
+    CartesianPiSigma.ReadingLaws, CartesianPiSigma.Renaming,
+    CartesianPiSigma.ContextLaws, CartesianPiSigma.DimStability,
+    CartesianPiSigma.SubstLaws, CartesianPiSigma.Functionality,
+    CartesianPiSigma.Presupposition, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export GluingSemantic GluingReflection.
-From Loquat.CartesianPiSigma Require Import EvalStage ReadingLaws Renaming ContextLaws
+From Loquat.CartesianPiSigma Require Import EvalStage IfReadings ReadingLaws Renaming ContextLaws
   DimStability SubstLaws Functionality Presupposition.
 Import ListNotations.
 
@@ -51,20 +52,6 @@ Proof.
   refine (glue_env_cons _ _ _ _ _ _ TBool (var 0) vvar0 Hg' (vrel_nf _) _).
   exact (glue_nf_closed _ _ (fun _ => eq_refl) (T_var _ _ _ _ HD' (in_here _ _))).
 Qed.
-
-(** The readings of an [if] at a normal form of [bool]. *)
-Lemma vif_nf m C rho delta b w1 w2 c :
-  b dvar = RNf c ->
-  (c = ttrue /\ vif (S m) C rho delta b w1 w2 = w1 dvar) \/
-  (c = tfalse /\ vif (S m) C rho delta b w1 w2 = w2 dvar) \/
-  vif (S m) C rho delta b w1 w2 =
-    match readback_ty m C (econs vvar0 (renv S rho)) delta,
-          readback m C (econs vtrue rho) delta w1,
-          readback m C (econs vfalse rho) delta w2 with
-    | Some C', Some v1, Some v2 => rreflect C (econs b rho) delta (tif C' c v1 v2)
-    | _, _, _ => RBot
-    end.
-Proof. intros E; cbn [vif]; rewrite E; destruct c; auto. Qed.
 
 Lemma glued_T_if phi Gamma C u v1 v2 :
   wf_ty phi (TBool :: Gamma) C -> has_ty phi Gamma u TBool ->

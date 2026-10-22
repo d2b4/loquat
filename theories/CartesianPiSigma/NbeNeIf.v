@@ -15,12 +15,13 @@
     branches with one fuel less than itself.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeReify, Stdlib.
+    Dependencies: CartesianPiSigma.NbeReify, CartesianPiSigma.IfReadings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianPiSigma Require Export NbeReify.
+From Loquat.CartesianPiSigma Require Import IfReadings.
 
 (** * [if] at one fuel *)
 
@@ -29,25 +30,6 @@ Lemma eval_if n C u v1 v2 rho delta sigma :
   vif n C (venv sigma rho) (dcomp sigma delta) (vshift sigma (eval n u rho delta))
     (vshift sigma (eval n v1 rho delta)) (vshift sigma (eval n v2 rho delta)).
 Proof. reflexivity. Qed.
-
-Lemma vif_true n C rho delta b w1 w2 :
-  b dvar = RNf ttrue -> vif (S n) C rho delta b w1 w2 = w1 dvar.
-Proof. intros E; simpl; rewrite E; reflexivity. Qed.
-
-Lemma vif_false n C rho delta b w1 w2 :
-  b dvar = RNf tfalse -> vif (S n) C rho delta b w1 w2 = w2 dvar.
-Proof. intros E; simpl; rewrite E; reflexivity. Qed.
-
-Lemma vif_ne n C rho delta b w1 w2 e TC t1 t2 : ~ (e = ttrue \/ e = tfalse) ->
-  b dvar = RNf e ->
-  readback_ty n C (econs vvar0 (renv S rho)) delta = Some TC ->
-  readback n C (econs vtrue rho) delta w1 = Some t1 ->
-  readback n C (econs vfalse rho) delta w2 = Some t2 ->
-  vif (S n) C rho delta b w1 w2 = rreflect C (econs b rho) delta (tif TC e t1 t2).
-Proof.
-  intros He E E1 E2 E3; simpl; rewrite E, E1, E2, E3.
-  destruct e; try reflexivity; exfalso; tauto.
-Qed.
 
 Lemma rnfo_nf a t : t = ttrue \/ t = tfalse -> rnfo a = Some t -> a = RNf t.
 Proof.

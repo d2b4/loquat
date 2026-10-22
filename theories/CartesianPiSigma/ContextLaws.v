@@ -48,6 +48,17 @@ Proof.
   rewrite dup_dscons; destruct n as [|m]; cbn; [reflexivity | apply dsubst_id].
 Qed.
 
+(** A line of a path type under a substitution of terms, read at [r]. *)
+Lemma ty_line_inst r tau delta A :
+  ty_dsubst1 r (ty_subst (dlift tau) (ty_dsubst (dup delta) A))
+  = ty_subst tau (ty_dsubst (dscons r delta) A).
+Proof. now rewrite <- ty_subst_dsubst1, ty_dsubst1_dup. Qed.
+
+Lemma tm_line_inst r tau delta t :
+  tm_dsubst1 r (tm_subst (dlift tau) (tm_dsubst (dup delta) t))
+  = tm_subst tau (tm_dsubst (dscons r delta) t).
+Proof. now rewrite <- tm_subst_dsubst1, tm_dsubst1_dup. Qed.
+
 (** A substitution after another, on a line: the line's variable goes
     to the image of its dimension term. *)
 Lemma ty_dsubst_dscons_comp delta r rho B :
