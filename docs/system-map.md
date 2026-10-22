@@ -584,3 +584,21 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- C2's `OpenGlue.v` (`CartesianGlue/`) proves `entails_holds`,
+  `sat_one` and `entails_swap`, and its `NormalForms.v` proves
+  `not_entails_x0`: facts of C1a's entailment that mention no term,
+  each a line from a general lemma of `CartesianInterval/`
+  (`entails_holds` is `Stability.entails_subst` at no hypotheses,
+  `sat_one` is `Instances.sat_cons` after `sat_nil`, `entails_swap`
+  follows from `cof_le_swap` and `entails_le`, and `not_entails_x0`
+  from `Decision.entails_nil_eq`). Fixing it keeps C2's files to
+  facts about its terms, so that C3, copied from C2's files, does not
+  copy these too. About ten uses in `OpenGlue.v`, `OpenConversion.v`,
+  `Reflection.v`, `ReflectionTypes.v` and `NormalForms.v` build on
+  them, and C2's Norm (n5 to n10, backlog) will add more. The fix:
+  replace `entails_holds`, `sat_one` and `not_entails_x0` at their
+  uses by the general lemmas, or move any that a use needs often to
+  `CartesianInterval/` (`entails_swap` to `Stability.v`, beside
+  `cof_le_swap`), and grep C1b, C1c and C2 for other proofs of the
+  same facts.
