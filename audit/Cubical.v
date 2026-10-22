@@ -701,6 +701,21 @@ Print Assumptions Loquat.CartesianGlue.ModelCom.com_ok_pi.
 Print Assumptions Loquat.CartesianGlue.ModelComSigma.com_ok_sigma.
 Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 
+(** * CartesianCircle (C3) *)
+
+From Loquat.CartesianCircle Require CofStability DimStability Renaming
+  Substitution DimConv.
+
+Print Assumptions Loquat.CartesianCircle.CofStability.judg_cof_le.
+Print Assumptions Loquat.CartesianCircle.CofStability.has_ty_cof_cut.
+Print Assumptions Loquat.CartesianCircle.DimStability.judg_dsubst.
+Print Assumptions Loquat.CartesianCircle.DimStability.has_ty_dsubst1.
+Print Assumptions Loquat.CartesianCircle.Renaming.judg_ren.
+Print Assumptions Loquat.CartesianCircle.Renaming.has_ty_weaken.
+Print Assumptions Loquat.CartesianCircle.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianCircle.Substitution.has_ty_subst1.
+Print Assumptions Loquat.CartesianCircle.DimConv.judg_dsubst_conv.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical.

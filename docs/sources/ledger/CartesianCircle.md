@@ -24,3 +24,8 @@ published version). No code is adapted.
 | `CartesianCircle/ContextLaws.v` | written | C2's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441) |
 | `CartesianCircle/Induction.v` | written | C2's `Induction.v`; the judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §§2.8–2.10 (pp. 445–447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/ComGlueLaws.v` | written | C2's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
+| `CartesianCircle/CofStability.v` | written | C2's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
+| `CartesianCircle/DimStability.v` | written | C2's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `CartesianCircle/Renaming.v` | written | C2's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianCircle/Substitution.v` | written | C2's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

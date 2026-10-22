@@ -327,15 +327,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Options seen: compare Glue types by their base and, at each face of
   their cofibration, by `T` and `f`, with a readback that is sound only
   up to those parts; or systems in types.
-- 2026-10-22: plan for C3's Stab, split as C2's files go, each part
-  leaving `make verify` green: (a) the laws of substitution and of
-  contexts (`SyntaxLaws.v`, `SubstLaws.v`, `ContextLaws.v`) and (b) the
-  shared induction with the laws of `s1ind_com` (`Induction.v`,
-  `ComGlueLaws.v`), landed 2026-10-22. Left: (c) stability under
-  cofibrations, dimensions, renaming and substitution, with the
-  circle's cases (`CofStability.v`, `DimStability.v`, `Renaming.v`,
-  `Substitution.v`, `DimConv.v`), and the files they import from C2
-  beyond these.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
