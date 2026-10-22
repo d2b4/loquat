@@ -615,7 +615,8 @@ From Loquat.CartesianGlue Require CofStability DimStability Renaming
   OpenGlueRules OpenIntro OpenFiber OpenWeakGlue OpenKanGlue Restriction
   PathInversion GlueTyping Presupposition OpenInstances OpenTypeEq
   OpenTypeEqGlue OpenTerms OpenTermsGlue OpenFundamental Normalization
-  NormalTrees ModelPer ModelKripke ModelCom.
+  NormalTrees ModelPer ModelKripke ModelCom ModelComSigma
+  ModelComPath.
 
 Print Assumptions Loquat.CartesianGlue.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue.CofStability.has_ty_cof_cut.
@@ -697,6 +698,8 @@ Print Assumptions Loquat.CartesianGlue.ModelPer.core_all.
 Print Assumptions Loquat.CartesianGlue.ModelKripke.kcore_all.
 Print Assumptions Loquat.CartesianGlue.ModelCom.com_ksty.
 Print Assumptions Loquat.CartesianGlue.ModelCom.com_ok_pi.
+Print Assumptions Loquat.CartesianGlue.ModelComSigma.com_ok_sigma.
+Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 
 (** * Certificates of the Dec cells *)
 

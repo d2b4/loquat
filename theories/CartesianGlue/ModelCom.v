@@ -19,8 +19,9 @@
     instance of a line relates [com] after every substitution
     ([com_ksty]), which the base of [fill], shifted past the line's
     variable, needs. The right line is taken without a face here; the
-    Σ, path and Glue cases, the faces on the right and the induction
-    that ends in every line are left to the next part.
+    Σ and path cases are in ModelComSigma.v and ModelComPath.v, and the
+    Glue case, the faces on the right and the induction that ends in
+    every line are left to a later part.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.ModelKripke, CartesianGlue.ModelReducts,
