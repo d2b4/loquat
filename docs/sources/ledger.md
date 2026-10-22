@@ -43,6 +43,8 @@ The rows are kept in the files of `ledger/`, one per system:
   Glue types.
 - [`ledger/CartesianCircle.md`](ledger/CartesianCircle.md): C3, C2 with
   the circle.
+- [`ledger/CartesianUniverses.md`](ledger/CartesianUniverses.md): C4,
+  C3 with universes.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new

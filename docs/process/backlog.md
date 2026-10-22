@@ -361,3 +361,23 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and type classes for the new certificates. The Dec defect was fixed
   on 2026-10-22, with its `check_map.py` rule. Left: the Cons and Norm
   certificates.
+- 2026-10-22: C3's Cons and Dec are blocked, found planning after C3's
+  Norm: C3 extends C2 with the circle, so its consistency model and its
+  decision of equality meet Glue types as C2's do, and wait on the
+  owner's answers to the design questions of 2026-10-22 for C2's Cons
+  part (c3d) and C2's Dec, above.
+- 2026-10-22: plan for C4's Spec, split into parts that each leave
+  `make verify` green: (s1) the syntax, C3's with the universes `TU l`,
+  the decoding `TEl a` and D3's codes and lifts, codes for each of C3's
+  type formers (`Syntax.v`), landed 2026-10-22; (s2) the laws of
+  substitution and contexts and the shared induction, C3's extended
+  (`SyntaxLaws.v` to `Induction.v`); (s3) the composition of the
+  universe, the paper's Glue type along a system of codes over
+  `α ∨ r = r'` (Angiuli et al., MSCS 2021, §2.12, p. 450), with its
+  equivalences (`ComU.v`); (s4) the judgments, C3's with the rules of
+  the universes after D3's (`DeclarativeTyping.v`: formation, codes,
+  the decoding of each code, lifts commuting with codes) and the
+  equation of `com` in `TU l`, with examples (`Typing.v`,
+  `Examples.v`). Open for (s3): the paper's equivalence `e` is a
+  transport of the identity's along the line of `coe`, which needs
+  C3's `isEquiv` (`Equivalences.v`) at a line of codes.
