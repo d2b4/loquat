@@ -184,6 +184,17 @@ Proof.
   unfold up; cbn; rewrite tm_subst_ren; apply tm_subst_id.
 Qed.
 
+(** The same, the other variables shifted past the one substituted, as
+    at the family of a Π type under its argument. *)
+Lemma ty_subst_scons_up_shift v sigma X :
+  ty_subst (scons v (fun n => var (S n))) (ty_subst (up sigma) X) =
+  ty_subst (scons v (fun n => tm_ren S (sigma n))) X.
+Proof.
+  rewrite ty_subst_comp; apply ty_subst_ext; intros [|n]; [reflexivity |].
+  unfold up; cbn; rewrite tm_subst_ren.
+  rewrite <- (tm_subst_id (tm_ren S (sigma n))), tm_subst_ren; reflexivity.
+Qed.
+
 Lemma tm_subst1_up v sigma t :
   tm_subst1 v (tm_subst (up sigma) t) = tm_subst (scons v sigma) t.
 Proof.

@@ -280,8 +280,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   validity at every substitution of dimensions (`ckv`, since the
   semantic judgments are not closed under them), and proves its cases
   at `bool`, path types and Σ (the family's instance by
-  `csem_motive`); left: (r9c-6d) the case of Π from `ckan_at_pi`,
-  (r9c-6e) every pair with `ckv`, by induction on the size of the line;
+  `csem_motive`); `NbeKanLinePi.v` (r9c-6d, 2026-10-22) its case at Π;
+  left: (r9c-6e) every pair with `ckv`, by induction on the size of
+  the line;
   then (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context

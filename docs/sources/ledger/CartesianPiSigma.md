@@ -140,6 +140,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeKanPathLaws.v` | written | for `NbeKanPath.v`, which follows C1c's `OpenKanPath.v` (`kan_comp_path`) |
 | `CartesianPiSigma/NbeKanPath.v` | written | C1c's `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23, case Pa-C, p. 26 |
 | `CartesianPiSigma/NbeKanLine.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the type; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
+| `CartesianPiSigma/NbeKanLinePi.v` | written | C1c's `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
 | `CartesianPiSigma/NbeKanFill.v` | written | C1c's `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
 | `CartesianPiSigma/NbeKanSigmaLaws.v` | written | for `NbeKanSigma.v`, which follows C1c's `OpenKanSigma.v` (`kan_comp_sigma`) |
 | `CartesianPiSigma/NbeKanSigma.v` | written | C1c's `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Si-C, pp. 25–26 |

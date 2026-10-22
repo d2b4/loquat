@@ -12,8 +12,11 @@
     so the induction takes the validity of the line, and of its
     components, at every substitution of dimensions ([ckv]); the
     typing rules have it, since typing is closed under them
-    (DimStability.v's [judg_dsubst]). This file states the predicate, the validity and the
-    cases at [bool], at path types and at Σ.
+    (DimStability.v's [judg_dsubst]). This file states the predicate,
+    the validity, the hypotheses of the predicate moved along a step of
+    the line, a renaming and a weakening, its case at a line with a
+    dimension inserted, and the cases at [bool], at path types and at
+    Σ; NbeKanLinePi.v proves the case at Π.
 
     Source: Written here, following C1c's OpenKan.v, whose Kan property
     of every type ([kan_comp]) is proved by induction on the type, after
@@ -81,7 +84,7 @@ Definition ckan_line (phi : list cof) (Gamma : list ty) (A A' : ty) : Prop :=
 Lemma ckan_line_bool phi Gamma A' : ckan_line phi Gamma TBool A'.
 Proof. intros delta tau rho tau' rho' G G' _ _; exact (ckan_bool _ _ _ _ G G'). Qed.
 
-(** * The cases at path types and Σ *)
+(** * The hypotheses moved along the line *)
 
 (** Substitutions related at every point of a line under shifted
     environments stay related under environments shifted twice. *)
@@ -98,6 +101,74 @@ Proof.
     (seq_refl _) (Ht (dcomp s sigma) x)).
 Qed.
 
+(** The hypotheses of [ckan_line] hold along a step [σ] of the line
+    and a renaming [ξ]. *)
+Lemma sat_line_comp phi delta sigma :
+  (forall s x, Instances.sat (dscons x (dcomp s delta)) phi) ->
+  forall s x, Instances.sat (dscons x (dcomp s (dcomp sigma delta))) phi.
+Proof.
+  intros Hs s x.
+  exact (InstanceLaws.sat_seq _ _ _ (dscons_seq _ _ _ (dcomp_assoc s sigma delta)) (Hs (dcomp s sigma) x)).
+Qed.
+
+Lemma csub_per_line_kripke Gamma delta tau rho tau' rho' xi sigma : cereg rho -> cereg rho' ->
+  (forall s x, csub_per Gamma (dscons x (dcomp s delta)) tau (cenv_shift s rho) tau' (cenv_shift s rho')) ->
+  forall s x, csub_per Gamma (dscons x (dcomp s (dcomp sigma delta))) tau
+    (cenv_shift s (cenv_ren xi (cenv_shift sigma rho))) tau' (cenv_shift s (cenv_ren xi (cenv_shift sigma rho'))).
+Proof.
+  intros G G' Ht s x.
+  assert (G1 : cereg (cenv_shift (dcomp s sigma) rho)) by apply cereg_shift, G.
+  assert (G1' : cereg (cenv_shift (dcomp s sigma) rho')) by apply cereg_shift, G'.
+  refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (dcomp_id_dscons_seq x s sigma delta)
+    (csub_per_kripke _ _ _ _ _ _ xi dvar G1 G1' (Ht (dcomp s sigma) x))).
+  all: try (apply cereg_ren, cereg_shift; assumption).
+  all: try (apply cereg_shift, cereg_ren, cereg_shift; assumption).
+  - exact (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift_id _ G1)) (ceenv_ren_shift xi s sigma rho G)).
+  - exact (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift_id _ G1')) (ceenv_ren_shift xi s sigma rho' G')).
+Qed.
+
+(** And under environments extended by any computations, the
+    substitutions renamed past them. *)
+Lemma csub_per_line_wk Gamma delta tau rho tau' rho' e e' : cereg rho -> cereg rho' -> creg e -> creg e' ->
+  (forall s x, csub_per Gamma (dscons x (dcomp s delta)) tau (cenv_shift s rho) tau' (cenv_shift s rho')) ->
+  forall s x, csub_per Gamma (dscons x (dcomp s delta)) (fun k => tm_ren S (tau k)) (cenv_shift s (ccons e rho))
+    (fun k => tm_ren S (tau' k)) (cenv_shift s (ccons e' rho')).
+Proof.
+  intros G G' R R' Ht s x.
+  assert (G1 : cereg (cenv_shift s rho)) by apply cereg_shift, G.
+  assert (G1' : cereg (cenv_shift s rho')) by apply cereg_shift, G'.
+  refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_shift_ccons s e rho) (ceenv_shift_ccons s e' rho')
+    (seq_refl _) (csub_per_wk _ _ _ _ _ _ _ _ G1 G1' (creg_shift _ _ R) (creg_shift _ _ R') (Ht s x))).
+  all: apply cereg_ccons || apply cereg_shift, cereg_ccons; auto using creg_shift.
+Qed.
+
+(** * The case at a line with a dimension inserted *)
+
+(** The line [A] with a dimension inserted at index 1 is Kan, at every
+    step of a line and point of the new dimension, where [A] with the
+    dimension inserted is Kan as a line. *)
+Lemma ckan_line_dup phi Gamma A A' :
+  ckan_line (map (csubst (dup dshift)) phi) (map (ty_dsubst (dup dshift)) Gamma)
+    (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A') ->
+  forall delta tau rho tau' rho', cereg rho -> cereg rho' ->
+  (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) phi) ->
+  (forall sigma x, csub_per Gamma (dscons x (dcomp sigma delta)) tau (cenv_shift sigma rho)
+     tau' (cenv_shift sigma rho')) ->
+  forall sigma y, ckan_at (ty_dsubst (dup dshift) (ty_subst tau A)) (ty_dsubst (dup dshift) (ty_subst tau' A'))
+    (cenv_shift sigma rho) (cenv_shift sigma rho') (dscons y (dcomp sigma delta)).
+Proof.
+  intros KA1 delta tau rho tau' rho' G G' Hs Ht sigma y; rewrite !ty_dsubst_subst.
+  apply KA1; [apply cereg_shift, G | apply cereg_shift, G' | |]; intros s x.
+  - apply InstanceLaws.sat_map_csubst.
+    exact (InstanceLaws.sat_seq _ _ _ (seq_dcomp_dup_dshift_assoc x y s sigma delta)
+      (Hs (dcomp s sigma) x)).
+  - apply (csub_per_dsubst _ _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G))
+      (cereg_shift _ _ (cereg_shift _ _ G')) (seq_dcomp_dup_dshift_assoc x y s sigma delta)).
+    exact (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht).
+Qed.
+
+
+(** * The cases at path types and Σ *)
 
 (** A path type is Kan where its line, with the dimensions of the line
     and of the path exchanged, is. *)
@@ -133,14 +204,7 @@ Lemma ckan_line_sigma phi Gamma A B A' B' :
 Proof.
   intros KA KA1 KB HB HB' delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
   apply ckan_at_sigma; [exact G | exact G' | exact (KA _ _ _ _ _ G G' Hs Ht) | | | |].
-  - intros sigma y; rewrite !ty_dsubst_subst.
-    apply KA1; [apply cereg_shift, G | apply cereg_shift, G' | |]; intros s x.
-    + apply InstanceLaws.sat_map_csubst.
-      exact (InstanceLaws.sat_seq _ _ _ (seq_dcomp_dup_dshift_assoc x y s sigma delta)
-        (Hs (dcomp s sigma) x)).
-    + apply (csub_per_dsubst _ _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G))
-        (cereg_shift _ _ (cereg_shift _ _ G')) (seq_dcomp_dup_dshift_assoc x y s sigma delta)).
-      exact (csub_per_line_shift _ _ _ _ _ _ _ _ _ G G' Ht).
+  - exact (ckan_line_dup _ _ _ _ KA1 _ _ _ _ _ G G' Hs Ht).
   - intros u u' Hu; rewrite !ty_subst1_up.
     apply KB; [exact G | exact G' | exact Hs |]; intros sigma x; split; [apply Ht | apply Hu].
   - intros u sigma x E D Hu; rewrite ty_subst1_up; apply cteq_sym.
