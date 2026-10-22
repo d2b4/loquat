@@ -51,10 +51,13 @@ Proof. rewrite ty_ren_dsubst_ren; apply ty_ren_ext, up_ren_comp. Qed.
 (** * The predicates *)
 
 (** [glue_ann Γ a T f B a' f']: an annotation [a'], [f'] of [unglue]
-    judgmentally equal to [a], [f], as E_unglue asks. *)
+    judgmentally equal to [a], [f], as E_unglue asks, whose equivalence
+    is typed, as C2 has no lemma that gives the typing from the
+    equality. *)
 Definition glue_ann (Gamma : list ty) (a : cof) (T : ty) (f : tm) (B : ty)
     (a' : cof) (f' : tm) : Prop :=
-  entails [a] a' /\ entails [a'] a /\ tm_eq [a] Gamma f f' (equiv T B).
+  entails [a] a' /\ entails [a'] a /\ tm_eq [a] Gamma f f' (equiv T B) /\
+  has_ty [a'] Gamma f' (equiv T B).
 
 (** [ocompn n Γ A u], for [n] at least the size of [A]. *)
 Fixpoint ocompn (n : nat) (Gamma : list ty) (A : ty) (u : tm) : Prop :=
@@ -252,7 +255,7 @@ Proof.
   specialize (H dvar (fun n => n) Gamma); rewrite dctx_id, csubst_id in H.
   specialize (H (ren_ok_id _) HG Ha a f).
   rewrite !ty_dsubst_id, !tm_dsubst_id, !ty_ren_id, !tm_ren_id in H.
-  apply H; split; [| split]; [apply E_hyp; now left .. | now apply E_refl].
+  apply H; split; [| split; [| split]]; [apply E_hyp; now left .. | now apply E_refl | exact Hf].
 Qed.
 
 Lemma ocomp_glue_face Gamma a T f B u :

@@ -209,10 +209,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   shape records its cofibration, and the parts of a normal Glue type
   and of a normal `glue` under the cofibration are left as given, since
   C2's types have no systems (`NormalForms.v`'s header); whether
-  normal forms should show them normal is open. Left: (n3)
-  closure under judgmental equality, reflection and reification,
-  with the normal type of a Glue type whose cofibration holds that of
-  its `T`, so of another shape; (n4) functionality, computable
+  normal forms should show them normal is open. (n3) landed
+  2026-10-22; its conversion asks both types well formed, as C2 has
+  no presupposition yet (n9 may drop the hypotheses), and a type's
+  normal type has a shape below its own (`ReflectionTypes.v`). Left: (n4) functionality, computable
   substitutions and `if`; (n5) judgments at a unifier and normal
   systems; (n6) the premises of `com` and the typing of the Kan
   equations, `com_glue` among them; (n7) computability of `com` at

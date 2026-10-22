@@ -37,6 +37,10 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8); C1c's `OpenComputability.v` |
 | `CartesianGlue/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-C (p. 7); C1c's `OpenTypes.v` |
 | `CartesianGlue/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1c's `OpenStability.v` |
+| `CartesianGlue/OpenGlue.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), rule Gl-E (p. 7); C1c's `OpenSubst.v` (judgments at an instance) |
+| `CartesianGlue/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (p. 10) and 3.11 (p. 13); C1c's `OpenConversion.v` |
+| `CartesianGlue/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); C1c's `Reflection.v` |
+| `CartesianGlue/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `ReflectionTypes.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
