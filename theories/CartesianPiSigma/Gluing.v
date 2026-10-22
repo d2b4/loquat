@@ -4,7 +4,7 @@
     evaluation. A term is glued to a reading at [bool] when the reading,
     if a normal form, is judgmentally equal to the term; at Π when each
     application of the term, after any renaming, to a term glued to a
-    value is glued to the reading applied to the value, at every fuel;
+    regular value is glued to the reading applied to the value, at every fuel;
     at Σ when its projections are glued to the reading's; and at a path
     type when each of its applications to a dimension term is glued to
     the reading's, at every fuel. A term is glued to a value when it is
@@ -34,7 +34,8 @@
     Dependencies: CartesianPiSigma.NormalForms, CartesianPiSigma.Injectivity,
     CartesianPiSigma.Fuel, CartesianPiSigma.Renaming,
     CartesianPiSigma.DimStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.ReadingLaws, Stdlib.
+    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.ReadingLaws,
+    CartesianPiSigma.StageLaws, Stdlib.
 
     License: MIT. *)
 
@@ -42,6 +43,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export NormalForms Injectivity Fuel.
 From Loquat.CartesianPiSigma Require Import Renaming DimStability ContextLaws SyntaxLaws
   ReadingLaws.
+From Loquat.CartesianPiSigma Require Export StageLaws.
 Import ListNotations.
 
 (** * The relation *)
@@ -54,7 +56,7 @@ Fixpoint rglue (s : shape) (Delta : list ty) (T : ty) (u : tm) (a : rd) {struct 
   | SBool, TBool => forall t, rnfo a = Some t -> tm_eq [] Delta u t TBool
   | SPi s1 s2, TPi T1 T2 =>
       forall xi Delta', ren_ok xi Delta Delta' -> wf_ctx [] Delta' ->
-      forall b x,
+      forall b x, vrel x x ->
       (forall sigma, rglue s1 (dctx sigma Delta') (ty_dsubst sigma (ty_ren xi T1))
                        (tm_dsubst sigma b) (x sigma)) ->
       forall n, rglue s2 Delta' (ty_subst1 b (ty_ren (up_ren xi) T2))
@@ -62,7 +64,7 @@ Fixpoint rglue (s : shape) (Delta : list ty) (T : ty) (u : tm) (a : rd) {struct 
   | SSigma s1 s2, TSigma T1 T2 =>
       rglue s1 Delta T1 (fst u) (vfst a) /\
       forall xi Delta', ren_ok xi Delta Delta' -> wf_ctx [] Delta' ->
-      forall x,
+      forall x, vrel x x ->
       (forall sigma, rglue s1 (dctx sigma Delta') (ty_dsubst sigma (ty_ren xi T1))
                        (tm_dsubst sigma (fst (tm_ren xi u))) (x sigma)) ->
       rglue s2 Delta' (ty_subst1 (fst (tm_ren xi u)) (ty_ren (up_ren xi) T2))
@@ -94,10 +96,10 @@ Proof.
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl; try easy; intros [Hu H];
     split; try exact Hu.
   - intros t Ht; apply H; exact (rnfo_le _ _ _ Hab Ht).
-  - intros xi Delta' Hxi HD b' x Hx n; eapply IH2; [| exact (H _ _ Hxi HD _ _ Hx n)].
+  - intros xi Delta' Hxi HD b' x Hxr Hx n; eapply IH2; [| exact (H _ _ Hxi HD _ _ Hxr Hx n)].
     exact (proj1 (proj2 (fuel_mono n n (le_n n))) _ _ _ _ (rle_ren xi _ _ Hab) (vle_refl x)).
   - destruct H as [H1 H2]; split; [exact (IH1 _ _ _ _ _ (rle_fst _ _ Hab) H1) |].
-    intros xi Delta' Hxi HD x Hx; eapply IH2; [| exact (H2 _ _ Hxi HD _ Hx)].
+    intros xi Delta' Hxi HD x Hxr Hx; eapply IH2; [| exact (H2 _ _ Hxi HD _ Hxr Hx)].
     exact (rle_snd _ _ _ _ (rle_ren xi _ _ Hab) (vle_refl x)).
   - intros r n; eapply IH1; [| exact (H r n)].
     exact (proj1 (proj2 (proj2 (fuel_mono n n (le_n n)))) _ _ r Hab).
@@ -130,14 +132,14 @@ Proof.
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl in Hs; try discriminate;
     simpl; split; try exact Hu.
   - intros t Ht; discriminate.
-  - injection Hs as E1 E2; intros xi Delta' Hxi HD b x Hx n.
+  - injection Hs as E1 E2; intros xi Delta' Hxi HD b x _ Hx n.
     pose proof (rglue_typed _ _ _ _ _ (Hx dvar)) as Hb.
     rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.
     replace (vapp n RBot x) with RBot by (destruct n; reflexivity).
     refine (IH2 _ _ _ _ (T_app _ _ _ _ _ _ (has_ty_ren _ _ _ _ _ _ Hxi HD Hu) Hb)).
     unfold ty_subst1; now rewrite shape_of_subst, shape_of_ren.
   - injection Hs as E1 E2; split; [exact (IH1 _ _ _ E1 (T_fst _ _ _ _ _ Hu)) |].
-    intros xi Delta' Hxi HD x Hx.
+    intros xi Delta' Hxi HD x _ Hx.
     refine (IH2 _ _ _ _ (T_snd _ _ _ _ _ (has_ty_ren _ _ _ _ _ _ Hxi HD Hu))).
     unfold ty_subst1; now rewrite shape_of_subst, shape_of_ren.
   - injection Hs as E1; intros r n.

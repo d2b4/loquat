@@ -309,7 +309,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and Σ (Σ's second projection is glued at every renaming and every
   value glued to the first, which reflection of a neutral pair needs),
   and `GluingConv.v` its closure under conversion and judgmental
-  equality. The semantic
+  equality; (g2, 2026-10-22) `GluingRenaming.v` renaming,
+  `GluingTypes.v` glued types (closures of semantic types, with
+  regular values, so invariant under pointwise equal stages), and
+  `GluingReflection.v` reflection and reification together, by
+  induction on shapes. The clauses at Π and Σ ask their arguments to
+  be regular (`vrel x x`), since a family's glued type extends a
+  regular environment by the argument. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
   validity does not imply (relating `B[u·τ]` under `ρ` to `B[up τ]`

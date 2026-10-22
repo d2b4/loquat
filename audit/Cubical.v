@@ -564,10 +564,15 @@ Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm.
 Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_complete_ty.
 Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm_ty.
 
-From Loquat.CartesianPiSigma Require Gluing GluingConv.
+From Loquat.CartesianPiSigma Require Gluing GluingConv GluingRenaming GluingTypes
+  GluingReflection.
 
 Print Assumptions Loquat.CartesianPiSigma.Gluing.rglue_le.
 Print Assumptions Loquat.CartesianPiSigma.Gluing.glue_dsubst.
 Print Assumptions Loquat.CartesianPiSigma.Gluing.rglue_bot.
 Print Assumptions Loquat.CartesianPiSigma.GluingConv.rglue_conv.
 Print Assumptions Loquat.CartesianPiSigma.GluingConv.rglue_tm_eq.
+Print Assumptions Loquat.CartesianPiSigma.GluingRenaming.rglue_ren.
+Print Assumptions Loquat.CartesianPiSigma.GluingTypes.rglue_ty_ext.
+Print Assumptions Loquat.CartesianPiSigma.GluingTypes.glue_ty_dsubst.
+Print Assumptions Loquat.CartesianPiSigma.GluingReflection.glue_reflect_reify.

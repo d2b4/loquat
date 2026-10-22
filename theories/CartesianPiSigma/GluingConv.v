@@ -43,24 +43,24 @@ Proof.
     destruct (ty_eq_inv _ _ _ _ HT) as [Hc | Hh]; try (exfalso; exact (consistent Hc));
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1], T' as [| T1' T2' | T1' T2' | T1' t0' t1'];
     simpl in *; try easy; destruct Hu as [_ H]; split; try exact Hu'.
-  - intros xi Delta' Hxi HD b x Hx n.
+  - intros xi Delta' Hxi HD b x Hxr Hx n.
     pose proof (ty_eq_ren _ _ _ _ _ _ Hxi HD HT) as E; simpl in E.
     destruct (pi_eq_inv _ _ _ _ _ _ consistent E) as [E1 E2].
     assert (Hx' : forall sigma, rglue s1 (dctx sigma Delta') (ty_dsubst sigma (ty_ren xi T1))
                                   (tm_dsubst sigma b) (x sigma))
       by (intros sigma; exact (IH1 _ _ _ _ _ (Hx sigma) (ty_eq_dsubst sigma _ _ _ (TE_sym _ _ _ _ E1)))).
-    refine (IH2 _ _ _ _ _ (H _ _ Hxi HD _ _ Hx' n) (E2 _ HD _)).
+    refine (IH2 _ _ _ _ _ (H _ _ Hxi HD _ _ Hxr Hx' n) (E2 _ HD _)).
     pose proof (rglue_typed _ _ _ _ _ (Hx' dvar)) as Hb.
     now rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.
   - destruct (sigma_eq_inv _ _ _ _ _ _ consistent HT) as [F1 _]; destruct H as [H1 H2].
     split; [exact (IH1 _ _ _ _ _ H1 F1) |].
-    intros xi Delta' Hxi HD x Hx.
+    intros xi Delta' Hxi HD x Hxr Hx.
     pose proof (ty_eq_ren _ _ _ _ _ _ Hxi HD HT) as E; simpl in E.
     destruct (sigma_eq_inv _ _ _ _ _ _ consistent E) as [E1 E2].
     assert (Hx' : forall sigma, rglue s1 (dctx sigma Delta') (ty_dsubst sigma (ty_ren xi T1))
                                   (tm_dsubst sigma (fst (tm_ren xi u))) (x sigma))
       by (intros sigma; exact (IH1 _ _ _ _ _ (Hx sigma) (ty_eq_dsubst sigma _ _ _ (TE_sym _ _ _ _ E1)))).
-    refine (IH2 _ _ _ _ _ (H2 _ _ Hxi HD _ Hx') (E2 _ HD _)).
+    refine (IH2 _ _ _ _ _ (H2 _ _ Hxi HD _ Hxr Hx') (E2 _ HD _)).
     pose proof (rglue_typed _ _ _ _ _ (Hx' dvar)) as Hb.
     now rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.
   - destruct Hh as (HA & _); intros r n.
@@ -83,15 +83,15 @@ Proof.
     destruct T as [| T1 T2 | T1 T2 | T1 t0 t1]; simpl in *; try easy;
     destruct Hu as [Hu0 H]; split; try exact Hu'.
   - intros t Ht; exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) (H t Ht)).
-  - intros xi Delta' Hxi HD b x Hx n.
+  - intros xi Delta' Hxi HD b x Hxr Hx n.
     pose proof (rglue_typed _ _ _ _ _ (Hx dvar)) as Hb.
     rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb.
-    apply (IH2 _ _ _ _ _ (H _ _ Hxi HD _ _ Hx n)).
+    apply (IH2 _ _ _ _ _ (H _ _ Hxi HD _ _ Hxr Hx n)).
     + eapply E_app; [exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Huu) | exact (E_refl _ _ _ _ Hb)].
     + eapply T_app; [exact (has_ty_ren _ _ _ _ _ _ Hxi HD Hu') | exact Hb].
   - destruct H as [H1 H2]; split.
     + apply (IH1 _ _ _ _ _ H1); [eapply E_fst; exact Huu | eapply T_fst; exact Hu'].
-    + intros xi Delta' Hxi HD x Hx.
+    + intros xi Delta' Hxi HD x Hxr Hx.
       pose proof (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Huu) as E; simpl in E.
       pose proof (has_ty_ren _ _ _ _ _ _ Hxi HD Hu') as Hr; simpl in Hr.
       pose proof (E_fst _ _ _ _ _ _ E) as Ef.
@@ -104,7 +104,7 @@ Proof.
       pose proof (T_fst _ _ _ _ _ (has_ty_ren _ _ _ _ _ _ Hxi HD Hu0)) as Hf.
       destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hr)) as [_ HB].
       pose proof (ty_eq_subst1_arg _ _ _ _ _ _ HD HB Hf Ef) as Eq.
-      refine (rglue_conv _ _ _ _ _ _ (IH2 _ _ _ _ _ (H2 _ _ Hxi HD _ Hx') _ _) Eq).
+      refine (rglue_conv _ _ _ _ _ _ (IH2 _ _ _ _ _ (H2 _ _ Hxi HD _ Hxr Hx') _ _) Eq).
       * eapply E_snd; exact E.
       * exact (T_conv _ _ _ _ _ (T_snd _ _ _ _ _ Hr) (TE_sym _ _ _ _ Eq)).
   - intros r n; apply (IH1 _ _ _ _ _ (H r n)).
