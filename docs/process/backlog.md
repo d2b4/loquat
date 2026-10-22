@@ -220,8 +220,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   reduction and their PER and transport properties (`ModelExpand.v`,
   `ModelPerFaces.v`, `ModelPer.v`), landed 2026-10-22: a face may be
   read on the right of any type, and `core` runs an inner induction on
-  the right type. Left: (c3) the reducts and Kan composition in the model, `com_glue`
-  included (`ModelReducts.v`, `ModelCom.v`); (c4) closing and validity
+  the right type; (c3a) the steps from the reducts of `com`
+  (`ModelReducts.v`), landed 2026-10-22. Left: (c3) Kan composition in
+  the model, `com_glue` included (`ModelCom.v`); (c4) closing and validity
   (`ModelClosing.v`, `ModelValid.v`); (c5) the rules' validity and
   consistency (`ModelRules*.v`, `Consistency.v`); (c6) canonicity
   (`Canonicity.v`).
@@ -258,6 +259,24 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   asks a cofibration to fail). If they do, each clause quantifies
   over substitutions, as Huber's do, and `core` is proved for the
   quantified relations rather than instance by instance.
+- 2026-10-22: design question for C2's Cons part (c3), found planning
+  it. `fill A r c t b` composes from `r` to variable 0 of its own
+  context (C2's `Syntax.v`), with the line and base shifted, so C1c's
+  `com_ok_pi`, adapted, needs `fill` related with the line's variable
+  free, from a base related at `A⟨r⟩` and shifted (`tm_dshift`): the
+  relations must be stable under the shift of dimension variables.
+  The instance-level relations of (c2r) do not give that, as their Π
+  clause quantifies over every argument, those mentioning the new
+  variable included. Two ways, neither tried in Rocq: (i) Kripke
+  relations, as Huber's, each clause quantifying over substitutions of
+  dimensions; expansion then holds only at an instance, so a clause's
+  conclusion stays at the instance (Π: arguments related at every
+  instance, the application at this one), and Σ's second component
+  needs a form that expansion keeps, since `B[fst t]` changes with
+  `t`; (ii) instance-level relations with lines compared at every
+  dimension, a fresh variable standing for the line's own, which
+  needs a bound on the free dimension variables of types and terms,
+  absent from C2's syntax.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
