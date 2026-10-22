@@ -106,3 +106,14 @@ also goes into its standards.
   cap kills the build. State each regularity fact with `assert ... by
   cregs` and pass its name; likewise give a seq proof by `ltac:` only
   once both its stages are fixed.
+- 2026-10-22, in C2's stability files. An `identical` line of
+  `scripts/duplicate-exceptions.txt` names the two files in path
+  order (`CartesianGlue/` before `CartesianPiSigma/`); the other order
+  fails as an unlisted duplicate and a stale line at once. Copied
+  proofs that list the typing rules (`[> eapply ... ]`) need the new
+  constructors inserted in `Typing.v`'s order, and a slot such as
+  `idtac` for `T_var` in `Substitution.v` kept.
+- 2026-10-22, in C2's `IdentityEquiv.v`. `cbn [... id_bool]` leaves
+  a definition like `id_bool := lam (var 0)` folded as an argument, so
+  a `match goal` on `app (lam (var 0)) _` misses it; match the
+  constant itself, or `unfold` it first.
