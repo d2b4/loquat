@@ -382,7 +382,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   2026-10-22; and (n2e) presupposition, split into (n2e1) the
   restating of `E_path_beta` and of the lifts' equations, below, landed
   2026-10-22, and (n2e2) the inversion of the codes' typing and
-  presupposition; (n3) normal forms and the
+  presupposition (`CodeInversion.v`, `Presupposition.v`), landed
+  2026-10-22; (n3) normal forms and the
   computability of open terms, with clauses at `TU l` and `TEl a`;
   (n4) the fundamental lemma and normalization. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically
@@ -402,3 +403,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (found 2026-10-22, planning (n2)). The lifts' equations `E_lift_pi`
   to `E_lift_glue` met the same question for the levels of universes,
   and (n2e1) took that way out for all five rules.
+- 2026-10-22: pitfall. `rewrite <- !L` with an `L : f x = g (f' x)`
+  whose left side `f x` names a definition that also unfolds inside
+  `g (f' x)` (C4's `is_equiv_subst1`, where `is_equiv` appears on both
+  sides) rewrites forever, and the compile hangs rather than failing;
+  rewrite once per instance, naming its arguments.
