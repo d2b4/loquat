@@ -32,52 +32,6 @@ From Loquat.CartesianPiSigma Require Import EvalStageExt Reflection Presuppositi
   Functionality Renaming DimStability ContextLaws SyntaxLaws SubstLaws ReadingLaws.
 Import ListNotations.
 
-(** * Parts of glued types, without renaming *)
-
-Lemma glue_ty_ext s Delta T A rho rho' delta delta' :
-  glue_ty s Delta T A rho delta -> erel rho' rho' -> env_req rho rho' -> seq delta delta' ->
-  glue_ty s Delta T A rho' delta'.
-Proof.
-  intros [_ H] Hr' Hr Hd; split; [exact Hr' |]; intros sigma.
-  refine (rglue_ty_ext _ _ _ _ _ _ _ _ _ _ (H sigma)); [intros k z; apply Hr |].
-  intros i; unfold dcomp; now rewrite (Hd i).
-Qed.
-
-Lemma glue_ty_wf_ctx s Delta T A rho delta : glue_ty s Delta T A rho delta -> wf_ctx [] Delta.
-Proof. intros H; exact (wf_ty_wf_ctx _ _ _ (rglue_ty_wf _ _ _ _ _ _ (glue_ty_base _ _ _ _ _ _ H))). Qed.
-
-Lemma glue_ty_dom0 k s1 s2 Delta T1 T2 A1 A2 rho delta :
-  glue_ty (sbind k s1 s2) Delta (tbind k T1 T2) (tbind k A1 A2) rho delta ->
-  glue_ty s1 Delta T1 A1 rho delta.
-Proof.
-  intros G; pose proof (glue_ty_dom _ _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_id _)
-    (glue_ty_wf_ctx _ _ _ _ _ _ G)) as H; rewrite ty_ren_id in H.
-  exact (glue_ty_ext _ _ _ _ _ _ _ _ H (proj1 G) (env_req_renv_id _) (seq_refl _)).
-Qed.
-
-Lemma glue_ty_fam0 k s1 s2 Delta T1 T2 A1 A2 rho delta b x :
-  glue_ty (sbind k s1 s2) Delta (tbind k T1 T2) (tbind k A1 A2) rho delta ->
-  vrel x x -> glue s1 Delta T1 b x ->
-  glue_ty s2 Delta (ty_subst1 b T2) A2 (econs x rho) delta.
-Proof.
-  intros G Hx Hb; rewrite <- (ty_ren_id T1) in Hb.
-  pose proof (glue_ty_fam _ _ _ _ _ _ _ _ _ _ _ _ _ _ G (ren_ok_id _)
-    (glue_ty_wf_ctx _ _ _ _ _ _ G) Hx Hb) as H; rewrite ty_ren_up_id in H.
-  exact (glue_ty_ext _ _ _ _ _ _ _ _ H (erel_econs _ _ _ _ Hx (proj1 G))
-    (env_req_cons _ _ _ (env_req_renv_id _)) (seq_refl _)).
-Qed.
-
-(** The line of a glued path type at a dimension term. *)
-Lemma glue_ty_at s1 Delta T1 t0 t1 A1 a0 a1 rho delta r :
-  glue_ty (SPath s1) Delta (TPath T1 t0 t1) (TPath A1 a0 a1) rho delta ->
-  glue_ty s1 Delta (ty_dsubst1 r T1) A1 rho (dscons r delta).
-Proof.
-  intros [Hr H]; split; [exact Hr |]; intros sigma.
-  destruct (H sigma) as (_ & Hl & _); rewrite ty_dsubst_dsubst1.
-  refine (rglue_ty_ext _ _ _ _ _ _ _ _ (env_req_refl _) _ (Hl (dsubst sigma r))).
-  intros [| i]; reflexivity.
-Qed.
-
 (** * Reflection and reification *)
 
 Lemma glue_of_reflect s :

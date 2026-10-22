@@ -553,15 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1c's laws of glued types are split between `GluingTypes.v` and
-  `GluingReflection.v`: the latter's section "Parts of glued types,
-  without renaming" (`glue_ty_ext` and `glue_ty_wf_ctx`, `glue_ty`'s
-  forms of `GluingTypes.v`'s `rglue_ty_ext` and `rglue_ty_wf`;
-  `glue_ty_dom0` and `glue_ty_fam0`, `glue_ty_dom` and `glue_ty_fam`
-  at the identity renaming; `glue_ty_at`, the line at a dimension
-  term) is on `GluingTypes.v`'s subject, whose header says its
-  domains, families and lines are glued types, and not on reflection.
-  Fixing it keeps one file for the laws of `glue_ty`, which (g3)'s
-  glued environments build on. The fix moves the section, about 50
-  lines, to the end of `GluingTypes.v`, which stays under 250 lines.
