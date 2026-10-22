@@ -33,3 +33,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Renaming.v` | written | C3's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianUniverses/Substitution.v` | written | C3's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianUniverses/DimConv.v` | written | C3's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianUniverses/Reduction.v` | written | C3's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4); Angiuli et al., MSCS 2021, §2.12 (pp. 449–450) |
+| `CartesianUniverses/SubjectReduction.v` | written | C3's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |

@@ -380,7 +380,7 @@ batch adapts code.
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
 | C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | absent | n/a | absent |
-| C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | absent | absent | absent | n/a | absent |
+| C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 
 - The branch does not depend on D3. It comes after section 6 in map
   order, so it starts only when every started row before it, D4 and
@@ -488,6 +488,10 @@ batch adapts code.
   universes are closed under Glue types and composed by a Glue type
   along a system over `α ∨ r = r'`; C3's types have no systems, so a
   code of a Glue type takes a system of codes.
+  Its Safe is for C3's reduction with steps of lifts on codes and of
+  `com` in `TU l` to its Glue type; codes are values, and `TEl` of a
+  code does not reduce, as C3 reduces no types (decided 2026-10-22 by
+  the batch that wrote Safe; the reason is in `Reduction.v`'s header).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).

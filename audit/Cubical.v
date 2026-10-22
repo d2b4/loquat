@@ -738,7 +738,7 @@ Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp_split.
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
-  Substitution DimConv.
+  Substitution DimConv SubjectReduction.
 
 Print Assumptions Loquat.CartesianUniverses.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianUniverses.CofStability.has_ty_cof_cut.
@@ -749,6 +749,9 @@ Print Assumptions Loquat.CartesianUniverses.Renaming.has_ty_weaken.
 Print Assumptions Loquat.CartesianUniverses.Substitution.judg_subst.
 Print Assumptions Loquat.CartesianUniverses.Substitution.has_ty_subst1.
 Print Assumptions Loquat.CartesianUniverses.DimConv.judg_dsubst_conv.
+Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianUniverses.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
 (** * Certificates of the Dec cells *)
 
