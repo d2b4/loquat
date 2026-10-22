@@ -116,7 +116,7 @@ Proof.
         destruct (decide [] (csubst tau a)) eqn:Ha'.
         -- apply (tube_canon_hit a t c _ Ht Hc Htn Ha Hf).
            apply decide_csubst in Ha'. revert Ha'; apply sat_ext; intros n.
-           unfold dcomp, dup; cbn [dscons]. now rewrite dscons_dshift, dsubst_id.
+           unfold dcomp, dup; cbn [dscons]. now rewrite dsubst_dscons_shift, dsubst_id.
         -- unfold rstuck; cbv zeta. rewrite Eb'; simpl rnf.
            rewrite (proj2 (forallb_forall _ _)).
            ++ destruct Hc; subst; reflexivity.
@@ -130,7 +130,7 @@ Proof.
       else if decide [] (csubst k (ceq (dshift_dim x) d0)) then rend0 (T k) else rend1 (T k))
       with (vtube T a t x).
     assert (Ex : forall R k, dsubst (dscons R k) (dshift_dim x) = dsubst k x)
-      by (intros R k; apply dscons_dshift).
+      by (intros R k; apply dsubst_dscons_shift).
     assert (Ea : forall R k, csubst (dscons R k) (cshift a) = csubst k a)
       by (intros R k; unfold cshift; rewrite csubst_comp; now apply csubst_ext).
     assert (Hend : forall k, (dsubst k (dshift_dim x) = d0 -> req (vtube T a t x k) (rend0 (T k))) /\

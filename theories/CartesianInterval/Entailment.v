@@ -71,9 +71,6 @@ Inductive entails : list cof -> cof -> Prop :=
 Definition dim_conv (phi : list cof) (r s : dim) : Prop :=
   entails phi (ceq r s).
 
-Lemma csubst1_dshift_dim r s : dsubst (dscons r dvar) (dshift_dim s) = s.
-Proof. now destruct s. Qed.
-
 Lemma dim_conv_refl phi r : dim_conv phi r r.
 Proof. apply E_refl. Qed.
 
@@ -81,7 +78,7 @@ Lemma dim_conv_sym phi r s : dim_conv phi r s -> dim_conv phi s r.
 Proof.
   intros H.
   pose proof (E_transport phi (ceq (dvar 0) (dshift_dim r)) r s H) as T.
-  unfold csubst1 in T; simpl in T; rewrite !csubst1_dshift_dim in T.
+  unfold csubst1 in T; simpl in T; rewrite !dsubst_shift_dim in T.
   exact (T (E_refl phi r)).
 Qed.
 
@@ -90,7 +87,7 @@ Lemma dim_conv_trans phi r s t :
 Proof.
   intros Hrs Hst.
   pose proof (E_transport phi (ceq (dshift_dim r) (dvar 0)) s t Hst) as T.
-  unfold csubst1 in T; simpl in T; rewrite !csubst1_dshift_dim in T.
+  unfold csubst1 in T; simpl in T; rewrite !dsubst_shift_dim in T.
   exact (T Hrs).
 Qed.
 

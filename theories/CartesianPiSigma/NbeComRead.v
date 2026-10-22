@@ -242,7 +242,7 @@ Proof.
     [| exact H2].
   intros n; apply rnfo_rrel, ctube_seq; [exact G | | apply seq_refl].
   intros i; unfold face_stage, dcomp, dup; cbn [dscons].
-  rewrite dsubst_comp; apply dsubst_ext; intros j; rewrite dscons_dshift.
+  rewrite dsubst_comp; apply dsubst_ext; intros j; rewrite dsubst_dscons_shift.
   exact (face_mgu_factor e s (faces_proper _ _ He) Hse j).
 Qed.
 

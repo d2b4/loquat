@@ -5,8 +5,8 @@
     Source: Written here, following the laws of C1b-SNe's domain, first
     written in CartesianPaths_SNe; moved from C1b's StageLaws.v and
     Domain.v, with C1c's laws of the same subject from its Domain.v,
-    FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v and
-    Similarity.v, for C1b, C1b-SNe and C1c.
+    FuelOrder.v, ReadingLaws.v, StageLaws.v, EvalStage.v,
+    Similarity.v and NbeKanPathLaws.v, for C1b, C1b-SNe and C1c.
 
     System: CartesianInterval. Layer: algorithms.
     Dependencies: CartesianInterval.Syntax.
@@ -59,9 +59,6 @@ Proof. intros H [| n]; simpl; auto. Qed.
 Lemma dup_seq sigma tau : seq sigma tau -> seq (dup sigma) (dup tau).
 Proof. intros H; exact (dup_ext _ _ H). Qed.
 
-Lemma dscons_dshift r sigma x : dsubst (dscons r sigma) (dsubst dshift x) = dsubst sigma x.
-Proof. destruct x; reflexivity. Qed.
-
 Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
 Proof. destruct r; reflexivity. Qed.
 
@@ -77,7 +74,7 @@ Lemma dcomp_dup_seq r sigma sigma' delta tau :
     (dscons r (dcomp sigma' (dcomp delta tau))).
 Proof.
   intros Hs [| n]; [reflexivity |]; unfold dcomp, dup; simpl.
-  rewrite dscons_dshift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
+  rewrite dsubst_dscons_shift; fold (dcomp sigma delta); rewrite dsubst_dcomp.
   apply dsubst_seq, Hs.
 Qed.
 
@@ -135,3 +132,13 @@ Proof. intros [|n]; reflexivity. Qed.
 Lemma seq_line tau sigma delta r r' : dsubst tau r = r' ->
   seq (dscons r' (dcomp (dcomp tau sigma) delta)) (dcomp tau (dscons r (dcomp sigma delta))).
 Proof. intros E [| n]; [exact (eq_sym E) | exact (dcomp_assoc tau sigma delta n)]. Qed.
+
+Lemma seq_dcomp_dscons2 sigma z w s :
+  seq (dcomp sigma (dscons z (dscons w s)))
+    (dscons (dsubst sigma z) (dscons (dsubst sigma w) (dcomp sigma s))).
+Proof. intros [| [| n]]; reflexivity. Qed.
+
+Lemma seq_line_stage sigma tau y z D :
+  seq (dscons z (dscons (dsubst sigma y) (dcomp (dcomp sigma tau) D)))
+    (dscons z (dcomp sigma (dscons y (dcomp tau D)))).
+Proof. intros [| [| n]]; [reflexivity | reflexivity | apply (dcomp_assoc _ _ _ n)]. Qed.

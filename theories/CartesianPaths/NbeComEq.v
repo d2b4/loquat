@@ -90,7 +90,7 @@ Proof.
   rewrite shape_of_dsubst. set (D := dcomp sigma delta).
   assert (ER : forall s, dsubst dvar (dsubst (dscons x D) (dshift_dim s))
                          = dsubst sigma (dsubst delta s))
-    by (intros s; unfold dshift_dim; rewrite dsubst_id, dscons_dshift; apply dsubst_dcomp).
+    by (intros s; unfold dshift_dim; rewrite dsubst_id, dsubst_dscons_shift; apply dsubst_dcomp).
   assert (EC : csubst (dcomp dvar (dscons x D))
                  (cor (cshift a) (cor (ceq (dvar 0) d0) (ceq (dvar 0) d1)))
                = cor (csubst D a) (cor (ceq x d0) (ceq x d1))).

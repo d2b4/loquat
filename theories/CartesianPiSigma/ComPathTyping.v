@@ -113,7 +113,7 @@ Proof.
   apply T_plam; [exact Hbody | |].
   - pose proof (has_ty_dsubst1 _ _ _ _ d0 Hbody) as Hb0.
     unfold body, tm_dsubst1 in Hb0 |- *; cbn [tm_dsubst] in Hb0 |- *.
-    rewrite !csubst1_dshift_dim in Hb0 |- *.
+    rewrite !dsubst_shift_dim in Hb0 |- *.
     replace (ty_dsubst1 d0 (ty_dsubst (dup (dscons r' dvar)) A))
       with (ty_dsubst1 r' (ty_dsubst (dup (dscons d0 dvar)) (ty_dsubst dswap A))) in Hb0 |- *
       by dext.
@@ -129,7 +129,7 @@ Proof.
       | now apply E_hyp].
   - pose proof (has_ty_dsubst1 _ _ _ _ d1 Hbody) as Hb1.
     unfold body, tm_dsubst1 in Hb1 |- *; cbn [tm_dsubst] in Hb1 |- *.
-    rewrite !csubst1_dshift_dim in Hb1 |- *.
+    rewrite !dsubst_shift_dim in Hb1 |- *.
     replace (ty_dsubst1 d1 (ty_dsubst (dup (dscons r' dvar)) A))
       with (ty_dsubst1 r' (ty_dsubst (dup (dscons d1 dvar)) (ty_dsubst dswap A))) in Hb1 |- *
       by dext.

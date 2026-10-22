@@ -72,13 +72,6 @@ Qed.
 
 (** * Stages *)
 
-Lemma sat_cshift F c : Semantics.sat F (cshift c) <-> Semantics.sat (fun n => F (S n)) c.
-Proof. unfold cshift; rewrite sat_csubst; apply sat_ext; intros n; reflexivity. Qed.
-
-Lemma seq_dcomp_dscons2 sigma z w s :
-  seq (dcomp sigma (dscons z (dscons w s))) (dscons (dsubst sigma z) (dscons (dsubst sigma w) (dcomp sigma s))).
-Proof. intros [| [| n]]; reflexivity. Qed.
-
 (** A computation at a composite shift, evaluated at the shifted stage. *)
 Lemma comp_eq_shift_eval u tau sigma rho0 F F' : cereg rho0 -> seq F' (dcomp sigma F) ->
   comp_eq (ceval u (cenv_shift (dcomp sigma tau) rho0) F')
@@ -149,28 +142,6 @@ Proof.
   apply comp_eq_papp; eapply comp_eq_trans; [apply comp_eq_eval_shift, G |].
   apply comp_eq_eval; [apply ceenv_refl | intros n; reflexivity].
 Qed.
-
-Lemma sat_line_stage sigma tau y D c :
-  Semantics.sat (dcomp sigma (dscons y (dcomp tau D))) (cshift c) <->
-  Semantics.sat (dcomp (dcomp sigma tau) D) c.
-Proof. rewrite sat_cshift; apply sat_ext; intros n; unfold dcomp; cbn; apply dsubst_comp. Qed.
-
-Lemma dsubst_dscons_shift q s r : dsubst (dscons q s) (dshift_dim r) = dsubst s r.
-Proof. unfold dshift_dim; rewrite dsubst_comp; apply dsubst_ext; intros n; reflexivity. Qed.
-
-Lemma seq_line_stage sigma tau y z D :
-  seq (dscons z (dscons (dsubst sigma y) (dcomp (dcomp sigma tau) D)))
-    (dscons z (dcomp sigma (dscons y (dcomp tau D)))).
-Proof. intros [| [| n]]; [reflexivity | reflexivity | apply (dcomp_assoc _ _ _ n)]. Qed.
-
-Lemma seq_line_stage1 sigma tau y D :
-  seq (dscons (dsubst sigma y) (dcomp (dcomp sigma tau) D)) (dcomp sigma (dscons y (dcomp tau D))).
-Proof. intros [| n]; [reflexivity | apply (dcomp_assoc _ _ _ n)]. Qed.
-
-Lemma sat_tube_stage sigma tau z w D c :
-  Semantics.sat (dcomp sigma (dscons z (dscons w (dcomp tau D)))) (cshift (cshift c)) <->
-  Semantics.sat (dcomp (dcomp sigma tau) D) c.
-Proof. rewrite !sat_cshift; apply sat_ext; intros n; unfold dcomp; cbn; apply dsubst_comp. Qed.
 
 Lemma cper_l_base Y rho0 delta0 d u rho tau delta w : cereg rho0 -> cereg rho ->
   cper Y rho0 delta0 (cpapp (comp_shift tau (ceval u rho delta)) w) d ->

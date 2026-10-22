@@ -32,7 +32,7 @@ Import ListNotations.
 Lemma com_stage_seq R D : seq (dcomp (dscons R dvar) (dup D)) (dscons R D).
 Proof.
   intros [| n]; [reflexivity |]. unfold dcomp, dup; cbn [dscons].
-  now rewrite dscons_dshift, dsubst_id.
+  now rewrite dsubst_dscons_shift, dsubst_id.
 Qed.
 
 (** * Composition on readings *)
@@ -55,7 +55,7 @@ revert T a t b; induction s as [| s IH]; intros T a t b HT Ht Hb Hab.
     * split; [apply Ht; now rewrite csubst_dscons_cshift | intros _; apply req_refl].
     * split; [| discriminate]. unfold rstuck; cbv zeta. destruct (andb _ _); exact I.
 - assert (Hd : forall r0 x, dsubst (dscons r0 dvar) (dshift_dim x) = x)
-    by (intros r0 x; unfold dshift_dim; now rewrite dscons_dshift, dsubst_id).
+    by (intros r0 x; unfold dshift_dim; now rewrite dsubst_dscons_shift, dsubst_id).
   assert (Hx : forall x,
     rtyped s (rline (T (dscons r' dvar)) x) (rapp (vcom (SPath s) T r r' a t b) x) /\
     (decide [] (cor a (cor (ceq x d0) (ceq x d1))) = true ->

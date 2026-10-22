@@ -18,12 +18,14 @@
     CartesianPiSigma.NbePlam, CartesianPiSigma.NbeSplit,
     CartesianPiSigma.NbeSemPi, CartesianPiSigma.NbeBeta,
     CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics Decision.
+From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeKanPathLaws.
 From Loquat.CartesianPiSigma Require Import KanTyping NbePlam NbeSplit NbeSemPi NbeBeta
   EvalSimilar.
@@ -92,7 +94,7 @@ Proof.
   { intros n; unfold E; rewrite (seq_dcomp_dscons2 sigma z (dend bb) _ n).
     destruct n as [| [| n]]; [reflexivity | destruct bb; reflexivity |].
     apply (dcomp_assoc _ _ _ n). }
-  assert (Q1 := seq_line_stage1 sigma tau z delta).
+  assert (Q1 := seq_line sigma tau delta z _ eq_refl).
   destruct (tube_at_end bb (dcomp sigma tau) (dsubst sigma z) Ha) as (P1 & P2).
   assert (G1 : cereg (cenv_shift (dcomp sigma tau) rho)) by cregs.
   assert (Ge : ceenv (cenv_shift (dcomp sigma tau) rho) (cenv_shift sigma (cenv_shift tau rho)))
@@ -136,13 +138,13 @@ Proof.
   - apply (cper_tube_end bb); [exact G1 | exact G1 | reflexivity | exact T | exact D
                               | apply cper_l_ins1; [exact G1 | exact G1 | exact D] |].
     intros sigma He.
-    apply decide_complete, InstanceLaws.decide_csubst, sat_tube_stage in He.
+    apply decide_complete, InstanceLaws.decide_csubst, InstanceLaws.sat_tube_stage in He.
     exact (proj1 (tube_at_end_shift bb tau z sigma He)).
   - apply (cper_tube_end bb); [exact G1 | exact G1' | reflexivity | exact T | exact D
                               | apply cper_l_ins1; [exact G1 | exact G1'
                                                     | exact (cper_sym _ _ _ _ _ _ _ _ T R)] |].
     intros sigma He.
-    apply decide_complete, InstanceLaws.decide_csubst, sat_tube_stage, Ea in He.
+    apply decide_complete, InstanceLaws.decide_csubst, InstanceLaws.sat_tube_stage, Ea in He.
     exact (proj2 (tube_at_end_shift bb tau z sigma He)).
 Qed.
 
@@ -254,8 +256,8 @@ Proof.
   - unfold D; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er; reflexivity.
   - unfold D, q'; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er'; reflexivity.
   - intros sigma2; unfold com_path_cof; cbn [Semantics.sat]; unfold D.
-    pose proof (sat_line_stage sigma2 sigma y delta a).
-    pose proof (sat_line_stage sigma2 sigma y delta a').
+    pose proof (InstanceLaws.sat_line_stage sigma2 sigma y delta a).
+    pose proof (InstanceLaws.sat_line_stage sigma2 sigma y delta a').
     pose proof (Ea (dcomp sigma2 sigma)); tauto.
   - intros sigma2 z.
     assert (Gt : cereg (cenv_shift (dcomp sigma2 sigma) rho)) by cregs.
@@ -278,7 +280,7 @@ Proof.
     assert (H : Semantics.sat (dcomp (dcomp sigma2 sigma) delta) a \/
                 dsubst sigma2 y = d0 \/ dsubst sigma2 y = d1)
       by (unfold com_path_cof in Hs; cbn [Semantics.sat] in Hs; unfold D in Hs;
-          rewrite sat_line_stage in Hs; exact Hs).
+          rewrite InstanceLaws.sat_line_stage in Hs; exact Hs).
     pose proof (tube_rel (dcomp sigma2 sigma) z (dsubst sigma2 y) H) as P; cbv zeta in P.
     assert (Gt : cereg (cenv_shift (dcomp sigma2 sigma) rho)) by cregs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
@@ -291,7 +293,7 @@ Proof.
     assert (H : Semantics.sat (dcomp (dcomp sigma2 sigma) delta) a \/
                 dsubst sigma2 y = d0 \/ dsubst sigma2 y = d1)
       by (unfold com_path_cof in Hs; cbn [Semantics.sat] in Hs; unfold D in Hs;
-          rewrite sat_line_stage in Hs; exact Hs).
+          rewrite InstanceLaws.sat_line_stage in Hs; exact Hs).
     pose proof (adj_rel (dcomp sigma2 sigma) (dsubst sigma2 y) H) as P; cbv zeta in P.
     assert (Eqq : dsubst (dcomp sigma2 D) (dshift_dim r) = dsubst (dcomp (dcomp sigma2 sigma) delta) r)
       by (unfold D; rewrite !dsubst_dcomp, dsubst_dscons_shift, !dsubst_dcomp; reflexivity).
@@ -299,7 +301,7 @@ Proof.
     assert (Gt : cereg (cenv_shift (dcomp sigma2 sigma) rho)) by cregs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
     assert (Q := seq_line_stage sigma2 sigma y (dsubst (dcomp (dcomp sigma2 sigma) delta) r) delta).
-    assert (Q1 := seq_line_stage1 sigma2 sigma y delta).
+    assert (Q1 := seq_line sigma2 sigma delta y _ eq_refl).
     refine (cper_ext X _ _ _ _ _ _ _ _ Gt G2 (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) Q _ _ _ _ P).
     + apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_comp, G | exact Q].
     + apply (comp_eq_shift_eval _ _ _ _ _ _ G Q1).

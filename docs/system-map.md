@@ -553,16 +553,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- CartesianInterval states one law twice: `Syntax.v`'s
-  `dsubst_shift_dim` (moved there by 18f2733) and `Entailment.v`'s
-  `csubst1_dshift_dim` are the same statement, and C1c's
-  `NbeKanPathLaws.v` proves the general form, `dsubst_dscons_shift`,
-  for any stage in place of `dvar`; that file also holds six more laws
-  that mention only the interval (`sat_cshift`, `seq_dcomp_dscons2`,
-  `sat_line_stage`, `seq_line_stage`, `seq_line_stage1`,
-  `sat_tube_stage`), the kind 18f2733 moved to the library. Fixing it
-  keeps one of the two names, as an instance of `dsubst_dscons_shift`
-  in `Syntax.v`, and moves the stage and satisfaction laws to
-  `Stages.v` and `Semantics.v`; C2 to C4 and the rest of C1c's Dec find
-  them there. The fix greps C1b's and C1c's files for further copies.

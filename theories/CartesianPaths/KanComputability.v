@@ -105,7 +105,7 @@ Proof.
     replace (ty_dsubst theta (ty_dsubst dswap B))
       with (ty_dsubst (dscons (theta 1) dvar) (ty_dsubst (dup nu) B)); [exact Hn |].
     rewrite !ty_dsubst_comp; apply ty_dsubst_ext; intros [|[|n]]; cbn; try reflexivity.
-    all: apply csubst1_dshift_dim.
+    all: apply dsubst_shift_dim.
   - (* On [x = 0], the endpoint [a0]. *)
     eapply computable_tm_eq; [| apply E_sym, (Hcut (ceq (dvar 1) d0)); [exact H0 | exact HE0]].
     pose proof (entails_nil_eq _ _ H0) as Heq.
@@ -165,11 +165,11 @@ Proof.
         replace (tm_dsubst rho (tm_dsubst1 r t))
           with (tm_dsubst (fun n => dsubst (dscons (dsubst rho r) dvar) (dup rho n)) t) in Htb'
           by (unfold tm_dsubst1; rewrite !tm_dsubst_comp; apply tm_dsubst_ext;
-              intros [|n]; cbn; [reflexivity | apply csubst1_dshift_dim]).
+              intros [|n]; cbn; [reflexivity | apply dsubst_shift_dim]).
         apply E_trans with (tm_dsubst (fun n => dsubst (dscons (dsubst rho r) dvar) (dup rho n)) t);
           [now apply E_sym | apply E_trans with (tm_dsubst rho b); [exact Htb' | exact Hbc']]. }
       subst c0; rewrite Hcd; erewrite tm_dsubst_ext; [exact Hth0 |].
-      intros [|n]; cbn; [reflexivity | symmetry; apply csubst1_dshift_dim]. }
+      intros [|n]; cbn; [reflexivity | symmetry; apply dsubst_shift_dim]. }
     exists c; split; [exact Hc |].
     destruct Hc as [-> | ->]; [apply E_com_true | apply E_com_false]; assumption.
   - (* A path type: [com] is [com_path], whose applications are [com]s
@@ -199,8 +199,8 @@ Proof.
                (ty_dsubst (dup (dup rho)) B)))
       with (ty_dsubst1 (dsubst (dscons s dvar) (dshift_dim (dsubst rho r')))
               (ty_dsubst (dup (dscons s dvar)) (ty_dsubst dswap (ty_dsubst (dup (dup rho)) B)))).
-    2: { rewrite csubst1_dshift_dim; unfold ty_dsubst1; rewrite !ty_dsubst_comp;
-         apply ty_dsubst_ext; intros [|[|n]]; cbn; rewrite ?csubst1_dshift_dim; try reflexivity.
+    2: { rewrite dsubst_shift_dim; unfold ty_dsubst1; rewrite !ty_dsubst_comp;
+         apply ty_dsubst_ext; intros [|[|n]]; cbn; rewrite ?dsubst_shift_dim; try reflexivity.
          rewrite !dsubst_comp; apply dsubst_ext; intros m; reflexivity. }
     apply IH; [rewrite !ty_size_dsubst; simpl; lia | exact Kb | | |].
     + apply ty_computable_dsubst, ty_computable_dsubst, ty_computable_dsubst, (proj1 HtyA).
@@ -211,14 +211,14 @@ Proof.
     + unfold com_path_base; cbn [tm_dsubst dsubst dscons].
       change (tm_dsubst (dscons s dvar) (tm_dshift (tm_dsubst rho b)))
         with (tm_dsubst1 s (tm_dshift (tm_dsubst rho b))).
-      rewrite tm_dsubst1_shift, csubst1_dshift_dim.
+      rewrite tm_dsubst1_shift, dsubst_shift_dim.
       unfold ty_dsubst1 in Hb; cbn [ty_dsubst] in Hb; rewrite computable_path in Hb.
       specialize (Hb rho s).
       replace (ty_dsubst1 (dsubst rho r) (ty_dsubst (dup (dscons s dvar))
                  (ty_dsubst dswap (ty_dsubst (dup (dup rho)) B))))
         with (ty_dsubst (dscons s rho) (ty_dsubst (dup (dscons r dvar)) B)); [exact Hb |].
       unfold ty_dsubst1; rewrite !ty_dsubst_comp; apply ty_dsubst_ext;
-        intros [|[|n]]; cbn; rewrite ?csubst1_dshift_dim; try reflexivity.
+        intros [|[|n]]; cbn; rewrite ?dsubst_shift_dim; try reflexivity.
       * rewrite dsubst_comp; apply dsubst_ext; intros m; reflexivity.
       * rewrite !dsubst_comp; etransitivity; [symmetry; apply dsubst_id |];
           apply dsubst_ext; intros m; reflexivity.

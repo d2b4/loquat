@@ -91,11 +91,11 @@ Proof.
       replace (tm_dsubst rho (tm_dsubst1 r t))
         with (tm_dsubst (fun n => dsubst (dscons (dsubst rho r) dvar) (dup rho n)) t) in Htb'
         by (unfold tm_dsubst1; rewrite !tm_dsubst_comp; apply tm_dsubst_ext;
-            intros [|n]; cbn; [reflexivity | apply csubst1_dshift_dim]).
+            intros [|n]; cbn; [reflexivity | apply dsubst_shift_dim]).
       apply E_trans with (tm_dsubst (fun n => dsubst (dscons (dsubst rho r) dvar) (dup rho n)) t);
         [now apply E_sym | apply E_trans with (tm_dsubst rho b); [exact Htb' | exact Hbc']]. }
     subst c0; rewrite Hcd; erewrite tm_dsubst_ext; [exact Hth0 |].
-    intros [|n]; cbn; [reflexivity | symmetry; apply csubst1_dshift_dim]. }
+    intros [|n]; cbn; [reflexivity | symmetry; apply dsubst_shift_dim]. }
   split; [exact Hcom |]; exists c; split; [exact Hc |].
   destruct Hc as [-> | ->]; [apply E_com_true | apply E_com_false]; assumption.
 Qed.

@@ -3,7 +3,9 @@
     cofibration is decided true without hypotheses exactly where the
     generic point satisfies it; an instance satisfies a list up to
     pointwise equality, along later stages, after a binder of a
-    dimension, and without its head; no instance satisfies hypotheses
+    dimension, and without its head; a cofibration shifted past
+    dimensions holds at a stage extended by them where it holds at the
+    stage; no instance satisfies hypotheses
     that entail [0 = 1], one makes dimensions equal that the hypotheses
     equate and cofibrations equivalent that they make equivalent, and
     at one that satisfies hypotheses entailing [a ∨ b],
@@ -16,8 +18,8 @@
     context of dimension names before Theorem 4.3 (pp. 16–17), as
     Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v,
     NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v
-    and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v
-    and NbeSemSplit.v (CartesianPiSigma), so that each law is stated
+    and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v,
+    NbeSemSplit.v and NbeKanPathLaws.v (CartesianPiSigma), so that each law is stated
     once. The name [sat] is also that of satisfaction in the cube model
     (Semantics.v), which this file qualifies.
 
@@ -113,6 +115,24 @@ Lemma sat_line phi sigma delta r :
   sat (dcomp sigma delta) phi ->
   sat (dcomp dvar (dscons r (dcomp sigma delta))) (cshift_ctx phi).
 Proof. intros H; eapply sat_seq; [apply seq_sym, dcomp_id_l | apply sat_shift, H]. Qed.
+
+(** A cofibration shifted past one or two dimensions holds at a stage
+    extended by them exactly where it holds at the stage. *)
+Lemma sat_line_stage sigma tau y D c :
+  Semantics.sat (dcomp sigma (dscons y (dcomp tau D))) (cshift c) <->
+  Semantics.sat (dcomp (dcomp sigma tau) D) c.
+Proof.
+  rewrite Semantics.sat_cshift; apply Semantics.sat_ext; intros n; unfold dcomp; cbn.
+  apply dsubst_comp.
+Qed.
+
+Lemma sat_tube_stage sigma tau z w D c :
+  Semantics.sat (dcomp sigma (dscons z (dscons w (dcomp tau D)))) (cshift (cshift c)) <->
+  Semantics.sat (dcomp (dcomp sigma tau) D) c.
+Proof.
+  rewrite !Semantics.sat_cshift; apply Semantics.sat_ext; intros n; unfold dcomp; cbn.
+  apply dsubst_comp.
+Qed.
 
 (** Cofibrations equivalent under [φ] are equivalent at a stage that
     satisfies [φ]. *)

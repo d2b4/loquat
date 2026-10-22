@@ -67,7 +67,7 @@ Qed.
 (** Substituting [r] for [x] takes [x = r] to [r = r], which holds. *)
 Lemma psi_at_r : cof_le phi (map (csubst (dscons r dvar)) psi).
 Proof.
-  intros c [<- | Hc]; [cbn; rewrite csubst1_dshift_dim; apply Entailment.E_refl |].
+  intros c [<- | Hc]; [cbn; rewrite dsubst_shift_dim; apply Entailment.E_refl |].
   rewrite cshift_ctx_dsubst1 in Hc; now apply Entailment.E_hyp.
 Qed.
 

@@ -39,7 +39,7 @@ Lemma ty_line_swap th x B :
   = ty_dsubst1 (dsubst th (dshift_dim x)) (ty_dsubst (dup th) B).
 Proof.
   unfold ty_dsubst1; rewrite !ty_dsubst_comp; apply ty_dsubst_ext; intros [|[|n]]; cbn;
-    try reflexivity; symmetry; apply csubst1_dshift_dim.
+    try reflexivity; symmetry; apply dsubst_shift_dim.
 Qed.
 
 Lemma cof_com_path x a :
@@ -87,7 +87,7 @@ Proof.
   intros HK; pose proof (kan_ok_dsubst (dscons x dvar) _ _ _ _ _ _ _ _
     (kan_ok_path_body _ _ _ _ _ _ _ _ _ _ HK)) as K.
   cbn [cshift_ctx map] in K.
-  rewrite !csubst1_dshift_dim, cof_com_path, tube_com_path, base_com_path in K.
+  rewrite !dsubst_shift_dim, cof_com_path, tube_com_path, base_com_path in K.
   rewrite dctx_dscons_dshift, dctx_id in K; exact K.
 Qed.
 
@@ -145,7 +145,7 @@ Proof.
     pose proof (kan_ok_com_path _ _ _ _ _ _ _ _ _ x HK) as Kx.
     set (A' := ty_dsubst (dup (dscons x dvar)) (ty_dsubst dswap B)) in *.
     assert (Hty : ty_dsubst1 x (ty_dsubst (dup (dscons r' dvar)) B) = ty_dsubst1 r' A')
-      by (unfold ty_dsubst1 at 2, A'; now rewrite ty_line_swap, csubst1_dshift_dim).
+      by (unfold ty_dsubst1 at 2, A'; now rewrite ty_line_swap, dsubst_shift_dim).
     rewrite Hty; eapply rglue_tm_eq; [apply (IH _ _ _ _ _ _ _ _ _ _ HD Kx) | |]; clear IH.
     + (* The line. *)
       intros th; specialize (HT th); cbn [ty_dsubst rglue_ty] in HT.
@@ -195,7 +195,7 @@ Proof.
       unfold dshift_dim; rewrite Ex; exact H1.
     + (* The base, applied at [x]. *)
       pose proof Hb as [_ Hbx]; specialize (Hbx x); rewrite dsubst_id.
-      unfold ty_dsubst1 at 1, A'; rewrite ty_line_swap, csubst1_dshift_dim; exact Hbx.
+      unfold ty_dsubst1 at 1, A'; rewrite ty_line_swap, dsubst_shift_dim; exact Hbx.
     + (* [com] at the path type, applied at [x], is the [com] in the line. *)
       rewrite <- Hty.
       pose proof (E_com_path _ _ _ _ _ _ _ _ _ _ Hcom) as Ecp.
@@ -203,7 +203,7 @@ Proof.
       unfold ty_dsubst1 in Ecp, Hcp; cbn [ty_dsubst] in Ecp, Hcp; rewrite com_path_parts in Hcp.
       pose proof (E_path_beta _ _ _ _ _ _ x Hcp) as Ebeta.
       unfold tm_dsubst1 in Ebeta; cbn [tm_dsubst] in Ebeta.
-      rewrite !csubst1_dshift_dim, cof_com_path, tube_com_path, base_com_path in Ebeta.
+      rewrite !dsubst_shift_dim, cof_com_path, tube_com_path, base_com_path in Ebeta.
       apply E_sym, E_trans with (papp (com_path B a0 a1 r r' a t b) x);
         [eapply E_papp; [exact Ecp | apply Entailment.E_refl] | exact Ebeta].
     + rewrite <- Hty; unfold ty_dsubst1 in Hcom at 1; cbn [ty_dsubst] in Hcom.

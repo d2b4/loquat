@@ -238,8 +238,11 @@ Proof.
   apply csubst_ext; intros n; reflexivity.
 Qed.
 
-Lemma dsubst_shift_dim e r : dsubst (dscons e dvar) (dshift_dim r) = r.
+Lemma dsubst_dscons_shift q s r : dsubst (dscons q s) (dshift_dim r) = dsubst s r.
 Proof. now destruct r. Qed.
+
+Lemma dsubst_shift_dim e r : dsubst (dscons e dvar) (dshift_dim r) = r.
+Proof. rewrite dsubst_dscons_shift; apply dsubst_id. Qed.
 
 (** Two shifts undone by instances of the variables they skip. *)
 Lemma csubst_shift2 r' e a :

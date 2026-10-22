@@ -55,6 +55,9 @@ Proof.
   - rewrite IHa; apply sat_ext, dup_comp.
 Qed.
 
+Lemma sat_cshift sigma a : sat sigma (cshift a) <-> sat (fun n => sigma (S n)) a.
+Proof. unfold cshift; rewrite sat_csubst; apply sat_ext; intros n; reflexivity. Qed.
+
 (** Satisfaction is closed under further substitution: a sieve is
     closed under precomposition. *)
 Lemma sat_mono sigma rho a :
