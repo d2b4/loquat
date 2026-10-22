@@ -114,7 +114,7 @@ Proof. apply E_glue_face; [apply glue_true_typed | apply cbot_hyp]. Qed.
 
 (** [unglue] at an element of the Glue type is a boolean. *)
 Example unglue_typed phi : has_ty phi [] (unglue cbot abort glue_true) TBool.
-Proof. exact (T_unglue _ _ _ _ _ _ _ (glue_true_typed phi)). Qed.
+Proof. exact (T_unglue _ _ _ _ _ _ _ (abort_equiv phi) (glue_true_typed phi)). Qed.
 
 (** * The line of Glue types of an equivalence *)
 

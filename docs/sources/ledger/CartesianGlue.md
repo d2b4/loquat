@@ -18,9 +18,20 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (pp. 447–449), §2.13 (p. 451); C1c's `Typing.v` [2] |
 | `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianGlue/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
+| `CartesianGlue/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1c's `SyntaxLaws.v` |
+| `CartesianGlue/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstLaws.v` |
+| `CartesianGlue/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1c's `ContextLaws.v` |
+| `CartesianGlue/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1c's `Induction.v` |
+| `CartesianGlue/ComGlueLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449); C1c's `Induction.v`, the laws of `com_pi` |
+| `CartesianGlue/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1c's `CofStability.v` |
+| `CartesianGlue/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1c's `DimStability.v` |
+| `CartesianGlue/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Renaming.v` |
+| `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
+| `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
    arguments.
 2. C1c's departures; and the introduction rule of Glue asks that the
-   Glue type be a type, which the paper presupposes.
+   Glue type be a type, and `unglue` that its equivalence be typed,
+   which the paper presupposes.

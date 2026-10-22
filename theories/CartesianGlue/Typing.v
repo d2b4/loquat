@@ -41,7 +41,10 @@
     - The introduction rule of Glue also asks that the Glue type be a
       type, which the paper presupposes, so that the equivalence [f] is
       typed; and [unglue] is typed only with the cofibration and the
-      equivalence of its argument's type (Syntax.v).
+      equivalence of its argument's type (Syntax.v), and asks that
+      equivalence to be typed, which the paper presupposes, so that
+      the equivalence that [unglue] carries is typed where the
+      stability of typing under equal dimensions needs it.
     The paper's equation of [com] in Glue types (pp. 448–449) has its
     right side, [com_glue], in [ComGlue.v].
 
@@ -166,6 +169,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B ->
     has_ty phi Gamma (glue a t u) (TGlue a T f B)
 | T_unglue phi Gamma a T f B g :
+    has_ty (a :: phi) Gamma f (equiv T B) ->
     has_ty phi Gamma g (TGlue a T f B) -> has_ty phi Gamma (unglue a f g) B
 | T_abort phi Gamma A :
     entails phi cbot -> wf_ty phi Gamma A -> has_ty phi Gamma abort A
