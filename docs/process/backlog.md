@@ -295,6 +295,38 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `ksty`, since `fst` commutes with substitution. A face read on the
   right of the line (`∀z.α` holding) needs an induction on the sum of
   the two lines' sizes, as `teqn`'s fuel bounds.
+- 2026-10-22: design question for C2's Cons part (c3d), found planning
+  it; (c3d) waits on its answer (owner decision requested). In a Glue
+  line whose cofibration holds (`face` on either side), `com` reduces
+  through `com_glue` to the first projection of the contraction
+  `snd (snd f' b')` applied to `glue_to_fiber a' f' g` at 1, not to `com`
+  in `T`, so relating it needs that fiber related in `hfiber` after
+  every substitution (`ksty`), since the model's Π domain is Kripke
+  (c3r). The model's Σ clause (Model.v) quantifies the second
+  component over `u` related to the first at the instance only, so
+  `ksty` in `hfiber T B f b` of a pair `(g, p)` asks `app f u ~ app f g`
+  in `B` for every `u` with `sty T u g`, which a function related at Π
+  gives only for `ksty T u g`. Making Σ's quantifier Kripke (or every
+  clause, as Huber's) loses closure under expansion, since weak-head
+  reduction is not stable under substitutions of dimensions (`WH_com_*`,
+  `WH_split_r` and `WH_unglue` off a face ask a cofibration to fail).
+  Options seen, none tried in Rocq: (i) Huber's computability (arXiv
+  1607.04156v2, §3), every clause Kripke with his coherence of
+  reducts, which carries typing into the model; (ii) consistency from
+  a completeness model of C2's Dec, Kripke over values, where expansion
+  does not arise (C1c's route), once that Dec exists.
+- 2026-10-22: design question for C2's Dec, found planning its first
+  part; Dec waits on its answer (owner decision requested). C1c's
+  route (evaluation into closures, readback directed by the type)
+  does not extend to Glue types as it stands: off its cofibration a
+  Glue type's `T` and `f` are typed only under the cofibration, C2's
+  types have no systems, so readback cannot assemble them face by
+  face, and C2's normal forms (NormalForms.v) keep them as given, which
+  readback under an environment of values cannot reproduce; the same
+  holds for the part `t` of `glue a t b`, which a system can assemble.
+  Options seen: compare Glue types by their base and, at each face of
+  their cofibration, by `T` and `f`, with a readback that is sound only
+  up to those parts; or systems in types.
 - 2026-10-22: open question from C2's Norm (landed 2026-10-22): the
   parts of a normal Glue type and of a normal `glue` under the
   cofibration are left as given, since C2's types have no systems
