@@ -287,8 +287,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemCom.v` the rules `T_com`, `E_com`, `E_com_refl` and
   `E_com_tube` at every line, the line with `ckv` as a premise, which
   (r10) must supply from typing at every substitution of dimensions
-  (`judg_dsubst`); left: (r9c-8) `E_com_pi`, `E_com_sigma` and
-  `E_com_path`; then (r10)
+  (`judg_dsubst`); (r9c-8, 2026-10-22) `NbeSemComTypes.v`
+  `E_com_pi`, `E_com_sigma` and `E_com_path`, likewise; left: (r10)
   soundness and the decision. The semantic
   rule of application asks the family's validity in the context
   extended by the domain, which `E_app` does not give and `Π`'s
