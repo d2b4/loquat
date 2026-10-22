@@ -254,9 +254,7 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   filler's line and the lines `B[u/x]` for `u` related along the line,
   with the family's instance at a term related to itself (`B[u/x]`
   under `ρ` against `B` under `u` consed to `ρ`, on each side) as
-  hypotheses. Left
-  to do: the rest of the fundamental lemma by groups of rules, (r9c)
-  composition, split as (r9c-5b) `ckan_at` at Π likewise, from the
+  hypotheses; (r9c-5b) `ckan_at` at Π likewise, from the
   filler of the coercion of the argument, whose laws `NbeKanPiLaws.v`
   holds (r9c-5a): `com` at Π applied to an argument is the body of
   `com_pi` under it (`cper_l_app_com_pi`, `cper_r_app_com_pi`), the
@@ -266,10 +264,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (its line `B[F/x]`, the base applied to the coercion of the argument
   and the tube to the filler, and their agreement), its conclusions
   from the predicate at `B[F/x]`, and the body related at the family
-  (`pi_body`); left (r9c-5b-2): the conclusions read back at the
-  argument by `cper_l_app_com_pi` and `cper_r_app_com_pi`, and
-  `ckan_at_pi`;
-  (r9c-6) every type, by induction on the size of the line at
+  (`pi_body`); (r9c-5b-2) `NbeKanPi.v` the conclusions read back at
+  the argument, and `ckan_at_pi`, from the predicate at the domain
+  weakened past an argument and at the lines `B[u/x]`, with the
+  family's instance, at every argument related at the domain. Left
+  to do: the rest of the fundamental lemma by groups of rules, (r9c)
+  composition, as (r9c-6) every type, by induction on the size of the line at
   judgment level: for a line valid in a context `Δ` and substitutions
   related at `Δ` at every point of the line (they may vary along it,
   as `F` consed to `τ` does), `ckan_at` holds, the family's instance
