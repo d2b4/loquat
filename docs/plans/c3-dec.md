@@ -44,7 +44,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   - (d3a) computations and the relations, with `cs1` at the circle
     (`Computations.v`, `NbePer.v`), landed;
   - (d3b) their PER laws, with `cs1`'s symmetry and transitivity by
-    induction on it;
+    induction on it (`NbeS1Laws.v`, `NbeClaws.v`, `NbePerGlue.v`,
+    `NbePerLawsGlue.v`, `NbePerLaws.v`), landed;
   - (d3c) regularity, similarity, extensionality, the cofinal order,
     shifts and renaming;
   - (d3d) reflection, gluing, readback and definedness at every type,

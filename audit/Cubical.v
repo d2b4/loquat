@@ -988,6 +988,10 @@ Print Assumptions Loquat.CartesianCircle.EvalStage.eval_nat.
 Print Assumptions Loquat.CartesianCircle.EvalSimilar.eval_sim.
 Print Assumptions Loquat.CartesianCircle.EvalSimilar.readback_sim.
 
+From Loquat.CartesianCircle Require NbePerLaws.
+
+Print Assumptions Loquat.CartesianCircle.NbePerLaws.cteq_laws_hold.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

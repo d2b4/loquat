@@ -97,3 +97,8 @@ published version). No code is adapted.
 | `CartesianCircle/EvalSimilar.v` | written | C2's `EvalSimilar.v` |
 | `CartesianCircle/Computations.v` | written | C2's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianCircle/NbePer.v` | written | C2's `NbePer.v`; Abel, habilitation thesis, §4.4 (p. 46); Sterling and Angiuli, arXiv 2101.11479v2, Figs. 7 and 10 (pp. 9, 21) |
+| `CartesianCircle/NbeS1Laws.v` | written | C3's `NbePer.v`, its `cs1`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeClaws.v` | written | C2's `NbeClaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbePerGlue.v` | written | C2's `NbePerGlue.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianCircle/NbePerLawsGlue.v` | written | C2's `NbePerLawsGlue.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbePerLaws.v` | written | C2's `NbePerLaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
