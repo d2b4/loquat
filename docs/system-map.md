@@ -504,8 +504,10 @@ batch adapts code.
   Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
   and Cons are not part of the experiment. Its Dec has its completeness
   half, from which `bool`, path types and the universe are distinct
-  type formers; its soundness half, the experiment's unbuilt parts
-  (u4b) to (u4d), is in the backlog.
+  type formers. Of its soundness half, the experiment's parts (u4b) to
+  (u4d), normal forms, the computability predicates and reflection are
+  present ((u4b) to (u4d1a)); the fundamental lemma (u4d1b) and
+  soundness with Dec (u4d2) are in the backlog.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
@@ -644,7 +646,10 @@ runs before the work that depends on it
   universe (`docs/experiments/cubical-universe-injectivity.md`): a
   model in which codes decode by evaluation gives the distinctness of
   type formers with no argument over codes; injectivity up to
-  judgmental equality waits on a soundness half not built.
+  judgmental equality waits on the soundness half, whose normal forms,
+  computability predicates and reflection are present ((u4b) to
+  (u4d1a)) and whose fundamental lemma and soundness ((u4d1b), (u4d2))
+  remain.
 
 ## Coherence defects
 
@@ -654,18 +659,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Section 7's notes on C4-SNe, and the map's line for the experiment
-  "Injectivity under a cubical universe", still call the soundness
-  half unbuilt: the notes say "its soundness half, the experiment's
-  unbuilt parts (u4b) to (u4d), is in the backlog", and the
-  experiment's line ends "injectivity up to judgmental equality waits
-  on a soundness half not built". Parts (u4b), (u4c) and (u4d1a)
-  have landed (`NormLaws.v`, `NormDecode.v`, `Computability.v`,
-  `ComputabilityLaws.v`, `ReflectionLines.v`, `Reflection.v`), and
-  (u4d1b) and (u4d2) remain (backlog, 2026-10-23). Fixing it keeps
-  the map's record of the experiment true for the owner and for the
-  selection of work; nothing builds on the wording, and the
-  experiment's last part rewrites both lines anyway, so waiting costs
-  only a stale record until then. The fix: say which parts are present
-  and which remain, in both places, in one batch.
