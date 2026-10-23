@@ -637,7 +637,9 @@ runs before the work that depends on it
   question and the design question for (n3b) (backlog, 2026-10-22),
   before C4's Norm reaches it. Owner request of 2026-10-22, relayed by
   another session. Stopped 2026-10-22, inconclusive, at the budget of
-  three batches of `docs/process/selecting-work.md`'s rule 1, with
+  three batches of `docs/process/selecting-work.md`'s rule 1; revived
+  2026-10-23 by the owner with six batches from its revival, for
+  (u4b) to (u4d). So far, with
   C4-SNe (`CartesianUniverses_SNe/`), C1b-SNe's fragment with one
   universe (`docs/experiments/cubical-universe-injectivity.md`): a
   model in which codes decode by evaluation gives the distinctness of

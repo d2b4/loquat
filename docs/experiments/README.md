@@ -51,7 +51,7 @@ the batch that lands the experiment's last variant. It has five parts:
   normalization by evaluation, in `CartesianPiSigma`, 2026-10-22.
 - [Injectivity under a cubical universe](cubical-universe-injectivity.md):
   `CartesianUniverses_SNe`, a fragment of C4, stopped inconclusive at
-  its budget, 2026-10-22.
+  its budget, 2026-10-22, and revived by the owner, 2026-10-23.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

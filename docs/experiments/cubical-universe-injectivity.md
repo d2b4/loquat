@@ -1,7 +1,9 @@
 # Injectivity under a cubical universe
 
 Stopped 2026-10-22, inconclusive: the experiment reached its budget
-before its soundness half was built.
+before its soundness half was built. Revived 2026-10-23 by the owner,
+with six batches counted from its revival, for (u4b) to (u4d) and an
+updated note (backlog, 2026-10-23).
 
 ## Question
 

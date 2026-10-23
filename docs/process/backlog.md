@@ -535,7 +535,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Reversing costs nothing but selecting (u4b) to (u4d) again, whose
   design is in the note and in `Fuel.v`'s header, until other work
   builds on the note's verdict. Decided under the reversible-decision
-  rule; the owner may overturn it.
+  rule; the owner may overturn it. Overturned by the owner 2026-10-23
+  (entry of that date below).
 - 2026-10-22: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the design question for C2's Dec (entry of that date
@@ -938,3 +939,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   stops being cheap once (d3f4d3) and (d3f5) build on `cper_icom`'s
   hypotheses. Decided under the reversible-decision rule; the owner
   may overturn it.
+- 2026-10-23: owner decision, relayed by another session. Rule 1 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone" now allows an experiment at most six batches, for future
+  experiments. The experiment "Injectivity under a cubical universe"
+  is revived, overturning the decision of 2026-10-22 that stopped it,
+  with six batches counted from its revival on 2026-10-23, enough for
+  (u4b) to (u4d) and an updated note; it is taken under
+  selecting-work item 2.

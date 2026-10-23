@@ -43,7 +43,7 @@ section.
    - the question;
    - which decision each outcome would select;
    - what the small system leaves out, which the result therefore does not show;
-   - a budget of at most three batches.
+   - a budget of at most six batches (owner decision of 2026-10-23, raised from three).
 
    If the budget runs out, stop and record the experiment as inconclusive, with what was learned. Don't extend it silently.
 2. **Defer long work that no decision waits on.** Work whose outcome is already predictable and that no open decision waits on comes after experiments and after work on the path to the target. Restating a proof that works on one rung onto the next is an example. It is not blocked; it is later.
