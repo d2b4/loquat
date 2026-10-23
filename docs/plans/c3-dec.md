@@ -90,7 +90,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     them; (d3f2) the Kan predicate at the circle, new: a composition
     at the circle relates by `cs1_hcom` off its cofibration, to its
     tube where the cofibration holds and to its base along a trivial
-    direction (`NbeKanS1.v`); (d3f3) at Glue types (C2's (d3f4),
+    direction (`NbeKanS1Read.v`, `NbeKanS1.v`), landed, without induction on `cs1`,
+    since the premises of composition relate the tubes and bases at
+    every stage; (d3f3) at Glue types (C2's (d3f4),
     `NbeKanGlueOn.v` to `NbeKanGlue.v`); (d3f4) at every line, with
     the circle's case, and the rules of composition (C2's (d3f5),
     `NbeFiberEq.v` to `NbeSemCom.v`).
