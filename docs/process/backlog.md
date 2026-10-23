@@ -1037,7 +1037,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   pair reached (`NbeKanIcomContr.v`'s `icc_fiber_eq` and `icc_contr`),
   landed 2026-10-23, and (d3f5c2) its Kan clauses (`B`, its instance at
   `r'`, the fiber by `ckan_at_hfiber`) and `ic_kan` of the widened tube
-  assembled, with `ica_hyps`; (d3f5d) C2's
+  assembled, with `ica_hyps`, landed 2026-10-23 (`NbeKanIcomKan.v`'s
+  `ic_kan_widened`: it asks the Kan predicates of `B` and of the
+  constant lines at `B⟨r'/z⟩` and, where `α⟨r'/z⟩` holds, `T⟨r'/z⟩`,
+  each also with a second dimension inserted, at every later stage,
+  and the types at `r'` equal at every pair reached, for (d3f5e) to
+  supply from the line's validity); (d3f5d) C2's
   `ckv` with clauses at Glue types, deciding the design question of
   2026-10-22, and its laws; (d3f5e) the case of `ckan_line` at Glue
   lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);

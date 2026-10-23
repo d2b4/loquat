@@ -199,6 +199,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeContrEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.7 (`Contractible`), p. 442 |
 | `CartesianGlue/NbeEquivContr.v` | written | Angiuli et al., MSCS 31 (2021), §2.7 (`Contractible`, p. 442; `HFiber` and equivalences, p. 443) |
 | `CartesianGlue/NbeKanIcomContr.v` | written | Angiuli et al., MSCS 31 (2021), §2.11, p. 449; §2.7 (`HFiber` and equivalences), p. 443 |
+| `CartesianGlue/NbeKanIcomKan.v` | written | Angiuli et al., MSCS 31 (2021), §2.11, p. 449; §2.7 (`HFiber` and equivalences), p. 443 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
