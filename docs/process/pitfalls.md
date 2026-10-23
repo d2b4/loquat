@@ -150,6 +150,12 @@ repository also goes into its standards.
   `pypdfium2` (through `uv run --with pypdfium2`) until poppler is
   installed.
 
+- 2026-10-23, in the review of section 7. A count of each name's
+  uses finds a lemma used nowhere, but not one used only by such a
+  lemma: C2's `ckv_trans` and `ckv_r` were the only users of the rest
+  of `NbeValidSym.v`, so the whole file was dead. After removing an
+  unused lemma, count again the uses of what it read.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.

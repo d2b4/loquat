@@ -5,8 +5,7 @@
     Where the left cofibration holds under [φ], [ckv] reads the left
     Glue type as its [T], and the right one is its [T'] there, by its
     head under [φ]; elsewhere neither cofibration holds under [φ], and
-    the parts are the clause. A line valid at every substitution of
-    dimensions is valid at each of its instances.
+    the parts are the clause.
 
     Source: Written here, following C2's NbeValidForm.v
     (CartesianGlue), with the circle's case, after C1c's NbeValid.v
@@ -18,7 +17,7 @@
     (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeValidSym, CartesianCircle.NbeSemGlueTy,
+    Dependencies: CartesianCircle.NbeSemEquiv, CartesianCircle.NbeSemGlueTy,
     CartesianCircle.NbeSemPath, CartesianCircle.NbeSemS1,
     CartesianCircle.NbeKanValidDsubst,
     CartesianCircle.ContextLaws, CartesianCircle.ComGlueLaws,
@@ -30,7 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianInterval Require Stability.
-From Loquat.CartesianCircle Require Export NbeValidSym.
+From Loquat.CartesianCircle Require Export NbeSemEquiv.
 From Loquat.CartesianCircle Require Import NbeSemGlueTy NbeSemPath NbeSemS1 NbeKanValidDsubst ContextLaws
   ComGlueLaws SyntaxLaws.
 Import ListNotations.
@@ -98,14 +97,4 @@ Proof.
     + rewrite (decide_complete _ _ (Stability.entails_cut _ _ _ (decide_sound _ _ Hd') Ha')) in Hd.
       discriminate.
     + exact (conj Ha (conj Ha' (conj HT (conj HB Hf)))).
-Qed.
-
-(** * Instances *)
-
-(** The instance of a valid line at a direction. *)
-Lemma ckv_dsubst1 phi Gamma A A' r : ckv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
-  ckv phi Gamma (ty_dsubst1 r A) (ty_dsubst1 r A').
-Proof.
-  intros K; pose proof (ckv_dsubst _ (dscons r dvar) _ _ _ K) as H.
-  rewrite Stability.cshift_ctx_dsubst1, dshift_ctx_dsubst1 in H; exact H.
 Qed.

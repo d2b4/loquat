@@ -39,13 +39,6 @@ Lemma cs1_move c c' d d' : c0mono d -> c0mono d' -> c0cof c d -> c0cof c' d' ->
   cs1 c c' -> cs1 d d'.
 Proof. intros M M' (L & _) (L' & _) S; exact (cs1_cle0 _ _ S _ _ M M' L L'). Qed.
 
-Lemma c0cof_seq c sigma sigma' : creg c -> seq sigma sigma' ->
-  c0cof (comp_shift sigma c) (comp_shift sigma' c).
-Proof.
-  intros R E; split; intros m; exists m; cbv [comp_shift vshift]; apply creg_rle; try exact R;
-    apply dcomp_seq; first [apply seq_refl | exact E | apply seq_sym, E].
-Qed.
-
 Lemma c0cof_shift_id c : creg c -> c0cof (comp_shift dvar c) c.
 Proof.
   intros R; split; intros m; exists m; cbv [comp_shift vshift]; apply creg_rle; try exact R;

@@ -262,7 +262,6 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NfOfUnique.v` | written | C2's `Uniqueness.v`, with systems related at the faces' instances |
 | `CartesianGlue/Plain.v` | written | No source treats the restriction; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Fig. 7, p. 9, for normal Glue types with partial elements |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
-| `CartesianGlue/NbeValidSym.v` | written | C1c's `NbeValid.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441) |
 | `CartesianGlue/NbeKanLineCong.v` | written | C2's `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxDec.v` | written | C1c's `SyntaxDec.v` |

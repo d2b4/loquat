@@ -198,14 +198,6 @@ Proof.
   split; [exact E | exact (H _ _ _ _ _ Hs G G' E)].
 Qed.
 
-Corollary ckv_subst1 phi Gamma A B B' u :
-  (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta u) (ty_dsubst zeta A)) ->
-  ckv phi (A :: Gamma) B B' -> ckv phi Gamma (ty_subst1 u B) (ty_subst1 u B').
-Proof.
-  intros Hu; apply ckv_subst; intros zeta.
-  refine (csem_subst_sext _ _ _ _ _ _ (csem_subst_one _ _ _ _ (Hu zeta))); intros [| n]; reflexivity.
-Qed.
-
 (** ** Weakening *)
 
 Lemma csem_subst_wk phi Gamma A : csem_wf_ty phi Gamma A ->
@@ -213,14 +205,6 @@ Lemma csem_subst_wk phi Gamma A : csem_wf_ty phi Gamma A ->
 Proof.
   intros HA; split; [exact (csem_ctx_cons _ _ _ (proj1 HA) HA) |].
   intros delta tau rho tau' rho' Hs G G' E; exact (proj1 E).
-Qed.
-
-Corollary ckv_wk phi Gamma A B B' :
-  (forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta A)) ->
-  ckv phi Gamma B B' -> ckv phi (A :: Gamma) (ty_ren S B) (ty_ren S B').
-Proof.
-  intros HA K; rewrite <- !ty_subst_var_ren; refine (ckv_subst _ _ _ _ _ _ _ K); intros zeta.
-  refine (csem_subst_sext _ _ _ _ _ _ (csem_subst_wk _ _ _ (HA zeta))); intros n; reflexivity.
 Qed.
 
 (** ** Context conversion *)

@@ -127,10 +127,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   at the circle; completeness of readback. C3's Cons follows here.
   Split after C2's (d4a) to (d4g), whose `NbeSemEquiv.v` and
   `NbeKanLineEq.v` came with (d3f4d):
-  - (d4a) `ckv`'s symmetry and transitivity, the Kan predicate of a
-    pair at each type former, with `ckanv_s1`, and the equation of
-    composition at a Glue line (C2's (d4a) to (d4d2): `NbeValidSym.v`,
-    `NbeKanLineCong.v`, `NbeSemComGlue.v`), landed;
+  - (d4a) the Kan predicate of a pair at each type former, with
+    `ckanv_s1`, and the equation of composition at a Glue line (C2's
+    (d4a) to (d4d2): `NbeKanLineCong.v`, `NbeSemComGlue.v`), landed;
+    C2's `NbeValidSym.v`, which nothing reads, is not restated;
   - (d4b) the formation laws of validity, the deep motive and the
     motives of the fundamental lemma, with the circle's cases (C2's
     (d4e) and (d4f1): `NbeValidForm.v`, `NbeValidDeep.v`,
