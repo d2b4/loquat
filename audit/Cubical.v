@@ -912,6 +912,13 @@ From Loquat.CartesianGlue Require GluingCom.
 
 Print Assumptions Loquat.CartesianGlue.GluingCom.glued_com_rule_all.
 
+From Loquat.CartesianGlue Require GluingFundamental.
+
+Print Assumptions Loquat.CartesianGlue.GluingFundamental.gv_fam.
+Print Assumptions Loquat.CartesianGlue.GluingFundamental.glue_fundamental.
+Print Assumptions Loquat.CartesianGlue.GluingFundamental.glued_wf_ty_of.
+Print Assumptions Loquat.CartesianGlue.GluingFundamental.glued_has_ty_of.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
