@@ -244,6 +244,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/GluingSubst.v` | written | C1c's `GluingSubst.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/GluingComBool.v` | written | C1c's `GluingComBool.v`, with each defined reading a normal form of the composition (`nf_of`), the stuck `com` by `no_com` and the constant by `SysFaces.v`'s `tm_eq_faces`, in place of C1c's `ComFaces.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/GluingValid.v` | written | C1c's `GluingValid.v`, with a clause at Glue types (decisions.md, 2026-10-23); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianGlue/GluingComPath.v` | written | C1c's `GluingComPath.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/NfOf.v` | written | C1c's normal forms (`NormalForms.v`), here a relation to the terms they are normal forms of; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, for a Glue type's part as a partial normal form |
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |
