@@ -598,7 +598,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `RenLaws.v`, `StageLaws.v`, `Similarity.v`), landed 2026-10-22; (d3) the
   completeness model, after C1c's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a Glue type related at its `T` where its
-  cofibration holds and at its base elsewhere; (d4) its fundamental
+  cofibration holds and at its base elsewhere, split 2026-10-22 into
+  (d3a) computations with `unglue` and the relations `cper` and `cteq`
+  (`Computations.v`, `NbePer.v`), landed 2026-10-22, (d3b) their PER
+  laws (`NbePerLaws.v`), (d3c) regularity, the cofinal order, shifts
+  and renaming (`NbeRegular.v` to `NbePerRen.v`), (d3d) reflection,
+  gluing and readback (`NbeGlue*.v`, `NbeNe*.v`, `NbeReify.v`), (d3e)
+  the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
+  `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
+  and the rest); (d4) its fundamental
   lemma, and completeness of readback up to the placeholders; (d5) the
   comparison of readbacks that compares a Glue type's parts, and a
   `glue`'s, by the readbacks at the faces of its cofibration, by
@@ -611,3 +619,30 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   alone, which Sterling and Angiuli's partial normal forms suggest
   (arXiv 2101.11479v2, Fig. 7, p. 9) and C1c's `FaceDecision.v` does
   for equality.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the clauses of Glue types in C2's completeness model
+  (`CartesianGlue/NbePer.v`, part (d3a) of C2's Dec). Options for the
+  equality of closures `cteq`, whose recursion is on the left type
+  while a Glue type whose cofibration holds is its `T`: (i) compare
+  the left type with the head of the right one (`ty_head`, which strips
+  such Glue types), keeping C1c's structural recursion; (ii) recursion
+  on the sum of the types' sizes, with Equations. Chosen: (i), the
+  smaller change to C1c's definitions; the laws then go through the
+  lemmas `cper_head`, `cteq_head_l` and `cteq_head_r`. Off its
+  cofibration a Glue type relates two computations by their `unglue`s
+  at `B` and at `T` from the later stages where the cofibration holds.
+  Two such closures are equal when the cofibrations hold at the same
+  later stages, `B` and `T` are equal, the equivalences' functions send
+  related arguments to related results, and the two `unglue`s
+  interchange on related computations; the last is asked as a
+  hypothesis, at the closure and at its shifts, since the gluing law
+  that would give it (C1c's `NbeReify.v`) comes after the laws, and the
+  fundamental lemma of `TE_glue` will prove it by that gluing. Not yet
+  tested: the PER laws (d3b) are the first proofs over these clauses;
+  their Glue case can prove each interchange conjunct of the new
+  closure from the given ones by one local lemma over the closures,
+  applied at the closure and at its shifts. Reversing costs
+  `NbePer.v`'s Glue clauses and what (d3b) builds on them, cheaply
+  until (d3c). Decided under the reversible-decision rule; the owner
+  may overturn it.
