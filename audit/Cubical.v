@@ -1008,6 +1008,18 @@ Print Assumptions Loquat.CartesianCircle.NbePerShift.cper_shift.
 Print Assumptions Loquat.CartesianCircle.NbePerShift.cteq_shift.
 Print Assumptions Loquat.CartesianCircle.NbePerRen.cper_ren.
 
+From Loquat.CartesianCircle Require NbeCtx NbeGlueS1.
+
+Print Assumptions Loquat.CartesianCircle.NbeCtx.cper_sym.
+Print Assumptions Loquat.CartesianCircle.NbeCtx.cper_trans.
+Print Assumptions Loquat.CartesianCircle.NbeCtx.cper_teq.
+Print Assumptions Loquat.CartesianCircle.NbeCtx.cenv_per_sym.
+Print Assumptions Loquat.CartesianCircle.NbeCtx.cenv_per_trans.
+Print Assumptions Loquat.CartesianCircle.NbeGlueS1.crefl_s1.
+Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cglue_s1.
+Print Assumptions Loquat.CartesianCircle.NbeGlueS1.crb_s1.
+Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cdef_s1.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

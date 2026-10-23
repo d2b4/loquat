@@ -29,25 +29,31 @@ Proof.
   intros (<- & <- & <- & Ht & Hu); eexists _, _; repeat split; eassumption.
 Qed.
 
-Lemma crnf_cle c d t : cmono d -> cle c d -> crnf c t -> crnf d t.
+(** [cs1] reads its computations only at the stage [dvar], and their
+    tubes and bases through those readings, so the order is asked only
+    there: [c0le c d], each reading of [c] at [dvar] is below some
+    reading of [d], and [c0mono d], [d] is monotone at [dvar]. *)
+Definition c0le (c d : comp) : Prop := forall m, exists m', rle (c m dvar) (d m' dvar).
+Definition c0mono (d : comp) : Prop := forall m m', m <= m' -> rle (d m dvar) (d m' dvar).
+
+Lemma crnf_cle c d t : c0mono d -> c0le c d -> crnf c t -> crnf d t.
 Proof.
-  intros Md L (m0 & E); destruct (L m0) as (m1 & V); exists m1; intros m Hm.
-  pose proof (V dvar) as V0; rewrite (E m0 (le_n m0)) in V0; simpl in V0.
-  pose proof (Md _ _ Hm dvar) as M; rewrite V0 in M; exact M.
+  intros Md L (m0 & E); destruct (L m0) as (m1 & V0); exists m1; intros m Hm.
+  rewrite (E m0 (le_n m0)) in V0; simpl in V0.
+  pose proof (Md _ _ Hm) as M; rewrite V0 in M; exact M.
 Qed.
 
-Lemma chcom_cle c d r r' a : cmono d -> cle c d -> chcom c r r' a -> chcom d r r' a.
+Lemma chcom_cle c d r r' a : c0mono d -> c0le c d -> chcom c r r' a -> chcom d r r' a.
 Proof.
-  intros Md L (m0 & E); destruct (L m0) as (m1 & V); exists m1; intros m Hm.
-  destruct (E m0 (le_n m0)) as (t & u & E0).
-  pose proof (V dvar) as V0; rewrite E0 in V0.
+  intros Md L (m0 & E); destruct (L m0) as (m1 & V0); exists m1; intros m Hm.
+  destruct (E m0 (le_n m0)) as (t & u & E0); rewrite E0 in V0.
   destruct (rle_hcom_inv _ _ _ _ _ _ V0) as (t1 & u1 & E1 & _).
-  pose proof (Md _ _ Hm dvar) as M; rewrite E1 in M.
+  pose proof (Md _ _ Hm) as M; rewrite E1 in M.
   destruct (rle_hcom_inv _ _ _ _ _ _ M) as (t2 & u2 & E2 & _); eauto.
 Qed.
 
 (** The tubes and the bases of computations in the order are in the
-    order, and monotone when the computations are. *)
+    order, at every stage, and monotone when the computations are. *)
 Lemma vle_tube_base a b : rle a b ->
   (forall s, rle (match a with RHcom _ _ _ t _ => t s | _ => RBot end)
                  (match b with RHcom _ _ _ t _ => t s | _ => RBot end)) /\
@@ -58,28 +64,45 @@ Proof.
   destruct (rle_hcom_inv _ _ _ _ _ _ H) as (t' & u' & -> & Ht & Hu); split; assumption.
 Qed.
 
-Lemma cle_tube_base c d : cle c d -> cle (ctube c) (ctube d) /\ cle (cbase c) (cbase d).
+Lemma c0le_tube_base c d tau : c0le c d ->
+  c0le (comp_shift tau (ctube c)) (comp_shift tau (ctube d)) /\
+  c0le (comp_shift tau (cbase c)) (comp_shift tau (cbase d)).
 Proof.
-  intros L; split; intros m; destruct (L m) as (m' & V); exists m'; intros s;
-    apply (vle_tube_base _ _ (V dvar)).
+  intros L; split; intros m; destruct (L m) as (m' & V); exists m';
+    apply (vle_tube_base _ _ V).
 Qed.
 
+Lemma c0mono_tube_base c tau : c0mono c ->
+  c0mono (comp_shift tau (ctube c)) /\ c0mono (comp_shift tau (cbase c)).
+Proof. intros M; split; intros m m' Hm; apply (vle_tube_base _ _ (M _ _ Hm)). Qed.
+
 Lemma cmono_tube_base c : cmono c -> cmono (ctube c) /\ cmono (cbase c).
+Proof. intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)). Qed.
+
+Lemma cs1_cle0 c c' : cs1 c c' ->
+  forall d d', c0mono d -> c0mono d' -> c0le c d -> c0le c' d' -> cs1 d d'.
 Proof.
-  intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)).
+  induction 1 as [c c' t Hc Hc' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr];
+    intros d d' Md Md' L L'.
+  - apply (cs1_nf _ _ t); [apply (crnf_cle c) | apply (crnf_cle c')]; assumption.
+  - pose proof (fun tau => c0le_tube_base _ _ tau L) as Lt.
+    pose proof (fun tau => c0le_tube_base _ _ tau L') as Lt'.
+    pose proof (fun tau => c0mono_tube_base _ tau Md) as Mt.
+    pose proof (fun tau => c0mono_tube_base _ tau Md') as Mt'.
+    apply (cs1_hcom _ _ r r' a a');
+      [apply (chcom_cle c); assumption | apply (chcom_cle c'); assumption | exact Ha
+      | intros sigma x H; apply (IHt sigma x H) | intros sigma; apply (IHb sigma)
+      | intros sigma H; apply (IHl sigma H) | intros sigma H; apply (IHr sigma H)];
+      first [apply Lt | apply Lt' | apply Mt | apply Mt'].
 Qed.
 
 Lemma cs1_cle c c' : cs1 c c' ->
   forall d d', cmono d -> cmono d' -> cle c d -> cle c' d' -> cs1 d d'.
 Proof.
-  induction 1 as [c c' t Hc Hc' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr];
-    intros d d' Md Md' L L'.
-  - apply (cs1_nf _ _ t); [apply (crnf_cle c) | apply (crnf_cle c')]; assumption.
-  - destruct (cle_tube_base _ _ L) as (Lt & Lb), (cle_tube_base _ _ L') as (Lt' & Lb').
-    destruct (cmono_tube_base _ Md) as (Mt & Mb), (cmono_tube_base _ Md') as (Mt' & Mb').
-    apply (cs1_hcom _ _ r r' a a'); [apply (chcom_cle c) | apply (chcom_cle c') | | | | |];
-      intros; eauto; [eapply IHt | eapply IHb | eapply IHl | eapply IHr];
-      eauto using cle_shift, cmono_shift.
+  intros S d d' Md Md' L L'; apply (cs1_cle0 _ _ S);
+    [intros m m' Hm; apply Md, Hm | intros m m' Hm; apply Md', Hm
+    | intros m; destruct (L m) as (m' & V); exists m'; apply V
+    | intros m; destruct (L' m) as (m' & V); exists m'; apply V].
 Qed.
 
 (** * Shifting and renaming *)

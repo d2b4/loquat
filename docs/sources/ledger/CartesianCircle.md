@@ -116,3 +116,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbePerShiftGlue.v` | written | C2's `NbePerShiftGlue.v` |
 | `CartesianCircle/NbePerShift.v` | written | C2's `NbePerShift.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerRen.v` | written | C2's `NbePerRen.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbeCtx.v` | written | C2's `NbeCtx.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbeGlue.v` | written | C2's `NbeGlue.v`; Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianCircle/NbeGlueBool.v` | written | C2's `NbeGlueBool.v` |
+| `CartesianCircle/NbeNePair.v` | written | C2's `NbeNePair.v` |
+| `CartesianCircle/NbeGlueSigma.v` | written | C2's `NbeGlueSigma.v` |
+| `CartesianCircle/NbeGlueS1.v` | written | C3's `NbePer.v`, its `cs1`, and C2's `NbeGlueBool.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
