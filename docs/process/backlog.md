@@ -955,3 +955,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   term is a code (`NormDecode.v`'s `rnu`), since `readback_code` sends
   `RTU` and a stray code to `abort`; evaluation produces only such
   readings, so `normty_El` holds unconditionally.
+- 2026-10-23: finding, planning C2's Dec part (d3f4d3) (not started).
+  `ckan_at` asks, beside the relation of the two compositions, the
+  composition related to the other tube at `r'` where the tube's
+  cofibration holds, and to the other base where `r = r'`; `cper_icom`
+  gives only the relation, so (d3f4d3) first needs the incoherent
+  composition related to the other tube `g'` where `β ∨ r = r'` holds
+  (the fiber's first component by `cper_contr_extend`'s second part,
+  and off `α⟨r'/z⟩` the `hcom` in `B⟨r'/z⟩` by `ckan_at`'s second
+  conclusion at the tube's `β`-face). Composition at a Glue type off
+  its cofibration is evaluated stage by stage (`com T` at stages where
+  `∀z.α` holds, `com_glue` elsewhere), so the case at two Glue types
+  relates it by `cglue`, as `NbeSplit.v`'s `cper_split` does for
+  `tsplit`. Suggested split: (d3f4d3a) the incoherent composition at
+  the tube, (d3f4d3b) the premises of `cper_icom` for the aligned
+  composition's tube widened by `∀z.α`, (d3f4d3c) the case at two Glue
+  types off their cofibrations (`NbeKanGlue.v`).
