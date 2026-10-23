@@ -225,12 +225,16 @@ Module WeakDeclarativeTypingProperties.
     now eapply redtydecl_wk.
   - intros; now eapply redtydecl_red.
   - intros. now eapply boundary_red_ty_l.
-  - intros.
-    now eapply redtydecl_term.
   - intros; split.
     + assumption.
     + reflexivity.
     + now constructor.
+  Qed.
+
+  #[export, refine] Instance RedTypeTermDeclProperties : RedTypeTermProperties de := {}.
+  Proof.
+  intros.
+  now eapply redtydecl_term.
   Qed.
 
   #[export] Instance DeclarativeTypingProperties : GenericTypingProperties de _ _ _ _ _ _ _ _ := {}.

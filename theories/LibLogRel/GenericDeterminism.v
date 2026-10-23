@@ -55,7 +55,8 @@ Section GenericDeterminism.
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
-    `{!RedTypeProperties (term := term) (U := U) (red := red) (ta := ta)}
+    `{!RedTypeProperties (term := term) (red := red) (ta := ta)}
+    `{!RedTypeTermProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!WhRedLaws isType whnf whne red}.
 

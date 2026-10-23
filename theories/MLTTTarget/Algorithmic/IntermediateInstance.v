@@ -75,12 +75,19 @@ Module IntermediateTypingProperties.
   Export IntermediateConvProperties IntermediateNeuProperties
     IntermediateWfTypingProperties.
 
-  #[export, refine] Instance RedTypeIntProperties : RedTypeProperties (ta := ai) := {}.
+  #[export, refine] Instance RedTypeIntProperties : RedTypeProperties ai := {}.
   Proof.
     all: unfold_ai.
     - by_de (redty_wk (ta := de)).
     - intros * []; assumption.
     - int_to_de; now eapply (redty_ty_src (ta := de)).
+    - by_de (redty_refl (ta := de)).
+    - red; by_de (redty_trans (ta := de)).
+  Qed.
+
+  #[export, refine] Instance RedTypeElIntProperties : RedTypeElProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
     - by_de (redty_el (ta := de)).
     - by_de (redty_elU (ta := de)).
     - by_de (redty_elNat (ta := de)).
@@ -92,8 +99,6 @@ Module IntermediateTypingProperties.
     - by_de (redty_elBool (ta := de)).
     - by_de (redty_elSum (ta := de)).
     - by_de (redty_elLift (ta := de)).
-    - by_de (redty_refl (ta := de)).
-    - red; by_de (redty_trans (ta := de)).
   Qed.
 
   #[export, refine] Instance RedTermIntProperties : RedTermProperties (ta := ai) := {}.

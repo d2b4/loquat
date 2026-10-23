@@ -37,7 +37,10 @@ From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
-    (term := term) (U := U) (red := RedClosureAlg) (ta := ta)).
+    (term := term) (red := RedClosureAlg) (ta := ta)).
+Notation RedTypeTermProperties ta :=
+  (Loquat.LibLogRel.RedTypeProperties.RedTypeTermProperties
+    (term := term) (U := U) (ta := ta)).
 Notation ConvNeuBaseProperties ta :=
   (Loquat.LibLogRel.ConvNeuBaseProperties.ConvNeuBaseProperties
     (term := term) (whne := whne) (ta := ta)).
@@ -129,6 +132,7 @@ Class GenericTypingProperties `(ta : tag)
   convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ;
   redty_prop :: RedTypeProperties ta ;
+  redty_term_prop :: RedTypeTermProperties ta ;
   redtm_base_prop :: RedTermBaseProperties ta ;
   redtm_prop :: RedTermProperties ;
 }.

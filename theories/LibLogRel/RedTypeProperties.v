@@ -1,16 +1,20 @@
 (** The properties of typed reduction of types that the logical
-    relation asks of a typing instance, for the systems built from
-    LogRel-Coq whose typed reduction of types mentions no type former
-    but the universe, and the first lemmas on well-formed type
-    reduction, which need nothing else. Each system's
-    GenericTypingBundle.v re-exports them, names the class for its
-    terms, universe and untyped reduction, and bundles it with the
-    properties that mention its term constructors.
+    relation asks of a typing instance of the systems built from
+    LogRel-Coq and that mention no term former, the class
+    RedTypeProperties, with the first lemmas on well-formed type
+    reduction, which need nothing else; and, as the class
+    RedTypeTermProperties, the reduction of a term at the universe as a
+    type, for D1, D2 and D2-W, whose one universe it names. Each
+    system's GenericTypingBundle.v re-exports them, names the classes
+    for its terms, universe and untyped reduction, and bundles them
+    with the properties that mention its term constructors: D3's and
+    D5's reduce a type at a universe only under a decoding.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the class
-    RedTypeProperties and the lemmas tyr_wf_l, redty_red, redtywf_red,
+    RedTypeProperties, its field redty_term made a class of its own on
+    2026-10-22, and the lemmas tyr_wf_l, redty_red, redtywf_red,
     redtywf_refl and redtywf_trans. Moved here from the copies of
     GenericTypingBundle.v and GenericConsequences.v in MLTT,
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter
@@ -50,13 +54,20 @@ Section RedTypeProperties.
       [|- Δ ] -> [Γ |- A ⤳* B] -> [Δ |- A⟨ρ⟩ ⤳* B⟨ρ⟩] ;
     redty_sound {Γ A B} : [Γ |- A ⤳* B] -> [A ⤳* B] ;
     redty_ty_src {Γ A B} : [Γ |- A ⤳* B] -> [Γ |- A] ;
-    redty_term {Γ A B} :
-      [ Γ |- A ⤳* B : U] -> [Γ |- A ⤳* B ] ;
     redty_refl {Γ A} :
       [ Γ |- A] ->
       [Γ |- A ⤳* A] ;
     redty_trans {Γ : list term} ::
       Transitive (red_ty Γ) ;
+  }.
+
+  (** The typed reduction of a term at the universe is one of types: a
+      class of its own, since D3 and D5 have a universe at each level
+      and reduce a type at one only under a decoding. *)
+  Class RedTypeTermProperties :=
+  {
+    redty_term {Γ A B} :
+      [ Γ |- A ⤳* B : U] -> [Γ |- A ⤳* B ] ;
   }.
 
   Context `{!RedTypeProperties}.

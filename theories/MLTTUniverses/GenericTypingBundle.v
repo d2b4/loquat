@@ -5,11 +5,13 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d. The neutral conversion
-    of lifts and the reductions of decoding and lifts are written here.
+    of lifts and the reductions of decoding and lifts are written here;
+    the typed reduction of types that names no term constructor comes
+    from LibLogRel.RedTypeProperties.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.GenericTyping, MLTTUniverses.GenericTypingProperties,
-    MLTTUniverses.Syntax.All, Stdlib.
+    LibLogRel.RedTypeProperties, MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -17,6 +19,17 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties.
+From Loquat.LibLogRel Require Export RedTypeProperties.
+
+(** The properties of typed reduction of types that mention no term
+    constructor are generic over the terms and come from
+    LibLogRel.RedTypeProperties, which this file re-exports; the class
+    is named here for this system's terms and untyped reduction. Those
+    of decoding are the class RedTypeElProperties below. *)
+
+Notation RedTypeProperties ta :=
+  (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
+    (term := term) (red := RedClosureAlg) (ta := ta)).
 
 Section GenericTyping.
 
@@ -69,12 +82,8 @@ Section GenericTyping.
       [Γ |- cLift n ~ cLift n' : U (S l)] ;
   }.
 
-  Class RedTypeProperties :=
+  Class RedTypeElProperties :=
   {
-    redty_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A ⤳* B] -> [Δ |- A⟨ρ⟩ ⤳* B⟨ρ⟩] ;
-    redty_sound {Γ A B} : [Γ |- A ⤳* B] -> [A ⤳* B] ;
-    redty_ty_src {Γ A B} : [Γ |- A ⤳* B] -> [Γ |- A] ;
     redty_el {Γ l a a'} :
       [ Γ |- a ⤳* a' : U l] -> [Γ |- tEl a ⤳* tEl a' ] ;
     redty_elU {Γ l j} :
@@ -95,11 +104,6 @@ Section GenericTyping.
     redty_elLift {Γ l n} :
       [Γ |- n : U l] -> whne n ->
       [Γ |- tEl (cLift n) ⤳* tEl n] ;
-    redty_refl {Γ A} :
-      [ Γ |- A] ->
-      [Γ |- A ⤳* A] ;
-    redty_trans {Γ : context} ::
-      Transitive (red_ty Γ) ;
   }.
 
   Class RedTermProperties :=
@@ -226,7 +230,8 @@ Class GenericTypingProperties `(ta : tag)
   convty_prop :: ConvTypeProperties ;
   convtm_prop :: ConvTermProperties ;
   convne_prop :: ConvNeuProperties ;
-  redty_prop :: RedTypeProperties ;
+  redty_prop :: RedTypeProperties ta ;
+  redty_el_prop :: RedTypeElProperties ;
   redtm_prop :: RedTermProperties ;
 }.
 

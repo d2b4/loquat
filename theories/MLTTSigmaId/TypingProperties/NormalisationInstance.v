@@ -196,6 +196,11 @@ Module NfTyping.
   + intros; reflexivity.
   Qed.
 
+  #[export, refine] Instance RedTypeTermNfProperties : RedTypeTermProperties nf := {}.
+  Proof.
+  intros; eassumption.
+  Qed.
+
   #[export] Instance NfTypingProperties : GenericTypingProperties nf _ _ _ _ _ _ _ _ := {}.
 
 End NfTyping.

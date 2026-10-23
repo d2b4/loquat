@@ -129,11 +129,6 @@ Module IntermediateTypingProperties.
       + now eapply credalg_wk.
     - intros * []; assumption.
     - now intros * [].
-    - intros * [].
-      split.
-      + boundary.
-      + now econstructor.
-      + eassumption.
     - intros.
       split.
       + boundary.
@@ -142,6 +137,18 @@ Module IntermediateTypingProperties.
     - red. intros * [] [].
       econstructor ; tea.
       now etransitivity.
+  Qed.
+
+  #[export, refine] Instance RedTypeTermIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    RedTypeTermProperties bni := {}.
+  Proof.
+    all: unfold_bni.
+    intros * [].
+    split.
+    + boundary.
+    + now econstructor.
+    + eassumption.
   Qed.
 
   #[export] Instance IntermediateTypingProperties

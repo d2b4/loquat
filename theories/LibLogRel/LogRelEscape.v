@@ -80,7 +80,8 @@ Section Escapes.
     `{!ConvTypeBaseProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermBaseProperties (term := term) (ta := ta)}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
-    `{!RedTypeProperties (term := term) (U := U) (red := red) (ta := ta)}
+    `{!RedTypeProperties (term := term) (red := red) (ta := ta)}
+    `{!RedTypeTermProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}

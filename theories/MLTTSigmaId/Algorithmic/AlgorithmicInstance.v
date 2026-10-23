@@ -255,12 +255,18 @@ Module AlgorithmicTypingProperties.
       now apply credalg_wk.
     - intros * []; assumption.
     - now intros_bn.
-    - intros * [?[]%algo_typing_small_large].
-      now econstructor.
     - intros_bn.
       now econstructor.
     - red. intros_bn.
       now etransitivity.
+  Qed.
+
+  #[export, refine] Instance RedTypeTermAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    RedTypeTermProperties bn := {}.
+  Proof.
+    intros * [?[]%algo_typing_small_large].
+    now econstructor.
   Qed.
 
   #[export] Instance AlgorithmicTypingProperties
