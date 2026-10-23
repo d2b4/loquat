@@ -661,8 +661,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeKanWhcom.v`), its tube related by `cper_split` to the fiber's
   path where the cofibration holds and else to the `unglue`, given the
   `unglue`s related, landed 2026-10-22, and (d3f4c2b) weak glue
-  (`NbeKanWeak.v`), by `cper_glue_at` with the fiber's first
-  component and that `hcom`, taking `ckan_at` at `B` at the closure
+  (`NbeKanWeak.v`), landed 2026-10-22, by `cper_glue_at` with the
+  fiber's first component and that `hcom`, taking `ckan_at` at `B` at the closure
   and at every later stage, since the base's relation to the
   function's value is read at later stages, and the `unglue`s related
   as a hypothesis, which (d3f4d) reads from the Glue closures'
