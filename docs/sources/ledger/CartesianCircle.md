@@ -132,3 +132,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeReify.v` | written | C2's `NbeReify.v`, with the circle's case from C3's `NbeGlueS1.v` |
 | `CartesianCircle/IfReadings.v` | written | C2's `IfReadings.v` |
 | `CartesianCircle/NbeNeIf.v` | written | C2's `NbeNeIf.v` |
+| `CartesianCircle/NbeSubst.v` | written | C2's `NbeSubst.v` |
+| `CartesianCircle/NbeSemJudg.v` | written | C2's `NbeSemJudg.v` |
+| `CartesianCircle/NbeSemForm.v` | written | C2's `NbeSemForm.v` |
+| `CartesianCircle/NbeSemVar.v` | written | C2's `NbeSemVar.v` |
+| `CartesianCircle/NbeSemS1.v` | written | C3's `Typing.v` and `NbeSemForm.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |

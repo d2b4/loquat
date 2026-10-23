@@ -65,7 +65,17 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     the readings of if (`NbeGlueGlue.v`, `NbeNeUnglue.v`,
     `NbeGlueGlueRefl.v`, `NbeReify.v`, `IfReadings.v`, `NbeNeIf.v`),
     landed;
-  - (d3e) related substitutions and the semantic judgments;
+  - (d3e) related substitutions and the semantic judgments, split
+    after C2's (d3e1) to (d3e3): (d3e1) related substitutions, the
+    judgments, their structural and variable rules, and the circle's
+    rules of formation, `base` and `loop` (`NbeSubst.v`,
+    `NbeSemJudg.v`, `NbeSemForm.v`, `NbeSemVar.v`, `NbeSemS1.v`),
+    landed; (d3e2) the rules of Π, Σ, paths, `if` and splits (C2's
+    `NbeBeta.v`, `NbeSemMotive.v`, `NbeSemPi.v`, `NbeSemSigma.v`,
+    `NbeSemPath.v`, `NbePlam.v`, `NbeSemPathLam.v`, `NbeSemIfStage.v`,
+    `NbeSemIf.v`, `NbeSplit.v`, `NbeSemSplit.v`); (d3e3) the rules of
+    Glue types (C2's `NbeSemGlueTy.v`, `NbeUnglueCross.v`,
+    `NbeGlueEval.v`, `NbeSemGlue.v`, `NbeSemUnglue.v`);
   - (d3f) composition and the Kan predicate, with its case at the
     circle.
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
