@@ -51,7 +51,7 @@ Qed.
 (** [icom_glue] is glued in the Glue type at [r'] when the
     composition's tube, base and equivalence are glued and the rule of
     [com] holds at [B], at the constant line of [B⟨r'/z⟩], and at the
-    constant line of each fiber of [f⟨r'/z⟩]. *)
+    constant line of each fiber of [f⟨r'/z⟩] over a glued point. *)
 Lemma glued_icom_glue phi Gamma a T f B r r' c t b :
   kan_ok phi Gamma (TGlue a T f B) r r' c t b ->
   glued_has_ty (a :: cshift_ctx phi) (dshift_ctx Gamma) f (equiv T B) ->
@@ -59,8 +59,10 @@ Lemma glued_icom_glue phi Gamma a T f B r r' c t b :
   glued_has_ty phi Gamma b (ty_dsubst1 r (TGlue a T f B)) ->
   glued_com_rule phi Gamma B ->
   glued_com_rule phi Gamma (ty_dshift (ty_dsubst1 r' B)) ->
-  (forall v, glued_com_rule (csubst1 r' a :: phi) Gamma
-     (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
+  (forall v, has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_com_rule (csubst1 r' a :: phi) Gamma
+       (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
   glued_has_ty phi Gamma (icom_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
 Proof.
   intros Hk Gf Gt Gb RB RB' RF.
@@ -123,7 +125,7 @@ Proof.
       exact (T_fst _ _ _ _ _ Hf') | exact Hb'a]. }
   pose proof (has_ty_equiv_contr _ _ _ _ _ _ Hf' Hb'a) as Hc.
   destruct (has_ty_contr_extend _ _ _ _ _ _ HA Hc Hx) as [Hh Eh].
-  pose proof (glued_contr_extend _ _ _ _ _ _ HA Hc Hx Gc Gx (RF b')) as Gh.
+  pose proof (glued_contr_extend _ _ _ _ _ _ HA Hc Hx Gc Gx (RF b' Hb'a Gb'a)) as Gh.
   exact (glued_wglue _ _ _ _ _ _ _ _ _ _ HG' Hh Hb' Hg Eu Eh (Gfs r') Gh GbB Gg RB').
 Qed.
 
@@ -158,8 +160,10 @@ Lemma glued_com_glue phi Gamma a T f B r r' c t b :
   glued_com_rule (cshift_ctx (call a :: phi)) (dshift_ctx Gamma) (ty_dsubst (dup dshift) T) ->
   glued_com_rule phi Gamma B ->
   glued_com_rule phi Gamma (ty_dshift (ty_dsubst1 r' B)) ->
-  (forall v, glued_com_rule (csubst1 r' a :: phi) Gamma
-     (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
+  (forall v, has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_com_rule (csubst1 r' a :: phi) Gamma
+       (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
   glued_has_ty phi Gamma (com_glue a T f B r r' c t b) (ty_dsubst1 r' (TGlue a T f B)).
 Proof.
   intros Hk Gf Gt Gb RT RB RB' RF.

@@ -110,15 +110,17 @@ Proof.
   exact (glued_T_pair _ _ _ _ _ _ HAr HBr H1 H2 G1 G2).
 Qed.
 
-Theorem glued_com_rule_sigma phi Gamma A B :
-  gline phi Gamma (TSigma A B) ->
-  (gline phi Gamma A -> glued_com_rule phi Gamma A) ->
-  (gline (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A) ->
-   glued_com_rule (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A)) ->
-  (forall u, gline phi Gamma (ty_subst1 u B) -> glued_com_rule phi Gamma (ty_subst1 u B)) ->
+(** The rule at a Σ line from the rules at its first line, at the
+    filler's line of the first, and at the second line instantiated at
+    each glued term of the first. *)
+Theorem glued_com_rule_sigma_of phi Gamma A B :
+  glued_com_rule phi Gamma A ->
+  glued_com_rule (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A) ->
+  (forall u, has_ty (cshift_ctx phi) (dshift_ctx Gamma) u A ->
+   glued_has_ty (cshift_ctx phi) (dshift_ctx Gamma) u A -> glued_com_rule phi Gamma (ty_subst1 u B)) ->
   glued_com_rule phi Gamma (TSigma A B).
 Proof.
-  intros HL IHA IHF IHB r r' a t b HK Gt Gb.
+  intros IHA IHF IHB r r' a t b HK Gt Gb.
   pose proof HK as (HS & Ht & Hb & _).
   pose proof (has_ty_wf_ctx _ _ _ _ Hb) as HG; pose proof (wf_ty_wf_ctx _ _ _ HS) as HG'.
   pose proof (wf_ty_dsubst1 _ _ _ r HS) as HSr.
@@ -130,7 +132,7 @@ Proof.
   (* The first components. *)
   pose proof (glued_T_fst _ _ _ _ _ Gt Ht1) as Gt1.
   pose proof (glued_T_fst _ _ _ _ _ Gb Hb1) as Gb1.
-  pose proof (IHA (gline_sigma_fst _ _ _ _ HL) _ _ _ _ _ K1 Gt1 Gb1) as G1.
+  pose proof (IHA _ _ _ _ _ K1 Gt1 Gb1) as G1.
   (* The filler. *)
   pose proof (kan_ok_fill _ _ _ _ _ _ _ _ K1) as KF.
   pose proof (glued_has_ty_dsubst (dup dshift) _ _ _ _ Gt1) as GtF.
@@ -138,14 +140,14 @@ Proof.
   pose proof (glued_has_ty_dsubst dshift _ _ _ _ Gb1) as GbF.
   change (ty_dsubst (dscons r dvar) A) with (ty_dsubst1 r A) in GbF.
   rewrite dctx_dshift, ty_dsubst_dsubst1 in GbF.
-  pose proof (IHF (gline_fill _ _ _ HG' (gline_sigma_fst _ _ _ _ HL)) _ _ _ _ _ KF GtF GbF) as GF.
+  pose proof (IHF _ _ _ _ _ KF GtF GbF) as GF.
   rewrite ty_dsubst1_fill in GF.
   set (F := fill A r a (fst t) (fst b)).
   change (glued_has_ty (cshift_ctx phi) (dshift_ctx Gamma) F A) in GF.
   pose proof (has_ty_fill _ _ _ _ _ _ _ _ K1) as HF.
   (* The second components, in the second line at the filler. *)
   apply (glued_com_sigma _ _ _ _ _ _ _ _ _ HK G1).
-  apply (IHB F (gline_sigma_snd _ _ _ _ _ HL HF GF) _ _ _ _ _
+  apply (IHB F HF GF _ _ _ _ _
     (kan_ok_sigma_snd _ _ _ _ _ _ _ _ _ HG HK)).
   - apply (glued_T_conv _ _ _ (ty_subst1 (fst t) B));
       [exact (glued_T_snd _ _ _ _ _ Gt (T_snd _ _ _ _ _ Ht)) |].
@@ -157,6 +159,22 @@ Proof.
       [exact (glued_T_snd _ _ _ _ _ Gb (T_snd _ _ _ _ _ Hb)) |].
     apply ty_eq_subst1_arg with (ty_dsubst1 r A); [exact HG | exact HBr | eapply T_fst, Hb |].
     exact (E_sym _ _ _ _ _ (fill_base _ _ _ _ _ _ _ _ K1)).
+Qed.
+
+Theorem glued_com_rule_sigma phi Gamma A B :
+  gline phi Gamma (TSigma A B) ->
+  (gline phi Gamma A -> glued_com_rule phi Gamma A) ->
+  (gline (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A) ->
+   glued_com_rule (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A)) ->
+  (forall u, gline phi Gamma (ty_subst1 u B) -> glued_com_rule phi Gamma (ty_subst1 u B)) ->
+  glued_com_rule phi Gamma (TSigma A B).
+Proof.
+  intros HL IHA IHF IHB r r' a t b HK.
+  pose proof HK as (HS & _); pose proof (wf_ty_wf_ctx _ _ _ HS) as HG'.
+  revert r r' a t b HK; apply glued_com_rule_sigma_of;
+    [exact (IHA (gline_sigma_fst _ _ _ _ HL)) |
+     exact (IHF (gline_fill _ _ _ HG' (gline_sigma_fst _ _ _ _ HL))) |
+     intros u Hu Gu; exact (IHB u (gline_sigma_snd _ _ _ _ _ HL Hu Gu))].
 Qed.
 
 (** * Examples *)

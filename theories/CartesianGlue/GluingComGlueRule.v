@@ -91,15 +91,17 @@ Qed.
 (** The rule of [com] at a valid Glue line, given the rule at [T]
     where [∀z.α] holds, at the line of [T]'s filler there, at [B], at
     the constant lines of [B⟨r'/z⟩] and at the constant lines of the
-    fibers of [f⟨r'/z⟩]. *)
+    fibers of [f⟨r'/z⟩] over glued points. *)
 Theorem glued_com_rule_glue_of phi Gamma a T f B :
   gline phi Gamma (TGlue a T f B) ->
   glued_com_rule (call a :: phi) Gamma T ->
   glued_com_rule (cshift_ctx (call a :: phi)) (dshift_ctx Gamma) (ty_dsubst (dup dshift) T) ->
   glued_com_rule phi Gamma B ->
   (forall r', glued_com_rule phi Gamma (ty_dshift (ty_dsubst1 r' B))) ->
-  (forall r' v, glued_com_rule (csubst1 r' a :: phi) Gamma
-     (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
+  (forall r' v, has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_has_ty (csubst1 r' a :: phi) Gamma v (ty_dsubst1 r' B) ->
+     glued_com_rule (csubst1 r' a :: phi) Gamma
+       (ty_dshift (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v))) ->
   glued_com_rule phi Gamma (TGlue a T f B).
 Proof.
   intros HL RT RTF RB RB' RF r r' c t b Hk Gt Gb.
