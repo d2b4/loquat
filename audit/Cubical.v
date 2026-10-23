@@ -880,6 +880,11 @@ From Loquat.CartesianGlue Require GluingComPath.
 Print Assumptions Loquat.CartesianGlue.GluingComPath.glued_com_rule_bool.
 Print Assumptions Loquat.CartesianGlue.GluingComPath.glued_com_rule_path.
 
+From Loquat.CartesianGlue Require GluingComSigma GluingComPi.
+
+Print Assumptions Loquat.CartesianGlue.GluingComSigma.glued_com_rule_sigma.
+Print Assumptions Loquat.CartesianGlue.GluingComPi.glued_com_rule_pi.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming

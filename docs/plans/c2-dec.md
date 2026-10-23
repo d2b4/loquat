@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6) and (d6c7a) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6), (d6c7a), (d6c7b) and (d6c7c) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -104,8 +104,10 @@ systems and the lemmas on contexts and cofibrations they hold are
   - (d6c7) `com` at path, Π, Σ and Glue lines, split:
     - (d6c7a) path lines (`GluingComPath.v`, C1c's unchanged over C2's
       terms), landed;
-    - (d6c7b) Π lines (C1c's `GluingComPi.v`);
-    - (d6c7c) Σ lines (C1c's `GluingComSigma.v`);
+    - (d6c7b) Π lines (`GluingComPi.v`, C1c's unchanged over C2's
+      terms), landed;
+    - (d6c7c) Σ lines (`GluingComSigma.v`, C1c's unchanged over C2's
+      terms, which `GluingComPi.v` imports), landed with (d6c7b);
     - (d6c7d) Glue lines, through `E_com_glue` and `com_glue`, by the
       clause at Glue types of `GluingValid.v`;
   - (d6c8) the glued fundamental lemma, for plain terms, and
