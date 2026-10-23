@@ -1007,6 +1007,25 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   where `∀z.α` holds. It needs no hypothesis that the cofibrations
   fail along the line, so `ckan_at_glue_cases`'s second premise
   follows from it.
+- 2026-10-23: plan, C2's Dec part (d3f5), found planning it after
+  (d3f4d3c2b). `ckan_at_glue_glue` (`NbeKanGlue.v`) leaves (d3f5) its
+  hypotheses, most of them read from the line's validity, but `ic_kan`
+  asks of the fibers over the compositions in `B` closures that no
+  judgment gives, since the compositions' data are not in the line's
+  context. Suggested split: (d3f5a) two fibers equal closures from
+  their parts (`NbeFiberEq.v`'s `cteq_hfiber`), landed 2026-10-23;
+  (d3f5b) the contraction of related
+  equivalences at related points related at the contractible closure
+  of their fiber, which nests renamings and later stages twice, so it
+  may need `cteq` closed under renamings of values (C2 has
+  `cper_ren` and `cteq_shift`, no `cteq_ren`); (d3f5c) `ic_kan` of
+  the widened tube from the Kan predicates of `T` and `B` and the
+  relation of the equivalences, with `ckan_at_hfiber`; (d3f5d) C2's
+  `ckv` with clauses at Glue types, deciding the design question of
+  2026-10-22, and its laws; (d3f5e) the case of `ckan_line` at Glue
+  lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
+  (d3f5g) the rules of composition (`NbeSemCom.v`,
+  `NbeSemComTypes.v`). Each may split further.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the
