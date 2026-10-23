@@ -634,7 +634,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   landed together 2026-10-22, and (d3f2c) its cases at `Σ` and `Π`
   (`NbeKanFill.v` to `NbeKanPi.v`, importing `NbeKanBool.v` where C1c's
   import `NbeKan.v`, and reducing a right side that is a Glue type on
-  its cofibration by `ckan_at_glue_r`), (d3f3) its cases at paths and lines
+  its cofibration by `ckan_at_glue_r`), landed 2026-10-22, with the
+  files unchanged but for their imports and the reduction left to
+  their uses in (d3f3), (d3f3) its cases at paths and lines
   (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), (d3f4) its case at Glue
   types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
   `OpenKanGlue.v`, with a composition in a Glue type whose cofibration

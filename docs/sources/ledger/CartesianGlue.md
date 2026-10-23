@@ -162,6 +162,12 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeSemComBool.v` | written | C1c's `NbeSemComBool.v`; C1b's `NbeSemCom.v` |
 | `CartesianGlue/NbeKan.v` | written | C1c's `NbeKan.v` and `OpenKan.v` (`kan_comp`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianGlue/NbeKanBool.v` | written | C1c's `NbeKan.v` (its case at `bool`); C1c's `NbeComBool.v` |
+| `CartesianGlue/NbeKanFill.v` | written | C1c's `NbeKanFill.v` and `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
+| `CartesianGlue/NbeKanSigmaLaws.v` | written | C1c's `NbeKanSigmaLaws.v` |
+| `CartesianGlue/NbeKanSigma.v` | written | C1c's `NbeKanSigma.v` and `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Si-C, pp. 25–26 |
+| `CartesianGlue/NbeKanPiLaws.v` | written | C1c's `NbeKanPiLaws.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
+| `CartesianGlue/NbeKanPiBody.v` | written | C1c's `NbeKanPiBody.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
+| `CartesianGlue/NbeKanPi.v` | written | C1c's `NbeKanPi.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
