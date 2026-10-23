@@ -19,14 +19,16 @@ Take the first item in this list that can be started:
    finished or blocked.
 
 A cell is blocked when it needs a dependency not yet added (Flocq for
-NumFuzz) or a design decision the owner has not made. Record the block
+NumFuzz) or a decision that rule 4 of "Evidence first, and decide what
+can be undone" below reserves to the owner, and that the owner has not
+made. Record the block
 as a dated line in [backlog.md](backlog.md) and take the next item.
 
 **Work too large for one batch is not blocked.** Write its split into
 GOAL.md's "Current batch" and land the first part; later cycles land
 the others, in order, each leaving `make verify` green. A cell is
 blocked only for the two reasons above: a missing dependency, or an
-owner decision not yet made (owner decision of 2026-10-21).
+owner decision, reserved to the owner by rule 4 below, not yet made (owner decision of 2026-10-21).
 
 **Choosing a technique.** Each system chooses its own technique
 ([`../vision.md`](../vision.md), "Discovery over uniformity"). When a
@@ -34,6 +36,33 @@ batch uses a technique the collection has not used, or drops one that
 earlier systems used, its plan says so. If the comparison is worth
 recording, the batch also adds a line to the map's "Experiments"
 section.
+
+**Evidence first, and decide what can be undone.** (Owner decision of 2026-10-22.)
+
+1. **Prefer the smallest experiment that could change the plan.** Before a long effort, ask what result would make you do it differently. If an open question could, test it first on the smallest system that shows it, in its own directory, as the map's "Experiments" section describes. An experiment's plan states:
+   - the question;
+   - which decision each outcome would select;
+   - what the small system leaves out, which the result therefore does not show;
+   - a budget of at most three batches.
+
+   If the budget runs out, stop and record the experiment as inconclusive, with what was learned. Don't extend it silently.
+2. **Defer long work that no decision waits on.** Work whose outcome is already predictable and that no open decision waits on comes after experiments and after work on the path to the target. Restating a proof that works on one rung onto the next is an example. It is not blocked; it is later.
+3. **Decide reversible questions yourself.** A question is reversible when changing course later costs only work inside Loquat and leaves every landed headline theorem true as stated. Typical examples: proof technique, binder or domain representation, the order and split of parts, and which option of a design question to try. For such a question:
+   - choose, using the evidence at hand and any owner preference recorded in the backlog;
+   - prefer the option that is cheaper to undo when the evidence is even;
+   - record a dated backlog line: the options, the choice, why, what reversing it would cost, and "decided under the reversible-decision rule; the owner may overturn it";
+   - then proceed.
+
+   Reversal gets dearer as work builds on a choice, so the line also says when it stops being cheap, for example "once C3's Dec builds on it".
+4. **Ask only for what can't be undone or isn't Loquat's to decide.** These stay with the owner:
+   - the vision and the target system;
+   - the four commitments: closed theorems, the audit, licensing and the build;
+   - a new external dependency or source;
+   - removing or weakening a present cell or headline theorem;
+   - anything outside the repository.
+
+   A choice whose reversal would reopen present cells across several systems is also the owner's. Run an experiment first if one would inform it. When asking, give the options and a recommendation, and take the next unblocked item meanwhile.
+5. **Report what you decided.** The session's final message lists every decision made under rule 3 since the last report, so the owner sees each one within a day.
 
 The dependent ladder (map section 6) may start before sections 2 to 5
 finish, when the repository's owner asks for it. The ladder is the

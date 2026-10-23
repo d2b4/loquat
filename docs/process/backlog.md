@@ -11,9 +11,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   for the owner): D4 and D5 come before the cubical branch, in map
   order. Section 7 starts only when every started row before it, D4
   and D5 included, is finished or blocked (`selecting-work.md`, items
-  4 and 5). A D4 or D5 cell that needs a decision the owner has not
-  made is blocked, and gets a dated line here rather than a choice made
-  for the owner.
+  4 and 5). A D4 or D5 cell that needs a decision that rule 4 of
+  "Evidence first, and decide what can be undone"
+  (`selecting-work.md`, owner decision of 2026-10-22) reserves to the
+  owner, and that the owner has not made, is blocked, and gets a dated
+  line here rather than a choice made for the owner.
 - 2026-10-20: D4's Cons is blocked on an owner decision. D3's
   consistency is about the empty context, and D4's judgments hold in a
   context of univalence and resizing, so consistency there needs a
