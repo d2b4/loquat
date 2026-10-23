@@ -1082,7 +1082,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   hypotheses of `ckan_at_glue_glue` but `ic_kan`'s at such a pair, from
   `ckv`'s Glue clause and the Kan predicate of `T` at lines valid under
   the cofibration (the line of `B`, the cofibrations deciding alike,
-  the equivalences, `T` at later stages and at its filler line), and
+  the equivalences, `T` at later stages and at its filler line),
+  landed 2026-10-23 (`NbeKanLineGlueOff.v`'s `ckan_at_glue_glue_valid`,
+  which asks `ckan_line` under `α` with `φ` at `T` and `T'`, also with a
+  dimension inserted, and leaves `ic_kan` at the stage and at the later
+  stages where `∀z.α` holds), and
   (d3f5e3) `ic_kan` of the widened tube by `ic_kan_widened`, its
   hypotheses from `ckv_dsubst` and the Kan predicates of `B` and `T`,
   and the case assembled for (d3f5f)'s induction; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
