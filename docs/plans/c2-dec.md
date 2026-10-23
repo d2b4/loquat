@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6), (d6c7a), (d6c7b), (d6c7c), (d6c7d1), (d6c7d2) and (d6c7d3) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6), (d6c7a), (d6c7b), (d6c7c), (d6c7d1), (d6c7d2), (d6c7d3) and (d6c7d4a) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -124,11 +124,26 @@ systems and the lemmas on contexts and cofibrations they hold are
         (d6c7d1), each glued given the rule of `com` at `B`, at the
         constant lines of `B⟨r'/z⟩` and of each fiber of `f⟨r'/z⟩`,
         and at the line of `T`'s filler where `∀z.α` holds;
-      - (d6c7d4) the rule at a Glue line: evaluation reads the [com]
-        as the [com] of [T] at the stages where the cofibration holds
-        all along the line, and as [com_glue] elsewhere; the rules at
-        the constant line of a fiber come from those at Σ and path
-        lines, so that (d6c7e) needs the rule only at [T] and [B];
+      - (d6c7d4) the rule at a Glue line, split:
+        - (d6c7d4a) evaluation reads the `com` as the `com` of `T` at
+          the stages where the cofibration holds all along the line,
+          and as `com_glue` elsewhere (`GluingComGlueRule.v`), landed:
+          the rule at a valid Glue line given the rules at `T` under
+          `∀z.α`, at the line of `T`'s filler there, at `B`, and at the
+          constant lines of `B⟨r'/z⟩` and of the fibers;
+        - (d6c7d4b) the validity `gkv` (`GluingValid.v`) indexed by the
+          cofibrations its instance lives under and Kripke in them, so
+          that it is closed under stronger cofibrations. A Glue line
+          gives `T`'s validity under `α`, while the rule at `T` where
+          `∀z.α` holds asks for it under `∀z.α`, and the Π and Σ
+          clauses, which quantify over glued terms under the given
+          cofibrations, make the present `gkv` not closed under
+          stronger ones; `GluingComPath.v`, `GluingComSigma.v` and
+          `GluingComPi.v` follow;
+        - (d6c7d4c) the validity of the lines (d6c7d4a) asks for, and
+          the rules at the constant lines of the fibers from those at
+          Σ and path lines, so that (d6c7e) needs the rule only at
+          lines smaller than the Glue line;
     - (d6c7e) the rule at every valid line, by induction on its size
       (C1c's `GluingCom.v`), with the case at Glue lines;
   - (d6c8) the glued fundamental lemma, for plain terms, and
