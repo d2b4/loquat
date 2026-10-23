@@ -64,7 +64,7 @@ Lemma stm_cpath Gamma a a0 a1 :
   stm Gamma a1 (TEl (tm_dsubst1 d1 a)) -> stm Gamma (cpath a a0 a1) (TU 0).
 Proof.
   intros Ha H0 H1 xi Delta Hr HD.
-  pose proof (ren_ok_dshift _ _ _ Hr) as Hr'; pose proof (wf_ctx_dshift _ HD) as HD'.
+  pose proof (renv_dshift _ _ _ Hr) as Hr'; pose proof (wf_ctx_dshift _ HD) as HD'.
   set (E := env Gamma xi); set (X := evalty (TPath (TEl a) a0 a1) E dvar).
   pose proof (sty_path _ _ _ _ (sty_El _ _ Ha) H0 H1 xi Delta Hr HD) as HX.
   pose proof (stm_typed _ _ _ _ _ Ha Hr' HD') as Hta.

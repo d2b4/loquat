@@ -506,9 +506,9 @@ batch adapts code.
   half, from which `bool`, path types and the universe are distinct
   type formers. Of its soundness half, the experiment's parts (u4b) to
   (u4d), normal forms, the computability predicates, reflection and
-  the semantic rules of types, paths and codes are present ((u4b) to
-  (u4d1b1)); the fundamental lemma (u4d1b2) and soundness with Dec
-  (u4d2) are in the backlog. Its `E_path_beta` takes the typing of the
+  the semantic rules of types, paths and codes, and the fundamental
+  lemma are present ((u4b) to (u4d1b2)); soundness with Dec (u4d2) is
+  in the backlog. Its `E_path_beta` takes the typing of the
   body, as C4's, and `TE_El_path` the premises of `T_cpath` (decided
   2026-10-23, backlog).
 - C2 states univalence without universes, as Sterling and Angiuli do.
@@ -650,11 +650,11 @@ runs before the work that depends on it
   model in which codes decode by evaluation gives the distinctness of
   type formers with no argument over codes; injectivity up to
   judgmental equality waits on the soundness half, whose normal forms,
-  computability predicates, reflection and semantic rules are present
-  ((u4b) to (u4d1b1)) and whose fundamental lemma and soundness
-  ((u4d1b2), (u4d2)) remain. The predicates, stated at the normal type,
-  lose a path type's syntactic line, which the fundamental lemma must
-  carry by induction (backlog, 2026-10-23).
+  computability predicates, reflection, semantic rules and fundamental
+  lemma are present ((u4b) to (u4d1b2)) and whose soundness (u4d2)
+  remains. The predicates, stated at the normal type, lose a path
+  type's syntactic line, which the fundamental lemma carries by
+  recursion on the type (backlog, 2026-10-23).
 
 ## Coherence defects
 

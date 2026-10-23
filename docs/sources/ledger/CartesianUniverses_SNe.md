@@ -40,6 +40,8 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/CompPaths.v` | written | Following the path cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the predicates at path types, with a path type's syntactic line carried beside its normal one [4] |
 | `CartesianUniverses_SNe/CompRules.v` | written | Following the cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules of types and paths, over renamings into larger contexts |
 | `CartesianUniverses_SNe/CompCodes.v` | written | No source: the semantic rules of the codes of booleans and path types |
+| `CartesianUniverses_SNe/CompEnv.v` | written | Following the cases of variables and `if` of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules that read the environment or the model |
+| `CartesianUniverses_SNe/CompFundamental.v` | written | Following the fundamental lemma of `CartesianPaths_SNe/Normalization.v` (C1b-SNe), carrying a type's syntactic path lines [4] |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent

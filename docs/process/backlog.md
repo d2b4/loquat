@@ -996,7 +996,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   codes (`Presupposition.v`, `CompPaths.v`, `CompRules.v`,
   `CompCodes.v`), landed 2026-10-23, and (u4d1b2) the environments of
   renamed contexts, `if` and variables by reflection, and the
-  fundamental lemma.
+  fundamental lemma (`CompEnv.v`, `CompFundamental.v`), landed
+  2026-10-23. Left for (u4d2): soundness, reifying the fundamental
+  lemma at the identity renaming (`renv_id`), then Dec and injectivity.
 - 2026-10-23: finding, C4-SNe, part (u4d1b) of the experiment
   "Injectivity under a cubical universe", found building it. The
   computability predicates are stated at the normal type (planned so

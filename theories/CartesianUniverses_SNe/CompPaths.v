@@ -1,18 +1,15 @@
 (** C4-SNe's computability predicates at path types, for readings: a
     path type is computable when its line, at the syntactic line, and
-    its endpoints are; a term of a path type, when its application to
-    the fresh dimension is; and a path application, given the path
-    type's syntactic line.
+    its endpoints are; and a term of a path type, when its application
+    to the fresh dimension is. CompRules.v has path application.
 
     Source: Written here, for the soundness of the normalization
     function of Evaluation.v, part (u4d1b1) of the experiment
     "Injectivity under a cubical universe" (docs/system-map.md,
     "Experiments"), following the path cases of CartesianPaths_SNe's
     [fundamental] (C1b-SNe, Normalization.v). Departure: the
-    predicates are stated at the normal type, so path application,
-    whose type's syntactic line is not its normal line, asks for the
-    syntactic line's computability as a hypothesis, where C1b-SNe
-    inverts the type's equality.
+    predicates are stated at the normal type, and a path type's
+    syntactic line is carried beside its normal one.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
     Dependencies: CartesianUniverses_SNe.Reflection,
@@ -230,24 +227,4 @@ Proof.
     with (tm_dsubst (dup rho) (papp (tm_dshift u) (dvar 0)))
     by (cbn [tm_dsubst]; rewrite tm_dsubst_up_shift; reflexivity).
   apply comp_dsubst; [apply trel_tline, HT | apply vrel_vline, Hv | apply H].
-Qed.
-
-(** Path application, given the syntactic line of the path type. *)
-Theorem comp_path_app T v Delta A a0 a1 u r :
-  trel T T -> tren dvar T T -> vrel v v -> rhd (T dvar) = 2 ->
-  (forall n, compty n (tline T) (dshift_ctx Delta) A) ->
-  (forall n, comp n T v Delta (TPath A a0 a1) u) ->
-  forall n, comp n (tinst r T) (vinst r v) Delta (ty_dsubst1 r A) (papp u r).
-Proof.
-  intros HT HTr Hv Hp HL H n.
-  destruct (comp_id _ _ _ _ _ _ (H (S n))) as [_ Hm].
-  rewrite (nty_path_eq _ Hp) in Hm.
-  pose proof (comp_dsubst n (dscons r dvar) _ _ _ _ _ (trel_tline _ HT) (vrel_vline _ Hv) Hm)
-    as Hr.
-  rewrite dctx_dscons_dshift, dctx_id in Hr.
-  replace (tm_dsubst (dscons r dvar) (papp (tm_dshift u) (dvar 0))) with (papp u r) in Hr
-    by (cbn [tm_dsubst dsubst dscons]; fold (tm_dsubst1 r (tm_dshift u));
-        now rewrite tm_dsubst1_shift).
-  apply comp_conv with (ty_dsubst1 r (readback_ty (rdepth (T dvar)) (tline T))); [exact Hr |].
-  apply ty_eq_line, TE_sym, line_eq0; assumption.
 Qed.

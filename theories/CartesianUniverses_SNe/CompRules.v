@@ -2,7 +2,9 @@
     [bool], path types, path abstraction and application, the universe
     and decodings: each rule holds of the predicates at the values of
     the evaluated syntax, in every context to which a renaming leads
-    ([sty], [stm]). CompCodes.v has the rules of codes.
+    ([sty], [stm]). Path application asks for the computability of the
+    path type's syntactic line, which is not its normal line.
+    CompCodes.v has the rules of codes.
 
     Source: Written here, for the soundness of the normalization
     function of Evaluation.v, part (u4d1b1) of the experiment
@@ -24,14 +26,31 @@ Import ListNotations.
 
 (** * Semantic judgments over renamings *)
 
+(** A renaming of [Γ] into [Δ] along which the environment of [Δ]
+    agrees with the renamed environment of [Γ]. *)
+Definition renv (xi : nat -> nat) (Gamma Delta : list ty) : Prop :=
+  ren_ok xi Gamma Delta /\ erel (fun n => env Delta (fun k => k) (xi n)) (env Gamma xi).
+
+Lemma renv_id Gamma : renv (fun n => n) Gamma Gamma.
+Proof. split; [apply ren_ok_id | apply env_ext]. Qed.
+
+Lemma renv_dshift xi Gamma Delta :
+  renv xi Gamma Delta -> renv xi (dshift_ctx Gamma) (dshift_ctx Delta).
+Proof.
+  intros [Hr He]; split; [now apply ren_ok_dshift |]; intros n.
+  eapply vrel_trans; [apply vrel_sym, (env_dshift Delta (fun k => k) (xi n)) |].
+  eapply vrel_trans; [apply vrel_shift; [apply He | apply seq_refl] |].
+  apply env_dshift.
+Qed.
+
 (** A type, and a term of a type, computable at their values in the
     environment of [Γ] renamed into any well-formed [Δ]. *)
 Definition sty (Gamma : list ty) (A : ty) : Prop :=
-  forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx Delta ->
+  forall xi Delta, renv xi Gamma Delta -> wf_ctx Delta ->
   forall n, compty n (evalty A (env Gamma xi) dvar) Delta (ty_ren xi A).
 
 Definition stm (Gamma : list ty) (t : tm) (A : ty) : Prop :=
-  forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx Delta ->
+  forall xi Delta, renv xi Gamma Delta -> wf_ctx Delta ->
   forall n, comp n (evalty A (env Gamma xi) dvar) (eval t (env Gamma xi) dvar) Delta
               (ty_ren xi A) (tm_ren xi t).
 
@@ -48,7 +67,7 @@ Lemma vren_ev t Gamma xi : vren dvar (eval t (env Gamma xi) dvar) (eval t (env G
 Proof. apply eval_rren, env_rren. Qed.
 
 Lemma stm_typed Gamma t A xi Delta :
-  stm Gamma t A -> ren_ok xi Gamma Delta -> wf_ctx Delta ->
+  stm Gamma t A -> renv xi Gamma Delta -> wf_ctx Delta ->
   has_ty Delta (tm_ren xi t) (ty_ren xi A).
 Proof. intros H Hr HD; exact (comp_typed 0 _ _ _ _ _ (H xi Delta Hr HD 1)). Qed.
 
@@ -86,7 +105,7 @@ Proof.
   intros HA H0 H1 xi Delta Hr HD; cbn [ty_ren].
   apply compty_path; [apply trel_ev | apply tren_ev | intros s; reflexivity | ..].
   - intros n; eapply compty_ext; [intros s; apply rteq_sym, tline_path |].
-    apply HA; [apply ren_ok_dshift, Hr | apply wf_ctx_dshift, HD].
+    apply HA; [apply renv_dshift, Hr | apply wf_ctx_dshift, HD].
   - intros n; eapply comp_ext;
       [intros s; apply rteq_sym, tend_path; left; reflexivity | intros s; apply req_refl |].
     rewrite <- ty_ren_dsubst1; apply H0; assumption.
@@ -133,8 +152,8 @@ Lemma stm_plam Gamma A a0 a1 t :
   has_ty Gamma (plam t) (TPath A a0 a1) -> stm Gamma (plam t) (TPath A a0 a1).
 Proof.
   intros HA Ht Hp xi Delta Hr HD.
-  pose proof (ren_ok_dshift _ _ _ Hr) as Hr'; pose proof (wf_ctx_dshift _ HD) as HD'.
-  pose proof (has_ty_ren _ _ _ _ _ Hp Hr HD) as Hp'; cbn [ty_ren tm_ren] in Hp' |- *.
+  pose proof (renv_dshift _ _ _ Hr) as Hr'; pose proof (wf_ctx_dshift _ HD) as HD'.
+  pose proof (has_ty_ren _ _ _ _ _ Hp (proj1 Hr) HD) as Hp'; cbn [ty_ren tm_ren] in Hp' |- *.
   assert (HL : forall n, compty n (tline (evalty (TPath A a0 a1) (env Gamma xi) dvar))
                  (dshift_ctx Delta) (ty_ren xi A)).
   { intros n; eapply compty_ext; [intros s; apply rteq_sym, tline_path |]; apply HA; assumption. }
@@ -171,6 +190,26 @@ Proof.
   cbn [eval]; rewrite dsubst_id; apply req_refl.
 Qed.
 
+(** Path application, given the syntactic line of the path type. *)
+Theorem comp_path_app T v Delta A a0 a1 u r :
+  trel T T -> tren dvar T T -> vrel v v -> rhd (T dvar) = 2 ->
+  (forall n, compty n (tline T) (dshift_ctx Delta) A) ->
+  (forall n, comp n T v Delta (TPath A a0 a1) u) ->
+  forall n, comp n (tinst r T) (vinst r v) Delta (ty_dsubst1 r A) (papp u r).
+Proof.
+  intros HT HTr Hv Hp HL H n.
+  destruct (comp_id _ _ _ _ _ _ (H (S n))) as [_ Hm].
+  rewrite (nty_path_eq _ Hp) in Hm.
+  pose proof (comp_dsubst n (dscons r dvar) _ _ _ _ _ (trel_tline _ HT) (vrel_vline _ Hv) Hm)
+    as Hr.
+  rewrite dctx_dscons_dshift, dctx_id in Hr.
+  replace (tm_dsubst (dscons r dvar) (papp (tm_dshift u) (dvar 0))) with (papp u r) in Hr
+    by (cbn [tm_dsubst dsubst dscons]; fold (tm_dsubst1 r (tm_dshift u));
+        now rewrite tm_dsubst1_shift).
+  apply comp_conv with (ty_dsubst1 r (readback_ty (rdepth (T dvar)) (tline T))); [exact Hr |].
+  apply ty_eq_line, TE_sym, line_eq0; assumption.
+Qed.
+
 Lemma stm_papp Gamma A a0 a1 t r :
   sty (dshift_ctx Gamma) A -> stm Gamma t (TPath A a0 a1) ->
   stm Gamma (papp t r) (ty_dsubst1 r A).
@@ -181,6 +220,6 @@ Proof.
     [intros s; apply tinst_path | intros s; apply vinst_papp |].
   eapply comp_path_app; [apply trel_ev | apply tren_ev | apply vrel_ev | reflexivity | |].
   - intros m; eapply compty_ext; [intros s; apply rteq_sym, tline_path |].
-    apply HA; [apply ren_ok_dshift, Hr | apply wf_ctx_dshift, HD].
+    apply HA; [apply renv_dshift, Hr | apply wf_ctx_dshift, HD].
   - intros m; pose proof (Ht xi Delta Hr HD m) as H; cbn [ty_ren] in H; exact H.
 Qed.
