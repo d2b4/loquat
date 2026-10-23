@@ -980,7 +980,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the filler's relations from `ica_fill` (`NbeKanAlignTube.v`'s
   `ica_hyps`, `ic_hyps` of the widened tube), landed 2026-10-23,
   (d3f4d3c) the case
-  at two Glue types off their cofibrations (`NbeKanGlue.v`).
+  at two Glue types off their cofibrations (`NbeKanGlue.v`), split
+  2026-10-23 into (d3f4d3c1) `com_glue` related to `com T` where
+  `∀z.α` holds, with `cper_icom`'s premises beside `ic_hyps` bundled
+  as `ic_kan` (`NbeKanAlign.v`'s `cper_com_glue_on`), landed
+  2026-10-23, and (d3f4d3c2) the case itself, by `cglue` stage by
+  stage (`com T` where `∀z.α` holds, `com_glue` elsewhere), with the
+  boundary conclusions from `cper_icom_tube_kan`.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the
