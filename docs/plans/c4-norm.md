@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3a), are in
+and may split further; the parts landed, (n1) to (n3b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -21,8 +21,13 @@ fragment, which has no Kan composition and no Glue types.
 ## Parts left
 
 - (n3b) The domain, with the readings of codes and of Glue types, and
-  evaluation and readback by fuel.
-- (n3c) The laws of evaluation.
+  evaluation and readback by fuel, landed: a code reads as the closure
+  of its decoding, reflection at `TEl c` evaluates `c`, and a
+  composition at `TEl c` reads the code line and composes at its
+  decoding, its term variables valued by paths along the line
+  (`Evaluation.v`'s `vcom_el`), or is neutral at a neutral code.
+- (n3c) The laws of evaluation, after C3's (d2), with reflection and
+  the projections by fuel, and `vcom_el`'s change of environment.
 - (n3d) The completeness model, with clauses at `TU l` and `TEl a`,
   and its fundamental lemma.
 - (n4) Gluing for soundness, which gives normalization: a term judged

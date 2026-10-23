@@ -58,3 +58,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/CodeInversion.v` | written | C3's `TypingInversion.v`, the form of its inversions; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Presupposition.v` | written | C3's `Presupposition.v`, without its invariant on path abstractions; Angiuli et al., MSCS 2021, §§2.1–2.13 (pp. 435–451) |
 | `CartesianUniverses/NormalForms.v` | written | C3's `NormalForms.v`, with normal codes and the decodings of neutral codes |
+| `CartesianUniverses/Domain.v` | written | C3's `Domain.v`; C4-SNe's `Domain.v` for codes read as their decodings |
+| `CartesianUniverses/Evaluation.v` | written | C3's `Evaluation.v`; C4-SNe's `Evaluation.v` for codes; the universes' equations of C4's `Typing.v` (`TE_El_*`, `E_lift_*`, `E_com_U`) |
+| `CartesianUniverses/EvalExamples.v` | written | C3's examples in its `Evaluation.v`; the universes' equations of C4's `Typing.v` |
