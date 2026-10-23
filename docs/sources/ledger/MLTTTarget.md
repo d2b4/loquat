@@ -225,4 +225,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 18. `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v`: the fields of unit, booleans, sums and their codes written here
 19. `MLTTTarget/AxiomsWeakening.v`: where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context of D5
 20. `MLTTTarget/TypingProperties/SubstitutionPremises.v`: `elimSuccHypTy_subst` from LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`; the equation for the branches of the eliminator of sums written here
-21. `MLTTTarget/GenericDeterminism.v`: since 2026-10-22 the lemmas `redtm_whnf` to `whredtm_whnf` but `redtmwf_det` are in `LibLogRel/GenericDeterminism.v`, and the instance `WhRedLaws_term` is written here, as in D3
+21. `MLTTTarget/GenericDeterminism.v`: since 2026-10-22 the lemmas `redtm_whnf` to `whredtm_whnf` but `redtmwf_det` are in `LibLogRel/GenericDeterminism.v`, and the instance `WhRedLaws_term` is written here, as in D3.
