@@ -137,3 +137,14 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemForm.v` | written | C2's `NbeSemForm.v` |
 | `CartesianCircle/NbeSemVar.v` | written | C2's `NbeSemVar.v` |
 | `CartesianCircle/NbeSemS1.v` | written | C3's `Typing.v` and `NbeSemForm.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeBeta.v` | written | C2's `NbeBeta.v` |
+| `CartesianCircle/NbeSemMotive.v` | written | C2's `NbeSemMotive.v` |
+| `CartesianCircle/NbeSemPi.v` | written | C2's `NbeSemPi.v` |
+| `CartesianCircle/NbeSemSigma.v` | written | C2's `NbeSemSigma.v` |
+| `CartesianCircle/NbeSemPath.v` | written | C2's `NbeSemPath.v` |
+| `CartesianCircle/NbePlam.v` | written | C2's `NbePlam.v` |
+| `CartesianCircle/NbeSemPathLam.v` | written | C2's `NbeSemPathLam.v` |
+| `CartesianCircle/NbeSemIfStage.v` | written | C2's `NbeSemIfStage.v` |
+| `CartesianCircle/NbeSemIf.v` | written | C2's `NbeSemIf.v` |
+| `CartesianCircle/NbeSplit.v` | written | C2's `NbeSplit.v` |
+| `CartesianCircle/NbeSemSplit.v` | written | C2's `NbeSemSplit.v` |
