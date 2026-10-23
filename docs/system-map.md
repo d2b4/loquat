@@ -698,3 +698,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Components of `fuel_mono` (each system's `Fuel.v`) are restated as
+  lemmas in later files, by chains of projections whose depth depends
+  on the conjuncts of `fuel_mono`, in C1c, C2 and C3: `readback_le`
+  (`NbeNeApp.v`), `readback_ty_le` (`NbeReify.v`) and `eval_le`
+  (`NbeNeIf.v`), and `readback_up` (C1c's `NbeNePair.v`, C2's and
+  C3's `NbeGlue.v`), which is `readback_le` at one stage, with the
+  same proof. Fixing it states each component once per system, in
+  `Fuel.v`, so that a conjunct added to `fuel_mono` (as C3 added
+  `vs1ind`'s, whose chains C3's part (d3d) deepened by hand) changes
+  one file, and lets files that need only `eval_le` stop importing
+  `NbeNeIf.v`. C3's Dec parts (d3e) to (d8) and C4's Norm parts (n3c)
+  to (n4) restate C2's files that use these lemmas, so each later
+  part copies the chains again. The fix, one batch: in each of C1c's,
+  C2's and C3's `Fuel.v`, corollaries `eval_le`, `readback_le` and
+  `readback_ty_le` after `fuel_mono`, removed from the files that now
+  state them, and `readback_up` replaced by `readback_le` with
+  `seq_refl`; no headline statement changes.
