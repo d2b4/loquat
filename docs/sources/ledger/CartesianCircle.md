@@ -126,3 +126,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbeGluePi.v` | written | C2's `NbeGluePi.v` |
 | `CartesianCircle/NbeNePath.v` | written | C2's `NbeNePath.v` |
 | `CartesianCircle/NbeGluePath.v` | written | C2's `NbeGluePath.v` |
+| `CartesianCircle/NbeGlueGlue.v` | written | C2's `NbeGlueGlue.v` |
+| `CartesianCircle/NbeNeUnglue.v` | written | C2's `NbeNeUnglue.v` |
+| `CartesianCircle/NbeGlueGlueRefl.v` | written | C2's `NbeGlueGlueRefl.v` |
+| `CartesianCircle/NbeReify.v` | written | C2's `NbeReify.v`, with the circle's case from C3's `NbeGlueS1.v` |
+| `CartesianCircle/IfReadings.v` | written | C2's `IfReadings.v` |
+| `CartesianCircle/NbeNeIf.v` | written | C2's `NbeNeIf.v` |

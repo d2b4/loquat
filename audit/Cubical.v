@@ -1020,6 +1020,11 @@ Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cglue_s1.
 Print Assumptions Loquat.CartesianCircle.NbeGlueS1.crb_s1.
 Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cdef_s1.
 
+From Loquat.CartesianCircle Require NbeReify.
+
+Print Assumptions Loquat.CartesianCircle.NbeReify.creify.
+Print Assumptions Loquat.CartesianCircle.NbeReify.crbty_rel.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

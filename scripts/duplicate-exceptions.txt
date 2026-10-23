@@ -388,13 +388,11 @@ identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverse
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more
 
-# C1c and C2, top level (32): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged, and through C2's completeness model, whose relations have Glue clauses.
+# C1c and C2, top level (30): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged, and through C2's completeness model, whose relations have Glue clauses.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
-identical theories/CartesianGlue/IfReadings.v theories/CartesianPiSigma/IfReadings.v  imports C2's Evaluation
-identical theories/CartesianGlue/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C2's NbeReify and IfReadings
 identical theories/CartesianGlue/NbeSubst.v theories/CartesianPiSigma/NbeSubst.v  imports C2's NbeSim, NbeCofinal, NbeCtx and more
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReify, NbeSubst and SubstLaws
 identical theories/CartesianGlue/NbeSemForm.v theories/CartesianPiSigma/NbeSemForm.v  imports C2's NbeSemJudg
@@ -422,7 +420,7 @@ identical theories/CartesianGlue/NbeKanLinePi.v theories/CartesianPiSigma/NbeKan
 identical theories/CartesianGlue/NbeSemComTypes.v theories/CartesianPiSigma/NbeSemComTypes.v  imports C2's NbeSemCom and Induction
 identical theories/CartesianGlue/SubstInstances.v theories/CartesianPiSigma/SubstInstances.v  imports C2's SubstLaws
 
-# C2 and C3, top level (43): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws and NbeGlue, whose cases the proofs cover unchanged.
+# C2 and C3, top level (47): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws and NbeGlue, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -466,8 +464,12 @@ identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianGlue/NbeBoolL
 identical theories/CartesianCircle/NbePerShiftGlue.v theories/CartesianGlue/NbePerShiftGlue.v  imports C3's NbePerExt and EvalStage
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianGlue/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
 identical theories/CartesianCircle/NbeGlueBool.v theories/CartesianGlue/NbeGlueBool.v  imports C3's NbeGlue
+identical theories/CartesianCircle/NbeNeUnglue.v theories/CartesianGlue/NbeNeUnglue.v  imports C3's NbeGlueGlue, NbeNePath, NbePerShiftGlue and NbePerGlue
+identical theories/CartesianCircle/NbeGlueGlueRefl.v theories/CartesianGlue/NbeGlueGlueRefl.v  imports C3's NbeNeUnglue
+identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v  imports C3's Evaluation
+identical theories/CartesianCircle/NbeNeIf.v theories/CartesianGlue/NbeNeIf.v  imports C3's NbeReify and IfReadings
 
-# C1c and C3, top level (14): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular and NbePerLaws. C2's copies are listed above with C3's.
+# C1c and C3, top level (16): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular and NbePerLaws. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C3's SubstLaws
 identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v  imports C3's DimConv, Substitution and CofStability
 identical theories/CartesianCircle/KanSystems.v theories/CartesianPiSigma/KanSystems.v  imports C3's Injectivity and CofStability
@@ -482,6 +484,8 @@ identical theories/CartesianCircle/OpenInstances.v theories/CartesianPiSigma/Ope
 identical theories/CartesianCircle/OpenIntro.v theories/CartesianPiSigma/OpenIntro.v  imports C3's OpenInstances, OpenConversion and Presupposition
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianPiSigma/NbeBoolLaws.v  imports C3's NbeRegular
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianPiSigma/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
+identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v  imports C3's Evaluation
+identical theories/CartesianCircle/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C3's NbeReify and IfReadings
 
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv
