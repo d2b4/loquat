@@ -470,7 +470,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `EvalSubst.v`), landed 2026-10-22; (u3)
   completeness by a model, after C1b-SNe's `Model.v` and
   `Completeness.v`, so that type formers are distinct and injective up
-  to normal forms, with no inversion of type equality; (u4) soundness
+  to normal forms, with no inversion of type equality (`Model.v`,
+  `ModelRules.v`, `Fundamental.v`, `Completeness.v`), landed 2026-10-22;
+  (u4) soundness
   by computability predicates indexed by the normal form of the type,
   so that the predicate of a type is unique, and with it injectivity of
   type formers up to judgmental equality, Norm and Dec; (u5) the note

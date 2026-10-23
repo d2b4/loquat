@@ -24,6 +24,10 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/Evaluation.v` | written | C1b-SNe's `Evaluation.v`; Hu, Jang and Pientka, JFP 33 (2023), §5 |
 | `CartesianUniverses_SNe/EvalLaws.v` | written | C1b-SNe's `EvalLaws.v` |
 | `CartesianUniverses_SNe/EvalSubst.v` | written | C1b-SNe's `EvalSubst.v` |
+| `CartesianUniverses_SNe/Model.v` | written | C1b's `TypedReadings.v` and C1b-SNe's `Model.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.1, §6.2 [3] |
+| `CartesianUniverses_SNe/ModelRules.v` | written | C1b-SNe's `ModelRules.v` |
+| `CartesianUniverses_SNe/Fundamental.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.7 |
+| `CartesianUniverses_SNe/Completeness.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent
@@ -31,3 +35,6 @@ version). No code is adapted.
 2. A code reads as the type it decodes to, and readback recurs on fuel
    rather than on the shape of the syntactic type, since the shape of
    a decoded type varies with the stage.
+3. Well-typed readings recur on the reading of the type, in two
+   layers: the small types, with no universe, and the readings of the
+   universe, which code small types.

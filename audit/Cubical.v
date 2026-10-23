@@ -759,10 +759,17 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
-From Loquat.CartesianUniverses_SNe Require Stability.
+From Loquat.CartesianUniverses_SNe Require Stability Fundamental Completeness.
 
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
+Print Assumptions Loquat.CartesianUniverses_SNe.Fundamental.fundamental_model.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.completeness.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.completeness_ty.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.ty_eq_bool_path.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.ty_eq_bool_U.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.ty_eq_path_U.
+Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.tm_eq_cbool_cpath.
 
 (** * Certificates of the Dec cells *)
 

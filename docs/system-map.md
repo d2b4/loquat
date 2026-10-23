@@ -502,7 +502,9 @@ batch adapts code.
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
   booleans and path types, which has no composition and so needs no
   Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
-  and Cons are not part of the experiment.
+  and Cons are not part of the experiment. Its Dec has its completeness
+  half, from which `bool`, path types and the universe are distinct
+  type formers; it waits on soundness, part (u4) of the experiment.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
