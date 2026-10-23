@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on how
+  part (d6c7d) of [c2-dec.md](../plans/c2-dec.md), the rule of `com`
+  at a Glue line in C2's glued judgments, is built. Options: (i) glue
+  each step of `com_glue` (`ComGlue.v`) as `ComGlueTyping.v` types it,
+  with the rule of `com` at the lines it composes in (`B`, the
+  constant lines of `B⟨r'/z⟩` and of each fiber of `f⟨r'/z⟩`, and
+  `T`'s filler) taken as hypotheses, discharged at a Glue line in a
+  later part; (ii) prove the rule at a Glue line in one file, inside
+  the induction on the line's size. Chosen: (i), since the steps then
+  read as their typing lemmas do and the induction (C1c's
+  `GluingCom.v`) only supplies the hypotheses; the parts landed as
+  `GluingFiber.v` and `GluingComGlue.v`. Also: (d6c7c), Σ lines,
+  landed with (d6c7b), Π lines, since C1c's Π file imports its Σ
+  file. Reversing costs those two files' hypotheses; it stays cheap
+  until (d6c7d4) discharges them. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on the
   clause at Glue types of C2's glued validity of a line ([gkv],
   `GluingValid.v`, part (d6c6c) of [c2-dec.md](../plans/c2-dec.md)),
