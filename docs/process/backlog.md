@@ -1089,7 +1089,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   stages where `∀z.α` holds), and
   (d3f5e3) `ic_kan` of the widened tube by `ic_kan_widened`, its
   hypotheses from `ckv_dsubst` and the Kan predicates of `B` and `T`,
-  and the case assembled for (d3f5f)'s induction; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
+  and the case assembled for (d3f5f)'s induction, landed 2026-10-23
+  (`NbeKanLineGlueAll.v`'s `ckan_line_glue`, which asks `ckan_line` at
+  the valid lines of `ty_dsubst ζ T` and `ty_dsubst ζ B` for every `ζ`,
+  as a size induction supplies; `ic_kan_widened` asks the right sides of
+  the constant lines at `r1'`, not `r'`, which `ckan_line` does not
+  give, so `NbeKanLineConst.v`'s `ckan_at_r_dim` moves a right side's
+  composition to a term substituted in its dimensions, where the two
+  agree); (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
   `NbeSemComTypes.v`). Each may split further.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
