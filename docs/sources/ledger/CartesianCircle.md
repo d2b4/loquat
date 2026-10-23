@@ -212,3 +212,6 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanLineEq.v` | written | C2's `NbeKanLineEq.v` |
 | `CartesianCircle/NbeSemCom.v` | written | C2's `NbeSemCom.v` |
 | `CartesianCircle/NbeSemComTypes.v` | written | C2's `NbeSemComTypes.v` |
+| `CartesianCircle/NbeValidSym.v` | written | C2's `NbeValidSym.v`, with the circle's case |
+| `CartesianCircle/NbeKanLineCong.v` | written | C2's `NbeKanLineCong.v`, with the circle's case |
+| `CartesianCircle/NbeSemComGlue.v` | written | C2's `NbeSemComGlue.v` |

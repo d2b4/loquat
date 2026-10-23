@@ -125,6 +125,21 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (C2's `NbeSemEquiv.v` and `NbeKanLineEq.v`), landed.
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
   at the circle; completeness of readback. C3's Cons follows here.
+  Split after C2's (d4a) to (d4g), whose `NbeSemEquiv.v` and
+  `NbeKanLineEq.v` came with (d3f4d):
+  - (d4a) `ckv`'s symmetry and transitivity, the Kan predicate of a
+    pair at each type former, with `ckanv_s1`, and the equation of
+    composition at a Glue line (C2's (d4a) to (d4d2): `NbeValidSym.v`,
+    `NbeKanLineCong.v`, `NbeSemComGlue.v`), landed;
+  - (d4b) the formation laws of validity, the deep motive and the
+    motives of the fundamental lemma, with the circle's cases (C2's
+    (d4e) and (d4f1): `NbeValidForm.v`, `NbeValidDeep.v`,
+    `NbeFundMotive.v`, `NbeFundTyEq.v`);
+  - (d4c) the fundamental lemma, with the cases at the circle's rules,
+    `s1ind` by induction on `cs1` (C2's (d4f2): `NbeFundGlue.v`,
+    `NbeFundamental.v`);
+  - (d4d) completeness of normalization (C2's (d4g):
+    `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
   soundness, the decision of equality of plain terms and types, and
   the checker with its certificate.
