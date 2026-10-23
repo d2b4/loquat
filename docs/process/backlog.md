@@ -986,7 +986,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   as `ic_kan` (`NbeKanAlign.v`'s `cper_com_glue_on`), landed
   2026-10-23, and (d3f4d3c2) the case itself, by `cglue` stage by
   stage (`com T` where `∀z.α` holds, `com_glue` elsewhere), with the
-  boundary conclusions from `cper_icom_tube_kan`.
+  boundary conclusions from `cper_icom_tube_kan`, split 2026-10-23
+  into (d3f4d3c2a) `ckan_at` invariant under `ceenv` and `seq`, and
+  the Kan hypotheses of `T` that `cper_com_glue_on` takes carried to
+  the later stages of each later stage (`NbeKanExt.v`), landed
+  2026-10-23, and (d3f4d3c2b) the case itself: `cglue` relates each
+  side's `com` at the Glue line to the other side's `com_glue` (where
+  `∀z.α` holds at a stage, by `cper_com_glue_on` there and
+  `cper_icom_kan`; elsewhere by `cper_icom_kan`), so the two `com`s
+  are related through the two `com_glue`s, with the hypotheses at
+  every later stage of `ic_kan` of the widened tube for every
+  composition data that `ic_hyps` admits.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the
