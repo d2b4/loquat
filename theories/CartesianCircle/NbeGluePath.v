@@ -64,11 +64,11 @@ Lemma crefl_path A a0 a1 : crefl_at A -> cglue_at A -> crefl_at (TPath A a0 a1).
 Proof.
   intros CA GA rho delta c c' Gr T Rc Rc' H.
   assert (Hc : cpath_at A a0 a1 rho delta c).
-  { intros sigma; destruct (H sigma) as [(e & _ & N & _) | P]; [left; exists e; exact N |].
+  { intros sigma; destruct (H sigma) as [(e & _ & _ & N & _) | P]; [left; exists e; exact N |].
     right; exists (comp_shift sigma c), (comp_shift sigma c'); split;
       [exact P | apply rcof_shift_id, Rc]. }
   assert (Hc' : cpath_at A a0 a1 rho delta c').
-  { intros sigma; destruct (H sigma) as [(e & _ & _ & N) | P]; [left; exists e; exact N |].
+  { intros sigma; destruct (H sigma) as [(e & _ & _ & _ & N) | P]; [left; exists e; exact N |].
     right; exists (comp_shift sigma c'), (comp_shift sigma c); split; [| apply rcof_shift_id, Rc'].
     exact (cper_sym _ _ _ _ _ _ _ _ (cteq_shift _ _ _ _ _ _ sigma Gr Gr T) P). }
   pose proof (fun b => cend b A a0 a1 rho delta c GA Gr T Rc Hc) as E.
@@ -78,14 +78,14 @@ Proof.
   apply CA; [apply cereg_shift, Gr | apply (proj1 T) | apply creg_papp, creg_shift, Rc
             | apply creg_papp, creg_shift, Rc' |].
   intros tau.
-  destruct (H (dcomp tau sigma)) as [(e & _ & N & N') | P].
+  destruct (H (dcomp tau sigma)) as [(e & _ & _ & N & N') | P].
   - destruct (dsubst tau r) as [| | j] eqn:Er.
     1, 2: right.
     1: destruct (cteq_end false _ _ _ _ _ _ _ _ _ _ T) as (Tb & _); pose (b := false).
     2: destruct (cteq_end true _ _ _ _ _ _ _ _ _ _ T) as (Tb & _); pose (b := true).
     1, 2: apply (cper_line_end b); try assumption;
       exact (cper_trans _ _ _ _ _ _ _ _ _ Tb (E b) (cper_sym _ _ _ _ _ _ _ _ Tb (E' b))).
-    left; exists (papp e (dvar j)); split; [intros [He | He]; discriminate | split].
+    left; exists (papp e (dvar j)); split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |]; split.
     + exact (cneu_line A a0 a1 _ _ _ _ (comp_shift sigma c) tau r j e (cereg_shift _ _ Gr)
                (cereg_shift _ _ (cereg_shift _ _ Gr)) (proj1 (creg_shift _ _ Rc)) Er
                (ceenv_sym _ _ (ceenv_shift_comp _ _ _ Gr)) (seq_line _ _ _ _ _ Er) N).

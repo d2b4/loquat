@@ -57,7 +57,7 @@ Proof.
   intros RA Gr Gr' T.
   apply RA; [exact Gr | exact (cteq_refl _ _ _ _ _ _ T) | apply creg_cvar, Gr
             | apply creg_cvar, Gr' |].
-  intros sigma; left; exists (var 0); split; [intros [He | He]; discriminate | split].
+  intros sigma; left; exists (var 0); split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |]; split.
   - exists A, (cenv_shift sigma rho), (dcomp sigma delta).
     split; [apply cereg_shift, Gr |].
     split; [exact (cteq_shift _ _ _ _ _ _ sigma Gr Gr (cteq_refl _ _ _ _ _ _ T)) |].
@@ -145,7 +145,7 @@ Proof.
   assert (E : ceenv (ccons (comp_shift tau a) (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)))
                 (cenv_shift tau (ccons a (cenv_ren xi (cenv_shift sigma rho)))))
     by (intros [| k]; [apply comp_eq_refl | apply (ceenv_ren_shift xi tau sigma rho Gr)]).
-  destruct (H (dcomp tau sigma)) as [(e & _ & N & N') | P].
+  destruct (H (dcomp tau sigma)) as [(e & _ & _ & N & N') | P].
   - (* Both read the same neutral function: the applications read the
        same neutral, the argument read back alike on both sides. *)
     left.
@@ -158,7 +158,7 @@ Proof.
     destruct (BA _ _ _ _ _ _ _ Gs' (cereg_ren _ _ G2)
                 (cteq_pi_dom _ _ _ _ _ _ _ _ xi Gs G2 T2) Hat) as (t2 & Ht2 & Ht2').
     rewrite <- (crb_unique _ _ _ _ _ _ Gs' (creg_shift _ _ Ra) Ht1 Ht2) in Ht2'.
-    exists (app (tm_ren xi e) t1); split; [intros [He | He]; discriminate |]; split;
+    exists (app (tm_ren xi e) t1); split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |]; split;
       refine (cneu_ext _ _ _ _ _ _ _ _ G0 G0' E (dcomp_assoc _ _ _) _).
     + exact (cneu_pi_app _ _ _ _ (comp_shift sigma c) tau A1 B1 rho1 delta1 e xi _ a t1
                Gs G1 (creg_shift _ _ Rc) Ra R1 T1 Haa Ht1').

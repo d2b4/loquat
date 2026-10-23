@@ -3,7 +3,10 @@
     [cper] asks [cs1] (NbePer.v), and reflection reads a neutral as a
     normal form, so a computation that reads the same neutral as
     another is related to it, and one that agrees at each stage with a
-    related computation is related to what that one is related to.
+    related computation is related to what that one is related to, by
+    induction on [cs1] ([cs1_glue]), since its coherence relates the
+    shifts. Reflection excludes [base] and [loop], which [cs1] asks to
+    be stable.
     Related computations read back alike at the circle, by induction on
     [cs1]: a stuck composition reads back as a composition with its
     tube read at the faces of its cofibration (Evaluation.v's
@@ -80,14 +83,156 @@ Proof.
   - destruct (E m (le_n m)) as (t & u & ->); discriminate.
 Qed.
 
+(** * Agreement at one stage *)
+
+(** [c] agrees at the stage [s] with [x] read at [dvar]: their readings
+    are cofinal, or both read one normal form from some fuel on. *)
+Definition cagree1 (c : comp) (s : stage) (x : comp) : Prop :=
+  rcof (fun m => c m s) (fun m => x m dvar) \/
+  exists t, (exists m0, forall m, m0 <= m -> c m s = RNf t) /\ crnf x t.
+
+Lemma cagree1_c0le c s x : creg c -> rcof (fun m => c m s) (fun m => x m dvar) ->
+  c0le (comp_shift s c) x /\ c0le x (comp_shift s c).
+Proof.
+  intros R (L1 & L2); split; intros m.
+  - destruct (L1 m) as (m' & V); exists m'; eapply rle_trans; [| exact V].
+    exact (creg_rle c m _ _ R (dcomp_id_l s)).
+  - destruct (L2 m) as (m' & V); exists m'; eapply rle_trans; [exact V |].
+    exact (creg_rle c m' _ _ R (seq_sym _ _ (dcomp_id_l s))).
+Qed.
+
+Lemma cagree1_crnf c s x t : creg c -> cagree1 c s x -> crnf x t -> crnf (comp_shift s c) t.
+Proof.
+  intros R [A | (t' & E & Hx)] Hx0.
+  - destruct (cagree1_c0le _ _ _ R A) as (_ & L).
+    exact (crnf_cle x _ t (cmono_c0mono _ (proj1 (creg_shift s _ R))) L Hx0).
+  - rewrite (crnf_unique _ _ _ Hx0 Hx); exact (crnf_shift _ _ _ R E).
+Qed.
+
+Lemma cagree1_chcom c s x r r' a : creg c -> cagree1 c s x -> chcom x r r' a ->
+  chcom (comp_shift s c) r r' a /\
+  cle1 (chtube x) (chtube (comp_shift s c)) /\ cle1 (chbase x) (chbase (comp_shift s c)).
+Proof.
+  intros R [A | (t & _ & Hx)] H; [| destruct (crnf_chcom _ _ _ _ _ Hx H)].
+  destruct (cagree1_c0le _ _ _ R A) as (_ & L).
+  split; [exact (chcom_cle x _ _ _ _ (cmono_c0mono _ (proj1 (creg_shift s _ R))) L H) |].
+  split; intros m sigma; destruct (L m) as (m' & V); exists m';
+    [exact (proj1 (vle_tube_base _ _ V) sigma) | exact (proj2 (vle_tube_base _ _ V) sigma)].
+Qed.
+
+(** [cs1] moves up the order on either side. *)
+Lemma cs1_move_l x y c : cs1 x y -> cmono c -> cmono y -> cle1 x c -> cs1 c y.
+Proof. intros S Mc My L; exact (cs1_cle0 _ _ S _ _ Mc My L (fun m sigma => ex_intro _ m (rle_refl _))). Qed.
+
+Lemma cs1_move_r x y d : cs1 x y -> cmono x -> cmono d -> cle1 y d -> cs1 x d.
+Proof. intros S Mx Md L; exact (cs1_cle0 _ _ S _ _ Mx Md (fun m sigma => ex_intro _ m (rle_refl _)) L). Qed.
+
+(** What [cs1] asks of the left side of a stuck composition. *)
+Lemma cs1_hcom_inv x y r r' a : cs1 x y -> chcom y r r' a ->
+  exists a0, chcom x r r' a0 /\ (forall sigma, Semantics.sat sigma a0 <-> Semantics.sat sigma a) /\
+    (forall sigma z, Semantics.sat sigma a0 ->
+       cs1 (comp_shift (dscons z sigma) (chtube x)) (comp_shift (dscons z sigma) (chtube y))) /\
+    (forall sigma, cs1 (comp_shift sigma (chbase x)) (comp_shift sigma (chbase y))) /\
+    (forall sigma, Semantics.sat sigma a0 ->
+       cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube x)) (comp_shift sigma (chbase x))).
+Proof.
+  intros S H; destruct S as [x y t _ Hy _ _ | x y r1 r1' a0 a1 Hx Hy Ha Ht Hb Hl _ _ _ _ _];
+    [destruct (crnf_chcom _ _ _ _ _ Hy H) |].
+  destruct (chcom_unique _ _ _ _ _ _ _ Hy H) as (-> & -> & ->).
+  exists a0; split; [exact Hx | split; [exact Ha | split; [exact Ht | split; [exact Hb | exact Hl]]]].
+Qed.
+
+(** * Gluing at the circle *)
+
+(** [c] glues to [e]: at each stage [s], it agrees with a computation
+    related to [e]'s shift there. *)
+Definition cglues (c e : comp) : Prop := forall s, exists x, cs1 x (comp_shift s e) /\ cagree1 c s x.
+
+Lemma cglues_shift c e s : creg e -> cglues c e -> cglues (comp_shift s c) (comp_shift s e).
+Proof.
+  intros R G s'; destruct (G (dcomp s' s)) as (x & S & A); exists x; split; [| exact A].
+  exact (cs1_comp_eq _ _ _ _ (comp_eq_refl _) (comp_eq_sym _ _ (comp_eq_shift_comp _ _ _ R)) S).
+Qed.
+
+(** A regular computation glued to [e] is related to what [e] is
+    related to, by induction on [cs1]: its reading at [dvar] is [e]'s,
+    and its coherence at a later stage comes from [e]'s there, the
+    pairs of its whole shifts by the induction. *)
+Lemma cs1_glue e e' : cs1 e e' -> creg e -> cmono e' ->
+  forall c, creg c -> cglues c e -> cs1 c e'.
+Proof.
+  induction 1 as [e e' t He He' Se Se' | e e' r r' a a' He He' Ha Te _ Be _ Le _ Le' _ Ke IHk Ue
+    Ke' _ Ue']; intros Re Me' c Rc G; destruct (G dvar) as (x0 & S0 & A0).
+  - pose proof (cagree1_crnf _ _ _ t Rc A0 (cs1_crnf_r _ _ _ (cs1_sym _ _ S0) He)) as Hc.
+    apply (cs1_nf _ _ t Hc He'); [| exact Se'].
+    intros Ht s; destruct (G s) as (x & S & A).
+    exact (cagree1_crnf _ _ _ _ Rc A (cs1_crnf_r _ _ _ (cs1_sym _ _ S) (Se Ht s))).
+  - destruct (cs1_hcom_inv _ _ _ _ _ S0 He) as (a0 & Hx0 & Ha0 & Tx0 & Bx0 & Lx0).
+    destruct (cagree1_chcom _ _ _ _ _ _ Rc A0 Hx0) as (Hc & LT & LB).
+    pose proof (cmono_tube_base _ (proj1 Rc)) as (MT & MB).
+    pose proof (cmono_tube_base _ (proj1 Re)) as (MTe & MBe).
+    pose proof (cmono_tube_base _ Me') as (MT' & MB').
+    assert (Na : forall s, ~ Semantics.sat s a0 -> ~ Semantics.sat s a)
+      by (intros s N H; apply N, Ha0, H).
+    assert (Sa : forall s s', Semantics.sat s' (csubst s a0) <-> Semantics.sat s' (csubst s a))
+      by (intros s s'; rewrite !Semantics.sat_csubst; apply Ha0).
+    apply (cs1_hcom c e' r r' a0 a' Hc He').
+    + intros sigma; rewrite Ha0; apply Ha.
+    + intros sigma z Hs; apply (cs1_move_l (comp_shift (dscons z sigma) (chtube x0)));
+        [| apply cmono_shift, MT | apply cmono_shift, MT' | apply cle1_shift, LT].
+      exact (cs1_trans _ _ _ (Tx0 sigma z Hs) (Te sigma z (proj1 (Ha0 sigma) Hs))).
+    + intros sigma; apply (cs1_move_l (comp_shift sigma (chbase x0)));
+        [| apply cmono_shift, MB | apply cmono_shift, MB' | apply cle1_shift, LB].
+      exact (cs1_trans _ _ _ (Bx0 sigma) (Be sigma)).
+    + intros sigma Hs; apply (cs1_cle0 _ _ (Lx0 sigma Hs));
+        [apply cmono_shift, MT | apply cmono_shift, MB | apply cle1_shift, LT | apply cle1_shift, LB].
+    + exact Le'.
+    + intros f f' K; destruct K as [s E | s E Hs | s s' z E Hs Hs' | s s' E Hs].
+      * pose proof (IHk _ _ (s1coh_diag e r r' a s E) (creg_shift s _ Re) (cmono_shift s _ MBe)
+          _ (creg_shift s _ Rc) (cglues_shift _ _ s Re G)) as D.
+        apply (cs1_move_r _ (comp_shift s (chbase x0)));
+          [| apply cmono_shift, (proj1 Rc) | apply cmono_shift, MB | apply cle1_shift, LB].
+        exact (cs1_trans _ _ _ D (cs1_sym _ _ (Bx0 s))).
+      * pose proof (IHk _ _ (s1coh_tube e r r' a s E (proj1 (Ha0 s) Hs)) (creg_shift s _ Re)
+          (cmono_shift _ _ MTe) _ (creg_shift s _ Rc) (cglues_shift _ _ s Re G)) as D.
+        apply (cs1_move_r _ (comp_shift (dscons (dsubst s r') s) (chtube x0)));
+          [| apply cmono_shift, (proj1 Rc) | apply cmono_shift, MT | apply cle1_shift, LT].
+        exact (cs1_trans _ _ _ D (cs1_sym _ _ (Tx0 s _ Hs))).
+      * destruct (G s) as (x & S & A).
+        destruct (Ue s E (Na s Hs)) as (a1 & Hes & Ha1).
+        destruct (cs1_hcom_inv _ _ _ _ _ S Hes) as (ax & Hx & Hax & Tx & _ & _).
+        destruct (cagree1_chcom _ _ _ _ _ _ Rc A Hx) as (_ & LTs & _).
+        assert (Hsx : Semantics.sat s' ax) by (apply Hax, Ha1, Sa, Hs').
+        pose proof (Ke _ _ (s1coh_htube e r r' a s s' z E (Na s Hs) (proj1 (Sa s s') Hs'))) as K1.
+        assert (Hs0 : Semantics.sat (dcomp s' s) a0) by exact (proj1 (Semantics.sat_csubst _ _ _) Hs').
+        apply (cs1_cle0 _ _ (cs1_trans _ _ _ (Tx s' z Hsx) (cs1_trans _ _ _ K1 (cs1_sym _ _ (Tx0 _ z Hs0)))));
+          [apply cmono_shift, (cmono_tube_base _ (proj1 (creg_shift s _ Rc))) | apply cmono_shift, MT
+          | apply cle1_shift, LTs | apply cle1_shift, LT].
+      * destruct (G s) as (x & S & A).
+        destruct (Ue s E (Na s Hs)) as (a1 & Hes & Ha1).
+        destruct (cs1_hcom_inv _ _ _ _ _ S Hes) as (ax & Hx & _ & _ & Bx & _).
+        destruct (cagree1_chcom _ _ _ _ _ _ Rc A Hx) as (_ & _ & LBs).
+        pose proof (Ke _ _ (s1coh_hbase e r r' a s s' E (Na s Hs))) as K1.
+        apply (cs1_cle0 _ _ (cs1_trans _ _ _ (Bx s') (cs1_trans _ _ _ K1 (cs1_sym _ _ (Bx0 _)))));
+          [apply cmono_shift, (cmono_tube_base _ (proj1 (creg_shift s _ Rc))) | apply cmono_shift, MB
+          | apply cle1_shift, LBs | apply cle1_shift, LB].
+    + intros s E N; destruct (G s) as (x & S & A).
+      destruct (Ue s E (Na s N)) as (a1 & Hes & Ha1).
+      destruct (cs1_hcom_inv _ _ _ _ _ S Hes) as (ax & Hx & Hax & _).
+      destruct (cagree1_chcom _ _ _ _ _ _ Rc A Hx) as (Hcs & _).
+      exists ax; split; [exact Hcs |]; intros sigma; rewrite Hax, Ha1; symmetry; apply Sa.
+    + exact Ke'.
+    + exact Ue'.
+Qed.
+
 (** * Reflection, gluing and definedness *)
 
 Lemma crefl_s1 : crefl_at TS1.
 Proof.
   intros rho delta c c' _ _ Rc Rc' H.
   split; [exact Rc | split; [exact Rc' |]]; intros sigma.
-  destruct (H sigma) as [(e & _ & N & N') | (_ & _ & P)].
-  - apply (cs1_nf _ _ e); apply crnf_shift;
+  destruct (H sigma) as [(e & _ & Ns & N & N') | (_ & _ & P)].
+  - apply (cs1_nf _ _ e); try (intros Hs; contradiction); apply crnf_shift;
       [exact Rc | exact (cneu_s1 _ _ _ _ _ (proj1 Rc) N)
       | exact Rc' | exact (cneu_s1 _ _ _ _ _ (proj1 Rc') N')].
   - exact (P dvar).
@@ -96,20 +241,14 @@ Qed.
 Lemma cglue_s1 : cglue_at TS1.
 Proof.
   intros rho delta c d _ _ Rc Hd H.
-  destruct Hd as (Rd & _ & _).
+  destruct Hd as (Rd & _ & Pd).
   split; [exact Rc | split; [exact Rd |]]; intros sigma.
-  destruct (H sigma) as (x & (Rx & _ & Px) & Ax).
-  assert (S : cs1 x (comp_shift sigma d)) by exact (Px dvar).
-  destruct Ax as [(_ & L) | (e & N & Nx)].
-  - apply (cs1_cle0 _ _ S).
-    + intros m m' Hm; exact (proj1 Rc _ _ Hm _).
-    + intros m m' Hm; exact (proj1 Rd _ _ Hm _).
-    + intros m; destruct (L m) as (m' & Lm); exists m'.
-      eapply rle_trans; [exact Lm | exact (creg_rle c m' sigma _ Rc (seq_sym _ _ (dcomp_id_l sigma)))].
-    + intros m; exists m; apply rle_refl.
-  - destruct (cneu_s1 _ _ _ _ _ (proj1 Rx) Nx) as (m0 & Ex).
-    apply (cs1_nf _ _ e); [apply crnf_shift; [exact Rc | exact (cneu_s1 _ _ _ _ _ (proj1 Rc) N)] |].
-    apply (cs1_crnf_r _ _ _ S); exists m0; exact Ex.
+  apply (cs1_glue _ _ (Pd sigma) (creg_shift _ _ Rd) (proj1 (creg_shift _ _ Rd)) _ (creg_shift _ _ Rc)).
+  intros s; destruct (H (dcomp s sigma)) as (x & (Rx & _ & Px) & Ax); exists x; split.
+  - exact (cs1_comp_eq _ _ _ _ (comp_eq_refl _) (comp_eq_sym _ _ (comp_eq_shift_comp _ _ _ Rd)) (Px dvar)).
+  - destruct Ax as [L | (e & N & Nx)]; [left; exact L | right; exists e; split].
+    + exact (cneu_s1 _ _ _ _ _ (proj1 Rc) N).
+    + exact (cneu_s1 _ _ _ _ _ (proj1 Rx) Nx).
 Qed.
 
 Lemma cdef_s1 : cdef_at TS1.
@@ -168,7 +307,8 @@ Qed.
 
 Lemma cs1_rb c c' : cs1 c c' -> cmono c -> cmono c' -> exists t, rbs1 c t /\ rbs1 c' t.
 Proof.
-  induction 1 as [c c' t Hc Hc' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ _ _ _]; intros M M'.
+  induction 1 as [c c' t Hc Hc' _ _ | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ _ _ _ _ _ _ _ _ _];
+    intros M M'.
   - exists t; split; apply rbs1_nf; assumption.
   - destruct (cmono_tube_base _ M) as (Mt & Mb), (cmono_tube_base _ M') as (Mt' & Mb').
     assert (HF : forall e, In e (faces a) -> exists T,

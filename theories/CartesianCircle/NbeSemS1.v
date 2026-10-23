@@ -26,13 +26,29 @@ Import ListNotations.
 (** * Normal forms at the circle *)
 
 (** Two regular computations that read the same normal form at each
-    stage, from some fuel on, are equal at the circle. *)
+    stage, from some fuel on, and keep it at later stages if it is
+    [base] or [loop], are equal at the circle. *)
 Lemma cper_s1_nf rho delta c c' : creg c -> creg c' ->
-  (forall sigma, exists t, crnf (comp_shift sigma c) t /\ crnf (comp_shift sigma c') t) ->
+  (forall sigma, exists t, crnf (comp_shift sigma c) t /\ crnf (comp_shift sigma c') t /\
+     cs1stab (comp_shift sigma c) t /\ cs1stab (comp_shift sigma c') t) ->
   cper TS1 rho delta c c'.
 Proof.
   intros R R' H; split; [exact R | split; [exact R' |]].
-  intros sigma; destruct (H sigma) as (t & E & E'); exact (cs1_nf _ _ t E E').
+  intros sigma; destruct (H sigma) as (t & E & E' & S & S'); exact (cs1_nf _ _ t E E' S S').
+Qed.
+
+Lemma rloop_s1nf r : rloop r = RNf (s1nf r).
+Proof. destruct r; reflexivity. Qed.
+
+(** A computation that reads [loop] at [R]'s instance at each stage
+    reads it as a normal form, and keeps it at later stages. *)
+Lemma cs1_loop_at c R : (forall m sigma, c (S m) sigma = rloop (dsubst sigma R)) ->
+  forall sigma, crnf (comp_shift sigma c) (s1nf (dsubst sigma R)) /\
+    cs1stab (comp_shift sigma c) (s1nf (dsubst sigma R)).
+Proof.
+  intros H sigma; split; [| intros _ s]; exists 1; intros [| m] Hm; try (inversion Hm; fail);
+    cbv [comp_shift vshift]; rewrite H, rloop_s1nf, !dsubst_dcomp, dsubst_id; [reflexivity |].
+  destruct (dsubst sigma R); reflexivity.
 Qed.
 
 (** [loop] at the dimensions [r] and [r'] reads one normal form at each
@@ -42,10 +58,12 @@ Lemma cper_loop r r' rho rho' delta : cereg rho -> cereg rho' ->
   cper TS1 rho delta (ceval (tloop r) rho delta) (ceval (tloop r') rho' delta).
 Proof.
   intros G G' E; apply cper_s1_nf; [apply creg_eval, G | apply creg_eval, G' |].
-  intros sigma; exists (match rloop (dsubst (dcomp dvar sigma) (dsubst delta r)) with
-                        | RNf t => t | _ => tbase end).
-  split; exists 1; intros [| m] Hm; [inversion Hm | | inversion Hm |]; cbn; rewrite ?E;
-    destruct (dsubst (dcomp dvar sigma) (dsubst delta r')); reflexivity.
+  intros sigma; exists (s1nf (dsubst sigma (dsubst delta r))).
+  destruct (cs1_loop_at (ceval (tloop r) rho delta) (dsubst delta r) (fun m s => eq_refl) sigma)
+    as (C & S).
+  destruct (cs1_loop_at (ceval (tloop r') rho' delta) (dsubst delta r') (fun m s => eq_refl) sigma)
+    as (C' & S').
+  rewrite <- E in C', S'; repeat split; assumption.
 Qed.
 
 (** * The rules *)
@@ -57,7 +75,8 @@ Lemma csem_base phi Gamma : csem_ctx phi Gamma -> csem_has_ty phi Gamma tbase TS
 Proof.
   intros HG; split; [apply csem_s1, HG |].
   intros delta tau rho tau' rho' _ G G' _; apply cper_s1_nf; [apply creg_eval, G | apply creg_eval, G' |].
-  intros sigma; exists tbase; split; exists 1; intros [| m] Hm; [inversion Hm | reflexivity | inversion Hm | reflexivity].
+  intros sigma; exists tbase; repeat split; try intros _ s; exists 1; intros [| m] Hm;
+    try (inversion Hm; fail); reflexivity.
 Qed.
 
 Lemma csem_loop phi Gamma r r' : csem_ctx phi Gamma -> entails phi (ceq r r') ->
@@ -83,8 +102,13 @@ Proof.
     - left; exact (decide_nil_eq _ _ E).
     - right; apply decide_nil_eq, decide_complete.
       exact (Instances.sat_entails _ _ (ceq r d1) Hb (entails_head _ _)). }
-  intros sigma; exists tbase; split; exists 1; intros [| m] Hm; try (inversion Hm; fail); cbn;
-    [destruct Er as [-> | ->] |]; reflexivity.
+  intros sigma; exists tbase.
+  destruct (cs1_loop_at (ceval (tloop r) rho delta) (dsubst delta r) (fun m s => eq_refl) sigma)
+    as (C & S).
+  replace (s1nf (dsubst sigma (dsubst delta r))) with tbase in C, S
+    by (destruct Er as [-> | ->]; reflexivity).
+  repeat split; try assumption; try intros _ s; exists 1; intros [| m] Hm;
+    try (inversion Hm; fail); reflexivity.
 Qed.
 
 (** [loop] at [1] is equal to [base] in the empty context. *)

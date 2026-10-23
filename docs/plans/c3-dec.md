@@ -138,7 +138,16 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     files unchanged;
   - (d4c) the fundamental lemma, with the cases at the circle's rules,
     `s1ind` by induction on `cs1` (C2's (d4f2): `NbeFundGlue.v`,
-    `NbeFundamental.v`);
+    `NbeFundamental.v`), split after the decision of 2026-10-23 on
+    coherence at the circle: (d4c1) `cs1` stable at `base` and `loop`
+    and coherent at a stuck composition, with its laws, reflection
+    excluding `base` and `loop`, gluing at the circle by induction on
+    `cs1` and the Kan predicate's coherence (`NbePer.v` to
+    `NbeKanS1.v`), landed; (d4c2) the readings of `s1ind` and its
+    cases at `base`, `loop` and neutrals; (d4c3) its case at a stuck
+    composition by induction on `cs1`, and the semantic rules of
+    `s1ind` with its computation rules; (d4c4) the fundamental lemma
+    (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for

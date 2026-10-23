@@ -5,7 +5,8 @@
     nothing is known of later stages.
 
     Source: Written here, following C2's NbeGlueBool.v (CartesianGlue),
-    unchanged, and through it C1c's NbeGlueBool.v (CartesianPiSigma),
+    with reflection's neutral reading neither [base] nor [loop]
+    (NbeGlue.v), and through it C1c's NbeGlueBool.v (CartesianPiSigma),
     with a neutral's closure and readback's closure
     taken at their heads (NbeGlue.v). C1c's file
     follows Abel, Normalization by Evaluation:
@@ -75,7 +76,7 @@ Proof.
   assert (P : forall sigma, (forall m, rnfs (c m sigma)) /\ (forall m, rnfs (c' m sigma)) /\
     exists t, cnf c sigma t /\ cnf c' sigma t /\
     (t = ttrue \/ t = tfalse -> cstable (comp_shift sigma c) /\ cstable (comp_shift sigma c'))).
-  { intros sigma; destruct (H sigma) as [(e & Ne & N & N') | (_ & _ & S & S' & P)].
+  { intros sigma; destruct (H sigma) as [(e & Ne & _ & N & N') | (_ & _ & S & S' & P)].
     - split; [exact (cneu_rnfs _ _ _ _ _ N) | split; [exact (cneu_rnfs _ _ _ _ _ N') |]].
       exists e; split; [eapply cneu_bool; eauto; apply Rc |].
       split; [eapply cneu_bool; eauto; apply Rc' | intros He; contradiction].

@@ -255,3 +255,12 @@ repository also goes into its standards.
   was the first to fail. The stage is `dcomp dshift delta`, in C3 and
   C4 (`Evaluation.v`'s `norm_s1ind_dim` shows it). Under a dimension
   binder, read at `dscons (dvar 0) _` only what binds it.
+
+## C3's completeness model at the circle
+
+- 2026-10-23, in C3's Dec part (d4c1). A composition at the circle is
+  not cofinal, stage by stage, with its base or its tube: a later
+  stage can make its direction trivial or its cofibration true, where
+  it reads something else. Only its tubes and bases are cofinal at
+  every stage (`NbeKanS1Read.v`'s `c1cof`); the composition itself is
+  related by gluing at one stage (`NbeGlueS1.v`'s `cs1_glue`).

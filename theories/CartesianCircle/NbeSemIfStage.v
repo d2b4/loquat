@@ -5,7 +5,8 @@
     motive and the branches.
 
     Source: Written here, following C2's NbeSemIfStage.v
-    (CartesianGlue), unchanged, and through it C1c's NbeSemIfStage.v
+    (CartesianGlue), with a neutral scrutinee reading neither [base]
+    nor [loop], as reflection asks (NbeGlue.v), and through it C1c's NbeSemIfStage.v
     (CartesianPiSigma), unchanged but for its imports.
     C1c's file follows Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
@@ -188,7 +189,7 @@ Qed.
 (** Where both scrutinees read the neutral [e] at the stage [σ], both
     [if]s read the neutral [if] of the common readbacks. *)
 Lemma if_stage_ne sigma e : ~ (e = ttrue \/ e = tfalse) -> cnf b sigma e -> cnf b' sigma e ->
-  exists e', ~ (e' = ttrue \/ e' = tfalse) /\
+  exists e', ~ (e' = ttrue \/ e' = tfalse) /\ ~ s1canon e' /\
     cneu A (cenv_shift sigma rho) (dcomp sigma delta) c sigma e' /\
     cneu A (cenv_shift sigma rho) (dcomp sigma delta) c' sigma e'.
 Proof.
@@ -209,7 +210,8 @@ Proof.
                 (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l Hx)) as Te.
   pose proof (cteq_trans _ _ _ _ _ _ _ _ _ Te (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs1 G1 G1' E1
                 (cper_shift _ _ _ _ _ sigma G if_scrut))) as Te'.
-  exists (tif TC e t1 t2); split; [intros [H | H]; discriminate |]; split.
+  exists (tif TC e t1 t2); split; [intros [H | H]; discriminate |];
+    split; [intros [H | (? & H)]; discriminate |]; split.
   - exact (cneu_if _ _ _ _ _ _ _ _ _ _ _ _ _ _ G He (cnf_rnf _ _ _ Rb (proj1 Bb) Hc) HT H1 H2 Te).
   - exact (cneu_if _ _ _ _ _ _ _ _ _ _ _ _ _ _ G' He (cnf_rnf _ _ _ Rb' (proj1 Bb') Hc')
              HT' H1' H2' Te').

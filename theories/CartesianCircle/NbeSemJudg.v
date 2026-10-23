@@ -5,7 +5,8 @@
     terms, and types, normalize alike.
 
     Source: Written here, following C2's NbeSemJudg.v (CartesianGlue),
-    unchanged, and through it C1c's NbeSemJudg.v (CartesianPiSigma),
+    with reflection's neutral reading neither [base] nor [loop]
+    (NbeGlue.v), and through it C1c's NbeSemJudg.v (CartesianPiSigma),
     unchanged but for its imports. C1c's file follows Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
     thesis, LMU München: §4.4 (p. 46), the semantic judgments [Γ ⊨ T]
@@ -189,7 +190,7 @@ Proof.
     split; [apply cereg_shift, Gr |].
     split; [exact (cteq_shift _ _ _ _ _ _ sigma Gr Gr (HA _ _ Gr Gr E)) |].
     exact (rcof_refl _). }
-  split; [intros [He | He]; discriminate | split; exact C].
+  split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |]; split; exact C.
 Qed.
 
 (** * Completeness from semantic equality *)

@@ -41,8 +41,8 @@ Proof.
     apply RT; [exact Gr | exact (cteq_refl _ _ _ _ _ _ (cteq_glue_on _ _ _ _ _ _ _ _ _ E Te))
               | exact Rc | exact Rc' |].
     intros sigma; pose proof (decide_dcomp _ sigma _ E) as Es.
-    destruct (H sigma) as [(e & Ne & N & N') | P].
-    + left; exists e; split; [exact Ne | split; eapply cneu_glue_on; eassumption].
+    destruct (H sigma) as [(e & Ne & Nc & N & N') | P].
+    + left; exists e; split; [exact Ne | split; [exact Nc | split; eapply cneu_glue_on; eassumption]].
     + right; simpl in P; rewrite Es in P; exact (proj2 (proj2 P)).
   - pose proof (proj1 (cteq_glue_off _ _ _ _ _ _ _ _ _ _ _ _ E E) Te)
       as (_ & TB & _ & Ts & _ & F & _).
@@ -52,8 +52,8 @@ Proof.
     { intros s Es.
       apply RT; [apply Gs | exact (Ts s Es) | apply creg_shift, Rc | apply creg_shift, Rc' |].
       intros tau; pose proof (decide_comp_on _ _ _ _ (decide_dcomp a tau _ Es)) as Et.
-      destruct (H (dcomp tau s)) as [(e & Ne & N & N') | P].
-      - left; exists e; split; [exact Ne |].
+      destruct (H (dcomp tau s)) as [(e & Ne & Nc & N & N') | P].
+      - left; exists e; split; [exact Ne |]; split; [exact Nc |].
         split; apply cneu_shift_comp; try exact Gr; eapply cneu_glue_on; eassumption.
       - right; simpl in P; rewrite Et in P.
         refine (cper_shift_comp _ _ _ _ _ _ _ _ _ Gr _ _ _ _ (proj2 (proj2 P)));
@@ -66,9 +66,9 @@ Proof.
               | apply creg_unglue; assumption |].
     intros sigma; destruct (decide [] (csubst (dcomp sigma delta) a)) eqn:Es.
     + right; exact (cper_cung_shift_on _ _ _ _ _ _ _ _ _ Gr Rc Rc' Es (F sigma Es) (Pt sigma Es)).
-    + destruct (H sigma) as [(e & Ne & N & N') | P].
+    + destruct (H sigma) as [(e & Ne & _ & N & N') | P].
       * left; exists (unglue (ccanon (csubst (dcomp sigma delta) a)) abort e).
-        split; [intros [He | He]; discriminate |].
+        split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |].
         split; [exact (cneu_unglue _ _ _ _ _ _ _ _ _ _ _ Es N
                          (rcof_cunglue_off _ _ _ _ _ _ (proj1 Rc) Es))
                | exact (cneu_unglue _ _ _ _ _ _ _ _ _ _ _ Es N'

@@ -18,6 +18,33 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on C3's
+  completeness model at the circle, before part (d4c) of
+  [c3-dec.md](../plans/c3-dec.md). `cs1` (`NbePer.v`) relates
+  computations stage by stage and asks nothing between stages, so a
+  computation may read `base` at one stage and a neutral at a later
+  one; `s1ind` into `bool` on it reads `true` and then a neutral,
+  against `cstable`, so the semantic rule of `s1ind` fails at a
+  variable of the circle. Options: (a) stability and coherence inside
+  `cs1`: `cs1_nf` asks that a reading of `base` or `loop` reads its
+  instance at every later stage, as `cstable` asks at `bool`, and
+  `cs1_hcom` asks of each side, as sub-derivations, that at every later
+  stage it is related to its base along a trivial direction, to its
+  tube at the target where the cofibration holds, and is elsewhere a
+  stuck composition whose tube and base are related to the shifted
+  ones; reflection then excludes `base` and `loop` from its neutrals;
+  (b) the same asked up to cofinality rather than by `cs1`, which the
+  gluing law at the circle cannot prove, since it agrees with related
+  computations one stage at a time; (c) a coherence theorem for every
+  value evaluation produces, at every type, which the neutrals defeat.
+  Chosen: (a). The sub-derivations make the cases of `s1ind` at later
+  stages instances of the induction on `cs1`, and the gluing law
+  builds them from the coherence of the computation it glues to. With
+  it, (d4c) splits into (d4c1) to (d4c4). Cost of reversing: the
+  circle's laws in `NbeS1Laws.v`, `NbeS1Order.v`, `NbeSimS1.v`,
+  `NbeGlueS1.v`, `NbeSemS1.v` and `NbeKanS1.v`, and the exclusion in
+  `crefl_at`; dearer once (d4c2)'s `s1ind` builds on it. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on C3's
   completeness model at the circle, part (d3a) of
   [c3-dec.md](../plans/c3-dec.md). Options for the stuck composition's
   clause of `cs1` (`NbePer.v`): (a) tubes related at every stage, as

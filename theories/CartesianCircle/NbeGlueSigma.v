@@ -52,8 +52,8 @@ Proof.
   pose proof T as (T1 & T2 & _).
   assert (P1 : cper A rho delta (cfst c) (cfst c')).
   { apply IHA; [exact Gr | exact T1 | apply creg_fst, Rc | apply creg_fst, Rc' |].
-    intros sigma; destruct (H sigma) as [(e & Ne & N & N') | P].
-    - left; exists (fst e); split; [intros [He | He]; discriminate |].
+    intros sigma; destruct (H sigma) as [(e & Ne & _ & N & N') | P].
+    - left; exists (fst e); split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |].
       split; eapply cneu_fst; eassumption.
     - right; exact (proj1 (proj2 (proj2 P))). }
   assert (Gs : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, Gr).
@@ -61,8 +61,8 @@ Proof.
   { apply IHB; [apply cereg_ccons; [apply creg_fst, Rc | exact Gr]
                | apply T2, (cper_refl _ _ _ _ _ _ _ _ T1 P1)
                | apply creg_snd, Rc | apply creg_snd, Rc' |].
-    intros sigma; destruct (H sigma) as [(e & Ne & N & N') | P].
-    - left; exists (snd e); split; [intros [He | He]; discriminate |].
+    intros sigma; destruct (H sigma) as [(e & Ne & _ & N & N') | P].
+    - left; exists (snd e); split; [intros [He | He]; discriminate |]; split; [intros [He | (? & He)]; discriminate |].
       pose proof (cper_shift _ _ _ _ _ sigma Gr P1) as Ps.
       assert (Gc : cereg (ccons (comp_shift sigma (cfst c)) (cenv_shift sigma rho)))
         by (apply cereg_ccons; [apply creg_shift, creg_fst, Rc | apply Gs]).
@@ -75,7 +75,7 @@ Proof.
   split; [exact Rc | split; [exact Rc' | split; [exact P1 | split; [exact P2 |]]]].
   intros dd xi sigma m A1 B1 rho1 delta1 e Hdd E a a' Ha.
   assert (Rdd : creg dd) by (destruct Hdd as [-> | ->]; assumption).
-  destruct (H sigma) as [(e0 & Ne & N & N') | P].
+  destruct (H sigma) as [(e0 & Ne & _ & N & N') | P].
   - destruct Hdd as [-> | ->];
       [exact (clause_cneu _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs sigma) Rc N E xi a a' Ha)
       | exact (clause_cneu _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs sigma) Rc' N' E xi a a' Ha)].

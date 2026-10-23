@@ -10,8 +10,8 @@
     C2's files have no circle. The readings of one composition are
     NbeKanS1Read.v's; the induction on the right side follows C3's
     NbeKanBool.v. The tubes and bases that [cs1_hcom] asks are related
-    by the premises of composition at every stage, so no induction on
-    [cs1] is needed.
+    by the premises of composition at every stage, and its coherence by
+    NbeKanS1Read.v's gluing, so no induction on [cs1] is needed here.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeKanS1Read, CartesianInterval.Semantics,
@@ -52,21 +52,6 @@ Proof. rewrite !dsubst_dcomp, Er; reflexivity. Qed.
 Let Dr' sigma : dsubst (dcomp sigma delta) r1' = dsubst (dcomp sigma delta) r'.
 Proof. rewrite !dsubst_dcomp, Er'; reflexivity. Qed.
 
-Let M sigma : c0mono (comp_shift sigma c).
-Proof. apply creg_c0mono, creg_shift, creg_eval, G. Qed.
-
-Let M' sigma : c0mono (comp_shift sigma c').
-Proof. apply creg_c0mono, creg_shift, creg_eval, G'. Qed.
-
-Let Mb sigma : c0mono (comp_shift sigma cb).
-Proof. apply creg_c0mono, creg_shift, creg_eval, G. Qed.
-
-Let Mb' sigma : c0mono (comp_shift sigma cb').
-Proof. apply creg_c0mono, creg_shift, creg_eval, G'. Qed.
-
-Let Mt t0 rho0 sigma x : cereg rho0 -> c0mono (ctube t0 rho0 delta sigma x).
-Proof. intros G0; apply creg_c0mono, creg_eval, cereg_shift, G0. Qed.
-
 Let CB sigma : cs1 (comp_shift sigma cb) (comp_shift sigma cb').
 Proof. exact (proj2 (proj2 Hb) sigma). Qed.
 
@@ -86,57 +71,84 @@ Proof.
   exact (cs1_trans _ _ _ (CTB sigma Ha) (CB sigma)).
 Qed.
 
+(** Each side's tube and base related to themselves, and its tube at
+    the source to its base, as NbeKanS1Read.v's coherence asks. *)
+Let HBl k : cs1 (comp_shift k cb) (comp_shift k cb).
+Proof. exact (cs1_trans _ _ _ (CB k) (cs1_sym _ _ (CB k))). Qed.
+
+Let HBr k : cs1 (comp_shift k cb') (comp_shift k cb').
+Proof. exact (cs1_trans _ _ _ (cs1_sym _ _ (CB k)) (CB k)). Qed.
+
+Let HTl k x : Semantics.sat (dcomp k delta) a ->
+  cs1 (ctube t rho delta k x) (ctube t rho delta k x).
+Proof. intros Ha; exact (cs1_trans _ _ _ (CT k x Ha) (cs1_sym _ _ (CT k x Ha))). Qed.
+
+Let HTr k x : Semantics.sat (dcomp k delta) a' ->
+  cs1 (ctube t' rho' delta k x) (ctube t' rho' delta k x).
+Proof.
+  intros Ha; apply Ea in Ha; exact (cs1_trans _ _ _ (cs1_sym _ _ (CT k x Ha)) (CT k x Ha)).
+Qed.
+
+Let HTBr k : Semantics.sat (dcomp k delta) a' ->
+  cs1 (ctube t' rho' delta k (dsubst (dcomp k delta) r1)) (comp_shift k cb').
+Proof. intros Ha; rewrite Dr; apply CTB', Ea, Ha. Qed.
+
+Let Mc sigma := proj1 (creg_shift sigma _ (creg_eval (com TS1 r r' a t b) rho delta G)).
+Let Mc' sigma := proj1 (creg_shift sigma _ (creg_eval (com TS1 r1 r1' a' t' b') rho' delta G')).
+
 (** The two compositions are related at every stage. *)
 Lemma s1_com_rel sigma : cs1 (comp_shift sigma c) (comp_shift sigma c').
 Proof.
   destruct (stage_cases r r' a (dcomp sigma delta)) as [E | [(E & Ha) | (E & Ha)]].
   - assert (E1 : dsubst (dcomp sigma delta) r1 = dsubst (dcomp sigma delta) r1')
       by (rewrite Dr, Dr'; exact E).
-    exact (cs1_move _ _ _ _ (M sigma) (M' sigma)
-             (c0cof_sym _ _ (s1_cof_refl _ _ _ _ _ _ _ G sigma E))
-             (c0cof_sym _ _ (s1_cof_refl _ _ _ _ _ _ _ G' sigma E1)) (CB sigma)).
-  - assert (E1 : dsubst (dcomp sigma delta) r1 <> dsubst (dcomp sigma delta) r1')
-      by (rewrite Dr, Dr'; exact E).
-    pose proof (s1_cof_tube r1 r1' a' t' b' rho' delta G' sigma E1 (proj1 (Ea sigma) Ha)) as T1.
+    exact (cs1_trans _ _ _ (s1_rel_refl r r' a t b rho delta G HBl sigma E)
+             (cs1_trans _ _ _ (CB sigma) (cs1_sym _ _ (s1_rel_refl r1 r1' a' t' b' rho' delta G' HBr
+                                                         sigma E1)))).
+  - pose proof (s1_rel_tube r1 r1' a' t' b' rho' delta G' HTr HTBr sigma (proj1 (Ea sigma) Ha)) as T1.
     rewrite Dr' in T1.
-    exact (cs1_move _ _ _ _ (M sigma) (M' sigma)
-             (c0cof_sym _ _ (s1_cof_tube _ _ _ _ _ _ _ G sigma E Ha))
-             (c0cof_sym _ _ T1) (CT sigma _ Ha)).
+    exact (cs1_trans _ _ _ (s1_rel_tube r r' a t b rho delta G HTl CTB sigma Ha)
+             (cs1_trans _ _ _ (CT sigma _ Ha) (cs1_sym _ _ T1))).
   - assert (E1 : dsubst (dcomp sigma delta) r1 <> dsubst (dcomp sigma delta) r1')
       by (rewrite Dr, Dr'; exact E).
     assert (Ha1 : ~ Semantics.sat (dcomp sigma delta) a') by (rewrite <- Ea; exact Ha).
     assert (Hs : forall s, Semantics.sat s (csubst (dcomp sigma delta) a) ->
                  Semantics.sat (dcomp (dcomp s sigma) delta) a)
       by (intros s; apply sat_csubst_dcomp).
-    pose proof (M sigma) as M0; pose proof (M' sigma) as M0'.
+    pose proof (cmono_tube_base _ (Mc sigma)) as (MT & MB).
+    pose proof (cmono_tube_base _ (Mc' sigma)) as (MT' & MB').
+    destruct (s1_coh r r' a t b rho delta G HBl HTl CTB sigma E Ha) as (K & U).
+    destruct (s1_coh r1 r1' a' t' b' rho' delta G' HBr HTr HTBr sigma E1 Ha1) as (K' & U').
+    rewrite Dr, Dr' in K', U'.
     apply (cs1_hcom _ _ (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r')
-             (csubst (dcomp sigma delta) a) (csubst (dcomp sigma delta) a')).
+             (csubst (dcomp sigma delta) a) (csubst (dcomp sigma delta) a'));
+      [ | | | | | | | exact K | exact U | exact K' | exact U'].
     + exact (s1_chcom _ _ _ _ _ _ _ sigma E Ha).
     + pose proof (s1_chcom r1 r1' a' t' b' rho' delta sigma E1 Ha1) as H1; rewrite Dr, Dr' in H1; exact H1.
     + intros s; rewrite !sat_csubst_dcomp; apply Ea.
     + intros s x Hx.
-      exact (cs1_move _ _ _ _ (proj1 (c0mono_tube_base _ _ M0)) (proj1 (c0mono_tube_base _ _ M0'))
-               (c0cof_sym _ _ (s1_cof_htube _ _ _ _ _ _ _ G sigma E Ha s x))
-               (c0cof_sym _ _ (s1_cof_htube r1 r1' a' t' b' rho' delta G' sigma E1 Ha1 s x))
+      exact (cs1_move _ _ _ _ (cmono_shift _ _ MT) (cmono_shift _ _ MT')
+               (c1cof_sym _ _ (s1_c1_htube _ _ _ _ _ _ _ G sigma E Ha s x))
+               (c1cof_sym _ _ (s1_c1_htube r1 r1' a' t' b' rho' delta G' sigma E1 Ha1 s x))
                (CT _ x (Hs s Hx))).
     + intros s.
-      exact (cs1_move _ _ _ _ (proj2 (c0mono_tube_base _ _ M0)) (proj2 (c0mono_tube_base _ _ M0'))
-               (c0cof_sym _ _ (s1_cof_hbase _ _ _ _ _ _ _ G sigma E Ha s))
-               (c0cof_sym _ _ (s1_cof_hbase _ _ _ _ _ _ _ G' sigma E1 Ha1 s))
+      exact (cs1_move _ _ _ _ (cmono_shift _ _ MB) (cmono_shift _ _ MB')
+               (c1cof_sym _ _ (s1_c1_hbase _ _ _ _ _ _ _ G sigma E Ha s))
+               (c1cof_sym _ _ (s1_c1_hbase _ _ _ _ _ _ _ G' sigma E1 Ha1 s))
                (CB _)).
     + intros s Hx; pose proof (CTB _ (Hs s Hx)) as P; rewrite dsubst_dcomp2 in P.
-      exact (cs1_move _ _ _ _ (proj1 (c0mono_tube_base _ _ M0)) (proj2 (c0mono_tube_base _ _ M0))
-               (c0cof_sym _ _ (s1_cof_htube _ _ _ _ _ _ _ G sigma E Ha s _))
-               (c0cof_sym _ _ (s1_cof_hbase _ _ _ _ _ _ _ G sigma E Ha s)) P).
+      exact (cs1_move _ _ _ _ (cmono_shift _ _ MT) (cmono_shift _ _ MB)
+               (c1cof_sym _ _ (s1_c1_htube _ _ _ _ _ _ _ G sigma E Ha s _))
+               (c1cof_sym _ _ (s1_c1_hbase _ _ _ _ _ _ _ G sigma E Ha s)) P).
     + intros s Hx.
       assert (Hx' : Semantics.sat s (csubst (dcomp sigma delta) a))
         by (rewrite sat_csubst_dcomp, Ea, <- sat_csubst_dcomp; exact Hx).
       pose proof (CTB' _ (Hs s Hx')) as P; rewrite dsubst_dcomp2 in P.
-      pose proof (s1_cof_htube r1 r1' a' t' b' rho' delta G' sigma E1 Ha1 s (dsubst s (dsubst (dcomp sigma delta) r)))
-        as T1.
-      exact (cs1_move _ _ _ _ (proj1 (c0mono_tube_base _ _ M0')) (proj2 (c0mono_tube_base _ _ M0'))
-               (c0cof_sym _ _ T1)
-               (c0cof_sym _ _ (s1_cof_hbase _ _ _ _ _ _ _ G' sigma E1 Ha1 s)) P).
+      pose proof (s1_c1_htube r1 r1' a' t' b' rho' delta G' sigma E1 Ha1 s
+                    (dsubst s (dsubst (dcomp sigma delta) r))) as T1.
+      exact (cs1_move _ _ _ _ (cmono_shift _ _ MT') (cmono_shift _ _ MB')
+               (c1cof_sym _ _ T1)
+               (c1cof_sym _ _ (s1_c1_hbase _ _ _ _ _ _ _ G' sigma E1 Ha1 s)) P).
 Qed.
 
 (** Where the cofibration holds, the left composition is the right
@@ -154,11 +166,9 @@ Proof.
   apply (cs1_comp_eq _ _ _ _ (comp_eq_refl _) Q).
   destruct (stage_cases r r' a (dcomp sigma delta)) as [E | [(E & _) | (E & Ha')]];
     [| | contradiction].
-  - apply (cs1_move _ _ _ _ (M sigma) (Mt _ _ _ _ G') (c0cof_sym _ _ (s1_cof_refl _ _ _ _ _ _ _ G sigma E))
-             (c0cof_refl _)).
+  - apply (cs1_trans _ _ _ (s1_rel_refl r r' a t b rho delta G HBl sigma E)).
     rewrite <- E; apply (cs1_trans _ _ _ (cs1_sym _ _ (CTB sigma Ha)) (CT sigma _ Ha)).
-  - exact (cs1_move _ _ _ _ (M sigma) (Mt _ _ _ _ G')
-             (c0cof_sym _ _ (s1_cof_tube _ _ _ _ _ _ _ G sigma E Ha)) (c0cof_refl _) (CT sigma _ Ha)).
+  - exact (cs1_trans _ _ _ (s1_rel_tube r r' a t b rho delta G HTl CTB sigma Ha) (CT sigma _ Ha)).
 Qed.
 
 (** Along a trivial direction, the left composition is the right base. *)
@@ -168,8 +178,7 @@ Proof.
   intros E0 sigma.
   assert (E : dsubst (dcomp sigma delta) r = dsubst (dcomp sigma delta) r')
     by (rewrite !dsubst_dcomp, E0; reflexivity).
-  exact (cs1_move _ _ _ _ (M sigma) (Mb' sigma)
-           (c0cof_sym _ _ (s1_cof_refl _ _ _ _ _ _ _ G sigma E)) (c0cof_refl _) (CB sigma)).
+  exact (cs1_trans _ _ _ (s1_rel_refl r r' a t b rho delta G HBl sigma E) (CB sigma)).
 Qed.
 
 End TwoSides.
@@ -184,9 +193,9 @@ Proof.
   - split; [apply creg_eval, G | split; [apply creg_eval, G' |]].
     exact (s1_com_rel _ _ _ _ _ _ _ _ _ _ _ _ _ G G' Er Er' Ea Hb Ht Htb).
   - intros Ha; split; [apply creg_eval, G | split; [apply creg_eval, G' |]].
-    exact (s1_com_tube _ _ _ _ _ _ _ _ _ G G' Ht Htb Ha).
+    intros sigma; eapply s1_com_tube; eassumption.
   - intros E; split; [apply creg_eval, G | split; [apply creg_eval, G' |]].
-    exact (s1_com_refl _ _ _ _ _ _ _ _ _ G G' Hb E).
+    intros sigma; eapply s1_com_refl; eassumption.
 Qed.
 
 (** A right side whose head is the circle along the line is the

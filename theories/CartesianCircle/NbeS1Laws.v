@@ -48,9 +48,10 @@ Qed.
 
 Lemma cs1_sym c c' : cs1 c c' -> cs1 c' c.
 Proof.
-  induction 1 as [c c' t H H' | c c' r r' a a' H H' Ha _ IHt _ IHu Hc _ Hc' _].
-  - exact (cs1_nf _ _ t H' H).
-  - apply (cs1_hcom c' c r r' a' a H' H); [| | exact IHu | exact Hc' | exact Hc].
+  induction 1 as [c c' t H H' S S' | c c' r r' a a' H H' Ha _ IHt _ IHu Hc _ Hc' _ Kc _ Uc Kc' _ Uc'].
+  - exact (cs1_nf _ _ t H' H S' S).
+  - apply (cs1_hcom c' c r r' a' a H' H); [| | exact IHu | exact Hc' | exact Hc | exact Kc' | exact Uc'
+      | exact Kc | exact Uc].
     + intros sigma; symmetry; apply Ha.
     + intros sigma x Hs; apply IHt, Ha, Hs.
 Qed.
@@ -58,14 +59,16 @@ Qed.
 Lemma cs1_trans c c' c'' : cs1 c c' -> cs1 c' c'' -> cs1 c c''.
 Proof.
   intros H; revert c''.
-  induction H as [c c' t H H' | c c' r r' a a' H H' Ha _ IHt _ IHu Hc _ Hc' _];
-    intros c'' H2; inversion H2 as [d d' t2 G G' | d d' r2 r2' a2 a2' G G' Ga Gt Gu Gd Gd'];
+  induction H as [c c' t H H' S S' | c c' r r' a a' H H' Ha _ IHt _ IHu Hc _ Hc' _ Kc _ Uc Kc' _ Uc'];
+    intros c'' H2;
+    inversion H2 as [d d' t2 G G' T T' | d d' r2 r2' a2 a2' G G' Ga Gt Gu Gd Gd' Ld Vd Ld' Vd'];
     subst.
-  - rewrite (crnf_unique _ _ _ H' G) in H; exact (cs1_nf _ _ t2 H G').
+  - rewrite (crnf_unique _ _ _ H' G) in H, S; exact (cs1_nf _ _ t2 H G' S T').
   - destruct (crnf_chcom _ _ _ _ _ H' G).
   - destruct (crnf_chcom _ _ _ _ _ G H').
   - destruct (chcom_unique _ _ _ _ _ _ _ H' G) as (<- & <- & <-).
-    apply (cs1_hcom c c'' r r' a a2' H G'); [| | | exact Hc | exact Gd'].
+    apply (cs1_hcom c c'' r r' a a2' H G'); [| | | exact Hc | exact Gd' | exact Kc | exact Uc
+      | exact Ld' | exact Vd'].
     + intros sigma; rewrite (Ha sigma); apply Ga.
     + intros sigma x Hs; apply IHt; [exact Hs | apply Gt, Ha, Hs].
     + intros sigma; apply IHu, Gu.

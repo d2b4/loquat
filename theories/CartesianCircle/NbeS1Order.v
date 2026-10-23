@@ -1,7 +1,8 @@
 (** The circle's relation [cs1] of C3's completeness model (NbePer.v)
     under the cofinal order of Computations.v and under renaming,
     toward the laws of NbeCofinal.v, NbePerShift.v and NbePerRen.v:
-    monotone computations above two related at the circle are related,
+    monotone computations above two related at the circle, at every
+    stage ([cle1]: the coherence of [cs1] reads shifts), are related,
     and so are the renamings of two related ones. Shifting needs no law
     of its own: shifting twice is shifting by the composite up to
     pointwise equality (NbeRegular.v), along which [cs1] moves by
@@ -10,8 +11,8 @@
     Source: Written here, for the circle's clause of NbePer.v; C2's
     files, which these serve, have no circle. The order and renaming
     keep a reading's constructor at the normal forms and stuck
-    compositions that [cs1] asks, so each law is an induction on
-    [cs1].
+    compositions that [cs1] asks, and its stability and coherence, so
+    each law is an induction on [cs1].
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbePerExt.
@@ -64,45 +65,93 @@ Proof.
   destruct (rle_hcom_inv _ _ _ _ _ _ H) as (t' & u' & -> & Ht & Hu); split; assumption.
 Qed.
 
-Lemma c0le_tube_base c d tau : c0le c d ->
-  c0le (comp_shift tau (chtube c)) (comp_shift tau (chtube d)) /\
-  c0le (comp_shift tau (chbase c)) (comp_shift tau (chbase d)).
-Proof.
-  intros L; split; intros m; destruct (L m) as (m' & V); exists m';
-    apply (vle_tube_base _ _ V).
-Qed.
-
-Lemma c0mono_tube_base c tau : c0mono c ->
-  c0mono (comp_shift tau (chtube c)) /\ c0mono (comp_shift tau (chbase c)).
-Proof. intros M; split; intros m m' Hm; apply (vle_tube_base _ _ (M _ _ Hm)). Qed.
-
 Lemma cmono_tube_base c : cmono c -> cmono (chtube c) /\ cmono (chbase c).
 Proof. intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)). Qed.
 
-Lemma cs1_cle0 c c' : cs1 c c' ->
-  forall d d', c0mono d -> c0mono d' -> c0le c d -> c0le c' d' -> cs1 d d'.
+(** [cs1] asks coherence at the later stages too, so moving it along
+    the order asks the order at every stage: [cle1 c d], each reading
+    of [c] at a stage is below some reading of [d] there. *)
+Definition cle1 (c d : comp) : Prop := forall m sigma, exists m', rle (c m sigma) (d m' sigma).
+
+Lemma cle1_c0le c d : cle1 c d -> c0le c d.
+Proof. intros L m; exact (L m dvar). Qed.
+
+Lemma cmono_c0mono d : cmono d -> c0mono d.
+Proof. intros M m m' Hm; exact (M m m' Hm dvar). Qed.
+
+Lemma cle1_shift s c d : cle1 c d -> cle1 (comp_shift s c) (comp_shift s d).
+Proof. intros L m sigma; exact (L m (dcomp sigma s)). Qed.
+
+Lemma cle1_tube_base c d : cle1 c d -> cle1 (chtube c) (chtube d) /\ cle1 (chbase c) (chbase d).
 Proof.
-  induction 1 as [c c' t Hc Hc' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr];
-    intros d d' Md Md' L L'.
-  - apply (cs1_nf _ _ t); [apply (crnf_cle c) | apply (crnf_cle c')]; assumption.
-  - pose proof (fun tau => c0le_tube_base _ _ tau L) as Lt.
-    pose proof (fun tau => c0le_tube_base _ _ tau L') as Lt'.
-    pose proof (fun tau => c0mono_tube_base _ tau Md) as Mt.
-    pose proof (fun tau => c0mono_tube_base _ tau Md') as Mt'.
+  intros L; split; intros m sigma; destruct (L m dvar) as (m' & V); exists m';
+    apply (vle_tube_base _ _ V).
+Qed.
+
+Lemma cs1stab_cle c d t : cmono d -> cle1 c d -> cs1stab c t -> cs1stab d t.
+Proof.
+  intros M L S Ht s; apply (crnf_cle (comp_shift s c));
+    [apply cmono_c0mono, cmono_shift, M | apply cle1_c0le, cle1_shift, L | exact (S Ht s)].
+Qed.
+
+Lemma s1stuck_cle c d r r' a : cmono d -> cle1 c d -> s1stuck c r r' a -> s1stuck d r r' a.
+Proof.
+  intros M L U s E N; destruct (U s E N) as (a1 & C & Ha); exists a1; split; [| exact Ha].
+  apply (chcom_cle (comp_shift s c)); [apply cmono_c0mono, cmono_shift, M | apply cle1_c0le, cle1_shift, L
+    | exact C].
+Qed.
+
+(** The pairs that the coherence of a computation above [c] relates are
+    above those of [c]'s. *)
+Lemma s1coh_cle c d r r' a : cmono d -> cle1 c d ->
+  forall e e', s1coh d r r' a e e' ->
+  exists f f', s1coh c r r' a f f' /\ cle1 f e /\ cle1 f' e' /\ cmono e /\ cmono e'.
+Proof.
+  intros M L e e' K; pose proof (fun s => cle1_shift s _ _ L) as Ls;
+    pose proof (fun s => cmono_shift s _ M) as Ms;
+    pose proof (cmono_tube_base _ M) as (MT & MB); pose proof (cle1_tube_base _ _ L) as (LT & LB).
+  destruct K as [s E | s E Ha | s s' x E Ha Ha' | s s' E Ha].
+  - eexists _, _; split; [apply (s1coh_diag _ _ _ _ s E) |].
+    repeat split; [apply Ls | apply cle1_shift, LB | apply Ms | apply cmono_shift, MB].
+  - eexists _, _; split; [apply (s1coh_tube _ _ _ _ s E Ha) |].
+    repeat split; [apply Ls | apply cle1_shift, LT | apply Ms | apply cmono_shift, MT].
+  - eexists _, _; split; [apply (s1coh_htube _ _ _ _ s s' x E Ha Ha') |].
+    repeat split; [apply cle1_shift, (cle1_tube_base _ _ (Ls s)) | apply cle1_shift, LT
+      | apply cmono_shift, (cmono_tube_base _ (Ms s)) | apply cmono_shift, MT].
+  - eexists _, _; split; [apply (s1coh_hbase _ _ _ _ s s' E Ha) |].
+    repeat split; [apply cle1_shift, (cle1_tube_base _ _ (Ls s)) | apply cle1_shift, LB
+      | apply cmono_shift, (cmono_tube_base _ (Ms s)) | apply cmono_shift, MB].
+Qed.
+
+Lemma cs1_cle0 c c' : cs1 c c' ->
+  forall d d', cmono d -> cmono d' -> cle1 c d -> cle1 c' d' -> cs1 d d'.
+Proof.
+  induction 1 as [c c' t Hc Hc' S S' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr
+    _ IHk Uc _ IHk' Uc']; intros d d' Md Md' L L'.
+  - apply (cs1_nf _ _ t); [apply (crnf_cle c) | apply (crnf_cle c') | apply (cs1stab_cle c)
+      | apply (cs1stab_cle c')]; try apply cmono_c0mono; try apply cle1_c0le; assumption.
+  - pose proof (cle1_tube_base _ _ L) as (LT & LB); pose proof (cle1_tube_base _ _ L') as (LT' & LB').
+    pose proof (cmono_tube_base _ Md) as (MT & MB); pose proof (cmono_tube_base _ Md') as (MT' & MB').
     apply (cs1_hcom _ _ r r' a a');
-      [apply (chcom_cle c); assumption | apply (chcom_cle c'); assumption | exact Ha
+      [apply (chcom_cle c); [apply cmono_c0mono | apply cle1_c0le | ]; assumption
+      | apply (chcom_cle c'); [apply cmono_c0mono | apply cle1_c0le | ]; assumption | exact Ha
       | intros sigma x H; apply (IHt sigma x H) | intros sigma; apply (IHb sigma)
-      | intros sigma H; apply (IHl sigma H) | intros sigma H; apply (IHr sigma H)];
-      first [apply Lt | apply Lt' | apply Mt | apply Mt'].
+      | intros sigma H; apply (IHl sigma H) | intros sigma H; apply (IHr sigma H)
+      | intros e e' K; destruct (s1coh_cle _ _ _ _ _ Md L _ _ K) as (f & f' & K1 & F & F' & Me & Me');
+        exact (IHk _ _ K1 _ _ Me Me' F F')
+      | exact (s1stuck_cle _ _ _ _ _ Md L Uc)
+      | intros e e' K; destruct (s1coh_cle _ _ _ _ _ Md' L' _ _ K) as (f & f' & K1 & F & F' & Me & Me');
+        exact (IHk' _ _ K1 _ _ Me Me' F F')
+      | exact (s1stuck_cle _ _ _ _ _ Md' L' Uc')];
+      first [apply cle1_shift; assumption | apply cmono_shift; assumption].
 Qed.
 
 Lemma cs1_cle c c' : cs1 c c' ->
   forall d d', cmono d -> cmono d' -> cle c d -> cle c' d' -> cs1 d d'.
 Proof.
-  intros S d d' Md Md' L L'; apply (cs1_cle0 _ _ S);
-    [intros m m' Hm; apply Md, Hm | intros m m' Hm; apply Md', Hm
-    | intros m; destruct (L m) as (m' & V); exists m'; apply V
-    | intros m; destruct (L' m) as (m' & V); exists m'; apply V].
+  intros S d d' Md Md' L L'; apply (cs1_cle0 _ _ S); [exact Md | exact Md'
+    | intros m sigma; destruct (L m) as (m' & V); exists m'; apply V
+    | intros m sigma; destruct (L' m) as (m' & V); exists m'; apply V].
 Qed.
 
 (** * Shifting and renaming *)
@@ -135,12 +184,48 @@ Proof.
     apply rsim_refl.
 Qed.
 
+Lemma cs1stab_ren xi c t : cs1stab c t -> cs1stab (cren xi c) (tm_ren xi t).
+Proof.
+  intros S Ht s.
+  assert (Ht0 : s1canon t) by (destruct Ht as [E | (r & E)]; destruct t; try discriminate;
+    [left; reflexivity | right; eexists; reflexivity]).
+  pose proof (crnf_ren xi _ _ (S Ht0 s)) as E.
+  destruct Ht0 as [-> | (r & ->)]; [exact E |].
+  cbn [s1act tm_ren] in E |- *; destruct (dsubst s r); exact E.
+Qed.
+
+Lemma s1stuck_ren xi c r r' a : s1stuck c r r' a -> s1stuck (cren xi c) r r' a.
+Proof.
+  intros U s E N; destruct (U s E N) as (a1 & C & Ha); exists a1; split; [| exact Ha].
+  exact (chcom_ren xi _ _ _ _ C).
+Qed.
+
+(** The pairs that the coherence of a renaming relates are similar to
+    the renamings of those of the computation. *)
+Lemma s1coh_ren xi c r r' a e e' : s1coh (cren xi c) r r' a e e' ->
+  exists f f', s1coh c r r' a f f' /\ csim (cren xi f) e /\ csim (cren xi f') e'.
+Proof.
+  intros K; destruct K as [s E | s E Ha | s s' x E Ha Ha' | s s' E Ha].
+  - eexists _, _; split; [apply (s1coh_diag _ _ _ _ s E) |].
+    split; [apply csim_refl | apply (csim_tube_base_ren xi c s)].
+  - eexists _, _; split; [apply (s1coh_tube _ _ _ _ s E Ha) |].
+    split; [apply csim_refl | apply (csim_tube_base_ren xi c _)].
+  - eexists _, _; split; [apply (s1coh_htube _ _ _ _ s s' x E Ha Ha') |].
+    split; [apply (csim_tube_base_ren xi (comp_shift s c) _) | apply (csim_tube_base_ren xi c _)].
+  - eexists _, _; split; [apply (s1coh_hbase _ _ _ _ s s' E Ha) |].
+    split; [apply (csim_tube_base_ren xi (comp_shift s c) _) | apply (csim_tube_base_ren xi c _)].
+Qed.
+
 Lemma cs1_ren xi c c' : cs1 c c' -> cs1 (cren xi c) (cren xi c').
 Proof.
-  induction 1 as [c c' t Hc Hc' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr].
-  - apply (cs1_nf _ _ (tm_ren xi t)); apply crnf_ren; assumption.
-  - apply (cs1_hcom _ _ r r' a a'); [apply chcom_ren, Hc | apply chcom_ren, Hc' | exact Ha | | | |];
-      intros; [eapply (cs1_sim_r _ _ (IHt _ _ H)) | eapply (cs1_sim_r _ _ (IHb _))
-              | eapply (cs1_sim_r _ _ (IHl _ H)) | eapply (cs1_sim_r _ _ (IHr _ H))];
-      apply csim_tube_base_ren.
+  induction 1 as [c c' t Hc Hc' S S' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr
+    _ IHk Uc _ IHk' Uc'].
+  - apply (cs1_nf _ _ (tm_ren xi t)); first [apply crnf_ren | apply cs1stab_ren]; assumption.
+  - apply (cs1_hcom _ _ r r' a a'); [apply chcom_ren, Hc | apply chcom_ren, Hc' | exact Ha | | | |
+      | | apply s1stuck_ren, Uc | | apply s1stuck_ren, Uc'];
+      [intros; eapply (cs1_sim_r _ _ (IHt _ _ H)) | intros; eapply (cs1_sim_r _ _ (IHb _))
+      | intros; eapply (cs1_sim_r _ _ (IHl _ H)) | intros; eapply (cs1_sim_r _ _ (IHr _ H)) | |];
+      try apply csim_tube_base_ren;
+      intros e e' K; destruct (s1coh_ren _ _ _ _ _ _ _ K) as (f & f' & K1 & F & F');
+      [exact (cs1_sim_r _ _ (IHk _ _ K1) _ _ F F') | exact (cs1_sim_r _ _ (IHk' _ _ K1) _ _ F F')].
 Qed.

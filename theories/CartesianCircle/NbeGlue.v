@@ -12,7 +12,8 @@
 
     Source: Written here, following C2's NbeGlue.v (CartesianGlue),
     with readback's monotonicity one conjunct deeper in Fuel.v, for
-    [s1ind], and through it C1c's NbeGlue.v (CartesianPiSigma), with the
+    [s1ind], and reflection's neutral reading neither [base] nor
+    [loop], which [cs1] asks to be stable (NbePer.v), and through it C1c's NbeGlue.v (CartesianPiSigma), with the
     laws that let a neutral reading be taken at the head of its
     closure ([ty_head], NbePer.v): reflection at a Glue type whose
     cofibration holds is reflection at its [T], and readback there is
@@ -78,12 +79,14 @@ Definition crb (A : ty) (rho : cenv) (delta : stage) (c : comp) (t : tm) : Prop 
 (** * The statements at one type *)
 
 (** Reflection: computations that at each stage read the same neutral,
-    other than [true] and [false], at closures equal to the expected
-    one, or are related from that stage on, are related. *)
+    other than [true], [false], [base] and [loop], at closures equal to
+    the expected one, or are related from that stage on, are related.
+    A neutral reading need not stay one at later stages, while [cs1]
+    asks [base] and [loop] to. *)
 Definition crefl_at (A : ty) : Prop := forall rho delta c c',
   cereg rho -> cteq A rho delta A rho delta -> creg c -> creg c' ->
   (forall sigma,
-     (exists e, ~ (e = ttrue \/ e = tfalse) /\
+     (exists e, ~ (e = ttrue \/ e = tfalse) /\ ~ s1canon e /\
                 cneu A (cenv_shift sigma rho) (dcomp sigma delta) c sigma e /\
                 cneu A (cenv_shift sigma rho) (dcomp sigma delta) c' sigma e) \/
      cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c)
