@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b) and (d6c1) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6c1) and (d6c2) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -39,7 +39,7 @@ judgmental equality (`Uniqueness.v`, (d6b3)).
     representative, at a Glue type by the type at the stage, as its
     `T` on its cofibration and by its `unglue` at `B` off it;
   - (d6c2) closure under judgmental equality and conversion (C1c's
-    `GluingConv.v`);
+    `GluingConv.v`), landed: one theorem, with a shape on each side;
   - (d6c3) renaming, glued types, reflection and reification (C1c's
     `GluingRenaming.v`, `GluingTypes.v`, `GluingReflection.v`); off a
     Glue type's cofibration, reification by `E_glue_eta` and, under
