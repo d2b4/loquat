@@ -465,7 +465,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   split into parts that each leave `make verify` green: (u1) Spec and
   Stab (`Typing.v`, `Stability.v`, `Examples.v`), landed 2026-10-22;
   (u2) the normalization function, a domain whose codes decode, with
-  evaluation and readback, after C1b-SNe's `Evaluation.v`; (u3)
+  evaluation and readback by fuel, after C1b-SNe's `Evaluation.v`
+  (`Domain.v`, `DomainLaws.v`, `Evaluation.v`, `EvalLaws.v`,
+  `EvalSubst.v`), landed 2026-10-22; (u3)
   completeness by a model, after C1b-SNe's `Model.v` and
   `Completeness.v`, so that type formers are distinct and injective up
   to normal forms, with no inversion of type equality; (u4) soundness
