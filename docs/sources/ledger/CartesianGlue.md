@@ -173,15 +173,18 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLine.v` | written | C1c's `NbeKanLine.v` (but for `ckv`) and `OpenKan.v` (`kan_comp`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
 | `CartesianGlue/NbeKanLinePi.v` | written | C1c's `NbeKanLinePi.v` and `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
 | `CartesianGlue/NbeKanGlueOn.v` | written | C2's `OpenKanGlue.v` (`ocomp_com`, a Glue type on its cofibration along the line), read in the completeness model of `NbePer.v` |
-| `CartesianGlue/NbeKanFiber.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`, `kan_comp_hfiber`, `ocomp_contr_path`, `ocomp_contr_extend`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
+| `CartesianGlue/NbeKanFiber.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`, `kan_comp_hfiber`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
+| `CartesianGlue/NbeKanContr.v` | written | C2's `OpenFiber.v` (`ocomp_contr_path`, `ocomp_contr_extend`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
 | `CartesianGlue/NbeKanWglue.v` | written | C2's `NbeSemGlue.v` (`csem_glue`, at one pair of environments) and `OpenWeakGlue.v` (`ocomp_wglue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
-| `CartesianGlue/NbeLineStage.v` | written | C2's `NbeKanFiber.v` (`contr_tube_moves`, `cper_eval_dvar`) and `NbeNeUnglue.v` (`cper_shift_comp`) |
+| `CartesianGlue/NbeLineStage.v` | written | C2's `NbeKanContr.v` (`contr_tube_moves`, `cper_eval_dvar`) and `NbeNeUnglue.v` (`cper_shift_comp`) |
 | `CartesianGlue/NbeKanWtube.v` | written | C2's `OpenWeakGlue.v` (`ocomp_wglue`, its tube by `ocomp_on_split`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanWhcom.v` | written | C2's `OpenWeakGlue.v` (`ocomp_wglue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanWeak.v` | written | C2's `OpenWeakGlue.v` (`ocomp_wglue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanGlueUng.v` | written | C2's `NbeUnglueCross.v` (`cung_cross_on`) and `OpenWeakGlue.v` (`ocomp_on_unglue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeKanIcomPrem.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
+| `CartesianGlue/NbeLineInstance.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeKanIcomB.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
+| `CartesianGlue/NbeKanIcomTube.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeKanIcomFib.v` | written | C2's `OpenFiber.v` (`ocomp_glue_to_fiber`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanIcomW.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeKanIcomX.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |

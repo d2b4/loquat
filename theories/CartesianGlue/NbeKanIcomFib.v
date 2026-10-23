@@ -16,7 +16,7 @@
     p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomB, CartesianGlue.NbeKanWglue,
+    Dependencies: CartesianGlue.NbeKanIcomTube, CartesianGlue.NbeKanWglue,
     CartesianGlue.NbePlam, CartesianGlue.NbeSemSigma,
     CartesianGlue.NbeKanSigmaLaws, CartesianGlue.NbeKanFill,
     CartesianGlue.NbeBeta, CartesianGlue.NbeSemUnglue,
@@ -28,7 +28,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianGlue Require Export NbeKanIcomB.
+From Loquat.CartesianGlue Require Export NbeKanIcomTube.
 From Loquat.CartesianGlue Require Import NbeKanWglue NbePlam NbeSemSigma NbeKanSigmaLaws NbeKanFill
   NbeBeta NbeSemUnglue NbeNeUnglue NbeGlueEval NbeSubst ComGlue SyntaxLaws.
 Import ListNotations.

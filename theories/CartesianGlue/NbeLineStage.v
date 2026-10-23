@@ -6,13 +6,13 @@
     read at the later stage, and an evaluation at the stage [s ∘ σ]
     read at [σ], then [s].
 
-    Source: Written here, following C2's NbeKanFiber.v
+    Source: Written here, following C2's NbeKanContr.v
     ([contr_tube_moves], [cper_eval_dvar]) and NbeNeUnglue.v
     ([cper_shift_comp]), for the tube of weak glue (NbeKanWtube.v)
     and weak glue (NbeKanWeak.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanFiber, CartesianGlue.NbeSemPath,
+    Dependencies: CartesianGlue.NbeKanContr, CartesianGlue.NbeSemPath,
     CartesianGlue.NbeSemSigma, CartesianGlue.NbeSubst,
     CartesianGlue.NbePerShiftGlue, CartesianInterval.InstanceLaws,
     CartesianInterval.Decision, Stdlib.
@@ -21,7 +21,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianGlue Require Export NbeKanFiber.
+From Loquat.CartesianGlue Require Export NbeKanContr.
 From Loquat.CartesianGlue Require Import NbeSemPath NbeSemSigma NbeSubst NbePerShiftGlue.
 Import ListNotations.
 

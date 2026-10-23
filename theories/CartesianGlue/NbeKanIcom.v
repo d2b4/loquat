@@ -15,14 +15,14 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanIcomX, CartesianGlue.NbeKanWeak,
-    CartesianGlue.NbeKanFiber, CartesianGlue.NbeSubst,
+    CartesianGlue.NbeKanContr, CartesianGlue.NbeSubst,
     CartesianGlue.ComGlue, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianGlue Require Export NbeKanIcomX.
-From Loquat.CartesianGlue Require Import NbeKanWeak NbeKanFiber NbeSubst ComGlue.
+From Loquat.CartesianGlue Require Import NbeKanWeak NbeKanContr NbeSubst ComGlue.
 Import ListNotations.
 
 (** * The incoherent composition *)
