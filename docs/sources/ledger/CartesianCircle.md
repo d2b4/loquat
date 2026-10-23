@@ -172,3 +172,11 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanLinePi.v` | written | C2's `NbeKanLinePi.v` |
 | `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at `dvar`; C3's `NbeComRead.v` |
 | `CartesianCircle/NbeKanS1.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeKanS1Read.v`; C3's `NbeKanBool.v`, its induction on the right side |
+| `CartesianCircle/NbeKanGlueOn.v` | written | C2's `NbeKanGlueOn.v` |
+| `CartesianCircle/NbeKanFiber.v` | written | C2's `NbeKanFiber.v` |
+| `CartesianCircle/NbeKanWglue.v` | written | C2's `NbeKanWglue.v` |
+| `CartesianCircle/NbeKanContr.v` | written | C2's `NbeKanContr.v` |
+| `CartesianCircle/NbeLineStage.v` | written | C2's `NbeLineStage.v` |
+| `CartesianCircle/NbeKanWtube.v` | written | C2's `NbeKanWtube.v` |
+| `CartesianCircle/NbeKanWhcom.v` | written | C2's `NbeKanWhcom.v` |
+| `CartesianCircle/NbeKanWeak.v` | written | C2's `NbeKanWeak.v` |

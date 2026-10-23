@@ -93,7 +93,20 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     direction (`NbeKanS1Read.v`, `NbeKanS1.v`), landed, without induction on `cs1`,
     since the premises of composition relate the tubes and bases at
     every stage; (d3f3) at Glue types (C2's (d3f4),
-    `NbeKanGlueOn.v` to `NbeKanGlue.v`); (d3f4) at every line, with
+    `NbeKanGlueOn.v` to `NbeKanGlue.v`), split after C2's (d3f4a) to
+    (d3f4d3): (d3f3a) a Glue type on its cofibration, fiber types,
+    contractions, glue and weak glue (C2's (d3f4a) to (d3f4c):
+    `NbeKanGlueOn.v`, `NbeKanFiber.v`, `NbeKanWglue.v`,
+    `NbeKanContr.v`, `NbeLineStage.v`, `NbeKanWtube.v`,
+    `NbeKanWhcom.v`, `NbeKanWeak.v`), landed, each C2's file unchanged; (d3f3b) the incoherent
+    composition (C2's (d3f4d1) to (d3f4d2): `NbeKanGlueUng.v`,
+    `NbeKanIcomPrem.v`, `NbeLineInstance.v`, `NbeKanIcomB.v`,
+    `NbeKanIcomTube.v`, `NbeKanIcomFib.v`, `NbeKanIcomW.v`,
+    `NbeKanIcomX.v`, `NbeKanIcom.v`); (d3f3c) the aligned composition
+    and the predicate at Glue types (C2's (d3f4d3):
+    `NbeKanIcomAlign.v`, `NbeKanAlignTube.v`, `NbeKanAlign.v`,
+    `NbeKanExt.v`, `NbeKanGlue.v`, with C2's `ModelComPath.v`'s
+    `csubst_cshift` restated there); (d3f4) at every line, with
     the circle's case, and the rules of composition (C2's (d3f5),
     `NbeFiberEq.v` to `NbeSemCom.v`).
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
