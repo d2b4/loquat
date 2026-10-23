@@ -856,6 +856,10 @@ Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_glue_face.
 Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_glue.
 Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_unglue.
 
+From Loquat.CartesianGlue Require GluingGlueType.
+
+Print Assumptions Loquat.CartesianGlue.GluingGlueType.glued_W_glue.
+
 From Loquat.CartesianGlue Require GluingSubst.
 
 Print Assumptions Loquat.CartesianGlue.GluingSim.rglued_sim.
