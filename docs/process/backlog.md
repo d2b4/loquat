@@ -1409,3 +1409,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Next, (d5b): the decision of type equality by `Injectivity.v`'s
   `ty_eq_inv`, face by face at Glue types, given a decision of term
   equality; or first (d6), which (d5b) waits on for its terms.
+- 2026-10-23: C2's Dec part (d5b1) landed: equality under cofibration
+  hypotheses from the instances at the faces, and deciders under
+  hypotheses from deciders under none (`FaceDecision.v`, audited).
+  Next, (d5b2): the decision of type equality by `ty_eq_inv`, by
+  recursion on the types, given a decider of term equality.

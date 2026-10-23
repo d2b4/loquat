@@ -717,6 +717,13 @@ From Loquat.CartesianGlue Require Consistency.
 
 Print Assumptions Loquat.CartesianGlue.Consistency.consistency.
 
+From Loquat.CartesianGlue Require FaceDecision.
+
+Print Assumptions Loquat.CartesianGlue.FaceDecision.tm_eq_on_faces.
+Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_on_faces.
+Print Assumptions Loquat.CartesianGlue.FaceDecision.tm_eq_hyp_dec.
+Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_hyp_dec.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
