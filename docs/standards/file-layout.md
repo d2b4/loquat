@@ -58,6 +58,12 @@ one system. A new system gets a directory, a row in the import table in
 `audit/DependentDec.v` for the dependent ladder, or `audit/Cubical.v`
 for the cubical branch).
 
+**Each file has a ledger row.** A `.v` file under `theories/` is
+named, as `` `<System>/<File>.v` ``, in a row of its system's file under
+`docs/sources/ledger/`, which records where it came from;
+`scripts/check_standards.py` fails on a file that no ledger file names
+(added 2026-10-22, after a review found two files without rows).
+
 **No trailing whitespace, no tabs.** The script checks both.
 
 The script checks that the header fields are present and that the

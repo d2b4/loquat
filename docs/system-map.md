@@ -653,18 +653,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's `Normalization.v` and `NormalTrees.v` (`theories/CartesianGlue/`,
-  added by 24cf3a4) have no row in `docs/sources/ledger/CartesianGlue.md`,
-  which `AGENTS.md` asks of every `.v` file; they are the only files
-  under `theories/` without one. `scripts/check_standards.py` does not
-  compare the files with the ledger, so a missing row passes
-  `make verify`. Fixing it makes the ledger a complete record of where
-  each file came from, which reviews and the license gate read; nothing
-  builds on the rows, so waiting costs only more files that may be
-  missed. The fix: add the two rows, citing what the files' headers
-  cite, and add to `check_standards.py` a check that each `.v` file
-  under `theories/` is named in some file under `docs/sources/ledger/`,
-  in one batch.
 - C4's Norm is recorded as waiting on the owner: the backlog's "design
   question for C4's Norm part (n3b)" (2026-10-22) says (n3b) and the
   parts after it wait on the owner's answer, and the C4 row's notes say

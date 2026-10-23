@@ -280,6 +280,20 @@ class Checker:
                     self.report(f"NOTICE names docs/sources/licenses/{m.group(1)}, "
                                 "which is missing")
 
+    # Ledger rows (file-layout.md): each file under theories/ is named,
+    # as `<System>/<File>.v` in backquotes, in some file under
+    # docs/sources/ledger/.
+    def check_ledger(self, vfiles):
+        named = set()
+        for d, _, files in os.walk(self.path(os.path.join("docs", "sources", "ledger"))):
+            for name in files:
+                for line in read_lines(os.path.join(d, name))[0]:
+                    named.update(re.findall(r"`([^`]+\.v)`", line))
+        for f in vfiles:
+            parts = f.split(os.sep)
+            if parts[0] == "theories" and "/".join(parts[1:]) not in named:
+                self.report(f"{f} has no row in docs/sources/ledger/")
+
     # Duplicates (systems-and-layers.md): a declaration name defined in
     # two files of one directory, or two files of theories/ identical
     # apart from their headers and imports, fails unless the exceptions
@@ -380,6 +394,7 @@ def run(root, system_imports=SYSTEM_IMPORTS):
                        and os.path.isdir(checker.path(os.path.join("theories", d))))
     checker.check_imports(systems)
     checker.check_notices()
+    checker.check_ledger(vfiles)
     checker.check_duplicates(systems, bodies)
     if checker.ok:
         print(f"standards: {len(vfiles)} files checked, no violations")
