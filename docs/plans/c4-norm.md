@@ -31,7 +31,11 @@ fragment, which has no Kan composition and no Glue types.
   as C2's `NormalTrees.v`.
 
 C4's Dec then follows as C2's does. Each part restates C2's files of
-the same part, so each starts once C2's has landed.
+the same part with the circle as C3's Dec restates them
+([c3-dec.md](c3-dec.md)), so each starts once C3's part of the same
+number has landed (decision of 2026-10-23 on the order): (n3b) after
+C3's (d1), (n3c) after its (d2), (n3d) after its (d3) and (d4), and
+(n4) after its (d6).
 
 ## Open
 

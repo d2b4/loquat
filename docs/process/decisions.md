@@ -18,6 +18,21 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on the
+  order of the work after C2's Dec, whose last part landed. Options:
+  (a) C4's Norm, part (n3b) of [c4-norm.md](../plans/c4-norm.md),
+  first, since C5 waits on it; (b) C3's Dec first, C3 being the first
+  unfinished row in map order (rule 4 of `selecting-work.md`), whose
+  Cons by route (ii) waits on it. Chosen: (b). C4's domain has the
+  circle, and evaluating `s1ind` on a stuck composition in the circle
+  is new: no row has decided the circle's equality yet. C3's part (d1)
+  meets it without the universes, and C4's (n3b) then restates C3's
+  domain with codes, as each part of C4's Norm restates C2's. So (b)
+  is not only restatement deferred by rule 2: C4's Norm needs its
+  first part. Cost of reversing: none until (d1) lands; afterwards the
+  order of batches only, since C4's (n3b) would restate C3's (d1)
+  either way. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on the
   certificate of C2's checker, found building (d8c) of
   [c2-dec.md](../plans/c2-dec.md). LibCert's `PropDeciders` decides
   conversion on all its inputs and takes a fragment of types and terms

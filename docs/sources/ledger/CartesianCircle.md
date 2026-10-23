@@ -83,3 +83,5 @@ published version). No code is adapted.
 | `CartesianCircle/OpenFundamental.v` | written | C2's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), proof (p. 28) |
 | `CartesianCircle/Normalization.v` | written | C2's `Normalization.v`; Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42 (p. 12) |
 | `CartesianCircle/NormalTrees.v` | written | C2's `NormalTrees.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/Domain.v` | written | C2's `Domain.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/Evaluation.v` | written | C2's `Evaluation.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) for the reification of `fhcom`, Fig. 11 (p. 21) for `ind_S1` |

@@ -1,0 +1,46 @@
+# Plan: C3's Dec
+
+The parts of C3's Dec (`CartesianCircle/`), written 2026-10-23 with
+the decision of that date on the order of the work after C2's Dec
+([decisions.md](../process/decisions.md)). Delete this file in the
+batch that lands its last part. Each part leaves `make verify` green
+and may split further; the parts landed are in
+`git log -- theories/CartesianCircle`.
+
+## Route
+
+C2's route (`git show bd7aa07:docs/plans/c2-dec.md` keeps its plan,
+and `git log -- theories/CartesianGlue` its parts (d1) to (d8d)), with
+the circle after Sterling and Angiuli (arXiv 2101.11479v2, Figs. 10
+and 11, p. 21): `base` and `loop` at a dimension are normal forms, a
+composition in the circle between distinct dimensions and off its
+cofibration is a value holding its tube and base, as their `fhcom`,
+and `s1ind` on it evaluates `s1ind_com`, as their `ind_S1` on `fhcom`.
+C3's Cons then follows by route (ii) of the decision of 2026-10-22 on
+C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
+
+## Parts
+
+- (d1) The domain and evaluation, readback and the normalization
+  function by fuel (`Domain.v`, `Evaluation.v`), landed.
+- (d2) The laws of evaluation under renaming, stages and similarity,
+  after C2's part (d2) (`Fuel.v`, `EvalRen.v`, `EvalStage.v`,
+  `EvalStageExt.v`, `EvalSimilar.v` and the laws of readings they
+  rest on), with the cases of the circle: `RHcom`'s tube and base
+  renamed and shifted as values, and `s1ind` on it as evaluation of
+  `s1ind_com` at the identity stage.
+- (d3) The completeness model, after C2's `NbePer*.v`, `NbeKan*.v` and
+  `NbeSem*.v`, with a clause at the circle relating `base`, `loop` at
+  a dimension, neutrals and stuck compositions, by induction as C3's
+  computability at the circle is (`OpenComputability.v`).
+- (d4) Its fundamental lemma, with `s1ind` by induction on the clause
+  at the circle; completeness of readback. C3's Cons follows here.
+- (d5) to (d8) As C2's: readback's comparison of parts, gluing for
+  soundness, the decision of equality of plain terms and types, and
+  the checker with its certificate.
+
+## Open
+
+- Whether (d2)'s similarity of readings needs `RHcom`'s tube related
+  at every stage or only at the faces of its cofibration, which is all
+  readback reads.
