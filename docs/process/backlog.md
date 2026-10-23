@@ -684,8 +684,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   holds (`NbeKanIcomPrem.v`, `NbeKanIcomB.v`), landed 2026-10-23,
   taking `ckan_at` at `B` at the one stage, which (d3f4d2b) supplies
   at every later stage as `cper_wglue` takes it, and the lines of `B`
-  equal as hypotheses (finding below), and (d3f4d2b) the fiber's extension and the incoherent
-  composition, by `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  equal as hypotheses (finding below), and (d3f4d2b) the fiber's
+  extension and the incoherent composition, by `cper_wglue`
+  (`NbeKanIcom.v`), split 2026-10-23 into (d3f4d2b1) an element of a
+  fiber from its parts, the converse of `cper_hfiber_parts`, and
+  `glue_to_fiber` related where the cofibration holds
+  (`NbeKanIcomFib.v`), landed 2026-10-23, and (d3f4d2b2) the fiber's
+  extension and the incoherent composition, by `cper_contr_extend` and
+  `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
   and the case at two Glue types off their cofibrations
   (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
