@@ -741,6 +741,28 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   judgments at every substitution of dimensions, if `cteq` at Σ, Π and
   path types gives them. Neither is tried yet; `NbeKanLine.v` and
   `NbeKanLinePi.v` do not use `ckv`.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question above, found building C2's Dec part
+  (d3f5d). Chosen: (a), as `NbeKanValid.v`'s `ckv`: the right side read
+  by `ty_head_at φ`, a left Glue type that `φ` puts on its cofibration
+  valid as its `T`, two off it valid by their cofibrations
+  interderivable under `φ`, `T` under `a :: φ`, `B` under `φ` and the
+  equivalences equal under `a :: φ` at every substitution of
+  dimensions. Why: (b) would get the family of Π or Σ valid in the
+  context extended by its domain from the semantic equality of the Π
+  or Σ types, which relates `B[u/x]` under `ρ` to `B` under `u` consed
+  to `ρ`, the substitution lemma of evaluation that the semantic
+  judgments avoid (NbeSubst.v); (a) keeps the components structural,
+  and its laws in `φ` came at C1c's size, the validity of a pair
+  depending on its right side only through its head and its semantic
+  equality. Its known costs are later: `TE_split` in the fundamental
+  lemma, where the head under `a :: φ` may differ from that under `φ`,
+  and closure under substitutions of dimensions, where an off pair
+  becomes an on pair (`ckv_le`, `ckv_glue_on_r`). Reversing it costs
+  `NbeKanValid.v` and the parts built on it; it stops being cheap once
+  (d3f5f), the predicate at every valid line, builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
 - 2026-10-22: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on Kan composition at Glue types in C2's evaluation, found
@@ -1044,7 +1066,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   and the types at `r'` equal at every pair reached, for (d3f5e) to
   supply from the line's validity); (d3f5d) C2's
   `ckv` with clauses at Glue types, deciding the design question of
-  2026-10-22, and its laws; (d3f5e) the case of `ckan_line` at Glue
+  2026-10-22, and its laws, split 2026-10-23 into (d3f5d1) the
+  definition and the laws that keep `φ` and the dimensions
+  (`NbeKanValid.v`: `ckv_head_r`, `ckv_le`, `ckv_l`, `ckv_eq`), landed
+  2026-10-23, and (d3f5d2) `ckv` closed under substitutions of
+  dimensions (where an off pair can become an on pair, by `ckv_le` and
+  `ckv_glue_on_r`), of terms, weakening and context conversion, after
+  C1c's `NbeKanLineAll.v` and `NbeValidSubst.v`; (d3f5e) the case of `ckan_line` at Glue
   lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
   `NbeSemComTypes.v`). Each may split further.
