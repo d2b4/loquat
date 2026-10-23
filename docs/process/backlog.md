@@ -1177,11 +1177,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   batch builds on the cell. Decided under the reversible-decision
   rule; the owner may overturn it.
 - 2026-10-23: check the published version of the C6 candidate's
-  reference. The relayed owner request gave, from memory, Cavallo and
-  Harper's work on higher inductive types in cubical computational type
-  theory; the map cites the arXiv paper found, arXiv 1801.01568v3, by
-  its abstract only, and its POPL 2019 version, "Higher inductive types
-  in cubical computational type theory", is from memory and unread.
+  reference. arXiv 1801.01568v3 has now been read at the locators the
+  map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)
+  lists "Higher inductive types in cubical computational type theory",
+  PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
+  publication of its Part II. That published version is not in the
+  library and is unread.
 - 2026-10-23: plan, C2's Dec part (d4), the fundamental lemma of the
   completeness model and completeness of readback up to the
   placeholders, after C1c's `NbeValid.v`, `NbeFundMotive.v`,
@@ -1226,3 +1227,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   read it; it stops being cheap once (d4f), the fundamental lemma,
   builds on it. Decided under the reversible-decision rule; the owner
   may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  scope of the experiment "Swan's identity type in Cartesian cubical
+  type theory", following an owner request relayed by another session
+  that the related literature be cited (`docs/literature.md`). Angiuli
+  et al. (MSCS 2021, §2.16, pp. 453–454) already adapt Swan's
+  construction to Cartesian cubes. That section adds three cofibration
+  rules: interprovable cofibrations are equal, and two that close
+  cofibrations under conjunction. C1a's cofibrations have equality,
+  disjunction and ∀ but no conjunction. Options: (a) keep the question
+  as written; (b) start from §2.16 and ask whether C1a's cofibrations
+  can take those three rules, and at what cost to C1a's decision of
+  entailment. Chosen: (b), since the construction is known to apply
+  given the rules, so the open part is the rules. The suggestion came
+  from the relaying session. Reversing it costs one line of the map;
+  it stops being cheap once the experiment starts. Decided under the
+  reversible-decision rule; the owner may overturn it.

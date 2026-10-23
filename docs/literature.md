@@ -132,3 +132,68 @@ only.
   Types: A Mechanised Proof of Subject Reduction", ECOOP 2025,
   doi:10.4230/LIPIcs.ECOOP.2025.31. Subject reduction for asynchronous
   multiparty session types, mechanized in Coq.
+
+## Cubical type theory, toward C5 and C6
+
+- **Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata**,
+  "Syntax and models of Cartesian cubical type theory", MSCS 31 (2021),
+  doi:10.1017/S0960129521000347, published version. The base of map
+  section 7. Beyond C1 to C4 it gives strict natural numbers (§2.14,
+  p. 451), suspensions (§2.15, p. 452), and identity types with J
+  judgmental on `refl`, after Swan and Cohen et al. (§2.16,
+  pp. 453–454). That section alone adds three cofibration rules:
+  interprovable cofibrations are equal, and two that close cofibrations
+  under conjunction. Its Agda formalization postulates them (p. 456).
+- **Swan**, "Identity Types in Algebraic Model Structures and Cubical
+  Sets", arXiv 1808.00915v1. Identity types whose J computes
+  definitionally, from a functorial choice of very good path objects
+  (abstract and §1), in algebraic model structures and in cubical set
+  models. It assumes cofibrations closed under finite union and
+  containing both endpoint inclusions (p. 20). C5's identity type and
+  its experiment start here.
+- **Cohen, Coquand, Huber and Mörtberg**, "Cubical Type Theory: a
+  constructive interpretation of the univalence axiom", arXiv
+  1611.02108v1. The De Morgan cubical type theory, whose identity
+  types follow Swan's idea (§9.1, p. 24 of the PDF), beside C5's
+  Cartesian ones.
+- **Swan**, "Separating Path and Identity Types in Presheaf Models of
+  Univalent Type Theory", arXiv 1808.00920v3. Its Theorem 5.3 (p. 15)
+  works with excluded middle in the metatheory, over presheaf
+  assemblies on either of two pca's. It shows that no such category
+  has all four of: cofibrations and an interval meeting the paper's
+  general conditions, a univalent universe containing ℕ and closed
+  under propositional truncation, a connected interval, and path types
+  that are identity types. A reason for C5 to build its identity type
+  apart from its path types.
+- **Cavallo and Harper**, "Computational Higher Type Theory IV:
+  Inductive Types", arXiv 1801.01568v3, 18 July 2018. A schema of
+  indexed cubical inductive types (§3, p. 7), in a computational
+  semantics over Cartesian cubes. Its examples include the torus
+  (§7.2, p. 33), higher truncations (§7.4, p. 35), localization (§7.5,
+  p. 35), and identity types as an indexed inductive family (§7.6,
+  p. 36). The reference for C6, and another route to C5's identity
+  type. Cavallo's thesis lists the published paper, "Higher inductive
+  types in cubical computational type theory", PACMPL 3, POPL 2019,
+  1:1–1:27, doi:10.1145/3290314, as its Part II's results; that
+  version is unread.
+- **Cavallo**, "Higher Inductive Types and Internal Parametricity for
+  Cubical Type Theory", PhD thesis, Carnegie Mellon University,
+  CMU-CS-21-100, February 2021. Part II (from p. 83) restates the
+  schema for cubical type theory, allowing dependency and path types
+  in recursive arguments. Its case studies are quotients and pushouts
+  (§5.1, p. 95), truncations (§5.2, p. 102) and identity types (§5.3,
+  p. 106), and general higher inductive types follow in Chapter 6
+  (p. 111). The pages are the thesis's own, twelve less than the PDF's.
+- **Coquand, Huber and Mörtberg**, "On Higher Inductive Types in
+  Cubical Type Theory", arXiv 1802.01170v2. The De Morgan route to
+  higher inductive types, beside C6's Cartesian one. It gives their
+  semantics in cubical sets (§2, p. 3), with universes (§2.5, p. 8),
+  and syntax for spheres, the torus, suspensions, propositional
+  truncations and pushouts (§3.3, pp. 13–17).
+- **Angiuli**, "Computational Semantics of Cartesian Cubical Type
+  Theory", PhD thesis, Carnegie Mellon University, CMU-CS-19-127,
+  September 2019. A computational semantics of Cartesian cubical type
+  theory. Its Chapter 4 treats exact equality types (§4.4.4, p. 109),
+  natural numbers (§4.4.7, p. 112), the circle (§4.4.8, p. 114) and
+  universes (§4.4.12, p. 139). The pages are the thesis's own, eight
+  less than the PDF's.

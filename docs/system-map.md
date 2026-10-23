@@ -516,27 +516,30 @@ batch adapts code.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
-- C5 adds D5's other type formers to C4, and Swan's identity type
-  (arXiv 1808.00915) so that J computes judgmentally (owner request of
-  2026-10-23, relayed). It is the target of a translation of D4 and D5
-  into the cubical branch, the route the owner leans toward for D5's
-  consistency: it covers univalence, not propositional resizing, which
-  no constructive cubical model is known to validate (Uemura, arXiv
-  1803.06649v3). Natural numbers and sums take composition as a formal
-  constructor, as C1 treats `com` at `bool` and C3 at the circle. It
-  starts after C4's Norm, Dec and Cons, and the experiment "Swan's
-  identity type in Cartesian cubical type theory" runs before its
-  Spec. Swan assumes cofibrations closed under finite union and
-  containing both endpoint inclusions (arXiv 1808.00915v1, p. 20);
-  Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat the
-  De Morgan theory.
+- C5 adds D5's other type formers to C4, and an identity type whose J
+  computes judgmentally, Swan's (arXiv 1808.00915v1) as Angiuli et al.
+  adapt it to Cartesian cubes (MSCS 2021, §2.16, pp. 453–454) (owner
+  request of 2026-10-23, relayed). It is the target of a translation of
+  D4 and D5 into the cubical branch, the route the owner leans toward
+  for D5's consistency: it covers univalence, not propositional
+  resizing, which no constructive cubical model is known to validate
+  (Uemura, arXiv 1803.06649v3). Natural numbers and sums take
+  composition as a formal constructor, as C1 treats `com` at `bool` and
+  C3 at the circle. It starts after C4's Norm, Dec and Cons, and the
+  experiment on Swan's identity type runs before its Spec. Other
+  routes: an indexed inductive family (arXiv 1801.01568v3, §7.6, p. 36;
+  Cavallo, CMU-CS-21-100, §5.3, p. 106); path types cannot be identity
+  types in some univalent models (Swan, arXiv 1808.00920v3, Theorem
+  5.3, p. 15). `docs/literature.md` describes these works.
 - Later candidate, C6: higher inductive types beyond the circle
   (propositional truncation, set quotients, pushouts and suspensions),
   preferably by one schema rather than one row each, as Cavallo and
-  Harper's general schema of indexed cubical inductive types, whose
-  instances include pushouts and truncations (arXiv 1801.01568v3,
-  abstract). Owner request of 2026-10-23, relayed by another session;
-  a candidate, not a row.
+  Harper's schema of indexed cubical inductive types (arXiv
+  1801.01568v3, §3, p. 7, with examples in §7), restated for cubical
+  type theory in Cavallo's thesis (CMU-CS-21-100, Part II, Chapter 6,
+  p. 111). Coquand, Huber and Mörtberg take the De Morgan route (arXiv
+  1802.01170v2, §3.3, pp. 13–17). Owner request of 2026-10-23, relayed
+  by another session; a candidate, not a row.
 - A search on 2026-10-19 found these related results: Coquand, Huber
   and Sattler's homotopy canonicity (arXiv 1902.06572, LMCS 2022); a
   mechanization of synthetic Tait computability in Istari by Li, Yao
@@ -677,7 +680,13 @@ runs before the work that depends on it
   Informs how C5's identity type is built: by Swan's construction if
   it applies, otherwise by another, before C5's Spec. It starts only
   after C4's Norm, Dec and Cons, as C5 does. Owner request of
-  2026-10-23, relayed by another session.
+  2026-10-23, relayed by another session. Angiuli et al. already adapt
+  the construction to Cartesian cubes (MSCS 2021, §2.16, pp. 453–454),
+  adding for that section three cofibration rules: interprovable
+  cofibrations are equal, and two that close cofibrations under
+  conjunction, which C1a's cofibrations lack. So the experiment starts
+  from §2.16 and asks whether C1a's cofibrations can take those rules
+  (decided 2026-10-23, backlog).
 
 ## Coherence defects
 
