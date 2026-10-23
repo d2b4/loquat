@@ -1272,3 +1272,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   types with equivalent cofibrations (`NbeKanLineCong.v`).
   `ic_kan_line` now takes its parts' semantic equalities. Next, (d4d):
   `E_com` and `E_com_glue` from the pair's predicate.
+- 2026-10-23: C2's Dec part (d4d) split: (d4d1), landed 2026-10-23,
+  the congruence `E_com` (`NbeSemCom.v`'s `csem_com_cong`) at two
+  lines related by `csv` and `ckanv`, the motive of an equality of
+  types, with `csem_com_at` reading the lines' semantic equality and
+  Kan predicate at the stage, so that `T_com`, `E_com_refl` and
+  `E_com_tube` keep `ckv`; (d4d2) `E_com_glue`, by `NbeKanGlue.v`'s
+  `gk_left` with the hypotheses of `NbeKanLineGlueAll.v`'s
+  `ckan_line_glue`, given the parts of the Glue line valid. Then (d4e)
+  the motives, (d4f) the fundamental lemma, (d4g) completeness.
