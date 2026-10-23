@@ -200,15 +200,6 @@ Strengthening `cteq`'s Glue clause later can lift the hypothesis. The
 hypotheses of plainness stay cheap to reverse until (d7) states the
 cell.
 
-## Open
-
-- From the plan of 2026-10-22: whether (d6) can relate the parts under
-  the cofibration by their instances at its faces alone, which
-  Sterling and Angiuli's partial normal forms suggest (arXiv
-  2101.11479v2, Fig. 7, p. 9) and C1c's `FaceDecision.v` does for
-  equality. C2's `FaceDecision.v` (d5b1) gives equality under
-  cofibration hypotheses from the instances at the faces.
-
 ## Waiting on this plan
 
 C3's Cons and Dec follow C2's routes (decisions of 2026-10-22 on C2's
