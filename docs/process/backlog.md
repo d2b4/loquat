@@ -507,11 +507,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   2026-10-22 into (u4a) readback stable in its fuel above the depth of
   its readings (`Fuel.v`), landed 2026-10-22; (u4b) the normal forms of
   path types, the universe and decodings in terms of their parts
-  (`NormLaws.v`); (u4c) computability predicates by recursion on the
+  (`NormLaws.v`, `NormDecode.v`), landed 2026-10-23 after the revival;
+  (u4c) computability predicates by recursion on the
   reading of the type, at its normal type (`Computability.v`); (u4d)
   their fundamental lemma, soundness, Norm, Dec and injectivity
-  (`Soundness.v`, `Decision.v`), not built, since the experiment
-  stopped at its budget after (u4a) (entry below); (u5) the note, landed
+  (`Soundness.v`, `Decision.v`), not built when the experiment stopped
+  at its budget after (u4a) (entry below), and revived 2026-10-23; (u5) the note, landed
   2026-10-22 as the experiment's record
   `docs/experiments/cubical-universe-injectivity.md`. The route under
   test: injectivity comes from a model in which codes decode by
@@ -947,3 +948,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   with six batches counted from its revival on 2026-10-23, enough for
   (u4b) to (u4d) and an updated note; it is taken under
   selecting-work item 2.
+- 2026-10-23: finding, C4-SNe, part (u4b) of the experiment
+  "Injectivity under a cubical universe". The normal type of `TEl a`
+  is the decoding of the normal form of `a` at the universe only on
+  readings in which no code decodes to the universe and no neutral
+  term is a code (`NormDecode.v`'s `rnu`), since `readback_code` sends
+  `RTU` and a stray code to `abort`; evaluation produces only such
+  readings, so `normty_El` holds unconditionally.
