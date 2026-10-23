@@ -226,12 +226,13 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Uniqueness.v` | written | none: C1c's readback writes typed normal forms, so needs no uniqueness up to erasure |
 | `CartesianGlue/Gluing.v` | written | C1c's `Gluing.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/GluingConv.v` | written | C1c's `GluingConv.v`, its two theorems one by induction on the sizes of shapes; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
-| `CartesianGlue/GluingRenaming.v` | written | C1c's `GluingRenaming.v`, with representatives renamed at `bool` and the `unglue` renamed off a Glue type's cofibration; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through it |
+| `CartesianGlue/GluingRenaming.v` | written | C1c's `GluingRenaming.v`, with normal forms renamed at `bool` and the `unglue` renamed off a Glue type's cofibration; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through it |
 | `CartesianGlue/GluingTypes.v` | written | C1c's `GluingTypes.v` up to its parts, with a clause at Glue types: cofibrations entailing each other at the stage, the bases glued, and, where the cofibration holds, the parts and the equivalence's function glued; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/GluingTypeParts.v` | written | C1c's `GluingTypes.v`, its parts of glued types, with the cofibrations, base, part and equivalence of glued Glue types; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/NfOf.v` | written | C1c's normal forms (`NormalForms.v`), here a relation to the terms they are normal forms of; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, for a Glue type's part as a partial normal form |
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |
+| `CartesianGlue/NfOfRen.v` | written | C2's `Renaming.v`, for the relation of `NfOf.v` |
 | `CartesianGlue/SysFaces.v` | written | C2's `FaceDecision.v`, at a system's faces |
 | `CartesianGlue/NfOfUnique.v` | written | C2's `Uniqueness.v`, with systems related at the faces' instances |
 | `CartesianGlue/Plain.v` | written | No source treats the restriction; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Fig. 7, p. 9, for normal Glue types with partial elements |

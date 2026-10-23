@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6c1), (d6c2), (d6c3a) and (d6c3b) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a) and (d6c3b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -30,24 +30,20 @@ judgmental equality (`Uniqueness.v`, (d6b3)), and normal forms as a
 relation to the terms they are normal forms of, unique up to
 judgmental equality (`NfOf.v`, `NfOfInv.v`, `NfOfCtx.v`, `SysFaces.v`,
 `NfOfUnique.v`, (d6b4); decision of 2026-10-23, "normal forms as a
-relation").
+relation"), closed under renaming (`NfOfRen.v`), and the gluing's
+clause at `bool` restated by it ((d6b5)). `Representatives.v` and
+`Uniqueness.v` stay, audited but no longer on the route, since removing
+headline theorems is the owner's (rule 4 of `selecting-work.md`).
 
 ## Parts left
 
-- (d6b5) The gluing's clause at `bool` (`Gluing.v`) and the laws built
-  on it (`GluingConv.v`, `GluingRenaming.v`) by the relation of
-  (d6b4): a term glued to a value when it is related to a normal form
-  of its reading, instead of equal to a representative.
-  `Representatives.v` and `Uniqueness.v` stay, since removing them
-  would remove audited headline theorems, which rule 4 of
-  `selecting-work.md` leaves to the owner.
 - (d6c) Gluing for soundness, after C1c's `Gluing*.v` and in the order
-  of its commits, relating a term to a representative of its reading,
-  neutrals carrying their types. Soundness relates `glue a` to
+  of its commits, relating a term to its reading through the relation
+  of (d6b4), neutrals carrying their types. Soundness relates `glue a` to
   `glue (ccanon a)` by `faces_sound` and `faces_cover` (decision of
   2026-10-22 on how readback writes a Glue type's cofibration). Split:
   - (d6c1) the relation (`Gluing.v`), landed: at `bool` through a
-    representative, at a Glue type by the type at the stage, as its
+    normal form the term is related to (since (d6b5)), at a Glue type by the type at the stage, as its
     `T` on its cofibration and by its `unglue` at `B` off it;
   - (d6c2) closure under judgmental equality and conversion (C1c's
     `GluingConv.v`), landed: one theorem, with a shape on each side;
@@ -58,7 +54,7 @@ relation").
     - (d6c3b) glued types (`GluingTypes.v`, `GluingTypeParts.v`), landed. At a Glue type, the
       syntactic cofibration and the closure's at the stage entail each
       other, which reflection off the cofibration needs for `E_unglue`
-      to its representative `unglue (ccanon a) f r`; the bases are
+      to `unglue (ccanon a) f r`; the bases are
       glued; and where the cofibration holds, the parts are glued and
       the equivalence's function is glued to its value, which
       reification of an `unglue` needs at the stages where its reading
@@ -82,8 +78,7 @@ relation").
     `GluingComPath.v`, `GluingComPi.v`, `GluingComSigma.v`, and
     `E_com_glue`);
   - (d6c8) the glued fundamental lemma, for plain terms, and
-    soundness: each plain term equal to a representative of its
-    reading (C1c's `GluingFundamental.v`).
+    soundness: each plain term related to its reading (C1c's `GluingFundamental.v`).
 - (d7) The decision of equality of plain terms, after C1c's
   `Decision.v` and `FaceDecision.v`; `TypeDecision.v`'s `ty_eq_dec_of`
   then takes a decider restricted to plain terms. The Dec cell is then

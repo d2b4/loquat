@@ -3,8 +3,9 @@
     evaluation (Domain.v), toward the soundness of normalization by
     evaluation. Readback writes placeholders for the parts of Glue
     types (Evaluation.v), so a term is glued to a reading at [bool] when
-    the reading is out of fuel or a normal form that is the erasure of a
-    representative (Representatives.v) judgmentally equal to the term.
+    the reading is out of fuel or a normal form the term is related to
+    (NfOf.v), whose systems relate the term's instances at the faces of
+    a Glue type's cofibration to the readings there.
     At Π, Σ and path types the clauses are C1c's. At a Glue type the
     relation reads the type at the stage: where its cofibration holds
     the term is glued as an element of its [T], which the type equals
@@ -13,14 +14,16 @@
     the later stages where it holds, so a value, glued at every stage,
     carries them. The relation is closed under definedness,
     substitution of dimensions, and it holds of the reading out of
-    fuel. Part (d6c1) of C2's Dec (docs/plans/c2-dec.md).
+    fuel. Part (d6c1) of C2's Dec (docs/plans/c2-dec.md), its clause at
+    [bool] revised in (d6b5).
 
     Source: Written here, following C1c's Gluing.v (CartesianPiSigma),
     and through it Hu, Jang and Pientka, Normalization by evaluation for
     modal dependent type theory, JFP 33, 2023, §7.2 (the gluing model,
     from p. 30). C1c's departures stay. Departures for Glue:
-    - A normal form at [bool] is related to the term through a
-      representative of it, since readback loses a Glue type's parts.
+    - A normal form at [bool] is related to the term by [nf_of], not
+      typed by itself, since readback loses a Glue type's parts and
+      reads a [glue]'s at the faces' stages.
     - The clause of a Glue type reads its cofibration in the type at the
       stage, not in its shape, which keeps the cofibration of the type it
       was taken from; so the relation depends on a shape only through
@@ -33,7 +36,7 @@
       stages.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Representatives, CartesianGlue.NormalForms,
+    Dependencies: CartesianGlue.NfOf, CartesianGlue.NormalForms,
     CartesianGlue.Fuel, CartesianGlue.Injectivity,
     CartesianGlue.Presupposition, CartesianGlue.Renaming,
     CartesianGlue.DimStability, CartesianGlue.ContextLaws,
@@ -43,7 +46,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianGlue Require Export NormalForms Fuel Representatives.
+From Loquat.CartesianGlue Require Export NormalForms Fuel NfOf.
 From Loquat.CartesianGlue Require Import Injectivity Presupposition Renaming DimStability
   ContextLaws.
 From Loquat.CartesianGlue Require Export StageLaws.
@@ -84,8 +87,7 @@ Fixpoint rglued (s : shape) (Delta : list ty) (T : ty) (u : tm) (a : rd) {struct
   match s, T with
   | SBool, TBool =>
       rnormal a /\
-      forall t, rnfo a = Some t ->
-        exists r, rep_nf r /\ erase_tm r = t /\ tm_eq [] Delta u r TBool
+      forall t, rnfo a = Some t -> nf_of Delta TBool u t
   | SPi s1 s2, TPi T1 T2 =>
       forall xi Delta', ren_ok xi Delta Delta' -> wf_ctx [] Delta' ->
       forall b x, vrel x x ->
@@ -234,6 +236,5 @@ Qed.
 Example glued_true : glued SBool [] TBool ttrue vtrue.
 Proof.
   intros sigma; simpl; split; [now repeat constructor | split; [exact I |]].
-  intros t Ht; injection Ht as <-; exists ttrue; split; [apply rep_true | split; [reflexivity |]].
-  apply E_refl; now repeat constructor.
+  intros t Ht; injection Ht as <-; apply nf_true, E_refl; now repeat constructor.
 Qed.

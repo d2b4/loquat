@@ -1,21 +1,25 @@
 (** Renaming of C2's gluing relation (Gluing.v): a term glued to a
     reading stays glued, after a renaming of its context, to the
     renamed reading; so a glued value does, and the clause at Π gives
-    application at the identity renaming. A representative
-    (Representatives.v) stays one after renaming, and its erasure is
-    renamed with it, which the clause at [bool] needs. Part (d6c3a) of
-    C2's Dec (docs/plans/c2-dec.md).
+    application at the identity renaming. The clause at [bool] renames
+    the normal form with the term (NfOfRen.v). A representative
+    (Representatives.v) stays one after renaming, which the clause at
+    [bool] needed before part (d6b5) related terms to normal forms
+    directly; it is kept, audited. Part (d6c3a) of C2's Dec
+    (docs/plans/c2-dec.md), revised in (d6b5).
 
     Source: Written here, following C1c's GluingRenaming.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.3.1
     (monotonicity, p. 33). Departures: the clause at [bool] renames a
-    representative of the reading, and the clause at a Glue type, off
+    normal form of the term, and the clause at a Glue type, off
     its cofibration, renames the [unglue] ([rd_ren_unglue]); the
     cofibration, a formula over dimensions, is left alone by renaming.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingConv, CartesianGlue.EvalRen,
+    Dependencies: CartesianGlue.GluingConv,
+    CartesianGlue.Representatives, CartesianGlue.NfOfRen,
+    CartesianGlue.EvalRen,
     CartesianGlue.Renaming, CartesianGlue.DimStability,
     CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
     CartesianGlue.ReadingLaws, CartesianGlue.RenLaws,
@@ -26,12 +30,13 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianGlue Require Export GluingConv.
-From Loquat.CartesianGlue Require Import EvalRen Renaming DimStability ContextLaws Presupposition
-  SyntaxLaws ReadingLaws RenLaws.
+From Loquat.CartesianGlue Require Import Representatives NfOfRen EvalRen Renaming DimStability
+  ContextLaws Presupposition SyntaxLaws ReadingLaws RenLaws.
 Import ListNotations.
 
 (** * Representatives *)
 
+(** Representatives stay ones after renaming. *)
 Lemma rep_ren_all :
   (forall e, rep_ne e -> forall xi, rep_ne (tm_ren xi e)) /\
   (forall v, rep_nf v -> forall xi, rep_nf (tm_ren xi v)) /\
@@ -42,9 +47,6 @@ Proof.
   apply rep_sys_cons; auto.
   match goal with H : tm_dsubst _ _ = _ |- _ => now rewrite tm_dsubst_ren, H end.
 Qed.
-
-Definition rep_nf_ren v xi (H : rep_nf v) : rep_nf (tm_ren xi v) :=
-  proj1 (proj2 rep_ren_all) v H xi.
 
 (** * Renaming *)
 
@@ -59,10 +61,7 @@ Proof.
   - split; [destruct a; simpl in *; easy |].
     intros t Ht; rewrite rnfo_ren in Ht.
     destruct (rnfo a) as [t0 |]; simpl in Ht; [| discriminate].
-    injection Ht as <-; destruct (proj2 H t0 eq_refl) as (r & Hr & Her & Eur).
-    exists (tm_ren xi r); split; [exact (rep_nf_ren _ _ Hr) |].
-    split; [now rewrite erase_tm_ren, Her |].
-    exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Eur).
+    injection Ht as <-; exact (nf_of_ren _ _ _ _ _ _ Hxi HD (proj2 H t0 eq_refl)).
   - intros zeta Delta'' Hz HD' b x Hxr Hx n.
     rewrite ty_ren_up_comp, tm_ren_comp, ty_ren_comp in *.
     eapply rglued_req; [apply req_vapp, rd_ren_comp |].

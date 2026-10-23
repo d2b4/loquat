@@ -90,9 +90,7 @@ Proof.
     T' as [| T1' T2' | T1' T2' | T1' t0' t1' | c' T1' f' B']; try (exfalso; exact HE).
   - destruct s; cbn in Hs; try discriminate; destruct s'; cbn in Hs'; try discriminate.
     cbn [rglued] in H |- *; destruct H as [_ [Hr H]]; split; [exact Hu' | split; [exact Hr |]].
-    intros t Ht; destruct (H t Ht) as (r & Hrep & Her & Eur).
-    exists r; split; [exact Hrep | split; [exact Her |]].
-    exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) Eur).
+    intros t Ht; exact (nf_conv _ _ _ _ _ _ (H t Ht) Huu HT).
   - destruct s as [| s1 s2 | | |]; cbn in Hs; try discriminate; injection Hs as Hs1 Hs2.
     destruct s' as [| s1' s2' | | |]; cbn in Hs'; try discriminate; injection Hs' as Hs1' Hs2'.
     cbn [shape_size] in Hn; cbn [rglued] in H |- *; destruct H as [_ H]; split; [exact Hu' |].

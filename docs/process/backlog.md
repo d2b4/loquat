@@ -163,7 +163,7 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
   that date), sized, with parts (s1) to (s4) not started: plan in
   [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
-- 2026-10-22: C2's Dec, parts (d6b5), (d6c3c) to (d8) left: plan in
+- 2026-10-22: C2's Dec, parts (d6c3c) to (d8) left: plan in
   [`../plans/c2-dec.md`](../plans/c2-dec.md).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
