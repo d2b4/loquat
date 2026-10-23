@@ -388,13 +388,15 @@ identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverse
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more
 
-# C1c and C2, top level (6): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged, and through C2's completeness model, whose relations have Glue clauses.
+# C1c and C2, top level (8): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged, and through C2's completeness model, whose relations have Glue clauses.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
 identical theories/CartesianGlue/NbeBoolLaws.v theories/CartesianPiSigma/NbeBoolLaws.v  imports C2's NbeRegular
 identical theories/CartesianGlue/NbeCtx.v theories/CartesianPiSigma/NbeCtx.v  imports C2's NbePerLaws and NbeRegular
+identical theories/CartesianGlue/IfReadings.v theories/CartesianPiSigma/IfReadings.v  imports C2's Evaluation
+identical theories/CartesianGlue/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C2's NbeReify and IfReadings
 
 # C2 and C3, top level (36): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion and OpenFundamental, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
