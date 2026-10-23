@@ -1301,3 +1301,31 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   is no `cv_eq_absurd`: `ckv` of a type under absurd hypotheses is not
   proved, and no rule needs it, since every rule that reads it has a
   typing premise. Next, (d4f) the fundamental lemma, which may split.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the motive of a well-formed type in C2's fundamental
+  lemma, found planning (d4f). `csem_unglue` asks `B` semantically
+  valid under `φ`, and at `T_unglue` no premise's motive gives it where
+  `φ` entails the cofibration: `ckv` reads the Glue type there as its
+  `T`, and `f`'s motive gives `B` only under the cofibration, inside
+  `equiv T B`. Options: (a) a deep motive, `cvt`, asking every Glue
+  type in a type, at every depth, for its parts, carried by a typing's
+  type and both sides of an equality of types, as C2's
+  `OpenFundamental.v` carries a type's computability; (b) a semantic
+  lemma giving `B`'s validity from the Glue type's and `f`'s, by
+  strengthening `B` under `T`'s reflected variables, stage by stage.
+  Chosen: (a), since its laws follow `ckv`'s and (b) reads the model's
+  values. `cv_eq` then drops C1c's validity of its type, which no rule
+  reads. Cost of reversing: `NbeValidDeep.v`, the motives in
+  `NbeFundMotive.v` and the right sides in `NbeFundTyEq.v`; it stops
+  being cheap once (d4f2), the fundamental lemma, builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-23: C2's Dec part (d4f1) landed: the deep motive of a
+  well-formed type (`NbeValidDeep.v`), the motives revised over it
+  (`NbeFundMotive.v`), and the cases `TE_pi`, `TE_sigma`, `TE_path`,
+  `TE_glue` and `TE_glue_face` (`NbeFundTyEq.v`). Next, (d4f2) the
+  fundamental lemma by mutual induction, after C1c's
+  `NbeFundamental.v`, with the Glue rules read by `NbeSemGlue.v`,
+  `NbeSemUnglue.v`, `NbeSemGlueTy.v` and `NbeSemComGlue.v`; `E_com`
+  reads `csem_com_cong` with the line pair's `csv` and `ckanv` from
+  `cv_tyeq`. It may split, by moving groups of cases into lemmas.
