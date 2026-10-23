@@ -116,7 +116,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeKanIcomKan.v`), landed, each C2's file unchanged; (d3f4b) validity of a pair at every
     substitution of dimensions, with a clause at the circle, and its
     closure under substitutions (C2's (d3f5d): `NbeKanValid.v`,
-    `NbeKanValidDsubst.v`, `NbeValidSubst.v`); (d3f4c) the Kan
+    `NbeKanValidDsubst.v`, `NbeValidSubst.v`), landed; (d3f4c) the Kan
     predicate at every valid line, with the circle's case from
     (d3f2) (C2's (d3f5e) and (d3f5f): `NbeKanLineGlue.v` to
     `NbeKanLineAll.v`); (d3f4d) the semantic rules of composition

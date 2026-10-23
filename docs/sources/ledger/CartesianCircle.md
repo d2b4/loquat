@@ -200,3 +200,6 @@ published version). No code is adapted.
 | `CartesianCircle/NbeEquivContr.v` | written | C2's `NbeEquivContr.v` |
 | `CartesianCircle/NbeKanIcomContr.v` | written | C2's `NbeKanIcomContr.v` |
 | `CartesianCircle/NbeKanIcomKan.v` | written | C2's `NbeKanIcomKan.v` |
+| `CartesianCircle/NbeKanValid.v` | written | C2's `NbeKanValid.v`, with the circle's case |
+| `CartesianCircle/NbeKanValidDsubst.v` | written | C2's `NbeKanValidDsubst.v`, with the circle's case |
+| `CartesianCircle/NbeValidSubst.v` | written | C2's `NbeValidSubst.v`, with the circle's case |
