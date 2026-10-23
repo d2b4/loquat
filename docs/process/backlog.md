@@ -1359,3 +1359,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   route (ii) of the decision of 2026-10-22 waited only on this
   completeness, and is now startable, as C1c's `ConsistencyNbe.v`;
   being earlier in the row than Dec, it comes first.
+- 2026-10-23: C2's Cons landed by route (ii) of the decision of
+  2026-10-22: consistency from `nbe_complete` (`Consistency.v`,
+  audited), as C1c's `ConsistencyNbe.v`. The files of route (i),
+  `Model*.v` (parts (c1) to (c3c)), stay audited but no cell names
+  them; whether to keep them as a start on canonicity or remove them
+  is left to a review of section 7. Next in the row: C2's Dec part (d5).

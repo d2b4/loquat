@@ -713,6 +713,10 @@ Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_norm.
 Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_complete_ty.
 Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_norm_ty.
 
+From Loquat.CartesianGlue Require Consistency.
+
+Print Assumptions Loquat.CartesianGlue.Consistency.consistency.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
