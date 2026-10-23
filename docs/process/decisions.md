@@ -17,6 +17,29 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, "normal
+  forms as a relation", on how C2's soundness (part (d6c3c) of
+  [c2-dec.md](../plans/c2-dec.md)) states reification. Planning
+  (d6c3c) found that reification at a Glue type cannot give a
+  representative of (d6b2) (`Representatives.v`): its system's
+  entries must be fixed by their faces' unifiers, and a glued value's
+  reading at a face's stage is not known to be fixed there, since
+  values carry no naturality. Options: (i) keep the typed
+  representatives and add an invariant that readings at a face's
+  stage are fixed by its unifier; (ii) have readback apply the face's
+  unifier to each entry; (iii) replace the representatives by a
+  relation between a term and a normal form, whose system entries are
+  normal forms of the term's instances at the faces (`NfOf.v`), with
+  uniqueness up to judgmental equality (`NfOfUnique.v`). Chosen: (iii),
+  as part (d6b4), since it asks nothing of values and the instances
+  are what gluing at the faces' stages gives; (i) would change the
+  domain's laws, and (ii) the readback whose completeness (d4) proved.
+  Its cost: (d6b5) restates the gluing's clause at `bool` by the
+  relation; `Representatives.v` and `Uniqueness.v` stay, audited but
+  unused by the route, since removing headline theorems is the
+  owner's (rule 4). Reversing costs (d6b4) and (d6b5); it
+  stays cheap until (d6c3c) builds on the relation. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on how the
   gluing for C2's soundness (part (d6c1), `Gluing.v`) treats Glue
   types. Options: (i) a clause by the type at the stage, as its `T`

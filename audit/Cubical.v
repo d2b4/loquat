@@ -793,6 +793,16 @@ Print Assumptions Loquat.CartesianGlue.Plain.plain_dsubst_all.
 Print Assumptions Loquat.CartesianGlue.Plain.plain_ren_all.
 Print Assumptions Loquat.CartesianGlue.Plain.plain_subst_all.
 
+From Loquat.CartesianGlue Require NfOfInv NfOfCtx SysFaces NfOfUnique.
+
+Print Assumptions Loquat.CartesianGlue.NfOf.nf_of_typed_all.
+Print Assumptions Loquat.CartesianGlue.NfOfInv.ne_of_inv.
+Print Assumptions Loquat.CartesianGlue.NfOfInv.nf_of_inv.
+Print Assumptions Loquat.CartesianGlue.NfOfInv.nfty_of_inv.
+Print Assumptions Loquat.CartesianGlue.NfOfCtx.nf_of_ctx_all.
+Print Assumptions Loquat.CartesianGlue.SysFaces.tm_eq_faces.
+Print Assumptions Loquat.CartesianGlue.NfOfUnique.nf_of_unique_all.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming

@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6c1), (d6c2), (d6c3a) and (d6c3b) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6c1), (d6c2), (d6c3a) and (d6c3b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -26,10 +26,21 @@ inversion of typing at each head (`Inversion.v`, (d6b1)), the
 erasure of placeholders with the representatives of readings and the
 laws of their systems at one face (`Representatives.v`, (d6b2)), and
 the uniqueness of representatives with equal erasures up to
-judgmental equality (`Uniqueness.v`, (d6b3)).
+judgmental equality (`Uniqueness.v`, (d6b3)), and normal forms as a
+relation to the terms they are normal forms of, unique up to
+judgmental equality (`NfOf.v`, `NfOfInv.v`, `NfOfCtx.v`, `SysFaces.v`,
+`NfOfUnique.v`, (d6b4); decision of 2026-10-23, "normal forms as a
+relation").
 
 ## Parts left
 
+- (d6b5) The gluing's clause at `bool` (`Gluing.v`) and the laws built
+  on it (`GluingConv.v`, `GluingRenaming.v`) by the relation of
+  (d6b4): a term glued to a value when it is related to a normal form
+  of its reading, instead of equal to a representative.
+  `Representatives.v` and `Uniqueness.v` stay, since removing them
+  would remove audited headline theorems, which rule 4 of
+  `selecting-work.md` leaves to the owner.
 - (d6c) Gluing for soundness, after C1c's `Gluing*.v` and in the order
   of its commits, relating a term to a representative of its reading,
   neutrals carrying their types. Soundness relates `glue a` to
@@ -53,13 +64,12 @@ judgmental equality (`Uniqueness.v`, (d6b3)).
       reification of an `unglue` needs at the stages where its reading
       applies that function (`vunglue_at`);
     - (d6c3c) reflection and reification (`GluingReflection.v`),
-      stated through representatives: a term judgmentally equal to a
-      representative of a neutral is glued to the neutral's
-      reflection, and a glued term equals a representative of its
-      readback. Off a Glue type's cofibration, reification by
-      `E_glue_eta` and, under the cofibration, `FaceDecision.v` from
-      the gluing at the faces' stages, the system's entries fixed by
-      the faces' unifiers;
+      stated by the relation of (d6b4): a term related to a neutral
+      normal form is glued to the neutral's reflection, and a glued
+      term is related to its readback. Off a Glue type's cofibration,
+      reification by `E_glue_eta` and, under the cofibration, by the
+      gluing at the faces' stages, which relates the term's instances
+      to the system's entries;
   - (d6c4) glued environments and judgments, and the rules of
     variables, `bool`, conversion, Π and Σ (C1c's `GluingSemantic.v`,
     `GluingPiSigma.v`);
