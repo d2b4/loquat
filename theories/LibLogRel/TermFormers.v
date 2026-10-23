@@ -35,3 +35,5 @@ Class HasNatElim (term : Set) := hasNatElim : term -> term -> term -> term -> te
 Class HasEmptyElim (term : Set) := hasEmptyElim : term -> term -> term.
 Class HasIdElim (term : Set) :=
   hasIdElim : term -> term -> term -> term -> term -> term -> term.
+Class HasEl (term : Set) := hasEl : term -> term.
+Class HasLift (term : Set) := hasLift : term -> term.

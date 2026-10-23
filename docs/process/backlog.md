@@ -130,7 +130,7 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
   prefixed `d5_` rather than `d4_`. A shared copy, in
   `LibLogRel` generic over the terms, needs term formers for levelled
-  universes and decoding, which `LibLogRel/TermFormers.v` lacks, laws
+  universes and codes, which `LibLogRel/TermFormers.v` lacks, laws
   for renaming and substitution through each former, and, for the
   typing half, D3's and D5's generic interfaces split into the
   library's classes (the line above on D3's interface). It takes
@@ -168,8 +168,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `Syntax/`, `TypingProperties/`, `Validity/Introductions/`); D2 with D3
   and with D5 (`Syntax/`); D3 with D5 (top level, `Algorithmic/`,
   `AutoSubst/`, `Checker/`, `Fundamental/`, `LogicalRelation/` and its
-  `Definition/` and `Introductions/`, `Syntax/`, `TypingProperties/`,
-  `Validity/` and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
+  `Definition/` and `Introductions/`, `TypingProperties/`, `Validity/`
+  and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
   come first, since every other group reaches the terms through
   `Syntax/All`.
 - 2026-10-21: tool defect. Rendering a PDF page with the editor's file

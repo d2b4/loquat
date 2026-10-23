@@ -8,11 +8,14 @@
     stacks are in MLTTTarget.Syntax.NormalFormsCanonical, and the
     renaming lemmas in MLTTTarget.Syntax.NormalFormsRen. The normal
     forms of codes, of decoding, of lifts, of unit, of booleans and of
-    sums are written here.
+    sums are written here, and so are the instances that give
+    LibLogRel.Syntax.Lifts its formers and laws at these terms.
 
     System: MLTTTarget. Layer: syntax.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context, Stdlib, Equations.
+    LibLogRel.TermFormers, LibLogRel.Syntax.Lifts,
+    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context, Stdlib,
+    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -22,6 +25,8 @@ From Equations Require Import Equations. (* for depelim *)
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget.Syntax Require Import Context.
+From Loquat.LibLogRel Require Import TermFormers.
+From Loquat.LibLogRel.Syntax Require Import Lifts.
 
 (** ** Weak-head normal forms and neutrals. *)
 
@@ -305,3 +310,18 @@ Proof.
   destruct p; depind q; try easy; try now inversion w.
   f_equal; eapply whne_uniq.
 Qed.
+
+(** ** The lift and the decoding as the formers of LibLogRel.Syntax.Lifts *)
+
+(** The library's [lifts] and its laws, at these terms: the formers are
+    these constructors, so that an elaborated [lifts n a] unfolds to
+    [cLift], and the laws hold by computation. *)
+
+#[export] Hint Extern 0 (HasLift _) => exact cLift : typeclass_instances.
+#[export] Hint Extern 0 (HasEl _) => exact tEl : typeclass_instances.
+
+#[export] Instance LiftLaws_term : LiftLaws (term := term) (Lift := cLift) (El := tEl).
+Proof. split; reflexivity. Qed.
+
+#[export] Instance WhneLiftLaw_term : WhneLiftLaw whne (Lift := cLift).
+Proof. intros a; exact whne_cLift. Qed.

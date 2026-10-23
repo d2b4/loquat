@@ -32,9 +32,9 @@ Section Lift.
     [Γ ||-<l'> cLift a ≅ cLift a' : U (S j)].
   Proof.
     intros hj h; apply (RedTmEq_U_intro hj).
-    - intros n; rewrite !lifts_cLift, Nat.add_succ_r.
+    - intros n; rewrite !lifts_Lift, Nat.add_succ_r.
       exact (RedTmEq_U_code (S n) h).
-    - intros n m; rewrite !lifts_cLift.
+    - intros n m; rewrite !lifts_Lift.
       exact (RedTyEq_cumu (Nat.le_succ_diag_r j)
         (RedTmEq_U_El_lifts (S n) (S m) h)).
   Qed.

@@ -10,10 +10,13 @@
     theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms and
     stacks are in MLTTUniverses.Syntax.NormalFormsCanonical, and the
     renaming lemmas in MLTTUniverses.Syntax.NormalFormsRen. The normal
-    forms of codes, of decoding and of lifts are written here.
+    forms of codes, of decoding and of lifts are written here, and so
+    are the instances that give LibLogRel.Syntax.Lifts its formers and
+    laws at these terms.
 
     System: MLTTUniverses. Layer: syntax.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    LibLogRel.TermFormers, LibLogRel.Syntax.Lifts,
     MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context, Stdlib,
     Equations.
 
@@ -25,6 +28,8 @@ From Equations Require Import Equations. (* for depelim *)
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTUniverses.AutoSubst Require Import Extra.
 From Loquat.MLTTUniverses.Syntax Require Import Context.
+From Loquat.LibLogRel Require Import TermFormers.
+From Loquat.LibLogRel.Syntax Require Import Lifts.
 
 (** ** Weak-head normal forms and neutrals. *)
 
@@ -248,3 +253,18 @@ Proof.
   destruct p; depind q; try easy; try now inversion w.
   f_equal; eapply whne_uniq.
 Qed.
+
+(** ** The lift and the decoding as the formers of LibLogRel.Syntax.Lifts *)
+
+(** The library's [lifts] and its laws, at these terms: the formers are
+    these constructors, so that an elaborated [lifts n a] unfolds to
+    [cLift], and the laws hold by computation. *)
+
+#[export] Hint Extern 0 (HasLift _) => exact cLift : typeclass_instances.
+#[export] Hint Extern 0 (HasEl _) => exact tEl : typeclass_instances.
+
+#[export] Instance LiftLaws_term : LiftLaws (term := term) (Lift := cLift) (El := tEl).
+Proof. split; reflexivity. Qed.
+
+#[export] Instance WhneLiftLaw_term : WhneLiftLaw whne (Lift := cLift).
+Proof. intros a; exact whne_cLift. Qed.
