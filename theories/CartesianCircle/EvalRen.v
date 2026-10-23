@@ -187,14 +187,14 @@ Proof.
       req (rd_ren xi
             (match readback_ty n C (econs vvar0 (renv S rho)) delta,
                    readback n C (econs vbase rho) delta wb,
-                   readback n C (econs vloop0 (venv dshift rho)) (dscons (dvar 0) (dcomp dshift delta))
+                   readback n C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)
                      (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0)) with
              | Some C', Some b', Some l' => rreflect C (econs x rho) delta (s1ind C' b' l' e)
              | _, _, _ => RBot end))
           (match readback_ty n C (econs vvar0 (renv S rho')) delta',
                  readback n C (econs vbase rho') delta' wb',
                  readback n C (econs vloop0 (venv dshift rho'))
-                   (dscons (dvar 0) (dcomp dshift delta'))
+                   (dcomp dshift delta')
                    (fun sigma => vpapp n (wl' (dcomp sigma dshift)) (sigma 0)) with
            | Some C', Some b', Some l' =>
                rreflect C (econs x' rho') delta' (s1ind C' b' l' (tm_ren xi e))
@@ -206,13 +206,13 @@ Proof.
       rewrite (Hrb xi C (econs vbase rho) (econs vbase rho') delta delta' wb wb');
         [| apply env_req_econs; [intros s; apply req_refl | exact Hr] | exact Hd | exact Hwb].
       rewrite (Hrb xi C (econs vloop0 (venv dshift rho)) (econs vloop0 (venv dshift rho'))
-                 (dscons (dvar 0) (dcomp dshift delta)) (dscons (dvar 0) (dcomp dshift delta'))
+                 (dcomp dshift delta) (dcomp dshift delta')
                  (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0))
                  (fun sigma => vpapp n (wl' (dcomp sigma dshift)) (sigma 0)));
         [| apply env_req_econs;
            [intros s; unfold vren, vloop0, rloop; destruct (s 0); apply req_refl
            | apply env_req_venv, Hr]
-         | exact (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd))
+         | exact (dcomp_seq _ _ _ _ (seq_refl _) Hd)
          | intros s; apply Hpa, Hwl].
       destruct (readback_ty n C _ delta), (readback n C _ delta wb),
         (readback n C _ _ (fun sigma => vpapp n (wl _) _)); simpl; try apply req_refl.

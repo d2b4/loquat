@@ -177,14 +177,14 @@ Proof.
     assert (Hneu : forall e,
       rle (match readback_ty n C (econs vvar0 (renv S rho)) delta,
                  readback n C (econs vbase rho) delta wb,
-                 readback n C (econs vloop0 (venv dshift rho)) (dscons (dvar 0) (dcomp dshift delta))
+                 readback n C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)
                    (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0)) with
            | Some C', Some b', Some l' => rreflect C (econs x rho) delta (s1ind C' b' l' e)
            | _, _, _ => RBot end)
           (match readback_ty m C (econs vvar0 (renv S rho')) delta',
                  readback m C (econs vbase rho') delta' wb',
                  readback m C (econs vloop0 (venv dshift rho'))
-                   (dscons (dvar 0) (dcomp dshift delta'))
+                   (dcomp dshift delta')
                    (fun sigma => vpapp m (wl' (dcomp sigma dshift)) (sigma 0)) with
            | Some C', Some b', Some l' => rreflect C (econs x' rho') delta' (s1ind C' b' l' e)
            | _, _, _ => RBot end)).
@@ -197,7 +197,7 @@ Proof.
       rewrite (Hrb _ _ _ _ _ _ _ _ (env_le_econs _ _ _ _ (vle_refl _) Hr) Hd Hwb E2).
       unshelve erewrite (Hrb _ _ _ _ _ _ _ _ _ _ _ E3);
         [apply env_le_econs; [apply vle_refl | apply env_le_venv, Hr] | | |].
-      - intros [| i]; [reflexivity | apply dcomp_seq; [apply seq_refl | exact Hd]].
+      - apply dcomp_seq; [apply seq_refl | exact Hd].
       - intros sigma; apply Hpa, Hwl.
       - apply rle_reflect; [apply env_le_econs |]; assumption. }
     pose proof (Hx dvar) as Hx0; destruct (x dvar) as [e | | | | | | r r' a t u |]; simpl in Hx0.

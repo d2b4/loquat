@@ -243,7 +243,7 @@ with vs1ind (n : nat) (C : ty) (rho : nat -> val) (delta : stage) (wb wl x : val
       | RNf e =>
           match readback_ty n C (econs vvar0 (renv S rho)) delta,
                 readback n C (econs vbase rho) delta wb,
-                readback n C (econs vloop0 (venv dshift rho)) (dscons (dvar 0) (dcomp dshift delta))
+                readback n C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)
                   (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0)) with
           | Some C', Some b', Some l' => rreflect C (econs x rho) delta (s1ind C' b' l' e)
           | _, _, _ => RBot
@@ -446,6 +446,23 @@ Proof. reflexivity. Qed.
 Example norm_s1ind_ne :
   norm 5 [TS1] TS1 (s1ind TS1 tbase (tloop (dvar 0)) (var 0))
   = Some (s1ind TS1 tbase (tloop (dvar 0)) (var 0)).
+Proof. reflexivity. Qed.
+
+(** The motive does not bind the loop's dimension: under that binder
+    the loop's branch is read at the motive's shifted stage, so the
+    motive's [x = 0] there is [ceq (dvar 1) d0]. *)
+Definition glue_x0_bool : ty := TGlue (ceq (dvar 0) d0) TBool abort TBool.
+Example norm_s1ind_dim :
+  norm 10 [TS1] glue_x0_bool (s1ind glue_x0_bool (var 0) (var 0) (var 0))
+  = Some (glue (ccanon (ceq (dvar 0) d0))
+            (tsplit (ceq (dvar 0) d0) (s1ind TBool (var 0) (var 0) (var 0)) (ceq d0 d1) abort)
+            (unglue (ccanon (ceq (dvar 0) d0)) abort
+               (s1ind (TGlue (ccanon (ceq (dvar 0) d0)) TBool abort TBool)
+                  (glue (ccanon (ceq (dvar 0) d0))
+                     (tsplit (ceq (dvar 0) d0) (var 0) (ceq d0 d1) abort) abort)
+                  (glue (ccanon (ceq (dvar 1) d0))
+                     (tsplit (ceq (dvar 1) d0) (var 0) (ceq d0 d1) abort) abort)
+                  (var 0)))).
 Proof. reflexivity. Qed.
 
 (** A composition in the circle from [0] to [1] along [x = 0], whose

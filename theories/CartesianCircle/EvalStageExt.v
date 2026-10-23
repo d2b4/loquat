@@ -144,14 +144,14 @@ Proof.
     assert (Hneu : forall e,
       rrel (match readback_ty n C (econs vvar0 (renv S rho)) delta,
                   readback n C (econs vbase rho) delta wb,
-                  readback n C (econs vloop0 (venv dshift rho)) (dscons (dvar 0) (dcomp dshift delta))
+                  readback n C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)
                     (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0)) with
             | Some C', Some b', Some l' => rreflect C (econs x rho) delta (s1ind C' b' l' e)
             | _, _, _ => RBot end)
            (match readback_ty n C (econs vvar0 (renv S rho')) delta',
                   readback n C (econs vbase rho') delta' wb',
                   readback n C (econs vloop0 (venv dshift rho'))
-                    (dscons (dvar 0) (dcomp dshift delta'))
+                    (dcomp dshift delta')
                     (fun sigma => vpapp n (wl' (dcomp sigma dshift)) (sigma 0)) with
             | Some C', Some b', Some l' => rreflect C (econs x' rho') delta' (s1ind C' b' l' e)
             | _, _, _ => RBot end)).
@@ -160,10 +160,10 @@ Proof.
       rewrite (Hrb C _ _ _ _ _ _ (erel_econs vbase vbase _ _ (vrel_nf _) Hr) Hd Hwb).
       rewrite (Hrb C _ _ _ _ _ _
         (erel_econs _ _ _ _ vrel_loop0 (erel_venv _ _ _ _ Hr (seq_refl dshift)))
-        (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Hd)) Hl).
+        (dcomp_seq _ _ _ _ (seq_refl _) Hd) Hl).
       destruct (readback_ty n C (econs vvar0 (renv S rho')) delta'),
         (readback n C (econs vbase rho') delta' wb'),
-        (readback n C (econs vloop0 (venv dshift rho')) (dscons (dvar 0) (dcomp dshift delta'))
+        (readback n C (econs vloop0 (venv dshift rho')) (dcomp dshift delta')
            (fun sigma => vpapp n (wl' (dcomp sigma dshift)) (sigma 0))); try reflexivity.
       apply rrel_reflect; [apply erel_econs |]; assumption. }
     pose proof (Hx dvar dvar (seq_refl _)) as Hx0.

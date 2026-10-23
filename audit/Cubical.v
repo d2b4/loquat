@@ -971,7 +971,7 @@ Print Assumptions Loquat.CartesianCircle.NormalTrees.face_nf_ty.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp_split.
 
-From Loquat.CartesianCircle Require Fuel ReadingLaws EvalRen EvalStage.
+From Loquat.CartesianCircle Require Fuel ReadingLaws EvalRen EvalStage EvalSimilar.
 
 Print Assumptions Loquat.CartesianCircle.Fuel.fuel_mono.
 Print Assumptions Loquat.CartesianCircle.Fuel.norm_fuel_irrel.
@@ -985,6 +985,8 @@ Print Assumptions Loquat.CartesianCircle.EvalRen.readback_ty_renv.
 Print Assumptions Loquat.CartesianCircle.EvalStageExt.eval_vrel.
 Print Assumptions Loquat.CartesianCircle.EvalStageExt.env_erel.
 Print Assumptions Loquat.CartesianCircle.EvalStage.eval_nat.
+Print Assumptions Loquat.CartesianCircle.EvalSimilar.eval_sim.
+Print Assumptions Loquat.CartesianCircle.EvalSimilar.readback_sim.
 
 (** * CartesianUniverses (C4) *)
 

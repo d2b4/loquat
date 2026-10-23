@@ -93,3 +93,5 @@ published version). No code is adapted.
 | `CartesianCircle/StageLaws.v` | written | C2's `StageLaws.v` |
 | `CartesianCircle/EvalStageExt.v` | written | C2's `EvalStageExt.v` |
 | `CartesianCircle/EvalStage.v` | written | C2's `EvalStage.v` |
+| `CartesianCircle/Similarity.v` | written | C2's `Similarity.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
+| `CartesianCircle/EvalSimilar.v` | written | C2's `EvalSimilar.v` |

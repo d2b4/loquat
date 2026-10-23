@@ -306,7 +306,7 @@ with vs1ind (n : nat) (C : ty) (rho : nat -> val) (delta : stage) (wb wl x : val
       | RNf e =>
           match readback_ty n C (econs vvar0 (renv S rho)) delta,
                 readback n C (econs vbase rho) delta wb,
-                readback n C (econs vloop0 (venv dshift rho)) (dscons (dvar 0) (dcomp dshift delta))
+                readback n C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)
                   (fun sigma => vpapp n (wl (dcomp sigma dshift)) (sigma 0)) with
           | Some C', Some b', Some l' => reflect n C (econs x rho) delta (s1ind C' b' l' e)
           | _, _, _ => RBot

@@ -33,7 +33,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`), landed;
   - (d2c) under stages (`StageLaws.v`, `EvalStage.v`,
     `EvalStageExt.v`), landed;
-  - (d2d) similarity (`Similarity.v`, `EvalSimilar.v`).
+  - (d2d) similarity (`Similarity.v`, `EvalSimilar.v`), landed, with
+    the stage of `vs1ind`'s loop branch fixed in C3's and C4's
+    `Evaluation.v`.
 - (d3) The completeness model, after C2's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a clause at the circle relating `base`, `loop` at
   a dimension, neutrals and stuck compositions, by induction as C3's
@@ -43,9 +45,3 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
   soundness, the decision of equality of plain terms and types, and
   the checker with its certificate.
-
-## Open
-
-- Whether (d2)'s similarity of readings needs `RHcom`'s tube related
-  at every stage or only at the faces of its cofibration, which is all
-  readback reads.

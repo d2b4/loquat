@@ -236,3 +236,16 @@ repository also goes into its standards.
   which `evalty_rren` gives for every evaluated type. Until (u4a),
   `rdepth` gave the universe no step, and `norm [TU 0] (TU 0) (var 0)`
   was `abort`: completeness held of it, since both sides were `abort`.
+
+## C3's and C4's evaluation
+
+- 2026-10-23, in C3's Dec part (d2d). `vs1ind` read the motive back,
+  for the loop's branch, at the stage `dscons (dvar 0) (dcomp dshift
+  delta)`, as a path type's line is read; but the motive does not bind
+  the loop's dimension (the branch's type is `ty_dshift C`'s instance),
+  so its dimension `0` was read as the bound one. Every law up to
+  stages (`Fuel.v`, `EvalRen.v`, `EvalStageExt.v`) held of the wrong
+  stage; similarity (`EvalSimilar.v`), which substitutes dimensions,
+  was the first to fail. The stage is `dcomp dshift delta`, in C3 and
+  C4 (`Evaluation.v`'s `norm_s1ind_dim` shows it). Under a dimension
+  binder, read at `dscons (dvar 0) _` only what binds it.
