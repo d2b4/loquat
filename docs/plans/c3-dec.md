@@ -75,7 +75,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeSemPath.v`, `NbePlam.v`, `NbeSemPathLam.v`, `NbeSemIfStage.v`,
     `NbeSemIf.v`, `NbeSplit.v`, `NbeSemSplit.v`), landed; (d3e3) the rules of
     Glue types (C2's `NbeSemGlueTy.v`, `NbeUnglueCross.v`,
-    `NbeGlueEval.v`, `NbeSemGlue.v`, `NbeSemUnglue.v`);
+    `NbeGlueEval.v`, `NbeSemGlue.v`, `NbeSemUnglue.v`), landed;
   - (d3f) composition and the Kan predicate, with its case at the
     circle.
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause

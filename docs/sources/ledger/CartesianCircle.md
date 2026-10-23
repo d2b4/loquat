@@ -148,3 +148,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemIf.v` | written | C2's `NbeSemIf.v` |
 | `CartesianCircle/NbeSplit.v` | written | C2's `NbeSplit.v` |
 | `CartesianCircle/NbeSemSplit.v` | written | C2's `NbeSemSplit.v` |
+| `CartesianCircle/NbeUnglueCross.v` | written | C2's `NbeUnglueCross.v` |
+| `CartesianCircle/NbeSemGlueTy.v` | written | C2's `NbeSemGlueTy.v` |
+| `CartesianCircle/NbeGlueEval.v` | written | C2's `NbeGlueEval.v` |
+| `CartesianCircle/NbeSemUnglue.v` | written | C2's `NbeSemUnglue.v` |
+| `CartesianCircle/NbeSemGlue.v` | written | C2's `NbeSemGlue.v` |
