@@ -37,20 +37,13 @@ Import ListNotations.
 
 (** * Instances of the dimensions *)
 
-(** The identity substitution of dimensions. *)
-Lemma map_csubst_dvar phi : map (csubst dvar) phi = phi.
-Proof. rewrite (map_ext _ (fun a => a)), map_id; [reflexivity | apply csubst_id]. Qed.
-
-Lemma dctx_dvar Gamma : dctx dvar Gamma = Gamma.
-Proof. rewrite (map_ext _ (fun A => A)), map_id; [reflexivity | apply SyntaxLaws.ty_dsubst_id]. Qed.
-
 (** A line valid at every substitution of dimensions is valid, and so
     are its instances under two of them. *)
 Lemma ckan_line_dvar psi Gamma X X' :
   (forall zeta, ckan_line (map (csubst zeta) psi) (dctx zeta Gamma) (ty_dsubst zeta X) (ty_dsubst zeta X')) ->
   ckan_line psi Gamma X X'.
 Proof.
-  intros K; specialize (K dvar); rewrite map_csubst_dvar, dctx_dvar, !SyntaxLaws.ty_dsubst_id in K; exact K.
+  intros K; specialize (K dvar); rewrite map_csubst_id, dctx_id, !SyntaxLaws.ty_dsubst_id in K; exact K.
 Qed.
 
 Lemma ckan_line_comp psi Gamma X X' :
@@ -65,14 +58,6 @@ Proof.
   rewrite (map_ext (fun A => ty_dsubst zeta2 (ty_dsubst zeta1 A)) (ty_dsubst (fun n => dsubst zeta2 (zeta1 n))))
     by (intros; apply SyntaxLaws.ty_dsubst_comp).
   apply K.
-Qed.
-
-(** A cofibration at [r] holds at the stage's instance at [r]. *)
-Lemma sat_point D r a : Semantics.sat D (csubst1 r a) -> Semantics.sat (dscons (dsubst D r) D) a.
-Proof.
-  intros H; apply sat_dvar_csubst; rewrite (csubst_ext _ (fun n => dsubst D (dscons r dvar n))).
-  - apply sat_dvar_csubst, sat_csubst, H.
-  - intros [| n]; reflexivity.
 Qed.
 
 (** Dimensions equal at a stage are equal at the stages reached. *)
@@ -167,7 +152,7 @@ Proof.
   assert (Ga : forall s, Semantics.sat (dcomp s delta) (csubst1 r' a) -> forall sigma,
     Instances.sat (dscons (dsubst (dcomp sigma (dcomp s delta)) r') (dcomp sigma (dcomp s delta))) (a :: phi)).
   { intros s Ha sigma; apply Instances.sat_cons; [exact (proj1 (line_shift s) sigma _) |].
-    apply InstanceLaws.sat_entails_nil, sat_point, sat_later, Ha. }
+    apply InstanceLaws.sat_entails_nil, Semantics.sat_csubst1, sat_later, Ha. }
   pose proof (fun s => cereg_shift s _ G) as Gs; pose proof (fun s => cereg_shift s _ G') as Gs'.
   apply (ic_kan_widened _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H).
   - exact (ckan_line_later_dup _ _ _ _ _ _ _ G G' Hs Ht _ _ _ (KT (dup dshift))).
@@ -185,7 +170,7 @@ Proof.
     destruct (line_reach_point _ _ _ (dsubst D1 r') K) as (Hs1 & Ht1).
     apply (cteq_point (a :: phi) Gamma _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
       HT); [| exact Ht1].
-    exact (Instances.sat_cons _ _ _ Hs1 (InstanceLaws.sat_entails_nil _ _ (sat_point _ _ _ Ha))).
+    exact (Instances.sat_cons _ _ _ Hs1 (InstanceLaws.sat_entails_nil _ _ (proj1 (Semantics.sat_csubst1 _ _ _) Ha))).
   - intros E1 E1' D1 K; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
     destruct (line_reach_point _ _ _ (dsubst D1 r') K) as (Hs1 & Ht1).
     exact (cteq_point phi Gamma _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
@@ -216,7 +201,7 @@ Proof.
     pose proof (fun zeta => IT zeta _ _ _ (ckv_dsubst _ zeta _ _ _ HT)) as KT.
     pose proof (fun zeta => IB zeta _ _ _ (ckv_dsubst _ zeta _ _ _ HB)) as KB.
     apply (ckan_at_glue_glue_valid phi Gamma _ _ _ _ _ _ _ _ _ _ _ _ _ G G' Hs Ht E1 E2 (ckv_eq _ _ _ _ HB)).
-    + specialize (Hf dvar); rewrite map_csubst_dvar, dctx_dvar, !SyntaxLaws.tm_dsubst_id,
+    + specialize (Hf dvar); rewrite map_csubst_id, dctx_id, !SyntaxLaws.tm_dsubst_id,
         SyntaxLaws.ty_dsubst_id in Hf; exact Hf.
     + exact (ckan_line_dvar _ _ _ _ KT).
     + exact (KT (dup dshift)).

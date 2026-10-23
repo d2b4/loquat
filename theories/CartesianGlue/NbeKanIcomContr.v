@@ -96,7 +96,7 @@ Proof.
   pose proof (GS s sigma _ G) as GE; pose proof (GS s sigma _ G') as GE'.
   set (E := cenv_shift sigma (cenv_shift s rho)) in *; set (E' := cenv_shift sigma (cenv_shift s rho')) in *.
   set (D := dcomp sigma (dcomp s delta)) in *.
-  assert (Ha1 : Semantics.sat (dscons (dsubst D r') D) a) by (apply sat_csubst1, sat_later, Ha).
+  assert (Ha1 : Semantics.sat (dscons (dsubst D r') D) a) by (apply Semantics.sat_csubst1, sat_later, Ha).
   pose proof (cper_line_dvar _ _ _ _ _ _ _ GE GE'
     (HE dvar _ ltac:(rewrite csubst_line_dvar; apply decide_csubst, Ha1))) as P.
   unfold ty_dsubst1; rewrite <- ty_dsubst_equiv; fold (ty_dsubst1 r' (equiv T B)).

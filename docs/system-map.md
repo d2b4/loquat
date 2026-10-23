@@ -696,18 +696,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C2 restates three laws already present under other names:
-  `NbeKanLineGlueAll.v`'s `map_csubst_dvar` is C1a's `Stages.v`
-  `map_csubst_id`, which `NbeKanValid.v` and `NbeSemEquiv.v` already
-  use; its `dctx_dvar` is C2's `ContextLaws.v` `dctx_id`; and its
-  `sat_point` is one direction of `NbeKanIcomW.v`'s `sat_csubst1`,
-  which is itself C1a's `Semantics.v` `sat_csubst1` restated under the
-  same name. Fixing it leaves one lemma per law before C2's
-  fundamental lemma (parts (d4d) to (d4f)) adds uses; what builds on it
-  is `NbeKanLineGlueAll.v` (two uses of each of the first two, two of
-  `sat_point`) and `NbeKanIcomW.v` and `NbeKanIcomContr.v` (the uses of
-  `sat_csubst1`). The fix: delete the four restatements and use the
-  lemmas present, qualified as `Semantics.sat_csubst1` where the name
-  is shadowed, in one batch; no headline statement changes. No other
-  row of section 7 restates them (grepped 2026-10-23).

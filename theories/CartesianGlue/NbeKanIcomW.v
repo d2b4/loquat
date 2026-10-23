@@ -29,12 +29,9 @@ Import ListNotations.
 
 (** * Instances at [r] *)
 
-Lemma sat_csubst1 D r e : Semantics.sat D (csubst1 r e) <-> Semantics.sat (dscons (dsubst D r) D) e.
-Proof. unfold csubst1; rewrite Semantics.sat_csubst; apply Semantics.sat_ext; intros [| n]; reflexivity. Qed.
-
 Lemma decide_csubst1 D r e :
   decide [] (csubst D (csubst1 r e)) = decide [] (csubst (dscons (dsubst D r) D) e).
-Proof. apply Bool.eq_true_iff_eq; rewrite !decide_csubst; apply sat_csubst1. Qed.
+Proof. apply Bool.eq_true_iff_eq; rewrite !decide_csubst; apply Semantics.sat_csubst1. Qed.
 
 (** Two lines equal at the stage that reads [r] have equal instances at
     [r] and at a dimension equal to it there. *)
