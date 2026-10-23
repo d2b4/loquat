@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5) and (d6c6a) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6a) and (d6c6b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -94,7 +94,9 @@ systems and the lemmas on contexts and cofibrations they hold are
     - (d6c6a) the gluing under similarity and glued substitutions
       (`GluingSim.v`, `GluingSubst.v`, after C1c's, with C1c's
       `SubstInstances.v` restated), landed;
-    - (d6c6b) `com` at `bool` (C1c's `GluingComBool.v`);
+    - (d6c6b) `com` at `bool` (`GluingComBool.v`, after C1c's), landed:
+      each defined reading a normal form of the composition, the stuck
+      `com` by `no_com`, so C1c's `ComFaces.v` is not restated;
     - (d6c6c) the validity of a line (C1c's `GluingValid.v`);
   - (d6c7) `com` at path, Π, Σ and Glue lines (C1c's
     `GluingComPath.v`, `GluingComPi.v`, `GluingComSigma.v`, and
