@@ -19,7 +19,9 @@
     - Readback at a Glue type whose cofibration holds is readback at its
       [T]; off the cofibration it reads back the base of the element,
       and gives [glue a abort u], and a Glue type is read back as
-      [TGlue a TBool abort B']. The parts under [a] are not read at
+      [TGlue a TBool abort B'], with [a] written by its faces
+      (Domain.v's [ccanon]), so that closures whose cofibrations entail
+      each other read back alike. The parts under [a] are not read at
       the current stage: placeholders stand for them, and a decision of
       equality compares them at the faces of [a], where the stages make
       [a] hold (the decision of 2026-10-22 in the backlog, option (a)).
@@ -216,7 +218,7 @@ with readback (n : nat) (A : ty) (rho : nat -> val) (delta : stage) (v : val)
           if decide [] (csubst delta a) then readback n T rho delta v
           else
             match readback n B rho delta (vunglue_at n a rho delta (eval n f rho delta) v) with
-            | Some u => Some (glue (csubst delta a) abort u)
+            | Some u => Some (glue (ccanon (csubst delta a)) abort u)
             | None => None
             end
       end
@@ -254,7 +256,7 @@ with readback_ty (n : nat) (A : ty) (rho : nat -> val) (delta : stage) {struct n
           if decide [] (csubst delta a) then readback_ty n T rho delta
           else
             match readback_ty n B rho delta with
-            | Some B' => Some (TGlue (csubst delta a) TBool abort B')
+            | Some B' => Some (TGlue (ccanon (csubst delta a)) TBool abort B')
             | None => None
             end
       end
@@ -299,10 +301,15 @@ Proof. reflexivity. Qed.
 Definition glue_x0 (e : tm) : ty := TGlue (ceq (dvar 0) d0) TBool e TBool.
 
 (** A variable of a Glue type is read back η-long, [glue] of its
-    [unglue], the equivalence replaced by [abort] in both. *)
+    [unglue], the equivalence replaced by [abort] in both and the
+    cofibration written by its faces. *)
 Example norm_eta_glue e :
   norm 5 [glue_x0 e] (glue_x0 e) (var 0)
-  = Some (glue (ceq (dvar 0) d0) abort (unglue (ceq (dvar 0) d0) abort (var 0))).
+  = Some (glue (ccanon (ceq (dvar 0) d0)) abort (unglue (ccanon (ceq (dvar 0) d0)) abort (var 0))).
+Proof. reflexivity. Qed.
+
+(** Cofibrations that entail each other are written alike. *)
+Example ccanon_or : ccanon (cor (ceq (dvar 0) d0) (ceq d0 (dvar 0))) = ccanon (ceq (dvar 0) d0).
 Proof. reflexivity. Qed.
 
 (** [unglue] of [glue] is the base. *)
@@ -324,7 +331,7 @@ Proof. reflexivity. Qed.
 (** A Glue type is read back with placeholders for its parts, and as its
     [T] where its cofibration holds. *)
 Example normty_glue e :
-  normty 5 [] (glue_x0 e) = Some (TGlue (ceq (dvar 0) d0) TBool abort TBool).
+  normty 5 [] (glue_x0 e) = Some (TGlue (ccanon (ceq (dvar 0) d0)) TBool abort TBool).
 Proof. reflexivity. Qed.
 
 Example normty_glue_face e :

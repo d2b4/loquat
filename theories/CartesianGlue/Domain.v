@@ -25,7 +25,11 @@
       holds, and is lazy, as at other types, off it. [unglue] of such a
       neutral off the cofibration is the neutral [unglue a abort e] at
       the base: as in Sterling and Angiuli, the neutral form holds no
-      equivalence, and [abort] stands for it. Where the cofibration
+      equivalence, and [abort] stands for it. Its [a] is written by its
+      faces, the canonical form of CartesianInterval's Faces.v, as C1c's
+      stuck composition writes its cofibration, so that cofibrations
+      that entail each other give one neutral (the decision of
+      2026-10-22 in the backlog on canonical cofibrations). Where the cofibration
       holds, [unglue] applies the equivalence, which needs evaluation
       (Evaluation.v).
 
@@ -129,13 +133,19 @@ Definition vsnd (a : rd) (x : val) : rd :=
   | _ => RNf abort
   end.
 
+(** A cofibration written by its faces, the canonical form of
+    Faces.v: cofibrations that entail each other are written alike
+    ([faces_equiv]), as [rstuck] below writes a stuck composition's. *)
+Definition ccanon (a : cof) : cof := disj (faces a).
+
 (** [unglue] off the cofibration of the Glue type: the base of an
     element, or the neutral [unglue] at the base, its equivalence
-    replaced by [abort]. *)
+    replaced by [abort] and its cofibration written by its faces. *)
 Definition vunglue (a : rd) : rd :=
   match a with
   | RGlue b => b
-  | RNe (TGlue c _ _ B) rho delta e => rreflect B rho delta (unglue (csubst delta c) abort e)
+  | RNe (TGlue c _ _ B) rho delta e =>
+      rreflect B rho delta (unglue (ccanon (csubst delta c)) abort e)
   | RBot => RBot
   | _ => RNf abort
   end.

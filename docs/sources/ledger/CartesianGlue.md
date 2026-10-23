@@ -129,6 +129,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeGluePi.v` | written | C1c's `NbeGluePi.v` |
 | `CartesianGlue/NbeNePath.v` | written | C1c's `NbeNePath.v` |
 | `CartesianGlue/NbeGluePath.v` | written | C1c's `NbeGluePath.v` |
+| `CartesianGlue/NbeGlueGlue.v` | written | C1c's `NbeGlueSigma.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); `CartesianInterval/Faces.v`'s `faces_iff` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

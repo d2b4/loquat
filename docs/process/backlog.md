@@ -595,7 +595,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   2026-10-22, (d3d2) the cases at `Π` and paths (`NbeNeApp.v`,
   `NbeGluePi.v`, `NbeNePath.v`, `NbeGluePath.v`), landed 2026-10-22, and
   (d3d3) the cases at
-  Glue types, `NbeReify.v` and `NbeNeIf.v`, (d3e)
+  Glue types, `NbeReify.v` and `NbeNeIf.v`, split 2026-10-22 into
+  (d3d3a) cofibrations read by their faces (decision below) with
+  readback and definedness at Glue types (`NbeGlueGlue.v`), landed
+  2026-10-22, (d3d3b) reflection and gluing at Glue types, and (d3d3c)
+  `NbeReify.v` and `NbeNeIf.v`, (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
   `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
   and the rest); (d4) its fundamental
@@ -665,3 +669,25 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   costs nothing until (n3b) lands, as (n3a)'s files stay under every
   option; once (n3d) builds on the domain, it costs C4's model. Decided
   under the reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C2's readback writes a Glue type's cofibration,
+  found planning part (d3d3) of C2's Dec: `cteq` relates Glue closures
+  whose cofibrations hold at the same later stages, which `TE_glue`
+  needs since it relates cofibrations that entail each other, so
+  readback writing `csubst δ a` as it is makes `crb_at` false at Glue
+  types, and the neutral `unglue` would differ between related sides.
+  Options: (i) write the cofibration by its faces, `disj (faces a)`
+  (`Domain.v`'s `ccanon`), CartesianInterval's canonical form up to
+  entailment, in readback of `glue` and of Glue types and in the
+  neutral `unglue`, as C1c's stuck composition writes its cofibration;
+  (ii) keep the cofibrations and compare readbacks by a relation up to
+  entailment, which changes the statements of reflection and readback
+  (`NbeGlue.v`) to neutrals and normal forms up to that relation.
+  Chosen: (i), C1c's precedent, which changed two lines of `Domain.v`
+  and `Evaluation.v`, two examples, and no proof. Soundness (d6) then
+  relates `glue a` to `glue (ccanon a)` by `faces_sound` and
+  `faces_cover`. Reversing costs `NbeGlueGlue.v`'s `ccanon_agree` and
+  the parts that rest on readback at Glue types, cheaply until (d4).
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
