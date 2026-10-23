@@ -10,6 +10,16 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-10-23, in C2's `Uniqueness.v`. `ltac:(eassumption)` as an
+  argument runs when Rocq reaches it, before later arguments fix its
+  evars, so with two hypotheses of the shape it may pick the wrong one;
+  put the premise it fills last in the statement, after those that fix
+  its terms. And `..` may appear only once in a list of goal
+  selectors; repeat the tactic for each further range.
+- 2026-10-23, in C2's `Gluing.v`. `cbn` and `simpl` unfold
+  `decide [] c` inside a definition's `if`, so a later
+  `destruct (decide [] c)` or `rewrite` of it no longer matches; write
+  `cbn [f]` for the definition `f` alone.
 - 2026-10-21, in C1c's `Fuel.v`. `erewrite (L _ _ E)` whose
   placeholders are proofs leaves them shelved, and the bullets after
   it then miscount; write `unshelve erewrite`, whose shelved goals
