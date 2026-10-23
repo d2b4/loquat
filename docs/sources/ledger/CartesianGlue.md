@@ -247,6 +247,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/GluingComPath.v` | written | C1c's `GluingComPath.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/GluingComSigma.v` | written | C1c's `GluingComSigma.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/GluingComPi.v` | written | C1c's `GluingComPi.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianGlue/GluingFiber.v` | written | C2's `FiberTyping.v` and `WeakGlueTyping.v` read in the glued judgments, with the rule of `com` at constant lines as a hypothesis; Angiuli et al., MSCS 2021, §2.7 (p. 442) and §2.11 (p. 448); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36) |
+| `CartesianGlue/GluingComGlue.v` | written | C2's `ComGlueTyping.v` read in the glued judgments, with the rule of `com` at the lines it composes in as hypotheses; Angiuli et al., MSCS 2021, §2.7 (p. 443) and §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36) |
 | `CartesianGlue/NfOf.v` | written | C1c's normal forms (`NormalForms.v`), here a relation to the terms they are normal forms of; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, for a Glue type's part as a partial normal form |
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |
