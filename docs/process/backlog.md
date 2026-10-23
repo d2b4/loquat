@@ -1024,8 +1024,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeContrEq.v`'s `kreach` and `cteq_contractible`, which need no
   `cteq_ren`), landed 2026-10-23, and (d3f5b2) the contraction itself,
   by `cteq_contractible` and `cteq_hfiber`, whose hypotheses at the
-  environments reached its caller supplies; (d3f5c) `ic_kan` of
-  the widened tube from the Kan predicates of `T` and `B` and the
+  environments reached its caller supplies, landed 2026-10-23
+  (`NbeEquivContr.v`'s `cper_equiv_contr`: it asks `T` and `B` to be
+  types at every environment reached from the closure's, and the
+  equivalences and points related at the closure's environment only);
+  (d3f5c) `ic_kan` of the widened tube from the Kan predicates of `T` and `B` and the
   relation of the equivalences, with `ckan_at_hfiber`; (d3f5d) C2's
   `ckv` with clauses at Glue types, deciding the design question of
   2026-10-22, and its laws; (d3f5e) the case of `ckan_line` at Glue
