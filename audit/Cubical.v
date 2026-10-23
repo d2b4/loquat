@@ -733,6 +733,15 @@ Print Assumptions Loquat.CartesianGlue.Inversion.lam_inv.
 Print Assumptions Loquat.CartesianGlue.Inversion.pair_inv.
 Print Assumptions Loquat.CartesianGlue.Inversion.plam_inv.
 
+From Loquat.CartesianGlue Require Representatives.
+
+Print Assumptions Loquat.CartesianGlue.Representatives.erase_dsubst_all.
+Print Assumptions Loquat.CartesianGlue.Representatives.erase_ren_all.
+Print Assumptions Loquat.CartesianGlue.Representatives.sys_ok_glue.
+Print Assumptions Loquat.CartesianGlue.Representatives.sys_ok_tube.
+Print Assumptions Loquat.CartesianGlue.Representatives.split_entry_ty.
+Print Assumptions Loquat.CartesianGlue.Representatives.split_eq.
+
 From Loquat.CartesianGlue Require TypeDecision.
 
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.
