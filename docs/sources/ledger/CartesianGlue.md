@@ -155,6 +155,11 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeGlueEval.v` | written | C1c's `NbeSplit.v` |
 | `CartesianGlue/NbeSemUnglue.v` | written | C1c's `NbeSemSigma.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
 | `CartesianGlue/NbeSemGlue.v` | written | C1c's `NbeSemSigma.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbeComStage.v` | written | C1c's `NbeComStage.v`; C1b's `NbeComNatural.v` and `VcomNatural.v`; Huber, arXiv 1607.04156v2, p. 23 (faces, before Remark 4.18) |
+| `CartesianGlue/NbeComRead.v` | written | C1c's `NbeComRead.v`; C1b's `VcomNatural.v` |
+| `CartesianGlue/NbeComBool.v` | written | C1c's `NbeComBool.v`; C1b's `NbeComNatural.v` |
+| `CartesianGlue/NbeSemComPrem.v` | written | C1c's `NbeSemComPrem.v`; C1b's `NbeSemCom.v` (`sem_com_premises`) and `NbeComEq.v` (`vcom_cof`) |
+| `CartesianGlue/NbeSemComBool.v` | written | C1c's `NbeSemComBool.v`; C1b's `NbeSemCom.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

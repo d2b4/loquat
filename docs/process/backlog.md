@@ -622,7 +622,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   this, (d3e) is complete but for the rules of composition
   (`NbeSemCom*.v`) moved to (d3f), since they rest on Kan composition;
   then (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
-  and the rest) and the rules of composition; (d4) its fundamental
+  and the rest) and the rules of composition, split 2026-10-22 into
+  (d3f1) composition at `bool` on computations and the premises of
+  composition (`NbeComStage.v`, `NbeComRead.v`, `NbeComBool.v`,
+  `NbeSemComPrem.v`, `NbeSemComBool.v`), landed 2026-10-22, (d3f2) the
+  Kan predicate and its cases at `bool`, `Σ` and `Π` (`NbeKan.v` to
+  `NbeKanPi.v`), (d3f3) its cases at paths and lines
+  (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), (d3f4) its case at Glue
+  types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
+  `OpenKanGlue.v`, with a composition in a Glue type whose cofibration
+  holds along the line related to the composition in its `T`, and
+  (d3f5) the predicate at every line and the rules of composition
+  (`NbeKanLineAll.v`, `NbeSemCom.v`, `NbeSemComTypes.v`); (d4) its fundamental
   lemma, and completeness of readback up to the placeholders; (d5) the
   comparison of readbacks that compares a Glue type's parts, and a
   `glue`'s, by the readbacks at the faces of its cofibration, by
