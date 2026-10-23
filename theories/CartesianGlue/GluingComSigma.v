@@ -12,9 +12,10 @@
     evaluation. Part (d6c7c) of C2's Dec (docs/plans/c2-dec.md).
 
     Source: Written here, following C1c's GluingComSigma.v
-    (CartesianPiSigma), unchanged over C2's terms, and through it Hu,
-    Jang and Pientka, Normalization by evaluation for modal dependent
-    type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
+    (CartesianPiSigma), over C2's terms and its validity of lines
+    indexed by the cofibrations of the instance (GluingValid.v), and
+    through it Hu, Jang and Pientka, Normalization by evaluation for
+    modal dependent type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
     theorem, p. 36, whose proof the paper leaves to its Agda
     development), with the case of Σ types of C2's NbeKanSigma.v. The
     paper has no Kan operation.
@@ -50,21 +51,19 @@ Lemma gline_fam k xi phi Gamma Gamma' A B u :
   gline phi Gamma' (ty_subst (scons u (fun n => var (xi n))) B).
 Proof.
   intros H Hxi Hu Gu; unfold gline in *.
-  assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
-    by apply map_csubst_id.
+  assert (Hle : cof_le (cshift_ctx phi) (map (csubst dvar) (cshift_ctx phi)))
+    by (rewrite map_csubst_id; apply cof_le_refl).
   assert (EA : ty_ren xi (ty_dsubst dvar (ty_subst var (ty_dsubst dvar A))) = ty_ren xi A)
     by now rewrite ty_dsubst_id, ty_subst_id, ty_dsubst_id.
   assert (Hxi' : ren_ok xi (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma'))
     by (rewrite dctx_id; exact (ren_ok_dshift _ _ _ Hxi)).
-  assert (HD : wf_ctx (map (csubst (dcomp dvar dvar)) (cshift_ctx phi)) (dshift_ctx Gamma'))
-    by (rewrite Ep; exact (has_ty_wf_ctx _ _ _ _ Hu)).
-  rewrite <- Ep, <- EA in Hu, Gu.
-  assert (K : gkv (cshift_ctx phi) (A :: dshift_ctx Gamma) B (dshift_ctx Gamma') (dcomp dvar dvar)
+  pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HD.
+  rewrite <- EA in Hu, Gu.
+  assert (K : gkv (cshift_ctx phi) B (dshift_ctx Gamma') (dcomp dvar dvar)
                 (scons u (fun n => tm_ren xi (tm_dsubst dvar (var n)))))
-    by (destruct k; exact (proj2 H dvar xi _ Hxi' HD u Hu Gu)).
-  rewrite <- (ty_dsubst_id B).
-  apply (gkv_inst B _ _ (A :: dshift_ctx Gamma) _ _ _ _ _ _ (eq_sym Ep)).
-  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); [intros n; reflexivity |].
+    by (destruct k; exact (proj2 H dvar xi _ _ Hle Hxi' HD u Hu Gu)).
+  rewrite <- (ty_dsubst_id B); apply (gkv_inst B).
+  refine (gkv_ext _ _ _ _ _ _ _ _ _ K); [intros n; reflexivity |].
   intros [| n]; cbn [scons]; [now rewrite tm_dsubst_id, tm_subst_id | reflexivity].
 Qed.
 
@@ -86,8 +85,9 @@ Lemma gline_fill phi Gamma A :
   gline (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A).
 Proof.
   intros HD H; unfold gline in *.
-  apply (gkv_dsubst (dup dshift) _ _ _ _ _ _ _ (cshift_ctx_dsubst dshift phi) H);
-    [rewrite <- dshift_ctx_dsubst; apply ren_ok_id | exact (wf_ctx_dshift _ _ HD)].
+  apply (gkv_dsubst (dup dshift) _ _ _ _ _ H);
+    [rewrite <- cshift_ctx_dsubst; apply cof_le_refl | rewrite <- dshift_ctx_dsubst; apply ren_ok_id |
+     exact (wf_ctx_dshift _ _ HD)].
 Qed.
 
 (** * The rule at a Σ line *)

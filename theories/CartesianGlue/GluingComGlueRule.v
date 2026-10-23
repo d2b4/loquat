@@ -107,9 +107,7 @@ Proof.
   (* the equivalence, glued under [α] *)
   assert (Gf : glued_has_ty (a :: cshift_ctx phi) (dshift_ctx Gamma) f (equiv T B)).
   { unfold gline in HL; cbn [gkv] in HL; destruct HL as (_ & _ & G).
-    assert (Ep : map (csubst dvar) (a :: cshift_ctx phi) = a :: cshift_ctx phi)
-      by apply map_csubst_id.
-    now rewrite Ep, tm_dsubst_id, tm_subst_id, ty_dsubst_id, ty_subst_id in G. }
+    now rewrite csubst_id, tm_dsubst_id, tm_subst_id, ty_dsubst_id, ty_subst_id in G. }
   apply (glued_com_glue_eval _ _ _ _ _ _ _ _ _ _ _ Hk);
     [| exact (glued_com_glue _ _ _ _ _ _ _ _ _ _ _ Hk Gf Gt Gb RTF RB (RB' r') (RF r'))].
   (* where [∀z.α] holds, the tube and the base in [T] by its face rule *)

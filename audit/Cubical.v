@@ -873,6 +873,7 @@ From Loquat.CartesianGlue Require GluingValid.
 
 Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_ext.
 Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_kripke.
+Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_cof_le.
 Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_inst.
 
 From Loquat.CartesianGlue Require GluingComPath.

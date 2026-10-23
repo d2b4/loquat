@@ -11,9 +11,10 @@
     Part (d6c7a) of C2's Dec (docs/plans/c2-dec.md).
 
     Source: Written here, following C1c's GluingComPath.v
-    (CartesianPiSigma), unchanged over C2's terms, and through it Hu,
-    Jang and Pientka, Normalization by evaluation for modal dependent
-    type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
+    (CartesianPiSigma), over C2's terms and its validity of lines
+    indexed by the cofibrations of the instance (GluingValid.v), and
+    through it Hu, Jang and Pientka, Normalization by evaluation for
+    modal dependent type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
     theorem, p. 36, whose proof the paper leaves to its Agda
     development). The paper has no Kan operation.
 
@@ -53,12 +54,11 @@ Lemma gline_com_path phi Gamma A a0 a1 :
   gline (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst dswap A).
 Proof.
   intros HD H; unfold gline in H; cbn [gkv] in H; destruct H as (H & _ & _).
-  assert (H' : gkv (cshift_ctx (cshift_ctx phi)) (dshift_ctx (dshift_ctx Gamma)) A
-                 (dshift_ctx (dshift_ctx Gamma)) dvar var)
-    by (refine (gkv_ext _ _ _ _ _ _ _ _ _ _ H); intros [| n]; reflexivity).
+  assert (H' : gkv (cshift_ctx (cshift_ctx phi)) A (dshift_ctx (dshift_ctx Gamma)) dvar var)
+    by (refine (gkv_ext _ _ _ _ _ _ _ _ _ H); intros [| n]; reflexivity).
   destruct (ctx_dsubst_fix2 dswap phi Gamma (fun n => eq_refl)) as [Hsw1 Hsw2].
-  apply (gkv_dsubst dswap _ _ _ _ _ _ _ (eq_sym Hsw1) H');
-    [rewrite Hsw2; apply ren_ok_id | exact (wf_ctx_dshift _ _ HD)].
+  apply (gkv_dsubst dswap _ _ _ _ _ H');
+    [rewrite Hsw1; apply cof_le_refl | rewrite Hsw2; apply ren_ok_id | exact (wf_ctx_dshift _ _ HD)].
 Qed.
 
 (** The tube of the [com] under [Λx] is glued. *)
@@ -157,9 +157,7 @@ Proof.
   pose proof HK as (HP & Ht & _); pose proof HK' as (_ & _ & Hb' & _).
   pose proof (gline_com_path _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HP) HL) as HL'.
   unfold gline in HL; cbn [gkv] in HL; destruct HL as (_ & G0 & G1).
-  assert (Ep : map (csubst dvar) (cshift_ctx phi) = cshift_ctx phi)
-    by apply map_csubst_id.
-  rewrite Ep, tm_dsubst_id, tm_subst_id, ty_dsubst_id, ty_subst_id in G0, G1.
+  rewrite tm_dsubst_id, tm_subst_id, ty_dsubst_id, ty_subst_id in G0, G1.
   apply (IH HL' _ _ _ _ _ HK'); [| exact (glued_com_path_base _ _ _ _ _ _ _ Hb' Gb)].
   exact (glued_com_path_tube _ _ _ _ _ _ _ HP Ht Gt G0 G1).
 Qed.

@@ -18,6 +18,28 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on how
+  C2's glued validity of a line, `gkv` (`GluingValid.v`, part (d6c6c)
+  of [c2-dec.md](../plans/c2-dec.md)), is indexed, part (d6c7d4b). The
+  rule of `com` at a Glue line composes in `T` where `∀z.α` holds, so
+  it asks for `T`'s validity under `∀z.α`, while the Glue clause gives
+  it under `α`; C1c's `gkv`, indexed by the cofibrations and context of
+  the type, is not closed under stronger cofibrations, since its Π and
+  Σ clauses quantify over glued terms under the given ones. Options:
+  (i) index `gkv` by the cofibrations its instance lives under, with
+  the Π and Σ clauses Kripke in them, so that `gkv_kripke` also gives
+  stronger cofibrations; (ii) add to the Glue clause `T`'s validity
+  under every stronger cofibration, which `gkv_inst` does not preserve;
+  (iii) give the rule at a Glue line's `T` from outside `gkv`, in the
+  fundamental lemma, which cannot reach a Glue line inside a Π or Σ
+  family. Chosen: (i), since it changes one definition and simplifies
+  its theorems (no context argument, no equation of instance lists in
+  `gkv_inst`). Its cost for (d6c8): the fundamental lemma's motive at a
+  type quantifies over cofibrations stronger than the substitution's
+  instance, as the Π clause now does. Reversing costs `GluingValid.v`
+  and the lemmas on lines in `GluingComPath.v`, `GluingComSigma.v` and
+  `GluingComPi.v`; it stays cheap until (d6c8) builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on how
   part (d6c7d) of [c2-dec.md](../plans/c2-dec.md), the rule of `com`
   at a Glue line in C2's glued judgments, is built. Options: (i) glue
   each step of `com_glue` (`ComGlue.v`) as `ComGlueTyping.v` types it,

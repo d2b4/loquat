@@ -13,9 +13,10 @@
     (docs/plans/c2-dec.md).
 
     Source: Written here, following C1c's GluingComPi.v
-    (CartesianPiSigma), unchanged over C2's terms, and through it Hu,
-    Jang and Pientka, Normalization by evaluation for modal dependent
-    type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
+    (CartesianPiSigma), over C2's terms and its validity of lines
+    indexed by the cofibrations of the instance (GluingValid.v), and
+    through it Hu, Jang and Pientka, Normalization by evaluation for
+    modal dependent type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
     theorem, p. 36, whose proof the paper leaves to its Agda
     development), with the case of Π types of C2's NbeKanPi.v. The
     paper has no Kan operation.
@@ -44,15 +45,15 @@ Lemma gline_ren xi phi Gamma Gamma' A :
   gline phi Gamma A -> gline phi Gamma' (ty_ren xi A).
 Proof.
   intros Hxi HD H; unfold gline in *.
-  assert (Ep : map (csubst (dcomp dvar dvar)) (cshift_ctx phi) = cshift_ctx phi)
-    by apply map_csubst_id.
+  assert (Hle : cof_le (cshift_ctx phi) (map (csubst dvar) (cshift_ctx phi)))
+    by (rewrite map_csubst_id; apply cof_le_refl).
   assert (Hxi' : ren_ok xi (dctx dvar (dshift_ctx Gamma)) (dshift_ctx Gamma'))
     by (rewrite dctx_id; exact (ren_ok_dshift _ _ _ Hxi)).
-  rewrite <- Ep in HD; pose proof (gkv_kripke _ _ _ _ _ _ H dvar xi _ Hxi' HD) as K.
+  pose proof (gkv_kripke _ _ _ _ _ H dvar xi _ _ Hle Hxi' HD) as K.
   replace (ty_ren xi A) with (ty_subst (fun n => var (xi n)) (ty_dsubst dvar A))
     by (rewrite ty_dsubst_id, <- (ty_subst_id (ty_ren xi A)), ty_subst_ren; reflexivity).
-  apply (gkv_inst A _ _ (dshift_ctx Gamma) _ _ _ _ _ _ (eq_sym Ep)).
-  refine (gkv_ext _ _ _ _ _ _ _ _ _ _ K); intros n; reflexivity.
+  apply (gkv_inst A).
+  refine (gkv_ext _ _ _ _ _ _ _ _ _ K); intros n; reflexivity.
 Qed.
 
 (** * The rule at a Π line *)
