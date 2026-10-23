@@ -295,8 +295,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   right of the line (`∀z.α` holding) needs an induction on the sum of
   the two lines' sizes, as `teqn`'s fuel bounds.
 - 2026-10-22: design question for C2's Cons part (c3d), found planning
-  it; (c3d) waits on its answer (owner decision requested). In a Glue
-  line whose cofibration holds (`face` on either side), `com` reduces
+  it; (c3d) waits on its answer (owner decision requested; decided
+  2026-10-22 under rule 3, entry below). In a Glue line whose
+  cofibration holds (`face` on either side), `com` reduces
   through `com_glue` to the first projection of the contraction
   `snd (snd f' b')` applied to `glue_to_fiber a' f' g` at 1, not to `com`
   in `T`, so relating it needs that fiber related in `hfiber` after
@@ -319,8 +320,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   canonicity, and C2's completeness model waits on the design question
   for C2's Dec below.
 - 2026-10-22: design question for C2's Dec, found planning its first
-  part; Dec waits on its answer (owner decision requested). C1c's
-  route (evaluation into closures, readback directed by the type)
+  part; Dec waits on its answer (owner decision requested; decided
+  2026-10-22 under rule 3, entry below). C1c's route (evaluation
+  into closures, readback directed by the type)
   does not extend to Glue types as it stands: off its cofibration a
   Glue type's `T` and `f` are typed only under the cofibration, C2's
   types have no systems, so readback cannot assemble them face by
@@ -375,7 +377,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   Norm: C3 extends C2 with the circle, so its consistency model and its
   decision of equality meet Glue types as C2's do, and wait on the
   owner's answers to the design questions of 2026-10-22 for C2's Cons
-  part (c3d) and C2's Dec, above.
+  part (c3d) and C2's Dec, above. Unblocked 2026-10-22: both were
+  decided under rule 3 (entries below), so C3's Cons and Dec wait on
+  C2's Dec, as C2's Cons does.
 - 2026-10-22: plan for C4's Norm, split into parts that each leave
   `make verify` green, after C3's: (n1) context conversion, equal types
   of equivalences and the identity equivalence typed at any type
@@ -461,7 +465,51 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   First size it: count which lines of C2 to C4 are copies and of what,
   then plan its parts, each leaving `make verify` green. How it ranks
   against C4's Norm and the cells waiting on the owner was not said,
-  so the selection rules decide.
+  so the selection rules decide. Sized 2026-10-22 (entry below).
+- 2026-10-22: sizing of the shared cubical library (owner request
+  above). Method: each file's body (after its header and imports,
+  without blank lines, with row names made equal) against the
+  same-named file of an earlier row, counting the lines of the longest
+  matching blocks; a copy under another name is missed. Of their body
+  lines, C2 copies 5,508 of 10,627 (51 %, from C1c and C1b), C3 8,796 of
+  9,849 (89 %, from C2), C4 4,309 of 6,207 (69 %, from C3 and C2); C1c
+  copies 2,932 of 23,349 from C1b. By subject, copied lines in C2, C3
+  and C4: syntax and its laws 1,143, 1,245, 1,076; Kan premises and the
+  typing of composition 731, 1,157, 1,151; equivalences and Glue's
+  typing 0, 663, 451 (new in C2); typing, presupposition and inversion
+  1,349, 1,957, 1,037; open computability, normal forms and reduction
+  2,266, 3,770, 459. 66 `identical` lines of
+  `scripts/duplicate-exceptions.txt` are cubical. Not shareable as
+  they stand: each row's syntax, typing rules and presupposition, and
+  the inductions over its syntax (the `*_all` lemmas), whose proofs are
+  copies but run over each row's constructors. Parts, in order, each a
+  directory `LibCubical` file generic over a class of the row's terms
+  with dimension substitution, renaming and substitution and the laws
+  its inductions prove, as `LibLogRel`'s Base classes are, and each
+  removing its `identical` exceptions: (s1) the laws derived from those
+  inductions (`SyntaxLaws.v`, `SubstLaws.v`, `ContextLaws.v`,
+  `CtxConv.v`; C1c to C4); (s2) the Kan premises and composition's
+  typing (`KanSystems.v`, `KanTyping.v`, `FillTyping.v`,
+  `ComPathTyping.v`, `ComPiSigma*.v`; C1b to C4), over a class of the
+  typing judgments; (s3) equivalences and Glue's typing
+  (`Equivalences.v`, `EquivTyping.v`, `FiberTyping.v`, `GlueTyping.v`,
+  `WeakGlueTyping.v`, `ComGlue*.v`; C2 to C4); (s4) the parts of open
+  computability that C3 copies from C2 (`Open*.v`), once (s1) to (s3)
+  give their premises. C1c's decision of equality (about 16,700 lines,
+  by evaluation into a domain with one value former per type former)
+  is not a candidate: a domain generic over the type formers has no
+  precedent here, and C2's Dec restates it with Glue types.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"): where the parts (s1) to (s4) above rank. Options: before
+  the startable cells of section 7 (C2's Dec, by the decision below),
+  or as the ladder's deduplication ranks (owner decision of
+  2026-10-19: when no higher item of `selecting-work.md` can be
+  started). Chosen: as the ladder's deduplication, since they fill no
+  cell and the owner ranked that work so; a review of section 7 may
+  still record a copy as a coherence defect, which ranks first.
+  Reversing costs only the order of batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-22: plan for the experiment "Injectivity under a cubical
   universe" (map, "Experiments"), on C4-SNe (`CartesianUniverses_SNe/`),
   split into parts that each leave `make verify` green: (u1) Spec and
@@ -510,3 +558,31 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   design is in the note and in `Fuel.v`'s header, until other work
   builds on the note's verdict. Decided under the reversible-decision
   rule; the owner may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question for C2's Dec (entry of that date
+  above). Options: (a) compare Glue types by their cofibration and
+  base and, at each face of the cofibration that C1a's unification
+  solves, by the instances of `T` and `f`, and `glue a t b` by its
+  base and the instances of `t`, with readback sound only up to those
+  parts; (b) systems in types. Chosen: (a). Option (b) changes C2's
+  syntax and the statement of every present cell of C2, which rule 4
+  leaves to the owner; (a) follows Sterling and Angiuli, whose normal
+  forms of Glue types are partial, defined on the cofibration (arXiv
+  2101.11479v2, Fig. 7, p. 9, as C2's NormalForms.v cites), and C1c's
+  FaceDecision.v already decides equality under a cofibration by the
+  instances at its faces, each under no hypotheses; a face's instance
+  of `T` is smaller than the Glue type in `ty_size`, so the comparison
+  can recur on it. Reversing costs the Glue cases of C2's Dec, cheaply
+  until its soundness half builds on the comparison. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the same rule, on the design question for
+  C2's Cons part (c3d) (entry of that date above). Options: (i)
+  Huber's computability, every clause Kripke; (ii) consistency from
+  the completeness model of C2's Dec, as the experiment "Consistency
+  from Dec, on C1c" did in three lines. Chosen: (ii), the route with
+  evidence on a system where both proofs exist; (i) has none here.
+  So C2's Cons waits on the completeness half of C2's Dec, and gives
+  consistency, not canonicity. Reversing costs nothing until Cons is
+  proved by (ii); C3's Cons would follow the same route. Decided under
+  the reversible-decision rule; the owner may overturn it.
