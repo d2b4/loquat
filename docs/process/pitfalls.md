@@ -16,6 +16,12 @@ repository also goes into its standards.
   put the premise it fills last in the statement, after those that fix
   its terms. And `..` may appear only once in a list of goal
   selectors; repeat the tactic for each further range.
+- 2026-10-23, in C2's `GluingPiSigma.v`. For the same reason, an
+  `ltac:(...)` argument whose tactic is `repeat rewrite ?lemma` can
+  loop on a goal of evars, each rewrite instantiating them further,
+  until the memory cap kills the build. Give such side conditions as a
+  lemma applied to holes (`shape_skel_os1 _ _ _ _`), which unifies
+  once, or close them after a `refine` that fixes the evars.
 - 2026-10-23, in C2's `Gluing.v`. `cbn` and `simpl` unfold
   `decide [] c` inside a definition's `if`, so a later
   `destruct (decide [] c)` or `rewrite` of it no longer matches; write

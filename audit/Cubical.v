@@ -825,6 +825,16 @@ Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_true.
 Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_false.
 Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_conv.
 
+From Loquat.CartesianGlue Require GluingPiSigma.
+
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_W_pi.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_W_sigma.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_lam.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_app.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_pair.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_fst.
+Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_snd.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming

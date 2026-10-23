@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d) and (d6c4a) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a) and (d6c4b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -76,7 +76,8 @@ headline theorems is the owner's (rule 4 of `selecting-work.md`).
       of variables, `bool` and conversion (`GluingEnv.v`,
       `GluingSemantic.v`, after C1c's), landed; conversion by
       `glued_conv`, since equal types of C2 may differ in shape;
-    - (d6c4b) the rules of Π and Σ (C1c's `GluingPiSigma.v`);
+    - (d6c4b) the rules of Π and Σ (`GluingPiSigma.v`, after C1c's),
+      landed;
   - (d6c5) the rules of paths, splits, `abort`, `if`, `glue` and
     `unglue` (C1c's `GluingPaths.v`, `GluingCof.v`, `GluingIf.v`);
   - (d6c6) glued substitutions, `com` at `bool`, similarity and the
