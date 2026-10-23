@@ -645,7 +645,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   question below), (d3f4) its case at Glue
   types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
   `OpenKanGlue.v`, with a composition in a Glue type whose cofibration
-  holds along the line related to the composition in its `T`, and
+  holds along the line related to the composition in its `T`, split
+  2026-10-22 into (d3f4a) a left side on its cofibration along the
+  line, right sides read by their head along the line, and the
+  reduction to two Glue types off their cofibrations
+  (`NbeKanGlueOn.v`), landed 2026-10-22, (d3f4b) the predicate at
+  fiber types and the extension of a partial element of a contractible
+  type (`NbeKanFiber.v`, after `OpenFiber.v`), (d3f4c) weak glue
+  (`NbeKanWglue.v`, after `OpenWeakGlue.v`), and (d3f4d) the
+  incoherent and aligned compositions and the case at two Glue types
+  off their cofibrations (`NbeKanGlue.v`, after `OpenKanGlue.v`), with
+  the equivalences related at `equiv T B` where the cofibration holds
+  as a hypothesis (finding below), and
   (d3f5) the predicate at every line and the rules of composition
   (`NbeKanLineAll.v`, `NbeSemCom.v`, `NbeSemComTypes.v`), with C1c's
   `ckv` and `ckv_l` from its `NbeKanLine.v`; (d4) its fundamental
@@ -793,3 +804,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   not with the lemma at `call c`; and `ccof_unfold` (C2's `NbeKan.v`)
   takes its equation pointwise, since such an `if` is not the unfolded
   value as a function.
+- 2026-10-22: finding, planning part (d3f4) of C2's Dec. C2's `cteq`
+  relates two Glue closures off their cofibrations by their
+  equivalences' functions only (decision of 2026-10-22 on the clauses
+  of Glue types), but `com_glue` reads the contraction of the
+  equivalence (`contr_extend` over `snd f`), and at a later stage
+  where the cofibration holds at the target and not along the line,
+  the two sides' compositions are their contractions' centres moved by
+  `com` in `T`, related only if the contractions are. `TE_glue` asks
+  `f` and `f'` equal at `equiv T B`, so the fundamental lemma has the
+  relation, but `cteq`, and so `ckan_at`'s line, does not carry it,
+  and `cper` at `equiv T B` cannot enter `cteq`'s clause, whose
+  recursion is structural on the left type (C2's `Model.v` uses a
+  measure, `ty_msize`, for the same clause). (d3f4d) takes the
+  relation of the equivalences as a hypothesis, and (d3f5) must supply
+  it: the validity of a pair of lines there (design question of
+  2026-10-22 on `ckv`) must give it at each Glue type of the line.
