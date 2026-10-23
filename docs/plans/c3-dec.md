@@ -30,7 +30,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   - (d2a) the order of readings and monotonicity in the fuel
     (`FuelOrder.v`, `Fuel.v`), landed;
   - (d2b) the laws of readings and evaluation under renaming
-    (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`);
+    (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`), landed;
   - (d2c) under stages (`StageLaws.v`, `EvalStage.v`,
     `EvalStageExt.v`);
   - (d2d) similarity (`Similarity.v`, `EvalSimilar.v`).

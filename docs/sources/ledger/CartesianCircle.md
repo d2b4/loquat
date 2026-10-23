@@ -87,3 +87,6 @@ published version). No code is adapted.
 | `CartesianCircle/Evaluation.v` | written | C2's `Evaluation.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) for the reification of `fhcom`, Fig. 11 (p. 21) for `ind_S1` |
 | `CartesianCircle/FuelOrder.v` | written | C2's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianCircle/Fuel.v` | written | C2's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/ReadingLaws.v` | written | C2's `ReadingLaws.v` |
+| `CartesianCircle/RenLaws.v` | written | C2's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/EvalRen.v` | written | C2's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
