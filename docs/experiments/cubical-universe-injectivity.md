@@ -1,9 +1,9 @@
 # Injectivity under a cubical universe
 
-Stopped 2026-10-22, inconclusive: the experiment reached its budget
-before its soundness half was built. Revived 2026-10-23 by the owner,
+Concluded 2026-10-23. Stopped 2026-10-22, inconclusive, at its budget
+before its soundness half was built; revived 2026-10-23 by the owner,
 with six batches counted from its revival, for (u4b) to (u4d) and an
-updated note (backlog, 2026-10-23).
+updated note (backlog, 2026-10-23), which it used.
 
 ## Question
 
@@ -23,10 +23,12 @@ It was planned in five parts (backlog, 2026-10-22): (u1) Spec and
 Stab, (u2) normalization by evaluation, (u3) completeness by a model,
 (u4) soundness by computability, and with it injectivity up to
 judgmental equality, Norm and Dec, and (u5) this note. (u1) to (u3)
-and the first part of (u4) landed. The budget of three batches came
-with rule 1 of "Evidence first, and decide what can be undone"
-(`docs/process/selecting-work.md`, owner decision of 2026-10-22), after
-the fourth batch, so the experiment stops here.
+and the first part of (u4) landed before the budget of three batches
+of rule 1 of "Evidence first, and decide what can be undone"
+(`docs/process/selecting-work.md`) stopped it; the rest of (u4), split
+into (u4b) to (u4d2), landed in the six batches of its revival.
+Decidability of judgmental equality, which needs a decision of
+equality of C4's syntax, and a type checker were not built.
 
 ## Variants
 
@@ -54,11 +56,24 @@ What it proves:
   `ty_eq_bool_U`, `ty_eq_path_U`), and so are the codes `cbool 0` and
   `cpath` (`tm_eq_cbool_cpath`).
 - Readback is stable in its fuel above the depth of its readings
-  (`Fuel.v`), the first step of soundness.
+  (`Fuel.v`, `RenameReadings.v`), and the normal forms of path types,
+  of the universe and of decodings are built from those of their parts
+  (`NormLaws.v`, `NormDecode.v`).
+- Soundness (`Soundness.v`): a well-typed term and a well-formed type
+  equal their normal forms, by computability predicates by levels,
+  indexed by the reading of the type and stated at its normal type
+  (`Computability.v`, `ComputabilityLaws.v`), reflection
+  (`ReflectionLines.v`, `Reflection.v`), the semantic rules
+  (`CompPaths.v`, `CompRules.v`, `CompCodes.v`, `CompEnv.v`) and a
+  fundamental lemma (`CompFundamental.v`), over presupposition
+  (`Presupposition.v`). With completeness, two terms are equal exactly
+  when their normal forms are.
+- Injectivity (`Injectivity.v`): equal path types have equal lines and
+  endpoints (`path_inj`), and equal decodings equal codes (`El_inj`),
+  from equal normal forms, with no inversion of type equality.
 
-It does not prove soundness (a term equals its normal form), Norm,
-Dec, or the injectivity of path types and of `TEl` up to judgmental
-equality.
+It does not prove decidability of judgmental equality, which needs a
+decision of equality of C4's syntax, or a type checker.
 
 ## Measures
 
@@ -73,9 +88,15 @@ Counted with `wc -l` on 2026-10-22.
   the universe's layer of the model and its rules.
 - Fuel: `Fuel.v`, 380 lines, with no counterpart in C1b-SNe, whose
   readback recurs on the syntax of the type.
-- Effort: four batches, each landing its part whole, with no
-  `Admitted`; the completeness half needed no inversion of type
-  equality at any point.
+- Soundness, counted 2026-10-23: `Computability.v` to `Soundness.v`
+  as listed above, 1871 lines, against C1b-SNe's `Computability.v`,
+  `Reflection.v`, `Normalization.v` and `Decision.v`, 631 lines: about
+  three times, for the readings' stages, the fuel and the universe;
+  with `NormLaws.v`, `NormDecode.v` and `Presupposition.v`, 507 more,
+  which C1b-SNe does not need. Injectivity: `Injectivity.v`, 99 lines.
+- Effort: ten batches, four before the stop and six after the revival,
+  each landing its part whole, with no `Admitted`; neither half needed
+  an inversion of type equality at any point.
 
 ## What broke or surprised
 
@@ -97,30 +118,43 @@ Counted with `wc -l` on 2026-10-22.
   universe got no step of fuel, so the normal form of a variable of the
   universe was `abort`. Completeness held of it, since both sides were
   `abort`; the defect showed only when soundness was planned.
-- **Injectivity up to judgmental equality waits on soundness.**
+- **Injectivity needed soundness and the parts of normal forms.**
   Completeness gives equal normal forms, but turning equal normal forms
   of two path types into equal lines needs both soundness and the
-  normal form of a path type in terms of its parts. The plan for
-  soundness, not built: computability predicates by recursion on the
-  reading of the type, stating each term's equation at the normal
-  type, so that closure under equal types comes from completeness, and
-  a fundamental lemma that carries the well-formedness of each typed
-  term's type, since `T_papp` has no premise for its line.
+  normal form of a path type in terms of its parts. For decodings, the
+  one argument over codes is syntactic: the decoding of a normal code
+  is injective, since a normal neutral term is not a code.
+- **Stated at the normal type, the predicates lose a line.** Stating
+  each term's equation at the normal type makes closure under equal
+  types come from completeness, but the predicate of a path type no
+  longer holds of its syntactic line, which path application needs.
+  The fundamental lemma carries it instead, for each type and the
+  lines of its path types, by recursion on the type's syntax, moved
+  along type equality by the induction.
+- **Two rules restated.** `E_path_beta` takes the typing of the body
+  and `TE_El_path` the premises of `T_cpath`, equivalent rules, so
+  that presupposition and the fundamental lemma need no injectivity of
+  their own (backlog, 2026-10-23, decided under the reversible-decision
+  rule).
+- **The model of completeness serves soundness.** A scrutinee equal
+  to `true` at one stage is `true` at every later stage by the model
+  of completeness, which the soundness half reuses rather than
+  recurring on the syntax at each stage.
 
 ## Verdict
 
-Inconclusive. For distinctness, the evidence is complete: a model in
-which codes decode by evaluation gives the no-confusion of type
-formers with no argument over codes, at about 1.5 times the lines of
-the same model without a universe. For injectivity up to judgmental
-equality, the experiment stopped before the soundness half that would
-show it; the evidence is that its parts need no inversion of type
-equality, but that is a plan, not a proof. For C4's Norm, this favours
-heads from a model, options (ii) and (iii) of the (n3b) question, over
-option (i), heads by weak-head reduction of codes, whose boundary steps
-the model never needed. A soundness proof for C4-SNe that needed an
-argument over codes after all would change the verdict.
-
-The remaining parts, (u4b) to (u4d), are in the backlog. They are no
-longer this experiment, and would be selected as C4-SNe's Norm and Dec
-if a decision waits on them.
+Positive, for this fragment. A model in which codes decode by
+evaluation gives the no-confusion of type formers, and computability
+predicates stated at the normal type give soundness, whence the
+injectivity of path types and of `TEl` up to judgmental equality. No
+inversion of type equality and no argument over codes up to judgmental
+equality was needed; the one argument over codes is the syntactic
+injectivity of decoding normal codes. The cost is about three times
+the lines of C1b-SNe's soundness half, and a fundamental lemma that
+carries the lines of path types beside the predicates. For C4's Norm,
+this favours heads from a model, options (ii) and (iii) of the (n3b)
+question, over option (i), heads by weak-head reduction of codes,
+whose boundary steps neither half needed. The fragment has no Kan
+composition, no Glue types and no universe hierarchy; whether codes of
+Glue types, whose decodings compute only at their faces, keep
+injectivity free of an argument over codes is what it does not show.

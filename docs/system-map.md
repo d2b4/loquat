@@ -381,7 +381,7 @@ batch adapts code.
 | C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
-| C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | absent | absent | n/a | absent |
+| C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
 
 - The branch does not depend on D3. It comes after section 6 in map
   order, so it starts only when every started row before it, D4 and
@@ -502,13 +502,14 @@ batch adapts code.
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
   booleans and path types, which has no composition and so needs no
   Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
-  and Cons are not part of the experiment. Its Dec has its completeness
-  half, from which `bool`, path types and the universe are distinct
-  type formers. Of its soundness half, the experiment's parts (u4b) to
-  (u4d), normal forms, the computability predicates, reflection and
-  the semantic rules of types, paths and codes, and the fundamental
-  lemma are present ((u4b) to (u4d1b2)); soundness with Dec (u4d2) is
-  in the backlog. Its `E_path_beta` takes the typing of the
+  and Cons are not part of the experiment. Its Norm is normalization
+  by evaluation, sound by computability predicates stated at the
+  normal type and complete by a model, partial since its outputs are
+  not yet shown normal by a predicate of normal forms; from it, path types and
+  decodings are injective and `bool`, path types and the universe
+  distinct, with no inversion of type equality. Its Dec waits on a
+  decision of equality of C4's syntax, to decide judgmental equality
+  by normal forms, and on a checker (backlog). Its `E_path_beta` takes the typing of the
   body, as C4's, and `TE_El_path` the premises of `T_cpath` (decided
   2026-10-23, backlog).
 - C2 states univalence without universes, as Sterling and Angiuli do.
@@ -644,17 +645,16 @@ runs before the work that depends on it
   another session. Stopped 2026-10-22, inconclusive, at the budget of
   three batches of `docs/process/selecting-work.md`'s rule 1; revived
   2026-10-23 by the owner with six batches from its revival, for
-  (u4b) to (u4d). So far, with
+  (u4b) to (u4d). Concluded 2026-10-23, with
   C4-SNe (`CartesianUniverses_SNe/`), C1b-SNe's fragment with one
   universe (`docs/experiments/cubical-universe-injectivity.md`): a
   model in which codes decode by evaluation gives the distinctness of
-  type formers with no argument over codes; injectivity up to
-  judgmental equality waits on the soundness half, whose normal forms,
-  computability predicates, reflection, semantic rules and fundamental
-  lemma are present ((u4b) to (u4d1b2)) and whose soundness (u4d2)
-  remains. The predicates, stated at the normal type, lose a path
-  type's syntactic line, which the fundamental lemma carries by
-  recursion on the type (backlog, 2026-10-23).
+  type formers, and soundness by computability predicates stated at
+  the normal type gives the injectivity of path types and of decodings
+  up to judgmental equality, with no inversion of type equality and no
+  argument over codes beyond the decoding of normal codes. The
+  predicates lose a path type's syntactic line, which the fundamental
+  lemma carries by recursion on the type (backlog, 2026-10-23).
 
 ## Coherence defects
 

@@ -760,7 +760,7 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition Fundamental Completeness
-  CompFundamental.
+  CompFundamental Soundness Injectivity.
 
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
@@ -773,6 +773,12 @@ Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.ty_eq_bool_U.
 Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.ty_eq_path_U.
 Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.tm_eq_cbool_cpath.
 Print Assumptions Loquat.CartesianUniverses_SNe.CompFundamental.fundamental.
+Print Assumptions Loquat.CartesianUniverses_SNe.Soundness.norm_sound.
+Print Assumptions Loquat.CartesianUniverses_SNe.Soundness.normty_sound.
+Print Assumptions Loquat.CartesianUniverses_SNe.Soundness.tm_eq_norm.
+Print Assumptions Loquat.CartesianUniverses_SNe.Soundness.ty_eq_normty.
+Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.path_inj.
+Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.El_inj.
 
 (** * Certificates of the Dec cells *)
 

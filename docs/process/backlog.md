@@ -997,8 +997,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `CompCodes.v`), landed 2026-10-23, and (u4d1b2) the environments of
   renamed contexts, `if` and variables by reflection, and the
   fundamental lemma (`CompEnv.v`, `CompFundamental.v`), landed
-  2026-10-23. Left for (u4d2): soundness, reifying the fundamental
-  lemma at the identity renaming (`renv_id`), then Dec and injectivity.
+  2026-10-23. (u4d2) soundness and injectivity (`Soundness.v`,
+  `Injectivity.v`), landed 2026-10-23, concluding the experiment. Left
+  for C4-SNe's Dec, not part of the experiment: a decision of equality
+  of C4's syntax, to decide judgmental equality by normal forms, and a
+  type checker.
 - 2026-10-23: finding, C4-SNe, part (u4d1b) of the experiment
   "Injectivity under a cubical universe", found building it. The
   computability predicates are stated at the normal type (planned so
@@ -1032,3 +1035,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `Fundamental.v`, `Presupposition.v` and `Examples.v`; it stops being
   cheap once (u4d1b2) builds its induction on them. Decided under the
   reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision, C4-SNe's Norm cell, under the
+  reversible-decision rule. Options: (i) `present`, since every
+  well-typed term and type equals the output of normalization by
+  evaluation, which equal ones share; (ii) `partial`, since, unlike
+  C1b-SNe's and STLC-NbE's, those outputs are not shown normal by a
+  predicate of normal forms; (iii) `absent`. Chosen: (ii), the claim
+  the proofs support; a predicate of normal forms and a proof that
+  readback lands in it would make the cell present. Reversing it costs
+  a cell, a cells.txt line and a note, and stays cheap unless a later
+  batch builds on the cell. Decided under the reversible-decision
+  rule; the owner may overturn it.
