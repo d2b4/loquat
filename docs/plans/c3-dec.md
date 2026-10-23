@@ -77,7 +77,23 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     Glue types (C2's `NbeSemGlueTy.v`, `NbeUnglueCross.v`,
     `NbeGlueEval.v`, `NbeSemGlue.v`, `NbeSemUnglue.v`), landed;
   - (d3f) composition and the Kan predicate, with its case at the
-    circle.
+    circle, split after C2's (d3f1) to (d3f5): (d3f1) composition at
+    bool on computations, the premises of composition, and the Kan
+    predicate at bool, Σ, Π, paths and lines (C2's (d3f1) to (d3f3):
+    `NbeComStage.v`, `NbeComRead.v`, `NbeComBool.v`,
+    `NbeSemComPrem.v`, `NbeSemComBool.v`, `NbeKan.v`, `NbeKanBool.v`,
+    `NbeKanFill.v`, `NbeKanSigmaLaws.v`, `NbeKanSigma.v`,
+    `NbeKanPiLaws.v`, `NbeKanPiBody.v`, `NbeKanPi.v`,
+    `NbeKanPathLaws.v`, `NbeKanPath.v`, `NbeKanLine.v`,
+    `NbeKanLinePi.v`), landed, with `cs1`'s projections renamed
+    `chtube` and `chbase`, since `NbeComStage.v`'s `ctube` shadowed
+    them; (d3f2) the Kan predicate at the circle, new: a composition
+    at the circle relates by `cs1_hcom` off its cofibration, to its
+    tube where the cofibration holds and to its base along a trivial
+    direction (`NbeKanS1.v`); (d3f3) at Glue types (C2's (d3f4),
+    `NbeKanGlueOn.v` to `NbeKanGlue.v`); (d3f4) at every line, with
+    the circle's case, and the rules of composition (C2's (d3f5),
+    `NbeFiberEq.v` to `NbeSemCom.v`).
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
   at the circle; completeness of readback. C3's Cons follows here.
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for

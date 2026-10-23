@@ -65,18 +65,18 @@ Proof.
 Qed.
 
 Lemma c0le_tube_base c d tau : c0le c d ->
-  c0le (comp_shift tau (ctube c)) (comp_shift tau (ctube d)) /\
-  c0le (comp_shift tau (cbase c)) (comp_shift tau (cbase d)).
+  c0le (comp_shift tau (chtube c)) (comp_shift tau (chtube d)) /\
+  c0le (comp_shift tau (chbase c)) (comp_shift tau (chbase d)).
 Proof.
   intros L; split; intros m; destruct (L m) as (m' & V); exists m';
     apply (vle_tube_base _ _ V).
 Qed.
 
 Lemma c0mono_tube_base c tau : c0mono c ->
-  c0mono (comp_shift tau (ctube c)) /\ c0mono (comp_shift tau (cbase c)).
+  c0mono (comp_shift tau (chtube c)) /\ c0mono (comp_shift tau (chbase c)).
 Proof. intros M; split; intros m m' Hm; apply (vle_tube_base _ _ (M _ _ Hm)). Qed.
 
-Lemma cmono_tube_base c : cmono c -> cmono (ctube c) /\ cmono (cbase c).
+Lemma cmono_tube_base c : cmono c -> cmono (chtube c) /\ cmono (chbase c).
 Proof. intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)). Qed.
 
 Lemma cs1_cle0 c c' : cs1 c c' ->
@@ -128,10 +128,10 @@ Proof.
 Qed.
 
 Lemma csim_tube_base_ren xi c sigma :
-  csim (cren xi (comp_shift sigma (ctube c))) (comp_shift sigma (ctube (cren xi c))) /\
-  csim (cren xi (comp_shift sigma (cbase c))) (comp_shift sigma (cbase (cren xi c))).
+  csim (cren xi (comp_shift sigma (chtube c))) (comp_shift sigma (chtube (cren xi c))) /\
+  csim (cren xi (comp_shift sigma (chbase c))) (comp_shift sigma (chbase (cren xi c))).
 Proof.
-  split; intros m s; cbv [cren vren comp_shift vshift ctube cbase]; destruct (c m dvar);
+  split; intros m s; cbv [cren vren comp_shift vshift chtube chbase]; destruct (c m dvar);
     apply rsim_refl.
 Qed.
 

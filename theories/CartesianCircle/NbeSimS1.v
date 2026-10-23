@@ -38,9 +38,9 @@ Proof.
 Qed.
 
 (** The tubes and the bases of similar computations are similar. *)
-Lemma csim_tube_base c d : csim c d -> csim (ctube c) (ctube d) /\ csim (cbase c) (cbase d).
+Lemma csim_tube_base c d : csim c d -> csim (chtube c) (chtube d) /\ csim (chbase c) (chbase d).
 Proof.
-  intros H; split; intros m s; cbv [ctube cbase]; pose proof (H m dvar) as S;
+  intros H; split; intros m s; cbv [chtube chbase]; pose proof (H m dvar) as S;
     destruct (c m dvar), (d m dvar); simpl in S; try contradiction; try discriminate;
     try reflexivity; apply S.
 Qed.

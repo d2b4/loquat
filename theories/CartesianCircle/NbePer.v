@@ -160,9 +160,9 @@ Definition chcom (c : comp) (r r' : dim) (a : cof) : Prop :=
     the stage [dvar], fuel by fuel; [RBot] at a fuel where [c] reads
     none. The tube is read at the stages that extend [dvar]'s by the
     direction's variable [0]. *)
-Definition ctube (c : comp) : comp :=
+Definition chtube (c : comp) : comp :=
   fun m s => match c m dvar with RHcom _ _ _ t _ => t s | _ => RBot end.
-Definition cbase (c : comp) : comp :=
+Definition chbase (c : comp) : comp :=
   fun m s => match c m dvar with RHcom _ _ _ _ u => u s | _ => RBot end.
 
 (** [cs1 c c']: at the stage [dvar], [c] and [c'] are equal elements of
@@ -174,12 +174,12 @@ Inductive cs1 : comp -> comp -> Prop :=
     chcom c r r' a -> chcom c' r r' a' ->
     (forall sigma, Semantics.sat sigma a <-> Semantics.sat sigma a') ->
     (forall sigma x, Semantics.sat sigma a ->
-       cs1 (comp_shift (dscons x sigma) (ctube c)) (comp_shift (dscons x sigma) (ctube c'))) ->
-    (forall sigma, cs1 (comp_shift sigma (cbase c)) (comp_shift sigma (cbase c'))) ->
+       cs1 (comp_shift (dscons x sigma) (chtube c)) (comp_shift (dscons x sigma) (chtube c'))) ->
+    (forall sigma, cs1 (comp_shift sigma (chbase c)) (comp_shift sigma (chbase c'))) ->
     (forall sigma, Semantics.sat sigma a ->
-       cs1 (comp_shift (dscons (dsubst sigma r) sigma) (ctube c)) (comp_shift sigma (cbase c))) ->
+       cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube c)) (comp_shift sigma (chbase c))) ->
     (forall sigma, Semantics.sat sigma a' ->
-       cs1 (comp_shift (dscons (dsubst sigma r) sigma) (ctube c')) (comp_shift sigma (cbase c'))) ->
+       cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube c')) (comp_shift sigma (chbase c'))) ->
     cs1 c c'.
 
 (** * The relations *)

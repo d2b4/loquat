@@ -138,7 +138,7 @@ Qed.
 (** Below a stuck composition at a later fuel are the tube and base of
     the readings at earlier fuels. *)
 Lemma tube_le c m m' r r' a t u : cmono c -> m <= m' -> c m' dvar = RHcom r r' a t u ->
-  vle (ctube c m) t /\ vle (cbase c m) u.
+  vle (chtube c m) t /\ vle (chbase c m) u.
 Proof.
   intros M Hm E; destruct (vle_tube_base _ _ (M _ _ Hm dvar)) as (Ht & Hu).
   rewrite E in Ht, Hu; split; intros s; [apply Ht | apply Hu].
@@ -172,8 +172,8 @@ Proof.
   - exists t; split; apply rbs1_nf; assumption.
   - destruct (cmono_tube_base _ M) as (Mt & Mb), (cmono_tube_base _ M') as (Mt' & Mb').
     assert (HF : forall e, In e (faces a) -> exists T,
-      rbs1 (comp_shift (dup (face_mgu e)) (ctube c)) T /\
-      rbs1 (comp_shift (dup (face_mgu e)) (ctube c')) T).
+      rbs1 (comp_shift (dup (face_mgu e)) (chtube c)) T /\
+      rbs1 (comp_shift (dup (face_mgu e)) (chtube c')) T).
     { intros e He; apply (IHt (dcomp dshift (face_mgu e)) (dvar 0));
         [| apply cmono_shift, Mt | apply cmono_shift, Mt'].
       apply Semantics.sat_mono, face_mgu_sat_cof, He. }
