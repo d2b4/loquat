@@ -108,6 +108,13 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbePerGlue.v` | written | C2's `NbePer.v`, its clauses of Glue types; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue/NbePerLawsGlue.v` | written | C1c's `NbePerLaws.v`, its cases of Π and Σ; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianGlue/NbePerLaws.v` | written | C1c's `NbePerLaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeRegular.v` | written | C1c's `NbeRegular.v` |
+| `CartesianGlue/NbeBoolLaws.v` | written | C1c's `NbeBoolLaws.v` |
+| `CartesianGlue/NbeSimClo.v` | written | C1c's `NbeSimClo.v` |
+| `CartesianGlue/NbeSimNe.v` | written | C1c's `NbeSimClo.v`, its section on neutral readings |
+| `CartesianGlue/NbeSimGlue.v` | written | C1c's `NbeSim.v`, its statements and helpers |
+| `CartesianGlue/NbeSim.v` | written | C1c's `NbeSim.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbePerExt.v` | written | C1c's `NbePerExt.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
