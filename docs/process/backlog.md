@@ -655,14 +655,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeKanWglue.v`, after `OpenWeakGlue.v`), split 2026-10-22 into
   (d3f4c1) `glue` related at one pair of environments
   (`cper_glue_at`) and the parts of a related element of a fiber
-  (`cper_hfiber_parts`), landed 2026-10-22, and (d3f4c2) weak glue, by
-  `cper_glue_at` with the fiber's first component and the `hcom` in
-  `B`, whose tube relates by `NbeSplit.v`'s `cper_split` at the line's
-  stage, branch by branch (the fiber's path where the cofibration
-  holds, else the `unglue`s, interchanged by the Glue closures'
-  clause), taking `ckan_at` at `B` at the closure and at every later
-  stage, since the base's relation to the function's value is read at
-  later stages, and (d3f4d) the
+  (`cper_hfiber_parts`), landed 2026-10-22, and (d3f4c2) weak glue,
+  split 2026-10-22 into (d3f4c2a) the premises of `ckan_at` for weak
+  glue's `hcom` in `B` (`NbeLineStage.v`, `NbeKanWtube.v`,
+  `NbeKanWhcom.v`), its tube related by `cper_split` to the fiber's
+  path where the cofibration holds and else to the `unglue`, given the
+  `unglue`s related, landed 2026-10-22, and (d3f4c2b) weak glue
+  (`NbeKanWeak.v`), by `cper_glue_at` with the fiber's first
+  component and that `hcom`, taking `ckan_at` at `B` at the closure
+  and at every later stage, since the base's relation to the
+  function's value is read at later stages, and the `unglue`s related
+  as a hypothesis, which (d3f4d) reads from the Glue closures'
+  interchange clause, and (d3f4d) the
   incoherent and aligned compositions and the case at two Glue types
   off their cofibrations (`NbeKanGlue.v`, after `OpenKanGlue.v`), with
   the equivalences related at `equiv T B` where the cofibration holds
