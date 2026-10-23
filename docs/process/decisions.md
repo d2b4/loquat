@@ -17,6 +17,36 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on the
+  fragment of C2's checker, planning part (d8) of
+  [c2-dec.md](../plans/c2-dec.md). C1c's checker reads the head of a
+  type syntactically, valid under any hypotheses since C1c's equal
+  types share a head unless the hypotheses are absurd. In C2 a Glue
+  type equals its partial type where its cofibration holds, so under
+  hypotheses that are not prime equal types may have different heads
+  on different faces, and two equal Glue types need not have
+  equivalent cofibrations: with `φ = [i=0 ∨ i=1]`,
+  `TGlue (i=0) (TGlue ⊥ T' f' B') f B` equals `TGlue ⊥ T' f' B'` when
+  `B ≡ B'` on `i=1`. Then `glue a t u` checked at a type fixes the base
+  `B` of its Glue type only on the faces where `a` fails, and where `a`
+  holds its typing asks for an equivalence `f` with `f t ≡ u` into some
+  `B`, an inhabitation question. Options: (i) read heads by `whd` under
+  the hypotheses, with injectivity of Π, Σ and paths glued from prime
+  faces, and admit `glue` and `unglue` only where the hypotheses are
+  absurd, or pointed (`Primes.v`, so prime) and do not entail their
+  cofibration, the fragment then depending on the hypotheses at each
+  subterm; (ii) decide typing face by face, unsound since typing, unlike
+  equality, does not glue along a cover (`glue`'s base must be one type
+  on every face); (iii) annotate `glue` with its Glue type, which
+  changes C2's syntax and every present cell, the owner's under rule 4.
+  Chosen: (i). The excluded positions are those where `glue` and
+  `unglue` reduce away (`E_glue_face`, `E_unglue_face`) or where the
+  hypotheses split. Split of (d8): (d8a) the inversion under any
+  hypotheses (`Primes.v`, `HypInversion.v`); (d8b) the checker's cases;
+  (d8c) its recursion over the fragment, the decision of typing and its
+  certificate. Cost of reversing: the checker's fragment and cases,
+  cheap until (d8c) states the certificate. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on how
   C2's glued validity of a line, `gkv` (`GluingValid.v`, part (d6c6c)
   of [c2-dec.md](../plans/c2-dec.md)), is indexed, part (d6c7d4b). The
