@@ -26,19 +26,25 @@ Import ListNotations.
 (** * Contractions *)
 
 (** The line of a contraction's paths, renamed past two variables. *)
-Lemma cper_dshift_ren2 A E2 E D r c c' : cereg E2 -> cereg E ->
-  (forall m, env_sim (fun k => S (S k)) (cat E2 m) (cat E m)) -> creg c -> creg c' ->
-  cper (ty_dshift (ty_ren S (ty_ren S A))) E2 (dscons r D) c c' <-> cper A E D c c'.
+Lemma cclo_sim_dshift_ren2 A E2 E D r :
+  (forall m, env_sim (fun k => S (S k)) (cat E2 m) (cat E m)) ->
+  cclo_sim (ty_dshift (ty_ren S (ty_ren S A))) E2 (dscons r D) A E D.
 Proof.
-  intros G2 G H R R'; refine (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G2 G _ R R' R R'
-    (csim_refl _) (csim_refl _)).
-  intros m; exists (fun k => S (S k)), dshift; unfold ty_dshift.
+  intros H m; exists (fun k => S (S k)), dshift; unfold ty_dshift.
   rewrite !ty_dsubst_ren, ty_ren_comp.
   split; [reflexivity | split; [intros i; reflexivity | apply H]].
 Qed.
 
+Lemma cper_dshift_ren2 A E2 E D r c c' : cereg E2 -> cereg E ->
+  (forall m, env_sim (fun k => S (S k)) (cat E2 m) (cat E m)) -> creg c -> creg c' ->
+  cper (ty_dshift (ty_ren S (ty_ren S A))) E2 (dscons r D) c c' <-> cper A E D c c'.
+Proof.
+  intros G2 G H R R'; exact (proj1 (cper_cteq_sim A) _ _ _ _ _ _ _ _ _ G2 G
+    (cclo_sim_dshift_ren2 A E2 E D r H) R R' R R' (csim_refl _) (csim_refl _)).
+Qed.
+
 (** A related contraction joins its centre to related elements by
-    related paths, as the paper's [Contractible(A)] (§2.7, p. 443)
+    related paths, as the paper's [Contractible(A)] (§2.7, p. 442)
     says. *)
 Lemma cper_contr_path A E D C C' X X' : cereg E ->
   cper (contractible A) E D C C' -> cper A E D X X' ->

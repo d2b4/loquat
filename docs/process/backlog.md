@@ -1018,7 +1018,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   equivalences at related points related at the contractible closure
   of their fiber, which nests renamings and later stages twice, so it
   may need `cteq` closed under renamings of values (C2 has
-  `cper_ren` and `cteq_shift`, no `cteq_ren`); (d3f5c) `ic_kan` of
+  `cper_ren` and `cteq_shift`, no `cteq_ren`), split 2026-10-23 into
+  (d3f5b1) two contractible types equal closures where the types are
+  equal at every environment reached by renamings and later stages
+  (`NbeContrEq.v`'s `kreach` and `cteq_contractible`, which need no
+  `cteq_ren`), landed 2026-10-23, and (d3f5b2) the contraction itself,
+  by `cteq_contractible` and `cteq_hfiber`, whose hypotheses at the
+  environments reached its caller supplies; (d3f5c) `ic_kan` of
   the widened tube from the Kan predicates of `T` and `B` and the
   relation of the equivalences, with `ckan_at_hfiber`; (d3f5d) C2's
   `ckv` with clauses at Glue types, deciding the design question of

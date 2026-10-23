@@ -195,6 +195,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanExt.v` | written | C2's completeness model (`NbeKan.v`) |
 | `CartesianGlue/NbeKanGlue.v` | written | C2's `OpenKanGlue.v` (`kan_comp_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeFiberEq.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`); Angiuli et al., MSCS 31 (2021), §2.7, p. 443 |
+| `CartesianGlue/NbeContrEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.7 (`Contractible`), p. 442 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
