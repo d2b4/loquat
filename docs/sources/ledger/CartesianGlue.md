@@ -217,6 +217,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeFundTyEq.v` | written | C1c's `NbeFundamental.v` (cases `TE_pi`, `TE_sigma`, `TE_path`); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianGlue/NbeFundGlue.v` | written | C1c's `NbeFundamental.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianGlue/NbeFundamental.v` | written | C1c's `NbeFundamental.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
+| `CartesianGlue/NbeCompleteness.v` | written | C1c's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
 | `CartesianGlue/NbeValidSym.v` | written | C1c's `NbeValid.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441) |

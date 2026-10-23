@@ -705,9 +705,13 @@ Print Assumptions Loquat.CartesianGlue.ModelComPi.com_ok_pi.
 Print Assumptions Loquat.CartesianGlue.ModelComSigma.com_ok_sigma.
 Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 
-From Loquat.CartesianGlue Require NbeFundamental.
+From Loquat.CartesianGlue Require NbeFundamental NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue.NbeFundamental.cfundamental.
+Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianGlue.NbeCompleteness.nbe_norm_ty.
 
 (** * CartesianCircle (C3) *)
 

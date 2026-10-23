@@ -1350,3 +1350,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   with the cases at the Glue rules in `NbeFundGlue.v`. Next, (d4g)
   completeness of readback up to the placeholders, after C1c's
   `NbeCompleteness.v`.
+- 2026-10-23: C2's Dec part (d4g) landed, concluding (d4): completeness
+  of normalization by evaluation up to the placeholders
+  (`NbeCompleteness.v`, audited), from `cfundamental` at the identity
+  substitution of dimensions. Next, (d5): the comparison of readbacks
+  that compares a Glue type's parts, and a `glue`'s, by the readbacks
+  at the faces of its cofibration, and its completeness. C2's Cons by
+  route (ii) of the decision of 2026-10-22 waited only on this
+  completeness, and is now startable, as C1c's `ConsistencyNbe.v`;
+  being earlier in the row than Dec, it comes first.
