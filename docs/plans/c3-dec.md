@@ -59,7 +59,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     statements and their cases at bool, Σ and the circle, readback at
     the circle by induction on `cs1` (`NbeCtx.v`, `NbeGlue.v`,
     `NbeGlueBool.v`, `NbeNePair.v`, `NbeGlueSigma.v`, `NbeGlueS1.v`),
-    landed; (d3d2) the cases at Π and paths; (d3d3) the cases at Glue
+    landed; (d3d2) the cases at Π and paths (`NbeNeApp.v`,
+    `NbeGluePi.v`, `NbeNePath.v`, `NbeGluePath.v`), landed; (d3d3) the cases at Glue
     types, with `NbeReify.v` and `NbeNeIf.v`;
   - (d3e) related substitutions and the semantic judgments;
   - (d3f) composition and the Kan predicate, with its case at the
