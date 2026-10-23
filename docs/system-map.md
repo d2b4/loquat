@@ -648,22 +648,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D3 and D5 restate two lemmas of `LibLogRel` on well-formed
-  reduction of terms. `redtmwf_wk` and `redtmwf_conv` are stated and
-  proved in `MLTTUniverses/GenericConsequences.v` (D3) and
-  `MLTTTarget/GenericConsequences.v` (D5), and in
-  `LibLogRel/SigIdGenericConsequences.v`, whose section also asks
-  classes that name `U` and Russell's typing, so D3 and D5 cannot
-  import it, although `About` shows that the two lemmas ask only
-  `TypingBaseProperties` and `RedTermBaseProperties`, which D3 and D5
-  take since parts (r2) and (r4a). This is the shape of the finding of
-  a7ee51e, which these two lemmas had not yet reached. Fixing it states
-  each lemma once; `redtmwf_appwk` and the logical relations' reduction
-  lemmas in D3, D4 and D5 build on them, unchanged by the move. The
-  fix: move both lemmas to a section of
-  `LibLogRel/RedTermBaseProperties.v` that adds `TypingBaseProperties`
-  after the class, or to a small library file importing both classes;
-  drop them from `SigIdGenericConsequences.v` (which then re-exports
-  them for D1, D2 and D2-W) and from D3's and D5's
-  `GenericConsequences.v`.

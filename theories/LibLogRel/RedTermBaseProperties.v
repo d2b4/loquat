@@ -19,11 +19,16 @@
     from the file theories/LogicalRelation/Reduction.v at the same
     commit, moved here from LibLogRel.LogRelReductionLemmas and the
     copies in MLTTUniverses and MLTTTarget, so that D3 and D5 share
-    it.
+    it. The lemmas redtmwf_wk and redtmwf_conv, from
+    theories/GenericTyping.v, which also need the class
+    TypingBaseProperties, were moved here from
+    LibLogRel.SigIdGenericConsequences and the copies in
+    MLTTUniverses and MLTTTarget for the same reason.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics,
     LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
+    LibLogRel.TypingBaseProperties,
     LibLogRel.AutoSubst, LibLogRel.Syntax.RenamingLaws,
     LibLogRel.Syntax.WellWeakening, Stdlib.
 
@@ -32,7 +37,7 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Tactics JudgmentNotations
-  GenericJudgments.
+  GenericJudgments TypingBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws WellWeakening.
 Import UnscopedNotations.
@@ -101,6 +106,26 @@ Section RedTermBaseProperties.
   Lemma red_redtmwf_trans {Γ t u v A B} : [Γ |- A ≅ B] -> [Γ |- t ⤳* u : A] -> [Γ |- u :⤳*: v : B] -> [Γ |- t :⤳*: v : B].
   Proof.
     intros ?? []; constructor; tea; etransitivity; tea; now eapply redtm_conv.
+  Qed.
+
+  (** *** Weakening and conversion of well-formed reduction of terms,
+      which also need the base properties of typing *)
+
+  Context `{!TypingBaseProperties (term := term) (ta := ta)}.
+
+  Definition redtmwf_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
+      [|- Δ ] -> [Γ |- t :⤳*: u : A] -> [Δ |- t⟨ρ⟩ :⤳*: u⟨ρ⟩ : A⟨ρ⟩].
+  Proof.
+    intros ? []; constructor; [now eapply ty_wk | now eapply redtm_wk].
+  Qed.
+
+  Definition redtmwf_conv {Γ} {t u A B} :
+      [Γ |- t :⤳*: u : A] ->
+      [Γ |- A ≅ B ] ->
+      [Γ |- t :⤳*: u : B].
+  Proof.
+    intros [wfl red'] ?.
+    constructor; [now eapply ty_conv | now eapply redtm_conv].
   Qed.
 
 End RedTermBaseProperties.

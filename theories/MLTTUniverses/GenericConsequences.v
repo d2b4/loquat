@@ -5,7 +5,7 @@
     reduction of types (tyr_wf_l, redty_red, redtywf_red, redtywf_refl
     and redtywf_trans) from LibLogRel.RedTypeProperties, and those on
     well-formed reduction of terms (tmr_wf_l, redtm_red, redtmwf_red,
-    redtmwf_refl and redtmwf_trans) from
+    redtmwf_refl, redtmwf_trans, redtmwf_wk and redtmwf_conv) from
     LibLogRel.RedTermBaseProperties.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -60,24 +60,6 @@ Section GenericConsequences.
       [ Γ |- a :⤳*: a' : U l] -> [Γ |- tEl a :⤳*: tEl a' ].
   Proof.
     intros []; constructor; gen_typing.
-  Qed.
-
-  (** Almost all of the RedTermProperties can be derived
-    for the well-formed reduction [Γ |- t :⤳*: u : A]
-    but for application (which requires stability of typing under substitution). *)
-
-  Definition redtmwf_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t :⤳*: u : A] -> [Δ |- t⟨ρ⟩ :⤳*: u⟨ρ⟩ : A⟨ρ⟩].
-  Proof.  intros ? []; constructor; gen_typing. Qed.
-
-  Definition redtmwf_conv {Γ} {t u A B} :
-      [Γ |- t :⤳*: u : A] ->
-      [Γ |- A ≅ B ] ->
-      [Γ |- t :⤳*: u : B].
-  Proof.
-    intros [wfl red] ?.
-    constructor.
-    all: gen_typing.
   Qed.
 
   Definition convty_wfexp {Γ A A' B B'} :

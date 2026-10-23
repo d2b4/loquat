@@ -1,16 +1,20 @@
 (** First consequences of the generic typing interface of the systems
     built from LogRel-Coq that have Σ and identity types, generic over
-    the terms: well-typed reduction is stable under weakening and
-    conversion, closed under application and the computation of the
-    eliminator of natural numbers at zero, and conversion is closed
-    under well-typed expansion. The lemma redtmwf_appwk, which computes
-    a renaming of a Π type, stays in each system's
-    GenericConsequences.v, which re-exports this file.
+    the terms: well-typed reduction of types is stable under weakening,
+    well-typed reduction of terms is closed under application and the
+    computation of the eliminator of natural numbers at zero, and
+    conversion is closed under well-typed expansion. The lemma
+    redtmwf_appwk, which computes a renaming of a Π type, stays in each
+    system's GenericConsequences.v, which re-exports this file; the
+    weakening and conversion of well-formed reduction of terms,
+    redtmwf_wk and redtmwf_conv, are in LibLogRel.RedTermBaseProperties,
+    so that D3 and D5 share them.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas redtywf_wk
-    to redtmwf_natElimZero but redtmwf_appwk. Moved here from the copies
+    to redtmwf_natElimZero but redtmwf_wk, redtmwf_conv and
+    redtmwf_appwk. Moved here from the copies
     of GenericConsequences.v in MLTTSigmaId and MLTTSigmaId_WeakJ, with
     the terms made a parameter, the term formers found by instance
     resolution (LibLogRel.TermFormers), the type of successor cases,
@@ -84,25 +88,6 @@ Section SigIdGenericConsequences.
       [ Γ |- A :⤳*: B : (U : term)] -> [Γ |- A :⤳*: B ].
   Proof.
     intros []; constructor; [now eapply wft_term | now eapply redty_term].
-  Qed.
-
-  (** Almost all of the RedTermProperties can be derived
-    for the well-formed reduction [Γ |- t :⤳*: u : A]
-    but for application (which requires stability of typing under substitution). *)
-
-  Definition redtmwf_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t :⤳*: u : A] -> [Δ |- t⟨ρ⟩ :⤳*: u⟨ρ⟩ : A⟨ρ⟩].
-  Proof.
-    intros ? []; constructor; [now eapply ty_wk | now eapply redtm_wk].
-  Qed.
-
-  Definition redtmwf_conv {Γ} {t u A B} :
-      [Γ |- t :⤳*: u : A] ->
-      [Γ |- A ≅ B ] ->
-      [Γ |- t :⤳*: u : B].
-  Proof.
-    intros [wfl red'] ?.
-    constructor; [now eapply ty_conv | now eapply redtm_conv].
   Qed.
 
   Definition convty_wfexp {Γ A A' B B'} :

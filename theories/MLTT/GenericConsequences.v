@@ -3,10 +3,11 @@
     generic over the terms and comes from LibLogRel.GenericProperties,
     which this file re-exports; the first lemmas on well-formed
     reduction come from LibLogRel.RedTypeProperties and
-    LibLogRel.RedTermBaseProperties. Weakening, conversion and
-    expansion of well-formed reduction, which need only the base
-    classes, are LibLogRel.SigIdGenericConsequences's lemmas, named
-    here by abbreviations.
+    LibLogRel.RedTermBaseProperties, with the weakening and conversion
+    of well-formed reduction of terms. The weakening of well-formed
+    reduction of types and the expansion of conversion, which need only
+    the base classes, are LibLogRel.SigIdGenericConsequences's lemmas,
+    named here by abbreviations.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -29,8 +30,6 @@ From Loquat.LibLogRel Require SigIdGenericConsequences.
 
 Notation redtywf_wk := SigIdGenericConsequences.redtywf_wk.
 Notation redtywf_term := SigIdGenericConsequences.redtywf_term.
-Notation redtmwf_wk := SigIdGenericConsequences.redtmwf_wk.
-Notation redtmwf_conv := SigIdGenericConsequences.redtmwf_conv.
 Notation convty_wfexp := SigIdGenericConsequences.convty_wfexp.
 Notation convtm_wfexp := SigIdGenericConsequences.convtm_wfexp.
 
