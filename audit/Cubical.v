@@ -564,6 +564,10 @@ Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm.
 Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_complete_ty.
 Print Assumptions Loquat.CartesianPiSigma.NbeCompleteness.nbe_norm_ty.
 
+From Loquat.CartesianPiSigma Require ConsistencyNbe.
+
+Print Assumptions Loquat.CartesianPiSigma.ConsistencyNbe.consistency_nbe.
+
 From Loquat.CartesianPiSigma Require Gluing GluingConv GluingRenaming GluingTypes
   GluingReflection.
 

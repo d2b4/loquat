@@ -311,7 +311,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   1607.04156v2, §3), every clause Kripke with his coherence of
   reducts, which carries typing into the model; (ii) consistency from
   a completeness model of C2's Dec, Kripke over values, where expansion
-  does not arise (C1c's route), once that Dec exists.
+  does not arise (C1c's route), once that Dec exists. Route (ii) was
+  tried on C1c on 2026-10-22 (`docs/experiments/consistency-from-dec.md`):
+  consistency follows from completeness in three lines, but not
+  canonicity, and C2's completeness model waits on the design question
+  for C2's Dec below.
 - 2026-10-22: design question for C2's Dec, found planning its first
   part; Dec waits on its answer (owner decision requested). C1c's
   route (evaluation into closures, readback directed by the type)

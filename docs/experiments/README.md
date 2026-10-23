@@ -44,6 +44,11 @@ the batch that lands the experiment's last variant. It has five parts:
   five scratch models of a hierarchy of universes, 2026-10-19.
 - [Cubical normalization](cubical-normalization.md): `CartesianPaths_SNe`,
   a fragment of C1b, against Sterling and Angiuli's proof, 2026-10-20.
+- [Decision of equality for cubical normalization](cubical-decision.md):
+  normalization by evaluation on `CartesianPaths_SNe`, 2026-10-20.
+- [Consistency from Dec](consistency-from-dec.md): C1c's consistency
+  from its model of closed terms and from the completeness of its
+  normalization by evaluation, in `CartesianPiSigma`, 2026-10-22.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).
