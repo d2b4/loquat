@@ -35,14 +35,13 @@ Lemma ceval_split_branch a t b u v rho delta sigma :
   forall n, ceval (tsplit a t b u) rho delta (S n) sigma = eval n v (cat rho (S n)) delta sigma.
 Proof. intros <- n; unfold ceval; cbn [eval]; destruct (decide _ _); reflexivity. Qed.
 
-(** So at that stage it reads, up to the fuel, what the branch reads. *)
-Lemma rcof_split_branch a t b u v rho delta sigma : cereg rho ->
-  (if decide [] (csubst (dcomp sigma delta) a) then t else u) = v ->
-  rcof (fun m => ceval (tsplit a t b u) rho delta m sigma)
-    (fun m => comp_shift sigma (ceval v rho delta) m dvar).
+(** A term that at a stage reads as another with one fuel less reads
+    there, up to the fuel, what the other reads. *)
+Lemma rcof_branch t v rho delta sigma : cereg rho ->
+  (forall n, ceval t rho delta (S n) sigma = eval n v (cat rho (S n)) delta sigma) ->
+  rcof (fun m => ceval t rho delta m sigma) (fun m => comp_shift sigma (ceval v rho delta) m dvar).
 Proof.
-  intros G Hv; pose proof (ceval_split_branch a t b u v rho delta sigma Hv) as E.
-  destruct (creg_eval v _ delta G) as (_ & R).
+  intros G E; destruct (creg_eval v _ delta G) as (_ & R).
   split; intros m; [exists m | exists (S m)]; cbv beta; unfold comp_shift, vshift.
   - destruct m as [| n]; [exact I |]; rewrite E.
     eapply rle_trans; [apply (eval_le n (S n)); [lia | apply env_le_refl] |].
@@ -50,6 +49,14 @@ Proof.
   - rewrite E; eapply rle_trans; [apply (proj1 (rrel_req _ _ (R m _ _ (dcomp_id_l sigma)))) |].
     apply eval_le; [lia | apply cat_le; [exact G | lia]].
 Qed.
+
+(** So at that stage a split reads, up to the fuel, what the branch
+    reads. *)
+Lemma rcof_split_branch a t b u v rho delta sigma : cereg rho ->
+  (if decide [] (csubst (dcomp sigma delta) a) then t else u) = v ->
+  rcof (fun m => ceval (tsplit a t b u) rho delta m sigma)
+    (fun m => comp_shift sigma (ceval v rho delta) m dvar).
+Proof. intros G Hv; exact (rcof_branch _ _ _ _ _ G (ceval_split_branch a t b u v rho delta sigma Hv)). Qed.
 
 (** Where the first cofibration holds, a split is cofinal with its first branch. *)
 Lemma ccof_split_l a t b u rho delta : cereg rho -> entails [] (csubst delta a) ->

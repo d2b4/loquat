@@ -996,7 +996,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `cper_icom_kan`; elsewhere by `cper_icom_kan`), so the two `com`s
   are related through the two `com_glue`s, with the hypotheses at
   every later stage of `ic_kan` of the widened tube for every
-  composition data that `ic_hyps` admits.
+  composition data that `ic_hyps` admits, landed 2026-10-23
+  (`NbeKanGlue.v`'s `ckan_at_glue_glue`). Its hypotheses are what
+  (d3f5) must supply at a Glue line off its cofibration: the lines of
+  `B` equal, the cofibrations agreeing and the equivalences related
+  at every point of the line (the parts of `ic_hyps` beyond
+  `ckan_prem`, decisions of 2026-10-22), the Kan predicate of `T` at
+  the stages where `∀z.α` holds and at its filler line there, and
+  `ic_kan` of the widened tube at the stage and at every later stage
+  where `∀z.α` holds. It needs no hypothesis that the cofibrations
+  fail along the line, so `ckan_at_glue_cases`'s second premise
+  follows from it.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the
