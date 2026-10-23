@@ -691,7 +691,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `glue_to_fiber` related where the cofibration holds
   (`NbeKanIcomFib.v`), landed 2026-10-23, and (d3f4d2b2) the fiber's
   extension and the incoherent composition, by `cper_contr_extend` and
-  `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  `cper_wglue` (`NbeKanIcom.v`), split 2026-10-23 into (d3f4d2b2a) the
+  premises of `cper_wglue` read from `ic_hyps`, all but the fiber's,
+  at every later stage (`NbeKanIcomW.v`), landed 2026-10-23, and
+  (d3f4d2b2b) the fiber's extension, its premises read from `ic_hyps`
+  and `cper_glue_to_fiber`, and the incoherent composition
+  (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
   and the case at two Glue types off their cofibrations
   (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
@@ -896,3 +901,16 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   formation. The Kan predicate at `B` is taken as `ckan_at` at the one
   stage, not as `ckan B` at every environment, since (d3f5) gets it
   from `ckan_line`, which holds only at related substitutions.
+- 2026-10-23: design question for C2's Dec part (d3f4d2b2b), found
+  planning it. `cper_contr_extend` at the fiber `A` of `f[r'/z]` over
+  `b'` asks the lines of `A` equal, the contractions `app (snd f) b'`
+  related at `contractible A`, and `ckan_at` at `A` shifted, at every
+  later stage. Options: (a) prove them here, by a two-sided `cteq` of
+  fibers and of `contractible` from the `cteq` of their parts, the
+  contraction from `HE` by `cper_sigma_snd` and the family's reading
+  at `b'`, and `ckan_at_hfiber`; (b) take them as hypotheses of the
+  incoherent composition, for (d3f5) to read from the semantic rules
+  of Σ, Π and path types, which handle the family's substitution
+  syntactically. Recommendation: (b), since (a) restates, at one pair
+  of environments, what the semantic rules give, and (b) is cheaper to
+  undo until (d3f5) builds on it.
