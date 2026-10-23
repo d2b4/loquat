@@ -724,10 +724,17 @@ Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianGlue.FaceDecision.tm_eq_hyp_dec.
 Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_hyp_dec.
 
+From Loquat.CartesianGlue Require Inversion.
+
+Print Assumptions Loquat.CartesianGlue.Inversion.has_ty_inv.
+Print Assumptions Loquat.CartesianGlue.Inversion.pi_inj.
+Print Assumptions Loquat.CartesianGlue.Inversion.sigma_inj.
+Print Assumptions Loquat.CartesianGlue.Inversion.lam_inv.
+Print Assumptions Loquat.CartesianGlue.Inversion.pair_inv.
+Print Assumptions Loquat.CartesianGlue.Inversion.plam_inv.
+
 From Loquat.CartesianGlue Require TypeDecision.
 
-Print Assumptions Loquat.CartesianGlue.TypeDecision.pi_inj.
-Print Assumptions Loquat.CartesianGlue.TypeDecision.sigma_inj.
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_hyp_dec_of.
 

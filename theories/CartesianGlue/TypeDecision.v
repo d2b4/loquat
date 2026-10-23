@@ -10,21 +10,20 @@
     sum of the two types' sizes, which instances at faces keep. Part
     (d5b2) of C2's Dec (backlog, 2026-10-23).
 
-    Source: Written here, following C1c's Inversion.v
-    ([fam_eq_binder], [pi_inj], [sigma_inj]) (CartesianPiSigma) for
-    the families under the binder, and Huber, Canonicity for Cubical
+    Source: Written here, following Huber, Canonicity for Cubical
     Type Theory, arXiv 1607.04156v2, §3 (p. 7), rule Gl-E, read through
-    Injectivity.v's inversion. Departure from C1c: C1c decides the
+    Injectivity.v's inversion, with Inversion.v's [pi_inj] and
+    [sigma_inj] for the families under the binder. Departure from C1c: C1c decides the
     equality of types by comparing their normal forms; in C2 readback
     leaves placeholders in a Glue type's parts (backlog, 2026-10-23),
     so types are compared by inversion instead, and only terms by
     their normal forms.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.FaceDecision, CartesianGlue.Injectivity,
-    CartesianGlue.NormalForms, CartesianGlue.Presupposition,
-    CartesianGlue.TypingInversion, CartesianGlue.Renaming,
-    CartesianGlue.ContextLaws, CartesianGlue.SubstLaws,
+    Dependencies: CartesianGlue.FaceDecision, CartesianGlue.Inversion,
+    CartesianGlue.NormalForms, CartesianGlue.TypingInversion,
+    CartesianGlue.Renaming, CartesianGlue.ContextLaws,
+    CartesianGlue.SubstLaws,
     CartesianGlue.CofStability, CartesianGlue.DimStability,
     CartesianGlue.Restriction, CartesianInterval.Unify,
     CartesianInterval.Unifiers, CartesianInterval.Decision,
@@ -35,47 +34,11 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Unify Unifiers Decision Stability.
 From Loquat.CartesianGlue Require NormalForms.
-From Loquat.CartesianGlue Require Import FaceDecision Injectivity Presupposition TypingInversion
+From Loquat.CartesianGlue Require Import FaceDecision Inversion TypingInversion
   Renaming ContextLaws SubstLaws CofStability DimStability Restriction.
 Import ListNotations.
 
 Local Notation ty_size := NormalForms.ty_size.
-
-(** * Families under the binder *)
-
-(** Two families equal at the variable of their domain are equal under
-    the binder. *)
-Lemma fam_eq_binder Gamma A B A' B' :
-  wf_ty [] Gamma A ->
-  fam_eq [] (A :: Gamma) (ty_ren S A) (ty_ren (up_ren S) B) (ty_ren S A')
-    (ty_ren (up_ren S) B') ->
-  ty_eq [] (A :: Gamma) B B'.
-Proof.
-  intros HA [_ H]; pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA) as HG'.
-  specialize (H (var 0) HG' (T_var _ _ _ _ HG' (in_here _ _))).
-  now rewrite !ty_subst1_var0_shift in H.
-Qed.
-
-Theorem pi_inj Gamma A B A' B' :
-  ty_eq [] Gamma (TPi A B) (TPi A' B') -> ty_eq [] Gamma A A' /\ ty_eq [] (A :: Gamma) B B'.
-Proof.
-  intros E; destruct (ty_eq_wf_ty _ _ _ _ E) as [[HA _]%wf_pi_inv _].
-  pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA) as HG'.
-  split; [exact (proj1 (pi_eq_inv _ _ _ _ _ E)) |].
-  apply (fam_eq_binder _ _ _ A' _ HA), pi_eq_inv.
-  exact (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) HG' E).
-Qed.
-
-Theorem sigma_inj Gamma A B A' B' :
-  ty_eq [] Gamma (TSigma A B) (TSigma A' B') ->
-  ty_eq [] Gamma A A' /\ ty_eq [] (A :: Gamma) B B'.
-Proof.
-  intros E; destruct (ty_eq_wf_ty _ _ _ _ E) as [[HA _]%wf_sigma_inv _].
-  pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA) as HG'.
-  split; [exact (proj1 (sigma_eq_inv _ _ _ _ _ E)) |].
-  apply (fam_eq_binder _ _ _ A' _ HA), sigma_eq_inv.
-  exact (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift Gamma A) HG' E).
-Qed.
 
 (** * The head a type is read with *)
 
