@@ -972,7 +972,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the tube, landed 2026-10-23 (`NbeKanIcom.v`'s `cper_icom_tube`,
   related to the other tube `g'` itself, which covers both boundary
   conclusions of `ckan_at`), (d3f4d3b) the premises of `cper_icom` for
-  the aligned composition's tube widened by `∀z.α`, (d3f4d3c) the case
+  the aligned composition's tube widened by `∀z.α`, split 2026-10-23
+  into (d3f4d3b1) the widened cofibrations agreeing and, where `∀z.α`
+  holds, the premises at the Glue lines read at `T` for `fill_kan`
+  (`NbeKanIcomAlign.v`), landed 2026-10-23, and (d3f4d3b2) the widened
+  tubes related, and related to the base at `r`, by `cper_split` with
+  the filler's relations from `ica_fill`, (d3f4d3c) the case
   at two Glue types off their cofibrations (`NbeKanGlue.v`).
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a

@@ -92,6 +92,13 @@ also goes into its standards.
   fails `make verify`'s standards check; grep the system's directory
   before naming.
 
+- 2026-10-23, writing C2's `NbeKanIcom.v`. A Rocq conjunction `/\`
+  at the end of a line, written through an unquoted shell heredoc
+  (`<<EOF`) or a Python string that is not raw, loses its backslash
+  and the newline, so the file reads `/  (` and fails with "Unknown
+  interpretation for notation _ / _"; quote the heredoc (`<<'EOF'`)
+  and use raw strings (`r'''...'''`).
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
