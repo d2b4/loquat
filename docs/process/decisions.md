@@ -18,6 +18,20 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on the
+  certificate of C2's checker, found building (d8c) of
+  [c2-dec.md](../plans/c2-dec.md). LibCert's `PropDeciders` decides
+  conversion on all its inputs and takes a fragment of types and terms
+  that does not see the context; C2 decides conversion for plain
+  inputs and typing on a fragment that depends on the hypotheses.
+  Options: (a) a new part (d8d), a LibCert bundle with given domains,
+  conversion's included and the fragment's over the context, of which
+  `PropDeciders` is a case; (b) change `PropDeciders` itself, which
+  restates the certificates of C1b, C1b-SNe and C1c; (c) no
+  certificate while the cell is partial. Chosen: (a), which leaves the
+  present certificates as they are; (d8c) lands the checker without
+  it. Cost of reversing: one part of the plan. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on the
   fragment of C2's checker, planning part (d8) of
   [c2-dec.md](../plans/c2-dec.md). C1c's checker reads the head of a
   type syntactically, valid under any hypotheses since C1c's equal

@@ -274,6 +274,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/CheckerRules.v` | written | C1c's `CheckerRules.v`, eliminations and `com`, heads read by `whd` |
 | `CartesianGlue/CheckerIntro.v` | written | C1c's `CheckerRules.v`, path abstraction and checked introductions; C2's `Inversion.v`, under any hypotheses |
 | `CartesianGlue/CheckerGlue.v` | written | Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
+| `CartesianGlue/Checker.v` | written | C1c's `Checker.v`, the fragment and recursion taking the hypotheses, with `glue` and `unglue` |
+| `CartesianGlue/CheckerDecision.v` | written | C1c's `CheckerDecision.v`, for plain contexts, types and terms |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

@@ -929,6 +929,14 @@ Print Assumptions Loquat.CartesianGlue.Decision.ty_eq_dec.
 Print Assumptions Loquat.CartesianGlue.Decision.tm_eq_dec_cof.
 Print Assumptions Loquat.CartesianGlue.Decision.ty_eq_dec_cof.
 
+From Loquat.CartesianGlue Require CheckerDecision.
+
+Print Assumptions Loquat.CartesianGlue.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianGlue.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianGlue.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianGlue.CheckerDecision.infer_dec.
+Print Assumptions Loquat.CartesianGlue.CheckerDecision.typable_dec.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
