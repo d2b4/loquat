@@ -221,7 +221,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 40. `MLTTUniverses/LogicalRelation/WeakeningCases.v`: `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs
 41. `MLTTUniverses/LogicalRelation/WeakeningParam.v`: `wkPoly`, `wkParamRedTy`, `wk_isLRFun`, `wkPiRedTerm`, `wkLRΠ`, `wk_isLRPair` and `wkLRΣ`, over term relations in place of reducibility packs
 42. `MLTTUniverses/LogicalRelation/Weakening.v`: `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential
-43. `MLTTUniverses/LogicalRelation/Reduction.v`: `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation
+43. `MLTTUniverses/LogicalRelation/Reduction.v`: `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation; since 2026-10-22 `red_redtywf_trans` and `red_redtmwf_trans` are `LibLogRel/RedTypeProperties.v`'s and `LibLogRel/RedTermBaseProperties.v`'s
 44. `MLTTUniverses/LogicalRelation/NeutralCases.v`: `neu`, `neU`, `reflect`, `reflect_U`, `reflect_ne`, `reflect_Nat`, `reflect_Empty` and `reflect_Id`, for neutrals that are not lifts
 45. `MLTTUniverses/LogicalRelation/NeutralParam.v`: `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig`
 46. `MLTTUniverses/LogicalRelation/Inversion.v`: and `theories/LogicalRelation/NormalRed.v` at `9ca549d`, `invLRU`, `invLRΠ`, `invLRΣ`, `normRedΠ` and `normRedΣ`, with ℕ, the empty type and identity types

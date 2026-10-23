@@ -631,24 +631,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D3 and D5 restate two lemmas of `LibLogRel` on well-typed reduction.
-  `red_redtywf_trans` and `red_redtmwf_trans` are stated and proved in
-  `MLTTUniverses/LogicalRelation/Reduction.v` (D3) and
-  `MLTTTarget/LogicalRelation/Reduction.v` (D5), and in
-  `LibLogRel/LogRelReductionLemmas.v`, whose section also asks the
-  library's logical relation and the classes that name `U`, so D3 and
-  D5 cannot import it; D1's `LogicalRelation/Reduction.v` names the
-  library's by abbreviations. The lemmas need only transitivity of
-  typed reduction (`RedTypeProperties`) and `redtm_conv` and
-  `redtm_trans` (`RedTermBaseProperties`), the classes D3 and D5 take
-  since parts (r1) and (r2) of their generic interface. Fixing it
-  states each lemma once and moves D3 and D5 closer to the library.
-  The universe and lift cases of D3's, D4's and D5's logical relation
-  build on the two lemmas, unchanged by the move. The fix: move
-  `red_redtywf_trans` to the section of `LibLogRel/RedTypeProperties.v`
-  after its class and `red_redtmwf_trans` to that of
-  `LibLogRel/RedTermBaseProperties.v`; drop them from
-  `LogRelReductionLemmas.v` and from D3's and D5's `Reduction.v`;
-  point D1's abbreviations at their new modules; and grep D2, D2-W and
-  D4 for other copies.

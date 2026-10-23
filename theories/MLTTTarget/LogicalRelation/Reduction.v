@@ -33,20 +33,6 @@ Section Reduction.
 
   (** ** Reductions *)
 
-  Lemma red_redtywf_trans {Γ A B C} :
-    [Γ |- A ⤳* B] -> [Γ |- B :⤳*: C] -> [Γ |- A :⤳*: C].
-  Proof.
-    intros ? []; constructor; [assumption|]; etransitivity; eassumption.
-  Qed.
-
-  Lemma red_redtmwf_trans {Γ t u v A B} :
-    [Γ |- A ≅ B] -> [Γ |- t ⤳* u : A] -> [Γ |- u :⤳*: v : B] ->
-    [Γ |- t :⤳*: v : B].
-  Proof.
-    intros ?? []; constructor; [assumption|].
-    etransitivity; [|eassumption]; eapply redtm_conv; eassumption.
-  Qed.
-
   (** Lifts of typed codes are typed, and lifts commute with reduction. *)
   Lemma ty_lifts {Γ j a} n : [Γ |- a : U j] -> [Γ |- lifts n a : U (n + j)].
   Proof. intros h; induction n as [|n ih]; [exact h|exact (ty_cLift ih)]. Qed.

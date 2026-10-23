@@ -6,15 +6,14 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Reduction.v at commit 9ca549d. The cases for
     Σ types and identity types are removed. red_redtywf_trans and
-    red_redtmwf_trans are LibLogRel.LogRelReductionLemmas's, named here
-    by abbreviations.
+    red_redtmwf_trans are LibLogRel.RedTypeProperties's and
+    LibLogRel.RedTermBaseProperties's, which MLTT.GenericAll exports.
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
     LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
     MLTT.LogicalRelation.Induction, .Inversion, .Escape, .Irrelevance,
-    .Transitivity, .TransitivityConsequences,
-    LibLogRel.LogRelReductionLemmas.
+    .Transitivity, .TransitivityConsequences.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -24,11 +23,6 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Induction Inversion Escape Irrelevance
   Transitivity TransitivityConsequences.
-From Loquat.LibLogRel Require LogRelReductionLemmas.
-
-Notation red_redtywf_trans := LogRelReductionLemmas.red_redtywf_trans.
-Notation red_redtmwf_trans := LogRelReductionLemmas.red_redtmwf_trans.
-
 Set Universe Polymorphism.
 
 Section Reduction.

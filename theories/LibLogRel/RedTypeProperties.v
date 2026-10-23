@@ -19,7 +19,10 @@
     GenericTypingBundle.v and GenericConsequences.v in MLTT,
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter
     and the universe and the untyped reduction made implicit
-    arguments.
+    arguments. The lemma red_redtywf_trans is from the file
+    theories/LogicalRelation/Reduction.v at the same commit, moved here
+    from LibLogRel.LogRelReductionLemmas and the copies in
+    MLTTUniverses and MLTTTarget, so that D3 and D5 share it.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics,
@@ -98,6 +101,11 @@ Section RedTypeProperties.
   Instance redtywf_trans {Γ : list term} : Transitive (TypeRedWf Γ). (* fun A B => [Γ |- A :⤳*: B] *)
   Proof.
     intros ??? [] []; unshelve econstructor; try etransitivity; tea.
+  Qed.
+
+  Lemma red_redtywf_trans {Γ A B C} : [Γ |- A ⤳* B] -> [Γ |- B :⤳*: C] -> [Γ |- A :⤳*: C].
+  Proof.
+    intros ? []; constructor; tea; now etransitivity.
   Qed.
 
 End RedTypeProperties.

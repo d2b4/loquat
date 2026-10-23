@@ -198,7 +198,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 20. `MLTT/LogicalRelation/Definition/Empty.v`: since 2026-10-19 its records are in `LibLogRel/LogRelEmpty.v`, which this file re-exports, and they are named here by abbreviations
 21. `MLTT/LogicalRelation/Induction.v`: embedding and induction principles, without the Σ and identity cases
 22. `MLTT/LogicalRelation/TransitivityLemmas.v`: its section `TransitivityLemmas`, without the Σ and identity cases
-23. `MLTT/LogicalRelation/Reduction.v`: without the Σ and identity cases; since 2026-10-20 `red_redtywf_trans` and `red_redtmwf_trans` are abbreviations of `LibLogRel/LogRelReductionLemmas.v`'s
+23. `MLTT/LogicalRelation/Reduction.v`: without the Σ and identity cases; `red_redtywf_trans` and `red_redtmwf_trans` are `LibLogRel`'s, since 2026-10-22 those of `LibLogRel/RedTypeProperties.v` and `LibLogRel/RedTermBaseProperties.v`
 24. `MLTT/LogicalRelation/Introductions/Application.v`: its Smpl hook replaced by a redefinition of the refolding step
 25. `MLTT/Validity/ValidityTacticsMore.v`: since 2026-10-20 its module `HoistLetIn` is `LibLogRel/HoistLetIn.v`
 26. `MLTT/Fundamental/Cases.v`: `FundTmEqAppCong` builds its record before the term case, since `opector` leaves the goals in another order here

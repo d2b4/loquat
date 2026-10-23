@@ -5,7 +5,9 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Reduction.v at commit 9ca549d, up to
-    redwfSubstTmEq. Moved here from the copies of ReductionLemmas.v in
+    redwfSubstTmEq, but for red_redtywf_trans and red_redtmwf_trans,
+    which LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties
+    state. Moved here from the copies of ReductionLemmas.v in
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter and
     the term formers found by instance resolution (LibLogRel.TermFormers).
 
@@ -110,16 +112,6 @@ Section Reduction.
 
   #[local] Existing Instance perLRTy.
   #[local] Existing Instance perLRTm.
-
-  Lemma red_redtywf_trans {Γ A B C} : [Γ |- A ⤳* B] -> [Γ |- B :⤳*: C] -> [Γ |- A :⤳*: C].
-  Proof.
-    intros ? []; constructor; tea; now etransitivity.
-  Qed.
-
-  Lemma red_redtmwf_trans {Γ t u v A B} : [Γ |- A ≅ B] -> [Γ |- t ⤳* u : A] -> [Γ |- u :⤳*: v : B] -> [Γ |- t :⤳*: v : B].
-  Proof.
-    intros ?? []; constructor; tea; etransitivity; tea; now eapply redtm_conv.
-  Qed.
 
   Lemma redSubst {Γ A B B' l} :
     [Γ ||-<l> B ≅ B'] ->
