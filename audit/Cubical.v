@@ -742,6 +742,13 @@ Print Assumptions Loquat.CartesianGlue.Representatives.sys_ok_tube.
 Print Assumptions Loquat.CartesianGlue.Representatives.split_entry_ty.
 Print Assumptions Loquat.CartesianGlue.Representatives.split_eq.
 
+From Loquat.CartesianGlue Require Uniqueness.
+
+Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_unique_all.
+Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_ne_unique.
+Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_nf_unique.
+Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_ty_unique.
+
 From Loquat.CartesianGlue Require TypeDecision.
 
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.

@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b1) and (d6b2) have landed: the domain,
+(d1) to (d5), (d6a) and (d6b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -22,20 +22,14 @@ of 2026-10-23 on readback), the decision of type equality from a
 decider of term equality (`TypeDecision.v`), equality under
 cofibration hypotheses from the instances at the faces
 (`FaceDecision.v`), plain terms and their laws (`Plain.v`), the
-inversion of typing at each head (`Inversion.v`, (d6b1)), and the
+inversion of typing at each head (`Inversion.v`, (d6b1)), the
 erasure of placeholders with the representatives of readings and the
-laws of their systems at one face (`Representatives.v`, (d6b2)).
+laws of their systems at one face (`Representatives.v`, (d6b2)), and
+the uniqueness of representatives with equal erasures up to
+judgmental equality (`Uniqueness.v`, (d6b3)).
 
 ## Parts left
 
-- (d6b3) The uniqueness of representatives up to judgmental
-  equality: two of `Representatives.v`'s `rep_ne` (or `rep_nf` at one
-  type, `rep_ty`) under no hypotheses whose erasures are equal are
-  equal, by mutual induction, `Inversion.v` at each head, `glue_eq_inv`
-  for a neutral `unglue`'s equivalence and a `glue`'s parts, and
-  `split_entry_ty` and `split_eq` for systems, with `sys_ok_glue` and
-  `sys_ok_tube`. No plainness hypothesis: representatives' `if`
-  motives are Glue-free by `rep_ty`.
 - (d6c) on: gluing for soundness, after C1c's `Gluing*.v`, relating a
   term to a representative of its reading, neutrals carrying their
   types. Soundness relates `glue a` to `glue (ccanon a)` by

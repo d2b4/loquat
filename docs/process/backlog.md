@@ -149,8 +149,8 @@ the work it names lands or its question is answered. Not here:
   Norm's normal forms should show them normal is open. C2's Dec does
   not wait on it: it writes a `glue`'s part as a system of
   representatives at the faces of its cofibration
-  (`Representatives.v`), and their uniqueness is part (d6b3) of
-  [`../plans/c2-dec.md`](../plans/c2-dec.md) (review of 2026-10-23).
+  (`Representatives.v`), unique up to judgmental equality
+  (`Uniqueness.v`).
 - 2026-10-22: the Cons and Norm certificates of the owner request of
   2026-10-22 on typed certificates for the map's columns (in
   [decisions.md](decisions.md), with the scope proposed) are left: Cons
@@ -163,7 +163,7 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
   that date), sized, with parts (s1) to (s4) not started: plan in
   [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
-- 2026-10-22: C2's Dec, parts (d6b3) to (d8) left: plan in
+- 2026-10-22: C2's Dec, parts (d6c) to (d8) left: plan in
   [`../plans/c2-dec.md`](../plans/c2-dec.md).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
