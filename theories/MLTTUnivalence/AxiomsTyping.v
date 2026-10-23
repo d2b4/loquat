@@ -30,7 +30,7 @@ Section AxiomsTyping.
   `{!RedType ta} `{!RedTerm ta}
   `{!WfContextProperties} `{!WfTypeProperties}
   `{!TypingProperties} `{!ConvTypeProperties}
-  `{!ConvTermProperties} `{!ConvNeuProperties}
+  `{!ConvTermProperties} `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties}.
 

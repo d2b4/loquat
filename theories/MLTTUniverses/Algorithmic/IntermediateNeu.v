@@ -181,13 +181,18 @@ Qed.
 
 Module IntermediateNeuProperties.
 
-  #[export, refine] Instance ConvNeuIntProperties : ConvNeuProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvNeuBaseIntProperties : ConvNeuBaseProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros Γ A; split; [intros ? ?; apply int_neu_sym|intros ? ? ?; apply int_neu_trans].
     - intros *; apply int_neu_conv.
     - intros *; apply int_neu_wk.
     - intros *; apply int_neu_whne.
+  Qed.
+
+  #[export, refine] Instance ConvNeuIntProperties : ConvNeuProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
     - intros *; apply int_neu_var.
     - intros *; apply int_neu_app.
     - intros *; apply int_neu_natElim.

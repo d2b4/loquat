@@ -6,13 +6,15 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d. The neutral conversion
     of lifts and the reductions of decoding and lifts are written here;
-    the typed reduction of types and of terms that names no term
-    constructor comes from LibLogRel.RedTypeProperties and
+    the neutral conversion and the typed reduction of types and of
+    terms that name no term constructor come from
+    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties and
     LibLogRel.RedTermBaseProperties.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.GenericTyping, MLTTUniverses.GenericTypingProperties,
     LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
+    LibLogRel.ConvNeuBaseProperties,
     MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -21,19 +23,24 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties.
-From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties.
+From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
+  ConvNeuBaseProperties.
 
-(** The properties of typed reduction of types and of terms that
-    mention no term constructor are generic over the terms and come
-    from LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties,
+(** The properties of neutral conversion and of typed reduction of
+    types and of terms that mention no term constructor are generic
+    over the terms and come from LibLogRel.ConvNeuBaseProperties,
+    LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties,
     which this file re-exports; the classes are named here for this
-    system's terms and untyped reduction. Those of decoding are the
-    class RedTypeElProperties below, and those of term constructors the
-    class RedTermProperties. *)
+    system's terms, neutral terms and untyped reduction. Those of
+    decoding are the class RedTypeElProperties below, and those of term
+    constructors the classes ConvNeuProperties and RedTermProperties. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
     (term := term) (red := RedClosureAlg) (ta := ta)).
+Notation ConvNeuBaseProperties ta :=
+  (Loquat.LibLogRel.ConvNeuBaseProperties.ConvNeuBaseProperties
+    (term := term) (whne := whne) (ta := ta)).
 Notation RedTermBaseProperties ta :=
   (Loquat.LibLogRel.RedTermBaseProperties.RedTermBaseProperties
     (term := term) (red := RedClosureAlg) (ta := ta)).
@@ -46,11 +53,6 @@ Section GenericTyping.
 
   Class ConvNeuProperties :=
   {
-    convneu_equiv {Γ : context} {A} :: PER (conv_neu_ty Γ A) ;
-    convneu_conv {Γ t u A A'} : [Γ |- t ~ u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ~ u : A'] ;
-    convneu_wk {Γ Δ t u A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- t ~ u : A] -> [Δ |- t⟨ρ⟩ ~ u⟨ρ⟩ : A⟨ρ⟩] ;
-    convneu_whne {Γ A t u} : [Γ |- t ~ u : A] -> whne t;
     convneu_var {Γ n A} :
       [Γ |- tRel n : A] -> [Γ |- tRel n ~ tRel n : A] ;
     convneu_app {Γ f g t u A B} :
@@ -223,6 +225,7 @@ Class GenericTypingProperties `(ta : tag)
   typ_prop :: TypingProperties ;
   convty_prop :: ConvTypeProperties ;
   convtm_prop :: ConvTermProperties ;
+  convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ;
   redty_prop :: RedTypeProperties ta ;
   redty_el_prop :: RedTypeElProperties ;
