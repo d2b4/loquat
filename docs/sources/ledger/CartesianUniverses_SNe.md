@@ -28,7 +28,8 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/ModelRules.v` | written | C1b-SNe's `ModelRules.v` |
 | `CartesianUniverses_SNe/Fundamental.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.7 |
 | `CartesianUniverses_SNe/Completeness.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |
-| `CartesianUniverses_SNe/Fuel.v` | written | No source: the fuel of `Domain.v`'s readback suffices, by a relation of readings along renamings of dimension variables |
+| `CartesianUniverses_SNe/RenameReadings.v` | written | No source: a relation of readings, values and evaluation along renamings of dimension variables, for `Fuel.v` |
+| `CartesianUniverses_SNe/Fuel.v` | written | No source: the fuel of `Domain.v`'s readback suffices, by the relation of readings along renamings of `RenameReadings.v` |
 | `CartesianUniverses_SNe/NormLaws.v` | written | No source: the normal forms of `Evaluation.v`'s normalization function at `bool`, the universe and path types, and of terms of path types, in terms of their parts |
 | `CartesianUniverses_SNe/NormDecode.v` | written | No source: the normal type of a decoding is the decoding of its code's normal form, on readings whose codes never decode to the universe |
 | `CartesianUniverses_SNe/Computability.v` | written | Following `CartesianPaths_SNe/Computability.v` (C1b-SNe): computability predicates by levels, Kripke over substitutions of dimensions, stated at the normal type read back from the type's reading |

@@ -655,20 +655,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4-SNe's `Fuel.v` (`theories/CartesianUniverses_SNe/`, 380 lines)
-  is past the line guideline, has no counterpart in C1b-SNe, and
-  splits by subject: the relation of readings, values and evaluation
-  along renamings of dimensions (its first three sections, to
-  `eval_rren_all` and `env_rren`), then the parts readback reads, the
-  depth at a fresh variable and the stability of readback in its fuel.
-  The review of 16495fa looked at it and passed it under a reason that
-  does not apply to it (it holds no single mutual definition and
-  follows no C1c file). Fixing it keeps each file to one subject;
-  `NormLaws.v`, `NormDecode.v` and `Computability.v` import it, and
-  the experiment's remaining parts will import them. The fix: move the
-  first three sections into a new file (for instance
-  `Renaming.v`) that `Fuel.v` exports, with a header and a ledger row
-  and no statement changed, in one batch.
 - Section 7's notes on C4-SNe, and the map's line for the experiment
   "Injectivity under a cubical universe", still call the soundness
   half unbuilt: the notes say "its soundness half, the experiment's
