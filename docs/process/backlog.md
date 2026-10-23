@@ -651,7 +651,7 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   reduction to two Glue types off their cofibrations
   (`NbeKanGlueOn.v`), landed 2026-10-22, (d3f4b) the predicate at
   fiber types and the extension of a partial element of a contractible
-  type (`NbeKanFiber.v`, after `OpenFiber.v`), (d3f4c) weak glue
+  type (`NbeKanFiber.v`, after `OpenFiber.v`), landed 2026-10-22, (d3f4c) weak glue
   (`NbeKanWglue.v`, after `OpenWeakGlue.v`), and (d3f4d) the
   incoherent and aligned compositions and the case at two Glue types
   off their cofibrations (`NbeKanGlue.v`, after `OpenKanGlue.v`), with
