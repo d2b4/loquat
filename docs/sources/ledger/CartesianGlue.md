@@ -152,6 +152,9 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeSemSplit.v` | written | C1c's `NbeSemSplit.v`; Abel, habilitation thesis, end of §4.4 (p. 47); C1b's `NbeSemCof.v` |
 | `CartesianGlue/NbeUnglueCross.v` | written | C1c's `NbeSplit.v` (`cper_split`) |
 | `CartesianGlue/NbeSemGlueTy.v` | written | C1c's `NbeSemForm.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeGlueEval.v` | written | C1c's `NbeSplit.v` |
+| `CartesianGlue/NbeSemUnglue.v` | written | C1c's `NbeSemSigma.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbeSemGlue.v` | written | C1c's `NbeSemSigma.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

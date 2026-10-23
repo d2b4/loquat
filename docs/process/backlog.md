@@ -615,9 +615,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   interchange of `unglue`s along related equivalences and the rules of
   Glue formation and of a Glue type on its cofibration
   (`NbeUnglueCross.v`, `NbeSemGlueTy.v`), landed 2026-10-22, and
-  (d3e3b) the rules of `glue` and `unglue`, with the rules of composition
-  (`NbeSemCom*.v`) moved to (d3f), since they rest on Kan composition,
-  (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
+  (d3e3b) the rules of `glue` and `unglue`, split 2026-10-22 into
+  (d3e3b1) the readings of evaluated `glue`s and `unglue`s with the
+  rules of `unglue` (`NbeGlueEval.v`, `NbeSemUnglue.v`) and (d3e3b2) the
+  rules of `glue` (`NbeSemGlue.v`), landed together 2026-10-22; with
+  this, (d3e) is complete but for the rules of composition
+  (`NbeSemCom*.v`) moved to (d3f), since they rest on Kan composition;
+  then (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
   and the rest) and the rules of composition; (d4) its fundamental
   lemma, and completeness of readback up to the placeholders; (d5) the
   comparison of readbacks that compares a Glue type's parts, and a
