@@ -1414,3 +1414,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   hypotheses from deciders under none (`FaceDecision.v`, audited).
   Next, (d5b2): the decision of type equality by `ty_eq_inv`, by
   recursion on the types, given a decider of term equality.
+- 2026-10-23: C2's Dec part (d5b2) landed: the decision of type
+  equality under no hypotheses from a decider of term equality, by
+  recursion on the sum of the types' sizes through `Injectivity.v`'s
+  inversion, Glue types face by face, and the injectivity of Π and Σ
+  under the binder (`TypeDecision.v`, audited). Next, (d6): gluing for
+  soundness, neutrals carrying their types, which (d7) needs for the
+  decider of term equality that `ty_eq_dec_of` takes.

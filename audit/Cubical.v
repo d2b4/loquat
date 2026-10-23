@@ -724,6 +724,13 @@ Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianGlue.FaceDecision.tm_eq_hyp_dec.
 Print Assumptions Loquat.CartesianGlue.FaceDecision.ty_eq_hyp_dec.
 
+From Loquat.CartesianGlue Require TypeDecision.
+
+Print Assumptions Loquat.CartesianGlue.TypeDecision.pi_inj.
+Print Assumptions Loquat.CartesianGlue.TypeDecision.sigma_inj.
+Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.
+Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_hyp_dec_of.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
