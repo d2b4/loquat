@@ -215,3 +215,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeValidSym.v` | written | C2's `NbeValidSym.v`, with the circle's case |
 | `CartesianCircle/NbeKanLineCong.v` | written | C2's `NbeKanLineCong.v`, with the circle's case |
 | `CartesianCircle/NbeSemComGlue.v` | written | C2's `NbeSemComGlue.v` |
+| `CartesianCircle/NbeValidForm.v` | written | C2's `NbeValidForm.v`, with the circle's case |
+| `CartesianCircle/NbeValidDeep.v` | written | C2's `NbeValidDeep.v`, with the circle's case |
+| `CartesianCircle/NbeFundMotive.v` | written | C2's `NbeFundMotive.v` |
+| `CartesianCircle/NbeFundTyEq.v` | written | C2's `NbeFundTyEq.v` |

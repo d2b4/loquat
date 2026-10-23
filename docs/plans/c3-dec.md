@@ -134,7 +134,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   - (d4b) the formation laws of validity, the deep motive and the
     motives of the fundamental lemma, with the circle's cases (C2's
     (d4e) and (d4f1): `NbeValidForm.v`, `NbeValidDeep.v`,
-    `NbeFundMotive.v`, `NbeFundTyEq.v`);
+    `NbeFundMotive.v`, `NbeFundTyEq.v`), landed, the last two C2's
+    files unchanged;
   - (d4c) the fundamental lemma, with the cases at the circle's rules,
     `s1ind` by induction on `cs1` (C2's (d4f2): `NbeFundGlue.v`,
     `NbeFundamental.v`);
