@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on C3's
+  completeness model at the circle, part (d3a) of
+  [c3-dec.md](../plans/c3-dec.md). Options for the stuck composition's
+  clause of `cs1` (`NbePer.v`): (a) tubes related at every stage, as
+  similarity relates them; (b) only where the cofibration holds, where
+  they are typed, as C3's `s1v` asks; and for the agreement of tube and
+  base, (c) none, (d) each side's tube at the source related to its own
+  base, (e) one side's tube to the other's base. Chosen: (b) and (d):
+  evaluation gives no relation of a tube off its cofibration, and (d)
+  keeps symmetry and transitivity free of the PER laws they prove,
+  while (e) follows from (d) by them; `ckan_at`'s premises then hold of
+  the tubes and bases that `s1ind` composes. With it, (d3) split into
+  (d3a) to (d3f) after C2's parts. Cost of reversing: `NbePer.v`'s
+  clause and `NbeS1Laws.v`; dearer once (d3d)'s readback and (d4)'s
+  `s1ind` case build on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on the
   order of the work after C2's Dec, whose last part landed. Options:
   (a) C4's Norm, part (n3b) of [c4-norm.md](../plans/c4-norm.md),
