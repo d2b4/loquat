@@ -637,7 +637,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   its cofibration by `ckan_at_glue_r`), landed 2026-10-22, with the
   files unchanged but for their imports and the reduction left to
   their uses in (d3f3), (d3f3) its cases at paths and lines
-  (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), (d3f4) its case at Glue
+  (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), split 2026-10-22 into
+  (d3f3a) the case at path types (`NbeKanPathLaws.v`, `NbeKanPath.v`),
+  landed 2026-10-22, and (d3f3b) the predicate at lines valid at every
+  substitution of dimensions (`NbeKanLine.v`, `NbeKanLinePi.v`), whose
+  `ckv` must say when a Glue type is valid with another type, (d3f4) its case at Glue
   types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
   `OpenKanGlue.v`, with a composition in a Glue type whose cofibration
   holds along the line related to the composition in its `T`, and

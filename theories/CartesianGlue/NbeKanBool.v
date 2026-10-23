@@ -146,10 +146,5 @@ Proof.
        simpl in HA; contradiction.
   destruct (decide [] (csubst delta (call c))) eqn:Hc;
     [exact (ckan_at_glue_r _ _ _ _ _ _ _ _ G G' Hc (IHT _ _ _ G G')) |].
-  intros r r1 r' r1' a a' t t' b b' Er Er' Ea HA; exfalso.
-  specialize (HA dshift (dvar 0)); cbn [cteq ty_head] in HA.
-  destruct (decide [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c)) eqn:Hd;
-    [| exact HA].
-  enough (E : decide [] (csubst delta (call c)) = true) by congruence.
-  apply decide_complete; cbn [csubst]; apply E_all_intro; exact (decide_sound _ _ Hd).
+  exact (ckan_at_glue_off TBool _ _ _ _ _ _ _ I Hc).
 Qed.

@@ -8,8 +8,9 @@
     file unfolds [com] at Π, Σ and path types into the right sides of
     their equations, from which the cases at those types start, and at
     a Glue type whose cofibration holds along the line into [com] at
-    its [T], so that such a right side is Kan as its [T] is. The case
-    at [bool] is in NbeKanBool.v.
+    its [T], so that such a right side is Kan as its [T] is, while one
+    whose cofibration fails somewhere along the line is related to no
+    other type former. The case at [bool] is in NbeKanBool.v.
 
     Source: Written here, following C1c's NbeKan.v (CartesianPiSigma),
     which follows C1c's OpenKan.v, whose predicate [kan_comp] it reads
@@ -140,4 +141,19 @@ Proof.
   split; [| exact Q].
   exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G')
            (ccof_sym _ _ (ccof_com_glue_on _ _ _ _ _ _ _ _ _ _ _ G' Hc)) P).
+Qed.
+
+(** Where the cofibration does not hold along the line, a Glue type is
+    related along it to no left side whose head is another type former,
+    so such a pair is Kan vacuously. *)
+Lemma ckan_at_glue_off A c T f B rho rho' delta :
+  match A with TGlue _ _ _ _ => False | _ => True end ->
+  decide [] (csubst delta (call c)) = false -> ckan_at A (TGlue c T f B) rho rho' delta.
+Proof.
+  intros HA0 Hc r r1 r' r1' a a' t t' b b' Er Er' Ea HA; exfalso.
+  specialize (HA dshift (dvar 0)).
+  destruct (decide [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c)) eqn:Hd.
+  - enough (E : decide [] (csubst delta (call c)) = true) by congruence.
+    apply decide_complete; cbn [csubst]; apply E_all_intro; exact (decide_sound _ _ Hd).
+  - destruct A; cbn [cteq ty_head] in HA; rewrite ?Hd in HA; first [exact HA | exact HA0].
 Qed.

@@ -168,6 +168,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanPiLaws.v` | written | C1c's `NbeKanPiLaws.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
 | `CartesianGlue/NbeKanPiBody.v` | written | C1c's `NbeKanPiBody.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
 | `CartesianGlue/NbeKanPi.v` | written | C1c's `NbeKanPi.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
+| `CartesianGlue/NbeKanPathLaws.v` | written | C1c's `NbeKanPathLaws.v` |
+| `CartesianGlue/NbeKanPath.v` | written | C1c's `NbeKanPath.v` and `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23, case Pa-C, p. 26 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
