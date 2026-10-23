@@ -170,7 +170,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanPath.v` | written | C2's `NbeKanPath.v` |
 | `CartesianCircle/NbeKanLine.v` | written | C2's `NbeKanLine.v` |
 | `CartesianCircle/NbeKanLinePi.v` | written | C2's `NbeKanLinePi.v` |
-| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at `dvar`; C3's `NbeComRead.v` |
+| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at every stage, and `NbeGlueS1.v`, its gluing; C3's `NbeComRead.v` |
 | `CartesianCircle/NbeKanS1.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeKanS1Read.v`; C3's `NbeKanBool.v`, its induction on the right side |
 | `CartesianCircle/NbeKanGlueOn.v` | written | C2's `NbeKanGlueOn.v` |
 | `CartesianCircle/NbeKanFiber.v` | written | C2's `NbeKanFiber.v` |
@@ -218,3 +218,5 @@ published version). No code is adapted.
 | `CartesianCircle/NbeValidDeep.v` | written | C2's `NbeValidDeep.v`, with the circle's case |
 | `CartesianCircle/NbeFundMotive.v` | written | C2's `NbeFundMotive.v` |
 | `CartesianCircle/NbeFundTyEq.v` | written | C2's `NbeFundTyEq.v` |
+| `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
+| `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
