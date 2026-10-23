@@ -4,6 +4,8 @@
     some fuel is found with every larger fuel, so any two fuels that
     suffice give the same normal form; and the search of the fuels for
     one that suffices.
+    Its components at evaluation and readback are stated once, for
+    later files ([eval_le], [readback_le], [readback_ty_le]).
 
     Source: Written here, following C2's Fuel.v (CartesianGlue), and
     through it C1c's, with the cases of the circle, after Abel,
@@ -287,6 +289,25 @@ Proof.
     + exact E.
 Qed.
 
+
+(** * Components
+
+    The components of [fuel_mono] that later files use, stated once,
+    so that a conjunct added to it changes this file only. *)
+
+Corollary eval_le n m t rho rho' delta sigma : n <= m -> env_le rho rho' ->
+  rle (eval n t rho delta sigma) (eval m t rho' delta sigma).
+Proof. intros Hl Hr; apply (proj1 (fuel_mono n m Hl)); [exact Hr | apply seq_refl]. Qed.
+
+Corollary readback_le n m A rho rho' delta delta' v v' x :
+  n <= m -> env_le rho rho' -> seq delta delta' -> vle v v' ->
+  readback n A rho delta v = Some x -> readback m A rho' delta' v' = Some x.
+Proof. intros Hl; apply (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl)))))))). Qed.
+
+Corollary readback_ty_le n m A rho rho' delta delta' X :
+  n <= m -> env_le rho rho' -> seq delta delta' ->
+  readback_ty n A rho delta = Some X -> readback_ty m A rho' delta' = Some X.
+Proof. intros Hl; apply (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl)))))))). Qed.
 
 (** * The normalization function *)
 

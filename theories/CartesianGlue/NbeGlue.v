@@ -124,15 +124,6 @@ Lemma cteq_bool_head rho delta A1 rho1 delta1 :
   cteq TBool rho delta A1 rho1 delta1 -> ty_head A1 delta1 = TBool.
 Proof. simpl; destruct (ty_head A1 delta1); try contradiction; reflexivity. Qed.
 
-Lemma readback_up n m A rho rho' delta v v' x : n <= m -> env_le rho rho' -> vle v v' ->
-  readback n A rho delta v = Some x -> readback m A rho' delta v' = Some x.
-Proof.
-  intros Hl Hr Hv; apply (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl))))))).
-  - exact Hr.
-  - apply seq_refl.
-  - exact Hv.
-Qed.
-
 (** Readback at a Glue type whose cofibration holds is readback at its
     [T], with one fuel more. *)
 Lemma crb_head A rho delta c t : cereg rho -> creg c ->
@@ -141,7 +132,8 @@ Proof.
   intros G Rc; induction A; simpl; try exact (fun H => H).
   destruct (decide [] (csubst delta c0)) eqn:E; [| exact (fun H => H)].
   intros H; destruct (IHA1 H) as (m & Hm); exists (S m); simpl; rewrite E.
-  apply (readback_up m m _ (cat rho m) _ _ (c m)); [lia | intros k; apply (proj1 (G k)); lia
+  apply (readback_le m m _ (cat rho m) _ delta _ (c m));
+    [lia | intros k; apply (proj1 (G k)); lia | apply seq_refl
     | apply (proj1 Rc); lia | exact Hm].
 Qed.
 

@@ -77,7 +77,8 @@ Lemma crb_glue_on a T f B rho delta c t : cereg rho -> creg c ->
   decide [] (csubst delta a) = true -> crb T rho delta c t -> crb (TGlue a T f B) rho delta c t.
 Proof.
   intros G Rc E (m & Hm); exists (S m); simpl; rewrite E.
-  apply (readback_up m m _ (cat rho m) _ _ (c m)); [lia | intros k; apply (proj1 (G k)); lia
+  apply (readback_le m m _ (cat rho m) _ delta _ (c m));
+    [lia | intros k; apply (proj1 (G k)); lia | apply seq_refl
     | apply (proj1 Rc); lia | exact Hm].
 Qed.
 
@@ -94,7 +95,7 @@ Lemma crbsys_up A rho delta c es s m0 m m' : cereg rho -> creg c -> m0 <= m -> m
   rbsys (fun e => readback m A (venv (face_mgu e) (cat rho m'))
                     (dcomp (face_mgu e) delta) (vshift (face_mgu e) (c m'))) es = Some s.
 Proof.
-  intros G Rc H0 H1; apply rbsys_mono; intros e x; apply readback_up; [exact H0 | |].
+  intros G Rc H0 H1; apply rbsys_mono; intros e x; apply readback_le; [exact H0 | | apply seq_refl |].
   - intros k; apply vle_shift, (proj1 (G k)); lia.
   - apply vle_shift, (proj1 Rc); lia.
 Qed.
@@ -115,12 +116,14 @@ Proof.
   exists (tsplit (eqc e) t (disj es) s); split.
   - exists (Nat.max m1 m2); cbn [rbsys].
     rewrite (crbsys_up _ _ _ _ _ s m1 _ _ G Rc (Nat.le_max_l _ _) (le_n _) H1).
-    erewrite (readback_up m2 (Nat.max m1 m2) _ _ _ _ _ _ t (Nat.le_max_r _ _)); [reflexivity | | | exact H2].
+    erewrite (readback_le m2 (Nat.max m1 m2) _ _ _ _ _ _ _ t (Nat.le_max_r _ _));
+      [reflexivity | | apply seq_refl | | exact H2].
     + intros k; apply vle_shift, (proj1 (G k)); lia.
     + apply vle_shift, (proj1 Rc); lia.
   - exists (Nat.max m1' m2'); cbn [rbsys].
     rewrite (crbsys_up _ _ _ _ _ s m1' _ _ G' Rc' (Nat.le_max_l _ _) (le_n _) H1').
-    erewrite (readback_up m2' (Nat.max m1' m2') _ _ _ _ _ _ t (Nat.le_max_r _ _)); [reflexivity | | | exact H2'].
+    erewrite (readback_le m2' (Nat.max m1' m2') _ _ _ _ _ _ _ t (Nat.le_max_r _ _));
+      [reflexivity | | apply seq_refl | | exact H2'].
     + intros k; apply vle_shift, (proj1 (G' k)); lia.
     + apply vle_shift, (proj1 Rc'); lia.
 Qed.
@@ -139,10 +142,10 @@ Proof.
   rewrite (crbsys_up _ _ _ _ _ s m0 m (S m) G Rc (Nat.le_max_l _ _) (le_S _ _ (le_n _)) Hs).
   assert (Hr : env_le (cat rho m1) (cat rho (S m))) by (intros k; apply (proj1 (G k)); lia).
   unfold cunglue, ceval in Hm.
-  rewrite (readback_up m1 m B (cat rho m1) (cat rho (S m)) delta
+  rewrite (readback_le m1 m B (cat rho m1) (cat rho (S m)) delta delta
     (vunglue_at m1 a (cat rho m1) delta (eval m1 f (cat rho m1) delta) (c m1))
     (vunglue_at m a (cat rho (S m)) delta (eval m f (cat rho (S m)) delta) (c (S m)))
-    u (Nat.le_max_r _ _) Hr);
+    u (Nat.le_max_r _ _) Hr (seq_refl _));
     [reflexivity | | exact Hm].
   apply (proj1 (proj2 (fuel_mono m1 m (Nat.le_max_r _ _)))); [exact Hr | apply seq_refl | |].
   - apply (proj1 (fuel_mono m1 m (Nat.le_max_r _ _))); [exact Hr | apply seq_refl].

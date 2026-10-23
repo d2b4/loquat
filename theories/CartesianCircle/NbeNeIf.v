@@ -43,10 +43,6 @@ Qed.
 
 (** * A scrutinee reading [true] or [false] *)
 
-Lemma eval_le n m t rho rho' delta sigma : n <= m -> env_le rho rho' ->
-  rle (eval n t rho delta sigma) (eval m t rho' delta sigma).
-Proof. intros Hl Hr; apply (proj1 (fuel_mono n m Hl)); [exact Hr | apply seq_refl]. Qed.
-
 (** From a fuel at which the scrutinee reads [true] (or [false]) at the
     stage, [if] reads its first (or second) branch with one fuel less. *)
 Lemma ceval_if_branch C u v1 v2 rho delta sigma t v : cereg rho ->

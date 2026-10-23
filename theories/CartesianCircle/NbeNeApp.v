@@ -25,11 +25,6 @@ From Loquat.CartesianCircle Require Export NbeGlueSigma.
 
 (** * Readback *)
 
-Lemma readback_le n m A rho rho' delta delta' v v' x :
-  n <= m -> env_le rho rho' -> seq delta delta' -> vle v v' ->
-  readback n A rho delta v = Some x -> readback m A rho' delta' v' = Some x.
-Proof. intros Hl; apply (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl)))))))). Qed.
-
 Lemma crb_unique A rho delta c t t' : cereg rho -> creg c ->
   crb A rho delta c t -> crb A rho delta c t' -> t = t'.
 Proof.

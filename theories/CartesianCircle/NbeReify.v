@@ -70,11 +70,6 @@ Proof. apply creify. Qed.
 Definition crbty (A : ty) (rho : cenv) (delta : stage) (T : ty) : Prop :=
   exists m, readback_ty m A (cat rho m) delta = Some T.
 
-Lemma readback_ty_le n m A rho rho' delta delta' X :
-  n <= m -> env_le rho rho' -> seq delta delta' ->
-  readback_ty n A rho delta = Some X -> readback_ty m A rho' delta' = Some X.
-Proof. intros Hl; apply (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl))))))). Qed.
-
 Lemma cat_le rho k m : cereg rho -> k <= m -> env_le (cat rho k) (cat rho m).
 Proof. intros Gr Hl j; apply (cenv_mono_reg _ Gr j _ _ Hl). Qed.
 

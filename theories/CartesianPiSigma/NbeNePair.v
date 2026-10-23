@@ -209,15 +209,6 @@ Proof.
   - apply creg_shift, creg_snd, Rc'.
 Qed.
 
-Lemma readback_up n m A rho rho' delta v v' x : n <= m -> env_le rho rho' -> vle v v' ->
-  readback n A rho delta v = Some x -> readback m A rho' delta v' = Some x.
-Proof.
-  intros Hl Hr Hv; apply (proj1 (proj2 (proj2 (proj2 (proj2 (fuel_mono n m Hl)))))).
-  - exact Hr.
-  - apply seq_refl.
-  - exact Hv.
-Qed.
-
 Lemma crb_pair A B rho delta c t u : cereg rho -> creg c ->
   crb A rho delta (cfst c) t -> crb B (ccons (cfst c) rho) delta (csnd c) u ->
   crb (TSigma A B) rho delta c (pair t u).
@@ -227,14 +218,14 @@ Proof.
   exists (S (Nat.max m1 m2)); simpl.
   assert (L1 : m1 <= S (Nat.max m1 m2)) by lia.
   assert (L2 : m2 <= S (Nat.max m1 m2)) by lia.
-  rewrite (readback_up m1 (Nat.max m1 m2) A (cat rho m1) (cat rho (S (Nat.max m1 m2))) delta
+  rewrite (readback_le m1 (Nat.max m1 m2) A (cat rho m1) (cat rho (S (Nat.max m1 m2))) delta delta
     (cfst c m1) (fun s => vfst (c (S (Nat.max m1 m2)) s)) t (Nat.le_max_l _ _)
-    (fun k => Mr k _ _ L1) (fun s => rle_fst _ _ (Mc _ _ L1 s)) E1).
-  rewrite (readback_up m2 (Nat.max m1 m2) B (cat (ccons (cfst c) rho) m2)
-    (econs (fun s => vfst (c (S (Nat.max m1 m2)) s)) (cat rho (S (Nat.max m1 m2)))) delta
+    (fun k => Mr k _ _ L1) (seq_refl _) (fun s => rle_fst _ _ (Mc _ _ L1 s)) E1).
+  rewrite (readback_le m2 (Nat.max m1 m2) B (cat (ccons (cfst c) rho) m2)
+    (econs (fun s => vfst (c (S (Nat.max m1 m2)) s)) (cat rho (S (Nat.max m1 m2)))) delta delta
     (csnd c m2)
     (fun s => vsnd (c (S (Nat.max m1 m2)) s) (vshift s (fun s0 => vfst (c (S (Nat.max m1 m2)) s0))))
-    u (Nat.le_max_r _ _)); [reflexivity | | | exact E2].
+    u (Nat.le_max_r _ _)); [reflexivity | | apply seq_refl | | exact E2].
   - intros [| k]; [intros s; apply rle_fst, Mc, L2 | apply Mr, L2].
   - intros s; apply rle_snd; [apply Mc, L2 |].
     apply vle_shift; intros s'; apply rle_fst, Mc, L2.
