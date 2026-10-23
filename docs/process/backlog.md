@@ -1281,3 +1281,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `gk_left` with the hypotheses of `NbeKanLineGlueAll.v`'s
   `ckan_line_glue`, given the parts of the Glue line valid. Then (d4e)
   the motives, (d4f) the fundamental lemma, (d4g) completeness.
+- 2026-10-23: C2's Dec part (d4d2) landed: `E_com_glue` in the
+  completeness model (`NbeSemComGlue.v`'s `csem_com_glue`), by
+  `gk_left`, with the Glue line's parts valid as premises (its `T`
+  under its cofibration, its `B`, and its `f` at every substitution of
+  dimensions), since `ckv` drops them where the cofibration holds under
+  `φ`; `NbeSemCom.v`'s `csem_com_prem` now gives the hypotheses of the
+  Kan predicate to both. So (d4e)'s motive of a well-formed Glue type
+  must carry those parts. Next, (d4e) the motives.

@@ -210,6 +210,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLineAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeSemCom.v` | written | C1c's `NbeSemCom.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23; Angiuli et al., MSCS 31 (2021), §2.7, pp. 442, 444 |
 | `CartesianGlue/NbeSemComTypes.v` | written | C1c's `NbeSemComTypes.v`; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447) |
+| `CartesianGlue/NbeSemComGlue.v` | written | C2's `NbeSemCom.v` and `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 449) |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
 | `CartesianGlue/NbeValidSym.v` | written | C1c's `NbeValid.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441) |

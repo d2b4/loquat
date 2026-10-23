@@ -14,8 +14,7 @@
     and §2.10 (pp. 446–447), whose equations of [com] at Σ, Π and path
     types these are, read in the completeness model (NbeSemJudg.v);
     the proofs are C1c's NbeSemComTypes.v (CartesianPiSigma),
-    unchanged. [E_com_glue] waits on the fundamental lemma
-    (NbeSemCom.v).
+    unchanged. [E_com_glue] is in NbeSemComGlue.v.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeSemCom, CartesianGlue.Induction,

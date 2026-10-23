@@ -11,9 +11,8 @@
     of the Kan predicate (NbeSemComPrem.v), and its conclusions, read
     at the instance of the line at the target, are the rules. The congruence and the equations take the left side's
     agreement of tube and base as a premise. The equation [E_com_glue]
-    is not here: it compares [com_glue] with the composition in [T]
-    where the cofibration holds along the line, which the decision of
-    2026-10-22 (backlog) leaves to the fundamental lemma.
+    is in NbeSemComGlue.v, which uses this file's premises of the Kan
+    predicate ([csem_com_prem]).
 
     Source: Written here, following C1c's NbeSemCom.v
     (CartesianPiSigma), whose proofs carry over to C2's judgments
@@ -61,6 +60,47 @@ Proof. intros K; exact (csv_wf_dsubst1 _ _ _ _ r (ckv_csv _ _ _ _ K)). Qed.
 
 (** * Compositions at one stage *)
 
+(** The line's hypotheses at the stages after one that satisfies [φ]. *)
+Lemma com_line_sat phi delta : Instances.sat delta phi ->
+  forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (cshift_ctx phi).
+Proof. intros Hs sigma x; exact (Instances.sat_shift _ x _ (Instances.sat_comp _ sigma _ Hs)). Qed.
+
+Lemma com_line_sub Gamma delta tau rho tau' rho' : cereg rho -> cereg rho' ->
+  csub_per Gamma delta tau rho tau' rho' -> forall sigma x,
+  csub_per (dshift_ctx Gamma) (dscons x (dcomp sigma delta)) (dlift tau)
+    (cenv_shift sigma rho) (dlift tau') (cenv_shift sigma rho').
+Proof.
+  intros G G' E sigma x; exact (csub_per_dlift _ _ _ _ _ _ x (cereg_shift _ _ G) (cereg_shift _ _ G')
+    (csub_per_shift _ _ _ _ _ _ sigma G G' E)).
+Qed.
+
+(** Under the premises of [E_com], the hypotheses of the Kan predicate
+    hold at every pair of related substitutions. *)
+Lemma csem_com_prem phi Gamma A A' r r1 r' r1' a a' t t' b b' delta tau rho tau' rho' :
+  csem_ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+  entails phi (ceq r r1) -> entails phi (ceq r' r1') ->
+  entails (a :: phi) a' -> entails (a' :: phi) a ->
+  csem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t t' A ->
+  csem_tm_eq phi Gamma b b' (ty_dsubst1 r A) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+  ckan_prem (ty_subst (dlift tau) A) (ty_subst (dlift tau') A') rho rho' delta r r1 r' r1' a a'
+    (tm_subst (dlift tau) t) (tm_subst (dlift tau') t') (tm_subst tau b) (tm_subst tau' b').
+Proof.
+  intros HA Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E.
+  pose proof (com_line_sat _ _ Hs) as Hl; pose proof (com_line_sub _ _ _ _ _ _ G G' E) as El.
+  split; [| split; [| split; [| split; [| split; [| split]]]]].
+  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr).
+  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr').
+  - intros sigma; pose proof (InstanceLaws.stage_iff _ _ _ _ Hs Ha Ha' sigma) as H.
+    rewrite !Semantics.sat_csubst in H; exact H.
+  - intros sigma x; exact (proj2 HA _ _ _ _ _ (Hl sigma x) (cereg_shift _ _ G)
+      (cereg_shift _ _ G') (El sigma x)).
+  - exact (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Hb Hs G G' E).
+  - exact (com_tube_rel _ _ _ _ _ _ _ _ _ _ Hs G G' E A Ht).
+  - exact (com_adj_rel _ _ _ _ _ _ _ _ _ _ _ Hs G G' E A Htb).
+Qed.
+
 (** Under the premises of [E_com], the compositions are related at
     every pair of related substitutions, and the left one is related to
     the right tube where the cofibration holds and to the right base
@@ -83,32 +123,19 @@ Lemma csem_com_at phi Gamma A A' r r1 r' r1' a a' t t' b b' delta tau rho tau' r
      (ceval (tm_subst tau' b') rho' delta)).
 Proof.
   intros HA K Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E c; subst c; cbn [tm_subst].
-  assert (Hl : forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (cshift_ctx phi))
-    by (intros sigma x; exact (Instances.sat_shift _ x _ (Instances.sat_comp _ sigma _ Hs))).
-  assert (El : forall sigma x, csub_per (dshift_ctx Gamma) (dscons x (dcomp sigma delta)) (dlift tau)
-    (cenv_shift sigma rho) (dlift tau') (cenv_shift sigma rho'))
-    by (intros sigma x; exact (csub_per_dlift _ _ _ _ _ _ x (cereg_shift _ _ G) (cereg_shift _ _ G')
-          (csub_per_shift _ _ _ _ _ _ sigma G G' E))).
-  destruct (K _ _ _ _ _ G G' Hl El r r1 r' r1' a a' (tm_subst (dlift tau) t)
-    (tm_subst (dlift tau') t') (tm_subst tau b) (tm_subst tau' b')) as (C1 & C2 & C3).
-  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr).
-  - exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr').
-  - intros sigma; pose proof (InstanceLaws.stage_iff _ _ _ _ Hs Ha Ha' sigma) as H.
-    rewrite !Semantics.sat_csubst in H; exact H.
-  - intros sigma x; exact (proj2 HA _ _ _ _ _ (Hl sigma x) (cereg_shift _ _ G)
-      (cereg_shift _ _ G') (El sigma x)).
-  - exact (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Hb Hs G G' E).
-  - exact (com_tube_rel _ _ _ _ _ _ _ _ _ _ Hs G G' E A Ht).
-  - exact (com_adj_rel _ _ _ _ _ _ _ _ _ _ _ Hs G G' E A Htb).
-  - pose proof (cper_line_dsubst1 r' A delta tau rho) as L.
-    split; [| split]; [| intros H; specialize (C2 H) | intros H; exact (proj1 (L _ _ G) (C3 H))];
-      apply (proj1 (L _ _ G)); [exact C1 |].
-    rewrite tm_subst_dsubst1; unfold tm_dsubst1.
-    destruct (cper_reg _ _ _ _ _ C2) as (R & R').
-    refine (cper_csim _ _ _ _ _ _ _ G R (creg_eval _ _ _ G') (csim_refl _)
-      (fun m => eval_dsubst_sim m _ _ _ _) _).
-    exact (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
-      (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_dsubst1 _ r')) R (creg_eval _ _ _ G') C2).
+  destruct (csem_com_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E)
+    as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
+  destruct (K _ _ _ _ _ G G' (com_line_sat _ _ Hs) (com_line_sub _ _ _ _ _ _ G G' E)
+    _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (C1 & C2 & C3).
+  pose proof (cper_line_dsubst1 r' A delta tau rho) as L.
+  split; [| split]; [| intros H; specialize (C2 H) | intros H; exact (proj1 (L _ _ G) (C3 H))];
+    apply (proj1 (L _ _ G)); [exact C1 |].
+  rewrite tm_subst_dsubst1; unfold tm_dsubst1.
+  destruct (cper_reg _ _ _ _ _ C2) as (R & R').
+  refine (cper_csim _ _ _ _ _ _ _ G R (creg_eval _ _ _ G') (csim_refl _)
+    (fun m => eval_dsubst_sim m _ _ _ _) _).
+  exact (cper_ext _ _ _ _ _ _ _ _ _ G G (ceenv_refl _) (seq_refl _) (comp_eq_refl _)
+    (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_dsubst1 _ r')) R (creg_eval _ _ _ G') C2).
 Qed.
 
 (** * The rules *)
