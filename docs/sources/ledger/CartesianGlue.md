@@ -227,6 +227,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Gluing.v` | written | C1c's `Gluing.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/GluingConv.v` | written | C1c's `GluingConv.v`, its two theorems one by induction on the sizes of shapes; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/GluingRenaming.v` | written | C1c's `GluingRenaming.v`, with representatives renamed at `bool` and the `unglue` renamed off a Glue type's cofibration; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through it |
+| `CartesianGlue/GluingTypes.v` | written | C1c's `GluingTypes.v` up to its parts, with a clause at Glue types: cofibrations entailing each other at the stage, the bases glued, and, where the cofibration holds, the parts and the equivalence's function glued; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
+| `CartesianGlue/GluingTypeParts.v` | written | C1c's `GluingTypes.v`, its parts of glued types, with the cofibrations, base, part and equivalence of glued Glue types; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/Plain.v` | written | No source treats the restriction; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Fig. 7, p. 9, for normal Glue types with partial elements |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
 | `CartesianGlue/NbeValidSym.v` | written | C1c's `NbeValid.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
