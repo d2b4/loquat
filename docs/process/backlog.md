@@ -1073,8 +1073,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   dimensions (where an off pair can become an on pair, by `ckv_le` and
   the right side's head), of terms, weakening and context conversion,
   after C1c's `NbeKanLineAll.v` and `NbeValidSubst.v`, landed
-  2026-10-23 (`NbeKanValidDsubst.v`, `NbeValidSubst.v`); (d3f5e) the case of `ckan_line` at Glue
-  lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
+  2026-10-23 (`NbeKanValidDsubst.v`, `NbeValidSubst.v`); (d3f5e) the
+  case of `ckan_line` at Glue lines, split 2026-10-23 into (d3f5e1) the case reduced, given `ckv`,
+  to the pair of heads along the line where both are Glue types off
+  their cofibrations (`NbeKanLineGlue.v`'s `ckan_line_glue_cases`, whose
+  premises at `T` are `ckan_line` at `T` and `A'`, and under the
+  cofibration at `T` and `T'`), landed 2026-10-23, (d3f5e2) the
+  hypotheses of `ckan_at_glue_glue` but `ic_kan`'s at such a pair, from
+  `ckv`'s Glue clause and the Kan predicate of `T` at lines valid under
+  the cofibration (the line of `B`, the cofibrations deciding alike,
+  the equivalences, `T` at later stages and at its filler line), and
+  (d3f5e3) `ic_kan` of the widened tube by `ic_kan_widened`, its
+  hypotheses from `ckv_dsubst` and the Kan predicates of `B` and `T`,
+  and the case assembled for (d3f5f)'s induction; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
   `NbeSemComTypes.v`). Each may split further.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity

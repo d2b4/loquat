@@ -203,6 +203,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanValid.v` | written | C1c's `NbeKanLine.v` (`ckv`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanValidDsubst.v` | written | C1c's `NbeKanLineAll.v` (`ckv_dsubst`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeValidSubst.v` | written | C1c's `NbeValidSubst.v`, with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
+| `CartesianGlue/NbeKanLineGlue.v` | written | C1c's `NbeKanLineAll.v`, C2's `NbeKanGlueOn.v`; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
