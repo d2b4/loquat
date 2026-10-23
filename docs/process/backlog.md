@@ -600,7 +600,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   readback and definedness at Glue types (`NbeGlueGlue.v`), landed
   2026-10-22, (d3d3b) reflection and gluing at Glue types
   (`NbeNeUnglue.v`, `NbeGlueGlueRefl.v`), landed 2026-10-22, and (d3d3c)
-  `NbeReify.v` and `NbeNeIf.v`, (d3e)
+  `NbeReify.v` and `NbeNeIf.v`, split 2026-10-22 into (d3d3c1)
+  `NbeReify.v`, landed 2026-10-22, and (d3d3c2) `IfReadings.v` and
+  `NbeNeIf.v`, (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
   `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
   and the rest); (d4) its fundamental
