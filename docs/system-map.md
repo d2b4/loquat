@@ -496,7 +496,7 @@ batch adapts code.
   typing of the body, and its lifts' equations the premises of the
   codes' typing rules, so that presupposition needs no injectivity
   (decided 2026-10-22 by the batch that restated them; the reason is in
-  `Typing.v`'s header). Norm awaits the owner (backlog, 2026-10-22).
+  `Typing.v`'s header). Norm goes by NbE (backlog, 2026-10-22).
 - C4-SNe is the variant of the experiment "Injectivity under a cubical
   universe" below (ledger file `CartesianUniverses_SNe.md`): C4's
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
@@ -652,22 +652,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4's Norm is recorded as waiting on the owner: the backlog's "design
-  question for C4's Norm part (n3b)" (2026-10-22) says (n3b) and the
-  parts after it wait on the owner's answer, and the C4 row's notes say
-  "Norm awaits the owner". The owner's decision of 2026-10-22,
-  "Evidence first, and decide what can be undone"
-  (`docs/process/selecting-work.md`), leaves a reversible question,
-  such as a proof technique, to the batch, and (n3b)'s options change
-  no present cell (option (i) changes (n3a)'s neutral forms, which
-  belong to the absent Norm); the experiment "Injectivity under a
-  cubical universe", which was to inform it, stopped inconclusive with
-  a design for its unbuilt parts. So C4's Norm is not blocked, and the
-  selection rules skip a startable cell. Fixing it lets C4's Norm,
-  then its Dec and Cons, proceed; C4 is section 7's last row, after C2
-  and C3, so waiting costs nothing before C3 is finished but leaves the
-  record wrong. The fix: decide (n3b)'s design under rule 3, with a
-  dated backlog line giving the options, the choice, why, and what
-  reversing it costs, and correct the row's note, in one batch.
-

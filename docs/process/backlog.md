@@ -397,19 +397,20 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   restating of `E_path_beta` and of the lifts' equations, below, landed
   2026-10-22, and (n2e2) the inversion of the codes' typing and
   presupposition (`CodeInversion.v`, `Presupposition.v`), landed
-  2026-10-22; (n3) normal forms and the
-  computability of open terms, with clauses at `TU l` and `TEl a`,
-  split into (n3a) normal and neutral forms with codes
-  (`NormalForms.v`), landed 2026-10-22; (n3b) the computability of
-  open types and terms McTT's way, as D3's relation (in `Prop`, by
-  recursion on the level, each case taking its term predicate as
-  argument), since C3's fuel bounded by the size of a type does not
-  bound the decoding of a code, with C3's quantification over
-  substitutions of dimensions and renamings; (n3c) its conversion,
-  reflection and reification; and (n3d) its Kan operations;
-  (n4) the fundamental lemma and normalization, which, as the shape of
-  `TEl a` is read off the code `a`, gives a normal form at the shape
-  of a normal type equal to the given one. Open question for
+  2026-10-22; (n3) normal forms and their
+  computation, split into (n3a) normal and neutral forms with codes
+  (`NormalForms.v`), landed 2026-10-22; and, by the
+  decision below, normalization by evaluation after C2's Dec, parts
+  (d1) to (d6), and C4-SNe's domain, in which a code reads as the type
+  it decodes to: (n3b) the domain, with the readings of codes and
+  of Glue types, and evaluation and readback by fuel; (n3c) the laws of
+  evaluation; (n3d) the completeness model, with clauses at `TU l` and
+  `TEl a`, and its fundamental lemma; (n4) gluing for soundness, which
+  gives normalization: a term judged under no cofibration hypotheses
+  equals the readback of its value, a normal form of `NormalForms.v`,
+  and under hypotheses a normal tree, as C2's `NormalTrees.v`. C4's Dec
+  then follows as C2's does. Each part restates C2's files of the same
+  part, so each starts once C2's has landed. Open question for
   (n2): C3's `Injectivity.v` inverts equalities of types syntactically
   (its `head_eq`), and its Kan systems, Glue and Π/Σ typing import it;
   in C4 `TE_El` equates `TEl a` and `TEl a'` for codes equal in `TU l`,
@@ -427,29 +428,6 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (found 2026-10-22, planning (n2)). The lifts' equations `E_lift_pi`
   to `E_lift_glue` met the same question for the levels of universes,
   and (n2e1) took that way out for all five rules.
-- 2026-10-22: design question for C4's Norm part (n3b), found planning
-  it; (n3b) and the parts after it wait on its answer (owner decision
-  requested). C3's computability recurs on the syntax of the type, and
-  C4's `TEl a` has no syntax to recur on: its terms are those of the
-  type the code `a` decodes to, which judgmental equality alone fixes
-  (`TE_El_*`, and `E_papp0`, `E_papp1` for a neutral line of codes at
-  an endpoint). A relation in D3's shape, each case taking its term
-  predicate as argument, needs each type to have one head: for
-  irrelevance, and for transitivity of equal types, as LogRel-Coq
-  gets them from deterministic weak-head reduction. Options seen, none
-  tried in Rocq: (i) heads of `TEl a` by C4's weak-head reduction of
-  codes, which reaches no boundary of a neutral line of codes, so that
-  reduction needs typed endpoint steps, unique only up to equality,
-  which `red_det` loses, or neutral codes that carry their boundary,
-  Sterling and Angiuli's stabilized neutrals (arXiv 2101.11479v2),
-  which changes (n3a)'s neutral forms; (ii) heads by judgmental
-  equality, with the no-confusion and injectivity of type formers
-  (`TEl` included) from a model, as the open question for (n2) above
-  says, of the kind C2's Cons needs and whose design questions wait on
-  the owner; (iii) McTT's route itself, evaluation into a domain where
-  a code's decoding is its value, Kripke over substitutions of
-  dimensions as C1b's normalization by evaluation, which meets C2's
-  Dec question on reading back Glue types, since C4 has them.
 - 2026-10-22: pitfall. `rewrite <- !L` with an `L : f x = g (f' x)`
   whose left side `f x` names a definition that also unfolds inside
   `g (f' x)` (C4's `is_equiv_subst1`, where `is_equiv` appears on both
@@ -646,3 +624,30 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbePer.v`'s Glue clauses and what (d3b) builds on them, cheaply
   until (d3c). Decided under the reversible-decision rule; the owner
   may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question for C4's Norm part (n3b), found
+  planning it: C3's computability recurs on the syntax of the type, and
+  C4's `TEl a` has none to recur on, since its terms are those of the
+  type the code `a` decodes to, which judgmental equality alone fixes;
+  a relation in D3's shape needs each type to have one head. Options:
+  (i) heads of `TEl a` by weak-head reduction of codes, which needs
+  typed endpoint steps for a neutral line of codes, unique only up to
+  equality, or Sterling and Angiuli's stabilized neutrals (arXiv
+  2101.11479v2), changing (n3a)'s neutral forms; (ii) heads by
+  judgmental equality, with the no-confusion and injectivity of type
+  formers from a model; (iii) McTT's route, normalization by
+  evaluation into a domain where a code's reading is its decoding, with
+  soundness by gluing. Chosen: (iii). The experiment "Injectivity under
+  a cubical universe" (`docs/experiments/cubical-universe-injectivity.md`)
+  built that domain and its completeness model for C4-SNe with no
+  argument over codes, and found it favours (ii) and (iii) over (i);
+  (ii) needs the injectivity that only the soundness half of such a
+  model would give, and then open computability besides, while (iii)
+  gets normalization from that half directly, and C4's Dec with it;
+  C2's Dec is building the same model with Glue types, which C4 has,
+  so C4's parts restate C2's. Untested: that gluing needs no inversion
+  of type equality at `TEl`, the experiment's open half. Reversing
+  costs nothing until (n3b) lands, as (n3a)'s files stay under every
+  option; once (n3d) builds on the domain, it costs C4's model. Decided
+  under the reversible-decision rule; the owner may overturn it.
