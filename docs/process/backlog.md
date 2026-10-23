@@ -579,7 +579,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   cofibration holds and at its base elsewhere, split 2026-10-22 into
   (d3a) computations with `unglue` and the relations `cper` and `cteq`
   (`Computations.v`, `NbePer.v`), landed 2026-10-22, (d3b) their PER
-  laws (`NbePerLaws.v`), (d3c) regularity, the cofinal order, shifts
+  laws (`NbeClaws.v`, `NbePerGlue.v`, `NbePerLawsGlue.v`,
+  `NbePerLaws.v`), landed 2026-10-22, (d3c) regularity, the cofinal order, shifts
   and renaming (`NbeRegular.v` to `NbePerRen.v`), (d3d) reflection,
   gluing and readback (`NbeGlue*.v`, `NbeNe*.v`, `NbeReify.v`), (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
@@ -616,11 +617,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   interchange on related computations; the last is asked as a
   hypothesis, at the closure and at its shifts, since the gluing law
   that would give it (C1c's `NbeReify.v`) comes after the laws, and the
-  fundamental lemma of `TE_glue` will prove it by that gluing. Not yet
-  tested: the PER laws (d3b) are the first proofs over these clauses;
-  their Glue case can prove each interchange conjunct of the new
-  closure from the given ones by one local lemma over the closures,
-  applied at the closure and at its shifts. Reversing costs
+  fundamental lemma of `TE_glue` will prove it by that gluing. Tested by
+  the PER laws (d3b), the first proofs over these clauses: their Glue
+  case proves each interchange conjunct of the new closure from the
+  given ones by lemmas over any partial equivalences (`NbeClaws.v`'s
+  `ich`), at the closure and at its shifts. Reversing costs
   `NbePer.v`'s Glue clauses and what (d3b) builds on them, cheaply
   until (d3c). Decided under the reversible-decision rule; the owner
   may overturn it.

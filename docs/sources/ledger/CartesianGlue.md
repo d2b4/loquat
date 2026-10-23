@@ -104,6 +104,10 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/EvalSimilar.v` | written | C1c's `EvalSimilar.v` and `EvalRen.v`; C1b's `EvalSubst.v` |
 | `CartesianGlue/Computations.v` | written | C1c's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/NbePer.v` | written | C1c's `NbePer.v`; Abel, habilitation thesis, §4.4 (p. 46); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianGlue/NbeClaws.v` | written | C1c's `NbePerLaws.v`, its `claws` and `cteq_laws`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbePerGlue.v` | written | C2's `NbePer.v`, its clauses of Glue types; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianGlue/NbePerLawsGlue.v` | written | C1c's `NbePerLaws.v`, its cases of Π and Σ; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbePerLaws.v` | written | C1c's `NbePerLaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
