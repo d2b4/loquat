@@ -114,18 +114,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`MLTTUniverses/GenericTypingProperties.v`, `GenericTypingBundle.v`,
   `GenericConsequences.v`, `GenericDeterminism.v` and
   `GenericDerived.v`), and D5's copy of it, restates what D2 now takes
-  from `LibLogRel`. Left, after the typed reduction of types
-  (2026-10-22): its other property classes are not split into the
-  library's base classes and their Σ and Id parts,
-  `GenericDeterminism.v` restates the twelve lemmas of
-  `LibLogRel/GenericDeterminism.v`, `GenericConsequences.v` those of
-  `RedTermBaseProperties.v`, and `GenericDerived.v` eight of
-  `SigIdGenericDerived.v`. D3's cells being done, it is startable, in
-  parts that each leave `make verify` green: (r2) typed reduction of
-  terms onto `RedTermBaseProperties`; (r3) neutral conversion onto
-  `ConvNeuBaseProperties`; (r4) the other classes; (r5) D3's and D5's
-  `GenericDeterminism.v`, `GenericConsequences.v` and
-  `GenericDerived.v` reduced to what the library lacks.
+  from `LibLogRel`. Left, after the typed reduction of types and the
+  base properties of typed reduction of terms (2026-10-22): its other
+  property classes are not split into the library's base classes and
+  their Σ and Id parts, `GenericDeterminism.v` restates the twelve
+  lemmas of `LibLogRel/GenericDeterminism.v`, and `GenericDerived.v`
+  eight of `SigIdGenericDerived.v`. D3's cells being done, it is
+  startable, in parts that each leave `make verify` green: (r3)
+  neutral conversion onto `ConvNeuBaseProperties`; (r4) the other
+  classes; (r5) D3's and D5's `GenericDeterminism.v`,
+  `GenericConsequences.v` and `GenericDerived.v` reduced to what the
+  library lacks.
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports

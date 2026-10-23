@@ -135,12 +135,21 @@ Module WeakDeclarativeTypingProperties.
   - intros * []; split; now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTermDeclProperties : RedTermProperties (ta := de) := {}.
+  #[export, refine] Instance RedTermBaseDeclProperties : RedTermBaseProperties de := {}.
   Proof.
   - intros.
     now eapply redtmdecl_wk.
   - intros; now eapply redtmdecl_red.
   - intros. now eapply boundary_red_tm_l.
+  - intros; now eapply redtmdecl_conv.
+  - intros; split.
+    + assumption.
+    + reflexivity.
+    + now econstructor.
+  Qed.
+
+  #[export, refine] Instance RedTermDeclProperties : RedTermProperties (ta := de) := {}.
+  Proof.
   - intros; split.
     + repeat (econstructor; tea).
     + eapply redalg_one_step; constructor.
@@ -222,12 +231,6 @@ Module WeakDeclarativeTypingProperties.
     + econstructor; now econstructor.
     + eapply redalg_one_step; constructor.
     + now econstructor.
-  - intros; now eapply redtmdecl_conv.
-  - intros; split.
-    + assumption.
-    + reflexivity.
-    + now econstructor.
-
   Qed.
 
   #[export, refine] Instance RedTypeDeclProperties : RedTypeProperties de := {}.

@@ -28,14 +28,14 @@ Section GenericConsequences.
   `{!TypingProperties} `{!ConvTypeProperties}
   `{!ConvTermProperties} `{!ConvNeuProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermProperties}.
+  `{!RedTermBaseProperties ta} `{!RedTermProperties}.
 
   #[local] Hint Resolve tyr_wf_l tmr_wf_l : gen_typing.
   #[local] Hint Resolve redty_wk redty_el redty_refl redtm_wk redtm_app redtm_refl | 2 : gen_typing.
   #[local] Hint Resolve redtm_beta redtm_natElimZero redtm_natElimSucc | 2 : gen_typing.
   #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
-  #[local] Hint Resolve redtm_red | 2 : gen_typing.
+  #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
 
   (** *** Lifting determinism properties from untyped reduction to typed reduction. *)
 
@@ -135,6 +135,7 @@ Section GenericConsequences.
 End GenericConsequences.
 
 #[export] Hint Resolve tyr_wf_l tmr_wf_l well_typed_well_formed : gen_typing.
-#[export] Hint Resolve redtywf_wk redtywf_el redtywf_refl redtmwf_wk redtmwf_app redtmwf_refl redtm_beta redtmwf_red redtmwf_natElimZero | 2 : gen_typing.
+#[export] Hint Resolve redtywf_wk redtywf_el redtywf_refl redtmwf_wk redtmwf_app redtmwf_refl redtm_beta redtmwf_natElimZero | 2 : gen_typing.
 #[export] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtywf_red : gen_typing.
+#[export] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtmwf_red : gen_typing.
 #[export] Hint Resolve  redtmwf_conv | 6 : gen_typing.

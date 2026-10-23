@@ -32,7 +32,7 @@ Section AxiomsTyping.
   `{!TypingProperties} `{!ConvTypeProperties}
   `{!ConvTermProperties} `{!ConvNeuProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermProperties}.
+  `{!RedTermBaseProperties ta} `{!RedTermProperties}.
 
   Lemma ty_wk1 {Γ A t B} : [Γ |- A] -> [Γ |- t : B] -> [Γ ,, A |- t⟨↑⟩ : B⟨↑⟩].
   Proof.

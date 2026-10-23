@@ -101,12 +101,20 @@ Module IntermediateTypingProperties.
     - by_de (redty_elLift (ta := de)).
   Qed.
 
-  #[export, refine] Instance RedTermIntProperties : RedTermProperties (ta := ai) := {}.
+  #[export, refine] Instance RedTermBaseIntProperties : RedTermBaseProperties ai := {}.
   Proof.
     all: unfold_ai.
     - by_de (redtm_wk (ta := de)).
     - intros * []; assumption.
     - int_to_de; now eapply (redtm_ty_src (ta := de)).
+    - by_de (redtm_conv (ta := de)).
+    - by_de (redtm_refl (ta := de)).
+    - red; by_de (redtm_trans (ta := de)).
+  Qed.
+
+  #[export, refine] Instance RedTermIntProperties : RedTermProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
     - by_de (redtm_beta (ta := de)).
     - by_de (redtm_natElimZero (ta := de)).
     - by_de (redtm_natElimSucc (ta := de)).
@@ -135,9 +143,6 @@ Module IntermediateTypingProperties.
     - by_de (redtm_liftUnit (ta := de)).
     - by_de (redtm_liftBool (ta := de)).
     - by_de (redtm_liftSum (ta := de)).
-    - by_de (redtm_conv (ta := de)).
-    - by_de (redtm_refl (ta := de)).
-    - red; by_de (redtm_trans (ta := de)).
   Qed.
 
   #[export] Instance IntermediateTypingProperties :
