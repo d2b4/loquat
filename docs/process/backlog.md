@@ -1289,3 +1289,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `φ`; `NbeSemCom.v`'s `csem_com_prem` now gives the hypotheses of the
   Kan predicate to both. So (d4e)'s motive of a well-formed Glue type
   must carry those parts. Next, (d4e) the motives.
+- 2026-10-23: C2's Dec part (d4e) landed: the formation laws of `ckv`
+  (`NbeValidForm.v`, with `ckv_glue` from a Glue type's parts) and the
+  motives of the fundamental lemma (`NbeFundMotive.v`). A well-formed
+  type's motive is `cv_ty`, `ckv` with a Glue type's parts
+  (`cglue_coh`), and the line of `ccom_coh` is a `cv_ty`, so that
+  `E_com_glue` gets `csem_com_glue`'s premises; an equality of types'
+  is `cv_tyeq`: `csv`, `ckanv` and both sides' `ckv`, closed under
+  symmetry, transitivity, and splits and absurd hypotheses given both
+  sides valid, which `TE_split` and `TE_absurd` give. Unlike C1c there
+  is no `cv_eq_absurd`: `ckv` of a type under absurd hypotheses is not
+  proved, and no rule needs it, since every rule that reads it has a
+  typing premise. Next, (d4f) the fundamental lemma, which may split.
