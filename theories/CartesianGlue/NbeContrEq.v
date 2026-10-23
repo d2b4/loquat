@@ -3,8 +3,8 @@
     and [X'] are equal at every environment reached from the closures'
     by renamings and later stages. The clauses of Σ, Π and path types
     reach such environments two deep, so the hypothesis is stated over
-    the environments reached ([kreach]). The contraction of an
-    equivalence is read at the contractible closure of its fiber
+    the environments reached (NbeReach.v's [kreach]). The contraction
+    of an equivalence is read at the contractible closure of its fiber
     (NbeKanAlign.v's [ic_kan]).
 
     Source: Written here, for the definition of Angiuli, Brunerie,
@@ -15,37 +15,14 @@
     [HFiber].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanContr, CartesianGlue.NbeFiberEq,
+    Dependencies: CartesianGlue.NbeReach, CartesianGlue.NbeFiberEq,
     CartesianGlue.Equivalences, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianGlue Require Export NbeKanContr NbeFiberEq.
+From Loquat.CartesianGlue Require Export NbeReach NbeFiberEq.
 From Loquat.CartesianGlue Require Import Equivalences.
-
-(** * Environments reached by renamings and later stages *)
-
-(** [kreach E E' D E1 E1' D1]: the pair of environments [E1], [E1'] at
-    [D1] is reached from [E], [E'] at [D] by renamings after later
-    stages, and by later stages. *)
-Inductive kreach (E E' : cenv) (D : stage) : cenv -> cenv -> stage -> Prop :=
-  | kreach_refl : kreach E E' D E E' D
-  | kreach_ren xi sigma E1 E1' D1 : kreach E E' D E1 E1' D1 ->
-      kreach E E' D (cenv_ren xi (cenv_shift sigma E1)) (cenv_ren xi (cenv_shift sigma E1'))
-        (dcomp sigma D1)
-  | kreach_shift s E1 E1' D1 : kreach E E' D E1 E1' D1 ->
-      kreach E E' D (cenv_shift s E1) (cenv_shift s E1') (dcomp s D1).
-
-Lemma kreach_trans E E' D E1 E1' D1 E2 E2' D2 :
-  kreach E E' D E1 E1' D1 -> kreach E1 E1' D1 E2 E2' D2 -> kreach E E' D E2 E2' D2.
-Proof.
-  intros K1 K2; induction K2; [exact K1 | apply kreach_ren; assumption | apply kreach_shift; assumption].
-Qed.
-
-Lemma kreach_ren1 E E' D xi sigma :
-  kreach E E' D (cenv_ren xi (cenv_shift sigma E)) (cenv_ren xi (cenv_shift sigma E')) (dcomp sigma D).
-Proof. apply kreach_ren, kreach_refl. Qed.
 
 (** * The family of two contractible types *)
 

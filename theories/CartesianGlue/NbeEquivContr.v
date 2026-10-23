@@ -30,46 +30,6 @@ From Loquat.CartesianGlue Require Import SyntaxLaws ContextLaws NbeGlueEval Equi
 
 (** * Along the environments reached *)
 
-Lemma kreach_reg E E' D E1 E1' D1 : cereg E -> cereg E' ->
-  kreach E E' D E1 E1' D1 -> cereg E1 /\ cereg E1'.
-Proof.
-  intros G G' K; induction K as [| xi sigma E1 E1' D1 K (G1 & G1') | s E1 E1' D1 K (G1 & G1')];
-    [split; assumption | split; apply cereg_ren, cereg_shift; assumption |
-     split; apply cereg_shift; assumption].
-Qed.
-
-(** The right environments of the pairs reached are reached from the
-    right one. *)
-Lemma kreach_r E E' D E1 E1' D1 : kreach E E' D E1 E1' D1 -> kreach E' E' D E1' E1' D1.
-Proof.
-  intros K; induction K; [apply kreach_refl | apply kreach_ren; assumption |
-    apply kreach_shift; assumption].
-Qed.
-
-(** Two terms related at a pair of environments stay so at the pairs
-    reached. *)
-Lemma kreach_cper_eval X t t' E E' D E1 E1' D1 : cereg E -> cereg E' ->
-  cper X E D (ceval t E D) (ceval t' E' D) -> kreach E E' D E1 E1' D1 ->
-  cper X E1 D1 (ceval t E1 D1) (ceval t' E1' D1).
-Proof.
-  intros G G' H K; induction K as [| xi sigma E1 E1' D1 K IH | s E1 E1' D1 K IH]; [exact H | |].
-  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
-    assert (Q : forall u E2, cereg E2 -> comp_eq (cren xi (comp_shift sigma (ceval u E2 D1)))
-      (ceval u (cenv_ren xi (cenv_shift sigma E2)) (dcomp sigma D1))).
-    { intros u E2 G2.
-      eapply comp_eq_trans; [apply comp_eq_ren, comp_eq_eval_shift, G2 | apply comp_eq_ren_eval]. }
-    pose proof (cper_ren X _ _ _ _ xi (cereg_shift _ _ G1) (cper_shift X _ _ _ _ sigma G1 IH)) as P.
-    refine (cper_ext X _ _ _ _ _ _ _ _ _ _ (ceenv_ren _ _ _ (ceenv_shift _ _ _ (fun k => comp_eq_refl _)))
-      (seq_refl _) (Q t _ G1) (Q t' _ G1') (creg_eval _ _ _ _) (creg_eval _ _ _ _) P);
-      apply cereg_ren, cereg_shift; assumption.
-  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
-    pose proof (cper_shift X _ _ _ _ s G1 IH) as P.
-    refine (cper_ext X _ _ _ _ _ _ _ _ _ _ (fun k => comp_eq_refl _) (seq_refl _)
-      (comp_eq_eval_shift _ _ _ _ G1) (comp_eq_eval_shift _ _ _ _ G1')
-      (creg_eval _ _ _ _) (creg_eval _ _ _ _) P);
-      apply cereg_shift; assumption.
-Qed.
-
 (** The environments reached from the equivalence's family and the
     closure's: the family's two variables are the function and the
     point at the closure's environment reached. *)

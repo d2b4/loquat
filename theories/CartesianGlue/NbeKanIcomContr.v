@@ -8,7 +8,7 @@
     widened tube of [ckan_at_glue_glue] (NbeKanGlue.v). The types at
     [r'] are asked to be equal at every pair of environments reached by
     renamings and later stages, since C2 has no [cteq] closed under
-    renamings (NbeContrEq.v's [kreach]).
+    renamings (NbeReach.v's [kreach]).
 
     Source: Written here, for the composition at Glue types of Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
@@ -33,21 +33,6 @@ From Loquat.CartesianGlue Require Import NbeKanIcomW NbeKanExt NbeLineStage ComG
 Import ListNotations.
 
 (** * Along the environments reached *)
-
-Lemma kreach_sat E E' D E1 E1' D1 e : Semantics.sat D e -> kreach E E' D E1 E1' D1 ->
-  Semantics.sat D1 e.
-Proof. intros H K; induction K; [exact H | apply sat_later; assumption | apply sat_later; assumption]. Qed.
-
-(** The environments reached from a pair are reached from it with any
-    other right environment. *)
-Lemma kreach_swap E E0 D E1 E2 D1 E' : kreach E E0 D E1 E2 D1 ->
-  exists E1', kreach E E' D E1 E1' D1.
-Proof.
-  intros K; induction K as [| xi sigma E1 E2 D1 K (E1' & IH) | s E1 E2 D1 K (E1' & IH)].
-  - exists E'; apply kreach_refl.
-  - exists (cenv_ren xi (cenv_shift sigma E1')); apply kreach_ren, IH.
-  - exists (cenv_shift s E1'); apply kreach_shift, IH.
-Qed.
 
 (** Two fibers whose types are equal at every pair reached, and whose
     functions and points are related, are equal closures. *)
