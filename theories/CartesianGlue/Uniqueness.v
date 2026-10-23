@@ -60,8 +60,6 @@ Qed.
 
 (** * Uniqueness *)
 
-Combined Scheme rep_mut from rep_ne_mut, rep_nf_mut, rep_ty_mut, rep_sys_mut.
-
 Definition ne_unique (e1 : tm) : Prop :=
   forall Gamma A1 e2 A2, erase_tm e1 = erase_tm e2 ->
     has_ty [] Gamma e1 A1 -> has_ty [] Gamma e2 A2 -> rep_ne e2 ->

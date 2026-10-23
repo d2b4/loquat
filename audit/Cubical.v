@@ -765,6 +765,13 @@ Print Assumptions Loquat.CartesianGlue.GluingConv.glued_conv.
 Print Assumptions Loquat.CartesianGlue.GluingConv.rglued_tm_eq.
 Print Assumptions Loquat.CartesianGlue.GluingConv.glued_tm_eq.
 
+From Loquat.CartesianGlue Require GluingRenaming.
+
+Print Assumptions Loquat.CartesianGlue.GluingRenaming.rep_ren_all.
+Print Assumptions Loquat.CartesianGlue.GluingRenaming.rglued_ren.
+Print Assumptions Loquat.CartesianGlue.GluingRenaming.glued_ren.
+Print Assumptions Loquat.CartesianGlue.GluingRenaming.rglued_app.
+
 From Loquat.CartesianGlue Require TypeDecision.
 
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.

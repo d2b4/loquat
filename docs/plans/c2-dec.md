@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6c1) and (d6c2) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6c1), (d6c2) and (d6c3a) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -41,10 +41,25 @@ judgmental equality (`Uniqueness.v`, (d6b3)).
   - (d6c2) closure under judgmental equality and conversion (C1c's
     `GluingConv.v`), landed: one theorem, with a shape on each side;
   - (d6c3) renaming, glued types, reflection and reification (C1c's
-    `GluingRenaming.v`, `GluingTypes.v`, `GluingReflection.v`); off a
-    Glue type's cofibration, reification by `E_glue_eta` and, under
-    the cofibration, `FaceDecision.v` from the gluing at the faces'
-    stages, the system's entries fixed by the faces' unifiers;
+    `GluingRenaming.v`, `GluingTypes.v`, `GluingReflection.v`), split:
+    - (d6c3a) renaming (`GluingRenaming.v`), landed, with
+      representatives closed under renaming;
+    - (d6c3b) glued types (`GluingTypes.v`). At a Glue type, the
+      syntactic cofibration and the closure's at the stage entail each
+      other, which reflection off the cofibration needs for `E_unglue`
+      to its representative `unglue (ccanon a) f r`; the bases are
+      glued; and where the cofibration holds, the parts are glued and
+      the equivalence's function is glued to its value, which
+      reification of an `unglue` needs at the stages where its reading
+      applies that function (`vunglue_at`);
+    - (d6c3c) reflection and reification (`GluingReflection.v`),
+      stated through representatives: a term judgmentally equal to a
+      representative of a neutral is glued to the neutral's
+      reflection, and a glued term equals a representative of its
+      readback. Off a Glue type's cofibration, reification by
+      `E_glue_eta` and, under the cofibration, `FaceDecision.v` from
+      the gluing at the faces' stages, the system's entries fixed by
+      the faces' unifiers;
   - (d6c4) glued environments and judgments, and the rules of
     variables, `bool`, conversion, Π and Σ (C1c's `GluingSemantic.v`,
     `GluingPiSigma.v`);

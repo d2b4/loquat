@@ -138,6 +138,7 @@ Scheme rep_ne_mut := Induction for rep_ne Sort Prop
   with rep_nf_mut := Induction for rep_nf Sort Prop
   with rep_ty_mut := Induction for rep_ty Sort Prop
   with rep_sys_mut := Induction for rep_sys Sort Prop.
+Combined Scheme rep_mut from rep_ne_mut, rep_nf_mut, rep_ty_mut, rep_sys_mut.
 
 (** * The unifiers of systems *)
 
