@@ -15,6 +15,12 @@ and what each step leaves behind.
 | Record the batch | [`GOAL.md`](../../GOAL.md), step 3 | Updated map cells, "Current batch" cleared, and one commit whose message carries the plan |
 
 Open work is the map's `absent` cells and the dated lines in
-[backlog.md](backlog.md). The standards and this directory say how to
-do work, not which work to do. Traps met in proofs and tools are
-dated lines in [pitfalls.md](pitfalls.md).
+[backlog.md](backlog.md), which holds only blocked work, open
+questions and pending checks. A plan of more than a few parts has its
+own file under [`../plans/`](../plans/), or in its experiment's file
+under [`../experiments/`](../experiments/). Decisions made under the
+reversible-decision rule, and the owner's decisions and requests that
+stand as rules, are dated entries in [decisions.md](decisions.md),
+newest first. The standards and this directory say how to do work,
+not which work to do. Traps met in proofs and tools are dated lines in
+[pitfalls.md](pitfalls.md).

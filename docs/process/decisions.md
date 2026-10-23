@@ -1,0 +1,497 @@
+# Decisions
+
+Dated entries for decisions that stand: those made under the
+reversible-decision rule (rule 3 of `selecting-work.md`'s "Evidence
+first, and decide what can be undone"), and the owner's decisions and
+requests, relayed by other sessions, that now stand as rules. One
+entry per decision, newest first. The file is append-only: a new
+entry goes at the top, and an entry is not edited or removed
+afterwards; a decision that is revised or overturned keeps its entry,
+and the revising entry says what it overturns. A decision that still
+waits on the owner also leaves one line in [backlog.md](backlog.md),
+pointing to its entry (owner decision of 2026-10-23).
+
+The entries up to 2026-10-23 were moved here from the backlog
+unchanged. Where one cites a design question, finding or plan "above"
+or "below", it means the backlog of its date, which
+`git log -- docs/process/backlog.md` keeps; plans still open are under
+[`../plans/`](../plans/).
+
+- 2026-10-23: owner decision, relayed by another session, on the size
+  of the backlog. Decisions made under rule 3, and relayed owner
+  decisions and requests that stand as rules, go in this file,
+  append-only, newest first, one entry per decision; a decision still
+  waiting on the owner leaves one backlog line pointing to its entry.
+  A plan with more than a few parts lives in its own file under
+  `docs/plans/`, or, for an experiment, in that experiment's file under
+  `docs/experiments/`; the backlog points to it in one line, and the
+  plan file is deleted in the batch that lands its last part. The
+  backlog holds only open work: blocked work, open questions and
+  pending checks; no "landed" lines, since `git log` records those, and
+  no pitfalls, which go in `pitfalls.md`. Pruning is part of finishing
+  a batch: before the STOP line, the final message lists the backlog
+  lines the batch removed, next to its rule-3 decisions, or writes
+  "Backlog lines removed: none." (rule 6 of "Evidence first, and decide
+  what can be undone" in `selecting-work.md`, and
+  `review-checklist.md`). The decision changes neither the map, nor the
+  theorems, nor what a batch selects.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  finding above. Options: (a) strengthen `cteq`'s Glue clause and read
+  a motive's Glue parts at the faces, reworking the laws of (d3) and
+  (d4); (b) systems in types, the owner's under rule 4 (it changes C2's
+  syntax and every present cell); (c) state the decision of term
+  equality for plain terms, types and contexts, whose `if` motives have
+  no Glue type in their type structure (`Plain.v`), the Dec cell then
+  partial; (d) compare `if` motives by the decision of type equality
+  instead of syntactically, reworking readback and completeness.
+  Chosen: (c), which leaves (d1) to (d5) as they are, and which (a)
+  can lift later by removing the hypothesis. Kan composition writes no
+  `if`, so plain terms evaluate to plain neutrals. New split of (d6):
+  (d6a) plainness and its laws (`Plain.v`, landed 2026-10-23); (d6b)
+  the representatives of readings, terms whose placeholders erased are
+  the readback, and the uniqueness of plain normal and neutral
+  representatives up to judgmental equality (a neutral `unglue`'s
+  equivalence fixed by its argument's type, `glue_eq_inv`); (d6c) on,
+  the gluing after C1c's `Gluing*.v`, relating a term to a
+  representative of its reading. (d7) then decides equality of plain
+  terms, and `TypeDecision.v` takes a decider restricted to plain
+  terms. Cost of reversing: the hypotheses of plainness in (d6) and
+  (d7), cheap until (d7) states the cell. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  finding above. Options: (a) readback fills `glue`'s part with the
+  system (`tsplit`s over the faces of the cofibration, `abort` for
+  none) of its readbacks at the stages of those faces, so that term
+  normal forms lose nothing but `unglue`'s equivalence and the parts
+  of Glue types in `if` motives; (b) neutral readings that keep values,
+  reworking Domain.v and the 22k lines of (d1) to (d4); (c) systems in
+  types, which changes C2's syntax and every present cell's statement,
+  the owner's under rule 4; (d) the comparison of (d5) as planned,
+  unsound by the finding. Chosen: (a), local to readback's Glue case,
+  `Fuel.v` and `NbeGlueGlue.v`. New split of what remains: (d5a) the
+  filled readback, with its fuel laws and completeness; (d5b) the
+  decision of type equality by `Injectivity.v`'s inversion, Glue types
+  face by face, delegating terms; (d6) gluing for soundness, neutrals
+  carrying their types; (d7) the decision of equality; (d8) the checker
+  and its certificate. Open, for (d6): whether a Glue type's part in a
+  frozen `if` motive matters for soundness, or the certificate's domain
+  must exclude Glue types from `if` motives. Cost of reversing: the
+  Glue case of readback and its laws, cheap until (d6) builds on the
+  filled readback. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  motive of an equality of terms in C2's fundamental lemma, found
+  building (d4f2). (d4f1) dropped the type's validity from `cv_eq`,
+  saying no rule reads it, but `E_app` and `E_snd` do: `csem_app` and
+  `csem_snd` ask the family `B` semantically well formed under `A`,
+  and the semantic judgment at `TPi A B` or `TSigma A B` does not give
+  it. Options: (a) a motive `cv_tmeq`, `cv_eq` with its type's
+  `cv_ty`, as C1c's motive is, leaving `cv_eq` for the premises of
+  splits and compositions; (b) a semantic inversion of Π and Σ types
+  in the completeness model, reading the model's values. Chosen: (a),
+  since every rule's type is valid from its premises' motives and (b)
+  reaches into `cteq`. Cost of reversing: `cv_tmeq` in
+  `NbeFundMotive.v` and the cases of `NbeFundGlue.v` and
+  `NbeFundamental.v`; it stops being cheap once (d4g), completeness,
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the motive of a well-formed type in C2's fundamental
+  lemma, found planning (d4f). `csem_unglue` asks `B` semantically
+  valid under `φ`, and at `T_unglue` no premise's motive gives it where
+  `φ` entails the cofibration: `ckv` reads the Glue type there as its
+  `T`, and `f`'s motive gives `B` only under the cofibration, inside
+  `equiv T B`. Options: (a) a deep motive, `cvt`, asking every Glue
+  type in a type, at every depth, for its parts, carried by a typing's
+  type and both sides of an equality of types, as C2's
+  `OpenFundamental.v` carries a type's computability; (b) a semantic
+  lemma giving `B`'s validity from the Glue type's and `f`'s, by
+  strengthening `B` under `T`'s reflected variables, stage by stage.
+  Chosen: (a), since its laws follow `ckv`'s and (b) reads the model's
+  values. `cv_eq` then drops C1c's validity of its type, which no rule
+  reads. Cost of reversing: `NbeValidDeep.v`, the motives in
+  `NbeFundMotive.v` and the right sides in `NbeFundTyEq.v`; it stops
+  being cheap once (d4f2), the fundamental lemma, builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, revising
+  the decision of the same day on the motive of an equality of types
+  in C2's fundamental lemma, found building (d4b). Option (a), the
+  closure of `ckv` under absurd hypotheses and splits, fails at
+  `TE_glue`: its `T` parts are equal under `a :: φ`, where the closure
+  may hold only by a split, and `ckv`'s clause at two Glue types asks
+  `ckv` itself of them under `a :: φ`, which a split there does not
+  give. `TE_path` asks the same of its line under a shifted context.
+  Chosen now: option (b), the semantic equality at every substitution
+  of dimensions with the Kan predicate of the pair at every
+  substitution (`ckanv`, `NbeKanLineEq.v`), whose transitivity across
+  semantically equal types, symmetry, splits by the line's generic
+  point and absurd case are proved there. Glue congruence reads the
+  predicate from the parts' semantic equalities and their Kan
+  predicates (`NbeKanLineGlueOff.v`'s case off the cofibration), and
+  `ckv` stays the motive of a well-formed type. Revised plan of (d4):
+  (d4c) the Kan predicate of a pair at each type former, from its
+  parts' predicates, and at `TE_glue_face`; (d4d) `E_com` and
+  `E_com_glue` from the pair's predicate; (d4e) the motives; (d4f)
+  the fundamental lemma; (d4g) completeness. Cost of reversing: the
+  motive of `ty_eq`; it stops being cheap once (d4f) builds on it.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  scope of the experiment "Swan's identity type in Cartesian cubical
+  type theory", following an owner request relayed by another session
+  that the related literature be cited (`docs/literature.md`). Angiuli
+  et al. (MSCS 2021, §2.16, pp. 453–454) already adapt Swan's
+  construction to Cartesian cubes. That section adds three cofibration
+  rules: interprovable cofibrations are equal, and two that close
+  cofibrations under conjunction. C1a's cofibrations have equality,
+  disjunction and ∀ but no conjunction. Options: (a) keep the question
+  as written; (b) start from §2.16 and ask whether C1a's cofibrations
+  can take those three rules, and at what cost to C1a's decision of
+  entailment. Chosen: (b), since the construction is known to apply
+  given the rules, so the open part is the rules. The suggestion came
+  from the relaying session. Reversing it costs one line of the map;
+  it stops being cheap once the experiment starts. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the motive of an equality of types in C2's fundamental
+  lemma, found planning (d4). C1c's motive, valid or absurd (`ckva`),
+  fails at `TE_split` in C2: under `φ = [i=0 ∨ i=1]`, a Glue type
+  along `i=0` over a Glue type along `i=1` equals, by `TE_split` and
+  `TE_glue_face`, one with the two cofibrations nested the other way,
+  but `ckv` reads the left Glue type's cofibration against the right
+  side's head under `φ`, and neither entails the other under `φ`.
+  Options: (a) the motive is the closure of `ckv` under absurd
+  hypotheses and splits (an inductive predicate), with both sides'
+  validity, and the rules that read a pair of types, `E_com` alone,
+  take the Kan predicate from the closure, splitting a line's stage at
+  its generic point; (b) the motive is the semantic equality at every
+  substitution of dimensions with the Kan predicate of the pair at
+  every substitution, closed under transitivity by the predicate's own
+  transitivity, which is not proved; (c) revisit `ckv` (option (b) of
+  the design question of 2026-10-22), reopening `NbeKanValid.v` and the
+  parts built on it. Chosen: (a), since it keeps `ckv` and the Kan
+  predicate as they are and its laws are structural. Cost of
+  reversing: the motive of `ty_eq` and the parts (d4b) to (d4f) that
+  read it; it stops being cheap once (d4f), the fundamental lemma,
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-23: decision, C4-SNe's Norm cell, under the
+  reversible-decision rule. Options: (i) `present`, since every
+  well-typed term and type equals the output of normalization by
+  evaluation, which equal ones share; (ii) `partial`, since, unlike
+  C1b-SNe's and STLC-NbE's, those outputs are not shown normal by a
+  predicate of normal forms; (iii) `absent`. Chosen: (ii), the claim
+  the proofs support; a predicate of normal forms and a proof that
+  readback lands in it would make the cell present. Reversing it costs
+  a cell, a cells.txt line and a note, and stays cheap unless a later
+  batch builds on the cell. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-10-23: decision, C4-SNe, under the reversible-decision rule.
+  Options: (i) keep C4-SNe's rules and prove the injectivity of path
+  types and of `cpath` before soundness, which needs soundness; (ii)
+  restate `E_path_beta` with the typing of the body, as C4's
+  `Typing.v` does (a premise added), and `TE_El_path` with the
+  premises of `T_cpath` (an equivalent rule, by `cpath_inv`); (iii)
+  restate the predicates at the syntactic type, losing closure under
+  equal types without inversion. Chose (ii): it matches C4, whose
+  `E_path_beta` was restated for the same reason (entry of
+  2026-10-22), changes no landed theorem's statement, and costs two
+  rules. Reversing costs restoring the two rules and their uses in
+  `Fundamental.v`, `Presupposition.v` and `Examples.v`; it stops being
+  cheap once (u4d1b2) builds its induction on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-23: owner decision, relayed by another session. Rule 1 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone" now allows an experiment at most six batches, for future
+  experiments. The experiment "Injectivity under a cubical universe"
+  is revived, overturning the decision of 2026-10-22 that stopped it,
+  with six batches counted from its revival on 2026-10-23, enough for
+  (u4b) to (u4d) and an updated note; it is taken under
+  selecting-work item 2.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question of 2026-10-23 for C2's Dec part
+  (d3f4d2b2b). Options: (a) prove the premises of `cper_contr_extend`
+  at the fiber of `f⟨r'/z⟩` over `b'` in `NbeKanIcom.v`, from a
+  two-sided `cteq` of fibers and of `contractible`; (b) take them as
+  hypotheses of `cper_icom`. Chosen: (b), with the fiber's lines and
+  contraction at every stage after one where `α⟨r'/z⟩` holds, in the
+  nested form `cper_contr_extend` reads, and also the Kan predicate of
+  the constant line at `B⟨r'/z⟩` (`cper_wglue`'s `K0` and `K`), all for
+  (d3f5) to read from the semantic rules of Σ, Π and path types and
+  from `ckan_line`. Why: (a) restates at one pair of environments what
+  the semantic rules give. Reversing it costs proving those premises
+  in `NbeKanIcom.v` and dropping them from `cper_icom`'s callers; it
+  stops being cheap once (d3f4d3) and (d3f5) build on `cper_icom`'s
+  hypotheses. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question above, found building C2's Dec part
+  (d3f5d). Chosen: (a), as `NbeKanValid.v`'s `ckv`: the right side read
+  by `ty_head_at φ`, a left Glue type that `φ` puts on its cofibration
+  valid as its `T`, two off it valid by their cofibrations
+  interderivable under `φ`, `T` under `a :: φ`, `B` under `φ` and the
+  equivalences equal under `a :: φ` at every substitution of
+  dimensions. Why: (b) would get the family of Π or Σ valid in the
+  context extended by its domain from the semantic equality of the Π
+  or Σ types, which relates `B[u/x]` under `ρ` to `B` under `u` consed
+  to `ρ`, the substitution lemma of evaluation that the semantic
+  judgments avoid (NbeSubst.v); (a) keeps the components structural,
+  and its laws in `φ` came at C1c's size, the validity of a pair
+  depending on its right side only through its head and its semantic
+  equality. Its known costs are later: `TE_split` in the fundamental
+  lemma, where the head under `a :: φ` may differ from that under `φ`,
+  and closure under substitutions of dimensions, where an off pair
+  becomes an on pair (`ckv_le`, `ckv_glue_on_r`). Reversing it costs
+  `NbeKanValid.v` and the parts built on it; it stops being cheap once
+  (d3f5f), the predicate at every valid line, builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision for C2's Dec part (d3f4d1). Where a Glue line's
+  cofibration holds at a point, `cteq` reads the right side by its
+  head, so a right Glue type off its cofibration there could be
+  related to the left `T`, and the two `unglue`s are then not read by
+  the same clause. Options: (a) take the agreement of the two
+  cofibrations at each point of the line as a hypothesis, beside the
+  equivalences' relation at `equiv T B` (finding above), for (d3f5) to
+  supply with it; (b) derive it from `cteq` by cases on the right
+  side's head. Chosen: (a), since (d3f5) must supply the equivalences'
+  relation at the same points and (b) needs a case analysis that (a)
+  defers. Reversing it costs the hypothesis's uses in
+  `NbeKanGlueUng.v` and the parts after it; cheap until (d4) builds on
+  (d3f5). Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C2's readback writes a Glue type's cofibration,
+  found planning part (d3d3) of C2's Dec: `cteq` relates Glue closures
+  whose cofibrations hold at the same later stages, which `TE_glue`
+  needs since it relates cofibrations that entail each other, so
+  readback writing `csubst δ a` as it is makes `crb_at` false at Glue
+  types, and the neutral `unglue` would differ between related sides.
+  Options: (i) write the cofibration by its faces, `disj (faces a)`
+  (`Domain.v`'s `ccanon`), CartesianInterval's canonical form up to
+  entailment, in readback of `glue` and of Glue types and in the
+  neutral `unglue`, as C1c's stuck composition writes its cofibration;
+  (ii) keep the cofibrations and compare readbacks by a relation up to
+  entailment, which changes the statements of reflection and readback
+  (`NbeGlue.v`) to neutrals and normal forms up to that relation.
+  Chosen: (i), C1c's precedent, which changed two lines of `Domain.v`
+  and `Evaluation.v`, two examples, and no proof. Soundness (d6) then
+  relates `glue a` to `glue (ccanon a)` by `faces_sound` and
+  `faces_cover`. Reversing costs `NbeGlueGlue.v`'s `ccanon_agree` and
+  the parts that rest on readback at Glue types, cheaply until (d4).
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question for C4's Norm part (n3b), found
+  planning it: C3's computability recurs on the syntax of the type, and
+  C4's `TEl a` has none to recur on, since its terms are those of the
+  type the code `a` decodes to, which judgmental equality alone fixes;
+  a relation in D3's shape needs each type to have one head. Options:
+  (i) heads of `TEl a` by weak-head reduction of codes, which needs
+  typed endpoint steps for a neutral line of codes, unique only up to
+  equality, or Sterling and Angiuli's stabilized neutrals (arXiv
+  2101.11479v2), changing (n3a)'s neutral forms; (ii) heads by
+  judgmental equality, with the no-confusion and injectivity of type
+  formers from a model; (iii) McTT's route, normalization by
+  evaluation into a domain where a code's reading is its decoding, with
+  soundness by gluing. Chosen: (iii). The experiment "Injectivity under
+  a cubical universe" (`docs/experiments/cubical-universe-injectivity.md`)
+  built that domain and its completeness model for C4-SNe with no
+  argument over codes, and found it favours (ii) and (iii) over (i);
+  (ii) needs the injectivity that only the soundness half of such a
+  model would give, and then open computability besides, while (iii)
+  gets normalization from that half directly, and C4's Dec with it;
+  C2's Dec is building the same model with Glue types, which C4 has,
+  so C4's parts restate C2's. Untested: that gluing needs no inversion
+  of type equality at `TEl`, the experiment's open half. Reversing
+  costs nothing until (n3b) lands, as (n3a)'s files stay under every
+  option; once (n3d) builds on the domain, it costs C4's model. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the clauses of Glue types in C2's completeness model
+  (`CartesianGlue/NbePer.v`, part (d3a) of C2's Dec). Options for the
+  equality of closures `cteq`, whose recursion is on the left type
+  while a Glue type whose cofibration holds is its `T`: (i) compare
+  the left type with the head of the right one (`ty_head`, which strips
+  such Glue types), keeping C1c's structural recursion; (ii) recursion
+  on the sum of the types' sizes, with Equations. Chosen: (i), the
+  smaller change to C1c's definitions; the laws then go through the
+  lemmas `cper_head`, `cteq_head_l` and `cteq_head_r`. Off its
+  cofibration a Glue type relates two computations by their `unglue`s
+  at `B` and at `T` from the later stages where the cofibration holds.
+  Two such closures are equal when the cofibrations hold at the same
+  later stages, `B` and `T` are equal, the equivalences' functions send
+  related arguments to related results, and the two `unglue`s
+  interchange on related computations; the last is asked as a
+  hypothesis, at the closure and at its shifts, since the gluing law
+  that would give it (C1c's `NbeReify.v`) comes after the laws, and the
+  fundamental lemma of `TE_glue` will prove it by that gluing. Tested by
+  the PER laws (d3b), the first proofs over these clauses: their Glue
+  case proves each interchange conjunct of the new closure from the
+  given ones by lemmas over any partial equivalences (`NbeClaws.v`'s
+  `ich`), at the closure and at its shifts. Reversing costs
+  `NbePer.v`'s Glue clauses and what (d3b) builds on them, cheaply
+  until (d3c). Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on Kan composition at Glue types in C2's evaluation, found
+  planning part (d3f2) of C2's Dec. The Kan predicate, after C1c's
+  `NbeKan.v`, relates a composition in a line `A` to one in any line
+  `A'` that `cteq` relates to it, and C2's `cteq` reads `A'` by its
+  head (`ty_head`), so `A'` may be a Glue type whose cofibration holds
+  along the whole line. Evaluated as `com_glue`, its composition is
+  related to the composition in its `T` only through Kan composition at
+  the fiber types of `T` and `B` (C2's `OpenFiber.v`), and `B` may be
+  larger than `A`, so the predicate at `bool` would rest on the
+  predicate at every type. Options: (a) evaluate composition at a Glue
+  type as composition at its `T` at the stages where its cofibration
+  holds along the line (`call c`), as `tsplit` is evaluated stage by
+  stage, and as `com_glue` elsewhere, which `E_com` with `TE_glue_face`
+  justifies in the soundness half, so that the Kan predicate keeps
+  C1c's statements and the comparison of `com_glue` with `T`'s
+  composition is needed only in the rule `E_com_glue`, once the
+  predicate holds at every type; (b) keep evaluation, and prove the
+  predicate by induction on the larger of the sizes of the two lines,
+  restating every case of C1c's `NbeKan*.v` over pairs of lines.
+  Chosen: (a), since it keeps C1c's files and their statements, and
+  in Sterling and Angiuli's signature a Glue type is its `T` under its
+  cofibration and the Kan operations are operations on types, so a
+  line of Glue types whose cofibration holds all along composes as its
+  line of `T`s (arXiv 2101.11479v2, Fig. 2, p. 4). Cost of reversing:
+  the composition case of C2's `Evaluation.v` and of its laws
+  (`Fuel.v`, `EvalRen.v`, `EvalStage.v`, `EvalStageExt.v`,
+  `EvalSimilar.v`, one case each), `NbeKan.v`'s `ckan_at_glue_r` and
+  `NbeKanBool.v`'s induction, and the statements of (d3f2c) to (d3f5);
+  cheap until (d4), the fundamental lemma, builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the same rule, on the design question for
+  C2's Cons part (c3d) (entry of that date above). Options: (i)
+  Huber's computability, every clause Kripke; (ii) consistency from
+  the completeness model of C2's Dec, as the experiment "Consistency
+  from Dec, on C1c" did in three lines. Chosen: (ii), the route with
+  evidence on a system where both proofs exist; (i) has none here.
+  So C2's Cons waits on the completeness half of C2's Dec, and gives
+  consistency, not canonicity. Reversing costs nothing until Cons is
+  proved by (ii); C3's Cons would follow the same route. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question for C2's Dec (entry of that date
+  above). Options: (a) compare Glue types by their cofibration and
+  base and, at each face of the cofibration that C1a's unification
+  solves, by the instances of `T` and `f`, and `glue a t b` by its
+  base and the instances of `t`, with readback sound only up to those
+  parts; (b) systems in types. Chosen: (a). Option (b) changes C2's
+  syntax and the statement of every present cell of C2, which rule 4
+  leaves to the owner; (a) follows Sterling and Angiuli, whose normal
+  forms of Glue types are partial, defined on the cofibration (arXiv
+  2101.11479v2, Fig. 7, p. 9, as C2's NormalForms.v cites), and C1c's
+  FaceDecision.v already decides equality under a cofibration by the
+  instances at its faces, each under no hypotheses; a face's instance
+  of `T` is smaller than the Glue type in `ty_size`, so the comparison
+  can recur on it. Reversing costs the Glue cases of C2's Dec, cheaply
+  until its soundness half builds on the comparison. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"). Rule 1's budget of three batches came after the experiment
+  "Injectivity under a cubical universe" had landed four, (u1) to
+  (u4a). Options: count those batches and stop it now, or count from
+  the rule and allow three more. Chosen: count them, and stop it as
+  inconclusive (`docs/experiments/cubical-universe-injectivity.md`),
+  since the rule reads plainly and the remaining parts are long work.
+  Reversing costs nothing but selecting (u4b) to (u4d) again, whose
+  design is in the note and in `Fuel.v`'s header, until other work
+  builds on the note's verdict. Decided under the reversible-decision
+  rule; the owner may overturn it. Overturned by the owner 2026-10-23
+  (entry of that date below).
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"): where the parts (s1) to (s4) above rank. Options: before
+  the startable cells of section 7 (C2's Dec, by the decision below),
+  or as the ladder's deduplication ranks (owner decision of
+  2026-10-19: when no higher item of `selecting-work.md` can be
+  started). Chosen: as the ladder's deduplication, since they fill no
+  cell and the owner ranked that work so; a review of section 7 may
+  still record a copy as a coherence defect, which ranks first.
+  Reversing costs only the order of batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-22: owner request (passed on by another session working
+  for the owner): typed certificates for the system map's columns,
+  starting with Dec. The owner's words, in order: "In loquat I am
+  wondering if there should be some sort of a certificate showing that
+  a particular theory is decidable, like a record type or type class.
+  Can you help me think about this?"; "Before we do that, can you
+  consider how this applies to the other columns in the table as
+  well? What should the bundle look like? Will it be useful even when
+  all columns of the table aren't filled in?"; "Can you please
+  investigate and try to pin down the scope before we hand off". The
+  scope that session proposed, not the owner's words: Dec first,
+  recorded as a coherence defect in the map, with its `check_map.py`
+  rule; later, Cons as two parameterized definitions (consistency,
+  canonicity) and Norm as "closed terms halt" and "equal to a normal
+  form", with named variants, D3 and D5 instantiating `LibLogRel`'s
+  normalisation classes; out of scope: Safe, Stab and Bound (their
+  cells fit no common shape: Stab about 7 of 24, Safe about 7 of 23,
+  Bound none of 7), a signature record per system, an all-columns
+  bundle with optional fields (an absent field certifies nothing),
+  and type classes for the new certificates. The Dec defect was fixed
+  on 2026-10-22, with its `check_map.py` rule. Left: the Cons and Norm
+  certificates.
+- 2026-10-20: D4's Cons is blocked on an owner decision. D3's
+  consistency is about the empty context, and D4's judgments hold in a
+  context of univalence and resizing, so consistency there needs a
+  model in which both hold (cubical or simplicial sets, or a
+  translation into the cubical branch once C2 has univalence as a
+  theorem); none is formalized here, and choosing the route is the
+  owner's. Owner decision of 2026-10-20 (relayed by another session):
+  D4's Cons waits, with no model route chosen, and D5's Cons waits for
+  the same reason once D5's other cells are done. Neither is selected,
+  and no batch builds toward a model of univalence or resizing until
+  the owner chooses one.
+- 2026-10-20: owner request (passed on by another session working
+  for the owner): D4 and D5 come before the cubical branch, in map
+  order. Section 7 starts only when every started row before it, D4
+  and D5 included, is finished or blocked (`selecting-work.md`, items
+  4 and 5). A D4 or D5 cell that needs a decision that rule 4 of
+  "Evidence first, and decide what can be undone"
+  (`selecting-work.md`, owner decision of 2026-10-22) reserves to the
+  owner, and that the owner has not made, is blocked, and gets a dated
+  line here rather than a choice made for the owner.
+- 2026-10-19: owner decision (passed on by another session working
+  for the owner): Loquat supports homotopy type theory, with univalence
+  that computes and higher inductive types, through a cubical branch,
+  section 7 of the map (rows C1 to C4, Cartesian cubical type theory),
+  beside the axiomatic route of D4 and D5, which stays. The branch does
+  not depend on D3. The owner set no priority for it: a clause placing
+  it after D3's startable cells came from the relaying session, not
+  the owner, and on 2026-10-20 the owner placed D4 and D5 before the
+  branch (line of that date).
+- 2026-10-19: owner decision (passed on in the same way): deduplicating
+  `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ` is startable work,
+  though it fills no cell of the map. Planning takes it when no higher
+  item in `selecting-work.md` can be started, and does not stop with
+  "no gap" while it remains. It goes in batches, each moving one group
+  of files whose statements hold unchanged in each system into a
+  library (a directory under `theories/` prefixed `Lib`) and switching the systems to import
+  them. Each batch keeps `make verify` green and every audit theorem
+  closed, and changes no headline statement.
+- 2026-10-19: owner decision (passed on by another session working
+  for the owner), settling the decision on D3's relation of the same
+  day and the experiment's open choice: D3 takes the McTT route. The
+  requirement "predicative, with an unbounded hierarchy" is about D3,
+  the object theory, which has a universe `U j` for every `j` and no
+  impredicative sort. The Rocq proof may use `Prop`'s impredicativity,
+  as McTT's PER model does (`per_univ_elem` by well-founded recursion
+  on the level, quantifying over relations inside `Prop`). D3's Stab
+  under substitution, Safe, Norm, Cons and Dec are startable, and rank
+  above the deduplication below, which stays the work planning takes
+  when nothing higher can start. McTT is MIT (licensing table); its
+  files are adapted from commit `2643df3`.

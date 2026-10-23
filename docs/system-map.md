@@ -312,7 +312,7 @@ Notes.
   `tEl` and cumulativity by lifts (decided 2026-10-18 by the batch that
   wrote them). Its headline theorems are in the sections MLTTUniverses
   (D3) of `audit/Dependent.v` and `audit/DependentDec.v`.
-- Its logical relation is McTT's model (owner decision, backlog,
+- Its logical relation is McTT's model (owner decision, decisions.md,
   2026-10-19; experiment "Predicative hierarchy for D3's relation"):
   in `Prop`, by recursion on the level, so its results are `inhabited`
   statements. It departs from D2 also in substitution, by induction on
@@ -345,7 +345,7 @@ Notes.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
   substitutions, Safe, Norm and Dec (also after the axioms, as D4's)
-  are D3's proofs. Cons waits with D4's (owner, backlog, 2026-10-20).
+  are D3's proofs. Cons waits with D4's (owner, decisions.md, 2026-10-20).
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
@@ -364,7 +364,7 @@ Notes.
 ## 7. Cubical type theory
 
 A branch beside the ladder, added by the owner's decision of
-2026-10-19 (backlog): homotopy type theory in which univalence computes
+2026-10-19 (decisions.md): homotopy type theory in which univalence computes
 and higher inductive types exist, in Cartesian rather than De Morgan
 cubical type theory, because the only normalization proof found is for
 the Cartesian theory. Each row is split into sub-nodes before work on
@@ -387,7 +387,7 @@ batch adapts code.
 - The branch does not depend on D3. It comes after section 6 in map
   order, so it starts only when every started row before it, D4 and
   D5 included, is finished or blocked (owner request of 2026-10-20,
-  backlog). The first cells are C1's
+  decisions.md). The first cells are C1's
   Spec, Stab and Safe; then C1's Cons, as canonicity by a computability
   argument in the style of Huber ("Canonicity for Cubical Type Theory",
   arXiv 1607.04156, JAR).
@@ -468,7 +468,7 @@ batch adapts code.
   that equivalence be typed, so that Stab needs no presupposition
   (decided 2026-10-22 by the batch that wrote Stab). Its Safe is for
   Huber's typed weak-head reduction, with his rules for Glue (arXiv
-  1607.04156v2, §2, p. 3). Dec and Cons routes: backlog, 2026-10-22.
+  1607.04156v2, §2, p. 3). Dec and Cons routes: decisions.md, 2026-10-22.
 - C3 follows Sterling and Angiuli (arXiv 2101.11479v2, Fig. 2, p. 4),
   ledger file `CartesianCircle.md`: C2's rules with the circle's,
   restated over its own terms, as one row, since it adds one type
@@ -497,7 +497,7 @@ batch adapts code.
   typing of the body, and its lifts' equations the premises of the
   codes' typing rules, so that presupposition needs no injectivity
   (decided 2026-10-22 by the batch that restated them; the reason is in
-  `Typing.v`'s header). Norm goes by NbE (backlog, 2026-10-22).
+  `Typing.v`'s header). Norm goes by NbE (decisions.md, 2026-10-22).
 - C4-SNe is the variant of the experiment "Injectivity under a cubical
   universe" below (ledger file `CartesianUniverses_SNe.md`): C4's
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
@@ -510,12 +510,12 @@ batch adapts code.
   decodings are injective and `bool`, path types and the universe
   distinct, with no inversion of type equality. Its Dec waits on a
   decision of equality of C4's syntax, to decide judgmental equality
-  by normal forms, and on a checker (backlog). Its `E_path_beta` takes the typing of the
+  by normal forms, and on a checker. Its `E_path_beta` takes the typing of the
   body, as C4's, and `TE_El_path` the premises of `T_cpath` (decided
-  2026-10-23, backlog).
+  2026-10-23, decisions.md).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
-  proof, as decided for D3 (backlog, 2026-10-19).
+  proof, as decided for D3 (decisions.md, 2026-10-19).
 - C5 adds D5's other type formers to C4, and an identity type whose J
   computes judgmentally, Swan's (arXiv 1808.00915v1) as Angiuli et al.
   adapt it to Cartesian cubes (MSCS 2021, §2.16, pp. 453–454) (owner
@@ -606,14 +606,14 @@ runs before the work that depends on it
   impredicativity: LogRel-Coq's shape, McTT's model read predicatively,
   `graded-type-theory`'s induction-recursion as an inductive family,
   and codes stratified by ordinal stages. Informs the choice of D3's
-  logical relation under the owner decision of 2026-10-19 (backlog),
+  logical relation under the owner decision of 2026-10-19 (decisions.md),
   before D3's Stab. Done 2026-10-19
   (`docs/experiments/predicative-hierarchy.md`): the first three fail
   at the universe case with universe inconsistencies, the staged codes
   get past it but need a fundamental lemma that bounds stages by
   limits over small types, which was not attempted, so D3's relation
   stays blocked on the owner. Settled by the owner the same day
-  (backlog): D3 takes McTT's model, with `Prop`'s impredicativity
+  (decisions.md): D3 takes McTT's model, with `Prop`'s impredicativity
   allowed in the proof.
 
 - **Cubical normalization.** How to encode the interval and the face
@@ -641,7 +641,7 @@ runs before the work that depends on it
   `~ tm_eq [] [] ttrue tfalse TBool`, from its completeness of
   normalization by evaluation instead of the model over the points
   0 and 1, in a few lines beside the existing proof. Informs route
-  (ii) of C2's Cons question (backlog, 2026-10-22: consistency from a
+  (ii) of C2's Cons question (decisions.md, 2026-10-22: consistency from a
   completeness model of Dec), on a system where both proofs exist,
   before C2 or C4 rely on it. One batch. Owner request of 2026-10-22,
   relayed by another session. Done 2026-10-22 with
@@ -657,7 +657,7 @@ runs before the work that depends on it
   whether the injectivity of type formers comes from open
   computability, as LogRel-Coq and McTT get it from their models, or
   needs an argument over codes. Informs C4's Norm, part (n2)'s open
-  question and the design question for (n3b) (backlog, 2026-10-22),
+  question and the design question for (n3b) (decisions.md, 2026-10-22),
   before C4's Norm reaches it. Owner request of 2026-10-22, relayed by
   another session. Stopped 2026-10-22, inconclusive, at the budget of
   three batches of `docs/process/selecting-work.md`'s rule 1; revived
@@ -671,7 +671,7 @@ runs before the work that depends on it
   up to judgmental equality, with no inversion of type equality and no
   argument over codes beyond the decoding of normal codes. The
   predicates lose a path type's syntactic line, which the fundamental
-  lemma carries by recursion on the type (backlog, 2026-10-23).
+  lemma carries by recursion on the type (the experiment's note).
 - **Swan's identity type in Cartesian cubical type theory.** Whether
   Swan's construction of identity types with judgmental J (arXiv
   1808.00915v1), which assumes cofibrations closed under finite union
@@ -686,7 +686,7 @@ runs before the work that depends on it
   cofibrations are equal, and two that close cofibrations under
   conjunction, which C1a's cofibrations lack. So the experiment starts
   from §2.16 and asks whether C1a's cofibrations can take those rules
-  (decided 2026-10-23, backlog).
+  (decided 2026-10-23, decisions.md).
 
 ## Coherence defects
 

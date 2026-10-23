@@ -1,0 +1,55 @@
+# Plan: a shared cubical library
+
+A library `LibCubical`, generic over the terms, for what the cubical
+rows (section 7 of the map) restate from each other, as `LibLogRel` is
+for the ladder. Moved from the backlog on 2026-10-23 with the owner's
+decision of that date ([decisions.md](../process/decisions.md)); the
+two entries below are as the backlog had them. Its parts rank as the
+ladder's deduplication does (decision of 2026-10-22 under the
+reversible-decision rule, in `decisions.md`). Delete this file in the
+batch that lands its last part.
+
+- 2026-10-22: owner request, relayed by another session: a shared
+  cubical library, as `LibLogRel` is for the ladder, so that later
+  cubical rows cost less. C2 to C4 restate earlier rows' files (C4's
+  batches list C3's `SyntaxLaws.v`, `SubstLaws.v` and others as
+  intended copies over C4's terms). Candidates, generic over the
+  terms: cofibration weakening and cut; dimension substitution; the
+  face-by-face decision; normal trees; the typing of Kan systems.
+  First size it: count which lines of C2 to C4 are copies and of what,
+  then plan its parts, each leaving `make verify` green. How it ranks
+  against C4's Norm and the cells waiting on the owner was not said,
+  so the selection rules decide. Sized 2026-10-22 (entry below).
+- 2026-10-22: sizing of the shared cubical library (owner request
+  above). Method: each file's body (after its header and imports,
+  without blank lines, with row names made equal) against the
+  same-named file of an earlier row, counting the lines of the longest
+  matching blocks; a copy under another name is missed. Of their body
+  lines, C2 copies 5,508 of 10,627 (51 %, from C1c and C1b), C3 8,796 of
+  9,849 (89 %, from C2), C4 4,309 of 6,207 (69 %, from C3 and C2); C1c
+  copies 2,932 of 23,349 from C1b. By subject, copied lines in C2, C3
+  and C4: syntax and its laws 1,143, 1,245, 1,076; Kan premises and the
+  typing of composition 731, 1,157, 1,151; equivalences and Glue's
+  typing 0, 663, 451 (new in C2); typing, presupposition and inversion
+  1,349, 1,957, 1,037; open computability, normal forms and reduction
+  2,266, 3,770, 459. 66 `identical` lines of
+  `scripts/duplicate-exceptions.txt` are cubical. Not shareable as
+  they stand: each row's syntax, typing rules and presupposition, and
+  the inductions over its syntax (the `*_all` lemmas), whose proofs are
+  copies but run over each row's constructors. Parts, in order, each a
+  directory `LibCubical` file generic over a class of the row's terms
+  with dimension substitution, renaming and substitution and the laws
+  its inductions prove, as `LibLogRel`'s Base classes are, and each
+  removing its `identical` exceptions: (s1) the laws derived from those
+  inductions (`SyntaxLaws.v`, `SubstLaws.v`, `ContextLaws.v`,
+  `CtxConv.v`; C1c to C4); (s2) the Kan premises and composition's
+  typing (`KanSystems.v`, `KanTyping.v`, `FillTyping.v`,
+  `ComPathTyping.v`, `ComPiSigma*.v`; C1b to C4), over a class of the
+  typing judgments; (s3) equivalences and Glue's typing
+  (`Equivalences.v`, `EquivTyping.v`, `FiberTyping.v`, `GlueTyping.v`,
+  `WeakGlueTyping.v`, `ComGlue*.v`; C2 to C4); (s4) the parts of open
+  computability that C3 copies from C2 (`Open*.v`), once (s1) to (s3)
+  give their premises. C1c's decision of equality (about 16,700 lines,
+  by evaluation into a domain with one value former per type former)
+  is not a candidate: a domain generic over the type formers has no
+  precedent here, and C2's Dec restates it with Glue types.

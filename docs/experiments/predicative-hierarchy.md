@@ -6,7 +6,7 @@ Can D3's logical relation be defined in Rocq predicatively (no
 quantification over large types inside `Prop`) with an unbounded
 hierarchy (a universe `U j` for every natural number `j`, not a fixed
 number of levels)? This is the owner's requirement of 2026-10-19
-([backlog](../process/backlog.md)). The experiment informs the choice
+([decisions](../process/decisions.md)). The experiment informs the choice
 of D3's relation, which D3's Stab under substitution, Safe, Norm, Cons
 and Dec wait on, and with them the later cells of D4 and D5.
 
@@ -148,7 +148,7 @@ impredicativity, as McTT; or bound the hierarchy. Confidence is high
 for the four failures, which are Rocq's universe checker's errors, and
 low for (E), whose decisive step was not attempted.
 
-**Decision (2026-10-19, owner, recorded in the backlog).** Option (C)
+**Decision (2026-10-19, owner, recorded in `docs/process/decisions.md`).** Option (C)
 as McTT writes it was chosen: the requirement is about D3, which has a
 universe for every level and no impredicative sort, and D3's
 metatheory may use `Prop`'s impredicativity, as McTT's PER model does.

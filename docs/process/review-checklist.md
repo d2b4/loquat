@@ -11,7 +11,14 @@ Before a commit to `main`:
 - Each new headline theorem is in its audit file (`audit/Assumptions.v`,
   `audit/Dependent.v`, `audit/DependentDec.v` or `audit/Cubical.v`).
 - No `Admitted` without the `TODO: stuck` marker and a backlog line.
-- Backlog lines that the change resolves are removed.
+- Backlog lines that the change resolves are removed, and the
+  backlog holds only open work: decisions go in `decisions.md`, plans
+  of more than a few parts under `docs/plans/` (deleted with their
+  last part), pitfalls in `pitfalls.md`, and no line says what landed.
+- The final message lists, before the STOP line and next to the
+  rule-3 decisions, the backlog lines the batch removed, or says
+  "Backlog lines removed: none." (rule 6 of `selecting-work.md`'s
+  "Evidence first, and decide what can be undone").
 - The change updates the states of the map cells it fills. It
   changes a note only when what the note says about a cell changed,
   and adds no lemma or file lists (the map's "Notes" rule).

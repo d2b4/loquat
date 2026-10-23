@@ -2,10 +2,11 @@
 
 Dated lines for traps met while writing proofs or running tools, so
 that a later session avoids them. They are grouped by tool or subject.
-A pitfall goes here, not in [backlog.md](backlog.md), which holds work,
-blocked items, decisions and defects in scripts or tools (owner
-decision of 2026-10-21). A pitfall that holds for the whole repository
-also goes into its standards.
+A pitfall goes here, not in [backlog.md](backlog.md), which holds only
+open work, defects in the repository's scripts still to fix among it
+(owner decisions of 2026-10-21 and 2026-10-23); decisions go in
+[decisions.md](decisions.md). A pitfall that holds for the whole
+repository also goes into its standards.
 
 ## Rocq tactics
 
@@ -65,6 +66,18 @@ also goes into its standards.
   (`cper_swap`: `ty_dsubst dswap Y` against `Y`) may match `H` with
   the other side, taking `Y` to be `H`'s type, and rewrite in the
   wrong direction; give `Y` explicitly.
+- 2026-10-22, in C2's `ModelPer.v`. `IH _ ltac:(size_le)`, with the
+  type left to unification, runs `lia` on an evar and does not
+  terminate; name the type, `IH (ty_dsubst sigma A) ltac:(size_le)`.
+- 2026-10-22, in C2's `ComGlueTyping.v`. In a `rewrite <- (lemma a)`
+  whose right side is the variable `a`, every `a` in the goal is
+  rewritten; state the instance with `pose proof` instead
+  (`entails_all_shift`).
+- 2026-10-22, in C4's `is_equiv_subst1`. `rewrite <- !L` with an
+  `L : f x = g (f' x)` whose left side `f x` names a definition that
+  also unfolds inside `g (f' x)` (`is_equiv` appears on both sides)
+  rewrites forever, and the compile hangs rather than failing; rewrite
+  once per instance, naming its arguments.
 
 ## Exports and shadowing
 
@@ -99,6 +112,12 @@ also goes into its standards.
   interpretation for notation _ / _"; quote the heredoc (`<<'EOF'`)
   and use raw strings (`r'''...'''`).
 
+- 2026-10-21, a tool defect. Rendering a PDF page with the editor's
+  file reader fails, since `pdftoppm` is not installed on this machine,
+  and `pdftotext` is missing too; render pages with Python's
+  `pypdfium2` (through `uv run --with pypdfium2`) until poppler is
+  installed.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
@@ -128,3 +147,60 @@ also goes into its standards.
   `LibLogRel` as the argument of a function, `inhabited [Γ |-[de] A]`,
   is a syntax error in D3's files; write `inhabited ([Γ |-[de] A])`, as
   D3's own statements do.
+- 2026-10-22, in C1c. An `ltac:(… cregs)` argument of an
+  `apply (lemma … ltac:(…)) in H` runs before the lemma's target
+  computation is known, so `cregs` (`NbePerShift.v`) works on an evar
+  goal and grows without bound: the build was killed by its memory
+  cap, and coq-lsp ran out of memory on the file. Give the target
+  explicitly, or rewrite the goal with `eapply` and solve the `creg`
+  goal after the `comp_eq` goal has fixed it.
+- 2026-10-22, in C1c. `destruct` of a `ckv` hypothesis at a
+  constructor (`ckv phi Gamma (TPi A B) (TPi A' B')`) leaves its
+  components as unfolded `fix` terms, which `match goal` patterns on
+  `ckv _ _ _ _` do not see; take them with `ckv_pi_inv`,
+  `ckv_sigma_inv` or `ckv_path_inv` (`NbeFundMotive.v`), and a
+  composite's first conjunct with `ckv_dc` (`NbeValidSubst.v`). Also,
+  CartesianInterval's `Stability.entails_cshift_bot` goes from `phi` to
+  its shift; the converse is `entails_unshift`.
+
+## C2's completeness model and open computability
+
+- 2026-10-22, in C2's `OpenFiber.v`. `injection` of an equation
+  between two `hfiber`s, or `cbn [ty_subst]` after unfolding
+  `ty_subst1`, reduces the path component into its parts, so the
+  component no longer matches the goal; state the component's equation
+  and prove it by `cbn` and the parts' equations (`ocompty_hfiber`), or
+  rewrite the goal back with the folded lemma (`ocomp_contr_path`).
+- 2026-10-22, in C2's `NbeKan.v`. `simpl` turns `csubst d (call c)`
+  into `call (csubst (dup d) c)`, so a stage-by-stage `if` on a
+  cofibration under `call` (C2's composition at a Glue type) is
+  rewritten with `csubst_ext _ _ c (dup_ext _ _ H)` or
+  `csubst_sim (dup _) (dup _) _ c`, not with the lemma at `call c`; and
+  `ccof_unfold` takes its equation pointwise, since such an `if` is not
+  the unfolded value as a function.
+- 2026-10-22, in C2's `NbeSubst.v`. `cper_r_sim` and `cper_l_sim` take
+  the similarity from the new computation to the old one, and C2 has
+  no `csim_sym`; to move a side along `csim old new`, as `csim_eval`
+  gives for a renamed term, use `cper_csim_iff`. The `cregs` tactic
+  leaves `creg (capp _ _)` and `creg (cpapp _ _)` of evaluations
+  unsolved, without failing; give `creg_app`, `creg_papp` and
+  `creg_eval` explicitly.
+- 2026-10-22, in C2's completeness model. Destructing a `cper` or
+  `cteq` hypothesis at a type former (`destruct H as (_ & _ & P & _)`
+  at `TSigma`) unfolds the mutual fixpoint into the hypotheses, and
+  every later goal display prints it (tens of kilobytes per MCP
+  reply); use the projections that exist (`cper_sigma_fst`,
+  `cper_glue_on`, `cper_glue_off`, `cteq_glue_off`) instead. Relations
+  moved between a stage and its later stages are in `NbeLineStage.v`
+  (`cper_dshift_later`, `cper_unshift`, `cper_l_wpath0`,
+  `comp_eq_eval2`) and `NbeKanWhcom.v` (`wt_hyps_shift`).
+
+## C4-SNe's evaluation
+
+- 2026-10-22, in C4-SNe's `Fuel.v`. `rdepth` reads the line of a path
+  type at `dscons (dvar 0) dvar`, a contraction, and readback at a
+  fresh variable; they agree only by `Fuel.v`'s relation along
+  renamings, so a lemma about readback at a line needs `tren dvar T T`,
+  which `evalty_rren` gives for every evaluated type. Until (u4a),
+  `rdepth` gave the universe no step, and `norm [TU 0] (TU 0) (var 0)`
+  was `abort`: completeness held of it, since both sides were `abort`.

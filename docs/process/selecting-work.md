@@ -26,7 +26,11 @@ as a dated line in [backlog.md](backlog.md) and take the next item.
 
 **Work too large for one batch is not blocked.** Write its split into
 GOAL.md's "Current batch" and land the first part; later cycles land
-the others, in order, each leaving `make verify` green. A cell is
+the others, in order, each leaving `make verify` green. A split of
+more than a few parts is kept in its own file under
+[`../plans/`](../plans/), or in its experiment's file, with one
+backlog line pointing to it, and the file is deleted in the batch that
+lands its last part (owner decision of 2026-10-23). A cell is
 blocked only for the two reasons above: a missing dependency, or an
 owner decision, reserved to the owner by rule 4 below, not yet made (owner decision of 2026-10-21).
 
@@ -48,12 +52,12 @@ section.
    If the budget runs out, stop and record the experiment as inconclusive, with what was learned. Don't extend it silently.
 2. **Defer long work that no decision waits on.** Work whose outcome is already predictable and that no open decision waits on comes after experiments and after work on the path to the target. Restating a proof that works on one rung onto the next is an example. It is not blocked; it is later.
 3. **Decide reversible questions yourself.** A question is reversible when changing course later costs only work inside Loquat and leaves every landed headline theorem true as stated. Typical examples: proof technique, binder or domain representation, the order and split of parts, and which option of a design question to try. For such a question:
-   - choose, using the evidence at hand and any owner preference recorded in the backlog;
+   - choose, using the evidence at hand and any owner preference recorded in [decisions.md](decisions.md) or the backlog;
    - prefer the option that is cheaper to undo when the evidence is even;
-   - record a dated backlog line: the options, the choice, why, what reversing it would cost, and "decided under the reversible-decision rule; the owner may overturn it";
+   - record a dated entry in [decisions.md](decisions.md): the options, the choice, why, what reversing it would cost, and "decided under the reversible-decision rule; the owner may overturn it";
    - then proceed.
 
-   Reversal gets dearer as work builds on a choice, so the line also says when it stops being cheap, for example "once C3's Dec builds on it".
+   Reversal gets dearer as work builds on a choice, so the entry also says when it stops being cheap, for example "once C3's Dec builds on it".
 4. **Ask only for what can't be undone or isn't Loquat's to decide.** These stay with the owner:
    - the vision and the target system;
    - the four commitments: closed theorems, the audit, licensing and the build;
@@ -61,8 +65,9 @@ section.
    - removing or weakening a present cell or headline theorem;
    - anything outside the repository.
 
-   A choice whose reversal would reopen present cells across several systems is also the owner's. Run an experiment first if one would inform it. When asking, give the options and a recommendation, and take the next unblocked item meanwhile.
+   A choice whose reversal would reopen present cells across several systems is also the owner's. Run an experiment first if one would inform it. When asking, record a dated entry in [decisions.md](decisions.md) with the options and a recommendation, leave one line in [backlog.md](backlog.md) pointing to it until the owner decides, and take the next unblocked item meanwhile.
 5. **Report what you decided.** The session's final message lists every decision made under rule 3 since the last report, so the owner sees each one within a day.
+6. **Prune the backlog as part of finishing a batch.** The backlog holds only open work: blocked work, open questions and pending checks. A batch removes the lines whose work it landed or whose question it answered, and anything there that is not open work goes where it belongs: a decision to [decisions.md](decisions.md), a plan of more than a few parts to its own file under [`../plans/`](../plans/) (or its experiment's file), a pitfall to [pitfalls.md](pitfalls.md). Before the STOP line, the final message lists the backlog lines the batch removed, next to its rule-3 decisions; if it removed none, it writes "Backlog lines removed: none." (Owner decision of 2026-10-23.)
 
 The dependent ladder (map section 6) may start before sections 2 to 5
 finish, when the repository's owner asks for it. The ladder is the

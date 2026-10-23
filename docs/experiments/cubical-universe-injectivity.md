@@ -3,7 +3,7 @@
 Concluded 2026-10-23. Stopped 2026-10-22, inconclusive, at its budget
 before its soundness half was built; revived 2026-10-23 by the owner,
 with six batches counted from its revival, for (u4b) to (u4d) and an
-updated note (backlog, 2026-10-23), which it used.
+updated note (decisions.md, 2026-10-23), which it used.
 
 ## Question
 
@@ -16,7 +16,7 @@ formers come from a model and open computability, as LogRel-Coq and
 McTT get them, or need an argument over codes. It informs C4's Norm:
 the open question for its part (n2) and the design question for (n3b),
 whose options (ii) and (iii) take heads from a model and from McTT's
-evaluation (backlog, 2026-10-22). Owner request of 2026-10-22, relayed
+evaluation (decisions.md, 2026-10-22). Owner request of 2026-10-22, relayed
 by another session.
 
 It was planned in five parts (backlog, 2026-10-22): (u1) Spec and
@@ -134,7 +134,7 @@ Counted with `wc -l` on 2026-10-22.
 - **Two rules restated.** `E_path_beta` takes the typing of the body
   and `TE_El_path` the premises of `T_cpath`, equivalent rules, so
   that presupposition and the fundamental lemma need no injectivity of
-  their own (backlog, 2026-10-23, decided under the reversible-decision
+  their own (decisions.md, 2026-10-23, decided under the reversible-decision
   rule).
 - **The model of completeness serves soundness.** A scrutinee equal
   to `true` at one stage is `true` at every later stage by the model

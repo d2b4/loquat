@@ -59,5 +59,5 @@ version). No code is adapted.
    `TE_El_path` the premises of `T_cpath` rather than its conclusion,
    an equivalent rule; so presupposition and the soundness proof's
    induction need no injectivity of path types or of codes (decided
-   2026-10-23, backlog). The predicates are stated at the normal type,
+   2026-10-23, decisions.md). The predicates are stated at the normal type,
    so the fundamental lemma carries a path type's syntactic line.

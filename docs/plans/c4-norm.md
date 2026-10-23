@@ -1,0 +1,44 @@
+# Plan: C4's Norm
+
+The parts left of C4's Norm (`CartesianUniverses/`), moved from the
+backlog on 2026-10-23 with the owner's decision of that date
+([decisions.md](../process/decisions.md)). Delete this file in the
+batch that lands its last part. Each part leaves `make verify` green
+and may split further; the parts landed, (n1) to (n3a), are in
+`git log -- theories/CartesianUniverses`.
+
+## Route
+
+By the decision of 2026-10-22 on the design question for (n3b),
+McTT's route: normalization by evaluation after C2's Dec, parts (d1)
+to (d6) ([c2-dec.md](c2-dec.md)), and C4-SNe's domain, in which a code
+reads as the type it decodes to, with soundness by gluing. The
+experiment "Injectivity under a cubical universe"
+(`docs/experiments/cubical-universe-injectivity.md`) found this route
+gives the no-confusion and injectivity of type formers on C4-SNe's
+fragment, which has no Kan composition and no Glue types.
+
+## Parts left
+
+- (n3b) The domain, with the readings of codes and of Glue types, and
+  evaluation and readback by fuel.
+- (n3c) The laws of evaluation.
+- (n3d) The completeness model, with clauses at `TU l` and `TEl a`,
+  and its fundamental lemma.
+- (n4) Gluing for soundness, which gives normalization: a term judged
+  under no cofibration hypotheses equals the readback of its value, a
+  normal form of `NormalForms.v`, and under hypotheses a normal tree,
+  as C2's `NormalTrees.v`.
+
+C4's Dec then follows as C2's does. Each part restates C2's files of
+the same part, so each starts once C2's has landed.
+
+## Open
+
+- Untested, from the decision of 2026-10-22: that gluing needs no
+  inversion of type equality at `TEl`. The experiment did not show
+  whether codes of Glue types, whose decodings compute only at their
+  faces, keep injectivity free of an argument over codes.
+- C2's (d6) and (d7) are stated for plain terms, whose `if` motives
+  have no Glue type (decision of 2026-10-23 on plain terms); (n4),
+  restating C2's (d6), meets the same `if` motives.

@@ -7,7 +7,7 @@ column.
 
 The certificates of the system map's columns: a `Decider` for Dec.
 Written here, for the owner's request of 2026-10-22
-(`docs/process/backlog.md`). No code is adapted.
+(`docs/process/decisions.md`). No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
