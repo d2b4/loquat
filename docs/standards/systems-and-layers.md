@@ -127,6 +127,7 @@ two together.
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianCircle` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianUniverses` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, and C1a to C1c with C1b-SNe |
 
@@ -199,6 +200,10 @@ and imports C1a. `CartesianCircle` is C3, which extends C2 with the
 circle, and restates C2's syntax and judgments in the same way.
 `CartesianUniverses` is C4, which extends C3 with universes, and
 restates C3's syntax and judgments in the same way.
+`CartesianUniverses_SNe` is C4-SNe, the variant that runs the
+experiment "Injectivity under a cubical universe": C1b-SNe's fragment
+with one universe of codes, over C4's terms with its own judgments, so
+it imports C4's syntax and its laws but not C4's judgments.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system

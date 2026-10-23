@@ -45,6 +45,8 @@ The rows are kept in the files of `ledger/`, one per system:
   the circle.
 - [`ledger/CartesianUniverses.md`](ledger/CartesianUniverses.md): C4,
   C3 with universes.
+- [`ledger/CartesianUniverses_SNe.md`](ledger/CartesianUniverses_SNe.md):
+  C4-SNe, C1b-SNe's fragment with one universe of codes.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
 A new file's row goes in its system's file. A new system gets a new

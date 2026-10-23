@@ -381,6 +381,7 @@ batch adapts code.
 | C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
+| C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | absent | absent | n/a | absent |
 
 - The branch does not depend on D3. It comes after section 6 in map
   order, so it starts only when every started row before it, D4 and
@@ -496,6 +497,12 @@ batch adapts code.
   codes' typing rules, so that presupposition needs no injectivity
   (decided 2026-10-22 by the batch that restated them; the reason is in
   `Typing.v`'s header). Norm awaits the owner (backlog, 2026-10-22).
+- C4-SNe is the variant of the experiment "Injectivity under a cubical
+  universe" below (ledger file `CartesianUniverses_SNe.md`): C4's
+  syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
+  booleans and path types, which has no composition and so needs no
+  Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
+  and Cons are not part of the experiment.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
@@ -626,7 +633,10 @@ runs before the work that depends on it
   needs an argument over codes. Informs C4's Norm, part (n2)'s open
   question and the design question for (n3b) (backlog, 2026-10-22),
   before C4's Norm reaches it. Owner request of 2026-10-22, relayed by
-  another session.
+  another session. Begun 2026-10-22 with C4-SNe
+  (`CartesianUniverses_SNe/`), C1b-SNe's fragment with one universe,
+  since C1b's composition at a universe would need Glue types; its
+  parts are in the backlog.
 
 ## Coherence defects
 

@@ -460,3 +460,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   then plan its parts, each leaving `make verify` green. How it ranks
   against C4's Norm and the cells waiting on the owner was not said,
   so the selection rules decide.
+- 2026-10-22: plan for the experiment "Injectivity under a cubical
+  universe" (map, "Experiments"), on C4-SNe (`CartesianUniverses_SNe/`),
+  split into parts that each leave `make verify` green: (u1) Spec and
+  Stab (`Typing.v`, `Stability.v`, `Examples.v`), landed 2026-10-22;
+  (u2) the normalization function, a domain whose codes decode, with
+  evaluation and readback, after C1b-SNe's `Evaluation.v`; (u3)
+  completeness by a model, after C1b-SNe's `Model.v` and
+  `Completeness.v`, so that type formers are distinct and injective up
+  to normal forms, with no inversion of type equality; (u4) soundness
+  by computability predicates indexed by the normal form of the type,
+  so that the predicate of a type is unique, and with it injectivity of
+  type formers up to judgmental equality, Norm and Dec; (u5) the note
+  `docs/experiments/cubical-universe-injectivity.md`. The route under
+  test: injectivity comes from a model in which codes decode by
+  evaluation, before open computability, which then needs no
+  irrelevance argument of its own.

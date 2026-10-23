@@ -757,6 +757,13 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
+(** * CartesianUniverses_SNe (C4-SNe) *)
+
+From Loquat.CartesianUniverses_SNe Require Stability.
+
+Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
+Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical.
