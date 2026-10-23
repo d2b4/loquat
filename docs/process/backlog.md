@@ -1182,3 +1182,47 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   theory; the map cites the arXiv paper found, arXiv 1801.01568v3, by
   its abstract only, and its POPL 2019 version, "Higher inductive types
   in cubical computational type theory", is from memory and unread.
+- 2026-10-23: plan, C2's Dec part (d4), the fundamental lemma of the
+  completeness model and completeness of readback up to the
+  placeholders, after C1c's `NbeValid.v`, `NbeFundMotive.v`,
+  `NbeFundamental.v` and `NbeCompleteness.v`. Split: (d4a) the
+  semantic equality of the types of equivalences (`NbeSemEquiv.v`) and
+  `ckv`'s symmetry and transitivity (`NbeValidSym.v`), whose clause at
+  two Glue types moves the equivalences between the two sides' types
+  of equivalences, landed 2026-10-23; (d4b) the rest of C1c's
+  `NbeValid.v`: validity under absurd hypotheses, the closure of `ckv`
+  under splits of the decision below with its laws, and the formation
+  rules, with Glue types; (d4c) the Kan predicate at two lines related
+  by that closure, by the stage's generic point (a split that holds
+  along a line holds at its generic point, so one side holds along the
+  whole line), and `csem_com_cong` over it; (d4d) `E_com_glue`, by
+  `NbeKanGlue.v`'s `gk_left` with the hypotheses of
+  `NbeKanLineGlueAll.v`'s `ckan_line_glue`, given the parts of the
+  Glue line valid; (d4e) the motives, with a typing of a Glue type
+  carrying its parts' validity, which a composition at a Glue line
+  whose cofibration holds needs and `ckv` does not keep; (d4f) the
+  fundamental lemma; (d4g) completeness. Each may split further.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the motive of an equality of types in C2's fundamental
+  lemma, found planning (d4). C1c's motive, valid or absurd (`ckva`),
+  fails at `TE_split` in C2: under `φ = [i=0 ∨ i=1]`, a Glue type
+  along `i=0` over a Glue type along `i=1` equals, by `TE_split` and
+  `TE_glue_face`, one with the two cofibrations nested the other way,
+  but `ckv` reads the left Glue type's cofibration against the right
+  side's head under `φ`, and neither entails the other under `φ`.
+  Options: (a) the motive is the closure of `ckv` under absurd
+  hypotheses and splits (an inductive predicate), with both sides'
+  validity, and the rules that read a pair of types, `E_com` alone,
+  take the Kan predicate from the closure, splitting a line's stage at
+  its generic point; (b) the motive is the semantic equality at every
+  substitution of dimensions with the Kan predicate of the pair at
+  every substitution, closed under transitivity by the predicate's own
+  transitivity, which is not proved; (c) revisit `ckv` (option (b) of
+  the design question of 2026-10-22), reopening `NbeKanValid.v` and the
+  parts built on it. Chosen: (a), since it keeps `ckv` and the Kan
+  predicate as they are and its laws are structural. Cost of
+  reversing: the motive of `ty_eq` and the parts (d4b) to (d4f) that
+  read it; it stops being cheap once (d4f), the fundamental lemma,
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
