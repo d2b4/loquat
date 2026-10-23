@@ -185,6 +185,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanIcomFib.v` | written | C2's `OpenFiber.v` (`ocomp_glue_to_fiber`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeKanIcomW.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 | `CartesianGlue/NbeKanIcomX.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
+| `CartesianGlue/NbeKanIcom.v` | written | C2's `OpenWeakGlue.v` (`ocomp_icom_glue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 449 |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

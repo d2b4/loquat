@@ -701,7 +701,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   where `α⟨r'/z⟩` and `β ∨ r = r'` hold, and the fiber's path equal to
   the tube's `unglue` (`NbeKanIcomX.v`), landed 2026-10-23, and
   (d3f4d2b2b2) the incoherent composition, by `cper_contr_extend` and
-  `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  `cper_wglue` (`NbeKanIcom.v`), landed 2026-10-23, taking the fiber's
+  lines, contraction and Kan predicate and the Kan predicate of the
+  constant line at `B⟨r'/z⟩` as hypotheses (decision below), and (d3f4d3) the aligned composition
   and the case at two Glue types off their cofibrations
   (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
@@ -919,3 +921,20 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   syntactically. Recommendation: (b), since (a) restates, at one pair
   of environments, what the semantic rules give, and (b) is cheaper to
   undo until (d3f5) builds on it.
+- 2026-10-23: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design question of 2026-10-23 for C2's Dec part
+  (d3f4d2b2b). Options: (a) prove the premises of `cper_contr_extend`
+  at the fiber of `f⟨r'/z⟩` over `b'` in `NbeKanIcom.v`, from a
+  two-sided `cteq` of fibers and of `contractible`; (b) take them as
+  hypotheses of `cper_icom`. Chosen: (b), with the fiber's lines and
+  contraction at every stage after one where `α⟨r'/z⟩` holds, in the
+  nested form `cper_contr_extend` reads, and also the Kan predicate of
+  the constant line at `B⟨r'/z⟩` (`cper_wglue`'s `K0` and `K`), all for
+  (d3f5) to read from the semantic rules of Σ, Π and path types and
+  from `ckan_line`. Why: (a) restates at one pair of environments what
+  the semantic rules give. Reversing it costs proving those premises
+  in `NbeKanIcom.v` and dropping them from `cper_icom`'s callers; it
+  stops being cheap once (d3f4d3) and (d3f5) build on `cper_icom`'s
+  hypotheses. Decided under the reversible-decision rule; the owner
+  may overturn it.
