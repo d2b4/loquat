@@ -611,7 +611,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemMotive.v`, `NbeSemPi.v`, `NbeSemSigma.v`, `NbeSemPath.v`,
   `NbeSemPathLam.v`, `NbeSemIfStage.v`, `NbeSemIf.v`, `NbeSplit.v`,
   `NbeSemSplit.v`), landed together 2026-10-22, and (d3e3) the rules
-  of Glue types, `glue` and `unglue`, with the rules of composition
+  of Glue types, `glue` and `unglue`, split 2026-10-22 into (d3e3a) the
+  interchange of `unglue`s along related equivalences and the rules of
+  Glue formation and of a Glue type on its cofibration
+  (`NbeUnglueCross.v`, `NbeSemGlueTy.v`), landed 2026-10-22, and
+  (d3e3b) the rules of `glue` and `unglue`, with the rules of composition
   (`NbeSemCom*.v`) moved to (d3f), since they rest on Kan composition,
   (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
   and the rest) and the rules of composition; (d4) its fundamental
