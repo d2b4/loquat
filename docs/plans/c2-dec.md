@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6), (d6c7a), (d6c7b), (d6c7c), (d6c7d1), (d6c7d2), (d6c7d3), (d6c7d4a), (d6c7d4b), (d6c7d4c), (d6c7e), (d6c8a), (d6c8b), (d7a), (d7b) and (d8a) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b), (d6c3c), (d6c3d), (d6c4a), (d6c4b), (d6c5), (d6c6), (d6c7a), (d6c7b), (d6c7c), (d6c7d1), (d6c7d2), (d6c7d3), (d6c7d4a), (d6c7d4b), (d6c7d4c), (d6c7e), (d6c8a), (d6c8b), (d7a), (d7b), (d8a) and (d8b) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -180,8 +180,10 @@ systems and the lemmas on contexts and cofibrations they hold are
     landed;
   - (d8b) the checker's cases, after C1c's `CheckerCases.v` and
     `CheckerRules.v`, with `glue` checked and `unglue` inferred under
-    absurd hypotheses or pointed ones that do not entail their
-    cofibration, inferred types plain;
+    absurd hypotheses or prime ones that do not entail their
+    cofibration, inferred types plain (`CheckerCases.v`,
+    `CheckerTypes.v`, `CheckerRules.v`, `CheckerIntro.v`,
+    `CheckerGlue.v`), landed;
   - (d8c) the recursion over the fragment, which depends on the
     hypotheses at each subterm, the decision of typing after C1c's
     `CheckerDecision.v`, and its certificate.
