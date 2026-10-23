@@ -604,8 +604,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeReify.v`, landed 2026-10-22, and (d3d3c2) `IfReadings.v` and
   `NbeNeIf.v`, landed 2026-10-22, (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
-  `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
-  and the rest); (d4) its fundamental
+  `NbeSplit.v`), split 2026-10-22 into (d3e1) related substitutions,
+  the judgments and their structural and variable rules (`NbeSubst.v`,
+  `NbeSemJudg.v`, `NbeSemForm.v`, `NbeSemVar.v`) and (d3e2) the rules
+  of `Π`, `Σ`, paths, `if` and splits (`NbeBeta.v`, `NbePlam.v`,
+  `NbeSemMotive.v`, `NbeSemPi.v`, `NbeSemSigma.v`, `NbeSemPath.v`,
+  `NbeSemPathLam.v`, `NbeSemIfStage.v`, `NbeSemIf.v`, `NbeSplit.v`,
+  `NbeSemSplit.v`), landed together 2026-10-22, and (d3e3) the rules
+  of Glue types, `glue` and `unglue`, with the rules of composition
+  (`NbeSemCom*.v`) moved to (d3f), since they rest on Kan composition,
+  (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
+  and the rest) and the rules of composition; (d4) its fundamental
   lemma, and completeness of readback up to the placeholders; (d5) the
   comparison of readbacks that compares a Glue type's parts, and a
   `glue`'s, by the readbacks at the faces of its cofibration, by

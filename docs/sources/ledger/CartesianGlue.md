@@ -135,6 +135,21 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeReify.v` | written | C1c's `NbeReify.v`; Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianGlue/IfReadings.v` | written | C1c's `IfReadings.v` |
 | `CartesianGlue/NbeNeIf.v` | written | C1c's `NbeNeIf.v`; Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianGlue/NbeSubst.v` | written | C1c's `NbeSubst.v`; LogRel-Coq's `Validity/Validity.v` at the pinned commit (`eqSubst`); Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeSemJudg.v` | written | C1c's `NbeSemJudg.v`; Abel, habilitation thesis, §4.4 (p. 46), §4.5 (p. 48) |
+| `CartesianGlue/NbeSemForm.v` | written | C1c's `NbeSemForm.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeSemVar.v` | written | C1c's `NbeSemVar.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeBeta.v` | written | C1c's `NbeBeta.v`; Abel, habilitation thesis, §4.4 (p. 46); C1c's `EvalStage.v` |
+| `CartesianGlue/NbeSemMotive.v` | written | C1c's `NbeSemMotive.v`; Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSubst.v` |
+| `CartesianGlue/NbeSemPi.v` | written | C1c's `NbeSemPi.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbeSemSigma.v` | written | C1c's `NbeSemSigma.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbeSemPath.v` | written | C1c's `NbeSemPath.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbePlam.v` | written | C1c's `NbePlam.v`; C1c's `NbeBeta.v` |
+| `CartesianGlue/NbeSemPathLam.v` | written | C1c's `NbeSemPathLam.v`; Abel, habilitation thesis, end of §4.4 (p. 47) |
+| `CartesianGlue/NbeSemIfStage.v` | written | C1c's `NbeSemIfStage.v`; Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianGlue/NbeSemIf.v` | written | C1c's `NbeSemIf.v`; Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianGlue/NbeSplit.v` | written | C1c's `NbeSplit.v`; C1c's `NbeNeIf.v` and `NbeGlue.v` |
+| `CartesianGlue/NbeSemSplit.v` | written | C1c's `NbeSemSplit.v`; Abel, habilitation thesis, end of §4.4 (p. 47); C1b's `NbeSemCof.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
