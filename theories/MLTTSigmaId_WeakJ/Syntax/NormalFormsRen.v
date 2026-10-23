@@ -1,5 +1,7 @@
-(** Weak-head normal forms, neutral terms and canonical forms of D2-W are
-    stable under renaming, in both directions.
+(** Weak-head normal forms, neutral terms and canonical forms of D2-W
+    are stable under renaming, in both directions. The proofs go by
+    induction on this system's normal forms and by cases on its terms,
+    so each system keeps its own copy of this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

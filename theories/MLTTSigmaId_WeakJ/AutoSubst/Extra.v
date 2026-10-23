@@ -1,6 +1,9 @@
 (** Notations for renaming and substitution on D2-W terms, the universe
     and arrow types as notations, substitution lemmas used throughout,
-    and decidable equality of terms.
+    and decidable equality of terms. Its notations name this system's
+    constructors, its instances and abbreviations the functions and
+    lemmas Autosubst generated for its terms, and its decidable equality
+    is derived for them, so each system keeps its own copy of this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

@@ -3,7 +3,10 @@
     generic over the terms and come from LibLogRel.Syntax.WellWeakening,
     which this file re-exports. Here the terms are shown to satisfy the
     renaming laws they assume, the weakening by one variable is named
-    for these terms, and renamings by weakenings are folded back.
+    for these terms, and renamings by weakenings are folded back. What
+    stays names this system's terms and the renaming and its laws that
+    Autosubst generated for them (ren_term, extRen_term,
+    upRen_term_term), so each system keeps its own copy of this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

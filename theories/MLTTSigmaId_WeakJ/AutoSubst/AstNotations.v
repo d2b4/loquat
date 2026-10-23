@@ -1,5 +1,7 @@
 (** The notation classes, rewriting instances and the [asimpl] tactic
-    for D2-W terms.
+    for D2-W terms. Its instances and notations name the functions
+    Autosubst generated for this system's terms, and asimpl rewrites
+    with their lemmas, so each system keeps its own copy of this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

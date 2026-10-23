@@ -158,20 +158,19 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   terms, as `LibLogRel`'s are, or record in the file why it cannot be.
   None fits one batch, since each needs the modules its lines name
   generic first. The groups, by pair and subdirectory: D1 with D2 and
-  with D2-W (top level, `Algorithmic/`, `AutoSubst/`, `Checker/`,
-  `Fundamental/`, `LogicalRelation/`, `LogicalRelation/Introductions/`,
-  `Syntax/`, `TypingProperties/`, `Validity/`,
-  `Validity/Introductions/`); D1 with D3 and with D5 (top level,
-  `AutoSubst/`, `Syntax/`, `TypingProperties/`); D2 with D2-W (top
-  level, `Algorithmic/`, `AutoSubst/`, `Checker/`, `Fundamental/`,
+  with D2-W (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
+  `LogicalRelation/`, `LogicalRelation/Introductions/`,
+  `TypingProperties/`, `Validity/`, `Validity/Introductions/`); D1
+  with D3 and with D5 (top level, `TypingProperties/`); D2 with D2-W
+  (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
-  `Syntax/`, `TypingProperties/`, `Validity/Introductions/`); D2 with D3
-  and with D5 (`Syntax/`); D3 with D5 (top level, `Algorithmic/`,
-  `AutoSubst/`, `Checker/`, `Fundamental/`, `LogicalRelation/` and its
-  `Definition/` and `Introductions/`, `TypingProperties/`, `Validity/`
-  and its `Introductions/`); D4 with D5 (`AxiomsTyping.v`). The syntax groups
-  come first, since every other group reaches the terms through
-  `Syntax/All`.
+  `TypingProperties/`, `Validity/Introductions/`); D3 with D5 (top
+  level, `Algorithmic/`, `Checker/`, `Fundamental/`,
+  `LogicalRelation/` and its `Definition/` and `Introductions/`,
+  `TypingProperties/`, `Validity/` and its `Introductions/`); D4 with
+  D5 (`AxiomsTyping.v`). The groups of `Syntax/` and `AutoSubst/` left,
+  which came first, stay, each file's header saying why (2026-10-22);
+  every group left reaches the terms through `Syntax/All`.
 - 2026-10-21: tool defect. Rendering a PDF page with the editor's file
   reader fails, since `pdftoppm` is not installed on this machine, and
   `pdftotext` is missing too; a session renders pages with Python's

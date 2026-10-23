@@ -1,5 +1,8 @@
 (** Normal forms of D3 are stable under well-formed weakenings, and
-    [bsimpl], the [asimpl] tactic extended to weakenings.
+    [bsimpl], the [asimpl] tactic extended to weakenings. The lemmas
+    restate this system's Syntax.NormalFormsRen at weakenings, and
+    bsimpl rewrites with the lemmas Autosubst generated for its terms,
+    so each system keeps its own copy of this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
