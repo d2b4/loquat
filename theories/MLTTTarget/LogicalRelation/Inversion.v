@@ -31,15 +31,15 @@ Section Inversion.
   Ltac left_whnf H :=
     let e := fresh "e" in
     lazymatch type of H with
-    | URedTy _ _ _ _ => pose proof (redtywf_whnf (URedTy_redL H) ltac:(constructor)) as e
-    | neRedTy _ _ _ => pose proof (redtywf_whnf (neRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | ParamRedTy _ _ _ _ => pose proof (redtywf_whnf (redL _ _ _ _ H) ltac:(constructor)) as e
-    | NatRedTy _ _ _ => pose proof (redtywf_whnf (NatRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | EmptyRedTy _ _ _ => pose proof (redtywf_whnf (EmptyRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | IdRedTy _ _ _ => pose proof (redtywf_whnf (IdRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | UnitRedTy _ _ _ => pose proof (redtywf_whnf (UnitRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | BoolRedTy _ _ _ => pose proof (redtywf_whnf (BoolRedTy_redL _ _ _ H) ltac:(constructor)) as e
-    | SumRedTy _ _ _ => pose proof (redtywf_whnf (SumRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | URedTy _ _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (URedTy_redL H) ltac:(constructor)) as e
+    | neRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (neRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | ParamRedTy _ _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (redL _ _ _ _ H) ltac:(constructor)) as e
+    | NatRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (NatRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | EmptyRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (EmptyRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | IdRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (IdRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | UnitRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (UnitRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | BoolRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (BoolRedTy_redL _ _ _ H) ltac:(constructor)) as e
+    | SumRedTy _ _ _ => pose proof (redtywf_whnf (whnf := whnf) (SumRedTy_redL _ _ _ H) ltac:(constructor)) as e
     end;
     try discriminate e.
 

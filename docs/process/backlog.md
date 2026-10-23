@@ -116,18 +116,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `GenericDerived.v`), and D5's copy of it, restates what D2 now takes
   from `LibLogRel`. Left, after the typed reduction of types and the
   base properties of typed reduction of terms, neutral conversion,
-  typing and term conversion (2026-10-22): its classes of type
+  typing and term conversion, and the lemmas of
+  `LibLogRel/GenericDeterminism.v` (2026-10-22): its classes of type
   formation and type conversion are not split onto the library's
   `WfTypeBaseProperties` and `ConvTypeBaseProperties`, which name
-  Russell's `U`, `GenericDeterminism.v` restates the twelve lemmas of
-  `LibLogRel/GenericDeterminism.v`, and `GenericDerived.v` eight of
+  Russell's `U`, and `GenericDerived.v` restates eight lemmas of
   `SigIdGenericDerived.v`. D3's cells being done, it is startable, in
   parts that each leave `make verify` green: (r4b) the library's two
   classes lose the fields that name `U` (`wft_U`, `wft_term`,
   `convty_term`, `convty_uni`) to classes of their own, as (r1) did
   for `RedTypeProperties`, and D3 and D5 take the rest; (r5) D3's and
-  D5's `GenericDeterminism.v`, `GenericConsequences.v` and
-  `GenericDerived.v` reduced to what the library lacks.
+  D5's `GenericConsequences.v` and `GenericDerived.v` reduced to what
+  the library lacks.
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports

@@ -48,7 +48,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction [16] |
 | `MLTTUniverses/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition |
 | `MLTTUniverses/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
-| `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction |
+| `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction [120] |
 | `MLTTUniverses/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
 | `MLTTUniverses/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [17] |
 | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v` | written | The cases of `typing_wk` for decoding [18] |
@@ -298,3 +298,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 117. `MLTTUniverses/Checker/TypingDecision.v`: the recursion of D2's `Checker/TypingDecision.v`, which follows LogRel-Coq `theories/Checkers/Termination.v` at `9ca549d` (section TypingTerminates); D2's rule for terms that infer the universe dropped; the cases of universes, decodings, codes and lifts written here; added 2026-10-20
 118. `MLTTUniverses/Checker/Decidability.v`: D2's file, which follows LogRel-Coq `theories/Decidability.v` at `9ca549d`; the declarative decisions and their preconditions are `inhabited` judgments; added 2026-10-20
 119. `MLTTUniverses/Algorithmic/NeuElimFacts.v`: the declarative facts of J's neutral conversion, once derived in each of `ConvConv.v`, `ConvSymmetry.v`, `ConvTransitivityBasics.v` and `Checker/ConvInvariantsNeu.v`; added 2026-10-20
+120. `MLTTUniverses/GenericDeterminism.v`: since 2026-10-22 the lemmas `redtm_whnf` to `whredtm_whnf` but `redtmwf_det` are in `LibLogRel/GenericDeterminism.v`, and the instance `WhRedLaws_term` is written here, as in D2

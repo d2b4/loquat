@@ -649,27 +649,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D3 and D5 restate the twelve lemmas of
-  `LibLogRel/GenericDeterminism.v`. `MLTTUniverses/GenericDeterminism.v`
-  (D3) and `MLTTTarget/GenericDeterminism.v` (D5) state and prove
-  `redtm_whnf`, `redtmwf_whnf`, `redtmwf_whne`, `redty_whnf`,
-  `redtywf_whnf`, `redtywf_whne`, `redtywf_det`, `whredtm_det`,
-  `whredty_det`, `whredtm_ty_det`, `whredty_whnf` and `whredtm_whnf`,
-  which D1, D2 and D2-W take from the library by giving an instance
-  `WhRedLaws_term`. The backlog's line on D3's interface lists this as
-  part (r5), after (r4b), but `About` shows that the library's lemmas
-  ask only `RedTypeProperties`, `RedTermBaseProperties` and
-  `WhRedLaws`: the section's hypothesis `RedTypeTermProperties`, which
-  names `U`, is used by none of them. D3 and D5 take the first two
-  since parts (r1) and (r2), and have `isType_whnf`, `red_whnf` and
-  `whred_det` for the third. Fixing it states each lemma once and
-  advances (r5) without waiting on (r4b). The logical relations of D3,
-  D4 and D5 and their checkers build on the lemmas, unchanged by the
-  move. The fix: give D3 and D5 the instance `WhRedLaws_term` as D2's
-  `GenericDeterminism.v` does, export the library's file and keep only
-  `redtmwf_det`, `isWfFun_isFun` and `isWfPair_isPair`; drop the unused
-  hypothesis from the library's section; and shorten the backlog's
-  (r5).
 - D3 and D5 restate two lemmas of `LibLogRel` on well-formed
   reduction of terms. `redtmwf_wk` and `redtmwf_conv` are stated and
   proved in `MLTTUniverses/GenericConsequences.v` (D3) and

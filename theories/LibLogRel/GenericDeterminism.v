@@ -12,7 +12,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas redtm_whnf to
     whredtm_whnf but redtmwf_det. Moved here from the copies of
-    GenericDeterminism.v in MLTT, MLTTSigmaId and MLTTSigmaId_WeakJ,
+    GenericDeterminism.v in MLTT, MLTTSigmaId and MLTTSigmaId_WeakJ, and
+    later from those of MLTTUniverses and MLTTTarget,
     with the terms, the weak-head normal forms and the untyped reduction
     made parameters, and the proof of whredtm_ty_det by gen_typing
     written with the lemmas it uses. The class WhRedLaws is written
@@ -49,14 +50,13 @@ Class WhRedLaws {term : Set} (isType whnf whne : term -> Type)
 Section GenericDeterminism.
 
   Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
-    {Laws : RenamingLaws term} {U : term} {red : term -> term -> Set}
+    {Laws : RenamingLaws term} {red : term -> term -> Set}
     {isType whnf whne : term -> Type}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
     `{!RedTypeProperties (term := term) (red := red) (ta := ta)}
-    `{!RedTypeTermProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!WhRedLaws isType whnf whne red}.
 

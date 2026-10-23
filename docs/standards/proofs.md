@@ -63,3 +63,12 @@ it: the build hangs until it runs out of memory, and coq-lsp, which
 checks the whole file, does too. Give the argument explicitly, or prove
 the side condition as a later goal (`apply (IH A); [lia | ...]`). Hit
 twice in C1c, in `OpenStability.v` and `OpenKanPath.v` (2026-10-21).
+
+**Give a library lemma's predicate before an `ltac:(...)` argument.** A
+`LibLogRel` lemma generic over the weak-head normal forms, such as
+`redtywf_whnf`, takes `whnf` as an implicit argument fixed only by
+instance resolution, so in `redtywf_whnf h ltac:(constructor)` the
+tactic meets an evar and fails with "Not an inductive definition"; a
+`try ...; fail` around it hides the failure until the goal count is
+wrong. Write `redtywf_whnf (whnf := whnf) h ltac:(constructor)`. Hit
+when D3 and D5 took `LibLogRel/GenericDeterminism.v` (2026-10-22).
