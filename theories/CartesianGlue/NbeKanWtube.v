@@ -1,8 +1,8 @@
 (** The tube of weak glue in C2's completeness model: the tube of the
     [hcom] in [B] that weak glue takes, the fiber's path where [α]
     holds and the [unglue] where [β] holds, is related to another such
-    tube at every stage and direction where [α ∨ β] holds, and at the
-    source [1] to the base.
+    tube at every stage and direction where [α ∨ β] holds, each to the
+    [unglue] where [β] holds, and at the source [1] to the base.
 
     Source: Written here, following C2's OpenWeakGlue.v
     ([ocomp_wglue], whose tube is computable by [ocomp_on_split]), for
@@ -132,6 +132,37 @@ Proof.
     (cclo_sim_dshift _ _ _ x) (cclo_sim_dshift _ _ _ x)) HB0).
 Qed.
 
+(** Where [β] holds, each tube is related to the [unglue]. *)
+Lemma wglue_tube_ung_l x : Semantics.sat D c ->
+  cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
+    (ceval (tm_dshift (unglue a f g)) E (dscons x D)).
+Proof.
+  intros Hc; pose proof (cteq_refl _ _ _ _ _ _ (wt_line x)) as HBxx.
+  assert (UU : cper (ty_dshift B) E (dscons x D) (ceval (tm_dshift (unglue a f g)) E (dscons x D))
+                 (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
+  { apply cper_unshift; [exact G | apply creg_eval, G | apply creg_eval, G |].
+    exact (wt_uu_refl dvar x (sat_later dvar _ _ Hc)). }
+  pose proof (fun s => sat_later s _ _ Hc) as Hcs.
+  unfold wglue_tube; apply cper_split; [exact G | exact G | exact HBxx | exact UU | |].
+  - intros s Hs; exact (wt_pu s x (proj1 (entails_shift_stage s x D a) Hs) (Hcs s)).
+  - intros s _; exact (wt_uu_refl s x (Hcs s)).
+Qed.
+
+Lemma wglue_tube_ung_r x : Semantics.sat D c ->
+  cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a' f' h' c' g') E' (dscons x D))
+    (ceval (tm_dshift (unglue a f g)) E (dscons x D)).
+Proof.
+  intros Hc; pose proof (cteq_refl _ _ _ _ _ _ (wt_line x)) as HBxx.
+  assert (UU : cper (ty_dshift B) E (dscons x D) (ceval (tm_dshift (unglue a f g)) E (dscons x D))
+                 (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
+  { apply cper_unshift; [exact G | apply creg_eval, G | apply creg_eval, G |].
+    exact (wt_uu_refl dvar x (sat_later dvar _ _ Hc)). }
+  pose proof (fun s => sat_later s _ _ Hc) as Hcs.
+  unfold wglue_tube; apply cper_split; [exact G | exact G' | exact HBxx | exact UU | |].
+  - intros s Hs; exact (wt_qu s x (proj2 (Ea s) (proj1 (entails_shift_stage s x D a') Hs)) (Hcs s)).
+  - intros s _; exact (wt_vu s x (Hcs s)).
+Qed.
+
 (** Where [α ∨ β] holds, the two tubes are related: both are related
     to the fiber's path where [α] holds, and to the [unglue] where [β]
     does. *)
@@ -161,18 +192,7 @@ Proof.
     + intros s Hs; exfalso.
       exact (Hs (proj2 (entails_shift_stage s x D a') (proj1 (Ea s) (sat_later s _ _ Ha)))).
   - (* both are related to the [unglue] *)
-    set (U := ceval (tm_dshift (unglue a f g)) E (dscons x D)).
-    assert (UU : cper (ty_dshift B) E (dscons x D) U U).
-    { apply cper_unshift; [exact G | apply creg_eval, G | apply creg_eval, G |].
-      exact (wt_uu_refl dvar x (sat_later dvar _ _ Hc)). }
-    pose proof (fun s => sat_later s _ _ Hc) as Hcs.
-    apply (Two U); unfold wglue_tube;
-      (apply cper_split; [first [exact G | exact G'] | first [exact G | exact G'] | exact HBxx |
-        exact UU | |]).
-    + intros s Hs; exact (wt_pu s x (proj1 (entails_shift_stage s x D a) Hs) (Hcs s)).
-    + intros s _; exact (wt_uu_refl s x (Hcs s)).
-    + intros s Hs; exact (wt_qu s x (proj2 (Ea s) (proj1 (entails_shift_stage s x D a') Hs)) (Hcs s)).
-    + intros s _; exact (wt_vu s x (Hcs s)).
+    exact (Two _ (wglue_tube_ung_l x Hc) (wglue_tube_ung_r x Hc)).
 Qed.
 
 (** At the source [1], the fiber's path ends at the base, and the

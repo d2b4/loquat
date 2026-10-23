@@ -2,7 +2,8 @@
     related to another at a Glue closure, at one pair of environments,
     when its parts are related where the cofibration holds, its bases
     are related, and the equivalence's function sends the left part to
-    the left base; and an element of the fiber of [F] over [v] related
+    the left base, and to any computation whose part and [unglue] it
+    matches; and an element of the fiber of [F] over [v] related
     to another is a related first component and a path in [B] related
     at each dimension, from [F] at the first component to [v].
 
@@ -99,6 +100,53 @@ Proof.
         exact (FF0 sigma Es _ _ (cper_sym _ _ _ _ _ _ _ _ (HT0 sigma Es) (Pts sigma Es))).
       - intros sigma _; exact (cper_shift _ _ _ _ _ sigma G (cper_sym _ _ _ _ _ _ _ _ BB0 Pu)). }
     exact (cper_trans _ _ _ _ _ _ _ _ _ BB0 L (cper_sym _ _ _ _ _ _ _ _ BB0 R)).
+Qed.
+
+(** A [glue] is related to any computation whose part it relates to
+    where the cofibration holds, and whose [unglue] its base relates
+    to. *)
+Lemma cper_glue_l_at a T f B t u X rho delta : cereg rho -> creg X ->
+  cteq B rho delta B rho delta ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     cteq T (cenv_shift sigma rho) (dcomp sigma delta) T (cenv_shift sigma rho) (dcomp sigma delta)) ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     cper T (cenv_shift sigma rho) (dcomp sigma delta)
+       (comp_shift sigma (ceval t rho delta)) (comp_shift sigma X)) ->
+  cper B rho delta (ceval u rho delta) (cung a f rho delta X) ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> forall x x',
+     cper T (cenv_shift sigma rho) (dcomp sigma delta) x x' ->
+     cper B (cenv_shift sigma rho) (dcomp sigma delta)
+       (capp (cfst (ceval f (cenv_shift sigma rho) (dcomp sigma delta))) x)
+       (capp (cfst (ceval f (cenv_shift sigma rho) (dcomp sigma delta))) x')) ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     cper B (cenv_shift sigma rho) (dcomp sigma delta)
+       (capp (cfst (ceval f (cenv_shift sigma rho) (dcomp sigma delta)))
+          (comp_shift sigma (ceval t rho delta)))
+       (comp_shift sigma (ceval u rho delta))) ->
+  cper (TGlue a T f B) rho delta (ceval (glue a t u) rho delta) X.
+Proof.
+  intros G RX BB0 HT0 Pts Pu FF0 Hfus.
+  destruct (decide [] (csubst delta a)) eqn:Ed.
+  - (* on the cofibration, the [glue] is its part *)
+    apply (cper_glue_on _ _ _ _ _ _ _ _ Ed).
+    apply (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G) (ccof_sym _ _ (ccof_glue_on _ _ _ _ _ G Ed))).
+    exact (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_id _ G) (dcomp_id_l delta)
+      (comp_eq_shift_id _ (creg_eval _ _ _ G)) (comp_eq_shift_id _ RX) (creg_eval _ _ _ G) RX
+      (Pts dvar (decide_dcomp _ dvar _ Ed))).
+  - (* off it, by its [unglue] and its part *)
+    apply (proj2 (cper_glue_off _ _ _ _ _ _ _ _ Ed)).
+    split; [apply creg_eval, G | split; [exact RX | split]].
+    2: { intros s Es.
+         apply (cper_l_ccof _ _ _ _ _ _ (cereg_shift s _ G) (creg_shift _ _ (creg_eval _ _ _ G))
+           (ccof_sym _ _ (ccof_glue_shift_on _ _ _ _ _ _ G Es))).
+         exact (Pts s Es). }
+    pose proof (cper_refl _ _ _ _ _ _ _ _ BB0 Pu) as Puu.
+    assert (L : cper B rho delta (cung a f rho delta (ceval (glue a t u) rho delta))
+                  (ceval u rho delta)).
+    { apply cper_unglue_glue;
+        [exact G | exact G | exact G | exact BB0 | exact Puu | reflexivity | exact Hfus |].
+      intros sigma _; exact (cper_shift _ _ _ _ _ sigma G Puu). }
+    exact (cper_trans _ _ _ _ _ _ _ _ _ BB0 L Pu).
 Qed.
 
 (** * The parts of a fiber *)

@@ -956,7 +956,7 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   term is a code (`NormDecode.v`'s `rnu`), since `readback_code` sends
   `RTU` and a stray code to `abort`; evaluation produces only such
   readings, so `normty_El` holds unconditionally.
-- 2026-10-23: finding, planning C2's Dec part (d3f4d3) (not started).
+- 2026-10-23: finding, planning C2's Dec part (d3f4d3).
   `ckan_at` asks, beside the relation of the two compositions, the
   composition related to the other tube at `r'` where the tube's
   cofibration holds, and to the other base where `r = r'`; `cper_icom`
@@ -969,9 +969,11 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `∀z.α` holds, `com_glue` elsewhere), so the case at two Glue types
   relates it by `cglue`, as `NbeSplit.v`'s `cper_split` does for
   `tsplit`. Suggested split: (d3f4d3a) the incoherent composition at
-  the tube, (d3f4d3b) the premises of `cper_icom` for the aligned
-  composition's tube widened by `∀z.α`, (d3f4d3c) the case at two Glue
-  types off their cofibrations (`NbeKanGlue.v`).
+  the tube, landed 2026-10-23 (`NbeKanIcom.v`'s `cper_icom_tube`,
+  related to the other tube `g'` itself, which covers both boundary
+  conclusions of `ckan_at`), (d3f4d3b) the premises of `cper_icom` for
+  the aligned composition's tube widened by `∀z.α`, (d3f4d3c) the case
+  at two Glue types off their cofibrations (`NbeKanGlue.v`).
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the
