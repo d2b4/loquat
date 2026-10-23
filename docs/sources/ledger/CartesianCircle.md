@@ -189,3 +189,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanIcomW.v` | written | C2's `NbeKanIcomW.v` |
 | `CartesianCircle/NbeKanIcomX.v` | written | C2's `NbeKanIcomX.v` |
 | `CartesianCircle/NbeKanIcom.v` | written | C2's `NbeKanIcom.v` |
+| `CartesianCircle/NbeKanIcomAlign.v` | written | C2's `NbeKanIcomAlign.v` |
+| `CartesianCircle/NbeKanAlignTube.v` | written | C2's `NbeKanAlignTube.v` |
+| `CartesianCircle/NbeKanAlign.v` | written | C2's `NbeKanAlign.v` |
+| `CartesianCircle/NbeKanExt.v` | written | C2's `NbeKanExt.v` |
+| `CartesianCircle/NbeKanGlue.v` | written | C2's `NbeKanGlue.v`, with C2's `ModelComPath.v`'s `csubst_cshift` |

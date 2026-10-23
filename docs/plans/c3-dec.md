@@ -106,7 +106,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     and the predicate at Glue types (C2's (d3f4d3):
     `NbeKanIcomAlign.v`, `NbeKanAlignTube.v`, `NbeKanAlign.v`,
     `NbeKanExt.v`, `NbeKanGlue.v`, with C2's `ModelComPath.v`'s
-    `csubst_cshift` restated there); (d3f4) at every line, with
+    `csubst_cshift` restated there), landed; (d3f4) at every line, with
     the circle's case, and the rules of composition (C2's (d3f5),
     `NbeFiberEq.v` to `NbeSemCom.v`).
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
