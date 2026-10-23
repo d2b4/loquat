@@ -1421,3 +1421,41 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   under the binder (`TypeDecision.v`, audited). Next, (d6): gluing for
   soundness, neutrals carrying their types, which (d7) needs for the
   decider of term equality that `ty_eq_dec_of` takes.
+- 2026-10-23: finding, planning C2's Dec part (d6); it answers the
+  open question of the decision of 2026-10-23 on readback: a Glue
+  type's parts in a frozen `if` motive matter for soundness. With `x :
+  Bool → Bool` and `p : isEquiv (λz. z)` in the context and `i` free,
+  let `C(y) = Glue [i = 0 ↦ Bool, (λz. z, if y p p)] Bool`, `C'(y) =
+  Glue [i = 0 ↦ Bool, (λz. z, if (x true) p p)] Bool`, `b = glue
+  [i = 0 ↦ true] true`, `t = if_C (x true) b b` and `u = if_C' (x true)
+  b b`. Both have type `C(x true)`, and `unglue t` and `unglue u` read
+  back alike (the motives are read as `TGlue (ccanon (i = 0)) TBool
+  abort Bool`), but `E_if` asks for `C ≡ C'`, which `glue_eq_inv`
+  refutes, and no other rule relates them. Reading a motive's partial
+  type and equivalence at the faces, as (d5a) reads a `glue`'s part,
+  would need `cteq` to relate the equivalences as elements of their
+  types, which its Glue clause does not (it relates their functions
+  only), so that every law of `cteq` in (d3) and (d4) would change.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  finding above. Options: (a) strengthen `cteq`'s Glue clause and read
+  a motive's Glue parts at the faces, reworking the laws of (d3) and
+  (d4); (b) systems in types, the owner's under rule 4 (it changes C2's
+  syntax and every present cell); (c) state the decision of term
+  equality for plain terms, types and contexts, whose `if` motives have
+  no Glue type in their type structure (`Plain.v`), the Dec cell then
+  partial; (d) compare `if` motives by the decision of type equality
+  instead of syntactically, reworking readback and completeness.
+  Chosen: (c), which leaves (d1) to (d5) as they are, and which (a)
+  can lift later by removing the hypothesis. Kan composition writes no
+  `if`, so plain terms evaluate to plain neutrals. New split of (d6):
+  (d6a) plainness and its laws (`Plain.v`, landed 2026-10-23); (d6b)
+  the representatives of readings, terms whose placeholders erased are
+  the readback, and the uniqueness of plain normal and neutral
+  representatives up to judgmental equality (a neutral `unglue`'s
+  equivalence fixed by its argument's type, `glue_eq_inv`); (d6c) on,
+  the gluing after C1c's `Gluing*.v`, relating a term to a
+  representative of its reading. (d7) then decides equality of plain
+  terms, and `TypeDecision.v` takes a decider restricted to plain
+  terms. Cost of reversing: the hypotheses of plainness in (d6) and
+  (d7), cheap until (d7) states the cell. Decided under the
+  reversible-decision rule; the owner may overturn it.

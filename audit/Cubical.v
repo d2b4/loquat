@@ -731,6 +731,12 @@ Print Assumptions Loquat.CartesianGlue.TypeDecision.sigma_inj.
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_hyp_dec_of.
 
+From Loquat.CartesianGlue Require Plain.
+
+Print Assumptions Loquat.CartesianGlue.Plain.plain_dsubst_all.
+Print Assumptions Loquat.CartesianGlue.Plain.plain_ren_all.
+Print Assumptions Loquat.CartesianGlue.Plain.plain_subst_all.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
