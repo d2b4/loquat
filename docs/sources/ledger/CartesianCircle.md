@@ -180,3 +180,12 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanWtube.v` | written | C2's `NbeKanWtube.v` |
 | `CartesianCircle/NbeKanWhcom.v` | written | C2's `NbeKanWhcom.v` |
 | `CartesianCircle/NbeKanWeak.v` | written | C2's `NbeKanWeak.v` |
+| `CartesianCircle/NbeKanGlueUng.v` | written | C2's `NbeKanGlueUng.v` |
+| `CartesianCircle/NbeKanIcomPrem.v` | written | C2's `NbeKanIcomPrem.v` |
+| `CartesianCircle/NbeLineInstance.v` | written | C2's `NbeLineInstance.v` |
+| `CartesianCircle/NbeKanIcomB.v` | written | C2's `NbeKanIcomB.v` |
+| `CartesianCircle/NbeKanIcomTube.v` | written | C2's `NbeKanIcomTube.v` |
+| `CartesianCircle/NbeKanIcomFib.v` | written | C2's `NbeKanIcomFib.v` |
+| `CartesianCircle/NbeKanIcomW.v` | written | C2's `NbeKanIcomW.v` |
+| `CartesianCircle/NbeKanIcomX.v` | written | C2's `NbeKanIcomX.v` |
+| `CartesianCircle/NbeKanIcom.v` | written | C2's `NbeKanIcom.v` |

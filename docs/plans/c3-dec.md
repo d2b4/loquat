@@ -102,7 +102,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     composition (C2's (d3f4d1) to (d3f4d2): `NbeKanGlueUng.v`,
     `NbeKanIcomPrem.v`, `NbeLineInstance.v`, `NbeKanIcomB.v`,
     `NbeKanIcomTube.v`, `NbeKanIcomFib.v`, `NbeKanIcomW.v`,
-    `NbeKanIcomX.v`, `NbeKanIcom.v`); (d3f3c) the aligned composition
+    `NbeKanIcomX.v`, `NbeKanIcom.v`), landed, each C2's file unchanged; (d3f3c) the aligned composition
     and the predicate at Glue types (C2's (d3f4d3):
     `NbeKanIcomAlign.v`, `NbeKanAlignTube.v`, `NbeKanAlign.v`,
     `NbeKanExt.v`, `NbeKanGlue.v`, with C2's `ModelComPath.v`'s
