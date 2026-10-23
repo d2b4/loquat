@@ -17,6 +17,18 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on the open
+  question the backlog left to a review of section 7: whether C2's
+  `Model*.v` (route (i) of C2's Cons, parts (c1) to (c3c)), audited but
+  named by no cell since C2's Cons came by route (ii), are kept as a
+  start on canonicity or removed. Options: keep them; remove them.
+  Chosen: keep. Removing them would remove audited headline theorems,
+  which rule 4 leaves to the owner, and the Dec route already builds
+  on one of them (`NbeKanGlue.v` imports `ModelComPath.v` for its
+  `csubst_cshift`), so removal would also move that law. Reversing
+  costs one batch that moves `csubst_cshift` and deletes the rest, with the owner's consent; it
+  stays cheap while nothing else builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-23: owner decision, relayed by another session, on the size
   of the backlog. Decisions made under rule 3, and relayed owner
   decisions and requests that stand as rules, go in this file,

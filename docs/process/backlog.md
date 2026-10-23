@@ -146,8 +146,11 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: open question from C2's Norm: the parts of a normal Glue
   type and of a normal `glue` under the cofibration are left as given,
   since C2's types have no systems (`NormalForms.v`'s header); whether
-  normal forms should show them normal is open, and uniqueness of
-  normal forms is unproved.
+  Norm's normal forms should show them normal is open. C2's Dec does
+  not wait on it: it writes a `glue`'s part as a system of
+  representatives at the faces of its cofibration
+  (`Representatives.v`), and their uniqueness is part (d6b3) of
+  [`../plans/c2-dec.md`](../plans/c2-dec.md) (review of 2026-10-23).
 - 2026-10-22: the Cons and Norm certificates of the owner request of
   2026-10-22 on typed certificates for the map's columns (in
   [decisions.md](decisions.md), with the scope proposed) are left: Cons
@@ -169,7 +172,3 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-10-23: open question, left to a review of section 7: whether
-  C2's `Model*.v` (route (i) of C2's Cons, parts (c1) to (c3c)), which
-  stay audited but which no cell names since C2's Cons came by route
-  (ii), are kept as a start on canonicity or removed.
