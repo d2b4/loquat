@@ -696,7 +696,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   at every later stage (`NbeKanIcomW.v`), landed 2026-10-23, and
   (d3f4d2b2b) the fiber's extension, its premises read from `ic_hyps`
   and `cper_glue_to_fiber`, and the incoherent composition
-  (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  (`NbeKanIcom.v`), split 2026-10-23 into (d3f4d2b2b1) `glue_to_fiber`
+  of the tubes related at the fiber over `b'` at every later stage
+  where `α⟨r'/z⟩` and `β ∨ r = r'` hold, and the fiber's path equal to
+  the tube's `unglue` (`NbeKanIcomX.v`), landed 2026-10-23, and
+  (d3f4d2b2b2) the incoherent composition, by `cper_contr_extend` and
+  `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
   and the case at two Glue types off their cofibrations
   (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
