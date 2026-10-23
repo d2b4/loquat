@@ -15,7 +15,7 @@
     cofibration holds ([glued_ty_equiv]). Both are stated at a shape
     with the type's skeleton, which the closure of the gluing relation
     under judgmental equality asks (GluingConv.v). Reification of
-    types is left to a later part. Part (d6c3c) of C2's Dec
+    types is GluingReifyTy.v. Part (d6c3c) of C2's Dec
     (docs/plans/c2-dec.md).
 
     Source: Written here, following C1c's GluingReflection.v

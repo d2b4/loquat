@@ -810,6 +810,10 @@ Print Assumptions Loquat.CartesianGlue.GluingReflectionLaws.rglued_ty_bot.
 Print Assumptions Loquat.CartesianGlue.GluingReflection.glued_reflect_reify.
 Print Assumptions Loquat.CartesianGlue.GluingReflection.glued_reflect_var.
 
+From Loquat.CartesianGlue Require GluingReifyTy.
+
+Print Assumptions Loquat.CartesianGlue.GluingReifyTy.glued_reify_ty.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming

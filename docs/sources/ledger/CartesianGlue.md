@@ -231,6 +231,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/GluingTypeParts.v` | written | C1c's `GluingTypes.v`, its parts of glued types, with the cofibrations, base, part and equivalence of glued Glue types; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through it |
 | `CartesianGlue/GluingReflectionLaws.v` | written | C1c's `GluingReflection.v`, beside it: readings out of fuel glued at a glued type, and readback's cofibrations and systems at Glue types |
 | `CartesianGlue/GluingReflection.v` | written | C1c's `GluingReflection.v`, by the relation of `NfOf.v`, with clauses at Glue types; Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, p. 34), through it |
+| `CartesianGlue/GluingReifyTy.v` | written | C1c's `glue_reify_ty` in its `GluingReflection.v`, by the relation `nfty_of` of `NfOf.v`, for types free of Glue types |
 | `CartesianGlue/NfOf.v` | written | C1c's normal forms (`NormalForms.v`), here a relation to the terms they are normal forms of; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, for a Glue type's part as a partial normal form |
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |
