@@ -102,3 +102,11 @@ published version). No code is adapted.
 | `CartesianCircle/NbePerGlue.v` | written | C2's `NbePerGlue.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianCircle/NbePerLawsGlue.v` | written | C2's `NbePerLawsGlue.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerLaws.v` | written | C2's `NbePerLaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbeRegular.v` | written | C2's `NbeRegular.v` |
+| `CartesianCircle/NbeBoolLaws.v` | written | C2's `NbeBoolLaws.v` |
+| `CartesianCircle/NbeSimClo.v` | written | C2's `NbeSimClo.v` |
+| `CartesianCircle/NbeSimNe.v` | written | C2's `NbeSimNe.v` |
+| `CartesianCircle/NbeSimS1.v` | written | C3's `NbePer.v`, its `cs1`, and `Similarity.v` |
+| `CartesianCircle/NbeSimGlue.v` | written | C2's `NbeSimGlue.v` |
+| `CartesianCircle/NbeSim.v` | written | C2's `NbeSim.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbePerExt.v` | written | C2's `NbePerExt.v`; Abel, habilitation thesis, §4.4 (p. 46) |

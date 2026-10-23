@@ -992,6 +992,13 @@ From Loquat.CartesianCircle Require NbePerLaws.
 
 Print Assumptions Loquat.CartesianCircle.NbePerLaws.cteq_laws_hold.
 
+From Loquat.CartesianCircle Require NbeSim NbePerExt.
+
+Print Assumptions Loquat.CartesianCircle.NbeSim.cper_cteq_sim.
+Print Assumptions Loquat.CartesianCircle.NbePerExt.cper_cteq_ext.
+Print Assumptions Loquat.CartesianCircle.NbePerExt.cper_ext.
+Print Assumptions Loquat.CartesianCircle.NbePerExt.cteq_ext.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

@@ -160,7 +160,7 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: C4's Norm, parts (n3c) to (n4) left, each after the part
   of C3's Dec it restates (decision of 2026-10-23 on the order): plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
-- 2026-10-23: C3's Dec, parts (d1) to (d3b) landed, (d3c) to (d8)
+- 2026-10-23: C3's Dec, parts (d1) to (d3c1) landed, (d3c2) to (d8)
   left: plan in
   [`../plans/c3-dec.md`](../plans/c3-dec.md).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of

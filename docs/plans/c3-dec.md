@@ -46,7 +46,11 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   - (d3b) their PER laws, with `cs1`'s symmetry and transitivity by
     induction on it (`NbeS1Laws.v`, `NbeClaws.v`, `NbePerGlue.v`,
     `NbePerLawsGlue.v`, `NbePerLaws.v`), landed;
-  - (d3c) regularity, similarity, extensionality, the cofinal order,
+  - (d3c) split after C2's (d3c1) to (d3c3): (d3c1) regularity, the
+    laws at bool, similarity, with `cs1`'s invariance by induction on
+    it, and extensionality (`NbeRegular.v`, `NbeBoolLaws.v`,
+    `NbeSimClo.v`, `NbeSimNe.v`, `NbeSimS1.v`, `NbeSimGlue.v`,
+    `NbeSim.v`, `NbePerExt.v`), landed; (d3c2) the cofinal order,
     shifts and renaming;
   - (d3d) reflection, gluing, readback and definedness at every type,
     readback at the circle by induction on `cs1`;
