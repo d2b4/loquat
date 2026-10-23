@@ -698,3 +698,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Laws of validity used nowhere, in C2 and C3: `ckv_trans` and
+  `ckv_r` (`NbeValidSym.v`), `ckv_subst1` and `ckv_wk`
+  (`NbeValidSubst.v`) and `ckv_dsubst1` (`NbeValidForm.v`), which
+  C1c's fundamental lemma uses over its motive `ckv`; C2's motives
+  are `cv_ty` and `cv_tyeq` (`NbeFundMotive.v`), whose laws
+  (`cv_ty_subst1`, `cv_ty_wk`, `cv_ty_dsubst1`, `cv_tyeq_trans`) took
+  their place, and nothing in C2's complete Dec reads the five. Also
+  C3's `c0cof_seq` (`NbeKanS1Read.v`), used nowhere. Fixing it removes
+  about 55 lines from each system, so that C3's Dec parts (d4c) to
+  (d8) and C4's Dec, which copy C2's files, do not carry them, and
+  `NbeValidSym.v`'s header stops promising a transitivity that no
+  proof reads. The fix, one batch: delete the five lemmas from C2's
+  and C3's files and `c0cof_seq` from C3's, after a grep of every
+  cubical row for a use, and update the headers and the plan's words
+  "symmetry and transitivity" for (d4a); no headline statement
+  changes.
