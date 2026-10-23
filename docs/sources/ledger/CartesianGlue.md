@@ -220,8 +220,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeFundamental.v` | written | C1c's `NbeFundamental.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianGlue/NbeCompleteness.v` | written | C1c's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
 | `CartesianGlue/Consistency.v` | written | C1c's `ConsistencyNbe.v` |
-| `CartesianGlue/FaceDecision.v` | written | C1c's `FaceDecision.v`, the deciders taking one under no hypotheses; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
-| `CartesianGlue/TypeDecision.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianGlue/FaceDecision.v` | written | C1c's `FaceDecision.v`, the deciders taking one under no hypotheses, for plain terms and types; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianGlue/TypeDecision.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v`, for plain types |
 | `CartesianGlue/Inversion.v` | written | C1c's `Inversion.v`, with the rules of `glue` and `unglue` |
 | `CartesianGlue/Representatives.v` | written | C1c's systems of normal forms (`NormalForms.v`, `Domain.v`'s `rstuck`) and CartesianInterval's `Unifiers.v`; no source erases parts (Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, write them as partial normal forms) |
 | `CartesianGlue/Uniqueness.v` | written | none: C1c's readback writes typed normal forms, so needs no uniqueness up to erasure |

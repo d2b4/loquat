@@ -378,7 +378,7 @@ batch adapts code.
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
-| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | absent |
+| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | partial (decision of equality of plain terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; no checker) |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 | C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
@@ -458,17 +458,17 @@ batch adapts code.
   and typing is also its bidirectional fragment (`LibCert`'s
   `PropDeciders.v`, written 2026-10-22).
 - C2 follows the same paper (§2.11), ledger file `CartesianGlue.md`:
-  C1c's rules with those of Glue types, restated over its own terms.
-  It is one row, not split into sub-rows, since it adds one type
-  former to C1c (decided 2026-10-22 by the batch that wrote its
-  syntax). Its Spec has the paper's equation of `com` in Glue types
-  (pp. 448–449), its right side built in the paper's steps. Its
-  `unglue` carries the cofibration and the equivalence of its
-  argument's type, as Sterling and Angiuli's does implicitly, and asks
-  that equivalence be typed, so that Stab needs no presupposition
-  (decided 2026-10-22 by the batch that wrote Stab). Its Safe is for
-  Huber's typed weak-head reduction, with his rules for Glue (arXiv
-  1607.04156v2, §2, p. 3). Dec and Cons routes: decisions.md, 2026-10-22.
+  C1c's rules with those of Glue types over its own terms, as one row
+  (decided 2026-10-22 by the batch that wrote its syntax). Its Spec has
+  the paper's equation of `com` in Glue types (pp. 448–449), built in
+  the paper's steps. Its `unglue` carries the cofibration and the
+  equivalence of its argument's type, as Sterling and Angiuli's does
+  implicitly, and asks that equivalence be typed, so that Stab needs no
+  presupposition (decided 2026-10-22 by the batch that wrote Stab). Its
+  Safe is for Huber's typed weak-head reduction, with his rules for
+  Glue (arXiv 1607.04156v2, §2, p. 3). Dec and Cons routes:
+  decisions.md, 2026-10-22. Dec is partial: for plain terms, whose `if`
+  motives have no Glue type (decided 2026-10-23), and no checker yet.
 - C3 follows Sterling and Angiuli (arXiv 2101.11479v2, Fig. 2, p. 4),
   ledger file `CartesianCircle.md`: C2's rules with the circle's,
   restated over its own terms, as one row, since it adds one type
