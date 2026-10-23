@@ -991,4 +991,42 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   2026-10-23, and (u4d1b) the fundamental lemma, which gets each
   variable's hypothesis from `env` (its value reflects the variable at
   every stage) and each stuck `if`'s from its scrutinee's equation at
-  that stage.
+  that stage. (u4d1b) split again 2026-10-23 (entry below) into
+  (u4d1b1) presupposition and the semantic rules of types, paths and
+  codes (`Presupposition.v`, `CompPaths.v`, `CompRules.v`,
+  `CompCodes.v`), landed 2026-10-23, and (u4d1b2) the environments of
+  renamed contexts, `if` and variables by reflection, and the
+  fundamental lemma.
+- 2026-10-23: finding, C4-SNe, part (u4d1b) of the experiment
+  "Injectivity under a cubical universe", found building it. The
+  computability predicates are stated at the normal type (planned so
+  that closure under equal types needs no inversion), and that loses a
+  path type's syntactic line: at `T_papp`, the predicate of
+  `t : TPath A a0 a1` gives its application at the normal line, and
+  converting to `A⟨r/x⟩` needs `A` equal to the normal line, which is
+  the injectivity of path types, or soundness for `A`, which no
+  sub-derivation gives. `TE_El_path` meets the same need for the
+  injectivity of `cpath`, and presupposition (for `E_path_beta`'s right
+  side) for that of path types. Way out taken: carry, beside each
+  typed term's type, the predicates of the syntactic lines of its path
+  types (a recursion on the type's syntax), moved along a type
+  equality by induction on its derivation; this needs the premises of
+  `TE_El_path` to be those of `T_cpath`, and `E_path_beta` to take the
+  typing of the body, as C4's does. The point bears on the
+  experiment's verdict: injectivity is not needed, but the syntactic
+  structure of path types is carried by the induction, not read off
+  the model.
+- 2026-10-23: decision, C4-SNe, under the reversible-decision rule.
+  Options: (i) keep C4-SNe's rules and prove the injectivity of path
+  types and of `cpath` before soundness, which needs soundness; (ii)
+  restate `E_path_beta` with the typing of the body, as C4's
+  `Typing.v` does (a premise added), and `TE_El_path` with the
+  premises of `T_cpath` (an equivalent rule, by `cpath_inv`); (iii)
+  restate the predicates at the syntactic type, losing closure under
+  equal types without inversion. Chose (ii): it matches C4, whose
+  `E_path_beta` was restated for the same reason (entry of
+  2026-10-22), changes no landed theorem's statement, and costs two
+  rules. Reversing costs restoring the two rules and their uses in
+  `Fundamental.v`, `Presupposition.v` and `Examples.v`; it stops being
+  cheap once (u4d1b2) builds its induction on them. Decided under the
+  reversible-decision rule; the owner may overturn it.

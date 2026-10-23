@@ -112,8 +112,11 @@ Proof.
       | apply decode_req, H3].
   - (* TE_El_bool *) intros Gamma _ _ rho delta _; split; [| split]; intros sigma; exact I.
   - (* TE_El_path *)
-    intros Gamma a a0 a1 _ IH rho delta Hg.
-    split; [| split]; intros sigma; [apply rwf0_rwf, (IH _ _ Hg sigma) ..
+    intros Gamma a a0 a1 _ IHa _ IH0 _ IH1 rho delta Hg.
+    assert (IH : typed (fun _ => RTU) (eval (cpath a a0 a1) rho delta)).
+    { apply sem_cpath; [apply Hg | | apply IH0, Hg | apply IH1, Hg].
+      intros sigma r; apply (IHa _ _ (good_dshift _ _ _ sigma r Hg)). }
+    split; [| split]; intros sigma; [apply rwf0_rwf, (IH sigma) ..
       | apply rteq_refl].
   - (* E_refl *)
     intros Gamma t A _ IH rho delta Hg; split; [| split]; auto; intros; apply req_refl.
@@ -195,7 +198,7 @@ Proof.
         | apply IH2, Hg] | auto |].
     intros sigma; apply req_refl.
   - (* E_path_beta *)
-    intros Gamma A a0 a1 t r _ IHp rho delta Hg.
+    intros Gamma A a0 a1 t r _ IHp _ _ rho delta Hg.
     assert (E : forall sigma, req (eval (papp (plam t) r) rho delta sigma)
                   (eval (tm_dsubst1 r t) rho delta sigma))
       by (intros sigma; apply req_sym, eval_dsubst1, Hg).

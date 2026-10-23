@@ -15,12 +15,12 @@
     Cartesian cubical type theory, MSCS 31, 2021, §2.10 and §2.12.
 
     System: CartesianUniverses_SNe. Layer: specification.
-    Dependencies: CartesianUniverses_SNe.Stability, Stdlib.
+    Dependencies: CartesianUniverses_SNe.Presupposition, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses_SNe Require Export Stability.
+From Loquat.CartesianUniverses_SNe Require Export Presupposition.
 Import ListNotations.
 
 (** The code of the path type from [true] to [false] in [bool], along
@@ -39,7 +39,8 @@ Qed.
 Example El_cpath_tf Gamma :
   wf_ctx Gamma -> ty_eq Gamma (TEl cpath_tf) (TPath TBool ttrue tfalse).
 Proof.
-  intros HG; eapply TE_trans; [apply TE_El_path, cpath_tf_typed, HG |].
+  intros HG; destruct (cpath_inv _ _ _ _ _ (cpath_tf_typed _ HG)) as (Ha & H0 & H1).
+  eapply TE_trans; [apply TE_El_path; eassumption |].
   apply TE_path; cbn.
   - apply TE_El_bool, wf_ctx_dshift, HG.
   - apply E_refl; eapply T_conv; [apply T_true, HG | apply TE_sym, TE_El_bool, HG].
@@ -85,6 +86,6 @@ Example El_beta r :
 Proof.
   assert (Hp : has_ty [] (plam (cbool 0)) (TPath (TU 0) (cbool 0) (cbool 0))).
   { apply T_plam; cbn; [apply T_cbool, C_nil | apply E_refl, T_cbool, C_nil ..]. }
-  eapply TE_trans; [apply TE_El, (E_path_beta _ _ _ _ _ r Hp) |].
+  eapply TE_trans; [apply TE_El, (E_path_beta _ _ _ _ _ r Hp), T_cbool, C_nil |].
   apply TE_El_bool, C_nil.
 Qed.

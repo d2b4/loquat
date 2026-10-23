@@ -505,9 +505,12 @@ batch adapts code.
   and Cons are not part of the experiment. Its Dec has its completeness
   half, from which `bool`, path types and the universe are distinct
   type formers. Of its soundness half, the experiment's parts (u4b) to
-  (u4d), normal forms, the computability predicates and reflection are
-  present ((u4b) to (u4d1a)); the fundamental lemma (u4d1b) and
-  soundness with Dec (u4d2) are in the backlog.
+  (u4d), normal forms, the computability predicates, reflection and
+  the semantic rules of types, paths and codes are present ((u4b) to
+  (u4d1b1)); the fundamental lemma (u4d1b2) and soundness with Dec
+  (u4d2) are in the backlog. Its `E_path_beta` takes the typing of the
+  body, as C4's, and `TE_El_path` the premises of `T_cpath` (decided
+  2026-10-23, backlog).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
@@ -647,9 +650,11 @@ runs before the work that depends on it
   model in which codes decode by evaluation gives the distinctness of
   type formers with no argument over codes; injectivity up to
   judgmental equality waits on the soundness half, whose normal forms,
-  computability predicates and reflection are present ((u4b) to
-  (u4d1a)) and whose fundamental lemma and soundness ((u4d1b), (u4d2))
-  remain.
+  computability predicates, reflection and semantic rules are present
+  ((u4b) to (u4d1b1)) and whose fundamental lemma and soundness
+  ((u4d1b2), (u4d2)) remain. The predicates, stated at the normal type,
+  lose a path type's syntactic line, which the fundamental lemma must
+  carry by induction (backlog, 2026-10-23).
 
 ## Coherence defects
 

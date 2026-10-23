@@ -18,6 +18,7 @@ version). No code is adapted.
 | --- | --- | --- |
 | `CartesianUniverses_SNe/Typing.v` | written | The rules of C1b-SNe's `Typing.v`, and those of C4's `Typing.v` for one universe with codes of booleans and path types; Angiuli et al., MSCS 2021, §2.10, §2.12, §2.13 [1] |
 | `CartesianUniverses_SNe/Stability.v` | written | C1b-SNe's `Stability.v`, with C4's cases of the universe; Angiuli et al., MSCS 2021, §2.3, §2.6 |
+| `CartesianUniverses_SNe/Presupposition.v` | written | C4's `Presupposition.v`, for the fragment |
 | `CartesianUniverses_SNe/Examples.v` | written | The rules of `Typing.v`; Angiuli et al., MSCS 2021, §2.10, §2.12 |
 | `CartesianUniverses_SNe/Domain.v` | written | C1b's `Domain.v`; Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 [2] |
 | `CartesianUniverses_SNe/DomainLaws.v` | written | C1b's `ReadingLaws.v` and `StageLaws.v` |
@@ -36,6 +37,9 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/ComputabilityLaws.v` | written | Following `CartesianPaths_SNe/Computability.v` and `CartesianPaths_SNe/Reflection.v` (C1b-SNe): closure of the predicates under equal types and equal terms, and reification |
 | `CartesianUniverses_SNe/ReflectionLines.v` | written | No source: the line of a path type at a dimension, its stages, and the reflection hypothesis carried from a path to its lines |
 | `CartesianUniverses_SNe/Reflection.v` | written | Following `CartesianPaths_SNe/Reflection.v` (C1b-SNe): a term computable or reflecting a neutral at every stage, with a value well typed in the model, is computable |
+| `CartesianUniverses_SNe/CompPaths.v` | written | Following the path cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the predicates at path types, with a path type's syntactic line carried beside its normal one [4] |
+| `CartesianUniverses_SNe/CompRules.v` | written | Following the cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules of types and paths, over renamings into larger contexts |
+| `CartesianUniverses_SNe/CompCodes.v` | written | No source: the semantic rules of the codes of booleans and path types |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent
@@ -46,3 +50,9 @@ version). No code is adapted.
 3. Well-typed readings recur on the reading of the type, in two
    layers: the small types, with no universe, and the readings of the
    universe, which code small types.
+4. `E_path_beta` takes the typing of the body, as C4's does, and
+   `TE_El_path` the premises of `T_cpath` rather than its conclusion,
+   an equivalent rule; so presupposition and the soundness proof's
+   induction need no injectivity of path types or of codes (decided
+   2026-10-23, backlog). The predicates are stated at the normal type,
+   so the fundamental lemma carries a path type's syntactic line.

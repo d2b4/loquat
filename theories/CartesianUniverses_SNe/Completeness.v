@@ -33,14 +33,6 @@ Proof.
     + apply (proj2 (IH (fun n => xi (S n))) _ _ Hm).
 Qed.
 
-Lemma judg_wf_ctx :
-  (forall Gamma, wf_ctx Gamma -> wf_ctx Gamma) /\
-  (forall Gamma A, wf_ty Gamma A -> wf_ctx Gamma) /\
-  (forall Gamma t A, has_ty Gamma t A -> wf_ctx Gamma) /\
-  (forall Gamma A B, ty_eq Gamma A B -> wf_ctx Gamma) /\
-  (forall Gamma t u A, tm_eq Gamma t u A -> wf_ctx Gamma).
-Proof. apply judg_mut; intros; auto using C_nil, C_cons. Qed.
-
 (** * Completeness *)
 
 Lemma tm_eq_model Gamma t u A :

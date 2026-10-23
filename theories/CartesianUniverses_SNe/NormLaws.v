@@ -39,11 +39,11 @@ Qed.
 
 (** The line of an evaluated path type reads as the line evaluated in
     the context weakened by a dimension. *)
-Lemma tline_path Gamma A a0 a1 sigma :
-  rteq (tline (evalty (TPath A a0 a1) (env Gamma (fun n => n)) dvar) sigma)
-    (evalty A (env (dshift_ctx Gamma) (fun n => n)) dvar sigma).
+Lemma tline_path Gamma xi A a0 a1 sigma :
+  rteq (tline (evalty (TPath A a0 a1) (env Gamma xi) dvar) sigma)
+    (evalty A (env (dshift_ctx Gamma) xi) dvar sigma).
 Proof.
-  set (E := env Gamma (fun n => n)); set (E' := env (dshift_ctx Gamma) (fun n => n)).
+  set (E := env Gamma xi); set (E' := env (dshift_ctx Gamma) xi).
   unfold tline, rline; cbn [evalty].
   eapply rteq_trans;
     [apply (evalty_ext A _ (venv sigma (venv dshift E)) _ (dcomp sigma dvar));
@@ -57,11 +57,11 @@ Proof.
 Qed.
 
 (** Its instances at [0] and [1] read as the line's instances. *)
-Lemma tend_path r Gamma A a0 a1 sigma : r = d0 \/ r = d1 ->
-  rteq (tend r (evalty (TPath A a0 a1) (env Gamma (fun n => n)) dvar) sigma)
-    (evalty (ty_dsubst1 r A) (env Gamma (fun n => n)) dvar sigma).
+Lemma tend_path r Gamma xi A a0 a1 sigma : r = d0 \/ r = d1 ->
+  rteq (tend r (evalty (TPath A a0 a1) (env Gamma xi) dvar) sigma)
+    (evalty (ty_dsubst1 r A) (env Gamma xi) dvar sigma).
 Proof.
-  intros Hr; set (E := env Gamma (fun n => n)).
+  intros Hr; set (E := env Gamma xi).
   unfold tend, rline; cbn [evalty].
   apply rteq_sym.
   eapply rteq_trans; [apply (evalty_dsubst A E dvar (dscons r dvar) (env_ext _ _)); apply seq_refl |].
@@ -129,11 +129,11 @@ Qed.
 (** The line of the value of a term reads as the value of its
     application to the fresh dimension, in the context weakened by a
     dimension. *)
-Lemma vline_path Gamma t sigma :
-  req (vline (eval t (env Gamma (fun n => n)) dvar) sigma)
-    (eval (papp (tm_dshift t) (dvar 0)) (env (dshift_ctx Gamma) (fun n => n)) dvar sigma).
+Lemma vline_path Gamma xi t sigma :
+  req (vline (eval t (env Gamma xi) dvar) sigma)
+    (eval (papp (tm_dshift t) (dvar 0)) (env (dshift_ctx Gamma) xi) dvar sigma).
 Proof.
-  set (E := env Gamma (fun n => n)); set (E' := env (dshift_ctx Gamma) (fun n => n)).
+  set (E := env Gamma xi); set (E' := env (dshift_ctx Gamma) xi).
   unfold vline; cbn [eval]; apply rapp_req, req_sym.
   eapply req_trans; [apply (eval_dsubst t E' dvar dshift (env_ext _ _)); apply seq_refl |].
   eapply req_trans;

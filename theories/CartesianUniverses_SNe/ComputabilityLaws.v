@@ -45,17 +45,6 @@ Qed.
 
 (** The application of a term of a path type to the fresh dimension, in
     the context weakened by a dimension. *)
-Lemma line_shift B : ty_dsubst1 (dvar 0) (ty_dsubst (dup dshift) B) = B.
-Proof. now rewrite ty_dsubst1_dup, ty_dsubst_dscons_shift. Qed.
-
-Lemma has_ty_line Gamma t B b0 b1 :
-  has_ty Gamma t (TPath B b0 b1) ->
-  has_ty (dshift_ctx Gamma) (papp (tm_dshift t) (dvar 0)) B.
-Proof.
-  intros H; rewrite <- (line_shift B).
-  exact (T_papp _ _ _ _ _ _ (has_ty_dsubst dshift _ _ _ H)).
-Qed.
-
 Lemma tm_eq_line Gamma t t' B b0 b1 :
   tm_eq Gamma t t' (TPath B b0 b1) ->
   tm_eq (dshift_ctx Gamma) (papp (tm_dshift t) (dvar 0)) (papp (tm_dshift t') (dvar 0)) B.

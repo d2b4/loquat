@@ -10,10 +10,15 @@
     Source: Written here, following the rules of
     CartesianPaths_SNe.Typing (C1b-SNe) for booleans and paths, and
     those of CartesianUniverses.Typing (C4) for the universe, its codes
-    and their decoding, which follow Angiuli, Brunerie, Coquand, Harper,
-    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
-    type theory, MSCS 31, 2021, §2.10 (path types), §2.12 (universes)
-    and §2.13 (booleans). Departures from C4:
+    and their decoding, and for [E_path_beta], which takes the typing of
+    the body, as C4's does, so that presupposition (Presupposition.v)
+    needs no injectivity of path types, and for [TE_El_path], which
+    takes the premises of [T_cpath] rather than its conclusion, an
+    equivalent rule (Presupposition.v's [cpath_inv]) whose premises
+    the soundness proof's induction reaches; these follow Angiuli, Brunerie,
+    Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
+    Cartesian cubical type theory, MSCS 31, 2021, §2.10 (path types),
+    §2.12 (universes) and §2.13 (booleans). Departures from C4:
     - As in C1b-SNe, judgments have no context of cofibrations, [if] is
       non-dependent and congruence of path application asks for the
       same dimension term on both sides.
@@ -87,7 +92,9 @@ with ty_eq : list ty -> ty -> ty -> Prop :=
     tm_eq Gamma a a' (TU 0) -> ty_eq Gamma (TEl a) (TEl a')
 | TE_El_bool Gamma : wf_ctx Gamma -> ty_eq Gamma (TEl (cbool 0)) TBool
 | TE_El_path Gamma a a0 a1 :
-    has_ty Gamma (cpath a a0 a1) (TU 0) ->
+    has_ty (dshift_ctx Gamma) a (TU 0) ->
+    has_ty Gamma a0 (TEl (tm_dsubst1 d0 a)) ->
+    has_ty Gamma a1 (TEl (tm_dsubst1 d1 a)) ->
     ty_eq Gamma (TEl (cpath a a0 a1)) (TPath (TEl a) a0 a1)
 
 with tm_eq : list ty -> tm -> tm -> ty -> Prop :=
@@ -125,6 +132,7 @@ with tm_eq : list ty -> tm -> tm -> ty -> Prop :=
 (* Paths *)
 | E_path_beta Gamma A a0 a1 t r :
     has_ty Gamma (plam t) (TPath A a0 a1) ->
+    has_ty (dshift_ctx Gamma) t A ->
     tm_eq Gamma (papp (plam t) r) (tm_dsubst1 r t) (ty_dsubst1 r A)
 | E_path_eta Gamma A a0 a1 t :
     has_ty Gamma t (TPath A a0 a1) ->

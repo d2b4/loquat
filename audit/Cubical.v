@@ -759,10 +759,11 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
-From Loquat.CartesianUniverses_SNe Require Stability Fundamental Completeness.
+From Loquat.CartesianUniverses_SNe Require Stability Presupposition Fundamental Completeness.
 
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
+Print Assumptions Loquat.CartesianUniverses_SNe.Presupposition.presup.
 Print Assumptions Loquat.CartesianUniverses_SNe.Fundamental.fundamental_model.
 Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.completeness.
 Print Assumptions Loquat.CartesianUniverses_SNe.Completeness.completeness_ty.
