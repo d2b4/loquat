@@ -508,8 +508,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   its readings (`Fuel.v`), landed 2026-10-22; (u4b) the normal forms of
   path types, the universe and decodings in terms of their parts
   (`NormLaws.v`, `NormDecode.v`), landed 2026-10-23 after the revival;
-  (u4c) computability predicates by recursion on the
-  reading of the type, at its normal type (`Computability.v`); (u4d)
+  (u4c) computability predicates by levels, indexed by the reading of
+  the type and stated at its normal type (`Computability.v`,
+  `ComputabilityLaws.v`), landed 2026-10-23; (u4d)
   their fundamental lemma, soundness, Norm, Dec and injectivity
   (`Soundness.v`, `Decision.v`), not built when the experiment stopped
   at its budget after (u4a) (entry below), and revived 2026-10-23; (u5) the note, landed
@@ -971,3 +972,18 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the tube, (d3f4d3b) the premises of `cper_icom` for the aligned
   composition's tube widened by `∀z.α`, (d3f4d3c) the case at two Glue
   types off their cofibrations (`NbeKanGlue.v`).
+- 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
+  under a cubical universe", found building (u4c). Reflection of a
+  neutral cannot ask that its value be a reflection at every stage: the
+  line of a neutral path reads as an endpoint where its dimension is
+  `0` or `1`, and a stuck `if` reads as a branch where its scrutinee
+  becomes `true`. So it asks, at each stage, either the predicate's
+  stage there or a reflection of a neutral equal to the term, together
+  with the model's typing of the value (`Model.v`'s `typed`), whose
+  `rtyped` at a path type makes the value's endpoints the type's, and
+  `Computability.v`'s `stable`, which keeps a path type a path type at
+  later stages. The fundamental lemma gets `stable` for a decoding
+  from its code's equation at the universe and the model of
+  `Completeness.v` (`tm_eq_model`). Suggested split: (u4d1) reflection
+  and the fundamental lemma; (u4d2) soundness, Dec and injectivity of
+  path types and of decodings.

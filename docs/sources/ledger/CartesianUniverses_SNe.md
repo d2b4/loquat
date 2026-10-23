@@ -31,6 +31,8 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/Fuel.v` | written | No source: the fuel of `Domain.v`'s readback suffices, by a relation of readings along renamings of dimension variables |
 | `CartesianUniverses_SNe/NormLaws.v` | written | No source: the normal forms of `Evaluation.v`'s normalization function at `bool`, the universe and path types, and of terms of path types, in terms of their parts |
 | `CartesianUniverses_SNe/NormDecode.v` | written | No source: the normal type of a decoding is the decoding of its code's normal form, on readings whose codes never decode to the universe |
+| `CartesianUniverses_SNe/Computability.v` | written | Following `CartesianPaths_SNe/Computability.v` (C1b-SNe): computability predicates by levels, Kripke over substitutions of dimensions, stated at the normal type read back from the type's reading |
+| `CartesianUniverses_SNe/ComputabilityLaws.v` | written | Following `CartesianPaths_SNe/Computability.v` and `CartesianPaths_SNe/Reflection.v` (C1b-SNe): closure of the predicates under equal types and equal terms, and reification |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent
