@@ -17,6 +17,24 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on the
+  clause at Glue types of C2's glued validity of a line ([gkv],
+  `GluingValid.v`, part (d6c6c) of [c2-dec.md](../plans/c2-dec.md)),
+  which C1c's validity lacks. Options: (i) ask that `T` be valid under
+  the cofibration, `B` valid, and the equivalence's instances glued
+  under the cofibration; (ii) ask only that `T` and `B` be valid,
+  leaving the equivalence to the rule of `com` at a Glue line;
+  (iii) split by whether the cofibration holds at the stage, as C2's
+  `ckv` (`NbeKanValid.v`) does. Chosen: (i), since `com_glue`, which
+  `E_com_glue` unfolds to, applies the equivalence and composes at `T`
+  and `B`, and the clause keeps the shape of the endpoints' clause, whose
+  proofs serve for it; (iii) is not needed here, since the gluing
+  relation itself splits a Glue type by whether its cofibration holds
+  at the stage (`Gluing.v`).
+  Reversing costs `GluingValid.v`'s Glue cases and what (d6c7) and
+  (d6c8) build on it; it stays cheap until (d6c7) proves the rule at a
+  Glue line. Decided under the reversible-decision rule; the owner may
+  overturn it.
 - 2026-10-23: decision under the reversible-decision rule, "normal
   forms as a relation", on how C2's soundness (part (d6c3c) of
   [c2-dec.md](../plans/c2-dec.md)) states reification. Planning

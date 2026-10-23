@@ -869,6 +869,12 @@ From Loquat.CartesianGlue Require GluingComBool.
 Print Assumptions Loquat.CartesianGlue.GluingComBool.rglued_com_bool.
 Print Assumptions Loquat.CartesianGlue.GluingComBool.glued_T_com_bool.
 
+From Loquat.CartesianGlue Require GluingValid.
+
+Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_ext.
+Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_kripke.
+Print Assumptions Loquat.CartesianGlue.GluingValid.gkv_inst.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
