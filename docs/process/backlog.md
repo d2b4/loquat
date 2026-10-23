@@ -1243,3 +1243,26 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   from the relaying session. Reversing it costs one line of the map;
   it stops being cheap once the experiment starts. Decided under the
   reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, revising
+  the decision of the same day on the motive of an equality of types
+  in C2's fundamental lemma, found building (d4b). Option (a), the
+  closure of `ckv` under absurd hypotheses and splits, fails at
+  `TE_glue`: its `T` parts are equal under `a :: φ`, where the closure
+  may hold only by a split, and `ckv`'s clause at two Glue types asks
+  `ckv` itself of them under `a :: φ`, which a split there does not
+  give. `TE_path` asks the same of its line under a shifted context.
+  Chosen now: option (b), the semantic equality at every substitution
+  of dimensions with the Kan predicate of the pair at every
+  substitution (`ckanv`, `NbeKanLineEq.v`), whose transitivity across
+  semantically equal types, symmetry, splits by the line's generic
+  point and absurd case are proved there. Glue congruence reads the
+  predicate from the parts' semantic equalities and their Kan
+  predicates (`NbeKanLineGlueOff.v`'s case off the cofibration), and
+  `ckv` stays the motive of a well-formed type. Revised plan of (d4):
+  (d4c) the Kan predicate of a pair at each type former, from its
+  parts' predicates, and at `TE_glue_face`; (d4d) `E_com` and
+  `E_com_glue` from the pair's predicate; (d4e) the motives; (d4f)
+  the fundamental lemma; (d4g) completeness. Cost of reversing: the
+  motive of `ty_eq`; it stops being cheap once (d4f) builds on it.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
