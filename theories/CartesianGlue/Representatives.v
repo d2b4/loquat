@@ -9,12 +9,17 @@
     would lose a part, and each system it carries, a [glue]'s part or a
     stuck composition's tube, has at each face of its cofibration a
     representative fixed by the face's unifier, as readback reads it
-    there. Part (d6b2) of C2's Dec (docs/plans/c2-dec.md): the gluing
-    of (d6c) relates a term to a representative of its reading, and
-    (d6b3) proves two representatives of one reading equal; the last
-    two lemmas here give, for one face, each entry typed at the face's
-    instance, and two systems equal when their entries are equal
-    there.
+    there. Part (d6b2) of C2's Dec (docs/plans/c2-dec.md), where the
+    gluing of (d6c) was to relate a term to a representative of its
+    reading, and (d6b3) proves two representatives of one reading equal
+    (Uniqueness.v); the last two lemmas here give, for one face, each
+    entry typed at the face's instance, and two systems equal when
+    their entries are equal there. Since part (d6b4) the gluing relates
+    a term to a normal form (NfOf.v) instead, and of this file only the
+    laws of systems ([sys_ok], [sys_ok_glue], [sys_ok_tube],
+    [eqc_disj], [face_mgu_inst]) are on its route (SysFaces.v,
+    NfOfUnique.v, GluingReflection.v); the rest is kept, audited
+    (decisions.md, 2026-10-23, "normal forms as a relation").
 
     Source: Written here, after C1c's systems of normal forms
     (CartesianPiSigma's NormalForms.v and Domain.v's [rstuck]) and

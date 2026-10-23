@@ -9,9 +9,14 @@
     hold ([glue_eq_inv]); a system's entries are equal at the instance
     of each face, where they are typed under no hypotheses
     ([split_entry_ty], [split_eq]). Part (d6b3) of C2's Dec
-    (docs/plans/c2-dec.md): the decision of (d7) compares readings,
-    and gluing (d6c) relates each term to a representative of its
-    reading.
+    (docs/plans/c2-dec.md), where the decision of (d7), which compares
+    readings, was to rest on a gluing (d6c) relating each term to a
+    representative of its reading. Since part (d6b4) the gluing relates
+    a term to a normal form (NfOf.v), unique by NfOfUnique.v, and of
+    this file only the first three lemmas ([in_ctx_fun], [disj_inj],
+    [ty_eq_subst1_both]) are on its route; the uniqueness of
+    representatives is kept, audited (decisions.md, 2026-10-23,
+    "normal forms as a relation").
 
     Source: Written here. C1c's readback writes typed normal forms
     (CartesianPiSigma's NormalForms.v), so no uniqueness up to erasure

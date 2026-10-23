@@ -696,18 +696,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- The headers of C2's `Representatives.v` and `Uniqueness.v` still say
-  that the gluing of part (d6c) relates a term to a representative of
-  its reading and that (d7) compares representatives; since part
-  (d6b4) the gluing relates a term to a normal form (`NfOf.v`), unique
-  by `NfOfUnique.v`, and of the two files only the laws of systems
-  (`sys_ok`, `sys_ok_glue`, `sys_ok_tube`, `eqc_disj`,
-  `face_mgu_inst`) and `Uniqueness.v`'s `in_ctx_fun`, `disj_inj` and
-  `ty_eq_subst1_both` are on the route (`SysFaces.v`, `NfOfUnique.v`,
-  `GluingReflection.v`). Fixing it keeps a reader of the route, and
-  parts (d6c6) to (d8) of C2's Dec, from building on the
-  representatives; nothing builds on the headers. The fix: rewrite the
-  two headers to say what of each file is on the route and that the
-  rest is kept, audited (as `GluingRenaming.v`'s header says of
-  `rep_ren_all`), in one batch; no statement changes.
