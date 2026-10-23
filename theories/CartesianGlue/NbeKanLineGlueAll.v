@@ -9,7 +9,7 @@
     (NbeKanIcomKan.v) gives from the predicates at [B], at the constant
     lines at [B⟨r'/z⟩] and [T⟨r'/z⟩] (NbeKanLineConst.v), and the types
     at [r'] equal at every pair of environments reached, read from the
-    line's validity at the stages of those pairs.
+    parts' semantic equalities at the stages of those pairs.
 
     Source: Written here, following C1c's NbeKanLineAll.v
     (CartesianPiSigma), for the Glue types of Angiuli, Brunerie,
@@ -142,10 +142,10 @@ Proof. apply line_reach, kreach_shift, kreach_refl. Qed.
 (** * The incoherent composition along a valid line *)
 
 (** The premises of the incoherent composition for the widened tube
-    hold along a line whose [T] and [B] are valid at every
+    hold along a line whose [T] and [B] are equal and Kan at every
     substitution of dimensions. *)
 Theorem ic_kan_line a T f B a' T' f' B' :
-  ckv (a :: phi) Gamma T T' -> ckv phi Gamma B B' ->
+  csem_ty_eq (a :: phi) Gamma T T' -> csem_ty_eq phi Gamma B B' ->
   (forall zeta, ckan_line (map (csubst zeta) (a :: phi)) (dctx zeta Gamma) (ty_dsubst zeta T)
      (ty_dsubst zeta T')) ->
   (forall zeta, ckan_line (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta B)
@@ -184,12 +184,12 @@ Proof.
   - intros E1 E1' D1 K Ha; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
     destruct (line_reach_point _ _ _ (dsubst D1 r') K) as (Hs1 & Ht1).
     apply (cteq_point (a :: phi) Gamma _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
-      (ckv_eq _ _ _ _ HT)); [| exact Ht1].
+      HT); [| exact Ht1].
     exact (Instances.sat_cons _ _ _ Hs1 (InstanceLaws.sat_entails_nil _ _ (sat_point _ _ _ Ha))).
   - intros E1 E1' D1 K; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
     destruct (line_reach_point _ _ _ (dsubst D1 r') K) as (Hs1 & Ht1).
     exact (cteq_point phi Gamma _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
-      (ckv_eq _ _ _ _ HB) Hs1 Ht1).
+      HB Hs1 Ht1).
 Qed.
 
 End Reach.
@@ -220,8 +220,9 @@ Proof.
         SyntaxLaws.ty_dsubst_id in Hf; exact Hf.
     + exact (ckan_line_dvar _ _ _ _ KT).
     + exact (KT (dup dshift)).
-    + exact (ic_kan_line _ _ _ _ _ _ _ G G' Hs Ht _ _ _ _ _ _ _ _ HT HB KT KB).
+    + exact (ic_kan_line _ _ _ _ _ _ _ G G' Hs Ht _ _ _ _ _ _ _ _ (ckv_eq _ _ _ _ HT) (ckv_eq _ _ _ _ HB)
+        KT KB).
     + intros s _; destruct (line_shift _ _ _ _ _ _ _ G G' Hs Ht s) as (Hs1 & Ht1).
       exact (ic_kan_line _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') Hs1 Ht1
-        _ _ _ _ _ _ _ _ HT HB KT KB).
+        _ _ _ _ _ _ _ _ (ckv_eq _ _ _ _ HT) (ckv_eq _ _ _ _ HB) KT KB).
 Qed.

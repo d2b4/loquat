@@ -1266,3 +1266,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   motive of `ty_eq`; it stops being cheap once (d4f) builds on it.
   Decided under the reversible-decision rule; the owner may overturn
   it.
+- 2026-10-23: C2's Dec part (d4c) landed: the Kan predicate of a pair
+  at every substitution of dimensions (`ckanv`) at booleans, Π, Σ, path
+  types, a Glue type on its cofibration on either side, and two Glue
+  types with equivalent cofibrations (`NbeKanLineCong.v`).
+  `ic_kan_line` now takes its parts' semantic equalities. Next, (d4d):
+  `E_com` and `E_com_glue` from the pair's predicate.
