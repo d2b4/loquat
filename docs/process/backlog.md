@@ -670,7 +670,16 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   incoherent and aligned compositions and the case at two Glue types
   off their cofibrations (`NbeKanGlue.v`, after `OpenKanGlue.v`), with
   the equivalences related at `equiv T B` where the cofibration holds
-  as a hypothesis (finding below), and
+  as a hypothesis (finding below), split 2026-10-22 into (d3f4d1) the
+  `unglue`s of related elements of two Glue closures related at `B`,
+  at a stage where the cofibrations agree, and of two tubes along two
+  Glue lines (`NbeKanGlueUng.v`), landed 2026-10-22, taking the
+  cofibrations' agreement at each point of the line as a hypothesis
+  beside the equivalences' relation, (d3f4d2) the composition in `B`
+  of the `unglue`s, the fiber's extension and the incoherent
+  composition (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  and the case at two Glue types off their cofibrations
+  (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
   (`NbeKanLineAll.v`, `NbeSemCom.v`, `NbeSemComTypes.v`), with C1c's
   `ckv` and `ckv_l` from its `NbeKanLine.v`; (d4) its fundamental
@@ -841,3 +850,26 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `cregs` tactic leaves `creg (capp _ _)` and `creg (cpapp _ _)` of
   evaluations unsolved, without failing; give `creg_app`, `creg_papp`
   and `creg_eval` explicitly.
+- 2026-10-22: decision for C2's Dec part (d3f4d1). Where a Glue line's
+  cofibration holds at a point, `cteq` reads the right side by its
+  head, so a right Glue type off its cofibration there could be
+  related to the left `T`, and the two `unglue`s are then not read by
+  the same clause. Options: (a) take the agreement of the two
+  cofibrations at each point of the line as a hypothesis, beside the
+  equivalences' relation at `equiv T B` (finding above), for (d3f5) to
+  supply with it; (b) derive it from `cteq` by cases on the right
+  side's head. Chosen: (a), since (d3f5) must supply the equivalences'
+  relation at the same points and (b) needs a case analysis that (a)
+  defers. Reversing it costs the hypothesis's uses in
+  `NbeKanGlueUng.v` and the parts after it; cheap until (d4) builds on
+  (d3f5). Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-10-22: pitfall. Destructing a `cper` or `cteq` hypothesis at a
+  type former in C2 (`destruct H as (_ & _ & P & _)` at `TSigma`)
+  unfolds the mutual fixpoint into the hypotheses, and every later
+  goal display prints it (tens of kilobytes per MCP reply); use the
+  projections that exist (`cper_sigma_fst`, `cper_glue_on`,
+  `cper_glue_off`, `cteq_glue_off`) instead. Relations moved between a
+  stage and its later stages are in `NbeLineStage.v`
+  (`cper_dshift_later`, `cper_unshift`, `cper_l_wpath0`,
+  `comp_eq_eval2`) and `NbeKanWhcom.v` (`wt_hyps_shift`).
