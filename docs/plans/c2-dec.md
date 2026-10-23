@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a) and (d6b) have landed: the domain,
+(d1) to (d5), (d6a), (d6b) and (d6c1) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -30,11 +30,35 @@ judgmental equality (`Uniqueness.v`, (d6b3)).
 
 ## Parts left
 
-- (d6c) on: gluing for soundness, after C1c's `Gluing*.v`, relating a
-  term to a representative of its reading, neutrals carrying their
-  types. Soundness relates `glue a` to `glue (ccanon a)` by
-  `faces_sound` and `faces_cover` (decision of 2026-10-22 on how
-  readback writes a Glue type's cofibration).
+- (d6c) Gluing for soundness, after C1c's `Gluing*.v` and in the order
+  of its commits, relating a term to a representative of its reading,
+  neutrals carrying their types. Soundness relates `glue a` to
+  `glue (ccanon a)` by `faces_sound` and `faces_cover` (decision of
+  2026-10-22 on how readback writes a Glue type's cofibration). Split:
+  - (d6c1) the relation (`Gluing.v`), landed: at `bool` through a
+    representative, at a Glue type by the type at the stage, as its
+    `T` on its cofibration and by its `unglue` at `B` off it;
+  - (d6c2) closure under judgmental equality and conversion (C1c's
+    `GluingConv.v`);
+  - (d6c3) renaming, glued types, reflection and reification (C1c's
+    `GluingRenaming.v`, `GluingTypes.v`, `GluingReflection.v`); off a
+    Glue type's cofibration, reification by `E_glue_eta` and, under
+    the cofibration, `FaceDecision.v` from the gluing at the faces'
+    stages, the system's entries fixed by the faces' unifiers;
+  - (d6c4) glued environments and judgments, and the rules of
+    variables, `bool`, conversion, Π and Σ (C1c's `GluingSemantic.v`,
+    `GluingPiSigma.v`);
+  - (d6c5) the rules of paths, splits, `abort`, `if`, `glue` and
+    `unglue` (C1c's `GluingPaths.v`, `GluingCof.v`, `GluingIf.v`);
+  - (d6c6) glued substitutions, `com` at `bool`, similarity and the
+    validity of a line (C1c's `GluingEnv.v`, `GluingComBool.v`,
+    `GluingSim.v`, `GluingValid.v`);
+  - (d6c7) `com` at path, Π, Σ and Glue lines (C1c's
+    `GluingComPath.v`, `GluingComPi.v`, `GluingComSigma.v`, and
+    `E_com_glue`);
+  - (d6c8) the glued fundamental lemma, for plain terms, and
+    soundness: each plain term equal to a representative of its
+    reading (C1c's `GluingFundamental.v`).
 - (d7) The decision of equality of plain terms, after C1c's
   `Decision.v` and `FaceDecision.v`; `TypeDecision.v`'s `ty_eq_dec_of`
   then takes a decider restricted to plain terms. The Dec cell is then

@@ -17,6 +17,23 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on how the
+  gluing for C2's soundness (part (d6c1), `Gluing.v`) treats Glue
+  types. Options: (i) a clause by the type at the stage, as its `T`
+  where its cofibration holds and by its `unglue` at `B` elsewhere,
+  the parts left to the later stages where the cofibration holds, by
+  recursion on shapes whose cofibrations are ignored; (ii) a clause
+  that also glues the parts at every later stage on the cofibration,
+  as `cper` in `NbePer.v` asks of them; (iii) recursion on a depth
+  instead of shapes, matching on the type's head. Chosen: (i), since a
+  value glued at every stage already carries the parts at those
+  stages, which reification reads, and it keeps C1c's shapes and
+  proofs. Its cost: the relation's shape and the type's may differ by
+  Glue types whose cofibrations hold, so (d6c2)'s conversion takes a
+  shape on each side, matching its type's skeleton, by induction on
+  their sizes. Reversing costs (d6c1) and what builds on it; it stays
+  cheap until (d6c3)'s reification builds on the clause. Decided under
+  the reversible-decision rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on the open
   question the backlog left to a review of section 7: whether C2's
   `Model*.v` (route (i) of C2's Cons, parts (c1) to (c3c)), audited but

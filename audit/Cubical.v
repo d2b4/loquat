@@ -749,6 +749,14 @@ Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_ne_unique.
 Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_nf_unique.
 Print Assumptions Loquat.CartesianGlue.Uniqueness.rep_ty_unique.
 
+From Loquat.CartesianGlue Require Gluing.
+
+Print Assumptions Loquat.CartesianGlue.Gluing.rglued_skel.
+Print Assumptions Loquat.CartesianGlue.Gluing.rglued_le.
+Print Assumptions Loquat.CartesianGlue.Gluing.glued_dsubst.
+Print Assumptions Loquat.CartesianGlue.Gluing.rglued_bot.
+Print Assumptions Loquat.CartesianGlue.Gluing.glued_bot.
+
 From Loquat.CartesianGlue Require TypeDecision.
 
 Print Assumptions Loquat.CartesianGlue.TypeDecision.ty_eq_dec_of.
