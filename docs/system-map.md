@@ -652,3 +652,34 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C2's `Normalization.v` and `NormalTrees.v` (`theories/CartesianGlue/`,
+  added by 24cf3a4) have no row in `docs/sources/ledger/CartesianGlue.md`,
+  which `AGENTS.md` asks of every `.v` file; they are the only files
+  under `theories/` without one. `scripts/check_standards.py` does not
+  compare the files with the ledger, so a missing row passes
+  `make verify`. Fixing it makes the ledger a complete record of where
+  each file came from, which reviews and the license gate read; nothing
+  builds on the rows, so waiting costs only more files that may be
+  missed. The fix: add the two rows, citing what the files' headers
+  cite, and add to `check_standards.py` a check that each `.v` file
+  under `theories/` is named in some file under `docs/sources/ledger/`,
+  in one batch.
+- C4's Norm is recorded as waiting on the owner: the backlog's "design
+  question for C4's Norm part (n3b)" (2026-10-22) says (n3b) and the
+  parts after it wait on the owner's answer, and the C4 row's notes say
+  "Norm awaits the owner". The owner's decision of 2026-10-22,
+  "Evidence first, and decide what can be undone"
+  (`docs/process/selecting-work.md`), leaves a reversible question,
+  such as a proof technique, to the batch, and (n3b)'s options change
+  no present cell (option (i) changes (n3a)'s neutral forms, which
+  belong to the absent Norm); the experiment "Injectivity under a
+  cubical universe", which was to inform it, stopped inconclusive with
+  a design for its unbuilt parts. So C4's Norm is not blocked, and the
+  selection rules skip a startable cell. Fixing it lets C4's Norm,
+  then its Dec and Cons, proceed; C4 is section 7's last row, after C2
+  and C3, so waiting costs nothing before C3 is finished but leaves the
+  record wrong. The fix: decide (n3b)'s design under rule 3, with a
+  dated backlog line giving the options, the choice, why, and what
+  reversing it costs, and correct the row's note, in one batch.
+
