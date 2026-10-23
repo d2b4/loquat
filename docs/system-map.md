@@ -664,3 +664,41 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C2's environments reached by renamings and later stages (`kreach`)
+  have their lemmas in three files of `theories/CartesianGlue/`:
+  `NbeContrEq.v` (`kreach`, `kreach_trans`, `kreach_ren1`),
+  `NbeEquivContr.v` (`kreach_reg`, `kreach_r`, `kreach_cper_eval`) and
+  `NbeKanIcomContr.v` (`kreach_sat`, `kreach_swap`), and
+  `NbeEquivContr.v` is past the line guideline (271 lines), has no
+  counterpart in C1c, and splits by subject at the heading "Along the
+  environments reached". Fixing it puts one notion in one file before
+  (d3f5c2) to (d3f5g) use it further; what builds on it is those three
+  files, whose imports change. The fix: move the seven lemmas, with
+  the inductive, into a new file (for instance `NbeReach.v`) that
+  `NbeContrEq.v` exports, with a header and a ledger row and no
+  statement changed, in one batch.
+- Three of C2's lemmas on the similarity of closures are special cases
+  of lemmas present: `NbeEquivContr.v`'s `cclo_sim_id` is
+  `NbePerExt.v`'s `ceenv_cclo_sim` at `ceenv_refl` and `seq_refl`, and
+  `NbeFiberEq.v`'s `cclo_sim_ty_ren` (a type renamed by `S` at an
+  environment read through `S`) and `NbeEquivContr.v`'s
+  `cclo_sim_ty_ren2` (the same through two `S`) are one statement over
+  the renaming, of which `NbeSubst.v`'s `cclo_sim_ren_r` is the case
+  of an environment composed with it. Fixing it leaves one lemma per
+  notion; `NbeFiberEq.v`, `NbeContrEq.v` and `NbeEquivContr.v` use
+  them, and (d3f5c2) onward will add uses. The fix: state
+  `cclo_sim_ty_ren` for any renaming, derive the two cases from it (or
+  use it at the renaming composed by `ty_ren_comp`), and replace
+  `cclo_sim_id` by `ceenv_cclo_sim`, in one batch; no headline
+  statement changes.
+- C4-SNe's `CompEnv.v` (`theories/CartesianUniverses_SNe/`, 280
+  lines) is past the line guideline, has no counterpart in C1b-SNe of
+  that size, and splits by subject: environments, and the rules of
+  equal types and equal terms (its first two sections, to
+  `stm_tm_eq`), then the semantic rules of variables, booleans and
+  `if`. Fixing it keeps each file to one subject; `CompFundamental.v`
+  imports it, and C4-SNe's Dec and checker will import that. The fix:
+  move the first two sections into a new file (for instance
+  `CompConv.v`) that `CompEnv.v` exports, with a header and a ledger
+  row and no statement changed, in one batch.
