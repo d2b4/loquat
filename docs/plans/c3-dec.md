@@ -24,11 +24,16 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
 - (d1) The domain and evaluation, readback and the normalization
   function by fuel (`Domain.v`, `Evaluation.v`), landed.
 - (d2) The laws of evaluation under renaming, stages and similarity,
-  after C2's part (d2) (`Fuel.v`, `EvalRen.v`, `EvalStage.v`,
-  `EvalStageExt.v`, `EvalSimilar.v` and the laws of readings they
-  rest on), with the cases of the circle: `RHcom`'s tube and base
-  renamed and shifted as values, and `s1ind` on it as evaluation of
-  `s1ind_com` at the identity stage.
+  after C2's part (d2), with the cases of the circle: `RHcom`'s tube
+  and base renamed and shifted as values, and `s1ind` on it as
+  evaluation of `s1ind_com` at the identity stage. Split:
+  - (d2a) the order of readings and monotonicity in the fuel
+    (`FuelOrder.v`, `Fuel.v`), landed;
+  - (d2b) the laws of readings and evaluation under renaming
+    (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`);
+  - (d2c) under stages (`StageLaws.v`, `EvalStage.v`,
+    `EvalStageExt.v`);
+  - (d2d) similarity (`Similarity.v`, `EvalSimilar.v`).
 - (d3) The completeness model, after C2's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a clause at the circle relating `base`, `loop` at
   a dimension, neutrals and stuck compositions, by induction as C3's

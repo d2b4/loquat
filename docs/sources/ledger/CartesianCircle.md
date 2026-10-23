@@ -85,3 +85,5 @@ published version). No code is adapted.
 | `CartesianCircle/NormalTrees.v` | written | C2's `NormalTrees.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/Domain.v` | written | C2's `Domain.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/Evaluation.v` | written | C2's `Evaluation.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) for the reification of `fhcom`, Fig. 11 (p. 21) for `ind_S1` |
+| `CartesianCircle/FuelOrder.v` | written | C2's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/Fuel.v` | written | C2's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |

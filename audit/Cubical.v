@@ -971,6 +971,12 @@ Print Assumptions Loquat.CartesianCircle.NormalTrees.face_nf_ty.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp.
 Print Assumptions Loquat.CartesianCircle.NormalTrees.normalization_hyp_split.
 
+From Loquat.CartesianCircle Require Fuel.
+
+Print Assumptions Loquat.CartesianCircle.Fuel.fuel_mono.
+Print Assumptions Loquat.CartesianCircle.Fuel.norm_fuel_irrel.
+Print Assumptions Loquat.CartesianCircle.Fuel.normty_fuel_irrel.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
