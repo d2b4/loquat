@@ -850,6 +850,12 @@ Print Assumptions Loquat.CartesianGlue.GluingIf.nf_of_bool_const.
 Print Assumptions Loquat.CartesianGlue.GluingIf.glued_env_motive.
 Print Assumptions Loquat.CartesianGlue.GluingIf.glued_T_if.
 
+From Loquat.CartesianGlue Require GluingGlue.
+
+Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_glue_face.
+Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_glue.
+Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_unglue.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
