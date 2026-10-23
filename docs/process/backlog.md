@@ -1071,8 +1071,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeKanValid.v`: `ckv_head_r`, `ckv_le`, `ckv_l`, `ckv_eq`), landed
   2026-10-23, and (d3f5d2) `ckv` closed under substitutions of
   dimensions (where an off pair can become an on pair, by `ckv_le` and
-  `ckv_glue_on_r`), of terms, weakening and context conversion, after
-  C1c's `NbeKanLineAll.v` and `NbeValidSubst.v`; (d3f5e) the case of `ckan_line` at Glue
+  the right side's head), of terms, weakening and context conversion,
+  after C1c's `NbeKanLineAll.v` and `NbeValidSubst.v`, landed
+  2026-10-23 (`NbeKanValidDsubst.v`, `NbeValidSubst.v`); (d3f5e) the case of `ckan_line` at Glue
   lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
   `NbeSemComTypes.v`). Each may split further.

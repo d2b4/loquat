@@ -129,12 +129,15 @@ Fixpoint ckv (phi : list cof) (Gamma : list ty) (A A' : ty) {struct A} : Prop :=
   | _, _ => False
   end.
 
+(** A valid pair is equal at every substitution of dimensions. *)
+Lemma ckv_csv phi Gamma A A' : ckv phi Gamma A A' -> csv phi Gamma A A'.
+Proof. destruct A; intros HK; exact (proj1 HK). Qed.
+
 (** A valid pair is a pair of equal types. *)
 Lemma ckv_eq phi Gamma A A' : ckv phi Gamma A A' -> csem_ty_eq phi Gamma A A'.
 Proof.
-  intros HK.
-  assert (H : csv phi Gamma A A') by (destruct A; exact (proj1 HK)).
-  specialize (H dvar); rewrite dctx_id, !ty_dsubst_id, map_csubst_id in H; exact H.
+  intros HK; pose proof (ckv_csv _ _ _ _ HK dvar) as H.
+  rewrite dctx_id, !ty_dsubst_id, map_csubst_id in H; exact H.
 Qed.
 
 (** The validity of a pair reads its right side only by its head. *)
