@@ -29,7 +29,7 @@
     CartesianGlue.Renaming, CartesianGlue.ContextLaws,
     CartesianGlue.SubstLaws,
     CartesianGlue.CofStability, CartesianGlue.DimStability,
-    CartesianGlue.Restriction, CartesianInterval.Unify,
+    CartesianGlue.Restriction, CartesianGlue.Whd, CartesianInterval.Unify,
     CartesianInterval.Unifiers, CartesianInterval.Decision,
     CartesianInterval.Stability, Stdlib.
 
@@ -39,44 +39,12 @@ From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Unify Unifiers Decision Stability.
 From Loquat.CartesianGlue Require NormalForms.
 From Loquat.CartesianGlue Require Import FaceDecision Plain Equivalences Inversion TypingInversion
-  Renaming ContextLaws SubstLaws CofStability DimStability Restriction.
+  Renaming ContextLaws SubstLaws CofStability DimStability Restriction Whd.
 Import ListNotations.
 
 Local Notation ty_size := NormalForms.ty_size.
 
-(** * The head a type is read with *)
-
-Lemma whd_idem psi A : whd psi (whd psi A) = whd psi A.
-Proof.
-  induction A as [| | | | a T IHT f B _]; cbn; auto.
-  destruct (entails_dec psi a) as [Ha | Ha]; [exact IHT |]; cbn.
-  now destruct (entails_dec psi a).
-Qed.
-
-Lemma whd_size psi A : ty_size (whd psi A) <= ty_size A.
-Proof.
-  induction A as [| | | | a T IHT f B _]; cbn; auto.
-  destruct (entails_dec psi a); cbn; lia.
-Qed.
-
-Lemma whd_eq Gamma A :
-  wf_ty [] Gamma A -> wf_ty [] Gamma (whd [] A) /\ ty_eq [] Gamma A (whd [] A).
-Proof.
-  induction A as [| | | | a T IHT f B _]; intros HA; try (split; [exact HA | exact (TE_refl _ _ _ HA)]).
-  cbn; destruct (entails_dec [] a) as [Ha | Ha]; [| split; [exact HA | exact (TE_refl _ _ _ HA)]].
-  pose proof (proj1 (proj2 (wf_glue_inv _ _ _ _ _ _ HA))) as HT.
-  destruct (IHT (proj1 (proj2 judg_cof_le) _ _ _ HT _ (cof_le_cut _ _ Ha))) as [HT' E].
-  split; [exact HT' | exact (TE_trans _ _ _ _ _ (TE_glue_face _ _ _ _ _ _ HA Ha) E)].
-Qed.
-
-Lemma whd_iff Gamma A B :
-  wf_ty [] Gamma A -> wf_ty [] Gamma B ->
-  ty_eq [] Gamma A B <-> ty_eq [] Gamma (whd [] A) (whd [] B).
-Proof.
-  intros HA HB; destruct (whd_eq _ _ HA) as [_ EA], (whd_eq _ _ HB) as [_ EB]; split; intros E.
-  - exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EA) (TE_trans _ _ _ _ _ E EB)).
-  - exact (TE_trans _ _ _ _ _ EA (TE_trans _ _ _ _ _ E (TE_sym _ _ _ _ EB))).
-Qed.
+(** * Heads and plainness *)
 
 (** Two types read with their own heads are equal only if their heads
     agree, with the views of Injectivity.v. *)
@@ -95,20 +63,7 @@ Proof.
   unfold head_eq; now rewrite EA, EB.
 Qed.
 
-Lemma whd_glue_not psi a T f B : whd psi (TGlue a T f B) = TGlue a T f B -> ~ entails psi a.
-Proof.
-  cbn; destruct (entails_dec psi a) as [Ha | Ha]; [| auto].
-  intros E; pose proof (f_equal ty_size E) as Es; pose proof (whd_size psi T); cbn in Es; lia.
-Qed.
-
-(** A plain type's head is plain, and so is the type of the
-    equivalences between two plain types. *)
-Lemma plain_whd psi A : plain_ty A -> plain_ty (whd psi A).
-Proof.
-  induction A as [| | | | a T IHT f B _]; cbn; auto.
-  destruct (entails_dec psi a); cbn; tauto.
-Qed.
-
+(** The type of the equivalences between two plain types is plain. *)
 Lemma plain_equiv T B : plain_ty T -> plain_ty B -> plain_ty (equiv T B).
 Proof.
   intros PT PB; unfold equiv, contractible, hfiber, ty_dshift; cbn.
@@ -242,12 +197,12 @@ Defined. (* computes: a decider, run by reduction *)
 Fixpoint ty_eq_dec_below (n : nat) : ty_eq_decider_below n.
 Proof.
   intros Gamma A B Hn PG PA PB HA HB; destruct n as [| n]; [exfalso; abstract lia |].
-  pose proof (proj1 (whd_eq _ _ HA)) as HA'; pose proof (proj1 (whd_eq _ _ HB)) as HB'.
+  pose proof (proj1 (whd_eq_hyp _ _ _ HA)) as HA'; pose proof (proj1 (whd_eq_hyp _ _ _ HB)) as HB'.
   assert (Hn' : ty_size (whd [] A) + ty_size (whd [] B) < S n).
   { abstract (pose proof (whd_size [] A); pose proof (whd_size [] B); lia). }
   destruct (heads_dec n (ty_eq_dec_below n) Gamma _ _ Hn' (whd_idem _ _) (whd_idem _ _) PG
               (plain_whd _ _ PA) (plain_whd _ _ PB) HA' HB')
-    as [E | E]; [left | right]; rewrite (whd_iff _ _ _ HA HB); exact E.
+    as [E | E]; [left | right]; rewrite (whd_iff _ _ _ _ HA HB); exact E.
 Defined. (* computes: a decider, run by reduction *)
 
 (** A decider of type equality under no hypotheses, from one of term

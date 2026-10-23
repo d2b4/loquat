@@ -27,14 +27,14 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.Inversion, CartesianGlue.Decision,
     CartesianGlue.HypInversion, CartesianGlue.TypingInversion,
-    CartesianGlue.TypeDecision, CartesianGlue.Plain,
+    CartesianGlue.TypeDecision, CartesianGlue.Whd, CartesianGlue.Plain,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianGlue Require Export Inversion Decision HypInversion.
+From Loquat.CartesianGlue Require Export Inversion Decision HypInversion Whd.
 From Loquat.CartesianGlue Require Import TypingInversion TypeDecision Plain.
 Import ListNotations.
 

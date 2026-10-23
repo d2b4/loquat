@@ -277,6 +277,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Checker.v` | written | C1c's `Checker.v`, the fragment and recursion taking the hypotheses, with `glue` and `unglue` |
 | `CartesianGlue/CheckerDecision.v` | written | C1c's `CheckerDecision.v`, for plain contexts, types and terms |
 | `CartesianGlue/PlainDec.v` | written | The Stdlib's `forallb_forall` (`List`), for boolean tests of `Plain.v`'s plainness |
+| `CartesianGlue/Whd.v` | written | No source: the reading of C2's Glue types under cofibration hypotheses, which C1c has not |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
