@@ -110,3 +110,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSimGlue.v` | written | C2's `NbeSimGlue.v` |
 | `CartesianCircle/NbeSim.v` | written | C2's `NbeSim.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerExt.v` | written | C2's `NbePerExt.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbeS1Order.v` | written | C3's `NbePer.v`, its `cs1`, and `Computations.v`, its cofinal order |
+| `CartesianCircle/NbeCofinalGlue.v` | written | C2's `NbeCofinalGlue.v` |
+| `CartesianCircle/NbeCofinal.v` | written | C2's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbePerShiftGlue.v` | written | C2's `NbePerShiftGlue.v` |
+| `CartesianCircle/NbePerShift.v` | written | C2's `NbePerShift.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianCircle/NbePerRen.v` | written | C2's `NbePerRen.v`; Abel, habilitation thesis, §4.4 (p. 46) |

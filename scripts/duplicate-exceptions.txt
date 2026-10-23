@@ -423,7 +423,7 @@ identical theories/CartesianGlue/NbeKanLinePi.v theories/CartesianPiSigma/NbeKan
 identical theories/CartesianGlue/NbeSemComTypes.v theories/CartesianPiSigma/NbeSemComTypes.v  imports C2's NbeSemCom and Induction
 identical theories/CartesianGlue/SubstInstances.v theories/CartesianPiSigma/SubstInstances.v  imports C2's SubstLaws
 
-# C2 and C3, top level (40): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer and NbeRegular, whose cases the proofs cover unchanged.
+# C2 and C3, top level (41): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular and NbePerExt, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -464,6 +464,7 @@ identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v  i
 identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue/NbeClaws.v  imports C3's NbeS1Laws
 identical theories/CartesianCircle/NbePerLawsGlue.v theories/CartesianGlue/NbePerLawsGlue.v  imports C3's NbePerGlue
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianGlue/NbeBoolLaws.v  imports C3's NbeRegular
+identical theories/CartesianCircle/NbePerShiftGlue.v theories/CartesianGlue/NbePerShiftGlue.v  imports C3's NbePerExt and EvalStage
 
 # C1c and C3, top level (13): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion and NbeRegular. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v  imports C3's SubstLaws
