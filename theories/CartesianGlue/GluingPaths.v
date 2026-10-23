@@ -77,7 +77,8 @@ Proof.
   pose proof (glued_env_wf_ty _ _ _ _ _ _ Hg _ HW) as HW'.
   cbn [shape_of ty_dsubst ty_subst] in HW' |- *.
   apply rglued_ty_path_intro; [exact HW' | intros r | intros n | intros n].
-  - rewrite ty_line_inst; exact (glued_ty_base _ _ _ _ _ _ (HA _ _ _ _ (glued_env_line r _ _ _ _ _ _ Hg))).
+  - rewrite ty_line_inst.
+    exact (glued_ty_base _ _ _ _ _ _ (HA _ _ _ _ (glued_env_line r _ _ _ _ _ _ Hg))).
   - pose proof (H0 _ _ _ _ Hg n) as G.
     rewrite ty_dsubst_dsubst1, ty_subst_dsubst1 in G.
     refine (glued_skel _ _ _ _ _ _ _ G); unfold ty_dsubst1; now rewrite shape_skel_of_dsubst.

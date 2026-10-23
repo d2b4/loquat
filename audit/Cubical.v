@@ -843,6 +843,13 @@ Print Assumptions Loquat.CartesianGlue.GluingPaths.glued_T_papp.
 Print Assumptions Loquat.CartesianGlue.GluingCof.glued_T_abort.
 Print Assumptions Loquat.CartesianGlue.GluingCof.glued_T_split.
 
+From Loquat.CartesianGlue Require GluingIf.
+
+Print Assumptions Loquat.CartesianGlue.GluingIf.nf_of_bool_ne.
+Print Assumptions Loquat.CartesianGlue.GluingIf.nf_of_bool_const.
+Print Assumptions Loquat.CartesianGlue.GluingIf.glued_env_motive.
+Print Assumptions Loquat.CartesianGlue.GluingIf.glued_T_if.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
