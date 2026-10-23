@@ -7,8 +7,8 @@
 
     System: MLTTSigmaId. Layer: syntax.
     Dependencies: MLTTSigmaId.AutoSubst.Extra, LibLogRel.Utils,
-    LibLogRel.Tactics, MLTTSigmaId.Notations, and every file in
-    MLTTSigmaId.Syntax.
+    LibLogRel.Tactics, MLTTSigmaId.Notations, LibLogRel.Syntax.BasicAst, and
+    every file in MLTTSigmaId.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -14,7 +14,7 @@
     MLTTUniverses.LogicalRelation.Introductions.Universe, .Codes,
     MLTTUniverses.Validity.Validity, .Properties, .Structural,
     .Substitution, .Expansion, MLTTUniverses.Validity.Introductions.Nat,
-    .Empty, .Pi, .Sigma, .Id.
+    .Empty, .Pi, .Sigma, .Id, MLTTUniverses.Validity.Introductions.Universe.
 
     License: MIT. *)
 

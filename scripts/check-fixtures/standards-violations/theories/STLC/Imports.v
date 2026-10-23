@@ -3,7 +3,7 @@
     Source: Written here.
 
     System: STLC. Layer: specification.
-    Dependencies: Stdlib.
+    Dependencies: LibSteps.Steps, SystemF.Syntax.
 
     License: MIT. *)
 

@@ -16,10 +16,11 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.NotationsLogRel, the logical
-    relation of LibLogRel.LogRelPrelude to LibLogRel.LogRelHelperId,
-    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening,
-    LibLogRel.AutoSubst, Stdlib.
+    LibLogRel.JudgmentNotations, LibLogRel.NotationsLogRel,
+    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId, .LogRelDef,
+    .LogRelHelper, .LogRelHelperId, LibLogRel.Syntax.RawWeakening,
+    LibLogRel.Syntax.WellWeakening, LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

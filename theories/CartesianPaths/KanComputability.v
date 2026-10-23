@@ -23,8 +23,9 @@
       of its disjuncts holds.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.ComPathTyping, CartesianPaths.Computability,
-    CartesianInterval.Decision, Stdlib.
+    Dependencies: CartesianPaths.ComPathTyping,
+    CartesianPaths.Computability, CartesianInterval.Decision,
+    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -5,6 +5,8 @@ standards: theories/STLC/Axioms.v declares an axiom or parameter
 standards: theories/STLC/BadLicense.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/Defined.v has a Defined. with no comment after it on its line
 standards: theories/STLC/DefinedTwice.v has a Defined. with no comment after it on its line
+standards: theories/STLC/Deps.v imports from Equations, which its header's Dependencies: does not name
+standards: theories/STLC/Deps.v imports STLC.Imports, which its header's Dependencies: does not name
 standards: theories/STLC/Empty.v does not start with a (** ... *) docstring
 standards: theories/STLC/Empty.v header has no 'Source:' field
 standards: theories/STLC/Empty.v header has no 'System:' field

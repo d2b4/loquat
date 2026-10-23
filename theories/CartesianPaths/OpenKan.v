@@ -24,7 +24,7 @@
     Dependencies: CartesianPaths.NormalSystems,
     CartesianPaths.ComPathTyping, CartesianPaths.KanComputability,
     CartesianPaths.SyntaxDec, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Stability, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

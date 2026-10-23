@@ -3,7 +3,7 @@
     Source: Written here.
 
     System: STLC. Layer: specification.
-    Dependencies: Stdlib.
+    Dependencies: STLC.Imports, Session.X.
 
     License: MIT. *)
 

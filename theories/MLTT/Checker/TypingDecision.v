@@ -21,9 +21,11 @@
     MLTT.TypingProperties.TypeConstructors,
     MLTT.TypingProperties.Normalisation,
     MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.Stability,
-    MLTT.Algorithmic.TypingSoundness, MLTT.Algorithmic.TypingWeakening,
-    MLTT.Checker.DecisionBasics, MLTT.Checker.ConvDecisionClosed,
+    MLTT.TypingProperties.Stability, MLTT.Algorithmic.TypingSoundness,
+    MLTT.Algorithmic.TypingWeakening, MLTT.Checker.DecisionBasics,
+    MLTT.Checker.ConvDecisionClosed, MLTT.DeclarativeInduction,
+    MLTT.TypingProperties.PropertiesDefinition,
+    MLTT.TypingProperties.SubstConsequences, MLTT.TypingProperties.Boundary,
     Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in

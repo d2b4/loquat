@@ -16,10 +16,8 @@
     System: MLTTUniverses. Layer: algorithms.
     Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
     MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
+    MLTTUniverses.DeclarativeInstances, MLTTUniverses.DeclarativeInduction,
+    MLTTUniverses.AlgorithmicJudgments, MLTTUniverses.AlgorithmicInstances,
     MLTTUniverses.TypingProperties.Substitution,
     MLTTUniverses.TypingProperties.SubstitutionConv,
     MLTTUniverses.TypingProperties.Boundary,
@@ -31,7 +29,8 @@
     MLTTUniverses.Algorithmic.ConvSoundness,
     MLTTUniverses.Algorithmic.ConvConvBasics,
     MLTTUniverses.Algorithmic.NeuElimFacts,
-    MLTTUniverses.Algorithmic.ConvTransitivityBasics.
+    MLTTUniverses.Algorithmic.ConvTransitivityBasics,
+    MLTTUniverses.TypingProperties.DeclarativeBoundaries.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

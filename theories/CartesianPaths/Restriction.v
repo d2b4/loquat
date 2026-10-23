@@ -17,7 +17,8 @@
 
     System: CartesianPaths. Layer: syntactic metatheory.
     Dependencies: CartesianPaths.DimConv, CartesianPaths.CofStability,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
+    CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

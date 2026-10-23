@@ -652,25 +652,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D1's headers omit imports from their `Dependencies:` lines, which
-  `docs/standards/file-layout.md` (item 4) says name the project files
-  and libraries a file imports. In `theories/MLTT/`,
-  `GenericDerived.v`, `GenericDerivedComp.v` and `GenericDeterminism.v`
-  import `MLTT.GenericTypingRenToWk` without naming it, and
-  `Checker/TypingDecision.v` imports `MLTT.DeclarativeInduction`,
-  `MLTT.TypingProperties.PropertiesDefinition`,
-  `MLTT.TypingProperties.SubstConsequences` and
-  `MLTT.TypingProperties.Boundary` without naming them. The three
-  `Generic*.v` files of D2, D2-W, D3 and D5 copy the first omission, and
-  a scan that reads each `From Loquat... Require` line against its
-  header finds 48 files across `theories/` with an import their header
-  does not name. `scripts/check_standards.py` does not compare the two,
-  so headers go stale as files move into libraries. Fixing it makes the
-  headers a true dependency list, which ledger rows and reviews read
-  instead of the imports; nothing builds on the headers, so waiting
-  costs only more stale lines. The fix: add to `check_standards.py` a
-  check that each `From Loquat.<prefix> Require` module, and `Stdlib`
-  and `Equations`, is named in the header's `Dependencies:` (accepting
-  the forms in use, `.Name` after a full name and "every file in
-  <directory>"), and correct the headers it reports, in one batch.

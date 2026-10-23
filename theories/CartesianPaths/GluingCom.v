@@ -20,7 +20,8 @@
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.GluingComBool, CartesianPaths.Gluing,
     CartesianPaths.GluingReflection, CartesianPaths.ComPathTyping,
-    CartesianPaths.VcomTyping, Stdlib.
+    CartesianPaths.VcomTyping, CartesianInterval.Decision,
+    CartesianPaths.KanTyping, Stdlib.
 
     License: MIT. *)
 

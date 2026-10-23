@@ -20,10 +20,8 @@
     System: MLTTTarget. Layer: algorithms.
     Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
     MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
+    MLTTTarget.DeclarativeInstances, MLTTTarget.DeclarativeInduction,
+    MLTTTarget.AlgorithmicJudgments, MLTTTarget.AlgorithmicInstances,
     MLTTTarget.TypingProperties.Substitution,
     MLTTTarget.TypingProperties.SubstitutionConv,
     MLTTTarget.TypingProperties.Boundary,
@@ -35,7 +33,8 @@
     MLTTTarget.Algorithmic.ConvSoundness,
     MLTTTarget.Algorithmic.ConvConvBasics,
     MLTTTarget.Algorithmic.NeuElimFacts,
-    MLTTTarget.Algorithmic.ConvTransitivityBasics.
+    MLTTTarget.Algorithmic.ConvTransitivityBasics,
+    MLTTTarget.TypingProperties.DeclarativeBoundaries.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

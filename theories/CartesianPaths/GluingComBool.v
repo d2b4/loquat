@@ -25,8 +25,10 @@
     CartesianPaths.KanTyping, CartesianPaths.VcomNatural,
     CartesianPaths.Restriction, CartesianPaths.CtxConv,
     CartesianPaths.DimConv, CartesianPaths.ComFaces,
-    CartesianInterval.Faces,
-    CartesianInterval.NormalEquiv, Stdlib.
+    CartesianInterval.Faces, CartesianInterval.NormalEquiv,
+    CartesianInterval.Semantics, CartesianInterval.Stability,
+    CartesianInterval.Decision, CartesianInterval.Unify,
+    CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 

@@ -14,7 +14,7 @@
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
     MLTT.GenericTypingBundle, MLTT.GenericConsequences, MLTT.Syntax.All,
-    LibLogRel.GenericDeterminism, Stdlib.
+    LibLogRel.GenericDeterminism, MLTT.GenericTypingRenToWk, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

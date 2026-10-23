@@ -21,20 +21,20 @@
     LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypingProperties,
     LibLogRel.SigIdConvTermProperties and LibLogRel.SigIdRedTermProperties,
     LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
-    LibLogRel.NotationsLogRel, the logical relation of LibLogRel.LogRelPrelude to
-    LibLogRel.LogRelInduction, LibLogRel.LogRelWhRedTy,
-    LibLogRel.LogRelWhRedTyHelper, LibLogRel.LogRelWhRedTm,
-    LibLogRel.LogRelWhRedTmHelper, LibLogRel.LogRelEscape,
-    LibLogRel.LogRelInversion, LibLogRel.LogRelFold,
+    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude, .LogRelUniverse,
+    .LogRelNe, .LogRelPoly, .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig,
+    .LogRelId, .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
+    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
+    LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
+    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion, LibLogRel.LogRelFold,
     LibLogRel.LogRelIrrelevanceSigId, LibLogRel.LogRelIrrelevance,
-    LibLogRel.LogRelSymmetry,
-    LibLogRel.LogRelTransitivityLemmas,
+    LibLogRel.LogRelSymmetry, LibLogRel.LogRelTransitivityLemmas,
     LibLogRel.LogRelTransitivityLemmasSigId, LibLogRel.LogRelTransitivity,
-    LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.PackedPER, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Syntax.WeakeningSubstLemmas,
-    LibLogRel.AutoSubst, Equations, Stdlib.
+    LibLogRel.LogRelTransitivityConsequences, LibLogRel.PackedPER,
+    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
+    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening,
+    LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.AutoSubst, Equations,
+    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

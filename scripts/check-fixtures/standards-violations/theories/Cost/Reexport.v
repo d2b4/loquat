@@ -3,7 +3,7 @@
     Source: Written here.
 
     System: Cost. Layer: specification.
-    Dependencies: Stdlib.
+    Dependencies: LibSteps.Steps.
 
     License: MIT. *)
 

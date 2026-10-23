@@ -16,9 +16,9 @@
     MLTTTarget.LogicalRelation.Definition.Def,
     MLTTTarget.LogicalRelation.Escape,
     MLTTTarget.LogicalRelation.Introductions.Universe, .Codes,
-    MLTTTarget.Validity.Validity, .Properties, .Structural,
-    .Substitution, .Expansion, MLTTTarget.Validity.Introductions.Nat,
-    .Empty, .Pi, .Sigma, .Id.
+    MLTTTarget.Validity.Validity, .Properties, .Structural, .Substitution,
+    .Expansion, MLTTTarget.Validity.Introductions.Nat, .Empty, .Pi, .Sigma,
+    .Id, MLTTTarget.Validity.Introductions.Universe.
 
     License: MIT. *)
 

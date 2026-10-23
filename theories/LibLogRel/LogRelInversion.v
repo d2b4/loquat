@@ -25,15 +25,16 @@
     LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
     LibLogRel.ConvTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
     LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties
-    and LibLogRel.SigIdRedTermProperties,
-    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
-    LibLogRel.NotationsLogRel,
-    the logical relation of LibLogRel.LogRelPrelude to
-    LibLogRel.LogRelInduction, LibLogRel.LogRelWhRedTy,
-    LibLogRel.LogRelWhRedTyHelper, LibLogRel.LogRelWhRedTm,
-    LibLogRel.LogRelWhRedTmHelper, LibLogRel.LogRelEscape,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.AutoSubst, Stdlib.
+    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties and
+    LibLogRel.SigIdRedTermProperties, LibLogRel.SigIdGenericConsequences,
+    LibLogRel.GenericDeterminism, LibLogRel.NotationsLogRel,
+    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId, .LogRelDef,
+    .LogRelHelper, .LogRelHelperId, .LogRelInduction,
+    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
+    LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
+    LibLogRel.LogRelEscape, LibLogRel.Syntax.RenamingLaws,
+    LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

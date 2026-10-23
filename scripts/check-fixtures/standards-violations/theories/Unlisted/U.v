@@ -3,7 +3,7 @@
     Source: Written here.
 
     System: Unlisted. Layer: specification.
-    Dependencies: Stdlib.
+    Dependencies: STLC.Imports.
 
     License: MIT. *)
 

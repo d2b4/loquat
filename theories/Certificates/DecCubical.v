@@ -13,9 +13,9 @@
     [Decision.v], [CheckerDecision.v] and [FaceDecision.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.PropDeciders, and the deciders of
+    Dependencies: LibCert.PropDeciders, the deciders of
     CartesianInterval, CartesianPaths, CartesianPaths_SNe and
-    CartesianPiSigma.
+    CartesianPiSigma, and Stdlib.
 
     License: MIT. *)
 
