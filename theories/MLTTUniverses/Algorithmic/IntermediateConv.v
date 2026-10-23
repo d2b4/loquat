@@ -110,7 +110,7 @@ Module IntermediateConvProperties.
       + econstructor; [constructor|constructor|now constructor].
   Qed.
 
-  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermBaseIntProperties : ConvTermBaseProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros Γ A; split.
@@ -138,6 +138,11 @@ Module IntermediateConvProperties.
     - intros * [wt rt] [wu ru] hA ht' hu' _ [_ d]; split.
       + destruct wt as [[ht _ _]], wu as [[hu _ _]]; now constructor.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
+  Qed.
+
+  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
     - intros * hP [w T d c]; split; [exact w|].
       econstructor; [constructor|constructor|constructor|].
       econstructor; [exact d|exact hP].

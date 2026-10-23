@@ -44,7 +44,7 @@ Module WeakDeclarativeTypingProperties.
       now eapply typing_wk.
   Qed.
 
-  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  #[export, refine] Instance TypingBaseDeclProperties : TypingBaseProperties de := {}.
   Proof.
     all: try (intros; now econstructor).
     - intros.
@@ -52,6 +52,11 @@ Module WeakDeclarativeTypingProperties.
     - intros.
       econstructor ; tea.
       now apply TypeSym, RedConvTyC.
+  Qed.
+
+  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  Proof.
+    all: intros; now econstructor.
   Qed.
 
   #[export, refine] Instance ConvTypeDeclProperties : ConvTypeProperties (ta := de) := {}.
@@ -83,7 +88,7 @@ Module WeakDeclarativeTypingProperties.
   - now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTermBaseDeclProperties : ConvTermBaseProperties de := {}.
   Proof.
   - intros.
     constructor ; red ; intros.
@@ -98,6 +103,10 @@ Module WeakDeclarativeTypingProperties.
     2: eassumption.
     2: eapply TermSym.
     all: now eapply RedConvTeC.
+  Qed.
+
+  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties (ta := de) := {}.
+  Proof.
   - intros * ? H; apply H.
   - intros.
     eapply TermTrans; [|now eapply TermFunEta].

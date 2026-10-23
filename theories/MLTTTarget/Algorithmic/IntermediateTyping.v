@@ -83,10 +83,17 @@ Module IntermediateWfTypingProperties.
     - now eapply (wft_el (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingIntProperties : TypingProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingBaseIntProperties : TypingBaseProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (ty_wk (ta := de)).
+    - now eapply (ty_exp (ta := de)).
+    - now eapply (ty_conv (ta := de)).
+  Qed.
+
+  #[export, refine] Instance TypingIntProperties : TypingProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai; int_to_de.
     - now eapply (ty_var (ta := de)).
     - now eapply (ty_lam (ta := de)).
     - now eapply (ty_app (ta := de)).
@@ -116,8 +123,6 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_cBool (ta := de)).
     - now eapply (ty_cSum (ta := de)).
     - now eapply (ty_cLift (ta := de)).
-    - now eapply (ty_exp (ta := de)).
-    - now eapply (ty_conv (ta := de)).
   Qed.
 
 End IntermediateWfTypingProperties.
