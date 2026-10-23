@@ -40,6 +40,7 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/CompPaths.v` | written | Following the path cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the predicates at path types, with a path type's syntactic line carried beside its normal one [4] |
 | `CartesianUniverses_SNe/CompRules.v` | written | Following the cases of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules of types and paths, over renamings into larger contexts |
 | `CartesianUniverses_SNe/CompCodes.v` | written | No source: the semantic rules of the codes of booleans and path types |
+| `CartesianUniverses_SNe/CompConv.v` | written | Following the cases of variables and conversion of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): environments, and equal types and terms under the computability predicates |
 | `CartesianUniverses_SNe/CompEnv.v` | written | Following the cases of variables and `if` of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules that read the environment or the model |
 | `CartesianUniverses_SNe/CompFundamental.v` | written | Following the fundamental lemma of `CartesianPaths_SNe/Normalization.v` (C1b-SNe), carrying a type's syntactic path lines [4] |
 | `CartesianUniverses_SNe/Soundness.v` | written | Following `CartesianPaths_SNe/Decision.v` (C1b-SNe): soundness from the fundamental lemma, equality by normal forms |

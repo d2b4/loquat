@@ -664,14 +664,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4-SNe's `CompEnv.v` (`theories/CartesianUniverses_SNe/`, 280
-  lines) is past the line guideline, has no counterpart in C1b-SNe of
-  that size, and splits by subject: environments, and the rules of
-  equal types and equal terms (its first two sections, to
-  `stm_tm_eq`), then the semantic rules of variables, booleans and
-  `if`. Fixing it keeps each file to one subject; `CompFundamental.v`
-  imports it, and C4-SNe's Dec and checker will import that. The fix:
-  move the first two sections into a new file (for instance
-  `CompConv.v`) that `CompEnv.v` exports, with a header and a ledger
-  row and no statement changed, in one batch.
