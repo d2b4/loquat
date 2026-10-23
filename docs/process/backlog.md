@@ -1176,3 +1176,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   a cell, a cells.txt line and a note, and stays cheap unless a later
   batch builds on the cell. Decided under the reversible-decision
   rule; the owner may overturn it.
+- 2026-10-23: check the published version of the C6 candidate's
+  reference. The relayed owner request gave, from memory, Cavallo and
+  Harper's work on higher inductive types in cubical computational type
+  theory; the map cites the arXiv paper found, arXiv 1801.01568v3, by
+  its abstract only, and its POPL 2019 version, "Higher inductive types
+  in cubical computational type theory", is from memory and unread.

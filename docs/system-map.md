@@ -382,6 +382,7 @@ batch adapts code.
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | absent | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 | C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
+| C5. C4 with natural numbers, the empty type, unit and binary sums, and an identity type with judgmental J, the target of a translation of D4 and D5 into the cubical branch | absent | absent | absent | absent | absent | n/a | absent |
 
 - The branch does not depend on D3. It comes after section 6 in map
   order, so it starts only when every started row before it, D4 and
@@ -515,14 +516,27 @@ batch adapts code.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
-- Later candidate: Swan's identity type (arXiv 1808.00915), so that J
-  computes judgmentally, and a translation of D4 into C4 that reads
-  D4's univalence variable as C4's theorem. Swan's general construction
-  assumes that cofibrations are closed under finite union and contain
-  both endpoint inclusions, not that they are closed under composition
-  (arXiv 1808.00915v1, p. 20); whether it applies to Cartesian cubical
-  sets is to be checked. Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat
-  the De Morgan theory.
+- C5 adds D5's other type formers to C4, and Swan's identity type
+  (arXiv 1808.00915) so that J computes judgmentally (owner request of
+  2026-10-23, relayed). It is the target of a translation of D4 and D5
+  into the cubical branch, the route the owner leans toward for D5's
+  consistency: it covers univalence, not propositional resizing, which
+  no constructive cubical model is known to validate (Uemura, arXiv
+  1803.06649v3). Natural numbers and sums take composition as a formal
+  constructor, as C1 treats `com` at `bool` and C3 at the circle. It
+  starts after C4's Norm, Dec and Cons, and the experiment "Swan's
+  identity type in Cartesian cubical type theory" runs before its
+  Spec. Swan assumes cofibrations closed under finite union and
+  containing both endpoint inclusions (arXiv 1808.00915v1, p. 20);
+  Cohen, Coquand, Huber and Mörtberg (arXiv 1611.02108) treat the
+  De Morgan theory.
+- Later candidate, C6: higher inductive types beyond the circle
+  (propositional truncation, set quotients, pushouts and suspensions),
+  preferably by one schema rather than one row each, as Cavallo and
+  Harper's general schema of indexed cubical inductive types, whose
+  instances include pushouts and truncations (arXiv 1801.01568v3,
+  abstract). Owner request of 2026-10-23, relayed by another session;
+  a candidate, not a row.
 - A search on 2026-10-19 found these related results: Coquand, Huber
   and Sattler's homotopy canonicity (arXiv 1902.06572, LMCS 2022); a
   mechanization of synthetic Tait computability in Istari by Li, Yao
@@ -655,6 +669,15 @@ runs before the work that depends on it
   argument over codes beyond the decoding of normal codes. The
   predicates lose a path type's syntactic line, which the fundamental
   lemma carries by recursion on the type (backlog, 2026-10-23).
+- **Swan's identity type in Cartesian cubical type theory.** Whether
+  Swan's construction of identity types with judgmental J (arXiv
+  1808.00915v1), which assumes cofibrations closed under finite union
+  and containing both endpoint inclusions (p. 20), applies to the
+  Cartesian interval and cofibrations of C1a, on a small fragment.
+  Informs how C5's identity type is built: by Swan's construction if
+  it applies, otherwise by another, before C5's Spec. It starts only
+  after C4's Norm, Dec and Cons, as C5 does. Owner request of
+  2026-10-23, relayed by another session.
 
 ## Coherence defects
 
