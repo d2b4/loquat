@@ -14,7 +14,7 @@ C1c's route, normalization by evaluation into a domain, with readback
 directed by the type, by option (a) of the decision of 2026-10-22 on
 C2's Dec: Glue types compared by their cofibration and base and, at
 each face of the cofibration, by the instances of their parts. Parts
-(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a) and (d6c3b) have landed: the domain,
+(d1) to (d5), (d6a), (d6b), (d6b4), (d6b5), (d6c1), (d6c2), (d6c3a), (d6c3b) and (d6c3c) have landed: the domain,
 evaluation and readback by fuel, the completeness model and its fundamental lemma,
 completeness of readback up to the placeholders, readback writing the
 part of a `glue` as the system of its readbacks at the faces (decision
@@ -59,13 +59,16 @@ headline theorems is the owner's (rule 4 of `selecting-work.md`).
       the equivalence's function is glued to its value, which
       reification of an `unglue` needs at the stages where its reading
       applies that function (`vunglue_at`);
-    - (d6c3c) reflection and reification (`GluingReflection.v`),
-      stated by the relation of (d6b4): a term related to a neutral
-      normal form is glued to the neutral's reflection, and a glued
-      term is related to its readback. Off a Glue type's cofibration,
-      reification by `E_glue_eta` and, under the cofibration, by the
-      gluing at the faces' stages, which relates the term's instances
-      to the system's entries;
+    - (d6c3c) reflection and reification (`GluingReflection.v`,
+      `GluingReflectionLaws.v`), landed, by the relation of (d6b4): a
+      term related to a neutral normal form is glued to the neutral's
+      reflection, a variable at every stage, and a glued term is
+      related to its readback. Off a Glue type's cofibration,
+      reflection by `no_unglue` and reification by `nf_glue`, the
+      system's entries reified at the term's instances at the faces;
+    - (d6c3d) reification of types (C1c's `glue_reify_ty`): a glued
+      type with no Glue type is related to its readback by `nfty_of`,
+      for the motives of `if` in (d6c5);
   - (d6c4) glued environments and judgments, and the rules of
     variables, `bool`, conversion, Π and Σ (C1c's `GluingSemantic.v`,
     `GluingPiSigma.v`);

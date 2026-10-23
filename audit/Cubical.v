@@ -804,6 +804,12 @@ Print Assumptions Loquat.CartesianGlue.SysFaces.tm_eq_faces.
 Print Assumptions Loquat.CartesianGlue.NfOfUnique.nf_of_unique_all.
 Print Assumptions Loquat.CartesianGlue.NfOfRen.nf_of_ren_all.
 
+From Loquat.CartesianGlue Require GluingReflection.
+
+Print Assumptions Loquat.CartesianGlue.GluingReflectionLaws.rglued_ty_bot.
+Print Assumptions Loquat.CartesianGlue.GluingReflection.glued_reflect_reify.
+Print Assumptions Loquat.CartesianGlue.GluingReflection.glued_reflect_var.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
