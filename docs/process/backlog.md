@@ -588,7 +588,13 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   together 2026-10-22, and (d3c3) the cofinal order, shifts and renaming
   (`NbeCofinalGlue.v`, `NbeCofinal.v`, `NbePerShiftGlue.v`,
   `NbePerShift.v`, `NbePerRen.v`), landed 2026-10-22, (d3d) reflection,
-  gluing and readback (`NbeGlue*.v`, `NbeNe*.v`, `NbeReify.v`), (d3e)
+  gluing and readback (`NbeGlue*.v`, `NbeNe*.v`, `NbeReify.v`), split
+  2026-10-22 into (d3d1) the laws by name and valid contexts, the
+  statements and their cases at `bool` and `Σ` (`NbeCtx.v`,
+  `NbeGlue.v`, `NbeGlueBool.v`, `NbeNePair.v`, `NbeGlueSigma.v`), landed
+  2026-10-22, (d3d2) the cases at `Π` and paths (`NbeNeApp.v`,
+  `NbeGluePi.v`, `NbeNePath.v`, `NbeGluePath.v`) and (d3d3) the cases at
+  Glue types, `NbeReify.v` and `NbeNeIf.v`, (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
   `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
   and the rest); (d4) its fundamental
