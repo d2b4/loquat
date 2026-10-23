@@ -46,26 +46,28 @@ Proof.
     apply kreach_shift; assumption].
 Qed.
 
-(** A term related to itself stays so at the environments reached. *)
-Lemma kreach_cper_eval X t E E' D E1 E1' D1 : cereg E -> cereg E' ->
-  cper X E D (ceval t E D) (ceval t E D) -> kreach E E' D E1 E1' D1 ->
-  cper X E1 D1 (ceval t E1 D1) (ceval t E1 D1).
+(** Two terms related at a pair of environments stay so at the pairs
+    reached. *)
+Lemma kreach_cper_eval X t t' E E' D E1 E1' D1 : cereg E -> cereg E' ->
+  cper X E D (ceval t E D) (ceval t' E' D) -> kreach E E' D E1 E1' D1 ->
+  cper X E1 D1 (ceval t E1 D1) (ceval t' E1' D1).
 Proof.
   intros G G' H K; induction K as [| xi sigma E1 E1' D1 K IH | s E1 E1' D1 K IH]; [exact H | |].
-  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & _).
-    assert (Q : comp_eq (cren xi (comp_shift sigma (ceval t E1 D1)))
-      (ceval t (cenv_ren xi (cenv_shift sigma E1)) (dcomp sigma D1))).
-    { eapply comp_eq_trans; [apply comp_eq_ren, comp_eq_eval_shift, G1 | apply comp_eq_ren_eval]. }
+  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
+    assert (Q : forall u E2, cereg E2 -> comp_eq (cren xi (comp_shift sigma (ceval u E2 D1)))
+      (ceval u (cenv_ren xi (cenv_shift sigma E2)) (dcomp sigma D1))).
+    { intros u E2 G2.
+      eapply comp_eq_trans; [apply comp_eq_ren, comp_eq_eval_shift, G2 | apply comp_eq_ren_eval]. }
     pose proof (cper_ren X _ _ _ _ xi (cereg_shift _ _ G1) (cper_shift X _ _ _ _ sigma G1 IH)) as P.
     refine (cper_ext X _ _ _ _ _ _ _ _ _ _ (ceenv_ren _ _ _ (ceenv_shift _ _ _ (fun k => comp_eq_refl _)))
-      (seq_refl _) Q Q (creg_eval _ _ _ _) (creg_eval _ _ _ _) P);
-      apply cereg_ren, cereg_shift, G1.
-  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & _).
+      (seq_refl _) (Q t _ G1) (Q t' _ G1') (creg_eval _ _ _ _) (creg_eval _ _ _ _) P);
+      apply cereg_ren, cereg_shift; assumption.
+  - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
     pose proof (cper_shift X _ _ _ _ s G1 IH) as P.
     refine (cper_ext X _ _ _ _ _ _ _ _ _ _ (fun k => comp_eq_refl _) (seq_refl _)
-      (comp_eq_eval_shift _ _ _ _ G1) (comp_eq_eval_shift _ _ _ _ G1)
+      (comp_eq_eval_shift _ _ _ _ G1) (comp_eq_eval_shift _ _ _ _ G1')
       (creg_eval _ _ _ _) (creg_eval _ _ _ _) P);
-      apply cereg_shift, G1.
+      apply cereg_shift; assumption.
 Qed.
 
 (** The environments reached from the equivalence's family and the
@@ -159,7 +161,7 @@ Section Reached.
     pose proof (kreach_r _ _ _ _ _ _ K) as K'.
     split; [exact (kreach_fam_ty T _ _ _ G HT K) | split; [exact (kreach_fam_ty B _ _ _ G HB K) |]].
     split; [intros s; exact (kreach_fam_ty B _ _ _ G HB (kreach_shift _ _ _ s _ _ _ K)) | split].
-    - pose proof (kreach_cper_eval _ _ _ _ _ _ _ _ G G HF K') as P.
+    - pose proof (kreach_cper_eval _ _ _ _ _ _ _ _ _ G G HF K') as P.
       refine (cper_l_ccof _ _ _ (ceval (fst f) E1' D1) _ _ G1 (creg_eval _ _ _ G1) _ _).
       { exact (ccof_trans _ _ _ (ccof_eval_fst f E1' D1 G1') (ccof_trans _ _ _
           (ccof_comp_eq _ _ (comp_eq_sym _ _ H1)) (ccof_sym _ _ (ccof_var 1 _ _ G1)))). }
@@ -168,7 +170,7 @@ Section Reached.
         (creg_eval _ _ _ G1') (creg_eval _ _ _ G1') (creg_eval _ _ _ G1') (csim_refl _)
         (csim_refl _))).
       exact P.
-    - pose proof (kreach_cper_eval _ _ _ _ _ _ _ _ G G Hv K') as P.
+    - pose proof (kreach_cper_eval _ _ _ _ _ _ _ _ _ G G Hv K') as P.
       refine (cper_l_ccof _ _ _ (ceval v E1' D1) _ _ G1 (creg_eval _ _ _ G1) _ _).
       { exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ H0))
           (ccof_sym _ _ (ccof_var 0 _ _ G1))). }

@@ -1028,8 +1028,16 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeEquivContr.v`'s `cper_equiv_contr`: it asks `T` and `B` to be
   types at every environment reached from the closure's, and the
   equivalences and points related at the closure's environment only);
-  (d3f5c) `ic_kan` of the widened tube from the Kan predicates of `T` and `B` and the
-  relation of the equivalences, with `ckan_at_hfiber`; (d3f5d) C2's
+  (d3f5c) `ic_kan` of the widened tube from the Kan predicates of `T`
+  and `B` and the relation of the equivalences, with `ckan_at_hfiber`,
+  split 2026-10-23
+  into (d3f5c1) its last two clauses, the fibers over the compositions
+  in `B` equal and the contractions related, from `ic_hyps`, the Kan
+  predicate of `B` at later stages and the types at `r'` equal at every
+  pair reached (`NbeKanIcomContr.v`'s `icc_fiber_eq` and `icc_contr`),
+  landed 2026-10-23, and (d3f5c2) its Kan clauses (`B`, its instance at
+  `r'`, the fiber by `ckan_at_hfiber`) and `ic_kan` of the widened tube
+  assembled, with `ica_hyps`; (d3f5d) C2's
   `ckv` with clauses at Glue types, deciding the design question of
   2026-10-22, and its laws; (d3f5e) the case of `ckan_line` at Glue
   lines; (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
