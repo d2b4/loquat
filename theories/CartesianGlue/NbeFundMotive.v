@@ -3,10 +3,12 @@
     entry by the motive of a well-formed type ([cv_ty], NbeValidDeep.v:
     validity at every substitution of dimensions with every Glue type's
     parts at every depth). An equality of terms holds in the semantic
-    judgments at every substitution of dimensions ([cv_eq]); unlike
-    C1c's, it does not carry the validity of its type, which no rule
-    reads. A typing carries it, as [cv_ty]: [T_unglue] reads the [B] of
-    its Glue type, which [ckv] drops where [φ] entails the cofibration.
+    judgments at every substitution of dimensions ([cv_eq]), and its
+    motive ([cv_tmeq]) carries its type's [cv_ty], as C1c's does:
+    [E_app] and [E_snd] read the family of their Π or Σ type, which the
+    semantic judgment at the type does not give. A typing carries it
+    too: [T_unglue] reads the [B] of its Glue type, which [ckv] drops
+    where [φ] entails the cofibration.
     A typing also carries the premises of a split ([csplit_coh]) and of
     a composition ([ccom_coh]), as in C1c, the line a [cv_ty], whose
     parts the equation of composition at a Glue line reads
@@ -67,6 +69,9 @@ Definition ccom_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
 
 Definition cv_typing (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   cv_has phi Gamma t A /\ csplit_coh phi Gamma t A /\ ccom_coh phi Gamma t /\ cv_ty phi Gamma A.
+
+Definition cv_tmeq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : Prop :=
+  cv_eq phi Gamma t u A /\ cv_ty phi Gamma A.
 
 (** A typing of a term that is neither a split nor a composition. *)
 Lemma cv_typing_intro phi Gamma t A : cv_has phi Gamma t A -> cv_ty phi Gamma A ->
@@ -178,6 +183,20 @@ Proof.
   exact (conj (csplit_coh_conv _ _ _ _ _ HAB Hs) (conj Hc (proj2 (proj2 (proj2 HAB))))).
 Qed.
 
+Lemma cv_tmeq_sym phi Gamma t u A : cv_tmeq phi Gamma t u A -> cv_tmeq phi Gamma u t A.
+Proof. intros (H & K); exact (conj (cv_eq_sym _ _ _ _ _ H) K). Qed.
+
+Lemma cv_tmeq_trans phi Gamma t u v A : cv_tmeq phi Gamma t u A -> cv_tmeq phi Gamma u v A ->
+  cv_tmeq phi Gamma t v A.
+Proof. intros (H & K) (H' & _); exact (conj (cv_eq_trans _ _ _ _ _ _ H H') K). Qed.
+
+Lemma cv_tmeq_conv phi Gamma t u A B : cv_tyeq phi Gamma A B ->
+  cv_tmeq phi Gamma t u A -> cv_tmeq phi Gamma t u B.
+Proof.
+  intros HAB (H & _); split; [exact (cv_eq_conv _ _ _ _ _ _ _ (Stability.cof_le_refl _) HAB H) |].
+  exact (proj2 (proj2 (proj2 HAB))).
+Qed.
+
 (** * Instances at a substitution of dimensions *)
 
 (** Keep the semantic part of each motive, read a valid pair as its
@@ -187,6 +206,7 @@ Qed.
 Ltac cprep sigma :=
   repeat match goal with
   | H : cv_typing _ _ _ _ |- _ => destruct H as (H & _ & _ & _)
+  | H : cv_tmeq _ _ _ _ _ |- _ => destruct H as (H & _)
   | H : cv_eq _ _ _ _ _ |- _ => unfold cv_eq in H
   | H : cv_ty _ _ _ |- _ => destruct H as (H & _)
   | H : cv_tyeq _ _ _ _ |- _ => destruct H as (H & _ & _ & _); unfold csv in H

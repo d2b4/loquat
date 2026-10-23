@@ -1329,3 +1329,24 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeSemUnglue.v`, `NbeSemGlueTy.v` and `NbeSemComGlue.v`; `E_com`
   reads `csem_com_cong` with the line pair's `csv` and `ckanv` from
   `cv_tyeq`. It may split, by moving groups of cases into lemmas.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  motive of an equality of terms in C2's fundamental lemma, found
+  building (d4f2). (d4f1) dropped the type's validity from `cv_eq`,
+  saying no rule reads it, but `E_app` and `E_snd` do: `csem_app` and
+  `csem_snd` ask the family `B` semantically well formed under `A`,
+  and the semantic judgment at `TPi A B` or `TSigma A B` does not give
+  it. Options: (a) a motive `cv_tmeq`, `cv_eq` with its type's
+  `cv_ty`, as C1c's motive is, leaving `cv_eq` for the premises of
+  splits and compositions; (b) a semantic inversion of Π and Σ types
+  in the completeness model, reading the model's values. Chosen: (a),
+  since every rule's type is valid from its premises' motives and (b)
+  reaches into `cteq`. Cost of reversing: `cv_tmeq` in
+  `NbeFundMotive.v` and the cases of `NbeFundGlue.v` and
+  `NbeFundamental.v`; it stops being cheap once (d4g), completeness,
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-10-23: C2's Dec part (d4f2) landed: the fundamental lemma of the
+  completeness model, `cfundamental` (`NbeFundamental.v`, audited),
+  with the cases at the Glue rules in `NbeFundGlue.v`. Next, (d4g)
+  completeness of readback up to the placeholders, after C1c's
+  `NbeCompleteness.v`.

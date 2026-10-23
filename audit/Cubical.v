@@ -705,6 +705,10 @@ Print Assumptions Loquat.CartesianGlue.ModelComPi.com_ok_pi.
 Print Assumptions Loquat.CartesianGlue.ModelComSigma.com_ok_sigma.
 Print Assumptions Loquat.CartesianGlue.ModelComPath.com_ok_path.
 
+From Loquat.CartesianGlue Require NbeFundamental.
+
+Print Assumptions Loquat.CartesianGlue.NbeFundamental.cfundamental.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
