@@ -28,6 +28,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1c's `DimStability.v` |
 | `CartesianGlue/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Renaming.v` |
 | `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
+| `CartesianGlue/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstInstances.v`, unchanged over C2's terms |
 | `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
 | `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3); Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
@@ -239,6 +240,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/GluingCof.v` | written | C1c's `GluingCof.v`, with the skeleton hypotheses of C2's closure under equality; Hu, Jang and Pientka, JFP 33 (2023), §7.4 (Definition 7.5, p. 36), through it |
 | `CartesianGlue/GluingIf.v` | written | C1c's `GluingIf.v`, for a motive free of Glue types, the neutral `if` related to its normal form by `no_if`; Hu, Jang and Pientka, JFP 33 (2023), §7.4 (Definition 7.5, p. 36), through it |
 | `CartesianGlue/GluingGlue.v` | written | the clause at Glue types of C2's `Gluing.v` and the rules of Glue in `Typing.v` (Angiuli et al., MSCS 2021, §2.11, through them); the semantic judgments after Hu, Jang and Pientka, JFP 33 (2023), §7.4 (Definition 7.5, p. 36) |
+| `CartesianGlue/GluingSim.v` | written | C1c's `GluingSim.v`, with the clause at Glue types by `Similarity.v`'s `rsim_unglue` and substituted shapes by `rglued_skel`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianGlue/GluingSubst.v` | written | C1c's `GluingSubst.v`, unchanged over C2's terms; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianGlue/NfOf.v` | written | C1c's normal forms (`NormalForms.v`), here a relation to the terms they are normal forms of; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, for a Glue type's part as a partial normal form |
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |

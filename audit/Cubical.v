@@ -856,6 +856,14 @@ Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_glue_face.
 Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_glue.
 Print Assumptions Loquat.CartesianGlue.GluingGlue.glued_T_unglue.
 
+From Loquat.CartesianGlue Require GluingSubst.
+
+Print Assumptions Loquat.CartesianGlue.GluingSim.rglued_sim.
+Print Assumptions Loquat.CartesianGlue.GluingSim.glued_has_ty_dsubst.
+Print Assumptions Loquat.CartesianGlue.GluingSim.glued_has_ty_ren.
+Print Assumptions Loquat.CartesianGlue.GluingSubst.glued_subst_kripke.
+Print Assumptions Loquat.CartesianGlue.GluingSubst.glued_subst_dlift.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
