@@ -95,3 +95,5 @@ published version). No code is adapted.
 | `CartesianCircle/EvalStage.v` | written | C2's `EvalStage.v` |
 | `CartesianCircle/Similarity.v` | written | C2's `Similarity.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianCircle/EvalSimilar.v` | written | C2's `EvalSimilar.v` |
+| `CartesianCircle/Computations.v` | written | C2's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/NbePer.v` | written | C2's `NbePer.v`; Abel, habilitation thesis, §4.4 (p. 46); Sterling and Angiuli, arXiv 2101.11479v2, Figs. 7 and 10 (pp. 9, 21) |

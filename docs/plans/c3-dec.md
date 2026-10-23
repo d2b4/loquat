@@ -39,7 +39,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
 - (d3) The completeness model, after C2's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a clause at the circle relating `base`, `loop` at
   a dimension, neutrals and stuck compositions, by induction as C3's
-  computability at the circle is (`OpenComputability.v`).
+  computability at the circle is (`OpenComputability.v`). Split after
+  C2's parts (d3a) to (d3f) (`git log -- theories/CartesianGlue`):
+  - (d3a) computations and the relations, with `cs1` at the circle
+    (`Computations.v`, `NbePer.v`), landed;
+  - (d3b) their PER laws, with `cs1`'s symmetry and transitivity by
+    induction on it;
+  - (d3c) regularity, similarity, extensionality, the cofinal order,
+    shifts and renaming;
+  - (d3d) reflection, gluing, readback and definedness at every type,
+    readback at the circle by induction on `cs1`;
+  - (d3e) related substitutions and the semantic judgments;
+  - (d3f) composition and the Kan predicate, with its case at the
+    circle.
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
   at the circle; completeness of readback. C3's Cons follows here.
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
