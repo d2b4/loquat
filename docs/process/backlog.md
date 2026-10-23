@@ -677,7 +677,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   cofibrations' agreement at each point of the line as a hypothesis
   beside the equivalences' relation, (d3f4d2) the composition in `B`
   of the `unglue`s, the fiber's extension and the incoherent
-  composition (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
+  composition (`NbeKanIcom.v`), split 2026-10-23 into (d3f4d2a) the
+  premises of composition at every later stage, the composition `b'`
+  in `B` of the `unglue`s, and the incoherent composition's tube `g`
+  with its `unglue`s, related and equal to `b'` where `β ∨ r = r'`
+  holds (`NbeKanIcomPrem.v`, `NbeKanIcomB.v`), landed 2026-10-23,
+  taking `ckan_at` at `B` at the one stage, which (d3f4d2b) supplies
+  at every later stage as `cper_wglue` takes it, and the lines of `B`
+  equal as hypotheses (finding below), and (d3f4d2b) the fiber's extension and the incoherent
+  composition, by `cper_wglue` (`NbeKanIcom.v`), and (d3f4d3) the aligned composition
   and the case at two Glue types off their cofibrations
   (`NbeKanGlue.v`), and
   (d3f5) the predicate at every line and the rules of composition
@@ -873,3 +881,12 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   stage and its later stages are in `NbeLineStage.v`
   (`cper_dshift_later`, `cper_unshift`, `cper_l_wpath0`,
   `comp_eq_eval2`) and `NbeKanWhcom.v` (`wt_hyps_shift`).
+- 2026-10-23: finding, building C2's Dec part (d3f4d2a). `cteq` at a
+  Glue type whose cofibration holds is `cteq` at its `T` and says
+  nothing of `B`, so the lines of `B` equal along the whole line are a
+  hypothesis of the incoherent composition (`ic_hyps` in
+  `NbeKanIcomPrem.v`), beside the cofibrations' agreement and the
+  equivalences' relation; (d3f5) reads them from the rule of Glue
+  formation. The Kan predicate at `B` is taken as `ckan_at` at the one
+  stage, not as `ckan B` at every environment, since (d3f5) gets it
+  from `ckan_line`, which holds only at related substitutions.
