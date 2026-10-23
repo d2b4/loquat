@@ -654,3 +654,50 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Three of C2's files added for its Dec part (d3f4) are past the line
+  guideline of `docs/standards/file-layout.md`, have no counterpart in
+  C1c of the same size, and split by subject at a section heading:
+  `NbeKanFiber.v` (380 lines: a fiber's family and the Kan predicate
+  at a fiber, then contractions and the extension of a partial
+  element, `cper_contr_extend`), `NbeKanIcomB.v` (293: the `unglue`s
+  of the base and tube, then the tube of the incoherent composition
+  and its `unglue`s) and `NbeKanIcomPrem.v` (266: the premises of
+  composition at later stages and at two Glue lines, then moving
+  between a line at the identity, an instance at `r` and their stages,
+  which is plumbing of its own). All in `theories/CartesianGlue/`.
+  Fixing it keeps each file to one subject, as the guideline asks,
+  before (d3f4d3) and (d3f5) add their files beside these; what builds
+  on them is `NbeKanIcom.v`, `NbeKanWglue.v`, `NbeLineStage.v` and
+  `NbeKanIcomFib.v`, whose imports change with the split, so waiting
+  adds importers. The fix: split each file at the heading named, give
+  each new file a header and a ledger row, and repoint the imports,
+  with no statement changed, in one batch.
+- C4-SNe's `Fuel.v` (`theories/CartesianUniverses_SNe/`, 380 lines)
+  is past the line guideline, has no counterpart in C1b-SNe, and
+  splits by subject: the relation of readings, values and evaluation
+  along renamings of dimensions (its first three sections, to
+  `eval_rren_all` and `env_rren`), then the parts readback reads, the
+  depth at a fresh variable and the stability of readback in its fuel.
+  The review of 16495fa looked at it and passed it under a reason that
+  does not apply to it (it holds no single mutual definition and
+  follows no C1c file). Fixing it keeps each file to one subject;
+  `NormLaws.v`, `NormDecode.v` and `Computability.v` import it, and
+  the experiment's remaining parts will import them. The fix: move the
+  first three sections into a new file (for instance
+  `Renaming.v`) that `Fuel.v` exports, with a header and a ledger row
+  and no statement changed, in one batch.
+- Section 7's notes on C4-SNe, and the map's line for the experiment
+  "Injectivity under a cubical universe", still call the soundness
+  half unbuilt: the notes say "its soundness half, the experiment's
+  unbuilt parts (u4b) to (u4d), is in the backlog", and the
+  experiment's line ends "injectivity up to judgmental equality waits
+  on a soundness half not built". Parts (u4b), (u4c) and (u4d1a)
+  have landed (`NormLaws.v`, `NormDecode.v`, `Computability.v`,
+  `ComputabilityLaws.v`, `ReflectionLines.v`, `Reflection.v`), and
+  (u4d1b) and (u4d2) remain (backlog, 2026-10-23). Fixing it keeps
+  the map's record of the experiment true for the owner and for the
+  selection of work; nothing builds on the wording, and the
+  experiment's last part rewrites both lines anyway, so waiting costs
+  only a stale record until then. The fix: say which parts are present
+  and which remain, in both places, in one batch.
