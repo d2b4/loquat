@@ -32,7 +32,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
   - (d2b) the laws of readings and evaluation under renaming
     (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`), landed;
   - (d2c) under stages (`StageLaws.v`, `EvalStage.v`,
-    `EvalStageExt.v`);
+    `EvalStageExt.v`), landed;
   - (d2d) similarity (`Similarity.v`, `EvalSimilar.v`).
 - (d3) The completeness model, after C2's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a clause at the circle relating `base`, `loop` at

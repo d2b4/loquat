@@ -90,3 +90,6 @@ published version). No code is adapted.
 | `CartesianCircle/ReadingLaws.v` | written | C2's `ReadingLaws.v` |
 | `CartesianCircle/RenLaws.v` | written | C2's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianCircle/EvalRen.v` | written | C2's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/StageLaws.v` | written | C2's `StageLaws.v` |
+| `CartesianCircle/EvalStageExt.v` | written | C2's `EvalStageExt.v` |
+| `CartesianCircle/EvalStage.v` | written | C2's `EvalStage.v` |
