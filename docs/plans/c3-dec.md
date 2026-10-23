@@ -108,7 +108,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeKanExt.v`, `NbeKanGlue.v`, with C2's `ModelComPath.v`'s
     `csubst_cshift` restated there), landed; (d3f4) at every line, with
     the circle's case, and the rules of composition (C2's (d3f5),
-    `NbeFiberEq.v` to `NbeSemCom.v`).
+    `NbeFiberEq.v` to `NbeSemCom.v`), split after C2's (d3f5a) to
+    (d3f5g): (d3f4a) fibers and contractions as equal closures and
+    the premises of the incoherent composition for the widened tube
+    (C2's (d3f5a) to (d3f5c): `NbeFiberEq.v`, `NbeReach.v`,
+    `NbeContrEq.v`, `NbeEquivContr.v`, `NbeKanIcomContr.v`,
+    `NbeKanIcomKan.v`), landed, each C2's file unchanged; (d3f4b) validity of a pair at every
+    substitution of dimensions, with a clause at the circle, and its
+    closure under substitutions (C2's (d3f5d): `NbeKanValid.v`,
+    `NbeKanValidDsubst.v`, `NbeValidSubst.v`); (d3f4c) the Kan
+    predicate at every valid line, with the circle's case from
+    (d3f2) (C2's (d3f5e) and (d3f5f): `NbeKanLineGlue.v` to
+    `NbeKanLineAll.v`); (d3f4d) the semantic rules of composition
+    (C2's (d3f5g): `NbeSemComTypes.v`, `NbeSemCom.v`).
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
   at the circle; completeness of readback. C3's Cons follows here.
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for

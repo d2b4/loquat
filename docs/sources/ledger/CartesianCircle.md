@@ -194,3 +194,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanAlign.v` | written | C2's `NbeKanAlign.v` |
 | `CartesianCircle/NbeKanExt.v` | written | C2's `NbeKanExt.v` |
 | `CartesianCircle/NbeKanGlue.v` | written | C2's `NbeKanGlue.v`, with C2's `ModelComPath.v`'s `csubst_cshift` |
+| `CartesianCircle/NbeFiberEq.v` | written | C2's `NbeFiberEq.v` |
+| `CartesianCircle/NbeReach.v` | written | C2's `NbeReach.v` |
+| `CartesianCircle/NbeContrEq.v` | written | C2's `NbeContrEq.v` |
+| `CartesianCircle/NbeEquivContr.v` | written | C2's `NbeEquivContr.v` |
+| `CartesianCircle/NbeKanIcomContr.v` | written | C2's `NbeKanIcomContr.v` |
+| `CartesianCircle/NbeKanIcomKan.v` | written | C2's `NbeKanIcomKan.v` |
