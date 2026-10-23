@@ -147,10 +147,10 @@ the work it names lands or its question is answered. Not here:
   type and of a normal `glue` under the cofibration are left as given,
   since C2's types have no systems (`NormalForms.v`'s header); whether
   Norm's normal forms should show them normal is open. C2's Dec does
-  not wait on it: it writes a `glue`'s part as a system of
-  representatives at the faces of its cofibration
-  (`Representatives.v`), unique up to judgmental equality
-  (`Uniqueness.v`).
+  not wait on it: it relates a `glue` to a normal form whose part is a
+  system of normal forms of the term's instances at the faces of its
+  cofibration (`NfOf.v`, since part (d6b4)), unique up to judgmental
+  equality (`NfOfUnique.v`).
 - 2026-10-22: the Cons and Norm certificates of the owner request of
   2026-10-22 on typed certificates for the map's columns (in
   [decisions.md](decisions.md), with the scope proposed) are left: Cons

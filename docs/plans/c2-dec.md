@@ -32,8 +32,11 @@ judgmental equality (`NfOf.v`, `NfOfInv.v`, `NfOfCtx.v`, `SysFaces.v`,
 `NfOfUnique.v`, (d6b4); decision of 2026-10-23, "normal forms as a
 relation"), closed under renaming (`NfOfRen.v`), and the gluing's
 clause at `bool` restated by it ((d6b5)). `Representatives.v` and
-`Uniqueness.v` stay, audited but no longer on the route, since removing
-headline theorems is the owner's (rule 4 of `selecting-work.md`).
+`Uniqueness.v` stay, audited, since removing headline theorems is the
+owner's (rule 4 of `selecting-work.md`); their representatives and
+uniqueness theorems are no longer on the route, but the laws of
+systems and the lemmas on contexts and cofibrations they hold are
+(`SysFaces.v`, `NfOfUnique.v`, `GluingReflection.v`).
 
 ## Parts left
 
