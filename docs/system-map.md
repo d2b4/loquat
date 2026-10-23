@@ -698,3 +698,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The laws of C2's `whd` (defined in `Injectivity.v`) are stated in
+  two sections both titled "The head a type is read with": in
+  `TypeDecision.v` (`whd_idem`, `whd_size`, `whd_eq`, `whd_iff`,
+  `whd_glue_not`, `plain_whd`) and in `HypInversion.v` (`whd_eq_hyp`,
+  `whd_le`, `whd_stuck`, `whd_unstuck`, `whd_keep`), and `whd_eq` is
+  the case of no hypotheses of `whd_eq_hyp`, with the same proof.
+  Fixing it states each law once, in one place, and brings
+  `TypeDecision.v` (271 lines) under the line guideline. C3's Dec,
+  which follows C2's route, and C4's Norm, whose parts (n3b) to (n4)
+  restate C2's Dec, would copy both files. The fix, one batch: a file
+  `CartesianGlue/Whd.v`, after `Injectivity.v`, holding the laws of
+  `whd` from both sections, with `whd_eq` replaced by `whd_eq_hyp`
+  at `[]`; `TypeDecision.v` and `HypInversion.v` import it; no
+  headline statement changes.
