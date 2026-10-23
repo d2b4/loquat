@@ -4,8 +4,8 @@
     completeness (NbeCompleteness.v) would read both back, at some fuel
     each, to one normal form; but at any fuel that reads them back at
     all, they read back to themselves. The placeholders of the readback
-    stand only for the parts of a Glue type under its cofibration, so
-    they do not touch these two constants. This gives consistency, not
+    stand only for parts of Glue types and of [unglue], so they do not
+    touch these two constants. This gives consistency, not
     canonicity (system map, C2's row; backlog, 2026-10-22).
 
     Source: Written here, following C1c's ConsistencyNbe.v

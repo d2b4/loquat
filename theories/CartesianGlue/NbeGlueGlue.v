@@ -2,8 +2,11 @@
     Glue type, from the same at its [T] and its base (NbeGlue.v states
     them at one type). Where its cofibration holds, a Glue type reads
     back as its [T], with one fuel more. Off it, an element reads back
-    as [glue] of its [unglue]'s readback at the base, the cofibration
-    written by its faces (Domain.v's [ccanon]); equal Glue closures
+    as [glue] of the system of its readbacks at [T] at the faces of the
+    cofibration and of its [unglue]'s readback at the base, the
+    cofibration written by its faces (Domain.v's [ccanon]); equal Glue
+    closures relate their elements at [T] where the cofibration holds,
+    so the systems read back alike; equal Glue closures
     hold at the same later stages ([cteq], NbePer.v), so their
     cofibrations have the same faces, and their [unglue]s interchange,
     so their bases read back alike.
@@ -43,14 +46,22 @@ Proof.
   intros H; apply (entails_sound _ _ (decide_sound _ _ H)); intros c [].
 Qed.
 
-(** Cofibrations that hold at the same later stages are written alike. *)
+(** Cofibrations that hold at the same later stages have the same
+    faces, and so are written alike. *)
+Lemma faces_agree a a' delta delta' :
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
+                 = decide [] (csubst (dcomp sigma delta') a')) ->
+  faces (csubst delta a) = faces (csubst delta' a').
+Proof.
+  intros H; apply faces_iff; intros sigma; rewrite <- !decide_stage_sat, H; reflexivity.
+Qed.
+
 Lemma ccanon_agree a a' delta delta' :
   (forall sigma, decide [] (csubst (dcomp sigma delta) a)
                  = decide [] (csubst (dcomp sigma delta') a')) ->
   ccanon (csubst delta a) = ccanon (csubst delta' a').
 Proof.
-  intros H; unfold ccanon; f_equal; apply faces_iff; intros sigma.
-  rewrite <- !decide_stage_sat, H; reflexivity.
+  intros H; unfold ccanon; f_equal; apply faces_agree, H.
 Qed.
 
 (** * Readback at a Glue type *)
@@ -69,23 +80,71 @@ Proof.
     | apply (proj1 Rc); lia | exact Hm].
 Qed.
 
-(** Off the cofibration, readback is [glue] of the readback of the
-    [unglue] at the base. *)
-Lemma crb_glue_off a T f B rho delta c u : cereg rho -> creg c ->
-  decide [] (csubst delta a) = false ->
-  crb B rho delta (cunglue a rho delta (ceval f rho delta) c) u ->
-  crb (TGlue a T f B) rho delta c (glue (ccanon (csubst delta a)) abort u).
+(** The system of readbacks at the faces [es], at some fuel. *)
+Definition crbsys (A : ty) (rho : cenv) (delta : stage) (c : comp) (es : list eqn) (s : tm)
+  : Prop :=
+  exists m, rbsys (fun e => readback m A (venv (face_mgu e) (cat rho m))
+                             (dcomp (face_mgu e) delta) (vshift (face_mgu e) (c m))) es
+            = Some s.
+
+Lemma crbsys_up A rho delta c es s m0 m m' : cereg rho -> creg c -> m0 <= m -> m <= m' ->
+  rbsys (fun e => readback m0 A (venv (face_mgu e) (cat rho m0))
+                    (dcomp (face_mgu e) delta) (vshift (face_mgu e) (c m0))) es = Some s ->
+  rbsys (fun e => readback m A (venv (face_mgu e) (cat rho m'))
+                    (dcomp (face_mgu e) delta) (vshift (face_mgu e) (c m'))) es = Some s.
 Proof.
-  intros G Rc E (m & Hm); exists (S m); simpl; rewrite E.
-  assert (Hr : env_le (cat rho m) (cat rho (S m))) by (intros k; apply (proj1 (G k)); lia).
+  intros G Rc H0 H1; apply rbsys_mono; intros e x; apply readback_up; [exact H0 | |].
+  - intros k; apply vle_shift, (proj1 (G k)); lia.
+  - apply vle_shift, (proj1 Rc); lia.
+Qed.
+
+(** Readbacks that agree at each face give systems that agree. *)
+Lemma crbsys_agree T rho delta T' rho' delta' c c' es :
+  cereg rho -> cereg rho' -> creg c -> creg c' ->
+  (forall e, In e es -> exists t,
+     crb T (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta) (comp_shift (face_mgu e) c) t /\
+     crb T' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')
+       (comp_shift (face_mgu e) c') t) ->
+  exists s, crbsys T rho delta c es s /\ crbsys T' rho' delta' c' es s.
+Proof.
+  intros G G' Rc Rc' H; induction es as [| e es IH].
+  { exists abort; split; exists 0; reflexivity. }
+  destruct IH as (s & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (t & (m2 & H2) & (m2' & H2')).
+  exists (tsplit (eqc e) t (disj es) s); split.
+  - exists (Nat.max m1 m2); cbn [rbsys].
+    rewrite (crbsys_up _ _ _ _ _ s m1 _ _ G Rc (Nat.le_max_l _ _) (le_n _) H1).
+    erewrite (readback_up m2 (Nat.max m1 m2) _ _ _ _ _ _ t (Nat.le_max_r _ _)); [reflexivity | | | exact H2].
+    + intros k; apply vle_shift, (proj1 (G k)); lia.
+    + apply vle_shift, (proj1 Rc); lia.
+  - exists (Nat.max m1' m2'); cbn [rbsys].
+    rewrite (crbsys_up _ _ _ _ _ s m1' _ _ G' Rc' (Nat.le_max_l _ _) (le_n _) H1').
+    erewrite (readback_up m2' (Nat.max m1' m2') _ _ _ _ _ _ t (Nat.le_max_r _ _)); [reflexivity | | | exact H2'].
+    + intros k; apply vle_shift, (proj1 (G' k)); lia.
+    + apply vle_shift, (proj1 Rc'); lia.
+Qed.
+
+(** Off the cofibration, readback is [glue] of the system of the
+    readbacks at the faces of the cofibration and of the readback of
+    the [unglue] at the base. *)
+Lemma crb_glue_off a T f B rho delta c s u : cereg rho -> creg c ->
+  decide [] (csubst delta a) = false ->
+  crbsys T rho delta c (faces (csubst delta a)) s ->
+  crb B rho delta (cunglue a rho delta (ceval f rho delta) c) u ->
+  crb (TGlue a T f B) rho delta c (glue (ccanon (csubst delta a)) s u).
+Proof.
+  intros G Rc E (m0 & Hs) (m1 & Hm); exists (S (Nat.max m0 m1)); simpl; rewrite E.
+  set (m := Nat.max m0 m1) in *.
+  rewrite (crbsys_up _ _ _ _ _ s m0 m (S m) G Rc (Nat.le_max_l _ _) (le_S _ _ (le_n _)) Hs).
+  assert (Hr : env_le (cat rho m1) (cat rho (S m))) by (intros k; apply (proj1 (G k)); lia).
   unfold cunglue, ceval in Hm.
-  rewrite (readback_up m m B (cat rho m) (cat rho (S m)) delta
-    (vunglue_at m a (cat rho m) delta (eval m f (cat rho m) delta) (c m))
+  rewrite (readback_up m1 m B (cat rho m1) (cat rho (S m)) delta
+    (vunglue_at m1 a (cat rho m1) delta (eval m1 f (cat rho m1) delta) (c m1))
     (vunglue_at m a (cat rho (S m)) delta (eval m f (cat rho (S m)) delta) (c (S m)))
-    u (le_n m) Hr);
+    u (Nat.le_max_r _ _) Hr);
     [reflexivity | | exact Hm].
-  apply (proj1 (proj2 (fuel_mono m m (le_n m)))); [exact Hr | apply seq_refl | |].
-  - apply (proj1 (fuel_mono m m (le_n m))); [exact Hr | apply seq_refl].
+  apply (proj1 (proj2 (fuel_mono m1 m (Nat.le_max_r _ _)))); [exact Hr | apply seq_refl | |].
+  - apply (proj1 (fuel_mono m1 m (Nat.le_max_r _ _))); [exact Hr | apply seq_refl].
   - apply (proj1 Rc); lia.
 Qed.
 
@@ -103,11 +162,18 @@ Proof.
       try (simpl in Te; rewrite E in Te; contradiction).
     pose proof (ty_head_off _ _ _ _ _ _ Hh) as E'.
     simpl in Te; rewrite E', E in Te.
-    destruct Te as (Ed & TB & _ & _ & _ & _ & I1 & _).
+    destruct Te as (Ed & TB & _ & TT & _ & _ & I1 & _).
     simpl in P; rewrite E in P; destruct P as (_ & _ & PB & PT).
     destruct (IB _ _ _ _ _ _ _ Gr Gr' TB (I1 c c' Rc Rc' PB PT)) as (u & Hu & Hu').
-    exists (glue (ccanon (csubst delta a)) abort u); split;
-      [| rewrite (ccanon_agree _ _ _ _ Ed)]; apply crb_glue_off; assumption.
+    destruct (crbsys_agree T rho delta T' rho' delta' c c' (faces (csubst delta a)) Gr Gr' Rc Rc')
+      as (s & Hs & Hs').
+    { intros e He.
+      assert (Ee : decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
+        by exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He)).
+      apply (IT _ _ _ _ _ _ _ (cereg_shift _ _ Gr) (cereg_shift _ _ Gr') (TT _ Ee) (PT _ Ee)). }
+    exists (glue (ccanon (csubst delta a)) s u); split;
+      [| rewrite (ccanon_agree _ _ _ _ Ed); rewrite (faces_agree _ _ _ _ Ed) in Hs'];
+      apply crb_glue_off; assumption.
 Qed.
 
 (** * Definedness at a Glue type *)

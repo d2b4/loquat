@@ -25,6 +25,16 @@ From Loquat.CartesianGlue Require Export FuelOrder Evaluation.
 
 (** * Monotonicity *)
 
+(** A system found from some readings is found from readings that
+    find at least as much. *)
+Lemma rbsys_mono (rb rb' : eqn -> option tm) es s :
+  (forall e x, rb e = Some x -> rb' e = Some x) -> rbsys rb es = Some s -> rbsys rb' es = Some s.
+Proof.
+  intros H; revert s; induction es as [| e es IH]; intros s E; simpl in E |- *; [exact E |].
+  destruct (rb e) eqn:E1; [| discriminate]; destruct (rbsys rb es) eqn:E2; [| discriminate].
+  rewrite (H _ _ E1), (IH _ eq_refl); exact E.
+Qed.
+
 (** Closes an [rle] goal between equal readings. *)
 Ltac rle_ok := first [reflexivity | apply rle_refl | exact I].
 
@@ -159,8 +169,11 @@ Proof.
       * intros [| i]; [reflexivity | apply dcomp_seq; [apply seq_refl | exact Hd]].
       * intros sigma; apply Hpa, Hv.
     + rewrite (csubst_ext _ _ a Hd) in E; destruct (decide _ _); [exact (Hrb _ _ _ _ _ _ _ _ Hr Hd Hv E) |].
+      destruct (rbsys _ _) eqn:E0; [| discriminate].
       destruct (readback n B _ _ _) eqn:E1; [| discriminate]; injection E as <-.
       rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (Hun _ _ _ _ _ _ _ _ _ Hr Hd (Hev _ _ _ _ _ Hr Hd) Hv) E1).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrb _ _ _ _ _ _ _ x (env_le_venv _ _ _ Hr)
+        (dcomp_seq _ _ _ _ (seq_refl _) Hd) (vle_shift _ _ _ Hv)) E0).
       reflexivity.
   - intros A rho rho' delta delta' X Hr Hd E;
       destruct A as [| A B | A B | A a0 a1 | a T f B]; simpl in E |- *.

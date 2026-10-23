@@ -1365,3 +1365,47 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `Model*.v` (parts (c1) to (c3c)), stay audited but no cell names
   them; whether to keep them as a start on canonicity or remove them
   is left to a review of section 7. Next in the row: C2's Dec part (d5).
+- 2026-10-23: finding, planning C2's Dec part (d5). Readback freezes
+  what it reads into neutral terms: an argument at application, a
+  motive and branches of `if`, a tube of the stuck `com`. A placeholder
+  frozen there under a binder of a dimension (a `plam` argument whose
+  line is a Glue type along `i = j`, `i` bound) has a cofibration over
+  that bound dimension, which no change of stage reaches; so the
+  comparison planned for (d5), on values at the faces of a Glue type's
+  cofibration, cannot reach it, and two terms differing only there
+  (`x p` and `x q`, with `p` and `q` paths differing only in their
+  parts at `i = j`) would read back alike. The placeholder of
+  `unglue`'s equivalence is harmless: a typed neutral fixes it, since
+  equal Glue types have equal equivalences under the cofibration
+  (`Injectivity.v`'s `glue_eq_inv`). That inversion also lets type
+  equality be decided by recursion on the types, face by face at Glue
+  types, so no comparison of type readbacks is needed.
+- 2026-10-23: decision under the reversible-decision rule, on the
+  finding above. Options: (a) readback fills `glue`'s part with the
+  system (`tsplit`s over the faces of the cofibration, `abort` for
+  none) of its readbacks at the stages of those faces, so that term
+  normal forms lose nothing but `unglue`'s equivalence and the parts
+  of Glue types in `if` motives; (b) neutral readings that keep values,
+  reworking Domain.v and the 22k lines of (d1) to (d4); (c) systems in
+  types, which changes C2's syntax and every present cell's statement,
+  the owner's under rule 4; (d) the comparison of (d5) as planned,
+  unsound by the finding. Chosen: (a), local to readback's Glue case,
+  `Fuel.v` and `NbeGlueGlue.v`. New split of what remains: (d5a) the
+  filled readback, with its fuel laws and completeness; (d5b) the
+  decision of type equality by `Injectivity.v`'s inversion, Glue types
+  face by face, delegating terms; (d6) gluing for soundness, neutrals
+  carrying their types; (d7) the decision of equality; (d8) the checker
+  and its certificate. Open, for (d6): whether a Glue type's part in a
+  frozen `if` motive matters for soundness, or the certificate's domain
+  must exclude Glue types from `if` motives. Cost of reversing: the
+  Glue case of readback and its laws, cheap until (d6) builds on the
+  filled readback. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-10-23: C2's Dec part (d5a) landed: readback writes the part of
+  an element of a Glue type off its cofibration as the system of its
+  readbacks at the faces (`Evaluation.v`'s `rbsys`), with its fuel,
+  renaming and stage laws and its completeness (`NbeGlueGlue.v`'s
+  `crbsys_agree`); `nbe_complete` and `consistency` stand unchanged.
+  Next, (d5b): the decision of type equality by `Injectivity.v`'s
+  `ty_eq_inv`, face by face at Glue types, given a decision of term
+  equality; or first (d6), which (d5b) waits on for its terms.

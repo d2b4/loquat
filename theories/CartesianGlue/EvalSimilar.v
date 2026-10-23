@@ -184,7 +184,9 @@ Proof.
     + rewrite (csubst_sim _ _ _ a Hd); destruct (decide _ _); [apply Hrb; assumption |].
       rewrite (Hrb B xi tau rho rho' delta delta' _ _ Hr Hd
                  (Hun xi tau a _ _ _ _ _ _ _ _ Hr Hd (Hev f xi tau _ _ _ _ Hr Hd) Hv)).
-      reflexivity.
+      rewrite (rbsys_ext _ (fun e => readback n T (venv (face_mgu e) rho') (dcomp (face_mgu e) delta')
+                                      (vshift (face_mgu e) v'))); [reflexivity |].
+      intros e; apply Hrb; [apply env_sim_venv, Hr | apply seq_sim_comp, Hd | intros s; apply Hv].
   - intros A xi tau rho rho' delta delta' Hr Hd;
       destruct A as [| A B | A B | A a0 a1 | a T f B]; simpl.
     + reflexivity.

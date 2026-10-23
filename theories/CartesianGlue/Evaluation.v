@@ -24,15 +24,18 @@
       and path types. So a Glue type on its cofibration is Kan as its
       [T] is, by evaluation alone.
     - Readback at a Glue type whose cofibration holds is readback at its
-      [T]; off the cofibration it reads back the base of the element,
-      and gives [glue a abort u], and a Glue type is read back as
-      [TGlue a TBool abort B'], with [a] written by its faces
-      (Domain.v's [ccanon]), so that closures whose cofibrations entail
-      each other read back alike. The parts under [a] are not read at
-      the current stage: placeholders stand for them, and a decision of
-      equality compares them at the faces of [a], where the stages make
-      [a] hold (the decision of 2026-10-22 in the backlog, option (a)).
-      So readback is sound only up to those parts.
+      [T]; off the cofibration it reads back the base of the element
+      and, as the system [rbsys] of a [tsplit] on each face of [a], the
+      element at the stages of those faces, where [a] holds, and gives
+      [glue a s u] (the decision of 2026-10-23 in the backlog: a part
+      frozen into a neutral term under a binder of a dimension is out
+      of reach of any later stage, so it is read here). A Glue type is
+      read back as [TGlue a TBool abort B'], with [a] written by its
+      faces (Domain.v's [ccanon]), so that closures whose cofibrations
+      entail each other read back alike; its [T] and equivalence, and
+      the equivalence of a neutral [unglue], are not read: placeholders
+      stand for them (the decision of 2026-10-22, option (a)). So
+      readback is sound only up to those parts.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.Domain, CartesianGlue.Typing,
@@ -45,6 +48,26 @@ From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.CartesianGlue Require Import Typing.
 From Loquat.CartesianGlue Require Export Domain.
 Import ListNotations.
+
+(** * Systems at faces *)
+
+(** The system of the terms [rb e] at the faces [es]: a [tsplit] on
+    each face, [abort] for none; [None] when one of them is. Readback
+    writes with it the part of an element of a Glue type under the
+    cofibration, read at the stages of the cofibration's faces. *)
+Fixpoint rbsys (rb : eqn -> option tm) (es : list eqn) : option tm :=
+  match es with
+  | [] => Some abort
+  | e :: es =>
+      match rb e, rbsys rb es with
+      | Some t, Some s => Some (tsplit (eqc e) t (disj es) s)
+      | _, _ => None
+      end
+  end.
+
+Lemma rbsys_ext (rb rb' : eqn -> option tm) es :
+  (forall e, rb e = rb' e) -> rbsys rb es = rbsys rb' es.
+Proof. intros H; induction es as [| e es IH]; simpl; [reflexivity | rewrite H, IH; reflexivity]. Qed.
 
 (** * Evaluation *)
 
@@ -228,9 +251,12 @@ with readback (n : nat) (A : ty) (rho : nat -> val) (delta : stage) (v : val)
       | TGlue a T f B =>
           if decide [] (csubst delta a) then readback n T rho delta v
           else
-            match readback n B rho delta (vunglue_at n a rho delta (eval n f rho delta) v) with
-            | Some u => Some (glue (ccanon (csubst delta a)) abort u)
-            | None => None
+            match rbsys (fun e => readback n T (venv (face_mgu e) rho) (dcomp (face_mgu e) delta)
+                                  (vshift (face_mgu e) v))
+                    (faces (csubst delta a)),
+                  readback n B rho delta (vunglue_at n a rho delta (eval n f rho delta) v) with
+            | Some s, Some u => Some (glue (ccanon (csubst delta a)) s u)
+            | _, _ => None
             end
       end
   end
@@ -312,11 +338,13 @@ Proof. reflexivity. Qed.
 Definition glue_x0 (e : tm) : ty := TGlue (ceq (dvar 0) d0) TBool e TBool.
 
 (** A variable of a Glue type is read back η-long, [glue] of its
-    [unglue], the equivalence replaced by [abort] in both and the
-    cofibration written by its faces. *)
+    [unglue], the cofibration written by its faces; the part under it
+    is the system of the variable read at its face [x = 0], and
+    [unglue]'s equivalence is replaced by [abort]. *)
 Example norm_eta_glue e :
   norm 5 [glue_x0 e] (glue_x0 e) (var 0)
-  = Some (glue (ccanon (ceq (dvar 0) d0)) abort (unglue (ccanon (ceq (dvar 0) d0)) abort (var 0))).
+  = Some (glue (ccanon (ceq (dvar 0) d0)) (tsplit (ceq (dvar 0) d0) (var 0) cbot abort)
+            (unglue (ccanon (ceq (dvar 0) d0)) abort (var 0))).
 Proof. reflexivity. Qed.
 
 (** Cofibrations that entail each other are written alike. *)

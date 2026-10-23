@@ -28,6 +28,15 @@ From Loquat.CartesianGlue Require Import SyntaxLaws.
 
 (** * Commutation *)
 
+(** Renaming commutes with the systems readback writes at faces. *)
+Lemma rbsys_ren_ext xi (rb rb' : eqn -> option tm) es :
+  (forall e, option_map (tm_ren xi) (rb e) = rb' e) ->
+  option_map (tm_ren xi) (rbsys rb es) = rbsys rb' es.
+Proof.
+  intros H; induction es as [| e es IH]; simpl; [reflexivity |].
+  rewrite <- H, <- IH; destruct (rb e), (rbsys rb es); reflexivity.
+Qed.
+
 Theorem eval_rd_ren n :
   (forall t xi rho rho' delta delta', env_req (renv xi rho) rho' -> seq delta delta' ->
      vreq (vren xi (eval n t rho delta)) (eval n t rho' delta')) /\
@@ -187,7 +196,12 @@ Proof.
     + rewrite (csubst_ext _ _ a Hd); destruct (decide _ _); [apply Hrb; assumption |].
       rewrite (Hrb xi B rho rho' delta delta' _ _ Hr Hd
                  (Hun _ _ _ _ _ _ _ _ _ _ Hr Hd (Hev f xi _ _ _ _ Hr Hd) Hv)).
-      destruct (readback n B _ _ _); reflexivity.
+      rewrite <- (rbsys_ren_ext xi
+        (fun e => readback n T (venv (face_mgu e) rho) (dcomp (face_mgu e) delta)
+                    (vshift (face_mgu e) v))).
+      * destruct (rbsys _ _), (readback n B _ _ _); reflexivity.
+      * intros e; symmetry; apply Hrb; [apply env_req_venv, Hr | apply dcomp_seq; [apply seq_refl | exact Hd]
+          | intros s; apply Hv].
   - intros xi A rho rho' delta delta' Hr Hd;
       destruct A as [| A B | A B | A a0 a1 | a T f B]; simpl.
     + reflexivity.

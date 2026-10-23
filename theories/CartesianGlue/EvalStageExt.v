@@ -137,7 +137,10 @@ Proof.
       intros s s' Hs; rewrite (Hs 0); apply Hpa, Hv, dcomp_seq; [exact Hs | apply seq_refl].
     + rewrite (csubst_ext _ _ a Hd); destruct (decide _ _); [apply Hrb; assumption |].
       rewrite (Hrb B _ _ _ _ _ _ Hr Hd (Hun a _ _ _ _ _ _ _ _ Hr Hd (Hev f _ _ _ _ Hr Hd) Hv)).
-      reflexivity.
+      rewrite (rbsys_ext _ (fun e => readback n T (venv (face_mgu e) rho') (dcomp (face_mgu e) delta')
+                                      (vshift (face_mgu e) v'))); [reflexivity |].
+      intros e; apply Hrb; [exact (erel_venv _ _ _ _ Hr (seq_refl _))
+        | apply dcomp_seq; [apply seq_refl | exact Hd] | apply vrel_shift; [exact Hv | apply seq_refl]].
   - intros A rho rho' delta delta' Hr Hd;
       destruct A as [| A B | A B | A a0 a1 | a T f B]; simpl.
     + reflexivity.
