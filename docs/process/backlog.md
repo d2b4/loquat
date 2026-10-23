@@ -593,7 +593,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   parts that live under a Glue type's cofibration (`Domain.v`,
   `Evaluation.v`), landed 2026-10-22; (d2) the laws of evaluation under
   renaming, stages and similarity, after C1c's `EvalRen.v`,
-  `EvalStage.v`, `EvalStageExt.v` and `EvalSimilar.v`; (d3) the
+  `EvalStage.v`, `EvalStageExt.v` and `EvalSimilar.v`, with the laws of
+  readings they rest on (`FuelOrder.v`, `Fuel.v`, `ReadingLaws.v`,
+  `RenLaws.v`, `StageLaws.v`, `Similarity.v`), landed 2026-10-22; (d3) the
   completeness model, after C1c's `NbePer*.v`, `NbeKan*.v` and
   `NbeSem*.v`, with a Glue type related at its `T` where its
   cofibration holds and at its base elsewhere; (d4) its fundamental

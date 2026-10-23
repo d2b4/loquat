@@ -1,0 +1,109 @@
+(** Naturality of C2's evaluation in the stage: for an environment
+    that reads equal stages alike, the value of a term shifted by a
+    stage [τ] is the term's value under the environment and stage
+    shifted by [τ]; so a value read at a stage is the term evaluated at
+    that stage.
+
+    Source: Written here, following C1c's EvalStage.v
+    (CartesianPiSigma), with the cases of Glue types, and C1b's
+    EvalLaws.v ([eval_nat_all]) and EvalStage.v ([eval_stage])
+    (CartesianPaths), whose statements C1c's restate for closures and fuel. C1b proves naturality by
+    induction on terms; here it is by induction on the fuel, and only
+    evaluation needs it, since application, path application, [if] and
+    readback work at one stage, where EvalStageExt.v's [eval_vrel]
+    suffices.
+
+    System: CartesianGlue. Layer: algorithms.
+    Dependencies: CartesianGlue.EvalStageExt, CartesianInterval.Faces,
+    CartesianInterval.Decision, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianGlue Require Export EvalStageExt.
+
+(** * Composition of stages *)
+
+Lemma erel_venv_comp rho sigma sigma' tau :
+  erel rho rho -> seq sigma sigma' ->
+  erel (venv (dcomp sigma tau) rho) (venv sigma' (venv tau rho)).
+Proof.
+  intros H Hs k s s' Hk; apply H, seq_dcomp_assoc; assumption.
+Qed.
+
+Lemma vrel_shift_nat w w' sigma sigma' tau :
+  vrel w w -> vrel (vshift tau w) w' -> seq sigma sigma' ->
+  vrel (vshift (dcomp sigma tau) w) (vshift sigma' w').
+Proof.
+  intros W H Hs k k' Hk; unfold vshift.
+  apply rrel_trans with (w (dcomp (dcomp k sigma) tau)).
+  - apply W, seq_dcomp_assoc; apply seq_refl.
+  - apply H, dcomp_seq; assumption.
+Qed.
+
+(** * Naturality *)
+
+Theorem eval_nat n : forall t rho delta tau, erel rho rho ->
+  vrel (vshift tau (eval n t rho delta)) (eval n t (venv tau rho) (dcomp tau delta)).
+Proof.
+  induction n as [| n IH]; intros t rho delta tau Hr; [intros ? ? _; reflexivity |].
+  destruct (eval_vrel n) as (Hev & _ & Hap & Hpa & Hif & _ & _).
+  assert (He : forall u, vrel (eval n u rho delta) (eval n u rho delta))
+    by (intros u; apply Hev; [exact Hr | apply seq_refl]).
+  destruct t as [k | | | C u v1 v2 | t | t u | t u | t | t | t | t r | A r r' a t b | | a t b u | a t b | a f g];
+    intros sigma sigma' Hs; unfold vshift; simpl;
+    pose proof (erel_venv_comp _ _ _ tau Hr Hs) as Hc;
+    assert (Hd : seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)))
+      by (apply seq_sym, seq_dcomp_assoc; [apply seq_sym, Hs | apply seq_refl]);
+    pose proof (fun u => vrel_shift_nat _ _ _ _ _ (He u) (IH u rho delta tau Hr) Hs) as Hsh.
+  - apply Hr, dcomp_seq; [exact Hs | apply seq_refl].
+  - reflexivity.
+  - reflexivity.
+  - apply Hif; [exact Hc | exact Hd | apply Hsh ..].
+  - repeat split; [exact Hd | exact Hc].
+  - apply Hap; [exact (IH t rho delta tau Hr sigma sigma' Hs) | apply Hsh].
+  - split; [exact (IH t rho delta tau Hr sigma sigma' Hs) |
+            exact (IH u rho delta tau Hr sigma sigma' Hs)].
+  - apply rrel_fst; exact (IH t rho delta tau Hr sigma sigma' Hs).
+  - apply rrel_snd; [exact (IH t rho delta tau Hr sigma sigma' Hs) |].
+    intros s s' Hs'; apply rrel_fst, (Hsh t), Hs'.
+  - intros x; apply Hev; [exact Hc | apply dscons_seq, Hd | apply seq_refl].
+  - assert (Er : dsubst (dcomp sigma tau) (dsubst delta r)
+                 = dsubst sigma' (dsubst (dcomp tau delta) r))
+      by (rewrite !dsubst_comp; apply dsubst_ext, Hd).
+    rewrite Er; apply Hpa; exact (IH t rho delta tau Hr sigma sigma' Hs).
+  - destruct A; [| exact (IH _ rho delta tau Hr sigma sigma' Hs) ..].
+    rewrite (dsubst_ext _ _ r Hd), (dsubst_ext _ _ r' Hd), (csubst_ext _ _ a Hd).
+    assert (Hc' : erel (venv dshift (venv (dcomp sigma tau) rho))
+                    (venv dshift (venv sigma' (venv tau rho))))
+      by (apply erel_venv; [exact Hc | apply seq_refl]).
+    pose proof (dup_ext _ _ Hd) as Hu.
+    destruct (dim_eqb _ _); [exact (IH b rho delta tau Hr sigma sigma' Hs) |].
+    destruct (decide _ _); [apply Hev; [exact Hc' | exact Hu | apply seq_refl] |].
+    apply rrel_stuck; [apply Hev; assumption |].
+    exact (IH b rho delta tau Hr sigma sigma' Hs).
+  - reflexivity.
+  - rewrite (csubst_ext _ _ a Hd); destruct (decide _ _);
+      [exact (IH t rho delta tau Hr sigma sigma' Hs) |
+       exact (IH u rho delta tau Hr sigma sigma' Hs)].
+  - rewrite (csubst_ext _ _ a Hd); destruct (decide _ _);
+      [exact (IH t rho delta tau Hr sigma sigma' Hs) |
+       exact (IH b rho delta tau Hr sigma sigma' Hs)].
+  - destruct n as [| m]; [reflexivity |]; simpl.
+    destruct (eval_vrel m) as (_ & _ & Hap' & _).
+    rewrite (csubst_ext _ _ a Hd); destruct (decide _ _).
+    + apply Hap'; [apply rrel_fst; exact (IH f rho delta tau Hr sigma sigma' Hs) | apply Hsh].
+    + apply rrel_unglue; exact (IH g rho delta tau Hr sigma sigma' Hs).
+Qed.
+
+(** A value read at the stage [σ] is the term evaluated at [σ]. *)
+Corollary eval_stage n t rho delta sigma :
+  erel rho rho ->
+  rrel (eval n t rho delta sigma) (eval n t (venv sigma rho) (dcomp sigma delta) dvar).
+Proof.
+  intros Hr; apply rrel_trans with (eval n t rho delta (dcomp dvar sigma)).
+  - apply (proj1 (eval_vrel n)); [exact Hr | apply seq_refl |].
+    intros i; unfold dcomp; symmetry; apply dsubst_id.
+  - exact (eval_nat n t rho delta sigma Hr dvar dvar (seq_refl _)).
+Qed.

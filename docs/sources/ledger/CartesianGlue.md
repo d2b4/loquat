@@ -90,6 +90,16 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ModelComPath.v` | written | C1c's `ModelComPath.v`; C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.10 (p. 447) |
 | `CartesianGlue/Domain.v` | written | C1c's `Domain.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue/Evaluation.v` | written | C1c's `Evaluation.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianGlue/FuelOrder.v` | written | C1c's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianGlue/Fuel.v` | written | C1c's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianGlue/ReadingLaws.v` | written | C1c's `ReadingLaws.v`; C1b's `ReadingLaws.v` |
+| `CartesianGlue/RenLaws.v` | written | C1c's `RenLaws.v`; C1b's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianGlue/EvalRen.v` | written | C1c's `EvalRen.v`; C1b's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianGlue/StageLaws.v` | written | C1c's `StageLaws.v`; C1b's `StageLaws.v` |
+| `CartesianGlue/EvalStageExt.v` | written | C1c's `EvalStageExt.v`; C1b's `EvalLaws.v` |
+| `CartesianGlue/EvalStage.v` | written | C1c's `EvalStage.v`; C1b's `EvalLaws.v` and `EvalStage.v` |
+| `CartesianGlue/Similarity.v` | written | C1c's `Similarity.v`; C1b's `EvalSubst.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
+| `CartesianGlue/EvalSimilar.v` | written | C1c's `EvalSimilar.v` and `EvalRen.v`; C1b's `EvalSubst.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
