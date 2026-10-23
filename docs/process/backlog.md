@@ -586,3 +586,26 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   consistency, not canonicity. Reversing costs nothing until Cons is
   proved by (ii); C3's Cons would follow the same route. Decided under
   the reversible-decision rule; the owner may overturn it.
+- 2026-10-22: plan for C2's Dec, after C1c's route, by option (a) of
+  the decision above, split into parts that each leave `make verify`
+  green: (d1) the domain with the readings of Glue types, evaluation
+  and readback by fuel, readback leaving `abort` and `TBool` for the
+  parts that live under a Glue type's cofibration (`Domain.v`,
+  `Evaluation.v`), landed 2026-10-22; (d2) the laws of evaluation under
+  renaming, stages and similarity, after C1c's `EvalRen.v`,
+  `EvalStage.v`, `EvalStageExt.v` and `EvalSimilar.v`; (d3) the
+  completeness model, after C1c's `NbePer*.v`, `NbeKan*.v` and
+  `NbeSem*.v`, with a Glue type related at its `T` where its
+  cofibration holds and at its base elsewhere; (d4) its fundamental
+  lemma, and completeness of readback up to the placeholders; (d5) the
+  comparison of readbacks that compares a Glue type's parts, and a
+  `glue`'s, by the readbacks at the faces of its cofibration, by
+  recursion on `ty_size`, and its completeness; (d6) gluing for
+  soundness, after C1c's `Gluing*.v`, relating a term to its readback
+  up to the placeholders; (d7) the decision of equality, after C1c's
+  `Decision.v` and `FaceDecision.v`; (d8) the checker and its
+  certificate. Each may split further. Open: whether (d6) can relate
+  the parts under the cofibration by their instances at its faces
+  alone, which Sterling and Angiuli's partial normal forms suggest
+  (arXiv 2101.11479v2, Fig. 7, p. 9) and C1c's `FaceDecision.v` does
+  for equality.

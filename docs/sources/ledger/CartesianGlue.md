@@ -88,6 +88,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ModelComPi.v` | written | C1c's `ModelComPi.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.9 (p. 446) |
 | `CartesianGlue/ModelComSigma.v` | written | C1c's `ModelComSigma.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.8 (p. 445) |
 | `CartesianGlue/ModelComPath.v` | written | C1c's `ModelComPath.v`; C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.10 (p. 447) |
+| `CartesianGlue/Domain.v` | written | C1c's `Domain.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianGlue/Evaluation.v` | written | C1c's `Evaluation.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

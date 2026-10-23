@@ -467,7 +467,7 @@ batch adapts code.
   that equivalence be typed, so that Stab needs no presupposition
   (decided 2026-10-22 by the batch that wrote Stab). Its Safe is for
   Huber's typed weak-head reduction, with his rules for Glue (arXiv
-  1607.04156v2, §2, p. 3).
+  1607.04156v2, §2, p. 3). Dec and Cons routes: backlog, 2026-10-22.
 - C3 follows Sterling and Angiuli (arXiv 2101.11479v2, Fig. 2, p. 4),
   ledger file `CartesianCircle.md`: C2's rules with the circle's,
   restated over its own terms, as one row, since it adds one type
