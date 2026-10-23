@@ -904,6 +904,10 @@ From Loquat.CartesianGlue Require GluingComGlueValid.
 Print Assumptions Loquat.CartesianGlue.GluingComGlueValid.glued_com_rule_fiber.
 Print Assumptions Loquat.CartesianGlue.GluingComGlueValid.glued_com_rule_glue.
 
+From Loquat.CartesianGlue Require GluingCom.
+
+Print Assumptions Loquat.CartesianGlue.GluingCom.glued_com_rule_all.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
