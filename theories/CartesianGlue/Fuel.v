@@ -67,7 +67,9 @@ Proof.
       apply vle_shift; intros s; apply rle_fst, Hev; assumption.
     + intros r; apply Hev; [apply env_le_venv, Hr | apply dscons_seq, Hsd].
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, Hev; assumption.
-    + destruct A; [| apply Hev; assumption ..].
+    + destruct A as [| | | | c T f B];
+        [| apply Hev; assumption ..
+         | rewrite (csubst_ext _ _ c (dup_ext _ _ Hsd)); destruct (decide _ _); apply Hev; assumption].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
       assert (Hu : seq (dup (dcomp sigma delta)) (dup (dcomp sigma delta')))
         by exact (dup_ext _ _ Hsd).

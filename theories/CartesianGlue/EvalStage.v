@@ -73,7 +73,10 @@ Proof.
                  = dsubst sigma' (dsubst (dcomp tau delta) r))
       by (rewrite !dsubst_comp; apply dsubst_ext, Hd).
     rewrite Er; apply Hpa; exact (IH t rho delta tau Hr sigma sigma' Hs).
-  - destruct A; [| exact (IH _ rho delta tau Hr sigma sigma' Hs) ..].
+  - destruct A as [| | | | c T f B];
+      [| exact (IH _ rho delta tau Hr sigma sigma' Hs) ..
+       | rewrite (csubst_ext _ _ c (dup_ext _ _ Hd)); destruct (decide _ _);
+         exact (IH _ rho delta tau Hr sigma sigma' Hs)].
     rewrite (dsubst_ext _ _ r Hd), (dsubst_ext _ _ r' Hd), (csubst_ext _ _ a Hd).
     assert (Hc' : erel (venv dshift (venv (dcomp sigma tau) rho))
                     (venv dshift (venv sigma' (venv tau rho))))

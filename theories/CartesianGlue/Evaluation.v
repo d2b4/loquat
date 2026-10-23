@@ -14,8 +14,15 @@
     - [glue a t b] is [t]'s value at the stages where [a] holds and
       [RGlue] of [b]'s elsewhere; [unglue a f g] applies [f]'s function
       where [a] holds, as [E_unglue_face] says, and is Domain.v's
-      [vunglue] elsewhere. Kan composition at a Glue type evaluates the
-      right side of [E_com_glue], [com_glue], as at Π, Σ and path types.
+      [vunglue] elsewhere. Kan composition at a Glue type evaluates,
+      at the stages where its cofibration holds along the whole line
+      ([call c]), as composition at its [T], since there the line is
+      [T]'s by [TE_glue_face], as in Sterling and Angiuli's signature,
+      where a Glue type is its [T] under its cofibration and the Kan
+      operations are operations on types (Fig. 2, p. 4); elsewhere it
+      evaluates the right side of [E_com_glue], [com_glue], as at Π, Σ
+      and path types. So a Glue type on its cofibration is Kan as its
+      [T] is, by evaluation alone.
     - Readback at a Glue type whose cofibration holds is readback at its
       [T]; off the cofibration it reads back the base of the element,
       and gives [glue a abort u], and a Glue type is read back as
@@ -92,7 +99,11 @@ Fixpoint eval (n : nat) (t : tm) (rho : nat -> val) (delta : stage) {struct n} :
           | TPi A B => eval n (com_pi A B r r' a t b) rho delta
           | TSigma A B => eval n (com_sigma A B r r' a t b) rho delta
           | TPath A a0 a1 => eval n (com_path A a0 a1 r r' a t b) rho delta
-          | TGlue c T f B => eval n (com_glue c T f B r r' a t b) rho delta
+          | TGlue c T f B =>
+              let w1 := eval n (com T r r' a t b) rho delta in
+              let w2 := eval n (com_glue c T f B r r' a t b) rho delta in
+              fun sigma =>
+                if decide [] (csubst (dcomp sigma delta) (call c)) then w1 sigma else w2 sigma
           end
       | abort => vdummy
       | tsplit a t b u =>

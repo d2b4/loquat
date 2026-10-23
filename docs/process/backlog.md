@@ -627,7 +627,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   composition (`NbeComStage.v`, `NbeComRead.v`, `NbeComBool.v`,
   `NbeSemComPrem.v`, `NbeSemComBool.v`), landed 2026-10-22, (d3f2) the
   Kan predicate and its cases at `bool`, `Σ` and `Π` (`NbeKan.v` to
-  `NbeKanPi.v`), (d3f3) its cases at paths and lines
+  `NbeKanPi.v`), split 2026-10-22 into (d3f2a) composition at a Glue
+  type evaluated as at its `T` where its cofibration holds along the
+  line (decision below), with the laws of evaluation, and (d3f2b) the
+  Kan predicate and its case at `bool` (`NbeKan.v`, `NbeKanBool.v`),
+  landed together 2026-10-22, and (d3f2c) its cases at `Σ` and `Π`
+  (`NbeKanFill.v` to `NbeKanPi.v`, importing `NbeKanBool.v` where C1c's
+  import `NbeKan.v`, and reducing a right side that is a Glue type on
+  its cofibration by `ckan_at_glue_r`), (d3f3) its cases at paths and lines
   (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), (d3f4) its case at Glue
   types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
   `OpenKanGlue.v`, with a composition in a Glue type whose cofibration
@@ -646,6 +653,38 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   alone, which Sterling and Angiuli's partial normal forms suggest
   (arXiv 2101.11479v2, Fig. 7, p. 9) and C1c's `FaceDecision.v` does
   for equality.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on Kan composition at Glue types in C2's evaluation, found
+  planning part (d3f2) of C2's Dec. The Kan predicate, after C1c's
+  `NbeKan.v`, relates a composition in a line `A` to one in any line
+  `A'` that `cteq` relates to it, and C2's `cteq` reads `A'` by its
+  head (`ty_head`), so `A'` may be a Glue type whose cofibration holds
+  along the whole line. Evaluated as `com_glue`, its composition is
+  related to the composition in its `T` only through Kan composition at
+  the fiber types of `T` and `B` (C2's `OpenFiber.v`), and `B` may be
+  larger than `A`, so the predicate at `bool` would rest on the
+  predicate at every type. Options: (a) evaluate composition at a Glue
+  type as composition at its `T` at the stages where its cofibration
+  holds along the line (`call c`), as `tsplit` is evaluated stage by
+  stage, and as `com_glue` elsewhere, which `E_com` with `TE_glue_face`
+  justifies in the soundness half, so that the Kan predicate keeps
+  C1c's statements and the comparison of `com_glue` with `T`'s
+  composition is needed only in the rule `E_com_glue`, once the
+  predicate holds at every type; (b) keep evaluation, and prove the
+  predicate by induction on the larger of the sizes of the two lines,
+  restating every case of C1c's `NbeKan*.v` over pairs of lines.
+  Chosen: (a), since it keeps C1c's files and their statements, and
+  in Sterling and Angiuli's signature a Glue type is its `T` under its
+  cofibration and the Kan operations are operations on types, so a
+  line of Glue types whose cofibration holds all along composes as its
+  line of `T`s (arXiv 2101.11479v2, Fig. 2, p. 4). Cost of reversing:
+  the composition case of C2's `Evaluation.v` and of its laws
+  (`Fuel.v`, `EvalRen.v`, `EvalStage.v`, `EvalStageExt.v`,
+  `EvalSimilar.v`, one case each), `NbeKan.v`'s `ckan_at_glue_r` and
+  `NbeKanBool.v`'s induction, and the statements of (d3f2c) to (d3f5);
+  cheap until (d4), the fundamental lemma, builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-22: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the clauses of Glue types in C2's completeness model
@@ -722,3 +761,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the parts that rest on readback at Glue types, cheaply until (d4).
   Decided under the reversible-decision rule; the owner may overturn
   it.
+- 2026-10-22: pitfall. `simpl` turns `csubst d (call c)` into
+  `call (csubst (dup d) c)`, so a stage-by-stage `if` on a cofibration
+  under `call` (C2's composition at a Glue type) is rewritten with
+  `csubst_ext _ _ c (dup_ext _ _ H)` or `csubst_sim (dup _) (dup _) _ c`,
+  not with the lemma at `call c`; and `ccof_unfold` (C2's `NbeKan.v`)
+  takes its equation pointwise, since such an `if` is not the unfolded
+  value as a function.

@@ -71,7 +71,10 @@ Proof.
     + apply req_path; intros r.
       apply (Hev _ xi _ _ _ _ (env_req_venv _ _ _ _ Hr) (dscons_seq _ _ _ Hsd)).
     + rewrite (dsubst_ext _ _ r Hd); apply Hpa, (Hev _ xi _ _ _ _ Hr Hd).
-    + destruct A; [| apply (Hev _ xi _ _ _ _ Hr Hd) ..].
+    + destruct A as [| | | | c T f B];
+        [| apply (Hev _ xi _ _ _ _ Hr Hd) ..
+         | rewrite (csubst_ext _ _ c (dup_ext _ _ Hsd)); destruct (decide _ _);
+           apply (Hev _ xi _ _ _ _ Hr Hd)].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
       assert (Hu : seq (dup (dcomp sigma delta)) (dup (dcomp sigma delta')))
         by exact (dup_ext _ _ Hsd).

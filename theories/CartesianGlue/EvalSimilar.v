@@ -90,7 +90,11 @@ Proof.
       * rewrite <- tm_ren_com_pi, <- tm_dsubst_com_pi; apply (Hev _ xi tau _ _ _ _ Hr Hd).
       * rewrite <- tm_ren_com_sigma, <- tm_dsubst_com_sigma; apply (Hev _ xi tau _ _ _ _ Hr Hd).
       * rewrite <- tm_ren_com_path, <- tm_dsubst_com_path; apply (Hev _ xi tau _ _ _ _ Hr Hd).
-      * rewrite <- tm_ren_com_glue, <- tm_dsubst_com_glue; apply (Hev _ xi tau _ _ _ _ Hr Hd).
+      * pose proof (seq_sim_cons (dvar 0) _ _ _ (seq_sim_comp dshift _ _ _ Hsd)) as Hu.
+        rewrite (csubst_sim (dup (dcomp sigma delta)) (dup (dcomp sigma delta')) _ c Hu);
+        destruct (decide _ _);
+          [apply (Hev (com T r r' a t b) xi tau _ _ _ _ Hr Hd) |].
+        rewrite <- tm_ren_com_glue, <- tm_dsubst_com_glue; apply (Hev _ xi tau _ _ _ _ Hr Hd).
     + reflexivity.
     + rewrite (csubst_sim _ _ _ a Hsd); destruct (decide _ _);
         apply (Hev _ xi tau _ _ _ _ Hr Hd).

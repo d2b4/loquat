@@ -91,7 +91,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ModelComSigma.v` | written | C1c's `ModelComSigma.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.8 (p. 445) |
 | `CartesianGlue/ModelComPath.v` | written | C1c's `ModelComPath.v`; C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.10 (p. 447) |
 | `CartesianGlue/Domain.v` | written | C1c's `Domain.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
-| `CartesianGlue/Evaluation.v` | written | C1c's `Evaluation.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianGlue/Evaluation.v` | written | C1c's `Evaluation.v`; Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), and Fig. 2 (p. 4) for composition at a Glue type on its cofibration |
 | `CartesianGlue/FuelOrder.v` | written | C1c's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/Fuel.v` | written | C1c's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/ReadingLaws.v` | written | C1c's `ReadingLaws.v`; C1b's `ReadingLaws.v` |
@@ -160,6 +160,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeComBool.v` | written | C1c's `NbeComBool.v`; C1b's `NbeComNatural.v` |
 | `CartesianGlue/NbeSemComPrem.v` | written | C1c's `NbeSemComPrem.v`; C1b's `NbeSemCom.v` (`sem_com_premises`) and `NbeComEq.v` (`vcom_cof`) |
 | `CartesianGlue/NbeSemComBool.v` | written | C1c's `NbeSemComBool.v`; C1b's `NbeSemCom.v` |
+| `CartesianGlue/NbeKan.v` | written | C1c's `NbeKan.v` and `OpenKan.v` (`kan_comp`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianGlue/NbeKanBool.v` | written | C1c's `NbeKan.v` (its case at `bool`); C1c's `NbeComBool.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

@@ -61,7 +61,9 @@ Proof.
       apply vrel_shift; [intros s s' Hs'; apply rrel_fst, Hev; assumption | exact Hs].
     + intros x; apply Hev; [apply erel_venv; assumption | apply dscons_seq, Hsd | apply seq_refl].
     + rewrite (dsubst_ext _ _ r Hd), (dsubst_ext _ _ _ Hs); apply Hpa, Hev; assumption.
-    + destruct A; [| apply Hev; assumption ..].
+    + destruct A as [| | | | c T f B];
+        [| apply Hev; assumption ..
+         | rewrite (csubst_ext _ _ c (dup_ext _ _ Hsd)); destruct (decide _ _); apply Hev; assumption].
       rewrite (dsubst_ext _ _ r Hsd), (dsubst_ext _ _ r' Hsd), (csubst_ext _ _ a Hsd).
       assert (Hu : seq (dup (dcomp sigma delta)) (dup (dcomp sigma' delta')))
         by exact (dup_ext _ _ Hsd).
