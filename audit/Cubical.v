@@ -835,6 +835,14 @@ Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_pair.
 Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_fst.
 Print Assumptions Loquat.CartesianGlue.GluingPiSigma.glued_T_snd.
 
+From Loquat.CartesianGlue Require GluingPaths GluingCof.
+
+Print Assumptions Loquat.CartesianGlue.GluingPaths.glued_W_path.
+Print Assumptions Loquat.CartesianGlue.GluingPaths.glued_T_plam.
+Print Assumptions Loquat.CartesianGlue.GluingPaths.glued_T_papp.
+Print Assumptions Loquat.CartesianGlue.GluingCof.glued_T_abort.
+Print Assumptions Loquat.CartesianGlue.GluingCof.glued_T_split.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
