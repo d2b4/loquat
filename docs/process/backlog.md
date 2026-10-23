@@ -652,7 +652,17 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeKanGlueOn.v`), landed 2026-10-22, (d3f4b) the predicate at
   fiber types and the extension of a partial element of a contractible
   type (`NbeKanFiber.v`, after `OpenFiber.v`), landed 2026-10-22, (d3f4c) weak glue
-  (`NbeKanWglue.v`, after `OpenWeakGlue.v`), and (d3f4d) the
+  (`NbeKanWglue.v`, after `OpenWeakGlue.v`), split 2026-10-22 into
+  (d3f4c1) `glue` related at one pair of environments
+  (`cper_glue_at`) and the parts of a related element of a fiber
+  (`cper_hfiber_parts`), landed 2026-10-22, and (d3f4c2) weak glue, by
+  `cper_glue_at` with the fiber's first component and the `hcom` in
+  `B`, whose tube relates by `NbeSplit.v`'s `cper_split` at the line's
+  stage, branch by branch (the fiber's path where the cofibration
+  holds, else the `unglue`s, interchanged by the Glue closures'
+  clause), taking `ckan_at` at `B` at the closure and at every later
+  stage, since the base's relation to the function's value is read at
+  later stages, and (d3f4d) the
   incoherent and aligned compositions and the case at two Glue types
   off their cofibrations (`NbeKanGlue.v`, after `OpenKanGlue.v`), with
   the equivalences related at `equiv T B` where the cofibration holds
@@ -820,3 +830,10 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   relation of the equivalences as a hypothesis, and (d3f5) must supply
   it: the validity of a pair of lines there (design question of
   2026-10-22 on `ckv`) must give it at each Glue type of the line.
+- 2026-10-22: pitfall. `cper_r_sim` and `cper_l_sim` (C2's
+  `NbeSubst.v`) take the similarity from the new computation to the old
+  one, and C2 has no `csim_sym`; to move a side along `csim old new`,
+  as `csim_eval` gives for a renamed term, use `cper_csim_iff`. The
+  `cregs` tactic leaves `creg (capp _ _)` and `creg (cpapp _ _)` of
+  evaluations unsolved, without failing; give `creg_app`, `creg_papp`
+  and `creg_eval` explicitly.
