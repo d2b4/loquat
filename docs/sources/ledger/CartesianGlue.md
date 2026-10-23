@@ -115,6 +115,11 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeSimGlue.v` | written | C1c's `NbeSim.v`, its statements and helpers |
 | `CartesianGlue/NbeSim.v` | written | C1c's `NbeSim.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianGlue/NbePerExt.v` | written | C1c's `NbePerExt.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbeCofinalGlue.v` | written | C1c's `NbeCofinal.v`, its definitions, lemmas and statements |
+| `CartesianGlue/NbeCofinal.v` | written | C1c's `NbeCofinal.v` |
+| `CartesianGlue/NbePerShiftGlue.v` | written | C1c's `NbePerShift.v`, its shifting of `cteq`'s Kripke conjuncts; `CartesianInterval/Stability.v`'s `entails_subst` |
+| `CartesianGlue/NbePerShift.v` | written | C1c's `NbePerShift.v`; Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianGlue/NbePerRen.v` | written | C1c's `NbePerRen.v` |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit

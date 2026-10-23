@@ -586,7 +586,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `NbeBoolLaws.v`) and (d3c2) similarity and extensionality
   (`NbeSimClo.v`, `NbeSimGlue.v`, `NbeSim.v`, `NbePerExt.v`), landed
   together 2026-10-22, and (d3c3) the cofinal order, shifts and renaming
-  (`NbeCofinal.v`, `NbePerShift.v`, `NbePerRen.v`), (d3d) reflection,
+  (`NbeCofinalGlue.v`, `NbeCofinal.v`, `NbePerShiftGlue.v`,
+  `NbePerShift.v`, `NbePerRen.v`), landed 2026-10-22, (d3d) reflection,
   gluing and readback (`NbeGlue*.v`, `NbeNe*.v`, `NbeReify.v`), (d3e)
   the semantic judgments and their rules (`NbeSem*.v`, `NbeSubst.v`,
   `NbeSplit.v`), (d3f) Kan composition (`NbeKan*.v`, `NbeComBool.v`
