@@ -12,6 +12,21 @@
     closed under renaming, substitution of dimensions and substitution
     by plain terms, which the gluing of the soundness half uses.
 
+    The counterexample (finding of 2026-10-23, planning part (d6) of
+    C2's Dec): with [x : Bool -> Bool] and [p : isEquiv (fun z => z)]
+    in the context and [i] free, let
+    [C(y) = Glue [i = 0 |-> Bool, (fun z => z, if y p p)] Bool],
+    [C'(y) = Glue [i = 0 |-> Bool, (fun z => z, if (x true) p p)] Bool],
+    [b = glue [i = 0 |-> true] true], [t = if_C (x true) b b] and
+    [u = if_C' (x true) b b]. Both have type [C(x true)], and
+    [unglue t] and [unglue u] read back alike, the motives read as
+    [TGlue (ccanon (i = 0)) TBool abort TBool], but [E_if] asks for
+    [C = C'], which [glue_eq_inv] refutes. Reading a motive's partial
+    type and equivalence at the faces would need [cteq] to relate the
+    equivalences as elements of their types, which its Glue clause does
+    not (it relates their functions only); strengthening that clause
+    can lift the hypothesis of plainness.
+
     Source: Written here. No source treats the restriction: Sterling
     and Angiuli, Normalization for Cubical Type Theory, LICS 2021,
     arXiv 2101.11479v2, write the partial type and equivalence of a

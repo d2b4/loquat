@@ -9,6 +9,8 @@
     well-formed type for typing. As in [TypeDeciders.v], a conversion's
     inputs carry the derivations of its two sides, and for terms that
     of their type, since a procedure may need them as arguments.
+    [PropDecidersOn] gives the domains of its procedures: a fragment
+    that may depend on the context, and the inputs of conversion.
 
     Source: Written here (owner request of 2026-10-22, recorded in
     docs/process/backlog.md), after LibCert's [TypeDeciders.v].
@@ -58,6 +60,48 @@ Record PropDeciders {ctx ty tm : Type}
   pdec_conv_tm : Decider (I := ConvTmWfIn WfTy Ty) (fun _ => True)
     (fun i => ConvTm (cwt_ctx i) (cwt_ty i) (cwt_l i) (cwt_r i))
 }.
+
+(** * The bundle on given domains *)
+
+(** As [PropDeciders], for a procedure whose fragment depends on the
+    context, as C2's depends on its cofibration hypotheses, and whose
+    conversions are decided on a domain of their inputs, [FConvTy] and
+    [FConvTm], read off their context, sides and type, as C2's are
+    decided on plain ones. *)
+Record PropDecidersOn {ctx ty tm : Type}
+  (FCtx : ctx -> Prop) (FTy : ctx -> ty -> Prop) (FTm : ctx -> tm -> Prop)
+  (WfCtx : ctx -> Prop) (WfTy : ctx -> ty -> Prop) (Ty : ctx -> tm -> ty -> Prop)
+  (FConvTy : ctx -> ty -> ty -> Prop) (FConvTm : ctx -> ty -> tm -> tm -> Prop)
+  (ConvTy : ctx -> ty -> ty -> Prop) (ConvTm : ctx -> ty -> tm -> tm -> Prop) :
+  Type := {
+  pdon_wf_ctx : Decider FCtx WfCtx;
+  pdon_wf_ty : Decider (fun '(G, A) => FCtx G /\ FTy G A /\ WfCtx G)
+    (fun '(G, A) => WfTy G A);
+  pdon_typing : Decider
+    (fun '(G, t, A) => FCtx G /\ FTy G A /\ FTm G t /\ WfCtx G /\ WfTy G A)
+    (fun '(G, t, A) => Ty G t A);
+  pdon_conv_ty : Decider (I := ConvTyIn WfTy)
+    (fun i => FConvTy (cty_ctx i) (cty_l i) (cty_r i))
+    (fun i => ConvTy (cty_ctx i) (cty_l i) (cty_r i));
+  pdon_conv_tm : Decider (I := ConvTmWfIn WfTy Ty)
+    (fun i => FConvTm (cwt_ctx i) (cwt_ty i) (cwt_l i) (cwt_r i))
+    (fun i => ConvTm (cwt_ctx i) (cwt_ty i) (cwt_l i) (cwt_r i))
+}.
+
+(** [PropDeciders] is the case of a fragment that does not see the
+    context and of conversions decided on all their inputs. *)
+Definition prop_deciders_on {ctx ty tm : Type}
+  {FCtx : ctx -> Prop} {FTy : ty -> Prop} {FTm : tm -> Prop}
+  {WfCtx : ctx -> Prop} {WfTy : ctx -> ty -> Prop} {Ty : ctx -> tm -> ty -> Prop}
+  {ConvTy : ctx -> ty -> ty -> Prop} {ConvTm : ctx -> ty -> tm -> tm -> Prop}
+  (d : PropDeciders FCtx FTy FTm WfCtx WfTy Ty ConvTy ConvTm) :
+  PropDecidersOn FCtx (fun _ => FTy) (fun _ => FTm) WfCtx WfTy Ty
+    (fun _ _ _ => True) (fun _ _ _ _ => True) ConvTy ConvTm :=
+  {| pdon_wf_ctx := pdec_wf_ctx _ _ _ _ _ _ _ _ d;
+     pdon_wf_ty := pdec_wf_ty _ _ _ _ _ _ _ _ d;
+     pdon_typing := pdec_typing _ _ _ _ _ _ _ _ d;
+     pdon_conv_ty := pdec_conv_ty _ _ _ _ _ _ _ _ d;
+     pdon_conv_tm := pdec_conv_tm _ _ _ _ _ _ _ _ d |}.
 
 (** * Building deciders *)
 

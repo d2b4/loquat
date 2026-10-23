@@ -52,7 +52,7 @@ SYSTEM_IMPORTS = {
     "CartesianUniverses": "CartesianInterval LibRen",
     "CartesianUniverses_SNe": "CartesianUniverses CartesianInterval LibRen",
     "LibCert": "",
-    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianPaths CartesianPaths_SNe CartesianPiSigma",
+    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"

@@ -18,7 +18,9 @@ Open work is the map's `absent` cells and the dated lines in
 [backlog.md](backlog.md), which holds only blocked work, open
 questions and pending checks. A plan of more than a few parts has its
 own file under [`../plans/`](../plans/), or in its experiment's file
-under [`../experiments/`](../experiments/). Decisions made under the
+under [`../experiments/`](../experiments/); the file is deleted in the
+batch that lands its last part, and `git log` keeps it for the file
+headers that cite its parts. Decisions made under the
 reversible-decision rule, and the owner's decisions and requests that
 stand as rules, are dated entries in [decisions.md](decisions.md),
 newest first. The standards and this directory say how to do work,

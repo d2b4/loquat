@@ -11,9 +11,9 @@ and may split further; the parts landed, (n1) to (n3a), are in
 
 By the decision of 2026-10-22 on the design question for (n3b),
 McTT's route: normalization by evaluation after C2's Dec, parts (d1)
-to (d6) ([c2-dec.md](c2-dec.md)), and C4-SNe's domain, in which a code
-reads as the type it decodes to, with soundness by gluing. The
-experiment "Injectivity under a cubical universe"
+to (d6) (`git show bd7aa07:docs/plans/c2-dec.md` keeps that plan), and
+C4-SNe's domain, in which a code reads as the type it decodes to, with
+soundness by gluing. The experiment "Injectivity under a cubical universe"
 (`docs/experiments/cubical-universe-injectivity.md`) found this route
 gives the no-confusion and injectivity of type formers on C4-SNe's
 fragment, which has no Kan composition and no Glue types.

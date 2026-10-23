@@ -95,6 +95,22 @@ repository also goes into its standards.
   rewrites forever, and the compile hangs rather than failing; rewrite
   once per instance, naming its arguments.
 
+- 2026-10-23, in `LibCert`'s `PropDeciders.v`. A record with
+  parameters `{ctx ty tm : Type}` and a parameter whose type applies a
+  template-polymorphic record to them (`ConvTyIn WfTy -> Prop`) has
+  `ctx` and `ty` minimized to `Prop`, even with
+  `#[universes(template=no)]` or explicit `@` arguments; a later use at
+  a type in `Type` fails with "cannot ensure that Type is a subtype of
+  Prop". Keep such a record out of the parameters: take the predicate
+  on its components (`ctx -> ty -> ty -> Prop`) and apply it in the
+  field.
+- 2026-10-23, in `Certificates/DecGlue.v`. The cubical certificates'
+  `decide` fields (C1c's, C2's) do not reduce to a boolean under
+  `vm_compute` on a closed input: the checkers match on conjunctions
+  that opaque lemmas return (C2's `CheckerCases.whd_ok`), and C1c's
+  output runs to millions of characters. Test a certificate's
+  correctness, not its computation.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term

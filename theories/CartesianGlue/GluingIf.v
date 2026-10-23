@@ -14,11 +14,11 @@
     evaluation for modal dependent type theory, JFP 33, 2023, §7.4
     (Definition 7.5, the semantic judgments, p. 36), with C1c's
     departures. Departures from C1c: the motive is free of Glue types,
-    since readback loses a Glue type's parts (docs/plans/c2-dec.md,
-    "Why plain terms"); the neutral [if] is related to its normal form
-    by [no_if] rather than equal to a typed one; and a normal form at
-    [bool] is inverted by [nf_of_inv] (NfOfInv.v) to a constant the
-    scrutinee equals or a neutral it is related to.
+    since readback loses a Glue type's parts (Plain.v); the neutral
+    [if] is related to its normal form by [no_if] rather than equal to
+    a typed one; and a normal form at [bool] is inverted by [nf_of_inv]
+    (NfOfInv.v) to a constant the scrutinee equals or a neutral it is
+    related to.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.GluingReflection,

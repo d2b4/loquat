@@ -1014,9 +1014,10 @@ Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.El_inj.
 
 (** * Certificates of the Dec cells *)
 
-From Loquat.Certificates Require DecCubical.
+From Loquat.Certificates Require DecCubical DecGlue.
 
 Print Assumptions Loquat.Certificates.DecCubical.c1a_dec.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_sne_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1c_deciders.
+Print Assumptions Loquat.Certificates.DecGlue.c2_deciders.
