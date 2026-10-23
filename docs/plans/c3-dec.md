@@ -147,9 +147,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     cases at `base`, `loop` and neutrals, split: (d4c2a) the readings
     and `s1ind` on computations at `base` and at a normal form that
     selects no branch (`S1indReadings.v`, `NbeNeS1ind.v`), landed;
-    (d4c2b) the cases of the semantic rule at one stage at `base` and
-    neutrals, with the branch at `loop` read back at a fresh dimension;
-    (d4c2c) the case at `loop`, glued to the branch at `loop` applied
+    (d4c2b) the case of the semantic rule at one stage at `base`
+    (`NbeSemS1indStage.v`), landed; (d4c2c) the case at neutrals, with
+    the branch at `loop` read back at a fresh dimension; (d4c2d) the
+    case at `loop`, glued to the branch at `loop` applied
     and, where the dimension is an endpoint, to the branch at `base`; (d4c3) its case at a stuck
     composition by induction on `cs1`, and the semantic rules of
     `s1ind` with its computation rules; (d4c4) the fundamental lemma
