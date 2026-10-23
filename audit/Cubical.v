@@ -919,6 +919,13 @@ Print Assumptions Loquat.CartesianGlue.GluingFundamental.glue_fundamental.
 Print Assumptions Loquat.CartesianGlue.GluingFundamental.glued_wf_ty_of.
 Print Assumptions Loquat.CartesianGlue.GluingFundamental.glued_has_ty_of.
 
+From Loquat.CartesianGlue Require Decision.
+
+Print Assumptions Loquat.CartesianGlue.Decision.glued_env_env.
+Print Assumptions Loquat.CartesianGlue.Decision.norm_sound.
+Print Assumptions Loquat.CartesianGlue.Decision.tm_eq_norm.
+Print Assumptions Loquat.CartesianGlue.Decision.tm_eq_dec.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
