@@ -640,13 +640,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NbeKanPathLaws.v` to `NbeKanLinePi.v`), split 2026-10-22 into
   (d3f3a) the case at path types (`NbeKanPathLaws.v`, `NbeKanPath.v`),
   landed 2026-10-22, and (d3f3b) the predicate at lines valid at every
-  substitution of dimensions (`NbeKanLine.v`, `NbeKanLinePi.v`), whose
-  `ckv` must say when a Glue type is valid with another type, (d3f4) its case at Glue
+  substitution of dimensions (`NbeKanLine.v`, `NbeKanLinePi.v`),
+  landed 2026-10-22 without C1c's `ckv`, which moves to (d3f5) (design
+  question below), (d3f4) its case at Glue
   types, after C2's `OpenFiber.v`, `OpenWeakGlue.v` and
   `OpenKanGlue.v`, with a composition in a Glue type whose cofibration
   holds along the line related to the composition in its `T`, and
   (d3f5) the predicate at every line and the rules of composition
-  (`NbeKanLineAll.v`, `NbeSemCom.v`, `NbeSemComTypes.v`); (d4) its fundamental
+  (`NbeKanLineAll.v`, `NbeSemCom.v`, `NbeSemComTypes.v`), with C1c's
+  `ckv` and `ckv_l` from its `NbeKanLine.v`; (d4) its fundamental
   lemma, and completeness of readback up to the placeholders; (d5) the
   comparison of readbacks that compares a Glue type's parts, and a
   `glue`'s, by the readbacks at the faces of its cofibration, by
@@ -659,6 +661,23 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   alone, which Sterling and Angiuli's partial normal forms suggest
   (arXiv 2101.11479v2, Fig. 7, p. 9) and C1c's `FaceDecision.v` does
   for equality.
+- 2026-10-22: design question for C2's Dec part (d3f5), found
+  planning (d3f3b): C1c's `ckv` (validity of a pair of lines at every
+  substitution of dimensions, with its components) matches the two
+  sides by type former, but C2's `TE_glue_face` equates a Glue type
+  with its `T` where the cofibration is entailed, so the fundamental
+  lemma must give `ckv` of such pairs. Options: (a) read the right side
+  by its head under `φ` (strip Glue types whose cofibration `decide φ`
+  holds, a subterm, so the recursion on the left stays structural), a
+  left Glue type on its cofibration being valid as its `T`, and two
+  Glue types off it by `T` under `c :: φ` and `B` under `φ`, as C2's
+  `cteq` reads its right side (decision of 2026-10-22 on `cteq`); its
+  `ckv_l`, transitivity and the case of `TE_split`, where the head
+  under `a :: φ` may differ from that under `φ`, are the cost; (b) drop
+  the structure and take the components' validity from the semantic
+  judgments at every substitution of dimensions, if `cteq` at Σ, Π and
+  path types gives them. Neither is tried yet; `NbeKanLine.v` and
+  `NbeKanLinePi.v` do not use `ckv`.
 - 2026-10-22: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on Kan composition at Glue types in C2's evaluation, found
