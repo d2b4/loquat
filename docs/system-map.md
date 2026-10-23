@@ -504,7 +504,8 @@ batch adapts code.
   Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
   and Cons are not part of the experiment. Its Dec has its completeness
   half, from which `bool`, path types and the universe are distinct
-  type formers; it waits on soundness, part (u4) of the experiment.
+  type formers; its soundness half, the experiment's unbuilt parts
+  (u4b) to (u4d), is in the backlog.
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (backlog, 2026-10-19).
@@ -635,10 +636,13 @@ runs before the work that depends on it
   needs an argument over codes. Informs C4's Norm, part (n2)'s open
   question and the design question for (n3b) (backlog, 2026-10-22),
   before C4's Norm reaches it. Owner request of 2026-10-22, relayed by
-  another session. Begun 2026-10-22 with C4-SNe
-  (`CartesianUniverses_SNe/`), C1b-SNe's fragment with one universe,
-  since C1b's composition at a universe would need Glue types; its
-  parts are in the backlog.
+  another session. Stopped 2026-10-22, inconclusive, at the budget of
+  three batches of `docs/process/selecting-work.md`'s rule 1, with
+  C4-SNe (`CartesianUniverses_SNe/`), C1b-SNe's fragment with one
+  universe (`docs/experiments/cubical-universe-injectivity.md`): a
+  model in which codes decode by evaluation gives the distinctness of
+  type formers with no argument over codes; injectivity up to
+  judgmental equality waits on a soundness half not built.
 
 ## Coherence defects
 

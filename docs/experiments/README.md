@@ -49,6 +49,9 @@ the batch that lands the experiment's last variant. It has five parts:
 - [Consistency from Dec](consistency-from-dec.md): C1c's consistency
   from its model of closed terms and from the completeness of its
   normalization by evaluation, in `CartesianPiSigma`, 2026-10-22.
+- [Injectivity under a cubical universe](cubical-universe-injectivity.md):
+  `CartesianUniverses_SNe`, a fragment of C4, stopped inconclusive at
+  its budget, 2026-10-22.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

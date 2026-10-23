@@ -484,7 +484,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (`NormLaws.v`); (u4c) computability predicates by recursion on the
   reading of the type, at its normal type (`Computability.v`); (u4d)
   their fundamental lemma, soundness, Norm, Dec and injectivity
-  (`Soundness.v`, `Decision.v`); (u5) the note
+  (`Soundness.v`, `Decision.v`), not built, since the experiment
+  stopped at its budget after (u4a) (entry below); (u5) the note, landed
+  2026-10-22 as the experiment's record
   `docs/experiments/cubical-universe-injectivity.md`. The route under
   test: injectivity comes from a model in which codes decode by
   evaluation, before open computability, which then needs no
@@ -496,3 +498,15 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `evalty_rren` gives for every evaluated type. Until (u4a), `rdepth`
   gave the universe no step, and `norm [TU 0] (TU 0) (var 0)` was
   `abort`: completeness held of it, since both sides were `abort`.
+- 2026-10-22: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"). Rule 1's budget of three batches came after the experiment
+  "Injectivity under a cubical universe" had landed four, (u1) to
+  (u4a). Options: count those batches and stop it now, or count from
+  the rule and allow three more. Chosen: count them, and stop it as
+  inconclusive (`docs/experiments/cubical-universe-injectivity.md`),
+  since the rule reads plainly and the remaining parts are long work.
+  Reversing costs nothing but selecting (u4b) to (u4d) again, whose
+  design is in the note and in `Fuel.v`'s header, until other work
+  builds on the note's verdict. Decided under the reversible-decision
+  rule; the owner may overturn it.
