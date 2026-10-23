@@ -475,8 +475,22 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   (u4) soundness
   by computability predicates indexed by the normal form of the type,
   so that the predicate of a type is unique, and with it injectivity of
-  type formers up to judgmental equality, Norm and Dec; (u5) the note
+  type formers up to judgmental equality, Norm and Dec, split
+  2026-10-22 into (u4a) readback stable in its fuel above the depth of
+  its readings (`Fuel.v`), landed 2026-10-22; (u4b) the normal forms of
+  path types, the universe and decodings in terms of their parts
+  (`NormLaws.v`); (u4c) computability predicates by recursion on the
+  reading of the type, at its normal type (`Computability.v`); (u4d)
+  their fundamental lemma, soundness, Norm, Dec and injectivity
+  (`Soundness.v`, `Decision.v`); (u5) the note
   `docs/experiments/cubical-universe-injectivity.md`. The route under
   test: injectivity comes from a model in which codes decode by
   evaluation, before open computability, which then needs no
   irrelevance argument of its own.
+- 2026-10-22: pitfall, C4-SNe. `rdepth` reads the line of a path type
+  at `dscons (dvar 0) dvar`, a contraction, and readback at a fresh
+  variable; they agree only by `Fuel.v`'s relation along renamings, so
+  a lemma about readback at a line needs `tren dvar T T`, which
+  `evalty_rren` gives for every evaluated type. Until (u4a), `rdepth`
+  gave the universe no step, and `norm [TU 0] (TU 0) (var 0)` was
+  `abort`: completeness held of it, since both sides were `abort`.

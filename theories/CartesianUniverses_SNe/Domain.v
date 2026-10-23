@@ -119,7 +119,8 @@ Definition rif (b a1 a2 : rd) (neu : tm -> rd) : rd :=
 
 (** The fuel that reads back a reading: the nesting of its paths and
     codes, with the lines of path types read at a variable and at both
-    endpoints. *)
+    endpoints, and one step at the universe, whose readback reads its
+    value back as a code. *)
 Fixpoint vdepth (a : rd) : nat :=
   match a with
   | RNf _ => 0
@@ -131,6 +132,7 @@ with rdepth (A : rty) : nat :=
   | RTPath L e0 e1 =>
       S (rdepth (L (dvar 0)) + rdepth (L d0) + rdepth (L d1) + vdepth e0 +
          vdepth e1)
+  | RTU => 1
   | _ => 0
   end.
 

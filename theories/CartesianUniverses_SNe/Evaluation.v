@@ -127,3 +127,7 @@ Proof. reflexivity. Qed.
 Example norm_beta :
   norm [] (TU 0) (papp (plam cpath_tf) (dvar 0)) = cpath_tf.
 Proof. reflexivity. Qed.
+
+(** A variable of the universe is a neutral code, read back as itself. *)
+Example norm_var_U : norm [TU 0] (TU 0) (var 0) = var 0.
+Proof. reflexivity. Qed.

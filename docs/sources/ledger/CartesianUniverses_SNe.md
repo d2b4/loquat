@@ -28,6 +28,7 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/ModelRules.v` | written | C1b-SNe's `ModelRules.v` |
 | `CartesianUniverses_SNe/Fundamental.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.7 |
 | `CartesianUniverses_SNe/Completeness.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |
+| `CartesianUniverses_SNe/Fuel.v` | written | No source: the fuel of `Domain.v`'s readback suffices, by a relation of readings along renamings of dimension variables |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent
