@@ -604,6 +604,25 @@ runs before the work that depends on it
   termination and none for boundaries, and C1b's Dec takes the route;
   cofibration hypotheses and `com` are left open.
 
+- **Consistency from Dec, on C1c.** Derive C1c's consistency,
+  `~ tm_eq [] [] ttrue tfalse TBool`, from its completeness of
+  normalization by evaluation instead of the model over the points
+  0 and 1, in a few lines beside the existing proof. Informs route
+  (ii) of C2's Cons question (backlog, 2026-10-22: consistency from a
+  completeness model of Dec), on a system where both proofs exist,
+  before C2 or C4 rely on it. One batch. Owner request of 2026-10-22,
+  relayed by another session.
+- **Injectivity under a cubical universe.** C1b with one Tarski
+  universe whose codes are those of booleans and paths. Its decoding
+  can make two types with different heads equal through `TEl`, so
+  C3's syntactic inversion of equal types no longer applies. Tests
+  whether the injectivity of type formers comes from open
+  computability, as LogRel-Coq and McTT get it from their models, or
+  needs an argument over codes. Informs C4's Norm, part (n2)'s open
+  question and the design question for (n3b) (backlog, 2026-10-22),
+  before C4's Norm reaches it. Owner request of 2026-10-22, relayed by
+  another session.
+
 ## Coherence defects
 
 A defect is a notion stated twice within one system, a

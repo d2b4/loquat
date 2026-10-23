@@ -445,3 +445,14 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   `g (f' x)` (C4's `is_equiv_subst1`, where `is_equiv` appears on both
   sides) rewrites forever, and the compile hangs rather than failing;
   rewrite once per instance, naming its arguments.
+- 2026-10-22: owner request, relayed by another session: a shared
+  cubical library, as `LibLogRel` is for the ladder, so that later
+  cubical rows cost less. C2 to C4 restate earlier rows' files (C4's
+  batches list C3's `SyntaxLaws.v`, `SubstLaws.v` and others as
+  intended copies over C4's terms). Candidates, generic over the
+  terms: cofibration weakening and cut; dimension substitution; the
+  face-by-face decision; normal trees; the typing of Kan systems.
+  First size it: count which lines of C2 to C4 are copies and of what,
+  then plan its parts, each leaving `make verify` green. How it ranks
+  against C4's Norm and the cells waiting on the owner was not said,
+  so the selection rules decide.
