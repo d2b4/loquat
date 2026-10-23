@@ -1099,7 +1099,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   agree); (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`),
   landed 2026-10-23 (`ckan_line_ckv`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
-  `NbeSemComTypes.v`). Each may split further.
+  `NbeSemComTypes.v`), landed 2026-10-23, all but `E_com_glue`, which
+  the decision of 2026-10-22 above leaves to (d4). Each may split
+  further.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
   under a cubical universe", found building (u4c). Reflection of a
   neutral cannot ask that its value be a reflection at every stage: the

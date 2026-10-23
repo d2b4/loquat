@@ -208,6 +208,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLineConst.v` | written | C1c's `NbeKanLine.v` (`ckan_line_dup`); Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineGlueAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
+| `CartesianGlue/NbeSemCom.v` | written | C1c's `NbeSemCom.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23; Angiuli et al., MSCS 31 (2021), §2.7, pp. 442, 444 |
+| `CartesianGlue/NbeSemComTypes.v` | written | C1c's `NbeSemComTypes.v`; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447) |
 
 1. `unglue` carries the cofibration and the equivalence of its
    argument's type, as Sterling and Angiuli's takes them as implicit
