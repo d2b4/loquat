@@ -1096,7 +1096,8 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   the constant lines at `r1'`, not `r'`, which `ckan_line` does not
   give, so `NbeKanLineConst.v`'s `ckan_at_r_dim` moves a right side's
   composition to a term substituted in its dimensions, where the two
-  agree); (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`);
+  agree); (d3f5f) `ckan_line` at every valid line (`NbeKanLineAll.v`),
+  landed 2026-10-23 (`ckan_line_ckv`);
   (d3f5g) the rules of composition (`NbeSemCom.v`,
   `NbeSemComTypes.v`). Each may split further.
 - 2026-10-23: plan, C4-SNe, part (u4d) of the experiment "Injectivity
