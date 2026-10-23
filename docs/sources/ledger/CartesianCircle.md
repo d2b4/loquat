@@ -203,3 +203,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanValid.v` | written | C2's `NbeKanValid.v`, with the circle's case |
 | `CartesianCircle/NbeKanValidDsubst.v` | written | C2's `NbeKanValidDsubst.v`, with the circle's case |
 | `CartesianCircle/NbeValidSubst.v` | written | C2's `NbeValidSubst.v`, with the circle's case |
+| `CartesianCircle/NbeKanLineGlue.v` | written | C2's `NbeKanLineGlue.v`, with the circle's case |
+| `CartesianCircle/NbeKanLineGlueOff.v` | written | C2's `NbeKanLineGlueOff.v` |
+| `CartesianCircle/NbeKanLineConst.v` | written | C2's `NbeKanLineConst.v` |
+| `CartesianCircle/NbeKanLineGlueAll.v` | written | C2's `NbeKanLineGlueAll.v` |
+| `CartesianCircle/NbeKanLineAll.v` | written | C2's `NbeKanLineAll.v`, with the circle's case |

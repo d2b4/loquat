@@ -119,7 +119,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeKanValidDsubst.v`, `NbeValidSubst.v`), landed; (d3f4c) the Kan
     predicate at every valid line, with the circle's case from
     (d3f2) (C2's (d3f5e) and (d3f5f): `NbeKanLineGlue.v` to
-    `NbeKanLineAll.v`); (d3f4d) the semantic rules of composition
+    `NbeKanLineAll.v`), landed; (d3f4d) the semantic rules of composition
     (C2's (d3f5g): `NbeSemComTypes.v`, `NbeSemCom.v`).
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
   at the circle; completeness of readback. C3's Cons follows here.
