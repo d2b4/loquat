@@ -33,6 +33,8 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/NormDecode.v` | written | No source: the normal type of a decoding is the decoding of its code's normal form, on readings whose codes never decode to the universe |
 | `CartesianUniverses_SNe/Computability.v` | written | Following `CartesianPaths_SNe/Computability.v` (C1b-SNe): computability predicates by levels, Kripke over substitutions of dimensions, stated at the normal type read back from the type's reading |
 | `CartesianUniverses_SNe/ComputabilityLaws.v` | written | Following `CartesianPaths_SNe/Computability.v` and `CartesianPaths_SNe/Reflection.v` (C1b-SNe): closure of the predicates under equal types and equal terms, and reification |
+| `CartesianUniverses_SNe/ReflectionLines.v` | written | No source: the line of a path type at a dimension, its stages, and the reflection hypothesis carried from a path to its lines |
+| `CartesianUniverses_SNe/Reflection.v` | written | Following `CartesianPaths_SNe/Reflection.v` (C1b-SNe): a term computable or reflecting a neutral at every stage, with a value well typed in the model, is computable |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent

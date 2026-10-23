@@ -986,4 +986,9 @@ of 2026-10-20). Pitfalls met in proofs or tools go in
   from its code's equation at the universe and the model of
   `Completeness.v` (`tm_eq_model`). Suggested split: (u4d1) reflection
   and the fundamental lemma; (u4d2) soundness, Dec and injectivity of
-  path types and of decodings.
+  path types and of decodings. (u4d1) split again 2026-10-23 into
+  (u4d1a) reflection (`ReflectionLines.v`, `Reflection.v`), landed
+  2026-10-23, and (u4d1b) the fundamental lemma, which gets each
+  variable's hypothesis from `env` (its value reflects the variable at
+  every stage) and each stuck `if`'s from its scrutinee's equation at
+  that stage.
