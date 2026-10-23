@@ -814,6 +814,17 @@ From Loquat.CartesianGlue Require GluingReifyTy.
 
 Print Assumptions Loquat.CartesianGlue.GluingReifyTy.glued_reify_ty.
 
+From Loquat.CartesianGlue Require GluingSemantic.
+
+Print Assumptions Loquat.CartesianGlue.GluingEnv.glued_env_dsubst.
+Print Assumptions Loquat.CartesianGlue.GluingEnv.glued_env_ren.
+Print Assumptions Loquat.CartesianGlue.GluingEnv.glued_env_cons.
+Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_has_ty_unfold.
+Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_var.
+Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_true.
+Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_false.
+Print Assumptions Loquat.CartesianGlue.GluingSemantic.glued_T_conv.
+
 (** * CartesianCircle (C3) *)
 
 From Loquat.CartesianCircle Require CofStability DimStability Renaming
