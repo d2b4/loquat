@@ -55,19 +55,6 @@ Qed.
 
 (** * The fiber at the environments reached *)
 
-Lemma cclo_sim_id A E D : cclo_sim A E D A E D.
-Proof.
-  intros m; exists (fun n => n), dvar; rewrite ty_dsubst_id, ty_ren_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
-Qed.
-
-Lemma cclo_sim_ty_ren2 A E2 E D : (forall m, env_sim (fun k => S (S k)) (cat E2 m) (cat E m)) ->
-  cclo_sim (ty_ren S (ty_ren S A)) E2 D A E D.
-Proof.
-  intros H m; exists (fun k => S (S k)), dvar; rewrite ty_dsubst_id, ty_ren_comp.
-  split; [reflexivity | split; [intros i; reflexivity | apply H]].
-Qed.
-
 (** The function type of the family's fiber, renamed past its two
     variables. *)
 Lemma cclo_sim_fun_ren2 T B E2 E D : (forall m, env_sim (fun k => S (S k)) (cat E2 m) (cat E m)) ->
@@ -100,8 +87,10 @@ Section Reached.
     kreach Ef E D E1 E1' D1 -> cteq (ty_ren S (ty_ren S X)) E1 D1 X E1' D1.
   Proof.
     intros G HX K; destruct (kreach_reg _ _ _ _ _ _ (cereg_fam G) G K) as (G1 & G1').
+    rewrite ty_ren_comp.
     apply (proj2 (proj2 (cper_cteq_sim X) _ _ _ _ _ _ _ _ _ _ _ G1 G1' G1' G1'
-      (cclo_sim_ty_ren2 X _ _ _ (kreach_fam_sim _ _ _ G K)) (cclo_sim_id X E1' D1))).
+      (cclo_sim_ty_ren _ X _ _ _ (kreach_fam_sim _ _ _ G K))
+      (ceenv_cclo_sim X _ _ _ _ (ceenv_refl E1') (seq_refl D1)))).
     exact (HX _ _ (kreach_r _ _ _ _ _ _ K)).
   Qed.
 
@@ -134,8 +123,9 @@ Section Reached.
       refine (cper_l_ccof _ _ _ (ceval v E1' D1) _ _ G1 (creg_eval _ _ _ G1) _ _).
       { exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ H0))
           (ccof_sym _ _ (ccof_var 0 _ _ G1))). }
+      rewrite ty_ren_comp.
       apply (proj2 (proj1 (cper_cteq_sim B) _ _ _ _ _ _ _ _ _ G1 G1'
-        (cclo_sim_ty_ren2 B _ _ _ (kreach_fam_sim _ _ _ G K)) (creg_eval _ _ _ G1')
+        (cclo_sim_ty_ren _ B _ _ _ (kreach_fam_sim _ _ _ G K)) (creg_eval _ _ _ G1')
         (creg_eval _ _ _ G1') (creg_eval _ _ _ G1') (creg_eval _ _ _ G1') (csim_refl _)
         (csim_refl _))).
       exact P.

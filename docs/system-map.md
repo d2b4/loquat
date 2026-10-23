@@ -665,20 +665,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Three of C2's lemmas on the similarity of closures are special cases
-  of lemmas present: `NbeEquivContr.v`'s `cclo_sim_id` is
-  `NbePerExt.v`'s `ceenv_cclo_sim` at `ceenv_refl` and `seq_refl`, and
-  `NbeFiberEq.v`'s `cclo_sim_ty_ren` (a type renamed by `S` at an
-  environment read through `S`) and `NbeEquivContr.v`'s
-  `cclo_sim_ty_ren2` (the same through two `S`) are one statement over
-  the renaming, of which `NbeSubst.v`'s `cclo_sim_ren_r` is the case
-  of an environment composed with it. Fixing it leaves one lemma per
-  notion; `NbeFiberEq.v`, `NbeContrEq.v` and `NbeEquivContr.v` use
-  them, and (d3f5c2) onward will add uses. The fix: state
-  `cclo_sim_ty_ren` for any renaming, derive the two cases from it (or
-  use it at the renaming composed by `ty_ren_comp`), and replace
-  `cclo_sim_id` by `ceenv_cclo_sim`, in one batch; no headline
-  statement changes.
 - C4-SNe's `CompEnv.v` (`theories/CartesianUniverses_SNe/`, 280
   lines) is past the line guideline, has no counterpart in C1b-SNe of
   that size, and splits by subject: environments, and the rules of

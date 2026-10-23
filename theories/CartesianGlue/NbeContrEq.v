@@ -43,8 +43,8 @@ Proof.
   cbn [cteq ty_head]; split.
   - intros xi sigma.
     apply (proj2 (proj2 (cper_cteq_sim X) _ _ _ _ _ _ _ _ _ _ _ (GK xi sigma _ GA) (GK xi sigma _ G)
-      (GK xi sigma _ GA') (GK xi sigma _ G') (cclo_sim_ty_ren X _ _ _ (fun m k => vsim_refl _))
-      (cclo_sim_ty_ren X' _ _ _ (fun m k => vsim_refl _)))).
+      (GK xi sigma _ GA') (GK xi sigma _ G') (cclo_sim_ty_ren S X _ _ _ (fun m k => vsim_refl _))
+      (cclo_sim_ty_ren S X' _ _ _ (fun m k => vsim_refl _)))).
     exact (HX _ _ _ (kreach_ren1 _ _ _ _ _)).
   - intros xi sigma b b' Hb.
     set (E2 := cenv_ren xi (cenv_shift sigma (ccons a E))).
@@ -57,7 +57,7 @@ Proof.
     assert (GB' : cereg (ccons b' E2')) by (apply cereg_ccons; [exact Rb' | exact (GK _ _ _ GA')]).
     assert (Hb3 : cper X E3 (dcomp sigma D) b b').
     { exact (proj1 (proj1 (cper_cteq_sim X) _ _ _ _ _ _ _ _ _ (GK _ _ _ GA) (GK _ _ _ G)
-        (cclo_sim_ty_ren X _ _ _ (fun m k => vsim_refl _)) Rb Rb' Rb Rb' (csim_refl _) (csim_refl _)) Hb). }
+        (cclo_sim_ty_ren S X _ _ _ (fun m k => vsim_refl _)) Rb Rb' Rb Rb' (csim_refl _) (csim_refl _)) Hb). }
     pose proof (cper_ren X _ _ _ _ xi (cereg_shift _ _ G) (cper_shift X _ _ _ _ sigma G Ha)) as Ha3.
     assert (HL : forall s r, cteq (ty_dshift (ty_ren S (ty_ren S X))) (cenv_shift s (ccons b E2))
        (dscons r (dcomp s (dcomp sigma D))) (ty_dshift (ty_ren S (ty_ren S X')))

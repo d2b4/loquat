@@ -35,15 +35,15 @@ Proof.
   split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
 Qed.
 
-Lemma cclo_sim_ty_ren B E2 E D : (forall m, env_sim S (cat E2 m) (cat E m)) ->
-  cclo_sim (ty_ren S B) E2 D B E D.
+Lemma cclo_sim_ty_ren xi B E2 E D : (forall m, env_sim xi (cat E2 m) (cat E m)) ->
+  cclo_sim (ty_ren xi B) E2 D B E D.
 Proof.
-  intros H m; exists S, dvar; rewrite ty_dsubst_id.
+  intros H m; exists xi, dvar; rewrite ty_dsubst_id.
   split; [reflexivity | split; [intros i; reflexivity | apply H]].
 Qed.
 
 Lemma cclo_sim_ren_cons B U E D : cclo_sim (ty_ren S B) (ccons U E) D B E D.
-Proof. exact (cclo_sim_ty_ren B _ _ D (fun m k => vsim_refl _)). Qed.
+Proof. exact (cclo_sim_ty_ren S B _ _ D (fun m k => vsim_refl _)). Qed.
 
 (** * The family of two fibers *)
 
