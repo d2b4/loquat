@@ -24,15 +24,6 @@ From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianCircle Require Export NbeFillS1.
 From Loquat.CartesianCircle Require Import NbeKanS1 NbeS1Agree NbeS1Order NbeKanFill Induction.
 
-(** A stuck composition related by [cs1] is coherent. *)
-Lemma cs1_coh_inv x y r r' a : cs1 x y -> chcom x r r' a ->
-  (forall d d', s1coh x r r' a d d' -> cs1 d d') /\ s1stuck x r r' a.
-Proof.
-  intros S H; destruct S as [x y t Hx _ _ _ | x y r1 r1' a0 a1 Hx _ _ _ _ _ _ K U _ _];
-    [destruct (crnf_chcom _ _ _ _ _ Hx H) |].
-  destruct (chcom_unique _ _ _ _ _ _ _ Hx H) as (-> & -> & ->); split; assumption.
-Qed.
-
 Section End.
 
 Variables (X wb wl : comp) (rho : cenv) (r r' : dim) (a : cof).
@@ -59,8 +50,7 @@ Let Inv : (forall sigma z, Semantics.sat sigma a ->
      cs1 (comp_shift (dscons z sigma) (chtube X)) (comp_shift (dscons z sigma) (chtube X))) /\
   (forall sigma, cs1 (comp_shift sigma (chbase X)) (comp_shift sigma (chbase X))).
 Proof.
-  destruct (cs1_hcom_inv _ _ _ _ _ S0 H) as (a0 & H0 & _ & Ht & Hb & _).
-  destruct (chcom_unique _ _ _ _ _ _ _ H H0) as (_ & _ & <-); auto.
+  destruct (cs1_hcom_inv2 _ _ _ _ _ _ S0 H H) as (_ & Ht & Hb & _); auto.
 Qed.
 
 (** The hypotheses of the composition's coherence (NbeKanS1Coh.v). *)
@@ -92,7 +82,7 @@ Proof. apply creg_eval, cereg_shift, E. Qed.
 (** The composition and the scrutinee at every stage. *)
 Lemma fill_s1_end_com s : cs1 (comp_shift s c) (comp_shift s X).
 Proof.
-  destruct (cs1_coh_inv _ _ _ _ _ S0 H) as (K & U).
+  destruct (cs1_hcom_inv2 _ _ _ _ _ _ S0 H H) as (_ & _ & _ & _ & _ & K & U & _).
   destruct (stage_cases r r' a (dcomp s dvar)) as [Er | [(Er & Ha) | (Er & Ha)]].
   - pose proof (s1_rel_refl r r' a tube (var 0) env dvar E HB s Er) as P.
     pose proof (K _ _ (s1coh_diag X r r' a s Er)) as Q.
@@ -107,7 +97,7 @@ Proof.
     + apply cmono_shift, Rc.
     + apply cmono_shift, Rt.
   - destruct (U s Er Ha) as (a1 & H1 & Ea1).
-    destruct (cs1_coh_inv _ _ _ _ _ (SX s) H1) as (K1 & U1).
+    destruct (cs1_hcom_inv2 _ _ _ _ _ _ (SX s) H1 H1) as (_ & _ & _ & _ & _ & K1 & U1 & _).
     destruct (s1_coh r r' a tube (var 0) env dvar E HB HT HTB s Er Ha) as (Kc & Uc).
     destruct Inv as (Ct & Cb).
     pose proof (cmono_tube_base _ (cmono_shift s _ (proj1 Rc))) as (MT & MB).
@@ -138,8 +128,7 @@ Proof.
       exact (cs1_move _ _ _ _ (cmono_shift _ _ MT) (cmono_shift _ _ MB)
         (c1cof_sym _ _ (s1_c1_htube r r' a tube (var 0) env dvar E s Er Ha q _))
         (c1cof_sym _ _ (s1_c1_hbase r r' a tube (var 0) env dvar E s Er Ha q)) P).
-    + destruct (cs1_hcom_inv _ _ _ _ _ (SX s) H1) as (a2 & H2 & _ & _ & _ & Htb2).
-      destruct (chcom_unique _ _ _ _ _ _ _ H1 H2) as (_ & _ & <-); exact Htb2.
+    + exact (proj1 (proj2 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ (SX s) H1 H1))))).
 Qed.
 
 (** * The filler at the target *)

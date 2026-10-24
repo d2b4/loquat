@@ -720,18 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3 inverts `cs1` at a stuck composition twice, once from each side:
-  `cs1_hcom_inv` (`NbeS1Agree.v`) where the right side is stuck, with
-  the clauses at a cofibration equivalent to the right's, and
-  `cs1_coh_inv` (`NbeFillS1End.v`) where the left side is stuck, with
-  its coherence and stuckness; the `Inv` of `NbeFillS1.v` and of
-  `NbeFillS1End.v` each follow `cs1_hcom_inv` by `chcom_unique` to
-  restate its clauses at the left's cofibration. Fixing it gives `cs1`
-  one inversion at a stuck composition, which (d4c3d), by induction on
-  `cs1` at stuck compositions, and C4's Dec, which copies C3's files,
-  would otherwise invert again. The fix, one batch: state in
-  `NbeS1Agree.v` the inversion where the left side is stuck, with every
-  clause of `cs1`'s constructor at the left's cofibration, derive
-  `cs1_coh_inv` and both `Inv`s from it, and keep `cs1_hcom_inv` only if
-  a caller still needs the right side; no headline statement changes.

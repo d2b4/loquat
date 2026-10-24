@@ -81,8 +81,7 @@ Let Inv : (forall sigma, Semantics.sat sigma a <-> Semantics.sat sigma a') /\
   (forall sigma, Semantics.sat sigma a ->
      cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube X)) (comp_shift sigma (chbase X))).
 Proof.
-  destruct (cs1_hcom_inv _ _ _ _ _ S H') as (a0 & H0 & Ea & Ht & Hb & Htb).
-  destruct (chcom_unique _ _ _ _ _ _ _ H H0) as (_ & _ & <-); auto.
+  destruct (cs1_hcom_inv2 _ _ _ _ _ _ S H H') as (Ea & Ht & Hb & Htb & _); auto.
 Qed.
 
 Let Rt := proj1 (creg_tube_base _ RX).

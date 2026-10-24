@@ -119,6 +119,26 @@ Proof. intros S Mc My L; exact (cs1_cle0 _ _ S _ _ Mc My L (fun m sigma => ex_in
 Lemma cs1_move_r x y d : cs1 x y -> cmono x -> cmono d -> cle1 y d -> cs1 x d.
 Proof. intros S Mx Md L; exact (cs1_cle0 _ _ S _ _ Mx Md (fun m sigma => ex_intro _ m (rle_refl _)) L). Qed.
 
+(** What [cs1] asks of two stuck compositions: every premise of
+    [cs1_hcom]. *)
+Lemma cs1_hcom_inv2 x y r r' a a' : cs1 x y -> chcom x r r' a -> chcom y r r' a' ->
+  (forall sigma, Semantics.sat sigma a <-> Semantics.sat sigma a') /\
+  (forall sigma z, Semantics.sat sigma a ->
+     cs1 (comp_shift (dscons z sigma) (chtube x)) (comp_shift (dscons z sigma) (chtube y))) /\
+  (forall sigma, cs1 (comp_shift sigma (chbase x)) (comp_shift sigma (chbase y))) /\
+  (forall sigma, Semantics.sat sigma a ->
+     cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube x)) (comp_shift sigma (chbase x))) /\
+  (forall sigma, Semantics.sat sigma a' ->
+     cs1 (comp_shift (dscons (dsubst sigma r) sigma) (chtube y)) (comp_shift sigma (chbase y))) /\
+  (forall d d', s1coh x r r' a d d' -> cs1 d d') /\ s1stuck x r r' a /\
+  (forall d d', s1coh y r r' a' d d' -> cs1 d d') /\ s1stuck y r r' a'.
+Proof.
+  intros S Hx' Hy'; destruct S as [x y t Hx _ _ _ | x y r1 r1' a0 a1 Hx Hy Ha Ht Hb Hlx Hly K U K' U'];
+    [destruct (crnf_chcom _ _ _ _ _ Hx Hx') |].
+  destruct (chcom_unique _ _ _ _ _ _ _ Hx Hx') as (-> & -> & ->).
+  destruct (chcom_unique _ _ _ _ _ _ _ Hy Hy') as (_ & _ & ->); tauto.
+Qed.
+
 (** What [cs1] asks of the left side of a stuck composition. *)
 Lemma cs1_hcom_inv x y r r' a : cs1 x y -> chcom y r r' a ->
   exists a0, chcom x r r' a0 /\ (forall sigma, Semantics.sat sigma a0 <-> Semantics.sat sigma a) /\
