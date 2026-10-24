@@ -72,6 +72,9 @@ Proof. intros k; apply vle_refl. Qed.
 Lemma vle_shift tau v v' : vle v v' -> vle (vshift tau v) (vshift tau v').
 Proof. intros H sigma; apply H. Qed.
 
+Lemma vle_vtube t t' : vle t t' -> vle (vtube t) (vtube t').
+Proof. intros H s; cbn; intros s'; apply H. Qed.
+
 Lemma env_le_venv tau rho rho' : env_le rho rho' -> env_le (venv tau rho) (venv tau rho').
 Proof. intros H k sigma; apply H. Qed.
 

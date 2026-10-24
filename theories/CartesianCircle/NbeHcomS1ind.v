@@ -29,20 +29,8 @@ From Loquat.CartesianCircle Require Import S1indReadings NbeS1Order.
 Definition cs1env (y wb wl : comp) (rho : cenv) : cenv :=
   ccons (chbase y) (ccons (fun m => vtube (chtube y m)) (ccons wb (ccons wl rho))).
 
-Lemma vle_vtube t t' : vle t t' -> vle (vtube t) (vtube t').
-Proof. intros H s; cbn; intros s'; apply H. Qed.
-
-(** The tube and the base of a regular computation are regular, and so
-    is the environment of [s1ind_comt]. *)
-Lemma creg_tube_base c : creg c -> creg (chtube c) /\ creg (chbase c).
-Proof.
-  intros (M & V); destruct (cmono_tube_base _ M) as (Mt & Mb).
-  split; (split; [assumption |]); intros m s s' Hs; unfold chtube, chbase;
-    pose proof (V m dvar dvar (seq_refl _)) as V0;
-    destruct (c m dvar); cbn in V0 |- *; try reflexivity;
-    destruct V0 as (_ & _ & _ & Vt & Vu); auto.
-Qed.
-
+(** The environment of [s1ind_comt] is regular where the scrutinee and
+    the branches are. *)
 Lemma cereg_cs1env y wb wl rho : creg y -> creg wb -> creg wl -> cereg rho ->
   cereg (cs1env y wb wl rho).
 Proof.

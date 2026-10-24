@@ -68,6 +68,16 @@ Qed.
 Lemma cmono_tube_base c : cmono c -> cmono (chtube c) /\ cmono (chbase c).
 Proof. intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)). Qed.
 
+(** The tube and the base of a regular computation are regular. *)
+Lemma creg_tube_base c : creg c -> creg (chtube c) /\ creg (chbase c).
+Proof.
+  intros (M & V); destruct (cmono_tube_base _ M) as (Mt & Mb).
+  split; (split; [assumption |]); intros m s s' Hs; unfold chtube, chbase;
+    pose proof (V m dvar dvar (seq_refl _)) as V0;
+    destruct (c m dvar); cbn in V0 |- *; try reflexivity;
+    destruct V0 as (_ & _ & _ & Vt & Vu); auto.
+Qed.
+
 (** [cs1] asks coherence at the later stages too, so moving it along
     the order asks the order at every stage: [cle1 c d], each reading
     of [c] at a stage is below some reading of [d] there. *)
