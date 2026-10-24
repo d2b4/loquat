@@ -272,11 +272,12 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     at the scrutinee read as an instance of `s1var` in the larger
     context of `cs1envp` (`NbeS1indSelf.v`'s `s1self`), its relations
     those of the `s1ind` by `cper_csim_iff`, landed; (d4c3d3b4b2b2)
-    the substitution `s1self` related to `s1sub` at the tube and at
-    the base, the branches by the semantic path eta
-    (`NbeSemPathLam.v`'s `csem_path_eta`) and the scrutinee by the
-    pairs of `s1coh`; (d4c3d3b4b2b3) the `s1ind` related to the
-    instances at the target and at the base, for `s1v_com_on`, by
+    the substitution `s1self` related to `s1sub` at the base and along
+    the tube given the scrutinees related, the branch at loop by the
+    semantic path eta (`NbeSemPathLam.v`'s `csem_path_eta`)
+    (`NbeS1indSelfSub.v`), landed; (d4c3d3b4b2b3) the `s1ind` related to the
+    instances at the target and at the base, for `s1v_com_on`, the
+    scrutinees related by the pairs of `s1coh`, by
     `crefl` stage by stage, not by `s1v_rule_of`: at a later stage
     where the direction becomes trivial the pair of `s1coh_tube` no
     longer applies, and the relation goes through the instance at the
