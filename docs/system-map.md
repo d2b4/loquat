@@ -720,15 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeS1indSub.v` (part (d4c3d2)) restates `NbeS1indLine.v`'s
-  `s1line_rest`: `cper_cs1env_rest` states its conclusion with the
-  substitution `fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta (tau0
-  k))` written out, so `s1v_sub_base` converts to it by a `change`
-  and spells it out again, at `dlift tau` and `dup d`, in its
-  assertions `EqL` and `Eb`. Fixing it states the tail of `s1sub`
-  once, where (d4c3d3b), which relates the instances' substitutions
-  at the stages of `cs1`'s induction, and C4's Dec, which copies these
-  files, will reach for it. The fix, one batch: state
-  `cper_cs1env_rest` with `s1line_rest zeta tau0`, and `EqL` and `Eb`
-  with `s1line_rest (dup d) (dlift tau)`, dropping the `change`.

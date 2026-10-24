@@ -36,10 +36,10 @@ From Loquat.CartesianCircle Require Import NbeS1Agree NbeFillS1 NbePerShift NbeP
     of an environment and along a substitution of dimensions. *)
 Lemma cper_cs1env_rest B tau0 zeta Q E E' c c' : cereg Q -> seq (dcomp E zeta) E' ->
   cper (ty_subst tau0 B) (fun k => Q (4 + k)) E' c c' ->
-  cper (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta (tau0 k))) (ty_dsubst zeta B)) Q E c c'.
+  cper (ty_subst (s1line_rest zeta tau0) (ty_dsubst zeta B)) Q E c c'.
 Proof.
   intros G Qs P.
-  replace (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta (tau0 k))) (ty_dsubst zeta B))
+  replace (ty_subst (s1line_rest zeta tau0) (ty_dsubst zeta B))
     with (ty_ren (fun j => 4 + j) (ty_dsubst zeta (ty_subst tau0 B)))
     by (rewrite ty_dsubst_subst, ty_ren_subst; reflexivity).
   apply (proj2 (cper_ty_ren _ _ _ _ _ _ G)).
@@ -86,7 +86,6 @@ Proof.
     apply (cper_l_ccof _ _ _ wb); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 2 _ _ E1) |].
     apply (cper_r_ccof _ _ _ _ wb'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 2 _ _ E1') |].
     rewrite <- s1vbase_dsubst.
-    change (stl (stl (stl (s1sub (var 0) d tau)))) with (fun k => tm_ren (fun j => 4 + j) (tm_dsubst d (tau k))).
     apply (cper_cs1env_rest _ _ _ _ _ d _ _ E1 (dcomp_id_l d)).
     exact (cper_shift _ _ _ _ _ sigma G (proj2 Hb _ _ _ _ _ Hs G G' E)).
   - cbn [stl s1sub scons].
@@ -95,7 +94,7 @@ Proof.
     pose proof (cper_shift _ _ _ _ _ sigma G (proj2 Hp _ _ _ _ _ Hs G G' E)) as P.
     cbn [ty_subst tm_subst] in P |- *.
     assert (EqL : ty_subst (dlift (stl (stl (s1sub (var 0) d tau)))) (s1vline (ty_dsubst d C)) =
-      ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst (dup d) (dlift tau k)))
+      ty_subst (s1line_rest (dup d) (dlift tau))
         (ty_dsubst (dup d) (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))).
     { rewrite <- s1vline_dsubst, s1vline_subst; unfold ty_subst1.
       rewrite !ty_dsubst_subst, !ty_subst_comp; apply ty_subst_ext; intros [| k]; [reflexivity |].
@@ -113,7 +112,7 @@ Proof.
     assert (Eb : forall e c,
       cper (ty_subst (dlift tau) (ty_subst1 (tloop (dvar 0)) (ty_dshift C))) (cenv_shift sigma rho) (dscons e d)
         c (ceval (tm_subst tau b) (cenv_shift sigma rho) d) ->
-      cper (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst (dup d) (dlift tau k)))
+      cper (ty_subst (s1line_rest (dup d) (dlift tau))
         (ty_dsubst (dup d) (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))) env (dscons e dvar) c (ceval (var 2) env dvar)).
     { intros e c Pe.
       apply (cper_r_ccof _ _ _ _ wb); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 2 _ _ E1) |].
