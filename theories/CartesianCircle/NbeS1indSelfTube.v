@@ -19,7 +19,7 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1indSelfOn, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeKanLineEq, CartesianCircle.NbeKanValidDsubst,
+    CartesianCircle.NbeKanLineCong, CartesianCircle.NbeKanValidDsubst,
     CartesianCircle.NbeSimS1, CartesianCircle.NbeS1Laws, CartesianCircle.NbeS1Order,
     CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue, CartesianCircle.NbePerShift,
     CartesianCircle.NbePerExt, CartesianCircle.NbeFillS1, CartesianCircle.NbeKanFill,
@@ -31,7 +31,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Semantics Unify.
 From Loquat.CartesianCircle Require Export NbeS1indSelfOn.
-From Loquat.CartesianCircle Require Import NbeKanS1Read NbeKanLineEq NbeKanValidDsubst NbeSimS1 NbeS1Laws
+From Loquat.CartesianCircle Require Import NbeKanS1Read NbeKanLineCong NbeKanValidDsubst NbeSimS1 NbeS1Laws
   NbeS1Order NbeSubst NbePerShiftGlue NbePerShift NbePerExt NbeFillS1 NbeKanFill NbeCtx SubstLaws SyntaxLaws
   ContextLaws.
 

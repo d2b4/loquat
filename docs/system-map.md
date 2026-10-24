@@ -720,16 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeS1indInst.v` (part (d4c3d3b4b2a)) proves `ckanv_dsubst`, that
-  a Kan pair stays Kan after a substitution of dimensions. That is the
-  closed form of `NbeKanLineCong.v`'s `ckanv_inst`, a general fact
-  about `ckanv` stated in a file about the instances of `s1var`; C2's
-  `NbeFundamental.v` restates it inline at `E_com` as an `assert` from
-  `ckanv_inst`, which C3's fundamental lemma (d4c4) would copy.
-  Fixing it puts the lemma beside `ckanv_inst`, where (d4c4) finds it;
-  `NbeS1indInst.v`, `NbeS1indSelfOn.v` and `NbeS1indSelfTube.v` use it
-  now. The fix, one batch: move `ckanv_dsubst` into C3's
-  `NbeKanLineCong.v`, proved from `ckanv_inst`, add it to C2's
-  `NbeKanLineCong.v`, and replace the `assert` in C2's
-  `NbeFundamental.v` by it.

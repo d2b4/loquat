@@ -179,9 +179,7 @@ Proof.
       Hr Hr' Ha Ha' _ Ht _ Hb'.
     destruct (Hcoh _ _ _ _ _ _ eq_refl) as (_ & _ & _ & Htb); split; [| exact KC].
     clear Hc Hcoh KC; intros zeta; pose proof (csv_dsubst (dup zeta) _ _ _ _ HA) as HA'.
-    assert (KA' : ckanv (map (csubst (dup zeta)) (cshift_ctx phi)) (dctx (dup zeta) (dshift_ctx Gamma))
-      (ty_dsubst (dup zeta) A) (ty_dsubst (dup zeta) A'))
-      by (intros zeta'; exact (ckanv_inst _ _ _ _ zeta' (dup zeta) KA)).
+    pose proof (ckanv_dsubst (dup zeta) _ _ _ _ KA) as KA'.
     clear HA KA; cprep zeta; eapply csem_com_cong; dnorm; eauto.
   - (* E_split *)
     intros phi Gamma A a a' t t' b b' u u' _ (Hs & Hcoh & _ & KA) Ha Ha' Hb Hb' _ Ht _ Hu.

@@ -49,6 +49,12 @@ Lemma ckanv_inst phi Gamma A A' zeta' zeta : ckanv phi Gamma A A' ->
     (ty_dsubst zeta' (ty_dsubst zeta A)) (ty_dsubst zeta' (ty_dsubst zeta A')).
 Proof. intros K; rewrite map_csubst_comp, dctx_comp, !ty_dsubst_comp; exact (K _). Qed.
 
+(** A Kan pair stays Kan after any substitution of dimensions, as
+    NbeKanValidDsubst.v's [csv_dsubst] for validity. *)
+Lemma ckanv_dsubst zeta phi Gamma A A' : ckanv phi Gamma A A' ->
+  ckanv (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta A) (ty_dsubst zeta A').
+Proof. intros K zeta'; exact (ckanv_inst _ _ _ _ zeta' zeta K). Qed.
+
 (** * Booleans, the circle, Π, Σ and path types *)
 
 Lemma ckanv_bool phi Gamma : ckanv phi Gamma TBool TBool.
@@ -162,8 +168,8 @@ Proof.
   apply ckan_line_glue_cong; [exact (entails_subst _ _ E1 zeta) | exact (entails_subst _ _ E2 zeta) |
     exact (HT zeta) | exact (HB zeta) | | |].
   - rewrite <- ComGlueLaws.ty_dsubst_equiv; exact (Hf zeta).
-  - intros zeta'; exact (ckanv_inst _ _ _ _ zeta' zeta KT).
-  - intros zeta'; exact (ckanv_inst _ _ _ _ zeta' zeta KB).
+  - exact (ckanv_dsubst zeta _ _ _ _ KT).
+  - exact (ckanv_dsubst zeta _ _ _ _ KB).
 Qed.
 
 (** * Examples *)

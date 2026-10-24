@@ -8,7 +8,7 @@
     the scrutinees at each stage cofinal to those tubes and bases
     through the environment of [s1ind_comt] (NbeFillS1.v's
     [ccof_tube_cs1envp]), and the motive Kan after a substitution of
-    dimensions ([ckanv_dsubst]). The case [cs1_hcom] of NbeS1indRule.v's
+    dimensions (NbeKanLineCong.v's [ckanv_dsubst]). The case [cs1_hcom] of NbeS1indRule.v's
     induction applies it with the inductive hypotheses.
 
     Source: Written here, for the composition that [s1ind] evaluates on
@@ -19,7 +19,7 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1indRule, CartesianCircle.NbeS1indSub,
     CartesianCircle.NbeFillS1, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeKanLineEq,
+    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeKanLineCong,
     CartesianCircle.NbeSemEquiv, CartesianCircle.SyntaxLaws,
     CartesianCircle.ContextLaws, CartesianInterval.Instances,
     CartesianInterval.Semantics, Stdlib.
@@ -29,17 +29,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances Semantics.
 From Loquat.CartesianCircle Require Export NbeS1indRule NbeS1indSub.
-From Loquat.CartesianCircle Require Import NbeFillS1 NbeKanS1Read NbeKanValidDsubst NbeKanLineEq NbeSemEquiv
+From Loquat.CartesianCircle Require Import NbeFillS1 NbeKanS1Read NbeKanValidDsubst NbeKanLineCong NbeSemEquiv
   SyntaxLaws ContextLaws.
-
-(** A Kan pair stays Kan after any substitution of dimensions, as
-    NbeKanValidDsubst.v's [csv_dsubst] for validity. *)
-Lemma ckanv_dsubst zeta phi Gamma A A' : ckanv phi Gamma A A' ->
-  ckanv (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) (ty_dsubst zeta A) (ty_dsubst zeta A').
-Proof.
-  intros K z; rewrite dctx_comp, !ty_dsubst_comp, map_map,
-    (map_ext _ _ (Syntax.csubst_comp z zeta)); apply K.
-Qed.
 
 (** * The scrutinees of the instances *)
 
