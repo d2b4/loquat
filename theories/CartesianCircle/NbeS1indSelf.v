@@ -90,8 +90,7 @@ Lemma c1sim_s1rest c u zeta T B wb wl R t e d0 s : cereg R -> seq (dcomp e zeta)
   c1cof c (comp_shift s (comp_shift t (ceval u R d0))) ->
   c1sim c (comp_shift s (ceval (tm_ren (fun j => 4 + j) (tm_dsubst zeta u)) (cenv_shift t (cs1envp T B wb wl R)) e)).
 Proof.
-  intros G Q H; exists (comp_shift s (ceval u (cenv_shift t R) (dcomp t d0))).
-  split; [apply creg_shift, creg_eval, cereg_shift, G |].
-  split; [| apply csim_shift, s1rest_eval_sim, Q].
+  intros G Q H; apply (c1sim_step _ _ (comp_shift s (ceval u (cenv_shift t R) (dcomp t d0))));
+    [apply creg_shift, creg_eval, cereg_shift, G | | apply csim_shift, s1rest_eval_sim, Q].
   apply (c1cof_trans _ _ _ H), c1cof_comp_eq, comp_eq_shift, comp_eq_eval_shift, G.
 Qed.

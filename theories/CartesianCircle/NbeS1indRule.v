@@ -35,23 +35,43 @@ From Loquat.CartesianCircle Require Import NbeS1Order NbeKanS1Read NbeKanValid N
 
 (** * The relation at one stage *)
 
-(** [c1sim c d]: [d] is similar to a computation cofinal to [c]. The
-    scrutinee of an [s1ind] read in a larger context, with its terms
-    renamed, is similar to the scrutinee it renames, not cofinal to
-    it. *)
-Definition c1sim (c d : comp) : Prop := exists e, cmono e /\ c1cof c e /\ csim d e.
+(** [c1sim c d]: [d] is reached from [c] by steps to a computation
+    similar to one cofinal to the last. The scrutinee of an [s1ind]
+    read in a larger context, with its terms renamed, is similar to
+    the scrutinee it renames, not cofinal to it; and a scrutinee is
+    similar to a computation cofinal to the one [cs1] relates, whose
+    tubes and bases are related again. *)
+Inductive c1sim : comp -> comp -> Prop :=
+| c1sim_step c d e : cmono e -> c1cof c e -> csim d e -> c1sim c d
+| c1sim_trans c e d : c1sim c e -> c1sim e d -> c1sim c d.
 
 Lemma c1sim_cof c c' d : c1cof c c' -> c1sim c' d -> c1sim c d.
-Proof. intros Q (e & M & Q' & S); exists e; split; [exact M | split; [exact (c1cof_trans _ _ _ Q Q') | exact S]]. Qed.
+Proof.
+  intros Q S; revert c Q; induction S as [c' d e M Q' Se | c' e d _ IH1 S2 _]; intros c Q.
+  - exact (c1sim_step _ _ e M (c1cof_trans _ _ _ Q Q') Se).
+  - exact (c1sim_trans _ _ _ (IH1 c Q) S2).
+Qed.
 
 Lemma c1sim_refl c : cmono c -> c1sim c c.
-Proof. intros M; exists c; split; [exact M | split; [apply c1cof_comp_eq, comp_eq_refl | apply csim_refl]]. Qed.
+Proof. intros M; exact (c1sim_step _ _ c M (c1cof_comp_eq _ _ (comp_eq_refl _)) (csim_refl _)). Qed.
+
+(** A normal form, and its stability, move along [c1sim]. *)
+Lemma c1sim_crnf c d t : c1sim c d -> crnf c t -> crnf d t.
+Proof.
+  induction 1 as [c d e M (Le & _) Se | c e d _ IH1 _ IH2]; intros N; [| exact (IH2 (IH1 N))].
+  exact (proj2 (crnf_sim _ _ _ Se) (crnf_cle _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ Le) N)).
+Qed.
+
+Lemma c1sim_cs1stab c d t : c1sim c d -> cs1stab c t -> cs1stab d t.
+Proof.
+  induction 1 as [c d e M (Le & _) Se | c e d _ IH1 _ IH2]; intros N; [| exact (IH2 (IH1 N))].
+  exact (proj2 (cs1stab_sim _ _ _ Se) (cs1stab_cle _ _ _ M Le N)).
+Qed.
 
 (** [s1vrel c c']: for any two substitutions related in the context of
     [s1var], at a motive valid at every substitution of dimensions and
-    Kan, whose scrutinees at the stage [σ] are cofinal to [c] and [c']
-    up to similarity,
-    the two [s1ind]s at [σ] read one neutral or are related: the
+    Kan, whose scrutinees at the stage [σ] are reached from [c] and
+    [c'] by [c1sim], the two [s1ind]s at [σ] read one neutral or are related: the
     disjunct of NbeReify.v's [crefl] at [σ]. *)
 Definition s1vrel (c c' : comp) : Prop :=
   forall phi Gamma C C' delta tau tau' rho rho' sigma,
@@ -79,13 +99,10 @@ Qed.
     moved to the scrutinees along their cofinality and similarity. *)
 Lemma s1vrel_nf c c' t : crnf c t -> crnf c' t -> cs1stab c t -> cs1stab c' t -> s1vrel c c'.
 Proof.
-  intros N N' S S' phi Gamma C C' delta tau tau' rho rho' sigma HK _ Hs G G' E
-    (e & M & (Le & _) & Se) (e' & M' & (Le' & _) & Se'); cbv zeta.
-  apply (s1v_stage_nf phi Gamma C C' HK delta tau tau' rho rho' Hs G G' E sigma t).
-  - exact (proj2 (crnf_sim _ _ _ Se) (crnf_cle _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ Le) N)).
-  - exact (proj2 (crnf_sim _ _ _ Se') (crnf_cle _ _ _ (cmono_c0mono _ M') (cle1_c0le _ _ Le') N')).
-  - exact (proj2 (cs1stab_sim _ _ _ Se) (cs1stab_cle _ _ _ M Le S)).
-  - exact (proj2 (cs1stab_sim _ _ _ Se') (cs1stab_cle _ _ _ M' Le' S')).
+  intros N N' S S' phi Gamma C C' delta tau tau' rho rho' sigma HK _ Hs G G' E P P'; cbv zeta.
+  apply (s1v_stage_nf phi Gamma C C' HK delta tau tau' rho rho' Hs G G' E sigma t);
+    [exact (c1sim_crnf _ _ _ P N) | exact (c1sim_crnf _ _ _ P' N') | exact (c1sim_cs1stab _ _ _ P S)
+    | exact (c1sim_cs1stab _ _ _ P' S')].
 Qed.
 
 (** * The induction *)

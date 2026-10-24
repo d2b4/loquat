@@ -287,10 +287,16 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeS1indInst.v` against the shifted parts, from `s1vrel` at the
     pairs of `s1coh_htube` and `s1coh_hbase` (`NbeS1indStuckInst.v`),
     landed; (d4c3d3b4b2d) the
-    assembly: each side glued by `cper_s1ind_hcom` to its own
+    assembly, split: (d4c3d3b4b2d1) `c1sim` the chains of steps
+    cofinal up to similarity, and what moves along it
+    (`NbeS1indMove.v`; decisions.md, 2026-10-23), landed;
+    (d4c3d3b4b2d2) the assembly itself: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
     `s1v_com_end` from the inductive hypotheses at the tubes and bases
-    moved along the scrutinees' cofinality, the other side glued to the
+    moved to the scrutinees' along `c1sim` (`s1vrel_sim`,
+    `c1sim_tube_base`, `c1sim_cs1`), with the premises of
+    `s1v_com_on` from `NbeS1indSelfOn.v` and `NbeS1indSelfTube.v` and
+    those of `s1v_com_stuck` from `NbeS1indStuckInst.v`, the other side glued to the
     first side's evaluation so that no premise is needed with the sides
     swapped, so `s1vrel_hcom` holds and `s1v_rule` loses its premise;
     (d4c3e) the semantic rules of `s1ind`, congruence by

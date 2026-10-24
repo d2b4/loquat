@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, revising
+  the entry below on how the scrutinees of C3's `s1vrel`
+  (`NbeS1indRule.v`) are tied to the computations it relates, for part
+  (d4c3d3b4b2d) of [c3-dec.md](../plans/c3-dec.md). The assembly of the
+  case `cs1_hcom` must move the inductive hypotheses, stated at the
+  tubes, bases and pairs of `s1coh` of the computation `cs1` relates,
+  to those of the scrutinee, which is only similar to a computation
+  cofinal to it; one step of `c1sim` does not compose with another, so
+  `s1vrel` did not move along it. Options: (a) make `c1sim` the chains
+  of such steps, an inductive relation with a step and a transitivity
+  constructor, so that `s1vrel`, `cs1`, `chcom`, `s1stuck`, shifts,
+  tubes and bases move along it (`NbeS1indMove.v`); (b) prove that
+  cofinality and similarity commute, so one step absorbs another, which
+  needs laws of `rsim` against `rle` the collection does not have; (c)
+  restate the parts (d4c3d3b4a) to (d4c3d3b4b2c) at the computation
+  `cs1` relates rather than at the scrutinee. Chosen: (a). It changes
+  one definition, its two laws and the base case, and every statement
+  already landed keeps its form, while (b) is new metatheory and (c)
+  restates six landed parts. Cost of reversing: the same three lemmas
+  and `NbeS1indMove.v`; dearer once (d4c3d3b4b2d2) assembles the case
+  on it. Decided under the reversible-decision rule; the owner may
+  overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on how
   the scrutinees of C3's `s1vrel` (`NbeS1indRule.v`) are tied to the
   computations it relates, part (d4c3d3b4b2b) of
