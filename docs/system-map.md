@@ -698,3 +698,30 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's relation of two computations that read `loop` at one dimension
+  is proved three times as a special case: `cper_loop`
+  (`NbeSemS1.v`, the evaluations of `tloop r` and `tloop r'` where the
+  dimensions agree), `cper_vloop0` and `cper_vloop0_refl`
+  (`NbeSemS1indNe.v`, `loop` at the fresh dimension), each by
+  `cs1_loop_at` and `cper_s1_nf` stage by stage; `cper_loop_at`
+  (`NbeSemS1indLoop.v`, any computations reading `loop` at the image
+  of a variable `j` at every later stage) covers the last two, and
+  stated at a dimension `R` rather than a variable covers all three.
+  Fixing it gives the circle one lemma of its `loop`s, which part
+  (d4c3d) of C3's Dec, at the tubes and bases of a composition, and
+  C4's Dec, which copies C3's files, would otherwise copy again. The
+  fix, one batch: state `cs1stab_loop_at` and `cper_loop_at` at a
+  dimension in `NbeSemS1.v`, derive `cper_loop` from them and replace
+  `cper_vloop0` and `cper_vloop0_refl` by instances; no headline
+  statement changes.
+- C3's `NbeHcomS1ind.v` (part (d4c3a)) states two laws that hold of any
+  tube and base: `creg_tube_base`, regularity of `chtube` and
+  `chbase`, beside `NbeS1Order.v`'s `cmono_tube_base`, and
+  `vle_vtube`, the order of a tube read as a path, beside
+  `StageLaws.v`'s `vrel_tube` and `Similarity.v`'s `vsim_tube`. Fixing
+  it keeps the laws of each relation in its file, where (d4c3b) and
+  (d4c3c), which read tubes and bases, will look for them. The fix,
+  one batch, or with the fix above: move `creg_tube_base` to
+  `NbeS1Order.v` and `vle_vtube` to `FuelOrder.v`; no statement
+  changes.
