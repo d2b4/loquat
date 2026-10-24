@@ -1,4 +1,4 @@
-(** The circle's relation [cs1] of C3's completeness model (NbePer.v)
+(** The circle's relation [cs1] of C3's completeness model (NbePerS1.v)
     under the cofinal order of Computations.v and under renaming,
     toward the laws of NbeCofinal.v, NbePerShift.v and NbePerRen.v:
     monotone computations above two related at the circle, at every

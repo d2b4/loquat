@@ -1,11 +1,11 @@
-(** The laws of C3's relation [cs1] at the circle (NbePer.v): a
+(** The laws of C3's relation [cs1] at the circle (NbePerS1.v): a
     computation reads at most one normal form from some fuel on, at
     most one stuck composition's dimensions and cofibration, and not
     both; so [cs1] is symmetric and transitive, by induction on it.
 
     Source: Written here, for C3; the cases of [cs1] follow the
     computability at the circle of Sterling and Angiuli (arXiv
-    2101.11479v2, Fig. 10, p. 21), as NbePer.v's header says, and the
+    2101.11479v2, Fig. 10, p. 21), as NbePerS1.v's header says, and the
     laws are those that C2's NbePerLaws.v proves at [bool] from
     [cnf_unique].
 

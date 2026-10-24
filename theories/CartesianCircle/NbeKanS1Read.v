@@ -9,7 +9,7 @@
     related by gluing (NbeGlueS1.v's [cs1_glue]) to its base or tube,
     which gives the coherence that [cs1_hcom] asks ([s1_coh]).
 
-    Source: Written here, for the circle's clause [cs1] of NbePer.v,
+    Source: Written here, for the circle's clause [cs1] of NbePerS1.v,
     following C3's NbeComRead.v, whose readings at [bool] of one
     composition it restates at the circle; C2's files have no circle.
 

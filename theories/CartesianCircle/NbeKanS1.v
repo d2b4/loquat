@@ -6,7 +6,7 @@
     whose head is the circle along the line is the circle, or a Glue
     type whose cofibration holds along the line.
 
-    Source: Written here, for the circle's clause [cs1] of NbePer.v;
+    Source: Written here, for the circle's clause [cs1] of NbePerS1.v;
     C2's files have no circle. The readings of one composition are
     NbeKanS1Read.v's; the induction on the right side follows C3's
     NbeKanBool.v. The tubes and bases that [cs1_hcom] asks are related

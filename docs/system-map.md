@@ -699,18 +699,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `NbePer.v` has 497 lines (guideline 250), 126 more than C2's,
-  which it otherwise follows: its section "The circle at one stage"
-  (`crnf`, `chcom`, `chtube`, `chbase`, `s1nf`, `s1canon`, `s1act`,
-  `cs1stab`, `s1coh`, `s1stuck`, `cs1`; 86 lines) and the header's
-  departures for the circle are a subject of their own, which
-  `NbeS1Laws.v`, `NbeS1Order.v`, `NbeSimS1.v` and `NbeGlueS1.v` read.
-  Fixing it leaves `NbePer.v` C2's file but for the circle's clauses of
-  `cper` and `cteq`, so that the comparison with C2's file, and C4's
-  Dec, which copies C3's files, start from the smaller diff. The fix,
-  one batch: move that section and the departures to a new
-  `NbePerS1.v`, which `NbePer.v` imports and exports, with its ledger
-  row; no statement changes.
 - C3's `NbeKanS1Read.v` has 401 lines (guideline 250) and four
   subjects: the cofinal order both ways (`c0cof`, `c1cof`,
   `cs1_move`), laws of stages that hold in every cubical row

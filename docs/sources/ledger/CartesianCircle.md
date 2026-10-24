@@ -96,8 +96,9 @@ published version). No code is adapted.
 | `CartesianCircle/Similarity.v` | written | C2's `Similarity.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianCircle/EvalSimilar.v` | written | C2's `EvalSimilar.v` |
 | `CartesianCircle/Computations.v` | written | C2's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
-| `CartesianCircle/NbePer.v` | written | C2's `NbePer.v`; Abel, habilitation thesis, §4.4 (p. 46); Sterling and Angiuli, arXiv 2101.11479v2, Figs. 7 and 10 (pp. 9, 21) |
-| `CartesianCircle/NbeS1Laws.v` | written | C3's `NbePer.v`, its `cs1`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbePer.v` | written | C2's `NbePer.v`; Abel, habilitation thesis, §4.4 (p. 46); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
+| `CartesianCircle/NbePerS1.v` | written | split from C3's `NbePer.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeS1Laws.v` | written | C3's `NbePerS1.v`, its `cs1`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/NbeClaws.v` | written | C2's `NbeClaws.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerGlue.v` | written | C2's `NbePerGlue.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianCircle/NbePerLawsGlue.v` | written | C2's `NbePerLawsGlue.v`; Abel, habilitation thesis, §4.4 (p. 46) |
@@ -106,11 +107,11 @@ published version). No code is adapted.
 | `CartesianCircle/NbeBoolLaws.v` | written | C2's `NbeBoolLaws.v` |
 | `CartesianCircle/NbeSimClo.v` | written | C2's `NbeSimClo.v` |
 | `CartesianCircle/NbeSimNe.v` | written | C2's `NbeSimNe.v` |
-| `CartesianCircle/NbeSimS1.v` | written | C3's `NbePer.v`, its `cs1`, and `Similarity.v` |
+| `CartesianCircle/NbeSimS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and `Similarity.v` |
 | `CartesianCircle/NbeSimGlue.v` | written | C2's `NbeSimGlue.v` |
 | `CartesianCircle/NbeSim.v` | written | C2's `NbeSim.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerExt.v` | written | C2's `NbePerExt.v`; Abel, habilitation thesis, §4.4 (p. 46) |
-| `CartesianCircle/NbeS1Order.v` | written | C3's `NbePer.v`, its `cs1`, and `Computations.v`, its cofinal order |
+| `CartesianCircle/NbeS1Order.v` | written | C3's `NbePerS1.v`, its `cs1`, and `Computations.v`, its cofinal order |
 | `CartesianCircle/NbeCofinalGlue.v` | written | C2's `NbeCofinalGlue.v` |
 | `CartesianCircle/NbeCofinal.v` | written | C2's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianCircle/NbePerShiftGlue.v` | written | C2's `NbePerShiftGlue.v` |
@@ -121,7 +122,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeGlueBool.v` | written | C2's `NbeGlueBool.v` |
 | `CartesianCircle/NbeNePair.v` | written | C2's `NbeNePair.v` |
 | `CartesianCircle/NbeGlueSigma.v` | written | C2's `NbeGlueSigma.v` |
-| `CartesianCircle/NbeGlueS1.v` | written | C3's `NbePer.v`, its `cs1`, and C2's `NbeGlueBool.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeGlueS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and C2's `NbeGlueBool.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/NbeNeApp.v` | written | C2's `NbeNeApp.v` |
 | `CartesianCircle/NbeGluePi.v` | written | C2's `NbeGluePi.v` |
 | `CartesianCircle/NbeNePath.v` | written | C2's `NbeNePath.v` |
@@ -170,8 +171,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanPath.v` | written | C2's `NbeKanPath.v` |
 | `CartesianCircle/NbeKanLine.v` | written | C2's `NbeKanLine.v` |
 | `CartesianCircle/NbeKanLinePi.v` | written | C2's `NbeKanLinePi.v` |
-| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at every stage, and `NbeGlueS1.v`, its gluing; C3's `NbeComRead.v` |
-| `CartesianCircle/NbeKanS1.v` | written | C3's `NbePer.v`, its `cs1`, and `NbeKanS1Read.v`; C3's `NbeKanBool.v`, its induction on the right side |
+| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at every stage, and `NbeGlueS1.v`, its gluing; C3's `NbeComRead.v` |
+| `CartesianCircle/NbeKanS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeKanS1Read.v`; C3's `NbeKanBool.v`, its induction on the right side |
 | `CartesianCircle/NbeKanGlueOn.v` | written | C2's `NbeKanGlueOn.v` |
 | `CartesianCircle/NbeKanFiber.v` | written | C2's `NbeKanFiber.v` |
 | `CartesianCircle/NbeKanWglue.v` | written | C2's `NbeKanWglue.v` |

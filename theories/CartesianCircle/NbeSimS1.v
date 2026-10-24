@@ -1,4 +1,4 @@
-(** The circle's relation [cs1] of C3's completeness model (NbePer.v)
+(** The circle's relation [cs1] of C3's completeness model (NbePerS1.v)
     under similarity (NbeSimClo.v), toward the invariance of NbeSim.v:
     computations similar to two related at the circle are related, and
     computations to which two related ones are similar are related.

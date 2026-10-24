@@ -1,6 +1,6 @@
 (** The circle's cases of reflection, gluing, readback and definedness
     in C3's completeness model (NbeGlue.v's statements): at the circle,
-    [cper] asks [cs1] (NbePer.v), and reflection reads a neutral as a
+    [cper] asks [cs1] (NbePerS1.v), and reflection reads a neutral as a
     normal form, so a computation that reads the same neutral as
     another is related to it, and one that agrees at each stage with a
     related computation is related to what that one is related to, by

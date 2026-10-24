@@ -13,7 +13,7 @@
     Source: Written here, following C2's NbeGlue.v (CartesianGlue),
     with readback's monotonicity one conjunct deeper in Fuel.v, for
     [s1ind], and reflection's neutral reading neither [base] nor
-    [loop], which [cs1] asks to be stable (NbePer.v), and through it C1c's NbeGlue.v (CartesianPiSigma), with the
+    [loop], which [cs1] asks to be stable (NbePerS1.v), and through it C1c's NbeGlue.v (CartesianPiSigma), with the
     laws that let a neutral reading be taken at the head of its
     closure ([ty_head], NbePer.v): reflection at a Glue type whose
     cofibration holds is reflection at its [T], and readback there is
