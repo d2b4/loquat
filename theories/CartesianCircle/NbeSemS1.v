@@ -51,19 +51,38 @@ Proof.
   destruct (dsubst sigma R); reflexivity.
 Qed.
 
+(** A computation that reads [loop] at [R]'s instance at every stage
+    reads it so as [cs1] asks, and two such are related at the circle. *)
+Lemma cs1stab_loop_at Y R : creg Y -> (forall s, crnf (comp_shift s Y) (s1nf (dsubst s R))) ->
+  forall s, cs1stab (comp_shift s Y) (s1nf (dsubst s R)).
+Proof.
+  intros RY H s _ s'.
+  replace (s1act s' (s1nf (dsubst s R))) with (s1nf (dsubst (dcomp s' s) R))
+    by (rewrite dsubst_dcomp; destruct (dsubst s R); reflexivity).
+  exact (crnf_comp_eq _ _ _ (comp_eq_sym _ _ (comp_eq_shift_comp s' s _ RY)) (H _)).
+Qed.
+
+Lemma cper_loop_at rho0 delta0 Y Z R : creg Y -> creg Z ->
+  (forall s, crnf (comp_shift s Y) (s1nf (dsubst s R))) ->
+  (forall s, crnf (comp_shift s Z) (s1nf (dsubst s R))) ->
+  cper TS1 rho0 delta0 Y Z.
+Proof.
+  intros RY RZ HY HZ; apply cper_s1_nf; [exact RY | exact RZ |]; intros s; exists (s1nf (dsubst s R)).
+  split; [apply HY | split; [apply HZ | split; apply cs1stab_loop_at; assumption]].
+Qed.
+
 (** [loop] at the dimensions [r] and [r'] reads one normal form at each
     stage where they are equal. *)
 Lemma cper_loop r r' rho rho' delta : cereg rho -> cereg rho' ->
   dsubst delta r = dsubst delta r' ->
   cper TS1 rho delta (ceval (tloop r) rho delta) (ceval (tloop r') rho' delta).
 Proof.
-  intros G G' E; apply cper_s1_nf; [apply creg_eval, G | apply creg_eval, G' |].
-  intros sigma; exists (s1nf (dsubst sigma (dsubst delta r))).
-  destruct (cs1_loop_at (ceval (tloop r) rho delta) (dsubst delta r) (fun m s => eq_refl) sigma)
-    as (C & S).
-  destruct (cs1_loop_at (ceval (tloop r') rho' delta) (dsubst delta r') (fun m s => eq_refl) sigma)
-    as (C' & S').
-  rewrite <- E in C', S'; repeat split; assumption.
+  intros G G' E.
+  pose proof (fun s => proj1 (cs1_loop_at (ceval (tloop r) rho delta) (dsubst delta r)
+    (fun m s => eq_refl) s)) as C.
+  pose proof (fun s => proj1 (cs1_loop_at (ceval (tloop r') rho' delta) (dsubst delta r')
+    (fun m s => eq_refl) s)) as C'.
+  rewrite <- E in C'; exact (cper_loop_at _ _ _ _ _ (creg_eval _ _ _ G) (creg_eval _ _ _ G') C C').
 Qed.
 
 (** * The rules *)

@@ -49,6 +49,11 @@ Proof.
   exact Mm.
 Qed.
 
+Lemma crnf_comp_eq c d t : comp_eq c d -> crnf c t -> crnf d t.
+Proof.
+  intros E (m0 & H); exists m0; intros m Hm; apply req_nf_inv; rewrite <- (H m Hm); apply E.
+Qed.
+
 Lemma crnf_shift c sigma e : creg c -> (exists m0, forall m, m0 <= m -> c m sigma = RNf e) ->
   crnf (comp_shift sigma c) e.
 Proof.

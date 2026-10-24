@@ -32,11 +32,6 @@ Lemma eval_s1ind n C b l x rho delta sigma :
     (vshift sigma (eval n (plam l) rho delta)) (vshift sigma (eval n x rho delta)).
 Proof. reflexivity. Qed.
 
-Lemma crnf_comp_eq c d t : comp_eq c d -> crnf c t -> crnf d t.
-Proof.
-  intros E (m0 & H); exists m0; intros m Hm; apply req_nf_inv; rewrite <- (H m Hm); apply E.
-Qed.
-
 (** From a fuel on, the scrutinee shifted to [σ] reads [e] at a lower
     fuel too, as [vs1ind] reads it. *)
 Lemma crnf_eval_pred x rho delta sigma e : cereg rho ->

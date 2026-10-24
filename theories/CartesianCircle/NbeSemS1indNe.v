@@ -34,25 +34,6 @@ Proof.
   apply (vrel_nf (s1nf (s' 0)) dvar dvar), seq_refl.
 Qed.
 
-Lemma cper_vloop0 rho0 delta0 r rho1 : cereg rho1 -> dsubst delta0 r = dvar 0 ->
-  cper TS1 rho0 delta0 (fun _ => vloop0) (ceval (tloop r) rho1 delta0).
-Proof.
-  intros G1 Er; apply cper_s1_nf; [exact creg_vloop0 | apply creg_eval, G1 |].
-  intros sigma; exists (s1nf (dsubst sigma (dvar 0))).
-  destruct (cs1_loop_at (fun _ => vloop0) (dvar 0) (fun m s => eq_refl) sigma) as (C0 & S0).
-  destruct (cs1_loop_at (ceval (tloop r) rho1 delta0) (dsubst delta0 r) (fun m s => eq_refl) sigma)
-    as (C1 & S1).
-  rewrite Er in C1, S1; repeat split; assumption.
-Qed.
-
-Lemma cper_vloop0_refl rho0 delta0 : cper TS1 rho0 delta0 (fun _ => vloop0) (fun _ => vloop0).
-Proof.
-  apply cper_s1_nf; [exact creg_vloop0 | exact creg_vloop0 |].
-  intros sigma; exists (s1nf (dsubst sigma (dvar 0))).
-  destruct (cs1_loop_at (fun _ => vloop0) (dvar 0) (fun m s => eq_refl) sigma) as (C0 & S0).
-  repeat split; assumption.
-Qed.
-
 (** A variable at the circle. *)
 Lemma cper_vvar0 rho0 delta0 : cper TS1 rho0 delta0 (fun _ => vvar0) (fun _ => vvar0).
 Proof.
@@ -157,8 +138,11 @@ Proof.
   pose proof (proj2 Hl _ _ _ _ _ HsE GL GL' (csub_per_dlift _ _ _ _ _ _ (dvar 0) GL GL' EL)) as P.
   rewrite ty_subst_subst1, ty_subst1_up in P; cbn [tm_subst] in P.
   (* Its type is the motive under [loop] at the fresh dimension. *)
-  pose proof (cper_vloop0 (cenv_shift dshift (cenv_shift sigma rho))
-    (dscons (dvar 0) (dcomp dshift (dcomp sigma delta))) (dvar 0) _ GL eq_refl) as Hv.
+  pose proof (fun s => proj1 (cs1_loop_at (fun _ => vloop0) (dvar 0) (fun m s => eq_refl) s)) as L0.
+  pose proof (cper_loop_at (cenv_shift dshift (cenv_shift sigma rho))
+    (dscons (dvar 0) (dcomp dshift (dcomp sigma delta))) _ _ (dvar 0) creg_vloop0
+    (creg_eval (tloop (dvar 0)) _ (dscons (dvar 0) (dcomp dshift (dcomp sigma delta))) GL) L0
+    (fun s => proj1 (cs1_loop_at _ (dvar 0) (fun m s => eq_refl) s))) as Hv.
   pose proof (csem_motive _ _ TS1 _ _ _ _ _ _ _ _ _ HCd HsE GL GL
     (csub_per_dlift _ _ _ _ _ _ (dvar 0) GL GL ELl) Hv) as Tm.
   apply (cper_teq _ _ _ _ _ _ _ _ (cteq_sym _ _ _ _ _ _ Tm)) in P.
@@ -173,7 +157,8 @@ Proof.
     (comp_eq_cloop _ _ _ _ G) (comp_eq_cloop _ _ _ _ G') (creg_cloop _ _ _ _ G)
     (creg_cloop _ _ _ _ G') P) as P1.
   exact (crb_rel _ _ _ _ _ _ _ _ Gx Gx'
-    (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs2 GL GL' EL (cper_vloop0_refl _ _)) P1).
+    (csem_motive_up _ _ _ _ _ _ _ _ _ _ _ _ HC Hs2 GL GL' EL
+       (cper_loop_at _ _ _ _ (dvar 0) creg_vloop0 creg_vloop0 L0 L0)) P1).
 Qed.
 
 (** Where both scrutinees read at the stage [σ] the normal form [e],

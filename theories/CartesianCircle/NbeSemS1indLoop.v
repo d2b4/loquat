@@ -32,27 +32,6 @@ From Loquat.CartesianCircle Require Import SubstLaws Induction NbeSemS1 NbePlam 
   NbeSemPath.
 Import ListNotations.
 
-(** * A scrutinee reading [loop] at every later stage *)
-
-(** A computation that reads [loop] at [j] from the stage [σ] on reads
-    it so as [cs1] asks, and two such are related at the circle. *)
-Lemma cs1stab_loop_at Y j : creg Y -> (forall s, crnf (comp_shift s Y) (s1nf (s j))) ->
-  forall s, cs1stab (comp_shift s Y) (s1nf (s j)).
-Proof.
-  intros R H s _ s'.
-  replace (s1act s' (s1nf (s j))) with (s1nf (dcomp s' s j))
-    by (unfold dcomp; destruct (s j); reflexivity).
-  exact (crnf_comp_eq _ _ _ (comp_eq_sym _ _ (comp_eq_shift_comp s' s _ R)) (H _)).
-Qed.
-
-Lemma cper_loop_at rho0 delta0 Y Z j : creg Y -> creg Z ->
-  (forall s, crnf (comp_shift s Y) (s1nf (s j))) -> (forall s, crnf (comp_shift s Z) (s1nf (s j))) ->
-  cper TS1 rho0 delta0 Y Z.
-Proof.
-  intros RY RZ HY HZ; apply cper_s1_nf; [exact RY | exact RZ |]; intros s; exists (s1nf (s j)).
-  split; [apply HY | split; [apply HZ | split; apply cs1stab_loop_at; assumption]].
-Qed.
-
 (** * The rule at a stage *)
 
 Section S1ind.
@@ -107,7 +86,7 @@ Proof.
   refine (proj1 (cper_teq _ _ _ _ _ _ _ _ _) P).
   apply (csem_motive phi Gamma TS1 C C _ _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ HC) Hs1 G1 G1 E1l).
   refine (cper_trans TS1 _ _ TS1 (cenv_shift sigma rho) (dcomp sigma delta) _ _ _ I _ Hy).
-  refine (cper_loop_at _ _ _ _ j (creg_eval _ _ _ G1) (creg_shift _ _ (creg_eval _ _ _ G)) _ Hc).
+  refine (cper_loop_at _ _ _ _ (dvar j) (creg_eval _ _ _ G1) (creg_shift _ _ (creg_eval _ _ _ G)) _ Hc).
   intros s; exact (proj1 (cs1_loop_at Lx (dvar j) (fun m s => eq_refl) s)).
 Qed.
 
@@ -157,7 +136,8 @@ Proof.
   assert (He : s j = d0 \/ s j = d1) by (destruct (s j); [left | right | discriminate]; reflexivity).
   pose proof (creg_eval (tm_subst tau x) _ delta G) as RX.
   assert (Hcb : forall s', crnf (comp_shift s' (comp_shift (dcomp s sigma) X)) tbase).
-  { intros s'; pose proof (cs1stab_loop_at _ j (creg_shift _ _ RX) Hc s) as St; rewrite Hj in St.
+  { intros s'; pose proof (cs1stab_loop_at _ (dvar j) (creg_shift _ _ RX) Hc s) as St;
+    cbn [dsubst] in St; rewrite Hj in St.
     apply (crnf_comp_eq _ _ _ (comp_eq_shift s' _ _ (comp_eq_shift_comp s sigma _ RX))).
     exact (St (or_introl eq_refl) s'). }
   destruct (s1ind_scrut_at _ _ _ _ _ _ HC Hx _ _ _ _ _ Hs G G' E (dcomp s sigma)) as (_ & TA).
