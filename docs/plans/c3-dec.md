@@ -222,7 +222,12 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     evaluation of `s1ind_comt` it reads at the other stages
     (`NbeS1indGlue.v`), landed; (d4c3d3b3b) the first two kinds of
     stage, by the line's Kan laws at that stage and the `s1ind`s of the
-    pairs of `s1coh_diag` and `s1coh_tube`; (d4c3d3b3c) the stuck
+    pairs of `s1coh_diag` and `s1coh_tube`, split: (d4c3d3b3b1) the
+    Kan laws of the composition at every stage, from the line's
+    `ckan_at` there (`NbeS1indLine.v`'s `s1line_kan_at`,
+    `NbeS1indCom.v`'s `s1v_com_at`), landed; (d4c3d3b3b2) the `s1ind`
+    related to the composition there, transported to the motive at the
+    scrutinee as `NbeS1indComEnd.v` does at the scrutinee's stage; (d4c3d3b3c) the stuck
     stages, by those of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
     `crefl`;

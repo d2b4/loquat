@@ -10,7 +10,9 @@
     as NbeS1indLine.v relates them along the tube's line. So the rule
     of [s1ind] at [base], at [loop] and at neutrals applies to the
     base and to the tube of a stuck composition with the scrutinee
-    taken as a variable.
+    taken as a variable. The types of the instances are the motive
+    under those substitutions, the one at the base read at the base's
+    stage from the line's dimensions ([s1var_ty], [s1var_ty_base]).
 
     The variable's instances are the terms of [s1ind_comt] themselves,
     not terms similar to them: the tube's scrutinee is read through
@@ -77,6 +79,35 @@ Proof.
   apply ty_subst_ext; intros [| k]; cbn; [reflexivity |].
   unfold s1line_rest; rewrite !tm_dsubst_ren, !tm_ren_comp, tm_dsubst_comp.
   apply tm_ren_ext; intros n; reflexivity.
+Qed.
+
+(** * The types of the instances *)
+
+Lemma s1var_ty x z tau0 C0 :
+  ty_subst (scons x (s1sub x z tau0)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst z C0)) =
+  ty_subst (scons x (s1line_rest z tau0)) (ty_dsubst z C0).
+Proof. rewrite ty_subst_ren; apply ty_subst_ext; intros [| k]; reflexivity. Qed.
+
+(** The type at the base, at the line's dimensions [dcomp dshift d],
+    read at a point of the line, where those read [d]. *)
+Lemma s1var_ty_base e d C0 tau0 : (forall n, dsubst (dscons e dvar) (dcomp dshift d n) = d n) ->
+  ty_dsubst (dscons e dvar) (ty_subst (scons (var 0) (s1line_rest (dcomp dshift d) tau0))
+    (ty_dsubst (dcomp dshift d) C0)) =
+  ty_subst (scons (var 0) (s1line_rest d tau0)) (ty_dsubst d C0).
+Proof.
+  intros Q; rewrite ty_dsubst_subst, ty_dsubst_comp.
+  rewrite (ty_dsubst_ext _ _ _ Q); apply ty_subst_ext; intros [| k]; [reflexivity |].
+  unfold s1line_rest; cbn; rewrite tm_dsubst_ren, tm_dsubst_comp; f_equal; apply tm_dsubst_ext, Q.
+Qed.
+
+(** The instance at the base, at the line's dimensions. *)
+Lemma s1var_base_dshift d C0 tau0 :
+  tm_dsubst dshift (tm_subst (s1sub (var 0) d tau0) (s1var (ty_dsubst d C0))) =
+  tm_subst (s1sub (var 0) (dcomp dshift d) tau0) (s1var (ty_dsubst (dcomp dshift d) C0)).
+Proof.
+  rewrite !s1var_subst; cbn [tm_dsubst]; f_equal.
+  rewrite ty_dsubst_subst, ty_dsubst_comp; apply ty_subst_ext; intros [| k]; [reflexivity |].
+  unfold s1line_rest; cbn; rewrite !tm_dsubst_ren, !tm_dsubst_comp; reflexivity.
 Qed.
 
 (** * The two [s1ind]s as instances *)

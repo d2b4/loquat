@@ -8,7 +8,9 @@
     two scrutinees related by [cs1], the two substitutions are related
     at every point of the line, so the line is semantically equal to
     the other side's at every point, by the motive's [csv], and Kan
-    against it, by the motive's [ckanv] (NbeKanLineEq.v). A related
+    against it, by the motive's [ckanv] (NbeKanLineEq.v), at the
+    scrutinee's stage and, under the environments shifted to it, at
+    every later one ([s1line_kan_at]). A related
     substitution stays related past the four entries of [cs1env], at
     one stage and at every point of a line ([csub_per_cs1env],
     [csub_per_line_cs1env]).
@@ -181,6 +183,22 @@ Theorem s1line_kan C C' : ckanv phi (TS1 :: Gamma) C C' ->
 Proof.
   intros K; rewrite !s1line_eq.
   apply (K zeta); [exact E1 | exact E1' | apply s1line_sat | apply s1line_sub].
+Qed.
+
+(** The same at every stage [t], under the environments shifted to
+    it, for the laws at the target where the cofibration holds and
+    along a trivial direction at the later stages. *)
+Theorem s1line_kan_at C C' : ckanv phi (TS1 :: Gamma) C C' -> forall t,
+  ckan_at (L C tau F) (L C' tau' F') (cenv_shift t env) (cenv_shift t env') (dcomp t dvar).
+Proof.
+  intros K t; rewrite !s1line_eq.
+  assert (Q : forall s x, seq (dscons x (dcomp (dcomp s t) dvar)) (dscons x (dcomp s (dcomp t dvar))))
+    by (intros s x [| n]; reflexivity).
+  apply (K zeta); [apply cereg_shift, E1 | apply cereg_shift, E1' | |]; intros s x.
+  - exact (InstanceLaws.sat_seq _ _ _ (Q s x) (s1line_sat (dcomp s t) x)).
+  - refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_comp s t _ E1))
+      (ceenv_sym _ _ (ceenv_shift_comp s t _ E1')) (Q s x) (s1line_sub (dcomp s t) x));
+      repeat apply cereg_shift; assumption.
 Qed.
 
 End Line.
