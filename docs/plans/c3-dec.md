@@ -343,7 +343,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     tubes: the instances of `s1var` in `cs1env` related to the `s1ind`s
     of the terms by `s1var_rule` at a substitution related to `s1sub`,
     the branch at `loop` by `NbeS1indBeta.v`, and the tube at the source
-    against the base on the term side from the semantic premises;
+    against the base on the term side from the semantic premises,
+    split: (d4c3e4b1) at the base (`NbeS1indTermInst.v`'s
+    `s1t_inst_base`), landed; (d4c3e4b2) along the tube, and the tube at
+    the source against the base;
     (d4c3e4c) the stuck stages: the two evaluations related by the
     line's `ckan_at`, at types matched as `NbeS1indComTy.v` matches
     them; (d4c3e4d) the rule: along a trivial direction and where the

@@ -175,6 +175,11 @@ repository also goes into its standards.
   `apply L; try assumption; exact G` instead. Its `rocq_start` also
   keeps the modules a session first loaded: after rebuilding one, start
   again with `force_restart`, or new lemmas in it are "not found".
+- 2026-10-24, a tool defect. The MCP server's `rocq_start` refuses a
+  file outside the repository ("File path must be within workspace"),
+  and its preamble refuses `Add LoadPath`, so a scratch file under
+  `/tmp` cannot be opened or imported there. Pass the scratch file's
+  text up to the target as the preamble instead.
 
 ## C1c's evaluation model
 
@@ -278,6 +283,15 @@ repository also goes into its standards.
 
 ## C3's completeness model at the circle
 
+- 2026-10-24, in C3's Dec part (d4c3e3). Two evaluations that differ
+  both in the fuel and in the terms their closures hold, such as an
+  `s1ind` whose branch at `loop` is the redex `papp (tm_dshift (plam
+  l)) (dvar 0)` against the `s1ind` of `l`, are neither cofinal nor
+  similar. Meet them at a computation written by hand that reads the
+  differing value directly (`NbeS1indBeta.v`'s `cs1w` at `s1wl`): it is
+  cofinal with one by `fuel_mono` and similar to the other by
+  `eval_sim`, and regular by `eval_vrel`, which `cper_l_ccof` and
+  `cper_csim_r` need.
 - 2026-10-23, in C3's Dec part (d4c1). A composition at the circle is
   not cofinal, stage by stage, with its base or its tube: a later
   stage can make its direction trivial or its cofibration true, where
