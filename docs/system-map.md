@@ -720,3 +720,30 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `NbeFillS1End.v` and `NbeFillS1.v` (parts (d4c3b1) and
+  (d4c3b2)) state three laws of their relations away from those
+  relations' files: `c1cof_trans` and `ccof_c1cof`, beside
+  `NbeKanS1Read.v`'s `c1cof`, `c1cof_sym` and `c1cof_comp_eq`, and
+  `comp_eq_shift_seq`, a computation at two equal stages, beside
+  `NbeRegular.v`'s `comp_eq_shift`, whose proof `NbeKanS1Coh.v` also
+  writes inline (`comp_eq_shift`'s premise at the base, line 132).
+  Fixing it keeps each relation's laws in its file, where (d4c3c) and
+  (d4c3d), which move computations along `c1cof` and stages, will
+  look for them. The fix, one batch: move `c1cof_trans` and
+  `ccof_c1cof` to `NbeKanS1Read.v` and `comp_eq_shift_seq` to
+  `NbeRegular.v`, and use it in `NbeKanS1Coh.v`; no statement changes.
+- C3 inverts `cs1` at a stuck composition twice, once from each side:
+  `cs1_hcom_inv` (`NbeS1Agree.v`) where the right side is stuck, with
+  the clauses at a cofibration equivalent to the right's, and
+  `cs1_coh_inv` (`NbeFillS1End.v`) where the left side is stuck, with
+  its coherence and stuckness; the `Inv` of `NbeFillS1.v` and of
+  `NbeFillS1End.v` each follow `cs1_hcom_inv` by `chcom_unique` to
+  restate its clauses at the left's cofibration. Fixing it gives `cs1`
+  one inversion at a stuck composition, which (d4c3d), by induction on
+  `cs1` at stuck compositions, and C4's Dec, which copies C3's files,
+  would otherwise invert again. The fix, one batch: state in
+  `NbeS1Agree.v` the inversion where the left side is stuck, with every
+  clause of `cs1`'s constructor at the left's cofibration, derive
+  `cs1_coh_inv` and both `Inv`s from it, and keep `cs1_hcom_inv` only if
+  a caller still needs the right side; no headline statement changes.
