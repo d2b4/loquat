@@ -320,9 +320,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (d4c3e1) the computation rule at `base`, `s1ind` cofinal with its
     branch there, landed; (d4c3e2) the rule at `loop`, which at an
     endpoint relates the branch at `base` to the branch at `loop`
-    there, so it asks the boundary of the branch at `loop` as a
-    premise, since `csem_has_ty` of the `s1ind` alone does not give
-    it; (d4c3e3) congruence, by `s1var_rule` at the substitution
+    there, so it asks the premises of `T_s1ind`, the boundary of the
+    branch at `loop` among them, since `csem_has_ty` of the `s1ind`
+    alone does not give it (`csem_s1ind_loop`), landed; (d4c3e3) congruence, by `s1var_rule` at the substitution
     sending the variable and the branches to the scrutinee and the
     branches, once the `s1ind` of a branch at `loop` is related to the
     `s1ind` of its eta-expansion, which `s1var` reads: their
