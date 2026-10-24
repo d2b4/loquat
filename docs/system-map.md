@@ -730,8 +730,7 @@ techniques.
   `cs1envp` (`s1t_fill_eq`, `s1t_com_term`). Fixing it keeps the file
   that part (d4c3e4d) imports within the guideline before that part
   builds on it. The fix, one batch: move `s1t_fill_eq` and
-  `s1t_com_term` into a new file of C3 that imports
-  `NbeS1indTermCom.v`'s notations' terms from their own definitions
-  (they need only `fill`, `s1ind_com` and NbeS1indLine.v's
-  `s1line_eq`), with its own ledger row, and leave `s1t_com_at` and
-  its lemmas where they are.
+  `s1t_com_term` into a new file of C3, stated with the section
+  variables they read (they need only `fill`, `s1ind_com` and
+  NbeS1indLine.v's `s1line_eq`), with its own ledger row, and leave
+  `s1t_com_at` and its lemmas where they are.
