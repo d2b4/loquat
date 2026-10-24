@@ -720,3 +720,17 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `NbeS1indComEnd.v` (part (d4c3d3b2b)) restates the premises of
+  `NbeS1indCom.v`'s `s1v_com`: its section hypotheses `HB`, `HT` and
+  `HTB`, with the local notations `T` and `V` for the instances of
+  `s1var` and their types, are copied verbatim, only to be passed on
+  to `s1v_com`. Fixing it states the three premises once, where
+  (d4c3d3b3) and (d4c3d3b4), which discharge them from the semantic
+  rules at `s1var` and `NbeS1indSub.v`'s substitutions, will reach for
+  them; C4's Dec copies these files. The fix, one batch: state the
+  transport of `NbeS1indComEnd.v` as `s1v_com_end : cper L env
+  (dscons (dsubst dvar r') dvar) c c' -> cper (ty_subst (scons u tau)
+  C) R d c c'` for any `c c'`, by `s1v_end_teq`, dropping the copied
+  hypotheses and notations, so that the premises are stated only in
+  `NbeS1indCom.v`.
