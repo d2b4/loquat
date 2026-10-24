@@ -167,8 +167,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `ckan_s1`; `NbeFillS1.v`), landed; (d4c3b2) the composition at the
     target, the filler there, related to the scrutinee at every stage,
     for a scrutinee related to itself at every stage
-    (`NbeFillS1End.v`), landed; (d4c3c) the
-    motive along that filler Kan, by the motive's `ckanv`, and the
+    (`NbeFillS1End.v`), landed; (d4c3c) split:
+    (d4c3c1) the motive along that filler, its substitutions related
+    at every point, semantically equal there by the motive's `csv` and
+    Kan by its `ckanv` (`NbeS1indLine.v`), landed; (d4c3c2) the
     `s1ind`s of the tube and base inside `s1ind_com` similar to the
     `s1ind` of a variable consed to the environment; (d4c3d) the rule
     at a stage where both scrutinees read stuck compositions, by

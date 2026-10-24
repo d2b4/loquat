@@ -229,3 +229,4 @@ published version). No code is adapted.
 | `CartesianCircle/NbeHcomS1ind.v` | written | C3's `NbeNeS1ind.v` and `Evaluation.v`, its `vs1ind` at `RHcom` |
 | `CartesianCircle/NbeFillS1.v` | written | C3's `NbeKanFill.v` at the circle, by `NbeKanS1.v`'s `ckan_s1`, with `NbePerS1.v`'s clauses of `cs1` |
 | `CartesianCircle/NbeFillS1End.v` | written | C3's `NbeKanS1.v`, its `s1_com_rel`, with the scrutinee's coherence of `NbePerS1.v` |
+| `CartesianCircle/NbeS1indLine.v` | written | C3's `NbeFillS1.v` for the filler, `NbeKanLine.v`'s `csub_per_line_wk`, the motive's `csv` and `ckanv` (`NbeKanLineEq.v`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |

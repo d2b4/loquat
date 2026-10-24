@@ -1,0 +1,156 @@
+(** The line of C3's [s1ind_com] at a stuck composition in the circle,
+    as [s1ind_comt] reads it (S1indReadings.v): the motive at the
+    filler of the scrutinee's tube and base, under their environment
+    ([cs1env], NbeHcomS1ind.v). The line is the motive under a
+    substitution that sends its variable to the filler and the rest
+    of the context, past the four entries of that environment, to the
+    terms of the motive's substitution at the line's dimensions. For
+    two scrutinees related by [cs1], the two substitutions are related
+    at every point of the line, so the line is semantically equal to
+    the other side's at every point, by the motive's [csv], and Kan
+    against it, by the motive's [ckanv] (NbeKanLineEq.v).
+
+    Source: Written here, for the composition that [s1ind] evaluates on
+    a stuck composition (Typing.v's [s1ind_com], after Sterling and
+    Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21), with the filler
+    related along its line by C3's NbeFillS1.v and the substitution's
+    tail moved along the line as C3's NbeKanLine.v moves it
+    ([csub_per_line_wk]).
+
+    System: CartesianCircle. Layer: algorithms.
+    Dependencies: CartesianCircle.NbeFillS1, CartesianCircle.NbeKanLineEq,
+    CartesianCircle.NbeKanLine, CartesianCircle.NbeSemPath,
+    CartesianCircle.NbeValidSubst, CartesianCircle.NbeSemEquiv,
+    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Instances InstanceLaws.
+From Loquat.CartesianCircle Require Export NbeFillS1 NbeKanLineEq.
+From Loquat.CartesianCircle Require Import NbeKanLine NbeSemPath NbeValidSubst NbeSemEquiv SubstLaws ContextLaws.
+
+Section Line.
+
+Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
+Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
+  (E : csub_per Gamma delta tau rho tau' rho').
+
+(** The line's dimensions: the stage [σ ∘ δ] of the scrutinee, past
+    the direction of the line. *)
+Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
+
+(** The tail of the line's substitution: the motive's substitution at
+    the line's dimensions, past the four entries of [cs1env]. *)
+Definition s1line_rest (zeta0 : stage) (tau0 : nat -> tm) : nat -> tm :=
+  fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta0 (tau0 k)).
+
+Variables (X X' wb wb' wl wl' : comp).
+Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
+
+Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
+Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+
+(** At the point [x] of the line, at the stage [s], the line's
+    dimensions read the scrutinee's stage. *)
+Lemma s1line_seq s x : seq (dcomp s (dcomp sigma delta)) (dcomp (dscons x (dcomp s dvar)) zeta).
+Proof. intros n; unfold dcomp; destruct (dsubst sigma (delta n)); reflexivity. Qed.
+
+Lemma s1line_sat s x : Instances.sat (dscons x (dcomp s dvar)) (map (csubst zeta) phi).
+Proof.
+  apply InstanceLaws.sat_map_csubst, (InstanceLaws.sat_seq _ _ _ (s1line_seq s x)), Instances.sat_comp, Instances.sat_comp, Hs.
+Qed.
+
+(** The tails related at every point of the line. *)
+Lemma s1line_rest_sub s x :
+  csub_per (dctx zeta Gamma) (dscons x (dcomp s dvar)) (s1line_rest zeta tau) (cenv_shift s env)
+    (s1line_rest zeta tau') (cenv_shift s env').
+Proof.
+  assert (G1 : cereg (cenv_shift sigma rho)) by apply cereg_shift, G.
+  assert (G1' : cereg (cenv_shift sigma rho')) by apply cereg_shift, G'.
+  assert (B : forall s x, csub_per (dctx zeta Gamma) (dscons x (dcomp s dvar))
+    (fun k => tm_dsubst zeta (tau k)) (cenv_shift s (cenv_shift sigma rho))
+    (fun k => tm_dsubst zeta (tau' k)) (cenv_shift s (cenv_shift sigma rho'))).
+  { intros s0 x0; apply (csub_per_dsubst Gamma (dcomp s0 (dcomp sigma delta)));
+      [apply cereg_shift, G1 | apply cereg_shift, G1' | apply s1line_seq |].
+    apply csub_per_shift; [exact G1 | exact G1' |]; apply csub_per_shift; assumption. }
+  destruct (creg_tube_base _ RX) as ((Mt & Vt) & Ru). destruct (creg_tube_base _ RX') as ((Mt' & Vt') & Ru').
+  assert (Rt : creg (fun m => vtube (chtube X m)))
+    by (split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt]).
+  assert (Rt' : creg (fun m => vtube (chtube X' m)))
+    by (split; [intros m m' Hm; apply vle_vtube, Mt', Hm | intros m; apply vrel_tube, Vt']).
+  assert (C1 : cereg (ccons wl (cenv_shift sigma rho))) by (apply cereg_ccons; assumption).
+  assert (C1' : cereg (ccons wl' (cenv_shift sigma rho'))) by (apply cereg_ccons; assumption).
+  assert (C2 : cereg (ccons wb (ccons wl (cenv_shift sigma rho)))) by (apply cereg_ccons; assumption).
+  assert (C2' : cereg (ccons wb' (ccons wl' (cenv_shift sigma rho')))) by (apply cereg_ccons; assumption).
+  assert (C3 : cereg (ccons (fun m => vtube (chtube X m)) (ccons wb (ccons wl (cenv_shift sigma rho)))))
+    by (apply cereg_ccons; assumption).
+  assert (C3' : cereg (ccons (fun m => vtube (chtube X' m)) (ccons wb' (ccons wl' (cenv_shift sigma rho')))))
+    by (apply cereg_ccons; assumption).
+  pose proof (csub_per_line_wk _ _ _ _ _ _ wl wl' G1 G1' Rl Rl' B) as B1.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ wb wb' C1 C1' Rb Rb' B1) as B2.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C2 C2' Rt Rt' B2) as B3.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C3 C3' Ru Ru' B3) as B4.
+  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ (B4 s x)); intros k; unfold s1line_rest; rewrite !tm_ren_comp; reflexivity.
+Qed.
+
+Variables (r r' : dim) (a a' : cof).
+Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+
+Local Notation F := (fill TS1 r a (papp (var 1) (dvar 0)) (var 0)).
+Local Notation F' := (fill TS1 r a' (papp (var 1) (dvar 0)) (var 0)).
+
+(** The line of [s1ind_comt] is the motive under the line's
+    substitution. *)
+Lemma s1line_eq C0 tau0 F0 :
+  ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k => 4 + k)) (ty_dsubst (dcomp sigma delta) (ty_subst (up tau0) C0))))
+  = ty_subst (scons F0 (s1line_rest zeta tau0)) (ty_dsubst zeta C0).
+Proof.
+  unfold ty_subst1, ty_dshift.
+  rewrite ty_dsubst_subst, ty_ren_subst, ty_dsubst_subst, ty_subst_comp, ty_dsubst_comp.
+  apply ty_subst_ext; intros [| k]; cbn; [reflexivity |].
+  unfold s1line_rest; rewrite !tm_dsubst_ren, !tm_ren_comp, tm_subst_ren, tm_dsubst_comp, <- tm_subst_var_ren.
+  apply tm_subst_ext; intros n; reflexivity.
+Qed.
+
+Local Notation L C0 tau0 F0 := (ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k => 4 + k))
+  (ty_dsubst (dcomp sigma delta) (ty_subst (up tau0) C0))))).
+
+Let E1 : cereg env.
+Proof. apply cereg_cs1env; [assumption.. | apply cereg_shift, G]. Qed.
+
+Let E1' : cereg env'.
+Proof. apply cereg_cs1env; [assumption.. | apply cereg_shift, G']. Qed.
+
+(** The line's substitutions related at every point of the line, the
+    head by the filler's relation (NbeFillS1.v). *)
+Lemma s1line_sub s y :
+  csub_per (TS1 :: dctx zeta Gamma) (dscons y (dcomp s dvar)) (scons F (s1line_rest zeta tau))
+    (cenv_shift s env) (scons F' (s1line_rest zeta tau')) (cenv_shift s env').
+Proof.
+  split; [apply s1line_rest_sub |].
+  exact (proj1 (fill_s1 X X' wb wb' wl wl' (cenv_shift sigma rho) (cenv_shift sigma rho') r r' a a'
+    (cereg_shift _ _ G) (cereg_shift _ _ G') RX RX' Rb Rb' Rl Rl' S1 H H' s y)).
+Qed.
+
+(** * The line *)
+
+(** The two lines are equal at every point. *)
+Theorem s1line_teq C C' : csv phi (TS1 :: Gamma) C C' -> forall s y,
+  cteq (L C tau F) (cenv_shift s env) (dscons y (dcomp s dvar))
+    (L C' tau' F') (cenv_shift s env') (dscons y (dcomp s dvar)).
+Proof.
+  intros K s y; rewrite !s1line_eq.
+  apply (proj2 (K zeta)); [apply s1line_sat | apply cereg_shift, E1 | apply cereg_shift, E1' | apply s1line_sub].
+Qed.
+
+(** The two lines are Kan against each other. *)
+Theorem s1line_kan C C' : ckanv phi (TS1 :: Gamma) C C' ->
+  ckan_at (L C tau F) (L C' tau' F') env env' dvar.
+Proof.
+  intros K; rewrite !s1line_eq.
+  apply (K zeta); [exact E1 | exact E1' | apply s1line_sat | apply s1line_sub].
+Qed.
+
+End Line.
