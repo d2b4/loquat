@@ -118,6 +118,14 @@ repository also goes into its standards.
   the lemma's binder is named differently from what `Check` prints for
   a product; pass the argument by position.
 
+- 2026-10-24, in C3's Dec part (d4c3e4b2). `pose proof (proj1 P)` of
+  a `csub_per` at a context `A :: Gamma` gives the tail with its type
+  the unfolded fixpoint, and a later `apply L in H` with `L` about
+  `csub_per` fails to unify. State the tail's type:
+  `assert (H : csub_per Gamma ...) by exact (proj1 P)`. In a file
+  without `From Stdlib Require Import List`, `_ :: _` in a tactic
+  fails with "Unknown interpretation", though goals print it.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term

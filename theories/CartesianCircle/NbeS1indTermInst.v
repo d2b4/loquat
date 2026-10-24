@@ -1,29 +1,36 @@
 (** The instances of C3's [s1ind] of a variable (NbeS1indVar.v's
     [s1var]) inside [s1ind_comt] (S1indReadings.v) against the [s1ind]s
     of terms read past the four entries of [cs1envp], as the rule
-    [E_s1ind_com] reads its right side: at the base, by
+    [E_s1ind_com] reads its right side. At the base, by
     NbeS1indVarRule.v's [s1var_rule] at NbeS1indSub.v's substitution at
     the base against NbeSemS1indCong.v's [s1bsub] read past the four
     entries, whose entries are those of [s1v_sub_base] moved along
     cofinal and similar computations to the terms they evaluate, and
-    the branch at [loop]'s redex by NbeS1indBeta.v
-    ([s1t_inst_base]).
+    the branch at [loop]'s redex by NbeS1indBeta.v ([s1t_inst_base]).
+    Along the tube, where the cofibration holds, at the line's stage,
+    the variable by hypothesis ([s1t_inst_tube]); the tube at the
+    source against the base at [s1v_sub_src] ([s1t_inst_src]).
 
     Source: Written here, for the rule [E_s1ind_com] of C3's Typing.v
     (after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21),
-    after C3's NbeS1indInst.v, whose [s1v_inst_base] it restates with
-    the other side's base and branches given by terms.
+    after C3's NbeS1indInst.v, whose [s1v_inst_base], [s1v_inst_tube]
+    and [s1v_inst_src] it restates with the other side's base, tube and
+    branches given by terms.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeSemS1indCong, CartesianCircle.NbeS1indSub,
     CartesianCircle.NbeKanLineCong, CartesianCircle.NbeKanValidDsubst,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances.
+    CartesianCircle.NbeSemEquiv, CartesianCircle.NbeSemPath,
+    CartesianCircle.NbeValidSubst, CartesianCircle.ContextLaws,
+    CartesianInterval.Instances, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances.
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Instances Semantics.
 From Loquat.CartesianCircle Require Export NbeSemS1indCong NbeS1indSub.
-From Loquat.CartesianCircle Require Import NbeKanLineCong NbeKanValidDsubst ContextLaws.
+From Loquat.CartesianCircle Require Import NbeKanLineCong NbeKanValidDsubst NbeSemEquiv NbeSemPath
+  NbeValidSubst ContextLaws.
 
 (** * The substitution *)
 
@@ -42,7 +49,7 @@ Proof.
   unfold s1line_rest; rewrite tm_dsubst_ren, !tm_ren_comp; reflexivity.
 Qed.
 
-Section Base.
+Section Inst.
 
 Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
 Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
@@ -129,4 +136,114 @@ Proof.
   exact (cper_r_s1ind_beta _ _ _ _ _ _ _ _ _ _ E1 E1' P).
 Qed.
 
-End Base.
+(** * Along the tube *)
+
+(** The term side's tube [t'], read past the four entries at the line's
+    stage, related to the scrutinee's tube along the tube where the
+    cofibration holds, as NbeS1indTermLine.v's [Ht] asks. *)
+Variables (t' : tm).
+
+Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
+Local Notation tube := (papp (var 1) (dvar 0)).
+Local Notation R4t v := (tm_ren (fun k => 4 + k) (tm_dsubst (dup d) v)).
+Local Notation xt := (R4t (tm_subst (dlift tau') t')).
+Local Notation St := (scons xt (stl (s1line_rest zeta (s1bsub tau' b' l' u')))).
+
+Hypotheses (Ht : forall s y, Semantics.sat (dcomp s dvar) a ->
+  cper TS1 (cenv_shift s env) (dscons y (dcomp s dvar)) (ctube tube env dvar s y) (ctube xt env' dvar s y)).
+
+(** [s1var] under the term side's substitution along the tube is an
+    [s1ind] whose branch at [loop] is a redex, and with the branch in
+    its place it is the [s1ind] of the term's tube. *)
+Lemma s1t_tube_eq :
+  tm_subst St (s1var (ty_dsubst zeta C')) =
+  s1ind (ty_ren (up_ren (fun k => 4 + k)) (ty_dsubst zeta (ty_subst (up tau') C')))
+    (tm_ren (fun k => 4 + k) (tm_dsubst zeta (tm_subst tau' b')))
+    (papp (tm_dshift (plam (tm_ren (fun k => 4 + k) (tm_dsubst (dup zeta) (tm_subst (dlift tau') l'))))) (dvar 0))
+    xt.
+Proof.
+  unfold s1var; cbn [tm_subst]; f_equal.
+  rewrite ty_subst_ren, ty_dsubst_subst, ty_ren_subst; apply ty_subst_ext; intros [| k]; cbn; [reflexivity |].
+  unfold s1line_rest; rewrite tm_dsubst_ren, !tm_ren_comp; reflexivity.
+Qed.
+
+Lemma s1t_tube_term :
+  s1ind (ty_ren (up_ren (fun k => 4 + k)) (ty_dsubst zeta (ty_subst (up tau') C')))
+    (tm_ren (fun k => 4 + k) (tm_dsubst zeta (tm_subst tau' b')))
+    (tm_ren (fun k => 4 + k) (tm_dsubst (dup zeta) (tm_subst (dlift tau') l'))) xt =
+  R4t (tm_subst (dlift tau') (s1ind (ty_dshift C') (tm_dshift b') (tm_dsubst (dup dshift) l') t')).
+Proof.
+  cbn [tm_subst tm_dsubst tm_ren]; f_equal.
+  - f_equal; unfold ty_dshift; rewrite !ty_dsubst_subst, ty_dsubst_comp.
+    rewrite (ty_dsubst_ext C' (fun n => dsubst (dup d) (dshift n)) zeta) by (intros n; reflexivity).
+    apply ty_subst_ext; intros [| k]; cbn; [reflexivity |].
+    unfold dlift, tm_dshift; rewrite !tm_dsubst_ren, tm_dsubst_comp; reflexivity.
+  - rewrite tm_subst_dshift; unfold tm_dshift; rewrite tm_dsubst_comp; reflexivity.
+  - f_equal; rewrite !tm_dsubst_subst, tm_dsubst_comp.
+    rewrite (tm_dsubst_ext l' (fun n => dsubst (dup (dup d)) (dup dshift n)) (dup zeta)) by (intros [| n]; reflexivity).
+    apply tm_subst_ext; intros n; unfold dlift, tm_dshift; rewrite !tm_dsubst_comp; reflexivity.
+Qed.
+
+(** The substitutions along the tube: the rest and the branches those
+    at the base, shifted and read one dimension later, as in
+    NbeS1indSub.v's [s1v_sub_tube], and the variable by [Ht]. *)
+Lemma s1t_sub_tube s y : Semantics.sat (dcomp s dvar) a ->
+  csub_per (s1vctx (ty_dsubst zeta C) (dctx zeta Gamma)) (dscons y (dcomp s dvar))
+    (s1sub tube zeta tau) (cenv_shift s env) St (cenv_shift s env').
+Proof.
+  intros Ha.
+  assert (Es : cereg (cenv_shift s env)) by apply cereg_shift, E1.
+  assert (Es' : cereg (cenv_shift s env')) by apply cereg_shift, E1'.
+  assert (B : csub_per (TPath (s1vline (ty_dsubst d C)) (var 0) (var 0) :: s1vbase (ty_dsubst d C) :: dctx d Gamma)
+    (dcomp s dvar) (stl (s1sub (var 0) d tau)) (cenv_shift s env)
+    (stl (s1line_rest d (s1bsub tau' b' l' u'))) (cenv_shift s env'))
+    by exact (proj1 (csub_per_shift _ _ _ _ _ _ s E1 E1' s1t_sub_base)).
+  split.
+  - apply (csub_per_dsubst _ _ (dscons y (dcomp s dvar)) dshift _ _ _ _ Es Es') in B; [| intros n; reflexivity].
+    assert (Ectx : dctx dshift (TPath (s1vline (ty_dsubst d C)) (var 0) (var 0) :: s1vbase (ty_dsubst d C) :: dctx d Gamma)
+      = TPath (s1vline (ty_dsubst zeta C)) (var 0) (var 0) :: s1vbase (ty_dsubst zeta C) :: dctx zeta Gamma).
+    { cbn [dctx map ty_dsubst tm_dsubst]; fold (dctx dshift (dctx d Gamma)).
+      rewrite s1vline_dsubst, s1vbase_dsubst, ty_dsubst_comp, dctx_comp; reflexivity. }
+    rewrite Ectx in B.
+    refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B); intros [| [| k]]; unfold stl, s1sub, s1line_rest; cbn [scons];
+      rewrite ?tm_dsubst_ren, ?tm_dsubst_comp; reflexivity.
+  - exact (Ht s y Ha).
+Qed.
+
+(** The instance of [s1var] along the tube against the [s1ind] of the
+    term's tube, where the cofibration holds. *)
+Theorem s1t_inst_tube s y : Semantics.sat (dcomp s dvar) a ->
+  cper (T tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar))
+    (ceval (V tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar)))
+    (ceval (R4t (tm_subst (dlift tau') (s1ind (ty_dshift C') (tm_dshift b') (tm_dsubst (dup dshift) l') t')))
+      (cenv_shift s env') (dscons y (dcomp s dvar))).
+Proof.
+  intros Ha.
+  pose proof (s1var_rule _ _ _ _ (csv_dsubst zeta _ _ _ _ HC) (ckanv_dsubst zeta _ _ _ _ KC) _ _ _ _ _
+    (NbeS1indLine.s1line_sat phi delta sigma Hs s y) (cereg_shift _ _ E1) (cereg_shift _ _ E1')
+    (s1t_sub_tube s y Ha)) as P.
+  rewrite s1t_tube_eq in P; rewrite <- s1t_tube_term.
+  exact (cper_r_s1ind_beta _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) (cereg_shift _ _ E1') P).
+Qed.
+
+(** The tube at the source against the base, where the cofibration
+    holds: NbeS1indInst.v's [s1v_inst_src] without its [s1vrel]
+    premise, by [s1var_rule] at NbeS1indSub.v's [s1v_sub_src]. *)
+Theorem s1t_inst_src s : Semantics.sat (dcomp s dvar) a ->
+  cper (T tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar))
+    (ceval (V tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)))
+    (ceval (V (var 0) zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar))).
+Proof.
+  intros Ha.
+  pose proof (csv_dsubst zeta _ _ _ _ HC) as HCz.
+  pose proof (csv_wf_l _ _ _ _ HCz) as HCzz.
+  assert (KCz : ckanv (map (csubst zeta) phi) (dctx zeta (TS1 :: Gamma)) (ty_dsubst zeta C) (ty_dsubst zeta C))
+    by exact (ckanv_trans _ _ _ _ _ HCz (ckanv_dsubst zeta _ _ _ _ KC)
+      (ckanv_sym _ _ _ _ HCz (ckanv_dsubst zeta _ _ _ _ KC))).
+  pose proof (NbeS1indLine.s1line_sat phi delta sigma Hs s (dsubst (dcomp s dvar) r)) as Hq.
+  exact (s1var_rule _ _ _ _ HCzz KCz _ _ _ _ _ Hq (cereg_shift _ _ E1) (cereg_shift _ _ E1)
+    (s1v_sub_src phi Gamma delta sigma tau tau' rho rho' Hs G G' E C b b' l l' Hb Hp X T' B' r a a' RX RT' RB' PS
+      s Ha (s1v_ctx _ _ _ _ (csv_id _ _ _ _ HCzz) (csv_dshift _ _ _ _ HCzz) _ Hq))).
+Qed.
+
+End Inst.
