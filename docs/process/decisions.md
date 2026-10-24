@@ -17,6 +17,29 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-24: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the route of C3's Dec part (d4c3e4), the rule
+  `E_s1ind_com` in the completeness model
+  ([c3-dec.md](../plans/c3-dec.md)). At a stuck scrutinee the `s1ind`
+  reads the evaluation of `s1ind_comt` in `cs1env`, whose variables
+  stand for the composition's parts, and the rule's right side is the
+  term `s1ind_com` of the parts themselves. Options: (a) glue the
+  `s1ind` by `cper_s1ind_hcom` to the term `s1ind_com` on the same
+  side, and relate the two compositions at each stuck stage by the
+  line's `ckan_at`, the term side's line and parts against the
+  environment's; (b) type `s1ind_comt` semantically in a context of
+  its variables and move between the environment and the substitution
+  by `csub_per`; (c) relate the two evaluations by similarity and
+  cofinality. Chosen: (a). Why: (b) needs a type for the tube's
+  variable, which is a path only where the cofibration holds, and no
+  type of C3 is partial; (c) fails at a motive whose composition
+  evaluates to a closure (Π), which holds the parts as terms in one
+  evaluation and as variables in the other, and similarity relates
+  closures only up to renaming and substitution of dimensions. Reversing
+  it costs the parts (d4c3e4a) to (d4c3e4c) built on it; it stops being
+  cheap once (d4c3e4d) lands. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on the
   third premise of C3's `s1v_com_stuck` (`NbeS1indStuck.v`), part
   (d4c3d3b4b2d2a) of [c3-dec.md](../plans/c3-dec.md). Part

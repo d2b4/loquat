@@ -328,7 +328,30 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeSemS1indCong.v`), the `s1ind` of the redex that `s1var` reads
     related to that of the branch through a computation similar to the
     one and cofinal with the other (`NbeS1indBeta.v`), landed;
-    (d4c3e4) the rule at a composition; (d4c4) the fundamental lemma
+    (d4c3e4) the rule at a composition (`E_s1ind_com`), split:
+    at a stage where the scrutinee reads a stuck composition the
+    `s1ind` is glued by `cper_s1ind_hcom` to the term `s1ind_com`
+    itself, on the same side, so the parts compare the evaluation of
+    `s1ind_comt` in `cs1env` with that of the term `s1ind_com`, whose
+    parts are the terms the environment's entries evaluate: (d4c3e4a)
+    the term side's line: its substitution related to `s1line_sub`'s
+    at every point of the line, the filler of the terms against `F`,
+    the tail as `s1line_rest_sub`'s, so the two lines are equal and Kan
+    against each other at every later stage, the term side's terms
+    read past the four entries of `cs1envp` (`NbeS1indTermLine.v`),
+    landed; (d4c3e4b) the bases and
+    tubes: the instances of `s1var` in `cs1env` related to the `s1ind`s
+    of the terms by `s1var_rule` at a substitution related to `s1sub`,
+    the branch at `loop` by `NbeS1indBeta.v`, and the tube at the source
+    against the base on the term side from the semantic premises;
+    (d4c3e4c) the stuck stages: the two evaluations related by the
+    line's `ckan_at`, at types matched as `NbeS1indComTy.v` matches
+    them; (d4c3e4d) the rule: along a trivial direction and where the
+    cofibration holds, both sides equal the `s1ind` of the base or of
+    the tube at the target by the semantic rules under the extended
+    cofibrations (`csem_com_refl`, `csem_com_tube`, `csem_s1ind`), the
+    term `s1ind_com` related to itself by `csem_com`, and
+    `cper_s1ind_hcom` at a stuck scrutinee; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
