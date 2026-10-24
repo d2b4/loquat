@@ -156,7 +156,24 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     with the boundary premises of `T_s1ind` (`NbeSemS1indLoop.v`),
     landed; (d4c3) its case at a stuck
     composition by induction on `cs1`, and the semantic rules of
-    `s1ind` with its computation rules; (d4c4) the fundamental lemma
+    `s1ind` with its computation rules, split: (d4c3a) the reading of
+    `s1ind` where its scrutinee reads a stuck composition, the
+    evaluation of `s1ind_com` under the scrutinee's base and tube and
+    the branches, as computations (`S1indReadings.v`,
+    `NbeHcomS1ind.v`), landed; (d4c3b) the filler of a stuck
+    composition in the circle related at every stage of its line, with
+    its ends: the base at the source, the tube where the cofibration
+    holds, the composition at the target (by `ckan_s1`); (d4c3c) the
+    motive along that filler Kan, by the motive's `ckanv`, and the
+    `s1ind`s of the tube and base inside `s1ind_com` similar to the
+    `s1ind` of a variable consed to the environment; (d4c3d) the rule
+    at a stage where both scrutinees read stuck compositions, by
+    induction on `cs1`, the scrutinee taken as a variable so that the
+    cases at `base`, `loop` and neutrals apply to tubes and bases, and
+    each `s1ind` glued to its `s1ind_com` through the coherence
+    `s1coh`; (d4c3e) the semantic rules of `s1ind`, congruence by
+    reflection stage by stage and the computation rules at `base`,
+    `loop` and a composition; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).

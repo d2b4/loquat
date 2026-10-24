@@ -4,21 +4,37 @@
     form, the reflection of the neutral
     [s1ind] of the readbacks of its motive, under a fresh variable, and
     of its branches, under [base] and under [loop] at a fresh
-    dimension.
+    dimension; and at a stuck composition, the evaluation of
+    [s1ind_com] under its base, its tube read as a path and the
+    branches.
 
     Source: Written here, after C3's IfReadings.v, whose readings of
     [if] at a normal form of [bool] it restates at the circle, with
     C3's Evaluation.v ([vs1ind]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Evaluation.
+    Dependencies: CartesianCircle.Evaluation, CartesianCircle.Typing.
 
     License: MIT. *)
 
+From Loquat.CartesianCircle Require Import Typing.
 From Loquat.CartesianCircle Require Export Evaluation.
 
 Lemma vs1ind_base n C rho delta wb wl x :
   x dvar = RNf tbase -> vs1ind (S n) C rho delta wb wl x = wb dvar.
+Proof. intros E; simpl; rewrite E; reflexivity. Qed.
+
+(** The right side of [E_s1ind_com] that [vs1ind] evaluates at a
+    stuck composition: the motive [C] under the base, the tube, and the
+    branches at [base] and [loop], variables [0] to [3]. *)
+Definition s1ind_comt (C : ty) (r r' : dim) (a : cof) : tm :=
+  s1ind_com (ty_ren (up_ren (fun k => 4 + k)) C) (var 2) (papp (var 3) (dvar 0)) r r' a
+    (papp (var 1) (dvar 0)) (var 0).
+
+Lemma vs1ind_hcom n C rho delta wb wl x r r' a t u :
+  x dvar = RHcom r r' a t u -> vs1ind (S n) C rho delta wb wl x =
+  eval n (s1ind_comt (ty_dsubst delta C) r r' a) (econs u (econs (vtube t) (econs wb (econs wl rho))))
+    dvar dvar.
 Proof. intros E; simpl; rewrite E; reflexivity. Qed.
 
 Lemma vs1ind_loop n C rho delta wb wl x j :

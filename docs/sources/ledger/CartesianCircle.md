@@ -226,3 +226,4 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |
 | `CartesianCircle/NbeSemS1indNe.v` | written | C3's `NbeSemIfStage.v`, its case at a neutral |
 | `CartesianCircle/NbeSemS1indLoop.v` | written | C3's `NbeSemS1indStage.v`, its case at `base`, `NbeSemS1indNe.v`, its motive under `loop`, and `NbeSemPathLam.v`, its endpoints |
+| `CartesianCircle/NbeHcomS1ind.v` | written | C3's `NbeNeS1ind.v` and `Evaluation.v`, its `vs1ind` at `RHcom` |
