@@ -6,7 +6,9 @@
     the branch at [base] and the branch at [loop], as a path, by
     their semantic judgments read past the four entries of [cs1env],
     and the variable, the base, by the circle's relation [cs1] at two
-    stuck compositions.
+    stuck compositions. The substitution along the tube is related at
+    the stages of the line where the composition's cofibration holds,
+    the only ones at which the tube is read.
 
     Source: Written here, for the premises of C3's NbeSemS1indStage.v,
     NbeSemS1indLoop.v and NbeSemS1indNe.v at the instances of
@@ -15,7 +17,8 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1indCtx, CartesianCircle.NbeS1Agree,
-    CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbeFillS1, CartesianCircle.NbePerShift,
+    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeValidSubst,
     CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
     CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
 
@@ -24,8 +27,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeS1indCtx.
-From Loquat.CartesianCircle Require Import NbeS1Agree NbePerShift NbePerShiftGlue NbeSemPath SubstLaws
-  ContextLaws.
+From Loquat.CartesianCircle Require Import NbeS1Agree NbeFillS1 NbePerShift NbePerShiftGlue NbeSemPath
+  NbeValidSubst SubstLaws ContextLaws.
 
 (** * Past the entries of [cs1env] *)
 
@@ -126,6 +129,35 @@ Proof.
     apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
     split; [exact RB | split; [exact RB' |]].
     exact (proj1 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')))).
+Qed.
+
+(** The substitution along the tube, at the stages of the line where
+    the composition's cofibration holds: the rest and the branches are
+    those at the base, shifted and read one dimension later, and the
+    variable, the tube at the line's dimension, is related by
+    NbeFillS1.v's [fill_s1_tube]. *)
+Theorem s1v_sub_tube s y : Semantics.sat (dcomp s dvar) a ->
+  csub_per (s1vctx (ty_dsubst (dcomp dshift d) C) (dctx (dcomp dshift d) Gamma)) (dscons y (dcomp s dvar))
+    (s1sub (papp (var 1) (dvar 0)) (dcomp dshift d) tau) (cenv_shift s env)
+    (s1sub (papp (var 1) (dvar 0)) (dcomp dshift d) tau') (cenv_shift s env').
+Proof.
+  intros Ha.
+  assert (Es : cereg (cenv_shift s env)) by apply cereg_shift, E1.
+  assert (Es' : cereg (cenv_shift s env')) by apply cereg_shift, E1'.
+  assert (B : csub_per (TPath (s1vline (ty_dsubst d C)) (var 0) (var 0) :: s1vbase (ty_dsubst d C) :: dctx d Gamma)
+    (dcomp s dvar) (stl (s1sub (var 0) d tau)) (cenv_shift s env) (stl (s1sub (var 0) d tau')) (cenv_shift s env'))
+    by exact (proj1 (csub_per_shift _ _ _ _ _ _ s E1 E1' s1v_sub_base)).
+  split.
+  - apply (csub_per_dsubst _ _ (dscons y (dcomp s dvar)) dshift _ _ _ _ Es Es') in B; [| intros n; reflexivity].
+    assert (Ectx : dctx dshift (TPath (s1vline (ty_dsubst d C)) (var 0) (var 0) :: s1vbase (ty_dsubst d C) :: dctx d Gamma)
+      = TPath (s1vline (ty_dsubst (dcomp dshift d) C)) (var 0) (var 0) :: s1vbase (ty_dsubst (dcomp dshift d) C)
+        :: dctx (dcomp dshift d) Gamma).
+    { cbn [dctx map ty_dsubst tm_dsubst]; fold (dctx dshift (dctx d Gamma)).
+      rewrite s1vline_dsubst, s1vbase_dsubst, ty_dsubst_comp, dctx_comp; reflexivity. }
+    rewrite Ectx in B.
+    refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B); intros [| [| k]]; try reflexivity;
+      cbn [stl s1sub scons]; unfold s1line_rest; rewrite tm_dsubst_ren, tm_dsubst_comp; reflexivity.
+  - exact (fill_s1_tube _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') RX RX' Rb Rb' Rl Rl' S1 H H' s y Ha).
 Qed.
 
 End Base.

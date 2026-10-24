@@ -190,7 +190,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeS1indSub.v`), landed; (d4c3d2b) the substitution along the
     tube related in the context at the stages of the line where the
     composition's cofibration holds, since the tube is read only
-    there;
+    there (`NbeS1indSub.v`), landed;
     (d4c3d3) the rule, by
     induction on `cs1`, the scrutinee taken as a variable so that the
     cases at `base`, `loop` and neutrals apply to tubes and bases, at
