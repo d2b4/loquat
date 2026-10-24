@@ -104,30 +104,6 @@ End Inst.
 
 (** * The rests at the base's stage *)
 
-(** A substitution related at [Γ] stays related past the four entries
-    of [cs1env]. *)
-Lemma csub_per_cs1env Gamma D tau R tau' R' X X' wb wb' wl wl' : cereg R -> cereg R' ->
-  creg X -> creg X' -> creg wb -> creg wb' -> creg wl -> creg wl' ->
-  csub_per Gamma D tau R tau' R' ->
-  csub_per Gamma D (fun k => tm_ren (fun j => 4 + j) (tau k)) (cs1env X wb wl R)
-    (fun k => tm_ren (fun j => 4 + j) (tau' k)) (cs1env X' wb' wl' R').
-Proof.
-  intros G G' RX RX' Rb Rb' Rl Rl' B.
-  destruct (creg_tube_base _ RX) as ((Mt & Vt) & Ru). destruct (creg_tube_base _ RX') as ((Mt' & Vt') & Ru').
-  assert (Rt : creg (fun m => vtube (chtube X m)))
-    by (split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt]).
-  assert (Rt' : creg (fun m => vtube (chtube X' m)))
-    by (split; [intros m m' Hm; apply vle_vtube, Mt', Hm | intros m; apply vrel_tube, Vt']).
-  pose proof (cereg_ccons _ _ Rl G) as C1. pose proof (cereg_ccons _ _ Rl' G') as C1'.
-  pose proof (cereg_ccons _ _ Rb C1) as C2. pose proof (cereg_ccons _ _ Rb' C1') as C2'.
-  pose proof (cereg_ccons _ _ Rt C2) as C3. pose proof (cereg_ccons _ _ Rt' C2') as C3'.
-  pose proof (csub_per_wk _ _ _ _ _ _ wl wl' G G' Rl Rl' B) as B1.
-  pose proof (csub_per_wk _ _ _ _ _ _ wb wb' C1 C1' Rb Rb' B1) as B2.
-  pose proof (csub_per_wk _ _ _ _ _ _ _ _ C2 C2' Rt Rt' B2) as B3.
-  pose proof (csub_per_wk _ _ _ _ _ _ _ _ C3 C3' Ru Ru' B3) as B4.
-  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B4); intros k; rewrite !tm_ren_comp; reflexivity.
-Qed.
-
 Section Rest.
 
 Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
@@ -138,8 +114,7 @@ Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : c
 
 Local Notation d := (dcomp sigma delta).
 
-Let Q : seq d (dcomp dvar d).
-Proof. intros n; unfold dcomp; destruct (dsubst sigma (delta n)); reflexivity. Qed.
+Let Q : seq d (dcomp dvar d) := seq_sym _ _ (dcomp_id_l d).
 
 (** The hypotheses at the base's stage [dvar], where [s1ind_comt] is
     evaluated, with the motive at [σ ∘ δ]. *)

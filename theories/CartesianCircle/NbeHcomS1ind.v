@@ -29,15 +29,22 @@ From Loquat.CartesianCircle Require Import S1indReadings NbeS1Order.
 Definition cs1env (y wb wl : comp) (rho : cenv) : cenv :=
   ccons (chbase y) (ccons (fun m => vtube (chtube y m)) (ccons wb (ccons wl rho))).
 
+(** The tube of the stuck compositions a regular computation reads,
+    read as a path, is regular. *)
+Lemma creg_cs1tube y : creg y -> creg (fun m => vtube (chtube y m)).
+Proof.
+  intros Ry; destruct (creg_tube_base _ Ry) as ((Mt & Vt) & _).
+  split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt].
+Qed.
+
 (** The environment of [s1ind_comt] is regular where the scrutinee and
     the branches are. *)
 Lemma cereg_cs1env y wb wl rho : creg y -> creg wb -> creg wl -> cereg rho ->
   cereg (cs1env y wb wl rho).
 Proof.
-  intros Ry Rb Rl G; destruct (creg_tube_base _ Ry) as ((Mt & Vt) & Rb0).
-  apply cereg_ccons; [exact Rb0 |]; apply cereg_ccons; [| apply cereg_ccons; [| apply cereg_ccons]];
-    try assumption.
-  split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt].
+  intros Ry Rb Rl G.
+  apply cereg_ccons; [exact (proj2 (creg_tube_base _ Ry)) |].
+  apply cereg_ccons; [apply creg_cs1tube, Ry |]; apply cereg_ccons; [| apply cereg_ccons]; assumption.
 Qed.
 
 Section Hcom.

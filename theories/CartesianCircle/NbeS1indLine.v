@@ -8,7 +8,10 @@
     two scrutinees related by [cs1], the two substitutions are related
     at every point of the line, so the line is semantically equal to
     the other side's at every point, by the motive's [csv], and Kan
-    against it, by the motive's [ckanv] (NbeKanLineEq.v).
+    against it, by the motive's [ckanv] (NbeKanLineEq.v). A related
+    substitution stays related past the four entries of [cs1env], at
+    one stage and at every point of a line ([csub_per_cs1env],
+    [csub_per_line_cs1env]).
 
     Source: Written here, for the composition that [s1ind] evaluates on
     a stuck composition (Typing.v's [s1ind_com], after Sterling and
@@ -30,6 +33,50 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeFillS1 NbeKanLineEq.
 From Loquat.CartesianCircle Require Import NbeKanLine NbeSemPath NbeValidSubst NbeSemEquiv SubstLaws ContextLaws.
+
+(** * Substitutions past the entries of [cs1env] *)
+
+(** A substitution related at [Γ] stays related past the four entries
+    of [cs1env]. *)
+Lemma csub_per_cs1env Gamma D tau R tau' R' X X' wb wb' wl wl' : cereg R -> cereg R' ->
+  creg X -> creg X' -> creg wb -> creg wb' -> creg wl -> creg wl' ->
+  csub_per Gamma D tau R tau' R' ->
+  csub_per Gamma D (fun k => tm_ren (fun j => 4 + j) (tau k)) (cs1env X wb wl R)
+    (fun k => tm_ren (fun j => 4 + j) (tau' k)) (cs1env X' wb' wl' R').
+Proof.
+  intros G G' RX RX' Rb Rb' Rl Rl' B.
+  pose proof (cereg_ccons _ _ Rl G) as C1. pose proof (cereg_ccons _ _ Rl' G') as C1'.
+  pose proof (cereg_ccons _ _ Rb C1) as C2. pose proof (cereg_ccons _ _ Rb' C1') as C2'.
+  pose proof (cereg_ccons _ _ (creg_cs1tube _ RX) C2) as C3.
+  pose proof (cereg_ccons _ _ (creg_cs1tube _ RX') C2') as C3'.
+  pose proof (csub_per_wk _ _ _ _ _ _ wl wl' G G' Rl Rl' B) as B1.
+  pose proof (csub_per_wk _ _ _ _ _ _ wb wb' C1 C1' Rb Rb' B1) as B2.
+  pose proof (csub_per_wk _ _ _ _ _ _ _ _ C2 C2' (creg_cs1tube _ RX) (creg_cs1tube _ RX') B2) as B3.
+  pose proof (csub_per_wk _ _ _ _ _ _ _ _ C3 C3' (proj2 (creg_tube_base _ RX)) (proj2 (creg_tube_base _ RX'))
+    B3) as B4.
+  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B4); intros k; rewrite !tm_ren_comp; reflexivity.
+Qed.
+
+(** And at every point of a line. *)
+Lemma csub_per_line_cs1env Gamma D tau R tau' R' X X' wb wb' wl wl' : cereg R -> cereg R' ->
+  creg X -> creg X' -> creg wb -> creg wb' -> creg wl -> creg wl' ->
+  (forall s x, csub_per Gamma (dscons x (dcomp s D)) tau (cenv_shift s R) tau' (cenv_shift s R')) ->
+  forall s x, csub_per Gamma (dscons x (dcomp s D)) (fun k => tm_ren (fun j => 4 + j) (tau k))
+    (cenv_shift s (cs1env X wb wl R)) (fun k => tm_ren (fun j => 4 + j) (tau' k))
+    (cenv_shift s (cs1env X' wb' wl' R')).
+Proof.
+  intros G G' RX RX' Rb Rb' Rl Rl' B s x.
+  pose proof (cereg_ccons _ _ Rl G) as C1. pose proof (cereg_ccons _ _ Rl' G') as C1'.
+  pose proof (cereg_ccons _ _ Rb C1) as C2. pose proof (cereg_ccons _ _ Rb' C1') as C2'.
+  pose proof (cereg_ccons _ _ (creg_cs1tube _ RX) C2) as C3.
+  pose proof (cereg_ccons _ _ (creg_cs1tube _ RX') C2') as C3'.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ wl wl' G G' Rl Rl' B) as B1.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ wb wb' C1 C1' Rb Rb' B1) as B2.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C2 C2' (creg_cs1tube _ RX) (creg_cs1tube _ RX') B2) as B3.
+  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C3 C3' (proj2 (creg_tube_base _ RX))
+    (proj2 (creg_tube_base _ RX')) B3) as B4.
+  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ (B4 s x)); intros k; rewrite !tm_ren_comp; reflexivity.
+Qed.
 
 Section Line.
 
@@ -75,24 +122,7 @@ Proof.
   { intros s0 x0; apply (csub_per_dsubst Gamma (dcomp s0 (dcomp sigma delta)));
       [apply cereg_shift, G1 | apply cereg_shift, G1' | apply s1line_seq |].
     apply csub_per_shift; [exact G1 | exact G1' |]; apply csub_per_shift; assumption. }
-  destruct (creg_tube_base _ RX) as ((Mt & Vt) & Ru). destruct (creg_tube_base _ RX') as ((Mt' & Vt') & Ru').
-  assert (Rt : creg (fun m => vtube (chtube X m)))
-    by (split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt]).
-  assert (Rt' : creg (fun m => vtube (chtube X' m)))
-    by (split; [intros m m' Hm; apply vle_vtube, Mt', Hm | intros m; apply vrel_tube, Vt']).
-  assert (C1 : cereg (ccons wl (cenv_shift sigma rho))) by (apply cereg_ccons; assumption).
-  assert (C1' : cereg (ccons wl' (cenv_shift sigma rho'))) by (apply cereg_ccons; assumption).
-  assert (C2 : cereg (ccons wb (ccons wl (cenv_shift sigma rho)))) by (apply cereg_ccons; assumption).
-  assert (C2' : cereg (ccons wb' (ccons wl' (cenv_shift sigma rho')))) by (apply cereg_ccons; assumption).
-  assert (C3 : cereg (ccons (fun m => vtube (chtube X m)) (ccons wb (ccons wl (cenv_shift sigma rho)))))
-    by (apply cereg_ccons; assumption).
-  assert (C3' : cereg (ccons (fun m => vtube (chtube X' m)) (ccons wb' (ccons wl' (cenv_shift sigma rho')))))
-    by (apply cereg_ccons; assumption).
-  pose proof (csub_per_line_wk _ _ _ _ _ _ wl wl' G1 G1' Rl Rl' B) as B1.
-  pose proof (csub_per_line_wk _ _ _ _ _ _ wb wb' C1 C1' Rb Rb' B1) as B2.
-  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C2 C2' Rt Rt' B2) as B3.
-  pose proof (csub_per_line_wk _ _ _ _ _ _ _ _ C3 C3' Ru Ru' B3) as B4.
-  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ (B4 s x)); intros k; unfold s1line_rest; rewrite !tm_ren_comp; reflexivity.
+  exact (csub_per_line_cs1env _ _ _ _ _ _ _ _ _ _ _ _ G1 G1' RX RX' Rb Rb' Rl Rl' B s x).
 Qed.
 
 Variables (r r' : dim) (a a' : cof).
