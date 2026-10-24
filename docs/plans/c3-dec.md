@@ -166,10 +166,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     where the cofibration holds and to the base at the source (by
     `ckan_s1`; `NbeFillS1.v`), landed; (d4c3b2) the composition at the
     target, the filler there, related to the scrutinee at every stage,
-    by cases on the stage as `NbeKanS1.v`'s `s1_com_rel`, the stuck
-    case through the scrutinee's coherence (`s1coh`, `s1stuck`), so
-    that the scrutinee is related to itself at every stage
-    (`cper TS1`, not only `cs1`); (d4c3c) the
+    for a scrutinee related to itself at every stage
+    (`NbeFillS1End.v`), landed; (d4c3c) the
     motive along that filler Kan, by the motive's `ckanv`, and the
     `s1ind`s of the tube and base inside `s1ind_com` similar to the
     `s1ind` of a variable consed to the environment; (d4c3d) the rule
