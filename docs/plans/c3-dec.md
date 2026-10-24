@@ -171,11 +171,18 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (d4c3c1) the motive along that filler, its substitutions related
     at every point, semantically equal there by the motive's `csv` and
     Kan by its `ckanv` (`NbeS1indLine.v`), landed; (d4c3c2) the
-    `s1ind`s of the tube and base inside `s1ind_com` similar to the
-    `s1ind` of a variable consed to the environment; (d4c3d) the rule
+    `s1ind`s of the tube and base inside `s1ind_comt` as instances of
+    the `s1ind` of a variable, whose branches are variables too, under
+    substitutions sending it to the base or to the tube read at the
+    line's dimension, with their rests related (`NbeS1indVar.v`),
+    landed; not similar to the `s1ind` of a variable consed to the
+    environment, as first planned, since the tube's scrutinee is read
+    two fuels later and the branch at `loop` is an eta-expansion; (d4c3d) the rule
     at a stage where both scrutinees read stuck compositions, by
     induction on `cs1`, the scrutinee taken as a variable so that the
-    cases at `base`, `loop` and neutrals apply to tubes and bases, and
+    cases at `base`, `loop` and neutrals apply to tubes and bases, at
+    the instances of (d4c3c2) in a context of the circle, the branch
+    at `loop` as a path and the branch at `base`, and
     each `s1ind` glued to its `s1ind_com` through the coherence
     `s1coh`; (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
