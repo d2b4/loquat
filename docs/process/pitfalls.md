@@ -156,6 +156,14 @@ repository also goes into its standards.
   of `NbeValidSym.v`, so the whole file was dead. After removing an
   unused lemma, count again the uses of what it read.
 
+- 2026-10-23, a tool defect, writing C3's `NbeS1indSub.v`. The MCP
+  server's `rocq_check` splits its body into sentences at `..`, so a
+  tactic such as `apply L; [assumption.. | exact G]` fails there with
+  "']' expected" though it compiles; in a body sent to it, write
+  `apply L; try assumption; exact G` instead. Its `rocq_start` also
+  keeps the modules a session first loaded: after rebuilding one, start
+  again with `force_restart`, or new lemmas in it are "not found".
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.

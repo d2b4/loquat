@@ -190,14 +190,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeS1indSub.v`), landed; (d4c3d2b) the substitution along the
     tube related in the context at the stages of the line where the
     composition's cofibration holds, since the tube is read only
-    there (`NbeS1indSub.v`), landed;
-    (d4c3d3) the rule, by
-    induction on `cs1`, the scrutinee taken as a variable so that the
+    there (`NbeS1indSub.v`), landed; (d4c3d3) the rule, split:
+    (d4c3d3a) its case `cs1_nf`, at a stage where both scrutinees read
+    one normal form stably, as the disjunct of `crefl`, and its
+    instance at `s1var` (`NbeSemS1indNf.v`), landed; (d4c3d3b) the
+    rest, by induction on `cs1`, the scrutinee taken as a variable so that the
     cases at `base`, `loop` and neutrals apply to tubes and bases, at
     the instances of (d4c3c2) in a context of the circle, the branch
     at `loop` as a path and the branch at `base`, and
     each `s1ind` glued to its `s1ind_com` through the coherence
-    `s1coh`; (d4c3e) the semantic rules of `s1ind`, congruence by
+    `s1coh` (`NbeGlue.v`'s `cglue`, against the composition that
+    `rcof_s1ind_hcom` reads at each stage where the scrutinee is
+    stuck), the stages assembled by `crefl` as `NbeSemIf.v` does;
+    (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
