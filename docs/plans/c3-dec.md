@@ -213,7 +213,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     and the base related at their instances of `s1var`, the types of
     those instances matched to the line's by the motive's `csv`
     (`NbeS1indCom.v`), landed; (d4c3d3b2b) the line's end transported
-    to the motive at the scrutinee by `NbeFillS1End.v`; (d4c3d3b3) the `s1ind`s glued to those
+    to the motive at the scrutinee by `NbeFillS1End.v`, for
+    scrutinees read from terms (`NbeS1indComEnd.v`), landed; (d4c3d3b3) the `s1ind`s glued to those
     compositions at the later stages, by the cases of `s1coh` and
     `s1stuck`; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
