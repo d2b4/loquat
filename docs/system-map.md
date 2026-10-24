@@ -720,3 +720,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `NbeS1indTermCom.v` (part (d4c3e4c), recorded by the batch
+  that landed it, which missed the standards warning before its
+  commit) is over the line guideline, at 251 lines, and holds two
+  subjects: the stuck stages of `E_s1ind_com` (`s1t_com_at`, with
+  `s1t_com_base`, `s1t_com_base_at` and `s1t_com_tube`), and the
+  syntax of the rule's right side read past the four entries of
+  `cs1envp` (`s1t_fill_eq`, `s1t_com_term`). Fixing it keeps the file
+  that part (d4c3e4d) imports within the guideline before that part
+  builds on it. The fix, one batch: move `s1t_fill_eq` and
+  `s1t_com_term` into a new file of C3 that imports
+  `NbeS1indTermCom.v`'s notations' terms from their own definitions
+  (they need only `fill`, `s1ind_com` and NbeS1indLine.v's
+  `s1line_eq`), with its own ledger row, and leave `s1t_com_at` and
+  its lemmas where they are.
