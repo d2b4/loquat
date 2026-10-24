@@ -285,7 +285,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeS1indSelfOn.v`, `NbeS1indSelfTube.v`), landed; (d4c3d3b4b2c)
     the stuck stages: the premises of `s1v_com_stuck` by
     `NbeS1indInst.v` against the shifted parts, from `s1vrel` at the
-    pairs of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4b2d) the
+    pairs of `s1coh_htube` and `s1coh_hbase` (`NbeS1indStuckInst.v`),
+    landed; (d4c3d3b4b2d) the
     assembly: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
     `s1v_com_end` from the inductive hypotheses at the tubes and bases
