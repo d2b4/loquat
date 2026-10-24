@@ -316,9 +316,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     line's end, so that no premise is needed with the sides swapped, so
     `s1vrel_hcom` holds and `s1v_rule` loses its premise
     (`NbeS1indSides.v`'s `s1var_rule`), landed;
-    (d4c3e) the semantic rules of `s1ind`, congruence by
-    reflection stage by stage and the computation rules at `base`,
-    `loop` and a composition; (d4c4) the fundamental lemma
+    (d4c3e) the semantic rules of `s1ind` (`NbeSemS1ind.v`), split:
+    (d4c3e1) the computation rule at `base`, `s1ind` cofinal with its
+    branch there, landed; (d4c3e2) the rule at `loop`, which at an
+    endpoint relates the branch at `base` to the branch at `loop`
+    there, so it asks the boundary of the branch at `loop` as a
+    premise, since `csem_has_ty` of the `s1ind` alone does not give
+    it; (d4c3e3) congruence, by `s1var_rule` at the substitution
+    sending the variable and the branches to the scrutinee and the
+    branches, once the `s1ind` of a branch at `loop` is related to the
+    `s1ind` of its eta-expansion, which `s1var` reads: their
+    evaluations differ only in the value of that branch, a path value
+    against its eta-expansion, read by `vpapp` alike up to the fuel;
+    (d4c3e4) the rule at a composition; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
