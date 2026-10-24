@@ -323,11 +323,11 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     there, so it asks the premises of `T_s1ind`, the boundary of the
     branch at `loop` among them, since `csem_has_ty` of the `s1ind`
     alone does not give it (`csem_s1ind_loop`), landed; (d4c3e3) congruence, by `s1var_rule` at the substitution
-    sending the variable and the branches to the scrutinee and the
-    branches, once the `s1ind` of a branch at `loop` is related to the
-    `s1ind` of its eta-expansion, which `s1var` reads: their
-    evaluations differ only in the value of that branch, a path value
-    against its eta-expansion, read by `vpapp` alike up to the fuel;
+    sending the variable and the branches to the scrutinee, the branch
+    at `loop`'s path abstraction and the branch at `base`
+    (`NbeSemS1indCong.v`), the `s1ind` of the redex that `s1var` reads
+    related to that of the branch through a computation similar to the
+    one and cofinal with the other (`NbeS1indBeta.v`), landed;
     (d4c3e4) the rule at a composition; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):

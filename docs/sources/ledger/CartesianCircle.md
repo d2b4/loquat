@@ -252,3 +252,5 @@ published version). No code is adapted.
 | `CartesianCircle/NbeS1indSides.v` | written | C3's `NbeS1indSide.v`'s `s1v_side`, `NbeS1indCom.v`'s `s1v_com`, `s1v_com_at` and `s1v_com_base_at`, `NbeS1indComEnd.v`'s `s1v_com_end`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11 (p. 21) |
 | `CartesianCircle/NbeS1indVarRule.v` | written | C3's `NbeS1indRule.v`'s `s1v_rule`, `NbeS1indSides.v`'s `s1v_sides`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11 (p. 21) |
 | `CartesianCircle/NbeSemS1ind.v` | written | C3's `NbeSemIf.v`'s computation rules, `NbeNeIf.v`'s `ccof_if_const`, `NbeSemS1indLoop.v`'s readings at `loop`, `NbeSemPathLam.v`'s `csem_path_beta`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/NbeS1indBeta.v` | written | C3's `NbePlam.v`'s `ccof_papp_plam`, `NbeSubst.v`'s moves along cofinal and similar computations, `EvalSimilar.v`'s `eval_sim`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/NbeSemS1indCong.v` | written | C3's `NbeSemIf.v`'s `csem_if`, `NbeS1indVarRule.v`'s `s1var_rule`, `NbeS1indBeta.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
