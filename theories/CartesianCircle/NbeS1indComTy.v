@@ -1,5 +1,8 @@
 (** C3's composition [s1ind_comt] (S1indReadings.v) at a stage where
-    both scrutinees read stuck compositions in the circle: the types at
+    the scrutinee reads a stuck composition in the circle, against
+    another side given by its tube, base and cofibration, related as
+    [s1parts] asks (NbeFillS1.v), as two scrutinees related by [cs1]
+    are ([s1parts_cs1]): the types at
     which NbeS1indCom.v relates the instances of [s1var] (NbeS1indVar.v)
     matched to its line's by the motive's [csv]. At the tube, where the
     cofibration holds, through the other side's line, the head by the
@@ -7,7 +10,7 @@
     the other side's base at the line's dimensions, the head by the
     filler's relation to the base, moved to the base's stage by its
     substitution of dimensions; and the types of the two instances at
-    the base, whose variables are the bases of the two compositions.
+    the base, whose variables are the two bases.
 
     Source: Written here, for the composition that [s1ind] evaluates on
     a stuck composition (Typing.v's [s1ind_com], after Sterling and
@@ -16,8 +19,8 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1indVar, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeS1Agree, CartesianCircle.NbeCofinalGlue,
-    CartesianCircle.NbeKanFill, CartesianCircle.NbeLineInstance,
+    CartesianCircle.NbeCofinalGlue, CartesianCircle.NbeKanFill,
+    CartesianCircle.NbeLineInstance,
     CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
     CartesianCircle.SyntaxLaws, CartesianInterval.Instances, Stdlib.
 
@@ -26,7 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeS1indVar.
-From Loquat.CartesianCircle Require Import S1indReadings NbeS1Agree NbeCofinalGlue NbeKanFill NbeLineInstance
+From Loquat.CartesianCircle Require Import S1indReadings NbeCofinalGlue NbeKanFill NbeLineInstance
   NbeSemPath SubstLaws SyntaxLaws.
 
 Section ComTy.
@@ -36,12 +39,13 @@ Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
   (E : csub_per Gamma delta tau rho tau' rho').
 Variables (C C' : ty).
 Hypotheses (HC : csv phi (TS1 :: Gamma) C C') (KC : ckanv phi (TS1 :: Gamma) C C').
-Variables (X X' wb wb' wl wl' : comp).
-Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
-Variables (r r' : dim) (a a' : cof).
-Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
-Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
-Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
+(** The scrutinee [X], and the other side by its tube [T'] and base
+    [B']. *)
+Variables (X T' B' wb wb' wl wl' : comp).
+Hypotheses (RX : creg X) (RT' : creg T') (RB' : creg B') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl)
+  (Rl' : creg wl').
+Variables (r : dim) (a a' : cof).
+Hypotheses (PS : s1parts X r a T' B' a').
 
 (** The scrutinee's stage, the line's dimensions, the environments of
     [s1ind_comt], its tube and filler, the types of the instances of
@@ -49,7 +53,7 @@ Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX')
 Local Notation d := (dcomp sigma delta).
 Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
 Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
-Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+Local Notation env' := (cs1envp T' B' wb' wl' (cenv_shift sigma rho')).
 Local Notation tube := (papp (var 1) (dvar 0)).
 Local Notation F := (fill TS1 r a tube (var 0)).
 Local Notation T x z tau0 C0 :=
@@ -59,9 +63,9 @@ Local Notation L C0 tau0 F0 := (ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k =
   (ty_dsubst (dcomp sigma delta) (ty_subst (up tau0) C0))))).
 
 Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
-Let E1' : cereg env'. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G'. Qed.
+Let E1' : cereg env'. Proof. apply cereg_cs1envp; try assumption; apply cereg_shift, G'. Qed.
 
-Let RL s x := s1line_rest_sub Gamma delta sigma tau tau' rho rho' G G' E X (chtube X') (chbase X') wb wb' wl wl'
+Let RL s x := s1line_rest_sub Gamma delta sigma tau tau' rho rho' G G' E X T' B' wb wb' wl wl'
   RX RT' RB' Rb Rb' Rl Rl' s x.
 
 (** * The types matched to the line's *)
@@ -106,16 +110,16 @@ Proof.
 Qed.
 
 (** The types of the two instances at the base are equal, their
-    variables the bases of the two compositions. *)
+    variables the two bases. *)
 Lemma s1v_com_teq_var :
   cteq (T (var 0) d tau C) env dvar (ty_subst (scons (var 0) (s1line_rest d tau')) (ty_dsubst d C')) env' dvar.
 Proof.
   rewrite s1var_ty; apply (proj2 (HC d)); [apply s1var_sat, Hs | exact E1 | exact E1' |].
   split; [exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl') |].
   apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
-  apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
+  apply (cper_r_ccof _ _ _ _ B'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
   split; [exact (proj2 (creg_tube_base _ RX)) | split; [exact RB' |]].
-  exact (proj1 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')))).
+  exact (proj1 (proj2 (proj2 PS))).
 Qed.
 
 End ComTy.

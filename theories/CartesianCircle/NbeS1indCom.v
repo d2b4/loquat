@@ -1,6 +1,7 @@
 (** C3's composition [s1ind_comt] (S1indReadings.v) at a stage where
-    both scrutinees read stuck compositions in the circle, related at
-    the end of its line: the two evaluations are related at the motive
+    the scrutinee reads a stuck composition in the circle, against
+    another side given by its tube, base and cofibration as [s1parts]
+    asks (NbeFillS1.v), related at the end of its line: the two evaluations are related at the motive
     along the filler at [r'] by [s1line_kan]'s [ckan_at]
     (NbeS1indLine.v), from the [s1ind]s of the bases, of the tubes, and
     of the tube at the source against the base, related at their
@@ -19,8 +20,8 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1indComTy, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeS1Agree, CartesianCircle.NbeCofinalGlue,
-    CartesianCircle.NbeKanFill, CartesianCircle.NbeLineInstance,
+    CartesianCircle.NbeCofinalGlue, CartesianCircle.NbeKanFill,
+    CartesianCircle.NbeLineInstance,
     CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
     CartesianCircle.SyntaxLaws, CartesianInterval.Instances, Stdlib.
 
@@ -29,7 +30,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeS1indComTy.
-From Loquat.CartesianCircle Require Import S1indReadings NbeS1Agree NbeCofinalGlue NbeKanFill NbeLineInstance
+From Loquat.CartesianCircle Require Import S1indReadings NbeCofinalGlue NbeKanFill NbeLineInstance
   NbeSemPath SubstLaws SyntaxLaws.
 
 Section Com.
@@ -39,12 +40,13 @@ Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
   (E : csub_per Gamma delta tau rho tau' rho').
 Variables (C C' : ty).
 Hypotheses (HC : csv phi (TS1 :: Gamma) C C') (KC : ckanv phi (TS1 :: Gamma) C C').
-Variables (X X' wb wb' wl wl' : comp).
-Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
+(** The scrutinee [X], and the other side by its tube [T'] and base
+    [B']. *)
+Variables (X T' B' wb wb' wl wl' : comp).
+Hypotheses (RX : creg X) (RT' : creg T') (RB' : creg B') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl)
+  (Rl' : creg wl').
 Variables (r r' : dim) (a a' : cof).
-Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
-Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
-Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
+Hypotheses (PS : s1parts X r a T' B' a').
 
 (** The scrutinee's stage, the line's dimensions, the environments of
     [s1ind_comt], its tube and filler, the instances of [s1var] at [x]
@@ -52,7 +54,7 @@ Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX')
 Local Notation d := (dcomp sigma delta).
 Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
 Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
-Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+Local Notation env' := (cs1envp T' B' wb' wl' (cenv_shift sigma rho')).
 Local Notation tube := (papp (var 1) (dvar 0)).
 Local Notation F := (fill TS1 r a tube (var 0)).
 Local Notation T x z tau0 C0 :=
@@ -64,15 +66,15 @@ Local Notation L C0 tau0 F0 := (ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k =
   (ty_dsubst (dcomp sigma delta) (ty_subst (up tau0) C0))))).
 
 Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
-Let E1' : cereg env'. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G'. Qed.
+Let E1' : cereg env'. Proof. apply cereg_cs1envp; try assumption; apply cereg_shift, G'. Qed.
 
 (** The types matched to the line's (NbeS1indComTy.v). *)
-Let TQt := s1v_com_teq_tube phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X X' wb wb' wl wl'
-  RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H'.
-Let TQb := s1v_com_teq_base phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X X' wb wb' wl wl'
-  RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H'.
-Let TQv := s1v_com_teq_var phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X X' wb wb' wl wl'
-  RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H'.
+Let TQt := s1v_com_teq_tube phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X T' B' wb wb' wl wl'
+  RX RT' RB' Rb Rb' Rl Rl' r a a' PS.
+Let TQb := s1v_com_teq_base phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X T' B' wb wb' wl wl'
+  RX RT' RB' Rb Rb' Rl Rl' r a a' PS.
+Let TQv := s1v_com_teq_var phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC X T' B' wb wb' wl wl'
+  RX RT' RB' Rb Rb' Rl Rl' r a a' PS.
 (** * The composition *)
 
 (** The instances of [s1var] related: at the base, along the tube where
@@ -132,10 +134,10 @@ Theorem s1v_com :
     (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau') C')) r r' a') env' dvar).
 Proof.
   unfold s1ind_comt, Typing.s1ind_com; rewrite !s1var_base, !s1var_tube.
-  refine (proj1 (s1line_kan phi Gamma delta sigma tau tau' rho rho' Hs G G' E X (chtube X') (chbase X') wb wb' wl wl'
+  refine (proj1 (s1line_kan phi Gamma delta sigma tau tau' rho rho' Hs G G' E X T' B' wb wb' wl wl'
     RX RT' RB' Rb Rb' Rl Rl' r a a' PS C C' KC r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _
     s1v_com_base s1v_com_tube s1v_com_src)).
-  - intros s; apply (proj1 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')).
+  - intros s; apply (proj1 PS).
   - exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl' _ _ _ PS _ _ HC).
 Qed.
 
@@ -171,9 +173,9 @@ Proof.
   assert (Rd' : forall s, cereg (cenv_shift (dcomp s t) env')) by (intros s; apply cereg_shift, E1').
   assert (Ha : forall s, Semantics.sat (dcomp s (dcomp t dvar)) a -> Semantics.sat (dcomp (dcomp s t) dvar) a)
     by (intros s; apply (proj1 (Semantics.sat_ext _ _ _ (fun n => eq_sym (Qs s n))))).
-  refine (s1line_kan_at phi Gamma delta sigma tau tau' rho rho' Hs G G' E X (chtube X') (chbase X') wb wb' wl wl'
+  refine (s1line_kan_at phi Gamma delta sigma tau tau' rho rho' Hs G G' E X T' B' wb wb' wl wl'
     RX RT' RB' Rb Rb' Rl Rl' r a a' PS C C' KC t r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _ _ _ _).
-  - intros s; apply (proj1 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')).
+  - intros s; apply (proj1 PS).
   - intros s x; refine (proj1 (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ (Rd s) (Rs s) (Rd' s) (Rs' s)
       (Es s) (Q s x) (Es' s) (Q s x)) _).
     exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl' _ _ _ PS _ _ HC (dcomp s t) x).
