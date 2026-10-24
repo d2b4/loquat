@@ -720,3 +720,28 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `s1ind` files of parts (d4c3c1) and (d4c3c2) restate one proof
+  several times: the regularity of a stuck composition's tube read as
+  a path, `creg (fun m => vtube (chtube y m))`, is proved inline in
+  `NbeHcomS1ind.v`'s `cereg_cs1env` and twice each in
+  `NbeS1indLine.v`'s `s1line_rest_sub` and `NbeS1indVar.v`'s
+  `csub_per_cs1env`; `s1line_rest_sub` repeats, with
+  `csub_per_line_wk`, the four weakenings past `cs1env` that
+  `csub_per_cs1env` states once; and `NbeS1indVar.v`'s `Q` restates
+  `Stages.v`'s `dcomp_id_l`. Fixing it states each fact once, where
+  (d4c3d2), which relates the instances' substitutions in the context,
+  and C4's Dec, which copies these files, will reach for them. The
+  fix, one batch: a lemma for the tube's regularity in
+  `NbeHcomS1ind.v`, used by `cereg_cs1env` and both files;
+  `csub_per_cs1env` moved to `NbeS1indLine.v` beside a line form,
+  from which `s1line_rest_sub` follows; `Q` replaced by
+  `dcomp_id_l`; no statement changes.
+- C3's `NbeS1indCtx.v` (part (d4c3d1)) states two laws of the semantic
+  judgments away from their file: `csem_ty_subst1_eq`, a family at
+  semantically equal terms, and `csem_subst_cons`, a substitution
+  extended by a term, which generalises `NbeValidSubst.v`'s
+  `csem_subst_one`. Fixing it keeps the laws of `csem_subst` in one
+  file, where (d4c3d2) and the rules of (d4c3d3) will look for them.
+  The fix, one batch: move both to `NbeValidSubst.v`, beside
+  `csem_subst_one`; no statement changes.
