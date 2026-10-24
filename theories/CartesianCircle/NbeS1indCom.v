@@ -8,7 +8,8 @@
     instances of [s1var] (NbeS1indVar.v), at types matched to the
     line's by NbeS1indComTy.v. At every later stage, under the
     environments shifted to it, the same premises, shifted, give the
-    line's [ckan_at] there by [s1line_kan_at] ([s1v_com_at]): the two
+    line's [ckan_at] there by [s1line_kan_at] ([s1v_com_at], with the
+    bases there as [s1v_com_base_at]): the two
     evaluations related, and the first related to the other's tube at
     the target where the cofibration holds and to the other's base
     along a trivial direction.
@@ -143,6 +144,21 @@ Qed.
 
 (** * At every stage *)
 
+(** The bases at the source, under the environments shifted to the
+    stage [t]. *)
+Lemma s1v_com_base_at t :
+  cper (L C tau F) (cenv_shift t env) (dscons (dsubst (dcomp t dvar) r) (dcomp t dvar))
+    (ceval (V (var 0) d tau C) (cenv_shift t env) (dcomp t dvar))
+    (ceval (V (var 0) d tau' C') (cenv_shift t env') (dcomp t dvar)).
+Proof.
+  assert (Et : cereg (cenv_shift t env)) by apply cereg_shift, E1.
+  assert (Et' : cereg (cenv_shift t env')) by apply cereg_shift, E1'.
+  pose proof (cper_shift _ _ _ _ _ t E1 s1v_com_base) as B.
+  refine (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) Et (ceenv_refl _) _
+    (comp_eq_eval_shift _ _ _ _ E1) (comp_eq_eval_shift _ _ _ _ E1') (creg_eval _ _ _ Et) (creg_eval _ _ _ Et') B).
+  intros [| n]; cbn; [rewrite dsubst_dcomp, !dsubst_id; reflexivity | reflexivity].
+Qed.
+
 (** At the stage [t], under the environments shifted to it, the two
     evaluations are related at the end of the line, and the first is
     related to the other's tube at the target where the cofibration
@@ -179,10 +195,7 @@ Proof.
   - intros s x; refine (proj1 (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ (Rd s) (Rs s) (Rd' s) (Rs' s)
       (Es s) (Q s x) (Es' s) (Q s x)) _).
     exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl' _ _ _ PS _ _ HC (dcomp s t) x).
-  - pose proof (cper_shift _ _ _ _ _ t E1 s1v_com_base) as B.
-    refine (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) Et (ceenv_refl _) _
-      (comp_eq_eval_shift _ _ _ _ E1) (comp_eq_eval_shift _ _ _ _ E1') (creg_eval _ _ _ Et) (creg_eval _ _ _ Et') B).
-    intros [| n]; cbn; [rewrite dsubst_dcomp, !dsubst_id; reflexivity | reflexivity].
+  - exact (s1v_com_base_at t).
   - intros s x Hx.
     refine (cper_ext _ _ _ _ _ _ _ _ _ (Rd s) (Rs s) (Es s) (Q s x)
       (comp_eq_eval _ _ _ _ _ (Es s) (Q s x)) (comp_eq_eval _ _ _ _ _ (Es' s) (Q s x))

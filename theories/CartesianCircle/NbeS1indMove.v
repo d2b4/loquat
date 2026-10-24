@@ -3,7 +3,8 @@
     tubes and bases ([c1sim_shift], [c1sim_tube_base]); the circle's
     relation [cs1] and its clauses [chcom] and [s1stuck]
     ([c1sim_cs1], [c1sim_chcom], [c1sim_s1stuck]); and [s1vrel]
-    itself ([s1vrel_sim]). The scrutinees of the [s1ind]s in the case
+    itself ([s1vrel_sim]), with it at the pairs of [s1coh]
+    ([s1coh_vrel_sim]). The scrutinees of the [s1ind]s in the case
     [cs1_hcom] of NbeS1indRule.v's induction are reached by [c1sim]
     from the computations [cs1] relates, so the inductive hypotheses
     at those computations' tubes, bases and pairs of [s1coh] move to
@@ -75,4 +76,18 @@ Proof.
   intros P P' H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E Q Q'.
   exact (H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E (c1sim_trans _ _ _ P Q)
     (c1sim_trans _ _ _ P' Q')).
+Qed.
+
+(** [s1vrel] at the pairs of [s1coh] moves along [c1sim]. *)
+Lemma s1coh_vrel_sim c x r r' a : c1sim c x -> (forall e e', s1coh c r r' a e e' -> s1vrel e e') ->
+  forall e e', s1coh x r r' a e e' -> s1vrel e e'.
+Proof.
+  intros P K e e' Q; destruct (c1sim_tube_base _ _ P) as (Pt & Pb).
+  destruct Q as [s Q | s Q Ha | s s' z Q Ha Ha' | s s' Q Ha].
+  - exact (s1vrel_sim _ _ _ _ (c1sim_shift s _ _ P) (c1sim_shift s _ _ Pb) (K _ _ (s1coh_diag c r r' a s Q))).
+  - exact (s1vrel_sim _ _ _ _ (c1sim_shift s _ _ P) (c1sim_shift _ _ _ Pt) (K _ _ (s1coh_tube c r r' a s Q Ha))).
+  - exact (s1vrel_sim _ _ _ _ (c1sim_shift _ _ _ (proj1 (c1sim_tube_base _ _ (c1sim_shift s _ _ P))))
+      (c1sim_shift _ _ _ Pt) (K _ _ (s1coh_htube c r r' a s s' z Q Ha Ha'))).
+  - exact (s1vrel_sim _ _ _ _ (c1sim_shift s' _ _ (proj2 (c1sim_tube_base _ _ (c1sim_shift s _ _ P))))
+      (c1sim_shift _ _ _ Pb) (K _ _ (s1coh_hbase c r r' a s s' Q Ha))).
 Qed.

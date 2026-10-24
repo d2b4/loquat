@@ -311,9 +311,11 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     moved to the scrutinees' along `c1sim` (`s1vrel_sim`,
     `c1sim_tube_base`, `c1sim_cs1`), with the premises of
     `s1v_com_on` from `NbeS1indSelfOn.v` and `NbeS1indSelfTube.v` and
-    those of `s1v_com_stuck` from `NbeS1indStuckInst.v`, the other side glued to the
-    first side's evaluation so that no premise is needed with the sides
-    swapped, so `s1vrel_hcom` holds and `s1v_rule` loses its premise;
+    those of `s1v_com_stuck` from `NbeS1indStuckInst.v`, each side's
+    premises of `s1v_side` from `s1v_com_at` by the PER laws at the
+    line's end, so that no premise is needed with the sides swapped, so
+    `s1vrel_hcom` holds and `s1v_rule` loses its premise
+    (`NbeS1indSides.v`'s `s1var_rule`), landed;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma

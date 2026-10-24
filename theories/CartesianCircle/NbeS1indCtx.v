@@ -10,7 +10,9 @@
     dimensions, the branch at [loop], read one dimension later, is
     semantic by these lemmas at the shifted level, its endpoints are
     the branch at [base], and the weakened motive is valid at every
-    substitution of dimensions too.
+    substitution of dimensions too. Substitutions related in the
+    context at one motive are related in that at an equal motive
+    ([csub_per_s1vctx]).
 
     Source: Written here, for the premises of C3's NbeSemS1indStage.v,
     NbeSemS1indLoop.v and NbeSemS1indNe.v at the instances of
@@ -223,3 +225,22 @@ Proof.
 Qed.
 
 End Loop.
+
+(** The substitutions related in the context of [s1var] at one motive
+    are related in that at an equal motive. *)
+Lemma csub_per_s1vctx phi Gamma C C' delta tau rho tau' rho' : csv phi (TS1 :: Gamma) C C' ->
+  Instances.sat delta phi -> cereg rho -> cereg rho' ->
+  csub_per (s1vctx C Gamma) delta tau rho tau' rho' -> csub_per (s1vctx C' Gamma) delta tau rho tau' rho'.
+Proof.
+  intros HK Hs G G' (((Eg & Eb) & Ep) & E0).
+  pose proof (csv_id _ _ _ _ HK) as HC. pose proof (csv_dshift _ _ _ _ HK) as HCd.
+  pose proof (s1v_base_eq _ _ _ _ HC) as HB.
+  pose proof (s1v_line_eq _ _ _ _ HCd) as HL.
+  pose proof (csem_ty_path _ _ _ _ _ _ _ _ HL (s1v_end _ _ _ _ HC d0 (or_introl eq_refl))
+    (s1v_end _ _ _ _ HC d1 (or_intror eq_refl))) as HP.
+  pose proof (csub_per_refl_l _ _ _ _ _ _ (proj1 HB delta Hs) G G' Eg) as Egl.
+  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ (proj2 HB delta _ rho _ rho Hs G G Egl)) Eb) as Eb'.
+  pose proof (csub_per_refl_l (s1vbase C :: Gamma) _ _ _ _ _ (proj1 HP delta Hs) G G' (conj Eg Eb)) as Epl.
+  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ (proj2 HP delta _ rho _ rho Hs G G Epl)) Ep) as Ep'.
+  exact (conj (conj (conj Eg Eb') Ep') E0).
+Qed.
