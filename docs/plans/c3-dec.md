@@ -256,7 +256,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     scrutinee given by its tube, base and cofibration
     (`NbeS1indSub.v`), as the decision of 2026-10-23 states the
     evaluations, for the stuck stages' premises, landed; (d4c3d3b4b)
-    the induction;
+    the induction, split: (d4c3d3b4b1) the relation at one stage for
+    scrutinees cofinal to two computations (`s1vrel`), at `cs1_nf`, its
+    induction with the case `cs1_hcom` as a premise (`s1vrel_hcom`),
+    and the rule by `crefl` (`NbeS1indRule.v`), landed; (d4c3d3b4b2)
+    the case `cs1_hcom`: at the scrutinee's stage, the premises of
+    `s1v_com` from the inductive hypotheses at the bases and tubes by
+    `s1v_sub_base` and `s1v_sub_tube`, the stuck stages' by
+    `s1v_com_stuck` against the shifted parts, the trivial stages' by
+    `s1v_com_on` from the hypotheses at the pairs of `s1coh` (the
+    `s1ind` at the scrutinee read as an instance of `s1var` in the
+    larger context), each side glued by `cper_s1ind_hcom` to its own
+    evaluation of `s1ind_comt`, those related by `s1v_com` and
+    `s1v_com_end`; split further when it is planned;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma

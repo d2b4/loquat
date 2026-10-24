@@ -1,0 +1,126 @@
+(** C3's rule of the [s1ind] of a variable (NbeS1indVar.v's [s1var]),
+    by induction on the circle's relation [cs1] (NbePerS1.v) between
+    the computations its scrutinees are cofinal to at a stage: at
+    [cs1_nf] by NbeSemS1indNf.v's [s1v_stage_nf], and at [cs1_hcom]
+    from the inductive hypotheses at the tubes, the bases and the pairs
+    of [s1coh], that case taken here as a premise ([s1vrel_hcom]).
+    The relation at every stage gives the rule by NbeReify.v's
+    [crefl]. The induction is over every context, motive and pair of
+    substitutions at once, since the [s1ind]s inside [s1ind_comt] are
+    instances of [s1var] in a larger context (NbeS1indVar.v), and the
+    cofinality lets the scrutinees read the tubes and bases through
+    the environment of [s1ind_comt].
+
+    Source: Written here, for the rule of [s1ind] at a stuck
+    composition (Typing.v's [s1ind_com], after Sterling and Angiuli,
+    arXiv 2101.11479v2, Figs. 10 and 11, p. 21), after C3's
+    NbeSemIf.v, whose congruence takes [crefl]'s disjunct stage by
+    stage.
+
+    System: CartesianCircle. Layer: algorithms.
+    Dependencies: CartesianCircle.NbeSemS1indNf, CartesianCircle.NbeS1Order,
+    CartesianCircle.NbeKanS1Read, CartesianCircle.NbeKanValid,
+    CartesianCircle.NbeKanLineEq, CartesianCircle.NbeReify,
+    CartesianCircle.NbeSemEquiv, CartesianInterval.Instances,
+    CartesianInterval.Semantics, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Instances Semantics.
+From Loquat.CartesianCircle Require Export NbeSemS1indNf.
+From Loquat.CartesianCircle Require Import NbeS1Order NbeKanS1Read NbeKanValid NbeKanLineEq NbeReify
+  NbeSemEquiv.
+
+(** * The relation at one stage *)
+
+(** [s1vrel c c']: for any two substitutions related in the context of
+    [s1var], at a motive valid at every substitution of dimensions and
+    Kan, whose scrutinees at the stage [σ] are cofinal to [c] and [c'],
+    the two [s1ind]s at [σ] read one neutral or are related: the
+    disjunct of NbeReify.v's [crefl] at [σ]. *)
+Definition s1vrel (c c' : comp) : Prop :=
+  forall phi Gamma C C' delta tau tau' rho rho' sigma,
+  csv phi (TS1 :: Gamma) C C' -> ckanv phi (TS1 :: Gamma) C C' ->
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per (s1vctx C Gamma) delta tau rho tau' rho' ->
+  c1cof c (comp_shift sigma (ceval (tau 0) rho delta)) -> c1cof c' (comp_shift sigma (ceval (tau' 0) rho' delta)) ->
+  let A := ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C) in
+  (exists e, ~ (e = ttrue \/ e = tfalse) /\ ~ s1canon e /\
+     cneu A (cenv_shift sigma rho) (dcomp sigma delta) (ceval (tm_subst tau (s1var C)) rho delta) sigma e /\
+     cneu A (cenv_shift sigma rho) (dcomp sigma delta) (ceval (tm_subst tau' (s1var C')) rho' delta) sigma e) \/
+  cper A (cenv_shift sigma rho) (dcomp sigma delta)
+    (comp_shift sigma (ceval (tm_subst tau (s1var C)) rho delta))
+    (comp_shift sigma (ceval (tm_subst tau' (s1var C')) rho' delta)).
+
+(** At [cs1_nf], by NbeSemS1indNf.v's [s1v_stage_nf], the normal form
+    moved to the scrutinees along their cofinality. *)
+Lemma s1vrel_nf c c' t : crnf c t -> crnf c' t -> cs1stab c t -> cs1stab c' t -> s1vrel c c'.
+Proof.
+  intros N N' S S' phi Gamma C C' delta tau tau' rho rho' sigma HK _ Hs G G' E (Le & _) (Le' & _); cbv zeta.
+  assert (M : cmono (comp_shift sigma (ceval (tau 0) rho delta))) by apply creg_shift, creg_eval, G.
+  assert (M' : cmono (comp_shift sigma (ceval (tau' 0) rho' delta))) by apply creg_shift, creg_eval, G'.
+  apply (s1v_stage_nf phi Gamma C C' HK delta tau tau' rho rho' Hs G G' E sigma t).
+  - exact (crnf_cle _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ Le) N).
+  - exact (crnf_cle _ _ _ (cmono_c0mono _ M') (cle1_c0le _ _ Le') N').
+  - exact (cs1stab_cle _ _ _ M Le S).
+  - exact (cs1stab_cle _ _ _ M' Le' S').
+Qed.
+
+(** * The induction *)
+
+(** The case [cs1_hcom], with the inductive hypotheses: the relation at
+    two stuck compositions related by [cs1], from the relation at their
+    tubes, their bases, each tube at the source against its base, and
+    the pairs of [s1coh]. *)
+Definition s1vrel_hcom : Prop := forall c c' r r' a a', cs1 c c' -> chcom c r r' a -> chcom c' r r' a' ->
+  (forall sigma x, Semantics.sat sigma a ->
+     s1vrel (comp_shift (dscons x sigma) (chtube c)) (comp_shift (dscons x sigma) (chtube c'))) ->
+  (forall sigma, s1vrel (comp_shift sigma (chbase c)) (comp_shift sigma (chbase c'))) ->
+  (forall sigma, Semantics.sat sigma a ->
+     s1vrel (comp_shift (dscons (dsubst sigma r) sigma) (chtube c)) (comp_shift sigma (chbase c))) ->
+  (forall sigma, Semantics.sat sigma a' ->
+     s1vrel (comp_shift (dscons (dsubst sigma r) sigma) (chtube c')) (comp_shift sigma (chbase c'))) ->
+  (forall d d', s1coh c r r' a d d' -> s1vrel d d') -> (forall d d', s1coh c' r r' a' d d' -> s1vrel d d') ->
+  s1vrel c c'.
+
+(** Given the case [cs1_hcom], [cs1] gives the relation. *)
+Theorem s1vrel_cs1 : s1vrel_hcom -> forall c c', cs1 c c' -> s1vrel c c'.
+Proof.
+  intros Hh c c' S.
+  induction S as [c c' t N N' T T' | c c' r r' a a' Hc Hc' Ha St IHt Sb IHb Sl IHl Sr IHr Kc IHk Uc Kc' IHk' Uc'].
+  - exact (s1vrel_nf _ _ _ N N' T T').
+  - apply (Hh c c' r r' a a'); try assumption.
+    exact (cs1_hcom _ _ _ _ _ _ Hc Hc' Ha St Sb Sl Sr Kc Uc Kc' Uc').
+Qed.
+
+(** * The rule *)
+
+Section Rule.
+
+Variables (phi : list cof) (Gamma : list ty) (C C' : ty).
+Hypotheses (HK : csv phi (TS1 :: Gamma) C C') (KK : ckanv phi (TS1 :: Gamma) C C').
+Variables (delta : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
+Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
+  (E : csub_per (s1vctx C Gamma) delta tau rho tau' rho').
+Hypothesis (Hh : s1vrel_hcom).
+
+(** The motive at the scrutinee. *)
+Local Notation A := (ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C)).
+
+(** Given the case [cs1_hcom], the [s1ind]s of a variable under two
+    related substitutions are related, by [crefl] stage by stage, from
+    the scrutinees' [cs1] at each stage. *)
+Theorem s1v_rule :
+  cper A rho delta (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
+Proof.
+  assert (E0 : csub_per (TS1 :: s1vctx C Gamma) delta (scons (tau 0) tau) rho (scons (tau' 0) tau') rho')
+    by exact (conj E (proj2 E)).
+  pose proof (proj2 (s1v_motive _ _ _ _ (csv_id _ _ _ _ HK) (csv_dshift _ _ _ _ HK)) _ _ _ _ _ Hs G G' E0) as Te.
+  assert (TA : cteq A rho delta A rho delta) by exact (cteq_trans _ _ _ _ _ _ _ _ _ Te (cteq_sym _ _ _ _ _ _ Te)).
+  apply (crefl A rho delta _ _ G TA (creg_eval _ _ _ G) (creg_eval _ _ _ G')); intros sigma.
+  destruct (proj2 E) as (_ & _ & P).
+  exact (s1vrel_cs1 Hh _ _ (P sigma) phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E
+    (c1cof_comp_eq _ _ (comp_eq_refl _)) (c1cof_comp_eq _ _ (comp_eq_refl _))).
+Qed.
+
+End Rule.
