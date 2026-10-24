@@ -230,7 +230,18 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     scrutinee as `NbeS1indComEnd.v` does at the scrutinee's stage, from
     its relation there to the other side's `s1ind` of the tube at the
     target or of the base (`NbeS1indComEnd.v`'s `s1v_com_on`), landed; (d4c3d3b3c) the stuck
-    stages, by those of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4) the induction on `cs1`, with
+    stages, by those of `s1coh_htube` and `s1coh_hbase`, the
+    composition there read under the shifted scrutinee's own tube and
+    base, which `cs1` relates to the shifted ones only as elements of
+    the circle (decisions.md, 2026-10-23), split: (d4c3d3b3c1) the
+    environment of `s1ind_comt` by its parts (`cs1envp`) and the filler
+    with the other side's scrutinee given by its tube, base and
+    cofibration (`NbeFillS1.v`'s `s1parts`), landed; (d4c3d3b3c2) the line and
+    the rests by parts (`NbeS1indLine.v`, `NbeS1indVar.v`);
+    (d4c3d3b3c3) `s1v_com` by parts (`NbeS1indCom.v`); (d4c3d3b3c4)
+    the stuck stages, the shifted composition's evaluation moved to the
+    stage `dvar` and its environment read as `cs1envp` of the shifted
+    tube and base; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
     `crefl`;
     (d4c3e) the semantic rules of `s1ind`, congruence by

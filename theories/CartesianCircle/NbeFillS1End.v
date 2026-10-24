@@ -54,24 +54,28 @@ Proof.
 Qed.
 
 (** The hypotheses of the composition's coherence (NbeKanS1Coh.v). *)
+Let P0 : s1parts X r a (chtube X) (chbase X) a := s1parts_cs1 _ _ _ _ _ _ S0 H H.
+Let RT0 := proj1 (creg_tube_base _ RX).
+Let RB0 := proj2 (creg_tube_base _ RX).
+
 Let HB k : cs1 (comp_shift k cb) (comp_shift k cb).
-Proof. exact (proj2 (proj2 (fill_s1_base X X wb wb wl wl rho rho r r' a a G G RX RX Rb Rb Rl Rl S0 H H)) k). Qed.
+Proof. exact (proj2 (proj2 (fill_s1_base X wb wl _ _ wb wl rho rho r a a G G RX RT0 RB0 Rb Rb Rl Rl P0)) k). Qed.
 
 Let HT k x : Semantics.sat (dcomp k dvar) a ->
   cs1 (ctube tube env dvar k x) (ctube tube env dvar k x).
 Proof.
   intros Ha; exact (cper_s1_cs1 _ _ _ _
-    (fill_s1_tube X X wb wb wl wl rho rho r r' a a G G RX RX Rb Rb Rl Rl S0 H H k x Ha)).
+    (fill_s1_tube X wb wl _ _ wb wl rho rho r a a G G RX RT0 RB0 Rb Rb Rl Rl P0 k x Ha)).
 Qed.
 
 Let HTB k : Semantics.sat (dcomp k dvar) a ->
   cs1 (ctube tube env dvar k (dsubst (dcomp k dvar) r)) (comp_shift k cb).
 Proof.
-  intros Ha; exact (cper_s1_cs1 _ _ _ _ (fill_s1_tube_base X X wb wl rho r r' a a G RX Rb Rl S0 H H k Ha)).
+  intros Ha; exact (cper_s1_cs1 _ _ _ _ (fill_s1_tube_base X wb wl _ _ rho r a a G RX Rb Rl P0 k Ha)).
 Qed.
 
 Let XT s x : c1cof (ctube tube env dvar s x) (comp_shift (dscons x s) (chtube X)).
-Proof. apply ccof_c1cof, ccof_tube_cs1env; assumption. Qed.
+Proof. apply ccof_c1cof, ccof_tube_cs1envp; assumption. Qed.
 
 Let XB s : c1cof (comp_shift s cb) (comp_shift s (chbase X)).
 Proof. apply ccof_c1cof, ccof_shift, ccof_var, E. Qed.

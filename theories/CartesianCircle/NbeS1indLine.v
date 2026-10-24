@@ -98,6 +98,8 @@ Definition s1line_rest (zeta0 : stage) (tau0 : nat -> tm) : nat -> tm :=
 Variables (X X' wb wb' wl wl' : comp).
 Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
 
+Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
+
 Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
 Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
 
@@ -129,6 +131,8 @@ Qed.
 
 Variables (r r' : dim) (a a' : cof).
 Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+
+Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
 
 Local Notation F := (fill TS1 r a (papp (var 1) (dvar 0)) (var 0)).
 Local Notation F' := (fill TS1 r a' (papp (var 1) (dvar 0)) (var 0)).
@@ -162,8 +166,8 @@ Lemma s1line_sub s y :
     (cenv_shift s env) (scons F' (s1line_rest zeta tau')) (cenv_shift s env').
 Proof.
   split; [apply s1line_rest_sub |].
-  exact (proj1 (fill_s1 X X' wb wb' wl wl' (cenv_shift sigma rho) (cenv_shift sigma rho') r r' a a'
-    (cereg_shift _ _ G) (cereg_shift _ _ G') RX RX' Rb Rb' Rl Rl' S1 H H' s y)).
+  exact (proj1 (fill_s1 X wb wl _ _ wb' wl' (cenv_shift sigma rho) (cenv_shift sigma rho') r a a'
+    (cereg_shift _ _ G) (cereg_shift _ _ G') RX RT' RB' Rb Rb' Rl Rl' PS s y)).
 Qed.
 
 (** * The line *)

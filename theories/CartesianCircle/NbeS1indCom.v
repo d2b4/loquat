@@ -48,6 +48,8 @@ Variables (X X' wb wb' wl wl' : comp).
 Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
 Variables (r r' : dim) (a a' : cof).
 Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
+Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
 
 (** The scrutinee's stage, the line's dimensions, the environments of
     [s1ind_comt], its tube and filler, the instances of [s1var] at [x]
@@ -89,11 +91,11 @@ Proof.
   - apply (proj2 (HC zeta)); [apply s1line_sat, Hs | exact Es | exact Es' |].
     split; [apply RL |].
     exact (proj1 (proj2 (fill_s1 _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-      RX RX' Rb Rb' Rl Rl' S1 H H' s x)) Ha).
+      RX RT' RB' Rb Rb' Rl Rl' PS s x)) Ha).
   - apply cteq_sym, (proj2 (HC zeta)); [apply s1line_sat, Hs | exact Es | exact Es' |].
     split; [apply RL |].
     exact (fill_s1_tube _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-      RX RX' Rb Rb' Rl Rl' S1 H H' s x Ha).
+      RX RT' RB' Rb Rb' Rl Rl' PS s x Ha).
 Qed.
 
 (** At the source, the line is equal to the other side's base at the
@@ -107,7 +109,7 @@ Proof.
   split; [apply RL |].
   assert (Q : dsubst (dcomp dvar dvar) r = dsubst dvar r) by (rewrite dsubst_dcomp, dsubst_id; reflexivity).
   pose proof (proj2 (proj2 (fill_s1 _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) (cereg_shift sigma _ G')
-    RX RX' Rb Rb' Rl Rl' S1 H H' dvar (dsubst dvar r))) Q) as P.
+    RX RT' RB' Rb Rb' Rl Rl' PS dvar (dsubst dvar r))) Q) as P.
   apply (cper_r_ccof _ _ _ _ (comp_shift dvar (ceval (var 0) env' dvar)));
     [apply cereg_shift, E1 | apply creg_eval, cereg_shift, E1' | | exact P].
   eapply ccof_trans; [apply ccof_shift, ccof_var, E1' | apply ccof_sym, (ccof_var 0 _ _ (cereg_shift _ _ E1'))].
@@ -120,10 +122,9 @@ Lemma s1v_com_teq_var :
 Proof.
   rewrite s1var_ty; apply (proj2 (HC d)); [apply s1var_sat, Hs | exact E1 | exact E1' |].
   split; [exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl') |].
-  pose proof (proj2 (creg_tube_base _ RX)) as RB. pose proof (proj2 (creg_tube_base _ RX')) as RB'.
   apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
   apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
-  split; [exact RB | split; [exact RB' |]].
+  split; [exact (proj2 (creg_tube_base _ RX)) | split; [exact RB' |]].
   exact (proj1 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')))).
 Qed.
 

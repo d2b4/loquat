@@ -60,6 +60,9 @@ Hypotheses (Hb : csem_tm_eq phi Gamma b b' (s1vbase C))
 Variables (X X' : comp) (r r' : dim) (a a' : cof).
 Hypotheses (RX : creg X) (RX' : creg X') (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
 
+Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
+Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
+
 (** The stage of the scrutinee, and the base and the branches of
     [cs1env]. *)
 Local Notation d := (dcomp sigma delta).
@@ -124,7 +127,7 @@ Proof.
     split; [intros s r0; apply (cper_cs1env_rest _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) (Q1 s r0)), P1 |].
     split; [apply Eb, P2 | split; [apply Eb, P3 | split; [apply Eb, P4 | apply Eb, P5]]].
   - cbn [s1sub scons ty_subst].
-    pose proof (proj2 (creg_tube_base _ RX)) as RB. pose proof (proj2 (creg_tube_base _ RX')) as RB'.
+    pose proof (proj2 (creg_tube_base _ RX)) as RB.
     apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
     apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
     split; [exact RB | split; [exact RB' |]].
@@ -157,7 +160,7 @@ Proof.
     rewrite Ectx in B.
     refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B); intros [| [| k]]; try reflexivity;
       cbn [stl s1sub scons]; unfold s1line_rest; rewrite tm_dsubst_ren, tm_dsubst_comp; reflexivity.
-  - exact (fill_s1_tube _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') RX RX' Rb Rb' Rl Rl' S1 H H' s y Ha).
+  - exact (fill_s1_tube _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') RX RT' RB' Rb Rb' Rl Rl' PS s y Ha).
 Qed.
 
 (** The substitution along the tube at the source of the composition,
@@ -179,7 +182,7 @@ Proof.
   split.
   - destruct HD as (HD & _).
     exact (csub_per_refl_l _ _ _ _ _ _ HD Es (cereg_shift _ _ E1') (proj1 (s1v_sub_tube s _ Ha))).
-  - pose proof (fill_s1_tube_base _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) RX Rb Rl S1 H H' s Ha) as P.
+  - pose proof (fill_s1_tube_base _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) RX Rb Rl PS s Ha) as P.
     apply (cper_r_ccof _ _ _ _ (comp_shift s (ceval (var 0) env dvar))); [exact Es | apply creg_eval, Es | | exact P].
     eapply ccof_trans; [apply ccof_shift, ccof_var, E1 | apply ccof_sym, (ccof_var 0 _ _ Es)].
 Qed.

@@ -18,6 +18,29 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on how
+  C3's `s1ind` at a stuck composition is related, at a later stage
+  where its scrutinee is stuck again, to the composition it was glued
+  to, part (d4c3d3b3c) of [c3-dec.md](../plans/c3-dec.md). There the
+  `s1ind` reads `s1ind_comt` under the shifted scrutinee's own tube
+  and base, which `cs1` relates to the shifted tube and base of the
+  scrutinee only as elements of the circle (`s1coh_htube`,
+  `s1coh_hbase`), not as equal computations. Options: (a) state the
+  relation of two evaluations of `s1ind_comt` (`NbeFillS1.v`,
+  `NbeS1indLine.v`, `NbeS1indCom.v`) with the other side's scrutinee
+  given by its tube, base and cofibration and the clauses of `cs1`
+  between them (`s1parts`), the present statements its instance by
+  `cs1_hcom_inv2`; (b) state them with the other side's environment
+  shifted by a stage, the clauses of `cs1` at stages composed with it;
+  (c) build from the shifted tube and base a stuck composition related
+  to the shifted scrutinee by `cs1`, and keep the statements. Chosen:
+  (a). Under (c) the built computation needs its regularity and the
+  coherence clauses of `cs1_hcom`, which (a) never asks; (b) carries a
+  stage through every lemma and still needs the scrutinee's
+  evaluation moved between stages, which (a) needs once, in the stuck
+  case. Cost of reversing: the parts (c1) to (c3) of (d4c3d3b3c);
+  dearer once (d4c3d3b4)'s induction builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on how
   C3's rule of `s1ind` at a stuck composition reaches the cases at
   `base`, `loop` and neutrals, part (d4c3c2) of
   [c3-dec.md](../plans/c3-dec.md). Options: (a) relate the `s1ind`s of

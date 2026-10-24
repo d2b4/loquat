@@ -4,8 +4,9 @@
     tube read as a path and the branches ([vs1ind_hcom]), and so is
     cofinal at that stage with the evaluation of [s1ind_com] under the
     environment of the scrutinee's base and tube, as computations, and
-    of the branches. That environment is regular where the scrutinee
-    and the branches are.
+    of the branches. That environment is stated by its parts, a tube and
+    a base ([cs1envp]), and is regular where they and the branches
+    are.
 
     Source: Written here, after C3's NbeNeS1ind.v, whose cofinality of
     [s1ind] with its branch at [base] it restates at a stuck
@@ -23,29 +24,37 @@ From Stdlib Require Import Arith Lia.
 From Loquat.CartesianCircle Require Export NbeNeS1ind.
 From Loquat.CartesianCircle Require Import S1indReadings NbeS1Order.
 
-(** The environment of [s1ind_comt] for the scrutinee [y] and the
-    branches [wb] and [wl] under [rho]: the base and the tube, read as
-    a path, of the stuck compositions [y] reads, then the branches. *)
-Definition cs1env (y wb wl : comp) (rho : cenv) : cenv :=
-  ccons (chbase y) (ccons (fun m => vtube (chtube y m)) (ccons wb (ccons wl rho))).
+(** The environment of [s1ind_comt] for a tube [t], a base [u] and the
+    branches [wb] and [wl] under [rho]: the base, the tube read as a
+    path, then the branches. *)
+Definition cs1envp (t u wb wl : comp) (rho : cenv) : cenv :=
+  ccons u (ccons (fun m => vtube (t m)) (ccons wb (ccons wl rho))).
 
-(** The tube of the stuck compositions a regular computation reads,
-    read as a path, is regular. *)
-Lemma creg_cs1tube y : creg y -> creg (fun m => vtube (chtube y m)).
+(** For the scrutinee [y], the base and the tube of the stuck
+    compositions [y] reads. *)
+Definition cs1env (y wb wl : comp) (rho : cenv) : cenv := cs1envp (chtube y) (chbase y) wb wl rho.
+
+(** A regular tube, read as a path, is regular. *)
+Lemma creg_vtube t : creg t -> creg (fun m => vtube (t m)).
 Proof.
-  intros Ry; destruct (creg_tube_base _ Ry) as ((Mt & Vt) & _).
-  split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt].
+  intros [Mt Vt]; split; [intros m m' Hm; apply vle_vtube, Mt, Hm | intros m; apply vrel_tube, Vt].
 Qed.
 
-(** The environment of [s1ind_comt] is regular where the scrutinee and
-    the branches are. *)
+Lemma creg_cs1tube y : creg y -> creg (fun m => vtube (chtube y m)).
+Proof. intros Ry; apply creg_vtube, (creg_tube_base _ Ry). Qed.
+
+(** The environment of [s1ind_comt] is regular where its parts are. *)
+Lemma cereg_cs1envp t u wb wl rho : creg t -> creg u -> creg wb -> creg wl -> cereg rho ->
+  cereg (cs1envp t u wb wl rho).
+Proof.
+  intros Rt Ru Rb Rl G.
+  apply cereg_ccons; [exact Ru |].
+  apply cereg_ccons; [apply creg_vtube, Rt |]; apply cereg_ccons; [| apply cereg_ccons]; assumption.
+Qed.
+
 Lemma cereg_cs1env y wb wl rho : creg y -> creg wb -> creg wl -> cereg rho ->
   cereg (cs1env y wb wl rho).
-Proof.
-  intros Ry Rb Rl G.
-  apply cereg_ccons; [exact (proj2 (creg_tube_base _ Ry)) |].
-  apply cereg_ccons; [apply creg_cs1tube, Ry |]; apply cereg_ccons; [| apply cereg_ccons]; assumption.
-Qed.
+Proof. intros Ry; apply cereg_cs1envp; apply (creg_tube_base _ Ry). Qed.
 
 Section Hcom.
 
