@@ -1,8 +1,9 @@
 (** C3's composition [s1ind_comt] (S1indReadings.v) at a stage where
     both scrutinees, read from terms, are stuck compositions in the
-    circle, related at the motive at the scrutinee: NbeS1indCom.v's
-    [s1v_com] relates the two at the end of the line, and the line
-    there is equal to the motive at the scrutinee by the motive's
+    circle, related at the motive at the scrutinee: any two
+    computations related at the end of the line, as NbeS1indCom.v's
+    [s1v_com] relates the two evaluations, are related there, since
+    the line's end is equal to the motive at the scrutinee by the motive's
     [csv], the filler at the target related to the scrutinee by
     NbeFillS1End.v's [fill_s1_end] and the rest of the line's
     substitution read past the four entries of [cs1env] on one side
@@ -38,11 +39,11 @@ Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
   (E : csub_per Gamma delta tau rho tau' rho').
 Variables (C C' : ty).
 Hypotheses (HC : csv phi (TS1 :: Gamma) C C') (KC : ckanv phi (TS1 :: Gamma) C C').
-Variables (u u' : tm) (wb wb' wl wl' : comp).
-Hypotheses (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
+Variables (u u' : tm) (wb wl : comp).
+Hypotheses (Rb : creg wb) (Rl : creg wl).
 
 (** The scrutinee's stage, the line's dimensions, the scrutinees read
-    from [u] and [u'] at the stage [σ], and the environments of
+    from [u] and [u'] at the stage [σ], and the environment of
     [s1ind_comt]. *)
 Local Notation d := (dcomp sigma delta).
 Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
@@ -50,7 +51,6 @@ Local Notation R := (cenv_shift sigma rho).
 Local Notation X := (comp_shift sigma (ceval u rho delta)).
 Local Notation X' := (comp_shift sigma (ceval u' rho' delta)).
 Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
-Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
 
 Let GR : cereg R. Proof. apply cereg_shift, G. Qed.
 Let RX : creg X. Proof. apply creg_shift, creg_eval, G. Qed.
@@ -75,20 +75,13 @@ Proof.
   refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B6); intros k; unfold s1line_rest; rewrite ?tm_ren_comp; reflexivity.
 Qed.
 
-Variables (r r' : dim) (a a' : cof).
-Hypotheses (PX : cper TS1 R d X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+Variables (r r' : dim) (a : cof).
+Hypotheses (PX : cper TS1 R d X X') (H : chcom X r r' a).
 
-Let RX' : creg X'. Proof. apply creg_shift, creg_eval, G'. Qed.
 Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
 
 Let SX s : cs1 (comp_shift s X) (comp_shift s X).
 Proof. destruct PX as (_ & _ & P); exact (cs1_trans _ _ _ (P s) (cs1_sym _ _ (P s))). Qed.
-
-Let S1 : cs1 X X'.
-Proof.
-  destruct PX as (_ & _ & P).
-  exact (cs1_comp_eq _ _ _ _ (comp_eq_shift_id _ RX) (comp_eq_shift_id _ RX') (P dvar)).
-Qed.
 
 (** At its end, the line is equal to the motive at the scrutinee. *)
 Lemma s1v_end_teq :
@@ -126,38 +119,13 @@ Qed.
 
 (** * The composition at the motive at the scrutinee *)
 
-Local Notation tube := (papp (var 1) (dvar 0)).
-Local Notation T x z tau0 C0 :=
-  (ty_subst (scons x (s1sub x z tau0)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst z C0)))
-  (z in scope function_scope).
-Local Notation V x z tau0 C0 := (tm_subst (s1sub x z tau0) (s1var (ty_dsubst z C0)))
-  (z in scope function_scope).
-
-(** The premises of NbeS1indCom.v's [s1v_com]: the instances of
-    [s1var] related at the base, along the tube where the cofibration
-    holds, and the tube at the source against the base. *)
-Hypotheses
-  (HB : cper (T (var 0) d tau C) env dvar (ceval (V (var 0) d tau C) env dvar)
-     (ceval (V (var 0) d tau' C') env' dvar))
-  (HT : forall s y, Semantics.sat (dcomp s dvar) a ->
-     cper (T tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar))
-       (ceval (V tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar)))
-       (ceval (V tube zeta tau' C') (cenv_shift s env') (dscons y (dcomp s dvar))))
-  (HTB : forall s, Semantics.sat (dcomp s dvar) a ->
-     cper (T tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar))
-       (ceval (V tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)))
-       (ceval (V (var 0) zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)))).
-
-(** The two evaluations of [s1ind_comt] related at the motive at the
-    scrutinee. *)
-Theorem s1v_com_end :
-  cper (ty_subst (scons u tau) C) R d
-    (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau) C)) r r' a) env dvar)
-    (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau') C')) r r' a') env' dvar).
-Proof.
-  apply (proj1 (cper_teq _ _ _ _ _ _ _ _ s1v_end_teq)).
-  exact (s1v_com phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC KC X X' wb wb' wl wl'
-    RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H' HB HT HTB).
-Qed.
+(** Two computations related at the end of the line, such as the two
+    evaluations of [s1ind_comt] that NbeS1indCom.v's [s1v_com]
+    relates, are related at the motive at the scrutinee. *)
+Theorem s1v_com_end c c' :
+  cper (ty_subst1 (fill TS1 r a (papp (var 1) (dvar 0)) (var 0)) (ty_dshift (ty_ren (up_ren (fun k => 4 + k))
+    (ty_dsubst d (ty_subst (up tau) C))))) env (dscons (dsubst dvar r') dvar) c c' ->
+  cper (ty_subst (scons u tau) C) R d c c'.
+Proof. apply (proj1 (cper_teq _ _ _ _ _ _ _ _ s1v_end_teq)). Qed.
 
 End End.
