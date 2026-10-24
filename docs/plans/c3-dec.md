@@ -301,7 +301,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     side glued by `cper_s1ind_hcom` to its own evaluation `D` of
     `s1ind_comt`, given `D` related to itself and to the side's
     instances at the line's end, with the branches of `s1var` (`var 2`,
-    the path eta of `var 1`) for `Hb` and `Hp`; (d4c3d3b4b2d2c) the two
+    the path eta of `var 1`) for `Hb` and `Hp`, from `s1vrel` at the
+    pairs of `s1coh` of the side's scrutinee and at its tube at the
+    source against its base (`NbeS1indSide.v`'s `s1v_side`), landed;
+    (d4c3d3b4b2d2c) the two
     sides: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
     `s1v_com_end` from the inductive hypotheses at the tubes and bases
