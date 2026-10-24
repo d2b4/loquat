@@ -5,7 +5,7 @@
     from the inductive hypotheses at the tubes, the bases and the pairs
     of [s1coh], that case taken here as a premise ([s1vrel_hcom]).
     The relation at every stage, which moves along cofinality, gives
-    the rule by NbeReify.v's [crefl] ([s1v_rule_of]). The induction is over every context, motive and pair of
+    the rule by NbeReify.v's [crefl] ([s1v_rule_sim], [s1v_rule_of]). The induction is over every context, motive and pair of
     substitutions at once, since the [s1ind]s inside [s1ind_comt] are
     instances of [s1var] in a larger context (NbeS1indVar.v), and the
     cofinality lets the scrutinees read the tubes and bases through
@@ -128,21 +128,39 @@ Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
 (** The motive at the scrutinee. *)
 Local Notation A := (ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C)).
 
+(** The motives at the two scrutinees are equal types. *)
+Lemma s1v_teq : cteq A rho delta (ty_subst (scons (tau' 0) tau') (ty_ren (up_ren (fun k => 3 + k)) C')) rho' delta.
+Proof.
+  assert (E0 : csub_per (TS1 :: s1vctx C Gamma) delta (scons (tau 0) tau) rho (scons (tau' 0) tau') rho')
+    by exact (conj E (proj2 E)).
+  exact (proj2 (s1v_motive _ _ _ _ (csv_id _ _ _ _ HK) (csv_dshift _ _ _ _ HK)) _ _ _ _ _ Hs G G' E0).
+Qed.
+
 (** The [s1ind]s of a variable under two related substitutions are
-    related if [s1vrel] holds at their scrutinees at every stage, by
-    [crefl] stage by stage. *)
+    related if at every stage either their scrutinees are cofinal up
+    to similarity to two computations at which [s1vrel] holds, or
+    the two are related there: [crefl] stage by stage. *)
+Theorem s1v_rule_sim :
+  (forall sigma, (exists c c', s1vrel c c' /\ c1sim c (comp_shift sigma (ceval (tau 0) rho delta)) /\
+     c1sim c' (comp_shift sigma (ceval (tau' 0) rho' delta))) \/
+   cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma (ceval (tm_subst tau (s1var C)) rho delta))
+     (comp_shift sigma (ceval (tm_subst tau' (s1var C')) rho' delta))) ->
+  cper A rho delta (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
+Proof.
+  intros Hr; pose proof s1v_teq as Te.
+  assert (TA : cteq A rho delta A rho delta) by exact (cteq_trans _ _ _ _ _ _ _ _ _ Te (cteq_sym _ _ _ _ _ _ Te)).
+  apply (crefl A rho delta _ _ G TA (creg_eval _ _ _ G) (creg_eval _ _ _ G')); intros sigma.
+  destruct (Hr sigma) as [(c & c' & H & P & P') | P]; [| right; exact P].
+  exact (H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E P P').
+Qed.
+
+(** Its instance at the scrutinees themselves. *)
 Theorem s1v_rule_of :
   (forall sigma, s1vrel (comp_shift sigma (ceval (tau 0) rho delta)) (comp_shift sigma (ceval (tau' 0) rho' delta))) ->
   cper A rho delta (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
 Proof.
-  intros Hr.
-  assert (E0 : csub_per (TS1 :: s1vctx C Gamma) delta (scons (tau 0) tau) rho (scons (tau' 0) tau') rho')
-    by exact (conj E (proj2 E)).
-  pose proof (proj2 (s1v_motive _ _ _ _ (csv_id _ _ _ _ HK) (csv_dshift _ _ _ _ HK)) _ _ _ _ _ Hs G G' E0) as Te.
-  assert (TA : cteq A rho delta A rho delta) by exact (cteq_trans _ _ _ _ _ _ _ _ _ Te (cteq_sym _ _ _ _ _ _ Te)).
-  apply (crefl A rho delta _ _ G TA (creg_eval _ _ _ G) (creg_eval _ _ _ G')); intros sigma.
-  exact (Hr sigma phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E
-    (c1sim_refl _ ltac:(apply creg_shift, creg_eval, G)) (c1sim_refl _ ltac:(apply creg_shift, creg_eval, G'))).
+  intros Hr; apply s1v_rule_sim; intros sigma; left; do 2 eexists; split; [apply Hr |].
+  split; apply c1sim_refl, creg_shift, creg_eval; assumption.
 Qed.
 
 (** Given the case [cs1_hcom], the [s1ind]s of a variable under two

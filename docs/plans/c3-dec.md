@@ -278,10 +278,11 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeS1indSelfSub.v`), landed; (d4c3d3b4b2b3) the `s1ind` related to the
     instances at the target and at the base, for `s1v_com_on`, the
     scrutinees related by the pairs of `s1coh`, by
-    `crefl` stage by stage, not by `s1v_rule_of`: at a later stage
+    `crefl` stage by stage (`NbeS1indRule.v`'s `s1v_rule_sim`): at a later stage
     where the direction becomes trivial the pair of `s1coh_tube` no
     longer applies, and the relation goes through the instance at the
-    base by `s1coh_diag` and the tube at the source; (d4c3d3b4b2c)
+    base by `s1coh_diag` and the tube at the source
+    (`NbeS1indSelfOn.v`, `NbeS1indSelfTube.v`), landed; (d4c3d3b4b2c)
     the stuck stages: the premises of `s1v_com_stuck` by
     `NbeS1indInst.v` against the shifted parts, from `s1vrel` at the
     pairs of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4b2d) the

@@ -38,17 +38,17 @@ From Loquat.CartesianCircle Require Import NbeFillS1 NbePerShift NbePerShiftGlue
 (** * Past the entries of [cs1env] *)
 
 (** A relation at a type under a substitution, read past four entries
-    of an environment and along a substitution of dimensions. *)
+    of an environment and along a substitution of dimensions, is the
+    relation at the type itself, at the rest of the environment. *)
 Lemma cper_cs1env_rest B tau0 zeta Q E E' c c' : cereg Q -> seq (dcomp E zeta) E' ->
-  cper (ty_subst tau0 B) (fun k => Q (4 + k)) E' c c' ->
+  cper (ty_subst tau0 B) (fun k => Q (4 + k)) E' c c' <->
   cper (ty_subst (s1line_rest zeta tau0) (ty_dsubst zeta B)) Q E c c'.
 Proof.
-  intros G Qs P.
+  intros G Qs.
   replace (ty_subst (s1line_rest zeta tau0) (ty_dsubst zeta B))
     with (ty_ren (fun j => 4 + j) (ty_dsubst zeta (ty_subst tau0 B)))
     by (rewrite ty_dsubst_subst, ty_ren_subst; reflexivity).
-  apply (proj2 (cper_ty_ren _ _ _ _ _ _ G)).
-  apply (proj2 (cper_ty_dsubst_seq _ _ _ _ _ _ _ (fun k => G (4 + k)) Qs)), P.
+  rewrite (cper_ty_ren _ _ _ _ _ _ G); symmetry; exact (cper_ty_dsubst_seq _ _ _ _ _ _ _ (fun k => G (4 + k)) Qs).
 Qed.
 
 (** * At the base *)
