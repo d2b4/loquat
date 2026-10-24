@@ -231,3 +231,4 @@ published version). No code is adapted.
 | `CartesianCircle/NbeFillS1End.v` | written | C3's `NbeKanS1.v`, its `s1_com_rel`, with the scrutinee's coherence of `NbePerS1.v` |
 | `CartesianCircle/NbeS1indLine.v` | written | C3's `NbeFillS1.v` for the filler, `NbeKanLine.v`'s `csub_per_line_wk`, the motive's `csv` and `ckanv` (`NbeKanLineEq.v`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/NbeS1indVar.v` | written | C3's `S1indReadings.v`'s `s1ind_comt` and `NbeS1indLine.v`'s rests; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/NbeS1indCtx.v` | written | C3's `NbeSemS1indStage.v`, `NbeSemS1indLoop.v` and `NbeSemS1indNe.v` premises at `NbeS1indVar.v`'s instances; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |

@@ -177,8 +177,15 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     line's dimension, with their rests related (`NbeS1indVar.v`),
     landed; not similar to the `s1ind` of a variable consed to the
     environment, as first planned, since the tube's scrutinee is read
-    two fuels later and the branch at `loop` is an eta-expansion; (d4c3d) the rule
-    at a stage where both scrutinees read stuck compositions, by
+    two fuels later and the branch at `loop` is an eta-expansion
+    (decisions.md, 2026-10-23); (d4c3d) the rule
+    at a stage where both scrutinees read stuck compositions, split:
+    (d4c3d1) the context of the `s1ind` of a variable, semantic, with
+    the motive weakened past it, the scrutinee and the branch at
+    `base` (`NbeS1indCtx.v`), landed; (d4c3d2) the branch at `loop`
+    and its endpoints there, from (d4c3d1) one dimension later, and
+    the substitutions of the instances related in the context;
+    (d4c3d3) the rule, by
     induction on `cs1`, the scrutinee taken as a variable so that the
     cases at `base`, `loop` and neutrals apply to tubes and bases, at
     the instances of (d4c3c2) in a context of the circle, the branch

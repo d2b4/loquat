@@ -17,6 +17,24 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on how
+  C3's rule of `s1ind` at a stuck composition reaches the cases at
+  `base`, `loop` and neutrals, part (d4c3c2) of
+  [c3-dec.md](../plans/c3-dec.md). Options: (a) relate the `s1ind`s of
+  the base and the tube inside `s1ind_comt` to the `s1ind` of a
+  variable consed to the environment, with the branches as weakened
+  terms, as the plan said; (b) state them as instances of the `s1ind`
+  of a variable whose branches are variables too (`NbeS1indVar.v`'s
+  `s1var` and `s1sub`), in a context holding the circle, the branch at
+  `loop` as a path and the branch at `base` (`NbeS1indCtx.v`). Chosen:
+  (b). Under (a) neither side is similar to its target: the tube's
+  scrutinee is read through `papp`, two fuels after a variable bound
+  to the tube, and the branch at `loop` of `s1ind_comt` is the
+  eta-expansion `papp (var 3) (dvar 0)`; under (b) the terms are
+  equal, and the cost moves to the premises in the larger context.
+  Cost of reversing: `NbeS1indVar.v` and `NbeS1indCtx.v`; dearer once
+  (d4c3d3)'s induction builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, on C3's
   completeness model at the circle, before part (d4c) of
   [c3-dec.md](../plans/c3-dec.md). `cs1` (`NbePer.v`) relates
