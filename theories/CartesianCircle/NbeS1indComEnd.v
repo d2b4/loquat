@@ -7,7 +7,11 @@
     [csv], the filler at the target related to the scrutinee by
     NbeFillS1End.v's [fill_s1_end] and the rest of the line's
     substitution read past the four entries of [cs1env] on one side
-    only ([s1v_end_rest]).
+    only ([s1v_end_rest]). At a later stage along a trivial direction
+    or where the cofibration holds, a computation related there to the
+    other side's [s1ind] of the base, or of the tube at the target, is
+    related to the evaluation shifted there, by NbeS1indCom.v's
+    [s1v_com_at] ([s1v_com_on]).
 
     Source: Written here, for the composition that [s1ind] evaluates on
     a stuck composition (Typing.v's [s1ind_com], after Sterling and
@@ -20,9 +24,9 @@
     CartesianCircle.NbeS1Order, CartesianCircle.NbeS1Laws,
     CartesianCircle.NbeKanFill, CartesianCircle.NbeLineInstance,
     CartesianCircle.NbeSemPath, CartesianCircle.NbeSemEquiv,
-    CartesianCircle.NbeValidSubst, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.ContextLaws,
-    CartesianInterval.Instances, Stdlib.
+    CartesianCircle.NbeValidSubst, CartesianCircle.NbeKanS1Read,
+    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
+    CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 
@@ -30,7 +34,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeS1indCom.
 From Loquat.CartesianCircle Require Import S1indReadings NbeFillS1End NbeSemMotive NbeS1Order NbeS1Laws
-  NbeKanFill NbeLineInstance NbeSemPath NbeSemEquiv NbeValidSubst SubstLaws SyntaxLaws ContextLaws.
+  NbeKanFill NbeLineInstance NbeSemPath NbeSemEquiv NbeValidSubst NbeKanS1Read SubstLaws SyntaxLaws ContextLaws.
 
 Section End.
 
@@ -129,3 +133,100 @@ Theorem s1v_com_end c c' :
 Proof. apply (proj1 (cper_teq _ _ _ _ _ _ _ _ s1v_end_teq)). Qed.
 
 End End.
+
+(** * At the stages along a trivial direction or on the cofibration *)
+
+Section On.
+
+Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
+Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
+  (E : csub_per Gamma delta tau rho tau' rho').
+Variables (C C' : ty).
+Hypotheses (HC : csv phi (TS1 :: Gamma) C C') (KC : ckanv phi (TS1 :: Gamma) C C').
+Variables (u u' : tm) (wb wb' wl wl' : comp).
+Hypotheses (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
+Variables (r r' : dim) (a a' : cof).
+
+(** As in NbeS1indCom.v, with the scrutinees read from [u] and [u']
+    at the stage [σ], and the motive at the scrutinee. *)
+Local Notation d := (dcomp sigma delta).
+Local Notation zeta := (dcomp dshift (dcomp sigma delta)).
+Local Notation R := (cenv_shift sigma rho).
+Local Notation X := (comp_shift sigma (ceval u rho delta)).
+Local Notation X' := (comp_shift sigma (ceval u' rho' delta)).
+Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
+Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+Local Notation A := (ty_subst (scons u tau) C).
+Local Notation tube := (papp (var 1) (dvar 0)).
+Local Notation F := (fill TS1 r a tube (var 0)).
+Local Notation T x z tau0 C0 :=
+  (ty_subst (scons x (s1sub x z tau0)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst z C0)))
+  (z in scope function_scope).
+Local Notation V x z tau0 C0 := (tm_subst (s1sub x z tau0) (s1var (ty_dsubst z C0)))
+  (z in scope function_scope).
+Local Notation L C0 tau0 F0 := (ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k => 4 + k))
+  (ty_dsubst (dcomp sigma delta) (ty_subst (up tau0) C0))))).
+
+Hypotheses (PX : cper TS1 R d X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+Hypotheses
+  (HB : cper (T (var 0) d tau C) env dvar (ceval (V (var 0) d tau C) env dvar)
+     (ceval (V (var 0) d tau' C') env' dvar))
+  (HT : forall s y, Semantics.sat (dcomp s dvar) a ->
+     cper (T tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar))
+       (ceval (V tube zeta tau C) (cenv_shift s env) (dscons y (dcomp s dvar)))
+       (ceval (V tube zeta tau' C') (cenv_shift s env') (dscons y (dcomp s dvar))))
+  (HTB : forall s, Semantics.sat (dcomp s dvar) a ->
+     cper (T tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar))
+       (ceval (V tube zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)))
+       (ceval (V (var 0) zeta tau C) (cenv_shift s env) (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)))).
+
+Let GR : cereg R. Proof. apply cereg_shift, G. Qed.
+Let RX : creg X. Proof. apply creg_shift, creg_eval, G. Qed.
+Let RX' : creg X'. Proof. apply creg_shift, creg_eval, G'. Qed.
+Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
+
+(** At the later stage [t], the line's end is equal to the motive at
+    the scrutinee, by [s1v_end_teq] shifted to [t]. *)
+Lemma s1v_end_teq_at t :
+  cteq (L C tau F) (cenv_shift t env) (dscons (dsubst (dcomp t dvar) r') (dcomp t dvar))
+    A (cenv_shift t R) (dcomp t d).
+Proof.
+  pose proof (cteq_shift _ _ _ _ _ _ t E1 GR
+    (s1v_end_teq phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC u u' wb wl Rb Rl r r' a PX H)) as P.
+  refine (proj1 (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) (cereg_shift _ _ E1)
+    (cereg_shift _ _ GR) (cereg_shift _ _ GR) (ceenv_refl _) _ (ceenv_refl _) (fun n => eq_refl)) P).
+  intros [| n]; cbn; [rewrite dsubst_dcomp | ]; reflexivity.
+Qed.
+
+(** At a later stage [t] along a trivial direction or where the
+    cofibration holds, a computation related at the motive at the
+    scrutinee to the other side's [s1ind] of the base, or of the tube
+    at the target, is related to the evaluation of [s1ind_comt]
+    shifted to [t]: the premise of NbeS1indGlue.v's [cper_s1ind_hcom]
+    at those stages. *)
+Theorem s1v_com_on t c0 :
+  (Semantics.sat t a -> cper A (cenv_shift t R) (dcomp t d) c0
+     (ceval (V tube zeta tau' C') (cenv_shift t env') (dscons (dsubst (dcomp t dvar) r') (dcomp t dvar)))) ->
+  (dsubst t r = dsubst t r' -> cper A (cenv_shift t R) (dcomp t d) c0
+     (ceval (V (var 0) d tau' C') (cenv_shift t env') (dcomp t dvar))) ->
+  dsubst t r = dsubst t r' \/ Semantics.sat t a ->
+  cper A (cenv_shift t R) (dcomp t d) c0
+    (comp_shift t (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau) C)) r r' a) env dvar)).
+Proof.
+  intros Hon Hd Ht.
+  pose proof (s1v_end_teq_at t) as Te.
+  assert (TA : cteq A (cenv_shift t R) (dcomp t d) A (cenv_shift t R) (dcomp t d))
+    by exact (cteq_trans _ _ _ _ _ _ _ _ _ (cteq_sym _ _ _ _ _ _ Te) Te).
+  destruct (s1v_com_at phi Gamma delta sigma tau tau' rho rho' Hs G G' E C C' HC KC X X' wb wb' wl wl'
+    RX RX' Rb Rb' Rl Rl' r r' a a' (cper_s1_cs1 _ _ _ _ PX) H H' HB HT HTB t) as (_ & P1 & P2); cbv zeta in P1, P2.
+  apply (cper_r_eq _ _ _ _ (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau) C)) r r' a) (cenv_shift t env)
+    (dcomp t dvar))); [apply cereg_shift, GR | apply creg_shift, creg_eval, E1 |
+    apply comp_eq_sym, comp_eq_eval_shift, E1 |].
+  destruct Ht as [Q | Ha].
+  - apply (cper_trans _ _ _ _ _ _ _ _ _ TA (Hd Q)); apply (cper_sym _ _ _ _ _ _ _ _ TA).
+    apply (proj1 (cper_teq _ _ _ _ _ _ _ _ Te)), P2, Q.
+  - apply (cper_trans _ _ _ _ _ _ _ _ _ TA (Hon Ha)); apply (cper_sym _ _ _ _ _ _ _ _ TA).
+    apply (proj1 (cper_teq _ _ _ _ _ _ _ _ Te)), P1, Ha.
+Qed.
+
+End On.

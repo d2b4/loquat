@@ -227,7 +227,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `ckan_at` there (`NbeS1indLine.v`'s `s1line_kan_at`,
     `NbeS1indCom.v`'s `s1v_com_at`), landed; (d4c3d3b3b2) the `s1ind`
     related to the composition there, transported to the motive at the
-    scrutinee as `NbeS1indComEnd.v` does at the scrutinee's stage; (d4c3d3b3c) the stuck
+    scrutinee as `NbeS1indComEnd.v` does at the scrutinee's stage, from
+    its relation there to the other side's `s1ind` of the tube at the
+    target or of the base (`NbeS1indComEnd.v`'s `s1v_com_on`), landed; (d4c3d3b3c) the stuck
     stages, by those of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
     `crefl`;
