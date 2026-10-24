@@ -183,4 +183,6 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
   soundness, the decision of equality of plain terms and types, and
-  the checker with its certificate.
+  the checker with its certificate. (d7) waits on the experiment on
+  lifting plainness (map, "Experiments"; owner request of
+  2026-10-23), which takes its slot.

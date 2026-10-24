@@ -689,6 +689,28 @@ runs before the work that depends on it
   conjunction, which C1a's cofibrations lack. So the experiment starts
   from §2.16 and asks whether C1a's cofibrations can take those rules
   (decided 2026-10-23, decisions.md).
+- **Lifting plainness from C2's Dec.** C2 decides equality only for
+  plain terms, whose `if` motives have no Glue type (decisions.md,
+  2026-10-23, option (c)); Sterling and Angiuli decide full judgmental
+  equality for Π, Σ, path, Glue and the circle (arXiv 2101.11479v2,
+  Corollary 47, as the request cites it). Question: can plainness be
+  lifted in C2, by option (a) of that decision (`cteq` relates a Glue
+  type's equivalences as full equivalences and reads a motive's Glue
+  parts at the faces) or option (d) (compare `if` motives by the
+  decision of type equality), the cheaper first, on a small system
+  with C2's Bool, Glue and `if`, starting from the counterexample of
+  the 2026-10-23 finding. If a route works, lifting plainness in C2 is
+  planned, C3's (d7) and C4's (n4) are stated for all terms, and C3's
+  Dec parts built on plainness are re-planned once; if neither works
+  within budget, plainness is a documented boundary of the cubical
+  branch, and C4's plan says what it means for codes of Glue types
+  under `TEl`. Leaves out universes and codes (C4), the circle (C3) and
+  the checker's fragment. Budget: six batches. It runs before C3's
+  (d7) or C4's (n4) states anything, in C3's (d7) slot; until it
+  finishes, C3's Dec continues only with parts that do not depend on
+  plainness. It leaves C2's syntax question (annotating `glue` with
+  its Glue type) with the owner. Owner request of 2026-10-23, relayed
+  by another session.
 
 ## Coherence defects
 
