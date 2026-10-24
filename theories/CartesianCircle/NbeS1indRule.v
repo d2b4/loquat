@@ -4,8 +4,8 @@
     [cs1_nf] by NbeSemS1indNf.v's [s1v_stage_nf], and at [cs1_hcom]
     from the inductive hypotheses at the tubes, the bases and the pairs
     of [s1coh], that case taken here as a premise ([s1vrel_hcom]).
-    The relation at every stage gives the rule by NbeReify.v's
-    [crefl]. The induction is over every context, motive and pair of
+    The relation at every stage, which moves along cofinality, gives
+    the rule by NbeReify.v's [crefl] ([s1v_rule_of]). The induction is over every context, motive and pair of
     substitutions at once, since the [s1ind]s inside [s1ind_comt] are
     instances of [s1var] in a larger context (NbeS1indVar.v), and the
     cofinality lets the scrutinees read the tubes and bases through
@@ -51,6 +51,15 @@ Definition s1vrel (c c' : comp) : Prop :=
   cper A (cenv_shift sigma rho) (dcomp sigma delta)
     (comp_shift sigma (ceval (tm_subst tau (s1var C)) rho delta))
     (comp_shift sigma (ceval (tm_subst tau' (s1var C')) rho' delta)).
+
+(** The relation holds at any computations cofinal to two it holds
+    at. *)
+Lemma s1vrel_cof c c' e e' : c1cof c e -> c1cof c' e' -> s1vrel c c' -> s1vrel e e'.
+Proof.
+  intros Q Q' H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E P P'.
+  exact (H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E (c1cof_trans _ _ _ Q P)
+    (c1cof_trans _ _ _ Q' P')).
+Qed.
 
 (** At [cs1_nf], by NbeSemS1indNf.v's [s1v_stage_nf], the normal form
     moved to the scrutinees along their cofinality. *)
@@ -102,25 +111,36 @@ Hypotheses (HK : csv phi (TS1 :: Gamma) C C') (KK : ckanv phi (TS1 :: Gamma) C C
 Variables (delta : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
 Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
   (E : csub_per (s1vctx C Gamma) delta tau rho tau' rho').
-Hypothesis (Hh : s1vrel_hcom).
 
 (** The motive at the scrutinee. *)
 Local Notation A := (ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C)).
 
-(** Given the case [cs1_hcom], the [s1ind]s of a variable under two
-    related substitutions are related, by [crefl] stage by stage, from
-    the scrutinees' [cs1] at each stage. *)
-Theorem s1v_rule :
+(** The [s1ind]s of a variable under two related substitutions are
+    related if [s1vrel] holds at their scrutinees at every stage, by
+    [crefl] stage by stage. *)
+Theorem s1v_rule_of :
+  (forall sigma, s1vrel (comp_shift sigma (ceval (tau 0) rho delta)) (comp_shift sigma (ceval (tau' 0) rho' delta))) ->
   cper A rho delta (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
 Proof.
+  intros Hr.
   assert (E0 : csub_per (TS1 :: s1vctx C Gamma) delta (scons (tau 0) tau) rho (scons (tau' 0) tau') rho')
     by exact (conj E (proj2 E)).
   pose proof (proj2 (s1v_motive _ _ _ _ (csv_id _ _ _ _ HK) (csv_dshift _ _ _ _ HK)) _ _ _ _ _ Hs G G' E0) as Te.
   assert (TA : cteq A rho delta A rho delta) by exact (cteq_trans _ _ _ _ _ _ _ _ _ Te (cteq_sym _ _ _ _ _ _ Te)).
   apply (crefl A rho delta _ _ G TA (creg_eval _ _ _ G) (creg_eval _ _ _ G')); intros sigma.
-  destruct (proj2 E) as (_ & _ & P).
-  exact (s1vrel_cs1 Hh _ _ (P sigma) phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E
+  exact (Hr sigma phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E
     (c1cof_comp_eq _ _ (comp_eq_refl _)) (c1cof_comp_eq _ _ (comp_eq_refl _))).
+Qed.
+
+(** Given the case [cs1_hcom], the [s1ind]s of a variable under two
+    related substitutions are related, from the scrutinees' [cs1] at
+    each stage. *)
+Theorem s1v_rule : s1vrel_hcom ->
+  cper A rho delta (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
+Proof.
+  intros Hh; apply s1v_rule_of; intros sigma.
+  destruct (proj2 E) as (_ & _ & P).
+  exact (s1vrel_cs1 Hh _ _ (P sigma)).
 Qed.
 
 End Rule.

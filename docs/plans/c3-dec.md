@@ -260,15 +260,25 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     scrutinees cofinal to two computations (`s1vrel`), at `cs1_nf`, its
     induction with the case `cs1_hcom` as a premise (`s1vrel_hcom`),
     and the rule by `crefl` (`NbeS1indRule.v`), landed; (d4c3d3b4b2)
-    the case `cs1_hcom`: at the scrutinee's stage, the premises of
-    `s1v_com` from the inductive hypotheses at the bases and tubes by
-    `s1v_sub_base` and `s1v_sub_tube`, the stuck stages' by
-    `s1v_com_stuck` against the shifted parts, the trivial stages' by
-    `s1v_com_on` from the hypotheses at the pairs of `s1coh` (the
-    `s1ind` at the scrutinee read as an instance of `s1var` in the
-    larger context), each side glued by `cper_s1ind_hcom` to its own
+    the case `cs1_hcom`, split: (d4c3d3b4b2a) the instances of
+    `s1var` related from `s1vrel` at the computations their scrutinees
+    read (`NbeS1indRule.v`'s `s1v_rule_of` and `s1vrel_cof`), the
+    premises of `s1v_com` at the base, along the tube and at the source
+    from `s1vrel` at the bases, the tubes and the tube at the source
+    against the base, by `s1v_sub_base`, `s1v_sub_tube` and
+    `s1v_sub_src` (`NbeS1indInst.v`), landed; (d4c3d3b4b2b) the trivial
+    stages: the `s1ind` at the scrutinee read as an instance of `s1var`
+    in the larger context of `cs1env`, related to the other side's
+    instances at the target and at the base by `s1vrel` at the pairs
+    of `s1coh_tube` and `s1coh_diag`, for `s1v_com_on`; (d4c3d3b4b2c)
+    the stuck stages: the premises of `s1v_com_stuck` by
+    `NbeS1indInst.v` against the shifted parts, from `s1vrel` at the
+    pairs of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4b2d) the
+    assembly: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
-    `s1v_com_end`; split further when it is planned;
+    `s1v_com_end` from the inductive hypotheses at the tubes and bases
+    moved along the scrutinees' cofinality, so `s1vrel_hcom` holds and
+    `s1v_rule` loses its premise;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma
