@@ -4,9 +4,11 @@
     filler of the composition of its tube, read as a path, and its
     base. Against another side given by its tube and base, related to
     the scrutinee's by the clauses of [cs1] ([s1parts], which two
-    scrutinees related by [cs1] give), the fillers are related at every
-    stage of the line, to the tube where the cofibration holds, and to
-    the base at the source.
+    scrutinees related by [cs1] give, as does a scrutinee related to
+    itself, against its own shifted tube and base, at a later stage
+    where it is stuck again: [s1parts_stuck]), the fillers are related
+    at every stage of the line, to the tube where the cofibration
+    holds, and to the base at the source.
 
     Source: Written here, for the motive of [s1ind_com] (Typing.v),
     which reads the scrutinee's filler; C3's NbeKanFill.v reads any
@@ -76,6 +78,33 @@ Lemma s1parts_cs1 X X' r r' a a' : cs1 X X' -> chcom X r r' a -> chcom X' r r' a
 Proof.
   intros S H H'; destruct (cs1_hcom_inv2 _ _ _ _ _ _ S H H') as (Ea & Ht & Hb & Htb & _).
   split; [exact Ea | split; [exact Ht | split; [exact Hb | exact Htb]]].
+Qed.
+
+(** At a later stage [s] where a stuck composition [X] related to
+    itself is stuck again, off a trivial direction and its
+    cofibration, the composition read there has them against the
+    shifted tube and base of [X], by [X]'s clauses [s1coh_htube] and
+    [s1coh_hbase]. *)
+Lemma s1parts_stuck X r r' a s a1 : creg X -> cs1 X X -> cs1 (comp_shift s X) (comp_shift s X) ->
+  chcom X r r' a -> dsubst s r <> dsubst s r' -> ~ Semantics.sat s a ->
+  chcom (comp_shift s X) (dsubst s r) (dsubst s r') a1 ->
+  (forall sigma, Semantics.sat sigma a1 <-> Semantics.sat sigma (csubst s a)) ->
+  s1parts (comp_shift s X) (dsubst s r) a1 (comp_shift (dup s) (chtube X)) (comp_shift s (chbase X))
+    (csubst s a).
+Proof.
+  intros RX S Ss H Q Ha H1 Ha1.
+  destruct (cs1_hcom_inv2 _ _ _ _ _ _ S H H) as (_ & _ & _ & _ & _ & K & _).
+  destruct (cs1_hcom_inv2 _ _ _ _ _ _ Ss H1 H1) as (_ & _ & _ & Htb & _).
+  pose proof (proj1 (creg_tube_base _ RX)) as Rt. pose proof (proj2 (creg_tube_base _ RX)) as Ru.
+  split; [exact Ha1 | split; [| split; [| exact Htb]]].
+  - intros sigma z Hs.
+    refine (cs1_comp_eq _ _ _ _ (comp_eq_refl _) _ (K _ _ (s1coh_htube _ _ _ _ s sigma z Q Ha (proj1 (Ha1 _) Hs)))).
+    apply (comp_eq_trans _ (comp_shift (dcomp (dscons z sigma) (dup s)) (chtube X)));
+      [apply comp_eq_shift_seq; [exact Rt |] | apply comp_eq_sym, comp_eq_shift_comp, Rt].
+    intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn; destruct (s n); reflexivity.
+  - intros sigma.
+    refine (cs1_comp_eq _ _ _ _ (comp_eq_refl _) _ (K _ _ (s1coh_hbase _ _ _ _ s sigma Q Ha))).
+    apply comp_eq_sym, comp_eq_shift_comp, Ru.
 Qed.
 
 (** * The filler *)

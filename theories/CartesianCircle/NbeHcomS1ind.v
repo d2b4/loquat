@@ -6,7 +6,10 @@
     environment of the scrutinee's base and tube, as computations, and
     of the branches. That environment is stated by its parts, a tube and
     a base ([cs1envp]), and is regular where they and the branches
-    are.
+    are. At a later stage, the substitution of dimensions passes
+    through [s1ind_comt] ([tm_dsubst_s1ind_comt]), and the shifted
+    environment is that of the shifted parts
+    ([ceenv_shift_cs1envp]).
 
     Source: Written here, after C3's NbeNeS1ind.v, whose cofinality of
     [s1ind] with its branch at [base] it restates at a stuck
@@ -16,13 +19,13 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeNeS1ind, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeS1Order, Stdlib.
+    CartesianCircle.NbeS1Order, CartesianCircle.Induction, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianCircle Require Export NbeNeS1ind.
-From Loquat.CartesianCircle Require Import S1indReadings NbeS1Order.
+From Loquat.CartesianCircle Require Import S1indReadings NbeS1Order Induction.
 
 (** The environment of [s1ind_comt] for a tube [t], a base [u] and the
     branches [wb] and [wl] under [rho]: the base, the tube read as a
@@ -55,6 +58,24 @@ Qed.
 Lemma cereg_cs1env y wb wl rho : creg y -> creg wb -> creg wl -> cereg rho ->
   cereg (cs1env y wb wl rho).
 Proof. intros Ry; apply cereg_cs1envp; apply (creg_tube_base _ Ry). Qed.
+
+(** * At a later stage *)
+
+(** The substitution of dimensions passes through [s1ind_comt]. *)
+Lemma tm_dsubst_s1ind_comt s C r r' a :
+  tm_dsubst s (s1ind_comt C r r' a) = s1ind_comt (ty_dsubst s C) (dsubst s r) (dsubst s r') (csubst s a).
+Proof. unfold s1ind_comt; rewrite tm_dsubst_s1ind_com, ty_dsubst_ren; reflexivity. Qed.
+
+(** The environment of [s1ind_comt] shifted to the stage [s] is that
+    of the shifted parts, the tube shifted past its direction. *)
+Lemma ceenv_shift_cs1envp s t u wb wl rho : creg t ->
+  ceenv (cenv_shift s (cs1envp t u wb wl rho))
+    (cs1envp (comp_shift (dup s) t) (comp_shift s u) (comp_shift s wb) (comp_shift s wl) (cenv_shift s rho)).
+Proof.
+  intros (_ & Vt) [| [| [| [| k]]]] m sigma; try apply req_refl.
+  apply req_path; intros z; apply rrel_req, Vt.
+  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn; destruct (s n); reflexivity.
+Qed.
 
 Section Hcom.
 
