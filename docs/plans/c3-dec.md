@@ -351,7 +351,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`s1t_inst_tube`, `s1t_inst_src`), landed;
     (d4c3e4c) the stuck stages: the two evaluations related by the
     line's `ckan_at`, at types matched as `NbeS1indComTy.v` matches
-    them; (d4c3e4d) the rule: along a trivial direction and where the
+    them, the term `s1ind_com` read past the four entries as the term
+    composition there (`NbeS1indTermCom.v`'s `s1t_com_at` and
+    `s1t_com_term`), landed;
+    (d4c3e4d) the rule: along a trivial direction and where the
     cofibration holds, both sides equal the `s1ind` of the base or of
     the tube at the target by the semantic rules under the extended
     cofibrations (`csem_com_refl`, `csem_com_tube`, `csem_s1ind`), the
