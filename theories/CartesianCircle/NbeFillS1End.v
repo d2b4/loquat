@@ -24,20 +24,6 @@ From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianCircle Require Export NbeFillS1.
 From Loquat.CartesianCircle Require Import NbeKanS1 NbeS1Agree NbeS1Order NbeKanFill Induction.
 
-Lemma ccof_c1cof c d : ccof c d -> c1cof c d.
-Proof.
-  intros (L & U); split; intros m sigma;
-    [destruct (L m) as (m' & V) | destruct (U m) as (m' & V)]; exists m'; apply V.
-Qed.
-
-Lemma c1cof_trans c d e : c1cof c d -> c1cof d e -> c1cof c e.
-Proof.
-  intros (L1 & U1) (L2 & U2); split; intros m sigma;
-    [destruct (L1 m sigma) as (m1 & V1); destruct (L2 m1 sigma) as (m2 & V2)
-    | destruct (U2 m sigma) as (m1 & V1); destruct (U1 m1 sigma) as (m2 & V2)];
-    exists m2; eapply rle_trans; eassumption.
-Qed.
-
 (** A stuck composition related by [cs1] is coherent. *)
 Lemma cs1_coh_inv x y r r' a : cs1 x y -> chcom x r r' a ->
   (forall d d', s1coh x r r' a d d' -> cs1 d d') /\ s1stuck x r r' a.

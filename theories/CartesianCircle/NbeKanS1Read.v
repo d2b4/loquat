@@ -38,6 +38,20 @@ Proof. intros (L1 & L2); split; assumption. Qed.
 Lemma c1cof_comp_eq c d : comp_eq c d -> c1cof c d.
 Proof. intros H; split; intros m sigma; exists m; apply (H m sigma). Qed.
 
+Lemma ccof_c1cof c d : ccof c d -> c1cof c d.
+Proof.
+  intros (L & U); split; intros m sigma;
+    [destruct (L m) as (m' & V) | destruct (U m) as (m' & V)]; exists m'; apply V.
+Qed.
+
+Lemma c1cof_trans c d e : c1cof c d -> c1cof d e -> c1cof c e.
+Proof.
+  intros (L1 & U1) (L2 & U2); split; intros m sigma;
+    [destruct (L1 m sigma) as (m1 & V1); destruct (L2 m1 sigma) as (m2 & V2)
+    | destruct (U2 m sigma) as (m1 & V1); destruct (U1 m1 sigma) as (m2 & V2)];
+    exists m2; eapply rle_trans; eassumption.
+Qed.
+
 Lemma cs1_move c c' d d' : cmono d -> cmono d' -> c1cof c d -> c1cof c' d' -> cs1 c c' -> cs1 d d'.
 Proof. intros M M' (L & _) (L' & _) S; exact (cs1_cle0 _ _ S _ _ M M' L L'). Qed.
 

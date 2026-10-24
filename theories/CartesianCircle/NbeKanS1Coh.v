@@ -129,7 +129,7 @@ Proof.
   assert (Ct : forall s1 s2 x, seq s1 s2 -> comp_eq (ctube t rho delta s1 x) (ctube t rho delta s2 x))
     by (intros s1 s2 x Q m s0; apply rrel_req, (ctube_seq _ _ _ _ _ _ m G Q s0 s0 (seq_refl _))).
   assert (Cb : forall s1 s2, seq s1 s2 -> comp_eq (comp_shift s1 cb) (comp_shift s2 cb))
-    by (intros s1 s2 Q m s0; apply rrel_req, (proj2 Rb m), dcomp_seq; [apply seq_refl | exact Q]).
+    by (intros s1 s2; apply comp_eq_shift_seq, Rb).
   pose proof (proj1 (creg_shift sigma _ Rc)) as Mc.
   pose proof (cmono_tube_base _ Mc) as (MT & MB).
   split.

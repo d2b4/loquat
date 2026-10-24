@@ -39,10 +39,6 @@ Proof.
     unfold comp_shift, vshift; apply creg_rle; [exact R |]; intros [| n]; reflexivity.
 Qed.
 
-Lemma comp_eq_shift_seq tau tau' c : creg c -> seq tau tau' ->
-  comp_eq (comp_shift tau c) (comp_shift tau' c).
-Proof. intros (_ & H) Q m s; apply rrel_req, H, dcomp_seq; [apply seq_refl | exact Q]. Qed.
-
 (** The tube of [s1ind_comt]'s environment at the stage [σ] and the
     direction [x] reads the scrutinee's tube at [σ] extended by [x]. *)
 Lemma ccof_tube_cs1env Y wb wl rho sigma x : creg Y -> creg wb -> creg wl -> cereg rho ->

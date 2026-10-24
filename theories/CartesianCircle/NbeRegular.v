@@ -53,6 +53,11 @@ Proof. intros H k; apply comp_eq_sym, H. Qed.
 Lemma comp_eq_shift tau c d : comp_eq c d -> comp_eq (comp_shift tau c) (comp_shift tau d).
 Proof. intros H m sigma; apply H. Qed.
 
+(** A regular computation shifted by two equal stages. *)
+Lemma comp_eq_shift_seq tau tau' c : creg c -> seq tau tau' ->
+  comp_eq (comp_shift tau c) (comp_shift tau' c).
+Proof. intros (_ & H) Q m s; apply rrel_req, H, dcomp_seq; [apply seq_refl | exact Q]. Qed.
+
 Lemma comp_eq_ren xi c d : comp_eq c d -> comp_eq (cren xi c) (cren xi d).
 Proof. intros H m sigma; apply req_ren, H. Qed.
 

@@ -721,18 +721,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `NbeFillS1End.v` and `NbeFillS1.v` (parts (d4c3b1) and
-  (d4c3b2)) state three laws of their relations away from those
-  relations' files: `c1cof_trans` and `ccof_c1cof`, beside
-  `NbeKanS1Read.v`'s `c1cof`, `c1cof_sym` and `c1cof_comp_eq`, and
-  `comp_eq_shift_seq`, a computation at two equal stages, beside
-  `NbeRegular.v`'s `comp_eq_shift`, whose proof `NbeKanS1Coh.v` also
-  writes inline (`comp_eq_shift`'s premise at the base, line 132).
-  Fixing it keeps each relation's laws in its file, where (d4c3c) and
-  (d4c3d), which move computations along `c1cof` and stages, will
-  look for them. The fix, one batch: move `c1cof_trans` and
-  `ccof_c1cof` to `NbeKanS1Read.v` and `comp_eq_shift_seq` to
-  `NbeRegular.v`, and use it in `NbeKanS1Coh.v`; no statement changes.
 - C3 inverts `cs1` at a stuck composition twice, once from each side:
   `cs1_hcom_inv` (`NbeS1Agree.v`) where the right side is stuck, with
   the clauses at a cofibration equivalent to the right's, and
