@@ -721,20 +721,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `NbeS1indComEnd.v` (part (d4c3d3b3b2)) restates, in its section
-  `On`, the premises of `NbeS1indCom.v`'s `s1v_com_at`: the hypotheses
-  `HB`, `HT` and `HTB`, with the notations `T`, `V` and `L` and both
-  sides' variables, are copied verbatim only to be passed on to
-  `s1v_com_at`, the shape of the defect the review of 548b4f6 found in
-  the same file. Fixing it states those premises once, in
-  `NbeS1indCom.v`, which (d4c3d3b3c3) restates by parts; nothing builds
-  on `s1v_com_on` yet, and (d4c3d3b4) will. The fix, one batch: state
-  `s1v_com_on` for any computation `D0` related at the line's end at
-  `t` to the other side's instance at the tube's target where the
-  cofibration holds and at the base along a trivial direction, as
-  `s1v_com_at`'s second and third conjuncts give it, so that the
-  section needs only `NbeS1indComEnd.v`'s own variables and `PX` and
-  `H`.
 - C3's `NbeS1indCom.v` has 254 lines, over the guideline of 250 since
   part (d4c3d3b3b1) (461b875, whose message says it stays under), and
   (d4c3d3b3c3) restates it by parts. Splitting it by subject before
