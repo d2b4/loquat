@@ -720,13 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeS1indCom.v` has 254 lines, over the guideline of 250 since
-  part (d4c3d3b3b1) (461b875, whose message says it stays under), and
-  (d4c3d3b3c3) restates it by parts. Splitting it by subject before
-  then keeps that restatement inside two files of the guideline. The
-  fix, one batch: move the types matched to the line's
-  (`s1v_com_teq_tube`, `s1v_com_teq_base`, `s1v_com_teq_var`), which
-  need none of the instances' premises `HB`, `HT` and `HTB`, with the
-  section's variables and notations, into a new file
-  `NbeS1indComTy.v` that `NbeS1indCom.v` imports.
