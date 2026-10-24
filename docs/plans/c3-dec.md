@@ -267,18 +267,29 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     from `s1vrel` at the bases, the tubes and the tube at the source
     against the base, by `s1v_sub_base`, `s1v_sub_tube` and
     `s1v_sub_src` (`NbeS1indInst.v`), landed; (d4c3d3b4b2b) the trivial
-    stages: the `s1ind` at the scrutinee read as an instance of `s1var`
-    in the larger context of `cs1env`, related to the other side's
-    instances at the target and at the base by `s1vrel` at the pairs
-    of `s1coh_tube` and `s1coh_diag`, for `s1v_com_on`; (d4c3d3b4b2c)
+    stages, split: (d4c3d3b4b2b1) `s1vrel`'s scrutinees cofinal up to
+    similarity (`c1sim`, decisions.md, 2026-10-23), and the `s1ind`
+    at the scrutinee read as an instance of `s1var` in the larger
+    context of `cs1envp` (`NbeS1indSelf.v`'s `s1self`), its relations
+    those of the `s1ind` by `cper_csim_iff`, landed; (d4c3d3b4b2b2)
+    the substitution `s1self` related to `s1sub` at the tube and at
+    the base, the branches by the semantic path eta
+    (`NbeSemPathLam.v`'s `csem_path_eta`) and the scrutinee by the
+    pairs of `s1coh`; (d4c3d3b4b2b3) the `s1ind` related to the
+    instances at the target and at the base, for `s1v_com_on`, by
+    `crefl` stage by stage, not by `s1v_rule_of`: at a later stage
+    where the direction becomes trivial the pair of `s1coh_tube` no
+    longer applies, and the relation goes through the instance at the
+    base by `s1coh_diag` and the tube at the source; (d4c3d3b4b2c)
     the stuck stages: the premises of `s1v_com_stuck` by
     `NbeS1indInst.v` against the shifted parts, from `s1vrel` at the
     pairs of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4b2d) the
     assembly: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
     `s1v_com_end` from the inductive hypotheses at the tubes and bases
-    moved along the scrutinees' cofinality, so `s1vrel_hcom` holds and
-    `s1v_rule` loses its premise;
+    moved along the scrutinees' cofinality, the other side glued to the
+    first side's evaluation so that no premise is needed with the sides
+    swapped, so `s1vrel_hcom` holds and `s1v_rule` loses its premise;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma

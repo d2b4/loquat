@@ -127,6 +127,11 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-10-23. A Bash command run in the background that itself ends
+  in `&` (`(make verify > log; echo ...) &`) leaves the work orphaned:
+  the task reports completion at once and the work was cut short,
+  with no exit line in its log. Run the command itself in the
+  background, without `&`.
 - 2026-10-21. On this machine the shell's `grep` wraps ugrep, and
   `grep -rn NAME --include=*.v .` run from `theories/` missed three of
   six files using a lemma about to be deleted; the build found them.
@@ -272,3 +277,12 @@ repository also goes into its standards.
   it reads something else. Only its tubes and bases are cofinal at
   every stage (`NbeKanS1Read.v`'s `c1cof`); the composition itself is
   related by gluing at one stage (`NbeGlueS1.v`'s `cs1_glue`).
+- 2026-10-23, in C3's Dec part (d4c3d3b4b2b). Similarity has no
+  converse: `NbeSimClo.v`'s `csim_eval` makes a renamed term's
+  evaluation similar to the term's, never the other way, and
+  `cper_l_sim` and `cper_r_sim` move a relation only onto the renamed
+  side. To move a relation of a renamed instance back to the term it
+  renames, use `NbeSubst.v`'s `cper_csim_iff`, which goes both ways.
+  A renamed term's evaluation is not cofinal to the term's either:
+  closures and reflected neutrals hold renamed terms, which the fuel
+  order does not relate.

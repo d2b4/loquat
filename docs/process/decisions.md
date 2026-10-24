@@ -18,6 +18,28 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-10-23: decision under the reversible-decision rule, on how
+  the scrutinees of C3's `s1vrel` (`NbeS1indRule.v`) are tied to the
+  computations it relates, part (d4c3d3b4b2b) of
+  [c3-dec.md](../plans/c3-dec.md). At the trivial stages of a stuck
+  composition the `s1ind` must be read as an instance of `s1var` in
+  the larger context of `s1ind_comt`'s environment, where its
+  scrutinee, a renamed term, evaluates to a computation similar
+  (`csim`) to the scrutinee, not cofinal to it, and similarity has no
+  converse. Options: (a) ask the scrutinees to be cofinal to the
+  computations up to similarity (`c1sim`), since `crnf`, `cs1stab`,
+  `chcom`, `s1stuck` and `cs1` are all invariant under `csim`
+  (`NbeSimS1.v`); (b) keep cofinality and prove a converse of
+  `csim_eval` for renamings past the environment's entries; (c) add
+  the scrutinee to `cs1envp` as a fifth entry, so the instance reads
+  it as a variable. Chosen: (a). It changes one definition and the
+  base case, while (b) needs evaluation laws the collection does not
+  have, and (c) changes `s1ind_comt`'s environment, on which the
+  parts (d4c3d1) to (d4c3d3b4a) are stated. Cost of reversing: the
+  base case `s1vrel_nf` and the users of `s1vrel`'s scrutinee
+  premise; dearer once (d4c3d3b4b2d) assembles the case `cs1_hcom` on
+  it. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-10-23: decision under the reversible-decision rule, on how
   C3's `s1ind` at a stuck composition is related, at a later stage
   where its scrutinee is stuck again, to the composition it was glued
   to, part (d4c3d3b3c) of [c3-dec.md](../plans/c3-dec.md). There the

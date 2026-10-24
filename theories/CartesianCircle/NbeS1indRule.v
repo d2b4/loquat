@@ -21,7 +21,8 @@
     Dependencies: CartesianCircle.NbeSemS1indNf, CartesianCircle.NbeS1Order,
     CartesianCircle.NbeKanS1Read, CartesianCircle.NbeKanValid,
     CartesianCircle.NbeKanLineEq, CartesianCircle.NbeReify,
-    CartesianCircle.NbeSemEquiv, CartesianInterval.Instances,
+    CartesianCircle.NbeSemEquiv, CartesianCircle.NbeSimClo,
+    CartesianCircle.NbeSimS1, CartesianInterval.Instances,
     CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
@@ -30,20 +31,33 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances Semantics.
 From Loquat.CartesianCircle Require Export NbeSemS1indNf.
 From Loquat.CartesianCircle Require Import NbeS1Order NbeKanS1Read NbeKanValid NbeKanLineEq NbeReify
-  NbeSemEquiv.
+  NbeSemEquiv NbeSimClo NbeSimS1.
 
 (** * The relation at one stage *)
 
+(** [c1sim c d]: [d] is similar to a computation cofinal to [c]. The
+    scrutinee of an [s1ind] read in a larger context, with its terms
+    renamed, is similar to the scrutinee it renames, not cofinal to
+    it. *)
+Definition c1sim (c d : comp) : Prop := exists e, cmono e /\ c1cof c e /\ csim d e.
+
+Lemma c1sim_cof c c' d : c1cof c c' -> c1sim c' d -> c1sim c d.
+Proof. intros Q (e & M & Q' & S); exists e; split; [exact M | split; [exact (c1cof_trans _ _ _ Q Q') | exact S]]. Qed.
+
+Lemma c1sim_refl c : cmono c -> c1sim c c.
+Proof. intros M; exists c; split; [exact M | split; [apply c1cof_comp_eq, comp_eq_refl | apply csim_refl]]. Qed.
+
 (** [s1vrel c c']: for any two substitutions related in the context of
     [s1var], at a motive valid at every substitution of dimensions and
-    Kan, whose scrutinees at the stage [σ] are cofinal to [c] and [c'],
+    Kan, whose scrutinees at the stage [σ] are cofinal to [c] and [c']
+    up to similarity,
     the two [s1ind]s at [σ] read one neutral or are related: the
     disjunct of NbeReify.v's [crefl] at [σ]. *)
 Definition s1vrel (c c' : comp) : Prop :=
   forall phi Gamma C C' delta tau tau' rho rho' sigma,
   csv phi (TS1 :: Gamma) C C' -> ckanv phi (TS1 :: Gamma) C C' ->
   Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per (s1vctx C Gamma) delta tau rho tau' rho' ->
-  c1cof c (comp_shift sigma (ceval (tau 0) rho delta)) -> c1cof c' (comp_shift sigma (ceval (tau' 0) rho' delta)) ->
+  c1sim c (comp_shift sigma (ceval (tau 0) rho delta)) -> c1sim c' (comp_shift sigma (ceval (tau' 0) rho' delta)) ->
   let A := ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C) in
   (exists e, ~ (e = ttrue \/ e = tfalse) /\ ~ s1canon e /\
      cneu A (cenv_shift sigma rho) (dcomp sigma delta) (ceval (tm_subst tau (s1var C)) rho delta) sigma e /\
@@ -57,22 +71,21 @@ Definition s1vrel (c c' : comp) : Prop :=
 Lemma s1vrel_cof c c' e e' : c1cof c e -> c1cof c' e' -> s1vrel c c' -> s1vrel e e'.
 Proof.
   intros Q Q' H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E P P'.
-  exact (H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E (c1cof_trans _ _ _ Q P)
-    (c1cof_trans _ _ _ Q' P')).
+  exact (H phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E (c1sim_cof _ _ _ Q P)
+    (c1sim_cof _ _ _ Q' P')).
 Qed.
 
 (** At [cs1_nf], by NbeSemS1indNf.v's [s1v_stage_nf], the normal form
-    moved to the scrutinees along their cofinality. *)
+    moved to the scrutinees along their cofinality and similarity. *)
 Lemma s1vrel_nf c c' t : crnf c t -> crnf c' t -> cs1stab c t -> cs1stab c' t -> s1vrel c c'.
 Proof.
-  intros N N' S S' phi Gamma C C' delta tau tau' rho rho' sigma HK _ Hs G G' E (Le & _) (Le' & _); cbv zeta.
-  assert (M : cmono (comp_shift sigma (ceval (tau 0) rho delta))) by apply creg_shift, creg_eval, G.
-  assert (M' : cmono (comp_shift sigma (ceval (tau' 0) rho' delta))) by apply creg_shift, creg_eval, G'.
+  intros N N' S S' phi Gamma C C' delta tau tau' rho rho' sigma HK _ Hs G G' E
+    (e & M & (Le & _) & Se) (e' & M' & (Le' & _) & Se'); cbv zeta.
   apply (s1v_stage_nf phi Gamma C C' HK delta tau tau' rho rho' Hs G G' E sigma t).
-  - exact (crnf_cle _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ Le) N).
-  - exact (crnf_cle _ _ _ (cmono_c0mono _ M') (cle1_c0le _ _ Le') N').
-  - exact (cs1stab_cle _ _ _ M Le S).
-  - exact (cs1stab_cle _ _ _ M' Le' S').
+  - exact (proj2 (crnf_sim _ _ _ Se) (crnf_cle _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ Le) N)).
+  - exact (proj2 (crnf_sim _ _ _ Se') (crnf_cle _ _ _ (cmono_c0mono _ M') (cle1_c0le _ _ Le') N')).
+  - exact (proj2 (cs1stab_sim _ _ _ Se) (cs1stab_cle _ _ _ M Le S)).
+  - exact (proj2 (cs1stab_sim _ _ _ Se') (cs1stab_cle _ _ _ M' Le' S')).
 Qed.
 
 (** * The induction *)
@@ -129,7 +142,7 @@ Proof.
   assert (TA : cteq A rho delta A rho delta) by exact (cteq_trans _ _ _ _ _ _ _ _ _ Te (cteq_sym _ _ _ _ _ _ Te)).
   apply (crefl A rho delta _ _ G TA (creg_eval _ _ _ G) (creg_eval _ _ _ G')); intros sigma.
   exact (Hr sigma phi Gamma C C' delta tau tau' rho rho' sigma HK KK Hs G G' E
-    (c1cof_comp_eq _ _ (comp_eq_refl _)) (c1cof_comp_eq _ _ (comp_eq_refl _))).
+    (c1sim_refl _ ltac:(apply creg_shift, creg_eval, G)) (c1sim_refl _ ltac:(apply creg_shift, creg_eval, G'))).
 Qed.
 
 (** Given the case [cs1_hcom], the [s1ind]s of a variable under two
