@@ -182,9 +182,15 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     at a stage where both scrutinees read stuck compositions, split:
     (d4c3d1) the context of the `s1ind` of a variable, semantic, with
     the motive weakened past it, the scrutinee and the branch at
-    `base` (`NbeS1indCtx.v`), landed; (d4c3d2) the branch at `loop`
-    and its endpoints there, from (d4c3d1) one dimension later, and
-    the substitutions of the instances related in the context;
+    `base` (`NbeS1indCtx.v`), landed; (d4c3d2) split: (d4c3d2a) from
+    a motive valid at every substitution of dimensions, the branch at
+    `loop` and its endpoints there, from (d4c3d1) one dimension later,
+    and the weakened motive's validity (`NbeS1indCtx.v`), with the
+    substitution at the base related in the context under `cs1env`
+    (`NbeS1indSub.v`), landed; (d4c3d2b) the substitution along the
+    tube related in the context at the stages of the line where the
+    composition's cofibration holds, since the tube is read only
+    there;
     (d4c3d3) the rule, by
     induction on `cs1`, the scrutinee taken as a variable so that the
     cases at `base`, `loop` and neutrals apply to tubes and bases, at

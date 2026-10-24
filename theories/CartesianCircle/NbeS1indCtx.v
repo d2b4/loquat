@@ -6,9 +6,11 @@
     From a semantic motive, at its level and one dimension later, the
     context is semantic, the motive weakened past its three entries is
     a semantic motive there, and the scrutinee and the branch at
-    [base] are semantic. The branch at [loop] and its endpoints, which
-    are read one dimension later, follow from these lemmas at the
-    shifted level.
+    [base] are semantic. From a motive valid at every substitution of
+    dimensions, the branch at [loop], read one dimension later, is
+    semantic by these lemmas at the shifted level, its endpoints are
+    the branch at [base], and the weakened motive is valid at every
+    substitution of dimensions too.
 
     Source: Written here, for the premises of C3's NbeSemS1indStage.v,
     NbeSemS1indLoop.v and NbeSemS1indNe.v at the instances of
@@ -20,14 +22,15 @@
     Dependencies: CartesianCircle.NbeS1indVar, CartesianCircle.NbeSemMotive,
     CartesianCircle.NbeSemS1, CartesianCircle.NbeSemPath,
     CartesianCircle.NbeSemVar, CartesianCircle.NbeValidSubst,
-    CartesianCircle.SubstLaws, Stdlib.
+    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemEquiv,
+    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export NbeS1indVar.
 From Loquat.CartesianCircle Require Import NbeSemMotive NbeSemS1 NbeSemPath NbeSemVar NbeValidSubst
-  SubstLaws.
+  NbeKanValidDsubst NbeSemEquiv SubstLaws ContextLaws.
 
 (** * The context *)
 
@@ -57,6 +60,20 @@ Qed.
 
 Lemma s1vbase_dsubst zeta C : ty_dsubst zeta (s1vbase C) = s1vbase (ty_dsubst zeta C).
 Proof. unfold s1vbase; rewrite ty_dsubst_subst1; reflexivity. Qed.
+
+Lemma s1vline_dsubst zeta C : ty_dsubst (dup zeta) (s1vline C) = s1vline (ty_dsubst zeta C).
+Proof.
+  unfold s1vline, ty_dshift; rewrite ty_dsubst_subst1, !ty_dsubst_comp, ty_dsubst_ren.
+  cbn [tm_dsubst dsubst]; do 2 f_equal; rewrite ty_dsubst_ren, ty_dsubst_comp; reflexivity.
+Qed.
+
+(** The context under a substitution of dimensions. *)
+Lemma s1vctx_dsubst zeta C Gamma :
+  dctx zeta (s1vctx C Gamma) = s1vctx (ty_dsubst zeta C) (dctx zeta Gamma).
+Proof.
+  unfold s1vctx; cbn [dctx map ty_dsubst tm_dsubst]; fold (dctx zeta Gamma).
+  rewrite s1vline_dsubst, s1vbase_dsubst; reflexivity.
+Qed.
 
 (** * Its premises *)
 
@@ -143,3 +160,66 @@ Proof.
 Qed.
 
 End Ctx.
+
+(** * The branch at [loop] *)
+
+Section Loop.
+
+Variables (phi : list cof) (Gamma : list ty) (C C' : ty).
+Hypotheses (HK : csv phi (TS1 :: Gamma) C C').
+
+Let HC : csem_ty_eq phi (TS1 :: Gamma) C C'.
+Proof. exact (csv_id _ _ _ _ HK). Qed.
+
+Let HCd : csem_ty_eq (cshift_ctx phi) (TS1 :: dshift_ctx Gamma) (ty_dshift C) (ty_dshift C').
+Proof. exact (csv_dshift _ _ _ _ HK). Qed.
+
+Let HCd2 : csem_ty_eq (cshift_ctx (cshift_ctx phi)) (TS1 :: dshift_ctx (dshift_ctx Gamma))
+  (ty_dshift (ty_dshift C)) (ty_dshift (ty_dshift C')).
+Proof. exact (csv_dshift _ _ _ _ (csv_dsubst dshift _ _ _ _ HK)). Qed.
+
+(** The branch at [loop], the path read at the bound dimension, in the
+    context shifted past it. *)
+Lemma s1v_loop :
+  csem_tm_eq (cshift_ctx phi) (dshift_ctx (s1vctx C Gamma)) (papp (var 1) (dvar 0)) (papp (var 1) (dvar 0))
+    (ty_subst1 (tloop (dvar 0)) (ty_dshift (ty_ren (up_ren (fun k => 3 + k)) C))).
+Proof.
+  pose proof (s1v_ctx _ _ _ _ HCd HCd2) as G.
+  rewrite <- dctx_dshift, s1vctx_dsubst in *.
+  pose proof (csem_var _ _ 1 _ G (in_there _ _ _ _ (in_here _ _))) as V; cbn [ty_ren tm_ren] in V.
+  apply (csem_papp _ _ _ _ _ _ _ (dvar 0) (dvar 0)) in V; [| apply Entailment.E_refl].
+  replace (ty_subst1 (tloop (dvar 0)) (ty_dshift (ty_ren (up_ren (fun k => 3 + k)) C)))
+    with (ty_dsubst1 (dvar 0) (ty_ren S (ty_ren S (s1vline (ty_dshift C))))); [exact V |].
+  rewrite <- !ty_ren_dsubst1, s1vline_end, !ty_ren_subst1, !ty_ren_comp.
+  unfold ty_dshift; rewrite ty_dsubst_ren; cbn [tm_ren].
+  f_equal; apply ty_ren_ext; intros [| n]; reflexivity.
+Qed.
+
+(** Its endpoints are the branch at [base], by [E_loop]. *)
+Lemma s1v_loop_end b :
+  csem_tm_eq phi (s1vctx C Gamma) (tm_dsubst1 (dend b) (papp (var 1) (dvar 0))) (var 2)
+    (ty_subst1 tbase (ty_ren (up_ren (fun k => 3 + k)) C)).
+Proof.
+  pose proof (s1v_ctx _ _ _ _ HC HCd) as G.
+  pose proof (csem_var _ _ 1 _ G (in_there _ _ _ _ (in_here _ _))) as V; cbn [ty_ren tm_ren] in V.
+  apply (csem_papp_end b) in V; cbn [tm_dsubst1 tm_dsubst dsubst].
+  replace (tend b (var 2) (var 2)) with (var 2) in V by (destruct b; reflexivity).
+  refine (csem_tm_conv _ _ _ _ _ _ V _).
+  rewrite <- !ty_ren_dsubst1, s1vline_end, !ty_ren_subst1, !ty_ren_comp; cbn [tm_ren].
+  rewrite (ty_ren_ext _ (fun n => up_ren S (up_ren S (up_ren S n))) (up_ren (fun k => 3 + k)))
+    by (intros [| n]; reflexivity).
+  apply (csem_ty_subst1_eq _ _ TS1); [exact (csem_ty_wf_l _ _ _ _ (s1v_motive _ _ _ _ HC HCd)) |].
+  apply csem_loop_end; [exact G |].
+  destruct b; [apply Entailment.E_or_r, Entailment.E_refl | apply Entailment.E_or_l, Entailment.E_refl].
+Qed.
+
+(** The weakened motive, valid at every substitution of dimensions. *)
+Lemma s1v_csv :
+  csv phi (TS1 :: s1vctx C Gamma) (ty_ren (up_ren (fun k => 3 + k)) C) (ty_ren (up_ren (fun k => 3 + k)) C').
+Proof.
+  intros zeta; change (dctx zeta (TS1 :: s1vctx C Gamma)) with (TS1 :: dctx zeta (s1vctx C Gamma)).
+  rewrite s1vctx_dsubst, !ty_dsubst_ren.
+  exact (s1v_motive _ _ _ _ (HK zeta) (csv_dshift _ _ _ _ (csv_dsubst zeta _ _ _ _ HK))).
+Qed.
+
+End Loop.

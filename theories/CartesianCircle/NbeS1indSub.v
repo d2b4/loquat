@@ -1,0 +1,131 @@
+(** The substitution of C3's [s1ind] of a variable (NbeS1indVar.v's
+    [s1sub]) at the base of a stuck composition in the circle, related
+    in the context of [s1var] (NbeS1indCtx.v's [s1vctx]) under the
+    environment of [s1ind_comt] (NbeHcomS1ind.v's [cs1env]), at the
+    base's stage [dvar]: the rest by NbeS1indVar.v's [s1var_rest_sub],
+    the branch at [base] and the branch at [loop], as a path, by
+    their semantic judgments read past the four entries of [cs1env],
+    and the variable, the base, by the circle's relation [cs1] at two
+    stuck compositions.
+
+    Source: Written here, for the premises of C3's NbeSemS1indStage.v,
+    NbeSemS1indLoop.v and NbeSemS1indNe.v at the instances of
+    NbeS1indVar.v, after Sterling and Angiuli, arXiv 2101.11479v2,
+    Fig. 11 (p. 21).
+
+    System: CartesianCircle. Layer: algorithms.
+    Dependencies: CartesianCircle.NbeS1indCtx, CartesianCircle.NbeS1Agree,
+    CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
+    CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianCircle Require Export NbeS1indCtx.
+From Loquat.CartesianCircle Require Import NbeS1Agree NbePerShift NbePerShiftGlue NbeSemPath SubstLaws
+  ContextLaws.
+
+(** * Past the entries of [cs1env] *)
+
+(** A relation at a type under a substitution, read past four entries
+    of an environment and along a substitution of dimensions. *)
+Lemma cper_cs1env_rest B tau0 zeta Q E E' c c' : cereg Q -> seq (dcomp E zeta) E' ->
+  cper (ty_subst tau0 B) (fun k => Q (4 + k)) E' c c' ->
+  cper (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta (tau0 k))) (ty_dsubst zeta B)) Q E c c'.
+Proof.
+  intros G Qs P.
+  replace (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst zeta (tau0 k))) (ty_dsubst zeta B))
+    with (ty_ren (fun j => 4 + j) (ty_dsubst zeta (ty_subst tau0 B)))
+    by (rewrite ty_dsubst_subst, ty_ren_subst; reflexivity).
+  apply (proj2 (cper_ty_ren _ _ _ _ _ _ G)).
+  apply (proj2 (cper_ty_dsubst_seq _ _ _ _ _ _ _ (fun k => G (4 + k)) Qs)), P.
+Qed.
+
+(** * At the base *)
+
+Section Base.
+
+Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
+Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
+  (E : csub_per Gamma delta tau rho tau' rho').
+Variables (C : ty) (b b' l l' : tm).
+Hypotheses (Hb : csem_tm_eq phi Gamma b b' (s1vbase C))
+  (Hp : csem_tm_eq phi Gamma (plam l) (plam l') (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) b b)).
+Variables (X X' : comp) (r r' : dim) (a a' : cof).
+Hypotheses (RX : creg X) (RX' : creg X') (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+
+(** The stage of the scrutinee, and the base and the branches of
+    [cs1env]. *)
+Local Notation d := (dcomp sigma delta).
+Local Notation wb := (comp_shift sigma (ceval (tm_subst tau b) rho delta)).
+Local Notation wb' := (comp_shift sigma (ceval (tm_subst tau' b') rho' delta)).
+Local Notation wl := (comp_shift sigma (ceval (tm_subst tau (plam l)) rho delta)).
+Local Notation wl' := (comp_shift sigma (ceval (tm_subst tau' (plam l')) rho' delta)).
+Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
+Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+
+Let Rb : creg wb. Proof. apply creg_shift, creg_eval, G. Qed.
+Let Rb' : creg wb'. Proof. apply creg_shift, creg_eval, G'. Qed.
+Let Rl : creg wl. Proof. apply creg_shift, creg_eval, G. Qed.
+Let Rl' : creg wl'. Proof. apply creg_shift, creg_eval, G'. Qed.
+Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
+Let E1' : cereg env'. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G'. Qed.
+
+(** The substitution at the base, related in the context of [s1var]. *)
+Theorem s1v_sub_base :
+  csub_per (s1vctx (ty_dsubst d C) (dctx d Gamma)) dvar (s1sub (var 0) d tau) env (s1sub (var 0) d tau') env'.
+Proof.
+  split; [split; [split |] |].
+  - exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl').
+  - cbn [stl s1sub scons].
+    apply (cper_l_ccof _ _ _ wb); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 2 _ _ E1) |].
+    apply (cper_r_ccof _ _ _ _ wb'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 2 _ _ E1') |].
+    rewrite <- s1vbase_dsubst.
+    change (stl (stl (stl (s1sub (var 0) d tau)))) with (fun k => tm_ren (fun j => 4 + j) (tm_dsubst d (tau k))).
+    apply (cper_cs1env_rest _ _ _ _ _ d _ _ E1 (dcomp_id_l d)).
+    exact (cper_shift _ _ _ _ _ sigma G (proj2 Hb _ _ _ _ _ Hs G G' E)).
+  - cbn [stl s1sub scons].
+    apply (cper_l_ccof _ _ _ wl); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 3 _ _ E1) |].
+    apply (cper_r_ccof _ _ _ _ wl'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 3 _ _ E1') |].
+    pose proof (cper_shift _ _ _ _ _ sigma G (proj2 Hp _ _ _ _ _ Hs G G' E)) as P.
+    cbn [ty_subst tm_subst] in P |- *.
+    assert (EqL : ty_subst (dlift (stl (stl (s1sub (var 0) d tau)))) (s1vline (ty_dsubst d C)) =
+      ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst (dup d) (dlift tau k)))
+        (ty_dsubst (dup d) (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))).
+    { rewrite <- s1vline_dsubst, s1vline_subst; unfold ty_subst1.
+      rewrite !ty_dsubst_subst, !ty_subst_comp; apply ty_subst_ext; intros [| k]; [reflexivity |].
+      unfold dlift, stl, s1sub, scons, s1line_rest, tm_dshift; cbn [tm_dsubst tm_subst].
+      rewrite tm_dsubst_ren, !tm_dsubst_comp; reflexivity. }
+    rewrite EqL; cbn [stl s1sub scons].
+    destruct P as (Rc & Rc' & P1 & P2 & P3 & P4 & P5).
+    assert (Q1 : forall s r0, seq (dcomp (dscons r0 (dcomp s dvar)) (dup d)) (dscons r0 (dcomp s d))).
+    { intros s r0 [| n]; [reflexivity |].
+      unfold dcomp, dup; cbn [dscons]; rewrite dsubst_comp; destruct (d n); reflexivity. }
+    assert (Q0 : forall e, seq (dcomp (dscons e dvar) (dup d)) (dscons e d)).
+    { intros e [| n]; [reflexivity |].
+      unfold dcomp, dup; cbn [dscons]; destruct (dsubst sigma (delta n)); reflexivity. }
+    (* The endpoints, the branch at [base] read past [cs1env]. *)
+    assert (Eb : forall e c,
+      cper (ty_subst (dlift tau) (ty_subst1 (tloop (dvar 0)) (ty_dshift C))) (cenv_shift sigma rho) (dscons e d)
+        c (ceval (tm_subst tau b) (cenv_shift sigma rho) d) ->
+      cper (ty_subst (fun k => tm_ren (fun j => 4 + j) (tm_dsubst (dup d) (dlift tau k)))
+        (ty_dsubst (dup d) (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))) env (dscons e dvar) c (ceval (var 2) env dvar)).
+    { intros e c Pe.
+      apply (cper_r_ccof _ _ _ _ wb); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 2 _ _ E1) |].
+      apply (cper_cs1env_rest _ _ _ _ _ (dscons e d) _ _ E1 (Q0 e)).
+      refine (cper_r_eq _ _ _ _ _ _ (cereg_shift _ _ G) Rb _ Pe).
+      apply comp_eq_sym, comp_eq_eval_shift, G. }
+    split; [exact Rc | split; [exact Rc' |]].
+    split; [intros s r0; apply (cper_cs1env_rest _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) (Q1 s r0)), P1 |].
+    split; [apply Eb, P2 | split; [apply Eb, P3 | split; [apply Eb, P4 | apply Eb, P5]]].
+  - cbn [s1sub scons ty_subst].
+    pose proof (proj2 (creg_tube_base _ RX)) as RB. pose proof (proj2 (creg_tube_base _ RX')) as RB'.
+    apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
+    apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
+    split; [exact RB | split; [exact RB' |]].
+    exact (proj1 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')))).
+Qed.
+
+End Base.
