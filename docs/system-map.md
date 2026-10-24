@@ -698,3 +698,39 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `NbePer.v` has 497 lines (guideline 250), 126 more than C2's,
+  which it otherwise follows: its section "The circle at one stage"
+  (`crnf`, `chcom`, `chtube`, `chbase`, `s1nf`, `s1canon`, `s1act`,
+  `cs1stab`, `s1coh`, `s1stuck`, `cs1`; 86 lines) and the header's
+  departures for the circle are a subject of their own, which
+  `NbeS1Laws.v`, `NbeS1Order.v`, `NbeSimS1.v` and `NbeGlueS1.v` read.
+  Fixing it leaves `NbePer.v` C2's file but for the circle's clauses of
+  `cper` and `cteq`, so that the comparison with C2's file, and C4's
+  Dec, which copies C3's files, start from the smaller diff. The fix,
+  one batch: move that section and the departures to a new
+  `NbePerS1.v`, which `NbePer.v` imports and exports, with its ledger
+  row; no statement changes.
+- C3's `NbeKanS1Read.v` has 401 lines (guideline 250) and four
+  subjects: the cofinal order both ways (`c0cof`, `c1cof`,
+  `cs1_move`), laws of stages that hold in every cubical row
+  (`seq_trans`, `seq_dcomp_id`, `dsubst_dcomp2`, and
+  `sat_csubst_dcomp` for satisfaction), the readings of one
+  composition, and its coherence (`c0cof_shift2` to `s1_coh`, 140
+  lines). `seq_trans` belongs beside `seq_refl` and `seq_sym` in
+  `CartesianInterval/Stages.v`. Fixing it before part (d4c3) of C3's
+  Dec, which reads the coherence, keeps that part's imports right
+  the first time. The fix, one batch: move the four laws to
+  `CartesianInterval/Stages.v` and `CartesianInterval/Semantics.v`
+  (after a grep of every cubical row for a local copy) and the
+  coherence to a new `NbeKanS1Coh.v` that `NbeKanS1.v` imports, with
+  its ledger row; no statement changes.
+- C3's `NbeGlueS1.v` has 358 lines (guideline 250): its first three
+  sections (readings at pointwise equal stages, neutrals at the
+  circle, agreement at one stage: `creg_rle` to `cs1_hcom_inv`, 110
+  lines) are laws of `cs1` and of agreement that `NbeKanS1Read.v` also
+  reads, apart from the four laws at the circle (`crefl_s1`,
+  `cglue_s1`, `cdef_s1`, `crb_s1`) that the file is for, as each
+  sibling `NbeGlue*.v` is for one type former. The fix, one batch:
+  move them to a new `NbeS1Agree.v` that `NbeGlueS1.v` imports and
+  exports, with its ledger row; no statement changes.
