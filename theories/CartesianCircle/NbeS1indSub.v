@@ -5,8 +5,12 @@
     base's stage [dvar]: the rest by NbeS1indVar.v's [s1var_rest_sub],
     the branch at [base] and the branch at [loop], as a path, by
     their semantic judgments read past the four entries of [cs1env],
-    and the variable, the base, by the circle's relation [cs1] at two
-    stuck compositions. The substitution along the tube is related at
+    and the variable, the base, by the clauses of [cs1] between the
+    scrutinee, a stuck composition, and the other side given by its
+    tube, base and cofibration (NbeFillS1.v's [s1parts]), which two
+    stuck compositions related by [cs1] give, as does a stuck
+    composition at a later stage against its own shifted tube and
+    base. The substitution along the tube is related at
     the stages of the line where the composition's cofibration holds,
     the only ones at which the tube is read; there, at the source, it
     is related to the substitution at the base.
@@ -17,9 +21,9 @@
     Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indCtx, CartesianCircle.NbeS1Agree,
-    CartesianCircle.NbeFillS1, CartesianCircle.NbePerShift,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeValidSubst,
+    Dependencies: CartesianCircle.NbeS1indCtx, CartesianCircle.NbeFillS1,
+    CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbeValidSubst,
     CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
     CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
 
@@ -28,7 +32,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeS1indCtx.
-From Loquat.CartesianCircle Require Import NbeS1Agree NbeFillS1 NbePerShift NbePerShiftGlue NbeSemPath
+From Loquat.CartesianCircle Require Import NbeFillS1 NbePerShift NbePerShiftGlue NbeSemPath
   NbeValidSubst SubstLaws ContextLaws.
 
 (** * Past the entries of [cs1env] *)
@@ -57,11 +61,10 @@ Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
 Variables (C : ty) (b b' l l' : tm).
 Hypotheses (Hb : csem_tm_eq phi Gamma b b' (s1vbase C))
   (Hp : csem_tm_eq phi Gamma (plam l) (plam l') (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) b b)).
-Variables (X X' : comp) (r r' : dim) (a a' : cof).
-Hypotheses (RX : creg X) (RX' : creg X') (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
-
-Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
-Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
+(** The scrutinee [X], and the other side by its tube [T'], base [B']
+    and cofibration [a'], as in NbeS1indLine.v. *)
+Variables (X T' B' : comp) (r : dim) (a a' : cof).
+Hypotheses (RX : creg X) (RT' : creg T') (RB' : creg B') (PS : s1parts X r a T' B' a').
 
 (** The stage of the scrutinee, and the base and the branches of
     [cs1env]. *)
@@ -71,14 +74,14 @@ Local Notation wb' := (comp_shift sigma (ceval (tm_subst tau' b') rho' delta)).
 Local Notation wl := (comp_shift sigma (ceval (tm_subst tau (plam l)) rho delta)).
 Local Notation wl' := (comp_shift sigma (ceval (tm_subst tau' (plam l')) rho' delta)).
 Local Notation env := (cs1env X wb wl (cenv_shift sigma rho)).
-Local Notation env' := (cs1env X' wb' wl' (cenv_shift sigma rho')).
+Local Notation env' := (cs1envp T' B' wb' wl' (cenv_shift sigma rho')).
 
 Let Rb : creg wb. Proof. apply creg_shift, creg_eval, G. Qed.
 Let Rb' : creg wb'. Proof. apply creg_shift, creg_eval, G'. Qed.
 Let Rl : creg wl. Proof. apply creg_shift, creg_eval, G. Qed.
 Let Rl' : creg wl'. Proof. apply creg_shift, creg_eval, G'. Qed.
 Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
-Let E1' : cereg env'. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G'. Qed.
+Let E1' : cereg env'. Proof. apply cereg_cs1envp; try assumption; apply cereg_shift, G'. Qed.
 
 (** The substitution at the base, related in the context of [s1var]. *)
 Theorem s1v_sub_base :
@@ -129,9 +132,9 @@ Proof.
   - cbn [s1sub scons ty_subst].
     pose proof (proj2 (creg_tube_base _ RX)) as RB.
     apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
-    apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
+    apply (cper_r_ccof _ _ _ _ B'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
     split; [exact RB | split; [exact RB' |]].
-    exact (proj1 (proj2 (proj2 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')))).
+    exact (proj1 (proj2 (proj2 PS))).
 Qed.
 
 (** The substitution along the tube, at the stages of the line where

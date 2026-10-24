@@ -251,7 +251,12 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     of `s1ind_comt` there related to the shift of that at the
     scrutinee's stage (`NbeS1indStuck.v`'s `s1v_com_stuck`), landed; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
-    `crefl`;
+    `crefl`, split: (d4c3d3b4a) the substitutions of `s1var` at the
+    base, along the tube and at the source with the other side's
+    scrutinee given by its tube, base and cofibration
+    (`NbeS1indSub.v`), as the decision of 2026-10-23 states the
+    evaluations, for the stuck stages' premises, landed; (d4c3d3b4b)
+    the induction;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma
