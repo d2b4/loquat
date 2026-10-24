@@ -6,7 +6,8 @@
     the scrutinee's by the clauses of [cs1] ([s1parts], which two
     scrutinees related by [cs1] give, as does a scrutinee related to
     itself, against its own shifted tube and base, at a later stage
-    where it is stuck again: [s1parts_stuck]), the fillers are related
+    where it is stuck again: [s1parts_stuck]; the clauses move along
+    [csim] on the scrutinee: [s1parts_sim]), the fillers are related
     at every stage of the line, to the tube where the cofibration
     holds, and to the base at the source.
 
@@ -105,6 +106,16 @@ Proof.
   - intros sigma.
     refine (cs1_comp_eq _ _ _ _ (comp_eq_refl _) _ (K _ _ (s1coh_hbase _ _ _ _ s sigma Q Ha))).
     apply comp_eq_sym, comp_eq_shift_comp, Ru.
+Qed.
+
+(** The clauses move along [csim] on the scrutinee. *)
+Lemma s1parts_sim X Y r a T' B' a' : csim X Y -> s1parts X r a T' B' a' -> s1parts Y r a T' B' a'.
+Proof.
+  intros S (Ea & Ht & Hb & Htb); destruct (csim_tube_base _ _ S) as (St & Sb).
+  split; [exact Ea | split; [| split]].
+  - intros sigma z Hs; exact (cs1_sim_r _ _ (Ht _ _ Hs) _ _ (csim_shift _ _ _ St) (csim_refl _)).
+  - intros sigma; exact (cs1_sim_r _ _ (Hb _) _ _ (csim_shift _ _ _ Sb) (csim_refl _)).
+  - intros sigma Hs; exact (cs1_sim_r _ _ (Htb _ Hs) _ _ (csim_shift _ _ _ St) (csim_shift _ _ _ Sb)).
 Qed.
 
 (** * The filler *)

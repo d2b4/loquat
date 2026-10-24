@@ -247,7 +247,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeHcomS1ind.v`), and `s1parts` between the shifted scrutinee and
     the scrutinee's shifted tube and base (`NbeFillS1.v`'s
     `s1parts_stuck`), landed; (d4c3d3b3c4b) the stuck stages' relation,
-    by `s1v_com` at the stuck stage with those parts; (d4c3d3b4) the induction on `cs1`, with
+    by `s1v_com` at the stuck stage with those parts, the evaluation
+    of `s1ind_comt` there related to the shift of that at the
+    scrutinee's stage (`NbeS1indStuck.v`'s `s1v_com_stuck`), landed; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
     `crefl`;
     (d4c3e) the semantic rules of `s1ind`, congruence by
