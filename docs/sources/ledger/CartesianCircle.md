@@ -122,7 +122,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeGlueBool.v` | written | C2's `NbeGlueBool.v` |
 | `CartesianCircle/NbeNePair.v` | written | C2's `NbeNePair.v` |
 | `CartesianCircle/NbeGlueSigma.v` | written | C2's `NbeGlueSigma.v` |
-| `CartesianCircle/NbeGlueS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and C2's `NbeGlueBool.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeS1Agree.v` | written | C3's `NbePerS1.v`, its `cs1`; moved from `NbeGlueS1.v` |
+| `CartesianCircle/NbeGlueS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeS1Agree.v`; C2's `NbeGlueBool.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/NbeNeApp.v` | written | C2's `NbeNeApp.v` |
 | `CartesianCircle/NbeGluePi.v` | written | C2's `NbeGluePi.v` |
 | `CartesianCircle/NbeNePath.v` | written | C2's `NbeNePath.v` |

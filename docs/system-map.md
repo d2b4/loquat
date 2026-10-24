@@ -698,13 +698,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeGlueS1.v` has 358 lines (guideline 250): its first three
-  sections (readings at pointwise equal stages, neutrals at the
-  circle, agreement at one stage: `creg_rle` to `cs1_hcom_inv`, 110
-  lines) are laws of `cs1` and of agreement that `NbeKanS1Read.v` also
-  reads, apart from the four laws at the circle (`crefl_s1`,
-  `cglue_s1`, `cdef_s1`, `crb_s1`) that the file is for, as each
-  sibling `NbeGlue*.v` is for one type former. The fix, one batch:
-  move them to a new `NbeS1Agree.v` that `NbeGlueS1.v` imports and
-  exports, with its ledger row; no statement changes.
