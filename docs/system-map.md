@@ -720,12 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeS1indCtx.v` (part (d4c3d1)) states two laws of the semantic
-  judgments away from their file: `csem_ty_subst1_eq`, a family at
-  semantically equal terms, and `csem_subst_cons`, a substitution
-  extended by a term, which generalises `NbeValidSubst.v`'s
-  `csem_subst_one`. Fixing it keeps the laws of `csem_subst` in one
-  file, where (d4c3d2) and the rules of (d4c3d3) will look for them.
-  The fix, one batch: move both to `NbeValidSubst.v`, beside
-  `csem_subst_one`; no statement changes.

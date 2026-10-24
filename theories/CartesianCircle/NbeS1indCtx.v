@@ -29,26 +29,6 @@ From Loquat.CartesianCircle Require Export NbeS1indVar.
 From Loquat.CartesianCircle Require Import NbeSemMotive NbeSemS1 NbeSemPath NbeSemVar NbeValidSubst
   SubstLaws.
 
-(** * Two laws of the semantic judgments *)
-
-(** A semantic family at semantically equal terms. *)
-Lemma csem_ty_subst1_eq phi Gamma A C C' u u' : csem_ty_eq phi (A :: Gamma) C C' ->
-  csem_tm_eq phi Gamma u u' A -> csem_ty_eq phi Gamma (ty_subst1 u C) (ty_subst1 u' C').
-Proof.
-  intros HC Hu; split; [exact (proj1 (proj1 Hu)) |]; intros delta tau rho tau' rho' Hs G G' E.
-  rewrite !ty_subst_subst1, !ty_subst1_up.
-  exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ _ HC Hs G G' E (proj2 Hu _ _ _ _ _ Hs G G' E)).
-Qed.
-
-(** A semantic substitution extended by a semantic term. *)
-Lemma csem_subst_cons phi Gamma sigma Delta A u : csem_subst phi Gamma sigma Delta ->
-  csem_has_ty phi Gamma u (ty_subst sigma A) -> csem_subst phi Gamma (scons u sigma) (A :: Delta).
-Proof.
-  intros (HG & H) Hu; split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' E.
-  split; [exact (H _ _ _ _ _ Hs G G' E) |].
-  pose proof (proj2 Hu _ _ _ _ _ Hs G G' E) as P; rewrite ty_subst_comp in P; exact P.
-Qed.
-
 (** * The context *)
 
 (** The motive at [base]; the motive at [loop] at the bound dimension,

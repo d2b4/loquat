@@ -26,7 +26,8 @@ Source: Written here, following C2's NbeValidSubst.v (CartesianGlue),
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemForm,
-    CartesianCircle.ComGlueLaws, CartesianCircle.ContextLaws,
+    CartesianCircle.NbeSemMotive, CartesianCircle.ComGlueLaws,
+    CartesianCircle.ContextLaws,
     CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws,
     CartesianInterval.Stability, CartesianInterval.Syntax, Stdlib.
@@ -37,7 +38,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianInterval Require Syntax InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeKanValidDsubst.
-From Loquat.CartesianCircle Require Import NbeSemForm ComGlueLaws ContextLaws SubstLaws SyntaxLaws.
+From Loquat.CartesianCircle Require Import NbeSemForm NbeSemMotive ComGlueLaws ContextLaws SubstLaws SyntaxLaws.
 Import ListNotations.
 
 (** * Semantic substitutions *)
@@ -196,6 +197,26 @@ Lemma csem_subst_one phi Gamma A u : csem_has_ty phi Gamma u A ->
 Proof.
   intros ((HG & _) & H); split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' E.
   split; [exact E | exact (H _ _ _ _ _ Hs G G' E)].
+Qed.
+
+(** ** A family at equal terms, and a substitution extended by a term *)
+
+(** A semantic family at semantically equal terms. *)
+Lemma csem_ty_subst1_eq phi Gamma A C C' u u' : csem_ty_eq phi (A :: Gamma) C C' ->
+  csem_tm_eq phi Gamma u u' A -> csem_ty_eq phi Gamma (ty_subst1 u C) (ty_subst1 u' C').
+Proof.
+  intros HC Hu; split; [exact (proj1 (proj1 Hu)) |]; intros delta tau rho tau' rho' Hs G G' E.
+  rewrite !ty_subst_subst1, !ty_subst1_up.
+  exact (csem_motive_scons _ _ _ _ _ _ _ _ _ _ _ _ HC Hs G G' E (proj2 Hu _ _ _ _ _ Hs G G' E)).
+Qed.
+
+(** A semantic substitution extended by a semantic term. *)
+Lemma csem_subst_cons phi Gamma sigma Delta A u : csem_subst phi Gamma sigma Delta ->
+  csem_has_ty phi Gamma u (ty_subst sigma A) -> csem_subst phi Gamma (scons u sigma) (A :: Delta).
+Proof.
+  intros (HG & H) Hu; split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' E.
+  split; [exact (H _ _ _ _ _ Hs G G' E) |].
+  pose proof (proj2 Hu _ _ _ _ _ Hs G G' E) as P; rewrite ty_subst_comp in P; exact P.
 Qed.
 
 (** ** Weakening *)
