@@ -236,3 +236,4 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemS1indNf.v` | written | C3's `NbeSemIf.v`, its congruence by `crefl`'s disjunct, with `NbeSemS1indStage.v`, `NbeSemS1indLoop.v`, `NbeSemS1indNe.v` and `NbeS1indCtx.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/NbeS1indCom.v` | written | C3's `NbeS1indLine.v`'s `s1line_kan` and `s1line_teq`, `NbeS1indVar.v`'s instances of `s1var`, `NbeFillS1.v`'s `fill_s1` and `fill_s1_tube`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/NbeS1indComEnd.v` | written | C3's `NbeS1indCom.v`'s `s1v_com`, `NbeFillS1End.v`'s `fill_s1_end`, `NbeSemMotive.v`'s `csub_per_wk_l`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/NbeS1indGlue.v` | written | C3's `NbeNeS1ind.v`'s `cper_s1ind_base`, `NbeHcomS1ind.v`'s `rcof_s1ind_hcom`, `NbeReify.v`'s `cglue`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |

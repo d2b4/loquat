@@ -216,7 +216,14 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     to the motive at the scrutinee by `NbeFillS1End.v`, for
     scrutinees read from terms (`NbeS1indComEnd.v`), landed; (d4c3d3b3) the `s1ind`s glued to those
     compositions at the later stages, by the cases of `s1coh` and
-    `s1stuck`; (d4c3d3b4) the induction on `cs1`, with
+    `s1stuck`, split: (d4c3d3b3a) the gluing by `cglue`, from the
+    `s1ind`'s relation to the composition at the stages along a
+    trivial direction or where the cofibration holds, and that of the
+    evaluation of `s1ind_comt` it reads at the other stages
+    (`NbeS1indGlue.v`), landed; (d4c3d3b3b) the first two kinds of
+    stage, by the line's Kan laws at that stage and the `s1ind`s of the
+    pairs of `s1coh_diag` and `s1coh_tube`; (d4c3d3b3c) the stuck
+    stages, by those of `s1coh_htube` and `s1coh_hbase`; (d4c3d3b4) the induction on `cs1`, with
     `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
     `crefl`;
     (d4c3e) the semantic rules of `s1ind`, congruence by
