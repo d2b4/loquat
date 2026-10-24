@@ -22,6 +22,10 @@ work by others, and each file's header credits the work it follows.
   gap in the map, following `docs/process/selecting-work.md`.
 - To build or check: `make`, then `make verify`. If `make` fails with a
   missing `rocq`, run `make setup` first (it creates `./_opam`).
+- To learn a system's API or a lemma's statement, or to find a lemma by
+  its type: the `rocq-search` skill (`.claude/skills/rocq-search/SKILL.md`)
+  runs Rocq's `Search`, `About` and `Locate` over every built module. Use
+  it before reading `theories/` with grep, sed or cat.
 - To add a system or a proof: read `docs/standards/README.md` (the
   rules) and `docs/process/writing-workflow.md` (the steps), then the
   file headers in the system's directory.
