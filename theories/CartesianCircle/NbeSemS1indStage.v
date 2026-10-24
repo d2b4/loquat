@@ -100,6 +100,24 @@ Proof.
   exact (cper_trans TS1 _ _ TS1 (cenv_shift sigma rho) (dcomp sigma delta) _ _ _ I Hb0 Hy).
 Qed.
 
+(** Where the scrutinee reads [base] from the stage [σ] on, the
+    branches at [base] are related there at the motive's instance at
+    the scrutinee. *)
+Lemma s1ind_base_at sigma : (forall s, crnf (comp_shift s (comp_shift sigma X)) tbase) ->
+  cper A (cenv_shift sigma rho) (dcomp sigma delta)
+    (comp_shift sigma (ceval (tm_subst tau b) rho delta))
+    (comp_shift sigma (ceval (tm_subst tau' b') rho' delta)).
+Proof.
+  intros Hc.
+  destruct (s1ind_prem_at sigma) as (Hs1 & G1 & G1' & E1 & _).
+  pose proof (proj2 Hb _ _ _ _ _ Hs1 G1 G1' E1) as Hd.
+  rewrite ty_subst_subst1, ty_subst1_up in Hd; cbn [tm_subst] in Hd.
+  apply (cper_teq _ _ _ _ _ _ _ _ (s1ind_motive_base sigma Hc)) in Hd.
+  refine (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) _ _
+            (creg_shift _ _ (creg_eval _ _ _ G)) (creg_shift _ _ (creg_eval _ _ _ G')) Hd);
+    apply comp_eq_sym, comp_eq_eval_shift; assumption.
+Qed.
+
 (** Where both scrutinees read [base] from the stage [σ] on, each
     [s1ind] is related to its branch at [base], and the branches are
     related. *)
@@ -109,17 +127,9 @@ Lemma s1ind_stage_base sigma :
   cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c) (comp_shift sigma c').
 Proof.
   intros Hc Hc'.
-  destruct (s1ind_prem_at sigma) as (Hs1 & G1 & G1' & E1 & E1l).
+  destruct (s1ind_prem_at sigma) as (_ & G1 & _).
   destruct (s1ind_scrut_at sigma) as (_ & TA).
-  pose proof (proj2 Hb _ _ _ _ _ Hs1 G1 G1' E1) as Hd.
-  rewrite ty_subst_subst1, ty_subst1_up in Hd; cbn [tm_subst] in Hd.
-  apply (cper_teq _ _ _ _ _ _ _ _ (s1ind_motive_base sigma Hc)) in Hd.
-  assert (Hd1 : cper A (cenv_shift sigma rho) (dcomp sigma delta)
-                  (comp_shift sigma (ceval (tm_subst tau b) rho delta))
-                  (comp_shift sigma (ceval (tm_subst tau' b') rho' delta))).
-  { refine (cper_ext _ _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) (seq_refl _) _ _
-              (creg_shift _ _ (creg_eval _ _ _ G)) (creg_shift _ _ (creg_eval _ _ _ G')) Hd);
-      apply comp_eq_sym, comp_eq_eval_shift; assumption. }
+  pose proof (s1ind_base_at sigma Hc) as Hd1.
   pose proof (cper_s1ind_shift_base _ _ _ (ty_subst (up tau) C) _ (tm_subst (dlift tau) l) _ _ _
     sigma G1 TA G Hc (cper_refl _ _ _ _ _ _ _ _ TA Hd1)) as L.
   pose proof (cper_s1ind_shift_base _ _ _ (ty_subst (up tau') C') _ (tm_subst (dlift tau') l') _ _ _

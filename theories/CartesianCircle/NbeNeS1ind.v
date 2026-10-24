@@ -2,7 +2,10 @@
     [base] or a normal form that selects no branch: at [base], [s1ind]
     reads, up to the fuel, what its branch at [base] reads, and so is
     related to that branch where the scrutinee reads [base] at every
-    later stage; at another normal form, it reads the neutral [s1ind]
+    later stage; at [loop] at a variable, it reads its branch at [loop]
+    applied there, and so is related to what it is related to at each
+    later stage, as it reads [loop] or [base] there; at another normal
+    form, it reads the neutral [s1ind]
     of the readbacks of its motive and branches, reflected at the motive
     under the scrutinee.
 
@@ -108,6 +111,59 @@ Proof.
   - intros s; apply (crnf_comp_eq _ _ _ (comp_eq_shift s _ _ (E x))), Hb.
   - exact (cper_ext _ _ _ _ _ _ _ _ _ GA GA (ceenv_refl _) (seq_refl _) (E _) (E _)
              (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) Hd).
+Qed.
+
+(** * A scrutinee reading [loop] *)
+
+(** From a fuel at which the scrutinee reads [loop] at [k], [s1ind]
+    reads its branch at [loop] applied at [k]. *)
+Lemma ceval_s1ind_loop C b l x rho delta sigma k : cereg rho ->
+  crnf (comp_shift sigma (ceval x rho delta)) (tloop (dvar k)) ->
+  exists m0, forall n, m0 <= n ->
+    ceval (s1ind C b l x) rho delta (S (S n)) sigma
+    = vpapp n (eval (S n) (plam l) (cat rho (S (S n))) delta (dcomp dvar sigma)) (dvar k).
+Proof.
+  intros G H; destruct (crnf_eval_pred _ _ _ _ _ G H) as (m0 & E); exists m0; intros n Hn.
+  unfold ceval; rewrite eval_s1ind; apply vs1ind_loop, E, Hn.
+Qed.
+
+Lemma rcof_s1ind_loop C b l x rho delta sigma k : cereg rho ->
+  crnf (comp_shift sigma (ceval x rho delta)) (tloop (dvar k)) ->
+  rcof (fun m => ceval (s1ind C b l x) rho delta m sigma)
+    (fun m => cpapp (comp_shift sigma (ceval (plam l) rho delta)) (dvar k) m dvar).
+Proof.
+  intros G H; destruct (ceval_s1ind_loop C b l x rho delta sigma k G H) as (m0 & E).
+  pose proof (fun m m' Hm => proj1 (proj2 (proj2 (proj2 (fuel_mono m m' Hm))))) as Fp.
+  split; intros m; exists (S (S (Nat.max m m0))).
+  - eapply rle_trans; [apply (cmono_eval _ _ _ (cenv_mono_reg _ G) m (S (S (Nat.max m m0)))); lia |].
+    rewrite E by lia; cbv [cpapp comp_shift vshift]; cbn [dsubst]; apply Fp; [lia |].
+    unfold ceval; apply eval_le; [lia | apply env_le_refl].
+  - rewrite E by lia; cbv [cpapp comp_shift vshift]; cbn [dsubst]; apply Fp; [lia |].
+    unfold ceval; apply eval_le; [lia | apply cat_le; [exact G | lia]].
+Qed.
+
+(** A computation related to itself is related to an [s1ind] whose
+    scrutinee reads [loop] at [j] from the stage [σ] on, if at each
+    later stage it is related to the branch at [loop] applied at [j]'s
+    image where that is a variable, and to the branch at [base]
+    elsewhere. *)
+Lemma cper_s1ind_shift_loop A rhoA deltaA C b l x rho delta sigma j D :
+  cereg rhoA -> cteq A rhoA deltaA A rhoA deltaA -> cereg rho -> cper A rhoA deltaA D D ->
+  (forall s, crnf (comp_shift s (comp_shift sigma (ceval x rho delta))) (s1nf (s j))) ->
+  (forall s k, s j = dvar k -> cper A (cenv_shift s rhoA) (dcomp s deltaA)
+     (cpapp (comp_shift (dcomp s sigma) (ceval (plam l) rho delta)) (dvar k)) (comp_shift s D)) ->
+  (forall s, s1nf (s j) = tbase -> cper A (cenv_shift s rhoA) (dcomp s deltaA)
+     (comp_shift (dcomp s sigma) (ceval b rho delta)) (comp_shift s D)) ->
+  cper A rhoA deltaA (comp_shift sigma (ceval (s1ind C b l x) rho delta)) D.
+Proof.
+  intros GA TA G HD Hc Hv He.
+  apply (cglue A rhoA deltaA _ _ GA TA (creg_shift _ _ (creg_eval _ _ _ G)) HD); intros s.
+  pose proof (crnf_comp_eq _ _ _ (comp_eq_shift_comp s sigma _ (creg_eval _ _ _ G)) (Hc s)) as H.
+  destruct (s j) as [| | k] eqn:Ej.
+  1-2: exists (comp_shift (dcomp s sigma) (ceval b rho delta));
+    split; [apply He; rewrite Ej; reflexivity | left; exact (rcof_s1ind_base _ _ _ _ _ _ _ G H)].
+  exists (cpapp (comp_shift (dcomp s sigma) (ceval (plam l) rho delta)) (dvar k)).
+  split; [exact (Hv s k Ej) | left; exact (rcof_s1ind_loop _ _ _ _ _ _ _ _ G H)].
 Qed.
 
 (** * A scrutinee reading a normal form that selects no branch *)

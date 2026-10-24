@@ -152,7 +152,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     the branch at `loop` read back at a fresh dimension, related there
     by the motive shifted past it (`NbeSemS1indNe.v`), landed; (d4c2d) the
     case at `loop`, glued to the branch at `loop` applied
-    and, where the dimension is an endpoint, to the branch at `base`; (d4c3) its case at a stuck
+    and, where the dimension is an endpoint, to the branch at `base`,
+    with the boundary premises of `T_s1ind` (`NbeSemS1indLoop.v`),
+    landed; (d4c3) its case at a stuck
     composition by induction on `cs1`, and the semantic rules of
     `s1ind` with its computation rules; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
