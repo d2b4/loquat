@@ -290,7 +290,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     assembly, split: (d4c3d3b4b2d1) `c1sim` the chains of steps
     cofinal up to similarity, and what moves along it
     (`NbeS1indMove.v`; decisions.md, 2026-10-23), landed;
-    (d4c3d3b4b2d2) the assembly itself: each side glued by `cper_s1ind_hcom` to its own
+    (d4c3d3b4b2d2) the assembly itself, split: (d4c3d3b4b2d2a) the
+    third premise of `s1v_com_stuck`, the tube at the source against
+    the base under the stuck stage's own parts, which no pair of
+    `s1coh` gives and `s1vrel` (neither symmetric nor transitive)
+    cannot compose: composed in the model through the shifted parts,
+    from `s1vrel` at the scrutinee's own tube at the source against
+    its base (`NbeS1indStuckSrc.v`, replacing `NbeS1indStuckInst.v`'s
+    premise; decisions.md, 2026-10-23), landed; (d4c3d3b4b2d2b) one
+    side glued by `cper_s1ind_hcom` to its own evaluation `D` of
+    `s1ind_comt`, given `D` related to itself and to the side's
+    instances at the line's end, with the branches of `s1var` (`var 2`,
+    the path eta of `var 1`) for `Hb` and `Hp`; (d4c3d3b4b2d2c) the two
+    sides: each side glued by `cper_s1ind_hcom` to its own
     evaluation of `s1ind_comt`, those related by `s1v_com` and
     `s1v_com_end` from the inductive hypotheses at the tubes and bases
     moved to the scrutinees' along `c1sim` (`s1vrel_sim`,

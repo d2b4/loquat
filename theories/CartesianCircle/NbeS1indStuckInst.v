@@ -4,12 +4,12 @@
     environment of [s1ind_comt] at [Xs] related to those under the
     shifted tube, base and branches of [X], at the base and along the
     tube where the cofibration holds, and the tube at the source
-    against the base under the first. They are NbeS1indInst.v's, the
-    other side given by the shifted tube and base of [X], which
-    NbeS1indStuck.v's [s1v_parts_stuck] relates to [Xs], from
-    NbeS1indRule.v's [s1vrel] at the bases, the tubes and the tube at
-    the source against the base: the pairs of [s1coh_hbase] and
-    [s1coh_htube] (NbePerS1.v), and the clause of [cs1_hcom] at [Xs].
+    against the base under the first. The first two are
+    NbeS1indInst.v's, the other side given by the shifted tube and base
+    of [X], which NbeS1indStuck.v's [s1v_parts_stuck] relates to [Xs],
+    from NbeS1indRule.v's [s1vrel] at the bases and the tubes: the
+    pairs of [s1coh_hbase] and [s1coh_htube] (NbePerS1.v). The third,
+    which no pair of [s1coh] gives, is NbeS1indStuckSrc.v's.
     The branches read at the stage [s] after [σ] are those read at
     [σ], shifted to [s], up to equality ([ceenv_cs1envp_branches]).
 
@@ -80,15 +80,12 @@ Local Notation V x z C0 := (tm_subst (s1sub x z tau) (s1var (ty_dsubst z C0)))
 Hypotheses (H1 : chcom Xs (dsubst s r) (dsubst s r') a1)
   (Ha1 : forall s', Semantics.sat s' a1 <-> Semantics.sat s' (csubst s a)).
 
-(** [s1vrel] at the base of [Xs] against the shifted base of [X], at
-    the tube of [Xs] against the shifted tube of [X] where the
-    cofibration holds, and at the tube of [Xs] at the source against
-    its base there. *)
+(** [s1vrel] at the base of [Xs] against the shifted base of [X], and
+    at the tube of [Xs] against the shifted tube of [X] where the
+    cofibration holds. *)
 Hypotheses (IB : forall s', s1vrel (comp_shift s' (chbase Xs)) (comp_shift s' (comp_shift s (chbase X))))
   (IT : forall s' x, Semantics.sat s' a1 ->
-     s1vrel (comp_shift (dscons x s') (chtube Xs)) (comp_shift (dscons x s') (comp_shift (dup s) (chtube X))))
-  (ITB : forall s', Semantics.sat s' a1 ->
-     s1vrel (comp_shift (dscons (dsubst s' (dsubst s r)) s') (chtube Xs)) (comp_shift s' (chbase Xs))).
+     s1vrel (comp_shift (dscons x s') (chtube Xs)) (comp_shift (dscons x s') (comp_shift (dup s) (chtube X)))).
 
 Let RX : creg X. Proof. apply creg_shift, creg_eval, G. Qed.
 Let RXs : creg Xs. Proof. apply creg_shift, creg_eval, G. Qed.
@@ -128,17 +125,6 @@ Proof.
     Xs _ _ (dsubst s r) a1 (csubst s a) RXs RT' RB' PS IT t y Hx) as P.
   exact (cper_r_eq _ _ _ _ _ _ (cereg_shift _ _ Es) (creg_eval _ _ _ (cereg_shift _ _ Es'))
     (comp_eq_eval _ _ _ _ _ (ceenv_shift _ _ _ Ee) (seq_refl _)) P).
-Qed.
-
-(** The tube at the source against the base, under the environment at
-    [Xs], where the cofibration holds. *)
-Theorem s1v_stuck_src t : Semantics.sat (dcomp t dvar) a1 ->
-  cper (T tube zs C) (cenv_shift t envs) (dscons (dsubst (dcomp t dvar) (dsubst s r)) (dcomp t dvar))
-    (ceval (V tube zs C) (cenv_shift t envs) (dscons (dsubst (dcomp t dvar) (dsubst s r)) (dcomp t dvar)))
-    (ceval (V (var 0) zs C) (cenv_shift t envs) (dscons (dsubst (dcomp t dvar) (dsubst s r)) (dcomp t dvar))).
-Proof.
-  exact (s1v_inst_src phi Gamma delta (dcomp s sigma) tau tau rho rho Hs G G E C C b b l l HC KC Hb Hp
-    Xs _ _ (dsubst s r) a1 (csubst s a) RXs RT' RB' PS ITB t).
 Qed.
 
 End StuckInst.

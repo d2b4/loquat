@@ -110,6 +110,13 @@ repository also goes into its standards.
   that opaque lemmas return (C2's `CheckerCases.whd_ok`), and C1c's
   output runs to millions of characters. Test a certificate's
   correctness, not its computation.
+- 2026-10-23, in C3's `NbeS1indStuckSrc.v`. Inside a section, a
+  hypothesis that a `Let` (here `PS := s1v_parts_stuck ... PX ...`)
+  mentions cannot be destructed ("This variable is used in
+  conclusion"): `pose proof PX as P0; destruct P0` instead. And a
+  named argument (`(c' := ...)`) fails with "Wrong argument name" when
+  the lemma's binder is named differently from what `Check` prints for
+  a product; pass the argument by position.
 
 ## Exports and shadowing
 

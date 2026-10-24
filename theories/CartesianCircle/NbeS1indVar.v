@@ -13,7 +13,10 @@
     base and to the tube of a stuck composition with the scrutinee
     taken as a variable. The types of the instances are the motive
     under those substitutions, the one at the base read at the base's
-    stage from the line's dimensions ([s1var_ty], [s1var_ty_base]).
+    stage from the line's dimensions ([s1var_ty], [s1var_ty_base]);
+    under a substitution of dimensions, an instance and its type are
+    those at the substituted dimensions ([s1var_dsubst_seq],
+    [s1var_ty_dsubst_seq]).
 
     The variable's instances are the terms of [s1ind_comt] themselves,
     not terms similar to them: the tube's scrutinee is read through
@@ -101,15 +104,31 @@ Proof.
   unfold s1line_rest; cbn; rewrite tm_dsubst_ren, tm_dsubst_comp; f_equal; apply tm_dsubst_ext, Q.
 Qed.
 
+(** An instance and its type under a substitution of dimensions [e],
+    the dimensions [z] moved to any [z'] equal to them after [e]. *)
+Lemma s1var_dsubst_seq e z z' x C0 tau0 : seq (dcomp e z) z' ->
+  tm_dsubst e (tm_subst (s1sub x z tau0) (s1var (ty_dsubst z C0))) =
+  tm_subst (s1sub (tm_dsubst e x) z' tau0) (s1var (ty_dsubst z' C0)).
+Proof.
+  intros Q; rewrite !s1var_subst; cbn [tm_dsubst]; f_equal.
+  rewrite ty_dsubst_subst, ty_dsubst_comp, (ty_dsubst_ext _ _ _ Q); apply ty_subst_ext; intros [| k]; [reflexivity |].
+  unfold s1line_rest; cbn; rewrite !tm_dsubst_ren, !tm_dsubst_comp; erewrite tm_dsubst_ext; [reflexivity | exact Q].
+Qed.
+
+Lemma s1var_ty_dsubst_seq e z z' x C0 tau0 : seq (dcomp e z) z' ->
+  ty_dsubst e (ty_subst (scons x (s1sub x z tau0)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst z C0))) =
+  ty_subst (scons (tm_dsubst e x) (s1sub (tm_dsubst e x) z' tau0)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst z' C0)).
+Proof.
+  intros Q; rewrite !s1var_ty, ty_dsubst_subst, ty_dsubst_comp, (ty_dsubst_ext _ _ _ Q).
+  apply ty_subst_ext; intros [| k]; [reflexivity |].
+  unfold s1line_rest; cbn; rewrite !tm_dsubst_ren, !tm_dsubst_comp; erewrite tm_dsubst_ext; [reflexivity | exact Q].
+Qed.
+
 (** The instance at the base, at the line's dimensions. *)
 Lemma s1var_base_dshift d C0 tau0 :
   tm_dsubst dshift (tm_subst (s1sub (var 0) d tau0) (s1var (ty_dsubst d C0))) =
   tm_subst (s1sub (var 0) (dcomp dshift d) tau0) (s1var (ty_dsubst (dcomp dshift d) C0)).
-Proof.
-  rewrite !s1var_subst; cbn [tm_dsubst]; f_equal.
-  rewrite ty_dsubst_subst, ty_dsubst_comp; apply ty_subst_ext; intros [| k]; [reflexivity |].
-  unfold s1line_rest; cbn; rewrite !tm_dsubst_ren, !tm_dsubst_comp; reflexivity.
-Qed.
+Proof. exact (s1var_dsubst_seq _ _ _ (var 0) _ _ (fun n => eq_refl)). Qed.
 
 (** * The two [s1ind]s as instances *)
 

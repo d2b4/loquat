@@ -17,6 +17,27 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-23: decision under the reversible-decision rule, on the
+  third premise of C3's `s1v_com_stuck` (`NbeS1indStuck.v`), part
+  (d4c3d3b4b2d2a) of [c3-dec.md](../plans/c3-dec.md). Part
+  (d4c3d3b4b2c) stated it (`NbeS1indStuckInst.v`'s `s1v_stuck_src`)
+  from `s1vrel` at the tube at the source against the base of the
+  composition read at the stuck stage, which the case `cs1_hcom`'s
+  inductive hypotheses do not give: no pair of `s1coh` relates them,
+  and `s1vrel` is neither symmetric nor transitive, so the pairs of
+  `s1coh_htube` and `s1coh_hbase` and the scrutinee's own clause do
+  not compose into it. Options: (a) compose the relation in the model,
+  where `cper` is a PER: through the other side at the line's end
+  (`s1v_com_tube`, `s1v_com_base`) to the instances under the shifted
+  parts, and there by `s1v_inst_src` at the scrutinee, shifted to the
+  stage (`NbeS1indStuckSrc.v`); (b) prove `s1vrel` symmetric and
+  transitive, which mixes its neutral disjunct with the relation and
+  swaps the motives and substitutions; (c) add the missing clause to
+  `cs1_hcom`, which reopens `cs1`'s laws (d3b) to (d3d). Chosen: (a),
+  one file and no change to a definition. Cost of reversing: that file
+  and the premise of `NbeS1indStuckInst.v` it replaced; dearer once
+  (d4c3d3b4b2d2b) glues a side on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-10-23: decision under the reversible-decision rule, revising
   the entry below on how the scrutinees of C3's `s1vrel`
   (`NbeS1indRule.v`) are tied to the computations it relates, for part
