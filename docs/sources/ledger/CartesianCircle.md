@@ -171,8 +171,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbeKanPath.v` | written | C2's `NbeKanPath.v` |
 | `CartesianCircle/NbeKanLine.v` | written | C2's `NbeKanLine.v` |
 | `CartesianCircle/NbeKanLinePi.v` | written | C2's `NbeKanLinePi.v` |
-| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at every stage, and `NbeGlueS1.v`, its gluing; C3's `NbeComRead.v` |
-| `CartesianCircle/NbeKanS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeKanS1Read.v`; C3's `NbeKanBool.v`, its induction on the right side |
+| `CartesianCircle/NbeKanS1Read.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeS1Order.v`, its cofinal order at every stage; C3's `NbeComRead.v` |
+| `CartesianCircle/NbeKanS1Coh.v` | written | C3's `NbeKanS1Read.v`, its readings of one composition, and `NbeGlueS1.v`, its gluing; moved from `NbeKanS1Read.v` |
+| `CartesianCircle/NbeKanS1.v` | written | C3's `NbePerS1.v`, its `cs1`, and `NbeKanS1Coh.v`; C3's `NbeKanBool.v`, its induction on the right side |
 | `CartesianCircle/NbeKanGlueOn.v` | written | C2's `NbeKanGlueOn.v` |
 | `CartesianCircle/NbeKanFiber.v` | written | C2's `NbeKanFiber.v` |
 | `CartesianCircle/NbeKanWglue.v` | written | C2's `NbeKanWglue.v` |

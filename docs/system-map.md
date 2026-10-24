@@ -699,20 +699,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `NbeKanS1Read.v` has 401 lines (guideline 250) and four
-  subjects: the cofinal order both ways (`c0cof`, `c1cof`,
-  `cs1_move`), laws of stages that hold in every cubical row
-  (`seq_trans`, `seq_dcomp_id`, `dsubst_dcomp2`, and
-  `sat_csubst_dcomp` for satisfaction), the readings of one
-  composition, and its coherence (`c0cof_shift2` to `s1_coh`, 140
-  lines). `seq_trans` belongs beside `seq_refl` and `seq_sym` in
-  `CartesianInterval/Stages.v`. Fixing it before part (d4c3) of C3's
-  Dec, which reads the coherence, keeps that part's imports right
-  the first time. The fix, one batch: move the four laws to
-  `CartesianInterval/Stages.v` and `CartesianInterval/Semantics.v`
-  (after a grep of every cubical row for a local copy) and the
-  coherence to a new `NbeKanS1Coh.v` that `NbeKanS1.v` imports, with
-  its ledger row; no statement changes.
 - C3's `NbeGlueS1.v` has 358 lines (guideline 250): its first three
   sections (readings at pointwise equal stages, neutrals at the
   circle, agreement at one stage: `creg_rle` to `cs1_hcom_inv`, 110

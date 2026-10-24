@@ -9,7 +9,8 @@
     Similarity.v, NbeKanPathLaws.v, NbeComStage.v, NbeKanFill.v,
     NbeKanPiLaws.v, NbeKanPath.v and NbeKanLine.v, and C1b's NbeEnv.v, EvalSubst.v
     and NbeComNatural.v, and the laws of lists of cofibrations under
-    stages from C1c's GluingValid.v, for C1b, C1b-SNe and C1c.
+    stages from C1c's GluingValid.v, for C1b, C1b-SNe and C1c, and
+    three laws of C3's NbeKanS1Read.v, for the cubical rows.
 
     System: CartesianInterval. Layer: algorithms.
     Dependencies: CartesianInterval.Syntax, Stdlib.
@@ -36,6 +37,9 @@ Proof. intros n; reflexivity. Qed.
 
 Lemma seq_sym sigma tau : seq sigma tau -> seq tau sigma.
 Proof. intros H n; auto. Qed.
+
+Lemma seq_trans s1 s2 s3 : seq s1 s2 -> seq s2 s3 -> seq s1 s3.
+Proof. intros H H' n; rewrite H; apply H'. Qed.
 
 Lemma dsubst_seq sigma tau r : seq sigma tau -> dsubst sigma r = dsubst tau r.
 Proof. intros H; destruct r; simpl; auto. Qed.
@@ -65,6 +69,15 @@ Proof. intros H; exact (dup_ext _ _ H). Qed.
 
 Lemma dsubst_dcomp sigma tau r : dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r).
 Proof. destruct r; reflexivity. Qed.
+
+Lemma dsubst_dcomp2 s sigma delta r :
+  dsubst (dcomp (dcomp s sigma) delta) r = dsubst s (dsubst (dcomp sigma delta) r).
+Proof. rewrite !dsubst_dcomp; reflexivity. Qed.
+
+(** The stage [σ] and the stage [dvar] after it agree on the outer
+    dimensions. *)
+Lemma seq_dcomp_id delta sigma : seq (dcomp (dcomp dvar sigma) delta) (dcomp sigma delta).
+Proof. apply dcomp_seq; [apply dcomp_id_l | apply seq_refl]. Qed.
 
 Lemma dcomp_assoc_seq sigma sigma' tau delta :
   seq sigma sigma' -> seq (dcomp (dcomp sigma tau) delta) (dcomp sigma' (dcomp tau delta)).

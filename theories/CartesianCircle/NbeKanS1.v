@@ -11,17 +11,17 @@
     NbeKanS1Read.v's; the induction on the right side follows C3's
     NbeKanBool.v. The tubes and bases that [cs1_hcom] asks are related
     by the premises of composition at every stage, and its coherence by
-    NbeKanS1Read.v's gluing, so no induction on [cs1] is needed here.
+    NbeKanS1Coh.v's gluing, so no induction on [cs1] is needed here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanS1Read, CartesianInterval.Semantics,
+    Dependencies: CartesianCircle.NbeKanS1Coh, CartesianInterval.Semantics,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics Decision.
-From Loquat.CartesianCircle Require Export NbeKanS1Read.
+From Loquat.CartesianCircle Require Export NbeKanS1Coh.
 Import ListNotations.
 
 (** * Two compositions *)

@@ -12,15 +12,18 @@
     into [Ψ] are the substitutions [σ : nat -> dim], and the sieve of
     [α] is the set of substitutions under which [α] holds; a
     substitution [σ] satisfies [∀x.α] when its lift [dup σ], which
-    sends [x] to a fresh variable, satisfies [α].
+    sends [x] to a fresh variable, satisfies [α]. [sat_csubst_dcomp]
+    is moved from C3's NbeKanS1Read.v.
 
     System: CartesianInterval. Layer: semantic metatheory.
-    Dependencies: CartesianInterval.Stability, Stdlib.
+    Dependencies: CartesianInterval.Stability, CartesianInterval.Stages,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Export Stability.
+From Loquat.CartesianInterval Require Import Stages.
 Import ListNotations.
 
 (** * Satisfaction *)
@@ -53,6 +56,12 @@ Proof.
   - now rewrite !dsubst_comp.
   - now rewrite IHa1, IHa2.
   - rewrite IHa; apply sat_ext, dup_comp.
+Qed.
+
+Lemma sat_csubst_dcomp a delta sigma s :
+  sat s (csubst (dcomp sigma delta) a) <-> sat (dcomp (dcomp s sigma) delta) a.
+Proof.
+  rewrite sat_csubst; apply sat_ext; intros n; symmetry; apply dsubst_dcomp.
 Qed.
 
 Lemma sat_cshift sigma a : sat sigma (cshift a) <-> sat (fun n => sigma (S n)) a.
