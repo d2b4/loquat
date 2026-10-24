@@ -237,7 +237,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     environment of `s1ind_comt` by its parts (`cs1envp`) and the filler
     with the other side's scrutinee given by its tube, base and
     cofibration (`NbeFillS1.v`'s `s1parts`), landed; (d4c3d3b3c2) the line and
-    the rests by parts (`NbeS1indLine.v`, `NbeS1indVar.v`);
+    the rests by parts (`NbeS1indLine.v`, `NbeS1indVar.v`), landed;
     (d4c3d3b3c3) `s1v_com` by parts (`NbeS1indComTy.v`, `NbeS1indCom.v`); (d4c3d3b3c4)
     the stuck stages, the shifted composition's evaluation moved to the
     stage `dvar` and its environment read as `cs1envp` of the shifted

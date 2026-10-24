@@ -61,7 +61,8 @@ Local Notation L C0 tau0 F0 := (ty_subst1 F0 (ty_dshift (ty_ren (up_ren (fun k =
 Let E1 : cereg env. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G. Qed.
 Let E1' : cereg env'. Proof. apply cereg_cs1env; try assumption; apply cereg_shift, G'. Qed.
 
-Let RL s x := s1line_rest_sub Gamma delta sigma tau tau' rho rho' G G' E X X' wb wb' wl wl' RX RX' Rb Rb' Rl Rl' s x.
+Let RL s x := s1line_rest_sub Gamma delta sigma tau tau' rho rho' G G' E X (chtube X') (chbase X') wb wb' wl wl'
+  RX RT' RB' Rb Rb' Rl Rl' s x.
 
 (** * The types matched to the line's *)
 
@@ -110,7 +111,7 @@ Lemma s1v_com_teq_var :
   cteq (T (var 0) d tau C) env dvar (ty_subst (scons (var 0) (s1line_rest d tau')) (ty_dsubst d C')) env' dvar.
 Proof.
   rewrite s1var_ty; apply (proj2 (HC d)); [apply s1var_sat, Hs | exact E1 | exact E1' |].
-  split; [exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl') |].
+  split; [exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl') |].
   apply (cper_l_ccof _ _ _ (chbase X)); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 0 _ _ E1) |].
   apply (cper_r_ccof _ _ _ _ (chbase X')); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 0 _ _ E1') |].
   split; [exact (proj2 (creg_tube_base _ RX)) | split; [exact RB' |]].

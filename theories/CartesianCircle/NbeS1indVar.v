@@ -6,8 +6,9 @@
     [loop] and at [base] to their entries of [cs1env] (NbeHcomS1ind.v),
     and the rest of the context to the motive's substitution at the
     stage, past those entries ([s1line_rest], NbeS1indLine.v). The
-    rests of two such substitutions are related at the base's stage,
-    as NbeS1indLine.v relates them along the tube's line. So the rule
+    rests of two such substitutions, the other side's given by its tube
+    and base, are related at the base's stage, as NbeS1indLine.v
+    relates them along the tube's line. So the rule
     of [s1ind] at [base], at [loop] and at neutrals applies to the
     base and to the tube of a stuck composition with the scrutinee
     taken as a variable. The types of the instances are the motive
@@ -140,8 +141,11 @@ Section Rest.
 Variables (phi : list cof) (Gamma : list ty) (delta sigma : stage) (tau tau' : nat -> tm) (rho rho' : cenv).
 Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (G' : cereg rho')
   (E : csub_per Gamma delta tau rho tau' rho').
-Variables (X X' wb wb' wl wl' : comp).
-Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
+(** The scrutinee [X], and the other side by its tube [T'] and base
+    [B'], as in NbeS1indLine.v. *)
+Variables (X T' B' wb wb' wl wl' : comp).
+Hypotheses (RX : creg X) (RT' : creg T') (RB' : creg B') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl)
+  (Rl' : creg wl').
 
 Local Notation d := (dcomp sigma delta).
 
@@ -154,11 +158,12 @@ Proof. apply InstanceLaws.sat_map_csubst, (InstanceLaws.sat_seq _ _ _ Q), Instan
 
 Lemma s1var_rest_sub :
   csub_per (dctx d Gamma) dvar (s1line_rest d tau) (cs1env X wb wl (cenv_shift sigma rho))
-    (s1line_rest d tau') (cs1env X' wb' wl' (cenv_shift sigma rho')).
+    (s1line_rest d tau') (cs1envp T' B' wb' wl' (cenv_shift sigma rho')).
 Proof.
   assert (G1 : cereg (cenv_shift sigma rho)) by apply cereg_shift, G.
   assert (G1' : cereg (cenv_shift sigma rho')) by apply cereg_shift, G'.
-  exact (csub_per_cs1env _ _ _ _ _ _ _ _ _ _ _ _ G1 G1' RX RX' Rb Rb' Rl Rl'
+  exact (csub_per_cs1env _ _ _ _ _ _ _ _ _ _ _ _ _ _ G1 G1' (proj1 (creg_tube_base _ RX))
+    (proj2 (creg_tube_base _ RX)) RT' RB' Rb Rb' Rl Rl'
     (csub_per_dsubst Gamma d dvar d tau _ tau' _ G1 G1' Q (csub_per_shift _ _ _ _ _ _ sigma G G' E))).
 Qed.
 

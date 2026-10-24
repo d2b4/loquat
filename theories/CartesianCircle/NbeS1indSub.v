@@ -85,7 +85,7 @@ Theorem s1v_sub_base :
   csub_per (s1vctx (ty_dsubst d C) (dctx d Gamma)) dvar (s1sub (var 0) d tau) env (s1sub (var 0) d tau') env'.
 Proof.
   split; [split; [split |] |].
-  - exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl').
+  - exact (s1var_rest_sub _ _ _ _ _ _ _ G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl').
   - cbn [stl s1sub scons].
     apply (cper_l_ccof _ _ _ wb); [exact E1 | apply creg_eval, E1 | apply ccof_sym, (ccof_var 2 _ _ E1) |].
     apply (cper_r_ccof _ _ _ _ wb'); [exact E1 | apply creg_eval, E1' | apply ccof_sym, (ccof_var 2 _ _ E1') |].

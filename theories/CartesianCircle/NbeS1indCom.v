@@ -43,6 +43,8 @@ Variables (X X' wb wb' wl wl' : comp).
 Hypotheses (RX : creg X) (RX' : creg X') (Rb : creg wb) (Rb' : creg wb') (Rl : creg wl) (Rl' : creg wl').
 Variables (r r' : dim) (a a' : cof).
 Hypotheses (S1 : cs1 X X') (H : chcom X r r' a) (H' : chcom X' r r' a').
+Let PS := s1parts_cs1 _ _ _ _ _ _ S1 H H'.
+Let RT' := proj1 (creg_tube_base _ RX'). Let RB' := proj2 (creg_tube_base _ RX').
 
 (** The scrutinee's stage, the line's dimensions, the environments of
     [s1ind_comt], its tube and filler, the instances of [s1var] at [x]
@@ -130,11 +132,11 @@ Theorem s1v_com :
     (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau') C')) r r' a') env' dvar).
 Proof.
   unfold s1ind_comt, Typing.s1ind_com; rewrite !s1var_base, !s1var_tube.
-  refine (proj1 (s1line_kan phi Gamma delta sigma tau tau' rho rho' Hs G G' E X X' wb wb' wl wl'
-    RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H' C C' KC r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _
+  refine (proj1 (s1line_kan phi Gamma delta sigma tau tau' rho rho' Hs G G' E X (chtube X') (chbase X') wb wb' wl wl'
+    RX RT' RB' Rb Rb' Rl Rl' r a a' PS C C' KC r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _
     s1v_com_base s1v_com_tube s1v_com_src)).
   - intros s; apply (proj1 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')).
-  - exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl' _ _ _ _ S1 H H' _ _ HC).
+  - exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl' _ _ _ PS _ _ HC).
 Qed.
 
 (** * At every stage *)
@@ -169,12 +171,12 @@ Proof.
   assert (Rd' : forall s, cereg (cenv_shift (dcomp s t) env')) by (intros s; apply cereg_shift, E1').
   assert (Ha : forall s, Semantics.sat (dcomp s (dcomp t dvar)) a -> Semantics.sat (dcomp (dcomp s t) dvar) a)
     by (intros s; apply (proj1 (Semantics.sat_ext _ _ _ (fun n => eq_sym (Qs s n))))).
-  refine (s1line_kan_at phi Gamma delta sigma tau tau' rho rho' Hs G G' E X X' wb wb' wl wl'
-    RX RX' Rb Rb' Rl Rl' r r' a a' S1 H H' C C' KC t r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _ _ _ _).
+  refine (s1line_kan_at phi Gamma delta sigma tau tau' rho rho' Hs G G' E X (chtube X') (chbase X') wb wb' wl wl'
+    RX RT' RB' Rb Rb' Rl Rl' r a a' PS C C' KC t r r r' r' a a' _ _ _ _ eq_refl eq_refl _ _ _ _ _).
   - intros s; apply (proj1 (cs1_hcom_inv2 _ _ _ _ _ _ S1 H H')).
   - intros s x; refine (proj1 (cteq_ext_iff _ _ _ _ _ _ _ _ _ _ (Rd s) (Rs s) (Rd' s) (Rs' s)
       (Es s) (Q s x) (Es' s) (Q s x)) _).
-    exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ RX RX' Rb Rb' Rl Rl' _ _ _ _ S1 H H' _ _ HC (dcomp s t) x).
+    exact (s1line_teq _ _ _ _ _ _ _ _ Hs G G' E _ _ _ _ _ _ _ RX RT' RB' Rb Rb' Rl Rl' _ _ _ PS _ _ HC (dcomp s t) x).
   - pose proof (cper_shift _ _ _ _ _ t E1 s1v_com_base) as B.
     refine (cper_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) Et (ceenv_refl _) _
       (comp_eq_eval_shift _ _ _ _ E1) (comp_eq_eval_shift _ _ _ _ E1') (creg_eval _ _ _ Et) (creg_eval _ _ _ Et') B).
