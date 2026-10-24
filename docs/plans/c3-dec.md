@@ -201,7 +201,20 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     each `s1ind` glued to its `s1ind_com` through the coherence
     `s1coh` (`NbeGlue.v`'s `cglue`, against the composition that
     `rcof_s1ind_hcom` reads at each stage where the scrutinee is
-    stuck), the stages assembled by `crefl` as `NbeSemIf.v` does;
+    stuck), the stages assembled by `crefl` as `NbeSemIf.v` does,
+    split: (d4c3d3b1) the substitution along the tube at the
+    composition's source related to the substitution at the base,
+    where the cofibration holds, for `ckan_at`'s third premise
+    (`NbeS1indSub.v`), landed; (d4c3d3b2) at a stage where both
+    scrutinees read stuck compositions, the evaluations of
+    `s1ind_comt` related at the motive at the scrutinee, from the
+    `s1ind`s of the bases, of the tubes and of the tube at the source
+    and the base related at their substitutions, by `s1line_kan` and
+    `NbeFillS1End.v`; (d4c3d3b3) the `s1ind`s glued to those
+    compositions at the later stages, by the cases of `s1coh` and
+    `s1stuck`; (d4c3d3b4) the induction on `cs1`, with
+    `s1v_stage_nf` at `cs1_nf`, and the rule at every stage by
+    `crefl`;
     (d4c3e) the semantic rules of `s1ind`, congruence by
     reflection stage by stage and the computation rules at `base`,
     `loop` and a composition; (d4c4) the fundamental lemma

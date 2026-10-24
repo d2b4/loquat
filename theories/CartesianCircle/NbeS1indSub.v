@@ -8,7 +8,8 @@
     and the variable, the base, by the circle's relation [cs1] at two
     stuck compositions. The substitution along the tube is related at
     the stages of the line where the composition's cofibration holds,
-    the only ones at which the tube is read.
+    the only ones at which the tube is read; there, at the source, it
+    is related to the substitution at the base.
 
     Source: Written here, for the premises of C3's NbeSemS1indStage.v,
     NbeSemS1indLoop.v and NbeSemS1indNe.v at the instances of
@@ -157,6 +158,30 @@ Proof.
     refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ B); intros [| [| k]]; try reflexivity;
       cbn [stl s1sub scons]; unfold s1line_rest; rewrite tm_dsubst_ren, tm_dsubst_comp; reflexivity.
   - exact (fill_s1_tube _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') RX RX' Rb Rb' Rl Rl' S1 H H' s y Ha).
+Qed.
+
+(** The substitution along the tube at the source of the composition,
+    related to the substitution at the base, at the stages where the
+    composition's cofibration holds: the rest and the branches are
+    those along the tube, related to themselves in the context, and
+    the variable, the tube at the source, is related to the base by
+    NbeFillS1.v's [fill_s1_tube_base]. *)
+Theorem s1v_sub_src s : Semantics.sat (dcomp s dvar) a ->
+  csctx (s1vctx (ty_dsubst (dcomp dshift d) C) (dctx (dcomp dshift d) Gamma))
+    (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar)) ->
+  csub_per (s1vctx (ty_dsubst (dcomp dshift d) C) (dctx (dcomp dshift d) Gamma))
+    (dscons (dsubst (dcomp s dvar) r) (dcomp s dvar))
+    (s1sub (papp (var 1) (dvar 0)) (dcomp dshift d) tau) (cenv_shift s env)
+    (s1sub (var 0) (dcomp dshift d) tau) (cenv_shift s env).
+Proof.
+  intros Ha HD.
+  assert (Es : cereg (cenv_shift s env)) by apply cereg_shift, E1.
+  split.
+  - destruct HD as (HD & _).
+    exact (csub_per_refl_l _ _ _ _ _ _ HD Es (cereg_shift _ _ E1') (proj1 (s1v_sub_tube s _ Ha))).
+  - pose proof (fill_s1_tube_base _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) RX Rb Rl S1 H H' s Ha) as P.
+    apply (cper_r_ccof _ _ _ _ (comp_shift s (ceval (var 0) env dvar))); [exact Es | apply creg_eval, Es | | exact P].
+    eapply ccof_trans; [apply ccof_shift, ccof_var, E1 | apply ccof_sym, (ccof_var 0 _ _ Es)].
 Qed.
 
 End Base.
