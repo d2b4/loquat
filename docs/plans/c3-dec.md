@@ -315,7 +315,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     premises of `s1v_side` from `s1v_com_at` by the PER laws at the
     line's end, so that no premise is needed with the sides swapped, so
     `s1vrel_hcom` holds and `s1v_rule` loses its premise
-    (`NbeS1indSides.v`'s `s1var_rule`), landed;
+    (`NbeS1indVarRule.v`'s `s1var_rule`), landed;
     (d4c3e) the semantic rules of `s1ind` (`NbeSemS1ind.v`), split:
     (d4c3e1) the computation rule at `base`, `s1ind` cofinal with its
     branch there, landed; (d4c3e2) the rule at `loop`, which at an

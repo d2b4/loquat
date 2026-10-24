@@ -4,7 +4,8 @@
     relation [cs1] and its clauses [chcom] and [s1stuck]
     ([c1sim_cs1], [c1sim_chcom], [c1sim_s1stuck]); and [s1vrel]
     itself ([s1vrel_sim]), with it at the pairs of [s1coh]
-    ([s1coh_vrel_sim]). The scrutinees of the [s1ind]s in the case
+    ([s1coh_vrel_sim]) and at the tube at the source against the base
+    ([s1src_vrel_sim]). The scrutinees of the [s1ind]s in the case
     [cs1_hcom] of NbeS1indRule.v's induction are reached by [c1sim]
     from the computations [cs1] relates, so the inductive hypotheses
     at those computations' tubes, bases and pairs of [s1coh] move to
@@ -90,4 +91,16 @@ Proof.
       (c1sim_shift _ _ _ Pt) (K _ _ (s1coh_htube c r r' a s s' z Q Ha Ha'))).
   - exact (s1vrel_sim _ _ _ _ (c1sim_shift s' _ _ (proj2 (c1sim_tube_base _ _ (c1sim_shift s _ _ P))))
       (c1sim_shift _ _ _ Pb) (K _ _ (s1coh_hbase c r r' a s s' Q Ha))).
+Qed.
+
+(** [s1vrel] at the tube at the source against the base moves along
+    [c1sim]. *)
+Lemma s1src_vrel_sim c x r a : c1sim c x ->
+  (forall s, Semantics.sat s a ->
+     s1vrel (comp_shift (dscons (dsubst s r) s) (chtube c)) (comp_shift s (chbase c))) ->
+  forall s, Semantics.sat s a ->
+    s1vrel (comp_shift (dscons (dsubst s r) s) (chtube x)) (comp_shift s (chbase x)).
+Proof.
+  intros P K s Ha; destruct (c1sim_tube_base _ _ P) as (Pt & Pb).
+  exact (s1vrel_sim _ _ _ _ (c1sim_shift _ _ _ Pt) (c1sim_shift _ _ _ Pb) (K s Ha)).
 Qed.

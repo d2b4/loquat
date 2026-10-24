@@ -720,17 +720,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `NbeS1indSides.v` (parts (d4c3d3b4b2d2b) and (d4c3d3b4b2d2c))
-  is over the line guideline, at 281 lines, and holds two subjects:
-  the case `cs1_hcom` glued side by side (`s1v_sides`) and the rule of
-  the `s1ind` of a variable without its premise (`s1vrel_hcom_holds`,
-  `s1var_rule`). Its `Let`s `ITB1` and `ITB2` state one fact twice
-  inline, the inductive hypothesis at the tube at the source against
-  the base moved along `c1sim`, as `NbeS1indMove.v`'s `s1coh_vrel_sim`
-  states the one for `s1coh`. Fixing it gives part (d4c3e3), the
-  congruence of `s1ind`, a file of its own to import for
-  `s1var_rule`, before it builds on the present one. The fix, one
-  batch: move the rule into a new file of C3, state the moved
-  hypothesis once in `NbeS1indMove.v` beside `s1coh_vrel_sim`, and
-  prove `ITB1` and `ITB2` by it.

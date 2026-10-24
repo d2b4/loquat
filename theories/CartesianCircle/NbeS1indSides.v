@@ -1,8 +1,8 @@
-(** The case [cs1_hcom] of C3's NbeS1indRule.v ([s1vrel_hcom]), so
-    the rule of the [s1ind] of a variable without its premise
-    ([s1var_rule]). At two stuck compositions related by [cs1], with
-    the inductive hypotheses moved to the scrutinees along [c1sim]
-    (NbeS1indMove.v's [s1coh_vrel_sim]), each side's [s1ind] is glued
+(** The case [cs1_hcom] of C3's NbeS1indRule.v ([s1vrel_hcom]),
+    which NbeS1indVarRule.v closes. At two stuck compositions related
+    by [cs1], with the inductive hypotheses moved to the scrutinees
+    along [c1sim] (NbeS1indMove.v's [s1coh_vrel_sim] and
+    [s1src_vrel_sim]), each side's [s1ind] is glued
     to its own evaluation of [s1ind_comt] by NbeS1indSide.v's
     [s1v_side], and the
     two evaluations are related by NbeS1indCom.v's [s1v_com] and
@@ -131,19 +131,8 @@ Proof. exact (csub_per_s1vctx _ _ _ _ _ _ _ _ _ HK Hs G' G' (csub_per_refl_r _ _
 Let IK1 : forall e e', s1coh X r r' a e e' -> s1vrel e e'. Proof. exact (s1coh_vrel_sim _ _ _ _ _ P IHk). Qed.
 Let IK2 : forall e e', s1coh X' r r' a' e e' -> s1vrel e e'. Proof. exact (s1coh_vrel_sim _ _ _ _ _ P' IHk'). Qed.
 
-Let ITB1 : forall s, Semantics.sat s a ->
-  s1vrel (comp_shift (dscons (dsubst s r) s) (chtube X)) (comp_shift s (chbase X)).
-Proof.
-  intros s Ha; destruct (c1sim_tube_base _ _ P) as (Pt & Pb).
-  exact (s1vrel_sim _ _ _ _ (c1sim_shift _ _ _ Pt) (c1sim_shift _ _ _ Pb) (IHl s Ha)).
-Qed.
-
-Let ITB2 : forall s, Semantics.sat s a' ->
-  s1vrel (comp_shift (dscons (dsubst s r) s) (chtube X')) (comp_shift s (chbase X')).
-Proof.
-  intros s Ha; destruct (c1sim_tube_base _ _ P') as (Pt & Pb).
-  exact (s1vrel_sim _ _ _ _ (c1sim_shift _ _ _ Pt) (c1sim_shift _ _ _ Pb) (IHr s Ha)).
-Qed.
+Let ITB1 := s1src_vrel_sim _ _ _ _ P IHl.
+Let ITB2 := s1src_vrel_sim _ _ _ _ P' IHr.
 
 (** The instances of [s1var] related as NbeS1indCom.v asks, the other
     side given by the tube, base and cofibration of [X'], by
@@ -256,26 +245,3 @@ Proof.
 Qed.
 
 End Sides.
-
-(** * The rule *)
-
-(** The case [cs1_hcom] of NbeS1indRule.v's induction. *)
-Theorem s1vrel_hcom_holds : s1vrel_hcom.
-Proof.
-  intros c c' r r' a a' _ Hc Hc' IHt IHb IHl IHr IHk IHk' phi Gamma C C' delta tau tau' rho rho' sigma
-    HK KK Hs G G' E P P'; cbv zeta; right.
-  exact (s1v_sides c c' r r' a a' Hc Hc' IHt IHb IHl IHr IHk IHk' phi Gamma C C' delta tau tau' rho rho' sigma
-    HK KK Hs G G' E P P').
-Qed.
-
-(** NbeS1indRule.v's [s1v_rule] without its premise: the [s1ind]s of a
-    variable under two related substitutions are related. *)
-Theorem s1var_rule phi Gamma C C' : csv phi (TS1 :: Gamma) C C' -> ckanv phi (TS1 :: Gamma) C C' ->
-  forall delta tau tau' rho rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
-  csub_per (s1vctx C Gamma) delta tau rho tau' rho' ->
-  cper (ty_subst (scons (tau 0) tau) (ty_ren (up_ren (fun k => 3 + k)) C)) rho delta
-    (ceval (tm_subst tau (s1var C)) rho delta) (ceval (tm_subst tau' (s1var C')) rho' delta).
-Proof.
-  intros HK KK delta tau tau' rho rho' Hs G G' E.
-  exact (s1v_rule phi Gamma C C' HK KK delta tau tau' rho rho' Hs G G' E s1vrel_hcom_holds).
-Qed.
