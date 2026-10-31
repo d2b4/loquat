@@ -125,7 +125,7 @@ two together.
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
 | `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
-| `CartesianGlue_Plain` | `CartesianGlue` (its syntax and syntax laws, and its normalization function for a comparison) and `CartesianInterval` |
+| `CartesianGlue_Plain` | `CartesianGlue` (its syntax and syntax laws, and its normalization function for a comparison), `CartesianInterval`, and `LibRen`, whose lifting of renamings C2's syntax uses |
 | `CartesianCircle` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianUniverses` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |

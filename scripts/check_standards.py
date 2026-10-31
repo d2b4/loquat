@@ -48,7 +48,7 @@ SYSTEM_IMPORTS = {
     "CartesianPaths_SNe": "CartesianPaths CartesianInterval",
     "CartesianPiSigma": "CartesianInterval LibRen",
     "CartesianGlue": "CartesianInterval LibRen",
-    "CartesianGlue_Plain": "CartesianGlue CartesianInterval",
+    "CartesianGlue_Plain": "CartesianGlue CartesianInterval LibRen",
     "CartesianCircle": "CartesianInterval LibRen",
     "CartesianUniverses": "CartesianInterval LibRen",
     "CartesianUniverses_SNe": "CartesianUniverses CartesianInterval LibRen",

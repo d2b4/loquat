@@ -89,7 +89,15 @@ It leaves out, so the result does not show them:
   plan of 2026-10-31 had left them out (decisions.md, 2026-10-31).
 - (p4) The completeness model, its Glue clause relating both parts
   of the equivalences at the stages where the cofibration holds, and
-  its laws.
+  its laws (`Computations.v`, `NbePer.v`, `NbeRegular.v`,
+  `NbeClaws.v`, `NbePerGlue.v`, `NbePerLawsGlue.v`, `NbePerLaws.v`,
+  `NbePerExt.v`, `NbePerShift.v`, `EvalRen.v`, `NbePerRen.v`,
+  `NbeCofinal.v`), landed. The equality of two Glue closures asks
+  both equivalences to be pairs `qeqv f g`, and relates `f` and `g`
+  as C2's Π relates functions, after every renaming and at every later
+  stage where the cofibration holds; its laws go through as those of
+  C2's function of an equivalence. Extensionality is proved by
+  induction on the type, without C2's similarity of readings.
 - (p5) The fundamental lemma of the model and the completeness of
   (a′)'s readback: judgmentally equal terms have one normal form.
 - (p6) This file's note, with the verdict on completeness. Soundness

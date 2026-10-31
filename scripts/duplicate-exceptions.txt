@@ -590,3 +590,6 @@ identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianUniverses/ComPathTyping.v  imports C4's KanTyping
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianUniverses/FiberTyping.v  imports C4's FillTyping, EquivTyping, ComGlueLaws and Functionality
 identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianUniverses/ComGlueTyping.v  imports C4's WeakGlueTyping, TypingInversion and ComGlueLaws
+
+# C3 and C2-Plain, top level (1): C2-Plain's relations are C2's at bool and Glue types, and the statement of their laws and the interchange of unglues read no clause of them; these reach them through C2-Plain's NbePer. C2's copy is listed above with C3's.
+identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue_Plain/NbeClaws.v  imports C2-Plain's NbePer

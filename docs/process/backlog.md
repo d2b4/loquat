@@ -161,7 +161,7 @@ the work it names lands or its question is answered. Not here:
   of C3's Dec it restates (decision of 2026-10-23 on the order): plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
 - 2026-10-31: the experiment "Lifting plainness from C2's Dec", parts
-  (p1) to (p3) landed, (p4) to (p6) left: plan in
+  (p1) to (p4) landed, (p5) and (p6) left: plan in
   [`../experiments/lifting-plainness.md`](../experiments/lifting-plainness.md).
 - 2026-10-23: C3's Dec, parts (d1) to (d6d3) landed, (d6d4) to
   (d8) left: plan in
