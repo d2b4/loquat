@@ -734,3 +734,40 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `GluingComAtCoe.v` states `entails_nil_cbot`, that the empty
+  list of cofibrations does not entail `cbot`, which restates
+  `CartesianInterval/Semantics.v`'s `consistent`; `GluingComAt.v`
+  already uses `Semantics.consistent` for the same step, and
+  `GluingComAtLine.v` requires `Semantics`. Fixing it leaves one
+  statement, which the coercion and filler cases still to come at
+  Glue-free lines meet. The fix, one batch: remove `entails_nil_cbot`
+  and use `Semantics.consistent` in its one use, `tube_cbot`.
+- C3's `SubstOrder.v` states `ty_ren_as_subst`, a renaming of a type as
+  the substitution of the variables it renames to, which restates
+  `NbeSubst.v`'s `ty_subst_var_ren` with its sides swapped.
+  `SubstOrder.v` does not import `NbeSubst.v`, which sits atop the NbE
+  model, so the restatement was the cheap way to reach it. Fixing it
+  leaves one statement, which the order of readings up to a
+  substitution, and every part of C3's Dec built on it, meet. The fix,
+  one batch: move `ty_subst_var_ren` into C3's `SubstLaws.v` (its proof
+  uses only `SubstLaws.v`'s `ty_subst_id` and `ty_ren_subst`), remove
+  `ty_ren_as_subst`, and use `eq_sym (ty_subst_var_ren _ _)` in its one
+  use in `SubstOrder.v`. C1c, C2 and C2-Plain state `ty_subst_var_ren`
+  once each, in `NbeSubst.v`, and need no change.
+- C3's `GluingS1indEnv.v` states `vrel_vloop0`, that the loop at the
+  fresh dimension is regular, which restates `StageLaws.v`'s
+  `vrel_loop0`. Fixing it leaves one statement, which (d6d4b3d2),
+  starting from `GluingS1indEnv.v`, meets. The fix, one batch: remove
+  `vrel_vloop0` and use `vrel_loop0` in its one use, in
+  `rglued_s1ind_nf_env`.
+- C3's `GluingComAtSigma.v` has 337 lines, over the guideline of 250,
+  and its section "The filler" (`tube_fill`, `glued_fill_at`) is not
+  about Σ: it fills a composition at any line where the Kan property
+  holds at the filler's line, and `GluingComAtCoe.v` uses it, so the
+  coercion imports the Σ case to reach it. Fixing it splits by subject
+  and lets the coercion import the filler alone. The fix, one batch:
+  move that section into a new `GluingComAtFill.v` between
+  `GluingComAtPath.v` and `GluingComAtSigma.v`, required by both
+  `GluingComAtSigma.v` and `GluingComAtCoe.v`, with its header and
+  ledger row.
