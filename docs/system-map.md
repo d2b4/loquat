@@ -734,3 +734,29 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c, C2 and C3 each state twice that a context's environment reads
+  equal stages alike: `EvalStageExt.v`'s `env_erel` and
+  `NbeSemJudg.v`'s `erel_env`, of the same statement, the
+  second used only in its own file. Fixing it leaves one statement per
+  system, and C3's (d6d4c) and (d7), restating C2's `Decision.v` that
+  uses `env_erel`, meet only one. The fix, one batch: in each of the
+  three systems, remove `erel_env` from `NbeSemJudg.v`, which then
+  imports `EvalStageExt.v` (it depends only on `StageLaws.v`, so no
+  cycle forms), and use `env_erel` there.
+- C2's `GluingIf.v` states `nf_of_bool_const`, a term with the normal
+  form `true` or `false` at `bool` equals it, which `GluingComBool.v`
+  states as `nf_of_canon` with its hypotheses swapped; C3's `GluingIf.v`
+  already uses `nf_of_canon`. Fixing it removes the notion stated
+  twice from C2, before C3's (d6d4c), restating C2's
+  `GluingFundamental.v`, imports both. The fix, one batch: keep the
+  audited `nf_of_bool_const` and remove `nf_of_canon`, rewriting
+  `GluingComBool.v`'s two uses; if `GluingComBool.v` cannot import
+  `GluingIf.v` without a cycle, move `nf_of_bool_const` to a file both
+  import, which changes its audit line's module, not its statement.
+- C2-Plain's `NbeNeIf.v` states `cnf_comp_eq`, the statement of
+  `NbePerExt.v`'s `cnf_eq` with another proof, used in `NbeNeIf.v` and
+  `NbeSemIfStage.v`. Fixing it leaves one statement in the variant
+  that the backlog's test of soundness on C2-Plain would build on. The
+  fix, one batch: remove `cnf_comp_eq` and use `cnf_eq`, importing
+  `NbePerExt.v` where it is not already reached.
