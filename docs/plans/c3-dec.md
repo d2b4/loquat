@@ -445,12 +445,17 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     `GluingCom.v`, `GluingGlueType.v`, `GluingSubst.v`), landed, each
     C2's file unchanged but for `GluingValid.v` and `GluingCom.v`;
     (d6d4) the rules of `if` and `s1ind` and the glued fundamental
-    lemma. Each reads plainness (C2's `GluingReifyTy.v`, the motive of
-    a neutral `if` or `s1ind`, and the fundamental lemma for plain
-    terms), so (d6d4) waits on the experiment on lifting plainness, as
-    (d7) does.
+    lemma, for plain terms, since the experiment on lifting
+    plainness ended without planning the lift (decisions.md,
+    2026-10-31), split: (d6d4a) plainness with an `s1ind`'s motive
+    free of Glue types, as an `if`'s, reification of glued types free
+    of Glue types and the rule of `if` (`Plain.v`, `GluingReifyTy.v`,
+    `GluingIf.v`), landed; (d6d4b) the rule of `s1ind`, by induction
+    on `gs1` at the scrutinee's reading, its stuck composition glued
+    through `E_s1ind_com` and the glued composition at the motive
+    along the filler, to be split when planned; (d6d4c) the glued
+    fundamental lemma for plain terms (C2's `GluingFundamental.v`).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
-  types, and the checker with its certificate. (d7) waits on the experiment on lifting plainness
-  (map, "Experiments"; owner request of 2026-10-23), which takes its
-  slot; it restricts (d5)'s deciders to plain terms if plainness
-  stays, as C2's (d7b) did.
+  types, and the checker with its certificate. (d7) restricts (d5)'s
+  deciders to plain terms, as C2's (d7b) did, since plainness stays
+  (decisions.md, 2026-10-31).

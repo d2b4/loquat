@@ -160,7 +160,7 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: C4's Norm, parts (n3c) to (n4) left, each after the part
   of C3's Dec it restates (decision of 2026-10-23 on the order): plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
-- 2026-10-23: C3's Dec, parts (d1) to (d6d3) landed, (d6d4) to
+- 2026-10-23: C3's Dec, parts (d1) to (d6d4a) landed, (d6d4b) to
   (d8) left: plan in
   [`../plans/c3-dec.md`](../plans/c3-dec.md).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
@@ -173,3 +173,11 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
+- 2026-10-31: lifting plainness in C2 by variant (a′), after the
+  experiment's verdict (`docs/experiments/lifting-plainness.md`):
+  untested are soundness of (a′)'s readback on C2-Plain (an `NfOf.v`
+  relating terms to normal forms with systems of types, and the
+  decision over them) and then the clause of `com` at Glue types; a
+  failure of either sends the question to option (d). Not planned;
+  C3's Dec proceeds for plain terms meanwhile (decisions.md,
+  2026-10-31).

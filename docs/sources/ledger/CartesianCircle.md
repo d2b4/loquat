@@ -308,3 +308,6 @@ published version). No code is adapted.
 | `CartesianCircle/GluingCom.v` | written | C2's `GluingCom.v`, with the case at the circle from `GluingS1Rules.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingSubst.v` | written | C2's `GluingSubst.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/Plain.v` | written | C2's `Plain.v`, with an `s1ind`'s motive free of Glue types, as an `if`'s, and the circle, `base` and `loop` plain |
+| `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |
+| `CartesianCircle/GluingIf.v` | written | C2's `GluingIf.v`, with normal forms at `bool` inverted past the circle's, and C3's `nf_of_canon` for its constant case |

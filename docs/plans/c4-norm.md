@@ -50,6 +50,8 @@ C3's (d1), (n3c) after its (d2), (n3d) after its (d3) and (d4), and
   faces, keep injectivity free of an argument over codes.
 - C2's (d6) and (d7) are stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms); (n4),
-  restating C2's (d6), meets the same `if` motives, and states nothing
-  before the experiment on lifting plainness (map, "Experiments";
-  owner request of 2026-10-23) finishes.
+  restating C2's (d6), meets the same `if` motives. The experiment on
+  lifting plainness (map, "Experiments") ended 2026-10-31 without
+  planning the lift, and C3's Dec continues for plain terms
+  (decisions.md, 2026-10-31), so (n4) is stated for plain terms too,
+  and says what plainness means for codes of Glue types under `TEl`.

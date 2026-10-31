@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C3's Dec continues after the experiment "Lifting
+  plainness from C2's Dec" (`docs/experiments/lifting-plainness.md`),
+  which ended within its budget with (a′) complete on C2-Plain and its
+  soundness, decision and Kan composition untested, so that lifting
+  plainness in C2 is not planned. Options: (a) C3's (d6d4) to (d8)
+  proceed for plain terms, as C2's did, plainness extended to an
+  `s1ind`'s motive; (b) a further experiment, soundness of (a′) on
+  C2-Plain, before C3's (d6d4); (c) record plainness now as a boundary
+  of the cubical branch. Chosen: (a), since (b) would decide only half
+  of what the lift needs (Kan composition at Glue types stays), and
+  the experiment's request accepts re-planning C3's parts built on
+  plainness once if the lift comes; (c) waits on the experiment that
+  the verdict proposes, which stays open in the backlog. Cost of
+  reversing: C3's (d6d4) to (d8) restated for all terms, as C2's would
+  be; it grows with each of those parts, and stops being cheap once
+  C3's Dec is present and C4's Norm builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of the experiment "Lifting plainness from
   C2's Dec" after (p4), found planning (p5): C2's route from its model
   to completeness passes through reflection and reification (about

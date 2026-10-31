@@ -1162,6 +1162,16 @@ Print Assumptions Loquat.CartesianCircle.GluingGlueType.glued_W_glue.
 Print Assumptions Loquat.CartesianCircle.GluingSubst.glued_subst_kripke.
 Print Assumptions Loquat.CartesianCircle.GluingSubst.glued_subst_dlift.
 
+From Loquat.CartesianCircle Require Plain GluingReifyTy GluingIf.
+
+Print Assumptions Loquat.CartesianCircle.Plain.plain_dsubst_all.
+Print Assumptions Loquat.CartesianCircle.Plain.plain_ren_all.
+Print Assumptions Loquat.CartesianCircle.Plain.plain_subst_all.
+Print Assumptions Loquat.CartesianCircle.GluingReifyTy.glued_reify_ty.
+Print Assumptions Loquat.CartesianCircle.GluingIf.nf_of_bool_ne.
+Print Assumptions Loquat.CartesianCircle.GluingIf.glued_env_motive.
+Print Assumptions Loquat.CartesianCircle.GluingIf.glued_T_if.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
