@@ -312,3 +312,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |
 | `CartesianCircle/GluingIf.v` | written | C2's `GluingIf.v`, with normal forms at `bool` inverted past the circle's, and C3's `nf_of_canon` for its constant case |
 | `CartesianCircle/GluingS1indNf.v` | written | C3's `GluingIf.v`, at the circle's normal forms, and C3's `NbeSemS1indNe.v`, its branch at `loop` read back at a fresh dimension |
+| `CartesianCircle/GluingS1indFill.v` | written | C3's `GluingS1Rules.v`, its composition in the circle at the environment of `s1ind_comt`, and C3's `NbeFillS1.v`, the filler in the completeness model |

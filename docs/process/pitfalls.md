@@ -147,6 +147,12 @@ repository also goes into its standards.
   inversion reads (`ne_head`) with the same nested pattern, so that
   the cases it excludes are contradictions.
 
+- 2026-10-31, in C3's `GluingS1indFill.v`. `apply L with (x := _)`
+  on a goal `glued s Δ T u v` unfolds `glued` and `rglued` before
+  unifying and fails; give `L` all its arguments with `refine`. And a
+  `destruct n` inside an `ltac:(...)` argument destructs the `n` of the
+  whole goal, so case on the fuel in a separate `assert`.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term

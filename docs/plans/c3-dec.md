@@ -455,14 +455,31 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     a circle motive's binder, a glued path's body at a fresh
     dimension, and the glued `s1ind` at one stage where the
     scrutinee reads a normal form or is out of fuel
-    (`GluingS1indNf.v`), landed; (d6d4b2) the filler of a stuck
-    composition glued at the circle along its line, and the motive at
-    the filler glued as a valid line; (d6d4b3) the glued `s1ind` at a
-    stuck composition, by induction on `gs1` at the scrutinee's
-    reading, through `E_s1ind_com` and the glued composition at that
-    line, with (d6d4b1)'s lemma at the other readings; (d6d4b4) the
-    glued rule `glued_T_s1ind`, its section's hypotheses from the
-    glued judgments of the premises; (d6d4c) the glued
+    (`GluingS1indNf.v`), landed; (d6d4b2) the parts of a term glued to
+    a stuck composition, the filler of those glued at the circle along
+    its line to the filler `s1ind_comt` evaluates, and a motive glued
+    at every glued environment glued along the filler's line at its
+    value (`GluingS1indFill.v`), landed; (d6d4b3) the glued `s1ind` at
+    a stuck composition, at the level of values (decisions.md,
+    2026-10-31, since the glued rule of `com` needs its tube glued at
+    every environment, and `s1ind_comt`'s is glued only where the
+    cofibration holds), split: (d6d4b3a) evaluation under a
+    substitution against evaluation under the environment of the
+    substitution's values, as a relation of readings that evaluation,
+    readback and the gluing relation respect, up to a fuel offset, as
+    `Similarity.v`, `EvalSimilar.v` and `GluingSim.v` are for
+    renamings, so that the motive at the filler's term, which
+    `s1ind_comt`'s line is, is glued where the motive at the filler's
+    value is; (d6d4b3b) the Kan property of glued lines free of Glue
+    types at one environment, its tube glued as a value where the
+    cofibration holds and its base at every stage, by induction on the
+    line as `GluingCom.v`'s, from `GluingComBool.v`'s and
+    `GluingS1Rules.v`'s stage lemmas and the cases of paths, Σ and Π;
+    (d6d4b3c) the glued `s1ind` at a stuck composition, by induction
+    on `gs1` at the scrutinee's reading, through `E_s1ind_com` and
+    (d6d4b3b) at the motive's line, with (d6d4b1)'s lemma at the other
+    readings; (d6d4b4) the glued rule `glued_T_s1ind`, its section's
+    hypotheses from the glued judgments of the premises; (d6d4c) the glued
     fundamental lemma for plain terms (C2's `GluingFundamental.v`).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) restricts (d5)'s

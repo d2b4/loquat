@@ -19,6 +19,39 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the route of C3's Dec part (d6d4b3), the glued `s1ind`
+  at a stuck composition ([c3-dec.md](../plans/c3-dec.md)). The plan's
+  route, "through `E_s1ind_com` and the glued composition at that
+  line", applies `GluingCom.v`'s `glued_com_rule_all`, which takes the
+  tube and base glued at every glued environment of a context that
+  types them. But `s1ind` on `RHcom` evaluates `s1ind_comt` under an
+  environment holding the reading's tube as a path, glued only where
+  the cofibration holds, and no type of C3 is partial (as the entry of
+  2026-10-24 found for the completeness model); nor does the tube
+  variable meet `kan_ok`'s agreement with the base in any context of
+  variables. And the composition's line is the motive at the filler
+  term, which the glued judgments, not closed under substitution of
+  terms (`GluingSubst.v`), do not relate to the motive glued at the
+  filler's value (`GluingS1indFill.v`'s `glued_ty_motive_fill`).
+  Options: (a) at the level of values: a law relating the evaluation
+  of a term under a substitution to its evaluation under the
+  environment of the substitution's values, up to gluing and a fuel
+  offset, and the Kan property of glued lines at one environment, its
+  tube and base glued as values, for lines free of Glue types, by
+  induction on the line as `GluingCom.v`'s; (b) restate the glued
+  judgments and rules over pairs of a substitution and an
+  environment, as the completeness model's `csub_per` does, some
+  twenty landed files; (c) change `Evaluation.v`'s `s1ind_comt` to
+  hold the filler as a variable, which reopens the completeness
+  model's parts at `s1ind`, some twenty-five files. Chosen: (a). Why:
+  it adds files and changes none landed, where (b) restates landed
+  rules and (c) reopens landed proofs. (d6d4b2) as landed serves every
+  option. If the law of (a)'s first part fails at the fuel, the
+  question comes back here. Reversing it costs the parts built on (a);
+  it stops being cheap once (d6d4b3c) builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C3's Dec continues after the experiment "Lifting
   plainness from C2's Dec" (`docs/experiments/lifting-plainness.md`),
   which ended within its budget with (a′) complete on C2-Plain and its
