@@ -327,3 +327,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComAtPi.v` | written | C3's `GluingComPi.v` (`glued_com_pi`, `glued_com_rule_pi`), at the level of values, as `GluingComAtSigma.v`; `ComPiSigmaSteps.v`'s `kan_ok_pi_app` and `com_pi_app`, `GluingRenaming.v`'s `rglued_app` |
 | `CartesianCircle/GluingComAtAll.v` | written | C3's `GluingCom.v` (`glued_com_rule_all`, its induction on `ty_size`), at the level of values, without its case at Glue types |
 | `CartesianCircle/GluingS1indEnv.v` | written | C3's `GluingS1indNf.v` (`rglued_s1ind_nf`) at a glued environment, `GluingS1Rules.v`'s `glued_T_base` and `glued_T_loop`, `GluingS1indFill.v`'s `glued_ty_motive_fill` |
+| `CartesianCircle/GluingS1indHcomParts.v` | written | C3's `GluingS1indNf.v` (its section's hypotheses), `GluingS1indFill.v`'s `glued_fill_s1` and `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |

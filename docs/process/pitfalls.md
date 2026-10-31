@@ -174,6 +174,11 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`
+  fails with "Abbreviation is not applied enough": C3's `has_ty` and
+  `dshift_ctx` are abbreviations, which `Search` takes only applied.
+  Search with a pattern in parentheses instead, as
+  `Search (dctx (dup _) _).`, or by a lemma's name.
 - 2026-10-23. A Bash command run in the background that itself ends
   in `&` (`(make verify > log; echo ...) &`) leaves the work orphaned:
   the task reports completion at once and the work was cut short,

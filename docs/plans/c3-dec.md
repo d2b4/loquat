@@ -518,11 +518,18 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     (`GluingS1indEnv.v`), landed; (d6d4b3d2) by induction on `gs1` at
     the scrutinee's reading, its statement over every glued
     environment and glued branches, since the tube's `s1ind` reads
-    under the environment restaged: at a stuck composition through
-    `E_s1ind_com` and `glued_com_at_all` at the line of
-    GluingS1indLine.v's `glued_ty_s1ind_line`, the tube's and the
-    base's `s1ind` related to `s1ind` at the motive by `eval_sim`'s
-    clause at `vs1ind` (`GluingS1indHcom.v`); (d6d4b4) the glued rule `glued_T_s1ind`, its section's
+    under the environment restaged, split: (d6d4b3d2a) the branches
+    glued as one predicate stable under stages and the loop branch's
+    eta-expansion, the readings of the tube's and the base's `s1ind`
+    below `vs1ind` at the motive under the environment restaged (by
+    `fuel_mono` and `eval_sim`'s clause at `vs1ind`), the tube's
+    scrutinee glued, and the types and `kan_ok` of the composition
+    (`GluingS1indHcomParts.v`), landed; (d6d4b3d2b) the induction: at
+    a stuck composition through `E_s1ind_com` and `glued_com_at_all`
+    at the line of GluingS1indLine.v's `glued_ty_s1ind_line`, the
+    tube's induction hypothesis at the stage
+    `dscons (τ 0) (dcomp τ dshift)` of `glued_tube_path`'s value
+    (`GluingS1indHcom.v`); (d6d4b4) the glued rule `glued_T_s1ind`, its section's
     hypotheses from the glued judgments of the premises; (d6d4c) the glued
     fundamental lemma for plain terms (C2's `GluingFundamental.v`).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
