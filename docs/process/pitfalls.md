@@ -132,7 +132,11 @@ repository also goes into its standards.
   (`cshift_ctx (map (csubst zeta) phi)`), come out in the normal form
   (`map (csubst (dup zeta)) (cshift_ctx phi)`), and `refine (rule ...
   K ...)` then fails to unify. Run `dnorm` on the goal first, then
-  bring the premises in.
+  bring the premises in. A rule that asks the first form of a premise
+  `dnorm` has normalised (`csem_s1ind`'s branch at `loop`, in
+  `NbeSemS1indRhs.v`) takes it after `rewrite <- cshift_ctx_dsubst,
+  <- dshift_ctx_dsubst in H`, run after `dnorm`, since `dnorm` undoes
+  it (2026-10-31).
 
 ## Exports and shadowing
 

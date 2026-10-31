@@ -369,11 +369,18 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     `T_com` as `ccom_coh` states them (`NbeSemFill.v`), as
     `FillTyping.v` types it, landed; (d4c3e4d2b) the right side `s1ind_com`
     typed in the model at the motive at the filler (its line valid by
-    `cv_ty_subst`, its tube at the line by `cv_fill_tube`), and the
-    two rules at those stages; (d4c3e4d3) the
+    `cv_ty_subst1`, its tube at the line by `cv_fill_tube`), and the
+    two rules at those stages, each with the stage's entailment as a
+    premise, all valid at every substitution of dimensions from the
+    premises of `T_s1ind` and of `T_com` at the circle so valid
+    (`NbeSemS1indRhs.v`), landed; (d4c3e4d3) the
     rule `E_s1ind_com` in the model, the term `s1ind_com` related to
     itself by `csem_com`, by `cper_s1ind_hcom` at a stuck scrutinee; (d4c4) the fundamental lemma
-    (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
+    (C2's `NbeFundGlue.v`, `NbeFundamental.v`), whose motive of a
+    typing gains a clause holding the premises of `T_s1ind` valid, as
+    `ccom_coh` holds those of `T_com`, since `E_s1ind_base`,
+    `E_s1ind_loop` and `E_s1ind_com` premise only the typing of the
+    `s1ind` (found 2026-10-31);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
