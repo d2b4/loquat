@@ -1025,9 +1025,13 @@ From Loquat.CartesianCircle Require NbeReify.
 Print Assumptions Loquat.CartesianCircle.NbeReify.creify.
 Print Assumptions Loquat.CartesianCircle.NbeReify.crbty_rel.
 
-From Loquat.CartesianCircle Require NbeFundamental.
+From Loquat.CartesianCircle Require NbeFundamental NbeCompleteness.
 
 Print Assumptions Loquat.CartesianCircle.NbeFundamental.cfundamental.
+Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_norm_ty.
 
 (** * CartesianUniverses (C4) *)
 

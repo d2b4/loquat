@@ -11,9 +11,10 @@
     NbeFundS1.v's.
 
     Source: Written here, following C2's NbeFundamental.v
-    (CartesianGlue), which follows C1c's (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, §6.4,
-    Theorem 6.7 (fundamental), p. 29, published version.
+    (CartesianGlue), which follows C1c's (CartesianPiSigma), after Hu,
+    Jang and Pientka, Normalization by evaluation for modal dependent
+    type theory, JFP 33, 2023, §6.4, Theorem 6.7 (fundamental), p. 29,
+    published version.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeFundTyEq, CartesianCircle.NbeFundGlue,

@@ -386,7 +386,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     the Glue rules and the lemma itself (C2's `NbeFundGlue.v` and
     `NbeFundamental.v`, with `cv_typing`'s new clause), landed;
   - (d4d) completeness of normalization (C2's (d4g):
-    `NbeCompleteness.v`).
+    `NbeCompleteness.v`), landed.
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for
   soundness, the decision of equality of plain terms and types, and
   the checker with its certificate. (d7) waits on the experiment on
