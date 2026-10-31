@@ -324,3 +324,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComAtSigma.v` | written | C3's `GluingComSigma.v` and `GluingPiSigma.v`'s `glued_T_pair` and `glued_T_snd`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445) |
 | `CartesianCircle/GluingComAtCoe.v` | written | C3's `GluingComPi.v` (the argument coerced and its filler), at the level of values; `FillTyping.v`'s `kan_ok_coe` and `GluingSubstOrder.v`'s `glued_ty_sub` |
 | `CartesianCircle/GluingComAtPi.v` | written | C3's `GluingComPi.v` (`glued_com_pi`, `glued_com_rule_pi`), at the level of values, as `GluingComAtSigma.v`; `ComPiSigmaSteps.v`'s `kan_ok_pi_app` and `com_pi_app`, `GluingRenaming.v`'s `rglued_app` |
+| `CartesianCircle/GluingComAtAll.v` | written | C3's `GluingCom.v` (`glued_com_rule_all`, its induction on `ty_size`), at the level of values, without its case at Glue types |
