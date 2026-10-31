@@ -317,3 +317,5 @@ published version). No code is adapted.
 | `CartesianCircle/SubstOrder.v` | written | C3's `Similarity.v` and `FuelOrder.v`, with closures under a substitution of terms, graded by the fuel; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianCircle/SubstOrderLaws.v` | written | C3's `Similarity.v`, its laws restated for `SubstOrder.v`'s order, with environments under a stage by C3's `EvalStage.v` |
 | `CartesianCircle/EvalSubstOrder.v` | written | C3's `EvalSimilar.v`, its induction on the fuel restated for `SubstOrder.v`'s order, readback below rather than equal, with regular values |
+| `CartesianCircle/GluingSubstOrder.v` | written | C3's `GluingSim.v`, its invariance restated one way for `SubstOrder.v`'s order, from a family of glued readings at growing grades |
+| `CartesianCircle/GluingS1indLine.v` | written | C3's `GluingSubstOrder.v` at the substitution of the filler's term and `GluingS1indFill.v`'s filler and motive; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |

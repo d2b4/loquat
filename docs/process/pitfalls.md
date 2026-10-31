@@ -343,6 +343,18 @@ repository also goes into its standards.
   C4 (`Evaluation.v`'s `norm_s1ind_dim` shows it). Under a dimension
   binder, read at `dscons (dvar 0) _` only what binds it.
 
+- 2026-10-31, in C3's Dec part (d6d4b3b1). A term's value under a
+  substitution is not below its value under an environment of the
+  substitution's values at any single fuel offset: `lam t` evaluates to
+  a closure holding `t` under the substitution, and its body evaluates
+  the substitution's terms at every fuel the closure is applied at.
+  `SubstOrder.v`'s order is graded by the fuel instead, and gluing
+  passes down it from a family of environments at growing fuels
+  (`GluingSubstOrder.v`'s `rbelow`). Its environments move under a
+  stage only for a regular environment (`SubstOrderLaws.v`'s
+  `env_sub_venv`), so every law of `EvalSubstOrder.v` assumes the
+  values it meets regular.
+
 ## C3's completeness model at the circle
 
 - 2026-10-24, in C3's Dec part (d4c3e3). Two evaluations that differ
