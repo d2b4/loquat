@@ -501,7 +501,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     circle from `GluingComAt.v`'s and at path lines from the case at
     the line's part (`GluingComAtLine.v`, `GluingComAtPath.v`),
     landed; (d6d4b3c2) Σ lines, the family at the filler by
-    `GluingSubstOrder.v`'s `glued_ty_subst1` (`GluingComAtSigma.v`);
+    `GluingSubstOrder.v`'s `glued_ty_subst1` (`GluingComAtSigma.v`),
+    landed;
     (d6d4b3c3) Π lines, the family at the coercion's filler
     (`GluingComAtPi.v`); (d6d4b3c4) every line free of Glue types, by
     induction on `ty_size` (`GluingComAtAll.v`);

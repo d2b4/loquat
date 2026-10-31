@@ -321,3 +321,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingS1indLine.v` | written | C3's `GluingSubstOrder.v` at the substitution of the filler's term and `GluingS1indFill.v`'s filler and motive; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/GluingComAtLine.v` | written | C3's `GluingComAt.v`, its two cases restated as a predicate on a line, the tube at one stage of the line's context |
 | `CartesianCircle/GluingComAtPath.v` | written | C3's `GluingComPath.v` and `GluingPaths.v`'s `glued_T_plam`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.10 (pp. 446–447) |
+| `CartesianCircle/GluingComAtSigma.v` | written | C3's `GluingComSigma.v` and `GluingPiSigma.v`'s `glued_T_pair` and `glued_T_snd`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445) |
