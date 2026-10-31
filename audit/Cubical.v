@@ -1172,6 +1172,13 @@ Print Assumptions Loquat.CartesianCircle.GluingIf.nf_of_bool_ne.
 Print Assumptions Loquat.CartesianCircle.GluingIf.glued_env_motive.
 Print Assumptions Loquat.CartesianCircle.GluingIf.glued_T_if.
 
+From Loquat.CartesianCircle Require GluingS1indNf.
+
+Print Assumptions Loquat.CartesianCircle.GluingS1indNf.nf_of_s1_ne.
+Print Assumptions Loquat.CartesianCircle.GluingS1indNf.glued_env_motive_s1.
+Print Assumptions Loquat.CartesianCircle.GluingS1indNf.glued_plam_fresh.
+Print Assumptions Loquat.CartesianCircle.GluingS1indNf.rglued_s1ind_nf.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

@@ -450,10 +450,19 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     2026-10-31), split: (d6d4a) plainness with an `s1ind`'s motive
     free of Glue types, as an `if`'s, reification of glued types free
     of Glue types and the rule of `if` (`Plain.v`, `GluingReifyTy.v`,
-    `GluingIf.v`), landed; (d6d4b) the rule of `s1ind`, by induction
-    on `gs1` at the scrutinee's reading, its stuck composition glued
-    through `E_s1ind_com` and the glued composition at the motive
-    along the filler, to be split when planned; (d6d4c) the glued
+    `GluingIf.v`), landed; (d6d4b) the rule of `s1ind`, split:
+    (d6d4b1) normal forms at the circle, the glued environment under
+    a circle motive's binder, a glued path's body at a fresh
+    dimension, and the glued `s1ind` at one stage where the
+    scrutinee reads a normal form or is out of fuel
+    (`GluingS1indNf.v`), landed; (d6d4b2) the filler of a stuck
+    composition glued at the circle along its line, and the motive at
+    the filler glued as a valid line; (d6d4b3) the glued `s1ind` at a
+    stuck composition, by induction on `gs1` at the scrutinee's
+    reading, through `E_s1ind_com` and the glued composition at that
+    line, with (d6d4b1)'s lemma at the other readings; (d6d4b4) the
+    glued rule `glued_T_s1ind`, its section's hypotheses from the
+    glued judgments of the premises; (d6d4c) the glued
     fundamental lemma for plain terms (C2's `GluingFundamental.v`).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) restricts (d5)'s

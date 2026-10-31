@@ -311,3 +311,4 @@ published version). No code is adapted.
 | `CartesianCircle/Plain.v` | written | C2's `Plain.v`, with an `s1ind`'s motive free of Glue types, as an `if`'s, and the circle, `base` and `loop` plain |
 | `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |
 | `CartesianCircle/GluingIf.v` | written | C2's `GluingIf.v`, with normal forms at `bool` inverted past the circle's, and C3's `nf_of_canon` for its constant case |
+| `CartesianCircle/GluingS1indNf.v` | written | C3's `GluingIf.v`, at the circle's normal forms, and C3's `NbeSemS1indNe.v`, its branch at `loop` read back at a fresh dimension |
