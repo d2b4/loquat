@@ -72,11 +72,15 @@ It leaves out, so the result does not show them:
 
 - (p1) Spec and Stab: the judgments, their stability under stronger
   cofibration contexts, dimension substitution and renaming, and the
-  counterexample typed (`Typing.v`, `Stability.v`, `Examples.v`).
+  counterexample typed (`Typing.v`, `Stability.v`, `Examples.v`),
+  landed.
 - (p2) The domain, evaluation and readback by fuel: C2's readback,
   which loses a motive's Glue parts, and (a′)'s, into normal forms
   whose Glue types carry systems of their parts; computed on the
-  counterexample, the first readbacks agree and the second differ.
+  counterexample, the first readbacks agree and the second differ
+  (`Domain.v`, `Evaluation.v`, `NormExamples.v`), landed. A system of
+  types is written as a chain of Glue types over `bool`, one for each
+  face, since C2's syntax has no systems of types.
 - (p3) The completeness model, its Glue clause relating both parts
   of the equivalences at the stages where the cofibration holds, and
   its laws.
