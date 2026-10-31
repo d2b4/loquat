@@ -431,8 +431,12 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     `unglue`, each C2's file unchanged but for the example of
     `GluingGlue.v` (`GluingEnv.v`, `GluingSemantic.v`,
     `GluingPiSigma.v`, `GluingPaths.v`, `GluingCof.v`,
-    `GluingGlue.v`), landed; (d6d2) on, the rules of the circle, then
-    C2's (d6c6) to (d6c8) with the circle's cases. Its parts that read
+    `GluingGlue.v`), landed; (d6d2) the gluing relation under
+    similarity, with the circle's clause by induction on `gs1`, C2's
+    composition at `bool`, and the rules of the circle's formation,
+    `base`, `loop` and composition (`GluingSim.v`, `GluingComBool.v`,
+    `GluingS1Rules.v`), landed; (d6d3) on, C2's (d6c6c) to (d6c8)
+    with the circle's cases, and the rule of `s1ind`. Its parts that read
     plainness (C2's `GluingReifyTy.v`, the rule of `if`, the motive of
     a neutral `s1ind`, and the fundamental lemma for plain terms) wait
     on the experiment on lifting plainness, as (d7) does; the others
