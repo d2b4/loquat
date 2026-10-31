@@ -487,7 +487,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     (`SubstOrder.v`, `SubstOrderLaws.v`), landed; (d6d4b3b2)
     evaluation, `unglue`, application, path application, `if`,
     `s1ind` and readback respect it, at every fuel up to the grade, by
-    induction on the fuel as `EvalSimilar.v`'s; (d6d4b3b3) the gluing
+    induction on the fuel as `EvalSimilar.v`'s (`EvalSubstOrder.v`),
+    landed; (d6d4b3b3) the gluing
     relation and glued types pass to a reading below a family of glued
     ones, and the motive at the filler's term is glued; (d6d4b3c) the
     Kan property at one environment at path, Σ and Π lines, whose

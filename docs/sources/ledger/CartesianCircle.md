@@ -316,3 +316,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingS1indFill.v` | written | C3's `GluingS1Rules.v`, its composition in the circle at the environment of `s1ind_comt`, and C3's `NbeFillS1.v`, the filler in the completeness model |
 | `CartesianCircle/SubstOrder.v` | written | C3's `Similarity.v` and `FuelOrder.v`, with closures under a substitution of terms, graded by the fuel; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianCircle/SubstOrderLaws.v` | written | C3's `Similarity.v`, its laws restated for `SubstOrder.v`'s order, with environments under a stage by C3's `EvalStage.v` |
+| `CartesianCircle/EvalSubstOrder.v` | written | C3's `EvalSimilar.v`, its induction on the fuel restated for `SubstOrder.v`'s order, readback below rather than equal, with regular values |
