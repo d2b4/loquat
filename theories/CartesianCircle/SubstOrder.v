@@ -97,9 +97,6 @@ Proof.
   rewrite <- (tm_subst_id (tm_ren _ t)), tm_subst_ren; apply tm_subst_ext; intros [| n]; reflexivity.
 Qed.
 
-Lemma ty_ren_as_subst xi A : ty_ren xi A = ty_subst (fun k => var (xi k)) A.
-Proof. rewrite <- (ty_subst_id (ty_ren _ A)), ty_subst_ren; reflexivity. Qed.
-
 Lemma rsub_of_rle g b : forall a, rle a b -> rsub g a b.
 Proof.
   induction b as [t | A rho IH delta e | t rho IH delta | b1 IH1 b2 IH2 | f IH | b IH | r r' c t IHt u IHu |];
@@ -132,7 +129,7 @@ Proof.
     intros [t0 | A0 rho0 delta0 e0 | t0 rho0 delta0 | a1 a2 | f0 | a0 | r0 r0' c0 t1 u1 |] H;
     cbn in H |- *; try easy; try (injection H as ->; reflexivity).
   - destruct H as (-> & xi & tau & -> & Hd & Hr); split; [reflexivity |].
-    exists (fun k => var (xi k)), tau; split; [apply ty_ren_as_subst |]; split; [exact Hd |].
+    exists (fun k => var (xi k)), tau; split; [symmetry; apply ty_subst_var_ren |]; split; [exact Hd |].
     intros k j sigma _; destruct (eval_var_cases j (xi k) rho0 delta0 sigma) as [-> | ->];
       [apply rsub_bot | apply IH, Hr].
   - destruct H as (xi & tau & -> & Hd & Hr); exists (fun k => var (xi k)), tau.

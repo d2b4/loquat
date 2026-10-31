@@ -735,18 +735,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `SubstOrder.v` states `ty_ren_as_subst`, a renaming of a type as
-  the substitution of the variables it renames to, which restates
-  `NbeSubst.v`'s `ty_subst_var_ren` with its sides swapped.
-  `SubstOrder.v` does not import `NbeSubst.v`, which sits atop the NbE
-  model, so the restatement was the cheap way to reach it. Fixing it
-  leaves one statement, which the order of readings up to a
-  substitution, and every part of C3's Dec built on it, meet. The fix,
-  one batch: move `ty_subst_var_ren` into C3's `SubstLaws.v` (its proof
-  uses only `SubstLaws.v`'s `ty_subst_id` and `ty_ren_subst`), remove
-  `ty_ren_as_subst`, and use `eq_sym (ty_subst_var_ren _ _)` in its one
-  use in `SubstOrder.v`. C1c, C2 and C2-Plain state `ty_subst_var_ren`
-  once each, in `NbeSubst.v`, and need no change.
 - C3's `GluingS1indEnv.v` states `vrel_vloop0`, that the loop at the
   fresh dimension is regular, which restates `StageLaws.v`'s
   `vrel_loop0`. Fixing it leaves one statement, which (d6d4b3d2),

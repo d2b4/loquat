@@ -91,6 +91,10 @@ Qed.
 Definition ty_subst_id A := proj1 subst_id_all A.
 Definition tm_subst_id t := proj2 subst_id_all t.
 
+(** A substitution of variables is the renaming it substitutes by. *)
+Lemma ty_subst_var_ren xi A : ty_subst (fun k => var (xi k)) A = ty_ren xi A.
+Proof. rewrite <- (ty_subst_id A) at 2; rewrite ty_ren_subst; reflexivity. Qed.
+
 Lemma subst_comp_all :
   (forall A tau rho, ty_subst tau (ty_subst rho A)
      = ty_subst (fun n => tm_subst tau (rho n)) A) /\

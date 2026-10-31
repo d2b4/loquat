@@ -282,10 +282,7 @@ Proof.
   - apply ccof_sym, (ccof_var 0 _ _ G1').
 Qed.
 
-(** * The identity substitution *)
-
-Lemma ty_subst_var_ren xi A : ty_subst (fun k => var (xi k)) A = ty_ren xi A.
-Proof. rewrite <- (ty_subst_id A) at 2; rewrite ty_ren_subst; reflexivity. Qed.
+(** * Renamings as substitutions *)
 
 (** A renaming, as a substitution, relates environments that NbeCtx.v
     relates when read through it. *)
