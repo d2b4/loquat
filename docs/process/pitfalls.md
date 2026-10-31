@@ -161,6 +161,11 @@ repository also goes into its standards.
   the system's `E_refl`, and `Semantics.sat` the satisfaction of
   `Instances.sat`, and every later proof that names them breaks.
 
+- 2026-10-31, in C3's `GluingS1Rules.v`. Importing `OpenInstances`
+  brings `NormalForms.v`'s constructors `nf_base` and `nf_loop` (of
+  `nf_tm`), which shadow `NfOf.v`'s of the same names (of `nf_of`);
+  a gluing file that imports it writes `NfOf.nf_base`.
+
 ## Grep and tooling
 
 - 2026-10-23. A Bash command run in the background that itself ends
