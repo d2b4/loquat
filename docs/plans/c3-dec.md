@@ -396,9 +396,23 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
   terms and types, as C2's were before its (d7b) made them plain
   (`FaceDecision.v`, `Whd.v`, `Inversion.v`, `TypeDecision.v`),
   landed.
-- (d6) to (d8) As C2's: gluing for soundness, the decision of
-  equality of plain terms and types, and the checker with its
-  certificate. (d7) waits on the experiment on lifting plainness
+- (d6) Gluing for soundness, as C2's (d6), split after its parts
+  (`git log -- theories/CartesianGlue`); C2's (d6a) plainness comes
+  with the first part that reads it, and its (d6b2) and (d6b3), off
+  its route, are restated only as far as later parts use them:
+  - (d6a) normal forms as a relation, with the circle's (`base`,
+    `loop` at a dimension variable, neutrals, a stuck composition in
+    the circle with its tube a system, a neutral `s1ind` whose motive
+    has no Glue type, as `if`'s), their typing, inversion by the head
+    and conversion of the context (C2's (d6b4) first half: `NfOf.v`,
+    `NfOfInv.v`, `NfOfCtx.v`), landed;
+  - (d6b) equality from the instances at a system's faces and the
+    uniqueness of normal forms up to judgmental equality, with the
+    laws of systems they read from C2's `Representatives.v` and
+    `Uniqueness.v` (C2's `SysFaces.v`, `NfOfUnique.v`);
+  - (d6c) on, after C2's (d6b5) and (d6c1) to (d6c8).
+- (d7) and (d8) As C2's: the decision of equality of plain terms and
+  types, and the checker with its certificate. (d7) waits on the experiment on lifting plainness
   (map, "Experiments"; owner request of 2026-10-23), which takes its
   slot; it restricts (d5)'s deciders to plain terms if plainness
   stays, as C2's (d7b) did.

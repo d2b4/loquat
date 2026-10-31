@@ -1052,6 +1052,14 @@ Print Assumptions Loquat.CartesianCircle.Inversion.plam_inv.
 Print Assumptions Loquat.CartesianCircle.TypeDecision.ty_eq_dec_of.
 Print Assumptions Loquat.CartesianCircle.TypeDecision.ty_eq_hyp_dec_of.
 
+From Loquat.CartesianCircle Require NfOfInv NfOfCtx.
+
+Print Assumptions Loquat.CartesianCircle.NfOf.nf_of_typed_all.
+Print Assumptions Loquat.CartesianCircle.NfOfInv.ne_of_inv.
+Print Assumptions Loquat.CartesianCircle.NfOfInv.nf_of_inv.
+Print Assumptions Loquat.CartesianCircle.NfOfInv.nfty_of_inv.
+Print Assumptions Loquat.CartesianCircle.NfOfCtx.nf_of_ctx_all.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

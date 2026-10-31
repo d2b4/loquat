@@ -230,6 +230,9 @@ published version). No code is adapted.
 | `CartesianCircle/Whd.v` | written | C2's `Whd.v`, its laws of reading, with the circle's head |
 | `CartesianCircle/Inversion.v` | written | C2's `Inversion.v`, with the rules of `base`, `loop` and `s1ind` |
 | `CartesianCircle/TypeDecision.v` | written | C2's `TypeDecision.v`, for all types, with the circle's head; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianCircle/NfOf.v` | written | C2's `NfOf.v`, with the circle's normal forms of C3's `NormalForms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition in the circle |
+| `CartesianCircle/NfOfInv.v` | written | C2's `NfOfInv.v`, with the circle's normal forms |
+| `CartesianCircle/NfOfCtx.v` | written | C2's `NfOfCtx.v`, with the circle's normal forms |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |
