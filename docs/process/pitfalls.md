@@ -354,6 +354,14 @@ repository also goes into its standards.
   stage only for a regular environment (`SubstOrderLaws.v`'s
   `env_sub_venv`), so every law of `EvalSubstOrder.v` assumes the
   values it meets regular.
+- 2026-10-31, in C3's Dec part (d6d4b3c3b). `apply rglued_pi_intro` (or
+  any lemma concluding `rglued (SPi _ _)`) on a goal whose type is
+  `ty_dsubst σ (ty_dsubst1 r (TPi A B))` unifies by unfolding
+  `ty_dsubst` into its `fix`, and every later goal shows the fixpoint.
+  `change` the type to `TPi (ty_dsubst σ (ty_dsubst1 r A)) (...)`
+  first. At fuel `0` of an application or `s1ind`, prove the case at
+  fuel `S m` as an assertion and take fuel `0` from it by `rglued_le`
+  (`RBot` is below every reading), instead of retyping the term.
 
 ## C3's completeness model at the circle
 
