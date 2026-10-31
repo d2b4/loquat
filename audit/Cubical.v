@@ -1077,6 +1077,18 @@ Print Assumptions Loquat.CartesianCircle.GluingConv.rglued_conv_tm_eq.
 Print Assumptions Loquat.CartesianCircle.GluingConv.rglued_conv.
 Print Assumptions Loquat.CartesianCircle.GluingConv.glued_conv.
 
+From Loquat.CartesianCircle Require NfOfRen GluingRenaming GluingTypes GluingTypeParts.
+
+Print Assumptions Loquat.CartesianCircle.NfOfRen.nf_of_ren_all.
+Print Assumptions Loquat.CartesianCircle.GluingRenaming.gs1_ren.
+Print Assumptions Loquat.CartesianCircle.GluingRenaming.rglued_ren.
+Print Assumptions Loquat.CartesianCircle.GluingRenaming.glued_ren.
+Print Assumptions Loquat.CartesianCircle.GluingRenaming.rglued_app.
+Print Assumptions Loquat.CartesianCircle.GluingTypes.rglued_ty_ext.
+Print Assumptions Loquat.CartesianCircle.GluingTypes.glued_ty_dsubst.
+Print Assumptions Loquat.CartesianCircle.GluingTypeParts.glued_ty_part.
+Print Assumptions Loquat.CartesianCircle.GluingTypeParts.glued_ty_equiv.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

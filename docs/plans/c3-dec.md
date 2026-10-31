@@ -416,9 +416,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     inductive `gs1` (decisions.md, 2026-10-31), and (d6c2) its
     closure under judgmental equality and conversion (`GluingS1.v`,
     `Gluing.v`, `GluingConv.v`), landed; (d6c3) renaming, with the
-    normal forms' (C2's `NfOfRen.v`, `GluingRenaming.v`); (d6c4) glued types (C2's
-    `GluingTypes.v`, `GluingTypeParts.v`); (d6c5) reflection and
-    reification, at the circle by induction on `gs1` (C2's
+    normal forms' (`NfOfRen.v`, `GluingRenaming.v`), and (d6c4) glued
+    types (`GluingTypes.v`, `GluingTypeParts.v`), landed, with
+    `gs1_hcom` asking that the reading's cofibration not hold; (d6c5)
+    reflection and reification, at the circle by induction on `gs1` (C2's
     `GluingReflectionLaws.v`, `GluingReflection.v`,
     `GluingReifyTy.v`);
   - (d6d) on, after C2's (d6c4) to (d6c8): the semantic judgments and

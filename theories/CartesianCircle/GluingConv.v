@@ -57,11 +57,11 @@ Qed.
 (** A term judgmentally equal to one glued at the circle is glued. *)
 Lemma gs1_tm_eq Delta u u' a : gs1 Delta u a -> tm_eq [] Delta u u' TS1 -> gs1 Delta u' a.
 Proof.
-  destruct 1 as [Delta u Hu | Delta u t Ht Hu | Delta u r r' c t w t' b Hu Ht Hw]; intros Huu.
+  destruct 1 as [Delta u Hu | Delta u t Ht Hu | Delta u r r' c t w t' b Hc Hu Ht Hw]; intros Huu.
   - exact (gs1_bot _ _ (proj2 (tm_eq_has_ty _ _ _ _ _ Huu))).
   - pose proof (has_ty_wf_ty _ _ _ _ (nf_of_typed _ _ _ _ Hu)) as HW.
     exact (gs1_nf _ _ _ Ht (nf_conv _ _ _ _ _ _ Hu Huu (TE_refl _ _ _ HW))).
-  - exact (gs1_hcom _ _ _ _ _ _ _ _ _ (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) Hu) Ht Hw).
+  - exact (gs1_hcom _ _ _ _ _ _ _ _ _ Hc (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) Hu) Ht Hw).
 Qed.
 
 
