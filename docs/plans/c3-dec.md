@@ -425,7 +425,14 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     which reifies the motives free of Glue types that plainness keeps;
   - (d6d) on, after C2's (d6c4) to (d6c8): the semantic judgments and
     their rules, with the circle's `base`, `loop`, `s1ind` and
-    composition, and the glued fundamental lemma. Its parts that read
+    composition, and the glued fundamental lemma. (d6d1) glued
+    environments, the semantic judgments and the rules of variables,
+    `bool`, conversion, Π, Σ, paths, cofibrations, `glue` and
+    `unglue`, each C2's file unchanged but for the example of
+    `GluingGlue.v` (`GluingEnv.v`, `GluingSemantic.v`,
+    `GluingPiSigma.v`, `GluingPaths.v`, `GluingCof.v`,
+    `GluingGlue.v`), landed; (d6d2) on, the rules of the circle, then
+    C2's (d6c6) to (d6c8) with the circle's cases. Its parts that read
     plainness (C2's `GluingReifyTy.v`, the rule of `if`, the motive of
     a neutral `s1ind`, and the fundamental lemma for plain terms) wait
     on the experiment on lifting plainness, as (d7) does; the others

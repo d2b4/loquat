@@ -1097,6 +1097,33 @@ Print Assumptions Loquat.CartesianCircle.GluingReifyS1.gs1_reify.
 Print Assumptions Loquat.CartesianCircle.GluingReflection.glued_reflect_reify.
 Print Assumptions Loquat.CartesianCircle.GluingReflection.glued_reflect_var.
 
+From Loquat.CartesianCircle Require GluingEnv GluingSemantic GluingPiSigma GluingPaths GluingCof
+  GluingGlue.
+
+Print Assumptions Loquat.CartesianCircle.GluingEnv.glued_env_dsubst.
+Print Assumptions Loquat.CartesianCircle.GluingEnv.glued_env_ren.
+Print Assumptions Loquat.CartesianCircle.GluingEnv.glued_env_cons.
+Print Assumptions Loquat.CartesianCircle.GluingSemantic.glued_has_ty_unfold.
+Print Assumptions Loquat.CartesianCircle.GluingSemantic.glued_T_var.
+Print Assumptions Loquat.CartesianCircle.GluingSemantic.glued_T_true.
+Print Assumptions Loquat.CartesianCircle.GluingSemantic.glued_T_false.
+Print Assumptions Loquat.CartesianCircle.GluingSemantic.glued_T_conv.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_W_pi.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_W_sigma.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_T_lam.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_T_app.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_T_pair.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_T_fst.
+Print Assumptions Loquat.CartesianCircle.GluingPiSigma.glued_T_snd.
+Print Assumptions Loquat.CartesianCircle.GluingPaths.glued_W_path.
+Print Assumptions Loquat.CartesianCircle.GluingPaths.glued_T_plam.
+Print Assumptions Loquat.CartesianCircle.GluingPaths.glued_T_papp.
+Print Assumptions Loquat.CartesianCircle.GluingCof.glued_T_abort.
+Print Assumptions Loquat.CartesianCircle.GluingCof.glued_T_split.
+Print Assumptions Loquat.CartesianCircle.GluingGlue.glued_glue_face.
+Print Assumptions Loquat.CartesianCircle.GluingGlue.glued_T_glue.
+Print Assumptions Loquat.CartesianCircle.GluingGlue.glued_T_unglue.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
