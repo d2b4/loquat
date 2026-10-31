@@ -98,10 +98,22 @@ It leaves out, so the result does not show them:
   stage where the cofibration holds; its laws go through as those of
   C2's function of an equivalence. Extensionality is proved by
   induction on the type, without C2's similarity of readings.
-- (p5) The fundamental lemma of the model and the completeness of
-  (a′)'s readback: judgmentally equal terms have one normal form.
-- (p6) This file's note, with the verdict on completeness. Soundness
-  of (a′)'s readback, by a relation between terms and normal forms
-  glued to the values, and the decision for every term, are built in
-  (p6) only if they fit; otherwise the note records them as untested,
-  for the plan that would lift plainness in C2.
+- (p5) Reflection, gluing, readback and definedness at `bool` and Glue
+  types, and type readback: equal type closures read back to one
+  normal type, whose Glue case reads `T`, `f` and `g` at the faces
+  (decisions.md, 2026-10-31, the split after (p4)) (`EvalSimilar.v`,
+  `NbeCtx.v`, `NbeGlue.v`, `NbeGlueBool.v`, `NbeGlueGlue.v`,
+  `NbeNeUnglue.v`, `NbeGlueGlueRefl.v`, `NbeReify.v`,
+  `NbeReifyTy.v`), landed. Type readback goes through with the model
+  of (p4) unchanged: at each face, `T` reads alike by its clause, and
+  each open term reads alike by reflecting its variable at the
+  renamed closure, applying the clause of `f` or `g` at the renaming
+  `S`, and reifying at the other part. It needs readback at a type
+  weakened past the fresh variable, which holds only up to a
+  similarity of readings for renamings (`EvalSimilar.v`), since a
+  reflected neutral keeps its type.
+- (p6) This file's note, with the verdict. The fundamental lemma and
+  the completeness of (a′)'s readback, which need C2's similarity of
+  readings and related substitutions, are built only if they fit;
+  otherwise the note records them as untested, with what restating
+  C2's proof would need, for the plan that would lift plainness in C2.

@@ -20,6 +20,23 @@ or "below", it means the backlog of its date, which
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of the experiment "Lifting plainness from
+  C2's Dec" after (p4), found planning (p5): C2's route from its model
+  to completeness passes through reflection and reification (about
+  1,200 lines in C2), its similarity of readings and related
+  substitutions (about 1,500), and the fundamental lemma, more than
+  one batch. Options: (a) (p5) reflection, reification and type
+  readback, where (a′) could fail since it reads `T`, `f` and `g` at
+  the faces; (p6) the note, with the fundamental lemma and completeness
+  only if they fit, else recorded as untested with what C2's restated
+  proof would need; (b) (p5) the fundamental lemma first; (c) exceed
+  the budget, which rule 1 forbids. Chosen: (a), since type readback is
+  the step that (a′) adds and C2's fundamental lemma is otherwise
+  restated. Cost of reversing: none in code; the parts after (p4)
+  would be re-split. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of the experiment "Lifting plainness from
   C2's Dec" (`docs/experiments/lifting-plainness.md`), found building
   (p3): the completeness model is stated over laws of evaluation (fuel,
   equivalent readings, stages), about 600 lines in C2-Plain, which the

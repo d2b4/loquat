@@ -39,3 +39,12 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/EvalRen.v` | written | C2's `RenLaws.v` and `EvalRen.v`, for the fragment, with the readback of systems of types and of open terms; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue_Plain/NbePerRen.v` | written | C2's `NbePerRen.v`, for the fragment |
 | `CartesianGlue_Plain/NbeCofinal.v` | written | C2's `NbeCofinalGlue.v`, `NbeCofinal.v` and `NbeBoolLaws.v`, for the fragment |
+| `CartesianGlue_Plain/EvalSimilar.v` | written | C2's `Similarity.v` and `EvalSimilar.v`, for the fragment and for renamings only; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
+| `CartesianGlue_Plain/NbeCtx.v` | written | C2's `NbeCtx.v`, for the fragment |
+| `CartesianGlue_Plain/NbeGlue.v` | written | C2's `NbeGlue.v`, for the fragment; Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianGlue_Plain/NbeGlueBool.v` | written | C2's `NbeGlueBool.v` and `NbeBoolLaws.v`, for the fragment |
+| `CartesianGlue_Plain/NbeGlueGlue.v` | written | C2's `NbeGlueGlue.v`, for the fragment |
+| `CartesianGlue_Plain/NbeNeUnglue.v` | written | C2's `NbeNeUnglue.v`, for the fragment |
+| `CartesianGlue_Plain/NbeGlueGlueRefl.v` | written | C2's `NbeGlueGlueRefl.v`, for the fragment |
+| `CartesianGlue_Plain/NbeReify.v` | written | C2's `NbeReify.v` and `NbeGluePi.v`'s variable and readback under a binder, for the fragment; Abel, habilitation thesis, §4.5 (pp. 47–48) |
+| `CartesianGlue_Plain/NbeReifyTy.v` | written | C2's `NbeReify.v`, its type readback, with a Glue type's `T` and open terms read at the faces |
