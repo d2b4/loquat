@@ -81,12 +81,19 @@ It leaves out, so the result does not show them:
   (`Domain.v`, `Evaluation.v`, `NormExamples.v`), landed. A system of
   types is written as a chain of Glue types over `bool`, one for each
   face, since C2's syntax has no systems of types.
-- (p3) The completeness model, its Glue clause relating both parts
+- (p3) The laws of evaluation that the model is stated over:
+  monotonicity in the fuel, equivalent readings, readings that read
+  equal stages alike, and naturality of evaluation in the stage
+  (`FuelOrder.v`, `Fuel.v`, `ReadingLaws.v`, `StageLaws.v`,
+  `EvalStage.v`), landed. C2 needed them before its model too, and the
+  plan of 2026-10-31 had left them out (decisions.md, 2026-10-31).
+- (p4) The completeness model, its Glue clause relating both parts
   of the equivalences at the stages where the cofibration holds, and
   its laws.
-- (p4) The fundamental lemma of the model and the completeness of
-  (a′)'s readback.
-- (p5) Soundness: a relation between terms and normal forms, glued to
-  the values, and its fundamental lemma.
-- (p6) The decision of equality for every term of the fragment, and
-  this file's note.
+- (p5) The fundamental lemma of the model and the completeness of
+  (a′)'s readback: judgmentally equal terms have one normal form.
+- (p6) This file's note, with the verdict on completeness. Soundness
+  of (a′)'s readback, by a relation between terms and normal forms
+  glued to the values, and the decision for every term, are built in
+  (p6) only if they fit; otherwise the note records them as untested,
+  for the plan that would lift plainness in C2.

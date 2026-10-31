@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of the experiment "Lifting plainness from
+  C2's Dec" (`docs/experiments/lifting-plainness.md`), found building
+  (p3): the completeness model is stated over laws of evaluation (fuel,
+  equivalent readings, stages), about 600 lines in C2-Plain, which the
+  plan of the same day left out. Options: (a) spend (p3) on the laws
+  and fold the fundamental lemma into (p5), so that (p6) holds the
+  note and soundness only if it fits; (b) keep the plan and exceed the
+  budget of six batches, which rule 1 forbids; (c) stop the experiment
+  now as inconclusive. Chosen: (a), since completeness is where (a′)
+  could fail and soundness follows C2's (d6), whose obstacle was the
+  readback's loss. Cost of reversing: none in code; the parts after
+  (p3) would be re-split. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how the experiment "Lifting plainness from C2's Dec"
   starts (`docs/experiments/lifting-plainness.md`). Option (a) cannot
   write a Glue type's `T`, read at the faces of a cofibration of

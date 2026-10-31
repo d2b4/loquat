@@ -22,3 +22,8 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Domain.v` | written | C2's `Domain.v`, for the fragment; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/Evaluation.v` | written | C2's `Evaluation.v`, for the fragment, with a readback of Glue types that keeps their parts; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/NormExamples.v` | written | The finding of 2026-10-23 on C2's Dec part (d6) |
+| `CartesianGlue_Plain/FuelOrder.v` | written | C2's `FuelOrder.v`, for the fragment |
+| `CartesianGlue_Plain/Fuel.v` | written | C2's `Fuel.v`, for the fragment, with the readback of systems of types and of open terms; Abel, habilitation thesis, LMU München, §3.2 (p. 21) |
+| `CartesianGlue_Plain/ReadingLaws.v` | written | C2's `ReadingLaws.v`, for the fragment |
+| `CartesianGlue_Plain/StageLaws.v` | written | C2's `StageLaws.v`, for the fragment |
+| `CartesianGlue_Plain/EvalStage.v` | written | C2's `EvalStageExt.v` and `EvalStage.v`, for the fragment, with the readback of systems of types and of open terms |
