@@ -478,7 +478,7 @@ batch adapts code.
   `qeqv f g` has an inverse part `g` that no rule but equality reads,
   as no rule outside Kan composition reads the rest of C2's
   equivalence. Its Safe and Cons are not part of the experiment; its
-  plan is in `docs/experiments/lifting-plainness.md`.
+  note is `docs/experiments/lifting-plainness.md`.
 - C3 follows Sterling and Angiuli (arXiv 2101.11479v2, Fig. 2, p. 4),
   ledger file `CartesianCircle.md`: C2's rules with the circle's,
   restated over its own terms, as one row, since it adds one type
@@ -719,9 +719,12 @@ runs before the work that depends on it
   plainness. It leaves C2's syntax question (annotating `glue` with
   its Glue type) with the owner. Owner request of 2026-10-23, relayed
   by another session.
-  Started 2026-10-31 with C2-Plain (`CartesianGlue_Plain/`), its plan
-  and the design question it settled first in
-  `docs/experiments/lifting-plainness.md`.
+  Done 2026-10-31 with C2-Plain (`CartesianGlue_Plain/`), by variant
+  (a′) of option (a), within its budget: a readback that keeps a
+  motive's Glue parts as systems over the faces is complete for the
+  fragment; its soundness, the decision, Kan composition and Π, Σ and
+  paths are untested, so lifting plainness in C2 is not yet planned
+  (`docs/experiments/lifting-plainness.md`).
 
 ## Coherence defects
 

@@ -1211,6 +1211,14 @@ Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_ren.
 
+From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
+
+Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.
+Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_norm_ty.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical DecGlue.

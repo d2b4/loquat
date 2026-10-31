@@ -48,3 +48,22 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/NbeGlueGlueRefl.v` | written | C2's `NbeGlueGlueRefl.v`, for the fragment |
 | `CartesianGlue_Plain/NbeReify.v` | written | C2's `NbeReify.v` and `NbeGluePi.v`'s variable and readback under a binder, for the fragment; Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianGlue_Plain/NbeReifyTy.v` | written | C2's `NbeReify.v`, its type readback, with a Glue type's `T` and open terms read at the faces |
+| `CartesianGlue_Plain/NbeSim.v` | written | C2's `NbeSim.v` and `NbeSubst.v`, for the fragment: similarity of closures for `cper` only |
+| `CartesianGlue_Plain/NbeSubst.v` | written | C2's `NbeSubst.v` and the first part of `NbeSemMotive.v`, for the fragment |
+| `CartesianGlue_Plain/NbeSemJudg.v` | written | C2's `NbeSemJudg.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSemForm.v` | written | C2's `NbeSemForm.v` and `NbeSemVar.v`, without Π and Σ |
+| `CartesianGlue_Plain/NbeNeIf.v` | written | C2's `NbeNeIf.v` and `IfReadings.v`, unchanged but for their imports |
+| `CartesianGlue_Plain/NbeSemMotive.v` | written | C2's `NbeSemMotive.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSemIfStage.v` | written | C2's `NbeSemIfStage.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSemIf.v` | written | C2's `NbeSemIf.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSplit.v` | written | C2's `NbeSplit.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSemSplit.v` | written | C2's `NbeSemSplit.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeUnglueCross.v` | written | C2's `NbeUnglueCross.v`, for the fragment, an equivalence's function applied by evaluation |
+| `CartesianGlue_Plain/NbeSemGlueTy.v` | written | C2's `NbeSemGlueTy.v`, for the fragment, with both open terms of the equivalence related |
+| `CartesianGlue_Plain/NbeGlueEval.v` | written | C2's `NbeGlueEval.v`, for the fragment |
+| `CartesianGlue_Plain/NbeSemUnglue.v` | written | C2's `NbeSemUnglue.v`, for the fragment |
+| `CartesianGlue_Plain/NbeSemGlue.v` | written | C2's `NbeSemGlue.v`, for the fragment |
+| `CartesianGlue_Plain/NbeValid.v` | written | C2's `NbeValidSubst.v` and `NbeValidDeep.v`, for the fragment, without substitutions of dimensions |
+| `CartesianGlue_Plain/NbeFundMotive.v` | written | C2's `NbeFundMotive.v`, for the fragment, its motives without substitutions of dimensions |
+| `CartesianGlue_Plain/NbeFundamental.v` | written | C2's `NbeFundamental.v`, for the fragment; Hu, Jang and Pientka, JFP 33 (2023), §6 |
+| `CartesianGlue_Plain/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`, for the fragment; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |

@@ -54,6 +54,9 @@ the batch that lands the experiment's last variant. It has five parts:
   its budget, 2026-10-22, revived by the owner and concluded,
   2026-10-23: injectivity from soundness and completeness of
   normalization by evaluation, with no argument over codes.
+- [Lifting plainness from C2's Dec](lifting-plainness.md):
+  `CartesianGlue_Plain`, a fragment of C2, 2026-10-31: a readback that
+  keeps a motive's Glue parts is complete; its soundness is untested.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

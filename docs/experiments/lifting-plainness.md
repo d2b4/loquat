@@ -1,119 +1,125 @@
 # Lifting plainness from C2's Dec
 
 The experiment of the map's "Experiments" section, owner request of
-2026-10-23. Until its last part lands, this file holds its plan; that
-part replaces the plan by the note that `README.md` describes.
+2026-10-23, run in six batches on 2026-10-31.
 
 ## Question
 
 C2 decides equality only for plain terms, whose `if` motives have no
-Glue type (decisions.md, 2026-10-23, option (c)). Can plainness be
-lifted, by option (a) of that decision (`cteq` relates a Glue type's
-equivalences as full equivalences, and readback reads a motive's Glue
-parts at the faces) or by option (d) (compare `if` motives by the
-decision of type equality), the cheaper first?
+Glue type (decisions.md, 2026-10-23, option (c)): C2's readback loses
+a motive's Glue parts, so two terms whose motives differ only in the
+inverse of an equivalence read back alike. Can plainness be lifted, by
+option (a) of that decision (`cteq` relates a Glue type's equivalences
+as full equivalences, and readback reads a motive's Glue parts at the
+faces) or by option (d) (compare `if` motives by the decision of type
+equality)? The answer decides whether lifting plainness in C2 is
+planned, with C3's (d6d4) and (d7) and C4's (n4) stated for all terms,
+or plainness stays a boundary of the cubical branch.
 
-- If a route works, lifting plainness in C2 is planned, C3's (d6d4)
-  and (d7) and C4's (n4) are stated for all terms, and C3's parts built
-  on plainness are re-planned once.
-- If neither works within the budget, plainness is a documented
-  boundary of the cubical branch, and C4's plan says what it means for
-  codes of Glue types under `TEl`.
+Option (a) as stated cannot write a Glue type's `T` at a cofibration
+with several faces, such as `∂i`, as one normal type: C2's syntax has
+no systems of types, and its stages carry no cofibration hypotheses.
+So the variant tried was (a′): readback into normal forms whose Glue
+types carry their `T` and both parts of the equivalence as systems
+over the faces, as `rbsys` writes the part of a `glue`. Option (d) was
+to be tried only if (a′) failed; it was not needed.
 
-Budget: six batches, (p1) to (p6) below.
+## Variants
 
-## The design question settled first
+One directory, `theories/CartesianGlue_Plain/` (C2-Plain): C2's syntax
+and its laws, with judgments of its own for booleans, the dependent
+`if`, Glue types, `glue`, `unglue`, `abort` and systems, under
+cofibration hypotheses. An equivalence is `qeqv f g`, two open terms,
+`f` from `T` to `B` and `g` back. Its domain has both readbacks, C2's
+and (a′)'s. It proves:
 
-Option (a) as the decision states it has readback write a motive's
-Glue type `Glue [a ↦ (T, f)] B` with its `T` and `f` read at the faces
-of `a`. Where `a` has one face `i = r`, the instance at that face is
-equal to `T` under `a`, by entailed equality of dimensions. Where it
-has several, as `∂i` has, the instances at the faces would have to be
-written as one type, which C2's syntax cannot do: its types have no
-systems (`TE_split` is only an equation), and its domain's stages,
-substitutions of dimensions, carry no cofibration hypotheses under
-which `T` could be read whole. Sterling and Angiuli's normal Glue types
-take their `T` as a partial normal type, defined on the cofibration
-(arXiv 2101.11479v2, Fig. 7, p. 9), not as one normal type of the
-syntax.
+- stability of its judgments under stronger cofibration contexts,
+  dimension substitution and renaming (`Stability.v`);
+- the counterexample typed (`Examples.v`), with C2's readback giving
+  its two terms one normal form and (a′)'s two (`NormExamples.v`);
+- completeness of (a′)'s readback: judgmentally equal terms, and
+  types, without cofibration hypotheses read back at some fuel to one
+  normal form (`NbeCompleteness.v`'s `nbe_complete`, `nbe_norm`,
+  `nbe_complete_ty`, `nbe_norm_ty`), from a fundamental lemma of a
+  model whose Glue clause relates both open terms of the equivalences
+  (`NbeFundamental.v`'s `cfundamental`).
 
-The decider does not need its normal forms to be terms. So the first
-variant tried, (a′), reads back into normal forms of the experiment's
-own, in which a Glue type's `T` and the parts of its equivalence are
-systems over the faces of its cofibration, as `rbsys` already writes
-the part of a `glue`; the decision compares these. Its soundness
-relates a term to such a normal form, as C2's `NfOf.v` relates a term
-to a representative. Option (d) is tried only if (a′) fails.
+It does not prove soundness of (a′)'s readback (a term is equal to
+the normal form it reads back to) or a decision of equality.
 
-## The small system
+## Measures
 
-C2-Plain (`theories/CartesianGlue_Plain/`): C2's syntax and its laws,
-with judgments of its own for booleans, the dependent `if`, Glue
-types, `glue`, `unglue`, `abort` and systems, under cofibration
-hypotheses. An equivalence is `qeqv f g`, a pair of open terms: `f`
-from `T` to `B`, which `unglue` applies where the cofibration holds,
-and `g` from `B` to `T`, which only `TE_glue` reads, as C2's `cteq`
-reads only the function of an equivalence. The counterexample of the
-finding of 2026-10-23 is restated with motives that differ only in
-`g` (`Examples.v`).
+Lines, `wc -l`, 8,855 in all:
 
-It leaves out, so the result does not show them:
-
-- Kan composition, whose case at Glue types reads the whole
-  equivalence: C2's `cteq` laws in (d3) and (d4) at `com` are not
-  tested.
-- Π, Σ and paths, so that the full equivalence's relation is the
-  relation of two functions at `T` and `B`, both subterms of the Glue
-  type, where C2's `equiv T B` is not a subterm and its relation would
-  be written out of `T`'s and `B`'s.
-- Universes and codes (C4), the circle (C3), and the checker.
-
-## Parts
-
-- (p1) Spec and Stab: the judgments, their stability under stronger
-  cofibration contexts, dimension substitution and renaming, and the
-  counterexample typed (`Typing.v`, `Stability.v`, `Examples.v`),
-  landed.
-- (p2) The domain, evaluation and readback by fuel: C2's readback,
-  which loses a motive's Glue parts, and (a′)'s, into normal forms
-  whose Glue types carry systems of their parts; computed on the
-  counterexample, the first readbacks agree and the second differ
-  (`Domain.v`, `Evaluation.v`, `NormExamples.v`), landed. A system of
-  types is written as a chain of Glue types over `bool`, one for each
-  face, since C2's syntax has no systems of types.
-- (p3) The laws of evaluation that the model is stated over:
-  monotonicity in the fuel, equivalent readings, readings that read
-  equal stages alike, and naturality of evaluation in the stage
-  (`FuelOrder.v`, `Fuel.v`, `ReadingLaws.v`, `StageLaws.v`,
-  `EvalStage.v`), landed. C2 needed them before its model too, and the
-  plan of 2026-10-31 had left them out (decisions.md, 2026-10-31).
-- (p4) The completeness model, its Glue clause relating both parts
-  of the equivalences at the stages where the cofibration holds, and
-  its laws (`Computations.v`, `NbePer.v`, `NbeRegular.v`,
-  `NbeClaws.v`, `NbePerGlue.v`, `NbePerLawsGlue.v`, `NbePerLaws.v`,
-  `NbePerExt.v`, `NbePerShift.v`, `EvalRen.v`, `NbePerRen.v`,
-  `NbeCofinal.v`), landed. The equality of two Glue closures asks
-  both equivalences to be pairs `qeqv f g`, and relates `f` and `g`
-  as C2's Π relates functions, after every renaming and at every later
-  stage where the cofibration holds; its laws go through as those of
-  C2's function of an equivalence. Extensionality is proved by
-  induction on the type, without C2's similarity of readings.
-- (p5) Reflection, gluing, readback and definedness at `bool` and Glue
-  types, and type readback: equal type closures read back to one
-  normal type, whose Glue case reads `T`, `f` and `g` at the faces
-  (decisions.md, 2026-10-31, the split after (p4)) (`EvalSimilar.v`,
+- Specification, 539: `Typing.v`, `Stability.v`, `Examples.v`.
+- Domain, evaluation and both readbacks, 366: `Domain.v`,
+  `Evaluation.v`, `NormExamples.v`.
+- Laws of evaluation, 824: `FuelOrder.v`, `Fuel.v`, `ReadingLaws.v`,
+  `StageLaws.v`, `EvalStage.v`.
+- The completeness model and its laws, 2,250: `Computations.v`,
+  `NbePer.v`, `NbeRegular.v`, `NbeClaws.v`, `NbePerGlue.v`,
+  `NbePerLawsGlue.v`, `NbePerLaws.v`, `NbePerExt.v`, `NbePerShift.v`,
+  `EvalRen.v`, `NbePerRen.v`, `NbeCofinal.v`.
+- Reflection, reification and type readback, 1,589: `EvalSimilar.v`,
   `NbeCtx.v`, `NbeGlue.v`, `NbeGlueBool.v`, `NbeGlueGlue.v`,
-  `NbeNeUnglue.v`, `NbeGlueGlueRefl.v`, `NbeReify.v`,
-  `NbeReifyTy.v`), landed. Type readback goes through with the model
-  of (p4) unchanged: at each face, `T` reads alike by its clause, and
-  each open term reads alike by reflecting its variable at the
-  renamed closure, applying the clause of `f` or `g` at the renaming
-  `S`, and reifying at the other part. It needs readback at a type
-  weakened past the fresh variable, which holds only up to a
-  similarity of readings for renamings (`EvalSimilar.v`), since a
-  reflected neutral keeps its type.
-- (p6) This file's note, with the verdict. The fundamental lemma and
-  the completeness of (a′)'s readback, which need C2's similarity of
-  readings and related substitutions, are built only if they fit;
-  otherwise the note records them as untested, with what restating
-  C2's proof would need, for the plan that would lift plainness in C2.
+  `NbeNeUnglue.v`, `NbeGlueGlueRefl.v`, `NbeReify.v`, `NbeReifyTy.v`.
+- The fundamental lemma and completeness, 3,287: `NbeSim.v`,
+  `NbeSubst.v`, `NbeSemJudg.v`, `NbeSemForm.v`, `NbeNeIf.v`,
+  `NbeSemMotive.v`, `NbeSemIfStage.v`, `NbeSemIf.v`, `NbeSplit.v`,
+  `NbeSemSplit.v`, `NbeUnglueCross.v`, `NbeSemGlueTy.v`,
+  `NbeGlueEval.v`, `NbeSemUnglue.v`, `NbeSemGlue.v`, `NbeValid.v`,
+  `NbeFundMotive.v`, `NbeFundamental.v`, `NbeCompleteness.v`.
+
+C2's completeness files (`Computations.v` and its 117 `Nbe*.v` files)
+count 21,733 lines, for Π, Σ, paths and Kan composition besides.
+
+Effort: six batches, (p1) to (p6), all on 2026-10-31, within the
+budget. The plan was re-split twice (decisions.md, 2026-10-31): the
+laws of evaluation, left out at first, became (p3), and after (p4)
+type readback was split from the fundamental lemma. No proof was left
+stuck. Seven of (p6)'s files are C2's unchanged but for their imports.
+
+## What broke or surprised
+
+- The model needed no change after (p4). Relating `g` as C2 relates
+  the function of an equivalence, after every renaming and at every
+  later stage where the cofibration holds, kept the PER laws,
+  extensionality, the Kripke laws and the cofinal order going through
+  as C2's do.
+- Extensionality went by induction on the type, along pointwise
+  equality of computations, without C2's similarity of readings.
+- Type readback needed readback at a type weakened past a fresh
+  variable, which holds only up to a similarity of readings for
+  renamings (`EvalSimilar.v`), since a reflected neutral keeps its
+  type.
+- `E_unglue_face` reads `f` substituted at the term, and a Glue type on
+  its cofibration says nothing about `f` in the model's clause at that
+  stage; validity is stated at every depth of the context
+  (`NbeValid.v`) to reach it.
+- C2-Plain has no binders of dimensions, so its fundamental lemma
+  needs no motives over substitutions of dimensions, and C2's
+  similarity of closures is needed only for `cper`, under renamings
+  (`NbeSim.v`).
+
+## Verdict
+
+(a′) works for completeness on C2-Plain's fragment: a model relating
+both parts of an equivalence keeps the fundamental lemma, and equal
+terms meet in normal forms that keep a motive's Glue parts, which
+C2's readback loses. Confidence is moderate. The result does not
+show:
+
+- soundness of (a′)'s readback, which needs an `NfOf.v` relating a
+  term to a normal form with systems of types, nor the decision over
+  such normal forms;
+- Kan composition, whose case at Glue types reads the whole
+  equivalence, so C2's `cteq` laws at `com` with `g` related are not
+  tested;
+- Π, Σ and paths, where C2's `equiv T B` is not a subterm of the Glue
+  type and its relation would be written out of `T`'s and `B`'s;
+- universes and codes (C4), the circle (C3) and the checker.
+
+A plan lifting plainness in C2 by (a′) should start with soundness on
+C2-Plain, the cheaper test of the open half, and then the clause of
+`com` at Glue types. A failure of either would send the question back
+to option (d).

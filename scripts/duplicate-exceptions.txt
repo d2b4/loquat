@@ -591,5 +591,10 @@ identical theories/CartesianCircle/ComPathTyping.v theories/CartesianUniverses/C
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianUniverses/FiberTyping.v  imports C4's FillTyping, EquivTyping, ComGlueLaws and Functionality
 identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianUniverses/ComGlueTyping.v  imports C4's WeakGlueTyping, TypingInversion and ComGlueLaws
 
-# C3 and C2-Plain, top level (1): C2-Plain's relations are C2's at bool and Glue types, and the statement of their laws and the interchange of unglues read no clause of them; these reach them through C2-Plain's NbePer. C2's copy is listed above with C3's.
+# C3 and C2-Plain, top level (3): C2-Plain's relations are C2's at bool and Glue types, and the statement of their laws, the interchange of unglues, the rules of if and the gluing of an if's branches read no clause of them; these reach them through C2-Plain's NbePer, NbeSemIfStage, NbeReify and NbeNeIf. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue_Plain/NbeClaws.v  imports C2-Plain's NbePer
+identical theories/CartesianCircle/NbeSemIf.v theories/CartesianGlue_Plain/NbeSemIf.v  imports C2-Plain's NbeSemIfStage
+identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue_Plain/NbeSplit.v  imports C2-Plain's NbeReify and NbeNeIf
+
+# C2 and C2-Plain, top level (1): the rule of if at a later stage reads no clause of the completeness model; it reaches C2-Plain's through C2-Plain's NbeSemMotive.
+identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianGlue_Plain/NbeSemIfStage.v  imports C2-Plain's NbeSemMotive
