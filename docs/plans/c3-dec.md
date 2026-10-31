@@ -384,7 +384,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     the `s1ind`, and the cases at the circle's rules
     (`NbeFundMotive.v`, `NbeFundS1.v`), landed; (d4c4b) the cases at
     the Glue rules and the lemma itself (C2's `NbeFundGlue.v` and
-    `NbeFundamental.v`, with `cv_typing`'s new clause);
+    `NbeFundamental.v`, with `cv_typing`'s new clause), landed;
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for

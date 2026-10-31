@@ -1025,6 +1025,10 @@ From Loquat.CartesianCircle Require NbeReify.
 Print Assumptions Loquat.CartesianCircle.NbeReify.creify.
 Print Assumptions Loquat.CartesianCircle.NbeReify.crbty_rel.
 
+From Loquat.CartesianCircle Require NbeFundamental.
+
+Print Assumptions Loquat.CartesianCircle.NbeFundamental.cfundamental.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
