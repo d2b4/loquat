@@ -225,6 +225,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeFundGlue.v` | written | C2's `NbeFundGlue.v`, with `cv_typing`'s clause `cs1ind_coh` (2026-10-31); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianCircle/NbeFundamental.v` | written | C2's `NbeFundamental.v`, with the cases at the circle's rules from `NbeFundS1.v` (2026-10-31); Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianCircle/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
+| `CartesianCircle/Consistency.v` | written | C2's `Consistency.v` |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |

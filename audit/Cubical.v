@@ -1033,6 +1033,10 @@ Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_norm.
 Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_complete_ty.
 Print Assumptions Loquat.CartesianCircle.NbeCompleteness.nbe_norm_ty.
 
+From Loquat.CartesianCircle Require Consistency.
+
+Print Assumptions Loquat.CartesianCircle.Consistency.consistency.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

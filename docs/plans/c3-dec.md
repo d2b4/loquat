@@ -16,8 +16,9 @@ and 11, p. 21): `base` and `loop` at a dimension are normal forms, a
 composition in the circle between distinct dimensions and off its
 cofibration is a value holding its tube and base, as their `fhcom`,
 and `s1ind` on it evaluates `s1ind_com`, as their `ind_S1` on `fhcom`.
-C3's Cons then follows by route (ii) of the decision of 2026-10-22 on
-C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
+C3's Cons followed by route (ii) of the decision of 2026-10-22 on
+C2's Cons, from the completeness model of (d3) and (d4), as C2's did
+(`Consistency.v`, landed after (d4)).
 
 ## Parts
 
@@ -124,7 +125,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     stand after C2's (d4d1), with the files their congruence asks for
     (C2's `NbeSemEquiv.v` and `NbeKanLineEq.v`), landed.
 - (d4) Its fundamental lemma, with `s1ind` by induction on the clause
-  at the circle; completeness of readback. C3's Cons follows here.
+  at the circle; completeness of readback. C3's Cons followed here.
   Split after C2's (d4a) to (d4g), whose `NbeSemEquiv.v` and
   `NbeKanLineEq.v` came with (d3f4d):
   - (d4a) the Kan predicate of a pair at each type former, with
