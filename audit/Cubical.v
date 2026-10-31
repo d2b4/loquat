@@ -1137,6 +1137,31 @@ Print Assumptions Loquat.CartesianCircle.GluingS1Rules.glued_T_loop.
 Print Assumptions Loquat.CartesianCircle.GluingS1Rules.gs1_com.
 Print Assumptions Loquat.CartesianCircle.GluingS1Rules.glued_T_com_s1.
 
+From Loquat.CartesianCircle Require GluingValid GluingComPath GluingComSigma GluingComPi GluingFiber
+  GluingComGlue GluingComGlueRule GluingComGlueValid GluingCom GluingGlueType GluingSubst.
+
+Print Assumptions Loquat.CartesianCircle.GluingValid.gkv_ext.
+Print Assumptions Loquat.CartesianCircle.GluingValid.gkv_kripke.
+Print Assumptions Loquat.CartesianCircle.GluingValid.gkv_cof_le.
+Print Assumptions Loquat.CartesianCircle.GluingValid.gkv_inst.
+Print Assumptions Loquat.CartesianCircle.GluingComPath.glued_com_rule_bool.
+Print Assumptions Loquat.CartesianCircle.GluingComPath.glued_com_rule_path.
+Print Assumptions Loquat.CartesianCircle.GluingComSigma.glued_com_rule_sigma_of.
+Print Assumptions Loquat.CartesianCircle.GluingComSigma.glued_com_rule_sigma.
+Print Assumptions Loquat.CartesianCircle.GluingComPi.glued_com_rule_pi.
+Print Assumptions Loquat.CartesianCircle.GluingFiber.glued_contr_extend.
+Print Assumptions Loquat.CartesianCircle.GluingFiber.glued_wglue.
+Print Assumptions Loquat.CartesianCircle.GluingComGlue.glued_icom_glue.
+Print Assumptions Loquat.CartesianCircle.GluingComGlue.glued_com_glue.
+Print Assumptions Loquat.CartesianCircle.GluingComGlueRule.glued_com_glue_eval.
+Print Assumptions Loquat.CartesianCircle.GluingComGlueRule.glued_com_rule_glue_of.
+Print Assumptions Loquat.CartesianCircle.GluingComGlueValid.glued_com_rule_fiber.
+Print Assumptions Loquat.CartesianCircle.GluingComGlueValid.glued_com_rule_glue.
+Print Assumptions Loquat.CartesianCircle.GluingCom.glued_com_rule_all.
+Print Assumptions Loquat.CartesianCircle.GluingGlueType.glued_W_glue.
+Print Assumptions Loquat.CartesianCircle.GluingSubst.glued_subst_kripke.
+Print Assumptions Loquat.CartesianCircle.GluingSubst.glued_subst_dlift.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

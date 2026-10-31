@@ -296,3 +296,15 @@ published version). No code is adapted.
 | `CartesianCircle/GluingSim.v` | written | C2's `GluingSim.v`, with the clause at the circle under similarity by induction on `gs1`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/GluingComBool.v` | written | C2's `GluingComBool.v`, without its `rsys_nfsys`, which `GluingReifyS1.v` states; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/GluingS1Rules.v` | written | C2's `GluingComBool.v` and its rules of `bool` in `GluingSemantic.v`, with the stuck composition glued by `gs1_hcom`; the rules after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21 |
+| `CartesianCircle/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C2's and C1c's `SubstInstances.v`, unchanged over C3's terms |
+| `CartesianCircle/GluingValid.v` | written | C2's `GluingValid.v`, with the circle valid as `bool` is; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/GluingComPath.v` | written | C2's `GluingComPath.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/GluingComSigma.v` | written | C2's `GluingComSigma.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/GluingComPi.v` | written | C2's `GluingComPi.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/GluingFiber.v` | written | C2's `GluingFiber.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.7 (p. 442) and §2.11 (p. 448), through it |
+| `CartesianCircle/GluingComGlue.v` | written | C2's `GluingComGlue.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.7 (p. 443) and §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingComGlueRule.v` | written | C2's `GluingComGlueRule.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingComGlueValid.v` | written | C2's `GluingComGlueValid.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingCom.v` | written | C2's `GluingCom.v`, with the case at the circle from `GluingS1Rules.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
+| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingSubst.v` | written | C2's `GluingSubst.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |

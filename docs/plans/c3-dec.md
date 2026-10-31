@@ -435,12 +435,20 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     similarity, with the circle's clause by induction on `gs1`, C2's
     composition at `bool`, and the rules of the circle's formation,
     `base`, `loop` and composition (`GluingSim.v`, `GluingComBool.v`,
-    `GluingS1Rules.v`), landed; (d6d3) on, C2's (d6c6c) to (d6c8)
-    with the circle's cases, and the rule of `s1ind`. Its parts that read
-    plainness (C2's `GluingReifyTy.v`, the rule of `if`, the motive of
-    a neutral `s1ind`, and the fundamental lemma for plain terms) wait
-    on the experiment on lifting plainness, as (d7) does; the others
-    may come first.
+    `GluingS1Rules.v`), landed; (d6d3) C2's (d6c6c) to (d6c8a): the
+    glued validity of lines, the circle valid as `bool` is, `com` at
+    every valid line, with the circle's case by `GluingS1Rules.v`, the
+    glued rule of Glue type formation and glued substitutions
+    (`SubstInstances.v`, `GluingValid.v`, `GluingComPath.v`,
+    `GluingComSigma.v`, `GluingComPi.v`, `GluingFiber.v`,
+    `GluingComGlue.v`, `GluingComGlueRule.v`, `GluingComGlueValid.v`,
+    `GluingCom.v`, `GluingGlueType.v`, `GluingSubst.v`), landed, each
+    C2's file unchanged but for `GluingValid.v` and `GluingCom.v`;
+    (d6d4) the rules of `if` and `s1ind` and the glued fundamental
+    lemma. Each reads plainness (C2's `GluingReifyTy.v`, the motive of
+    a neutral `if` or `s1ind`, and the fundamental lemma for plain
+    terms), so (d6d4) waits on the experiment on lifting plainness, as
+    (d7) does.
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) waits on the experiment on lifting plainness
   (map, "Experiments"; owner request of 2026-10-23), which takes its
