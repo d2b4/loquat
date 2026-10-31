@@ -1089,6 +1089,14 @@ Print Assumptions Loquat.CartesianCircle.GluingTypes.glued_ty_dsubst.
 Print Assumptions Loquat.CartesianCircle.GluingTypeParts.glued_ty_part.
 Print Assumptions Loquat.CartesianCircle.GluingTypeParts.glued_ty_equiv.
 
+From Loquat.CartesianCircle Require GluingReflectionLaws GluingReifyS1 GluingReflection.
+
+Print Assumptions Loquat.CartesianCircle.GluingReflectionLaws.rglued_ty_bot.
+Print Assumptions Loquat.CartesianCircle.GluingReflectionLaws.glued_unglue_at.
+Print Assumptions Loquat.CartesianCircle.GluingReifyS1.gs1_reify.
+Print Assumptions Loquat.CartesianCircle.GluingReflection.glued_reflect_reify.
+Print Assumptions Loquat.CartesianCircle.GluingReflection.glued_reflect_var.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

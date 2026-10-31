@@ -419,12 +419,17 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     normal forms' (`NfOfRen.v`, `GluingRenaming.v`), and (d6c4) glued
     types (`GluingTypes.v`, `GluingTypeParts.v`), landed, with
     `gs1_hcom` asking that the reading's cofibration not hold; (d6c5)
-    reflection and reification, at the circle by induction on `gs1` (C2's
-    `GluingReflectionLaws.v`, `GluingReflection.v`,
-    `GluingReifyTy.v`);
+    reflection and reification, at the circle by induction on the fuel
+    (`GluingReflectionLaws.v`, `GluingReifyS1.v`,
+    `GluingReflection.v`), landed, without C2's `GluingReifyTy.v`,
+    which reifies the motives free of Glue types that plainness keeps;
   - (d6d) on, after C2's (d6c4) to (d6c8): the semantic judgments and
     their rules, with the circle's `base`, `loop`, `s1ind` and
-    composition, and the glued fundamental lemma.
+    composition, and the glued fundamental lemma. Its parts that read
+    plainness (C2's `GluingReifyTy.v`, the rule of `if`, the motive of
+    a neutral `s1ind`, and the fundamental lemma for plain terms) wait
+    on the experiment on lifting plainness, as (d7) does; the others
+    may come first.
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) waits on the experiment on lifting plainness
   (map, "Experiments"; owner request of 2026-10-23), which takes its

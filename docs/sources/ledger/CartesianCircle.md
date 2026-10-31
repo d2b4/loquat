@@ -243,6 +243,9 @@ published version). No code is adapted.
 | `CartesianCircle/GluingRenaming.v` | written | C2's `GluingRenaming.v`, without its representatives, with the case at the circle by induction on `gs1`; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through C2's and C1c's |
 | `CartesianCircle/GluingTypes.v` | written | C2's `GluingTypes.v`, with the circle glued to the circle; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v`, unchanged but for its terms; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
+| `CartesianCircle/GluingReflectionLaws.v` | written | C2's `GluingReflectionLaws.v`, with the case at the circle and the base of an `unglue` moved from C2's `GluingReflection.v` |
+| `CartesianCircle/GluingReifyS1.v` | written | C2's `GluingComBool.v`'s `rsys_nfsys`, and the clause at `bool` of C2's `GluingReflection.v`, read at the circle by induction on the fuel; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
+| `CartesianCircle/GluingReflection.v` | written | C2's `GluingReflection.v`, with the circle's cases; Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, p. 34), through C2's and C1c's |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |

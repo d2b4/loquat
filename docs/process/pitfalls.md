@@ -209,6 +209,16 @@ repository also goes into its standards.
   and its preamble refuses `Add LoadPath`, so a scratch file under
   `/tmp` cannot be opened or imported there. Pass the scratch file's
   text up to the target as the preamble instead.
+- 2026-10-31, drafting C3's gluing files under `/tmp` while `make
+  verify` ran. A scratch file compiled with only `-R
+  <repository>/_build/default/theories Loquat` gets a bare library
+  name, so a second scratch file that imports it as
+  `Loquat.<System>.<Name>` fails with "contains library <Name> and not
+  library Loquat.<System>.<Name>". Compile every scratch file of a chain
+  with `-Q <scratch dir> Loquat.<System>` beside the `-R`, so new
+  modules resolve under the system's prefix and the built ones still
+  come from `_build`; a scratch copy of a module already in `_build`
+  is then ambiguous, so draft only new modules this way.
 
 ## C1c's evaluation model
 
