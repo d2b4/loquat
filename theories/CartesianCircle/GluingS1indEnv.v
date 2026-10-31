@@ -56,9 +56,6 @@ Proof.
   split; [apply T_base, HD' |]; apply gs1_nf; [exact I |]; apply NfOf.nf_base, E_refl, T_base, HD'.
 Qed.
 
-Lemma vrel_vloop0 : vrel vloop0 vloop0.
-Proof. intros s s' Hs; unfold vloop0; rewrite (Hs 0); destruct (s' 0); cbn; easy. Qed.
-
 (** [loop] at the fresh dimension [0]. *)
 Lemma glued_vloop0 Delta : wf_ctx [] Delta -> glued SS1 (dshift_ctx Delta) TS1 (tloop (dvar 0)) vloop0.
 Proof.
@@ -101,7 +98,7 @@ Proof.
   - rewrite ty_subst1_up.
     exact (GC _ _ _ _ (glued_env_cons _ _ _ _ _ _ TS1 tbase vbase Hg (vrel_nf _) (glued_vbase _ HD))).
   - rewrite <- motive_dshift_subst1.
-    exact (glued_ty_motive_fill _ _ _ _ _ _ _ _ _ GC Hg vrel_vloop0 (glued_vloop0 _ HD)).
+    exact (glued_ty_motive_fill _ _ _ _ _ _ _ _ _ GC Hg vrel_loop0 (glued_vloop0 _ HD)).
   - rewrite ty_subst1_up; exact (GC _ _ _ _ (glued_env_cons _ _ _ _ _ _ TS1 x0 x Hg Rx Gx)).
 Qed.
 

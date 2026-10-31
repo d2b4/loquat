@@ -735,12 +735,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `GluingS1indEnv.v` states `vrel_vloop0`, that the loop at the
-  fresh dimension is regular, which restates `StageLaws.v`'s
-  `vrel_loop0`. Fixing it leaves one statement, which (d6d4b3d2),
-  starting from `GluingS1indEnv.v`, meets. The fix, one batch: remove
-  `vrel_vloop0` and use `vrel_loop0` in its one use, in
-  `rglued_s1ind_nf_env`.
 - C3's `GluingComAtSigma.v` has 337 lines, over the guideline of 250,
   and its section "The filler" (`tube_fill`, `glued_fill_at`) is not
   about Σ: it fills a composition at any line where the Kan property
