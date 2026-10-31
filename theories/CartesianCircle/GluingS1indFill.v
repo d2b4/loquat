@@ -7,7 +7,7 @@
     whose tube and base are glued to the reading's ([gs1_hcom_inv]),
     and the filler of those is glued at the circle, along its line, to
     the filler's value in that environment ([glued_fill_s1]), by
-    GluingS1Rules.v's [gs1_com] at each stage. A motive glued at every
+    GluingComAt.v's [glued_com_s1_at]. A motive glued at every
     glued environment is glued at the filler's line
     ([glued_ty_motive_fill]). Part (d6d4b2) of C3's Dec
     (docs/plans/c3-dec.md).
@@ -15,13 +15,14 @@
     Source: Written here, after C3's GluingS1Rules.v, whose
     [glued_T_com_s1] glues a composition in the circle at a glued
     environment as [glued_fill_s1] glues the filler at the environment
-    of [s1ind_comt], and C3's NbeFillS1.v, which relates the filler in
+    of [s1ind_comt] (by GluingComAt.v since (d6d4b3a)), and C3's
+    NbeFillS1.v, which relates the filler in
     the completeness model, for the composition [s1ind] evaluates on a
     stuck composition (Typing.v's [s1ind_com], after Sterling and
     Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1Rules,
+    Dependencies: CartesianCircle.GluingS1indNf, CartesianCircle.GluingComAt,
     CartesianCircle.FillTyping, CartesianCircle.KanTyping,
     CartesianCircle.TypingInversion, CartesianCircle.EvalStageExt,
     CartesianInterval.Decision, Stdlib.
@@ -31,7 +32,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianCircle Require Export GluingS1indNf.
-From Loquat.CartesianCircle Require Import GluingS1Rules FillTyping KanTyping TypingInversion
+From Loquat.CartesianCircle Require Import GluingComAt FillTyping KanTyping TypingInversion
   EvalStageExt.
 Import ListNotations.
 
@@ -52,15 +53,6 @@ Proof.
   exact (com_inv _ _ _ _ _ _ _ _ _ (proj2 (tm_eq_has_ty _ _ _ _ _ Hu))).
 Qed.
 
-(** Gluing at the circle under pointwise equal stages. *)
-Lemma gs1_seq Delta t a sigma sigma' :
-  (forall n, sigma n = sigma' n) -> gs1 (dctx sigma Delta) (tm_dsubst sigma t) a ->
-  gs1 (dctx sigma' Delta) (tm_dsubst sigma' t) a.
-Proof.
-  intros E G; rewrite <- (tm_dsubst_ext _ _ _ E).
-  erewrite map_ext; [exact G |]; intros A; symmetry; apply ty_dsubst_ext, E.
-Qed.
-
 (** * The filler *)
 
 (** The filler of a composition in the circle is glued along its line
@@ -77,62 +69,46 @@ Lemma glued_fill_s1 Delta r r' c t b tv bv R n :
     (eval n (fill TS1 r c (papp (var 1) (dvar 0)) (var 0))
        (venv dshift (econs bv (econs (vtube tv) R))) (dup dvar)).
 Proof.
-  intros HK Rt Rb RR Ht Hb theta.
-  pose proof (has_ty_dsubst theta _ _ _ (has_ty_fill _ _ _ _ _ _ _ _ HK)) as Hf.
-  cbn [ty_dsubst] in Hf.
-  destruct n as [| n]; [split; [exact Hf | apply gs1_bot, Hf] |].
-  unfold fill; cbn [eval ty_dsubst tm_dsubst].
-  rewrite !(dsubst_ext (dcomp theta (dup dvar)) theta), (csubst_ext (dcomp theta (dup dvar)) theta)
-    by (intros [| i]; reflexivity).
-  set (T := eval n (papp (var 1) _) _ _).
-  set (w := eval n (tm_dshift (var 0)) _ _).
-  (* The base, at every stage. *)
-  assert (Gb : forall sigma, gs1 (dctx sigma (dctx theta (dshift_ctx Delta)))
-    (tm_dsubst sigma (tm_dsubst theta (tm_dshift b))) (bv (dcomp (dcomp sigma theta) dshift))).
-  { intros sigma; change (dshift_ctx Delta) with (dctx dshift Delta); unfold tm_dshift.
-    rewrite !dctx_comp, !tm_dsubst_comp.
-    exact (gs1_seq _ _ _ _ _ (fun k => eq_refl) (Hb _)). }
-  assert (Gb' : forall sigma, gs1 (dctx sigma (dctx theta (dshift_ctx Delta)))
-    (tm_dsubst sigma (tm_dsubst theta (tm_dshift b))) (vshift theta w sigma)).
-  { intros sigma; apply (gs1_le _ _ _ (Gb sigma)); unfold vshift, w.
-    destruct n as [| m]; [exact I | apply rle_refl]. }
-  (* The tube, where the cofibration holds: the path's value there. *)
-  assert (Gt : forall theta', entails [] (csubst theta' (cshift (csubst theta (cshift c)))) ->
-    gs1 (dctx theta' (dshift_ctx (dctx theta (dshift_ctx Delta))))
-      (tm_dsubst theta' (tm_dsubst (dup theta) (tm_dsubst (dup dshift) t)))
-      (tv (dscons (theta' 0) (dcomp (dcomp (dcomp theta' dshift) theta) dshift)))).
-  { intros theta' Ha.
-    set (S0 := dscons (theta' 0) (dcomp (dcomp (dcomp theta' dshift) theta) dshift)).
-    replace (dctx theta' (dshift_ctx (dctx theta (dshift_ctx Delta)))) with (dctx S0 (dshift_ctx Delta)).
-    2: { change (dshift_ctx (dctx theta (dshift_ctx Delta)))
-           with (dctx dshift (dctx theta (dctx dshift Delta))).
+  intros HK Rt Rb RR Ht Hb.
+  (* The filler as a composition at the stage [dup dvar] of its
+     evaluation, by GluingComAt.v's [glued_com_s1_at]. *)
+  assert (Ed : forall x, dsubst (dup dvar) x = x)
+    by (intros x; rewrite (dsubst_ext (dup dvar) dvar), dsubst_id;
+        [reflexivity | intros [| i]; reflexivity]).
+  assert (Ec : forall a, csubst (dup dvar) a = a)
+    by (intros a; rewrite (csubst_ext (dup dvar) dvar), csubst_id;
+        [reflexivity | intros [| i]; reflexivity]).
+  replace (fill TS1 r c t b) with (com TS1 (dsubst (dup dvar) (dshift_dim r))
+    (dsubst (dup dvar) (dvar 0)) (csubst (dup dvar) (cshift c)) (tm_dsubst (dup dshift) t)
+    (tm_dshift b)) by (rewrite !Ed, Ec; reflexivity).
+  unfold fill; cbn [ty_dsubst].
+  apply glued_com_s1_at.
+  - exact (erel_venv _ _ _ _ (erel_econs _ _ _ _ Rb (erel_econs _ _ _ _ (vrel_tube _ _ Rt) RR))
+             (seq_refl _)).
+  - rewrite !Ed, Ec; exact (kan_ok_fill _ _ _ _ _ _ _ _ HK).
+  - (* The tube, where the cofibration holds: the path's value there. *)
+    intros m sigma theta Ha.
+    rewrite (csubst_ext (dcomp sigma (dup dvar)) sigma) in Ha by (intros [| i]; reflexivity).
+    apply (gs1_le _ _ (tv (dscons (theta 0) (dcomp (dcomp (dcomp theta dshift) sigma) dshift))));
+      [| destruct m as [| [| m]]; [exact I | exact I | apply rle_refl]].
+    set (S0 := dscons (theta 0) (dcomp (dcomp (dcomp theta dshift) sigma) dshift)).
+    replace (dctx theta (dshift_ctx (dctx sigma (dshift_ctx Delta)))) with (dctx S0 (dshift_ctx Delta)).
+    2: { change (dshift_ctx (dctx sigma (dshift_ctx Delta)))
+           with (dctx dshift (dctx sigma (dctx dshift Delta))).
          change (dshift_ctx Delta) with (dctx dshift Delta).
          rewrite !dctx_comp; apply map_ext; intros A; apply ty_dsubst_ext; intros k.
-         cbn; unfold dcomp; cbn; destruct (theta (S k)); reflexivity. }
+         cbn; unfold dcomp; cbn; destruct (sigma (S k)); reflexivity. }
     rewrite !tm_dsubst_comp, (tm_dsubst_ext _ _ S0).
-    2: { intros [| k]; [reflexivity |]; cbn; unfold dcomp; cbn; destruct (theta (S k)); reflexivity. }
+    2: { intros [| k]; [reflexivity |]; cbn; unfold dcomp; cbn; destruct (sigma (S k)); reflexivity. }
     apply Ht, decide_complete.
     unfold cshift in Ha |- *; rewrite csubst_comp; rewrite !csubst_comp in Ha.
-    erewrite csubst_ext; [exact Ha |]; intros k; cbn; unfold dcomp; cbn; destruct (theta (S k));
-      reflexivity. }
-  assert (Gt' : forall theta', entails [] (csubst theta' (cshift (csubst theta (cshift c)))) ->
-    gs1 (dctx theta' (dshift_ctx (dctx theta (dshift_ctx Delta))))
-      (tm_dsubst theta' (tm_dsubst (dup theta) (tm_dsubst (dup dshift) t))) (T theta')).
-  { intros theta' Ha; apply (gs1_le _ _ _ (Gt _ Ha)); unfold T.
-    destruct n as [| [| m]]; [exact I | exact I | apply rle_refl]. }
-  pose proof (kan_ok_dsubst theta _ _ _ _ _ _ _ _ (kan_ok_fill _ _ _ _ _ _ _ _ HK)) as HK'.
-  cbn [map ty_dsubst] in HK'.
-  pose proof (gs1_com _ _ _ _ _ _ T (vshift theta w) HK' Gt' Gb') as G.
-  split; [exact Hf |].
-  destruct (dim_eqb _ _) eqn:E; [| exact G].
-  (* At the boundary, the base read at [θ] rather than at [dvar ∘ θ]. *)
-  assert (RE : erel (venv dshift (econs bv (econs (vtube tv) R)))
-                 (venv dshift (econs bv (econs (vtube tv) R))))
-    by exact (erel_venv _ _ _ _ (erel_econs _ _ _ _ Rb (erel_econs _ _ _ _ (vrel_tube _ _ Rt) RR))
-                (seq_refl _)).
-  assert (Rw : vrel w w) by exact (proj1 (eval_vrel n) _ _ _ _ _ RE (seq_refl _)).
-  refine (proj2 (rglued_req SS1 _ TS1 _ _ _ _ (conj Hf G))).
-  apply rrel_req, Rw; intros i; unfold dcomp; symmetry; apply dsubst_id.
+    erewrite csubst_ext; [exact Ha |]; intros k; cbn; unfold dcomp; cbn; destruct (sigma (S k));
+      reflexivity.
+  - (* The base, at every stage. *)
+    intros m sigma; apply (gs1_le _ _ (bv (dcomp sigma dshift)));
+      [| destruct m as [| m]; [exact I | apply rle_refl]].
+    change (dshift_ctx Delta) with (dctx dshift Delta); unfold tm_dshift.
+    rewrite dctx_comp, tm_dsubst_comp; exact (Hb _).
 Qed.
 
 (** At a term glued to a stuck composition, the filler of the

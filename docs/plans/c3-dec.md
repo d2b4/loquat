@@ -463,21 +463,24 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     a stuck composition, at the level of values (decisions.md,
     2026-10-31, since the glued rule of `com` needs its tube glued at
     every environment, and `s1ind_comt`'s is glued only where the
-    cofibration holds), split: (d6d4b3a) evaluation under a
-    substitution against evaluation under the environment of the
-    substitution's values, as a relation of readings that evaluation,
-    readback and the gluing relation respect, up to a fuel offset, as
-    `Similarity.v`, `EvalSimilar.v` and `GluingSim.v` are for
-    renamings, so that the motive at the filler's term, which
-    `s1ind_comt`'s line is, is glued where the motive at the filler's
-    value is; (d6d4b3b) the Kan property of glued lines free of Glue
-    types at one environment, its tube glued as a value where the
-    cofibration holds and its base at every stage, by induction on the
-    line as `GluingCom.v`'s, from `GluingComBool.v`'s and
-    `GluingS1Rules.v`'s stage lemmas and the cases of paths, Σ and Π;
-    (d6d4b3c) the glued `s1ind` at a stuck composition, by induction
+    cofibration holds), split: (d6d4b3a) the Kan property at one
+    environment, its tube glued as a value where the cofibration holds
+    and its base at every stage, at the lines `bool` and the circle,
+    from `GluingComBool.v`'s and `GluingS1Rules.v`'s stage lemmas
+    (`GluingComAt.v`), landed, with (d6d4b2)'s filler now its
+    instance; (d6d4b3b) evaluation under a substitution against
+    evaluation under the environment of the substitution's values, as
+    a relation of readings that evaluation, readback and the gluing
+    relation respect, up to a fuel offset, as `Similarity.v`,
+    `EvalSimilar.v` and `GluingSim.v` are for renamings, so that the
+    motive at the filler's term, which `s1ind_comt`'s line is, is
+    glued where the motive at the filler's value is; (d6d4b3c) the
+    Kan property at one environment at path, Σ and Π lines, whose
+    lines at a filler or a coercion need (d6d4b3b), and at every line
+    free of Glue types, by induction on the line as `GluingCom.v`'s;
+    (d6d4b3d) the glued `s1ind` at a stuck composition, by induction
     on `gs1` at the scrutinee's reading, through `E_s1ind_com` and
-    (d6d4b3b) at the motive's line, with (d6d4b1)'s lemma at the other
+    (d6d4b3c) at the motive's line, with (d6d4b1)'s lemma at the other
     readings; (d6d4b4) the glued rule `glued_T_s1ind`, its section's
     hypotheses from the glued judgments of the premises; (d6d4c) the glued
     fundamental lemma for plain terms (C2's `GluingFundamental.v`).

@@ -1179,6 +1179,11 @@ Print Assumptions Loquat.CartesianCircle.GluingS1indNf.glued_env_motive_s1.
 Print Assumptions Loquat.CartesianCircle.GluingS1indNf.glued_plam_fresh.
 Print Assumptions Loquat.CartesianCircle.GluingS1indNf.rglued_s1ind_nf.
 
+From Loquat.CartesianCircle Require GluingComAt.
+
+Print Assumptions Loquat.CartesianCircle.GluingComAt.glued_com_s1_at.
+Print Assumptions Loquat.CartesianCircle.GluingComAt.glued_com_bool_at.
+
 From Loquat.CartesianCircle Require GluingS1indFill.
 
 Print Assumptions Loquat.CartesianCircle.GluingS1indFill.gs1_hcom_inv.
