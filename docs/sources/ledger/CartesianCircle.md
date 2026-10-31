@@ -236,6 +236,9 @@ published version). No code is adapted.
 | `CartesianCircle/SysLaws.v` | written | C2's `Representatives.v`, its section on the unifiers of systems, and `Uniqueness.v`'s lemmas on contexts, lists of equations and families |
 | `CartesianCircle/SysFaces.v` | written | C2's `SysFaces.v` |
 | `CartesianCircle/NfOfUnique.v` | written | C2's `NfOfUnique.v`, with the circle's cases |
+| `CartesianCircle/GluingS1.v` | written | C2's clause at `bool` in its `Gluing.v`, as an inductive relation at the circle: normal forms other than compositions by `NfOf.v`, and a stuck composition by a composition the term equals, its tube and base glued; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
+| `CartesianCircle/Gluing.v` | written | C2's `Gluing.v`, its clause at `bool` as revised in C2's (d6b5), with the clause at the circle of `GluingS1.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
+| `CartesianCircle/GluingConv.v` | written | C2's `GluingConv.v`, with the case at the circle; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |

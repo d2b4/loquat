@@ -19,6 +19,26 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the clause at the circle of C3's gluing relation for
+  soundness ([c3-dec.md](../plans/c3-dec.md), part (d6c1)). Options:
+  (a) an inductive relation `gs1` (`GluingS1.v`): a term is glued to the
+  reading out of fuel, to a normal form other than a composition that
+  `nf_of` relates it to, and to a stuck composition `RHcom` when it
+  equals a composition whose tube is glued to the reading's tube at
+  the stages where the cofibration holds and whose base is glued to
+  the reading's base at every stage; (b) the clause of `bool`: every
+  normal form that readback gives of the reading is one `nf_of`
+  relates the term to. Chosen: (a). Why: (b) suffices for
+  reification but not for `s1ind`, which on a stuck composition
+  evaluates `s1ind_com` with the reading's tube and base
+  (`Evaluation.v`), so its case needs the term's own tube and base
+  glued to them; (a) also gives (b)'s conclusion, by induction on
+  `gs1`. Reversing it costs `GluingS1.v` and the circle's
+  cases of the files after it; it stops being cheap once C3's gluing
+  at `s1ind` (after C2's (d6c5)) builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C3's fundamental lemma reads the premises of
   `T_s1ind` at the rules `E_s1ind_loop` and `E_s1ind_com`, which
   premise only the typing of the `s1ind`

@@ -1065,6 +1065,18 @@ From Loquat.CartesianCircle Require SysFaces NfOfUnique.
 Print Assumptions Loquat.CartesianCircle.SysFaces.tm_eq_faces.
 Print Assumptions Loquat.CartesianCircle.NfOfUnique.nf_of_unique_all.
 
+From Loquat.CartesianCircle Require GluingS1 Gluing GluingConv.
+
+Print Assumptions Loquat.CartesianCircle.GluingS1.gs1_le.
+Print Assumptions Loquat.CartesianCircle.Gluing.rglued_skel.
+Print Assumptions Loquat.CartesianCircle.Gluing.rglued_le.
+Print Assumptions Loquat.CartesianCircle.Gluing.glued_dsubst.
+Print Assumptions Loquat.CartesianCircle.Gluing.rglued_bot.
+Print Assumptions Loquat.CartesianCircle.Gluing.glued_bot.
+Print Assumptions Loquat.CartesianCircle.GluingConv.rglued_conv_tm_eq.
+Print Assumptions Loquat.CartesianCircle.GluingConv.rglued_conv.
+Print Assumptions Loquat.CartesianCircle.GluingConv.glued_conv.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
