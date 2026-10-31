@@ -2,8 +2,8 @@
     reads a stuck composition in the circle, against the term
     composition of the [s1ind]s of the term side's tube and base read
     past the four entries of [cs1envp], as the rule [E_s1ind_com] reads
-    its right side ([s1t_com_term]). At every stage, under the
-    environments shifted to it, the two are related at the end of
+    its right side (NbeS1indTermSyntax.v's [s1t_com_term]). At every
+    stage, under the environments shifted to it, the two are related at the end of
     NbeS1indTermLine.v's line by its [s1tline_kan_at], whose premises
     are NbeS1indTermInst.v's instances at the base, along the tube and
     at the source, at types matched to the line's by NbeS1indComTy.v;
@@ -23,7 +23,6 @@
     CartesianCircle.NbeS1indComTy, CartesianCircle.NbeS1indCom,
     CartesianCircle.S1indReadings, CartesianCircle.NbeFillS1,
     CartesianCircle.NbeKanFill, CartesianCircle.NbeSemPath,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
     CartesianInterval.Instances, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
@@ -31,28 +30,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances Semantics.
 From Loquat.CartesianCircle Require Export NbeS1indTermInst NbeS1indTermLine NbeS1indComTy.
-From Loquat.CartesianCircle Require Import NbeS1indCom S1indReadings NbeFillS1 NbeKanFill NbeSemPath
-  SubstLaws SyntaxLaws.
-
-(** The filler of a composition in the circle read past the four
-    entries of [cs1envp] at the stage [d], as the filler of its parts
-    read there. *)
-Lemma s1t_fill_eq d tau r0 a0 t u :
-  tm_ren (fun k => 4 + k) (tm_dsubst (dup d) (tm_subst (dlift tau) (fill TS1 r0 a0 t u))) =
-  fill TS1 (dsubst d r0) (csubst d a0) (tm_ren (fun k => 4 + k) (tm_dsubst (dup d) (tm_subst (dlift tau) t)))
-    (tm_ren (fun k => 4 + k) (tm_dsubst d (tm_subst tau u))).
-Proof.
-  unfold fill; cbn [tm_subst tm_dsubst tm_ren ty_subst ty_dsubst ty_ren]; f_equal.
-  - destruct r0; reflexivity.
-  - unfold cshift; rewrite !csubst_comp; apply csubst_ext; intros n; reflexivity.
-  - rewrite tm_dsubst_ren; f_equal; rewrite !tm_dsubst_subst, !tm_dsubst_comp.
-    rewrite (tm_dsubst_ext t (fun n => dsubst (dup (dup d)) (dup dshift n)) (fun n => dsubst (dup dshift) (dup d n)))
-      by (intros [| n]; cbn; [reflexivity | destruct (d n); reflexivity]).
-    apply tm_subst_ext; intros n; unfold dlift, tm_dshift; rewrite !tm_dsubst_comp.
-    apply tm_dsubst_ext; intros m; cbn; destruct (d m); reflexivity.
-  - rewrite tm_subst_dshift; unfold tm_dshift; rewrite tm_dsubst_ren; f_equal; rewrite !tm_dsubst_comp.
-    apply tm_dsubst_ext; intros n; cbn; destruct (d n); reflexivity.
-Qed.
+From Loquat.CartesianCircle Require Import NbeS1indCom S1indReadings NbeFillS1 NbeKanFill NbeSemPath.
 
 Section TermCom.
 
@@ -229,23 +207,6 @@ Proof.
     + eapply comp_eq_trans; [apply comp_eq_sym, comp_eq_shift_comp, creg_eval, E1 |].
       apply comp_eq_shift, comp_eq_eval_shift, E1.
     + apply creg_shift, creg_eval, Et.
-Qed.
-
-(** * The rule's right side *)
-
-(** The term [s1ind_com] of the rule [E_s1ind_com], read past the four
-    entries, is the composition of [s1t_com_at] at the scrutinee's
-    dimensions and cofibration read at the stage. *)
-Lemma s1t_com_term r0 r0' a0 :
-  R4 (tm_subst tau' (Typing.s1ind_com C' b' l' r0 r0' a0 t' u')) =
-  com (L C' tau' (fill TS1 (dsubst d r0) (csubst d a0) xt ut)) (dsubst d r0) (dsubst d r0') (csubst d a0) Tt Ut.
-Proof.
-  unfold Typing.s1ind_com; cbn [tm_subst tm_dsubst tm_ren]; f_equal.
-  rewrite <- s1t_fill_eq, s1line_eq; unfold ty_subst1, ty_dshift.
-  rewrite ty_subst_comp, ty_dsubst_subst, ty_ren_subst, ty_dsubst_comp.
-  rewrite (ty_dsubst_ext C' (fun n => dsubst (dup d) (dshift n)) zeta) by (intros n; reflexivity).
-  apply ty_subst_ext; intros [| k]; cbn; [reflexivity |].
-  unfold dlift, tm_dshift, s1line_rest; rewrite tm_dsubst_comp; reflexivity.
 Qed.
 
 End TermCom.
