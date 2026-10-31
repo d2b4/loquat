@@ -388,8 +388,17 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     `NbeFundamental.v`, with `cv_typing`'s new clause), landed;
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`), landed.
-- (d5) to (d8) As C2's: readback's comparison of parts, gluing for
-  soundness, the decision of equality of plain terms and types, and
-  the checker with its certificate. (d7) waits on the experiment on
-  lifting plainness (map, "Experiments"; owner request of
-  2026-10-23), which takes its slot.
+- (d5) As C2's (d5b1) and (d5b2), whose (d5a), readback writing a
+  `glue`'s part as a system, C3's (d1) already had: equality under
+  cofibration hypotheses from its instances at the faces, the laws of
+  `whd`, the inversion of typing at each head (C2's (d6b1)) and the
+  decision of type equality from a decider of term equality, for all
+  terms and types, as C2's were before its (d7b) made them plain
+  (`FaceDecision.v`, `Whd.v`, `Inversion.v`, `TypeDecision.v`),
+  landed.
+- (d6) to (d8) As C2's: gluing for soundness, the decision of
+  equality of plain terms and types, and the checker with its
+  certificate. (d7) waits on the experiment on lifting plainness
+  (map, "Experiments"; owner request of 2026-10-23), which takes its
+  slot; it restricts (d5)'s deciders to plain terms if plainness
+  stays, as C2's (d7b) did.

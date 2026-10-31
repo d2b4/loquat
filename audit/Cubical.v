@@ -1037,6 +1037,21 @@ From Loquat.CartesianCircle Require Consistency.
 
 Print Assumptions Loquat.CartesianCircle.Consistency.consistency.
 
+From Loquat.CartesianCircle Require FaceDecision Inversion TypeDecision.
+
+Print Assumptions Loquat.CartesianCircle.FaceDecision.tm_eq_on_faces.
+Print Assumptions Loquat.CartesianCircle.FaceDecision.ty_eq_on_faces.
+Print Assumptions Loquat.CartesianCircle.FaceDecision.tm_eq_hyp_dec.
+Print Assumptions Loquat.CartesianCircle.FaceDecision.ty_eq_hyp_dec.
+Print Assumptions Loquat.CartesianCircle.Inversion.has_ty_inv.
+Print Assumptions Loquat.CartesianCircle.Inversion.pi_inj.
+Print Assumptions Loquat.CartesianCircle.Inversion.sigma_inj.
+Print Assumptions Loquat.CartesianCircle.Inversion.lam_inv.
+Print Assumptions Loquat.CartesianCircle.Inversion.pair_inv.
+Print Assumptions Loquat.CartesianCircle.Inversion.plam_inv.
+Print Assumptions Loquat.CartesianCircle.TypeDecision.ty_eq_dec_of.
+Print Assumptions Loquat.CartesianCircle.TypeDecision.ty_eq_hyp_dec_of.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming
