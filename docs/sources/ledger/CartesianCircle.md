@@ -322,3 +322,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComAtLine.v` | written | C3's `GluingComAt.v`, its two cases restated as a predicate on a line, the tube at one stage of the line's context |
 | `CartesianCircle/GluingComAtPath.v` | written | C3's `GluingComPath.v` and `GluingPaths.v`'s `glued_T_plam`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.10 (pp. 446–447) |
 | `CartesianCircle/GluingComAtSigma.v` | written | C3's `GluingComSigma.v` and `GluingPiSigma.v`'s `glued_T_pair` and `glued_T_snd`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445) |
+| `CartesianCircle/GluingComAtCoe.v` | written | C3's `GluingComPi.v` (the argument coerced and its filler), at the level of values; `FillTyping.v`'s `kan_ok_coe` and `GluingSubstOrder.v`'s `glued_ty_sub` |
