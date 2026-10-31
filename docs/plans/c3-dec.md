@@ -508,7 +508,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     renamed and at its closure renamed past a variable
     (`GluingComAtCoe.v`), landed; (d6d4b3c3b) Π lines, the `λ` of
     `com_pi` glued at each stage and renaming, the family at the
-    coercion's filler (`GluingComAtPi.v`); (d6d4b3c4) every line free of Glue types, by
+    coercion's filler (`GluingComAtPi.v`), landed; (d6d4b3c4) every line free of Glue types, by
     induction on `ty_size` (`GluingComAtAll.v`);
     (d6d4b3d) the glued `s1ind` at a stuck composition, by induction
     on `gs1` at the scrutinee's reading, through `E_s1ind_com` and
