@@ -354,12 +354,18 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     them, the term `s1ind_com` read past the four entries as the term
     composition there (`NbeS1indTermCom.v`'s `s1t_com_at`,
     `NbeS1indTermSyntax.v`'s `s1t_com_term`), landed;
-    (d4c3e4d) the rule: along a trivial direction and where the
-    cofibration holds, both sides equal the `s1ind` of the base or of
-    the tube at the target by the semantic rules under the extended
-    cofibrations (`csem_com_refl`, `csem_com_tube`, `csem_s1ind`), the
-    term `s1ind_com` related to itself by `csem_com`, and
-    `cper_s1ind_hcom` at a stuck scrutinee; (d4c4) the fundamental lemma
+    (d4c3e4d) the rule, split: (d4c3e4d1) at the stuck stages, the
+    evaluation of `s1ind_comt` that the `s1ind` reads related to the
+    right side shifted there, by `s1t_com_at`, `s1t_com_term` and
+    `s1v_com_end`, `s1t_com_at`'s premises from the rule's semantic
+    premise on the scrutinee (`NbeS1indTermStuck.v`'s `s1t_stuck`),
+    landed;
+    (d4c3e4d2) along a trivial direction and where the cofibration
+    holds, both sides equal the `s1ind` of the base or of the tube at
+    the target by the semantic rules under the extended cofibrations
+    (`csem_com_refl`, `csem_com_tube`, `csem_s1ind`); (d4c3e4d3) the
+    rule `E_s1ind_com` in the model, the term `s1ind_com` related to
+    itself by `csem_com`, by `cper_s1ind_hcom` at a stuck scrutinee; (d4c4) the fundamental lemma
     (C2's `NbeFundGlue.v`, `NbeFundamental.v`);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
