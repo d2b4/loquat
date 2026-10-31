@@ -376,12 +376,15 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did.
     (`NbeSemS1indRhs.v`), landed; (d4c3e4d3) the
     rule `E_s1ind_com` in the model, by `cper_s1ind_hcom` at a stuck
     scrutinee and by (d4c3e4d2b) at the other stages
-    (`NbeSemS1indComRule.v`), landed; (d4c4) the fundamental lemma
-    (C2's `NbeFundGlue.v`, `NbeFundamental.v`), whose motive of a
-    typing gains a clause holding the premises of `T_s1ind` valid, as
-    `ccom_coh` holds those of `T_com`, since `E_s1ind_base`,
-    `E_s1ind_loop` and `E_s1ind_com` premise only the typing of the
-    `s1ind` (found 2026-10-31);
+    (`NbeSemS1indComRule.v`), landed; (d4c4) the fundamental lemma,
+    split: (d4c4a) the motive of a typing gains a clause holding the
+    premises of `T_s1ind` valid, with those of its scrutinee's
+    composition (`cs1ind_coh`), as `ccom_coh` holds those of `T_com`,
+    since `E_s1ind_loop` and `E_s1ind_com` premise only the typing of
+    the `s1ind`, and the cases at the circle's rules
+    (`NbeFundMotive.v`, `NbeFundS1.v`), landed; (d4c4b) the cases at
+    the Glue rules and the lemma itself (C2's `NbeFundGlue.v` and
+    `NbeFundamental.v`, with `cv_typing`'s new clause);
   - (d4d) completeness of normalization (C2's (d4g):
     `NbeCompleteness.v`).
 - (d5) to (d8) As C2's: readback's comparison of parts, gluing for

@@ -219,8 +219,9 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemComGlue.v` | written | C2's `NbeSemComGlue.v` |
 | `CartesianCircle/NbeValidForm.v` | written | C2's `NbeValidForm.v`, with the circle's case |
 | `CartesianCircle/NbeValidDeep.v` | written | C2's `NbeValidDeep.v`, with the circle's case |
-| `CartesianCircle/NbeFundMotive.v` | written | C2's `NbeFundMotive.v` |
+| `CartesianCircle/NbeFundMotive.v` | written | C2's `NbeFundMotive.v`, with the clause `cs1ind_coh` added (2026-10-31) |
 | `CartesianCircle/NbeFundTyEq.v` | written | C2's `NbeFundTyEq.v` |
+| `CartesianCircle/NbeFundS1.v` | written | C2's `NbeFundGlue.v`'s form; C3's `NbeSemS1.v`, `NbeSemS1ind.v`, `NbeSemS1indCong.v` and `NbeSemS1indComRule.v`; the rules after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21 |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |

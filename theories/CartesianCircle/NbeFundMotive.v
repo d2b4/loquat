@@ -12,7 +12,10 @@
     A typing also carries the premises of a split ([csplit_coh]) and of
     a composition ([ccom_coh]), as in C1c, the line a [cv_ty], whose
     parts the equation of composition at a Glue line reads
-    (NbeSemComGlue.v). An equality of types is semantic at every
+    (NbeSemComGlue.v), and of an eliminator of the circle
+    ([cs1ind_coh]), with the premises of its scrutinee's composition,
+    since [E_s1ind_loop] and [E_s1ind_com] premise only the typing of
+    the [s1ind] (NbeSemS1indComRule.v). An equality of types is semantic at every
     substitution of dimensions with the Kan predicate of the pair there
     ([csv], [ckanv] of NbeKanLineEq.v), and both sides are [cv_ty]
     ([cv_tyeq]): the motive chosen on 2026-10-23 (backlog), since
@@ -67,20 +70,33 @@ Definition ccom_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
   cv_has (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A /\
   cv_has phi Gamma b (ty_dsubst1 r A) /\ cv_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A).
 
+(** The premises of [T_s1ind] that the rules of the eliminator of the
+    circle read, with those of its scrutinee's composition. *)
+Definition cs1ind_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
+  forall C b l x, e = s1ind C b l x ->
+  cv_ty phi (TS1 :: Gamma) C /\ cv_has phi Gamma b (ty_subst1 tbase C) /\
+  cv_has (cshift_ctx phi) (dshift_ctx Gamma) l (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) /\
+  cv_eq phi Gamma (tm_dsubst1 d0 l) b (ty_subst1 tbase C) /\
+  cv_eq phi Gamma (tm_dsubst1 d1 l) b (ty_subst1 tbase C) /\
+  cv_has phi Gamma x TS1 /\ ccom_coh phi Gamma x.
+
 Definition cv_typing (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
-  cv_has phi Gamma t A /\ csplit_coh phi Gamma t A /\ ccom_coh phi Gamma t /\ cv_ty phi Gamma A.
+  cv_has phi Gamma t A /\ csplit_coh phi Gamma t A /\ ccom_coh phi Gamma t /\ cs1ind_coh phi Gamma t /\
+  cv_ty phi Gamma A.
 
 Definition cv_tmeq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : Prop :=
   cv_eq phi Gamma t u A /\ cv_ty phi Gamma A.
 
-(** A typing of a term that is neither a split nor a composition. *)
+(** A typing of a term that is neither a split, a composition nor an
+    eliminator of the circle. *)
 Lemma cv_typing_intro phi Gamma t A : cv_has phi Gamma t A -> cv_ty phi Gamma A ->
   (forall a t1 b u, t <> tsplit a t1 b u) -> (forall B r r' a t1 b, t <> com B r r' a t1 b) ->
-  cv_typing phi Gamma t A.
+  (forall C b l x, t <> s1ind C b l x) -> cv_typing phi Gamma t A.
 Proof.
-  intros H HA Hs Hc; split; [exact H | split; [| split; [| exact HA]]].
+  intros H HA Hs Hc Hi; split; [exact H | split; [| split; [| split; [| exact HA]]]].
   - intros a t1 b u E; destruct (Hs _ _ _ _ E).
   - intros B r r' a t1 b E; destruct (Hc _ _ _ _ _ _ E).
+  - intros C b l x E; destruct (Hi _ _ _ _ E).
 Qed.
 
 (** * Contexts *)
@@ -179,8 +195,8 @@ Qed.
 Lemma cv_typing_conv phi Gamma t A B : cv_tyeq phi Gamma A B ->
   cv_typing phi Gamma t A -> cv_typing phi Gamma t B.
 Proof.
-  intros HAB (H & Hs & Hc & _); split; [exact (cv_eq_conv _ _ _ _ _ _ _ (Stability.cof_le_refl _) HAB H) |].
-  exact (conj (csplit_coh_conv _ _ _ _ _ HAB Hs) (conj Hc (proj2 (proj2 (proj2 HAB))))).
+  intros HAB (H & Hs & Hc & Hi & _); split; [exact (cv_eq_conv _ _ _ _ _ _ _ (Stability.cof_le_refl _) HAB H) |].
+  exact (conj (csplit_coh_conv _ _ _ _ _ HAB Hs) (conj Hc (conj Hi (proj2 (proj2 (proj2 HAB)))))).
 Qed.
 
 Lemma cv_tmeq_sym phi Gamma t u A : cv_tmeq phi Gamma t u A -> cv_tmeq phi Gamma u t A.
@@ -205,7 +221,7 @@ Qed.
     [dup σ]. *)
 Ltac cprep sigma :=
   repeat match goal with
-  | H : cv_typing _ _ _ _ |- _ => destruct H as (H & _ & _ & _)
+  | H : cv_typing _ _ _ _ |- _ => destruct H as (H & _ & _ & _ & _)
   | H : cv_tmeq _ _ _ _ _ |- _ => destruct H as (H & _)
   | H : cv_eq _ _ _ _ _ |- _ => unfold cv_eq in H
   | H : cv_ty _ _ _ |- _ => destruct H as (H & _)

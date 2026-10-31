@@ -17,6 +17,24 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C3's fundamental lemma reads the premises of
+  `T_s1ind` at the rules `E_s1ind_loop` and `E_s1ind_com`, which
+  premise only the typing of the `s1ind`
+  ([c3-dec.md](../plans/c3-dec.md), part (d4c4a)). Options: (a) add a
+  clause to the motive of a typing (`cs1ind_coh` in
+  `NbeFundMotive.v`) holding those premises valid, with those of the
+  scrutinee's composition, as `ccom_coh` does for `T_com`; (b) add
+  the premises to the rules in `Typing.v`; (c) recover them by
+  inverting the typing and a separate induction. Chosen: (a). Why:
+  (b) changes C3's judgments, on which its landed theorems rest; (c)
+  gives the premises' derivations but not their motives, which the
+  semantic rules need; (a) is the form the motive already takes for
+  compositions and splits. Reversing it costs `NbeFundMotive.v`'s
+  clause and the cases of `NbeFundS1.v`; it stops being cheap once
+  C3's `NbeFundamental.v` (part (d4c4b)) builds on it. Decided under
+  the reversible-decision rule; the owner may overturn it.
 - 2026-10-24: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the route of C3's Dec part (d4c3e4), the rule
