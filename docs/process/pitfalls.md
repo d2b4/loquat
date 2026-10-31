@@ -126,6 +126,14 @@ repository also goes into its standards.
   without `From Stdlib Require Import List`, `_ :: _` in a tactic
   fails with "Unknown interpretation", though goals print it.
 
+- 2026-10-31, writing C3's `NbeSemFill.v`. `DimStability.v`'s
+  `dnorm` rewrites every hypothesis as well as the goal: premises
+  brought in before it, already in the form a rule asks
+  (`cshift_ctx (map (csubst zeta) phi)`), come out in the normal form
+  (`map (csubst (dup zeta)) (cshift_ctx phi)`), and `refine (rule ...
+  K ...)` then fails to unify. Run `dnorm` on the goal first, then
+  bring the premises in.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
