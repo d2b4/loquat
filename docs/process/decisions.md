@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the form of the law of option (a) of the entry below on
+  C3's Dec part (d6d4b3), which relates evaluation under a
+  substitution to evaluation under the environment of the
+  substitution's values "up to gluing and a fuel offset". No single
+  offset holds: the value of `lam t` under a substitution is a closure
+  holding `t` under it, whose body evaluates the substitution's terms
+  at every fuel the closure is applied at, while the environment
+  holds their values at one fuel. Options: (i) an order of readings
+  graded by a fuel `g`, a closure's substitution below its
+  environment at every fuel up to `g`, with gluing passed from the
+  readings of a family of environments evaluated at growing fuels,
+  each at its own grade; (ii) an order against the limit of a family
+  of readings, a relation on a reading and a sequence, whose clause at
+  the circle would need a composition's parts chosen alike across the
+  family, which the gluing relation's existential parts do not give.
+  Chosen: (i). Why: it is a relation on two readings, as
+  `Similarity.v`'s is, so `EvalSimilar.v`'s and `GluingSim.v`'s proofs
+  serve as templates, and at the circle one grade fixes one reading of
+  the family. Reversing it costs `SubstOrder.v` and
+  `SubstOrderLaws.v`, and the parts (d6d4b3b2) and (d6d4b3b3) once
+  they build on them; it stops being cheap once (d6d4b3c) does.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the route of C3's Dec part (d6d4b3), the glued `s1ind`
   at a stuck composition ([c3-dec.md](../plans/c3-dec.md)). The plan's
   route, "through `E_s1ind_com` and the glued composition at that

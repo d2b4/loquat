@@ -471,10 +471,25 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     instance; (d6d4b3b) evaluation under a substitution against
     evaluation under the environment of the substitution's values, as
     a relation of readings that evaluation, readback and the gluing
-    relation respect, up to a fuel offset, as `Similarity.v`,
-    `EvalSimilar.v` and `GluingSim.v` are for renamings, so that the
-    motive at the filler's term, which `s1ind_comt`'s line is, is
-    glued where the motive at the filler's value is; (d6d4b3c) the
+    relation respect, as `Similarity.v`, `EvalSimilar.v` and
+    `GluingSim.v` are for renamings, so that the motive at the
+    filler's term, which `s1ind_comt`'s line is, is glued where the
+    motive at the filler's value is. The relation is graded by a fuel
+    `g`, its closures' substitutions below their environments at every
+    fuel up to `g`, since a closure's body evaluates its substitution's
+    terms at every fuel it is applied at, so no single fuel offset
+    bounds them; gluing then passes from the readings of a family of
+    environments evaluated at growing fuels, each at its own grade.
+    Split: (d6d4b3b1) the order, its reflexivity, its inclusion of the
+    order of the fuel and of similarity, its composition with both,
+    and its laws at renaming, environments, reflection, the
+    projections, `unglue` and the stuck composition at `bool`
+    (`SubstOrder.v`, `SubstOrderLaws.v`), landed; (d6d4b3b2)
+    evaluation, `unglue`, application, path application, `if`,
+    `s1ind` and readback respect it, at every fuel up to the grade, by
+    induction on the fuel as `EvalSimilar.v`'s; (d6d4b3b3) the gluing
+    relation and glued types pass to a reading below a family of glued
+    ones, and the motive at the filler's term is glued; (d6d4b3c) the
     Kan property at one environment at path, Σ and Π lines, whose
     lines at a filler or a coercion need (d6d4b3b), and at every line
     free of Glue types, by induction on the line as `GluingCom.v`'s;

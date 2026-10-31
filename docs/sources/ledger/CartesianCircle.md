@@ -314,3 +314,5 @@ published version). No code is adapted.
 | `CartesianCircle/GluingS1indNf.v` | written | C3's `GluingIf.v`, at the circle's normal forms, and C3's `NbeSemS1indNe.v`, its branch at `loop` read back at a fresh dimension |
 | `CartesianCircle/GluingComAt.v` | written | C3's `GluingS1Rules.v` and `GluingComBool.v`, their stage lemmas applied at one environment |
 | `CartesianCircle/GluingS1indFill.v` | written | C3's `GluingS1Rules.v`, its composition in the circle at the environment of `s1ind_comt`, and C3's `NbeFillS1.v`, the filler in the completeness model |
+| `CartesianCircle/SubstOrder.v` | written | C3's `Similarity.v` and `FuelOrder.v`, with closures under a substitution of terms, graded by the fuel; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
+| `CartesianCircle/SubstOrderLaws.v` | written | C3's `Similarity.v`, its laws restated for `SubstOrder.v`'s order, with environments under a stage by C3's `EvalStage.v` |
