@@ -19,14 +19,14 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingComAtSigma,
     CartesianCircle.GluingSubstOrder, CartesianCircle.SubstOrderLaws,
-    CartesianCircle.GluingTypes, CartesianInterval.Decision, Stdlib.
+    CartesianCircle.GluingTypes, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export GluingComAtSigma.
 From Loquat.CartesianCircle Require Import GluingSubstOrder SubstOrderLaws GluingTypes.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Semantics.
 Import ListNotations.
 
 (** * A line whose closure is renamed past a variable *)
@@ -48,10 +48,6 @@ Qed.
 
 (** * The coercion *)
 
-(** The empty cofibration does not hold. *)
-Lemma entails_nil_cbot : ~ entails [] cbot.
-Proof. intros H; pose proof (decide_complete [] cbot H) as E; discriminate E. Qed.
-
 (** A glued line is well formed. *)
 Lemma glued_ty_line_wf s Delta T A rho delta : glued_ty s Delta T A rho delta -> wf_ty [] Delta T.
 Proof.
@@ -64,7 +60,7 @@ Lemma tube_cbot s Delta A' rho delta T :
   forall m tau, entails [] (csubst tau (cshift (csubst delta cbot))) ->
   rglued s (dctx tau (dshift_ctx Delta)) (ty_dsubst tau A') (tm_dsubst tau abort)
     (eval m T (venv dshift rho) (dup delta) tau).
-Proof. intros m tau H; exfalso; exact (entails_nil_cbot H). Qed.
+Proof. intros m tau H; exfalso; exact (Semantics.consistent H). Qed.
 
 (** The coercion of a glued term along a line where the Kan property
     holds. *)

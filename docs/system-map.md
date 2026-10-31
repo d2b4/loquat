@@ -735,14 +735,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `GluingComAtCoe.v` states `entails_nil_cbot`, that the empty
-  list of cofibrations does not entail `cbot`, which restates
-  `CartesianInterval/Semantics.v`'s `consistent`; `GluingComAt.v`
-  already uses `Semantics.consistent` for the same step, and
-  `GluingComAtLine.v` requires `Semantics`. Fixing it leaves one
-  statement, which the coercion and filler cases still to come at
-  Glue-free lines meet. The fix, one batch: remove `entails_nil_cbot`
-  and use `Semantics.consistent` in its one use, `tube_cbot`.
 - C3's `SubstOrder.v` states `ty_ren_as_subst`, a renaming of a type as
   the substitution of the variables it renames to, which restates
   `NbeSubst.v`'s `ty_subst_var_ren` with its sides swapped.
