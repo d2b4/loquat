@@ -17,14 +17,14 @@
     closure.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtSigma,
+    Dependencies: CartesianCircle.GluingComAtFill,
     CartesianCircle.GluingSubstOrder, CartesianCircle.SubstOrderLaws,
     CartesianCircle.GluingTypes, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianCircle Require Export GluingComAtSigma.
+From Loquat.CartesianCircle Require Export GluingComAtFill.
 From Loquat.CartesianCircle Require Import GluingSubstOrder SubstOrderLaws GluingTypes.
 From Loquat.CartesianInterval Require Semantics.
 Import ListNotations.

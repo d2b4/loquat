@@ -734,14 +734,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C3's `GluingComAtSigma.v` has 337 lines, over the guideline of 250,
-  and its section "The filler" (`tube_fill`, `glued_fill_at`) is not
-  about Σ: it fills a composition at any line where the Kan property
-  holds at the filler's line, and `GluingComAtCoe.v` uses it, so the
-  coercion imports the Σ case to reach it. Fixing it splits by subject
-  and lets the coercion import the filler alone. The fix, one batch:
-  move that section into a new `GluingComAtFill.v` between
-  `GluingComAtPath.v` and `GluingComAtSigma.v`, required by both
-  `GluingComAtSigma.v` and `GluingComAtCoe.v`, with its header and
-  ledger row.

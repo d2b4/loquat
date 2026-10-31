@@ -16,14 +16,15 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingComAtPi,
-    CartesianCircle.GluingComAtPath, CartesianCircle.Plain,
+    CartesianCircle.GluingComAtPath, CartesianCircle.GluingComAtSigma,
+    CartesianCircle.Plain,
     CartesianCircle.NormalForms, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Lia.
 From Loquat.CartesianCircle Require Export GluingComAtPi.
-From Loquat.CartesianCircle Require Import GluingComAtPath Plain NormalForms.
+From Loquat.CartesianCircle Require Import GluingComAtPath GluingComAtSigma Plain NormalForms.
 
 (** * The property at every line free of Glue types *)
 
