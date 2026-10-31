@@ -734,3 +734,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C3's `GluingS1indHcomParts.v` defines `s1ind_branches`, the branches
+  of an `s1ind` glued, as one predicate of eight conjuncts, which
+  restates the eight hypotheses `Hb` to `Rl` of `GluingS1indNf.v`'s
+  section `Stage`, at the same arguments; `GluingS1indEnv.v`'s
+  `rglued_s1ind_nf_env` restates them a third time, at the motive under
+  a glued environment. Fixing it leaves one statement, which the
+  induction of C3's Dec part (d6d4b3d2b) meets when it passes its
+  glued branches to `rglued_s1ind_nf_env`, so it is cheapest before
+  that part lands. The fix, one batch: move `s1ind_branches` into
+  `GluingS1indNf.v` before the section, replace the section's eight
+  hypotheses by one of `s1ind_branches`, have `rglued_s1ind_nf_env`
+  take it in place of its eight premises, and have
+  `GluingS1indHcomParts.v` require `GluingS1indNf.v`, which
+  `GluingS1indEnv.v` imports without exporting.
