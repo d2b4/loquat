@@ -224,6 +224,13 @@ repository also goes into its standards.
   modules resolve under the system's prefix and the built ones still
   come from `_build`; a scratch copy of a module already in `_build`
   is then ambiguous, so draft only new modules this way.
+- 2026-10-31, `scripts/check_standards.py`. Removing a duplicate
+  lemma from one file can make it identical, but for header and
+  imports, to a variant's copy that never had the lemma (C2's
+  `NbeSemJudg.v` and C2-Plain's), and the standards check then fails
+  after the build. Before such a fix, diff the file against every
+  variant's file of the same name, and add the new pair to its group
+  in `scripts/duplicate-exceptions.txt` with the group's count.
 
 ## C1c's evaluation model
 

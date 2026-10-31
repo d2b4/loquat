@@ -29,14 +29,15 @@
     Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.Stability,
     CartesianGlue.NbeReify,
-    CartesianGlue.NbeSubst, CartesianGlue.SubstLaws, Stdlib.
+    CartesianGlue.NbeSubst, CartesianGlue.SubstLaws, CartesianGlue.EvalStageExt,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances InstanceLaws Stability.
 From Loquat.CartesianGlue Require Export NbeReify NbeSubst.
-From Loquat.CartesianGlue Require Import SubstLaws.
+From Loquat.CartesianGlue Require Import SubstLaws EvalStageExt.
 Import ListNotations.
 
 (** * Semantic judgments *)
@@ -159,13 +160,6 @@ Qed.
 (** A value environment, constant in the fuel. *)
 Definition cconst (rho : nat -> val) : cenv := fun k _ => rho k.
 
-Lemma erel_env Gamma : forall xi, erel (env Gamma xi) (env Gamma xi).
-Proof.
-  induction Gamma as [| A Gamma IH]; intros xi k.
-  - intros sigma sigma' _; reflexivity.
-  - destruct k as [| k]; [apply vrel_reflect; [apply IH | apply seq_refl] | apply IH].
-Qed.
-
 Lemma cereg_cconst rho : erel rho rho -> cereg (cconst rho).
 Proof. intros H k; split; [intros m m' _; apply vle_refl | intros m; apply H]. Qed.
 
@@ -177,9 +171,9 @@ Proof.
   induction Gamma as [| A Gamma IH]; intros HG xi; [exact I |].
   destruct HG as (HG & HA).
   pose proof (IH HG (fun k => xi (S k))) as E.
-  assert (Gr : cereg (cconst (env Gamma (fun k => xi (S k))))) by apply cereg_cconst, erel_env.
+  assert (Gr : cereg (cconst (env Gamma (fun k => xi (S k))))) by apply cereg_cconst, env_erel.
   assert (Rc : creg (fun _ : nat => vreflect A (env Gamma (fun k => xi (S k))) dvar (var (xi 0))))
-    by (apply (cereg_cconst _ (erel_env (A :: Gamma) xi) 0)).
+    by (apply (cereg_cconst _ (env_erel (A :: Gamma) xi) 0)).
   split; [exact E |].
   apply (crefl A); [exact Gr | exact (HA _ _ Gr Gr E) | exact Rc | exact Rc |].
   intros sigma; left; exists (var (xi 0)).
@@ -201,7 +195,7 @@ Lemma csub_per_env Gamma : csctx Gamma dvar ->
   csub_per Gamma dvar var (cconst (env Gamma (fun k => k))) var (cconst (env Gamma (fun k => k))).
 Proof.
   intros HG.
-  assert (Gr : cereg (cconst (env Gamma (fun k => k)))) by apply cereg_cconst, erel_env.
+  assert (Gr : cereg (cconst (env Gamma (fun k => k)))) by apply cereg_cconst, env_erel.
   exact (csub_per_cenv _ _ _ _ Gr Gr (fun k => k) (cenv_per_env _ (csctx_cctx _ _ HG) _)).
 Qed.
 
@@ -211,7 +205,7 @@ Proof.
   intros ((HG & HA) & H).
   set (rho := cconst (env Gamma (fun k => k))).
   assert (Hs : Instances.sat dvar []) by apply Instances.sat_nil.
-  assert (Gr : cereg rho) by apply cereg_cconst, erel_env.
+  assert (Gr : cereg rho) by apply cereg_cconst, env_erel.
   pose proof (csub_per_env _ (HG _ Hs)) as E.
   pose proof (HA _ _ _ _ _ Hs Gr Gr E) as T; pose proof (H _ _ _ _ _ Hs Gr Gr E) as R.
   rewrite ty_subst_id in T, R; rewrite !tm_subst_id in R.
@@ -226,7 +220,7 @@ Proof.
   intros (HG & H).
   set (rho := cconst (env Gamma (fun k => k))).
   assert (Hs : Instances.sat dvar []) by apply Instances.sat_nil.
-  assert (Gr : cereg rho) by apply cereg_cconst, erel_env.
+  assert (Gr : cereg rho) by apply cereg_cconst, env_erel.
   pose proof (H _ _ _ _ _ Hs Gr Gr (csub_per_env _ (HG _ Hs))) as T.
   rewrite !ty_subst_id in T.
   destruct (crbty_rel A rho dvar B rho dvar Gr Gr T) as (T' & (n & Hn) & (n' & Hn')).

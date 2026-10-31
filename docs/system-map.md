@@ -735,15 +735,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C1c, C2 and C3 each state twice that a context's environment reads
-  equal stages alike: `EvalStageExt.v`'s `env_erel` and
-  `NbeSemJudg.v`'s `erel_env`, of the same statement, the
-  second used only in its own file. Fixing it leaves one statement per
-  system, and C3's (d6d4c) and (d7), restating C2's `Decision.v` that
-  uses `env_erel`, meet only one. The fix, one batch: in each of the
-  three systems, remove `erel_env` from `NbeSemJudg.v`, which then
-  imports `EvalStageExt.v` (it depends only on `StageLaws.v`, so no
-  cycle forms), and use `env_erel` there.
 - C2's `GluingIf.v` states `nf_of_bool_const`, a term with the normal
   form `true` or `false` at `bool` equals it, which `GluingComBool.v`
   states as `nf_of_canon` with its hypotheses swapped; C3's `GluingIf.v`
