@@ -41,6 +41,8 @@ The rows are kept in the files of `ledger/`, one per system:
   with Π and Σ types.
 - [`ledger/CartesianGlue.md`](ledger/CartesianGlue.md): C2, C1c with
   Glue types.
+- [`ledger/CartesianGlue_Plain.md`](ledger/CartesianGlue_Plain.md):
+  C2-Plain, C2's fragment of booleans, `if` and Glue types.
 - [`ledger/CartesianCircle.md`](ledger/CartesianCircle.md): C3, C2 with
   the circle.
 - [`ledger/CartesianUniverses.md`](ledger/CartesianUniverses.md): C4,

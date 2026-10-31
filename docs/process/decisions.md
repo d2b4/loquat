@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how the experiment "Lifting plainness from C2's Dec"
+  starts (`docs/experiments/lifting-plainness.md`). Option (a) cannot
+  write a Glue type's `T`, read at the faces of a cofibration of
+  several faces, as one type of C2's syntax, which has no systems in
+  types. Options: (a′) read back into normal forms of the experiment's
+  own whose Glue types carry systems of their parts, as Sterling and
+  Angiuli's normal Glue types take a partial normal type (arXiv
+  2101.11479v2, Fig. 7, p. 9); (d) compare `if` motives by the
+  decision of type equality; (a) only for cofibrations of one face.
+  Chosen: (a′) first, since it keeps C2's syntax and its decision
+  needs no normal forms that are terms, and the small system C2-Plain,
+  over C2's syntax, with equivalences `qeqv f g` whose part `g` only
+  equality reads, without Π, Σ, paths or Kan composition. Cost of
+  reversing: the experiment's parts after (p1); it stops being cheap
+  once (p3) builds the model on (a′)'s normal forms. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the clause at the circle of C3's gluing relation for
   soundness ([c3-dec.md](../plans/c3-dec.md), part (d6c1)). Options:
   (a) an inductive relation `gs1` (`GluingS1.v`): a term is glued to the

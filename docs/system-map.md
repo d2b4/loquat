@@ -379,6 +379,7 @@ batch adapts code.
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
 | C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | partial (decision of equality of plain terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing of plain terms, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
+| C2-Plain. Variant of C2's fragment of booleans, Glue types and `if`, without Π, Σ, paths or Kan composition, its equivalences pairs of functions of which one acts (`CartesianGlue_Plain/`) | present | present (cofibration weakening and cut, dimension substitution, renaming) | absent | absent | absent | n/a | absent |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (consistency, from completeness of normalization by evaluation) | n/a | absent |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 | C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
@@ -471,6 +472,13 @@ batch adapts code.
   for plain terms, whose `if` motives have no Glue type, with `glue` and
   `unglue` checked only under absurd hypotheses or pointed ones not
   entailing their cofibration.
+- C2-Plain is the variant of the experiment "Lifting plainness from
+  C2's Dec" below (ledger file `CartesianGlue_Plain.md`): C2's syntax,
+  with judgments of its own for the fragment, whose equivalence
+  `qeqv f g` has an inverse part `g` that no rule but equality reads,
+  as no rule outside Kan composition reads the rest of C2's
+  equivalence. Its Safe and Cons are not part of the experiment; its
+  plan is in `docs/experiments/lifting-plainness.md`.
 - C3 follows Sterling and Angiuli (arXiv 2101.11479v2, Fig. 2, p. 4),
   ledger file `CartesianCircle.md`: C2's rules with the circle's,
   restated over its own terms, as one row, since it adds one type
@@ -711,6 +719,9 @@ runs before the work that depends on it
   plainness. It leaves C2's syntax question (annotating `glue` with
   its Glue type) with the owner. Owner request of 2026-10-23, relayed
   by another session.
+  Started 2026-10-31 with C2-Plain (`CartesianGlue_Plain/`), its plan
+  and the design question it settled first in
+  `docs/experiments/lifting-plainness.md`.
 
 ## Coherence defects
 

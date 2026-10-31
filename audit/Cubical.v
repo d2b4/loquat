@@ -1203,6 +1203,14 @@ Print Assumptions Loquat.CartesianUniverses_SNe.Soundness.ty_eq_normty.
 Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.path_inj.
 Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.El_inj.
 
+(** * CartesianGlue_Plain (C2-Plain) *)
+
+From Loquat.CartesianGlue_Plain Require Stability.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_cof_le.
+Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_dsubst.
+Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_ren.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecCubical DecGlue.

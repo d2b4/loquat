@@ -125,6 +125,7 @@ two together.
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
 | `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianGlue_Plain` | `CartesianGlue` (its syntax and syntax laws) and `CartesianInterval` |
 | `CartesianCircle` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianUniverses` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
@@ -204,6 +205,10 @@ restates C3's syntax and judgments in the same way.
 experiment "Injectivity under a cubical universe": C1b-SNe's fragment
 with one universe of codes, over C4's terms with its own judgments, so
 it imports C4's syntax and its laws but not C4's judgments.
+`CartesianGlue_Plain` is C2-Plain, the variant that runs the
+experiment "Lifting plainness from C2's Dec": C2's fragment of
+booleans, `if` and Glue types, over C2's terms with its own judgments,
+so it imports C2's syntax and its laws but not C2's judgments.
 
 **Why sharing is allowed.** Until 2026-10-19 every system restated
 every file that mentions its terms, so that a change to one system
