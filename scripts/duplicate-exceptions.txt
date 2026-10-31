@@ -596,6 +596,5 @@ identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue_Plain/NbeCl
 identical theories/CartesianCircle/NbeSemIf.v theories/CartesianGlue_Plain/NbeSemIf.v  imports C2-Plain's NbeSemIfStage
 identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue_Plain/NbeSplit.v  imports C2-Plain's NbeReify and NbeNeIf
 
-# C2 and C2-Plain, top level (2): the rule of if at a later stage reads no clause of the completeness model, and the semantic judgments are stated over it as C2's over C2's; they reach C2-Plain's through C2-Plain's NbeSemMotive, and EvalStage, NbeReifyTy and NbeSubst.
-identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianGlue_Plain/NbeSemIfStage.v  imports C2-Plain's NbeSemMotive
+# C2 and C2-Plain, top level (1): the semantic judgments are stated over the completeness model as C2's over C2's; they reach C2-Plain's through C2-Plain's EvalStage, NbeReifyTy and NbeSubst.
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSemJudg.v  imports C2-Plain's EvalStage, NbeReifyTy and NbeSubst

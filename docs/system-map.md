@@ -734,10 +734,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C2-Plain's `NbeNeIf.v` states `cnf_comp_eq`, the statement of
-  `NbePerExt.v`'s `cnf_eq` with another proof, used in `NbeNeIf.v` and
-  `NbeSemIfStage.v`. Fixing it leaves one statement in the variant
-  that the backlog's test of soundness on C2-Plain would build on. The
-  fix, one batch: remove `cnf_comp_eq` and use `cnf_eq`, importing
-  `NbePerExt.v` where it is not already reached.

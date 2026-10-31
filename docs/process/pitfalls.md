@@ -230,7 +230,12 @@ repository also goes into its standards.
   `NbeSemJudg.v` and C2-Plain's), and the standards check then fails
   after the build. Before such a fix, diff the file against every
   variant's file of the same name, and add the new pair to its group
-  in `scripts/duplicate-exceptions.txt` with the group's count.
+  in `scripts/duplicate-exceptions.txt` with the group's count. The
+  converse holds too: renaming a use in a file listed there as
+  identical to a variant's (C2-Plain's `NbeSemIfStage.v`, whose
+  `cnf_comp_eq` became `cnf_eq`) fails the check until its line goes
+  and the group's count drops, and its header and ledger row then no
+  longer say "unchanged but for its imports" (2026-10-31).
 
 ## C1c's evaluation model
 

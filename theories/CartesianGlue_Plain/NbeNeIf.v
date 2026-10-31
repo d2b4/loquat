@@ -6,7 +6,8 @@
     instance at the scrutinee.
 
     Source: Written here, following C2's NbeNeIf.v and IfReadings.v
-    (CartesianGlue), unchanged but for their imports, since C2-Plain's
+    (CartesianGlue), unchanged but for their imports and NbePerExt.v's
+    [cnf_eq] for C2's [cnf_comp_eq], since C2-Plain's
     Evaluation.v repeats C2's [vif]. C2's files follow Abel,
     Normalization by Evaluation: Dependent Types and Impredicativity,
     habilitation thesis, LMU München, §4.5 (p. 47), whose reflection
@@ -143,9 +144,6 @@ Qed.
 
 (** The same at a stage, for a stable scrutinee that reads the
     constant there. *)
-Lemma cnf_comp_eq c d sigma t : comp_eq c d -> cnf c sigma t -> cnf d sigma t.
-Proof. intros E (m & H); exists m; intros m' Hm; eapply rnfo_le; [apply (proj1 (E m' sigma)) | auto]. Qed.
-
 Lemma cper_if_shift_branch A rhoA deltaA C u v1 v2 rho delta sigma t v :
   cereg rhoA -> cteq A rhoA deltaA A rhoA deltaA -> cereg rho ->
   t = ttrue /\ v = v1 \/ t = tfalse /\ v = v2 ->
@@ -163,7 +161,7 @@ Proof.
   refine (cper_ext _ _ _ _ _ _ _ _ _ GA GA (ceenv_refl _) (seq_refl _)
             (comp_eq_sym _ _ (E _)) (comp_eq_sym _ _ (E _)) (Rs _) (Rs _) _).
   apply (cper_if_branch _ _ _ _ _ _ _ _ _ t _ GA TA Gs Hv).
-  - intros s; apply (cnf_comp_eq _ _ _ _ (E u)), (St sigma s t Ht Hb).
+  - intros s; apply (cnf_eq _ _ _ _ (E u)), (St sigma s t Ht Hb).
   - exact (cper_ext _ _ _ _ _ _ _ _ _ GA GA (ceenv_refl _) (seq_refl _) (E _) (E _)
              (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) Hd).
 Qed.

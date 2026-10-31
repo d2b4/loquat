@@ -52,9 +52,9 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/NbeSubst.v` | written | C2's `NbeSubst.v` and the first part of `NbeSemMotive.v`, for the fragment |
 | `CartesianGlue_Plain/NbeSemJudg.v` | written | C2's `NbeSemJudg.v`, unchanged but for its imports |
 | `CartesianGlue_Plain/NbeSemForm.v` | written | C2's `NbeSemForm.v` and `NbeSemVar.v`, without Π and Σ |
-| `CartesianGlue_Plain/NbeNeIf.v` | written | C2's `NbeNeIf.v` and `IfReadings.v`, unchanged but for their imports |
+| `CartesianGlue_Plain/NbeNeIf.v` | written | C2's `NbeNeIf.v` and `IfReadings.v`, unchanged but for their imports and `cnf_eq` for `cnf_comp_eq` |
 | `CartesianGlue_Plain/NbeSemMotive.v` | written | C2's `NbeSemMotive.v`, unchanged but for its imports |
-| `CartesianGlue_Plain/NbeSemIfStage.v` | written | C2's `NbeSemIfStage.v`, unchanged but for its imports |
+| `CartesianGlue_Plain/NbeSemIfStage.v` | written | C2's `NbeSemIfStage.v`, unchanged but for its imports and `cnf_eq` for `cnf_comp_eq` |
 | `CartesianGlue_Plain/NbeSemIf.v` | written | C2's `NbeSemIf.v`, unchanged but for its imports |
 | `CartesianGlue_Plain/NbeSplit.v` | written | C2's `NbeSplit.v`, unchanged but for its imports |
 | `CartesianGlue_Plain/NbeSemSplit.v` | written | C2's `NbeSemSplit.v`, unchanged but for its imports |

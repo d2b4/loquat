@@ -5,7 +5,8 @@
     motive and the branches.
 
     Source: Written here, following C2's NbeSemIfStage.v
-    (CartesianGlue), unchanged but for its imports. C2's file follows
+    (CartesianGlue), unchanged but for its imports and NbePerExt.v's
+    [cnf_eq] for C2's [cnf_comp_eq]. C2's file follows
     Abel, Normalization by Evaluation: Dependent Types and
     Impredicativity, habilitation thesis, LMU München, §4.5 (p. 47): an
     elimination is related by reflection where its argument is neutral,
@@ -102,7 +103,7 @@ Proof.
   - exact (proj1 (proj1 (proj2 (proj2 (cper_refl TBool _ _ TBool (cenv_shift sigma rho)
              (dcomp sigma delta) _ _ I (cper_sym TBool _ _ TBool (cenv_shift sigma rho)
              (dcomp sigma delta) _ _ I Hx)))))).
-  - intros s; apply (cnf_comp_eq _ _ _ _ Eb), (St sigma s t Ht Hc).
+  - intros s; apply (cnf_eq _ _ _ _ Eb), (St sigma s t Ht Hc).
 Qed.
 
 (** Where both scrutinees read [true] (or [false]) from the stage [σ]
