@@ -519,7 +519,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     the scrutinee's reading, its statement over every glued
     environment and glued branches, since the tube's `s1ind` reads
     under the environment restaged, split: (d6d4b3d2a) the branches
-    glued as one predicate stable under stages and the loop branch's
+    glued as one predicate (in `GluingS1indNf.v`, whose section takes
+    it) stable under stages and the loop branch's
     eta-expansion, the readings of the tube's and the base's `s1ind`
     below `vs1ind` at the motive under the environment restaged (by
     `fuel_mono` and `eval_sim`'s clause at `vs1ind`), the tube's

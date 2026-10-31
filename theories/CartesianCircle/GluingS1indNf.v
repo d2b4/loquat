@@ -156,6 +156,17 @@ Qed.
 
 (** * One stage *)
 
+(** The branches of an [s1ind] at the motive [C0], glued to [wb] and
+    [wl], at one stage. *)
+Definition s1ind_branches s Delta C0 b0 l0 wb wl : Prop :=
+  has_ty [] Delta b0 (ty_subst1 tbase C0) /\
+  has_ty [] (dshift_ctx Delta) l0 (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)) /\
+  tm_eq [] Delta (tm_dsubst1 d0 l0) b0 (ty_subst1 tbase C0) /\
+  tm_eq [] Delta (tm_dsubst1 d1 l0) b0 (ty_subst1 tbase C0) /\
+  glued s Delta (ty_subst1 tbase C0) b0 wb /\ vrel wb wb /\
+  glued (SPath s) Delta (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)) b0 b0) (plam l0) wl /\
+  vrel wl wl.
+
 Section Stage.
 
 Variables (s : shape) (Delta : list ty) (C0 : ty) (b0 l0 : tm)
@@ -165,21 +176,17 @@ Local Notation T1 := (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)).
 
 Hypotheses (Hs : shape_skel s = shape_skel (shape_of C0)) (Hfree : gfree C0)
   (HD : wf_ctx [] Delta) (HC : wf_ty [] (TS1 :: Delta) C0)
-  (Hb : has_ty [] Delta b0 (ty_subst1 tbase C0)) (Hl : has_ty [] (dshift_ctx Delta) l0 T1)
-  (Hl0 : tm_eq [] Delta (tm_dsubst1 d0 l0) b0 (ty_subst1 tbase C0))
-  (Hl1 : tm_eq [] Delta (tm_dsubst1 d1 l0) b0 (ty_subst1 tbase C0))
+  (HB : s1ind_branches s Delta C0 b0 l0 wb wl)
   (GCv : glued_ty s (TS1 :: Delta) C0 C (econs vvar0 (renv S rho)) delta)
   (GCb : glued_ty s Delta (ty_subst1 tbase C0) C (econs vbase rho) delta)
-  (GCl : glued_ty s (dshift_ctx Delta) T1 C (econs vloop0 (venv dshift rho)) (dcomp dshift delta))
-  (Gb : glued s Delta (ty_subst1 tbase C0) b0 wb) (Rb : vrel wb wb)
-  (Gl : glued (SPath s) Delta (TPath T1 b0 b0) (plam l0) wl) (Rl : vrel wl wl).
+  (GCl : glued_ty s (dshift_ctx Delta) T1 C (econs vloop0 (venv dshift rho)) (dcomp dshift delta)).
 
 Lemma rglued_s1ind_nf n x0 x :
   glued SS1 Delta TS1 x0 x -> glued_ty s Delta (ty_subst1 x0 C0) C (econs x rho) delta ->
   (forall r r' a t u, x dvar <> RHcom r r' a t u) ->
   rglued s Delta (ty_subst1 x0 C0) (s1ind C0 b0 l0 x0) (vs1ind n C rho delta wb wl x).
 Proof.
-  intros Gx GCx Hx.
+  intros Gx GCx Hx; destruct HB as (Hb & Hl & Hl0 & Hl1 & Gb & Rb & Gl & Rl).
   pose proof (Gx dvar) as G0; rewrite dctx_id, tm_dsubst_id in G0; destruct G0 as [Hx0 Gs].
   cbn [ty_dsubst] in Hx0, Gs.
   pose proof (T_s1ind [] Delta C0 b0 l0 x0 HC Hb Hl Hl0 Hl1 Hx0) as Hty.

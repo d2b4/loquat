@@ -1,8 +1,8 @@
 (** The parts of the glued [s1ind] at a stuck composition (part
     (d6d4b3d2) of C3's Dec) that do not need its induction: the
-    branches of an [s1ind] glued, as one predicate stable under stages
-    and under the eta-expansion of the loop branch that [s1ind_comt]
-    evaluates; the readings of the base and the tube of [s1ind_comt]'s
+    branches of an [s1ind] glued, GluingS1indNf.v's [s1ind_branches],
+    stable under stages and under the eta-expansion of the loop branch
+    that [s1ind_comt] evaluates; the readings of the base and the tube of [s1ind_comt]'s
     composition, each below [vs1ind] at the motive under the
     environment restaged, by Fuel.v's [fuel_mono] and EvalSimilar.v's
     [eval_sim]; the tube's scrutinee glued at each stage where the
@@ -10,16 +10,16 @@
     and end, with its [kan_ok]. Part (d6d4b3d2a) of C3's Dec
     (docs/plans/c3-dec.md).
 
-    Source: Written here, following C3's GluingS1indNf.v, whose
-    section's hypotheses [s1ind_branches] gathers, GluingS1indFill.v's
-    [glued_fill_s1] for the tube at a stage, and CircleTyping.v's
-    [has_ty_s1ind_com] for the types, for the elimination of the circle
+    Source: Written here, following C3's GluingS1indNf.v for the
+    branches glued, GluingS1indFill.v's [glued_fill_s1] for the tube at
+    a stage, and CircleTyping.v's [has_ty_s1ind_com] for the types, for the elimination of the circle
     on a composition of Sterling and Angiuli, Normalization for Cubical
     Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingS1indEnv,
-    CartesianCircle.Functionality, CartesianCircle.EvalStageExt,
+    CartesianCircle.GluingS1indNf, CartesianCircle.Functionality,
+    CartesianCircle.EvalStageExt,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
@@ -27,21 +27,11 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export GluingS1indEnv.
-From Loquat.CartesianCircle Require Import Functionality EvalStageExt.
+From Loquat.CartesianCircle Require Import GluingS1indNf Functionality EvalStageExt.
 Import ListNotations.
 (** * Branches *)
 
-(** The branches of an [s1ind] at the motive [C0], glued to [wb] and
-    [wl]: the premises of GluingS1indNf.v's section, at one stage. *)
-Definition s1ind_branches s Delta C0 b0 l0 wb wl : Prop :=
-  has_ty [] Delta b0 (ty_subst1 tbase C0) /\
-  has_ty [] (dshift_ctx Delta) l0 (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)) /\
-  tm_eq [] Delta (tm_dsubst1 d0 l0) b0 (ty_subst1 tbase C0) /\
-  tm_eq [] Delta (tm_dsubst1 d1 l0) b0 (ty_subst1 tbase C0) /\
-  glued s Delta (ty_subst1 tbase C0) b0 wb /\ vrel wb wb /\
-  glued (SPath s) Delta (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)) b0 b0) (plam l0) wl /\
-  vrel wl wl.
-
+(** GluingS1indNf.v's [s1ind_branches] are stable under stages. *)
 Lemma s1ind_branches_dsubst sigma s Delta C0 b0 l0 wb wl :
   s1ind_branches s Delta C0 b0 l0 wb wl ->
   s1ind_branches s (dctx sigma Delta) (ty_dsubst sigma C0) (tm_dsubst sigma b0)

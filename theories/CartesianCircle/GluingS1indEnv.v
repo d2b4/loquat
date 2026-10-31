@@ -74,21 +74,13 @@ Qed.
     glued environment, read under a glued environment. *)
 Lemma rglued_s1ind_nf_env phi Gamma C Delta tau rho delta b0 l0 wb wl n x0 x :
   glued_wf_ty phi (TS1 :: Gamma) C -> gfree C -> glued_env phi Gamma Delta tau rho delta ->
-  has_ty [] Delta b0 (ty_subst1 tbase (ty_subst (up tau) (ty_dsubst delta C))) ->
-  has_ty [] (dshift_ctx Delta) l0
-    (ty_subst1 (tloop (dvar 0)) (ty_dshift (ty_subst (up tau) (ty_dsubst delta C)))) ->
-  tm_eq [] Delta (tm_dsubst1 d0 l0) b0 (ty_subst1 tbase (ty_subst (up tau) (ty_dsubst delta C))) ->
-  tm_eq [] Delta (tm_dsubst1 d1 l0) b0 (ty_subst1 tbase (ty_subst (up tau) (ty_dsubst delta C))) ->
-  glued (shape_of C) Delta (ty_subst1 tbase (ty_subst (up tau) (ty_dsubst delta C))) b0 wb -> vrel wb wb ->
-  glued (SPath (shape_of C)) Delta
-    (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift (ty_subst (up tau) (ty_dsubst delta C)))) b0 b0)
-    (plam l0) wl ->
-  vrel wl wl -> glued SS1 Delta TS1 x0 x -> vrel x x ->
+  s1ind_branches (shape_of C) Delta (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 wb wl ->
+  glued SS1 Delta TS1 x0 x -> vrel x x ->
   (forall r r' a t u, x dvar <> RHcom r r' a t u) ->
   rglued (shape_of C) Delta (ty_subst1 x0 (ty_subst (up tau) (ty_dsubst delta C)))
     (s1ind (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 x0) (vs1ind n C rho delta wb wl x).
 Proof.
-  intros GC Hfree Hg Hb Hl Hl0 Hl1 Gb Rb Gl Rl Gx Rx Hx.
+  intros GC Hfree Hg HB Gx Rx Hx.
   pose proof (proj1 (proj2 Hg)) as HD.
   pose proof (GC _ _ _ _ (glued_env_motive_s1 _ _ _ _ _ _ Hg)) as GCv.
   apply (rglued_s1ind_nf (shape_of C) Delta _ b0 l0 C rho delta wb wl); try assumption.
