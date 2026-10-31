@@ -1060,6 +1060,11 @@ Print Assumptions Loquat.CartesianCircle.NfOfInv.nf_of_inv.
 Print Assumptions Loquat.CartesianCircle.NfOfInv.nfty_of_inv.
 Print Assumptions Loquat.CartesianCircle.NfOfCtx.nf_of_ctx_all.
 
+From Loquat.CartesianCircle Require SysFaces NfOfUnique.
+
+Print Assumptions Loquat.CartesianCircle.SysFaces.tm_eq_faces.
+Print Assumptions Loquat.CartesianCircle.NfOfUnique.nf_of_unique_all.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

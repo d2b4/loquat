@@ -233,6 +233,9 @@ published version). No code is adapted.
 | `CartesianCircle/NfOf.v` | written | C2's `NfOf.v`, with the circle's normal forms of C3's `NormalForms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition in the circle |
 | `CartesianCircle/NfOfInv.v` | written | C2's `NfOfInv.v`, with the circle's normal forms |
 | `CartesianCircle/NfOfCtx.v` | written | C2's `NfOfCtx.v`, with the circle's normal forms |
+| `CartesianCircle/SysLaws.v` | written | C2's `Representatives.v`, its section on the unifiers of systems, and `Uniqueness.v`'s lemmas on contexts, lists of equations and families |
+| `CartesianCircle/SysFaces.v` | written | C2's `SysFaces.v` |
+| `CartesianCircle/NfOfUnique.v` | written | C2's `NfOfUnique.v`, with the circle's cases |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeNeS1ind.v` | written | C3's `NbeNeIf.v` and `Evaluation.v`, its `vs1ind` |
 | `CartesianCircle/NbeSemS1indStage.v` | written | C3's `NbeSemIfStage.v`, its case at a constant |

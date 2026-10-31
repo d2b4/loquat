@@ -409,7 +409,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
   - (d6b) equality from the instances at a system's faces and the
     uniqueness of normal forms up to judgmental equality, with the
     laws of systems they read from C2's `Representatives.v` and
-    `Uniqueness.v` (C2's `SysFaces.v`, `NfOfUnique.v`);
+    `Uniqueness.v` (`SysLaws.v`, `SysFaces.v`, `NfOfUnique.v`),
+    landed;
   - (d6c) on, after C2's (d6b5) and (d6c1) to (d6c8).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) waits on the experiment on lifting plainness

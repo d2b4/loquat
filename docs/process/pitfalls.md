@@ -138,6 +138,15 @@ repository also goes into its standards.
   <- dshift_ctx_dsubst in H`, run after `dnorm`, since `dnorm` undoes
   it (2026-10-31).
 
+- 2026-10-31, writing C3's `NfOfInv.v`. A definition by a match with
+  a nested pattern on a constructor's argument (`| com TS1 ... => P |
+  _ => Q`) does not reduce after `destruct` of the term alone: the
+  `com` case keeps `match t with TS1 => P | _ => Q end` on its type
+  argument `t`. Destruct that argument as well (`match goal with T :
+  ty |- _ => destruct T end`), and state a head predicate that the
+  inversion reads (`ne_head`) with the same nested pattern, so that
+  the cases it excludes are contradictions.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
