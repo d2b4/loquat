@@ -319,3 +319,5 @@ published version). No code is adapted.
 | `CartesianCircle/EvalSubstOrder.v` | written | C3's `EvalSimilar.v`, its induction on the fuel restated for `SubstOrder.v`'s order, readback below rather than equal, with regular values |
 | `CartesianCircle/GluingSubstOrder.v` | written | C3's `GluingSim.v`, its invariance restated one way for `SubstOrder.v`'s order, from a family of glued readings at growing grades |
 | `CartesianCircle/GluingS1indLine.v` | written | C3's `GluingSubstOrder.v` at the substitution of the filler's term and `GluingS1indFill.v`'s filler and motive; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/GluingComAtLine.v` | written | C3's `GluingComAt.v`, its two cases restated as a predicate on a line, the tube at one stage of the line's context |
+| `CartesianCircle/GluingComAtPath.v` | written | C3's `GluingComPath.v` and `GluingPaths.v`'s `glued_T_plam`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.10 (pp. 446–447) |

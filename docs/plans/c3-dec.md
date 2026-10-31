@@ -494,7 +494,17 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     (`GluingSubstOrder.v`, `GluingS1indLine.v`), landed; (d6d4b3c) the
     Kan property at one environment at path, Σ and Π lines, whose
     lines at a filler or a coercion need (d6d4b3b), and at every line
-    free of Glue types, by induction on the line as `GluingCom.v`'s;
+    free of Glue types, by induction on the line as `GluingCom.v`'s,
+    split: (d6d4b3c1) the property as a predicate on a line,
+    `glued_com_at`, its tube glued at each stage of the line's context
+    where the cofibration holds, with its cases at `bool` and the
+    circle from `GluingComAt.v`'s and at path lines from the case at
+    the line's part (`GluingComAtLine.v`, `GluingComAtPath.v`),
+    landed; (d6d4b3c2) Σ lines, the family at the filler by
+    `GluingSubstOrder.v`'s `glued_ty_subst1` (`GluingComAtSigma.v`);
+    (d6d4b3c3) Π lines, the family at the coercion's filler
+    (`GluingComAtPi.v`); (d6d4b3c4) every line free of Glue types, by
+    induction on `ty_size` (`GluingComAtAll.v`);
     (d6d4b3d) the glued `s1ind` at a stuck composition, by induction
     on `gs1` at the scrutinee's reading, through `E_s1ind_com` and
     (d6d4b3c) at the motive's line, with (d6d4b1)'s lemma at the other
