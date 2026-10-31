@@ -28,7 +28,7 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.EvalStage,
     CartesianGlue.GluingPaths, CartesianGlue.OpenInstances,
-    CartesianGlue.SysFaces, CartesianGlue.NfOfUnique,
+    CartesianGlue.SysFaces, CartesianGlue.GluingIf,
     CartesianInterval.Faces, CartesianInterval.Instances,
     CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
@@ -38,7 +38,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianInterval Require Instances InstanceLaws Entailment.
 From Loquat.CartesianGlue Require Export GluingSemantic.
-From Loquat.CartesianGlue Require Import EvalStage GluingPaths OpenInstances SysFaces NfOfUnique.
+From Loquat.CartesianGlue Require Import EvalStage GluingPaths OpenInstances SysFaces GluingIf.
 Import ListNotations.
 
 (** * The system of a stuck composition *)
@@ -59,16 +59,6 @@ Proof.
     destruct (rsys es f) as [s' |] eqn:Hs'; [| discriminate]; injection Hs as <-.
     apply ns_cons; [now apply Hp; left | exact (He e n (or_introl eq_refl) Hn) |].
     apply IH; [intros e' H; apply Hp; now right | intros e' n' H; apply He; now right | reflexivity].
-Qed.
-
-(** A term with the normal form [true] or [false] equals it. *)
-Lemma nf_of_canon Gamma u c : c = ttrue \/ c = tfalse ->
-  nf_of Gamma TBool u c -> tm_eq [] Gamma u c TBool.
-Proof.
-  intros Hc H; pose proof (nf_of_typed _ _ _ _ H) as Hu.
-  pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG.
-  apply (nf_of_unique _ _ _ _ c H).
-  destruct Hc as [-> | ->]; [apply nf_true | apply nf_false]; apply E_refl; constructor; exact HG.
 Qed.
 
 (** * One stage *)
@@ -138,11 +128,11 @@ Proof.
         destruct (rnfo (tv (dup (face_mgu e)))) as [n |] eqn:En; [| discriminate].
         destruct (Hbe _ _ Ecs) as [-> _].
         replace (tm_dsubst _ bn) with bn by (destruct Hc as [-> | ->]; reflexivity).
-        exact (nf_of_canon _ _ _ Hc (tube_face e _ He En)).
+        exact (nf_of_bool_const _ _ _ (tube_face e _ He En) Hc).
       - exact (entails_shift [a] _ (faces_cover a Ea)).
       - pose proof (has_ty_wf_ctx _ _ _ _ Htt) as HG.
         destruct Hc as [-> | ->]; constructor; exact HG. }
-    pose proof (nf_of_canon _ _ _ Hc Ebb) as Ebc.
+    pose proof (nf_of_bool_const _ _ _ Ebb Hc) as Ebc.
     destruct Hc as [Hc | Hc]; rewrite Hc in Htc, Ebc |- *;
       [apply nf_true, E_com_true | apply nf_false, E_com_false]; assumption.
   - (* Otherwise the stuck [com], whose tube is the system of the faces. *)
