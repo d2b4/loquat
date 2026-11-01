@@ -163,3 +163,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemS1indNe.v` | written | C3's `NbeSemS1indNe.v`, the rule of `s1ind` at a stage where the scrutinees read a normal form that selects no branch; C3's `NbeKanFiber.v`'s `cper_dshift` |
 | `CartesianUniverses/NbeSemS1indLoop.v` | written | C3's `NbeSemS1indLoop.v`, the rule of `s1ind` at a stage where the scrutinees read `loop`; C3's `NbeNePath.v`'s `comp_eq_papp_shift` |
 | `CartesianUniverses/NbeSemS1ind.v` | written | C3's `NbeSemS1ind.v`, the computation rules of `s1ind` at `base` and `loop`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianUniverses/NbeDecode.v` | written | C4's `teq_el_l`, `teq_el_r` and `teq_ne` (`NbePer.v`) and `univ_rel`; C3 has no universes |

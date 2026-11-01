@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8e), the rules of the
+  universes, codes, lifts and `TEl` ([c4-norm.md](../plans/c4-norm.md)),
+  and on the plan's open question whether the fundamental lemma at
+  `TEl t` needs `univ_rel` to ask that codes be natural in the stage.
+  It does: `univ_rel` relates the codes two computations read at one
+  stage, but `teq_el_l` and `teq_ne` ask that the codes one side reads
+  persist to later stages, equal to the shifts of earlier ones, and a
+  computation related to itself at a universe (an environment's entry
+  at a variable of type `TU l`) may read a code at the identity stage
+  and a neutral later. Options: (a) `urel` asks of each side that its
+  codes persist and be natural under every renaming (`unat`), with its
+  laws; (b) weaken the clauses at `TEl`, which the decision of
+  2026-10-31 on them made ask naturality so that `teq_` holds under
+  stages. Chosen: (a), split as (n3d8e1) the decoding lemma with `unat`
+  as hypotheses on both sides (`NbeDecode.v`), which tests that `unat`
+  suffices before `urel` changes; (n3d8e2) `urel` asks `unat`, with its
+  laws (PER, extensionality, stages, renamings, similarity, cofinality,
+  reflection and gluing at the universes); (n3d8e3) to (n3d8e6) the
+  rules: `TEl` and its congruence, the universes and the codes of
+  `bool`, the circle and the universes with their decodings, the codes
+  of Π, Σ and paths with theirs, and the lifts, each split when reached;
+  the rules of codes of Glue types go with (n3d8f). Under every
+  renaming, since `urel` is closed under renamings (the decision of
+  2026-10-31 on the law under renamings) and a derivation at renamed
+  closures is not built from one at the closures. Reversing costs
+  `unat` and its laws in (n3d8e2); it stops being cheap once the rules
+  of (n3d8e3) on build on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8d4b), the rules of
   `s1ind` ([c4-norm.md](../plans/c4-norm.md)), which the decision on
   its order splits when reached, saying which rules wait on (n3d8g).
