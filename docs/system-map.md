@@ -736,3 +736,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4 states one notion three times: that a relation on computations
+  respects a relation between them. `NbePerExt.v` has `cext` (along
+  `comp_eq`), `cext_releq` and `clause_move`; `NbePerCof.v` has `ccofx`
+  (along `ccof`), `ccofx_releq` and `clause_move_cof`; `NbePerSim.v`
+  has `csimx` (along `dsim b`, flipped to `dsim (negb b)`),
+  `csimx_releq` and `clause_move_sim`. The three `_releq` lemmas and
+  the three `clause_move` lemmas have the same statement and proof but
+  for the relation and its symmetry lemma (`comp_eq_sym`, `ccof_sym`,
+  `dsim_flip`). Fixing it states the notion and its two laws once, so
+  that a later part of C4's Norm that needs a fourth such relation
+  does not restate them again. What builds on it: `teq_ext`, `teq_cof`
+  and `teq_sim`, the laws of the universes in `NbePerLaws.v`,
+  `NbeCofLevels.v` and `NbeSimLevels.v`, and the files of reflection at
+  Π and Σ, which use `cext` and `ccofx`. The fix, one batch: in
+  `NbePerExt.v`, a definition `cresp S R` over a relation `S` between
+  computations, with `cresp_releq` and one `clause_move` that takes the
+  converse direction as a hypothesis; `cext`, `ccofx` and `csimx`
+  become definitions by `cresp` (`csimx` over every `b`), so that no
+  statement that uses them changes, and the six lemmas become
+  instances or are deleted.
