@@ -19,6 +19,26 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c3c2), gluing at Σ
+  ([c4-norm.md](../plans/c4-norm.md)). Planning it found that C3's
+  case where the related computation reads a neutral pair needs a
+  derivation to the neutral's family, which C4's clause at Σ cannot
+  hold (the plan's "Open" has the analysis and three options).
+  Options: one batch, choosing among those options now, untried; or
+  two, landing first what holds under every option: the neutral-pair
+  clause for a computation cofinal with a related one
+  (`clause_rcof`), the first projections of a glued computation
+  (`cglue_sigma_fst`) and the second projections of readings other
+  than neutral pairs (`rcof_snd_nsig`), in `NbeSigmaGlue.v`, and
+  leaving `cglue_sigma` to a part (n3d7b3c3c2b) after the question is
+  settled. Chosen: two, since the options change `NbeReflect.v`'s
+  statements, on which four landed files build, and a choice deserves
+  a batch that tries it. Reversing costs little: each option uses the
+  three lemmas, though (a) or (b) would restate the last step of
+  `cglue_sigma_fst`, which reads `cagree`. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c3c), reflection and
   gluing at Σ ([c4-norm.md](../plans/c4-norm.md)). Options: one
   batch, as Π's were in `NbeReflectPi.v`; or two, reflection first.

@@ -213,7 +213,16 @@ fragment, which has no Kan composition and no Glue types.
               - (n3d7b3c3c2) gluing at Σ, after C3's `cglue_sigma`,
                 telling a neutral pair from other readings at a fuel
                 where the first projection is defined (`rsig`,
-                `rle_snd_nsig` in `NbeNePair.v`);
+                `rle_snd_nsig` in `NbeNePair.v`). Split (decision of
+                2026-11-01 on the split of (n3d7b3c3c2)):
+                - (n3d7b3c3c2a) the neutral-pair clause for a
+                  computation cofinal with a related one, the first
+                  projections of a glued computation, and the second
+                  projections of readings other than neutral pairs
+                  (`NbeSigmaGlue.v`), landed;
+                - (n3d7b3c3c2b) `cglue_sigma`, once the question under
+                  "Open" on a related computation that reads a neutral
+                  pair is settled;
           - (n3d7b3c4) path applications of neutral readings and the
             cases at path types, after C3's `NbeNePath.v` and
             `NbeGluePath.v`;
@@ -239,6 +248,27 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
+- From the decision of 2026-11-01 on the split of (n3d7b3c3c2): C3's
+  `cglue_sigma`, where the computation `x` that the glued `c` agrees
+  with at a stage reads there, at some fuel, a neutral pair at
+  `Σ A1 B1`, takes the second projections to agree as neutrals
+  (`cneu_snd_at`). That needs a derivation from the family's instance
+  to `B1`'s at the neutral's environment, which C3 reads from its
+  clause at Σ (`clause_rcof0`, families equal by `cteq`); C4's clause
+  cannot hold a derivation (the decision of 2026-10-31 on the clause at
+  Σ: it would be a non-strictly-positive occurrence of `teq_`), and
+  only relates the reflections. Nor do the second projections agree by
+  cofinality: `csnd` reads the first projection at every later stage,
+  and `cagree` relates `c` and `x` at one stage. Options: (a) let
+  `cagree`'s neutral disjunct ask only that both read one neutral at
+  cofinal closures, without a derivation to the type, if gluing and
+  readback at the other type formers need no more; (b) ask `cagree`
+  from its stage on, at every later stage, so that cofinal first
+  projections give cofinal second ones; (c) restate gluing's premise
+  at Σ to ask, of a related computation that reads a neutral pair, the
+  family's derivation it needs. Each changes `NbeReflect.v`'s
+  statements, on which the cases at bool, the circle, the universes
+  and Π build; none is yet tried.
 - From the decision of 2026-11-01 on the split of (n3d7b3c3c):
   reflection at Σ (`crefl_sigma`) asks the relation at the universes
   to respect cofinality (`U_cof`), and reflection at the family under
