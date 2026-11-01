@@ -190,6 +190,13 @@ repository also goes into its standards.
   (from Π to Σ) are off by one; read the case's names with the MCP
   before writing its script.
 
+- 2026-11-01, in C4's `NbeGluePath.v`. A lemma stated at an endpoint
+  chosen by a boolean (`ceval (tend b a0 a1) rho delta`) cannot infer
+  the endpoint it does not choose from a premise at the one it does:
+  `tend false a0 a1` reduces to `a0`, so `a1` is left an evar, and the
+  application fails with "Cannot infer this placeholder of type tm".
+  Give the endpoints explicitly (`cend false A a0 a1 rho delta …`).
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term

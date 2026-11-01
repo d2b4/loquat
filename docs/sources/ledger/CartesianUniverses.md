@@ -130,3 +130,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeNeUnglue.v` | written | C3's `NbeNeUnglue.v` |
 | `CartesianUniverses/NbeReflectGlue.v` | written | C3's `NbeGlueGlueRefl.v` |
 | `CartesianUniverses/NbeGlueGlue.v` | written | C3's `NbeGlueGlueRefl.v` |
+| `CartesianUniverses/NbeStat.v` | written | C3's statements at a type (`NbeGlue.v`); C4's at every derivation from a closure |

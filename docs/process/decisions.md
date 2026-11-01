@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3d3), the statements
+  at every derivation ([c4-norm.md](../plans/c4-norm.md)). The
+  statements are mutual (reflection at Π reads back at its domain,
+  readback at Π reflects there), so they cannot be split by statement.
+  Options: one batch, the induction on `teq_` with every case inline;
+  or the statements as one motive (`cstat`), each case of the
+  induction a lemma from the motive at the premises to the motive at
+  the conclusion, and the induction last, dispatching to them. Chosen:
+  the second, since each case lemma lands green on its own and the
+  cases at Π, Σ, path types and Glue types each meet readback at a
+  second derivation, inverted at its right closure's head
+  (`teq_rhead_rb`). Split: (n3d7b3d3a) the motive, `teq_rhead_rb`,
+  and the cases at `bool`, the circle, the universes and a left
+  closure that unfolds; (n3d7b3d3b) Π and Σ; (n3d7b3d3c) path types,
+  Glue types and neutral codes; (n3d7b3d3d) the induction. A case
+  whose right closure unfolds (`teq_glue_r`, `teq_el_r`) needs no
+  lemma: its left closure and relation are its premise's. Reversing
+  costs moving the case lemmas' proofs into the induction; it stops
+  being cheap once (n3d7b3d3d) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c4c2b2), `cagree` at
   one stage with the gluing cases, and `cglue_sigma` over the relation
   with the `csnd_at` conjunct ([c4-norm.md](../plans/c4-norm.md)).
