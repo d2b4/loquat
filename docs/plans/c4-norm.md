@@ -9,7 +9,8 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
-(n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3), are in
+(n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3), and
+(n3d8d4a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -384,8 +385,13 @@ fragment, which has no Kan composition and no Glue types.
           C3's `NbePlam.v` and `NbeSemPathLam.v` (`NbePlam.v`,
           `NbeSemPathLam.v`), landed, concluding (n3d8d3);
       - (n3d8d4) the rules of the circle and its eliminator, after
-        C3's `NbeSemS1.v` and its `NbeSemS1ind` files, split when
-        reached;
+        C3's `NbeSemS1.v` and its `NbeSemS1ind` files. Split (decision
+        of 2026-11-01 on the split of (n3d8d4)):
+        - (n3d8d4a) formation, `base` and `loop`, with `cper` at the
+          circle read through `teq_s1` (`NbeSemS1.v`), landed;
+        - (n3d8d4b) the rules of `s1ind`, after C3's `NbeSemS1ind`
+          files and the readings of `s1ind` they rest on
+          (`NbeNeS1ind.v` and its neighbours), split when reached;
       - (n3d8d5) the rules of `if` and of splits of terms, after C3's
         `NbeSemIf.v`, `NbeSemIfStage.v`, `NbeSemMotive.v` and
         `NbeSemSplit.v`;

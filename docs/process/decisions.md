@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8d4), the rules of the
+  circle and its eliminator ([c4-norm.md](../plans/c4-norm.md)), which
+  the plan splits when reached. C3's counterpart is `NbeSemS1.v`, with
+  no dependence on `s1ind`, and eight `NbeSemS1ind` files, which rest
+  on C3's readings of `s1ind` (`NbeNeS1ind.v` and its neighbours),
+  none yet in C4. Options: one part; or two, (n3d8d4a) formation,
+  `base` and `loop` (`NbeSemS1.v`), and (n3d8d4b) the rules of
+  `s1ind`, split again when reached. Chosen: two, since the first is
+  one file and the second needs files that C4 lacks. Reversing costs
+  merging parts; it stays cheap. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8d3), the rules of path
   types and their terms ([c4-norm.md](../plans/c4-norm.md)). C3's
   counterpart is `NbeSemPath.v`, `NbePlam.v` and `NbeSemPathLam.v`.
