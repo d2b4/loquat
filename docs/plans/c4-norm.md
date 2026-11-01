@@ -102,7 +102,17 @@ fragment, which has no Kan composition and no Glue types.
         inversion of the second, with `univ_rel` asking its decodings
         related under every renaming (decision of 2026-10-31 on the
         law under renamings);
-  - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
+  - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`
+    and `NbeSim.v`. Split (decision of 2026-10-31 on the split of
+    (n3d6)):
+    - (n3d6a1) cofinal equivalence of computations and environments,
+      the readings moved up the order, and the relations at `bool` and
+      the circle under it (`NbeCofReadings.v`, `NbeCofS1.v`), landed;
+    - (n3d6a2) `teq_` and its relations under cofinal equivalence, by
+      induction on `teq_`, as `teq_ext`, with the relations at the
+      universes at every level;
+    - (n3d6b) similarity, after C3's `NbeSim.v` and its neighbours,
+      which C3's later parts use;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
     neighbours, which first tests the clause at Σ;
   - (n3d8) the semantic judgments and their rules, composition and the
