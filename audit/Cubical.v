@@ -1238,11 +1238,12 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
-From Loquat.CartesianUniverses Require Fuel ReadingLaws EvalRen EvalStage EvalSimilar.
+From Loquat.CartesianUniverses Require Fuel LiftFuel ReadingLaws EvalRen EvalStage EvalSimilar.
 
 Print Assumptions Loquat.CartesianUniverses.Fuel.fuel_mono.
 Print Assumptions Loquat.CartesianUniverses.Fuel.norm_fuel_irrel.
 Print Assumptions Loquat.CartesianUniverses.Fuel.normty_fuel_irrel.
+Print Assumptions Loquat.CartesianUniverses.LiftFuel.lift_fuel_mono.
 Print Assumptions Loquat.CartesianUniverses.ReadingLaws.eval_ext.
 Print Assumptions Loquat.CartesianUniverses.ReadingLaws.readback_ext.
 Print Assumptions Loquat.CartesianUniverses.ReadingLaws.readback_ty_ext.
