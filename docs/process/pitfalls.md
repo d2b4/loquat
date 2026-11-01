@@ -231,6 +231,10 @@ repository also goes into its standards.
   and its preamble refuses `Add LoadPath`, so a scratch file under
   `/tmp` cannot be opened or imported there. Pass the scratch file's
   text up to the target as the preamble instead.
+- 2026-10-31, a tool defect, writing C3's `CircleTyping.v`. The MCP
+  server's `rocq_check` reports `proof_finished: true` and "No goals
+  remaining" for a body ending in `Abort.`, whatever goals the proof
+  still had. End a trial body with `Qed.` to learn whether it closes.
 - 2026-10-31, drafting C3's gluing files under `/tmp` while `make
   verify` ran. A scratch file compiled with only `-R
   <repository>/_build/default/theories Loquat` gets a bare library
