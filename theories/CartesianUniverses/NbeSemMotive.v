@@ -14,7 +14,7 @@
     related substitutions at a shifted stage, which its rules of [if]
     use, are not restated here: NbeSemForm.v's [csem_kripke] gives the
     shifted stage. The motive lemmas are restated at a named level
-    ([csem_ty_lvl]: [cmot_up], [cmot], [cmot_scons]), for C4's rules of
+    (NbeSemJudg.v's [csem_ty_lvl]: [cmot_up], [cmot], [cmot_scons]), for C4's rules of
     [if] (NbeSemIfStage.v), which read neutrals at one level for every
     stage.
 
@@ -103,13 +103,6 @@ Proof.
 Qed.
 
 (** * A family at a named level *)
-
-(** [A] and [B] are equal at [Γ] under [φ] at the level [l]: the second
-    part of [csem_ty_eq] at that level. *)
-Definition csem_ty_lvl (phi : list cof) (Gamma : list ty) (l : nat) (A B : ty) : Prop :=
-  forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
-    csub_per Gamma delta tau rho tau' rho' ->
-    cteq l (ty_subst tau A) rho delta (ty_subst tau' B) rho' delta.
 
 Lemma csem_ty_lvl_cumu phi Gamma l l' A B : l <= l' ->
   csem_ty_lvl phi Gamma l A B -> csem_ty_lvl phi Gamma l' A B.

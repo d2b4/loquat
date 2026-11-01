@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) and (n3d8e5b), are in
+(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5c), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -449,7 +449,8 @@ fragment, which has no Kan composition and no Glue types.
           relation at a universe of the code (`NbeSemElCodes.v`),
           landed;
         - (n3d8e5c) the rules of the codes of Π and Σ (`E_cpi`,
-          `E_csigma`), with `NbeUrbCodes.v`'s readback;
+          `E_csigma`), with `NbeUrbCodes.v`'s readback
+          (`NbeSemCodesPi.v`), landed;
         - (n3d8e5d) the codes of paths (`E_cpath`), split when
           reached;
       - (n3d8e6) the lifts, split when reached, the codes of Glue

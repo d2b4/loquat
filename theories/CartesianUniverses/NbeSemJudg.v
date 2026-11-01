@@ -60,6 +60,13 @@ Definition csem_ty_eq (phi : list cof) (Gamma : list ty) (A B : ty) : Prop :=
     csub_per Gamma delta tau rho tau' rho' ->
     cteq l (ty_subst tau A) rho delta (ty_subst tau' B) rho' delta.
 
+(** [A] and [B] are equal at [Γ] under [φ] at the level [l]: the second
+    part of [csem_ty_eq] at that level. *)
+Definition csem_ty_lvl (phi : list cof) (Gamma : list ty) (l : nat) (A B : ty) : Prop :=
+  forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
+    csub_per Gamma delta tau rho tau' rho' ->
+    cteq l (ty_subst tau A) rho delta (ty_subst tau' B) rho' delta.
+
 Definition csem_wf_ty (phi : list cof) (Gamma : list ty) (A : ty) : Prop :=
   csem_ty_eq phi Gamma A A.
 

@@ -105,12 +105,11 @@ Proof.
   exact (csub_per_up _ _ _ _ _ _ _ _ _ G1 G1' E1 Ha).
 Qed.
 
-Lemma csem_ty_pi phi Gamma A A' B B' :
-  csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
-  csem_ty_eq phi Gamma (TPi A B) (TPi A' B').
+Lemma csem_ty_lvl_pi phi Gamma A A' B B' lA lB : csem_ctx phi Gamma ->
+  csem_ty_lvl phi Gamma lA A A' -> csem_ty_lvl phi (A :: Gamma) lB B B' ->
+  csem_ty_lvl phi Gamma (max lA lB) (TPi A B) (TPi A' B').
 Proof.
-  intros (HG & lA & HA) (_ & lB & HB); split; [exact HG |].
-  exists (max lA lB); intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
+  intros HG HA HB delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
   eexists; eapply teq_pi with
     (RA := fun xi sigma => cper (ty_subst tau A) (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
     (RB := fun xi sigma a a' =>
@@ -125,12 +124,19 @@ Proof.
   - apply releq_refl.
 Qed.
 
-Lemma csem_ty_sigma phi Gamma A A' B B' :
+Corollary csem_ty_pi phi Gamma A A' B B' :
   csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
-  csem_ty_eq phi Gamma (TSigma A B) (TSigma A' B').
+  csem_ty_eq phi Gamma (TPi A B) (TPi A' B').
 Proof.
   intros (HG & lA & HA) (_ & lB & HB); split; [exact HG |].
-  exists (max lA lB); intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
+  exists (max lA lB); exact (csem_ty_lvl_pi _ _ _ _ _ _ _ _ HG HA HB).
+Qed.
+
+Lemma csem_ty_lvl_sigma phi Gamma A A' B B' lA lB : csem_ctx phi Gamma ->
+  csem_ty_lvl phi Gamma lA A A' -> csem_ty_lvl phi (A :: Gamma) lB B B' ->
+  csem_ty_lvl phi Gamma (max lA lB) (TSigma A B) (TSigma A' B').
+Proof.
+  intros HG HA HB delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
   assert (DB : forall xi sigma a a',
     cper (ty_subst tau A) (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) a a' ->
     teq (max lA lB) (ty_subst (up tau) B) (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
@@ -160,6 +166,14 @@ Proof.
     apply (creflect_rel_lvl _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ra (cereg_ren _ _ (cereg_shift _ _ G)))
       (cereg_ccons _ _ Ra' (cereg_ren _ _ (cereg_shift _ _ G'))) He (DB _ _ _ _ Ha)).
   - apply releq_refl.
+Qed.
+
+Corollary csem_ty_sigma phi Gamma A A' B B' :
+  csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
+  csem_ty_eq phi Gamma (TSigma A B) (TSigma A' B').
+Proof.
+  intros (HG & lA & HA) (_ & lB & HB); split; [exact HG |].
+  exists (max lA lB); exact (csem_ty_lvl_sigma _ _ _ _ _ _ _ _ HG HA HB).
 Qed.
 
 (** * Context conversion *)

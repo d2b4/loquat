@@ -43,13 +43,17 @@ Qed.
 
 (** Terms equal at the universe [TU l] decode to equal types, at the
     level [l]. *)
-Lemma csem_el phi Gamma a a' l : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_ty_eq phi Gamma (TEl a) (TEl a').
+Lemma csem_el_lvl phi Gamma a a' l : csem_tm_eq phi Gamma a a' (TU l) ->
+  csem_ty_lvl phi Gamma l (TEl a) (TEl a').
 Proof.
-  intros ((HG & _) & H); split; [exact HG |]; exists l; intros delta tau rho tau' rho' Hs G G' E; cbn.
+  intros (_ & H) delta tau rho tau' rho' Hs G G' E; cbn.
   apply teq_decode_urel; [exact G | exact G' |].
   apply (proj1 (cper_univ_iff _ rho delta _ _)), (H _ _ _ _ _ Hs G G' E).
 Qed.
+
+Corollary csem_el phi Gamma a a' l : csem_tm_eq phi Gamma a a' (TU l) ->
+  csem_ty_eq phi Gamma (TEl a) (TEl a').
+Proof. intros H; split; [exact (proj1 (proj1 H)) | exists l; exact (csem_el_lvl _ _ _ _ _ H)]. Qed.
 
 Corollary csem_wf_el phi Gamma a l : csem_has_ty phi Gamma a (TU l) -> csem_wf_ty phi Gamma (TEl a).
 Proof. apply csem_el. Qed.
