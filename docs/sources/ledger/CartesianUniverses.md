@@ -156,3 +156,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeNeIf.v` | written | C3's `IfReadings.v` and `NbeNeIf.v`, the readings of `if` at a constant and at a neutral scrutinee |
 | `CartesianUniverses/NbeSemIfStage.v` | written | C3's `NbeSemIfStage.v`, the rule of `if` stage by stage, the motive at a named level |
 | `CartesianUniverses/NbeSemIf.v` | written | C3's `NbeSemIf.v`, congruence of `if` and its computation rules |
+| `CartesianUniverses/NbeSplit.v` | written | C3's `NbeSplit.v`, the readings of an evaluated split and gluing at a split |
+| `CartesianUniverses/NbeSemSplit.v` | written | C3's `NbeSemSplit.v`, the rules of splits: typing, the readings where either cofibration is entailed, η and congruence |

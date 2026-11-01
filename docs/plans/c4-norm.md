@@ -10,7 +10,7 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
-(n3d8d4a) and (n3d8d5a), are in
+(n3d8d4a), and (n3d8d5a) and (n3d8d5b), concluding (n3d8d5), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -405,7 +405,8 @@ fragment, which has no Kan composition and no Glue types.
           motive at a named level (`NbeSemMotive.v`'s `csem_ty_lvl`)
           (`NbeNeIf.v`, `NbeSemIfStage.v`, `NbeSemIf.v`), landed;
         - (n3d8d5b) the rules of splits, after C3's `NbeSplit.v` and
-          `NbeSemSplit.v`;
+          `NbeSemSplit.v` (`NbeSplit.v`, `NbeSemSplit.v`), landed,
+          concluding (n3d8d5);
     - (n3d8e) the rules of the universes, codes, lifts and `TEl`, new,
       with what "Open" below asks of them;
     - (n3d8f) the rules of Glue types, after C3's (d3e3);
