@@ -19,6 +19,30 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C4's Norm parts (n3d8g6d4b) and (n3d8g6d5b)
+  ([c4-norm.md](../plans/c4-norm.md)), reached after (n3d8g6d5a) as the
+  decision of this date on their order asked. Options: (n3d8g6d4b), a
+  right side related to `TEl c` along the line read as the reflection
+  of the neutral composition, by induction on the line's derivation,
+  with (n3d8g6d5b) after it; or neither, with `ckan_at_el_l`'s neutral
+  hypothesis discharged by inversion on the line's derivation at its
+  generic point, which `ckan_prem` holds. Chosen the second, as
+  (n3d8g6d5b), landed (`NbeKanElEl.v`): against a decoding the
+  derivation is `teq_el_l` or `teq_el_r`, where `ckan_at_el_l` or
+  `ckan_at_el_r` asks nothing at neutral codes, or `teq_ne`, which
+  gives `ckan_at_el_ne`'s hypothesis (`ckan_at_el_el`); against a right
+  side at its head that is not a decoding, only `teq_el_l` applies
+  (`ckan_at_el_head`). Left is a right side that is a Glue type whose
+  cofibration holds, related by `teq_glue_r`, which goes to the
+  predicate at every valid line ((n3d8g7)) through the predicate at
+  Glue types. Why: it needs no reading of the right side's composition
+  at neutral codes, and Rocq checked it. Reversing it costs
+  (n3d8g6d4b) as first planned, if (n3d8g7) meets a Glue right side
+  that its predicate at Glue types does not reduce; it stops being
+  cheap once (n3d8g7) builds on these two theorems. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the order of C4's Norm parts (n3d8g6d4b) and (n3d8g6d5)
   ([c4-norm.md](../plans/c4-norm.md)). (n3d8g6d4b), the right sides
   other than a decoding at a neutral code, waits on the plan's "Open"
