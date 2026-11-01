@@ -433,6 +433,17 @@ repository also goes into its standards.
 
 ## C3's and C4's evaluation
 
+- 2026-11-01, in C4's Norm part (n3d8e5a). After `cbn` unfolds
+  `readback_code` at a code of Π or Σ, the family's environment shows
+  the fresh variable as `fun sigma => reflect n A (venv sigma _) _
+  (tm_dsubst sigma (var 0))`, not as `vreflect n A _ _ (var 0)`, and
+  `rewrite (readback_le ...)` with an eta-expanded `vle` proof
+  `(fun s => eval_le ...)` finds no subterm. `change` the function
+  back to `vreflect`, and give `readback_le` its value `v'`
+  explicitly (`NbeUrbCodes.v`'s `urb_bind_of`). The environment a
+  code's reading holds (`ccode_env`) differs from the code's at fuel
+  `0`, so it is cofinal with it, not `ceenv`-equal: move a `teq` across
+  it with `teq_cof_lvl` (`NbeSemElCodes.v`'s `cenv_cof_ccon`).
 - 2026-10-23, in C3's Dec part (d2d). `vs1ind` read the motive back,
   for the loop's branch, at the stage `dscons (dvar 0) (dcomp dshift
   delta)`, as a path type's line is read; but the motive does not bind

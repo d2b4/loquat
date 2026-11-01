@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the split of C4's Norm part (n3d8e5) of the same
+  date ([c4-norm.md](../plans/c4-norm.md)) after (n3d8e5a) landed. The
+  decodings of the codes of Π, Σ and paths (`TE_El_pi`, `TE_El_sigma`,
+  `TE_El_path`) follow from the relation at a universe of the code
+  alone, by one lemma over codes that evaluate to the code of a type
+  under their environment, so they go together and first: (n3d8e5b)
+  those decodings; (n3d8e5c) the rules of the codes of Π and Σ
+  (`E_cpi`, `E_csigma`); (n3d8e5d) the codes of paths (`E_cpath`),
+  split when reached. Reversing costs reordering parts not yet landed;
+  it stays cheap until (n3d8e5c) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8e5), the codes of Π, Σ
   and paths ([c4-norm.md](../plans/c4-norm.md)). Options: one part for
   the three; one per type former; or the readback at a universe first,
