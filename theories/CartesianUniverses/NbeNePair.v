@@ -150,6 +150,29 @@ Proof.
   exact (rcof_trans _ _ _ C (rcof_reflect_sigma _ _ _ _ _ M1)).
 Qed.
 
+(** The second projection at [b] of a computation that reads, at [σ],
+    a neutral pair at a closure whose family's instance at the shifted
+    [b] is equal to [(B, a :: ρ, δ)] reads there the neutral's second
+    projection. *)
+Lemma cneu_csnd_at B rho delta c b sigma A1 B1 rho1 delta1 e a R1 :
+  creg c -> creg b -> cereg rho1 ->
+  rcof (fun m => c m sigma) (fun m => RNe (TSigma A1 B1) (cat rho1 m) delta1 e) ->
+  teq_ l U B (ccons a rho) delta B1 (ccons (comp_shift sigma b) rho1) delta1 R1 ->
+  cneu l U B (ccons a rho) delta (csnd_at c b) sigma (snd e).
+Proof.
+  intros Rc Rb G1 C T.
+  pose proof (cereg_mono _ G1) as M1. pose proof (proj1 Rb) as Mb.
+  exists B1, (ccons (comp_shift sigma b) rho1), delta1, R1.
+  split; [apply cereg_ccons; [apply creg_shift, Rb | exact G1] |].
+  split; [exact T |].
+  eapply rcof_trans; [| apply (rcof_vsnd_ne A1 B1 _ _ _ (comp_shift sigma b) M1)].
+  - apply rcof_snd; [intros m m' Hl; apply (proj1 Rc), Hl
+                    | intros m m' Hl; apply rle_ne; [intros k; apply M1, Hl | apply seq_refl]
+                    | intros m m' Hl; apply vle_shift, Mb, Hl
+                    | intros m m' Hl; apply vle_shift, Mb, Hl | exact C].
+  - intros m m' Hl; apply vle_shift, Mb, Hl.
+Qed.
+
 (** The second projection of a computation that reads, at [σ], a
     neutral pair at a closure whose family's instance at the shifted
     first projection is equal to [(B, a :: ρ, δ)] reads there the

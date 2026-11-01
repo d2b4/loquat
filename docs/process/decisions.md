@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c4c2b), reflection
+  and gluing at Σ over the relation with the `csnd_at` conjunct, and
+  `cagree` back to one-stage agreement
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or two,
+  reflection first. Chosen: two, (c2b1) `crefl_sigma` over the new
+  relation, which proves the conjunct (`snd_at_cneu`, `snd_at_rel` in
+  `NbeSigmaClause.v`), landed with this entry, and (c2b2) `cagree` at
+  one stage with the gluing cases restated, `cglue_sigma` among them,
+  since (c2b1) tests the half of the decision of 2026-11-01 on what
+  `cagree` asks that reflection carries, on no change to `cagree`,
+  while (c2b2) touches every gluing case. Reversing costs the order of
+  two batches. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the question under the "Open" of
   [c4-norm.md](../plans/c4-norm.md), what `cagree` asks; it revises
   the decision of 2026-11-01 on gluing at Σ, option (b). Analysis, on

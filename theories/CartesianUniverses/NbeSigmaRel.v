@@ -84,6 +84,29 @@ Proof.
   intros c c' Hc; apply HR in Hc; tauto.
 Qed.
 
+(** A derivation between [Σ] types, with the conjunct of its relation
+    on the second projections at related first projections. *)
+Lemma teq_sigma_snd_at A B rho delta A1 B1 rho1 delta1 R :
+  teq_ l U (TSigma A B) rho delta (TSigma A1 B1) rho1 delta1 R ->
+  exists (RA : (nat -> nat) -> stage -> crel) (RB : (nat -> nat) -> stage -> comp -> comp -> crel),
+    (forall xi sigma,
+       teq_ l U A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+         A1 (cenv_ren xi (cenv_shift sigma rho1)) (dcomp sigma delta1) (RA xi sigma)) /\
+    (forall xi sigma a a', RA xi sigma a a' ->
+      teq_ l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
+        B1 (ccons a' (cenv_ren xi (cenv_shift sigma rho1))) (dcomp sigma delta1) (RB xi sigma a a')) /\
+    forall c c', R c c' ->
+      forall d xi sigma a, d = c \/ d = c' ->
+        RA xi sigma a (cfst (cren xi (comp_shift sigma d))) ->
+        RB xi sigma a (cfst (cren xi (comp_shift sigma d)))
+          (csnd_at (cren xi (comp_shift sigma d)) a) (csnd (cren xi (comp_shift sigma d))).
+Proof.
+  intros D; inversion D; subst.
+  match goal with H : releq R _ |- _ => rename H into HR end.
+  eexists; eexists; split; [eassumption | split; [eassumption |]].
+  intros c c' Hc; apply HR in Hc; tauto.
+Qed.
+
 (** A related pair shifted by [τ] is related by every derivation from
     the shifted closure. *)
 Lemma teq_rel_shift A rho delta A' rho' delta' R a a' tau Y rY dY RY :
