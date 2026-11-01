@@ -19,6 +19,30 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8), the semantic
+  judgments and the fundamental lemma ([c4-norm.md](../plans/c4-norm.md)),
+  and on where their levels are chosen. Options for the levels: as
+  C3's universe-free judgments, a derivation of `teq` at some level
+  for each pair of related environments; or, as McTT's `per_ctx_env`
+  and `rel_exp_under_ctx` (at `2643df3`), one level for a context's
+  type or a judgment, chosen before the environments it relates.
+  Chosen: the second, since `teq_pi`'s and `teq_sigma`'s premises
+  relate the family at one level at every argument, and levels chosen
+  per pair of arguments have no bound to lift them to. The relation at
+  a closure (`cper`) still takes some level, since every derivation
+  from a closure has its relation (`teq_irrel_lvl`). Split:
+  (n3d8a) the relations by name and valid contexts (`NbeCtx.v`);
+  (n3d8b) related substitutions; (n3d8c) the judgments and their
+  structural and variable rules; (n3d8d) formation, `bool`, the
+  circle, Π, Σ, paths, `if` and splits; (n3d8e) the universes, codes,
+  lifts and `TEl`; (n3d8f) Glue types; (n3d8g) composition and the
+  Kan predicate, split when reached; (n3d8h) the fundamental lemma,
+  each after C3's files where C4's relations allow. Reversing the
+  levels costs restating `NbeCtx.v`'s `cctx` and the judgments; it
+  stops being cheap once (n3d8d) states Π's rules on them. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3d3), the statements
   at every derivation ([c4-norm.md](../plans/c4-norm.md)). The
   statements are mutual (reflection at Π reads back at its domain,

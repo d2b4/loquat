@@ -6,8 +6,8 @@ backlog on 2026-10-23 with the owner's decision of that date
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
-(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c) and (n3d7b3d3a) to (n3d7b3d3d),
-concluding (n3d7), are in
+(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
+concluding (n3d7), and (n3d8a) are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -326,7 +326,31 @@ fragment, which has no Kan composition and no Glue types.
               landed, concluding (n3d7b3d3), (n3d7b3d), (n3d7b3),
               (n3d7b) and (n3d7);
   - (n3d8) the semantic judgments and their rules, composition and the
-    Kan predicate, and the fundamental lemma, split when (n3d7) lands.
+    Kan predicate, and the fundamental lemma. Split (decision of
+    2026-11-01 on the split of (n3d8)):
+    - (n3d8a) the relations by name (`cper` at a closure, `cteq` at a
+      level), their laws, and environments of a context and valid
+      contexts, each type's level chosen before the environments, as
+      McTT's `per_ctx_env` (`NbeCtx.v`), landed;
+    - (n3d8b) related substitutions, after C3's `NbeSubst.v`, valid at
+      a context with each type's level chosen before them, their
+      Kripke laws taken from validity at renamed and shifted
+      environments, since no derivation is built at renamed closures;
+    - (n3d8c) the semantic judgments, with a level chosen before the
+      related substitutions, as McTT's `rel_exp_under_ctx`; their
+      rules of equivalence, conversion and cumulativity, the rule of
+      variables, and completeness from semantic equality, after C3's
+      `NbeSemJudg.v` and `NbeSemVar.v`;
+    - (n3d8d) the rules of formation, `bool`, the circle, Π, Σ, paths,
+      `if` and splits, after C3's (d3e1) and (d3e2), a family related
+      at its judgment's level at every argument;
+    - (n3d8e) the rules of the universes, codes, lifts and `TEl`, new,
+      with what "Open" below asks of them;
+    - (n3d8f) the rules of Glue types, after C3's (d3e3);
+    - (n3d8g) composition and the Kan predicate, after C3's (d3f),
+      split when reached;
+    - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
+      the files it imports.
 - (n4) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree,
