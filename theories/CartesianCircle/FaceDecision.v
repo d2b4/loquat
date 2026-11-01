@@ -3,37 +3,36 @@
     face of [φ] that C1a's unification solves, their instances at its
     unifier are equal under no hypotheses; the faces it does not solve
     are inconsistent. So a decision of equality under no hypotheses
-    gives one under [φ], for terms and for types. Part (d5) of C3's
-    Dec (docs/plans/c3-dec.md): the decision of type equality by
+    gives one under [φ], for terms and for types. Parts (d5) and (d7b)
+    of C3's Dec (docs/plans/c3-dec.md): the decision of type equality by
     inversion (TypeDecision.v) compares the partial types and
     equivalences of two Glue types on their cofibration by these laws.
 
     Source: Written here, following C2's FaceDecision.v
-    (CartesianGlue) in its form before C2's part (d7b), which follows
-    C1c's FaceDecision.v (CartesianPiSigma), after Sterling and
-    Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
+    (CartesianGlue), which follows C1c's FaceDecision.v
+    (CartesianPiSigma), after Sterling and Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
     2101.11479v2, Remark 48 (p. 12), which eliminates assumptions of
     cofibrations by left inversion, and Huber, Canonicity for Cubical
     Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), whose faces
-    and unifiers Restriction.v builds. Departure from C2: the deciders
-    are for all terms, not only plain ones, since C3's decision under
-    no hypotheses waits on the experiment on lifting plainness
-    (docs/system-map.md, "Experiments"); they take it as an argument.
+    and unifiers Restriction.v builds. As in C2, the deciders under
+    [φ] take one under no hypotheses as an argument, which Decision.v
+    gives; and since that one is for plain terms (Plain.v), so are
+    they, plainness being kept by the instances at faces.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.Typing, CartesianCircle.Restriction,
     CartesianCircle.CtxConv, CartesianCircle.DimConv,
     CartesianCircle.Presupposition, CartesianCircle.EquivTyping,
-    CartesianCircle.CofStability, CartesianInterval.Unify,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
+    CartesianCircle.CofStability, CartesianCircle.Plain,
+    CartesianInterval.Unify, CartesianInterval.Unifiers,
+    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Unify Unifiers Decision Stability.
 From Loquat.CartesianCircle Require Import Typing Restriction CtxConv DimConv Presupposition
-  EquivTyping CofStability.
+  EquivTyping CofStability Plain.
 Import ListNotations.
 
 (** * Faces *)
@@ -53,30 +52,37 @@ Definition face_ty Gamma A B (C : list eqn) : Prop :=
   | None => True
   end.
 
-(** Deciders of equality under no hypotheses, for typed terms and for
-    valid types. *)
+(** Deciders of equality under no hypotheses, for typed plain terms
+    of plain types and for valid plain types, in plain contexts. *)
 Definition tm_eq_decider : Type := forall Gamma t u A,
+  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   has_ty [] Gamma t A -> has_ty [] Gamma u A -> {tm_eq [] Gamma t u A} + {~ tm_eq [] Gamma t u A}.
 
 Definition ty_eq_decider : Type := forall Gamma A B,
+  plain_ctx Gamma -> plain_ty A -> plain_ty B ->
   wf_ty [] Gamma A -> wf_ty [] Gamma B -> {ty_eq [] Gamma A B} + {~ ty_eq [] Gamma A B}.
 
 Definition face_tm_dec (dec : tm_eq_decider) phi Gamma A t u C :
+  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   has_ty phi Gamma t A -> has_ty phi Gamma u A -> In C (choices (map nf phi)) ->
   {face_tm Gamma A t u C} + {~ face_tm Gamma A t u C}.
 Proof.
-  intros Ht Hu HC; pose proof (face_solve phi C HC) as Hf; unfold face_tm.
+  intros PG PA Pt Pu Ht Hu HC; pose proof (face_solve phi C HC) as Hf; unfold face_tm.
   destruct (solve dvar C) as [theta |]; [| now left].
-  exact (dec _ _ _ _ (has_ty_inst _ _ _ _ _ Ht (proj1 Hf)) (has_ty_inst _ _ _ _ _ Hu (proj1 Hf))).
+  exact (dec _ _ _ _ (plain_ctx_dsubst _ _ PG) (plain_ty_dsubst _ _ PA) (plain_tm_dsubst _ _ Pt)
+    (plain_tm_dsubst _ _ Pu) (has_ty_inst _ _ _ _ _ Ht (proj1 Hf))
+    (has_ty_inst _ _ _ _ _ Hu (proj1 Hf))).
 Defined. (* computes: a decider, run by reduction *)
 
 Definition face_ty_dec (dec : ty_eq_decider) phi Gamma A B C :
+  plain_ctx Gamma -> plain_ty A -> plain_ty B ->
   wf_ty phi Gamma A -> wf_ty phi Gamma B -> In C (choices (map nf phi)) ->
   {face_ty Gamma A B C} + {~ face_ty Gamma A B C}.
 Proof.
-  intros HA HB HC; pose proof (face_solve phi C HC) as Hf; unfold face_ty.
+  intros PG PA PB HA HB HC; pose proof (face_solve phi C HC) as Hf; unfold face_ty.
   destruct (solve dvar C) as [theta |]; [| now left].
-  exact (dec _ _ _ (wf_ty_inst _ _ _ _ HA (proj1 Hf)) (wf_ty_inst _ _ _ _ HB (proj1 Hf))).
+  exact (dec _ _ _ (plain_ctx_dsubst _ _ PG) (plain_ty_dsubst _ _ PA) (plain_ty_dsubst _ _ PB)
+    (wf_ty_inst _ _ _ _ HA (proj1 Hf)) (wf_ty_inst _ _ _ _ HB (proj1 Hf))).
 Defined. (* computes: a decider, run by reduction *)
 
 (** A property decided on each element of a list is decided on all. *)
@@ -117,11 +123,13 @@ Proof.
 Qed.
 
 Definition tm_eq_hyp_dec (dec : tm_eq_decider) phi Gamma t u A :
+  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   wf_ty phi Gamma A -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
   {tm_eq phi Gamma t u A} + {~ tm_eq phi Gamma t u A}.
 Proof.
-  intros HA Ht Hu.
-  destruct (Forall_in_dec _ _ (fun C HC => face_tm_dec dec _ _ _ _ _ C Ht Hu HC)) as [E | E];
+  intros PG PA Pt Pu HA Ht Hu.
+  destruct (Forall_in_dec _ _ (fun C HC => face_tm_dec dec _ _ _ _ _ C PG PA Pt Pu Ht Hu HC))
+    as [E | E];
     [left | right]; rewrite (tm_eq_on_faces _ _ _ _ _ HA Ht Hu); exact E.
 Defined. (* computes: a decider, run by reduction *)
 
@@ -150,10 +158,12 @@ Proof.
 Qed.
 
 Definition ty_eq_hyp_dec (dec : ty_eq_decider) phi Gamma A B :
+  plain_ctx Gamma -> plain_ty A -> plain_ty B ->
   wf_ty phi Gamma A -> wf_ty phi Gamma B -> {ty_eq phi Gamma A B} + {~ ty_eq phi Gamma A B}.
 Proof.
-  intros HA HB.
-  destruct (Forall_in_dec _ _ (fun C HC => face_ty_dec dec _ _ _ _ C HA HB HC)) as [E | E];
+  intros PG PA PB HA HB.
+  destruct (Forall_in_dec _ _ (fun C HC => face_ty_dec dec _ _ _ _ C PG PA PB HA HB HC))
+    as [E | E];
     [left | right]; rewrite (ty_eq_on_faces _ _ _ _ HA HB); exact E.
 Defined. (* computes: a decider, run by reduction *)
 

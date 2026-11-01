@@ -545,4 +545,4 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
   `SyntaxDec.v`), landed; (d7b) (d5)'s deciders asked only about
   plain terms and types, the decision of the equality of plain types
   and both deciders under cofibration hypotheses (`FaceDecision.v`,
-  `TypeDecision.v`, `Decision.v`).
+  `TypeDecision.v`, `Decision.v`), landed.

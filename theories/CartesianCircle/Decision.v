@@ -6,11 +6,14 @@
     determines a term up to judgmental equality (NfOfUnique.v), two
     such terms are equal exactly when they normalize to the same term,
     and since a well-typed term normalizes at some fuel
-    (NbeCompleteness.v), searching the fuels decides equality. Part
-    (d7a) of C3's Dec (docs/plans/c3-dec.md).
+    (NbeCompleteness.v), searching the fuels decides equality. The
+    decider gives TypeDecision.v's decision of the equality of plain
+    types, and FaceDecision.v's and TypeDecision.v's under cofibration
+    hypotheses. Parts (d7a) and (d7b) of C3's Dec
+    (docs/plans/c3-dec.md).
 
     Source: Written here, following C2's Decision.v (CartesianGlue)
-    as of its part (d7a), unchanged but for its imports; after Hu, Jang
+    as of its part (d7b), unchanged but for its imports; after Hu, Jang
     and Pientka, Normalization by evaluation for modal dependent type
     theory, JFP 33, 2023, §7.5 (Theorem 7.5, soundness, p. 36), and
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
@@ -23,6 +26,7 @@
     Dependencies: CartesianCircle.GluingFundamental,
     CartesianCircle.GluingReflection, CartesianCircle.NbeCompleteness,
     CartesianCircle.NfOfUnique, CartesianCircle.SyntaxDec,
+    CartesianCircle.FaceDecision, CartesianCircle.TypeDecision,
     CartesianCircle.Plain, CartesianCircle.Fuel,
     CartesianCircle.EvalStageExt,
     CartesianCircle.Presupposition, CartesianCircle.ContextLaws,
@@ -34,8 +38,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export GluingFundamental NbeCompleteness NfOfUnique SyntaxDec.
-From Loquat.CartesianCircle Require Import Plain GluingReflection Fuel EvalStageExt Presupposition
-  ContextLaws SyntaxLaws SubstLaws NormalForms.
+From Loquat.CartesianCircle Require Import FaceDecision TypeDecision Plain GluingReflection Fuel
+  EvalStageExt Presupposition ContextLaws SyntaxLaws SubstLaws NormalForms.
 Import ListNotations.
 
 (** * The environment of a context *)
@@ -120,6 +124,25 @@ Proof.
     rewrite (norm_fuel_irrel _ _ _ _ _ _ _ Ev En), (norm_fuel_irrel _ _ _ _ _ _ _ Ew Em).
     reflexivity.
 Defined. (* computes: a decider, run by reduction *)
+
+(** Equality of plain types, by inversion with [tm_eq_dec] for the
+    terms they mention. *)
+Definition ty_eq_dec : ty_eq_decider := ty_eq_dec_of tm_eq_dec.
+
+(** * Under cofibration hypotheses *)
+
+(** Face by face, at the instances of plain terms and types, which
+    are plain. *)
+Definition tm_eq_dec_cof phi Gamma t u A :
+  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
+  wf_ty phi Gamma A -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
+  {tm_eq phi Gamma t u A} + {~ tm_eq phi Gamma t u A} :=
+  tm_eq_hyp_dec tm_eq_dec phi Gamma t u A.
+
+Definition ty_eq_dec_cof phi Gamma A B :
+  plain_ctx Gamma -> plain_ty A -> plain_ty B -> wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+  {ty_eq phi Gamma A B} + {~ ty_eq phi Gamma A B} :=
+  ty_eq_hyp_dec_of tm_eq_dec phi Gamma A B.
 
 (** * Examples *)
 
