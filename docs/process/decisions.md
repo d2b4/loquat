@@ -19,6 +19,17 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g3b), the Kan
+  predicate at Π ([c4-norm.md](../plans/c4-norm.md)). Options: one
+  part, or one part per C3 file. Chosen one per C3 file, (n3d8g3b1)
+  the laws (`NbeKanPiLaws.v`), (n3d8g3b2) the body of `com_pi`
+  (`NbeKanPiBody.v`) and (n3d8g3b3) the case at Π (`NbeKanPi.v`),
+  since C3's three files hold about a thousand lines, which C4's
+  relations lengthen, as (n3d8g3a) grew C3's Σ files by half. Reversing
+  costs merging parts not yet landed. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g3), the Kan
   predicate at Σ, Π, paths and lines ([c4-norm.md](../plans/c4-norm.md)).
   Options: one part for all four, or one part per type former in C3's

@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2) and (n3d8g3a), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a) and (n3d8g3b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -547,7 +547,14 @@ fragment, which has no Kan composition and no Glue types.
           landed, with the family's instance under renamings as a
           hypothesis, which the fundamental lemma gives;
         - (n3d8g3b) at Π, after C3's `NbeKanPiLaws.v`,
-          `NbeKanPiBody.v` and `NbeKanPi.v`;
+          `NbeKanPiBody.v` and `NbeKanPi.v`. Split (decision of
+          2026-11-01 on the split of (n3d8g3b)):
+          - (n3d8g3b1) the laws, after C3's `NbeKanPiLaws.v`
+            (`NbeKanPiLaws.v`), landed, with the parts of equal Π
+            types read by inversion (`cteq_pi_fam`);
+          - (n3d8g3b2) the body of `com_pi`, after C3's
+            `NbeKanPiBody.v`;
+          - (n3d8g3b3) the case at Π, after C3's `NbeKanPi.v`;
         - (n3d8g3c) at paths, after C3's `NbeKanPathLaws.v` and
           `NbeKanPath.v`;
         - (n3d8g3d) at lines, after C3's `NbeKanLine.v` and
