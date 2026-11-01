@@ -737,3 +737,20 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- C4's plan (`docs/plans/c4-norm.md`) still says that each part of
+  C4's Norm restates C2's files of the same part, as C3's Dec restated
+  them, and starts once C3's part of the same number has landed, and
+  its backlog line of 2026-10-22 that each part comes "after the part
+  of C3's Dec it restates"; but C3's Dec landed its last part (d8d) in
+  `3df2209`, and by the decision of 2026-10-31 on C4's relations,
+  (n3d) after (n3d1) restates no C3 file one by one. The backlog line
+  of 2026-10-31 on lifting plainness says that C3's Dec "proceeds" for
+  plain terms, where it is now present as partial. Fixing it keeps the
+  plan from sending the next session to wait on, or to copy, parts that
+  no longer exist; (n3d2) is planned from that file. The fix, one
+  batch, no `.v` file: in the plan, replace the paragraph on the order
+  by one saying that the parts follow C3's (d3) to (d6) for their
+  content where C4's relations allow, with C3's Dec complete; in the
+  backlog, drop "each after the part of C3's Dec it restates" from the
+  line of 2026-10-22, and say "C3's Dec is present for plain terms" in
+  the line of 2026-10-31.
