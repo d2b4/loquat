@@ -118,7 +118,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeReflectNe.v` | written | C4's `teq_ne` (`NbePer.v`); C3 has no codes |
 | `CartesianUniverses/NbeRbSigma.v` | written | C3's `NbeNePair.v` and `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeReflectPath.v` | written | C3's `NbeGluePath.v` |
-| `CartesianUniverses/NbeGluePath.v` | written | C3's `NbeNePath.v` and `NbeGluePath.v` |
+| `CartesianUniverses/NbePathEnds.v` | written | C3's `NbeNePath.v` |
+| `CartesianUniverses/NbeGluePath.v` | written | C3's `NbeGluePath.v` |
 | `CartesianUniverses/NbeReflectPi.v` | written | C3's `NbeGluePi.v` |
 | `CartesianUniverses/NbeReflectSigma.v` | written | C3's `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeSigmaClause.v` | written | C3's `NbeNePair.v` |

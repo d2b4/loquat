@@ -15,7 +15,7 @@
       stage, by inversion ([teq_path_line]), moved to an equal closure
       by [teq_ext].
     - C3's endpoints of a neutral path ([end_at], [cend]) glue at the
-      type's line, in NbeGluePath.v.
+      type's line, in NbePathEnds.v.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerExt,

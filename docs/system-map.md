@@ -736,14 +736,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianUniverses/NbeGluePath.v` is at 283 lines (guideline 250)
-  and holds two subjects: the endpoints of a computation reading
-  neutral paths (`dend`, `tend`, `rcof_papp`, `rcof_papp_ne`,
-  `teq_path_end`, `cpath_at`, `end_at`, `cend`, about 130 lines), and
-  reflection and gluing at path types (`crefl_path`, `cglue_path`).
-  Fixing it brings the file under the guideline. What builds on it:
-  the audit's `cend`, `crefl_path` and `cglue_path`, and the parts of
-  C4's Norm after (n3d7b3d3a). Fix (one batch): move the endpoints
-  into their own file, imported by `NbeGluePath.v`, with a ledger row
-  and the headers of both files updated.

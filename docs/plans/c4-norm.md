@@ -275,7 +275,8 @@ fragment, which has no Kan composition and no Glue types.
                       stage (`NbeSigmaRen.v`, `NbeSigmaGlueSnd.v`),
                       landed, concluding (n3d7b3c4c2b);
                 - (n3d7b3c4c2c) the endpoints, `crefl_at` and gluing
-                  at path types (`NbeGluePath.v`), landed, concluding
+                  at path types (`NbePathEnds.v`, `NbeGluePath.v`),
+                  landed, concluding
                   (n3d7b3c4c2), (n3d7b3c4) and (n3d7b3c);
         - (n3d7b3d) the cases at Glue types, decodings and neutral
           codes, and the statements at every derivation, by induction
