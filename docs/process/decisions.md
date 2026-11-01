@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split and technique of C4's Norm part (n3d5c), the
+  laws under stages and renamings ([c4-norm.md](../plans/c4-norm.md)).
+  Options: restate C3's `NbePerShift.v` and `NbePerRen.v`, which
+  prove the laws of `cper` and `cteq` by induction on the type; or
+  prove `teq_` under a stage by induction on `teq_`, taking a
+  clause's Kripke premises at the composite stage and moving them to
+  the shifted closures by `teq_ext` (NbePerExt.v), with the induction
+  hypotheses only for the premises at the stage itself. Chosen: the
+  second, split into (n3d5c1) the laws of computations and of the
+  relations at `bool`, the circle and the universes under stages,
+  (n3d5c2) `teq_` under stages and (n3d5c3) the same under renamings,
+  since C4's relations are an inductive family (decision of 2026-10-31
+  on C4's relations) and most premises are already Kripke. Reversing
+  costs (n3d5c1)'s file at most, whose laws either route needs; it
+  stops being cheap once (n3d5c2) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the technique of part (n3d5b) of
   [c4-norm.md](../plans/c4-norm.md), the extensionality of `teq_` and
   its relations in environments equal pointwise and pointwise equal

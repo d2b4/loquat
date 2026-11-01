@@ -75,7 +75,8 @@ fragment, which has no Kan composition and no Glue types.
         relations at the universes below the level;
       then (n3d4e);
     - (n3d5c) the laws under stages and renamings, after C3's
-      `NbePerShift.v` and `NbePerRen.v`. Split:
+      `NbePerShift.v` and `NbePerRen.v`. Split (decision of 2026-10-31
+      on the split and technique of (n3d5c)):
       - (n3d5c1) the laws of computations (evaluation, ungluing) and
         of the relations at `bool`, the circle and the universes under
         stages (`NbeShiftLaws.v`), landed;
