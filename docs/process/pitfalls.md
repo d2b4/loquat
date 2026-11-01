@@ -461,6 +461,15 @@ repository also goes into its standards.
   terms read back alike; before a model's readback is stated, compare
   `norm` on both sides of each equation of the syntax, with neutral
   parts (`EvalExamples.v`'s `norm_lift_ne_part`).
+- 2026-11-01, in C4's Norm part (n3d7b3c1). `simpl` on
+  `vapp (S n) (RNe (TPi A B) ...)` also unfolds a `reflect` at a
+  successor fuel elsewhere in the goal into its match on the type, and
+  turns `tm_dsubst sigma (var 0)` into `var 0`, so a later `rewrite` or
+  `set` finds no subterm. Rewrite with an equation for the one step
+  (`NbeNeApp.v`'s `vapp_ne`), and spell a `set` term as `simpl` leaves
+  it. A neutral's reading `reflect m (TPi A B) ...` is `RNe` only from
+  fuel 1, so it is cofinal with, not equal to, the `RNe` family
+  (`NbeReflectPi.v`'s `rcof_reflect_pi`).
 
 ## C3's completeness model at the circle
 

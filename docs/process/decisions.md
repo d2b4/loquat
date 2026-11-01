@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on readback at a neutral's domain in C4's Norm part
+  (n3d7b3c2b), reflection and gluing at Π
+  ([c4-norm.md](../plans/c4-norm.md)). A computation reading a
+  neutral function reads it at a closure equal to the Π type by
+  another derivation than the one at hand, so reflecting its
+  application reads an argument back at that closure's domain, which
+  readback at the premise's two closures does not reach. Options:
+  readback at every derivation from the domain's closures, as
+  `teq_irrel` is stated; or readback at one closure, with a lemma that
+  readback agrees at closures equal by any derivation. Chosen: the
+  first, since (n3d7b3d)'s induction on `teq_` can carry it by
+  inverting the second derivation, as `teq_irrel` does, and C3's
+  readback at a type already quantifies over its equal closures; the
+  cases at Π take it as a hypothesis (`crefl_pi`, `cglue_pi` in
+  `NbeReflectPi.v`), and (n3d7b3d) states readback so. Also, the move
+  of a neutral reading to its closure's head now keeps a regular
+  environment (`teq_rhead_reflect`, `cneu_head` in `NbeReflect.v`).
+  Reversing costs the two cases' hypotheses; it stops being cheap once
+  (n3d7b3d) states its induction. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c2), the cases at Π

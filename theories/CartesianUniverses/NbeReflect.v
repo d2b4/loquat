@@ -114,8 +114,8 @@ Variables (l : nat) (U : nat -> crel).
 (** [teq_rhead], with the reflections at the right closure agreeing,
     up to the fuel, with those at its head. *)
 Lemma teq_rhead_reflect A rho delta A' rho' delta' R :
-  teq_ l U A rho delta A' rho' delta' R -> cenv_mono rho' -> lhead A rho delta ->
-  exists A2 rho2 delta2, cenv_mono rho2 /\ lhead A2 rho2 delta2 /\
+  teq_ l U A rho delta A' rho' delta' R -> cereg rho' -> lhead A rho delta ->
+  exists A2 rho2 delta2, cereg rho2 /\ lhead A2 rho2 delta2 /\
     teq_ l U A rho delta A2 rho2 delta2 R /\
     forall e, rcof (fun m => reflect m A' (cat rho' m) delta' e)
                 (fun m => reflect m A2 (cat rho2 m) delta2 e).
@@ -126,17 +126,17 @@ Proof.
   - unfold lhead in Hl; congruence.
   - destruct (IHteq_ Hr' Hl) as (A2 & rho2 & delta2 & M & Hh & D & Hc).
     exists A2, rho2, delta2; split; [exact M | split; [exact Hh | split; [exact D |]]].
-    intros e; exact (rcof_trans _ _ _ (rcof_reflect_glue_on _ _ _ _ _ _ e Hr' H0) (Hc e)).
+    intros e; exact (rcof_trans _ _ _ (rcof_reflect_glue_on _ _ _ _ _ _ e (cereg_mono _ Hr') H0) (Hc e)).
   - destruct (H dvar) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
   - destruct (H0 dvar) as (A1 & delta1 & Hc0).
-    destruct (H2 _ _ Hc0 (cenv_mono_code _ _ (cmono_eval _ _ _ Hr')) Hl)
+    destruct (H2 _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Hr')) Hl)
       as (A2 & rho2 & delta2 & M & Hh & D & Hc).
     exists A2, rho2, delta2; split; [exact M | split; [exact Hh | split; [exact D |]]].
-    intros e; exact (rcof_trans _ _ _ (rcof_reflect_el _ _ _ _ _ e Hr' Hc0) (Hc e)).
+    intros e; exact (rcof_trans _ _ _ (rcof_reflect_el _ _ _ _ _ e (cereg_mono _ Hr') Hc0) (Hc e)).
   - exists (TEl t'), rho', delta'; split; [exact Hr' | split; [| split; [eapply teq_ne; eassumption |
       intros; apply rcof_refl]]].
     destruct H as (e & e' & _ & He' & _).
-    apply (lhead_ne _ _ _ e' Hr' He').
+    apply (lhead_ne _ _ _ e' (cereg_mono _ Hr') He').
 Qed.
 
 (** * Neutral readings and agreement *)
@@ -158,12 +158,12 @@ Definition cagree (A : ty) (rho : cenv) (delta : stage) (c : comp) (sigma : stag
 (** A neutral reading at a closure at its head is one at a closure at
     its head. *)
 Lemma cneu_head A rho delta c sigma e : lhead A rho delta -> cneu A rho delta c sigma e ->
-  exists A1 rho1 delta1 R1, cenv_mono rho1 /\ lhead A1 rho1 delta1 /\
+  exists A1 rho1 delta1 R1, cereg rho1 /\ lhead A1 rho1 delta1 /\
     teq_ l U A rho delta A1 rho1 delta1 R1 /\
     rcof (fun m => c m sigma) (fun m => reflect m A1 (cat rho1 m) delta1 e).
 Proof.
   intros Hl (A1 & rho1 & delta1 & R1 & G & D & H).
-  destruct (teq_rhead_reflect _ _ _ _ _ _ _ D (cereg_mono _ G) Hl) as (A2 & rho2 & delta2 & M & Hh & D2 & Hc).
+  destruct (teq_rhead_reflect _ _ _ _ _ _ _ D G Hl) as (A2 & rho2 & delta2 & M & Hh & D2 & Hc).
   exists A2, rho2, delta2, R1; split; [exact M | split; [exact Hh | split; [exact D2 |]]].
   exact (rcof_trans _ _ _ H (Hc e)).
 Qed.

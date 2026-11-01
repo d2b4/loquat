@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c2a), are in
+and may split further; the parts landed, (n1) to (n3d7b3c2b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -191,7 +191,11 @@ fragment, which has no Kan composition and no Glue types.
             - (n3d7b3c2a) the fresh variable's relation, and
               readback, definedness and type readback at Π
               (`NbeRbPi.v`), landed;
-            - (n3d7b3c2b) reflection and gluing at Π;
+            - (n3d7b3c2b) reflection and gluing at Π, from readback
+              at every derivation from the domain's closures
+              (decision of 2026-11-01 on readback at a neutral's
+              domain) (`NbeReflectPi.v`), landed, concluding
+              (n3d7b3c2);
           - (n3d7b3c3) projections of neutral readings and the cases
             at Σ, after C3's `NbeNePair.v` and `NbeGlueSigma.v`;
           - (n3d7b3c4) path applications of neutral readings and the
@@ -199,7 +203,9 @@ fragment, which has no Kan composition and no Glue types.
             `NbeGluePath.v`;
         - (n3d7b3d) the cases at Glue types, decodings and neutral
           codes, and the statements at every derivation, by induction
-          on `teq_` and then on the level, after C3's
+          on `teq_` and then on the level, with readback stated at
+          every derivation from a closure (decision of 2026-11-01 on
+          readback at a neutral's domain), after C3's
           `NbeGlueGlue.v`, `NbeGlueGlueRefl.v` and `NbeReify.v`;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
