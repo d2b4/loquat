@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2c), are in
+(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2d), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -489,7 +489,8 @@ fragment, which has no Kan composition and no Glue types.
             - (n3d8e6b2d) the readback of a lifted code at the
               universe above, `nflift` of the code's readback at its
               own, by induction on the fuel of the latter, with
-              (n3d8e6b2c) for the variables reflected at lifted types;
+              (n3d8e6b2c) for the variables reflected at lifted types
+              (`LiftReadback.v`), landed;
             - (n3d8e6b2e) `E_clift`, by (n3d8e6b1), cumulativity and
               (n3d8e6b2d);
         - (n3d8e6c) the lifts of the codes of Π, Σ and paths

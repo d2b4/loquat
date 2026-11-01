@@ -570,9 +570,9 @@ Qed.
 
 (** * Components *)
 
-Corollary eval_lle n m t rho rho' delta sigma : 2 * n <= m -> env_lle rho rho' ->
-  rlle (eval n t rho delta sigma) (eval m t rho' delta sigma).
-Proof. intros Hl Hr; apply (proj1 (lift_fuel_mono n m Hl)); [exact Hr | apply seq_refl]. Qed.
+Corollary eval_lle n m t rho rho' delta delta' : 2 * n <= m -> env_lle rho rho' ->
+  seq delta delta' -> vlle (eval n t rho delta) (eval m t rho' delta').
+Proof. intros Hl; apply (proj1 (lift_fuel_mono n m Hl)). Qed.
 
 Corollary vapp_lle n m f f' a a' : 2 * n <= m -> rlle f f' -> vlle a a' ->
   rlle (vapp n f a) (vapp m f' a').
