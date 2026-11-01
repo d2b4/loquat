@@ -737,8 +737,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `seq_later`, in C4's `NbeKanIcomX.v` (with (n3d8g5e2)), states
-  `dcomp_assoc` of `CartesianInterval`'s `Stages.v` word for word, and
-  is proved by it. Fixing it leaves one name for one law, before C4's
-  later parts copy the use. What builds on it: four uses in the same
-  file. Fix: delete `seq_later` and use `dcomp_assoc` in its place.
+None open.

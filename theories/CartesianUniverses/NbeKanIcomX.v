@@ -44,9 +44,6 @@ Lemma ceenv_later sigma s rho : cereg rho ->
   ceenv (cenv_shift (dcomp sigma s) rho) (cenv_shift sigma (cenv_shift s rho)).
 Proof. intros G; apply ceenv_sym, ceenv_shift_comp, G. Qed.
 
-Lemma seq_later sigma s delta : seq (dcomp (dcomp sigma s) delta) (dcomp sigma (dcomp s delta)).
-Proof. intros n; apply dcomp_assoc. Qed.
-
 Lemma cper_eval_later X t t' rho rho' delta sigma s : cereg rho -> cereg rho' ->
   cper X (cenv_shift (dcomp sigma s) rho) (dcomp (dcomp sigma s) delta)
     (ceval t (cenv_shift (dcomp sigma s) rho) (dcomp (dcomp sigma s) delta))
@@ -59,10 +56,10 @@ Proof.
   assert (GS : forall E, cereg E -> cereg (cenv_shift sigma (cenv_shift s E)))
     by (intros; do 2 apply cereg_shift; assumption).
   refine (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) (GS _ G) (ceenv_later _ _ _ G)
-    (seq_later _ _ _) _).
+    (dcomp_assoc _ _ _) _).
   refine (cper_ext _ _ _ _ _ _ _ (cereg_shift _ _ G) _ _ (creg_eval _ _ _ (GS _ G))
     (creg_eval _ _ _ (GS _ G')) P);
-    apply comp_eq_eval; first [apply ceenv_later; assumption | apply seq_later].
+    apply comp_eq_eval; first [apply ceenv_later; assumption | apply dcomp_assoc].
 Qed.
 
 Lemma cteq_later l X rho delta sigma s : cereg rho ->
@@ -74,8 +71,8 @@ Proof.
   intros G P.
   assert (GS : cereg (cenv_shift sigma (cenv_shift s rho))) by (do 2 apply cereg_shift; exact G).
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GS GS (cereg_shift _ _ G) (cereg_shift _ _ G)
-    (ceenv_sym _ _ (ceenv_later _ _ _ G)) (seq_sym _ _ (seq_later _ _ _))
-    (ceenv_sym _ _ (ceenv_later _ _ _ G)) (seq_sym _ _ (seq_later _ _ _)) P).
+    (ceenv_sym _ _ (ceenv_later _ _ _ G)) (seq_sym _ _ (dcomp_assoc _ _ _))
+    (ceenv_sym _ _ (ceenv_later _ _ _ G)) (seq_sym _ _ (dcomp_assoc _ _ _)) P).
 Qed.
 
 (** * The function of an equivalence at an instance *)
