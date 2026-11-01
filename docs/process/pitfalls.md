@@ -384,6 +384,14 @@ repository also goes into its standards.
   branch, failing with "Incorrect number of goals"; close such goals
   with `first [...]` or `solve [...]` instead.
 
+- 2026-11-01, a tool defect, writing C4's `NbeElCof.v`. The MCP
+  server's `rocq_start` finds no theorem stated inside a `Section`
+  (by name it reports the theorem's own identifiers as not found, and
+  at a position inside its proof it returns no goals). Start from a
+  preamble of the file's text up to the statement, the `Section` and
+  its `Variables` and `Hypothesis` lines included, and run the
+  statement with `rocq_check`; a file without sections opens at a
+  position as usual.
 - 2026-10-31, in C4. `Show Existentials` through the MCP's
   `rocq_check`, in a proof with many open evars, prints each evar's
   whole context and floods the output; show the goal instead, or
