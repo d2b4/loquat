@@ -1,5 +1,5 @@
-(** A family of C4's completeness model at a term (C4's Norm, part
-    (n3d8d2a), docs/plans/c4-norm.md): related substitutions weakened
+(** A family of C4's completeness model at a term (C4's Norm, parts
+    (n3d8d2a) and (n3d8d5a), docs/plans/c4-norm.md): related substitutions weakened
     on one side, the lifted substitution under a computation against
     the other substitution consing a term related to it, and so a
     family under a consed computation equal to its instance at a
@@ -13,7 +13,10 @@
     related substitution. C3's computations reading a constant and its
     related substitutions at a shifted stage, which its rules of [if]
     use, are not restated here: NbeSemForm.v's [csem_kripke] gives the
-    shifted stage.
+    shifted stage. The motive lemmas are restated at a named level
+    ([csem_ty_lvl]: [cmot_up], [cmot], [cmot_scons]), for C4's rules of
+    [if] (NbeSemIfStage.v), which read neutrals at one level for every
+    stage.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemForm,
@@ -98,6 +101,52 @@ Proof.
   intros (_ & l & HC); exists l; intros delta tau rho tau' rho' s s' Hs G G' E Hx.
   apply HC; [exact Hs | exact G | exact G' | split; assumption].
 Qed.
+
+(** * A family at a named level *)
+
+(** [A] and [B] are equal at [Γ] under [φ] at the level [l]: the second
+    part of [csem_ty_eq] at that level. *)
+Definition csem_ty_lvl (phi : list cof) (Gamma : list ty) (l : nat) (A B : ty) : Prop :=
+  forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
+    csub_per Gamma delta tau rho tau' rho' ->
+    cteq l (ty_subst tau A) rho delta (ty_subst tau' B) rho' delta.
+
+Lemma csem_ty_lvl_cumu phi Gamma l l' A B : l <= l' ->
+  csem_ty_lvl phi Gamma l A B -> csem_ty_lvl phi Gamma l' A B.
+Proof. intros Hl H delta tau rho tau' rho' Hs G G' E; exact (cteq_cumu _ _ _ _ _ _ _ _ Hl (H _ _ _ _ _ Hs G G' E)). Qed.
+
+(** The family under related computations consed to the environments. *)
+Lemma cmot_up phi Gamma A C C' l : csem_ty_lvl phi (A :: Gamma) l C C' ->
+  forall delta tau rho tau' rho' x x',
+    Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+    cper (ty_subst tau A) rho delta x x' ->
+    cteq l (ty_subst (up tau) C) (ccons x rho) delta (ty_subst (up tau') C') (ccons x' rho') delta.
+Proof.
+  intros HC delta tau rho tau' rho' x x' Hs G G' E Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rx').
+  apply HC; [exact Hs | apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
+  exact (csub_per_up _ _ _ _ _ _ A _ _ G G' E Hx).
+Qed.
+
+(** The family under a computation consed to the environment is its
+    instance at a term related to the computation. *)
+Lemma cmot phi Gamma A C C' l : csem_ty_lvl phi (A :: Gamma) l C C' ->
+  forall delta tau rho tau' rho' x s,
+    Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+    cper (ty_subst tau A) rho delta x (ceval s rho' delta) ->
+    cteq l (ty_subst (up tau) C) (ccons x rho) delta (ty_subst (scons s tau') C') rho' delta.
+Proof.
+  intros HC delta tau rho tau' rho' x s Hs G G' E Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & _).
+  apply HC; [exact Hs | apply cereg_ccons; assumption | exact G' |].
+  exact (csub_per_up_l _ _ _ _ _ _ _ _ _ G G' E Hx).
+Qed.
+
+(** The family at terms related at its domain. *)
+Lemma cmot_scons phi Gamma A C C' l : csem_ty_lvl phi (A :: Gamma) l C C' ->
+  forall delta tau rho tau' rho' s s',
+    Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+    cper (ty_subst tau A) rho delta (ceval s rho delta) (ceval s' rho' delta) ->
+    cteq l (ty_subst (scons s tau) C) rho delta (ty_subst (scons s' tau') C') rho' delta.
+Proof. intros HC delta tau rho tau' rho' s s' Hs G G' E Hx; apply HC; [exact Hs | exact G | exact G' | split; assumption]. Qed.
 
 (** * Examples *)
 

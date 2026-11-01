@@ -9,8 +9,8 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
-(n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3), and
-(n3d8d4a), are in
+(n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
+(n3d8d4a) and (n3d8d5a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -391,10 +391,21 @@ fragment, which has no Kan composition and no Glue types.
           circle read through `teq_s1` (`NbeSemS1.v`), landed;
         - (n3d8d4b) the rules of `s1ind`, after C3's `NbeSemS1ind`
           files and the readings of `s1ind` they rest on
-          (`NbeNeS1ind.v` and its neighbours), split when reached;
-      - (n3d8d5) the rules of `if` and of splits of terms, after C3's
-        `NbeSemIf.v`, `NbeSemIfStage.v`, `NbeSemMotive.v` and
-        `NbeSemSplit.v`;
+          (`NbeNeS1ind.v` and its neighbours), after (n3d8d5) by the
+          decision of 2026-11-01 on their order, split when reached,
+          its split saying which rules wait on (n3d8g), since C3's
+          congruence of `s1ind` takes motives Kan at every
+          substitution of dimensions;
+      - (n3d8d5) the rules of `if` and of splits of terms, before
+        (n3d8d4b). Split (decision of 2026-11-01 on the order of
+        (n3d8d4b) and (n3d8d5)):
+        - (n3d8d5a) the rules of `if`, after C3's `NbeNeIf.v`,
+          `NbeSemIfStage.v` and `NbeSemIf.v`, with reflection,
+          gluing and readback at `cper` (`NbeCperStat.v`) and the
+          motive at a named level (`NbeSemMotive.v`'s `csem_ty_lvl`)
+          (`NbeNeIf.v`, `NbeSemIfStage.v`, `NbeSemIf.v`), landed;
+        - (n3d8d5b) the rules of splits, after C3's `NbeSplit.v` and
+          `NbeSemSplit.v`;
     - (n3d8e) the rules of the universes, codes, lifts and `TEl`, new,
       with what "Open" below asks of them;
     - (n3d8f) the rules of Glue types, after C3's (d3e3);

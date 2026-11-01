@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the order of C4's Norm parts (n3d8d4b), the rules of
+  `s1ind`, and (n3d8d5), the rules of `if` and splits, and on the
+  split of (n3d8d5) ([c4-norm.md](../plans/c4-norm.md)). C3's rules of
+  `s1ind` restate its rules of `if` (`NbeSemS1indStage.v` after
+  `NbeSemIfStage.v`), and its congruence of `s1ind` takes motives Kan
+  at every substitution of dimensions (`NbeSemS1indCong.v`), resting
+  on the stuck compositions of the circle (`NbeS1indVarRule.v` and
+  some twenty files beside it). Options: (n3d8d4b) first, as planned;
+  or (n3d8d5) first. Chosen: (n3d8d5) first, since it needs no Kan
+  predicate and gives the files that (n3d8d4b) restates; (n3d8d4b)
+  follows it, split when reached, and its split then says which of its
+  rules wait on (n3d8g). (n3d8d5) is split in two, as C3's files are:
+  (n3d8d5a) the rules of `if`, after C3's `NbeNeIf.v`,
+  `NbeSemIfStage.v` and `NbeSemIf.v`; (n3d8d5b) the rules of splits,
+  after C3's `NbeSplit.v` and `NbeSemSplit.v`. Reversing costs the
+  order of batches; it stays cheap. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8d4), the rules of the
   circle and its eliminator ([c4-norm.md](../plans/c4-norm.md)), which
   the plan splits when reached. C3's counterpart is `NbeSemS1.v`, with

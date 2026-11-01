@@ -143,7 +143,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerLeft.v` | written | C4's relations indexed by their elements' relation (`NbePer.v`); `NbeRbPi.v`'s `creflect_rel` at every level |
 | `CartesianUniverses/NbeSemForm.v` | written | C3's `NbeSemForm.v`, the rules of `bool`, Π and Σ formation, context conversion and absurd and split hypotheses |
 | `CartesianUniverses/NbeBeta.v` | written | C3's `NbeBeta.v`, evaluated applications and β up to cofinality |
-| `CartesianUniverses/NbeSemMotive.v` | written | C3's `NbeSemMotive.v`, related substitutions weakened and lifted on one side and the family at a term, at its judgment's level |
+| `CartesianUniverses/NbeSemMotive.v` | written | C3's `NbeSemMotive.v`, related substitutions weakened and lifted on one side and the family at a term, at its judgment's level, and at a named level |
 | `CartesianUniverses/NbeSemPi.v` | written | C3's `NbeSemPi.v`, the rules of λ, application, β and η, with the relation at Π read from any derivation |
 | `CartesianUniverses/NbeSemSigmaRel.v` | written | C3's `NbeSemSigma.v`, projections of evaluated terms and pairs, with the relation at Σ read from any derivation |
 | `CartesianUniverses/NbeSemSigma.v` | written | C3's `NbeSemSigma.v`, the rules of pairs, projections, their computation rules and η |
@@ -152,3 +152,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePlam.v` | written | C3's `NbePlam.v`, path abstractions applied at a dimension, paths from their lines and η-expansions |
 | `CartesianUniverses/NbeSemPathLam.v` | written | C3's `NbeSemPathLam.v`, the rules of path abstraction, its congruence, path β and path η |
 | `CartesianUniverses/NbeSemS1.v` | written | C3's `NbeSemS1.v`, the rules of the circle's formation, `base` and `loop`, with `cper` at the circle read through `teq_s1` |
+| `CartesianUniverses/NbeCperStat.v` | written | C3's `NbeReify.v`, `NbePerShift.v` and `NbeSemMotive.v`, reflection, gluing, readback and shifts at `cper`, read from `teq_stat_levels`, and the relation at `bool` at constants |
+| `CartesianUniverses/NbeNeIf.v` | written | C3's `IfReadings.v` and `NbeNeIf.v`, the readings of `if` at a constant and at a neutral scrutinee |
+| `CartesianUniverses/NbeSemIfStage.v` | written | C3's `NbeSemIfStage.v`, the rule of `if` stage by stage, the motive at a named level |
+| `CartesianUniverses/NbeSemIf.v` | written | C3's `NbeSemIf.v`, congruence of `if` and its computation rules |
