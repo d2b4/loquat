@@ -76,3 +76,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem` |
 | `CartesianUniverses/NbePerLevels.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_cumu` and `per_univ_elem_cumu_ge` |
 | `CartesianUniverses/NbePerIrrel.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_right_irrel` |
+| `CartesianUniverses/NbePerUnfold.v` | written | none: written here |

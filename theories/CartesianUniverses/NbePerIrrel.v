@@ -160,17 +160,17 @@ Proof.
     + apply (EB _ _ _ _ Ha), Hf, EA, Ha.
   - (* Σ *)
     irrel_head K Hr2 I.
-    assert (EA0 : releq RA0 RA1) by (eapply IHteq_; [exact Hr | exact H10 | exact H7 | exact HUU]).
+    assert (EA0 : releq RA0 RA1) by (eapply IHteq_; [exact Hr | exact H11 | exact H8 | exact HUU]).
     assert (EB0 : forall a a', RA0 a a' -> releq (RB0 a a') (RB1 a a')).
     { intros a a' Ha. destruct (teq_creg _ _ HU _ _ _ _ _ _ _ H1 _ _ Ha) as [Ca Ca'].
-      eapply H0; [exact Ha | mono | apply H11, EA0, Ha | mono | exact HUU]. }
+      eapply H0; [exact Ha | mono | apply H12, EA0, Ha | mono | exact HUU]. }
     assert (EA : forall xi sigma, releq (RA xi sigma) (RA2 xi sigma))
-      by (intros xi sigma; eapply H3; [mono | apply H12 | mono | exact HUU]).
+      by (intros xi sigma; eapply H3; [mono | apply H13 | mono | exact HUU]).
     assert (EB : forall xi sigma a a', RA xi sigma a a' -> releq (RB xi sigma a a') (RB2 xi sigma a a')).
     { intros xi sigma a a' Ha.
       destruct (teq_creg _ _ HU _ _ _ _ _ _ _ (H2 xi sigma) _ _ Ha) as [Ca Ca'].
-      eapply H5; [exact Ha | mono | apply H13, EA, Ha | mono | exact HUU]. }
-    intros c c'; rewrite (H6 c c'), (H20 c c').
+      eapply H5; [exact Ha | mono | apply H14, EA, Ha | mono | exact HUU]. }
+    intros c c'; rewrite (H7 c c'), (H22 c c').
     split; intros (Cc & Cc' & Ha & Hb & Hn); (split; [exact Cc | split; [exact Cc' | split; [| split]]]).
     + apply EA0, Ha.
     + apply (EB0 _ _ Ha), Hb.

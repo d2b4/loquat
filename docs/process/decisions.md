@@ -19,6 +19,35 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on symmetry at Σ in C4's equality of type closures, found
+  planning part (n3d4b) of [c4-norm.md](../plans/c4-norm.md). The
+  clause at Σ chosen by the entry below on the clause at Σ is anchored
+  at the left closure's family `B`: the reflection at a neutral
+  reading's family is related to the reflection at `B`'s instance.
+  Swapping the closures anchors it at `B'`, so symmetry needs the
+  reflections at `B`'s and `B'`'s instances related, which only
+  reflection, part (n3d7), would give, and reflection needs the PER
+  laws. Options: (a) add to `teq_sigma` a premise that, at every
+  renaming, stage and related first projections `a` and `a'`, the
+  reflections of a neutral term other than `true`, `false`, `base` and
+  `loop` at `B`'s instance at `a` and at `B'`'s at `a'` are related by
+  the family's relation; it names only the indices and reflection, is
+  symmetric itself, and with the PER laws of the family's relation,
+  proved in the same induction as symmetry, carries the clause to the
+  swapped closures; reflection at Σ then has the premise at hand;
+  (b) prove symmetry, the PER laws, reflection and readback in one
+  induction; (c) the entry below's option (b), reflection at Σ as a
+  pair of reflections, which reopens five landed files. Chosen: (a).
+  Why: it is confined to `NbePer.v` and the Σ case of
+  `NbePerIrrel.v`'s irrelevance, and keeps the parts of the plan in
+  their order; (b) merges three parts into one. Untested: that the
+  fundamental lemma can give the premise, by reflection at the family,
+  at every Σ type it relates. Reversing costs `NbePer.v` and the laws
+  on it; it stops being cheap once reflection, part (n3d7), builds on
+  it. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C4's clause at Σ in the inductive relation chosen by
   the entry below on C4's relations, found planning part (n3d2) of
   [c4-norm.md](../plans/c4-norm.md). C3's `cper` at `Σ A B` asks that

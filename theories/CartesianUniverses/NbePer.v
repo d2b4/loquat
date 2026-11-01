@@ -43,7 +43,11 @@
       stated through the indices instead (the decision of 2026-10-31
       on the clause at Σ): the reflection of a neutral term at the
       neutral's family is related by the family's relation to its
-      reflection at [B]'s instance.
+      reflection at [B]'s instance. Moving that clause to the swapped
+      closures, in symmetry, needs the reflections at [B]'s and [B']'s
+      instances related, which [teq_sigma] asks (the decision of
+      2026-10-31 on symmetry at Σ), as reflection is to give (part
+      (n3d7)).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
@@ -206,6 +210,10 @@ Inductive teq_ (l : nat) (U : nat -> crel)
        teq_ l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
          B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta')
          (RB xi sigma a a')) ->
+    (forall xi sigma a a', RA xi sigma a a' -> forall e', nterm e' ->
+       RB xi sigma a a'
+         (creflect B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) e')
+         (creflect B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta') e')) ->
     releq R (fun c c' => creg c /\ creg c' /\ RA0 (cfst c) (cfst c') /\
       RB0 (cfst c) (cfst c') (csnd c) (csnd c') /\
       forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->

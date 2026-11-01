@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4a), are in
+and may split further; the parts landed, (n1) to (n3d4b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -36,13 +36,15 @@ fragment, which has no Kan composition and no Glue types.
     what `t` reads. Split:
     - (n3d4a) irrelevance (`NbePerIrrel.v`), landed: the relation of a
       derivation is determined, up to `releq`, by its left closure;
-    - (n3d4b) symmetry of `teq_`, with the relation of the swapped
-      derivation the converse, moving a left closure off its head
-      to the right;
-    - (n3d4c) transitivity of `teq_`, and the relations symmetric and
-      transitive, given that the relations at the universes below the
-      level are;
-    - (n3d4d) the laws of `teq` at every level, by induction on the
+    - (n3d4b) the premise at Σ (decision of 2026-10-31 on symmetry
+      at Σ) and unfolding (`NbePerUnfold.v`), landed: inversion at an
+      unfolded left closure, and a right closure folded back into a
+      Glue type on its cofibration or a decoding at any left closure;
+    - (n3d4c) symmetry of `teq_`, with the converse relation, and the
+      PER laws of its relations, proved together, given that the
+      relations at the universes below the level are PERs;
+    - (n3d4d) transitivity of `teq_`;
+    - (n3d4e) the laws of `teq` at every level, by induction on the
       level, with `uels`'s;
   - (n3d5) regularity, extensionality in pointwise equal closures,
     and the laws under stages and renamings, after C3's `NbePerExt.v`,
@@ -66,6 +68,9 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
+- Untested, from the decision of 2026-10-31 on symmetry at Σ: that the
+  fundamental lemma can give `teq_sigma`'s premise, by reflection at
+  the family, at every Σ type it relates.
 - Untested, from the decision of 2026-10-22: that gluing needs no
   inversion of type equality at `TEl`. The experiment did not show
   whether codes of Glue types, whose decodings compute only at their
