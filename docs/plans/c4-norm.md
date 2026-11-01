@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -567,8 +567,27 @@ fragment, which has no Kan composition and no Glue types.
         `NbeKanS1Read.v`, `NbeKanS1Coh.v` and `NbeKanS1.v`
         (`NbeKanS1Read.v`, `NbeKanS1Coh.v`, `NbeKanS1.v`), landed, with
         the circle on both sides, as at `bool`;
-      - (n3d8g5) the predicate at Glue types, after C3's (d3f3),
-        split when reached;
+      - (n3d8g5) the predicate at Glue types, after C3's (d3f3).
+        Split (decision of 2026-11-01 on the split of (n3d8g5)), each
+        part split further when reached if C4's relations lengthen it:
+        - (n3d8g5a) a Glue type on its cofibration on the left, and
+          fiber types, after C3's `NbeKanGlueOn.v` and `NbeKanFiber.v`
+          (`NbeKanGlueOn.v`, `NbeKanFiber.v`), landed, with the right
+          side's head along the line not a decoding, and the fiber's
+          parts asked under renamings too, as `ckan_at_sigma` asks;
+        - (n3d8g5b) weak glue and contractions, after C3's
+          `NbeKanWglue.v`, `NbeKanContr.v` and `NbeLineStage.v`;
+        - (n3d8g5c) the weak composition, after C3's `NbeKanWtube.v`,
+          `NbeKanWhcom.v` and `NbeKanWeak.v`;
+        - (n3d8g5d) the premises of the incoherent composition, after
+          C3's `NbeKanGlueUng.v`, `NbeKanIcomPrem.v`,
+          `NbeLineInstance.v`, `NbeKanIcomB.v` and `NbeKanIcomTube.v`;
+        - (n3d8g5e) the incoherent composition, after C3's
+          `NbeKanIcomFib.v`, `NbeKanIcomW.v`, `NbeKanIcomX.v` and
+          `NbeKanIcom.v`;
+        - (n3d8g5f) the aligned composition and the predicate at Glue
+          types, after C3's `NbeKanIcomAlign.v`, `NbeKanAlignTube.v`,
+          `NbeKanAlign.v`, `NbeKanExt.v` and `NbeKanGlue.v`;
       - (n3d8g6) the predicate at the universes and at `TEl`, whose
         compositions evaluate `com_u` and, at a code, the composition
         at its decoding (`vcom_el`, Evaluation.v), new, with the right

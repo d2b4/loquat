@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g5), the Kan
+  predicate at Glue types ([c4-norm.md](../plans/c4-norm.md)). C3's
+  (d3f3) took three parts over twenty-two files, about four thousand
+  lines. Options: C3's three parts, or six parts of two to five files
+  each in C3's order. Chosen the six, (n3d8g5a) a Glue type on its
+  cofibration and fiber types, (n3d8g5b) weak glue and contractions,
+  (n3d8g5c) the weak composition, (n3d8g5d) the premises of the
+  incoherent composition, (n3d8g5e) the incoherent composition and
+  (n3d8g5f) the aligned composition and the predicate, since C4's
+  relations carry levels and clauses under renamings that lengthen
+  C3's files, as (n3d8g3a) grew C3's Σ files by half. Reversing costs
+  merging parts not yet landed. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the level of the families in C4's `ckan_line`, part
   (n3d8g3d) of C4's Norm ([c4-norm.md](../plans/c4-norm.md)). C4's
   `ckan_at` has a level `l`, and its cases at Σ and Π ask the
