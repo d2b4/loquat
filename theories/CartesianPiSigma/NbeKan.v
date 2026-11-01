@@ -17,14 +17,15 @@
     equations read off NbeComRead.v's readings of one composition.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemComPrem, CartesianPiSigma.Typing,
-    CartesianPiSigma.NbeNeIf, CartesianPiSigma.NbeReify,
-    CartesianInterval.Semantics, Stdlib.
+    Dependencies: CartesianPiSigma.NbeSemComPrem,
+    CartesianPiSigma.Typing, CartesianPiSigma.NbeNeIf,
+    CartesianPiSigma.NbeReify, CartesianInterval.Semantics,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics.
+From Loquat.CartesianInterval Require Import Semantics StageCases.
 From Loquat.CartesianPiSigma Require Export NbeSemComPrem.
 From Loquat.CartesianPiSigma Require Import Typing NbeNeIf NbeReify.
 Import ListNotations.

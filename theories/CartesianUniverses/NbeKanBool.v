@@ -28,12 +28,13 @@
     Dependencies: CartesianUniverses.NbeKan, CartesianUniverses.NbeNeIf,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbePerSym,
     CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeShiftLaws,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Semantics, CartesianInterval.Decision,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision.
+From Loquat.CartesianInterval Require Import Semantics Decision StageCases.
 From Loquat.CartesianUniverses Require Export NbeKan.
 From Loquat.CartesianUniverses Require Import NbeNeIf NbeCperStat NbePerSym NbeExtReadings
   NbeShiftLaws.

@@ -14,13 +14,14 @@
     NbeKanS1Coh.v's gluing, so no induction on [cs1] is needed here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanS1Coh, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
+    Dependencies: CartesianCircle.NbeKanS1Coh,
+    CartesianInterval.Semantics, CartesianInterval.Decision,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision.
+From Loquat.CartesianInterval Require Import Semantics Decision StageCases.
 From Loquat.CartesianCircle Require Export NbeKanS1Coh.
 Import ListNotations.
 

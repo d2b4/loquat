@@ -22,12 +22,13 @@
     Dependencies: CartesianUniverses.NbeComStage,
     CartesianUniverses.NbeNeIf, CartesianUniverses.NbeBeta,
     CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeComStage.
 From Loquat.CartesianUniverses Require Import NbeNeIf NbeBeta.
@@ -48,20 +49,6 @@ Hypotheses (G : cereg rho)
 
 Local Notation c := (ceval (com TBool r r' a t b) rho delta).
 Local Notation cb := (ceval b rho delta).
-
-(** A stage reads the direction as trivial, or satisfies the
-    cofibration, or neither. *)
-Lemma stage_cases (D : stage) :
-  dsubst D r = dsubst D r' \/
-  (dsubst D r <> dsubst D r' /\ Semantics.sat D a) \/
-  (dsubst D r <> dsubst D r' /\ ~ Semantics.sat D a).
-Proof.
-  destruct (dim_eqb (dsubst D r) (dsubst D r')) eqn:E; [left; apply dim_eqb_spec, E | right].
-  assert (N : dsubst D r <> dsubst D r') by (intros H; apply dim_eqb_spec in H; congruence).
-  destruct (decide [] (csubst D a)) eqn:Da;
-    [left; split; [exact N | apply InstanceLaws.decide_csubst, Da] |].
-  right; split; [exact N | intros H; apply InstanceLaws.decide_csubst in H; congruence].
-Qed.
 
 Lemma com_at_refl sigma n : dsubst (dcomp sigma delta) r = dsubst (dcomp sigma delta) r' ->
   c (S n) sigma = eval n b (cat rho (S n)) delta sigma.
@@ -119,19 +106,6 @@ Proof.
   - apply seq_sym, dcomp_id_l.
 Qed.
 
-(** The stage of the tube on a face. *)
-Definition face_stage (e : eqn) (sigma : stage) : stage :=
-  dcomp (fun i => dup (face_mgu e) (S i)) sigma.
-
-Lemma face_stage_sat sigma e : In e (faces (csubst (dcomp sigma delta) a)) ->
-  Semantics.sat (dcomp (face_stage e sigma) delta) a.
-Proof.
-  intros He; pose proof (face_mgu_sat_cof _ _ He) as H.
-  apply sat_csubst in H; apply (sat_mono _ dshift) in H.
-  refine (proj1 (sat_ext _ _ _ _) H); intros n; unfold face_stage, dcomp, dup; cbn [dscons].
-  rewrite !dsubst_comp; reflexivity.
-Qed.
-
 Lemma com_face_le n sigma e :
   rle (ctube t rho delta (face_stage e sigma) (dvar 0) n dvar)
     (eval n t (venv dshift (venv sigma (cat rho (S n)))) (dup (dcomp sigma delta))
@@ -178,7 +152,7 @@ Qed.
 Lemma com_rnfs m sigma : rnfs (c m sigma).
 Proof.
   destruct m as [| n]; [left; reflexivity |].
-  destruct (stage_cases (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
+  destruct (stage_cases r r' a (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
   - rewrite com_at_refl by exact Er.
     apply (rnfs_le (cb (S n) sigma)); [unfold ceval; apply eval_le; [lia | apply env_le_refl] |].
     apply (proj1 base_bool).
@@ -214,7 +188,7 @@ Proof.
     pose proof (rnfo_le _ _ _ (base_le _ sigma) (H1 (Nat.max m0 m1) ltac:(lia))) as E1.
     congruence.
   - intros e He.
-    destruct (tube_nf (face_stage e sigma) (dvar 0) (face_stage_sat _ _ He)) as (xe & Hxe).
+    destruct (tube_nf (face_stage e sigma) (dvar 0) (face_stage_sat _ _ _ _ He)) as (xe & Hxe).
     enough (xe = x) by (subst; exact Hxe).
     destruct Hxe as (m1 & H1).
     pose proof (H0 (S (Nat.max m0 m1)) ltac:(lia)) as E0.
@@ -242,7 +216,7 @@ Proof.
     by (destruct (decide _ _) eqn:D; [apply InstanceLaws.decide_csubst in D; contradiction
                                      | reflexivity]).
   destruct (faces_hit _ _ D Hs1) as (e & He & Hse).
-  pose proof (tube_stable (face_stage e sigma) (dvar 0) (dscons y s) x (face_stage_sat _ _ He)
+  pose proof (tube_stable (face_stage e sigma) (dvar 0) (dscons y s) x (face_stage_sat _ _ _ _ He)
     Hx (Hf e He)) as H2.
   apply (evnf_ext (fun m => ctube t rho delta (dcomp (dscons y s) (face_stage e sigma)) y m dvar));
     [| exact H2].
@@ -286,19 +260,19 @@ Proof.
                Semantics.sat (dcomp (dcomp s sigma) delta) a).
   { intros Ha; apply (sat_mono _ s) in Ha; refine (proj1 (sat_ext _ _ _ _) Ha).
     intros i; symmetry; apply Sd. }
-  destruct (stage_cases (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
+  destruct (stage_cases r r' a (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
   - assert (Er' : dsubst (dcomp (dcomp s sigma) delta) r = dsubst (dcomp (dcomp s sigma) delta) r')
       by (rewrite !Ds, Er; reflexivity).
     apply (com_read_refl _ _ Er'), (proj2 base_bool _ s x Hx), (com_read_refl _ _ Er), H.
   - apply (com_read_tube _ _ Er Ea) in H.
     pose proof (tube_stable _ _ s _ Ea Hx H) as H1; rewrite <- Ds in H1.
-    destruct (stage_cases (dcomp (dcomp s sigma) delta)) as [Er' | [(Er' & Ea') | (Er' & Ea')]].
+    destruct (stage_cases r r' a (dcomp (dcomp s sigma) delta)) as [Er' | [(Er' & Ea') | (Er' & Ea')]].
     + apply (com_read_refl _ _ Er'), (tube_base _ _ (Ss Ea)); rewrite Er'; exact H1.
     + apply (com_read_tube _ _ Er' Ea'), H1.
     + exfalso; exact (Ea' (Ss Ea)).
   - destruct (com_stuck_canon _ _ Er Ea Hx H) as (Hbx & Hfx).
     pose proof (com_stuck_hit _ _ Ea Hx Hfx) as Hit.
-    destruct (stage_cases (dcomp (dcomp s sigma) delta)) as [Er' | [(Er' & Ea') | (Er' & Ea')]].
+    destruct (stage_cases r r' a (dcomp (dcomp s sigma) delta)) as [Er' | [(Er' & Ea') | (Er' & Ea')]].
     + apply (com_read_refl _ _ Er'), (proj2 base_bool _ s x Hx Hbx).
     + apply (com_read_tube _ _ Er' Ea'), Hit, Ea'.
     + apply (com_stuck_back _ _ Er' Ea' Hx (proj2 base_bool _ s x Hx Hbx)).
@@ -308,7 +282,7 @@ Proof.
       * intros n; apply rnfo_rrel, ctube_seq; [exact G | | apply seq_refl].
         apply (dcomp_assoc_seq _ _ _ _ (seq_refl _)).
       * apply Hit.
-        refine (proj1 (sat_ext _ _ _ _) (face_stage_sat (dcomp s sigma) e He)); intros i.
+        refine (proj1 (sat_ext _ _ _ _) (face_stage_sat a delta (dcomp s sigma) e He)); intros i.
         apply (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_assoc_seq _ _ _ _ (seq_refl _)))
                  (seq_refl delta)).
 Qed.

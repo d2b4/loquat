@@ -16,11 +16,12 @@
     Dependencies: CartesianCircle.NbeFillS1, CartesianCircle.NbeKanS1,
     CartesianCircle.NbeS1Agree, CartesianCircle.NbeS1Order,
     CartesianCircle.NbeKanFill, CartesianCircle.Induction,
-    CartesianInterval.Semantics.
+    CartesianInterval.Semantics, CartesianInterval.StageCases.
 
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Semantics.
+From Loquat.CartesianInterval Require Import StageCases.
 From Loquat.CartesianCircle Require Export NbeFillS1.
 From Loquat.CartesianCircle Require Import NbeKanS1 NbeS1Agree NbeS1Order NbeKanFill Induction.
 

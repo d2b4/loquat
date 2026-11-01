@@ -23,12 +23,13 @@
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSemPath,
     CartesianUniverses.NbeSemMotive, CartesianUniverses.SubstLaws,
     CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeSemComPrem.
 From Loquat.CartesianUniverses Require Import NbeCperStat NbeSemPath NbeSemMotive SubstLaws.

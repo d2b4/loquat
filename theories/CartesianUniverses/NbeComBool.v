@@ -18,14 +18,15 @@
     faces (NbeComStage.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComRead, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbePerSym,
-    CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
+    Dependencies: CartesianUniverses.NbeComRead,
+    CartesianUniverses.NbeCtx, CartesianUniverses.NbeCperStat,
+    CartesianUniverses.NbePerSym, CartesianInterval.Faces,
+    CartesianInterval.Semantics, CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianUniverses Require Export NbeComRead.
 From Loquat.CartesianUniverses Require Import NbeCtx NbeCperStat NbePerSym.
 Import ListNotations.

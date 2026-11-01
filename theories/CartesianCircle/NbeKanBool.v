@@ -15,12 +15,12 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeKan, CartesianCircle.NbeNeIf,
     CartesianCircle.NbeReify, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision.
+From Loquat.CartesianInterval Require Import Semantics Decision StageCases.
 From Loquat.CartesianCircle Require Export NbeKan.
 From Loquat.CartesianCircle Require Import NbeNeIf NbeReify.
 Import ListNotations.

@@ -13,12 +13,13 @@
 
     System: CartesianPiSigma. Layer: algorithms.
     Dependencies: CartesianPiSigma.NbeComRead, CartesianPiSigma.NbeCtx,
-    CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
+    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianPiSigma Require Export NbeComRead.
 From Loquat.CartesianPiSigma Require Import NbeCtx.
 Import ListNotations.

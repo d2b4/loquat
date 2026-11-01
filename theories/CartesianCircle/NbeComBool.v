@@ -15,12 +15,13 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeComRead, CartesianCircle.NbeCtx,
-    CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
+    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianCircle Require Export NbeComRead.
 From Loquat.CartesianCircle Require Import NbeCtx.
 Import ListNotations.

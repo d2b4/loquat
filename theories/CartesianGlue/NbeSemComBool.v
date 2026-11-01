@@ -15,16 +15,16 @@
     take [com_coh]; the fundamental lemma carries them from [T_com].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemComPrem,
-    CartesianGlue.NbeSemPath, CartesianGlue.NbeSemMotive,
-    CartesianGlue.SubstLaws, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue.NbeSemComPrem, CartesianGlue.NbeSemPath,
+    CartesianGlue.NbeSemMotive, CartesianGlue.SubstLaws,
+    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianGlue Require Export NbeSemComPrem.
 From Loquat.CartesianGlue Require Import NbeSemPath NbeSemMotive SubstLaws.
