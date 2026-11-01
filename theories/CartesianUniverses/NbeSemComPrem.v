@@ -13,7 +13,8 @@
     relations and semantic judgments. Departures: C4's [cper] at
     [bool] depends on its environment and stage, so [cper_bool_move]
     asks the environment regular and reads [cper] through
-    [cper_bool_iff] (NbeCperStat.v), and [com_self] moves the tubes
+    [cper_bool_iff] (NbeCperStat.v), from [bool_rel_move], its form at
+    [bool_rel], and [com_self] moves the tubes
     from their shifted environments by it; related substitutions are
     shifted by NbeSemDsubst.v's [csem_shift], which asks the context
     valid, so the premises take it ([HG]). C3's file follows C2's and
@@ -46,16 +47,20 @@ Import ListNotations.
 
 (** A regular computation that reads only normal forms, and at each
     stage those of one related at [bool], is related in its place. *)
-Lemma cper_bool_move rho delta c d c' : cereg rho -> creg d -> (forall m sigma, rnfs (d m sigma)) ->
-  (forall sigma x, cnf c sigma x <-> cnf d sigma x) ->
-  cper TBool rho delta c c' -> cper TBool rho delta d c'.
+Lemma bool_rel_move c d c' : creg d -> (forall m sigma, rnfs (d m sigma)) ->
+  (forall sigma x, cnf c sigma x <-> cnf d sigma x) -> bool_rel c c' -> bool_rel d c'.
 Proof.
-  intros G Rd Bd E; rewrite !(cper_bool_iff _ _ _ _ G); intros (_ & Rc' & Bc & Bc' & N).
+  intros Rd Bd E (_ & Rc' & Bc & Bc' & N).
   split; [exact Rd | split; [exact Rc' | split; [| split; [exact Bc' |]]]].
   - apply (cbool_same d c); [| exact Bd | exact Bc].
     intros sigma; destruct (N sigma) as (x & H & _); exists x; split; [apply E, H | exact H].
   - intros sigma; destruct (N sigma) as (x & H & H'); exists x; split; [apply E, H | exact H'].
 Qed.
+
+Lemma cper_bool_move rho delta c d c' : cereg rho -> creg d -> (forall m sigma, rnfs (d m sigma)) ->
+  (forall sigma x, cnf c sigma x <-> cnf d sigma x) ->
+  cper TBool rho delta c c' -> cper TBool rho delta d c'.
+Proof. intros G Rd Bd E; rewrite !(cper_bool_iff _ _ _ _ G); apply bool_rel_move; assumption. Qed.
 
 Lemma cnf_const x rho delta sigma : x = ttrue \/ x = tfalse -> cnf (ceval x rho delta) sigma x.
 Proof. intros Hx; exists 1; intros [| m] Hm; [lia |]; destruct Hx as [-> | ->]; reflexivity. Qed.

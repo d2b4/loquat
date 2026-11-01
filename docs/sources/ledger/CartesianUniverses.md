@@ -188,6 +188,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeComBool.v` | written | C3's `NbeComBool.v` |
 | `CartesianUniverses/NbeSemComPrem.v` | written | C3's `NbeSemComPrem.v` |
 | `CartesianUniverses/NbeSemComBool.v` | written | C3's `NbeSemComBool.v` |
+| `CartesianUniverses/NbeKan.v` | written | C3's `NbeKan.v` |
+| `CartesianUniverses/NbeKanBool.v` | written | C3's `NbeKanBool.v` |
+| `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/LiftOrder.v` | written | C4's `FuelOrder.v`, whose order it extends at the types of reflected neutrals, and `ty_lift` and `rlift` (`Domain.v`); C3 has no universes |
 | `CartesianUniverses/LiftFuel.v` | written | C4's `Fuel.v`, whose `fuel_mono` it restates in the order of `LiftOrder.v`, with fuel `2n` on the right for the lifts of codes; C3 has no universes |
 | `CartesianUniverses/LiftReadback.v` | written | C4's `readback_code` (`Evaluation.v`), `nflift` and `pushlift` (`Domain.v`) and `LiftFuel.v`, after `readback_code`'s clauses in C4's `fuel_mono` (`Fuel.v`); C3 has no universes |

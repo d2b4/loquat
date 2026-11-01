@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), and (n3d8g1), are in
+(n3d8e), and (n3d8g1) and (n3d8g2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -531,10 +531,14 @@ fragment, which has no Kan composition and no Glue types.
         and `false`, after C3's files of those names
         (`NbeComStage.v`, `NbeComRead.v`, `NbeComBool.v`,
         `NbeSemComPrem.v`, `NbeSemComBool.v`), landed;
-      - (n3d8g2) the Kan predicate, with the level at which it reads
-        its line decided when reached, and its cases at `bool` and at
-        fillers, after C3's `NbeKan.v`, `NbeKanBool.v` and
-        `NbeKanFill.v`;
+      - (n3d8g2) the Kan predicate, at a level, its Glue right sides,
+        its case with `bool` on both sides, and fillers, after C3's
+        `NbeKan.v`, `NbeKanBool.v` and `NbeKanFill.v` (`NbeKan.v`,
+        `NbeKanBool.v`, `NbeKanFill.v`), landed; by the decision of
+        2026-11-01 on the Kan predicate's level and right sides, the
+        cases at each type former take right sides at the same head,
+        and right sides that unfold to the head, decodings of codes
+        and Glue types on their cofibration, go with (n3d8g6);
       - (n3d8g3) the predicate at Σ, Π, paths and lines, after C3's
         `NbeKanSigmaLaws.v` to `NbeKanLinePi.v`, split when reached;
       - (n3d8g4) the predicate at the circle, after C3's
@@ -543,8 +547,9 @@ fragment, which has no Kan composition and no Glue types.
         split when reached;
       - (n3d8g6) the predicate at the universes and at `TEl`, whose
         compositions evaluate `com_u` and, at a code, the composition
-        at its decoding (`vcom_el`, Evaluation.v), new, split when
-        reached;
+        at its decoding (`vcom_el`, Evaluation.v), new, with the right
+        sides that unfold to a head, as C3's `ckan_bool` finds them,
+        split when reached;
       - (n3d8g7) the predicate at every valid line and the semantic
         rules of composition, after C3's (d3f4), split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and

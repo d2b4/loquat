@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the Kan predicate's level and right sides in C4's Norm
+  part (n3d8g2) ([c4-norm.md](../plans/c4-norm.md)). C4's `cteq` has
+  a level, and its right sides unfold not only Glue types on their
+  cofibration, as C3's, but decodings of codes, whose composition is
+  the composition at the decoding of transported tube and base
+  (`vcom_el`). Options for the level: a parameter of `ckan_at`, at
+  which the lines are equal, with `ckan` asking every level; or a
+  level chosen at each point of the line. Chosen the parameter, as
+  `csem_ty_eq` chooses its level before the stages. Options for the
+  right sides: each case finds its right side by induction, as C3's
+  `ckan_bool`, which at `TEl` needs the composition at a decoding
+  before any case lands; or the cases at each type former take right
+  sides at the same head, and the right sides that unfold, at `TEl`
+  and at Glue types on their cofibration, are reduced to those once,
+  with the predicate at `TEl` in (n3d8g6). Chosen the second, which
+  lands the cases in C3's order and keeps the new content in one
+  part. Reversing costs restating the cases landed by then with a
+  right-side induction; it stays cheap until (n3d8g3) lands.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g), composition and
   the Kan predicate ([c4-norm.md](../plans/c4-norm.md)). Options:
   C3's split of its (d3f), with C4's compositions at the universes
