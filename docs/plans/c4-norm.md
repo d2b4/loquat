@@ -8,7 +8,7 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
-(n3d8b), are in
+(n3d8b), and (n3d8c) are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -349,7 +349,10 @@ fragment, which has no Kan composition and no Glue types.
       related substitutions, as McTT's `rel_exp_under_ctx`; their
       rules of equivalence, conversion and cumulativity, the rule of
       variables, and completeness from semantic equality, after C3's
-      `NbeSemJudg.v` and `NbeSemVar.v`;
+      `NbeSemJudg.v` and `NbeSemVar.v` (`NbeSemJudg.v`,
+      `NbeSemComplete.v`), landed, the level chosen before the stages
+      (decision of 2026-11-01 on where C4's semantic judgments choose
+      their level), so cumulativity is the choice of a larger level;
     - (n3d8d) the rules of formation, `bool`, the circle, Π, Σ, paths,
       `if` and splits, after C3's (d3e1) and (d3e2), a family related
       at its judgment's level at every argument;

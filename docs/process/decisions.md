@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where C4's semantic judgments choose their level, in
+  C4's Norm part (n3d8c) ([c4-norm.md](../plans/c4-norm.md)). The plan
+  asks a level chosen before the related substitutions, as McTT's
+  `rel_exp_under_ctx`; C4's judgments also quantify over the stages
+  that satisfy their hypotheses. Options: a level at each stage, after
+  it, as validity for related substitutions (`csctx`, NbeSubst.v)
+  chooses its levels; or one level before the stages. Chosen: one
+  level before the stages (`csem_ty_eq` in `NbeSemJudg.v`), since
+  `teq_pi` asks one level for the domain at every shifted stage, which
+  levels chosen stage by stage need not bound; a first draft at each
+  stage was dropped for this reason before it landed. So a valid
+  context (`csem_ctx`) is a fixpoint choosing each type's level before
+  the stages, as McTT's `per_ctx_env`, and gives `csctx` at each stage
+  that satisfies its hypotheses (`csem_ctx_csctx`). Terms are related
+  by `cper`, at no level, and cumulativity is the choice of a larger
+  level (`cteq_cumu`), with no rule of its own. Reversing costs
+  restating the judgments' proofs; it stops being cheap once (n3d8d)'s
+  rules build on the judgments. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8b), related
   substitutions ([c4-norm.md](../plans/c4-norm.md)). C3's `NbeSubst.v`
   has two halves: the relation, validity and their laws, which need
