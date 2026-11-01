@@ -1212,6 +1212,14 @@ Print Assumptions Loquat.CartesianCircle.Decision.ty_eq_dec.
 Print Assumptions Loquat.CartesianCircle.Decision.tm_eq_dec_cof.
 Print Assumptions Loquat.CartesianCircle.Decision.ty_eq_dec_cof.
 
+From Loquat.CartesianCircle Require CheckerDecision.
+
+Print Assumptions Loquat.CartesianCircle.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianCircle.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianCircle.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianCircle.CheckerDecision.infer_dec.
+Print Assumptions Loquat.CartesianCircle.CheckerDecision.typable_dec.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

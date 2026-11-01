@@ -556,6 +556,7 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     `CheckerGlue.v`) unchanged, and the circle's formation, `base`,
     `loop` and `s1ind` (`CheckerS1.v`), landed;
   - (d8c) the recursion over the fragment and the decision of typing
-    (C2's `Checker.v`, `CheckerDecision.v`);
+    (C2's `Checker.v`, `CheckerDecision.v`), with `base`, `loop` and
+    `s1ind` in the fragment, landed;
   - (d8d) the certificate on given domains (C2's
     `Certificates/DecGlue.v`), the last part.

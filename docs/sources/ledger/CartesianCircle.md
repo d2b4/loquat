@@ -342,3 +342,5 @@ published version). No code is adapted.
 | `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
 | `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
 | `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with an example at the circle |
