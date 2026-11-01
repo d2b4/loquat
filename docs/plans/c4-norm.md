@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -576,7 +576,14 @@ fragment, which has no Kan composition and no Glue types.
           side's head along the line not a decoding, and the fiber's
           parts asked under renamings too, as `ckan_at_sigma` asks;
         - (n3d8g5b) weak glue and contractions, after C3's
-          `NbeKanWglue.v`, `NbeKanContr.v` and `NbeLineStage.v`;
+          `NbeKanWglue.v`, `NbeKanContr.v` and `NbeLineStage.v`. Split
+          (decision of 2026-11-01 on the split of (n3d8g5b)):
+          - (n3d8g5b1) weak glue, after C3's `NbeKanWglue.v`
+            (`NbeKanWglue.v`), landed, with the Glue closure equal to
+            itself asked where C3 asks its `T`, since C4's relation at
+            a Glue type is read from a derivation of the type;
+          - (n3d8g5b2) contractions, after C3's `NbeKanContr.v` and
+            `NbeLineStage.v`;
         - (n3d8g5c) the weak composition, after C3's `NbeKanWtube.v`,
           `NbeKanWhcom.v` and `NbeKanWeak.v`;
         - (n3d8g5d) the premises of the incoherent composition, after

@@ -215,6 +215,14 @@ repository also goes into its standards.
   the `ex_intro`s to infer, and `pose proof` of it fails with "Cannot
   infer this placeholder of type crel -> Prop". Keep the hypothesis
   and destruct a copy: `pose proof P as (l & R & D & _)`.
+- 2026-11-01, in C4's `NbeKanWglue.v`. `apply (L ...) in H` with an
+  iff `L` whose two sides both unify with `H`'s type may take the
+  backward direction: with C4's `cper_dshift B E D r c c'`, which
+  reads `cper (ty_dshift B) … <-> cper B …`, a hypothesis at
+  `ty_dshift (ty_ren S B)` became one at `ty_dshift (ty_dshift …)`,
+  and a dimension left as `_` could not be inferred. Name the
+  direction and the type: `apply (proj1 (cper_dshift (ty_ren S B) _ D
+  r c c' G)) in H`.
 
 ## Exports and shadowing
 
