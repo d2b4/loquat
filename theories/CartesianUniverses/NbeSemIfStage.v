@@ -101,7 +101,7 @@ Proof.
   apply (cmot_scons _ _ _ _ _ _ HCl _ _ _ _ _ _ _ Hs1 G1 G1 E1l).
   apply (cper_sym _ _ _ _ _ G1).
   apply cper_bool_const; [exact Ht | exact G1 | apply creg_eval, G1 | exact Bu |].
-  intros s; apply (cnf_comp_eq _ _ _ _ Eb), (St sigma s t Ht Hc).
+  intros s; apply (cnf_ext _ _ _ _ Eb), (St sigma s t Ht Hc).
 Qed.
 
 (** Where both scrutinees read [true] (or [false]) from the stage [σ]

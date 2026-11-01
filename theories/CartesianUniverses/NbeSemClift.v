@@ -27,9 +27,6 @@ Import ListNotations.
 
 (** * The readback of a lift *)
 
-Lemma rd_ren_rlift xi a : rd_ren xi (rlift a) = rlift (rd_ren xi a).
-Proof. destruct a; reflexivity. Qed.
-
 (** The environment of a regular computation grows with the fuel. *)
 Lemma env_lle_cat rho m m' : cereg rho -> m <= m' -> env_lle (cat rho m) (cat rho m').
 Proof. intros G H k s; apply rle_rlle, (cereg_mono _ G k _ _ H). Qed.
@@ -55,7 +52,7 @@ Proof.
   - intros s; unfold v'.
     change (req (rd_ren xi (rlift (eval (2 * m) t (cat rho (S (2 * m))) delta (dcomp s sigma))))
                 (rlift (rd_ren xi (eval (2 * m) t (cat rho (S (2 * m))) delta (dcomp s sigma))))).
-    rewrite rd_ren_rlift; apply req_refl.
+    rewrite rd_ren_lift; apply req_refl.
 Qed.
 
 (** * The relation at a universe *)

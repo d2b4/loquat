@@ -737,14 +737,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Two lemmas of C4 restate, with the same statement, a lemma C4
-  already has in scope: `NbeSemClift.v`'s `rd_ren_rlift` is
-  `RenLaws.v`'s `rd_ren_lift` (renaming commutes with `rlift`), and
-  `NbeNeIf.v`'s `cnf_comp_eq` is `NbeExtReadings.v`'s `cnf_ext` (a
-  normal reading moves along `comp_eq`). Fixing it states each once.
-  What builds on them: `rd_ren_rlift` has one use, in `NbeSemClift.v`'s
-  `urb_clift`; `cnf_comp_eq` has two, in `NbeNeIf.v` and C4's
-  `NbeSemIfStage.v`. C2's, C2-Plain's and C3's `cnf_comp_eq` have no
-  `cnf_ext` beside them, so no other system has the defect. Fix (one
-  batch): delete both restatements and use `rd_ren_lift` and
-  `cnf_ext` at their uses (no header names either).

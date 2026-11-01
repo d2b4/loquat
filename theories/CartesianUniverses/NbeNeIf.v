@@ -8,7 +8,8 @@
 
     Source: Written here, following C3's IfReadings.v and NbeNeIf.v
     (CartesianCircle), their lemmas named above, unchanged but for
-    C4's reflection and relations. C3's files follow Abel,
+    C4's reflection and relations, and for C3's [cnf_comp_eq], which
+    is NbeExtReadings.v's [cnf_ext] here. C3's files follow Abel,
     Normalization by Evaluation: Dependent Types and Impredicativity,
     habilitation thesis, LMU München, §4.5 (p. 47), through C2's and
     C1c's, whose reflection reads an eliminated neutral as the neutral
@@ -136,9 +137,6 @@ Qed.
 
 (** The same at a stage, for a stable scrutinee that reads the
     constant there. *)
-Lemma cnf_comp_eq c d sigma t : comp_eq c d -> cnf c sigma t -> cnf d sigma t.
-Proof. intros E (m & H); exists m; intros m' Hm; eapply rnfo_le; [apply (proj1 (E m' sigma)) | auto]. Qed.
-
 Lemma cper_if_shift_branch A rhoA deltaA C u v1 v2 rho delta sigma t v :
   cereg rhoA -> cereg rho ->
   t = ttrue /\ v = v1 \/ t = tfalse /\ v = v2 ->
@@ -155,7 +153,7 @@ Proof.
     by (intros x; apply creg_shift, creg_eval, G).
   apply (cper_ext _ _ _ _ _ _ _ GA (comp_eq_sym _ _ (E _)) (comp_eq_sym _ _ (E _)) (Rs _) (Rs _)).
   apply (cper_if_branch _ _ _ _ _ _ _ _ _ t _ GA Gs Hv).
-  - intros s; apply (cnf_comp_eq _ _ _ _ (E u)), (St sigma s t Ht Hb).
+  - intros s; apply (cnf_ext _ _ _ _ (E u)), (St sigma s t Ht Hb).
   - exact (cper_ext _ _ _ _ _ _ _ GA (E _) (E _) (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) Hd).
 Qed.
 
