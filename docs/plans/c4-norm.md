@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c3b), are in
+and may split further; the parts landed, (n1) to (n3d7b3c3c1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -204,8 +204,16 @@ fragment, which has no Kan composition and no Glue types.
               readings that are neutral pairs (`NbeNePair.v`), landed;
             - (n3d7b3c3b) readback, definedness and type readback at
               Σ (`NbeRbSigma.v`), landed;
-            - (n3d7b3c3c) reflection and gluing at Σ, the neutral-pair
-              clause of `teq_sigma` read from a neutral's closure;
+            - (n3d7b3c3c) reflection and gluing at Σ. Split
+              (decision of 2026-11-01 on the split of (n3d7b3c3c)):
+              - (n3d7b3c3c1) reflection at Σ, with the neutral-pair
+                clause of `teq_sigma` read from a neutral's closure or
+                a related computation's clause (`NbeSigmaRel.v`,
+                `NbeSigmaClause.v`, `NbeReflectSigma.v`), landed;
+              - (n3d7b3c3c2) gluing at Σ, after C3's `cglue_sigma`,
+                telling a neutral pair from other readings at a fuel
+                where the first projection is defined (`rsig`,
+                `rle_snd_nsig` in `NbeNePair.v`);
           - (n3d7b3c4) path applications of neutral readings and the
             cases at path types, after C3's `NbeNePath.v` and
             `NbeGluePath.v`;
@@ -231,6 +239,11 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
+- From the decision of 2026-11-01 on the split of (n3d7b3c3c):
+  reflection at Σ (`crefl_sigma`) asks the relation at the universes
+  to respect cofinality (`U_cof`), and reflection at the family under
+  every renaming and stage, so (n3d7b3d)'s induction carries both, the
+  first from `uels_cof` (`NbeCofLevels.v`).
 - From the decision of 2026-10-31 on the law under renamings: the
   fundamental lemma at a universe must relate the decodings of codes
   under every renaming of their environments, as `univ_rel` now asks;

@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c3c), reflection and
+  gluing at Σ ([c4-norm.md](../plans/c4-norm.md)). Options: one
+  batch, as Π's were in `NbeReflectPi.v`; or two, reflection first.
+  Chosen: two, since reflection alone reads `teq_sigma`'s
+  neutral-pair clause two ways, from a derivation to a neutral's
+  closure and from a related computation's clause, which took three
+  files of moderate size, and gluing adds C3's case analysis on the
+  readings at a fuel where the first projection is defined. The
+  clause asks reflection at the family under every renaming and stage,
+  and moves a neutral's environment to a cofinal one by `teq_cof`, so
+  `crefl_sigma` takes those premises and the relation at the
+  universes is asked to respect cofinality (`U_cof`), as `teq_cof`
+  asks. Reversing costs the order of one batch. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c3), projections of
   neutral readings and the cases at Σ
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or three,
