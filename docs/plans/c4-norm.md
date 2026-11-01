@@ -40,12 +40,12 @@ fragment, which has no Kan composition and no Glue types.
   normal form of `NormalForms.v`, and under hypotheses a normal tree,
   as C2's `NormalTrees.v`.
 
-C4's Dec then follows as C2's does. Each part restates C2's files of
-the same part with the circle as C3's Dec restates them
-(`git show 951fa66:docs/plans/c3-dec.md` keeps that plan), so each
-starts once C3's part of the same number has landed (decision of
-2026-10-23 on the order): (n3b) after C3's (d1), (n3c) after its (d2), (n3d) after its (d3) and (d4), and
-(n4) after its (d6).
+C4's Dec then follows as C2's does. With C3's Dec complete for plain
+terms (its last part, (d8d), in `3df2209`), the parts left take their
+content from C3's (d3) to (d6) where C4's relations allow
+(`git show 951fa66:docs/plans/c3-dec.md` keeps C3's plan); they wait
+on no part of C3, and by the decision of 2026-10-31 on C4's relations
+the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
@@ -57,6 +57,6 @@ starts once C3's part of the same number has landed (decision of
   have no Glue type (decision of 2026-10-23 on plain terms); (n4),
   restating C2's (d6), meets the same `if` motives. The experiment on
   lifting plainness (map, "Experiments") ended 2026-10-31 without
-  planning the lift, and C3's Dec continues for plain terms
+  planning the lift, and C3's Dec is present for plain terms
   (decisions.md, 2026-10-31), so (n4) is stated for plain terms too,
   and says what plainness means for codes of Glue types under `TEl`.

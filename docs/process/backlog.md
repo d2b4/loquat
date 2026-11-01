@@ -157,8 +157,7 @@ the work it names lands or its question is answered. Not here:
   as two parameterized definitions (consistency, canonicity), and Norm
   as "closed terms halt" and "equal to a normal form", with named
   variants.
-- 2026-10-22: C4's Norm, parts (n3d2) to (n4) left, each after the part
-  of C3's Dec it restates (decision of 2026-10-23 on the order): plan in
+- 2026-10-22: C4's Norm, parts (n3d2) to (n4) left: plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
   that date), sized, with parts (s1) to (s4) not started: plan in
@@ -176,5 +175,5 @@ the work it names lands or its question is answered. Not here:
   relating terms to normal forms with systems of types, and the
   decision over them) and then the clause of `com` at Glue types; a
   failure of either sends the question to option (d). Not planned;
-  C3's Dec proceeds for plain terms meanwhile (decisions.md,
+  C3's Dec is present for plain terms meanwhile (decisions.md,
   2026-10-31).
