@@ -19,6 +19,39 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6), the Kan predicate
+  at the universes and at `TEl` ([c4-norm.md](../plans/c4-norm.md)).
+  Found when reached: at a code, composition at `TEl c` is the
+  composition at the code's decoding with each term variable
+  substituted by `papp (var k) (dvar 0)`, under an environment of the
+  code's values read as paths (`vcom_el`, Evaluation.v). Relating it
+  to the decoding under the code's own environment needs a law of
+  evaluation under that substitution, which no C4 file states:
+  `EvalRen.v` and `EvalSimilar.v` cover renamings and substitutions of
+  dimensions, and similarity relates closures only up to those. And
+  composition at `TU j` evaluates `com_u`, a code of a Glue type whose
+  equivalence is `coe_is_equiv`, so relating two of them relates two
+  values of that term. Options: one part per head, `TEl` then `TU`;
+  or (n3d8g6a) composition at a decoding read stage by stage (base,
+  tube, and the composition at a code's decoding), (n3d8g6b) the law
+  of evaluation under the substitution of term variables by paths
+  applied to a dimension, up to the fuel and a similarity of closures
+  extended by that substitution, (n3d8g6c) the predicate with a
+  decoding of a code on either side, reduced to its decoding's,
+  (n3d8g6d) neutral codes along the line, (n3d8g6e) the universes.
+  Chosen the second: (n3d8g6a) is needed by any route that keeps
+  `vcom_el`, and (n3d8g6b) is the part whose outcome could change the
+  plan (if the law does not hold up to an extended similarity,
+  `vcom_el` is restated as a composition at a type closure, without
+  the substitution), so it comes before the parts that restate C3.
+  When (n3d8g6e) is reached, it is checked whether relating the values
+  of `coe_is_equiv` needs the semantic rules of (n3d8g7) first, in
+  which case (n3d8g6e) moves after them. Reversing costs reordering
+  parts not yet landed; it stops being cheap once (n3d8g6c) lands.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g5f), the aligned
   composition and the predicate at Glue types
   ([c4-norm.md](../plans/c4-norm.md)). Options: one part for C3's

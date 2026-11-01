@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -643,8 +643,24 @@ fragment, which has no Kan composition and no Glue types.
       - (n3d8g6) the predicate at the universes and at `TEl`, whose
         compositions evaluate `com_u` and, at a code, the composition
         at its decoding (`vcom_el`, Evaluation.v), new, with the right
-        sides that unfold to a head, as C3's `ckan_bool` finds them,
-        split when reached;
+        sides that unfold to a head, as C3's `ckan_bool` finds them.
+        Split (decision of 2026-11-01 on the split of (n3d8g6)):
+        - (n3d8g6a) composition at a decoding read stage by stage:
+          its base, its tube, and at a code the composition at its
+          decoding (`NbeComEl.v`), landed;
+        - (n3d8g6b) the law of evaluation under the substitution of
+          term variables by paths applied to a dimension, which
+          `vcom_el` applies to a decoding, up to the fuel and a
+          similarity of closures extended by that substitution, new;
+          if it fails, `vcom_el` is restated as a composition at a
+          type closure;
+        - (n3d8g6c) the predicate with a decoding of a code on either
+          side, reduced to its decoding's;
+        - (n3d8g6d) neutral codes along the line, whose compositions
+          are neutral;
+        - (n3d8g6e) the universes, whose compositions relate two
+          values of `coe_is_equiv`; if that needs the semantic rules
+          of (n3d8g7), it moves after them;
       - (n3d8g7) the predicate at every valid line and the semantic
         rules of composition, after C3's (d3f4), split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
