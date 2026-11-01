@@ -1,5 +1,5 @@
 (** The laws of the levels of C4's completeness model (NbePer.v): the
-    relation [uels l j] at the universe [TU j] is [univ_rel (teq j)]
+    relation [uels l j] at the universe [TU j] is [urel j (teq j)]
     for [j] below [l], and empty from [l] on; the equality of type
     closures [teq_] is monotone in its level and in the relations at
     the universes below it, so that [teq] is cumulative. Part (n3d3)
@@ -32,8 +32,8 @@ Proof. intros H H' c c'; rewrite (H c c'); apply H'. Qed.
 (** * The relations at the universes *)
 
 (** Below the level, the relation at [TU j] relates codes whose
-    decodings are equal at the level [j]. *)
-Lemma uels_lt l j : j < l -> releq (uels l j) (univ_rel (teq j)).
+    decodings are equal at the level [j], and that read back alike. *)
+Lemma uels_lt l j : j < l -> releq (uels l j) (urel j (teq j)).
 Proof.
   induction l as [|l IH]; intros Hj; [lia |]; cbn.
   destruct (Nat.eqb_spec j l) as [-> | Hne]; [apply releq_refl |].
@@ -92,10 +92,10 @@ Proof. apply teq_cumu; lia. Qed.
 (** The universe [TU 0], a type at the level [1], is one at every
     higher level, with the same relation. *)
 Example teq_univ_0_cumu l rho delta rho' delta' :
-  1 <= l -> teq l (TU 0) rho delta (TU 0) rho' delta' (univ_rel (teq 0)).
+  1 <= l -> teq l (TU 0) rho delta (TU 0) rho' delta' (urel 0 (teq 0)).
 Proof. intros Hl; apply (teq_cumu 1); [assumption | apply teq_univ_0]. Qed.
 
 (** At the level [2], the relation at [TU 1] relates codes whose
-    decodings are equal at the level [1]. *)
-Example uels_2_1 : releq (uels 2 1) (univ_rel (teq 1)).
+    decodings are equal at the level [1], and that read back alike. *)
+Example uels_2_1 : releq (uels 2 1) (urel 1 (teq 1)).
 Proof. apply uels_lt; lia. Qed.

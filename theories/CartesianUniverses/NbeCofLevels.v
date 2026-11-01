@@ -52,6 +52,16 @@ Proof.
       | apply ceenv_refl | exact S'].
 Qed.
 
+(** Codes that read back alike as well, since a computation below a
+    regular one reads back as it does. *)
+Lemma urel_cof : ccofx (urel l (teq l)).
+Proof.
+  intros c c' d d' (H & B) Ec Ec' Rd Rd'; split; [exact (univ_rel_cof _ _ _ _ H Ec Ec' Rd Rd') |].
+  intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
+    [exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd) (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec))) Ht)
+    | exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd') (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec'))) Ht')].
+Qed.
+
 End Univ.
 
 (** * At every level *)
@@ -60,7 +70,7 @@ Theorem uels_cof l j : j < l -> ccofx (uels l j).
 Proof.
   revert j; induction l as [| l IH]; intros j Hj; [lia |].
   cbn [uels]; destruct (Nat.eqb_spec j l) as [-> | Hne].
-  - apply univ_rel_cof; intros i Hi; apply IH, Hi.
+  - apply urel_cof; intros i Hi; apply IH, Hi.
   - apply IH; lia.
 Qed.
 

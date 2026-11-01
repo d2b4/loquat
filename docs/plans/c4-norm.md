@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b1), are in
+and may split further; the parts landed, (n1) to (n3d7b2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -152,7 +152,10 @@ fragment, which has no Kan composition and no Glue types.
         `NbeSimLevels.v`; (ii) a relation of codes, apart from `teq_`,
         that compares a Glue code's base and part wherever its
         cofibration holds; (iii) a rule equating such a code with its
-        part, a change to C4's syntax and present cells, the owner's;
+        part, a change to C4's syntax and present cells, the owner's.
+        Option (i) chosen (decision of 2026-10-31 on the relation at
+        the universes): `urel`, `univ_rel` with `urb_rel`, in
+        `NbePer.v`, with its laws where `uels`' are, landed;
       - (n3d7b3) the statements at a derivation of `teq_`, with
         hypotheses on the universes below the level, as
         `NbePerShift.v`'s, and type readback, which readback at a
@@ -192,6 +195,10 @@ the parts after (n3d1) do not restate C3's files one by one.
   decoding of `clift a` is `ty_lift` of `a`'s, so the fundamental
   lemma at `TE_El_lift` relates a decoding with its `ty_lift`, by
   `teq_el_l` at each lifted part.
+- From the decision of 2026-10-31 on the relation at the universes:
+  the fundamental lemma at a code must show that equal codes read back
+  alike at their universe's level, at every stage and renaming, from
+  their parts' readback and from reflection at their domains.
 - Untested, from the decision of 2026-10-31 on symmetry at Σ: that the
   fundamental lemma can give `teq_sigma`'s premise, by reflection at
   the family, at every Σ type it relates.

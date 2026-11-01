@@ -37,6 +37,35 @@ Proof.
     split; [reflexivity | assumption | reflexivity | apply seq_sym; assumption].
 Qed.
 
+(** * Reading back at a universe *)
+
+(** A computation below a monotone one reads back at a universe as it
+    does. *)
+Lemma urb_le j c d t : cmono d -> cle c d -> urb j c t -> urb j d t.
+Proof.
+  intros Md Hcd (m & H); destruct (Hcd m) as (m' & L); exists (Nat.max m m').
+  apply (readback_le m (Nat.max m m') (TU j) (fun _ => vbot) (fun _ => vbot) dvar dvar (c m) (d (Nat.max m m')) t);
+    [lia | apply env_le_refl | apply seq_refl | | exact H].
+  intros s; eapply rle_trans; [apply L | apply Md; lia].
+Qed.
+
+Lemma urb_eq j c d t : cmono d -> comp_eq c d -> urb j c t -> urb j d t.
+Proof. intros Md E; apply (urb_le _ _ _ _ Md); intros m; exists m; intros s; apply (proj1 (E m s)). Qed.
+
+(** A monotone computation reads back at a universe to one term. *)
+Lemma urb_unique j c t t' : cmono c -> urb j c t -> urb j c t' -> t = t'.
+Proof.
+  intros M (m & H) (m' & H').
+  apply (readback_le m (Nat.max m m') (TU j) (fun _ => vbot) (fun _ => vbot) dvar dvar (c m) (c (Nat.max m m')) t) in H;
+    [| lia | apply env_le_refl | apply seq_refl | apply M; lia].
+  apply (readback_le m' (Nat.max m m') (TU j) (fun _ => vbot) (fun _ => vbot) dvar dvar (c m') (c (Nat.max m m')) t') in H';
+    [| lia | apply env_le_refl | apply seq_refl | apply M; lia].
+  congruence.
+Qed.
+
+Lemma cmono_at xi sigma c : creg c -> cmono (cren xi (comp_shift sigma c)).
+Proof. intros C; apply creg_mono, creg_ren, creg_shift, C. Qed.
+
 (** * The relation at a universe *)
 
 Section Univ.
@@ -95,6 +124,27 @@ Proof.
       | exact S | apply ceenv_ren, ceenv_code, Ec' | exact S'].
 Qed.
 
+(** Codes that read back alike as well. *)
+Lemma urel_per : per (urel l (teq l)).
+Proof.
+  destruct univ_rel_per as (Sy & Tr); split.
+  - intros c c' (H & B); split; [exact (Sy _ _ H) |]; intros xi sigma.
+    destruct (B xi sigma) as (t & Ht & Ht'); exists t; split; assumption.
+  - intros c c' c'' (H & B) (H' & B'); split; [exact (Tr _ _ _ H H') |]; intros xi sigma.
+    destruct (B xi sigma) as (t & Ht & Ht'), (B' xi sigma) as (t2 & Ht2 & Ht2').
+    destruct H as (_ & Cc' & _).
+    pose proof (urb_unique _ _ _ _ (cmono_at xi sigma _ Cc') Ht' Ht2) as <-.
+    exists t; split; assumption.
+Qed.
+
+Lemma urel_cext : cext (urel l (teq l)).
+Proof.
+  intros c c' d d' (H & B) Ec Ec' Rd Rd'; split; [exact (univ_rel_cext _ _ _ _ H Ec Ec' Rd Rd') |].
+  intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
+    [exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec)) Ht)
+    | exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd') (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec')) Ht')].
+Qed.
+
 End Univ.
 
 (** * At every level *)
@@ -103,7 +153,7 @@ Theorem uels_laws l j : j < l -> per (uels l j) /\ cext (uels l j).
 Proof.
   revert j; induction l as [| l IH]; intros j Hj; [lia |].
   cbn [uels]; destruct (Nat.eqb_spec j l) as [-> | Hne].
-  - split; [apply univ_rel_per | apply univ_rel_cext]; intros i Hi; apply IH, Hi.
+  - split; [apply urel_per | apply urel_cext]; intros i Hi; apply IH, Hi.
   - apply IH; lia.
 Qed.
 
@@ -130,3 +180,20 @@ Proof. apply teq_ext; [intros j _; apply uels_creg | intros j Hj; apply (uels_la
 (** The codes of the types of the level [0] form a PER. *)
 Example univ_rel_0_per : per (univ_rel (teq 0)).
 Proof. apply univ_rel_per; intros j Hj; lia. Qed.
+
+(** A code of a Glue type whose cofibration holds does not read back
+    as its part's code, whose decoding it has: the relation at a
+    universe tells them apart. *)
+Example urb_glue_face rho : cereg rho ->
+  ~ urb_rel 0 (ceval (cglue ctop (cbool 0) abort (cs1 0)) rho dvar) (ceval (cbool 0) rho dvar).
+Proof.
+  intros G B; destruct (B (fun n => n) dvar) as (t & H1 & H2).
+  assert (E1 : exists u, urb 0 (cren (fun n => n) (comp_shift dvar
+                 (ceval (cglue ctop (cbool 0) abort (cs1 0)) rho dvar))) u /\ u <> cbool 0)
+    by (eexists; split; [exists 8; vm_compute; reflexivity | discriminate]).
+  destruct E1 as (u & E1 & N).
+  assert (E2 : urb 0 (cren (fun n => n) (comp_shift dvar (ceval (cbool 0) rho dvar))) (cbool 0))
+    by (exists 8; vm_compute; reflexivity).
+  apply N; rewrite <- (urb_unique _ _ _ _ (cmono_at _ _ _ (creg_eval _ _ _ G)) H1 E1).
+  exact (urb_unique _ _ _ _ (cmono_at _ _ _ (creg_eval _ _ _ G)) H2 E2).
+Qed.

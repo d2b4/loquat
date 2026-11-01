@@ -246,7 +246,7 @@ Qed.
 Lemma uels_creg l j c c' : uels l j c c' -> creg c /\ creg c'.
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj) in H; destruct H as (Hc & Hc' & _); split; assumption.
+  apply (uels_lt _ _ Hj) in H; destruct H as ((Hc & Hc' & _) & _); split; assumption.
 Qed.
 
 (** The relation of a derivation of [teq] at any level is determined

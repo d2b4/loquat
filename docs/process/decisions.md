@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the relation at the universes, C4's Norm part (n3d7b2)
+  ([c4-norm.md](../plans/c4-norm.md)). `univ_rel` relates a Glue code
+  whose cofibration holds with its part's code, which read back apart.
+  Options: (i) the relation also asks related codes to read back alike
+  at the universe's level, at every stage and renaming, as McTT's
+  realizability asks of types, but inside the relation; (ii) a relation
+  of codes apart from `teq_`, comparing a Glue code's base and part
+  wherever its cofibration holds, an inductive as large as `teq_`;
+  (iii) a rule equating such a code with its part, which changes C4's
+  syntax and present cells and is the owner's. Chosen: (i), the
+  smallest: readback at a universe then holds by the relation, and its
+  laws follow from readback's monotonicity, uniqueness and similarity;
+  the cost moves to the fundamental lemma at codes, which must show
+  that equal codes read back alike. Reversing costs `urel` and its
+  laws in six files; it stops being cheap once the fundamental lemma
+  at codes builds on it. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b), the statements of
   reflection and readback ([c4-norm.md](../plans/c4-norm.md)).
   Choosing the statements found that readback at a universe, which

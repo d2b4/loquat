@@ -46,6 +46,25 @@ Proof.
       apply dclo_ren, dclo_code; assumption.
 Qed.
 
+(** Similar computations read back alike at a universe. *)
+Lemma urb_sim j c d t : csim c d -> urb j c t <-> urb j d t.
+Proof.
+  intros H; split; intros (m & E); exists m;
+    [rewrite <- (readback_sim _ _ _ _ _ _ (H m)) | rewrite (readback_sim _ _ _ _ _ _ (H m))]; exact E.
+Qed.
+
+Lemma urb_dsim j b c d t : dsim b d c -> urb j c t -> urb j d t.
+Proof. destruct b; simpl; intros H; [apply (proj2 (urb_sim _ _ _ _ H)) | apply (proj1 (urb_sim _ _ _ _ H))]. Qed.
+
+(** Codes that read back alike as well. *)
+Lemma urel_sim : csimx (urel l (teq l)).
+Proof.
+  intros b c c' d d' (H & B) Ed Ed' Rd Rd'; split; [exact (univ_rel_sim _ _ _ _ _ H Ed Ed' Rd Rd') |].
+  intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
+    [exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)) Ht)
+    | exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed')) Ht')].
+Qed.
+
 End Univ.
 
 (** * At every level *)
@@ -54,7 +73,7 @@ Theorem uels_sim l j : j < l -> csimx (uels l j).
 Proof.
   revert j; induction l as [| l IH]; intros j Hj; [lia |].
   cbn [uels]; destruct (Nat.eqb_spec j l) as [-> | Hne].
-  - apply univ_rel_sim; intros i Hi; apply IH, Hi.
+  - apply urel_sim; intros i Hi; apply IH, Hi.
   - apply IH; lia.
 Qed.
 

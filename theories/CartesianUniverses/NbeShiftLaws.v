@@ -101,12 +101,23 @@ Proof.
   intros xi sigma; exact (H xi (dcomp sigma tau)).
 Qed.
 
+Lemma urb_rel_shift j tau c c' : creg c -> creg c' ->
+  urb_rel j c c' -> urb_rel j (comp_shift tau c) (comp_shift tau c').
+Proof.
+  intros Cc Cc' B xi sigma; destruct (B xi (dcomp sigma tau)) as (t & Ht & Ht'); exists t; split.
+  - refine (urb_eq _ _ _ _ (cmono_at xi sigma _ (creg_shift tau _ Cc)) _ Ht).
+    apply comp_eq_ren, comp_eq_sym, comp_eq_shift_comp, Cc.
+  - refine (urb_eq _ _ _ _ (cmono_at xi sigma _ (creg_shift tau _ Cc')) _ Ht').
+    apply comp_eq_ren, comp_eq_sym, comp_eq_shift_comp, Cc'.
+Qed.
+
 (** The relations at the universes hold of the shifts of related
     computations, at every level. *)
 Corollary uels_shift l j tau c c' : uels l j c c' -> uels l j (comp_shift tau c) (comp_shift tau c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj), univ_rel_shift, (uels_lt _ _ Hj), H.
+  apply (uels_lt _ _ Hj) in H; destruct H as (H & B); apply (uels_lt _ _ Hj); split;
+    [apply univ_rel_shift, H | apply urb_rel_shift; [apply (proj1 H) | apply (proj1 (proj2 H)) | exact B]].
 Qed.
 
 (** * Examples *)

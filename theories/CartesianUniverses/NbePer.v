@@ -45,7 +45,10 @@
       are equal at the level [j] under every renaming of their
       environments ([univ_rel]), so that it holds of renamings of
       related computations (the decision of 2026-10-31 on the law
-      under renamings); [teq_ l] relates [TU j]
+      under renamings), and that read back alike at [j] at every stage
+      and renaming ([urb_rel]), since codes with equal decodings need
+      not read back alike (the decision of 2026-10-31 on the split of
+      (n3d7b)); [teq_ l] relates [TU j]
       only for [j] below [l], so that [uels] is a fixpoint on the
       level, where McTT's is by well-founded recursion.
     - At [Σ A B], C3's clause on neutral readings, a type equality
@@ -166,6 +169,22 @@ Definition univ_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> P
     (exists e, ccne c sigma e /\ ccne c' sigma e) \/
     (exists A delta1 A' delta1' R, ccode c sigma A delta1 /\ ccode c' sigma A' delta1' /\
        E A (cenv_ren xi (ccode_env c sigma)) delta1 A' (cenv_ren xi (ccode_env c' sigma)) delta1' R).
+
+(** [c] reads back at the universe [TU j] to [t], at some fuel. *)
+Definition urb (j : nat) (c : comp) (t : tm) : Prop :=
+  exists m, readback m (TU j) (fun _ => vbot) dvar (c m) = Some t.
+
+(** Two computations read back alike at the universe [TU j], at every
+    stage and under every renaming. *)
+Definition urb_rel (j : nat) : crel := fun c c' => forall xi sigma, exists t,
+  urb j (cren xi (comp_shift sigma c)) t /\ urb j (cren xi (comp_shift sigma c')) t.
+
+(** The relation at the universe [TU j]: codes related by [univ_rel]
+    that read back alike at [j]. A code of a Glue type whose
+    cofibration holds has the decoding of its part's code, but does
+    not read back as it ([readback_code]), since no rule equates them. *)
+Definition urel (j : nat) (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) : crel :=
+  fun c c' => univ_rel E c c' /\ urb_rel j c c'.
 
 (** A type closure at its head: neither a Glue type whose cofibration
     holds, nor [TEl t] where [t] reads a code at the identity stage. *)
@@ -368,11 +387,12 @@ Inductive teq_ (l : nat) (U : nat -> crel)
 (** * The universes *)
 
 (** [uels l j]: the relation at the universe [TU j], for [j] below
-    [l]: codes whose decodings are equal at the level [j]. *)
+    [l]: codes whose decodings are equal at the level [j], and that
+    read back alike at [j]. *)
 Fixpoint uels (l : nat) : nat -> crel :=
   match l with
   | 0 => fun _ _ _ => False
-  | S l' => fun j => if Nat.eqb j l' then univ_rel (teq_ l' (uels l')) else uels l' j
+  | S l' => fun j => if Nat.eqb j l' then urel l' (teq_ l' (uels l')) else uels l' j
   end.
 
 (** The equality of type closures at the level [l]. *)
@@ -402,7 +422,7 @@ Qed.
 (** The universe [TU 0] is a type at the level [1], whose elements are
     the codes of the types of the level [0]. *)
 Example teq_univ_0 rho delta rho' delta' :
-  teq 1 (TU 0) rho delta (TU 0) rho' delta' (univ_rel (teq 0)).
+  teq 1 (TU 0) rho delta (TU 0) rho' delta' (urel 0 (teq 0)).
 Proof. apply teq_univ; [lia | apply releq_refl]. Qed.
 
 (** No universe is a type at its own level. *)

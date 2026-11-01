@@ -205,11 +205,17 @@ Qed.
 
 (** The relations at the universes hold of the renamings of related
     computations, at every level: the decodings of the renamed codes
-    are related at the composite renaming. *)
+    are related, and the codes read back alike, at the composite
+    renaming. *)
 Lemma uels_ren l j xi c c' : uels l j c c' -> uels l j (cren xi c) (cren xi c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as (Cc & Cc' & H).
+  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B); split.
+  2:{ intros xi' sigma; destruct (B (fun n => xi' (xi n)) sigma) as (t & Ht & Ht'); exists t; split;
+        [refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc))
+                   (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c))) Ht)
+        | refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc'))
+                   (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c'))) Ht')]. }
   split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' |]]; intros xi' sigma.
   destruct (H (fun n => xi' (xi n)) sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)].
   - left; exists (tm_ren xi e); split; apply ccne_ren; assumption.
