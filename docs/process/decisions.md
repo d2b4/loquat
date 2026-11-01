@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c3), projections of
+  neutral readings and the cases at Σ
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or three,
+  as Π's were split between `NbeNeApp.v`, `NbeRbPi.v` and
+  `NbeReflectPi.v`. Chosen: three, since the projections of neutral
+  readings serve both readback and reflection, and reflection and
+  gluing at Σ read `teq_sigma`'s neutral-pair clause from a neutral's
+  closure, which readback does not. Split: (n3d7b3c3a) projections of
+  neutral readings and the readings that are neutral pairs
+  (`NbeNePair.v`), landed with this entry; (n3d7b3c3b) readback,
+  definedness and type readback at Σ; (n3d7b3c3c) reflection and
+  gluing at Σ. The second projection's closure takes its first
+  projection related to the expected one by every derivation from the
+  domain's closure (`cneu_snd`), as an argument is in `cneu_pi_app`.
+  Reversing costs the order of two batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on readback at a neutral's domain in C4's Norm part
   (n3d7b3c2b), reflection and gluing at Π
   ([c4-norm.md](../plans/c4-norm.md)). A computation reading a

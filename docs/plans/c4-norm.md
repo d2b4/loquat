@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c2b), are in
+and may split further; the parts landed, (n1) to (n3d7b3c3a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -197,7 +197,15 @@ fragment, which has no Kan composition and no Glue types.
               domain) (`NbeReflectPi.v`), landed, concluding
               (n3d7b3c2);
           - (n3d7b3c3) projections of neutral readings and the cases
-            at Σ, after C3's `NbeNePair.v` and `NbeGlueSigma.v`;
+            at Σ, after C3's `NbeNePair.v` and `NbeGlueSigma.v`.
+            Split (decision of 2026-11-01 on the split of
+            (n3d7b3c3)):
+            - (n3d7b3c3a) projections of neutral readings, and the
+              readings that are neutral pairs (`NbeNePair.v`), landed;
+            - (n3d7b3c3b) readback, definedness and type readback at
+              Σ;
+            - (n3d7b3c3c) reflection and gluing at Σ, the neutral-pair
+              clause of `teq_sigma` read from a neutral's closure;
           - (n3d7b3c4) path applications of neutral readings and the
             cases at path types, after C3's `NbeNePath.v` and
             `NbeGluePath.v`;

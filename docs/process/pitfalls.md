@@ -470,6 +470,13 @@ repository also goes into its standards.
   it. A neutral's reading `reflect m (TPi A B) ...` is `RNe` only from
   fuel 1, so it is cofinal with, not equal to, the `RNe` family
   (`NbeReflectPi.v`'s `rcof_reflect_pi`).
+- 2026-11-01, in C4's Norm part (n3d7b3c3a). `cat (ccons x rho) m`
+  and `econs (x m) (cat rho m)` agree at each index but are not
+  convertible, so `apply` or `eapply rcof_trans` fails to unify a lemma
+  stated with one against a goal with the other. State a lemma at an
+  environment in the goal's form, `cat (ccons x rho) m` with `x` a
+  computation, and prove its `env_le` premise by `intros [| k]`
+  (`NbeNePair.v`'s `rcof_vsnd_ne`).
 
 ## C3's completeness model at the circle
 
