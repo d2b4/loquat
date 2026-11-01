@@ -159,6 +159,16 @@ repository also goes into its standards.
   shape, and the remaining goal no longer unified. Give the shapes
   explicitly (`rglued_conv (shape_of C) (shape_of C) ...`).
 
+- 2026-10-31: in C4's `teq_`, the parameters `l` and `U` count among
+  a constructor's explicit arguments, so `apply (teq_glue _ … RB0 …)`
+  needs fourteen underscores before the relations, not twelve; a wrong
+  count fails with a type error that prints the whole context.
+- 2026-10-31: in an induction on C4's `teq_` that must rebuild the
+  current derivation (as `teq_fold_r` in `NbePerTrans.v` does), keep a
+  copy first (`pose proof K as K'; revert K'; induction K`) and
+  rebuild with `exact K'`: `econstructor; eassumption` does not
+  rebuild the Π, Σ, path and Glue cases.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
@@ -264,6 +274,11 @@ repository also goes into its standards.
   `cnf_comp_eq` became `cnf_eq`) fails the check until its line goes
   and the group's count drops, and its header and ledger row then no
   longer say "unchanged but for its imports" (2026-10-31).
+
+- 2026-10-31: `rocq_step_multi` and `rocq_start` at a position print
+  every open goal with its full context; on an induction over C4's
+  `teq_` that is over 20,000 characters a call. Focus one goal first
+  (`- idtac.` from the state) and clear hypotheses the step does not use.
 
 ## C1c's evaluation model
 
