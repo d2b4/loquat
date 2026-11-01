@@ -592,6 +592,14 @@ repository also goes into its standards.
   code costs one step more than its code (`eval_clift`), so comparing a
   run with its lifted run needs fuel `2n` against `n`
   (`LiftFuel.v`), not `n + 1`.
+- 2026-11-01, in C4's Norm part (n3d8g7a2). A helper stated as `teq l
+  A rho delta A' rho' delta' (cper A rho delta)` cannot be proved by
+  `eapply teq_path` (or another former's constructor) ending in
+  `releq_refl`: `cper` at a type former is not convertible to the
+  former's relation, and `apply releq_refl` then leaves evars of type
+  `comp`. State the helper as `cteq` (`eexists; eapply teq_path ...;
+  apply releq_refl`) and give its users `cteq_cper` (`NbeContrEq.v`'s
+  `HC`, as `NbeFiberEq.v`'s `cteq_fiber_fam`).
 
 ## C3's completeness model at the circle
 
