@@ -64,6 +64,12 @@ Proof. intros (Mc & _) (Md & _) []; split; apply cle_fst; assumption. Qed.
 Lemma ccof_snd c d : creg c -> creg d -> ccof c d -> ccof (csnd c) (csnd d).
 Proof. intros (Mc & _) (Md & _) []; split; apply cle_snd; assumption. Qed.
 
+Lemma ccof_snd_at c d a b : creg c -> creg d -> creg a -> creg b -> ccof c d -> ccof a b ->
+  ccof (csnd_at c a) (csnd_at d b).
+Proof.
+  intros (Mc & _) (Md & _) (Ma & _) (Mb & _) [] []; split; apply cle_snd_at; assumption.
+Qed.
+
 Lemma ccof_papp c d r : creg c -> creg d -> ccof c d -> ccof (cpapp c r) (cpapp d r).
 Proof. intros (Mc & _) (Md & _) []; split; apply cle_papp; assumption. Qed.
 

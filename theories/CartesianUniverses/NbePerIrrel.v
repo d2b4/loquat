@@ -171,16 +171,22 @@ Proof.
       destruct (teq_creg _ _ HU _ _ _ _ _ _ _ (H2 xi sigma) _ _ Ha) as [Ca Ca'].
       eapply H5; [exact Ha | mono | apply H14, EA, Ha | mono | exact HUU]. }
     intros c c'; rewrite (H7 c c'), (H22 c c').
-    split; intros (Cc & Cc' & Ha & Hb & Hn); (split; [exact Cc | split; [exact Cc' | split; [| split]]]).
+    split; intros (Cc & Cc' & Ha & Hb & Hn & Hs);
+      (split; [exact Cc | split; [exact Cc' | split; [| split; [| split]]]]).
     + apply EA0, Ha.
     + apply (EB0 _ _ Ha), Hb.
     + intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' Ha2 e' He'.
       pose proof (proj2 (EA xi sigma a a') Ha2) as Ha3.
       apply (EB _ _ _ _ Ha3), (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' Ha3 e' He').
+    + intros d xi sigma a Hd Ha2.
+      pose proof (proj2 (EA xi sigma _ _) Ha2) as Ha3.
+      apply (EB _ _ _ _ Ha3), (Hs d xi sigma a Hd Ha3).
     + apply EA0, Ha.
     + pose proof (proj2 (EA0 _ _) Ha) as Ha'. apply (EB0 _ _ Ha'), Hb.
     + intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' Ha2 e' He'.
       apply (EB _ _ _ _ Ha2), (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' (proj1 (EA _ _ _ _) Ha2) e' He').
+    + intros d xi sigma a Hd Ha2.
+      apply (EB _ _ _ _ Ha2), (Hs d xi sigma a Hd (proj1 (EA _ _ _ _) Ha2)).
   - (* paths *)
     irrel_head K Hr2 I.
     clear H H1 H2 K3.

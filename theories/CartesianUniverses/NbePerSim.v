@@ -125,14 +125,14 @@ Proof.
           [eapply dclo_sigma_snd; [eapply dclo_kripke, HX | apply dsim_refl]
           |eapply dclo_sigma_snd; [eapply dclo_kripke, HX' | apply dsim_refl]].
       * intros c c'; rewrite (H7 c c').
-        split; intros (Cc & Cc' & Ha & Hb & Hn); (do 4 (split; [assumption |]));
+        split; intros (Cc & Cc' & Ha & Hb & Hn & Hs); (do 4 (split; [assumption |])); (split; [| exact Hs]);
           intros d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'; destruct (CA _ _ _ _ Ha2);
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
           [apply (proj2 (HB _ _ _ _ Ha2) b _ _ _ _ (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'))
           |apply (proj2 (HB _ _ _ _ Ha2) (negb b) _ _ _ _ (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'))];
           try apply dsim_refl; try reg; try apply dsim_flip; apply dclo_reflect;
           apply (dclo_sigma_snd _ _ _ _ _ _ _ _ _ _ _ (dclo_kripke _ _ _ _ _ _ _ _ _ HX)); apply dsim_refl.
-    + apply (csimx_releq _ _ H7); intros b c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ed Ed' Rd Rd'.
+    + apply (csimx_releq _ _ H7); intros b c c' d d' (Cc & Cc' & Ha & Hb & Hn & Hs) Ed Ed' Rd Rd'.
       assert (Ha' : RA0 (cfst d) (cfst d'))
         by (apply (XA0 b _ _ _ _ Ha); [apply dsim_fst, Ed | apply dsim_fst, Ed' | reg | reg]).
       destruct (CA0 _ _ Ha) as [Ca Ca'], (CA0 _ _ Ha') as [Da Da'].
@@ -145,7 +145,7 @@ Proof.
       assert (Q : releq (RB0 (cfst c) (cfst c')) (RB0 (cfst d) (cfst d')))
         by exact (teq_irrel l U _ _ _ _ _ _ _ U_creg K (cereg_mono _ (cereg_ccons _ _ Da Gr)) l U _ _ _ _
                     (H0 _ _ Ha') (cereg_mono _ (cereg_ccons _ _ Da' Gr')) (fun j _ _ => releq_refl _)).
-      split; [exact Rd | split; [exact Rd' | split; [exact Ha' | split]]].
+      split; [exact Rd | split; [exact Rd' | split; [exact Ha' | split; [| split]]]].
       * apply Q, (proj2 (HB0 _ _ Ha) b _ _ _ _ Hb); [apply dsim_snd, Ed | apply dsim_snd, Ed' | reg | reg].
       * intros d0 xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'; destruct (CA _ _ _ _ Ha2).
         assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ dsim b d0 c0 /\ creg c0 /\ creg d0)
@@ -157,6 +157,25 @@ Proof.
         apply (proj2 (HB _ _ _ _ Ha2) b _ _ _ _ (Hn c0 xi sigma m A2 B2 r2 d2 e Hc0 Hm2 a a' Ha2 e' He'));
           [apply dsim_refl | | reg | reg].
         apply dclo_reflect, (dclo_sigma_snd _ _ _ _ _ _ _ _ _ _ _ (dclo_ren _ _ _ _ _ _ _ xi Hcl)), dsim_refl.
+      * intros d0 xi sigma a Hd Ha2.
+        assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ dsim b d0 c0 /\ creg c0 /\ creg d0)
+          by (destruct Hd as [-> | ->]; [exists c; split; [left; reflexivity | split; [| split]; assumption]
+                                         | exists c'; split; [right; reflexivity | split; [| split]; assumption]]).
+        destruct Hcd as (c0 & Hc0 & E0 & R0 & R0'); destruct (CA _ _ _ _ Ha2) as [Ca2 Cf].
+        assert (E1 : dsim b (cfst (cren xi (comp_shift sigma d0))) (cfst (cren xi (comp_shift sigma c0))))
+          by (apply dsim_fst, dsim_ren, dsim_shift, E0).
+        assert (Ha3 : RA xi sigma a (cfst (cren xi (comp_shift sigma c0))))
+          by (apply (proj2 (HA xi sigma) (negb b) _ _ _ _ Ha2); [apply dsim_refl | apply dsim_flip, E1 | reg | reg]).
+        assert (Q2 : releq (RB xi sigma a (cfst (cren xi (comp_shift sigma c0))))
+                       (RB xi sigma a (cfst (cren xi (comp_shift sigma d0))))).
+        { assert (M1 : cereg (ccons a (cenv_ren xi (cenv_shift sigma rho)))) by reg.
+          assert (M2 : cereg (ccons (cfst (cren xi (comp_shift sigma d0))) (cenv_ren xi (cenv_shift sigma rho'))))
+            by reg.
+          exact (teq_irrel l U _ _ _ _ _ _ _ U_creg (H4 _ _ _ _ Ha3) (cereg_mono _ M1) l U _ _ _ _
+                   (H4 _ _ _ _ Ha2) (cereg_mono _ M2) (fun j _ _ => releq_refl _)). }
+        apply Q2, (proj2 (HB _ _ _ _ Ha3) b _ _ _ _ (Hs c0 xi sigma a Hc0 Ha3));
+          [apply dsim_snd_at; [apply dsim_ren, dsim_shift, E0 | apply dsim_refl] | apply dsim_snd, dsim_ren, dsim_shift, E0
+          | apply creg_snd_at; reg | reg].
   - (* paths *)
     destruct (IHteq_1 Gr Gr') as [M0 X0], (IHteq_2 Gr Gr') as [M1 X1]; clear IHteq_1 IHteq_2.
     pose proof (fun sigma r => H0 sigma r (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HA.

@@ -88,6 +88,10 @@ Definition capp (f x : comp) : comp := fun m sigma => vapp m (f m sigma) (vshift
 Definition cfst (c : comp) : comp := fun m sigma => vfst m (c m sigma).
 Definition csnd (c : comp) : comp :=
   fun m sigma => vsnd m (c m sigma) (vshift sigma (cfst c m)).
+(** The second projection of [c] at the first projection [a]: [csnd c]
+    is [csnd_at c (cfst c)]. *)
+Definition csnd_at (c a : comp) : comp :=
+  fun m sigma => vsnd m (c m sigma) (vshift sigma (a m)).
 (** At the stage [σ], [c] applied at the dimension [r] read at [σ]. *)
 Definition cpapp (c : comp) (r : dim) : comp := fun m sigma => vpapp m (c m sigma) (dsubst sigma r).
 (** [unglue] along [a] of [c], with the equivalence [wf]. *)
@@ -131,6 +135,9 @@ Proof.
   intros H m m' Hm sigma; apply vsnd_le; [exact Hm | apply H, Hm |].
   intros s; apply vfst_le; [exact Hm | apply H, Hm].
 Qed.
+
+Lemma cmono_snd_at c a : cmono c -> cmono a -> cmono (csnd_at c a).
+Proof. intros H Ha m m' Hm sigma; apply vsnd_le; [exact Hm | apply H, Hm | intros s; apply Ha, Hm]. Qed.
 
 Lemma cmono_papp c r : cmono c -> cmono (cpapp c r).
 Proof.
@@ -208,6 +215,14 @@ Proof.
   pose proof (cle_up d m' (Nat.max m m') (c m) Hd H' ltac:(lia)) as H''.
   intros sigma; apply vsnd_le; [lia | apply H'' |].
   intros s; apply vfst_le; [lia | apply H''].
+Qed.
+
+Lemma cle_snd_at c d a b : cmono d -> cmono b -> cle c d -> cle a b -> cle (csnd_at c a) (csnd_at d b).
+Proof.
+  intros Hd Hb H Ha m; destruct (H m) as (m1 & H1); destruct (Ha m) as (m2 & H2).
+  exists (Nat.max m (Nat.max m1 m2)); intros sigma; apply vsnd_le; [lia | |].
+  - exact (cle_up d m1 (Nat.max m (Nat.max m1 m2)) (c m) Hd H1 ltac:(lia) sigma).
+  - intros s; exact (cle_up b m2 (Nat.max m (Nat.max m1 m2)) (a m) Hb H2 ltac:(lia) _).
 Qed.
 
 Lemma cle_papp c d r : cmono d -> cle c d -> cle (cpapp c r) (cpapp d r).

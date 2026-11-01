@@ -59,6 +59,9 @@ Proof. destruct b; apply csim_fst. Qed.
 Lemma dsim_snd b c d : dsim b c d -> dsim b (csnd c) (csnd d).
 Proof. destruct b; apply csim_snd. Qed.
 
+Lemma dsim_snd_at b c d a a' : dsim b c d -> dsim b a a' -> dsim b (csnd_at c a) (csnd_at d a').
+Proof. destruct b; apply csim_snd_at. Qed.
+
 Lemma dsim_papp b c d r : dsim b c d -> dsim b (cpapp c r) (cpapp d r).
 Proof. destruct b; apply csim_papp. Qed.
 

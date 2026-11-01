@@ -108,11 +108,11 @@ Proof.
       (apply comp_eq_app; [apply comp_eq_sym, (comp_eq_ren_comp xi' xi) | apply comp_eq_refl]).
   - (* Σ *)
     ren_head K GY I.
-    apply H6 in Hc; destruct Hc as (Cc & Cc' & Ha & Hb & Hn).
+    apply H6 in Hc; destruct Hc as (Cc & Cc' & Ha & Hb & Hn & Hs).
     assert (Ha1 : RA1 (cfst (cren xi c)) (cfst (cren xi c'))).
     { apply (teq_cext _ _ _ _ _ _ _ H10 ltac:(reg) ltac:(reg) _ _ _ _ (IHD Gr Gr' xi _ _ _ _ H10 H7 _ _ Ha));
         [apply comp_eq_ren_fst | apply comp_eq_ren_fst | reg | reg]. }
-    apply H21; split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' | split; [exact Ha1 | split]]].
+    apply H21; split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' | split; [exact Ha1 | split; [| split]]]].
     + assert (KB : teq_ l U B (cenv_ren xi (ccons (cfst c) rho)) delta B'0 (ccons (cfst (cren xi c')) x0) x1
                      (RB1 (cfst (cren xi c)) (cfst (cren xi c'))))
         by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H11 _ _ Ha1)); [reg | reg | reg | reg | | apply seq_refl
@@ -154,6 +154,35 @@ Proof.
         (apply creflect_ext; [apply ceenv_ccons; [apply comp_eq_refl |] | apply seq_refl]).
       * exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift sigma rho))).
       * exact En.
+    + (* The second projection at a first projection, at the composite
+         renaming. *)
+      intros d xi' sigma a Hd Ha2.
+      assert (Hx : exists d0, (d0 = c \/ d0 = c') /\ d = cren xi d0 /\ creg d0)
+        by (destruct Hd as [-> | ->]; eexists; (split; [| split; [reflexivity | eassumption]]); tauto).
+      destruct Hx as (d0 & Hd0 & -> & Cd0).
+      set (zeta := fun n => xi' (xi n)).
+      destruct (teq_creg l U U_creg _ _ _ _ _ _ _ (H12 xi' sigma) _ _ Ha2) as [Ca Cfa].
+      assert (MA : teq_ l U A (cenv_ren xi' (cenv_shift sigma (cenv_ren xi rho))) (dcomp sigma delta)
+                     A' (cenv_ren zeta (cenv_shift sigma rho')) (dcomp sigma delta') (RA zeta sigma))
+        by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H1 zeta sigma)); [reg | reg | reg | reg
+            | exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift sigma rho))) | apply seq_refl
+            | apply ceenv_refl | apply seq_refl]).
+      pose proof (proj2 (teq_irr _ _ _ _ _ _ _ _ _ _ _ MA (H12 xi' sigma) ltac:(reg) ltac:(reg) _ _) Ha2) as Ha0.
+      assert (E : comp_eq (cren xi' (comp_shift sigma (cren xi d0))) (cren zeta (comp_shift sigma d0)))
+        by exact (comp_eq_ren_comp xi' xi (comp_shift sigma d0)).
+      assert (Ha3 : RA zeta sigma a (cfst (cren zeta (comp_shift sigma d0))))
+        by (apply (teq_cext _ _ _ _ _ _ _ MA ltac:(reg) ltac:(reg) _ _ _ _ Ha0);
+            [apply comp_eq_refl | apply comp_eq_fst, E | reg | reg]).
+      assert (MB : teq_ l U B (ccons a (cenv_ren xi' (cenv_shift sigma (cenv_ren xi rho)))) (dcomp sigma delta)
+                     B' (ccons (cfst (cren zeta (comp_shift sigma d0))) (cenv_ren zeta (cenv_shift sigma rho')))
+                     (dcomp sigma delta') (RB zeta sigma a (cfst (cren zeta (comp_shift sigma d0)))))
+        by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H3 zeta sigma _ _ Ha3)); [reg | reg | reg | reg
+            | apply ceenv_ccons; [apply comp_eq_refl | exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift sigma rho)))]
+            | apply seq_refl | apply ceenv_refl | apply seq_refl]).
+      apply (teq_irr _ _ _ _ _ _ _ _ _ _ _ MB (H13 xi' sigma _ _ Ha2) ltac:(reg) ltac:(reg)).
+      apply (teq_cext _ _ _ _ _ _ _ MB ltac:(reg) ltac:(reg) _ _ _ _ (Hs d0 zeta sigma a Hd0 Ha3));
+        [apply comp_eq_snd_at; [apply comp_eq_sym, E | apply comp_eq_refl] | apply comp_eq_snd, comp_eq_sym, E
+        | apply creg_snd_at; reg | reg].
   - (* paths: the premises at stages by the induction hypotheses *)
     ren_head K GY I.
     apply H3 in Hc; destruct Hc as (Cc & Cc' & Hp & E0 & E0' & E1 & E1').

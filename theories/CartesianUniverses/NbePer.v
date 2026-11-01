@@ -61,6 +61,12 @@
       instances related, which [teq_sigma] asks (the decision of
       2026-10-31 on symmetry at Σ), as reflection is to give (part
       (n3d7)).
+    - At [Σ A B], the relation also asks of each side, under every
+      renaming and stage, its second projection at any first projection
+      related to its own ([csnd_at]) to be related to its second
+      projection: C3's gluing at Σ reads a neutral pair's family
+      through its clause, and this conjunct stands in for it (the
+      decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
@@ -246,12 +252,16 @@ Inductive teq_ (l : nat) (U : nat -> crel)
          (creflect B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta') e')) ->
     releq R (fun c c' => creg c /\ creg c' /\ RA0 (cfst c) (cfst c') /\
       RB0 (cfst c) (cfst c') (csnd c) (csnd c') /\
-      forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+      (forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
         d m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
         forall a a', RA xi sigma a a' -> forall e', nterm e' ->
         RB xi sigma a a'
           (creflect B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) e')
-          (creflect B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1 e')) ->
+          (creflect B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1 e')) /\
+      forall d xi sigma a, d = c \/ d = c' ->
+        RA xi sigma a (cfst (cren xi (comp_shift sigma d))) ->
+        RB xi sigma a (cfst (cren xi (comp_shift sigma d)))
+          (csnd_at (cren xi (comp_shift sigma d)) a) (csnd (cren xi (comp_shift sigma d)))) ->
     teq_ l U (TSigma A B) rho delta (TSigma A' B') rho' delta' R
 | teq_path A a0 a1 rho delta A' a0' a1' rho' delta' (RA : stage -> dim -> crel)
     (RA0 RA1 : crel) R :

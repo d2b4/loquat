@@ -61,6 +61,9 @@ Proof. intros H m s; apply rsim_fst, H. Qed.
 Lemma csim_snd c d : csim c d -> csim (csnd c) (csnd d).
 Proof. intros H m s; apply rsim_snd; [apply H | intros s'; apply rsim_fst, H]. Qed.
 
+Lemma csim_snd_at c d a b : csim c d -> csim a b -> csim (csnd_at c a) (csnd_at d b).
+Proof. intros H Ha m s; apply rsim_snd; [apply H | intros s'; apply Ha]. Qed.
+
 Lemma csim_papp c d r : csim c d -> csim (cpapp c r) (cpapp d r).
 Proof. intros H m s; destruct (eval_sim m) as (_ & _ & _ & _ & Hp & _); apply Hp, H. Qed.
 

@@ -80,6 +80,9 @@ Proof. intros H m sigma; apply req_fst, H. Qed.
 Lemma comp_eq_snd c d : comp_eq c d -> comp_eq (csnd c) (csnd d).
 Proof. intros H m sigma; apply req_snd; [apply H | intros s; apply req_fst, H]. Qed.
 
+Lemma comp_eq_snd_at c d a b : comp_eq c d -> comp_eq a b -> comp_eq (csnd_at c a) (csnd_at d b).
+Proof. intros H Ha m sigma; apply req_snd; [apply H | intros s; apply Ha]. Qed.
+
 Lemma comp_eq_papp c d r : comp_eq c d -> comp_eq (cpapp c r) (cpapp d r).
 Proof.
   intros H m sigma; destruct (fuel_mono m m (le_n m)) as (_ & _ & _ & _ & Hpa & _).
@@ -176,6 +179,14 @@ Lemma comp_eq_shift_comp sigma tau c :
   creg c -> comp_eq (comp_shift sigma (comp_shift tau c)) (comp_shift (dcomp sigma tau) c).
 Proof. intros (_ & H) m s; apply rrel_req, H, dcomp_assoc. Qed.
 
+Lemma creg_snd_at c a : creg c -> creg a -> creg (csnd_at c a).
+Proof.
+  intros (M & H) (Ma & Ha); split; [apply cmono_snd_at; assumption |].
+  intros m sigma sigma' Hs; destruct (eval_vrel m) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & Hn & _).
+  apply Hn; [apply H, Hs |].
+  apply vrel_shift; [intros s s' Hs'; apply Ha, Hs' | exact Hs].
+Qed.
+
 (** The second projection reads its first projection from the shifted
     stage on. *)
 Lemma comp_eq_shift_snd tau c :
@@ -184,6 +195,14 @@ Proof.
   intros (_ & H) m s; destruct (eval_vrel m) as (_ & _ & _ & _ & _ & _ & _ & _ & Hf & Hn & _).
   apply rrel_req, Hn; [apply H, seq_refl |].
   intros s1 s2 Hs; apply Hf, H, seq_dcomp_assoc; [exact Hs | apply seq_refl].
+Qed.
+
+Lemma comp_eq_shift_snd_at tau c a :
+  creg c -> creg a -> comp_eq (comp_shift tau (csnd_at c a)) (csnd_at (comp_shift tau c) (comp_shift tau a)).
+Proof.
+  intros (_ & H) (_ & Ha) m s; destruct (eval_vrel m) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & Hn & _).
+  apply rrel_req, Hn; [apply H, seq_refl |].
+  intros s1 s2 Hs; apply Ha, seq_dcomp_assoc; [exact Hs | apply seq_refl].
 Qed.
 
 Lemma ceenv_shift_comp sigma tau rho :

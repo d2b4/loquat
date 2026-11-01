@@ -5,7 +5,7 @@ backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
-(n3d7b3d1), (n3d7b3d2a) and (n3d7b3d2b1), are in
+(n3d7b3c4c2a), (n3d7b3d1), (n3d7b3d2a) and (n3d7b3d2b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -244,8 +244,21 @@ fragment, which has no Kan composition and no Glue types.
                 computation (`NbeReflectPath.v`), landed;
               - (n3d7b3c4c2) the endpoints (C3's `cend`), and with
                 them `crefl_at` at path types by `crefl_path_ends`,
-                and gluing at path types, once the question under
-                "Open" on what `cagree` asks is settled;
+                and gluing at path types, after the question of what
+                `cagree` asks, settled by the decision of 2026-11-01
+                on it. Split by that decision:
+                - (n3d7b3c4c2a) the relation at Σ asks, of each side,
+                  under every renaming and stage, its second
+                  projection at any first projection related to its
+                  own (`csnd_at`) related to its own, with the laws
+                  of `teq_` for it, landed;
+                - (n3d7b3c4c2b) `crefl_sigma` and `cglue_sigma`
+                  restated over that relation (they still state the
+                  relation without the conjunct), and `cagree` back to
+                  C3's agreement at one stage, the gluing cases at
+                  bool, the circle, the universes, Π and Σ restated;
+                - (n3d7b3c4c2c) the endpoints, `crefl_at` and gluing
+                  at path types;
         - (n3d7b3d) the cases at Glue types, decodings and neutral
           codes, and the statements at every derivation, by induction
           on `teq_` and then on the level, with readback stated at
@@ -272,7 +285,7 @@ fragment, which has no Kan composition and no Glue types.
                 cofibration (`NbeNeUnglue.v`, `NbeReflectGlue.v`),
                 landed;
             - (n3d7b3d2c) gluing there, which reads `cagree`, after
-              the question under "Open";
+              (n3d7b3c4c2b);
           - (n3d7b3d3) the statements at every derivation;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
@@ -290,54 +303,15 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
-- From the decision of 2026-11-01 on gluing at Σ: `cagree`'s first
-  disjunct asks `c` shifted by its stage to be cofinal with `x`
-  uniformly in the fuel (`ccof`), so the fundamental lemma and the Kan
-  cases, where they glue a computation that reads as a tube or branch
-  at a stage, show that it does so at every later stage at one fuel
-  bound, not only at that stage, as C3's `rcof_com_glue` and
-  `rcof_split_branch` do. Open, and it blocks (n3d7b3c4c): C3's
-  `cend` (`NbeNePath.v`), on which reflection at path types builds,
-  glues a path's endpoint at a stage where the path reads a neutral;
-  the endpoint is the type's endpoint at the neutral's closure, and
-  `crefl_at`'s premise fixes that closure at the stage only, so the
-  endpoints at later stages need not be cofinal with it, as (b) asks.
-  Analysis of 2026-11-01, none of it tried in Rocq:
-  - a `cneu` uniform from its stage on (`ccof` with the reflection)
-    does not mend it: at a closure `TEl t`, `teq_el_l` and `teq_el_r`
-    relate the codes `t` reads at later stages to the shifted code by
-    a derivation, not cofinally, so the endpoints at later stages are
-    related to the expected ones, not cofinal with them;
-  - restoring C3's agreement at one stage beside (b) serves `cend` but
-    reopens gluing at Σ wherever an endpoint reads a neutral pair;
-  - a neutral disjunct that relates the two neutrals' reflections at
-    the type, without a derivation to their closures, serves the
-    second projections at Σ (`clause_rcof` and the related
-    computation's clause give the relations), but loses the head of
-    the closure, which `cneu_pi_app` and the cases at bool, the circle
-    and the universes read.
-  A candidate not yet ruled out: keep `cneu` and C3's agreement at one
-  stage, and give `cagree` a third disjunct in which `c` and `x` read
-  one neutral at closures at their heads, of the type's former, whose
-  reflections of it are related to the type's own by a relation of
-  the type's closure. `cend` would take the endpoint of the reflection
-  at the neutral's closure, which that relation relates to the type's
-  endpoint; the second projections at Σ would fall under the third
-  disjunct, by `clause_rcof` and the related computation's clause;
-  and the head's former gives the readings at Π, bool, the circle and
-  the universes. The next batch on the question starts by testing it
-  on gluing at Σ and `cend`. Analysis of 2026-11-01 (later), not tried
-  in Rocq: under C3's agreement at one stage, `cend` needs no third
-  disjunct (the endpoint at the head of the neutral's closure is
-  related by the derivation's endpoint premise, as C3's `end_at`
-  shows); the third disjunct is wanted only for the second projections
-  at Σ. There its closures are the neutral's family at a first
-  projection, at no head; and at Π, applying the third disjunct's
-  relation gives `capp` of the reflection at the closure, which equals
-  a reflection at the codomain only when the closure is at a Π head,
-  while moving a closure to its head keeps the readings at one stage,
-  not the relation of its reflection. So the test should first settle
-  whether "at their heads" can be met at Σ's second projections.
+- From the decision of 2026-11-01 on what `cagree` asks (in
+  `decisions.md`, with the analysis that rejects uniform cofinality
+  and agreement through other related computations): untested in Rocq
+  are that `crefl_sigma` gives the new conjunct at Σ, by reflection at
+  the family under every renaming and stage (a neutral pair's second
+  projection at any first projection, renamed, is a neutral at the
+  family's instance, as `cneu_pi_app` is for Π), and that the
+  fundamental lemma gives it, for pairs by their second components
+  and for neutral readings by reflection.
 - From the decision of 2026-11-01 on the split of (n3d7b3c3c):
   reflection at Σ (`crefl_sigma`) asks the relation at the universes
   to respect cofinality (`U_cof`), and reflection at the family under

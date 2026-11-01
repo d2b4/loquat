@@ -19,6 +19,43 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the question under the "Open" of
+  [c4-norm.md](../plans/c4-norm.md), what `cagree` asks; it revises
+  the decision of 2026-11-01 on gluing at Σ, option (b). Analysis, on
+  paper, of the options: uniform cofinality (b) fails at `cend`, since
+  a neutral path's closure at later stages is related to the shifted
+  one by a derivation, not cofinally, so the endpoint glued at a stage
+  is not cofinal with it from that stage on; C3's agreement at one
+  stage serves `cend` (C3's `end_at`) and every former but Σ, where a
+  related computation that reads a neutral pair has a second
+  projection read at its own first projection, which C4's clause
+  relates to nothing; agreement through two related computations, or
+  through reflections related to the type's own, fails at Σ's second
+  projections, since the witnesses' first projections need not be
+  related to the glued one's. Options for Σ: (d) the relation at Σ
+  asks, of each side, under every renaming and stage, its second
+  projection at any first projection related to its own (`csnd_at`)
+  to be related to its own second projection; (e) restrict `cagree`'s
+  disjunct by the reading's former; (f) change `snd`'s evaluation.
+  Chosen: (d), with `cagree` back to C3's agreement at one stage,
+  since under (d) gluing at Σ needs no case on neutral pairs (the
+  second projection of `c` at a stage reads as `csnd_at x a` at the
+  identity stage, which (d) relates to `x`'s), and the conjunct is
+  carried by the laws as the clause is; (e) needs a lemma that related
+  reflections share a former, and (f) restates C4's evaluation. Split:
+  (c2a) the conjunct, with its laws (irrelevance, extensionality,
+  symmetry and transitivity, cofinality, similarity, stages,
+  renamings), landed with this entry; (c2b) `crefl_sigma` and
+  `cglue_sigma` restated over it, and `cagree` at one stage, the
+  gluing cases restated; (c2c) the endpoints, `crefl_at` and gluing at
+  path types. Not tried in Rocq: that `crefl_sigma` gives the conjunct
+  (by reflection at the family, as for the second projections) and
+  that the fundamental lemma does. Reversing costs the conjunct's
+  cases in eight law files, about a batch; it stops being cheap once
+  (c2b) builds gluing on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3d2b), reflection at
   Glue types off their cofibration and at neutral codes
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or two,

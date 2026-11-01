@@ -178,8 +178,8 @@ Proof.
         destruct (HB _ _ _ _ (SA _ _ Ha)) as [_ [SB TB]].
         apply SB, H6; [apply SA, Ha | exact He'].
       + intros c c'; rewrite (H7 c c').
-        split; intros (Cc & Cc' & Ha & Hb & Hn);
-          (split; [exact Cc | split; [exact Cc' | split; [exact Ha | split]]]).
+        split; intros (Cc & Cc' & Ha & Hb & Hn & Hs);
+          (split; [exact Cc | split; [exact Cc' | split; [exact Ha | split; [| split]]]]).
         * apply (FB0 _ _ _ _ (SA0 _ _ Ha) Ha (SA0 _ _ Ha)), Hb.
         * intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' Ha2 e' He'.
           destruct (HA xi sigma) as [_ [SA TA]].
@@ -187,21 +187,26 @@ Proof.
           destruct (HB _ _ _ _ (SA _ _ Ha2)) as [_ [SB TB]].
           eapply TB; [apply SB, H6; [apply SA, Ha2 | exact He'] |].
           apply (FB _ _ _ _ _ _ Ha3 (SA _ _ Ha2) Ha3), (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm _ _ Ha3 e' He').
+        * intros d xi sigma a Hd Ha2; destruct (HA xi sigma) as [_ [SA TA]].
+          apply (FB _ _ _ _ _ _ Ha2 (SA _ _ Ha2) Ha2), (Hs d xi sigma a Hd Ha2).
         * apply (FB0 _ _ _ _ (SA0 _ _ Ha) Ha (SA0 _ _ Ha)), Hb.
         * intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm a a' Ha2 e' He'.
           destruct (HA xi sigma) as [_ [SA TA]].
           assert (Ha3 : RA xi sigma a' a') by (eapply TA; [apply SA, Ha2 | exact Ha2]).
           destruct (HB _ _ _ _ Ha2) as [_ [SB TB]].
           eapply TB; [apply H6; [exact Ha2 | exact He'] |].
-          apply (FB _ _ _ _ _ _ Ha2 Ha3 Ha2), (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm _ _ Ha3 e' He'). }
+          apply (FB _ _ _ _ _ _ Ha2 Ha3 Ha2), (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm _ _ Ha3 e' He').
+        * intros d xi sigma a Hd Ha2; destruct (HA xi sigma) as [_ [SA TA]].
+          apply (FB _ _ _ _ _ _ (SA _ _ Ha2) Ha2 (SA _ _ Ha2)), (Hs d xi sigma a Hd Ha2). }
     { apply (per_releq _ _ H7); split.
-      + intros c c' (Cc & Cc' & Ha & Hb & Hn);
-          split; [exact Cc' | split; [exact Cc | split; [apply SA0, Ha | split]]].
+      + intros c c' (Cc & Cc' & Ha & Hb & Hn & Hs);
+          split; [exact Cc' | split; [exact Cc | split; [apply SA0, Ha | split; [| split]]]].
         * destruct (HB0 _ _ Ha) as [_ [SB TB]].
           apply (FB0 _ _ _ _ (SA0 _ _ Ha) Ha (SA0 _ _ Ha)), SB, Hb.
         * intros d xi sigma m A1 B1 rho1 delta1 e Hd; apply Hn; tauto.
-      + intros c c' c'' (Cc & Cc' & Ha & Hb & Hn) (_ & Cc'' & Ha' & Hb' & Hn');
-          split; [exact Cc | split; [exact Cc'' | split; [eapply TA0; eassumption | split]]].
+        * intros d xi sigma a Hd; apply Hs; tauto.
+      + intros c c' c'' (Cc & Cc' & Ha & Hb & Hn & Hs) (_ & Cc'' & Ha' & Hb' & Hn' & Hs');
+          split; [exact Cc | split; [exact Cc'' | split; [eapply TA0; eassumption | split; [| split]]]].
         * assert (Hac : RA0 (cfst c) (cfst c'')) by (eapply TA0; eassumption).
           assert (Hcc : RA0 (cfst c) (cfst c)) by (eapply TA0; [exact Ha | apply SA0, Ha]).
           destruct (HB0 _ _ Hac) as [_ [SB TB]]; eapply TB.
@@ -209,7 +214,10 @@ Proof.
           -- apply (FB0 _ _ _ _ Ha' Hac (SA0 _ _ Ha)), Hb'.
         * intros d xi sigma m A1 B1 rho1 delta1 e [-> | ->].
           -- apply Hn; left; reflexivity.
-          -- apply Hn'; right; reflexivity. }
+          -- apply Hn'; right; reflexivity.
+        * intros d xi sigma a [-> | ->].
+          -- apply Hs; left; reflexivity.
+          -- apply Hs'; right; reflexivity. }
   - (* paths *)
     destruct (IHteq_1 Hr Hr') as [K0 [S0 T0]], (IHteq_2 Hr Hr') as [K1 [S1 T1]]; clear IHteq_1 IHteq_2.
     assert (HA : forall sigma r,

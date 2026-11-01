@@ -74,13 +74,13 @@ Qed.
 Ltac reg := repeat first [assumption | apply cereg_ren | apply cereg_shift | apply cereg_ccons |
   apply cereg_code | apply creg_eval | apply creg_fst | apply creg_snd | apply cereg_cne |
   apply creg_app | apply creg_ren | apply creg_shift | apply creg_papp | apply creg_reflect |
-  apply creg_unglue].
+  apply creg_unglue | apply creg_snd_at].
 
 (** Pointwise equality of the computations, environments and stages
     the clauses of [teq_] build. *)
 Ltac ext := repeat first [assumption | apply comp_eq_refl | apply ceenv_refl | apply seq_refl |
   apply comp_eq_app | apply comp_eq_ren | apply comp_eq_shift | apply comp_eq_fst | apply comp_eq_snd |
-  apply comp_eq_papp | apply comp_eq_unglue | apply comp_eq_eval | apply ceenv_ren | apply ceenv_shift |
+  apply comp_eq_papp | apply comp_eq_unglue | apply comp_eq_snd_at | apply comp_eq_eval | apply ceenv_ren | apply ceenv_shift |
   apply ceenv_ccons | apply ceenv_code | apply dcomp_seq | apply dscons_seq].
 
 Section Ext.
@@ -142,12 +142,12 @@ Proof.
         apply (proj2 (HB _ _ _ _ Ha) _ _ _ _ (H6 _ _ _ _ Ha _ He'));
           [apply creflect_ext; ext | apply creflect_ext; ext | reg | reg].
       * intros c c'; rewrite (H7 c c').
-        split; intros (Cc & Cc' & Ha & Hb & Hn); (do 4 (split; [assumption |]));
+        split; intros (Cc & Cc' & Ha & Hb & Hn & Hs); (do 4 (split; [assumption |])); (split; [| exact Hs]);
           intros d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'; destruct (CA _ _ _ _ Ha2);
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
           apply (proj2 (HB _ _ _ _ Ha2) _ _ _ _ (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'));
           first [apply comp_eq_refl | apply creflect_ext; ext | reg].
-    + apply (cresp_releq _ _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn & Hs) Ec Ec' Rd Rd'.
       assert (Ha' : RA0 (cfst d) (cfst d')) by (apply (XA0 _ _ _ _ Ha); [ext | ext | reg | reg]).
       destruct (CA0 _ _ Ha) as [Ca Ca'], (CA0 _ _ Ha') as [Da Da'].
       (* The family's relation at the first components, by irrelevance
@@ -159,7 +159,7 @@ Proof.
       assert (Q : releq (RB0 (cfst c) (cfst c')) (RB0 (cfst d) (cfst d')))
         by exact (teq_irrel l U _ _ _ _ _ _ _ U_creg K (cereg_mono _ (cereg_ccons _ _ Da Gr)) l U _ _ _ _
                     (H0 _ _ Ha') (cereg_mono _ (cereg_ccons _ _ Da' Gr')) (fun j _ _ => releq_refl _)).
-      split; [exact Rd | split; [exact Rd' | split; [exact Ha' | split]]].
+      split; [exact Rd | split; [exact Rd' | split; [exact Ha' | split; [| split]]]].
       * apply Q, (proj2 (HB0 _ _ Ha) _ _ _ _ Hb); [ext | ext | reg | reg].
       * intros d0 xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'; destruct (CA _ _ _ _ Ha2).
         assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ comp_eq c0 d0 /\ creg d0)
@@ -172,6 +172,22 @@ Proof.
           [apply comp_eq_refl | | reg | reg].
         apply creflect_ext; [apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_ren, ceenv_cne, E0] |
           apply seq_sym, S2].
+      * intros d0 xi sigma a Hd Ha2.
+        assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ comp_eq c0 d0 /\ creg c0 /\ creg d0)
+          by (destruct Hd as [-> | ->]; [exists c; split; [left; reflexivity | split; [| split]; assumption]
+                                         | exists c'; split; [right; reflexivity | split; [| split]; assumption]]).
+        destruct Hcd as (c0 & Hc0 & E0 & R0 & R0'); destruct (CA _ _ _ _ Ha2) as [Ca2 Cf].
+        assert (Ha3 : RA xi sigma a (cfst (cren xi (comp_shift sigma c0))))
+          by (apply (proj2 (HA xi sigma) _ _ _ _ Ha2); [apply comp_eq_refl | apply comp_eq_sym; ext | reg | reg]).
+        assert (Q2 : releq (RB xi sigma a (cfst (cren xi (comp_shift sigma c0))))
+                       (RB xi sigma a (cfst (cren xi (comp_shift sigma d0))))).
+        { destruct (CA _ _ _ _ Ha3) as [_ Cf3].
+          assert (M1 : cereg (ccons a (cenv_ren xi (cenv_shift sigma rho)))) by reg.
+          assert (M2 : cereg (ccons (cfst (cren xi (comp_shift sigma d0))) (cenv_ren xi (cenv_shift sigma rho'))))
+            by reg.
+          exact (teq_irrel l U _ _ _ _ _ _ _ U_creg (H4 _ _ _ _ Ha3) (cereg_mono _ M1) l U _ _ _ _
+                   (H4 _ _ _ _ Ha2) (cereg_mono _ M2) (fun j _ _ => releq_refl _)). }
+        apply Q2, (proj2 (HB _ _ _ _ Ha3) _ _ _ _ (Hs c0 xi sigma a Hc0 Ha3)); [ext | ext | reg | reg].
   - (* paths *)
     destruct (IHteq_1 Gr Gr') as [M0 X0], (IHteq_2 Gr Gr') as [M1 X1]; clear IHteq_1 IHteq_2.
     pose proof (fun sigma r => H0 sigma r (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HA.
