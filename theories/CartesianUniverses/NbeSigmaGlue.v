@@ -1,10 +1,11 @@
 (** Gluing in C4's completeness model at [Σ] (C4's Norm, parts
-    (n3d7b3c3c2a), (n3d7b3c3c2b) and (n3d7b3c4c2b2a),
+    (n3d7b3c3c2a), (n3d7b3c3c2b), (n3d7b3c4c2b2a) and (n3d7b3c4c2b2b),
     docs/plans/c4-norm.md): the first projections of a computation
-    glued at [Σ], and gluing at [Σ] ([cglue_sigma]). [cglue_sigma]
-    still states the relation at [Σ] without its conjunct on second
-    projections at related first projections; part (n3d7b3c4c2b2b)
-    restates it.
+    glued at [Σ], and gluing at [Σ] ([cglue_sigma]), over the relation
+    with its conjunct on second projections at related first
+    projections, which NbeSigmaGlueSnd.v proves of the glued
+    computation from gluing at the family under every renaming and
+    stage.
 
     Source: Written here, following C3's NbeGlueSigma.v
     (CartesianCircle), whose [cglue_sigma] it restates. Departures:
@@ -21,16 +22,21 @@
       which the relation at [Σ] relates to the witness's own
       ([teq_sigma_snd_at_self]), so no case reads a neutral pair's
       family (decision of 2026-11-01 on what [cagree] asks).
+    - C3's relation at Σ asks no conjunct on second projections at
+      related first projections; the glued computation's is proved
+      by gluing at the family under every renaming and stage
+      ([cglue_sigma_snd_at]), so [cglue_sigma] asks that gluing, and
+      the relation at the universes to respect renamings.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaSndAt, CartesianUniverses.NbePerExt,
+    Dependencies: CartesianUniverses.NbeSigmaGlueSnd, CartesianUniverses.NbePerExt,
     CartesianUniverses.NbePerCof, CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import NbePerExt NbePerCof NbePerSym.
-From Loquat.CartesianUniverses Require Export NbeSigmaSndAt.
+From Loquat.CartesianUniverses Require Export NbeSigmaGlueSnd.
 
 Section Sigma.
 
@@ -41,6 +47,7 @@ Hypothesis U_per : forall j, j < l -> per (U j).
 Hypothesis U_ext : forall j, j < l -> cext (U j).
 Hypothesis U_shift : forall j, j < l -> forall tau c c', U j c c' -> U j (comp_shift tau c) (comp_shift tau c').
 Hypothesis U_cof : forall j, j < l -> ccofx (U j).
+Hypothesis U_ren : forall j, j < l -> forall xi c c', U j c c' -> U j (cren xi c) (cren xi c').
 
 (** * The first projections of a glued computation *)
 
@@ -86,20 +93,26 @@ Lemma cglue_sigma A B rho delta A' B' rho' delta' (RA0 : crel) (RB0 : comp -> co
        B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta') (RB xi sigma a a')) ->
   releq R (fun c c' => creg c /\ creg c' /\ RA0 (cfst c) (cfst c') /\
     RB0 (cfst c) (cfst c') (csnd c) (csnd c') /\
-    forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+    (forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
       d m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
       forall a a', RA xi sigma a a' -> forall e', nterm e' ->
       RB xi sigma a a'
         (creflect B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) e')
-        (creflect B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1 e')) ->
+        (creflect B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1 e')) /\
+    forall d xi sigma a, d = c \/ d = c' ->
+      RA xi sigma a (cfst (cren xi (comp_shift sigma d))) ->
+      RB xi sigma a (cfst (cren xi (comp_shift sigma d)))
+        (csnd_at (cren xi (comp_shift sigma d)) a) (csnd (cren xi (comp_shift sigma d)))) ->
   (forall xi sigma a a', RA xi sigma a a' ->
      crefl_at l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) (RB xi sigma a a')) ->
   cglue_at l U A rho delta RA0 ->
   (forall a a', RA0 a a' -> cglue_at l U B (ccons a rho) delta (RB0 a a')) ->
+  (forall xi sigma a a', RA xi sigma a a' ->
+     cglue_at l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) (RB xi sigma a a')) ->
   cglue_at l U (TSigma A B) rho delta R.
 Proof.
-  intros Gr Gr' DA0 DB0 DA DB HR FB GA GB c d Rc Hd H.
-  pose proof Hd as Hd'; apply HR in Hd' as (_ & Rd & Hd1 & Hd2 & Hd3).
+  intros Gr Gr' DA0 DB0 DA DB HR FB GA GB GBr c d Rc Hd H.
+  pose proof Hd as Hd'; apply HR in Hd' as (_ & Rd & Hd1 & Hd2 & Hd3 & Hd4).
   assert (Gs : forall tau, cereg (cenv_shift tau rho)) by (intros; apply cereg_shift, Gr).
   pose proof (cereg_mono _ Gr) as Mr. pose proof (cereg_mono _ Gr') as Mr'.
   pose proof (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ DA0 Mr Mr')) as PA0.
@@ -188,7 +201,11 @@ Proof.
       + right; exists (snd e); split.
         * apply (cneu_snd l U A); [exact Rc | exact N | exact (HY _ Hcc)].
         * apply (cneu_snd_b l U A); [exact Rx | exact Ra0 | exact Nx | exact (HY _ Hca)]. }
-  apply HR; split; [exact Rc | split; [exact Rd | split; [exact P1 | split; [exact P2 |]]]].
+  apply HR; split; [exact Rc | split; [exact Rd | split; [exact P1 | split; [exact P2 | split]]]].
+  2:{ intros dd xi sigma a Hdd Ha.
+      destruct Hdd as [-> | ->]; [| exact (Hd4 d xi sigma a (or_introl eq_refl) Ha)].
+      refine (cglue_sigma_snd_at l U U_creg U_per U_ext U_shift U_ren _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _
+                xi sigma a DA0 DB0 Rc Rd P1 P2 (fun xi' s a0 => Hd4 d xi' s a0 (or_introl eq_refl)) H GBr Ha). }
   intros dd xi sigma m A1 B1 rho1 delta1 e Hdd E a a' Ha e' He.
   destruct Hdd as [-> | ->];
     [| exact (Hd3 d xi sigma m A1 B1 rho1 delta1 e (or_introl eq_refl) E a a' Ha e' He)].
