@@ -82,6 +82,14 @@ Proof.
   - apply comp_eq_app; [exact (ceenv_ren_id (fun _ => F') 0) | apply comp_eq_refl].
 Qed.
 
+(** A term renamed past a consed environment reads as the term under
+    the environment. *)
+Lemma csim_ren_cons w U E D : csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D).
+Proof.
+  apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
+  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
+Qed.
+
 (** The family of the fiber of [F] over [v], at an argument [u]
     related to itself, is the family's closure at [u]'s value. *)
 Lemma hfiber_fam T B F u v E D : cereg E ->
@@ -94,9 +102,6 @@ Lemma hfiber_fam T B F u v E D : cereg E ->
 Proof.
   intros G Hu HB0 HF Hv; rewrite hfiber_path_ty; set (U := ceval u E D).
   assert (GU : cereg (ccons U E)) by (apply cereg_ccons; [apply creg_eval, G | exact G]).
-  assert (Sren : forall w, csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D)).
-  { intros w; apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-    split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]]. }
   cbn [cteq ty_head]; split; [| split; [| split; [| split]]].
   - intros sigma r; apply cteq_dshift_ren;
       [apply cereg_shift, G | apply cereg_shift, GU | intros m k; apply vsim_refl |
@@ -116,11 +121,11 @@ Proof.
     refine (cper_r_ccof _ _ _ _ (capp (ceval (tm_ren S F) (ccons U E) D) U) _ G
       (creg_app _ _ RF' RV) _ _).
     2: exact (cper_r_sim _ _ _ _ (capp (ceval F E D) U) _ G (creg_app _ _ RF' RU)
-         (csim_capp _ _ _ _ (Sren F) (csim_refl _)) P0).
+         (csim_capp _ _ _ _ (csim_ren_cons F U E D) (csim_refl _)) P0).
     apply ccof_app; [exact RF' | exact RF' | exact RU | exact RV | apply ccof_refl |
       apply ccof_sym, (ccof_var 0 _ _ GU)].
   - rewrite (cper_dshift _ _ _ _ _ _ G).
-    exact (cper_r_sim _ _ _ _ (ceval v E D) _ G (creg_eval _ _ _ GU) (Sren v) Hv).
+    exact (cper_r_sim _ _ _ _ (ceval v E D) _ G (creg_eval _ _ _ GU) (csim_ren_cons v U E D) Hv).
 Qed.
 
 (** * The predicate at a fiber *)

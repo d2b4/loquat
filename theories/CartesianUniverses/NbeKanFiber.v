@@ -76,6 +76,14 @@ Proof.
   exact (proj1 (cper_ty_ren B S _ _ _ _ (cereg_ccons _ _ Rx G)) Q).
 Qed.
 
+(** A term renamed past a consed environment reads as the term under
+    the environment. *)
+Lemma csim_ren_cons w U E D : csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D).
+Proof.
+  apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
+  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
+Qed.
+
 (** The family of the fiber of [F] over [v], at an argument [u]
     related to itself, is the family's closure at [u]'s value. *)
 Lemma hfiber_fam l T B F u v E D : cereg E ->
@@ -89,9 +97,6 @@ Proof.
   intros G Hu HB0 HF Hv; rewrite hfiber_path_ty; set (U := ceval u E D).
   assert (RU : creg U) by (apply creg_eval, G).
   assert (GU : cereg (ccons U E)) by (apply cereg_ccons; [exact RU | exact G]).
-  assert (Sren : forall w, csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D)).
-  { intros w; apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-    split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]]. }
   eexists; eapply teq_path with
     (RA := fun sigma r => cper (ty_dshift B) (cenv_shift sigma E) (dscons r (dcomp sigma D)))
     (RA0 := cper (ty_dshift B) E (dscons d0 D)) (RA1 := cper (ty_dshift B) E (dscons d1 D)).
@@ -113,11 +118,11 @@ Proof.
     refine (cper_r_ccof _ _ _ _ (capp (ceval (tm_ren S F) (ccons U E) D) U) _ G
       (creg_app _ _ RF' RV) _ _).
     2: exact (cper_r_sim _ _ _ _ (capp (ceval F E D) U) _ G (creg_app _ _ RF' RU)
-         (csim_capp _ _ _ _ (Sren F) (csim_refl _)) P0).
+         (csim_capp _ _ _ _ (csim_ren_cons F U E D) (csim_refl _)) P0).
     apply ccof_app; [exact RF' | exact RF' | exact RU | exact RV | apply ccof_refl |
       apply ccof_sym, (ccof_var 0 _ _ GU)].
   - rewrite (cper_dshift _ _ _ _ _ _ G).
-    exact (cper_r_sim _ _ _ _ (ceval v E D) _ G (creg_eval _ _ _ GU) (Sren v) Hv).
+    exact (cper_r_sim _ _ _ _ (ceval v E D) _ G (creg_eval _ _ _ GU) (csim_ren_cons v U E D) Hv).
   - apply releq_refl.
 Qed.
 

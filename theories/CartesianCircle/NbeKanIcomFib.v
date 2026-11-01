@@ -53,9 +53,6 @@ Proof.
   assert (GY : cereg (ccons Y E)) by (apply cereg_ccons; [exact RY | exact G]).
   assert (Hs : forall m, env_sim S (cat (ccons Y E) m) (cat E m)) by (intros m k; apply vsim_refl).
   assert (Rv : forall t, creg (ceval t (ccons Y E) D)) by (intros t; apply creg_eval, GY).
-  assert (Sren : forall w, csim (ceval (tm_ren S w) (ccons Y E) D) (ceval w E D)).
-  { intros w; apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-    split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]]. }
   assert (RF : creg (ceval F E D)) by (apply creg_eval, G).
   assert (RP : creg (csnd H)) by (apply creg_snd, RH).
   assert (RP' : creg (csnd H')) by (apply creg_snd, RH').
@@ -70,14 +67,14 @@ Proof.
         apply ccof_sym, (ccof_var 0 _ _ GY)].
     - exact (proj2 (cper_csim_iff B E D c (capp (ceval (tm_ren S F) (ccons Y E) D) Y) c _ G Rc
         (creg_app _ _ (Rv _) RY) Rc (creg_app _ _ RF RY) (csim_refl c)
-        (csim_capp _ _ _ _ (Sren F) (csim_refl _))) P). }
+        (csim_capp _ _ _ _ (csim_ren_cons F Y E D) (csim_refl _))) P). }
   assert (Sp : forall c c' r, creg c -> creg c' -> cper B E D c c' ->
                  cper (ty_dshift (ty_ren S B)) (ccons Y E) (dscons r D) c c')
     by (intros c c' r Rc Rc' P; exact (proj2 (cper_dshift_ren1 _ _ _ _ _ _ _ GY G Hs Rc Rc') P)).
   assert (Sv : forall c, creg c -> cper B E D c (ceval v E D) ->
                  cper B E D c (ceval (tm_ren S v) (ccons Y E) D))
     by (intros c Rc; exact (proj2 (cper_csim_iff _ _ _ _ _ _ _ G Rc (Rv _) Rc
-          (creg_eval _ _ _ G) (csim_refl _) (Sren v)))).
+          (creg_eval _ _ _ G) (csim_refl _) (csim_ren_cons v Y E D)))).
   unfold hfiber; apply cper_sigma_intro; [exact RH | exact RH' | exact N | exact N' | exact H1 |].
   split; [exact RP | split; [exact RP' | split; [| split; [| split; [| split]]]]].
   - intros sigma r.

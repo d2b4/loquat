@@ -67,14 +67,6 @@ Proof.
   exact HB.
 Qed.
 
-(** * Renaming past a consed environment *)
-
-Lemma csim_ren_cons w U E D : csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D).
-Proof.
-  apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
-Qed.
-
 (** Two functions applied to the first variables of consed
     environments are related where the functions applied to the consed
     values are. *)

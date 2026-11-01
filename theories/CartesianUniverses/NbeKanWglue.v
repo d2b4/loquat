@@ -185,9 +185,6 @@ Proof.
   pose proof H2 as (l2 & R2 & DP & _).
   apply (cper_path_iff _ _ _ _ _ _ _ _ _ GY DP) in H2 as (RP & RP' & L & L0 & L0' & L1 & L1').
   assert (Rv : forall t, creg (ceval t (ccons Y E) D)) by (intros t; apply creg_eval, GY).
-  assert (Sren : forall w, csim (ceval (tm_ren S w) (ccons Y E) D) (ceval w E D)).
-  { intros w; apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-    split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]]. }
   assert (RF : creg (ceval F E D)) by (apply creg_eval, G).
   (* [F] renamed, applied to the variable, is [F] applied to [Y] *)
   assert (EF : forall c, creg c -> cper B E D c (ceval (app (tm_ren S F) (var 0)) (ccons Y E) D) ->
@@ -195,7 +192,7 @@ Proof.
   { intros c Rc P.
     refine (proj1 (cper_csim_iff B E D c (capp (ceval (tm_ren S F) (ccons Y E) D) Y) c _ G Rc
       (creg_app _ _ (Rv _) RY) Rc (creg_app _ _ RF RY) (csim_refl c)
-      (csim_capp _ _ _ _ (Sren F) (csim_refl _))) _).
+      (csim_capp _ _ _ _ (csim_ren_cons F Y E D) (csim_refl _))) _).
     refine (cper_r_ccof _ _ _ _ _ _ G (creg_app _ _ (Rv _) RY) _
       (cper_r_ccof _ _ _ _ _ _ G (creg_app _ _ (Rv _) (Rv _)) (ccof_eval_app _ _ _ _ GY) P)).
     apply ccof_app; [apply Rv | apply Rv | apply Rv | exact RY | apply ccof_refl | apply (ccof_var 0 _ _ GY)]. }
@@ -206,7 +203,7 @@ Proof.
   assert (Sv : forall c, creg c -> cper B E D c (ceval (tm_ren S v) (ccons Y E) D) ->
                  cper B E D c (ceval v E D))
     by (intros c Rc; exact (proj1 (cper_csim_iff _ _ _ _ _ _ _ G Rc (Rv _) Rc
-          (creg_eval _ _ _ G) (csim_refl _) (Sren v)))).
+          (creg_eval _ _ _ G) (csim_refl _) (csim_ren_cons v Y E D)))).
   split; [exact H1 | split; [| split; [| split; [| split]]]].
   - intros r; specialize (L dvar r).
     assert (Q : seq (dscons r (dcomp dvar D)) (dscons r D))

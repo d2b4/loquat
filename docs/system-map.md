@@ -737,14 +737,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `csim_ren_cons`, a term renamed past a consed environment read as
-  the term under the environment, is stated four times in each of C2
-  (`CartesianGlue/`), C3 (`CartesianCircle/`) and C4
-  (`CartesianUniverses/`): as a lemma in `NbeFiberEq.v`, and as the
-  local `assert (Sren : ...)` in `NbeKanFiber.v`'s `hfiber_fam`,
-  `NbeKanWglue.v` and `NbeKanIcomFib.v`. Fixing it states it once per
-  system, before C4's (n3d8g7a2) to (n3d8g7a4) restate C3's files that
-  use it. What builds on it: the four files of each system. Fix: state
-  `csim_ren_cons` in each system's `NbeKanFiber.v`, the lowest of the
-  four in the imports, and replace the three asserts and the lemma in
-  `NbeFiberEq.v` by it, checking each file's imports reach it.
+None open.

@@ -30,12 +30,6 @@ From Loquat.CartesianCircle Require Import SyntaxLaws NbeBeta Equivalences.
 
 (** * Renaming past a consed environment *)
 
-Lemma csim_ren_cons w U E D : csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D).
-Proof.
-  apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
-Qed.
-
 Lemma cclo_sim_ty_ren xi B E2 E D : (forall m, env_sim xi (cat E2 m) (cat E m)) ->
   cclo_sim (ty_ren xi B) E2 D B E D.
 Proof.
