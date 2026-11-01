@@ -15,8 +15,9 @@
       stage, by inversion ([teq_path_line]), moved to an equal closure
       by [teq_ext].
     - C3's endpoints of a neutral path ([end_at], [cend]) glue at the
-      type's line, and wait on the question of what C4's [cagree] asks
-      (docs/plans/c4-norm.md, "Open").
+      type's line, and wait on part (n3d7b3c4c2c) of
+      docs/plans/c4-norm.md, with [cagree] at one stage as C3's
+      (decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerExt,

@@ -6,7 +6,8 @@
     component closures.
 
     Source: Written here, following C3's NbeNePair.v (CartesianCircle),
-    whose [cneu_fst], [cneu_snd_at] and [cneu_snd] it restates, and
+    whose [cneu_fst], [cneu_snd_at] and [cneu_snd] it restates, at
+    any second projection's argument ([cneu_csnd_at], [cneu_snd_b]), and
     C4's NbeNeApp.v. C3's [rsig] and [rle_snd_nsig] tell gluing at [Σ]
     a neutral pair from other readings; C4's gluing needs no such case
     (NbeReflect.v's [cagree]). Departures:
@@ -213,6 +214,24 @@ Proof.
   destruct (teq_sigma_head _ _ _ _ _ _ _ _ T Hh) as (A1 & B1 & ->).
   destruct (teq_sigma_inv _ _ _ _ _ _ _ _ _ T) as (RA0 & RB0 & TA & TB).
   exact (cneu_snd_at _ _ _ _ _ A1 B1 rho1 delta1 _ _ _ Rc G1
+           (rcof_trans _ _ _ C (rcof_reflect_sigma _ _ _ _ _ (cereg_mono _ G1)))
+           (TB _ _ (Ha _ _ _ _ TA (cereg_mono _ G1)))).
+Qed.
+
+(** The same at the second projection at [b], at the family's instance
+    at any [a] that every derivation from the domain's closure relates
+    to the shifted [b]. *)
+Lemma cneu_snd_b A B rho delta c b sigma e a : creg c -> creg b ->
+  cneu l U (TSigma A B) rho delta c sigma e ->
+  (forall Y rY dY RY, teq_ l U A rho delta Y rY dY RY -> cenv_mono rY -> RY a (comp_shift sigma b)) ->
+  cneu l U B (ccons a rho) delta (csnd_at c b) sigma (snd e).
+Proof.
+  intros Rc Rb N Ha.
+  destruct (cneu_head l U _ _ _ _ _ _ (I : lhead (TSigma A B) _ _) N)
+    as (A2 & rho1 & delta1 & R1 & G1 & Hh & T & C).
+  destruct (teq_sigma_head _ _ _ _ _ _ _ _ T Hh) as (A1 & B1 & ->).
+  destruct (teq_sigma_inv _ _ _ _ _ _ _ _ _ T) as (RA0 & RB0 & TA & TB).
+  exact (cneu_csnd_at _ _ _ _ _ _ A1 B1 rho1 delta1 _ _ _ Rc Rb G1
            (rcof_trans _ _ _ C (rcof_reflect_sigma _ _ _ _ _ (cereg_mono _ G1)))
            (TB _ _ (Ha _ _ _ _ TA (cereg_mono _ G1)))).
 Qed.

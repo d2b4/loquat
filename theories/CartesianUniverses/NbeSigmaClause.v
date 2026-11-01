@@ -7,7 +7,10 @@
     neutral pair's at that stage; and the conjunct of [teq_sigma] on
     second projections at related first projections ([csnd_at]) holds
     at a stage where a computation reads a neutral pair, or is related
-    to itself (part (n3d7b3c4c2b1)).
+    to itself (part (n3d7b3c4c2b1)), and relates, at a derivation of
+    [Σ] to itself, a computation's second projections at an argument
+    and at its own first projection ([teq_sigma_snd_at_self], part
+    (n3d7b3c4c2b2a)).
 
     Source: Written here, following C3's NbeNePair.v (CartesianCircle),
     whose [clause_cneu] and [clause_rcof] it restates, and NbeRbPi.v's
@@ -20,10 +23,11 @@
     - Reading a neutral pair's closure moves its environment to a
       cofinal one ([teq_cof]), so the relation at the universes is
       asked to respect cofinality.
-    - [snd_at_cneu] and [snd_at_rel] have no counterpart in C3, whose
-      relation at Σ asks no conjunct on second projections at related
-      first projections (decision of 2026-11-01 on what [cagree] asks);
-      they follow [crefl_pi]'s cases (NbeReflectPi.v).
+    - [snd_at_cneu], [snd_at_rel] and [teq_sigma_snd_at_self] have no
+      counterpart in C3, whose relation at Σ asks no conjunct on
+      second projections at related first projections (decision of
+      2026-11-01 on what [cagree] asks); they follow [crefl_pi]'s
+      cases and [teq_pi_self] (NbeReflectPi.v).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSigmaRel, CartesianUniverses.NbeReflectPi,
@@ -73,6 +77,49 @@ Proof.
   - destruct (teq_shift l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ D Gr Gr' sigma) as (R1 & D1 & _).
     exists A', (cenv_shift sigma rho'), (dcomp sigma delta'), R1.
     split; [apply cereg_shift, Gr' | split; [exact D1 | apply rcof_refl]].
+Qed.
+
+(** A derivation at [Σ] from a closure to itself gives one at the
+    family's instance at an argument [a] related to itself and to the
+    first projection of a computation [x] related to itself, whose
+    relation relates [x]'s second projections at [a] and at its own
+    first projection. *)
+Lemma teq_sigma_snd_at_self A B rho delta R x a : cereg rho -> creg x ->
+  teq_ l U (TSigma A B) rho delta (TSigma A B) rho delta R -> R x x ->
+  (forall Y rY dY RY, teq_ l U A rho delta Y rY dY RY -> cenv_mono rY -> RY a a) ->
+  (forall Y rY dY RY, teq_ l U A rho delta Y rY dY RY -> cenv_mono rY -> RY a (cfst x)) ->
+  exists R', teq_ l U B (ccons a rho) delta B (ccons a rho) delta R' /\ R' (csnd_at x a) (csnd x).
+Proof.
+  intros Gr Rx D P Haa Hax.
+  destruct (teq_sigma_snd_at l U _ _ _ _ _ _ _ _ _ D) as (RA3 & RB3 & DA3 & DB3 & HS).
+  assert (RX : creg (cren (fun n => n) (comp_shift dvar x))) by (apply creg_ren, creg_shift, Rx).
+  assert (EX : comp_eq (cren (fun n => n) (comp_shift dvar x)) x)
+    by (intros m s; eapply req_trans; [apply rd_ren_id | apply (comp_eq_shift_dvar _ Rx)]).
+  pose proof (ceenv_ren_id_shift _ Gr) as E0.
+  assert (G1 : cereg (cenv_ren (fun n => n) (cenv_shift dvar rho))) by (apply cereg_ren, cereg_shift, Gr).
+  pose proof (cereg_mono _ G1) as M1.
+  assert (DA4 : teq_ l U A rho delta A (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta)
+                  (RA3 (fun n => n) dvar)).
+  { apply (proj1 (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DA3 (fun n => n) dvar) G1 G1));
+      first [exact Gr | exact G1 | exact E0 | apply dcomp_id_l | apply ceenv_refl | apply seq_refl]. }
+  pose proof (Haa _ _ _ _ DA4 M1) as Haa3.
+  destruct (teq_creg l U U_creg _ _ _ _ _ _ _ DA4 _ _ Haa3) as (Ra & _).
+  pose proof (proj2 (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ DA4 Gr G1) _ _ _ _ (Hax _ _ _ _ DA4 M1)
+                (comp_eq_refl _) (comp_eq_sym _ _ (comp_eq_fst _ _ EX)) Ra (creg_fst _ RX)) as Ha3.
+  pose proof (HS _ _ P x (fun n => n) dvar a (or_introl eq_refl) Ha3) as Q.
+  assert (Gc : cereg (ccons a (cenv_ren (fun n => n) (cenv_shift dvar rho)))) by (apply cereg_ccons; assumption).
+  pose proof (cereg_mono _ Gc) as Mc.
+  pose proof (proj1 (teq_irrel l U _ _ _ _ _ _ _ U_creg (DB3 _ _ _ _ Ha3) Mc l U _ _ _ _ (DB3 _ _ _ _ Haa3) Mc
+                       (fun j _ _ => releq_refl _) _ _) Q) as Q'.
+  destruct (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DB3 _ _ _ _ Haa3) Gc Gc) as (Mv & XB).
+  exists (RB3 (fun n => n) dvar a a); split.
+  - apply Mv; first [apply cereg_ccons; [exact Ra | exact Gr] | apply dcomp_id_l
+                    | apply ceenv_ccons; [apply comp_eq_refl | exact E0]].
+  - refine (XB _ _ _ _ Q' _ _ _ _).
+    + apply comp_eq_snd_at; [exact EX | apply comp_eq_refl].
+    + apply comp_eq_snd, EX.
+    + apply creg_snd_at; [exact Rx | exact Ra].
+    + apply creg_snd, Rx.
 Qed.
 
 (** * The neutral-pair clause *)

@@ -5,8 +5,9 @@ backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
-(n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3d1), (n3d7b3d2a) and
-(n3d7b3d2b), are in `git log -- theories/CartesianUniverses`.
+(n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3d1),
+(n3d7b3d2a) and (n3d7b3d2b), are in
+`git log -- theories/CartesianUniverses`.
 
 ## Route
 
@@ -260,9 +261,19 @@ fragment, which has no Kan composition and no Glue types.
                     the conjunct from reflection at the family
                     (`snd_at_cneu`, `snd_at_rel`), landed;
                   - (n3d7b3c4c2b2) `cagree` at one stage, the gluing
-                    cases at bool, the circle, the universes, Π and Σ
-                    restated, `cglue_sigma` over that relation (it
-                    still states the relation without the conjunct);
+                    cases restated, `cglue_sigma` over that relation.
+                    Split (decision of 2026-11-01 on the split of
+                    (n3d7b3c4c2b2)):
+                    - (n3d7b3c4c2b2a) `cagree` at one stage, the
+                      gluing cases at bool, the circle, the universes,
+                      Π (`rcof_app`) and Σ (the second projection at
+                      the witness's `csnd_at`,
+                      `teq_sigma_snd_at_self`), landed;
+                    - (n3d7b3c4c2b2b) `cglue_sigma` over that relation
+                      (it still states the relation without the
+                      conjunct), the conjunct of the glued computation
+                      from gluing at the family under every renaming
+                      and stage;
                 - (n3d7b3c4c2c) the endpoints, `crefl_at` and gluing
                   at path types;
         - (n3d7b3d) the cases at Glue types, decodings and neutral
@@ -290,8 +301,8 @@ fragment, which has no Kan composition and no Glue types.
               - (n3d7b3d2b2) reflection at Glue types off their
                 cofibration (`NbeNeUnglue.v`, `NbeReflectGlue.v`),
                 landed;
-            - (n3d7b3d2c) gluing there, which reads `cagree`, after
-              (n3d7b3c4c2b2);
+            - (n3d7b3d2c) gluing there, which reads `cagree`, at
+              one stage since (n3d7b3c4c2b2a);
           - (n3d7b3d3) the statements at every derivation;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.

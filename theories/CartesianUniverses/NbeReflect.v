@@ -26,14 +26,13 @@
       of a closure is reached by [teq_rhead]'s unfolding
       ([teq_rhead_reflect]), with the environment of the code [t] reads
       ([rcof_reflect_el]).
-    - C3's [cagree] asks the readings of [c] at its stage to be cofinal
-      with those of [x]; C4's asks [c] shifted by the stage to be
-      cofinal with [x] at every stage, uniformly in the fuel ([ccof]),
-      so that the second projections of cofinal pairs, which read the
-      first projection at every later stage, are cofinal, and gluing at
-      [Σ] needs no derivation to a neutral pair's family, which C4's
-      clause at [Σ] cannot hold (the decision of 2026-11-01 on gluing
-      at Σ).
+    - [cagree] asks, as C3's does, the readings of [c] at its stage to
+      be cofinal with those of [x] at the identity stage, not uniformly
+      at every later stage (decision of 2026-11-01 on what [cagree]
+      asks, which revises the decision of 2026-11-01 on gluing at Σ):
+      gluing at [Σ] reads the second projection of [c] as the one of
+      [x] at the shifted first projection of [c] ([csnd_at]), which
+      the relation at [Σ] relates to the second projection of [x].
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbePerUnfold,
@@ -156,17 +155,12 @@ Definition cneu (A : ty) (rho : cenv) (delta : stage) (c : comp) (sigma : stage)
     rcof (fun m => c m sigma) (fun m => reflect m A1 (cat rho1 m) delta1 e).
 
 (** At the stage [σ], [c] agrees with [x] read at the identity stage:
-    [c] shifted by [σ] is cofinal with [x], or they read the same
-    neutral at closures equal to [(A, ρ, δ)]. *)
+    their readings there are cofinal, or they read the same neutral at
+    closures equal to [(A, ρ, δ)]. *)
 Definition cagree (A : ty) (rho : cenv) (delta : stage) (c : comp) (sigma : stage) (x : comp)
   : Prop :=
-  ccof (comp_shift sigma c) x \/
+  rcof (fun m => c m sigma) (fun m => x m dvar) \/
   exists e, cneu A rho delta c sigma e /\ cneu A rho delta x dvar e.
-
-(** The first disjunct of [cagree] relates the readings at its stage. *)
-Lemma cagree_rcof c sigma x : creg c -> ccof (comp_shift sigma c) x ->
-  rcof (fun m => c m sigma) (fun m => x m dvar).
-Proof. intros Rc H; exact (rcof_trans _ _ _ (rcof_shift_id _ _ Rc) (ccof_rcof _ _ dvar H)). Qed.
 
 (** A neutral reading at a closure at its head is one at a closure at
     its head. *)

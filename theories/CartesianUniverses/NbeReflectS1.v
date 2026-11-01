@@ -138,7 +138,7 @@ Proof.
   intros s; destruct (H (dcomp s sigma)) as (x & R' & D & Hx & Ax).
   apply (teq_s1_rel _ _ _ _ _ _ _ D) in Hx; destruct Hx as (Rx & _ & Px); exists x; split.
   - exact (s1per_ext _ _ (Px dvar) _ _ (comp_eq_refl _) (comp_eq_sym _ _ (comp_eq_shift_comp _ _ _ Rd))).
-  - destruct Ax as [L | (e & N & Nx)]; [left; exact (cagree_rcof _ _ _ Rc L) | right; exists e; split].
+  - destruct Ax as [L | (e & N & Nx)]; [left; exact L | right; exists e; split].
     + exact (cneu_s1 _ _ _ _ _ _ _ (proj1 Rc) N).
     + exact (cneu_s1 _ _ _ _ _ _ _ (proj1 Rx) Nx).
 Qed.

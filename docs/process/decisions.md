@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c4c2b2), `cagree` at
+  one stage with the gluing cases, and `cglue_sigma` over the relation
+  with the `csnd_at` conjunct ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one batch; or two, `cagree` first. Chosen: two,
+  (c2b2a) `cagree` at one stage (`rcof`, as C3's), with the gluing
+  cases at bool, the circle, the universes, Π (C3's `rcof_app`) and Σ
+  (the second projection of the glued computation agreeing with the
+  witness's at the glued first projection, related to the witness's
+  own by the conjunct, `teq_sigma_snd_at_self`), landed with this
+  entry, and (c2b2b) `cglue_sigma` restated over the relation with the
+  conjunct, proving the glued computation's conjunct, which needs
+  gluing at the family under every renaming and stage, since (c2b2a)
+  leaves every gluing case green at the new `cagree` and unblocks
+  (n3d7b3d2c), while (c2b2b) adds a hypothesis to `cglue_sigma`.
+  Reversing costs the order of two batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c4c2b), reflection
   and gluing at Σ over the relation with the `csnd_at` conjunct, and
   `cagree` back to one-stage agreement

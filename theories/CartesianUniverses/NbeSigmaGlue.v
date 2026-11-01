@@ -1,7 +1,10 @@
 (** Gluing in C4's completeness model at [Σ] (C4's Norm, parts
-    (n3d7b3c3c2a) and (n3d7b3c3c2b), docs/plans/c4-norm.md): the first
-    projections of a computation glued at [Σ], and gluing at [Σ]
-    ([cglue_sigma]).
+    (n3d7b3c3c2a), (n3d7b3c3c2b) and (n3d7b3c4c2b2a),
+    docs/plans/c4-norm.md): the first projections of a computation
+    glued at [Σ], and gluing at [Σ] ([cglue_sigma]). [cglue_sigma]
+    still states the relation at [Σ] without its conjunct on second
+    projections at related first projections; part (n3d7b3c4c2b2b)
+    restates it.
 
     Source: Written here, following C3's NbeGlueSigma.v
     (CartesianCircle), whose [cglue_sigma] it restates. Departures:
@@ -12,10 +15,12 @@
       [fam_irrel].
     - C3's gluing tells a related computation that reads a neutral pair
       from other readings, and relates the second projections of the
-      first as neutrals at the families its clause holds. C4's
-      [cagree] asks uniform cofinality from the stage on, so the second
-      projections are cofinal by [ccof_snd], and no case reads a
-      neutral pair's family.
+      first as neutrals at the families its clause holds. In C4, the
+      second projection of the glued computation agrees at a stage
+      with the witness's at the glued first projection ([csnd_at]),
+      which the relation at [Σ] relates to the witness's own
+      ([teq_sigma_snd_at_self]), so no case reads a neutral pair's
+      family (decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSigmaClause, CartesianUniverses.NbePerExt,
@@ -61,8 +66,8 @@ Proof.
       first [apply comp_eq_refl | apply comp_eq_sym, comp_eq_shift_fst
             | apply creg_fst, Rx | apply creg_shift, creg_fst, Rd].
   - destruct Ax as [Ax | (e & N & Nx)].
-    + left; exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_shift_fst _ _))
-                     (ccof_fst _ _ (creg_shift _ _ Rc) Rx Ax)).
+    + left; apply rcof_fst; [intros m m' Hl; apply (proj1 Rc), Hl
+                            | intros m m' Hl; apply (proj1 Rx), Hl | exact Ax].
     + right; exists (fst e); split; apply (cneu_fst l U _ B); assumption.
 Qed.
 
@@ -140,9 +145,28 @@ Proof.
       by (apply cereg_shift, cereg_ccons; [apply creg_fst, Rc | exact Gr]).
     pose proof (ceenv_sym _ _ (ceenv_shift_ccons sigma (cfst c) rho)) as E.
     destruct (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (TB _ _ Hcc) G0 G0) as (Mv & X).
-    exists (csnd x), (RB2 a0 a0); split; [apply Mv; first [exact G1 | exact E | apply seq_refl] |].
+    (* The second projection of [c] at [σ] agrees with [x]'s at [a0],
+       which the conjunct of [teq_sigma] relates to [x]'s own. *)
+    pose proof (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms)) as (SyS & TrS).
+    pose proof (TrS _ _ _ Px (SyS _ _ Px)) as Pxx.
+    assert (Hca : RA2 a0 (comp_shift dvar a0)).
+    { apply (XA _ _ _ _ Hcc); first [apply comp_eq_refl | apply comp_eq_sym, comp_eq_shift_dvar, Ra0
+                                    | apply creg_shift, Ra0 | exact Ra0]. }
+    assert (HY : forall b, RA2 a0 b -> forall Y rY dY RY,
+               teq_ l U A (cenv_shift sigma rho) (dcomp sigma delta) Y rY dY RY -> cenv_mono rY -> RY a0 b)
+      by (intros b Hb Y rY dY RY DY MY;
+          exact (proj1 (teq_irrel l U _ _ _ _ _ _ _ U_creg TA Ms l U _ _ _ _ DY MY
+                          (fun j _ _ => releq_refl _) _ _) Hb)).
+    destruct (teq_sigma_snd_at_self l U U_creg U_ext _ _ _ _ _ x a0 Gs0 Rx D2 Pxx (HY _ Hcc)
+                (HY _ (Sy2 _ _ Hxc))) as (RB4 & DB4 & PB4).
+    pose proof (MB2 _ _ Hcc) as (M0 & M0').
+    pose proof (proj1 (teq_irrel l U _ _ _ _ _ _ _ U_creg DB4 M0 l U _ _ _ _ (TB _ _ Hcc) M0'
+                         (fun j _ _ => releq_refl _) _ _) PB4) as PB5.
+    pose proof (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (TB _ _ Hcc) M0 M0')) as (SyB & TrB).
+    exists (csnd_at x a0), (RB2 a0 a0); split; [apply Mv; first [exact G1 | exact E | apply seq_refl] |].
     split.
-    - refine (X _ _ _ _ (proj1 (fam_irrel l U U_creg _ _ _ _ _ _ _ _ (conj Sy2 Tr2)
+    - apply (TrB _ _ _ PB5).
+      refine (X _ _ _ _ (proj1 (fam_irrel l U U_creg _ _ _ _ _ _ _ _ (conj Sy2 Tr2)
                  (fun a a' Ha => teq_creg l U U_creg _ _ _ _ _ _ _ TA _ _ Ha) Ms Ms TB _
                  _ _ _ _ Px1 Hcc Hxc _ _) Px2) _ _ _ _).
       + intros a a' Ha; exact (proj1 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (TB _ _ Ha)
@@ -152,12 +176,18 @@ Proof.
       + apply creg_snd, Rx.
       + apply creg_shift, creg_snd, Rd.
     - refine (cagree_ext l U U_creg U_ext _ _ _ _ _ _ _ _ G0 G1 E (seq_refl _) _).
+      pose proof (creg_fst _ Rc) as Rfc.
       destruct Ax as [Ax | (e & N & Nx)].
-      + left; exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_shift_snd _ _ Rc))
-                       (ccof_snd _ _ (creg_shift _ _ Rc) Rx Ax)).
-      + right; exists (snd e); split; apply (cneu_snd l U A); try assumption; intros Y rY dY RY DY MY;
-          apply (teq_irrel l U _ _ _ _ _ _ _ U_creg TA Ms l U _ _ _ _ DY MY (fun j _ _ => releq_refl _));
-          assumption. }
+      + left; apply rcof_snd; [intros m m' Hl; apply (proj1 Rc), Hl
+                              | intros m m' Hl; apply (proj1 Rx), Hl | | | exact Ax].
+        * intros m m' Hl s; eapply rle_trans; [apply (proj1 Rfc), Hl |].
+          apply (proj1 (rrel_req _ _ (proj2 Rfc m' _ _ (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_id_r s))
+                                                          (seq_refl _))))).
+        * intros m m' Hl s; eapply rle_trans; [apply (proj1 Rfc), Hl |].
+          apply (proj1 (rrel_req _ _ (proj2 Rfc m' _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl _))))).
+      + right; exists (snd e); split.
+        * apply (cneu_snd l U A); [exact Rc | exact N | exact (HY _ Hcc)].
+        * apply (cneu_snd_b l U A); [exact Rx | exact Ra0 | exact Nx | exact (HY _ Hca)]. }
   apply HR; split; [exact Rc | split; [exact Rd | split; [exact P1 | split; [exact P2 |]]]].
   intros dd xi sigma m A1 B1 rho1 delta1 e Hdd E a a' Ha e' He.
   destruct Hdd as [-> | ->];
@@ -167,7 +197,7 @@ Proof.
     pose proof (cereg_mono _ (Gs sigma)) as Ms.
     destruct (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms)) as (Sy2 & Tr2).
     exact (clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _ _ _ _ _ _ _ _ _ _ _ Rc Rx D2
-             (Tr2 _ _ _ Px (Sy2 _ _ Px)) (cagree_rcof _ _ _ Rc Ax) E Ha He).
+             (Tr2 _ _ _ Px (Sy2 _ _ Px)) Ax E Ha He).
   - exact (clause_cneu l U U_creg U_per U_ext U_shift U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB FB
              _ _ _ _ _ _ _ _ _ _ _ _ _ Rc N E Ha He).
 Qed.
@@ -176,7 +206,7 @@ End Sigma.
 
 (** * Examples *)
 
-(** Uniform cofinality from a stage on gives agreement there. *)
-Example cagree_shift_refl l U A rho delta c sigma :
+(** A regular computation agrees at a stage with itself shifted by it. *)
+Example cagree_shift_refl l U A rho delta c sigma : creg c ->
   cagree l U A rho delta c sigma (comp_shift sigma c).
-Proof. left; apply ccof_refl. Qed.
+Proof. intros Rc; left; apply rcof_shift_id, Rc. Qed.
