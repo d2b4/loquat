@@ -516,6 +516,15 @@ repository also goes into its standards.
   environment in the goal's form, `cat (ccons x rho) m` with `x` a
   computation, and prove its `env_le` premise by `intros [| k]`
   (`NbeNePair.v`'s `rcof_vsnd_ne`).
+- 2026-11-01, in C4's Norm part (n3d8e6b2c). A hypothesis `H : vlle
+  (fun sigma => rlift (eval n c rho delta sigma)) w` applied at `dvar`
+  leaves the beta-redex `(fun sigma => ...) dvar`, so `destruct (eval n
+  c rho delta dvar)` does not reach it and `simpl in H` then stops at
+  `rlift` of a variable. Run `cbv beta in H` before the `destruct`
+  (`LiftFuel.v`'s `Hevl` cases). The fuel order's laws say a lifted
+  code costs one step more than its code (`eval_clift`), so comparing a
+  run with its lifted run needs fuel `2n` against `n`
+  (`LiftFuel.v`), not `n + 1`.
 
 ## C3's completeness model at the circle
 
