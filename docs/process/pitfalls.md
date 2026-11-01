@@ -385,6 +385,11 @@ repository also goes into its standards.
   `rewrite` by a hypothesis spelt with them finds no subterm. State
   such helpers, and spell such rewrites, with `(var 0)` (`Fuel.v`'s,
   `EvalRen.v`'s and `EvalStageExt.v`'s `Hvr`).
+- 2026-10-31, in C4's Norm part (n3c4). `vcom_el` at a code evaluates
+  a composition whose type is renamed by `fun k => 2 + k`, and `simpl`
+  on the goal shows it as `fun k => S (S k)`; a `replace` spelt with
+  `2 + k` then finds no subterm. Spell the goal's side of a `replace`
+  as `simpl` leaves it (`EvalSimilar.v`'s case at a code).
 
 ## C3's completeness model at the circle
 

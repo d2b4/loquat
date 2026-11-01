@@ -19,6 +19,34 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the relations of C4's completeness model, part (n3d)
+  of [c4-norm.md](../plans/c4-norm.md), found planning it. C3's
+  `cper` and `cteq` (`CartesianCircle/NbePer.v`) are fixpoints on the
+  syntax of the type. C4's `TEl c` is read through the decoding that
+  `c`'s value closes over (`RCode A ρ δ`), which is no subterm of
+  `TEl c`, and whose codes are read again from that closure's
+  environment, so neither the syntax nor the reading gives a
+  structural recursion. Options: (i) McTT's model, on the route of the
+  decision of 2026-10-22 on (n3b): the equality of type closures as an
+  inductive relation that carries the relation of its elements as an
+  index, as McTT's `per_univ_elem` does and as LogRel-Coq's logical
+  relation, which D1 to D5 adapt, carries its packs, with the
+  universe at level `l` by recursion on the level; (ii) C3's fixpoints
+  with a step index bounding the decodings read, two closures related
+  when some index relates them, every law then taking the index and
+  its monotonicity. Chosen: (i). It is the route already decided, it
+  needs no bound on decodings, and the ladder has its pattern; under
+  (ii) the relation at `TU l` would need an index for the decodings of
+  each related code, which nothing bounds. Cost: (n3d) no longer
+  restates C3's (d3) and (d4) file by file. C3's cubical clauses
+  (Kripke over renamings and stages, Glue types through `ty_head`, the
+  circle's `cs1`) become the inductive's constructors, and its laws,
+  by recursion on the type there, become inductions on the relation.
+  (n3d1), the computations, stays under either option. Reversing costs
+  nothing until (n3d2) lands, and C4's model after. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the form of the law of option (a) of the entry below on
   C3's Dec part (d6d4b3), which relates evaluation under a
   substitution to evaluation under the environment of the

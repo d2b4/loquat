@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3c), are in
+and may split further; the parts landed, (n1) to (n3d1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -21,7 +21,20 @@ fragment, which has no Kan composition and no Glue types.
 ## Parts left
 
 - (n3d) The completeness model, with clauses at `TU l` and `TEl a`,
-  and its fundamental lemma.
+  and its fundamental lemma. By the decision of 2026-10-31 on its
+  relations, an inductive relation indexed by the relation of its
+  elements, as McTT's `per_univ_elem`, so the parts after (n3d1) do
+  not restate C3's files one by one. Split:
+  - (n3d1) computations (`Computations.v`), landed;
+  - (n3d2) the relations: the equality of type closures, indexed by
+    the relation of their computations, with C3's clauses as
+    constructors and the universe by recursion on the level
+    (`NbePer.v`), with examples;
+  - later parts, split once (n3d2) lands, in the order of C3's (d3b)
+    to (d4): the PER laws, regularity, similarity and the cofinal
+    order, reflection and readback, the semantic judgments and their
+    rules, composition and the Kan predicate, and the fundamental
+    lemma.
 - (n4) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree,

@@ -71,3 +71,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalStage.v` | written | C3's `EvalStage.v` |
 | `CartesianUniverses/Similarity.v` | written | C3's `Similarity.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianUniverses/EvalSimilar.v` | written | C3's `EvalSimilar.v` |
+| `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
