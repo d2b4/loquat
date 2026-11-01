@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c4c), the endpoints
+  and reflection and gluing at path types
+  ([c4-norm.md](../plans/c4-norm.md)). Options: wait with the whole
+  part until the question under the plan's "Open" on what `cagree`
+  asks is settled; or land first what holds under every answer.
+  Chosen: two parts, (c1) reflection at path types from the
+  endpoints, taken as premises (`crefl_path_line`,
+  `crefl_path_ends`, in `NbeReflectPath.v`), and (c2) the endpoints,
+  `crefl_at` at path types and gluing at path types, after the
+  question. The lines read the endpoints only where a stage sends the
+  dimension to an end, and otherwise the neutral or the related
+  computation at that stage, so (c1) reads neither `cagree` nor
+  gluing, and every answer to the question keeps it. Reversing costs
+  one file. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c4), path
   applications of neutral readings and the cases at path types
   ([c4-norm.md](../plans/c4-norm.md)). Options: two parts, as
