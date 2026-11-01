@@ -22,6 +22,12 @@ repository also goes into its standards.
   until the memory cap kills the build. Give such side conditions as a
   lemma applied to holes (`shape_skel_os1 _ _ _ _`), which unifies
   once, or close them after a `refine` that fixes the evars.
+- 2026-10-31, in C4's `NbePerSim.v`. The same holds of a tactic of
+  `repeat first [apply ...]` such as `reg` (`NbePerExt.v`): as
+  `ltac:(reg)` at an argument whose type is still `creg ?c`, each
+  `apply creg_ren`, `creg_shift`, ... instantiates the evar further,
+  and the build grows until the memory cap stops it. Give the
+  computations explicitly, or call `reg` as a tactic after `apply`.
 - 2026-10-23, in C2's `Gluing.v`. `cbn` and `simpl` unfold
   `decide [] c` inside a definition's `if`, so a later
   `destruct (decide [] c)` or `rewrite` of it no longer matches; write
