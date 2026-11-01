@@ -65,14 +65,7 @@ Proof.
   unfold head_eq; now rewrite EA, EB.
 Qed.
 
-(** A plain type's head is plain, and so is the type of the
-    equivalences between two plain types. *)
-Lemma plain_whd psi A : plain_ty A -> plain_ty (whd psi A).
-Proof.
-  induction A as [| | | | a T IHT f B _ |]; cbn; auto.
-  destruct (Decision.entails_dec psi a); cbn; tauto.
-Qed.
-
+(** The type of the equivalences between two plain types is plain. *)
 Lemma plain_equiv T B : plain_ty T -> plain_ty B -> plain_ty (equiv T B).
 Proof.
   intros PT PB; unfold equiv, contractible, hfiber, ty_dshift; cbn.

@@ -546,3 +546,15 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
   plain terms and types, the decision of the equality of plain types
   and both deciders under cofibration hypotheses (`FaceDecision.v`,
   `TypeDecision.v`, `Decision.v`), landed.
+  (d8) is split as C2's (decision of 2026-10-23 on the checker's
+  fragment), each part restating C2's with the circle's rules:
+  - (d8a) the inversion of type equality under any hypotheses, with
+    `Whd.v`'s laws of stronger hypotheses and prime lists (`Primes.v`,
+    `HypInversion.v`), landed;
+  - (d8b) the checker's cases, with `base`, `loop` and `s1ind`
+    (C2's `CheckerCases.v`, `CheckerTypes.v`, `CheckerRules.v`,
+    `CheckerIntro.v`, `CheckerGlue.v`);
+  - (d8c) the recursion over the fragment and the decision of typing
+    (C2's `Checker.v`, `CheckerDecision.v`);
+  - (d8d) the certificate on given domains (C2's
+    `Certificates/DecGlue.v`), the last part.
