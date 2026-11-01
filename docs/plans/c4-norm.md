@@ -8,7 +8,7 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
-(n3d8b), (n3d8c), (n3d8d1) and (n3d8d2a) are in
+(n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) and (n3d8d2b) are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -368,7 +368,7 @@ fragment, which has no Kan composition and no Glue types.
           term at its judgment's level, after C3's `NbeBeta.v` and
           `NbeSemMotive.v` (`NbeBeta.v`, `NbeSemMotive.v`), landed;
         - (n3d8d2b) the rules of Π terms, with the relation at a Π
-          type read from any derivation of it;
+          type read from any derivation of it (`NbeSemPi.v`), landed;
         - (n3d8d2c) the rules of Σ terms, likewise at Σ;
       - (n3d8d3) the rules of path types and their terms, after C3's
         `NbeSemPath.v` and `NbeSemPathLam.v`;
