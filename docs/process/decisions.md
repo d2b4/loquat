@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c4), path
+  applications of neutral readings and the cases at path types
+  ([c4-norm.md](../plans/c4-norm.md)). Options: two parts, as
+  C3's `NbeNePath.v` and `NbeGluePath.v`; or three, as Π's were.
+  Chosen: three, (a) readback, definedness and type readback at path
+  types, (b) path applications of neutral readings, (c) the endpoints
+  and reflection and gluing at path types, since (c) glues an
+  endpoint and so waits on the question, recorded in the plan's
+  "Open", of what `cagree` asks, while (a) reads the line at a fresh
+  dimension and needs neither reflection nor gluing. Part (a) lands
+  with this entry (`NbeRbPath.v`). Reversing costs the order of the
+  parts. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on gluing at Σ in C4's Norm part (n3d7b3c3c2b)
   ([c4-norm.md](../plans/c4-norm.md)): the question the plan's "Open"
   left from the decision on the split of (n3d7b3c3c2), how gluing
