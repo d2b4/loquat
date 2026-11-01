@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8e6), the lifts
+  ([c4-norm.md](../plans/c4-norm.md)). From fuel 2, the lift of a code
+  that evaluates to the code of a type `A` reads the code of
+  `ty_lift A`, so it is cofinal with any code that evaluates to that,
+  and `cper` respects cofinality. Split: (n3d8e6a) the lifts of the
+  codes of `bool`, the circle and the universes (`E_lift_bool`,
+  `E_lift_s1`, `E_lift_U`), by that cofinality alone; (n3d8e6b) the
+  lift at a universe (`E_clift`) and the decoding of a lift
+  (`TE_El_lift`), from the relation and readback of lifted codes,
+  split when reached; (n3d8e6c) the lifts of the codes of Π, Σ and
+  paths (`E_lift_pi`, `E_lift_sigma`, `E_lift_path`), by the same
+  cofinality with the codes of the lifted parts, whose rules need
+  (n3d8e6b) and context conversion. Reversing costs reordering parts
+  not yet landed; it stays cheap until (n3d8e6b) lands. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the split of C4's Norm part (n3d8e5) of the same
   date ([c4-norm.md](../plans/c4-norm.md)) after (n3d8e5a) landed. The
   decodings of the codes of Π, Σ and paths (`TE_El_pi`, `TE_El_sigma`,

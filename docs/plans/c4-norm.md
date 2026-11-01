@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), are in
+(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), and (n3d8e6a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -453,8 +453,19 @@ fragment, which has no Kan composition and no Glue types.
           (`NbeSemCodesPi.v`), landed;
         - (n3d8e5d) the codes of paths (`E_cpath`)
           (`NbeSemCodesPath.v`), landed, concluding (n3d8e5);
-      - (n3d8e6) the lifts, split when reached, the codes of Glue
-        types going with (n3d8f);
+      - (n3d8e6) the lifts, the codes of Glue types going with
+        (n3d8f). Split (decision of 2026-11-01 on the split of
+        (n3d8e6)):
+        - (n3d8e6a) the lifts of the codes of `bool`, the circle and
+          the universes (`E_lift_bool`, `E_lift_s1`, `E_lift_U`), by
+          the cofinality of a lift with the code of its lifted
+          decoding (`NbeSemLiftCon.v`), landed;
+        - (n3d8e6b) the lift at a universe (`E_clift`) and the
+          decoding of a lift (`TE_El_lift`), from the relation and
+          readback of lifted codes, split when reached;
+        - (n3d8e6c) the lifts of the codes of Π, Σ and paths
+          (`E_lift_pi`, `E_lift_sigma`, `E_lift_path`), by the same
+          cofinality, with (n3d8e6b) and context conversion;
     - (n3d8f) the rules of Glue types, after C3's (d3e3);
     - (n3d8g) composition and the Kan predicate, after C3's (d3f),
       split when reached;
