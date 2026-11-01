@@ -331,3 +331,4 @@ published version). No code is adapted.
 | `CartesianCircle/GluingS1indHcomCase.v` | written | C3's `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/GluingS1indHcom.v` | written | C3's `GluingS1indNf.v` (its `rglued_s1ind_nf`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/GluingS1ind.v` | written | C3's `GluingIf.v` (`glued_T_if`), `GluingS1indHcom.v`'s `rglued_s1ind_env` and `GluingPaths.v`'s `glued_T_plam`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
+| `CartesianCircle/GluingFundamental.v` | written | C2's `GluingFundamental.v`, with the cases of the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36) |

@@ -1191,6 +1191,17 @@ Print Assumptions Loquat.CartesianCircle.GluingS1indFill.glued_fill_s1.
 Print Assumptions Loquat.CartesianCircle.GluingS1indFill.glued_fill_hcom.
 Print Assumptions Loquat.CartesianCircle.GluingS1indFill.glued_ty_motive_fill.
 
+From Loquat.CartesianCircle Require GluingS1ind.
+
+Print Assumptions Loquat.CartesianCircle.GluingS1ind.glued_T_s1ind.
+
+From Loquat.CartesianCircle Require GluingFundamental.
+
+Print Assumptions Loquat.CartesianCircle.GluingFundamental.gv_fam.
+Print Assumptions Loquat.CartesianCircle.GluingFundamental.glue_fundamental.
+Print Assumptions Loquat.CartesianCircle.GluingFundamental.glued_wf_ty_of.
+Print Assumptions Loquat.CartesianCircle.GluingFundamental.glued_has_ty_of.
+
 (** * CartesianUniverses (C4) *)
 
 From Loquat.CartesianUniverses Require CofStability DimStability Renaming

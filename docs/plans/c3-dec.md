@@ -534,7 +534,8 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     the glued rule `glued_T_s1ind`, the branches glued by the glued
     judgments of the premises, the loop branch as a path
     (`GluingS1ind.v`), landed; (d6d4c) the glued
-    fundamental lemma for plain terms (C2's `GluingFundamental.v`).
+    fundamental lemma for plain terms, as C2's
+    (`GluingFundamental.v`), landed.
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) restricts (d5)'s
   deciders to plain terms, as C2's (d7b) did, since plainness stays
