@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5), and
-(n3d8d4b1), are in
+(n3d8d4b1) and (n3d8d4b2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -400,7 +400,8 @@ fragment, which has no Kan composition and no Glue types.
             (`NbeNeS1ind.v`), landed;
           - (n3d8d4b2) the rule of `s1ind` at one stage, after C3's
             `NbeSemS1indStage.v`, `NbeSemS1indNe.v` and
-            `NbeSemS1indLoop.v`;
+            `NbeSemS1indLoop.v` (`NbeSemS1indStage.v`,
+            `NbeSemS1indNe.v`, `NbeSemS1indLoop.v`), landed;
           - (n3d8d4b3) the computation rules at `base` and `loop`,
             after C3's `NbeSemS1ind.v`;
           - (n3d8d4b4) the congruence of `s1ind` and the rule
