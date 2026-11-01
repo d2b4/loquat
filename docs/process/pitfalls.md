@@ -153,6 +153,12 @@ repository also goes into its standards.
   `destruct n` inside an `ltac:(...)` argument destructs the `n` of the
   whole goal, so case on the fuel in a separate `assert`.
 
+- 2026-10-31, in C3's Dec part (d6d4b3d2b). In
+  `refine (rglued_conv _ _ ... HE)`, discharging the shape goals with
+  `rewrite` instantiated the shape argument to the rewritten type's
+  shape, and the remaining goal no longer unified. Give the shapes
+  explicitly (`rglued_conv (shape_of C) (shape_of C) ...`).
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
@@ -394,3 +400,13 @@ repository also goes into its standards.
   A renamed term's evaluation is not cofinal to the term's either:
   closures and reflected neutrals hold renamed terms, which the fuel
   order does not relate.
+
+- 2026-10-31, in C3's Dec part (d6d4b3d2b). A value shifted to a
+  stage, `vshift σ v`, reads at the identity stage as
+  `v (dcomp dvar σ)`, not `v σ`: the two stages agree only pointwise
+  (`dsubst_id`), and without functional extensionality a reading at
+  one is not a reading at the other. Take an induction hypothesis
+  stated at `v θ` at `θ := dcomp dvar σ` (or at
+  `dscons (dcomp dvar τ 0) (dcomp (dcomp dvar τ) dshift)` for a tube
+  read at the line's dimension), and move its context and term to `σ`
+  with `dctx_ext` and `tm_dsubst_ext`, as GluingS1indHcomCase.v does.
