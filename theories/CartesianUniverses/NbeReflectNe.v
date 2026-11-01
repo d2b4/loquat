@@ -1,10 +1,14 @@
-(** Reflection in C4's completeness model at neutral codes (C4's Norm,
-    part (n3d7b3d2b1), docs/plans/c4-norm.md): at a derivation
-    [teq_ne] between [TEl t] and [TEl t'], where [t] reads a neutral
-    code at the identity stage, computations that at each stage read
-    one neutral, or are related from that stage on, read one normal
-    form at the stages where [t] reads a neutral code, and are related
-    at a code's decoding where [t] reads a code.
+(** Reflection and gluing in C4's completeness model at neutral codes
+    (C4's Norm, parts (n3d7b3d2b1) and (n3d7b3d2c),
+    docs/plans/c4-norm.md): at a derivation [teq_ne] between [TEl t]
+    and [TEl t'], where [t] reads a neutral code at the identity stage,
+    computations that at each stage read one neutral, or are related
+    from that stage on, read one normal form at the stages where [t]
+    reads a neutral code, and are related at a code's decoding where
+    [t] reads a code; and a computation that at each stage agrees with
+    one related to a fixed related computation reads its normal form
+    where [t] reads a neutral code, and is glued at the decoding where
+    [t] reads a code.
 
     Source: Written here, for C4, whose decodings C3 does not have. A
     derivation from [TEl t], where [t] reads a neutral code, to a
@@ -141,6 +145,58 @@ Proof.
       refine (teq_cext l U U_creg U_ext _ _ _ _ _ _ _ D1 G1 G1 _ _ _ _ P1 _ _ _ _).
       all: first [apply comp_eq_sym, comp_eq_shift_comp; assumption
                  | apply creg_shift, creg_shift; assumption].
+Qed.
+
+(** * Gluing at a neutral code *)
+
+(** At [teq_ne], from gluing at the decodings of the codes [t] reads:
+    where [t] reads a neutral code, a computation that agrees with one
+    related to [d] reads [d]'s normal form. *)
+Lemma cglue_ne t rho delta t' rho' delta' (Rs : stage -> crel) R : cereg rho -> cereg rho' ->
+  teq_ l U (TEl t) rho delta (TEl t') rho' delta' R ->
+  releq R (fun c c' => creg c /\ creg c' /\ forall sigma,
+    ((exists e, ccne (ceval t rho delta) sigma e) -> exists x, cnf c sigma x /\ cnf c' sigma x) /\
+    ((exists A1 delta1, ccode (ceval t rho delta) sigma A1 delta1) ->
+       Rs sigma (comp_shift sigma c) (comp_shift sigma c'))) ->
+  (forall sigma A1 delta1, ccode (ceval t rho delta) sigma A1 delta1 ->
+     cglue_at l U A1 (ccode_env (ceval t rho delta) sigma) delta1 (Rs sigma)) ->
+  cglue_at l U (TEl t) rho delta R.
+Proof.
+  intros Gr Gr' D HR IH c d Rc Hd H.
+  pose proof Hd as Hd'; apply HR in Hd' as (_ & Rd & Pd).
+  apply HR; split; [exact Rc | split; [exact Rd |]].
+  intros sigma; split.
+  - intros (e0 & He0).
+    pose proof (cereg_shift sigma _ Gr) as Gs.
+    assert (Hs : ccne (ceval t (cenv_shift sigma rho) (dcomp sigma delta)) dvar e0).
+    { apply (proj2 (ccne_shift t rho delta sigma dvar e0 Gr)).
+      exact (ccne_seq _ _ _ _ (creg_eval t _ delta Gr) (seq_sym _ _ (dcomp_id_l sigma)) He0). }
+    destruct (proj1 (Pd sigma) (ex_intro _ e0 He0)) as (v & Hv & _).
+    exists v; split; [| exact Hv].
+    destruct (H sigma) as (x & R' & D' & Px & Ax).
+    destruct (teq_ne_inv _ _ _ _ _ _ _ _ (cereg_mono _ Gs) D' Hs
+                (lhead_ne _ _ _ _ (cereg_mono _ Gs) Hs)) as (_ & Q).
+    destruct (Q _ _ Px) as (w & Hw & Hw').
+    rewrite <- (cnf_unique _ _ _ _ (cnf_unshift _ _ _ Rd Hw') Hv).
+    destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D' _ _ Px) as (Rx & _).
+    destruct Ax as [Ax | (e & N & Nx)].
+    + exact (cnf_below _ _ _ _ _ (proj1 Rc) (proj2 Ax) Hw).
+    + rewrite (cnf_unique _ _ _ _ Hw (cneu_ne_nf _ _ _ _ _ _ _ Gs (proj1 Rx) Hs Nx)).
+      exact (cneu_ne_nf _ _ _ _ _ _ _ Gs (proj1 Rc) Hs N).
+  - intros (A1 & delta1 & Hc).
+    apply (IH _ _ _ Hc); [apply creg_shift, Rc | exact (proj2 (Pd sigma) (ex_intro _ A1 (ex_intro _ delta1 Hc))) |].
+    intros tau.
+    destruct (teq_code_at _ _ _ _ _ _ _ _ _ _ tau Gr Gr' D Hc) as (R0 & D0).
+    pose proof (cereg_shift tau _ (cereg_code _ sigma (creg_eval t _ delta Gr))) as G1.
+    pose proof (cereg_shift (dcomp tau sigma) _ Gr) as G2.
+    destruct (H (dcomp tau sigma)) as (x & R' & D' & Px & Ax).
+    destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D' _ _ Px) as (Rx & _).
+    destruct (teq_self_conv l U U_creg U_per _ _ _ _ _ _ _ _ _ _ G1 G2 D0 D' Px) as (D1 & P1).
+    exists x, R0; split; [exact D1 | split].
+    + refine (teq_cext l U U_creg U_ext _ _ _ _ _ _ _ D1 G1 G1 _ _ _ _ P1 _ _ _ _).
+      all: first [apply comp_eq_refl | apply comp_eq_sym, comp_eq_shift_comp; assumption
+                 | exact Rx | apply creg_shift, creg_shift; assumption].
+    + exact (cagree_conv l U U_creg U_per _ _ _ _ _ _ _ _ _ _ G1 G2 D0 Ax).
 Qed.
 
 End Ne.

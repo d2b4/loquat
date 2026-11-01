@@ -129,3 +129,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSigmaRel.v` | written | C3's `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeNeUnglue.v` | written | C3's `NbeNeUnglue.v` |
 | `CartesianUniverses/NbeReflectGlue.v` | written | C3's `NbeGlueGlueRefl.v` |
+| `CartesianUniverses/NbeGlueGlue.v` | written | C3's `NbeGlueGlueRefl.v` |

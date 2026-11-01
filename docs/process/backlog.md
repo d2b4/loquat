@@ -157,7 +157,7 @@ the work it names lands or its question is answered. Not here:
   as two parameterized definitions (consistency, canonicity), and Norm
   as "closed terms halt" and "equal to a normal form", with named
   variants.
-- 2026-10-22: C4's Norm, parts (n3d7b3d2c) to (n4)
+- 2026-10-22: C4's Norm, parts (n3d7b3d3) to (n4)
   left: plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of

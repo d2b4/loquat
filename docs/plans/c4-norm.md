@@ -6,7 +6,7 @@ backlog on 2026-10-23 with the owner's decision of that date
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
-(n3d7b3d2a) and (n3d7b3d2b), are in
+(n3d7b3d2a), (n3d7b3d2b) and (n3d7b3d2c), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -303,7 +303,8 @@ fragment, which has no Kan composition and no Glue types.
                 cofibration (`NbeNeUnglue.v`, `NbeReflectGlue.v`),
                 landed;
             - (n3d7b3d2c) gluing there, which reads `cagree`, at
-              one stage since (n3d7b3c4c2b2a);
+              one stage since (n3d7b3c4c2b2a) (`NbeGlueGlue.v`,
+              `NbeReflectNe.v`), landed, concluding (n3d7b3d2);
           - (n3d7b3d3) the statements at every derivation;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
