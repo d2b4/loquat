@@ -386,7 +386,8 @@ Proof.
       rewrite rsys_ren.
       destruct (rsys _ _), (readback n TS1 rho delta u); reflexivity.
     + pose proof (Hv dvar) as Hv0; unfold vren in Hv0.
-      destruct (v dvar) as [| | | | | | | A rho0 d0 |]; simpl in Hv0; try (req_same Hv0).
+      destruct (v dvar) as [| | | | | | | A rho0 d0 |]; simpl in Hv0; try (req_same Hv0);
+        try (req_inv Hv0; cbn; rewrite pushlift_ren; reflexivity).
       destruct (req_code_inv _ _ _ _ Hv0) as (rho0' & d0' & E & Hr0 & Hd0); rewrite E.
       apply Hrc; assumption.
     + pose proof (Hev c xi rho rho' delta delta' Hr Hd dvar) as Hc; unfold vren in Hc.

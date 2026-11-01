@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the route of C4's Norm part (n3d8e6b2), `E_clift`
+  ([c4-norm.md](../plans/c4-norm.md)). Its readback half asks that a
+  lifted code read back at the universe above as a function of the
+  code's readback. Three obstacles were found: (1) the variables a Π
+  code's readback reflects at a lifted domain record lifted types, so
+  the two readbacks run in environments that differ there; (2)
+  evaluating `clift c` costs one step more than `c`, at each lifted
+  code reached, so no fixed difference of fuel relates the two runs;
+  (3) a neutral code may be a code former (a variable of type `TU 0`
+  may be read as `RNf (cbool 0)`), whose lift `clift (cbool 0)` reads
+  back apart from the `cbool 1` of a lifted code of `bool`, and
+  `rlift` read any other reading as the neutral `abort`. Options for
+  (2): change evaluation so that a lift costs no step, which reopens
+  every fuel induction over evaluation; or compare the run at the fuel
+  `n` with the lifted run at any fuel from `2n`, since each extra step
+  goes with a step of the unlifted run. For (3): restrict the neutral
+  codes of the relation at a universe, which changes `urel` and its
+  laws; or push a neutral code's lifts into its code formers at
+  readback (`pushlift`), which changes one clause of readback and one
+  lemma, and keep other readings under `rlift`. Chosen: the fuel `2n`
+  and `pushlift`, which change the least landed work. Split:
+  (n3d8e6b2a) the two changes; (n3d8e6b2b) an order on readings whose
+  reflected neutrals' types may be lifted on the right; (n3d8e6b2c)
+  monotonicity from `n` to `2n` in it; (n3d8e6b2d) the readback of a
+  lifted code; (n3d8e6b2e) `E_clift`. Reversing costs the clause of
+  readback, `rlift`'s last clause and their laws; it stops being cheap
+  once (n3d8e6b2d) builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8e6b), the lift at a
   universe and the decoding of a lift
   ([c4-norm.md](../plans/c4-norm.md)). Both need the lift of a

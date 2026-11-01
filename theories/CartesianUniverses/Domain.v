@@ -26,7 +26,9 @@
       part reads back lifted to the universe's level; the level is read
       off the universe at readback. The lift of a neutral code is the
       neutral [clift e], which [unlift] strips for its decoding, since
-      [TEl (clift e)] equals [TEl e].
+      [TEl (clift e)] equals [TEl e], and which readback at a universe
+      pushes into code formers ([pushlift]). Any other reading, which
+      no code has, the lift keeps.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Syntax, CartesianInterval.FacesCanon,
@@ -200,13 +202,12 @@ Qed.
 
 (** The lift of a code's reading: a code is read as its decoding, whose
     parts the lift lifts; a neutral code [e] gives the neutral
-    [clift e]. *)
+    [clift e]; any other reading, which no code has, is kept. *)
 Definition rlift (a : rd) : rd :=
   match a with
   | RCode A rho delta => RCode (ty_lift A) rho delta
   | RNf e => RNf (clift e)
-  | RBot => RBot
-  | _ => RNf abort
+  | a => a
   end.
 
 (** The code whose decoding is [A], under [ρ] and [δ], at every
@@ -219,5 +220,30 @@ Definition vcode (A : ty) (rho : nat -> val) (delta : stage) : val :=
 Fixpoint unlift (e : tm) : tm :=
   match e with
   | clift e => unlift e
+  | _ => e
+  end.
+
+(** The lift of a normal code: pushed into the parts of a code former,
+    as the reductions [R_lift_pi] to [R_lift_glue] push it, kept off
+    [abort], and [clift] of any other term. *)
+Fixpoint nflift (t : tm) : tm :=
+  match t with
+  | cU l j => cU (S l) j
+  | cbool l => cbool (S l)
+  | cs1 l => cs1 (S l)
+  | cpi a b => cpi (nflift a) (nflift b)
+  | csigma a b => csigma (nflift a) (nflift b)
+  | cpath a a0 a1 => cpath (nflift a) a0 a1
+  | cglue c t f b => cglue c (nflift t) f (nflift b)
+  | abort => abort
+  | t => clift t
+  end.
+
+(** A neutral code with its lifts pushed into its code formers, as a
+    universe reads it back, so that the readback of a lift is the
+    [nflift] of the readback of the code. *)
+Fixpoint pushlift (e : tm) : tm :=
+  match e with
+  | clift e => nflift (pushlift e)
   | _ => e
   end.

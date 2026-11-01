@@ -100,7 +100,7 @@ Qed.
 
 (** * Readback at a universe *)
 
-Lemma urb_ccne j c e : cmono c -> ccne c dvar e -> urb j c e.
+Lemma urb_ccne j c e : cmono c -> ccne c dvar e -> urb j c (pushlift e).
 Proof.
   intros M (m & E); exists (S m); simpl.
   pose proof (M _ _ (Nat.le_succ_diag_r m) dvar) as L; rewrite E in L; simpl in L; rewrite L; reflexivity.
@@ -186,7 +186,7 @@ Proof.
     - pose proof (cneu_univ _ _ _ _ _ _ (proj1 Rc) N) as C.
       pose proof (cneu_univ _ _ _ _ _ _ (proj1 Rc') N') as C'.
       split; [left; exists e; split; assumption |].
-      exists (tm_ren xi e); split; apply urb_ccne;
+      exists (pushlift (tm_ren xi e)); split; apply urb_ccne;
         first [apply cmono_at; assumption | apply ccne_at; assumption].
     - destruct (teq_univ_urel _ _ _ _ _ _ _ _ D HR') as ((_ & _ & Hu) & Hb & _).
       split; [exact (ucase_seq _ _ _ _ _ _ _ _ Rc Rc' (dcomp_id_l sigma) (dcomp_id_l sigma) (Hu xi dvar)) |].
@@ -266,6 +266,6 @@ Proof. exists (TU j); split; exists 1; reflexivity. Qed.
 (** * Examples *)
 
 (** A computation reading the neutral code [e] at every stage and fuel
-    reads back as [e] at any universe. *)
-Example urb_ne_const j e : urb j (fun _ _ => RNf e) e.
+    reads back as [e], with its lifts pushed in, at any universe. *)
+Example urb_ne_const j e : urb j (fun _ _ => RNf e) (pushlift e).
 Proof. apply urb_ccne; [intros m m' _ s; apply rle_refl | exists 0; reflexivity]. Qed.

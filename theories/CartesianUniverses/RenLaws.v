@@ -62,6 +62,12 @@ Proof. intros H; rewrite rd_ren_lift; apply req_lift, H. Qed.
 Lemma unlift_ren xi e : unlift (tm_ren xi e) = tm_ren xi (unlift e).
 Proof. induction e; try reflexivity; exact IHe. Qed.
 
+Lemma nflift_ren xi t : nflift (tm_ren xi t) = tm_ren xi (nflift t).
+Proof. revert xi; induction t; intros xi; simpl; rewrite ?IHt1, ?IHt2, ?IHt3, ?IHt; reflexivity. Qed.
+
+Lemma pushlift_ren xi e : pushlift (tm_ren xi e) = tm_ren xi (pushlift e).
+Proof. revert xi; induction e; intros xi; try reflexivity; simpl; rewrite IHe, nflift_ren; reflexivity. Qed.
+
 Lemma rnfo_ren xi a : rnfo (rd_ren xi a) = option_map (tm_ren xi) (rnfo a).
 Proof. destruct a; reflexivity. Qed.
 

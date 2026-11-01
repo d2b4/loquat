@@ -21,6 +21,10 @@
       [l] of its decoding ([readback_code]), the level read off the
       universe, so that a lift needs no step of its own: the lift of
       [cbool l] reads back as [cbool (S l)], as [E_lift_bool] says. A
+      neutral code is read with its lifts pushed into its code formers
+      (Domain.v's [pushlift]), so that the readback of a lift is the
+      lift of the code's readback (Domain.v's [nflift]), also where a
+      neutral code is a code former. A
       code of a Glue type is read with its cofibration written by its
       faces, or as [ctop] where it holds, and with placeholders, as C2
       reads Glue types: [abort] for its equivalence, and [cbool l] for
@@ -443,7 +447,7 @@ with readback (n : nat) (A : ty) (rho : nat -> val) (delta : stage) (v : val)
       | TU l =>
           match v dvar with
           | RCode A rho' delta' => readback_code n l A rho' delta'
-          | RNf e => Some e
+          | RNf e => Some (pushlift e)
           | RBot => None
           | _ => Some abort
           end

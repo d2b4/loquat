@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a) and (n3d8e6b1), are in
+(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1) and (n3d8e6b2a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -470,7 +470,26 @@ fragment, which has no Kan composition and no Glue types.
           - (n3d8e6b2) `E_clift`: lifted codes related at the
             universe above, by (n3d8e6b1) and cumulativity, persistent
             and natural there, and reading back at the level above to
-            the lift of their readback at their own;
+            the lift of their readback at their own (`nflift`). Split
+            (decision of 2026-11-01 on the route of (n3d8e6b2)):
+            - (n3d8e6b2a) the lift keeps a reading that is neither a
+              code nor a neutral code, and readback at a universe
+              pushes a neutral code's lifts into its code formers
+              (`pushlift`) (`Domain.v`, `Evaluation.v`), landed;
+            - (n3d8e6b2b) an order on readings, the fuel order's but
+              that a reflected neutral's type on the right may be the
+              lift of the left's (after `FuelOrder.v`);
+            - (n3d8e6b2c) evaluation and the operations monotone in
+              that order from the fuel `n` to any fuel from `2n`, with
+              reflection and readback at a type on the left and its
+              lift on the right (after `Fuel.v`'s `fuel_mono`): a lift
+              costs one step where the code it lifts costs one too;
+            - (n3d8e6b2d) the readback of a lifted code at the
+              universe above, `nflift` of the code's readback at its
+              own, by induction on the fuel of the latter, with
+              (n3d8e6b2c) for the variables reflected at lifted types;
+            - (n3d8e6b2e) `E_clift`, by (n3d8e6b1), cumulativity and
+              (n3d8e6b2d);
         - (n3d8e6c) the lifts of the codes of Π, Σ and paths
           (`E_lift_pi`, `E_lift_sigma`, `E_lift_path`), by the same
           cofinality, with (n3d8e6b) and context conversion;

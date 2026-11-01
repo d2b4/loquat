@@ -208,7 +208,7 @@ Proof. intros H Hd; simpl; repeat split; [exact Hd | intros k; apply H]. Qed.
 Lemma rrel_lift a b : rrel a b -> rrel (rlift a) (rlift b).
 Proof.
   destruct a; intros H; destruct b; simpl in H; try contradiction; try discriminate;
-    simpl; try reflexivity; [injection H as ->; reflexivity |].
+    simpl; try exact H; try reflexivity; [injection H as ->; reflexivity |].
   destruct H as (-> & H); split; [reflexivity | exact H].
 Qed.
 

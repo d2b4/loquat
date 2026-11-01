@@ -195,3 +195,10 @@ Example norm_com_El_ne :
   = Some (com (TEl (var 1)) d0 d1 (ccanon (ceq (dvar 0) d0))
             (tsplit (cshift (ceq (dvar 0) d0)) (var 0) (cshift cbot) abort) (var 0)).
 Proof. reflexivity. Qed.
+
+(** The lift of a neutral code that is a code former reads back at the
+    universe above as the code former lifted, as the lift of the code
+    it names does. *)
+Example readback_lift_nf :
+  readback 1 (TU 1) (fun _ => vbot) dvar (fun _ => rlift (RNf (cbool 0))) = Some (cbool 1).
+Proof. reflexivity. Qed.
