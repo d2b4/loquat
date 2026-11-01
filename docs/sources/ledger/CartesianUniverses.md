@@ -172,3 +172,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemCodesPi.v` | written | C4's `urel`, `unat` (`NbePer.v`), `NbeUrbCodes.v` and `NbeSemElCodes.v`, the rules `E_cpi` and `E_csigma` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeSemCodesPath.v` | written | C4's `readback_code` (`Evaluation.v`), `NbeSemCodesPi.v` and `NbeSemPath.v`, after C4's `NbeRbPath.v` (`crbty_path_of`), the rule `E_cpath` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeSemLiftCon.v` | written | C4's `rlift` (`Domain.v`), `cper_ccof` (`NbeSubstWk.v`) and `NbeSemCodes.v`, the rules `E_lift_bool`, `E_lift_s1` and `E_lift_U` of C4's `Typing.v`; C3 has no universes |
+| `CartesianUniverses/NbeLiftReadings.v` | written | C4's `ty_lift` and `rlift` (`Domain.v`), `eval_le` (`Fuel.v`) and the cofinal order of readings (`NbeCofReadings.v`); C3 has no universes |
+| `CartesianUniverses/NbePerLift.v` | written | C4's `teq_` (`NbePer.v`), `NbeLiftReadings.v`, `teq_cof_lvl` (`NbeCofLevels.v`) and `creflect_rel_lvl` (`NbePerLeft.v`); C3 has no universes |
+| `CartesianUniverses/NbeSemElLift.v` | written | C4's `csem_el_lvl` (`NbeSemEl.v`) and `NbePerLift.v`, the rule `TE_El_lift` of C4's `Typing.v`; C3 has no universes |

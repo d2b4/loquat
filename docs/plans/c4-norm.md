@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), and (n3d8e6a), are in
+(n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a) and (n3d8e6b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -461,8 +461,16 @@ fragment, which has no Kan composition and no Glue types.
           the cofinality of a lift with the code of its lifted
           decoding (`NbeSemLiftCon.v`), landed;
         - (n3d8e6b) the lift at a universe (`E_clift`) and the
-          decoding of a lift (`TE_El_lift`), from the relation and
-          readback of lifted codes, split when reached;
+          decoding of a lift (`TE_El_lift`). Split (decision of
+          2026-11-01 on the split of (n3d8e6b)):
+          - (n3d8e6b1) the lift of a decoding, equal to it on either
+            side or both with the same relation, and `TE_El_lift`
+            (`NbeLiftReadings.v`, `NbePerLift.v`,
+            `NbeSemElLift.v`), landed;
+          - (n3d8e6b2) `E_clift`: lifted codes related at the
+            universe above, by (n3d8e6b1) and cumulativity, persistent
+            and natural there, and reading back at the level above to
+            the lift of their readback at their own;
         - (n3d8e6c) the lifts of the codes of Π, Σ and paths
           (`E_lift_pi`, `E_lift_sigma`, `E_lift_path`), by the same
           cofinality, with (n3d8e6b) and context conversion;

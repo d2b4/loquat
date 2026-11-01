@@ -12,20 +12,16 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSemCodes,
-    CartesianUniverses.NbeCofReadings, Stdlib.
+    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbePerLift, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemCodes.
-From Loquat.CartesianUniverses Require Import NbeCofReadings.
+From Loquat.CartesianUniverses Require Import NbeCofReadings NbePerLift.
 Import ListNotations.
 
 (** * The lift of a code of a type *)
-
-Lemma eval_clift n a rho delta :
-  eval (S n) (clift a) rho delta = fun sigma => rlift (eval n a rho delta sigma).
-Proof. reflexivity. Qed.
 
 (** The lift of a code of [A] is cofinal with a code of [ty_lift A]. *)
 Lemma ccof_clift_ccon t A t' rho delta : cereg rho -> ccon t A -> ccon t' (ty_lift A) ->

@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8e6b), the lift at a
+  universe and the decoding of a lift
+  ([c4-norm.md](../plans/c4-norm.md)). Both need the lift of a
+  decoding (`ty_lift`) equal to it, which holds by induction on `teq_`
+  with the same relation: the clauses at `TEl` move along the cofinal
+  environment of a lifted code's readings, and Σ's reflection at the
+  lifted family is related to reflection at the family. Options: one
+  part for both rules, or the decoding first, which needs only that
+  equality, and the lift at a universe second, which also needs the
+  readback of lifted codes at the level above. Chosen: the second, the
+  smaller first part. Split: (n3d8e6b1) the equality, stated for a lift
+  on either side or both, and `TE_El_lift`; (n3d8e6b2) `E_clift`.
+  Reversing costs reordering parts not yet landed; it stays cheap until
+  (n3d8e6b2) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8e6), the lifts
   ([c4-norm.md](../plans/c4-norm.md)). From fuel 2, the lift of a code
   that evaluates to the code of a type `A` reads the code of
