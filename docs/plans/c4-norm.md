@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c4a), are in
+and may split further; the parts landed, (n1) to (n3d7b3c4b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -231,7 +231,8 @@ fragment, which has no Kan composition and no Glue types.
             - (n3d7b3c4a) readback, definedness and type readback at
               path types (`NbeRbPath.v`), landed;
             - (n3d7b3c4b) path applications of neutral readings, at a
-              dimension variable and along a line;
+              dimension variable and along a line (`NbeNePath.v`),
+              landed;
             - (n3d7b3c4c) the endpoints of a computation that reads
               neutral paths, and reflection and gluing at path types,
               once the question under "Open" on what `cagree` asks is
