@@ -531,7 +531,9 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
     tube's induction hypothesis at the stage
     `dscons (τ 0) (dcomp τ dshift)` of `glued_tube_path`'s value
     (`GluingS1indHcomCase.v`, `GluingS1indHcom.v`), landed; (d6d4b4)
-    the glued rule `glued_T_s1ind`, its section's hypotheses from the glued judgments of the premises; (d6d4c) the glued
+    the glued rule `glued_T_s1ind`, the branches glued by the glued
+    judgments of the premises, the loop branch as a path
+    (`GluingS1ind.v`), landed; (d6d4c) the glued
     fundamental lemma for plain terms (C2's `GluingFundamental.v`).
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) restricts (d5)'s

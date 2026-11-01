@@ -1,7 +1,8 @@
 (** The typing of the circle's eliminator and of the right sides of its
-    equations in C3: the inversion of [s1ind], the right sides of
-    Sterling and Angiuli's equations of [ind_S1] at [loop] and on a
-    composition in [S1], and of the congruence of [ind_S1].
+    equations in C3: the inversion of [s1ind], its loop branch as a
+    path, the right sides of Sterling and Angiuli's equations of
+    [ind_S1] at [loop] and on a composition in [S1], and of the
+    congruence of [ind_S1].
 
     Source: Written here, for the rules of the circle of Sterling and
     Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
@@ -74,6 +75,24 @@ Proof.
   rewrite ty_dsubst1_motive in H; change (tm_dsubst1 e (tloop (dvar 0))) with (tloop e) in H.
   apply E_conv with (ty_subst1 (tloop e) C); [exact H |].
   exact (ty_eq_subst1_arg _ _ _ _ _ _ HG HC (T_loop _ _ e HG) (E_loop_end _ _ _ HG He)).
+Qed.
+
+(** The loop branch of [s1ind], a path from the branch at [base] to
+    itself along the motive at [loop]. *)
+Lemma has_ty_loop_branch phi Gamma C b l :
+  wf_ty phi (TS1 :: Gamma) C -> has_ty phi Gamma b (ty_subst1 tbase C) ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) l (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) ->
+  tm_eq phi Gamma (tm_dsubst1 d0 l) b (ty_subst1 tbase C) ->
+  tm_eq phi Gamma (tm_dsubst1 d1 l) b (ty_subst1 tbase C) ->
+  has_ty phi Gamma (plam l) (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) b b).
+Proof.
+  intros HC Hb Hl H0 H1; pose proof (proj1 (proj2 (proj2 judg_wf_ctx)) _ _ _ _ Hb) as HG.
+  assert (He : forall e, entails phi (cor (ceq e d0) (ceq e d1)) ->
+    ty_eq phi Gamma (ty_subst1 tbase C) (ty_dsubst1 e (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))).
+  { intros e He; rewrite ty_dsubst1_motive; change (tm_dsubst1 e (tloop (dvar 0))) with (tloop e).
+    exact (ty_eq_subst1_arg _ _ _ _ _ _ HG HC (T_base _ _ HG) (E_sym _ _ _ _ _ (E_loop_end _ _ _ HG He))). }
+  apply T_plam; [exact Hl | apply (E_conv _ _ _ _ _ _ H0) | apply (E_conv _ _ _ _ _ _ H1)];
+    apply He; [apply Entailment.E_or_l | apply Entailment.E_or_r]; apply Entailment.E_refl.
 Qed.
 
 (** The right side of the congruence of [s1ind], given its parts
