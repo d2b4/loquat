@@ -377,6 +377,14 @@ repository also goes into its standards.
   first. At fuel `0` of an application or `s1ind`, prove the case at
   fuel `S m` as an assertion and take fuel `0` from it by `rglued_le`
   (`RBot` is below every reading), instead of retyping the term.
+- 2026-10-31, in C4's Norm part (n3c1). C4's readback reflects the
+  variable of a Π or Σ binder by fuel, as `fun sigma => reflect n A
+  (venv sigma (renv S rho)) (dcomp sigma delta) (tm_dsubst sigma (var
+  0))`, and `simpl` reduces `tm_dsubst sigma (var 0)` to `var 0`; so a
+  helper stated with `vreflect` or `tm_dsubst` fails to `apply`, and a
+  `rewrite` by a hypothesis spelt with them finds no subterm. State
+  such helpers, and spell such rewrites, with `(var 0)` (`Fuel.v`'s,
+  `EvalRen.v`'s and `EvalStageExt.v`'s `Hvr`).
 
 ## C3's completeness model at the circle
 

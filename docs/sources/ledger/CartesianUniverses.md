@@ -66,3 +66,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/ReadingLaws.v` | written | C3's `ReadingLaws.v` |
 | `CartesianUniverses/RenLaws.v` | written | C3's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/EvalRen.v` | written | C3's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianUniverses/StageLaws.v` | written | C3's `StageLaws.v` |
+| `CartesianUniverses/EvalStageExt.v` | written | C3's `EvalStageExt.v` |
+| `CartesianUniverses/EvalStage.v` | written | C3's `EvalStage.v` |
