@@ -196,6 +196,18 @@ repository also goes into its standards.
   `tend false a0 a1` reduces to `a0`, so `a1` is left an evar, and the
   application fails with "Cannot infer this placeholder of type tm".
   Give the endpoints explicitly (`cend false A a0 a1 rho delta …`).
+- 2026-11-01, in C4's `NbeSemUnglue.v`. A section lemma takes as
+  parameters only the section variables and hypotheses its statement
+  or proof uses, so its positional arguments outside the section skip
+  the others: NbeSemGlueTy.v's `csem_glue_stage` does not use `B'`,
+  `lB` or `HB`, and a call passing them fails with a type error at the
+  next argument. Read its arity with `About` before applying it
+  positionally, or name the arguments.
+- 2026-11-01, in C4's `NbeSemGlue.v`. Re-packing a destructed `cper`
+  as `ex_intro _ l (ex_intro _ R (conj D H))` leaves the predicates of
+  the `ex_intro`s to infer, and `pose proof` of it fails with "Cannot
+  infer this placeholder of type crel -> Prop". Keep the hypothesis
+  and destruct a copy: `pose proof P as (l & R & D & _)`.
 
 ## Exports and shadowing
 

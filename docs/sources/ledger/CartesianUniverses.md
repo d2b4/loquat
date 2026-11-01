@@ -179,6 +179,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemLiftCodes.v` | written | C4's `csem_cpi`, `csem_csigma` (`NbeSemCodesPi.v`), `csem_cpath` (`NbeSemCodesPath.v`), `csem_clift` (`NbeSemClift.v`) and `ccof_clift_ccon` (`NbeSemLiftCon.v`), the rules `E_lift_pi`, `E_lift_sigma` and `E_lift_path` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeUnglueCross.v` | written | C3's `NbeUnglueCross.v`, and C3's `cper_equiv_app` (`NbeSemGlueTy.v`) |
 | `CartesianUniverses/NbeSemGlueTy.v` | written | C3's `NbeSemGlueTy.v`; C4's `NbeSemForm.v` for the relations at the parts |
+| `CartesianUniverses/NbeGlueEval.v` | written | C3's `NbeGlueEval.v` |
+| `CartesianUniverses/NbeSemUnglue.v` | written | C3's `NbeSemUnglue.v` |
+| `CartesianUniverses/NbeSemGlue.v` | written | C3's `NbeSemGlue.v` |
 | `CartesianUniverses/LiftOrder.v` | written | C4's `FuelOrder.v`, whose order it extends at the types of reflected neutrals, and `ty_lift` and `rlift` (`Domain.v`); C3 has no universes |
 | `CartesianUniverses/LiftFuel.v` | written | C4's `Fuel.v`, whose `fuel_mono` it restates in the order of `LiftOrder.v`, with fuel `2n` on the right for the lifts of codes; C3 has no universes |
 | `CartesianUniverses/LiftReadback.v` | written | C4's `readback_code` (`Evaluation.v`), `nflift` and `pushlift` (`Domain.v`) and `LiftFuel.v`, after `readback_code`'s clauses in C4's `fuel_mono` (`Fuel.v`); C3 has no universes |
