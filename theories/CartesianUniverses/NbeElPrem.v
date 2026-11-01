@@ -42,6 +42,12 @@ Lemma ceenv_shift_seq tau tau' rho : cereg rho -> seq tau tau' ->
   ceenv (cenv_shift tau rho) (cenv_shift tau' rho).
 Proof. intros G H k; apply comp_eq_shift_seq; [apply G | exact H]. Qed.
 
+(** The environment of [vcom_el]'s composition at a stage [d], where
+    the code line reads the code [A1] at [delta1]. *)
+Definition el_env (c t b : tm) (E0 : cenv) (d : stage) (A1 : ty) (delta1 : stage) : cenv :=
+  abs_env (ceval b E0 d) (cvtube (ceval t (cenv_shift dshift E0) (dup d)))
+    (ty_parts [] (ty_dsubst delta1 A1)) (ccode_env (ceval c (cenv_shift dshift E0) (dup d)) dvar).
+
 (** * The premises at the abstraction *)
 
 Section ElPrem.
@@ -54,9 +60,7 @@ Hypotheses (G : cereg E0) (G' : cereg E0')
 
 Let E := cenv_shift dshift E0.
 Let X := ty_abs [] 2 (ty_dsubst delta1 A1).
-Let Ecl := ccons (ceval b E0 d) (ccons (cvtube (ceval t E (dup d)))
-  (fun j => cvtube (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort)
-                      (ccode_env (ceval c E (dup d)) dvar) dvar))).
+Let Ecl := el_env c t b E0 d A1 delta1.
 
 Lemma el_GE : cereg E.
 Proof. apply cereg_shift, G. Qed.
@@ -86,7 +90,7 @@ Lemma el_Gk : cereg (ccode_env (ceval c E (dup d)) dvar).
 Proof. reg. Qed.
 
 Lemma el_GEcl : cereg Ecl.
-Proof. exact (cereg_Ecl (ty_dsubst delta1 A1) _ _ _ el_Gk el_Rb el_RT). Qed.
+Proof. exact (cereg_abs_env _ _ _ _ el_Rb el_RT el_Gk). Qed.
 
 Lemma seq_cons_id sigma x : seq (dscons x (dcomp sigma dvar)) (dscons x sigma).
 Proof. intros [| i]; [reflexivity | exact (dcomp_id_r sigma i)]. Qed.

@@ -133,29 +133,22 @@ Variables (A : ty) (R : cenv) (b T : comp).
 
 Hypotheses (GR : cereg R) (Rb : creg b) (RT : creg T).
 
-(** The environment of the composition at the abstraction of [A]: the
-    base, the tube, and the paths of [A]'s parts under [R] along the
-    line (NbeComEl.v's [Ecl]). *)
-Let Ecl := ccons b (ccons T (fun j => cvtube (ceval (nth j (ty_parts [] A) abort) R dvar))).
-
-Lemma cereg_Ecl : cereg Ecl.
-Proof.
-  apply cereg_ccons; [exact Rb |]; apply cereg_ccons; [exact RT |].
-  intros j; apply creg_cvtube, creg_eval, GR.
-Qed.
+(** The environment of the composition at the abstraction of [A], whose
+    slots [A]'s parts value. *)
+Let Ecl := abs_env b T (ty_parts [] A) R.
 
 (** At every point of the line, the abstraction of [A] under the
     composition's environment is related to [A] under [R]. *)
 Theorem cabs_com_el sigma x :
   cabs (ty_abs [] 2 A) A (cenv_shift sigma Ecl) (cenv_shift (dscons x sigma) R) (dscons x sigma).
 Proof.
-  pose proof cereg_Ecl as GE.
+  pose proof (cereg_abs_env b T (ty_parts [] A) R Rb RT GR) as GE.
   apply cabs_ty_abs; [reg | reg |]; intros k t Hk; cbn [close_ctx] in Hk.
   unfold slot_cof, tslot; cbn [open_ctx].
   apply (ccof_trans _ _ _ (ccof_eval_papp _ _ (cenv_shift sigma Ecl) _ ltac:(reg))); cbn [dsubst dscons].
   apply (ccof_trans _ (cpapp (comp_shift sigma (Ecl (2 + k))) x)).
   { apply ccof_papp; [reg | apply creg_shift, GE | apply ccof_var; reg]. }
-  unfold Ecl; cbn [ccons Nat.add]; rewrite (nth_error_nth _ _ abort Hk).
+  unfold Ecl, abs_env; cbn [ccons Nat.add]; rewrite (nth_error_nth _ _ abort Hk).
   apply (ccof_trans _ _ _ (ccof_papp_vtube _ _ _ (creg_eval _ _ _ GR))).
   apply ccof_comp_eq, comp_eq_shift_eval, GR.
 Qed.

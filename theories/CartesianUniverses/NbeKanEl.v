@@ -32,13 +32,6 @@ From Loquat.CartesianUniverses Require Import NbeKan NbeKanIcomPrem NbeComEl Nbe
   NbeShiftLaws NbeSemDsubst NbeSimClo.
 Import ListNotations.
 
-(** The environment of [vcom_el]'s composition at a stage, as
-    NbeElPrem.v's [ckan_prem_el_abs] gives it. *)
-Definition el_env (c t b : tm) (E0 : cenv) (d : stage) (A1 : ty) (delta1 : stage) : cenv :=
-  ccons (ceval b E0 d) (ccons (cvtube (ceval t (cenv_shift dshift E0) (dup d)))
-    (fun j => cvtube (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort)
-                        (ccode_env (ceval c (cenv_shift dshift E0) (dup d)) dvar) dvar))).
-
 (** * At a code stage *)
 
 Section KanEl.

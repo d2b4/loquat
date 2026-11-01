@@ -63,8 +63,7 @@ Hypotheses (GE : cereg E) (Rb : creg b) (RT : creg T)
 
 (** The composition's environment: its base, its tube and the paths of
     the decoding's term parts under the code's environment. *)
-Let Ecl := ccons b (ccons T (fun j => cvtube
-  (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort) (ccode_env (ceval c E D) dvar) dvar))).
+Let Ecl := abs_env b T (ty_parts [] (ty_dsubst delta1 A1)) (ccode_env (ceval c E D) dvar).
 
 (** At a point [x, σ] of the line, a derivation at its decoding moves
     to the abstraction under the composition's environment shifted by
@@ -85,7 +84,7 @@ Proof.
   - exact (teq_dsubst_l l A1 delta1 _ (dscons x sigma) Y rhoY deltaY R' Gs GY DA).
   - exact Gs.
   - exact GY.
-  - apply cereg_shift; exact (cereg_Ecl _ _ _ _ Gk Rb RT).
+  - apply cereg_shift; exact (cereg_abs_env _ _ _ _ Rb RT Gk).
   - exact (cabs_com_el _ _ _ _ Gk Rb RT sigma x).
 Qed.
 
@@ -100,7 +99,7 @@ Proof.
   intros GY D0 Dt.
   destruct (teq_el_abs _ _ _ _ _ _ _ _ _ _ _ GY D0 Dt) as (R' & DX).
   assert (GX : cereg (cenv_shift sigma Ecl))
-    by (apply cereg_shift, cereg_Ecl; [reg | exact Rb | exact RT]).
+    by (apply cereg_shift, cereg_abs_env; [exact Rb | exact RT | reg]).
   assert (Gt : cereg (cenv_shift (dscons x sigma) E)) by (apply cereg_shift, GE).
   rewrite (cper_teq l _ _ _ _ _ _ u v GX GY (ex_intro _ R' DX)).
   exact (iff_sym (cper_teq l _ _ _ _ _ _ u v Gt GY (ex_intro _ R Dt))).

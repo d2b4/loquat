@@ -135,12 +135,6 @@ Qed.
 
 (** * Paths along the line *)
 
-(** The path of a computation along the line is regular. *)
-Lemma creg_cvtube c : creg c -> creg (cvtube c).
-Proof.
-  intros [M V]; split; [intros m m' Hm; apply vle_vtube, M, Hm | intros m; apply vrel_tube, V].
-Qed.
-
 (** The path of a computation along the line, shifted and applied at a
     dimension, is the computation at the extended stage. *)
 Lemma ccof_papp_vtube c sigma x : creg c ->

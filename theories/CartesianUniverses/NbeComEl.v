@@ -76,6 +76,24 @@ Proof. intros s; exact I. Qed.
 (** The tube of a path read as a computation. *)
 Definition cvtube (c : comp) : comp := fun m => vtube (c m).
 
+(** The path of a computation along the line is regular. *)
+Lemma creg_cvtube c : creg c -> creg (cvtube c).
+Proof.
+  intros [M V]; split; [intros m m' Hm; apply vle_vtube, M, Hm | intros m; apply vrel_tube, V].
+Qed.
+
+(** The environment of a composition at the abstraction of a type: its
+    base [b], its tube [T], and the paths along the line of the terms
+    [P] that value the abstraction's slots, under [R]. *)
+Definition abs_env (b T : comp) (P : list tm) (R : cenv) : cenv :=
+  ccons b (ccons T (fun j => cvtube (ceval (nth j P abort) R dvar))).
+
+Lemma cereg_abs_env b T P R : creg b -> creg T -> cereg R -> cereg (abs_env b T P R).
+Proof.
+  intros Rb RT GR; apply cereg_ccons; [exact Rb |]; apply cereg_ccons; [exact RT |].
+  intros j; apply creg_cvtube, creg_eval, GR.
+Qed.
+
 (** * One composition at one stage *)
 
 Section El.
@@ -116,9 +134,8 @@ Qed.
 (** The code line, and the environment of the composition at the
     abstraction of its decoding, whose slots the parts [P] value. *)
 Let cl := ceval c E (dup d).
-Let Ecl (P : list tm) := ccons (comp_shift sigma (ceval b rho delta))
-  (ccons (cvtube (ceval t E (dup d)))
-     (fun j => cvtube (ceval (nth j P abort) (ccode_env cl dvar) dvar))).
+Let Ecl (P : list tm) :=
+  abs_env (comp_shift sigma (ceval b rho delta)) (cvtube (ceval t E (dup d))) P (ccode_env cl dvar).
 
 (** Readings of the code line: at a fuel and an environment's fuel at
     most [m'], below its reading at [m'], and above it at more. *)
@@ -161,7 +178,7 @@ Proof.
     destruct (rle_code_l _ _ _ _ HX) as [EX | (rhoX & deX & EX & HdX & HeX)]; rewrite EX; [exact I |].
     cbn [vcom_el]; rewrite (ty_dsubst_ext A1 deX delta1) by (intros i; rewrite HdX, HdM; reflexivity).
     unfold ceval; apply (proj1 (fuel_mono n (S (S n) + m0) ltac:(lia))); [| apply seq_refl].
-    intros [| [| k]]; cbn [econs cat Ecl ccons].
+    intros [| [| k]]; cbn [econs cat Ecl abs_env ccons].
     + unfold comp_shift; apply vle_shift; unfold ceval.
       apply (proj1 (fuel_mono (S n) (S (S n) + m0) ltac:(lia)));
         [apply cat_le; [exact G | lia] | apply seq_refl].
@@ -180,7 +197,7 @@ Proof.
     destruct (rle_code_r _ _ _ _ HX) as (rhoX & deX & EX & HdX & HeX); rewrite EX.
     cbn [vcom_el]; rewrite (ty_dsubst_ext A1 deX delta1) by (intros i; rewrite HdX; reflexivity).
     unfold ceval; apply (proj1 (fuel_mono (S m) (S m + m0) ltac:(lia))); [| apply seq_refl].
-    intros [| [| k]]; cbn [econs cat Ecl ccons].
+    intros [| [| k]]; cbn [econs cat Ecl abs_env ccons].
     + unfold comp_shift; apply vle_shift; unfold ceval.
       apply (proj1 (fuel_mono (S m) (S (S m + m0)) ltac:(lia)));
         [apply cat_le; [exact G | lia] | apply seq_refl].
