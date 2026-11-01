@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c2), the cases at Π
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or two,
+  readback first, as the circle's cases were split between
+  `NbeRbS1.v` and `NbeReflectS1.v`. Chosen: two, since reflection and
+  gluing at Π meet a neutral's closure, whose domain is equal to the
+  left one by another derivation than the premise's, and move an
+  argument to a later stage (`teq_shift`), which readback does not.
+  The cases take the premises of `teq_pi` and the statements at them
+  (reflection at the domain, readback or definedness at the family),
+  so that the induction of (n3d7b3d) supplies them. Split:
+  (n3d7b3c2a) the fresh variable's relation (`cvar_rel`), and
+  readback, definedness and type readback at Π (`NbeRbPi.v`), landed
+  with this entry; (n3d7b3c2b) reflection and gluing at Π. Reversing
+  costs the order of one batch. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c), the cases at Π,
   Σ and path types ([c4-norm.md](../plans/c4-norm.md)). Options: one
   batch for the three; one for each type, each with its neutral
