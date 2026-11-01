@@ -6,7 +6,7 @@ backlog on 2026-10-23 with the owner's decision of that date
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
-(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c) and (n3d7b3d3a), are in
+(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) and (n3d7b3d3b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -316,7 +316,7 @@ fragment, which has no Kan composition and no Glue types.
             - (n3d7b3d3b) the motive at Π and Σ, from the motive at
               the premises of `teq_pi` and `teq_sigma`, readback at a
               second derivation by its inversion at the right
-              closure's head and `teq_irrel`;
+              closure's head and `teq_irrel` (`NbeStatPi.v`), landed;
             - (n3d7b3d3c) the motive at path types, Glue types off
               their cofibration and neutral codes;
             - (n3d7b3d3d) the induction on `teq_`, dispatching to the
