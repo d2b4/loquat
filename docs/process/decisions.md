@@ -19,6 +19,37 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6c4), the Kan
+  predicate with a decoding of a code on either side
+  ([c4-norm.md](../plans/c4-norm.md)). Found when reached: off its
+  cofibration and along a direction not trivial at a stage, a
+  composition at `TEl c` reads there the composition at the
+  abstraction of the decoding of the code that the line reads at the
+  identity stage, under another environment and at the identity
+  stage, while the line's derivations read, at each point, the
+  decoding of the code the line reads there; so the predicate is
+  assembled stage by stage (`cper_glue`, as `cper_split` is), and at
+  the code branch the line's relation moves from `TEl c` to the
+  abstraction, through the coherence premise of `teq_el_l`, which
+  relates the decodings at the points to the shifted one. Options:
+  one part; or (n3d8g6c4a) a derivation at a point of the line moved
+  to the shifted decoding at the identity stage, (n3d8g6c4b) moved on
+  to the abstraction under the composition's environment
+  (`cteq_ty_dsubst`, `teq_abs` with `cabs_com_el`), with the
+  relations at `TEl c` and at the abstraction identified, (n3d8g6c4c)
+  the premises of the composition at the abstraction (its line, base
+  and tube) and the right side's composition read at the identity
+  stage, (n3d8g6c4d) the predicate with a decoding on the left,
+  stage by stage, (n3d8g6c4e) on the right. Chosen the second: each
+  step uses landed laws of its own kind, and (n3d8g6c4a) is the one
+  whose failure would change the route (if the coherence premise
+  cannot be read off a derivation, the line's points need their own
+  codes). Reversing costs re-splitting parts not yet landed; it stops
+  being cheap once (n3d8g6c4b) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6c), the Kan
   predicate with a decoding of a code on either side
   ([c4-norm.md](../plans/c4-norm.md)). Found when reached: after the

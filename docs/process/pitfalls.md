@@ -29,7 +29,12 @@ repository also goes into its standards.
   and the build grows until the memory cap stops it. Give the
   computations explicitly, or call `reg` as a tactic after `apply`.
   C4's `cregs` (`NbeKanFill.v`), on `cereg ?rho`, loops the same way
-  (2026-11-01, `NbeKanSigma.v`).
+  (2026-11-01, `NbeKanSigma.v`). The evar need not show: in
+  `cereg_mono _ ltac:(reg)`, or in a `refine (lemma _ ... ltac:(reg))`
+  whose `_` only the goal fixes, the arguments are elaborated before
+  the result meets the expected type, so `reg` still sees `cereg ?rho`
+  (2026-11-01, C4's `NbeAbsSlots.v` and `NbeElPoints.v`); name the
+  fact with `assert (G : cereg ...) by reg` first.
 - 2026-11-01, in C4's `NbeKanPiLaws.v`. C4's `cregs` (`NbeKanFill.v`)
   applies only `cereg_shift`, where C3's also applies `cereg_ren` and
   `cereg_ccons`, so a C3 proof's `by cregs` at a renamed or extended

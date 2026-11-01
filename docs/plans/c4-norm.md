@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -675,7 +675,25 @@ fragment, which has no Kan composition and no Glue types.
             landed, with
             `cabs` asking its families only at regular arguments;
           - (n3d8g6c4) the predicate with a decoding of a code on
-            either side, reduced to its decoding's;
+            either side, reduced to its decoding's. Split (decision
+            of 2026-11-01 on the split of (n3d8g6c4)):
+            - (n3d8g6c4a) a derivation at a point of a code line
+              moved to the decoding of the code the line reads at
+              the identity stage, shifted to the point, through the
+              coherence premise of `teq_el_l` at the line's own
+              derivation (`NbeElPoints.v`), landed;
+            - (n3d8g6c4b) moved on to the abstraction under the
+              composition's environment (`cteq_ty_dsubst`,
+              `teq_abs` with `cabs_com_el`), with the relations at
+              `TEl c` and at the abstraction identified;
+            - (n3d8g6c4c) the premises of the composition at the
+              abstraction, its line, base and tube, and the right
+              side's composition read at the identity stage;
+            - (n3d8g6c4d) the predicate with a decoding of a code on
+              the left, stage by stage (`cper_glue`), from the
+              predicate at the abstractions;
+            - (n3d8g6c4e) the predicate with a decoding of a code on
+              the right;
         - (n3d8g6d) neutral codes along the line, whose compositions
           are neutral;
         - (n3d8g6e) the universes, whose compositions relate two
