@@ -229,6 +229,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeComEl.v` | written | C4's `rcof_branch` (`NbeSplit.v`) and `ccof_com_glue_on` (`NbeKan.v`), at the branches of composition at `TEl` (`Evaluation.v`); C3 has no universes |
 | `CartesianUniverses/NbeElCof.v` | written | C4's `teq_cof` (`NbePerCof.v`), whose cases at decodings it restates for two cofinal code computations; C3 has no universes |
 | `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), whose induction on `teq_` it follows, with `teq_el_cof` (`NbeElCof.v`) at decodings and `teq_irrel_l` (`NbePerTrans.v`) at the clauses it rebuilds; C3 has no universes |
+| `CartesianUniverses/NbeSlotCof.v` | written | C4's abstraction (`Abstraction.v`), whose slots it reads as spines, with C4's laws of cofinality under renamings, shifts and β (`NbeCofReadings.v`, `NbeBeta.v`, `NbePlam.v`); C3 has no universes |
+| `CartesianUniverses/NbeAbsSlots.v` | written | C4's `cabs` (`NbeAbsMove.v`), by induction on the type, with `NbeSlotCof.v` at its binders and at the slots of `vcom_el` (`Evaluation.v`); C3 has no universes |
 | `CartesianUniverses/LiftOrder.v` | written | C4's `FuelOrder.v`, whose order it extends at the types of reflected neutrals, and `ty_lift` and `rlift` (`Domain.v`); C3 has no universes |
 | `CartesianUniverses/LiftFuel.v` | written | C4's `Fuel.v`, whose `fuel_mono` it restates in the order of `LiftOrder.v`, with fuel `2n` on the right for the lifts of codes; C3 has no universes |
 | `CartesianUniverses/LiftReadback.v` | written | C4's `readback_code` (`Evaluation.v`), `nflift` and `pushlift` (`Domain.v`) and `LiftFuel.v`, after `readback_code`'s clauses in C4's `fuel_mono` (`Fuel.v`); C3 has no universes |

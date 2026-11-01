@@ -36,8 +36,8 @@ Import ListNotations.
     cofibrations of [B] under [ρ], at the stage [δ] for both, and term
     parts computing cofinally with [B]'s, at the environments and
     stages at which the clauses of [teq_] read the parts: under every
-    renaming and shift of the environments and an argument for a
-    family, along a path type's line, and under the shifts of a Glue
+    renaming and shift of the environments and a regular argument for
+    a family, along a path type's line, and under the shifts of a Glue
     type's parts. *)
 Fixpoint cabs (X B : ty) (E rho : cenv) (delta : stage) {struct B} : Prop :=
   match X, B with
@@ -46,13 +46,13 @@ Fixpoint cabs (X B : ty) (E rho : cenv) (delta : stage) {struct B} : Prop :=
   | TPi X1 X2, TPi B1 B2 =>
       (forall xi sigma, cabs X1 B1 (cenv_ren xi (cenv_shift sigma E))
                           (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
-      (forall xi sigma a, cabs X2 B2 (ccons a (cenv_ren xi (cenv_shift sigma E)))
+      (forall xi sigma a, creg a -> cabs X2 B2 (ccons a (cenv_ren xi (cenv_shift sigma E)))
                             (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta))
   | TSigma X1 X2, TSigma B1 B2 =>
-      cabs X1 B1 E rho delta /\ (forall a, cabs X2 B2 (ccons a E) (ccons a rho) delta) /\
+      cabs X1 B1 E rho delta /\ (forall a, creg a -> cabs X2 B2 (ccons a E) (ccons a rho) delta) /\
       (forall xi sigma, cabs X1 B1 (cenv_ren xi (cenv_shift sigma E))
                           (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
-      (forall xi sigma a, cabs X2 B2 (ccons a (cenv_ren xi (cenv_shift sigma E)))
+      (forall xi sigma a, creg a -> cabs X2 B2 (ccons a (cenv_ren xi (cenv_shift sigma E)))
                             (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta))
   | TPath X1 x0 x1, TPath B1 b0 b1 =>
       (forall sigma r, cabs X1 B1 (cenv_shift sigma E) (cenv_shift sigma rho)
@@ -114,7 +114,7 @@ Proof.
     + intros xi sigma; apply H0; [reg | reg | reg | apply HX1].
     + intros xi sigma a a' Ha.
       destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H xi sigma) Ha) as [Ca Ca'].
-      apply H2; [exact Ha | reg | reg | reg | apply HX2].
+      apply H2; [exact Ha | reg | reg | reg | apply HX2, Ca].
   - (* Σ, whose relation reads the reflections at the left family *)
     destruct X as [| | X1 X2 | | | | |]; cbn [cabs] in HX; try contradiction.
     destruct HX as (HXa & HXb & HXc & HXd).
@@ -123,14 +123,14 @@ Proof.
     + apply (teq_sigma _ _ _ _ _ _ _ _ _ _ RA0 RB0 RA RB); [| | | | | apply releq_refl].
       * apply IHD; [exact Gr | exact Gr' | exact GE | exact HXa].
       * intros a a' Ha; destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ D Ha) as [Ca Ca'].
-        apply H0; [exact Ha | reg | reg | reg | apply HXb].
+        apply H0; [exact Ha | reg | reg | reg | apply HXb, Ca].
       * intros xi sigma; apply H2; [reg | reg | reg | apply HXc].
       * intros xi sigma a a' Ha; destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H1 xi sigma) Ha) as [Ca Ca'].
-        apply H4; [exact Ha | reg | reg | reg | apply HXd].
+        apply H4; [exact Ha | reg | reg | reg | apply HXd, Ca].
       * intros xi sigma a a' Ha e' He.
         destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H1 xi sigma) Ha) as [Ca Ca'].
         apply (creflect_rel_lvl l); [reg | reg | exact He |].
-        apply H4; [exact Ha | reg | reg | reg | apply HXd].
+        apply H4; [exact Ha | reg | reg | reg | apply HXd, Ca].
   - (* path types, whose relation reads the left endpoints *)
     destruct X as [| | | X1 x0 x1 | | | |]; cbn [cabs] in HX; try contradiction.
     destruct HX as (HXa & HXb & HXc & C0 & C1).
