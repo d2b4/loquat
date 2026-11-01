@@ -134,3 +134,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeStat.v` | written | C3's statements at a type (`NbeGlue.v`); C4's at every derivation from a closure |
 | `CartesianUniverses/NbeStatPi.v` | written | `NbeStat.v`, at `Π` and `Σ` |
 | `CartesianUniverses/NbeStatGlue.v` | written | `NbeStat.v`, at path types, Glue types and neutral codes |
+| `CartesianUniverses/NbeStatTeq.v` | written | C3's statements at a type (`NbeGlue.v`); the induction on `teq_` |

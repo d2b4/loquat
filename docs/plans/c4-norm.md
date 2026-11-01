@@ -6,7 +6,8 @@ backlog on 2026-10-23 with the owner's decision of that date
 batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
-(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a), (n3d7b3d3b) and (n3d7b3d3c), are in
+(n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c) and (n3d7b3d3a) to (n3d7b3d3d),
+concluding (n3d7), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -321,7 +322,9 @@ fragment, which has no Kan composition and no Glue types.
               their cofibration and neutral codes (`NbeStatGlue.v`),
               landed;
             - (n3d7b3d3d) the induction on `teq_`, dispatching to the
-              cases;
+              cases, and its instance at every level (`NbeStatTeq.v`),
+              landed, concluding (n3d7b3d3), (n3d7b3d), (n3d7b3),
+              (n3d7b) and (n3d7);
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
 - (n4) Gluing for soundness, which gives normalization: a term judged
@@ -345,16 +348,6 @@ the parts after (n3d1) do not restate C3's files one by one.
   it from one-stage agreement ((n3d7b3c4c2b2b)); untested in Rocq is
   that the fundamental lemma gives it, for pairs by their second
   components and for neutral readings by reflection.
-- From (n3d7b3c4c2b2b): gluing at Σ asks gluing at the family under
-  every renaming and stage, and the relation at the universes to
-  respect renamings (`U_ren`, which `uels_ren` gives), so (n3d7b3d)'s
-  induction carries gluing at every derivation from a renamed and
-  shifted closure, as it carries reflection there.
-- From the decision of 2026-11-01 on the split of (n3d7b3c3c):
-  reflection at Σ (`crefl_sigma`) asks the relation at the universes
-  to respect cofinality (`U_cof`), and reflection at the family under
-  every renaming and stage, so (n3d7b3d)'s induction carries both, the
-  first from `uels_cof` (`NbeCofLevels.v`).
 - From the decision of 2026-10-31 on the law under renamings: the
   fundamental lemma at a universe must relate the decodings of codes
   under every renaming of their environments, as `univ_rel` now asks;

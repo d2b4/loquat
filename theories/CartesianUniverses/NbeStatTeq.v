@@ -1,0 +1,108 @@
+(** The statements of C4's completeness model at every derivation of
+    [teq_] (C4's Norm, part (n3d7b3d3d), docs/plans/c4-norm.md):
+    reflection, gluing and definedness at a derivation's relation, and
+    readback and type readback at every derivation from its left
+    closure ([cstat]), by induction on [teq_] from hypotheses on the
+    universes below the level, dispatching to the cases of NbeStat.v,
+    NbeStatPi.v and NbeStatGlue.v ([teq_stat]); and at every level,
+    whose universes satisfy those hypotheses ([teq_stat_levels]).
+
+    Source: Written here, after C3's statements at a type (NbeGlue.v,
+    CartesianCircle); no external source.
+
+    System: CartesianUniverses. Layer: algorithms.
+    Dependencies: CartesianUniverses.NbeStatPi, CartesianUniverses.NbeStatGlue,
+    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
+    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerCof,
+    CartesianUniverses.NbePerLevels, CartesianUniverses.NbePerLaws,
+    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofLevels,
+    CartesianUniverses.NbeRenLaws, Stdlib.
+
+    License: MIT. *)
+
+From Loquat.CartesianUniverses Require Import NbePerIrrel NbePerSym NbePerExt NbePerCof NbePerLevels
+  NbePerLaws NbeShiftLaws NbeCofLevels NbeRenLaws.
+From Loquat.CartesianUniverses Require Export NbeStatPi NbeStatGlue.
+
+Section StatTeq.
+
+Variables (l : nat) (U : nat -> crel).
+
+Hypothesis U_creg : forall j, j < l -> forall c c', U j c c' -> creg c /\ creg c'.
+Hypothesis U_per : forall j, j < l -> per (U j).
+Hypothesis U_ext : forall j, j < l -> cext (U j).
+Hypothesis U_shift : forall j, j < l -> forall tau c c', U j c c' -> U j (comp_shift tau c) (comp_shift tau c').
+Hypothesis U_cof : forall j, j < l -> ccofx (U j).
+Hypothesis U_ren : forall j, j < l -> forall xi c c', U j c c' -> U j (cren xi c) (cren xi c').
+Hypothesis U_urel : forall j, j < l -> releq (U j) (urel j (teq j)).
+
+(** The statements at every derivation. *)
+Theorem teq_stat A rho delta A' rho' delta' R :
+  teq_ l U A rho delta A' rho' delta' R -> cereg rho -> cereg rho' -> cstat l U A rho delta R.
+Proof.
+  induction 1 as [? ? ? ? ? Hb | ? ? ? ? ? Hs | j ? ? ? ? ? Hj Hu
+    | A B rho delta A' B' rho' delta' RA RB R DA IA DB IB HR
+    | A B rho delta A' B' rho' delta' RA0 RB0 RA RB R DA0 IA0 DB0 IB0 DA IA DB IB _ HR
+    | A a0 a1 rho delta A' a0' a1' rho' delta' RA RA0 RA1 R DA IA DA0 IA0 DA1 IA1 E0 E1 HR
+    | a T f B rho delta a' T' f' B' rho' delta' RB0 RB RT RT2 R Ha _ _ DB0 IB0 DB _ DT IT _ _ Hf
+        _ _ _ _ HR
+    | a T f B rho delta A' rho' delta' R Ha DT IT
+    | A rho delta a' T' f' B' rho' delta' R _ _ DT IT
+    | t rho delta A' rho' delta' Rn R Hc DA IA Dn _
+    | A rho delta t' rho' delta' Rn R _ Hc DA IA _ _
+    | t rho delta t' rho' delta' Rs R Rq Rq' Hn0 Hn DS IS HR Hq1 Dq1 _ Hq2 Dq2 _];
+    intros Gr Gr'.
+  - exact (cstat_bool l U U_creg _ _ _ Hb).
+  - exact (cstat_s1 l U U_creg _ _ _ Hs).
+  - exact (cstat_univ l U U_creg U_urel _ _ _ _ Hj Hu).
+  - refine (cstat_pi l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ RA RB R Gr Gr' DA DB HR _ _).
+    + intros xi sigma; apply IA; apply cereg_ren, cereg_shift; assumption.
+    + intros xi sigma a a' Ha.
+      destruct (teq_creg l U U_creg _ _ _ _ _ _ _ (DA xi sigma) _ _ Ha) as (Ra & Ra').
+      apply (IB xi sigma a a' Ha); apply cereg_ccons;
+        [exact Ra | apply cereg_ren, cereg_shift, Gr | exact Ra' | apply cereg_ren, cereg_shift, Gr'].
+  - refine (cstat_sigma l U U_creg U_per U_ext U_shift U_cof U_ren _ _ _ _ _ _ _ _ RA0 RB0 RA RB R
+              Gr Gr' DA0 DB0 DA DB HR (IA0 Gr Gr') _ _ _).
+    + intros a a' Ha.
+      destruct (teq_creg l U U_creg _ _ _ _ _ _ _ DA0 _ _ Ha) as (Ra & Ra').
+      apply (IB0 a a' Ha); apply cereg_ccons; assumption.
+    + intros xi sigma; apply IA; apply cereg_ren, cereg_shift; assumption.
+    + intros xi sigma a a' Ha.
+      destruct (teq_creg l U U_creg _ _ _ _ _ _ _ (DA xi sigma) _ _ Ha) as (Ra & Ra').
+      apply (IB xi sigma a a' Ha); apply cereg_ccons;
+        [exact Ra | apply cereg_ren, cereg_shift, Gr | exact Ra' | apply cereg_ren, cereg_shift, Gr'].
+  - refine (cstat_path l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ _ RA RA0 RA1 R
+              Gr Gr' DA0 DA1 E0 E1 HR _ (IA0 Gr Gr') (IA1 Gr Gr')).
+    intros sigma r; apply IA; apply cereg_shift; assumption.
+  - refine (cstat_glue l U U_creg U_per U_ext U_cof _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT R
+              Gr Gr' Ha DB DT Hf HR (IB0 Gr Gr') _).
+    intros sigma Hs; apply (IT sigma Hs); apply cereg_shift; assumption.
+  - exact (cstat_glue_l l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ _ Gr Gr' Ha DT (IT Gr Gr')).
+  - exact (IT Gr Gr').
+  - destruct (Hc dvar) as (A1 & delta1 & Hc0).
+    exact (cstat_el_l l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ Gr Gr'
+             (teq_el_l l U _ _ _ _ _ _ Rn R Hc DA Dn) Hc0
+             (IA _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr')).
+  - destruct (Hc dvar) as (A1 & delta1 & Hc0).
+    exact (IA _ _ Hc0 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))).
+  - refine (cstat_ne l U U_creg U_per U_ext U_shift _ _ _ _ _ _ Rs R Gr Gr'
+              (teq_ne l U _ _ _ _ _ _ Rs R Rq Rq' Hn0 Hn DS HR Hq1 Dq1 Hq2 Dq2) Hn0 Hn HR _).
+    intros sigma A1 delta1 A1' delta1' Hc Hc'.
+    exact (IS _ _ _ _ _ Hc Hc' (cereg_code _ _ (creg_eval _ _ _ Gr)) (cereg_code _ _ (creg_eval _ _ _ Gr'))).
+Qed.
+
+End StatTeq.
+
+(** The statements at every derivation at every level. *)
+Corollary teq_stat_levels l A rho delta A' rho' delta' R :
+  teq l A rho delta A' rho' delta' R -> cereg rho -> cereg rho' -> cstat l (uels l) A rho delta R.
+Proof.
+  apply teq_stat.
+  - intros j _ c c' H; exact (uels_creg _ _ _ _ H).
+  - intros j Hj; exact (proj1 (uels_laws _ _ Hj)).
+  - intros j Hj; exact (proj2 (uels_laws _ _ Hj)).
+  - intros j _ tau c c' H; exact (uels_shift _ _ _ _ _ H).
+  - intros j Hj; exact (uels_cof _ _ Hj).
+  - intros j _ xi c c' H; exact (uels_ren _ _ _ _ _ H).
+  - intros j Hj; exact (uels_lt _ _ Hj).
+Qed.
