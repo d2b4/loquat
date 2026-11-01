@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8d3), the rules of path
+  types and their terms ([c4-norm.md](../plans/c4-norm.md)). C3's
+  counterpart is `NbeSemPath.v`, `NbePlam.v` and `NbeSemPathLam.v`.
+  Options: one part; or two, (n3d8d3a) the rules that need no path
+  abstraction (`NbeSemPath.v`, its first sections in their own file), and (n3d8d3b) path abstraction, its
+  congruence, β and η (`NbePlam.v`, `NbeSemPathLam.v`). Chosen: two,
+  since C4 lacks C3's laws of `cper` at equal environments and stages
+  and at a type substituted in its dimensions, and reads the relation
+  at a path type from `teq_path`, so the first part grows beyond C3's
+  file. Reversing costs merging parts; it stays cheap. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8d2), the rules of Π
   and Σ terms ([c4-norm.md](../plans/c4-norm.md)). C3's counterpart
   is `NbeSemPi.v` and `NbeSemSigma.v`, which import `NbeBeta.v` and

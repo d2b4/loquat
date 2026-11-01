@@ -147,3 +147,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemPi.v` | written | C3's `NbeSemPi.v`, the rules of λ, application, β and η, with the relation at Π read from any derivation |
 | `CartesianUniverses/NbeSemSigmaRel.v` | written | C3's `NbeSemSigma.v`, projections of evaluated terms and pairs, with the relation at Σ read from any derivation |
 | `CartesianUniverses/NbeSemSigma.v` | written | C3's `NbeSemSigma.v`, the rules of pairs, projections, their computation rules and η |
+| `CartesianUniverses/NbeSemDsubst.v` | written | C3's `NbeSemPath.v`, its first sections: the relations at equal environments and stages and at a type substituted in its dimensions, and related substitutions along a substitution of dimensions |
+| `CartesianUniverses/NbeSemPath.v` | written | C3's `NbeSemPath.v`, formation of path types, application at a dimension and the endpoints, with the relation at a path type read from any derivation |
