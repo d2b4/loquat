@@ -19,6 +19,15 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C4's Norm part (n3d8e3) ([c4-norm.md](../plans/c4-norm.md)):
+  the formation of the universes (`W_U`), which the split of (n3d8e)
+  put with the codes of `bool`, the circle and the universes, moves to
+  (n3d8e3) with `TEl`, since the example of `TEl` at a variable needs a
+  context with a universe, and the rule is one line of `teq_univ`.
+  Reversing costs moving one lemma; it stays cheap. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8e), the rules of the
   universes, codes, lifts and `TEl` ([c4-norm.md](../plans/c4-norm.md)),
   and on the plan's open question whether the fundamental lemma at
