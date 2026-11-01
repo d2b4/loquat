@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -621,7 +621,10 @@ fragment, which has no Kan composition and no Glue types.
             the left function on both sides;
           - (n3d8g5e2) the extension's premises and the incoherent
             composition, after C3's `NbeKanIcomX.v` and
-            `NbeKanIcom.v`;
+            `NbeKanIcom.v` (`NbeKanIcomX.v`, `NbeKanIcom.v`), landed,
+            concluding (n3d8g5e), with the fiber type equal to itself
+            asked at every later stage where `α⟨r'/z⟩` holds, which
+            the section's equal fibers give;
         - (n3d8g5f) the aligned composition and the predicate at Glue
           types, after C3's `NbeKanIcomAlign.v`, `NbeKanAlignTube.v`,
           `NbeKanAlign.v`, `NbeKanExt.v` and `NbeKanGlue.v`;
