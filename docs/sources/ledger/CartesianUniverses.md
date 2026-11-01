@@ -115,6 +115,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeRbGlue.v` | written | C3's `NbeGlueGlue.v` |
 | `CartesianUniverses/NbeRbEl.v` | written | C4's `teq_el_l`, `teq_el_r` and `teq_ne` (`NbePer.v`), and C3's `NbeGlueBool.v`; C3 has no decodings |
 | `CartesianUniverses/NbeReflectUnfold.v` | written | C4's `crefl_at` and `cglue_at` (`NbeReflect.v`); C3's statements at a type need no such move |
+| `CartesianUniverses/NbeReflectNe.v` | written | C4's `teq_ne` (`NbePer.v`); C3 has no codes |
 | `CartesianUniverses/NbeRbSigma.v` | written | C3's `NbeNePair.v` and `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeReflectPath.v` | written | C3's `NbeGluePath.v` |
 | `CartesianUniverses/NbeReflectPi.v` | written | C3's `NbeGluePi.v` |

@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3d2b), reflection at
+  Glue types off their cofibration and at neutral codes
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch; or two,
+  neutral codes first. Chosen: two, (b1) reflection at neutral codes
+  (`NbeReflectNe.v`), landed with this entry, and (b2) reflection at
+  Glue types off their cofibration, since (b2) restates C3's
+  `NbeNeUnglue.v` and `NbeGlueGlueRefl.v` over C4's relations, while
+  (b1) needs only the inversion of a derivation from a neutral code
+  and the derivations of `NbeReflectUnfold.v`. Reversing costs the
+  order of two batches. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3d2), reflection and
   gluing at Glue types, decodings and neutral codes
   ([c4-norm.md](../plans/c4-norm.md)). Options: one part after the
