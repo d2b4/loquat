@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the order of C4's Norm parts (n3d8g6d4b) and (n3d8g6d5)
+  ([c4-norm.md](../plans/c4-norm.md)). (n3d8g6d4b), the right sides
+  other than a decoding at a neutral code, waits on the plan's "Open"
+  question, which only the predicate at every valid line ((n3d8g7))
+  tests; (n3d8g6d5), `ckan_at_el_l`'s hypothesis discharged, needs for
+  a right side `TEl c'` at neutral codes only (n3d8g6d4a). Options:
+  (n3d8g6d4b) next, deciding the "Open" question first; or split
+  (n3d8g6d5) into (n3d8g6d5a), the right side `TEl c'` whose code line
+  reads a neutral code with the same `unlift` wherever the left one
+  does, and (n3d8g6d5b), the other right sides with (n3d8g6d4b), and
+  land (n3d8g6d5a) first. Chosen the second: it completes the case
+  that `teq_ne` relates, which either answer to the "Open" question
+  needs, and leaves that question to (n3d8g7)'s evidence. Reversing
+  costs only the order; it stops being cheap once (n3d8g6d5b) lands.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6d4)
   ([c4-norm.md](../plans/c4-norm.md)), a right side related along the
   line to `TEl c` reading, where `c`'s code line reads a neutral code,
