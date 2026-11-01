@@ -476,3 +476,9 @@ repository also goes into its standards.
   `dscons (dcomp dvar τ 0) (dcomp (dcomp dvar τ) dshift)` for a tube
   read at the line's dimension), and move its context and term to `σ`
   with `dctx_ext` and `tm_dsubst_ext`, as GluingS1indHcomCase.v does.
+- 2026-10-31, in C4's Norm part (n3d6a2). A `repeat first [... apply
+  cereg_ren ...]` tactic such as `reg`, given as `ltac:(reg)` at an
+  argument whose type is still an evar (`cereg ?rho1`), never stops:
+  each `apply` instantiates the evar one renaming deeper, and the build
+  hangs until `timeout` kills it. Give such arguments as explicit terms
+  (`cereg_code _ _ (creg_eval _ _ _ G1)`), as NbePerCof.v does.

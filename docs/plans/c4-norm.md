@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d5), are in
+and may split further; the parts landed, (n1) to (n3d6a2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -109,8 +109,9 @@ fragment, which has no Kan composition and no Glue types.
       the readings moved up the order, and the relations at `bool` and
       the circle under it (`NbeCofReadings.v`, `NbeCofS1.v`), landed;
     - (n3d6a2) `teq_` and its relations under cofinal equivalence, by
-      induction on `teq_`, as `teq_ext`, with the relations at the
-      universes at every level;
+      induction on `teq_`, as `teq_ext` (`NbePerCof.v`), given the same
+      of the relations at the universes below the level, and at every
+      level (`NbeCofLevels.v`), landed;
     - (n3d6b) similarity, after C3's `NbeSim.v` and its neighbours,
       which C3's later parts use;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its

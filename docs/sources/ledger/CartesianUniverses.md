@@ -92,3 +92,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerRen.v` | written | C3's `NbePerRen.v` |
 | `CartesianUniverses/NbeCofReadings.v` | written | C3's `NbeCofinalGlue.v` |
 | `CartesianUniverses/NbeCofS1.v` | written | C3's `NbeS1Order.v`, `cs1_cle` |
+| `CartesianUniverses/NbePerCof.v` | written | C3's `NbeCofinal.v`, `NbeCofinalGlue.v` |
+| `CartesianUniverses/NbeCofLevels.v` | written | C3's `NbeCofinal.v` |
