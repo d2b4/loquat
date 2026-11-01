@@ -736,3 +736,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `CartesianUniverses/NbeSigmaClause.v` is at 385 lines (guideline
+  250) and holds two subjects: the neutral-pair clause of `teq_sigma`
+  (`nterm_dsubst`, `creflect_rel`, `clause_arg`, `clause_cneu`,
+  `clause_rcof`), and the conjunct on second projections at related
+  first projections (`teq_sigma_snd_at_self`, `snd_at_cneu`,
+  `snd_at_rel`, about 150 lines), which 1cf87fd and de56552 added to
+  it. Within the second, `teq_sigma_snd_at_self` and `snd_at_rel` end
+  with the same steps: the conjunct of `teq_sigma_snd_at` at the
+  identity stage, `teq_irrel` to the derivation at the argument
+  related to itself, and `teq_ext` to move to the second projections.
+  Fixing it brings the file under the guideline and states that step
+  once. What builds on it: `NbeReflectSigma.v` and `NbeSigmaGlue.v`,
+  and next (n3d7b3c4c2b2b), the conjunct of the glued computation at
+  Σ, which will use the same step. The fix, one batch: a new
+  `CartesianUniverses/NbeSigmaSndAt.v` holding the second subject,
+  with the `Clause` section's variables and `clause_arg`'s premises
+  restated as its own section; the shared closing step stated there
+  once and used by both lemmas; `NbeReflectSigma.v` and
+  `NbeSigmaGlue.v` importing it; headers and ledger rows updated. No
+  headline statement changes.
