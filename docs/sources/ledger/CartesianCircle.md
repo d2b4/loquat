@@ -344,3 +344,4 @@ published version). No code is adapted.
 | `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with an example at the circle |
+| `CartesianCircle/PlainDec.v` | written | C2's `PlainDec.v`, with the circle |
