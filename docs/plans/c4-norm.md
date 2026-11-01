@@ -13,7 +13,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
-`E_lift_glue`, and (n3d8f1), are in
+`E_lift_glue`, (n3d8f1) and (n3d8f2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -512,7 +512,7 @@ fragment, which has no Kan composition and no Glue types.
         (`NbeUnglueCross.v`), landed;
       - (n3d8f2) formation, its congruence and the face rule
         (`W_glue`, `TE_glue`, `TE_glue_face`), after C3's
-        `NbeSemGlueTy.v`;
+        `NbeSemGlueTy.v` (`NbeSemGlueTy.v`), landed;
       - (n3d8f3) `glue` and `unglue` (`E_glue`, `E_unglue` and their
         face rules), after C3's `NbeGlueEval.v`, `NbeSemGlue.v` and
         `NbeSemUnglue.v`, split when reached;
