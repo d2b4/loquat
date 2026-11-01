@@ -286,6 +286,12 @@ repository also goes into its standards.
   `apply L; try assumption; exact G` instead. Its `rocq_start` also
   keeps the modules a session first loaded: after rebuilding one, start
   again with `force_restart`, or new lemmas in it are "not found".
+- 2026-11-01, a tool defect, writing C4's `LiftOrder.v`. A changed
+  definition is worse than a missing lemma: after `Domain.v`'s `rlift`
+  changed and dune rebuilt it, a `rocq_start` without `force_restart`
+  showed goals computed with the old `rlift`, without an error, so a
+  proof found there failed in the build. Start with `force_restart`
+  after any rebuild of a module the file imports.
 - 2026-10-24, a tool defect. The MCP server's `rocq_start` refuses a
   file outside the repository ("File path must be within workspace"),
   and its preamble refuses `Add LoadPath`, so a scratch file under
