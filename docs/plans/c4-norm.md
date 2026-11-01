@@ -764,6 +764,16 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
+- Untested, found 2026-11-01 when planning (n3d8g6d4): in the predicate
+  at every valid line ((n3d8g7)), by induction on the line's derivation
+  at the generic point of the direction, `ckan_at_el_l`'s neutral
+  hypothesis is reached only at `teq_ne`, whose right side is a
+  decoding whose code line reads, at each stage where the left one
+  reads a neutral code, a neutral code with the same `unlift`;
+  `teq_glue_r` and `teq_el_r` go through the predicates at Glue types
+  and `ckan_at_el_r`, and `teq_el_l` leaves the hypothesis vacuous. If
+  so, (n3d8g6d4) needs no induction: it is the case of such a right
+  side.
 - From the decision of 2026-11-01 on what `cagree` asks (in
   `decisions.md`, with the analysis that rejects uniform cofinality
   and agreement through other related computations): `crefl_sigma`

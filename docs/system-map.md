@@ -737,4 +737,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- The environment of `vcom_el`'s composition at the abstraction of a
+  code's decoding, `ccons b (ccons T (fun j => cvtube (ceval (nth j P
+  abort) R dvar)))` (the base, the tube as a path, and the decoding's
+  parts as paths), is stated five times in C4: as `el_env` in
+  `NbeKanEl.v` (with (n3d8g6c4d1)), and as a section's `Let Ecl` in
+  `NbeComEl.v`, `NbeElPrem.v`, `NbeElAbs.v` and `NbeAbsSlots.v`
+  ((n3d8g6b) to (n3d8g6c4c)), each an instance of the general form;
+  `NbeElPrem.v`'s is `el_env` word for word. Fixing it states the
+  notion once, with its regularity (`NbeAbsSlots.v`'s `cereg_Ecl`)
+  beside it, before (n3d8g6d) to (n3d8g7) use it again. What builds on
+  it: the five files, `NbeKanElLeft.v`'s `ckan_at_el_l` and
+  `NbeKanElRight.v`'s `ckan_at_el_r`, whose statements use `el_env`.
+  Fix: define the general form once in `NbeComEl.v` (beside `cvtube`),
+  with `el_env` as its instance, and replace the four `Let`s by it.
