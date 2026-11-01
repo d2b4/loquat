@@ -110,4 +110,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeNeApp.v` | written | C3's `NbeNeApp.v` |
 | `CartesianUniverses/NbeNePair.v` | written | C3's `NbeNePair.v` |
 | `CartesianUniverses/NbeRbPi.v` | written | C3's `NbeGluePi.v` |
+| `CartesianUniverses/NbeRbSigma.v` | written | C3's `NbeNePair.v` and `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeReflectPi.v` | written | C3's `NbeGluePi.v` |
