@@ -227,6 +227,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanExt.v` | written | C3's `NbeKanExt.v`, with the moves of `cper_move` (`NbeKanFill.v`) and `cteq_eenv` (`NbeSemDsubst.v`) |
 | `CartesianUniverses/NbeKanGlue.v` | written | C3's `NbeKanGlue.v`, with C4's PER laws and gluing (`cper_glue`, `NbeCperStat.v`), without C3's line at the identity |
 | `CartesianUniverses/NbeComEl.v` | written | C4's `rcof_branch` (`NbeSplit.v`) and `ccof_com_glue_on` (`NbeKan.v`), at the branches of composition at `TEl` (`Evaluation.v`); C3 has no universes |
+| `CartesianUniverses/ReadingOrder.v` | written | C4's order on readings (`FuelOrder.v`'s `rle` and `vle`), by cases; split from `NbeComEl.v`; C3 has no universes |
 | `CartesianUniverses/NbeElCof.v` | written | C4's `teq_cof` (`NbePerCof.v`), whose cases at decodings it restates for two cofinal code computations; C3 has no universes |
 | `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), whose induction on `teq_` it follows, with `teq_el_cof` (`NbeElCof.v`) at decodings and `teq_irrel_l` (`NbePerTrans.v`) at the clauses it rebuilds; C3 has no universes |
 | `CartesianUniverses/NbeSlotCof.v` | written | C4's abstraction (`Abstraction.v`), whose slots it reads as spines, with C4's laws of cofinality under renamings, shifts and β (`NbeCofReadings.v`, `NbeBeta.v`, `NbePlam.v`); C3 has no universes |

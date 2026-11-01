@@ -15,21 +15,20 @@
     Source: Written here, after C4's NbeSplit.v ([rcof_branch]) and
     NbeKan.v ([ccof_com_glue_on]), which read a composition by the
     branch its evaluation takes at one fuel less; C3 has no universes.
-    The readings move along the fuel by Fuel.v's [fuel_mono], and a
-    reading at or below a code is a code with the same decoding
-    ([rle_code_r], [rle_code_l]), and one above a normal form is that
-    normal form ([rnf_le_inv]).
+    The readings move along the fuel by Fuel.v's [fuel_mono], and
+    ReadingOrder.v's readings above and below a code or a normal form.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbeBeta,
     CartesianUniverses.NbeSplit, CartesianUniverses.Fuel,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.ReadingOrder, CartesianUniverses.SyntaxLaws,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export NbeAgree.
+From Loquat.CartesianUniverses Require Export NbeAgree ReadingOrder.
 From Loquat.CartesianUniverses Require Import SyntaxLaws NbeBeta Fuel NbeSplit.
 Import ListNotations.
 
@@ -49,29 +48,7 @@ Lemma eval_com_el n c r r' a t b rho delta sigma :
          (csubst d a) T (vshift sigma (eval n b rho delta)).
 Proof. reflexivity. Qed.
 
-(** * Readings above and below a code *)
-
-(** A reading above a code is a code with the same decoding, at a
-    pointwise equal stage and a larger environment; one below it is
-    [RBot] or such a code with a smaller environment. *)
-Lemma rle_code_r A rh de x : rle (RCode A rh de) x ->
-  exists rh' de', x = RCode A rh' de' /\ (forall i, de i = de' i) /\ env_le rh rh'.
-Proof. destruct x; cbn; try contradiction; intros (-> & Hd & He); exists r, s; auto. Qed.
-
-Lemma rle_code_l x A rh de : rle x (RCode A rh de) ->
-  x = RBot \/ exists rh' de', x = RCode A rh' de' /\ (forall i, de' i = de i) /\ env_le rh' rh.
-Proof.
-  destruct x; cbn; intros H; first [left; reflexivity | contradiction | discriminate H |
-    right; destruct H as (-> & Hd & He); exists r, s; auto].
-Qed.
-
-(** The only reading above a normal form is that normal form. *)
-Lemma rnf_le_inv e x : rle (RNf e) x -> x = RNf e.
-Proof. destruct x; cbn; intros H; try contradiction; try exact H. Qed.
-
-(** The value that reads [RBot] everywhere is below every value. *)
-Lemma vle_vbot v : vle vbot v.
-Proof. intros s; exact I. Qed.
+(** * Paths and environments along the line *)
 
 (** The tube of a path read as a computation. *)
 Definition cvtube (c : comp) : comp := fun m => vtube (c m).
