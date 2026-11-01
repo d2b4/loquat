@@ -269,7 +269,8 @@ fragment, which has no Kan composition and no Glue types.
               - (n3d7b3d2b1) reflection at neutral codes
                 (`NbeReflectNe.v`), landed;
               - (n3d7b3d2b2) reflection at Glue types off their
-                cofibration;
+                cofibration (`NbeNeUnglue.v`, `NbeReflectGlue.v`),
+                landed;
             - (n3d7b3d2c) gluing there, which reads `cagree`, after
               the question under "Open";
           - (n3d7b3d3) the statements at every derivation;
