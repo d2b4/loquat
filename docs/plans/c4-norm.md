@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -594,7 +594,16 @@ fragment, which has no Kan composition and no Glue types.
           composes, as `cper_glue_at` asks;
         - (n3d8g5d) the premises of the incoherent composition, after
           C3's `NbeKanGlueUng.v`, `NbeKanIcomPrem.v`,
-          `NbeLineInstance.v`, `NbeKanIcomB.v` and `NbeKanIcomTube.v`;
+          `NbeLineInstance.v`, `NbeKanIcomB.v` and `NbeKanIcomTube.v`.
+          Split (decision of 2026-11-01 on the split of (n3d8g5d)):
+          - (n3d8g5d1) the `unglue`s at two Glue lines, the premises
+            at every later stage and the moves at a line's instance,
+            after C3's `NbeKanGlueUng.v`, `NbeKanIcomPrem.v` and
+            `NbeLineInstance.v` (`NbeKanGlueUng.v`, `NbeKanIcomPrem.v`,
+            `NbeLineInstance.v`), landed, with the interchange clause
+            read by inverting `teq_glue`;
+          - (n3d8g5d2) the composition in `B` and the tube, after
+            C3's `NbeKanIcomB.v` and `NbeKanIcomTube.v`;
         - (n3d8g5e) the incoherent composition, after C3's
           `NbeKanIcomFib.v`, `NbeKanIcomW.v`, `NbeKanIcomX.v` and
           `NbeKanIcom.v`;

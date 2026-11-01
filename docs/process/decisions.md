@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g5d), the premises of
+  the incoherent composition ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part for C3's five files, or (n3d8g5d1) the [unglue]s
+  at two Glue lines, the premises at every later stage and the moves
+  at a line's instance (`NbeKanGlueUng.v`, `NbeKanIcomPrem.v`,
+  `NbeLineInstance.v`) and (n3d8g5d2) the composition in `B` and the
+  tube (`NbeKanIcomB.v`, `NbeKanIcomTube.v`). Chosen the two, since
+  C4's relation between two Glue types is read by inverting
+  `teq_glue`, whose interchange clauses replace C3's `cteq_glue_off`,
+  so `NbeKanGlueUng.v` is restated rather than renamed. Reversing
+  costs merging parts not yet landed; it stops being cheap once
+  (n3d8g5d2) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g5b), weak glue and
   contractions ([c4-norm.md](../plans/c4-norm.md)). Options: one part
   for C3's three files, or (n3d8g5b1) weak glue (`NbeKanWglue.v`) and
