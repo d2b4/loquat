@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3b), the cases at
+  `bool`, the circle and the universes
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch for the
+  three; or one for each, `bool` first. Chosen: one for each, since
+  the circle restates C3's `NbeGlueS1.v` over C4's `s1_rel`, and the
+  universes have no case in C3 to follow, so each may need its own
+  helpers. The cases are stated at a relation equivalent to the
+  type's (`releq R bool_rel`), as the constructor of `teq_` at the
+  type gives it, and readback at the two closures of the constructor;
+  the right unfoldings of `teq_` are left to (n3d7b3d), which lifts
+  readback by `crb_glue_on` and `crb_el`, so no move of readback to a
+  closure's head is stated. Split: (n3d7b3b1) `bool`, with readback at
+  an unfolded closure (`NbeReflectBool.v`), landed with this entry;
+  (n3d7b3b2) the circle; (n3d7b3b3) the universes. Reversing costs
+  the order of two batches. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the statements of C4's Norm part (n3d7b3), reflection
   and readback at a derivation of `teq_`
   ([c4-norm.md](../plans/c4-norm.md)). Options: state them at a
