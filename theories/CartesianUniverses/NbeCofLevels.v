@@ -3,6 +3,8 @@
     equivalence, so the relations at the universes of every level do,
     and a derivation of [teq] moves to cofinally equivalent
     environments. Part (n3d6a2) of C4's Norm (docs/plans/c4-norm.md).
+    Part (n3d8e2) adds [unat] at cofinally equivalent computations
+    ([unat_cof]).
 
     Source: Written here, following C3's NbeCofinal.v (CartesianCircle),
     whose universe-free [cper] needs no such induction; the induction on
@@ -52,11 +54,38 @@ Proof.
       | apply ceenv_refl | exact S'].
 Qed.
 
+(** The codes of a computation persist and are natural at a cofinally
+    equivalent one, which reads them at pointwise equal stages, with
+    their decodings moved by [teq_cof] and [teq_mv]. *)
+Lemma unat_cof c d : creg c -> creg d -> ccof c d -> unat (teq l) c -> unat (teq l) d.
+Proof.
+  intros Cc Cd Ec (P & N); split.
+  - intros sigma B1 e1 K s; destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K) as (f1 & H1 & _).
+    destruct (P _ _ _ H1 s) as (A2 & d2 & H2).
+    destruct (ccode_cle _ _ _ _ _ (proj1 Ec) H2) as (f2 & K2 & _); exists A2, f2; exact K2.
+  - intros xi sigma s B1 e1 B2 e2 K1 K2.
+    destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K1) as (f1 & H1 & S1).
+    destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K2) as (f2 & H2 & S2).
+    destruct (N xi _ _ _ _ _ _ H1 H2) as (R & D); exists R.
+    pose proof (cereg_ren xi _ (cereg_code _ (dcomp s sigma) Cc)) as G.
+    pose proof (cereg_ren xi _ (cereg_shift s _ (cereg_code _ sigma Cc))) as G'.
+    pose proof (cereg_ren xi _ (cereg_code _ (dcomp s sigma) Cd)) as G1.
+    pose proof (cereg_ren xi _ (cereg_shift s _ (cereg_code _ sigma Cd))) as G1'.
+    apply (teq_mv l (uels l) U_creg U_ext _ _ _ _ _ _ _ _ _ _ _
+             (proj1 (teq_cof l (uels l) U_creg U_ext U_cof _ _ _ _ _ _ _ D G G') _ _ G1 G1'
+                (cenv_cof_ren _ _ _ (cenv_cof_code _ _ _ Ec))
+                (cenv_cof_ren _ _ _ (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ Ec)))));
+      [exact G1 | exact G1' | exact G1 | exact G1' | apply ceenv_refl | apply seq_sym, S2
+      | apply ceenv_refl | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+Qed.
+
 (** Codes that read back alike as well, since a computation below a
-    regular one reads back as it does. *)
+    regular one reads back as it does, and whose codes persist and are
+    natural. *)
 Lemma urel_cof : ccofx (urel l (teq l)).
 Proof.
-  intros c c' d d' (H & B) Ec Ec' Rd Rd'; split; [exact (univ_rel_cof _ _ _ _ H Ec Ec' Rd Rd') |].
+  intros c c' d d' (H & B & Nc & Nc') Ec Ec' Rd Rd'; split; [exact (univ_rel_cof _ _ _ _ H Ec Ec' Rd Rd') |].
+  split; [| split; [exact (unat_cof _ _ (proj1 H) Rd Ec Nc) | exact (unat_cof _ _ (proj1 (proj2 H)) Rd' Ec' Nc')]].
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd) (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec))) Ht)
     | exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd') (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec'))) Ht')].

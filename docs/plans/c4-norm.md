@@ -11,7 +11,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
-(n3d8d4b1) to (n3d8d4b3), and (n3d8e1), are in
+(n3d8d4b1) to (n3d8d4b3), and (n3d8e1) and (n3d8e2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -431,7 +431,8 @@ fragment, which has no Kan composition and no Glue types.
         landed;
       - (n3d8e2) `urel` asks `unat` of both sides, with its laws
         (PER, extensionality, stages, renamings, similarity,
-        cofinality, reflection and gluing at the universes);
+        cofinality, reflection and gluing at the universes, the last
+        two from `NbeUnatStages.v`), landed;
       - (n3d8e3) to (n3d8e6) the rules: `TEl` and its congruence; the
         universes and the codes of `bool`, the circle and the
         universes, with their decodings; the codes of Π, Σ and paths,
@@ -476,8 +477,9 @@ the parts after (n3d1) do not restate C3's files one by one.
   natural in the stage, and, by the decision of 2026-10-31 on
   `teq_ne`, natural from every stage at which a neutral code reads a
   code, which `univ_rel` does not ask. By the decision of 2026-11-01
-  on the split of (n3d8e), `urel` is to ask it (`unat`, (n3d8e2));
-  (n3d8e1) showed that it suffices (`NbeDecode.v`'s `teq_decode`).
+  on the split of (n3d8e), `urel` asks it (`unat`, (n3d8e2)), which
+  suffices (`NbeDecode.v`'s `teq_decode`, (n3d8e1)); the fundamental
+  lemma at a term of type `TU l` must give it.
 
 - From the decision of 2026-10-31 on the split of (n3d7b): the
   decoding of `clift a` is `ty_lift` of `a`'s, so the fundamental

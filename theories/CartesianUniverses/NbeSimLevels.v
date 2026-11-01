@@ -3,6 +3,7 @@
     either direction, so the relations at the universes of every level
     do, and a derivation of [teq] moves to similar closures. Part
     (n3d6b2) of C4's Norm (docs/plans/c4-norm.md).
+    Part (n3d8e2) adds [unat] at similar computations ([unat_sim]).
 
     Source: Written here, following C3's NbeSim.v (CartesianCircle),
     whose universe-free [cper] needs no such induction; the induction on
@@ -56,10 +57,29 @@ Qed.
 Lemma urb_dsim j b c d t : dsim b d c -> urb j c t -> urb j d t.
 Proof. destruct b; simpl; intros H; [apply (proj2 (urb_sim _ _ _ _ H)) | apply (proj1 (urb_sim _ _ _ _ H))]. Qed.
 
-(** Codes that read back alike as well. *)
+(** The codes of a computation persist and are natural at a similar
+    one, which reads similar codes, with their decodings moved by
+    [teq_sim]. *)
+Lemma unat_sim b c d : creg c -> creg d -> dsim b d c -> unat (teq l) c -> unat (teq l) d.
+Proof.
+  intros Cc Cd Ed (P & N); split.
+  - intros sigma B1 e1 K s; destruct (dcode_r _ _ _ _ _ _ Ed K) as (A1 & d1 & H1).
+    destruct (P _ _ _ H1 s) as (A2 & d2 & H2); exact (dcode _ _ _ _ _ _ Ed H2).
+  - intros xi sigma s B1 e1 B2 e2 K1 K2.
+    destruct (dcode_r _ _ _ _ _ _ Ed K1) as (A1 & d1 & H1).
+    destruct (dcode_r _ _ _ _ _ _ Ed K2) as (A2 & d2 & H2).
+    destruct (N xi _ _ _ _ _ _ H1 H2) as (R & D); exists R.
+    apply (proj1 (teq_sim l (uels l) U_creg U_sim _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg)) b);
+      [reg | reg | apply dclo_ren, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K2 H2)
+      | apply dclo_kripke, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K1 H1)].
+Qed.
+
+(** Codes that read back alike as well, and whose codes persist and are
+    natural. *)
 Lemma urel_sim : csimx (urel l (teq l)).
 Proof.
-  intros b c c' d d' (H & B) Ed Ed' Rd Rd'; split; [exact (univ_rel_sim _ _ _ _ _ H Ed Ed' Rd Rd') |].
+  intros b c c' d d' (H & B & Nc & Nc') Ed Ed' Rd Rd'; split; [exact (univ_rel_sim _ _ _ _ _ H Ed Ed' Rd Rd') |].
+  split; [| split; [exact (unat_sim _ _ _ (proj1 H) Rd Ed Nc) | exact (unat_sim _ _ _ (proj1 (proj2 H)) Rd' Ed' Nc')]].
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)) Ht)
     | exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed')) Ht')].

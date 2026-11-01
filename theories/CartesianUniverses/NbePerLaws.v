@@ -4,6 +4,8 @@
     induction on the level, so that symmetry, transitivity and
     extensionality hold of [teq] at every level. Part (n3d4e) of C4's
     Norm (docs/plans/c4-norm.md).
+    Part (n3d8e2) adds that the codes of each side persist and are
+    natural ([unat]) at equal computations ([unat_cext]).
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -124,13 +126,36 @@ Proof.
       | exact S | apply ceenv_ren, ceenv_code, Ec' | exact S'].
 Qed.
 
-(** Codes that read back alike as well. *)
+(** The codes of a computation persist and are natural at an equal
+    computation, which reads them at pointwise equal stages, with their
+    decodings moved by [teq_ext]. *)
+Lemma unat_cext c d : creg c -> creg d -> comp_eq c d -> unat (teq l) c -> unat (teq l) d.
+Proof.
+  intros Cc Cd E (P & N); split.
+  - intros sigma A1 d1 K s.
+    destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K) as (d2 & K2 & _).
+    destruct (P _ _ _ K2 s) as (A2 & d3 & K3).
+    destruct (ccode_ext _ _ _ _ _ E K3) as (d4 & K4 & _); exists A2, d4; exact K4.
+  - intros xi sigma s A1 d1 A2 d2 K1 K2.
+    destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K1) as (e1 & H1 & S1).
+    destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K2) as (e2 & H2 & S2).
+    destruct (N xi _ _ _ _ _ _ H1 H2) as (R & D); exists R.
+    pose proof (cereg_code _ (dcomp s sigma) Cc) as G; pose proof (cereg_code _ sigma Cc) as G'.
+    pose proof (cereg_code _ (dcomp s sigma) Cd) as G1; pose proof (cereg_code _ sigma Cd) as G1'.
+    apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg)));
+      [reg | reg | apply ceenv_ren, ceenv_code, E | apply seq_sym, S2
+      | apply ceenv_ren, ceenv_shift, ceenv_code, E | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+Qed.
+
+(** Codes that read back alike as well, and whose codes persist and are
+    natural. *)
 Lemma urel_per : per (urel l (teq l)).
 Proof.
   destruct univ_rel_per as (Sy & Tr); split.
-  - intros c c' (H & B); split; [exact (Sy _ _ H) |]; intros xi sigma.
-    destruct (B xi sigma) as (t & Ht & Ht'); exists t; split; assumption.
-  - intros c c' c'' (H & B) (H' & B'); split; [exact (Tr _ _ _ H H') |]; intros xi sigma.
+  - intros c c' (H & B & Nc & Nc'); split; [exact (Sy _ _ H) |]; split; [| split; assumption].
+    intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split; assumption.
+  - intros c c' c'' (H & B & Nc & _) (H' & B' & _ & Nc''); split; [exact (Tr _ _ _ H H') |].
+    split; [| split; assumption]; intros xi sigma.
     destruct (B xi sigma) as (t & Ht & Ht'), (B' xi sigma) as (t2 & Ht2 & Ht2').
     destruct H as (_ & Cc' & _).
     pose proof (urb_unique _ _ _ _ (cmono_at xi sigma _ Cc') Ht' Ht2) as <-.
@@ -139,7 +164,8 @@ Qed.
 
 Lemma urel_cext : cext (urel l (teq l)).
 Proof.
-  intros c c' d d' (H & B) Ec Ec' Rd Rd'; split; [exact (univ_rel_cext _ _ _ _ H Ec Ec' Rd Rd') |].
+  intros c c' d d' (H & B & Nc & Nc') Ec Ec' Rd Rd'; split; [exact (univ_rel_cext _ _ _ _ H Ec Ec' Rd Rd') |].
+  split; [| split; [exact (unat_cext _ _ (proj1 H) Rd Ec Nc) | exact (unat_cext _ _ (proj1 (proj2 H)) Rd' Ec' Nc')]].
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec)) Ht)
     | exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd') (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec')) Ht')].

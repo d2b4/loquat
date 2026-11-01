@@ -1,8 +1,9 @@
 (** The decoding in C4's completeness model: codes related at a
     universe, whose codes persist and are natural in the stage, decode
-    to equal types. Part (n3d8e1) of C4's Norm (docs/plans/c4-norm.md),
-    toward the rule of [TEl] (Typing.v's [W_El]), which part (n3d8e2)
-    makes [urel] ask of both sides.
+    to equal types, and so do computations related by [urel], which
+    asks it of both sides. Parts (n3d8e1) and (n3d8e2) of C4's Norm
+    (docs/plans/c4-norm.md), toward the rule of [TEl] (Typing.v's
+    [W_El]).
 
     Source: Written here. C3 (CartesianCircle) has no universes; the
     proof builds the clauses of [teq_] at [TEl] (NbePer.v): [teq_ne]
@@ -10,7 +11,7 @@
     [teq_el_l] with [teq_el_r_any] (NbePerUnfold.v) where both read
     codes. [univ_rel] relates the codes read at each stage, but not the
     codes one side reads at two stages, which [teq_el_l] and [teq_ne]
-    ask; [unat] asks it, under every renaming as [univ_rel] does (the
+    ask; [unat] (NbePer.v) asks it, under every renaming as [univ_rel] does (the
     decision of 2026-11-01 on the split of (n3d8e)).
 
     System: CartesianUniverses. Layer: algorithms.
@@ -23,17 +24,6 @@ From Loquat.CartesianUniverses Require Export NbeShiftCodes.
 From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerLeft.
 
 (** * Natural codes *)
-
-(** The codes [c] reads persist: a code read at a stage [σ] is read at
-    every later stage [s ∘ σ], and its decoding there is equal, under
-    every renaming, to the shift by [s] of the decoding at [σ]. *)
-Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
-  (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s,
-     exists A2 delta2, ccode c (dcomp s sigma) A2 delta2) /\
-  (forall xi sigma s A1 delta1 A2 delta2, ccode c sigma A1 delta1 ->
-     ccode c (dcomp s sigma) A2 delta2 ->
-     exists R, E A2 (cenv_ren xi (ccode_env c (dcomp s sigma))) delta2
-       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R).
 
 (** The relation of the decodings [c] reads at [σ] and at [s ∘ σ]. *)
 Definition cnat_rel (j : nat) (c : comp) (sigma s : stage) : crel := fun x x' =>
@@ -151,6 +141,13 @@ Proof.
     exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D0 (cereg_code _ _ C) (cereg_code _ _ C'))
              _ _ _ _ (cereg_code _ _ C) (cereg_code _ _ C') (ceenv_refl _) S (ceenv_refl _) S').
 Qed.
+
+(** Computations related at the universe [TU j] decode to equal types
+    at the level [j]. *)
+Corollary teq_decode_urel j t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
+  urel j (teq j) (ceval t rho delta) (ceval t' rho' delta') ->
+  cteq j (TEl t) rho delta (TEl t') rho' delta'.
+Proof. intros G G' (H & _ & N & N'); exact (teq_decode _ _ _ _ _ _ _ G G' H N N'). Qed.
 
 (** * Examples *)
 

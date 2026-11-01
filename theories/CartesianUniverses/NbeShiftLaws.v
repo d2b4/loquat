@@ -4,6 +4,8 @@
     the relations at [bool], the circle and the universes, which hold
     of the shifts of related computations. Part (n3d5c1) of C4's Norm
     (docs/plans/c4-norm.md).
+    Part (n3d8e2) adds [unat] under stages ([unat_shift]), with the
+    codes read at pointwise equal stages ([ccode_stage_seq]).
 
     Source: Written here, following C3's NbePerShift.v
     (CartesianCircle), whose [cper_shift] proves these cases of C3's
@@ -74,6 +76,23 @@ Proof. intros [| k]; apply comp_eq_refl. Qed.
 Lemma ceenv_ren_id rho : ceenv (cenv_ren (fun n => n) rho) rho.
 Proof. intros k m sigma; apply rd_ren_id. Qed.
 
+Lemma ceenv_trans r1 r2 r3 : ceenv r1 r2 -> ceenv r2 r3 -> ceenv r1 r3.
+Proof. intros E E' k; exact (comp_eq_trans _ _ _ (E k) (E' k)). Qed.
+
+(** A regular computation reads the same code at pointwise equal
+    stages. *)
+Lemma ccode_stage_seq c sigma sigma' A d : creg c -> seq sigma sigma' -> ccode c sigma A d ->
+  exists d', ccode c sigma' A d' /\ seq d d'.
+Proof.
+  intros (_ & H) S (m & r & E); pose proof (H m _ _ S) as Q; rewrite E in Q.
+  destruct (c m sigma') as [| | | | | | | A' r' d' |] eqn:E'; try contradiction.
+  destruct Q as (<- & Sd & _); exists d'; split; [exists m, r'; exact E' | exact Sd].
+Qed.
+
+Lemma ceenv_code_seq c sigma sigma' : creg c -> seq sigma sigma' ->
+  ceenv (ccode_env c sigma) (ccode_env c sigma').
+Proof. intros (_ & H) S k m s; apply rrel_req, rd_cenv_rrel; [apply H, S | apply seq_refl]. Qed.
+
 (** * The relations at [bool], the circle and the universes *)
 
 Lemma bool_rel_shift tau c c' : bool_rel c c' -> bool_rel (comp_shift tau c) (comp_shift tau c').
@@ -111,13 +130,32 @@ Proof.
     apply comp_eq_ren, comp_eq_sym, comp_eq_shift_comp, Cc'.
 Qed.
 
+(** The codes of a shifted computation are those it reads at the
+    composite stages, which persist and are natural there. *)
+Lemma unat_shift l tau c : creg c -> unat (teq l) c -> unat (teq l) (comp_shift tau c).
+Proof.
+  intros C (P & N); split.
+  - intros sigma A1 d1 K s; destruct (P _ _ _ K s) as (A2 & d2 & K2).
+    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_assoc s sigma tau)) K2) as (d3 & K3 & _).
+    exists A2, d3; exact K3.
+  - intros xi sigma s A1 d1 A2 d2 K1 K2.
+    destruct (ccode_stage_seq _ _ _ _ _ C (dcomp_assoc s sigma tau) K2) as (d3 & K3 & S).
+    destruct (N xi _ _ _ _ _ _ K1 K3) as (R & D); exists R.
+    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D ltac:(apply cereg_ren, cereg_code, C)
+                    ltac:(apply cereg_ren, cereg_shift, cereg_code, C)));
+      [apply cereg_ren, cereg_code, creg_shift, C | apply cereg_ren, cereg_shift, cereg_code, creg_shift, C
+      | exact (ceenv_ren _ _ _ (ceenv_code_seq c _ _ C (seq_sym _ _ (dcomp_assoc _ _ _))))
+      | apply seq_sym, S | apply ceenv_refl | apply seq_refl].
+Qed.
+
 (** The relations at the universes hold of the shifts of related
     computations, at every level. *)
 Corollary uels_shift l j tau c c' : uels l j c c' -> uels l j (comp_shift tau c) (comp_shift tau c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj) in H; destruct H as (H & B); apply (uels_lt _ _ Hj); split;
-    [apply univ_rel_shift, H | apply urb_rel_shift; [apply (proj1 H) | apply (proj1 (proj2 H)) | exact B]].
+  apply (uels_lt _ _ Hj) in H; destruct H as (H & B & Nc & Nc'); apply (uels_lt _ _ Hj); split;
+    [apply univ_rel_shift, H | split; [apply urb_rel_shift; [apply (proj1 H) | apply (proj1 (proj2 H)) | exact B] |]].
+  split; apply unat_shift; first [exact (proj1 H) | exact (proj1 (proj2 H)) | assumption].
 Qed.
 
 (** * Examples *)

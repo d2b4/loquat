@@ -41,23 +41,6 @@ Proof. f_equal; apply csubst_seq, seq_sym, dcomp_assoc. Qed.
 
 (** * Readings at later stages *)
 
-Lemma ceenv_trans r1 r2 r3 : ceenv r1 r2 -> ceenv r2 r3 -> ceenv r1 r3.
-Proof. intros E E' k; exact (comp_eq_trans _ _ _ (E k) (E' k)). Qed.
-
-(** A regular computation reads the same code at pointwise equal
-    stages. *)
-Lemma ccode_stage_seq c sigma sigma' A d : creg c -> seq sigma sigma' -> ccode c sigma A d ->
-  exists d', ccode c sigma' A d' /\ seq d d'.
-Proof.
-  intros (_ & H) S (m & r & E); pose proof (H m _ _ S) as Q; rewrite E in Q.
-  destruct (c m sigma') as [| | | | | | | A' r' d' |] eqn:E'; try contradiction.
-  destruct Q as (<- & Sd & _); exists d'; split; [exists m, r'; exact E' | exact Sd].
-Qed.
-
-Lemma ceenv_code_seq c sigma sigma' : creg c -> seq sigma sigma' ->
-  ceenv (ccode_env c sigma) (ccode_env c sigma').
-Proof. intros (_ & H) S k m s; apply rrel_req, rd_cenv_rrel; [apply H, S | apply seq_refl]. Qed.
-
 (** The codes a term reads under a shifted closure are those it reads
     at the composite stage. *)
 Lemma ccode_shift t rho delta tau sigma B e : cereg rho ->

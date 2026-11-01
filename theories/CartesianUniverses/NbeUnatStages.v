@@ -1,0 +1,161 @@
+(** Natural codes in C4's completeness model from their readings stage
+    by stage, for reflection and gluing at a universe (NbeReflectU.v):
+    a computation whose shift at each stage where it reads a code has
+    natural codes, and a computation glued, stage by stage, to the
+    shifts of one with natural codes. Part (n3d8e2) of C4's Norm
+    (docs/plans/c4-norm.md), where [urel] asks [unat] (NbePer.v) of
+    both sides.
+
+    Source: Written here. C3 (CartesianCircle) has no universes; the
+    statements follow the hypotheses of C4's [crefl_at] and
+    [cglue_at] at a universe (NbeReflect.v, NbeReflectU.v).
+
+    System: CartesianUniverses. Layer: algorithms.
+    Dependencies: CartesianUniverses.NbePerShift, CartesianUniverses.NbeCofLevels,
+    CartesianUniverses.NbeAgree, CartesianInterval.Stages.
+
+    License: MIT. *)
+
+From Loquat.CartesianInterval Require Import Stages.
+From Loquat.CartesianUniverses Require Import NbeAgree NbeCofLevels.
+From Loquat.CartesianUniverses Require Export NbePerShift.
+
+(** * Natural codes from every shift *)
+
+(** A computation whose shift at each stage where it reads a code has
+    natural codes has natural codes: the codes at [σ] and [s ∘ σ] are
+    those of the shift by [σ] at the identity stage and at [s]. *)
+Lemma unat_stages j c : creg c ->
+  (forall sigma A delta, ccode c sigma A delta -> unat (teq j) (comp_shift sigma c)) ->
+  unat (teq j) c.
+Proof.
+  intros C H; split.
+  - intros sigma A1 d1 K s; destruct (H _ _ _ K) as (P & _).
+    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & _).
+    destruct (P dvar A1 d2 K2 s) as (A2 & d3 & K3).
+    destruct (ccode_stage_seq _ _ _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) K3)
+      as (d4 & K4 & _).
+    exists A2, d4; exact K4.
+  - intros xi sigma s A1 d1 A2 d2 K1 K2; destruct (H _ _ _ K1) as (_ & N).
+    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
+    destruct (ccode_stage_seq _ _ _ _ _ C
+                (seq_sym _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))) K2) as (e2 & H2 & S2).
+    destruct (N xi dvar s _ _ _ _ H1 H2) as (R & D); exists R.
+    exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D
+             (cereg_ren xi _ (cereg_code _ _ (creg_shift sigma _ C)))
+             (cereg_ren xi _ (cereg_shift s _ (cereg_code _ _ (creg_shift sigma _ C)))))
+             _ _ _ _ (cereg_ren xi _ (cereg_code _ _ C)) (cereg_ren xi _ (cereg_shift s _ (cereg_code _ _ C)))
+             (ceenv_ren _ _ _ (ceenv_code_seq c _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))))
+             (seq_sym _ _ S2)
+             (ceenv_ren _ _ _ (ceenv_shift s _ _ (ceenv_code_seq c _ _ C (dcomp_id_l sigma))))
+             (dcomp_seq _ _ _ _ (seq_refl s) (seq_sym _ _ S1))).
+Qed.
+
+(** * Natural codes across gluing *)
+
+(** A computation cofinal with another reads its codes. *)
+Lemma ccode_rcof c sigma x tau A delta : rcof (fun m => c m sigma) (fun m => x m tau) ->
+  ccode c sigma A delta -> exists delta', ccode x tau A delta' /\ seq delta delta'.
+Proof.
+  intros Q (m & r & E); destruct (proj1 Q m) as (m' & L); rewrite E in L.
+  destruct (rle_code_inv _ _ _ _ L) as (r' & d2 & E' & S).
+  exists d2; split; [exists m', r'; exact E' | exact S].
+Qed.
+
+(** The codes [d] reads at [σ] are those its shift by [σ] reads at the
+    identity stage. *)
+Lemma ccode_shift_id d sigma A delta : creg d -> ccode (comp_shift sigma d) dvar A delta ->
+  exists delta', ccode d sigma A delta' /\ seq delta delta'.
+Proof. intros C K; exact (ccode_stage_seq _ _ _ _ _ C (dcomp_id_l sigma) K). Qed.
+
+Lemma ccode_id_shift d sigma A delta : creg d -> ccode d sigma A delta ->
+  exists delta', ccode (comp_shift sigma d) dvar A delta' /\ seq delta delta'.
+Proof. intros C K; exact (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K). Qed.
+
+(** Where [c] at [σ] is cofinal with [x] at the identity stage, and [x]
+    is related at a universe to the shift of [d] by [σ], the decodings
+    of the codes [c] and [d] read at [σ] are equal, under every
+    renaming. *)
+Lemma glue_teq j c sigma x d A delta B f xi : creg c -> creg x -> creg d ->
+  univ_rel (teq j) x (comp_shift sigma d) -> rcof (fun m => c m sigma) (fun m => x m dvar) ->
+  ccode c sigma A delta -> ccode d sigma B f ->
+  exists R, teq j A (cenv_ren xi (ccode_env c sigma)) delta B (cenv_ren xi (ccode_env d sigma)) f R.
+Proof.
+  intros Cc Cx Cd (_ & _ & U) Q Kc Kd.
+  destruct (ccode_rcof _ _ _ _ _ _ Q Kc) as (a1 & Kx & Sa).
+  destruct (U xi dvar) as [(e & He & He') | (A0 & a0 & B0 & b0 & R & Hx & Hd & D)];
+    [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cx) He Kx) |].
+  destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cx) Hx Kx) as (-> & S0).
+  destruct (ccode_shift_id _ _ _ _ Cd Hd) as (b1 & Kd1 & Sb).
+  destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cd) Kd1 Kd) as (-> & Sb1).
+  exists R.
+  pose proof (cereg_ren xi _ (cereg_code _ dvar Cx)) as Gx.
+  pose proof (cereg_ren xi _ (cereg_code _ dvar (creg_shift sigma _ Cd))) as Gd.
+  pose proof (cereg_ren xi _ (cereg_code _ sigma Cc)) as Gc.
+  pose proof (cereg_ren xi _ (cereg_code _ sigma Cd)) as Gd1.
+  pose proof (proj1 (teq_cof_lvl _ _ _ _ _ _ _ _ D Gx Gd) _ _ Gc Gd
+                (cenv_cof_ren _ _ _ (rcof_cenv (fun m => x m dvar) (fun m => c m sigma) (rcof_sym _ _ Q)))
+                (conj (cenv_le_refl _) (cenv_le_refl _))) as D1.
+  exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D1 Gc Gd) _ _ _ _ Gc Gd1 (ceenv_refl _)
+           (seq_trans _ _ _ S0 (seq_sym _ _ Sa))
+           (ceenv_ren _ _ _ (ceenv_code_seq d _ _ Cd (dcomp_id_l sigma))) (seq_trans _ _ _ Sb Sb1)).
+Qed.
+
+(** A computation that agrees at each stage [σ] with one related at a
+    universe to the shift of [d] by [σ], where [d] has natural codes,
+    has natural codes: a code it reads at [σ] is one [d] reads there,
+    which persists, and is read again at later stages through the
+    computation agreeing there; and its decodings at [σ] and [s ∘ σ]
+    are equal through [d]'s, the one at [σ] shifted by [s]. *)
+Lemma unat_glue j c d : creg c -> creg d -> unat (teq j) d ->
+  (forall sigma, exists x, creg x /\ univ_rel (teq j) x (comp_shift sigma d) /\
+     (rcof (fun m => c m sigma) (fun m => x m dvar) \/ exists e, ccne c sigma e /\ ccne x dvar e)) ->
+  unat (teq j) c.
+Proof.
+  intros Cc Cd (Pd & Nd) H.
+  (* A code [c] reads is one [d] reads, where they agree cofinally. *)
+  assert (Fw : forall sigma A delta, ccode c sigma A delta ->
+            (exists x, creg x /\ univ_rel (teq j) x (comp_shift sigma d) /\
+               rcof (fun m => c m sigma) (fun m => x m dvar)) /\
+            exists B f, ccode d sigma B f).
+  { intros sigma A delta K; destruct (H sigma) as (x & Cx & U & [Q | (e & He & _)]);
+      [| destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cc) He K)].
+    split; [exists x; split; [exact Cx | split; assumption] |].
+    destruct (ccode_rcof _ _ _ _ _ _ Q K) as (a1 & Kx & _).
+    destruct (proj2 (proj2 U) (fun n => n) dvar) as [(e & He & _) | (A0 & a0 & B0 & b0 & R & _ & Hd & _)];
+      [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cx) He Kx) |].
+    destruct (ccode_shift_id _ _ _ _ Cd Hd) as (b1 & Kd & _); exists B0, b1; exact Kd. }
+  (* A code [d] reads is one [c] reads. *)
+  assert (Bw : forall sigma B f, ccode d sigma B f -> exists A delta, ccode c sigma A delta).
+  { intros sigma B f K; destruct (ccode_id_shift _ _ _ _ Cd K) as (f1 & K1 & _).
+    destruct (H sigma) as (x & Cx & (_ & _ & U) & Q).
+    destruct (U (fun n => n) dvar) as [(e & _ & He) | (A0 & a0 & B0 & b0 & R & Hx & _ & _)];
+      [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ (creg_shift sigma _ Cd)) He K1) |].
+    destruct Q as [Q | (e & _ & He)]; [| destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cx) He Hx)].
+    destruct (ccode_rcof _ _ _ _ _ _ (rcof_sym _ _ Q) Hx) as (a1 & Kc & _); exists A0, a1; exact Kc. }
+  split.
+  - intros sigma A1 d1 K s; destruct (Fw _ _ _ K) as (_ & B & f & Kd).
+    destruct (Pd _ _ _ Kd s) as (B2 & f2 & Kd2); exact (Bw _ _ _ Kd2).
+  - intros xi sigma s A1 d1 A2 d2 K1 K2.
+    destruct (Fw _ _ _ K1) as ((x1 & Cx1 & U1 & Q1) & B1 & f1 & Kd1).
+    destruct (Fw _ _ _ K2) as ((x2 & Cx2 & U2 & Q2) & B2 & f2 & Kd2).
+    destruct (glue_teq _ _ _ _ _ _ _ _ _ xi Cc Cx1 Cd U1 Q1 K1 Kd1) as (R1 & E1).
+    destruct (glue_teq _ _ _ _ _ _ _ _ _ xi Cc Cx2 Cd U2 Q2 K2 Kd2) as (R2 & E2).
+    destruct (Nd xi _ _ _ _ _ _ Kd1 Kd2) as (R3 & E3).
+    pose proof (cereg_ren xi _ (cereg_code _ sigma Cc)) as Gc.
+    pose proof (cereg_ren xi _ (cereg_code _ sigma Cd)) as Gd.
+    destruct (teq_shift j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj1 (uels_laws j i Hi))
+                (fun i Hi => proj2 (uels_laws j i Hi)) (fun i _ => uels_shift j i)
+                _ _ _ _ _ _ _ E1 Gc Gd s) as (R1' & E1s & _).
+    assert (E1r : teq j A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s d1)
+                    B1 (cenv_ren xi (cenv_shift s (ccode_env d sigma))) (dcomp s f1) R1') by exact E1s.
+    pose proof (fun e => cenv_mono_ren xi _ (cenv_mono_code _ e (creg_mono _ Cc))) as Mc.
+    pose proof (fun e => cenv_mono_ren xi _ (cenv_mono_code _ e (creg_mono _ Cd))) as Md.
+    pose proof (fun e => cenv_mono_ren xi _ (cenv_mono_shift s _ (cenv_mono_code _ e (creg_mono _ Cc)))) as Msc.
+    pose proof (fun e => cenv_mono_ren xi _ (cenv_mono_shift s _ (cenv_mono_code _ e (creg_mono _ Cd)))) as Msd.
+    exists R2.
+    exact (teq_trans_lvl _ _ _ _ _ _ _ _ E2 (Mc _) (Md _) _ _ _ _
+             (teq_trans_lvl _ _ _ _ _ _ _ _ E3 (Md _) (Msd _) _ _ _ _
+                (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ E1r (Msc _) (Msd _))) (Msc _))
+             (Msc _)).
+Qed.

@@ -11,6 +11,8 @@
     read at the identity stage reads its codes with cofinally
     equivalent environments ([ucase_cof]) and reads back alike
     ([urb_cof]).
+    Part (n3d8e2) adds the natural codes ([unat]) of reflected and
+    glued computations, from NbeUnatStages.v.
 
     Source: Written here. C3 has no universes; the statements are
     C3's NbeGlue.v's at a closure and a relation (NbeReflect.v), and
@@ -19,7 +21,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeS1Agree,
     CartesianUniverses.NbePerLaws, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeCofReadings,
+    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeUnatStages,
     CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeRenLaws,
     CartesianUniverses.NbePerTrans, CartesianUniverses.NbePerLevels, Stdlib.
 
@@ -27,7 +29,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import NbePerLaws NbeCofLevels NbeShiftCodes NbeRenLaws
-  NbePerTrans NbePerLevels NbeCofReadings.
+  NbePerTrans NbePerLevels NbeCofReadings NbeUnatStages.
 From Loquat.CartesianUniverses Require Export NbeS1Agree.
 
 (** * The cases of [univ_rel] *)
@@ -186,22 +188,35 @@ Proof.
       split; [left; exists e; split; assumption |].
       exists (tm_ren xi e); split; apply urb_ccne;
         first [apply cmono_at; assumption | apply ccne_at; assumption].
-    - destruct (teq_univ_urel _ _ _ _ _ _ _ _ D HR') as ((_ & _ & Hu) & Hb).
+    - destruct (teq_univ_urel _ _ _ _ _ _ _ _ D HR') as ((_ & _ & Hu) & Hb & _).
       split; [exact (ucase_seq _ _ _ _ _ _ _ _ Rc Rc' (dcomp_id_l sigma) (dcomp_id_l sigma) (Hu xi dvar)) |].
       destruct (Hb xi dvar) as (t & Ht & Ht'); exists t; split.
       + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc) (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rc)) Ht).
       + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc') (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rc')) Ht'). }
-  split; [split; [exact Rc | split; [exact Rc' |]] |]; intros xi sigma; apply (P xi sigma).
+  (* The shifts of [c] and [c'] at a stage where they read codes are
+     related, so their codes are natural. *)
+  assert (N : forall d, creg d -> (forall sigma, (exists e, cneu l U (TU j) (cenv_shift sigma rho)
+             (dcomp sigma delta) d sigma e) \/ urel j (teq j) (comp_shift sigma c) (comp_shift sigma c') /\
+             (d = c \/ d = c')) -> unat (teq j) d).
+  { intros d Rd Hd; apply (unat_stages _ _ Rd); intros sigma A d1 K.
+    destruct (Hd sigma) as [(e & Ne) | ((_ & _ & Nc & Nc') & [-> | ->])]; [| exact Nc | exact Nc'].
+    destruct (ccne_ccode _ _ _ _ _ (proj1 Rd) (cneu_univ _ _ _ _ _ _ (proj1 Rd) Ne) K). }
+  split; [split; [exact Rc | split; [exact Rc' |]] | split; [| split]];
+    [intros xi sigma; apply (P xi sigma) .. | |].
+  - apply (N _ Rc); intros sigma; destruct (H sigma) as [(e & _ & Ne & _) | (R' & D & HR')];
+      [left; exists e; exact Ne | right; split; [exact (teq_univ_urel _ _ _ _ _ _ _ _ D HR') | left; reflexivity]].
+  - apply (N _ Rc'); intros sigma; destruct (H sigma) as [(e & _ & _ & Ne) | (R' & D & HR')];
+      [left; exists e; exact Ne | right; split; [exact (teq_univ_urel _ _ _ _ _ _ _ _ D HR') | right; reflexivity]].
 Qed.
 
 Lemma cglue_univ j rho delta R : j < l -> releq R (U j) -> cglue_at l U (TU j) rho delta R.
 Proof.
   intros Hj HR c d Rc Hd H; apply HR, (U_urel j Hj); apply HR, (U_urel j Hj) in Hd.
-  destruct Hd as ((Rd & _) & _).
+  destruct Hd as ((Rd & _) & _ & Nd & _).
   assert (P : forall xi sigma, ucase j c sigma d sigma xi /\
     exists t, urb j (cren xi (comp_shift sigma c)) t /\ urb j (cren xi (comp_shift sigma d)) t).
   { intros xi sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
-    destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as ((Rx & _ & Hu) & Hb).
+    destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as ((Rx & _ & Hu) & Hb & _).
     assert (Q : rcof (fun m => c m sigma) (fun m => x m dvar)).
     { destruct Ax as [Q | (e & N & Nx)]; [exact Q |].
       exact (rcof_ccne _ _ _ _ _ (proj1 Rc) (proj1 Rx) (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)
@@ -212,7 +227,13 @@ Proof.
     - destruct (Hb xi dvar) as (t & Ht & Ht'); exists t; split.
       + exact (urb_cof _ _ _ _ _ _ _ Rc Rx (proj2 Q) Ht).
       + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rd)) Ht'). }
-  split; [split; [exact Rc | split; [exact Rd |]] |]; intros xi sigma; apply (P xi sigma).
+  split; [split; [exact Rc | split; [exact Rd |]] | split; [| split; [| exact Nd]]];
+    [intros xi sigma; apply (P xi sigma) .. |].
+  apply (unat_glue j c d Rc Rd Nd); intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
+  destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _).
+  exists x; split; [exact (proj1 U1) | split; [exact U1 |]].
+  destruct Ax as [Q | (e & N & Nx)]; [left; exact Q | right; exists e].
+  split; [exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N) | exact (cneu_univ _ _ _ _ _ _ (proj1 (proj1 U1)) Nx)].
 Qed.
 
 Lemma cdef_univ j R : j < l -> releq R (U j) -> cdef_at R.
@@ -224,7 +245,7 @@ Qed.
 Lemma crb_univ j rho delta rho' delta' R : j < l -> releq R (U j) ->
   crb_at (TU j) rho delta (TU j) rho' delta' R.
 Proof.
-  intros Hj HR c c' Hc; apply HR, (U_urel j Hj) in Hc; destruct Hc as ((Rc & Rc' & _) & Hb).
+  intros Hj HR c c' Hc; apply HR, (U_urel j Hj) in Hc; destruct Hc as ((Rc & Rc' & _) & Hb & _).
   destruct (Hb (fun n => n) dvar) as (t & Ht & Ht').
   assert (F : forall rho1 delta1 d, creg d -> urb j (cren (fun n => n) (comp_shift dvar d)) t ->
                 crb (TU j) rho1 delta1 d t).

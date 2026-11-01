@@ -5,6 +5,7 @@
     its neutral codes and normal forms; and the relations at [bool], the
     circle and the universes hold of the renamings of related
     computations. Part (n3d5c3) of C4's Norm (docs/plans/c4-norm.md).
+    Part (n3d8e2) adds [unat] under renamings ([unat_ren]).
 
     Source: Written here, following C3's NbePerRen.v and NbeS1Order.v
     (CartesianCircle), whose laws of computations under renaming and
@@ -203,6 +204,23 @@ Qed.
 
 (** * The relations at the universes *)
 
+(** The codes of a renamed computation are those it reads, with their
+    environments renamed, which persist and are natural at the composite
+    renaming. *)
+Lemma unat_ren l xi c : creg c -> unat (teq l) c -> unat (teq l) (cren xi c).
+Proof.
+  intros C (P & N); split.
+  - intros sigma A1 d1 K s; destruct (P _ _ _ (proj1 (ccode_ren _ _ _ _ _) K) s) as (A2 & d2 & K2).
+    exists A2, d2; apply ccode_ren, K2.
+  - intros xi' sigma s A1 d1 A2 d2 K1 K2.
+    destruct (N (fun n => xi' (xi n)) _ _ _ _ _ _ (proj1 (ccode_ren _ _ _ _ _) K1)
+                (proj1 (ccode_ren _ _ _ _ _) K2)) as (R & D); exists R.
+    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg))); [reg | reg | | apply seq_refl
+      | | apply seq_refl]; (eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |]); apply ceenv_ren.
+    + apply ceenv_sym, ceenv_code_ren.
+    + apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
+Qed.
+
 (** The relations at the universes hold of the renamings of related
     computations, at every level: the decodings of the renamed codes
     are related, and the codes read back alike, at the composite
@@ -210,8 +228,9 @@ Qed.
 Lemma uels_ren l j xi c c' : uels l j c c' -> uels l j (cren xi c) (cren xi c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B); split.
-  2:{ intros xi' sigma; destruct (B (fun n => xi' (xi n)) sigma) as (t & Ht & Ht'); exists t; split;
+  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B & Nc & Nc'); split.
+  2:{ split; [| split; apply unat_ren; assumption].
+      intros xi' sigma; destruct (B (fun n => xi' (xi n)) sigma) as (t & Ht & Ht'); exists t; split;
         [refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc))
                    (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c))) Ht)
         | refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc'))
