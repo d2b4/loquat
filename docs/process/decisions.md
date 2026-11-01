@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the statements of C4's Norm part (n3d7b3), reflection
+  and readback at a derivation of `teq_`
+  ([c4-norm.md](../plans/c4-norm.md)). Options: state them at a
+  derivation, as McTT's realizability is stated of `per_univ_elem`;
+  or at a closure and a relation, proved at every derivation's left
+  closure, the right following by symmetry (`teq_sym`). Chosen: the
+  second, since a closure and its relation are what the hypotheses of
+  reflection and gluing name at later stages (a derivation at the
+  shifted closure with its relation, standing for C3's `cper` there),
+  and what C3's statements at one type become. Neutral readings are at
+  any closure equal to the expected one, as C3's, moved to one at its
+  head by `teq_rhead`'s unfolding, with reflection agreeing up to the
+  fuel (`teq_rhead_reflect`). Split: (n3d7b3a) these definitions and
+  the move, landed with this entry; (n3d7b3b) the cases at `bool`,
+  the circle and the universes; (n3d7b3c) at Π, Σ and path types;
+  (n3d7b3d) at Glue types, decodings and neutral codes, and the
+  statements at every derivation. Reversing costs `NbeReflect.v`'s
+  statements; it stops being cheap once (n3d7b3b) proves cases of
+  them. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the relation at the universes, C4's Norm part (n3d7b2)
   ([c4-norm.md](../plans/c4-norm.md)). `univ_rel` relates a Glue code
   whose cofibration holds with its part's code, which read back apart.

@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b2), are in
+and may split further; the parts landed, (n1) to (n3d7b3a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -159,7 +159,23 @@ fragment, which has no Kan composition and no Glue types.
       - (n3d7b3) the statements at a derivation of `teq_`, with
         hypotheses on the universes below the level, as
         `NbePerShift.v`'s, and type readback, which readback at a
-        universe uses, and their proof, split when they are chosen;
+        universe uses, and their proof. Split (decision of 2026-10-31
+        on the statements of (n3d7b3)):
+        - (n3d7b3a) neutral readings at a closure equal to an expected
+          one, agreement, the statements at a closure and its relation
+          (`crefl_at`, `cglue_at`, `crb_at`, `cdef_at`, `crbty_at`),
+          and the move of a neutral reading to a closure at its head
+          (`NbeReflect.v`), landed;
+        - (n3d7b3b) the cases at `bool`, the circle and the universes,
+          after C3's `NbeGlueBool.v` and `NbeGlueS1.v`, the universes'
+          from hypotheses on `U` below the level;
+        - (n3d7b3c) the cases at Π, Σ and path types, after C3's
+          `NbeGluePi.v`, `NbeGlueSigma.v`, `NbeGluePath.v` and
+          `NbeNePath.v`;
+        - (n3d7b3d) the cases at Glue types, decodings and neutral
+          codes, and the statements at every derivation, by induction
+          on `teq_` and then on the level, after C3's
+          `NbeGlueGlue.v`, `NbeGlueGlueRefl.v` and `NbeReify.v`;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
 - (n4) Gluing for soundness, which gives normalization: a term judged
