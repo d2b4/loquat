@@ -166,3 +166,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeDecode.v` | written | C4's `teq_el_l`, `teq_el_r` and `teq_ne` (`NbePer.v`) and `univ_rel`; C3 has no universes |
 | `CartesianUniverses/NbeUnatStages.v` | written | C4's `unat` (`NbePer.v`), at the hypotheses of `crefl_at` and `cglue_at` (`NbeReflect.v`) at a universe; C3 has no universes |
 | `CartesianUniverses/NbeSemEl.v` | written | C4's `urel` (`NbePer.v`) and `teq_decode_urel` (`NbeDecode.v`), the rules `W_U`, `W_El` and `TE_El` of C4's `Typing.v`; C3 has no universes |
+| `CartesianUniverses/NbeSemCodes.v` | written | C4's `urel` (`NbePer.v`) and `NbeSemEl.v`, the rules `T_cbool`, `T_cs1`, `T_cU`, `TE_El_bool`, `TE_El_s1` and `TE_El_U` of C4's `Typing.v`; C3 has no universes |
