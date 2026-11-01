@@ -336,3 +336,9 @@ published version). No code is adapted.
 | `CartesianCircle/Decision.v` | written | C2's `Decision.v` as of its part (d7b); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianCircle/Primes.v` | written | C2's `Primes.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces |
 | `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
+| `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
+| `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
+| `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
+| `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
+| `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
