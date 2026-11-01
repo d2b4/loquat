@@ -539,4 +539,10 @@ C2's Cons, from the completeness model of (d3) and (d4), as C2's did
 - (d7) and (d8) As C2's: the decision of equality of plain terms and
   types, and the checker with its certificate. (d7) restricts (d5)'s
   deciders to plain terms, as C2's (d7b) did, since plainness stays
-  (decisions.md, 2026-10-31).
+  (decisions.md, 2026-10-31). (d7) is split as C2's: (d7a) soundness
+  of normalization for plain terms, equality by normal forms and its
+  decision, with the decision of syntactic equality (`Decision.v`,
+  `SyntaxDec.v`), landed; (d7b) (d5)'s deciders asked only about
+  plain terms and types, the decision of the equality of plain types
+  and both deciders under cofibration hypotheses (`FaceDecision.v`,
+  `TypeDecision.v`, `Decision.v`).
