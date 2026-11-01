@@ -30,6 +30,11 @@ repository also goes into its standards.
   computations explicitly, or call `reg` as a tactic after `apply`.
   C4's `cregs` (`NbeKanFill.v`), on `cereg ?rho`, loops the same way
   (2026-11-01, `NbeKanSigma.v`).
+- 2026-11-01, in C4's `NbeKanPiLaws.v`. C4's `cregs` (`NbeKanFill.v`)
+  applies only `cereg_shift`, where C3's also applies `cereg_ren` and
+  `cereg_ccons`, so a C3 proof's `by cregs` at a renamed or extended
+  environment fails in C4 with "Proof is not complete"; use `reg`
+  (`NbePerExt.v`) on such concrete goals.
 - 2026-10-23, in C2's `Gluing.v`. `cbn` and `simpl` unfold
   `decide [] c` inside a definition's `if`, so a later
   `destruct (decide [] c)` or `rewrite` of it no longer matches; write
