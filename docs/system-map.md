@@ -737,4 +737,27 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-
+- `stage_cases`, `face_stage` and `face_stage_sat`, whose statements
+  mention only C1a's dimensions, cofibrations, faces and stages, are
+  stated alike, in the section `OneSide` of `NbeComRead.v`, in C1c,
+  C2, C3 and C4 (C4's copy came with (n3d8g1)), none of which can
+  import another. Fixing it states each once and leaves C5 nothing to
+  restate. What builds on them: `NbeComRead.v`, `NbeComBool.v`,
+  `NbeKanBool.v` (C1c's `NbeKan.v`) and `NbeSemComBool.v` of each, and
+  C3's `NbeFillS1End.v`, `NbeKanS1.v` and `NbeKanS1Coh.v`. Fix: state
+  the three in `CartesianInterval`, with the section's variables as
+  explicit arguments (`face_stage` beside `faces` and `face_mgu`),
+  delete the four copies and pass the arguments where the section
+  closed over them.
+- `CartesianInterval/InstanceLaws.v` has 308 lines, over the guideline
+  of 250, since c16da15 added its last two sections, "Decisions along
+  stages" and "Decisions of a cofibration under a dimension binder",
+  which are a subject of their own: laws of `decide` at composite and
+  later stages, where the first sections are about decisions without
+  hypotheses and instances that satisfy hypotheses. What builds on
+  them: 72 files of C2, C2-Plain, C3 and C4. Fix: move the two
+  sections into a new file of `CartesianInterval` that imports
+  `InstanceLaws.v`, with a header and a ledger row, and add the new
+  module to the imports of the files that use its lemmas, keeping
+  every statement. The previous entry's lemmas may go into the same
+  file.
