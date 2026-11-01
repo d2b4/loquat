@@ -28,12 +28,12 @@
     CartesianInterval.Entailment, CartesianUniverses.NbeGlueEval,
     CartesianUniverses.ComGlueLaws, CartesianUniverses.NbeBeta,
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeNeUnglue, Stdlib.
+    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeNeUnglue, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Decision Instances Entailment.
+From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeGlueEval.
 From Loquat.CartesianUniverses Require Import ComGlueLaws NbeBeta NbeShiftLaws NbeCofReadings
   NbeSubstWk NbeNeUnglue.

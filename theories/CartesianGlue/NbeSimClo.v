@@ -18,12 +18,12 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeBoolLaws, CartesianGlue.EvalSimilar,
-    CartesianInterval.Decision, CartesianInterval.Stages, LibRen.Renamings, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stages, LibRen.Renamings, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Stages Decision.
+From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianGlue Require Export NbeBoolLaws EvalSimilar.
 
@@ -170,12 +170,6 @@ Proof.
   intros H m; destruct (H m) as (z & tau & E & S & R); injection E as _ _ _ EB.
   exists z, tau; auto.
 Qed.
-
-(** A cofibration and its substitution hold at stages that the
-    substitution relates. *)
-Lemma decide_sim a tau delta delta' :
-  seq (dcomp delta tau) delta' -> decide [] (csubst delta (csubst tau a)) = decide [] (csubst delta' a).
-Proof. intros S; rewrite csubst_comp; f_equal; apply csubst_seq, S. Qed.
 
 Lemma cclo_sim_glue_dec a T f B rho delta a' T' f' B' rho' delta' :
   cclo_sim (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' ->

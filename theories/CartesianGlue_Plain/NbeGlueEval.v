@@ -18,12 +18,12 @@
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.NbeSemGlueTy, CartesianInterval.Decision,
-    Stdlib.
+    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianGlue_Plain Require Export NbeSemGlueTy.
 Import ListNotations.
 

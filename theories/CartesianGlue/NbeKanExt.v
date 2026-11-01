@@ -8,11 +8,12 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanIcomPrem, CartesianGlue.NbePerExt,
-    CartesianGlue.NbeSubst, CartesianInterval.Stages, Stdlib.
+    CartesianGlue.NbeSubst, CartesianInterval.Stages, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianGlue Require Export NbeKanIcomPrem.
 From Loquat.CartesianGlue Require Import NbePerExt NbeSubst.
 Import ListNotations.

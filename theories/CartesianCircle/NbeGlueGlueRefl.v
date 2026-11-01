@@ -20,12 +20,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeNeUnglue, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision FacesCanon.
+From Loquat.CartesianInterval Require Import Stages Decision FacesCanon InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeNeUnglue.
 Import ListNotations.
 

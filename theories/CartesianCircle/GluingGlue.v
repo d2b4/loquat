@@ -29,12 +29,12 @@
     CartesianCircle.Equivalences, CartesianCircle.Presupposition,
     CartesianCircle.GluingCof, CartesianCircle.EquivTyping,
     CartesianCircle.IdentityFibers,
-    CartesianInterval.Decision, CartesianInterval.Instances, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
 From Loquat.CartesianCircle Require Export GluingSemantic.
 From Loquat.CartesianCircle Require Import GluingRenaming GluingTypeParts EvalStageExt ComGlueLaws
   GlueTyping Equivalences EquivTyping IdentityFibers Presupposition GluingCof.

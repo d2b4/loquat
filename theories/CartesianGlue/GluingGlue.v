@@ -25,12 +25,12 @@
     CartesianGlue.ComGlueLaws, CartesianGlue.GlueTyping,
     CartesianGlue.Equivalences, CartesianGlue.Presupposition,
     CartesianGlue.GluingCof, CartesianGlue.Examples,
-    CartesianInterval.Decision, CartesianInterval.Instances, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
 From Loquat.CartesianGlue Require Export GluingSemantic.
 From Loquat.CartesianGlue Require Import GluingRenaming GluingTypeParts EvalStageExt ComGlueLaws
   GlueTyping Equivalences Presupposition GluingCof Examples.

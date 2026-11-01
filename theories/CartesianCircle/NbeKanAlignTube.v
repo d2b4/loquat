@@ -29,12 +29,6 @@ Import ListNotations.
 
 (** * A split along a line *)
 
-(** A later stage of a point of a line is a point of the line at the
-    composite stage. *)
-Lemma seq_later_line s sigma x delta :
-  seq (dcomp s (dscons x (dcomp sigma delta))) (dscons (dsubst s x) (dcomp (dcomp s sigma) delta)).
-Proof. intros [| n]; [reflexivity | cbn; symmetry; apply dcomp_assoc]. Qed.
-
 Lemma comp_eq_ctube_shift t rho delta sigma x s : cereg rho ->
   comp_eq (comp_shift s (ctube t rho delta sigma x)) (ctube t rho delta (dcomp s sigma) (dsubst s x)).
 Proof.

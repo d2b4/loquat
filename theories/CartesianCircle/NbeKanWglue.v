@@ -24,12 +24,12 @@
     CartesianCircle.NbeSemPath, CartesianCircle.NbeSubst,
     CartesianCircle.NbeGlueEval, CartesianCircle.NbeGlue,
     CartesianCircle.NbeCtx, CartesianCircle.ComGlue,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Decision, Stdlib.
+    CartesianCircle.SyntaxLaws, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeKanFiber.
 From Loquat.CartesianCircle Require Import NbeSemGlue NbeSemUnglue NbePerGlue NbeSplit NbeSemSigma
   NbeSemPath NbeSubst NbeGlueEval NbeGlue NbeCtx ComGlue SyntaxLaws.

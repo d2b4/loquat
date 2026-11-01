@@ -10,7 +10,8 @@
     NbeKanPiLaws.v, NbeKanPath.v and NbeKanLine.v, and C1b's NbeEnv.v, EvalSubst.v
     and NbeComNatural.v, and the laws of lists of cofibrations under
     stages from C1c's GluingValid.v, for C1b, C1b-SNe and C1c, and
-    three laws of C3's NbeKanS1Read.v, for the cubical rows.
+    three laws of C3's NbeKanS1Read.v and five that C2 and C3 restated
+    alike, for the cubical rows.
 
     System: CartesianInterval. Layer: algorithms.
     Dependencies: CartesianInterval.Syntax, Stdlib.
@@ -228,3 +229,23 @@ Lemma seq_dscons_dcomp_dsubst sigma s delta r :
   seq (dscons s (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta)))
     (dscons s (dcomp sigma (dscons (dsubst delta r) delta))).
 Proof. intros [| [| n]]; [reflexivity | apply dsubst_dcomp | reflexivity]. Qed.
+
+(** * Stages extended by a dimension *)
+
+Lemma seq_dvar_cons x delta : seq (dscons x (dcomp dvar delta)) (dscons x delta).
+Proof. apply dscons_seq, dcomp_id_l. Qed.
+
+Lemma csubst_line_dvar e x delta : csubst (dscons x (dcomp dvar delta)) e = csubst (dscons x delta) e.
+Proof. apply csubst_ext, seq_dvar_cons. Qed.
+
+Lemma seq_later_cons x sigma s delta :
+  seq (dscons x (dcomp (dcomp sigma s) delta)) (dscons x (dcomp sigma (dcomp s delta))).
+Proof. apply dscons_seq, dcomp_assoc. Qed.
+
+Lemma seq_shift_cons s delta r :
+  seq (dcomp s (dscons (dsubst delta r) delta)) (dscons (dsubst (dcomp s delta) r) (dcomp s delta)).
+Proof. intros [| n]; [cbn; symmetry; apply dsubst_dcomp | reflexivity]. Qed.
+
+Lemma seq_later_line s sigma x delta :
+  seq (dcomp s (dscons x (dcomp sigma delta))) (dscons (dsubst s x) (dcomp (dcomp s sigma) delta)).
+Proof. intros [| n]; [reflexivity | cbn; symmetry; apply dcomp_assoc]. Qed.

@@ -32,21 +32,6 @@ From Loquat.CartesianCircle Require Export NbeUnglueCross NbeSemMotive.
 From Loquat.CartesianCircle Require Import ComGlueLaws.
 Import ListNotations.
 
-(** * Cofibrations that entail each other *)
-
-Lemma decide_entails_iff phi a a' delta : Instances.sat delta phi ->
-  entails (a :: phi) a' -> entails (a' :: phi) a ->
-  decide [] (csubst delta a) = decide [] (csubst delta a').
-Proof.
-  intros Hs H H'.
-  destruct (decide [] (csubst delta a)) eqn:E, (decide [] (csubst delta a')) eqn:E';
-    try reflexivity; exfalso.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E)) H))
-      in E'; discriminate.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E')) H'))
-      in E; discriminate.
-Qed.
-
 (** * A Glue closure where its cofibration holds *)
 
 Lemma cteq_glue_on_l a T f B rho delta A' rho' delta' : decide [] (csubst delta a) = true ->

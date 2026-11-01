@@ -27,12 +27,12 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeSemComPrem, CartesianCircle.Typing,
     CartesianCircle.NbeNeIf, CartesianCircle.NbePerShiftGlue,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Semantics, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision.
+From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeSemComPrem.
 From Loquat.CartesianCircle Require Import Typing NbeNeIf NbePerShiftGlue.
 Import ListNotations.
@@ -107,15 +107,6 @@ Proof. intros G; apply ccof_unfold; [exact G | intros; reflexivity]. Qed.
 (** Where the cofibration of a Glue type holds along the whole line,
     composition in it evaluates as composition in its [T]
     (Evaluation.v), and the line is [T]'s at each of its stages. *)
-Lemma decide_call_at c delta sigma x : decide [] (csubst delta (call c)) = true ->
-  decide [] (csubst (dscons x (dcomp sigma delta)) c) = true.
-Proof.
-  intros H; apply (decide_dcomp _ sigma) in H; apply decide_sound in H; cbn [csubst] in H.
-  apply (E_all_elim _ _ x) in H; apply decide_complete; unfold csubst1 in H.
-  rewrite csubst_comp in H; erewrite csubst_ext; [exact H |].
-  intros [| n]; [reflexivity |]; cbn; now rewrite dsubst_comp, dsubst_id.
-Qed.
-
 Lemma ccof_com_glue_on c T f B r r' a t b rho delta : cereg rho ->
   decide [] (csubst delta (call c)) = true ->
   ccof (ceval (com (TGlue c T f B) r r' a t b) rho delta) (ceval (com T r r' a t b) rho delta).

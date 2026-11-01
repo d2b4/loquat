@@ -3,7 +3,7 @@
     path types, and the cofibrations, base, part and equivalence of a
     glued Glue type, each glued in turn. The part and the equivalence's
     function are glued where the cofibration holds, which, holding at
-    the identity stage, holds at every stage ([decide_dsubst]). Part
+    the identity stage, holds at every stage (InstanceLaws.v). Part
     (d6c4) of C3's Dec (docs/plans/c3-dec.md).
 
     Source: Written here, following C2's GluingTypeParts.v
@@ -18,12 +18,12 @@
     CartesianCircle.Renaming, CartesianCircle.DimStability,
     CartesianCircle.ContextLaws, CartesianCircle.SyntaxLaws,
     CartesianCircle.SubstLaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision Stability.
+From Loquat.CartesianInterval Require Import Stages Decision Stability InstanceLaws.
 From Loquat.CartesianCircle Require Export GluingTypes.
 From Loquat.CartesianCircle Require Import StageLaws EvalStage ReadingLaws Renaming DimStability
   ContextLaws SyntaxLaws SubstLaws.
@@ -151,13 +151,6 @@ Lemma glued_ty_glue_base c0 s1 s2 Delta c T1 f B a A1 g B' rho delta :
 Proof.
   intros [Hr H]; split; [exact Hr |]; intros sigma.
   destruct (H sigma) as (_ & _ & _ & HB & _); exact HB.
-Qed.
-
-(** A cofibration that holds holds at every stage. *)
-Lemma decide_dsubst sigma c : decide [] c = true -> decide [] (csubst sigma c) = true.
-Proof.
-  intros H; apply decide_complete.
-  exact (entails_subst _ _ (decide_sound _ _ H) sigma).
 Qed.
 
 (** The part of a glued Glue type whose cofibration holds. *)

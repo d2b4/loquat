@@ -18,12 +18,12 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeGlueGlue, CartesianCircle.NbeNePath,
     CartesianCircle.NbePerShiftGlue, CartesianCircle.NbePerGlue,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision FacesCanon.
+From Loquat.CartesianInterval Require Import Decision FacesCanon InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeGlueGlue NbeNePath NbePerShiftGlue NbePerGlue.
 Import ListNotations.
 
@@ -137,10 +137,6 @@ Proof.
   intros E [H | (e & N & N')]; [left; exact H | right; exists e; split];
     eapply cneu_glue_on; eassumption.
 Qed.
-
-Lemma decide_comp_on a tau s delta : decide [] (csubst (dcomp tau (dcomp s delta)) a) = true ->
-  decide [] (csubst (dcomp (dcomp tau s) delta) a) = true.
-Proof. rewrite decide_assoc; exact (fun H => H). Qed.
 
 (** A closure at the stage [τ ∘ s] is one shifted by [s], then [τ]. *)
 Lemma cper_shift_comp A rho delta tau s x x' y y' : cereg rho ->

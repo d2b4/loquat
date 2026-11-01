@@ -150,22 +150,6 @@ Qed.
 
 (** * Splits and absurd hypotheses *)
 
-(** A split that holds along a line holds at its generic point, so one
-    of its sides holds along the whole line. *)
-Lemma line_split phi a b delta : entails phi (cor a b) ->
-  (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) phi) ->
-  (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (a :: phi)) \/
-  (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (b :: phi)).
-Proof.
-  intros Hab Hs.
-  assert (L : forall c, entails [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c) ->
-    forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) (c :: phi)).
-  { intros c Hc sigma x; apply Instances.sat_cons; [exact (Hs sigma x) |].
-    apply decide_sound, decide_call_at; rewrite decide_call_generic; exact (decide_complete _ _ Hc). }
-  destruct (entails_nil_or _ _ (Instances.sat_entails _ _ _ (Hs dshift (dvar 0)) Hab)) as [Ha | Hb];
-    [left | right]; apply L; assumption.
-Qed.
-
 Lemma ckan_line_split phi Gamma A A' a b : entails phi (cor a b) ->
   ckan_line (a :: phi) Gamma A A' -> ckan_line (b :: phi) Gamma A A' -> ckan_line phi Gamma A A'.
 Proof.

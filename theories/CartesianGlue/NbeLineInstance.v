@@ -23,9 +23,6 @@ Import ListNotations.
 
 (** * Moving between a line at the identity and a stage *)
 
-Lemma seq_dvar_cons x delta : seq (dscons x (dcomp dvar delta)) (dscons x delta).
-Proof. apply dscons_seq, dcomp_id_l. Qed.
-
 Lemma cteq_line_dvar A A' rho rho' delta x : cereg rho -> cereg rho' ->
   cteq A (cenv_shift dvar rho) (dscons x (dcomp dvar delta))
     A' (cenv_shift dvar rho') (dscons x (dcomp dvar delta)) ->
@@ -51,9 +48,6 @@ Proof.
     (comp_eq_line_dvar _ _ _ _ G) (comp_eq_line_dvar _ _ _ _ G')
     (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
 Qed.
-
-Lemma csubst_line_dvar e x delta : csubst (dscons x (dcomp dvar delta)) e = csubst (dscons x delta) e.
-Proof. apply csubst_ext, seq_dvar_cons. Qed.
 
 (** * The [unglue] of an instance of a Glue type *)
 
@@ -101,9 +95,6 @@ Proof.
 Qed.
 
 (** * Moving between an instance at [r] and the stage that reads [r] *)
-
-Lemma entails_nil_sat k e : entails [] (csubst k e) -> Semantics.sat k e.
-Proof. intros He; apply decide_csubst, decide_complete, He. Qed.
 
 Lemma cper_ty1 X r E D c c' : cereg E ->
   cper (ty_dsubst1 r X) E D c c' <-> cper X E (dscons (dsubst D r) D) c c'.

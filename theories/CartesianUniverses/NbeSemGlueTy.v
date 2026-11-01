@@ -31,30 +31,15 @@
     Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
     CartesianInterval.Entailment, CartesianUniverses.NbeUnglueCross,
     CartesianUniverses.ComGlueLaws, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbePerUnfold, Stdlib.
+    CartesianUniverses.NbePerUnfold, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Decision Instances Entailment.
+From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeUnglueCross.
 From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold.
 Import ListNotations.
-
-(** * Cofibrations that entail each other *)
-
-Lemma decide_entails_iff phi a a' delta : Instances.sat delta phi ->
-  entails (a :: phi) a' -> entails (a' :: phi) a ->
-  decide [] (csubst delta a) = decide [] (csubst delta a').
-Proof.
-  intros Hs H H'.
-  destruct (decide [] (csubst delta a)) eqn:E, (decide [] (csubst delta a')) eqn:E';
-    try reflexivity; exfalso.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E)) H))
-      in E'; discriminate.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E')) H'))
-      in E; discriminate.
-Qed.
 
 (** * Glue formation and its congruence *)
 

@@ -738,32 +738,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- Nineteen lemmas whose statements mention only C1a's cofibrations,
-  dimensions and stages (`CartesianInterval`'s `Syntax`, `Stages`,
-  `Decision`, `Entailment`, `Semantics` and `Instances`) are restated,
-  with the same statement, in two to four of C2, C2-Plain, C3 and C4,
-  none of which can import another: `decide_entails_iff`
-  (`NbeSemGlueTy.v` of all four), `decide_assoc` and `decide_dcomp`
-  (C2's and C3's `NbePerShiftGlue.v`, C2-Plain's `NbePerShift.v`, C4's
-  `NbeShiftCodes.v`), `decide_sim` (`NbeSimClo.v` of C2, C3, C4),
-  `dec_shift` (`NbePerGlue.v` of C2, C2-Plain, C3), `decide_comp_on`
-  (`NbeNeUnglue.v` of C2, C2-Plain, C3), and, in C2 and C3 only,
-  `decide_call_at` (`NbeKan.v`), `decide_call_generic` and
-  `decide_call_point` (`NbeKanGlueOn.v`), `decide_call_entails`
-  (`NbeKanLineGlue.v`), `decide_dsubst` (`GluingTypeParts.v`),
-  `line_split` (`NbeKanLineEq.v`), `csubst_line_dvar`,
-  `entails_nil_sat` and `seq_dvar_cons` (`NbeLineInstance.v`),
-  `sat_later_iff`, `seq_later_cons` and `seq_shift_cons`
-  (`NbeKanIcomPrem.v`) and `seq_later_line` (`NbeKanAlignTube.v`).
-  C4's `decide_entails_iff` was the latest copy (bebb45e). Fixing it
-  states each once in C1a, as 9f5eca0 did for four laws of stages, so
-  a later row finds them there instead of copying them again. What
-  builds on them: about 310 lines in 84 files name them,
-  unchanged by the move but for imports. Fix (one batch, or two split
-  by C1a file): move the `seq_` and `csubst_` lemmas to
-  `CartesianInterval/Stages.v` and the others to
-  `CartesianInterval/FacesCanon.v` (beside `decide_stage_sat` and
-  `decide_agree`), or reuse a C1a lemma that already states one,
-  restating any proof step that used a system's own lemma by C1a's;
-  delete the copies, and add the import where a user lacks it; a
-  system's header that names a moved lemma drops it.

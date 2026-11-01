@@ -23,12 +23,12 @@
     CartesianUniverses.Fuel, CartesianUniverses.NbeBeta,
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeAgree,
     CartesianUniverses.NbeNeUnglue, CartesianUniverses.NbeShiftCodes,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSubstWk, Stdlib.
+    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSubstWk, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeSemGlueTy.
 From Loquat.CartesianUniverses Require Import Fuel NbeBeta NbeShiftLaws NbeAgree NbeNeUnglue NbeShiftCodes NbeCofReadings
   NbeSubstWk.

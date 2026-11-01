@@ -13,12 +13,12 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanGlueUng, CartesianGlue.NbeLineStage,
-    CartesianGlue.ComGlue, CartesianInterval.Decision, Stdlib.
+    CartesianGlue.ComGlue, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianGlue Require Export NbeKanGlueUng.
 From Loquat.CartesianGlue Require Import NbeLineStage ComGlue.
 Import ListNotations.
@@ -40,19 +40,6 @@ Definition ckan_prem (A A' : ty) (rho rho' : cenv) (delta : stage) (r r1 r' r1' 
      cper A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
        (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
        (comp_shift sigma (ceval b rho delta))).
-
-(** A stage after a later one is a later one. *)
-Lemma sat_later_iff sigma s delta a :
-  Semantics.sat (dcomp sigma (dcomp s delta)) a <-> Semantics.sat (dcomp (dcomp sigma s) delta) a.
-Proof. apply Semantics.sat_ext; intros n; symmetry; apply dcomp_assoc. Qed.
-
-Lemma seq_later_cons x sigma s delta :
-  seq (dscons x (dcomp (dcomp sigma s) delta)) (dscons x (dcomp sigma (dcomp s delta))).
-Proof. apply dscons_seq, dcomp_assoc. Qed.
-
-Lemma seq_shift_cons s delta r :
-  seq (dcomp s (dscons (dsubst delta r) delta)) (dscons (dsubst (dcomp s delta) r) (dcomp s delta)).
-Proof. intros [| n]; [cbn; symmetry; apply dsubst_dcomp | reflexivity]. Qed.
 
 (** A tube at a stage after a later one is the tube at the composite. *)
 Lemma comp_eq_ctube_later t rho delta sigma s x : cereg rho ->

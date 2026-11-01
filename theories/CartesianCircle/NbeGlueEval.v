@@ -17,12 +17,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeSemGlueTy, CartesianInterval.Decision,
-    Stdlib.
+    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeSemGlueTy.
 Import ListNotations.
 

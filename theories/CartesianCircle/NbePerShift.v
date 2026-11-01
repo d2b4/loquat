@@ -22,12 +22,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeS1Order, CartesianInterval.Decision,
-    Stdlib.
+    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export NbePerShiftGlue NbeS1Order.
 
 Import ListNotations.

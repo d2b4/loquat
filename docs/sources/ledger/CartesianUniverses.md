@@ -86,7 +86,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerExt.v` | written | C3's `NbePerExt.v` |
 | `CartesianUniverses/NbePerLaws.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_sym` and `per_univ_elem_trans` at a universe |
 | `CartesianUniverses/NbeShiftLaws.v` | written | C3's `NbePerShift.v` |
-| `CartesianUniverses/NbeShiftCodes.v` | written | C3's `NbePerShiftGlue.v`, `decide_dcomp` and `decide_assoc` |
+| `CartesianUniverses/NbeShiftCodes.v` | written | C3's `NbePerShiftGlue.v` |
 | `CartesianUniverses/NbePerShift.v` | written | C3's `NbePerShift.v` and `NbePerShiftGlue.v` |
 | `CartesianUniverses/NbeRenLaws.v` | written | C3's `NbePerRen.v` and `NbeS1Order.v`, `cs1_ren` |
 | `CartesianUniverses/NbePerRen.v` | written | C3's `NbePerRen.v` |

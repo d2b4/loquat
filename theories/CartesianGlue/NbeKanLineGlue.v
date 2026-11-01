@@ -24,12 +24,12 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanLine, CartesianGlue.NbeKanGlueOn,
     CartesianGlue.NbeKanValid, CartesianGlue.NbeSubst,
-    CartesianInterval.Decision, CartesianInterval.Instances, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require Export NbeKanLine NbeKanGlueOn NbeKanValid.
 From Loquat.CartesianGlue Require Import NbeSubst.
@@ -73,15 +73,6 @@ Proof.
 Qed.
 
 (** * The head along a line that satisfies the hypotheses *)
-
-(** What [φ] entails holds along a line that satisfies [φ]. *)
-Lemma decide_call_entails phi a delta :
-  (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) phi) -> entails phi a ->
-  decide [] (csubst delta (call a)) = true.
-Proof.
-  intros Hs Ha; rewrite decide_call_generic; apply decide_complete.
-  exact (Instances.sat_entails _ _ _ (Hs dshift (dvar 0)) Ha).
-Qed.
 
 Lemma ty_head_line_at phi tau A delta :
   (forall sigma x, Instances.sat (dscons x (dcomp sigma delta)) phi) ->

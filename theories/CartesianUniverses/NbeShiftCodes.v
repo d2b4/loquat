@@ -5,8 +5,7 @@
     (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's NbePerShiftGlue.v
-    (CartesianCircle), whose [decide_dcomp] and [decide_assoc] are
-    restated here unchanged. Departures: the codes, which C3 does not
+    (CartesianCircle). Departures: the codes, which C3 does not
     have; a computation reads each stage on its own, so the code it
     reads at a stage is moved to the composite stage of a shifted
     closure, and the naturality of the codes from one stage is composed
@@ -23,21 +22,6 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianUniverses Require Export NbeShiftLaws.
 Import ListNotations.
-
-(** * Cofibrations at later stages *)
-
-(** A cofibration that holds at a stage holds at every later one. *)
-Lemma decide_dcomp a tau delta :
-  decide [] (csubst delta a) = true -> decide [] (csubst (dcomp tau delta) a) = true.
-Proof.
-  intros H; apply decide_complete.
-  change (csubst (dcomp tau delta) a) with (csubst (fun n => dsubst tau (delta n)) a).
-  rewrite <- csubst_comp; exact (entails_subst [] _ (decide_sound _ _ H) tau).
-Qed.
-
-Lemma decide_assoc a sigma tau delta :
-  decide [] (csubst (dcomp sigma (dcomp tau delta)) a) = decide [] (csubst (dcomp (dcomp sigma tau) delta) a).
-Proof. f_equal; apply csubst_seq, seq_sym, dcomp_assoc. Qed.
 
 (** * Readings at later stages *)
 

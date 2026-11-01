@@ -22,12 +22,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeKan, CartesianCircle.NbeSemUnglue,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeKan.
 From Loquat.CartesianCircle Require Import NbeSemUnglue.
 Import ListNotations.
@@ -41,27 +41,6 @@ Fixpoint ty_head_line (A : ty) (delta : stage) : ty :=
   | TGlue a T _ _ => if decide [] (csubst delta (call a)) then ty_head_line T delta else A
   | _ => A
   end.
-
-(** A cofibration holds along the whole line exactly when it holds at
-    the line's generic point. *)
-Lemma decide_call_generic c delta :
-  decide [] (csubst delta (call c)) = decide [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c).
-Proof.
-  destruct (decide [] (csubst delta (call c))) eqn:H.
-  - symmetry; exact (decide_call_at _ _ dshift (dvar 0) H).
-  - destruct (decide [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c)) eqn:Hd; [| reflexivity].
-    rewrite <- H; apply decide_complete; cbn [csubst].
-    apply E_all_intro; exact (decide_sound _ _ Hd).
-Qed.
-
-(** It holds then at every point of the line at [δ] itself. *)
-Lemma decide_call_point c delta x : decide [] (csubst delta (call c)) = true ->
-  decide [] (csubst (dscons x delta) c) = true.
-Proof.
-  intros H; pose proof (decide_call_at _ _ dvar x H) as H'.
-  rewrite <- H'; f_equal; apply csubst_ext.
-  intros [| n]; [reflexivity |]; cbn; unfold dcomp; now rewrite dsubst_id.
-Qed.
 
 Lemma ty_head_generic A delta :
   ty_head A (dscons (dvar 0) (dcomp dshift delta)) = ty_head_line A delta.

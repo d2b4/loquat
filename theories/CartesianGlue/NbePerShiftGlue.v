@@ -13,30 +13,18 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbePerExt, CartesianGlue.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability.
+From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws.
 From Loquat.CartesianGlue Require Import EvalStage.
 From Loquat.CartesianGlue Require Export NbePerExt.
 
 Import ListNotations.
 
 (** * Cofibrations and heads at later stages *)
-
-Lemma decide_dcomp a tau delta :
-  decide [] (csubst delta a) = true -> decide [] (csubst (dcomp tau delta) a) = true.
-Proof.
-  intros H; apply decide_complete.
-  change (csubst (dcomp tau delta) a) with (csubst (fun n => dsubst tau (delta n)) a).
-  rewrite <- csubst_comp; exact (entails_subst [] _ (decide_sound _ _ H) tau).
-Qed.
-
-Lemma decide_assoc a sigma tau delta :
-  decide [] (csubst (dcomp sigma (dcomp tau delta)) a) = decide [] (csubst (dcomp (dcomp sigma tau) delta) a).
-Proof. f_equal; apply csubst_seq, seq_sym, dcomp_assoc. Qed.
 
 Lemma ty_head_dcomp A tau delta : ty_head A (dcomp tau delta) = ty_head (ty_head A delta) (dcomp tau delta).
 Proof.

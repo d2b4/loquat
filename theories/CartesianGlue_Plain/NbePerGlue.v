@@ -108,15 +108,3 @@ Qed.
 Lemma claws_per A rho delta A' rho' delta' :
   claws A rho delta A' rho' delta' -> per (cper A rho delta).
 Proof. intros (_ & S & T); split; assumption. Qed.
-
-Lemma dec_shift a a' delta delta' :
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
-                 = decide [] (csubst (dcomp sigma delta') a')) ->
-  forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a)
-                  = decide [] (csubst (dcomp s (dcomp sigma delta')) a').
-Proof.
-  intros D sigma s.
-  rewrite <- (csubst_seq _ _ a (dcomp_assoc s sigma delta)),
-    <- (csubst_seq _ _ a' (dcomp_assoc s sigma delta')).
-  apply D.
-Qed.

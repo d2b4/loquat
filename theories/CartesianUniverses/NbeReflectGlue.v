@@ -25,12 +25,12 @@
     Dependencies: CartesianUniverses.NbeNeUnglue, CartesianUniverses.NbeReflectPi,
     CartesianUniverses.NbePerCof, CartesianUniverses.NbePerExt,
     CartesianUniverses.NbePerSym, CartesianUniverses.NbeShiftCodes,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import FacesCanon Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Import NbePerCof NbePerExt NbePerSym NbeShiftCodes.
 From Loquat.CartesianUniverses Require Export NbeNeUnglue NbeReflectPi.
 Import ListNotations.

@@ -44,19 +44,6 @@ Import ListNotations.
 
 (** * Cofibrations that entail each other *)
 
-Lemma decide_entails_iff phi a a' delta : Instances.sat delta phi ->
-  entails (a :: phi) a' -> entails (a' :: phi) a ->
-  decide [] (csubst delta a) = decide [] (csubst delta a').
-Proof.
-  intros Hs H H'.
-  destruct (decide [] (csubst delta a)) eqn:E, (decide [] (csubst delta a')) eqn:E';
-    try reflexivity; exfalso.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E)) H))
-      in E'; discriminate.
-  - rewrite (decide_complete _ _ (sat_entails _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ E')) H'))
-      in E; discriminate.
-Qed.
-
 (** A stage where [a] holds satisfies [a :: φ]. *)
 Lemma sat_on phi a delta sigma : Instances.sat delta phi ->
   decide [] (csubst (dcomp sigma delta) a) = true -> Instances.sat (dcomp sigma delta) (a :: phi).
