@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3b3), are in
+and may split further; the parts landed, (n1) to (n3d7b3c1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -181,9 +181,16 @@ fragment, which has no Kan composition and no Glue types.
             relation at each universe below the level is `urel j
             (teq j)`, as `uels_lt` gives (`NbeReflectU.v`), landed,
             concluding (n3d7b3b);
-        - (n3d7b3c) the cases at Π, Σ and path types, after C3's
-          `NbeGluePi.v`, `NbeGlueSigma.v`, `NbeGluePath.v` and
-          `NbeNePath.v`;
+        - (n3d7b3c) the cases at Π, Σ and path types. Split
+          (decision of 2026-10-31 on the split of (n3d7b3c)):
+          - (n3d7b3c1) the readings of applications of neutral
+            readings, after C3's `NbeNeApp.v` (`NbeNeApp.v`), landed;
+          - (n3d7b3c2) the cases at Π, after C3's `NbeGluePi.v`;
+          - (n3d7b3c3) projections of neutral readings and the cases
+            at Σ, after C3's `NbeNePair.v` and `NbeGlueSigma.v`;
+          - (n3d7b3c4) path applications of neutral readings and the
+            cases at path types, after C3's `NbeNePath.v` and
+            `NbeGluePath.v`;
         - (n3d7b3d) the cases at Glue types, decodings and neutral
           codes, and the statements at every derivation, by induction
           on `teq_` and then on the level, after C3's

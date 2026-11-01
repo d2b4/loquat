@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3c), the cases at Π,
+  Σ and path types ([c4-norm.md](../plans/c4-norm.md)). Options: one
+  batch for the three; one for each type, each with its neutral
+  eliminations; or the readings of applications first, then one for
+  each type. Chosen: the last, since C4 has no file on eliminations
+  of neutral readings, which C3 keeps apart from its cases
+  (`NbeNeApp.v`, `NbeNePair.v`, `NbeNePath.v`), and the Π case, the
+  first to need them, is already as long as one batch in C3. Split:
+  (n3d7b3c1) applications of neutral readings and a derivation at Π
+  read at the identity stage (`NbeNeApp.v`), landed with this entry;
+  (n3d7b3c2) the cases at Π; (n3d7b3c3) projections and the cases at
+  Σ; (n3d7b3c4) path applications and the cases at path types.
+  Reversing costs the order of three batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3b), the cases at
   `bool`, the circle and the universes
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch for the
