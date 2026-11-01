@@ -206,6 +206,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanGlueOn.v` | written | C3's `NbeKanGlueOn.v` |
 | `CartesianUniverses/NbeKanFiber.v` | written | C3's `NbeKanFiber.v` |
 | `CartesianUniverses/NbeKanWglue.v` | written | C3's `NbeKanWglue.v`, with C4's `csem_glue` (`NbeSemGlue.v`) for the case off the cofibration |
+| `CartesianUniverses/NbeKanContr.v` | written | C3's `NbeKanContr.v`, reading the contraction by `cper_sigma_iff` and `cper_path_iff`; Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
+| `CartesianUniverses/NbeLineStage.v` | written | C3's `NbeLineStage.v`, but for the laws of cofibrations it moved to `CartesianInterval/StageDecisions.v` and for `cper_unshift`, which is `cper_shift_dvar` (`NbeKanWglue.v`) |
 | `CartesianUniverses/LiftOrder.v` | written | C4's `FuelOrder.v`, whose order it extends at the types of reflected neutrals, and `ty_lift` and `rlift` (`Domain.v`); C3 has no universes |
 | `CartesianUniverses/LiftFuel.v` | written | C4's `Fuel.v`, whose `fuel_mono` it restates in the order of `LiftOrder.v`, with fuel `2n` on the right for the lifts of codes; C3 has no universes |
 | `CartesianUniverses/LiftReadback.v` | written | C4's `readback_code` (`Evaluation.v`), `nflift` and `pushlift` (`Domain.v`) and `LiftFuel.v`, after `readback_code`'s clauses in C4's `fuel_mono` (`Fuel.v`); C3 has no universes |

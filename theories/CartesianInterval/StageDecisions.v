@@ -8,14 +8,17 @@
     its body is at the generic point, and then at every point of the
     line, so that at the instances along a line that satisfy
     hypotheses entailing [a ∨ b], [a] holds along the whole line or [b]
-    does. The NbE models of C2 to C4 read their stages and lines
+    does; and a cofibration shifted past a line holds at the line's
+    later stages where it holds at the stage's. The NbE models of C2 to C4 read their stages and lines
     through these laws.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for a
     context of dimension names before Theorem 4.3 (pp. 16–17), as
     Instances.v does. Moved from InstanceLaws.v, which held them after
-    C2, C2-Plain, C3 and C4 had restated them alike. The name [sat] is
+    C2, C2-Plain, C3 and C4 had restated them alike; the laws of a
+    cofibration shifted past a line moved from C2's and C3's
+    NbeLineStage.v. The name [sat] is
     also that of satisfaction in the cube model (Semantics.v), which
     this file qualifies.
 
@@ -91,6 +94,23 @@ Proof. intros He; apply decide_csubst, decide_complete, He. Qed.
 Lemma sat_later_iff sigma s delta a :
   Semantics.sat (dcomp sigma (dcomp s delta)) a <-> Semantics.sat (dcomp (dcomp sigma s) delta) a.
 Proof. apply Semantics.sat_ext; intros n; symmetry; apply dcomp_assoc. Qed.
+
+(** A cofibration shifted past a line holds at a later stage of the
+    line's stage where it holds at the later stage of the stage; one
+    that holds at a stage holds at every later one. *)
+Lemma sat_shift_stage s x D c :
+  Semantics.sat (dcomp s (dscons x D)) (cshift c) <-> Semantics.sat (dcomp s D) c.
+Proof. rewrite Semantics.sat_cshift; apply Semantics.sat_ext; intros n; reflexivity. Qed.
+
+Lemma sat_later s D c : Semantics.sat D c -> Semantics.sat (dcomp s D) c.
+Proof. intros H; exact (Semantics.sat_mono _ s _ H). Qed.
+
+Lemma entails_shift_stage s x D c :
+  entails [] (csubst (dcomp s (dscons x D)) (cshift c)) <-> Semantics.sat (dcomp s D) c.
+Proof.
+  rewrite <- sat_shift_stage; split; [| apply sat_entails_nil].
+  intros H; apply decide_csubst, decide_complete, H.
+Qed.
 
 (** * Decisions of a cofibration under a dimension binder *)
 

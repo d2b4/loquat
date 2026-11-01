@@ -26,13 +26,12 @@
     CartesianCircle.NbeS1indComEnd, CartesianCircle.NbeKanS1Read,
     CartesianCircle.NbeFillS1, CartesianCircle.NbeS1indInst,
     CartesianCircle.S1indReadings, CartesianCircle.NbeSimS1,
-    CartesianCircle.NbeSubst, CartesianCircle.NbeLineStage,
-    CartesianInterval.Instances, CartesianInterval.Semantics.
+    CartesianCircle.NbeSubst, CartesianInterval.Instances,
+    CartesianInterval.Semantics, CartesianInterval.StageDecisions.
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances Semantics.
-From Loquat.CartesianCircle Require NbeLineStage.
+From Loquat.CartesianInterval Require Instances Semantics StageDecisions.
 From Loquat.CartesianCircle Require Export NbeS1indTermCom NbeS1indTermSyntax NbeS1indComEnd.
 From Loquat.CartesianCircle Require Import NbeKanS1Read NbeFillS1 NbeS1indInst S1indReadings NbeSimS1 NbeSubst.
 
@@ -126,7 +125,7 @@ Proof.
     (ctube (tm_subst (dlift tau') t) rho' delta (dcomp s0 sg) y)).
   { split; [apply creg_eval, GE | split; [apply Rt' |]]; intros k.
     assert (Hk : Semantics.sat (dcomp k s0) a1)
-      by (refine (proj1 (Semantics.sat_ext _ _ _ _) (NbeLineStage.sat_later k _ _ Ha)); intros n; reflexivity).
+      by (refine (proj1 (Semantics.sat_ext _ _ _ _) (StageDecisions.sat_later k _ _ Ha)); intros n; reflexivity).
     pose proof s1t_parts as (_ & Q2 & _).
     refine (cs1_move _ _ _ _ _ _ (c1cof_tube_cs1envp _ _ _ _ _ s0 y k Rt Ru Rb Rl GR) _ (Q2 _ (dsubst k y) Hk)).
     - apply creg_shift, creg_eval, GE.

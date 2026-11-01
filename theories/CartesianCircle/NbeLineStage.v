@@ -1,5 +1,6 @@
 (** Moving C2's completeness-model relations along a line's later
-    stages: a cofibration shifted past a line at a later stage, a
+    stages (the laws of a cofibration shifted past a line are
+    CartesianInterval's StageDecisions.v, which this file exports): a
     relation at a constant line at a later stage, the evaluations of a
     path's application to the line's direction, read at the line's
     stage and at the later stage, and of a term shifted past the line,
@@ -16,33 +17,17 @@
     Dependencies: CartesianCircle.NbeKanContr, CartesianCircle.NbeSemPath,
     CartesianCircle.NbeSemSigma, CartesianCircle.NbeSubst,
     CartesianCircle.NbePerShiftGlue, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Export StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanContr.
 From Loquat.CartesianCircle Require Import NbeSemPath NbeSemSigma NbeSubst NbePerShiftGlue.
 Import ListNotations.
-
-(** * Cofibrations at a later stage *)
-
-(** A cofibration shifted past the line holds at a later stage of the
-    line's stage where it holds at the later stage of the stage. *)
-Lemma sat_shift_stage s x D c :
-  Semantics.sat (dcomp s (dscons x D)) (cshift c) <-> Semantics.sat (dcomp s D) c.
-Proof. rewrite Semantics.sat_cshift; apply Semantics.sat_ext; intros n; reflexivity. Qed.
-
-Lemma sat_later s D c : Semantics.sat D c -> Semantics.sat (dcomp s D) c.
-Proof. intros H; exact (Semantics.sat_mono _ s _ H). Qed.
-
-Lemma entails_shift_stage s x D c :
-  entails [] (csubst (dcomp s (dscons x D)) (cshift c)) <-> Semantics.sat (dcomp s D) c.
-Proof.
-  rewrite <- sat_shift_stage; split; [| apply sat_entails_nil].
-  intros H; apply InstanceLaws.decide_csubst, decide_complete, H.
-Qed.
 
 (** * Relations at a later stage *)
 
