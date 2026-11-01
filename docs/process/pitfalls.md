@@ -313,6 +313,15 @@ repository also goes into its standards.
   whole context and floods the output; show the goal instead, or
   `Show` one goal by number.
 
+- 2026-10-31, writing C4's `NbeS1Agree.v` and `NbeReflectS1.v`. The
+  MCP server's `rocq_check` returns, on a finished proof, every tactic
+  from the root state, so a session that checks lemma after lemma from
+  one state repeats the whole file in each result. For a file of many
+  short lemmas, compile a scratch copy outside the repository instead;
+  scratch files that import each other compile there with the
+  repository's `-R` flag and a second `-R <scratch dir>
+  Loquat.<System>`, which overlays the system's module path.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
