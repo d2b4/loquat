@@ -27,7 +27,9 @@
       derivation.
     - At [TEl t], a code read at the identity stage is unfolded to its
       decoding ([teq_el_l], [teq_el_r]), as readback and reflection do
-      (Evaluation.v); two neutral codes with the same normal form,
+      (Evaluation.v), at every code that [t] reads at some fuel, which
+      monotonicity in the fuel makes one code up to pointwise equal
+      stages; two neutral codes with the same normal form,
       lifts aside, relate ([teq_ne]), and their computations relate at
       each stage by their normal forms where the codes are neutral and
       by the decodings' relation where a later stage makes them codes.
@@ -295,13 +297,15 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     lhead A rho delta -> decide [] (csubst delta' a') = true ->
     teq_ l U A rho delta T' rho' delta' R ->
     teq_ l U A rho delta (TGlue a' T' f' B') rho' delta' R
-| teq_el_l t rho delta A1 delta1 A' rho' delta' R :
-    ccode (ceval t rho delta) dvar A1 delta1 ->
-    teq_ l U A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta' R ->
+| teq_el_l t rho delta A' rho' delta' R :
+    (exists A1 delta1, ccode (ceval t rho delta) dvar A1 delta1) ->
+    (forall A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
+       teq_ l U A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta' R) ->
     teq_ l U (TEl t) rho delta A' rho' delta' R
-| teq_el_r A rho delta t' rho' delta' A1 delta1 R :
-    lhead A rho delta -> ccode (ceval t' rho' delta') dvar A1 delta1 ->
-    teq_ l U A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R ->
+| teq_el_r A rho delta t' rho' delta' R :
+    lhead A rho delta -> (exists A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1) ->
+    (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
+       teq_ l U A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R) ->
     teq_ l U A rho delta (TEl t') rho' delta' R
 | teq_ne t rho delta t' rho' delta' (Rs : stage -> crel) R :
     (exists e e', ccne (ceval t rho delta) dvar e /\ ccne (ceval t' rho' delta') dvar e' /\
@@ -369,7 +373,9 @@ Proof. intros H; inversion H; lia. Qed.
 Example teq_el_bool rho delta rho' delta' :
   teq 0 (TEl (cbool 0)) rho delta (TEl (cbool 0)) rho' delta' bool_rel.
 Proof.
-  apply (teq_el_l _ _ _ _ _ TBool (dcomp dvar delta)); [exists 1; eexists; reflexivity |].
-  apply (teq_el_r _ _ _ _ _ _ _ _ TBool (dcomp dvar delta')); [exact I | exists 1; eexists; reflexivity |].
+  apply teq_el_l; [exists TBool, (dcomp dvar delta), 1; eexists; reflexivity |].
+  intros A1 delta1 (n & rho1 & E); destruct n; cbn in E; [discriminate | injection E as <- _].
+  apply teq_el_r; [exact I | exists TBool, (dcomp dvar delta'), 1; eexists; reflexivity |].
+  intros A1 delta1' (n' & rho1' & E'); destruct n'; cbn in E'; [discriminate | injection E' as <- _].
   apply teq_bool_any.
 Qed.

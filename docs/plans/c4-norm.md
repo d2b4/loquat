@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d3), are in
+and may split further; the parts landed, (n1) to (n3d4a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -30,10 +30,20 @@ fragment, which has no Kan composition and no Glue types.
     C3's clause at Σ stated through reflections (decision of
     2026-10-31 on the clause at Σ);
   - (n3d3) the laws of the levels (`NbePerLevels.v`), landed;
-  - (n3d4) the PER laws, by induction on `teq_`: the relation of a
-    derivation is determined by its closures up to `releq`, and is
-    symmetric and transitive, with `teq_` itself, after C3's
-    `NbePerLaws.v` and `NbePerLawsGlue.v`;
+  - (n3d4) the PER laws, by induction on `teq_`, after C3's
+    `NbePerLaws.v` and `NbePerLawsGlue.v`, at environments monotone in
+    the fuel, since the shape of a derivation at `TEl t` depends on
+    what `t` reads. Split:
+    - (n3d4a) irrelevance (`NbePerIrrel.v`), landed: the relation of a
+      derivation is determined, up to `releq`, by its left closure;
+    - (n3d4b) symmetry of `teq_`, with the relation of the swapped
+      derivation the converse, moving a left closure off its head
+      to the right;
+    - (n3d4c) transitivity of `teq_`, and the relations symmetric and
+      transitive, given that the relations at the universes below the
+      level are;
+    - (n3d4d) the laws of `teq` at every level, by induction on the
+      level, with `uels`'s;
   - (n3d5) regularity, extensionality in pointwise equal closures,
     and the laws under stages and renamings, after C3's `NbePerExt.v`,
     `NbePerShift.v` and `NbePerRen.v`;
