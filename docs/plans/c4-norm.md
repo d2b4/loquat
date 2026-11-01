@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c3c1), are in
+and may split further; the parts landed, (n1) to (n3d7b3c3c2b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -220,9 +220,10 @@ fragment, which has no Kan composition and no Glue types.
                   projections of a glued computation, and the second
                   projections of readings other than neutral pairs
                   (`NbeSigmaGlue.v`), landed;
-                - (n3d7b3c3c2b) `cglue_sigma`, once the question under
-                  "Open" on a related computation that reads a neutral
-                  pair is settled;
+                - (n3d7b3c3c2b) `cglue_sigma`, with `cagree` asking
+                  uniform cofinality from its stage on (decision of
+                  2026-11-01 on gluing at Σ), landed, concluding
+                  (n3d7b3c3);
           - (n3d7b3c4) path applications of neutral readings and the
             cases at path types, after C3's `NbeNePath.v` and
             `NbeGluePath.v`;
@@ -248,27 +249,22 @@ the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
 
-- From the decision of 2026-11-01 on the split of (n3d7b3c3c2): C3's
-  `cglue_sigma`, where the computation `x` that the glued `c` agrees
-  with at a stage reads there, at some fuel, a neutral pair at
-  `Σ A1 B1`, takes the second projections to agree as neutrals
-  (`cneu_snd_at`). That needs a derivation from the family's instance
-  to `B1`'s at the neutral's environment, which C3 reads from its
-  clause at Σ (`clause_rcof0`, families equal by `cteq`); C4's clause
-  cannot hold a derivation (the decision of 2026-10-31 on the clause at
-  Σ: it would be a non-strictly-positive occurrence of `teq_`), and
-  only relates the reflections. Nor do the second projections agree by
-  cofinality: `csnd` reads the first projection at every later stage,
-  and `cagree` relates `c` and `x` at one stage. Options: (a) let
-  `cagree`'s neutral disjunct ask only that both read one neutral at
-  cofinal closures, without a derivation to the type, if gluing and
-  readback at the other type formers need no more; (b) ask `cagree`
-  from its stage on, at every later stage, so that cofinal first
-  projections give cofinal second ones; (c) restate gluing's premise
-  at Σ to ask, of a related computation that reads a neutral pair, the
-  family's derivation it needs. Each changes `NbeReflect.v`'s
-  statements, on which the cases at bool, the circle, the universes
-  and Π build; none is yet tried.
+- From the decision of 2026-11-01 on gluing at Σ: `cagree`'s first
+  disjunct asks `c` shifted by its stage to be cofinal with `x`
+  uniformly in the fuel (`ccof`), so the fundamental lemma and the Kan
+  cases, where they glue a computation that reads as a tube or branch
+  at a stage, show that it does so at every later stage at one fuel
+  bound, not only at that stage, as C3's `rcof_com_glue` and
+  `rcof_split_branch` do. Untested. One user is near: C3's `cend`
+  (`NbeNePath.v`), on which reflection at path types builds, glues a
+  path's endpoint at a stage where the path reads a neutral; the
+  endpoint is the type's endpoint at the neutral's closure, and
+  `crefl_at`'s premise fixes that closure at the stage only, so the
+  later stages' endpoints need not be cofinal with it. Part (n3d7b3c4)
+  first tries `cend` under (b); if it fails, the candidate fix is a
+  `cneu` uniform from its stage on (`ccof` with the reflection, as
+  `cagree` now asks), in `crefl_at` and `cagree`, and otherwise
+  reverting (b) and reopening gluing at Σ.
 - From the decision of 2026-11-01 on the split of (n3d7b3c3c):
   reflection at Σ (`crefl_sigma`) asks the relation at the universes
   to respect cofinality (`U_cof`), and reflection at the family under

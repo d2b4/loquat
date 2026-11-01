@@ -1,20 +1,21 @@
 (** Neutral pairs in C4's completeness model (C4's Norm, part
     (n3d7b3c3a), docs/plans/c4-norm.md): the head of a closure equal to
     a [Σ] type, reflection at [Σ] as its neutral reading, cofinality
-    under the projections, the first and second projections of a
+    under the projections, and the first and second projections of a
     computation that reads a neutral pair, each read at the pair's
-    component closures, and the readings that are neutral pairs.
+    component closures.
 
     Source: Written here, following C3's NbeNePair.v (CartesianCircle),
-    whose [cneu_fst], [cneu_snd_at], [cneu_snd], [rsig], [rle_rsig] and
-    [rle_snd_nsig] it restates, and C4's NbeNeApp.v. Departures:
+    whose [cneu_fst], [cneu_snd_at] and [cneu_snd] it restates, and
+    C4's NbeNeApp.v. C3's [rsig] and [rle_snd_nsig] tell gluing at [Σ]
+    a neutral pair from other readings; C4's gluing needs no such case
+    (NbeReflect.v's [cagree]). Departures:
     - C3's [cneu] at [Σ] reads its closure's parts from [cteq]'s
       clauses; C4's from the premises of [teq_sigma], by inversion
       ([teq_sigma_inv]).
     - Projections take fuel (Evaluation.v), so a projection of a
       neutral pair agrees with the reflection at its component one
-      fuel down, up to the fuel ([rcof_vfst_ne], [rcof_vsnd_ne]), and
-      [rle_snd_nsig] compares projections at two fuels.
+      fuel down, up to the fuel ([rcof_vfst_ne], [rcof_vsnd_ne]).
     - The first projection that the second's closure holds is related
       to the expected one by every derivation from the domain's closure
       ([cneu_snd]), as an argument is in NbeNeApp.v's [cneu_pi_app].
@@ -194,46 +195,6 @@ Proof.
 Qed.
 
 End Pair.
-
-(** * Readings that are neutral pairs *)
-
-(** A reading that is a neutral pair. *)
-Definition rsig (a : rd) : Prop :=
-  match a with RNe (TSigma _ _) _ _ _ => True | _ => False end.
-
-Lemma rsig_dec a : {rsig a} + {~ rsig a}.
-Proof.
-  destruct a as [| A rho delta e | | | | | | |]; simpl; try (right; intros []).
-  destruct A; simpl; first [left; exact I | right; intros []].
-Qed.
-
-(** Below a neutral pair, a defined reading is a neutral pair. *)
-Lemma rle_rsig a b : rle a b -> a <> RBot -> rsig b -> rsig a.
-Proof.
-  intros H Hn Hs; destruct a as [t | A rho delta e | | | | | | |]; simpl in H;
-    try (destruct b; simpl in H, Hs; contradiction).
-  - subst b; contradiction.
-  - destruct b as [| A' | | | | | | |]; try contradiction. destruct H as (<- & _); exact Hs.
-Qed.
-
-(** Below a reading that is not a neutral pair, the second projection
-    does not read its first projection. *)
-Lemma rle_snd_nsig n n' a b x y : n <= n' -> rle a b -> ~ rsig b ->
-  rle (vsnd n a x) (vsnd n' b y).
-Proof.
-  intros Hl H Hs; destruct n as [| n]; [exact I |].
-  destruct n' as [| n']; [lia |]; simpl.
-  destruct a as [t | A rho delta e | | a1 a2 | | | | |]; simpl in H |- *; try exact I.
-  - subst b; reflexivity.
-  - destruct b as [| A' rho' delta' e' | | | | | | |]; try contradiction.
-    destruct H as (<- & _). destruct A; simpl; try reflexivity. exfalso; apply Hs; exact I.
-  - destruct b; try contradiction; reflexivity.
-  - destruct b; try contradiction; exact (proj2 H).
-  - destruct b; try contradiction; reflexivity.
-  - destruct b; try contradiction; reflexivity.
-  - destruct b; try contradiction; reflexivity.
-  - destruct b; try contradiction; reflexivity.
-Qed.
 
 (** * Examples *)
 

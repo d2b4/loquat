@@ -1,6 +1,6 @@
 (** Applications in C4's completeness model (C4's Norm, part
-    (n3d7b3c1), docs/plans/c4-norm.md): cofinality under renaming and
-    application, an application shifted by a stage, a derivation of
+    (n3d7b3c1), docs/plans/c4-norm.md): cofinality under renaming, an
+    application shifted by a stage, a derivation of
     [teq_] at [Π] read at the identity stage, and the reading of an
     application of a computation that reads a neutral function, which
     is the neutral applied to the argument's readback, at the family's
@@ -25,30 +25,13 @@ From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import Fuel NbePerExt.
 From Loquat.CartesianUniverses Require Export NbeReflect.
 
-(** * Cofinality under renaming and application *)
+(** * Cofinality under renaming *)
 
 Lemma rcof_ren xi f g : rcof f g -> rcof (fun m => rd_ren xi (f m)) (fun m => rd_ren xi (g m)).
 Proof.
   intros (H1 & H2); split; intros m;
     [destruct (H1 m) as (m' & H) | destruct (H2 m) as (m' & H)];
     exists m'; apply rle_ren, H.
-Qed.
-
-(** Application preserves cofinality, for monotone readings and
-    arguments each below the other at larger fuels. *)
-Lemma rcof_app xi f g b b' :
-  (forall m m', m <= m' -> rle (f m) (f m')) -> (forall m m', m <= m' -> rle (g m) (g m')) ->
-  (forall m m', m <= m' -> vle (b m) (b' m')) -> (forall m m', m <= m' -> vle (b' m) (b m')) ->
-  rcof f g ->
-  rcof (fun m => vapp m (rd_ren xi (f m)) (b m)) (fun m => vapp m (rd_ren xi (g m)) (b' m)).
-Proof.
-  intros Mf Mg Hb Hb' (H1 & H2); split; intros m.
-  - destruct (H1 m) as (m' & H); exists (Nat.max m m').
-    apply vapp_le; [apply Nat.le_max_l | | apply Hb, Nat.le_max_l].
-    apply rle_ren; eapply rle_trans; [exact H | apply Mg, Nat.le_max_r].
-  - destruct (H2 m) as (m' & H); exists (Nat.max m m').
-    apply vapp_le; [apply Nat.le_max_l | | apply Hb', Nat.le_max_l].
-    apply rle_ren; eapply rle_trans; [exact H | apply Mf, Nat.le_max_r].
 Qed.
 
 (** * Shifting an application and its argument *)

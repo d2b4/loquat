@@ -19,6 +19,38 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on gluing at Σ in C4's Norm part (n3d7b3c3c2b)
+  ([c4-norm.md](../plans/c4-norm.md)): the question the plan's "Open"
+  left from the decision on the split of (n3d7b3c3c2), how gluing
+  relates the second projections when the related computation reads a
+  neutral pair, whose family C4's clause at Σ holds no derivation to.
+  Options: (a) let `cagree`'s neutral disjunct drop the derivation to
+  the type; (b) ask `cagree`'s cofinal disjunct from its stage on;
+  (c) ask gluing's premise at Σ for the family's derivation. Chosen:
+  (b), as uniform cofinality of `c` shifted by the stage with `x`
+  (`ccof`), since `csnd` reads the first projection at every later
+  stage at one fuel, so a stage-by-stage version would not give it,
+  while `ccof_snd` makes the second projections cofinal outright and
+  gluing at Σ needs no case on neutral pairs. (a) would make two
+  neutral readings at cofinal closures cofinal readings, the first
+  disjunct again, and (c) asks of every related computation a
+  derivation nothing in (n3d7b3d)'s induction supplies. Tried in this
+  batch: the cases at bool, the circle and the universes read the old
+  disjunct back by `cagree_rcof`, and the case at Π builds the new one
+  by `ccof_app`. The cost falls on the users of gluing, which must
+  give uniform cofinality where C3 gives it at one stage. The batch
+  found one such user that (b) may not serve: C3's `cend`, reflection
+  at path types, glues a path's endpoint at a stage where the path
+  reads a neutral, and that endpoint is the type's endpoint at the
+  neutral's closure, which `crefl_at`'s premise fixes at that stage
+  only; so (b) may need `cneu` to be uniform from its stage on as
+  well. Part (n3d7b3c4) tests this first (plan, "Open"). Reversing
+  costs the five gluing cases' cofinal branches, about a batch; it
+  stops being cheap once (n3d7b3c4) builds on it.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c3c2), gluing at Σ
   ([c4-norm.md](../plans/c4-norm.md)). Planning it found that C3's
   case where the related computation reads a neutral pair needs a

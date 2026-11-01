@@ -203,7 +203,7 @@ Proof.
   { intros xi sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
     destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as ((Rx & _ & Hu) & Hb).
     assert (Q : rcof (fun m => c m sigma) (fun m => x m dvar)).
-    { destruct Ax as [Q | (e & N & Nx)]; [exact Q |].
+    { destruct Ax as [Q | (e & N & Nx)]; [exact (cagree_rcof _ _ _ Rc Q) |].
       exact (rcof_ccne _ _ _ _ _ (proj1 Rc) (proj1 Rx) (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)
                (cneu_univ _ _ _ _ _ _ (proj1 Rx) Nx)). }
     split.

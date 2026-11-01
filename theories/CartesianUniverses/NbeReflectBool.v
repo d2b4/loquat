@@ -191,15 +191,16 @@ Proof.
     apply (teq_bool_rel _ _ _ _ _ D) in Hx; destruct Hx as (Rx & _ & _ & _ & Px).
     destruct (Px dvar) as (t & Ht & Hd').
     exists t; split; [| apply cnf_unshift; [exact Rd | exact Hd']].
-    destruct Ax as [(_ & Ax) | (e & N & Nx)].
-    - exact (cnf_below _ _ _ _ _ (proj1 Rc) Ax Ht).
+    destruct Ax as [Ax | (e & N & Nx)].
+    - exact (cnf_below _ _ _ _ _ (proj1 Rc) (proj2 (cagree_rcof _ _ _ Rc Ax)) Ht).
     - rewrite (cnf_unique _ _ _ _ Ht (proj1 (cneu_bool _ _ _ _ _ (proj1 Rx) Nx))).
       exact (proj1 (cneu_bool _ _ _ _ _ (proj1 Rc) N)). }
   assert (B : forall m sigma, rnfs (c m sigma)).
   { intros m sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
     apply (teq_bool_rel _ _ _ _ _ D) in Hx; destruct Hx as (_ & _ & Bx & _ & _).
-    destruct Ax as [(L & _) | (e & N & _)].
-    - destruct (L m) as (m' & L'); exact (rnfs_le _ _ L' (proj1 Bx m' dvar)).
+    destruct Ax as [Ax | (e & N & _)].
+    - destruct (proj1 (cagree_rcof _ _ _ Rc Ax) m) as (m' & L');
+        exact (rnfs_le _ _ L' (proj1 Bx m' dvar)).
     - exact (proj2 (cneu_bool _ _ _ _ _ (proj1 Rc) N) m). }
   split; [exact Rc | split; [exact Rd |]].
   split; [exact (cbool_same _ _ Q B Sd) | split; [exact Sd | exact Q]].

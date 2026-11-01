@@ -280,12 +280,9 @@ Proof.
     - apply creg_shift, creg_app; [apply creg_ren, creg_shift, Rd | exact Ra']. }
   refine (cagree_ext _ _ _ _ _ _ _ _ G0 G0' E Hd0 _).
   destruct Ax as [Ax | (e & N & Nx)].
-  - left. apply rcof_app; [intros m m' Hl; apply (proj1 Rc), Hl
-                          | intros m m' Hl; apply (proj1 Rx), Hl | | | exact Ax].
-    + intros m m' Hl s; eapply rle_trans; [apply (proj1 Ra), Hl |].
-      apply (proj1 (rrel_req _ _ (proj2 Ra m' _ _ (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_id_r s)) (seq_refl _))))).
-    + intros m m' Hl s; eapply rle_trans; [apply (proj1 Ra), Hl |].
-      apply (proj1 (rrel_req _ _ (proj2 Ra m' _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl _))))).
+  - left; refine (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ (comp_eq_app_shift _ _ _ _ _ Rc Ra))) _).
+    apply ccof_app; first [apply ccof_ren, Ax | apply ccof_refl | apply creg_shift, Ra
+                          | apply creg_ren, Rx | apply creg_ren, creg_shift, Rc].
   - right.
     destruct (cneu_head l U _ _ _ _ _ _ (I : lhead (TPi A B) _ _) N) as (A1' & rho1 & delta1 & R1 & G1 & Hh1 & T1 & C1).
     destruct (teq_pi_head _ _ _ _ _ _ _ _ T1 Hh1) as (A1 & B1 & ->).
