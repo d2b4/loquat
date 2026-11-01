@@ -32,12 +32,13 @@
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeShiftLaws,
     CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlue,
     CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanAlign.
 From Loquat.CartesianUniverses Require Import NbeKanExt NbeKanIcomTube NbeKanIcomAlign NbeKanIcomPrem
   NbeSplit NbeLineInstance NbeSubstWk NbeKanFill NbeCperStat NbeShiftLaws NbeUnglueCross ComGlue.

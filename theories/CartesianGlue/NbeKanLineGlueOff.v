@@ -24,12 +24,13 @@
     CartesianGlue.NbeKanIcomAlign, CartesianGlue.ComGlueLaws,
     CartesianGlue.NbeRegular, CartesianGlue.NbeSemPath,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Instances, CartesianInterval.Stages, Stdlib.
+    CartesianInterval.Instances, CartesianInterval.StageDecisions,
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stages.
+From Loquat.CartesianInterval Require Import Decision Stages StageDecisions.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianGlue Require Export NbeKanLineGlue NbeKanGlue.
 From Loquat.CartesianGlue Require Import NbeKanIcomAlign ComGlueLaws NbeRegular NbeSemPath.

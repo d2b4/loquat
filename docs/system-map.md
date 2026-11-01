@@ -737,19 +737,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `sat_call_point` and `sat_call_at`, whose statements mention only
-  C1a's cofibrations, dimensions and decisions (where `∀z.α` holds,
-  `α` holds at every point of the line, and its decision at a stage
-  that reads a point is true), are stated and proved alike in the
-  `NbeKanIcomAlign.v` of C2, C3 and C4 (C4's copies came with
-  (n3d8g5f1)), none of which can import another. Fixing them states
-  them once, beside `decide_call_point` and `decide_call_at`, and
-  leaves C5 nothing to restate. What builds on them: the
-  `NbeKanIcomAlign.v`, `NbeKanAlign.v`, `NbeKanAlignTube.v` and
-  `NbeKanGlue.v` of C2, C3 and C4, and the `NbeKanLineGlueOff.v` of C2
-  and C3. Fix: state them in `CartesianInterval`'s
-  `StageDecisions.v`, delete the three pairs of copies, and import
-  `StageDecisions.v` where a user does not already.
 - `seq_later`, in C4's `NbeKanIcomX.v` (with (n3d8g5e2)), states
   `dcomp_assoc` of `CartesianInterval`'s `Stages.v` word for word, and
   is proved by it. Fixing it leaves one name for one law, before C4's

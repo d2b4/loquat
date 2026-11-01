@@ -6,7 +6,7 @@
     hypotheses that an instance satisfies are decided alike there; and
     a cofibration bound by a dimension is decided true exactly where
     its body is at the generic point, and then at every point of the
-    line, so that at the instances along a line that satisfy
+    line, as it is where the bound cofibration is satisfied, so that at the instances along a line that satisfy
     hypotheses entailing [a ∨ b], [a] holds along the whole line or [b]
     does; and a cofibration shifted past a line holds at the line's
     later stages where it holds at the stage's. The NbE models of C2 to C4 read their stages and lines
@@ -18,7 +18,8 @@
     Instances.v does. Moved from InstanceLaws.v, which held them after
     C2, C2-Plain, C3 and C4 had restated them alike; the laws of a
     cofibration shifted past a line moved from C2's and C3's
-    NbeLineStage.v. The name [sat] is
+    NbeLineStage.v, and [sat_call_point] and [sat_call_at] from the
+    NbeKanIcomAlign.v of C2, C3 and C4. The name [sat] is
     also that of satisfaction in the cube model (Semantics.v), which
     this file qualifies.
 
@@ -140,6 +141,16 @@ Proof.
   rewrite <- H'; f_equal; apply csubst_ext.
   intros [| n]; [reflexivity |]; cbn; unfold dcomp; now rewrite dsubst_id.
 Qed.
+
+(** Where [∀z.α] holds, [α] holds at every point of the line. *)
+Lemma sat_call_point a D x : Semantics.sat D (call a) -> Semantics.sat (dscons x D) a.
+Proof.
+  intros H; apply decide_csubst, decide_call_point, decide_csubst, H.
+Qed.
+
+Lemma sat_call_at a D sigma x : Semantics.sat D (call a) ->
+  decide [] (csubst (dscons x (dcomp sigma D)) a) = true.
+Proof. intros H; apply decide_call_at, decide_csubst, H. Qed.
 
 Lemma decide_call_entails phi a delta :
   (forall sigma x, sat (dscons x (dcomp sigma delta)) phi) -> entails phi a ->

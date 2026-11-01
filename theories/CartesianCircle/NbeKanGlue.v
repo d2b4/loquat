@@ -27,12 +27,13 @@
     CartesianCircle.NbeLineStage, CartesianCircle.NbeSubst,
     CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
     CartesianCircle.NbeSemUnglue, CartesianCircle.ComGlue,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanAlign.
 From Loquat.CartesianCircle Require Import NbeKanExt NbeKanIcomTube NbeKanIcomAlign NbeSplit
   NbeLineInstance NbeLineStage NbeSubst NbePerShift NbePerShiftGlue NbeSemUnglue ComGlue.

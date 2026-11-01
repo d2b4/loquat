@@ -21,12 +21,13 @@
     CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue,
     CartesianCircle.NbeSemUnglue, CartesianCircle.NbeKanFill,
     CartesianCircle.NbeKanSigmaLaws, CartesianCircle.ComGlue,
-    CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanAlignTube.
 From Loquat.CartesianCircle Require Import NbeKanIcom NbeKanIcomTube NbeSplit NbeLineStage
   NbeLineInstance NbeSubst NbePerShiftGlue NbeSemUnglue NbeKanFill NbeKanSigmaLaws ComGlue.

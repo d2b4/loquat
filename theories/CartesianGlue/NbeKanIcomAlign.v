@@ -29,16 +29,6 @@ Import ListNotations.
 
 (** * A Glue line on its cofibration *)
 
-(** Where [∀z.α] holds, [α] holds at every point of the line. *)
-Lemma sat_call_point a D x : Semantics.sat D (call a) -> Semantics.sat (dscons x D) a.
-Proof.
-  intros H; apply decide_csubst, decide_call_point, decide_csubst, H.
-Qed.
-
-Lemma sat_call_at a D sigma x : Semantics.sat D (call a) ->
-  decide [] (csubst (dscons x (dcomp sigma D)) a) = true.
-Proof. intros H; apply decide_call_at, decide_csubst, H. Qed.
-
 (** The premises of composition at two Glue lines whose cofibrations
     hold along them are premises at their [T]. *)
 Lemma ckan_prem_glue_on a T f B a' T' f' B' E E' D r r1 r' r1' c c' t t' b b' :
