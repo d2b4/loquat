@@ -8,7 +8,7 @@
     [rcof_com_el_code]). A derivation at a point of the line moves to
     that abstraction at the point ([teq_el_abs]), through
     NbeElPoints.v's [teq_el_point], a move along [ty_dsubst]
-    ([teq_dsubst_l]) and NbeAbsMove.v's [teq_abs] with NbeAbsSlots.v's
+    ([teq_dsubst_l], with its mirror [teq_dsubst_r]) and NbeAbsMove.v's [teq_abs] with NbeAbsSlots.v's
     [cabs_com_el]; so the abstraction is related to the line's
     decoding at each point, and the two relate the same values
     ([cper_el_abs]).
@@ -40,6 +40,17 @@ Proof.
   intros G GY D.
   exact (proj1 (teq_sim_lvl _ _ _ _ _ _ _ _ D G GY) true _ _ _ _ _ _ G GY
            (cclo_sim_dsubst_r A zeta rho delta) (dclo_refl _ _ _ _)).
+Qed.
+
+(** A derivation whose right side is read at [δ ∘ ζ] holds of the
+    right side substituted by [ζ] and read at [δ]. *)
+Lemma teq_dsubst_r l Y rhoY deltaY A zeta rho delta R : cereg rhoY -> cereg rho ->
+  teq l Y rhoY deltaY A rho (dcomp delta zeta) R ->
+  teq l Y rhoY deltaY (ty_dsubst zeta A) rho delta R.
+Proof.
+  intros GY G D.
+  exact (proj1 (teq_sim_lvl _ _ _ _ _ _ _ _ D GY G) true _ _ _ _ _ _ GY G
+           (dclo_refl _ _ _ _) (cclo_sim_dsubst_r A zeta rho delta)).
 Qed.
 
 (** * The line's derivations at the abstraction *)
