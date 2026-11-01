@@ -19,7 +19,7 @@
     2101.11479v2, Fig. 7 (p. 9), whose normal form of an element of a
     Glue type holds the [unglue]'s normal form at the base.
     CartesianInterval's Faces.v gives the canonical form of a
-    cofibration ([faces_iff]).
+    cofibration ([faces_iff], [faces_agree]).
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.NbeGlue, CartesianInterval.Faces,
@@ -33,29 +33,6 @@ From Loquat.CartesianGlue_Plain Require Export NbeGlue.
 Import ListNotations.
 
 (** * Cofibrations written by their faces *)
-
-Lemma sat_dvar_csubst tau a : Semantics.sat dvar (csubst tau a) <-> Semantics.sat tau a.
-Proof. rewrite Semantics.sat_csubst; apply Semantics.sat_ext; intros n; apply dsubst_id. Qed.
-
-(** A cofibration holds at a later stage when that stage satisfies its
-    instance. *)
-Lemma decide_stage_sat a sigma delta :
-  decide [] (csubst (dcomp sigma delta) a) = true <-> Semantics.sat sigma (csubst delta a).
-Proof.
-  rewrite Semantics.sat_csubst; change (fun n => dsubst sigma (delta n)) with (dcomp sigma delta).
-  rewrite <- sat_dvar_csubst; split; [| apply sat_dvar_decide].
-  intros H; apply (entails_sound _ _ (decide_sound _ _ H)); intros c [].
-Qed.
-
-(** Cofibrations that hold at the same later stages have the same
-    faces, and so are written alike. *)
-Lemma faces_agree a a' delta delta' :
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
-                 = decide [] (csubst (dcomp sigma delta') a')) ->
-  faces (csubst delta a) = faces (csubst delta' a').
-Proof.
-  intros H; apply faces_iff; intros sigma; rewrite <- !decide_stage_sat, H; reflexivity.
-Qed.
 
 Lemma ccanon_agree a a' delta delta' :
   (forall sigma, decide [] (csubst (dcomp sigma delta) a)

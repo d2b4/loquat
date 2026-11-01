@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c4c1), are in
+and may split further; the parts landed, (n1) to (n3d7b3c4c1) and (n3d7b3d1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -250,7 +250,15 @@ fragment, which has no Kan composition and no Glue types.
           on `teq_` and then on the level, with readback stated at
           every derivation from a closure (decision of 2026-11-01 on
           readback at a neutral's domain), after C3's
-          `NbeGlueGlue.v`, `NbeGlueGlueRefl.v` and `NbeReify.v`;
+          `NbeGlueGlue.v`, `NbeGlueGlueRefl.v` and `NbeReify.v`.
+          Split (decision of 2026-11-01 on the split of (n3d7b3d)):
+          - (n3d7b3d1) readback, definedness and type readback at Glue
+            types, decodings and neutral codes (`NbeRbGlue.v`,
+            `NbeRbEl.v`), landed;
+          - (n3d7b3d2) reflection and gluing at Glue types, decodings
+            and neutral codes; gluing reads `cagree`, so it waits on
+            the question under "Open";
+          - (n3d7b3d3) the statements at every derivation;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
 - (n4) Gluing for soundness, which gives normalization: a term judged
@@ -303,7 +311,18 @@ the parts after (n3d1) do not restate C3's files one by one.
   disjunct, by `clause_rcof` and the related computation's clause;
   and the head's former gives the readings at Π, bool, the circle and
   the universes. The next batch on the question starts by testing it
-  on gluing at Σ and `cend`.
+  on gluing at Σ and `cend`. Analysis of 2026-11-01 (later), not tried
+  in Rocq: under C3's agreement at one stage, `cend` needs no third
+  disjunct (the endpoint at the head of the neutral's closure is
+  related by the derivation's endpoint premise, as C3's `end_at`
+  shows); the third disjunct is wanted only for the second projections
+  at Σ. There its closures are the neutral's family at a first
+  projection, at no head; and at Π, applying the third disjunct's
+  relation gives `capp` of the reflection at the closure, which equals
+  a reflection at the codomain only when the closure is at a Π head,
+  while moving a closure to its head keeps the readings at one stage,
+  not the relation of its reflection. So the test should first settle
+  whether "at their heads" can be met at Σ's second projections.
 - From the decision of 2026-11-01 on the split of (n3d7b3c3c):
   reflection at Σ (`crefl_sigma`) asks the relation at the universes
   to respect cofinality (`U_cof`), and reflection at the family under

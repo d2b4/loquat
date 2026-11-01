@@ -112,6 +112,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeNePair.v` | written | C3's `NbeNePair.v` |
 | `CartesianUniverses/NbeRbPi.v` | written | C3's `NbeGluePi.v` |
 | `CartesianUniverses/NbeRbPath.v` | written | C3's `NbeGluePath.v` |
+| `CartesianUniverses/NbeRbGlue.v` | written | C3's `NbeGlueGlue.v` |
+| `CartesianUniverses/NbeRbEl.v` | written | C4's `teq_el_l`, `teq_el_r` and `teq_ne` (`NbePer.v`), and C3's `NbeGlueBool.v`; C3 has no decodings |
 | `CartesianUniverses/NbeRbSigma.v` | written | C3's `NbeNePair.v` and `NbeGlueSigma.v` |
 | `CartesianUniverses/NbeReflectPath.v` | written | C3's `NbeGluePath.v` |
 | `CartesianUniverses/NbeReflectPi.v` | written | C3's `NbeGluePi.v` |

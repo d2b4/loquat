@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3d), the cases at
+  Glue types, decodings and neutral codes and the statements at every
+  derivation ([c4-norm.md](../plans/c4-norm.md)). Options: one batch
+  after the question under the plan's "Open" on what `cagree` asks is
+  settled; or land first what reads neither `cagree` nor gluing.
+  Chosen: three parts, (d1) readback, definedness and type readback at
+  Glue types, decodings and neutral codes (`NbeRbGlue.v`,
+  `NbeRbEl.v`), (d2) reflection and gluing there, (d3) the statements
+  at every derivation, since readback reads only the relations'
+  conjuncts and the derivations' premises, and every answer to the
+  question keeps it. Part (d1) lands with this entry, and with it the
+  three laws of faces at later stages that C2, C2-Plain and C3 each
+  proved (`sat_dvar_csubst`, `decide_stage_sat`, `faces_agree`) move
+  to `CartesianInterval/Faces.v`, so that C4 does not copy them a
+  fourth time. Reversing costs two files. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3c4c), the endpoints
   and reflection and gluing at path types
   ([c4-norm.md](../plans/c4-norm.md)). Options: wait with the whole

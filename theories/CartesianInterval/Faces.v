@@ -5,7 +5,10 @@
     the faces are a canonical form of a cofibration up to entailment, or
     up to the stages that satisfy it. A stage that satisfies the
     cofibration satisfies one of its faces, and factors through that
-    face's unifier.
+    face's unifier. A cofibration's instance at a stage holds at a
+    later stage when that stage satisfies it, so instances that hold at
+    the same later stages have the same faces (stated first in C2's
+    NbeGlueGlue.v, CartesianGlue, for readback at a Glue type).
 
     Source: Written here, for C1b's normalization function
     (CartesianPaths' Evaluation.v), which reads the tube of a stuck
@@ -19,12 +22,13 @@
 
     System: CartesianInterval. Layer: algorithms.
     Dependencies: CartesianInterval.Decision, CartesianInterval.EqnSort,
-    Stdlib.
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool PeanoNat Lia Sorted.
 From Loquat.CartesianInterval Require Export Decision EqnSort.
+From Loquat.CartesianInterval Require Import Stages.
 Import ListNotations.
 
 (** * Faces *)
@@ -256,6 +260,29 @@ Proof.
 Qed.
 
 (** * Faces and later stages *)
+
+Lemma sat_dvar_csubst tau a : sat dvar (csubst tau a) <-> sat tau a.
+Proof. rewrite sat_csubst; apply sat_ext; intros n; apply dsubst_id. Qed.
+
+(** A cofibration holds at a later stage when that stage satisfies its
+    instance. *)
+Lemma decide_stage_sat a sigma delta :
+  decide [] (csubst (dcomp sigma delta) a) = true <-> sat sigma (csubst delta a).
+Proof.
+  rewrite sat_csubst; change (fun n => dsubst sigma (delta n)) with (dcomp sigma delta).
+  rewrite <- sat_dvar_csubst; split; [| apply sat_dvar_decide].
+  intros H; apply (entails_sound _ _ (decide_sound _ _ H)); intros c [].
+Qed.
+
+(** Cofibrations that hold at the same later stages have the same
+    faces. *)
+Lemma faces_agree a a' delta delta' :
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
+                 = decide [] (csubst (dcomp sigma delta') a')) ->
+  faces (csubst delta a) = faces (csubst delta' a').
+Proof.
+  intros H; apply faces_iff; intros sigma; rewrite <- !decide_stage_sat, H; reflexivity.
+Qed.
 
 (** A stage that satisfies a proper equation factors through its
     unifier. *)

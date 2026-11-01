@@ -218,6 +218,13 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-11-01, in C4. A C3 lemma restated for C4 may already be in
+  C4 under its C3 name, in the file of the part that first needed it:
+  `crb_glue_on` and `crb_el` were in `NbeReflectBool.v`. Run
+  `python3 scripts/check_standards.py` (seconds) after writing a file,
+  since it rejects a name declared in two files of one system, and
+  `make verify` reaches it only after the full build; better, run
+  `About` on each name with the rocq-search skill before writing it.
 - 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`
   fails with "Abbreviation is not applied enough": C3's `has_ty` and
   `dshift_ctx` are abbreviations, which `Search` takes only applied.
