@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d2a), are in
+and may split further; the parts landed, (n1) to (n3d2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -26,17 +26,23 @@ fragment, which has no Kan composition and no Glue types.
   elements, as McTT's `per_univ_elem`, so the parts after (n3d1) do
   not restate C3's files one by one. Split:
   - (n3d1) computations (`Computations.v`), landed;
-  - (n3d2) the relations, in two parts: (n3d2a) the relation at the
-    circle (`NbePerS1.v`), landed; (n3d2b) the equality of type
-    closures, indexed by the relation of their computations, with
-    C3's clauses as constructors, the clause at Σ through reflections
-    (decision of 2026-10-31 on the clause at Σ), and the universe by
-    recursion on the level (`NbePer.v`), with examples;
-  - later parts, split once (n3d2) lands, in the order of C3's (d3b)
-    to (d4): the PER laws, regularity, similarity and the cofinal
-    order, reflection and readback, the semantic judgments and their
-    rules, composition and the Kan predicate, and the fundamental
-    lemma.
+  - (n3d2) the relations (`NbePerS1.v`, `NbePer.v`), landed, with
+    C3's clause at Σ stated through reflections (decision of
+    2026-10-31 on the clause at Σ);
+  - (n3d3) the laws of the levels: `uels l j` is `univ_rel (teq j)`
+    below `l`, and `teq` is cumulative;
+  - (n3d4) the PER laws, by induction on `teq_`: the relation of a
+    derivation is determined by its closures up to `releq`, and is
+    symmetric and transitive, with `teq_` itself, after C3's
+    `NbePerLaws.v` and `NbePerLawsGlue.v`;
+  - (n3d5) regularity, extensionality in pointwise equal closures,
+    and the laws under stages and renamings, after C3's `NbePerExt.v`,
+    `NbePerShift.v` and `NbePerRen.v`;
+  - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
+  - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
+    neighbours, which first tests the clause at Σ;
+  - (n3d8) the semantic judgments and their rules, composition and the
+    Kan predicate, and the fundamental lemma, split when (n3d7) lands.
 - (n4) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree,

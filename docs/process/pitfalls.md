@@ -178,6 +178,13 @@ repository also goes into its standards.
   `nf_tm`), which shadow `NfOf.v`'s of the same names (of `nf_of`);
   a gluing file that imports it writes `NfOf.nf_base`.
 
+- 2026-10-31, in C4's `NbePerS1.v` and `NbePer.v`. C4's `Syntax.v`
+  names its codes `cU`, `cbool`, `cs1`, `cpi`, `csigma`, `cpath`,
+  `cglue` and `clift`, which are also the names of C3's completeness
+  predicates `cbool` and `cs1`; C4 restates them as `cboolean` and
+  `s1per`. Before restating a C3 name in C4, grep C4's `Syntax.v`
+  for it.
+
 ## Grep and tooling
 
 - 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`

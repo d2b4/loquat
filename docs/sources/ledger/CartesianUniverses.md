@@ -73,3 +73,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalSimilar.v` | written | C3's `EvalSimilar.v` |
 | `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/NbePerS1.v` | written | C3's `NbePerS1.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem` |
