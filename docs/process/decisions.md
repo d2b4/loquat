@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6c), the Kan
+  predicate with a decoding of a code on either side
+  ([c4-norm.md](../plans/c4-norm.md)). Found when reached: after the
+  decision of 2026-11-01 on the route of (n3d8g6b), a composition at a
+  code is the composition at the decoding's abstraction, so the
+  predicate needs the model's derivations moved from a decoding to its
+  abstraction, which is not a move of environments: the relations of
+  some clauses read the left side's syntax (reflection at the family
+  of a Σ type, the endpoints of a path type). Options: one part; or
+  (n3d8g6c1) the move at a decoding along cofinal code computations,
+  (n3d8g6c2) the move to an abstraction by induction on `teq_`, each
+  clause rebuilt at the abstraction and its relation identified with
+  the original's by `teq_irrel_l` (the right side is the same),
+  (n3d8g6c3) the slots of `vcom_el`'s composition, (n3d8g6c4) the
+  predicate. Chosen the second: (n3d8g6c1) is the case of
+  (n3d8g6c2) at decodings and depends on nothing else new, and the
+  irrelevance route avoids a relation between reflected neutrals at a
+  type and at its abstraction. Reversing costs re-splitting parts not
+  yet landed; it stops being cheap once (n3d8g6c2) lands. Decided
+  under the reversible-decision rule; the owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the route of C4's Norm part (n3d8g6b)
   ([c4-norm.md](../plans/c4-norm.md)), which the decision of
   2026-11-01 on the split of (n3d8g6) left between the law of
