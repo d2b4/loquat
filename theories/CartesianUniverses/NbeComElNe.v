@@ -4,9 +4,11 @@
     not trivial, the readbacks of the composition's base and of its tube
     at the faces of its cofibration are defined, by the premises of the
     Kan predicate ([crb_com_el_base], [crb_com_el_tube]), so that the
-    composition reads the neutral composition of those readbacks
-    ([cnf_com_el_ne]), through [vcom_el] at the neutral (NbeComEl.v's
-    [rcof_com_el_ne]).
+    composition reads, up to the fuel, the reflection of the neutral
+    composition of those readbacks at the decoding at the target
+    ([rcof_com_el_reflect]), through [vcom_el] at the neutral
+    (NbeComEl.v's [rcof_com_el_ne]); part (n3d8g6d3) restated it after
+    [vcom_el]'s reflection.
 
     Source: Written here, after C4's NbeComBool.v, whose stuck
     composition at [bool] reads a normal form once its base and its tube
@@ -34,15 +36,15 @@ Import ListNotations.
 
 (** * The neutral composition at one fuel *)
 
-(** At a neutral code, [vcom_el] reads the neutral composition of the
-    readbacks of its tube at the faces and of its base, when both are
-    defined. *)
+(** At a neutral code, [vcom_el] reflects at the decoding at the target
+    the neutral composition of the readbacks of its tube at the faces
+    and of its base, when both are defined. *)
 Lemma vcom_el_ne n e c rho d r r' a T w :
   vcom_el (S n) (RNf e) c rho d r r' a T w =
   match rsys (faces a) (fun e' => readback n (TEl c) (venv (dup (face_mgu e')) (venv dshift rho))
                                    (dcomp (dup (face_mgu e')) (dup d)) (vshift (dup (face_mgu e')) T)),
         readback n (TEl c) rho (dscons r d) w with
-  | Some Ts, Some b => RNf (com (TEl (unlift e)) r r' (disj (faces a)) Ts b)
+  | Some Ts, Some b => reflect n (TEl c) rho (dscons r' d) (com (TEl (unlift e)) r r' (disj (faces a)) Ts b)
   | _, _ => RBot
   end.
 Proof. reflexivity. Qed.
@@ -58,14 +60,6 @@ Proof.
   exists x; exact H1.
 Qed.
 
-(** A monotone reading that computes cofinally with one reading a
-    normal form from some fuel on reads it too. *)
-Lemma evnf_rcof f g x : (forall m m', m <= m' -> rle (f m) (f m')) -> rcof f g -> evnf g x -> evnf f x.
-Proof.
-  intros Mf (_ & Hgf) (m0 & Hg); destruct (Hgf m0) as (m1 & H1); exists m1; intros m' Hm'.
-  exact (rnfo_le _ _ _ (Mf _ _ Hm') (rnfo_le _ _ _ H1 (Hg m0 (le_n _)))).
-Qed.
-
 (** * At a stage where the code line reads a neutral code *)
 
 Section ElNe.
@@ -79,45 +73,63 @@ Let F := faces (csubst d a).
 Hypothesis (G : cereg rho).
 
 (** Where the base and the tube on each face read back, [vcom_el] at a
-    neutral reads, from some fuel on, the neutral composition of those
-    readbacks. *)
-Lemma nf_com_el_ne e xb (f : eqn -> tm) :
+    neutral reads, up to the fuel, the reflection at the decoding at the
+    target of the neutral composition of those readbacks. *)
+Lemma rcof_vcom_el_ne e xb (f : eqn -> tm) :
   crb (TEl c) (cenv_shift sigma rho) (dscons (dsubst d r) d) (comp_shift sigma (ceval b rho delta)) xb ->
   (forall e', In e' F -> crb (TEl c) (cenv_shift (dup (face_mgu e')) E) (dcomp (dup (face_mgu e')) (dup d))
                           (comp_shift (dup (face_mgu e')) (ceval t E (dup d))) (f e')) ->
   exists Ts, rsys F (fun e' => Some (f e')) = Some Ts /\
-    evnf (fun m => vcom_el m (RNf e) c (venv sigma (cat rho m)) d (dsubst d r) (dsubst d r')
+    rcof (fun m => vcom_el m (RNf e) c (venv sigma (cat rho m)) d (dsubst d r) (dsubst d r')
       (csubst d a) (ceval t E (dup d) m) (comp_shift sigma (ceval b rho delta) m))
-      (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj F) Ts xb).
+      (fun m => reflect m (TEl c) (cat (cenv_shift sigma rho) m) (dscons (dsubst d r') d)
+         (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj F) Ts xb)).
 Proof.
   intros (mb & Hb) Ht.
   destruct (rsys_defined F (fun e' => Some (f e'))) as (Ts & HTs); [intros; discriminate |].
   exists Ts; split; [exact HTs |].
   assert (GE : cereg E) by (apply cereg_shift, cereg_shift, G).
+  assert (Gt : creg (ceval t E (dup d))) by exact (creg_eval t E (dup d) GE).
+  assert (Gb : creg (comp_shift sigma (ceval b rho delta))) by exact (creg_shift sigma _ (creg_eval b rho delta G)).
   destruct (ev_forall F (fun e' m => readback m (TEl c) (cat (cenv_shift (dup (face_mgu e')) E) m)
     (dcomp (dup (face_mgu e')) (dup d)) (comp_shift (dup (face_mgu e')) (ceval t E (dup d)) m) = Some (f e')))
     as (mt & Hmt).
   { intros e' He'; destruct (Ht e' He') as (m1 & H1); exists m1; intros m' Hm'.
     pose proof (cereg_shift (dup (face_mgu e')) _ GE) as GE'.
-    pose proof (creg_shift (dup (face_mgu e')) _ (creg_eval t E (dup d) GE)) as Gt.
-    exact (crb_up _ _ _ _ _ _ _ (fun k => proj1 (GE' k)) (proj1 Gt) Hm' H1). }
-  exists (S (Nat.max mb mt)); intros [| n] Hn; [lia |].
-  rewrite vcom_el_ne; fold F.
-  assert (Gt : creg (ceval t E (dup d))) by exact (creg_eval t E (dup d) GE).
-  rewrite (rsys_ext F _ (fun e' => Some (f e'))), HTs.
-  2:{ intros e' He'; refine (readback_le n n _ _ _ _ _ _ _ _ (le_n n) _ (seq_refl _) _
-        (Hmt n ltac:(lia) e' He')).
-      - intros k; apply vle_shift, vle_shift, vle_shift, (proj1 (G k)); lia.
-      - apply vle_shift, (proj1 Gt); lia. }
-  assert (Hb' : readback n (TEl c) (cat (cenv_shift sigma rho) n) (dscons (dsubst d r) d)
-                  (comp_shift sigma (ceval b rho delta) n) = Some xb).
-  { pose proof (creg_shift sigma _ (creg_eval b rho delta G)) as Gb.
-    exact (crb_up _ _ _ _ _ _ _ (fun k => proj1 (cereg_shift sigma _ G k)) (proj1 Gb) (Nat.max_lub_l _ _ _ (le_S_n _ _ Hn)) Hb). }
-  assert (Le : env_le (cat (cenv_shift sigma rho) n) (venv sigma (cat rho (S n))))
-    by (intros k; apply vle_shift, (proj1 (G k)); lia).
-  assert (Lv : vle (comp_shift sigma (ceval b rho delta) n) (comp_shift sigma (ceval b rho delta) (S n)))
-    by (apply vle_shift, (proj1 (creg_eval b rho delta G)); lia).
-  rewrite (readback_le n n _ _ _ _ _ _ _ _ (le_n n) Le (seq_refl _) Lv Hb'); reflexivity.
+    pose proof (creg_shift (dup (face_mgu e')) _ Gt) as Gt'.
+    exact (crb_up _ _ _ _ _ _ _ (fun k => proj1 (GE' k)) (proj1 Gt') Hm' H1). }
+  set (M := Nat.max mb mt).
+  (* From [M] on, [vcom_el] reflects the neutral composition. *)
+  assert (HK : forall n, M <= n ->
+    vcom_el (S n) (RNf e) c (venv sigma (cat rho (S n))) d (dsubst d r) (dsubst d r')
+      (csubst d a) (ceval t E (dup d) (S n)) (comp_shift sigma (ceval b rho delta) (S n)) =
+    reflect n (TEl c) (venv sigma (cat rho (S n))) (dscons (dsubst d r') d)
+      (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj F) Ts xb)).
+  { intros n Hn; rewrite vcom_el_ne; fold F.
+    rewrite (rsys_ext F _ (fun e' => Some (f e'))), HTs.
+    2:{ intros e' He'; refine (readback_le n n _ _ _ _ _ _ _ _ (le_n n) _ (seq_refl _) _
+          (Hmt n ltac:(unfold M in Hn; lia) e' He')).
+        - intros k; apply vle_shift, vle_shift, vle_shift, (proj1 (G k)); lia.
+        - apply vle_shift, (proj1 Gt); lia. }
+    assert (Hb' : readback n (TEl c) (cat (cenv_shift sigma rho) n) (dscons (dsubst d r) d)
+                    (comp_shift sigma (ceval b rho delta) n) = Some xb).
+    { exact (crb_up _ _ _ _ _ _ _ (fun k => proj1 (cereg_shift sigma _ G k)) (proj1 Gb)
+        (Nat.max_lub_l _ _ _ Hn) Hb). }
+    assert (Le : env_le (cat (cenv_shift sigma rho) n) (venv sigma (cat rho (S n))))
+      by (intros k; apply vle_shift, (proj1 (G k)); lia).
+    rewrite (readback_le n n _ _ _ _ _ _ _ _ (le_n n) Le (seq_refl _) (proj1 Gb n (S n) ltac:(lia)) Hb').
+    reflexivity. }
+  assert (Le : forall m m', m <= m' -> env_le (venv sigma (cat rho m)) (venv sigma (cat rho m')))
+    by (intros m m' Hm k; apply vle_shift, (proj1 (G k)); exact Hm).
+  split.
+  - intros m; exists (S (m + M)).
+    assert (Hm : m <= S (m + M)) by lia.
+    refine (rle_trans _ _ _ (vcom_el_le m (S (m + M)) _ _ c _ _ _ _ _ _ _ _ _ _ _ Hm
+      (rle_refl _) (Le _ _ Hm) (seq_refl _) (proj1 Gt _ _ Hm) (proj1 Gb _ _ Hm)) _).
+    rewrite (HK (m + M) ltac:(lia)).
+    exact (reflect_le (m + M) (S (m + M)) _ _ _ _ _ _ ltac:(lia) (env_le_refl _) (seq_refl _)).
+  - intros m; exists (S (m + M)); rewrite (HK (m + M) ltac:(lia)).
+    exact (reflect_le m (m + M) _ _ _ _ _ _ ltac:(lia) (Le m (S (m + M)) ltac:(lia)) (seq_refl _)).
 Qed.
 
 Variables (l : nat) (A' : ty) (rho' : cenv) (r1 r1' : dim) (a' : cof) (t' b' : tm).
@@ -163,18 +175,20 @@ Proof.
 Qed.
 
 (** Off the cofibration, along a direction not trivial, where the code
-    line reads a neutral code, the composition reads the neutral
+    line reads a neutral code, the composition reads, up to the fuel,
+    the reflection at the decoding at the target of the neutral
     composition of the readbacks of its tube on the faces and of its
     base. *)
-Theorem cnf_com_el_ne e : dim_eqb (dsubst d r) (dsubst d r') = false -> decide [] (csubst d a) = false ->
+Theorem rcof_com_el_reflect e : dim_eqb (dsubst d r) (dsubst d r') = false -> decide [] (csubst d a) = false ->
   ccne (ceval c E (dup d)) dvar e ->
   exists xb (f : eqn -> tm) Ts,
     crb (TEl c) (cenv_shift sigma rho) (dscons (dsubst d r) d) (comp_shift sigma (ceval b rho delta)) xb /\
     (forall e', In e' F -> crb (TEl c) (cenv_shift (dup (face_mgu e')) E) (dcomp (dup (face_mgu e')) (dup d))
                             (comp_shift (dup (face_mgu e')) (ceval t E (dup d))) (f e')) /\
     rsys F (fun e' => Some (f e')) = Some Ts /\
-    cnf (ceval (com (TEl c) r r' a t b) rho delta) sigma
-      (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj F) Ts xb).
+    rcof (fun m => ceval (com (TEl c) r r' a t b) rho delta m sigma)
+      (fun m => reflect m (TEl c) (cat (cenv_shift sigma rho) m) (dscons (dsubst d r') d)
+         (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj F) Ts xb)).
 Proof.
   intros Hr Ha He.
   assert (GE : cereg E) by (apply cereg_shift, cereg_shift, G).
@@ -190,10 +204,9 @@ Proof.
   assert (Hf : forall e', In e' F -> crb (TEl c) (cenv_shift (dup (face_mgu e')) E)
     (dcomp (dup (face_mgu e')) (dup d)) (comp_shift (dup (face_mgu e')) (ceval t E (dup d))) (f e')).
   { intros e' He'; destruct (HM M (le_n _) e' He') as (x & Hx); exists M; unfold f; rewrite Hx; exact Hx. }
-  destruct (nf_com_el_ne e xb f Hb Hf) as (Ts & HTs & HN).
+  destruct (rcof_vcom_el_ne e xb f Hb Hf) as (Ts & HTs & HN).
   exists xb, f, Ts; split; [exact Hb |]; split; [exact Hf |]; split; [exact HTs |].
-  refine (evnf_rcof _ _ _ _ (rcof_com_el_ne c r r' a t b rho delta sigma G e Hr Ha He) HN).
-  intros m m' Hm; exact (proj1 (creg_eval _ _ _ G) _ _ Hm sigma).
+  exact (rcof_trans _ _ _ (rcof_com_el_ne c r r' a t b rho delta sigma G e Hr Ha He) HN).
 Qed.
 
 End ElNe.

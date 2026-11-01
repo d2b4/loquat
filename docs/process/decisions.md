@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on `vcom_el`'s case at a neutral code (`Evaluation.v`), and
+  the parts of C4's Norm part (n3d8g6d) not yet landed
+  ([c4-norm.md](../plans/c4-norm.md)). Found when planning (n3d8g6d3):
+  the code line is read at the generic point of the direction, but at
+  the target `r'` it can read a code (a neutral path of codes reads its
+  endpoint there, `vpapp`), and `vcom_el` returns the neutral
+  composition as a bare `RNf` whatever the target decodes to. At the
+  decoding of a code of Π types, readback then gives `lam abort`
+  (`vapp` of a bare normal form is `RNf abort`), not a normal form of
+  the composition, so gluing (n4) could not hold there; `vif` and
+  `vs1ind` reflect their neutrals at their motives' instances.
+  Options: keep the bare normal form, which the completeness model's
+  relations accept but gluing would not; or reflect the neutral
+  composition at `TEl c` at the target (`reflect n (TEl c) rho
+  (dscons r' d) (com ...)`), as `vif` does. Chosen the second: it is
+  what soundness needs, and it fits `cagree`'s neutral disjunct
+  (`cneu`), which compares reflections at the closures. The parts not
+  yet landed are re-split: (n3d8g6d3) the reflection in `vcom_el`, the
+  evaluator's laws re-proved (statements unchanged) and `NbeComElNe.v`
+  restated; (n3d8g6d4) a right side related along the line to `TEl c`
+  reads, at such a stage, the reflection of the same neutral
+  composition at its own target, by induction on the line's derivation,
+  split when reached; (n3d8g6d5) `ckan_at_el_l`'s hypothesis discharged
+  through `cneu`. Reversing costs restoring the bare normal form and
+  the proofs of (n3d8g6d3); it stops being cheap once (n3d8g6d4) lands.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6d), the stages where
   the code line of a composition at `TEl c` reads a neutral code
   ([c4-norm.md](../plans/c4-norm.md)), which `ckan_at_el_l`

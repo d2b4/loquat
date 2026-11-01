@@ -39,7 +39,8 @@
       the code's environment, values a variable as a path ([vtube]),
       applied to the line's variable;
       at a neutral code, it is a neutral composition, as Reduction.v
-      leaves it (NormalForms.v's [ne] at [com (TEl e)]).
+      leaves it (NormalForms.v's [ne] at [com (TEl e)]), reflected at
+      the decoding at the target, where the code line may read a code.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Domain, CartesianUniverses.Abstraction,
@@ -196,7 +197,9 @@ Fixpoint eval (n : nat) (t : tm) (rho : nat -> val) (delta : stage) {struct n} :
     value its slots as the paths [vtube] of their values; the tube and
     the base are variables valued by the tube, as a path, and the
     base. At a neutral code, a neutral composition, with
-    its tube read at the faces of [a] and its base at [r]. *)
+    its tube read at the faces of [a] and its base at [r], reflected at
+    the decoding at [r'], which may be a code's, as [vif] reflects at
+    its motive. *)
 with vcom_el (n : nat) (ca : rd) (c : tm) (rho : nat -> val) (d : stage) (r r' : dim)
   (a : cof) (T w : val) {struct n} : rd :=
   match n with
@@ -214,7 +217,7 @@ with vcom_el (n : nat) (ca : rd) (c : tm) (rho : nat -> val) (d : stage) (r r' :
                                    (dcomp (dup (face_mgu e')) (dup d))
                                    (vshift (dup (face_mgu e')) T)),
                 readback n (TEl c) rho (dscons r d) w with
-          | Some Ts, Some b => RNf (com (TEl (unlift e)) r r' (disj F) Ts b)
+          | Some Ts, Some b => reflect n (TEl c) rho (dscons r' d) (com (TEl (unlift e)) r r' (disj F) Ts b)
           | _, _ => RBot
           end
       | RBot => RBot

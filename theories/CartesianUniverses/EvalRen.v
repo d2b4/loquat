@@ -186,8 +186,9 @@ Proof.
            [apply env_req_venv, env_req_venv, Hr
            | apply dcomp_seq; [apply seq_refl | exact (dup_ext _ _ Hd)] | intros s; apply HT]].
       rewrite rsys_ren.
-      destruct (rsys _ _), (readback n (TEl c) rho _ w); simpl; try apply req_refl.
-      rewrite unlift_ren; apply req_refl.
+      destruct (rsys _ _) as [Ts |], (readback n (TEl c) rho _ w) as [b0 |]; simpl; try apply req_refl.
+      rewrite unlift_ren.
+      exact (Hre xi (TEl c) _ _ _ _ (com (TEl (unlift e)) r r' (disj (faces a)) Ts b0) Hr (dscons_seq _ _ _ Hd)).
     + destruct (req_code_inv _ _ _ _ Hca) as (rho0' & d0' & E & Hr0 & Hd0); rewrite E.
       rewrite (ty_dsubst_ext A _ _ Hd0).
       refine (Hev _ xi _ _ _ _ _ (seq_refl _) dvar).

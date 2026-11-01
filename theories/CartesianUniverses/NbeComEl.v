@@ -8,8 +8,8 @@
     code's environment and read as paths along the line (Evaluation.v's
     [vcom_el], Abstraction.v's [ty_abs]); where it reads a neutral
     code, [vcom_el] at that neutral, the neutral composition of the
-    readbacks of its tube and base ([rcof_com_el_ne], part
-    (n3d8g6d1)). The Kan predicate at [TEl] (part (n3d8g6) of C4's
+    readbacks of its tube and base, reflected at the decoding at the
+    target ([rcof_com_el_ne], part (n3d8g6d1)). The Kan predicate at [TEl] (part (n3d8g6) of C4's
     Norm) reads its compositions through these.
 
     Source: Written here, after C4's NbeSplit.v ([rcof_branch]) and
@@ -201,7 +201,7 @@ Qed.
     the code line reads a neutral code at the identity stage, the
     composition reads, up to the fuel, [vcom_el] at that neutral: the
     neutral composition of the readbacks of its tube at the faces and
-    of its base. *)
+    of its base, reflected at the decoding at the target. *)
 Lemma rcof_com_el_ne e : dim_eqb (dsubst d r) (dsubst d r') = false ->
   decide [] (csubst d a) = false -> ccne cl dvar e ->
   rcof L (fun m => vcom_el m (RNf e) c (venv sigma (cat rho m)) d (dsubst d r) (dsubst d r')

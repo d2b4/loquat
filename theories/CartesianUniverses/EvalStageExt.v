@@ -144,7 +144,8 @@ Proof.
            [apply erel_venv; [apply erel_venv; [exact Hr | apply seq_refl] | apply seq_refl]
            | apply dcomp_seq; [apply seq_refl | exact (dup_ext _ _ Hd)]
            | apply vrel_shift; [exact HT | apply seq_refl]]].
-      destruct (rsys _ _), (readback n (TEl c) rho' (dscons r d') w'); reflexivity.
+      destruct (rsys _ _), (readback n (TEl c) rho' (dscons r d') w'); try reflexivity.
+      apply Hre; [exact Hr | exact (dscons_seq _ _ _ Hd)].
     + destruct Hca as (<- & Hd0 & Hr0).
       rewrite (ty_dsubst_ext t _ _ Hd0).
       apply Hev; [| apply seq_refl | apply seq_refl].

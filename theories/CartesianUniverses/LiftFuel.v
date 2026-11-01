@@ -207,7 +207,7 @@ Proof.
       erewrite (rsys_le _ _ _ _ (fun e' y => Hrb _ _ _ _ _ _ _ y
         (env_lle_venv _ _ _ (env_lle_venv _ _ _ Hr))
         (dcomp_seq _ _ _ _ (seq_refl _) (dup_ext _ _ Hd)) (vlle_shift _ _ _ HT)) E0).
-      rlle_ok.
+      apply Hre; [exact Hr | exact (dscons_seq _ _ _ Hd)].
     + destruct ca'; try contradiction; rlle_ok.
     + destruct ca'; try contradiction; rlle_ok.
     + destruct ca'; try contradiction; rlle_ok.

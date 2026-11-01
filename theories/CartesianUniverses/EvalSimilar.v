@@ -181,7 +181,9 @@ Proof.
       rewrite (rsys_ext _ _
         (fun e' => readback n (TEl c) (venv (dup (face_mgu e')) (venv dshift rho'))
                      (dcomp (dup (face_mgu e')) (dup d')) (vshift (dup (face_mgu e')) T')));
-        [apply rsim_refl |].
+        [destruct (rsys _ _) as [Ts |], (readback n (TEl c) rho' (dscons r d') w') as [b0 |];
+           try apply rsim_refl;
+         exact (Hre (TEl c) xi (dup tau) _ _ _ _ _ Hr (seq_sim_cons r' _ _ _ Hd)) |].
       intros e' _.
       pose proof (Hrb (TEl c) xi (dup tau) _ _ _ _ _ _
                     (env_sim_venv _ (dup (face_mgu e')) _ _ (env_sim_venv _ dshift _ _ Hr))
