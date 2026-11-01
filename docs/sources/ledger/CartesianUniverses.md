@@ -149,3 +149,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemSigma.v` | written | C3's `NbeSemSigma.v`, the rules of pairs, projections, their computation rules and η |
 | `CartesianUniverses/NbeSemDsubst.v` | written | C3's `NbeSemPath.v`, its first sections: the relations at equal environments and stages and at a type substituted in its dimensions, and related substitutions along a substitution of dimensions |
 | `CartesianUniverses/NbeSemPath.v` | written | C3's `NbeSemPath.v`, formation of path types, application at a dimension and the endpoints, with the relation at a path type read from any derivation |
+| `CartesianUniverses/NbePlam.v` | written | C3's `NbePlam.v`, path abstractions applied at a dimension, paths from their lines and η-expansions |
+| `CartesianUniverses/NbeSemPathLam.v` | written | C3's `NbeSemPathLam.v`, the rules of path abstraction, its congruence, path β and path η |
