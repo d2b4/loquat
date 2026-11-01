@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8d2), the rules of Π
+  and Σ terms ([c4-norm.md](../plans/c4-norm.md)). C3's counterpart
+  is `NbeSemPi.v` and `NbeSemSigma.v`, which import `NbeBeta.v` and
+  `NbeSemMotive.v`, none of them yet in C4. Options: one part; or
+  three, (n3d8d2a) evaluated applications and β (`NbeBeta.v`) with
+  the family at a term (`NbeSemMotive.v`'s motive lemmas), (n3d8d2b)
+  Π terms, (n3d8d2c) Σ terms. Chosen: three, since the rules at Π and
+  Σ need the relation at a Π or Σ type read from any derivation of it,
+  which C4 states through `teq_pi` and `teq_sigma` rather than as
+  C3's clauses of `cper`, and each part is then one file or two. The
+  rest of C3's `NbeSemMotive.v` (constants of `bool`, a shifted
+  stage) waits for (n3d8d5), which uses it. Reversing costs merging
+  parts; it stays cheap. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8d), the rules of
   formation, `bool`, the circle, Π, Σ, paths, `if` and splits
   ([c4-norm.md](../plans/c4-norm.md)). C3's counterpart spans about

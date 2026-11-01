@@ -142,3 +142,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemComplete.v` | written | C3's `NbeSemJudg.v`, the environment of a context and completeness from semantic equality |
 | `CartesianUniverses/NbePerLeft.v` | written | C4's relations indexed by their elements' relation (`NbePer.v`); `NbeRbPi.v`'s `creflect_rel` at every level |
 | `CartesianUniverses/NbeSemForm.v` | written | C3's `NbeSemForm.v`, the rules of `bool`, Π and Σ formation, context conversion and absurd and split hypotheses |
+| `CartesianUniverses/NbeBeta.v` | written | C3's `NbeBeta.v`, evaluated applications and β up to cofinality |
+| `CartesianUniverses/NbeSemMotive.v` | written | C3's `NbeSemMotive.v`, related substitutions weakened and lifted on one side and the family at a term, at its judgment's level |
