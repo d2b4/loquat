@@ -6,16 +6,19 @@
     the composition at the abstraction of the code's decoding, whose
     slots are valued by the decoding's term parts, evaluated under the
     code's environment and read as paths along the line (Evaluation.v's
-    [vcom_el], Abstraction.v's [ty_abs]). The
-    Kan predicate at [TEl] (part (n3d8g6) of C4's Norm) reads its
-    compositions through these.
+    [vcom_el], Abstraction.v's [ty_abs]); where it reads a neutral
+    code, [vcom_el] at that neutral, the neutral composition of the
+    readbacks of its tube and base ([rcof_com_el_ne], part
+    (n3d8g6d1)). The Kan predicate at [TEl] (part (n3d8g6) of C4's
+    Norm) reads its compositions through these.
 
     Source: Written here, after C4's NbeSplit.v ([rcof_branch]) and
     NbeKan.v ([ccof_com_glue_on]), which read a composition by the
     branch its evaluation takes at one fuel less; C3 has no universes.
     The readings move along the fuel by Fuel.v's [fuel_mono], and a
     reading at or below a code is a code with the same decoding
-    ([rle_code_r], [rle_code_l]).
+    ([rle_code_r], [rle_code_l]), and one above a normal form is that
+    normal form ([rnf_le_inv]).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbeBeta,
@@ -61,6 +64,10 @@ Proof.
   destruct x; cbn; intros H; first [left; reflexivity | contradiction | discriminate H |
     right; destruct H as (-> & Hd & He); exists r, s; auto].
 Qed.
+
+(** The only reading above a normal form is that normal form. *)
+Lemma rnf_le_inv e x : rle (RNf e) x -> x = RNf e.
+Proof. destruct x; cbn; intros H; try contradiction; try exact H. Qed.
 
 (** The value that reads [RBot] everywhere is below every value. *)
 Lemma vle_vbot v : vle vbot v.
@@ -188,6 +195,43 @@ Proof.
       rewrite EX in HY.
       destruct (rle_code_l _ _ _ _ HY) as [EY | (rhoY & deY & EY & _ & HeY)]; rewrite EY;
         [apply vle_vbot | exact (HeY i)].
+Qed.
+
+(** Off the cofibration and along a direction not trivial there, where
+    the code line reads a neutral code at the identity stage, the
+    composition reads, up to the fuel, [vcom_el] at that neutral: the
+    neutral composition of the readbacks of its tube at the faces and
+    of its base. *)
+Lemma rcof_com_el_ne e : dim_eqb (dsubst d r) (dsubst d r') = false ->
+  decide [] (csubst d a) = false -> ccne cl dvar e ->
+  rcof L (fun m => vcom_el m (RNf e) c (venv sigma (cat rho m)) d (dsubst d r) (dsubst d r')
+    (csubst d a) (ceval t E (dup d) m) (comp_shift sigma (ceval b rho delta) m)).
+Proof.
+  intros Hr Ha (m0 & Hc); unfold L; split.
+  - intros [| n]; [exists 0; exact I |].
+    exists (S n + m0); unfold ceval at 1; rewrite eval_com_el; cbv zeta; fold d; rewrite Hr, Ha.
+    assert (HM : cl (S n + m0) dvar = RNf e).
+    { apply rnf_le_inv; rewrite <- Hc; apply (proj1 (fuel_mono m0 (S n + m0) ltac:(lia)));
+        [apply cat_le; [apply cereg_shift, cereg_shift, G | lia] | apply seq_refl]. }
+    apply (proj1 (proj2 (fuel_mono n (S n + m0) ltac:(lia)))).
+    + rewrite <- HM; exact (cl_le n (S n) (S n + m0) ltac:(lia) ltac:(lia)).
+    + exact (env_le_venv sigma _ _ (cat_le rho (S n) (S n + m0) G ltac:(lia))).
+    + apply seq_refl.
+    + apply (proj1 (fuel_mono n (S n + m0) ltac:(lia))); [| apply seq_refl].
+      exact (env_le_venv dshift _ _ (env_le_venv sigma _ _ (cat_le rho (S n) (S n + m0) G ltac:(lia)))).
+    + unfold comp_shift; apply vle_shift; unfold ceval.
+      apply (proj1 (fuel_mono n (S n + m0) ltac:(lia))); [apply cat_le; [exact G | lia] | apply seq_refl].
+  - intros m; exists (S (m + m0)); unfold ceval at 3; rewrite eval_com_el; cbv zeta; fold d; rewrite Hr, Ha.
+    assert (HX : eval (m + m0) c (venv dshift (venv sigma (cat rho (S (m + m0))))) (dup d) dvar = RNf e).
+    { apply rnf_le_inv; rewrite <- Hc; exact (cl_le' m0 (m + m0) (S (m + m0)) ltac:(lia) ltac:(lia)). }
+    rewrite HX; apply (proj1 (proj2 (fuel_mono m (m + m0) ltac:(lia)))).
+    + cbn; reflexivity.
+    + exact (env_le_venv sigma _ _ (cat_le rho m (S (m + m0)) G ltac:(lia))).
+    + apply seq_refl.
+    + apply (proj1 (fuel_mono m (m + m0) ltac:(lia))); [| apply seq_refl].
+      exact (env_le_venv dshift _ _ (env_le_venv sigma _ _ (cat_le rho m (S (m + m0)) G ltac:(lia)))).
+    + unfold comp_shift; apply vle_shift; unfold ceval.
+      apply (proj1 (fuel_mono m (m + m0) ltac:(lia))); [apply cat_le; [exact G | lia] | apply seq_refl].
 Qed.
 
 End El.

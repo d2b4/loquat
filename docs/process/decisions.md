@@ -19,6 +19,32 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6d), the stages where
+  the code line of a composition at `TEl c` reads a neutral code
+  ([c4-norm.md](../plans/c4-norm.md)), which `ckan_at_el_l`
+  (`NbeKanElLeft.v`) takes as a hypothesis. Found when reached: there
+  the composition reads `vcom_el`'s neutral composition, a normal form
+  `com (TEl (unlift e)) r r' (disj (faces a)) Ts b` of the readbacks
+  of its tube at the faces and of its base; the relation at a neutral
+  decoding asks equal normal forms, so the right side's composition
+  must read the same one, and `FacesCanon.v`'s `faces_iff` makes the
+  faces of the two sides' agreeing cofibrations equal. Options: one
+  part; or (n3d8g6d1) the reading of the composition at such a stage,
+  up to the fuel, as `vcom_el` at the neutral, (n3d8g6d2) its tube's
+  and base's readbacks defined there, so that it reads a normal form,
+  (n3d8g6d3) a right side related along the line to `TEl c` reading
+  the same normal form there, by induction on the line's derivation,
+  and (n3d8g6d4) the hypothesis discharged, with the right side's
+  composition, related to itself by `rr_kan`, as the computation it
+  agrees with. Chosen the second: each part is of one kind (fuel,
+  readback, inversion, assembly), and (n3d8g6d3) is the one whose
+  failure would change the route, so it is split further when
+  reached. Reversing costs re-splitting parts not yet landed; it stops
+  being cheap once (n3d8g6d2) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6c4d), the Kan
   predicate with a decoding of a code on the left
   ([c4-norm.md](../plans/c4-norm.md)). Found when reached: assembling
