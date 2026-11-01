@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4b), are in
+and may split further; the parts landed, (n1) to (n3d4c), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -40,9 +40,10 @@ fragment, which has no Kan composition and no Glue types.
       at Σ) and unfolding (`NbePerUnfold.v`), landed: inversion at an
       unfolded left closure, and a right closure folded back into a
       Glue type on its cofibration or a decoding at any left closure;
-    - (n3d4c) symmetry of `teq_`, with the converse relation, and the
-      PER laws of its relations, proved together, given that the
-      relations at the universes below the level are PERs;
+    - (n3d4c) symmetry (`NbeS1Laws.v`, `NbePerSym.v`), landed: a
+      derivation swaps into one with the same relation, which is a
+      PER, proved together, given that the relations at the
+      universes below the level are regular PERs;
     - (n3d4d) transitivity of `teq_`;
     - (n3d4e) the laws of `teq` at every level, by induction on the
       level, with `uels`'s;
