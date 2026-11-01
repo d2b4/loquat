@@ -737,4 +737,26 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- `NbeComEl.v` in C4 has 254 lines, over the guideline of 250
+  (`docs/standards/`), since the coherence fix `ed5c142` added
+  `abs_env` and `cereg_abs_env` to it; `scripts/check_standards.py`
+  warns on it. It splits by subject: its section "Readings above and
+  below a code" (`rle_code_r`, `rle_code_l`, `rnf_le_inv`,
+  `vle_vbot`) is about the order on readings, not about composition at
+  a decoding. Fixing it keeps the file within the guideline before
+  (n3d8g7) adds to the files that import it. What builds on it:
+  `NbeComEl.v` and the files that import it (`NbeElAbs.v`,
+  `NbeElPrem.v`, `NbeAbsSlots.v`, `NbeSlotCof.v` and later ones). Fix:
+  move that section into its own file, which `NbeComEl.v` exports, and
+  give the new file a header and a ledger row.
+- `csim_ren_cons`, a term renamed past a consed environment read as
+  the term under the environment, is stated four times in each of C2
+  (`CartesianGlue/`), C3 (`CartesianCircle/`) and C4
+  (`CartesianUniverses/`): as a lemma in `NbeFiberEq.v`, and as the
+  local `assert (Sren : ...)` in `NbeKanFiber.v`'s `hfiber_fam`,
+  `NbeKanWglue.v` and `NbeKanIcomFib.v`. Fixing it states it once per
+  system, before C4's (n3d8g7a2) to (n3d8g7a4) restate C3's files that
+  use it. What builds on it: the four files of each system. Fix: state
+  `csim_ren_cons` in each system's `NbeKanFiber.v`, the lowest of the
+  four in the imports, and replace the three asserts and the lemma in
+  `NbeFiberEq.v` by it, checking each file's imports reach it.
