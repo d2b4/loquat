@@ -145,3 +145,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeBeta.v` | written | C3's `NbeBeta.v`, evaluated applications and β up to cofinality |
 | `CartesianUniverses/NbeSemMotive.v` | written | C3's `NbeSemMotive.v`, related substitutions weakened and lifted on one side and the family at a term, at its judgment's level |
 | `CartesianUniverses/NbeSemPi.v` | written | C3's `NbeSemPi.v`, the rules of λ, application, β and η, with the relation at Π read from any derivation |
+| `CartesianUniverses/NbeSemSigmaRel.v` | written | C3's `NbeSemSigma.v`, projections of evaluated terms and pairs, with the relation at Σ read from any derivation |
+| `CartesianUniverses/NbeSemSigma.v` | written | C3's `NbeSemSigma.v`, the rules of pairs, projections, their computation rules and η |

@@ -8,7 +8,8 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
-(n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) and (n3d8d2b) are in
+(n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
+(n3d8d2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -369,7 +370,9 @@ fragment, which has no Kan composition and no Glue types.
           `NbeSemMotive.v` (`NbeBeta.v`, `NbeSemMotive.v`), landed;
         - (n3d8d2b) the rules of Π terms, with the relation at a Π
           type read from any derivation of it (`NbeSemPi.v`), landed;
-        - (n3d8d2c) the rules of Σ terms, likewise at Σ;
+        - (n3d8d2c) the rules of Σ terms, likewise at Σ
+          (`NbeSemSigmaRel.v`, `NbeSemSigma.v`), landed, concluding
+          (n3d8d2);
       - (n3d8d3) the rules of path types and their terms, after C3's
         `NbeSemPath.v` and `NbeSemPathLam.v`;
       - (n3d8d4) the rules of the circle and its eliminator, after
@@ -403,9 +406,10 @@ the parts after (n3d1) do not restate C3's files one by one.
   `decisions.md`, with the analysis that rejects uniform cofinality
   and agreement through other related computations): `crefl_sigma`
   gives the new conjunct at Σ ((n3d7b3c4c2b1)), and gluing at Σ gives
-  it from one-stage agreement ((n3d7b3c4c2b2b)); untested in Rocq is
-  that the fundamental lemma gives it, for pairs by their second
-  components and for neutral readings by reflection.
+  it from one-stage agreement ((n3d7b3c4c2b2b)), and the rules of Σ
+  terms give it for pairs by their second components
+  ((n3d8d2c), `NbeSemSigma.v`); untested in Rocq is that the
+  fundamental lemma gives it for neutral readings by reflection.
 - From the decision of 2026-10-31 on the law under renamings: the
   fundamental lemma at a universe must relate the decodings of codes
   under every renaming of their environments, as `univ_rel` now asks;
