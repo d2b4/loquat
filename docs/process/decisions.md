@@ -19,6 +19,41 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C4's clause at Σ in the inductive relation chosen by
+  the entry below on C4's relations, found planning part (n3d2) of
+  [c4-norm.md](../plans/c4-norm.md). C3's `cper` at `Σ A B` asks that
+  a neutral reading of either side reflect at a family equal (`cteq`)
+  to `B`'s instance at related first projections (C1c's clause of
+  2026-10-21, kept by C2 and C3). In an inductive relation indexed by
+  the relation of its elements, the element relation is given by an
+  equivalence, so a type equality inside it is a non-strictly-positive
+  occurrence of the inductive, which Rocq rejects; the entry below did
+  not foresee it. Options: (a) keep that entry's choice and state the
+  clause through the relation indices: for a neutral reading of either
+  side, at every renaming and stage, and related first projections `a`
+  and `a'`, the reflection of any neutral term other than `true`,
+  `false`, `base` and `loop` at the neutral's family at `a'` is related
+  by the family's relation at `a` and `a'` to its reflection at `B`'s
+  instance at `a`; it names only the indices and Evaluation.v's
+  reflection, and holds unchanged under equivalent relations, so it
+  moves between equal closures without the type equality's
+  transitivity; (b) reflection at Σ as a pair of reflections, which
+  leaves no neutral pairs and so no clause, but changes Evaluation.v's
+  reflection and second projection and the laws on them in
+  `EvalRen.v`, `EvalStage.v`, `EvalStageExt.v`, `Similarity.v` and
+  `EvalSimilar.v`, and readback at Σ; (c) the entry below's option
+  (ii), a step index, rejected there. Chosen: (a). Why: it is confined
+  to `NbePer.v`, while (b) reopens five landed files; and the clause's
+  use in C3, reflection's gluing at Σ (`NbeGlueSigma.v`), needs of the
+  neutral's family only that reflections there be related as at `B`.
+  Untested: whether the laws after the PER laws (the neutral readings
+  of C3's `cneu`, and reflection's gluing) go through with it; if one
+  needs the type equality itself, (b) is next. Reversing costs
+  `NbePer.v` and the laws on it; it stops being cheap once reflection's
+  gluing at Σ builds on it. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the relations of C4's completeness model, part (n3d)
   of [c4-norm.md](../plans/c4-norm.md), found planning it. C3's
   `cper` and `cteq` (`CartesianCircle/NbePer.v`) are fixpoints on the
