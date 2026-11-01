@@ -1,0 +1,230 @@
+(** Transitivity of C4's equality of type closures (NbePer.v): two
+    derivations of [teq_] that meet at a closure compose into one with
+    the first's relation, at environments monotone in the fuel, given
+    that the relations at the universes below the level are regular,
+    symmetric and transitive. By induction on the first derivation: a
+    left unfolding composes through its part; a right unfolding
+    inverts the second derivation (NbePerUnfold.v); at a head,
+    [teq_fold_r] (NbePerTrans.v) inverts the second derivation at a
+    right closure at its head, whose relations at the meeting closure
+    are the first one's by cross irrelevance. Part (n3d4d2) of C4's
+    Norm (docs/plans/c4-norm.md).
+
+    Source: Written here, following McTT,
+    theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
+    [per_univ_elem_trans] proves transitivity, with that of the element
+    relation, by induction on the first derivation, inverting the
+    second and comparing the relations at the meeting closure by
+    irrelevance. Departures: the transitivity of the relations is
+    NbePerSym.v's, so the induction proves only the derivation; a
+    family's derivations compose through the second's at its right
+    argument twice ([teq_trans_fam]), where McTT's go through the first's
+    at its left argument twice; and the unfoldings of [teq_] are
+    composed or inverted, which McTT's relation does not have.
+
+    System: CartesianUniverses. Layer: algorithms.
+    Dependencies: CartesianUniverses.NbePerTrans, CartesianInterval.Decision,
+    Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List Lia.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Export NbePerTrans.
+Import ListNotations.
+
+Section TransThm.
+
+Variables (l : nat) (U : nat -> crel).
+
+Hypothesis U_creg : forall j, j < l -> forall c c', U j c c' -> creg c /\ creg c'.
+Hypothesis U_per : forall j, j < l -> per (U j).
+
+(** Applies [teq_fold_r] to the first derivation [D0] and the second
+    [K], from a right closure [Hl] at its head, and inverts the second
+    derivation at a right closure at its head, dismissing the
+    constructors that need a closure off its head. *)
+Ltac fold_head D0 Hr K Hl Hr2 :=
+  let A3 := fresh "A3" in let r3 := fresh "r3" in let d3 := fresh "d3" in
+  let Hl3 := fresh "Hl3" in let Hr3 := fresh "Hr3" in let K3 := fresh "K3" in
+  apply (teq_fold_r l U _ _ _ _ _ _ _ _ Hr D0 _ _ _ _ _ _ _ K Hl Hr2); clear K;
+  intros A3 r3 d3 Hl3 Hr3 K3; inversion K3; subst; clear K3;
+  try (unfold lhead in Hl3; congruence);
+  try (match goal with H : exists _ _, ccode _ _ _ _ |- _ =>
+         let Hc := fresh in destruct H as (? & ? & Hc); destruct (Hl3 _ _ Hc) end).
+
+(** [E]: the relations of the derivations [D] and [D'], which meet at a
+    closure, are equal. *)
+Ltac xirrel D D' E :=
+  assert (E := fun h1 h2 h3 => teq_irrel_x l U U_creg U_per _ _ _ _ _ _ _ _ _ _ _ h1 h2 h3 D D');
+  specialize (E ltac:(mono) ltac:(mono) ltac:(mono)).
+
+(** A family's derivations compose: at arguments [a] and [a'] related
+    by the first domain's relation [RA], by [IH], the induction
+    hypothesis at the first family, through the second family's
+    derivation at [a'] and [a'], which [RA] relates as a PER. *)
+Lemma teq_trans_fam (RA RA' : crel) (RB RB' : comp -> comp -> crel) B E delta B' E' delta' B'' E''
+    delta'' :
+  per RA -> (forall a a', RA a a' -> creg a /\ creg a') -> releq RA RA' ->
+  cenv_mono E -> cenv_mono E' -> cenv_mono E'' ->
+  (forall a a', RA a a' -> teq_ l U B (ccons a E) delta B' (ccons a' E') delta' (RB a a')) ->
+  (forall a a', RA a a' -> teq_ l U B (ccons a E) delta B' (ccons a' E') delta' (RB a a') ->
+     cenv_mono (ccons a E) -> cenv_mono (ccons a' E') ->
+     forall A2 rho2 delta2 R2, teq_ l U B' (ccons a' E') delta' A2 rho2 delta2 R2 -> cenv_mono rho2 ->
+     teq_ l U B (ccons a E) delta A2 rho2 delta2 (RB a a')) ->
+  (forall a a', RA' a a' -> teq_ l U B' (ccons a E') delta' B'' (ccons a' E'') delta'' (RB' a a')) ->
+  forall a a', RA a a' -> teq_ l U B (ccons a E) delta B'' (ccons a' E'') delta'' (RB a a').
+Proof.
+  intros [S T] C Eq HE HE' HE'' F IH G a a2 Ha.
+  assert (Ha2 : RA a2 a2) by (eapply T; [apply S, Ha | exact Ha]).
+  destruct (C _ _ Ha) as [Ca Ca2].
+  exact (IH a a2 Ha (F _ _ Ha) ltac:(mono) ltac:(mono) _ _ _ _ (G _ _ (proj1 (Eq _ _) Ha2)) ltac:(mono)).
+Qed.
+
+(** The premises of [teq_trans_fam] at the domain derivations [D] and
+    [D']. *)
+Ltac fam_prem D D' :=
+  let P := fresh "P" in let C := fresh "C" in let E := fresh "E" in
+  destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D ltac:(mono) ltac:(mono)) as [_ P];
+  pose proof (teq_creg l U U_creg _ _ _ _ _ _ _ D) as C;
+  xirrel D D' E.
+
+(** * Transitivity *)
+
+(** Two derivations that meet at a closure compose into one with the
+    first's relation. *)
+Theorem teq_trans A rho delta A' rho' delta' R :
+  teq_ l U A rho delta A' rho' delta' R -> cenv_mono rho -> cenv_mono rho' ->
+  forall A'' rho'' delta'' R', teq_ l U A' rho' delta' A'' rho'' delta'' R' -> cenv_mono rho'' ->
+  teq_ l U A rho delta A'' rho'' delta'' R.
+Proof.
+  intros D; pose proof D as D0; revert D0.
+  induction D; intros D0 Hr Hr' A2 r2 d2 R2 K Hr2.
+  - fold_head D0 Hr K I Hr2. apply teq_bool, H.
+  - fold_head D0 Hr K I Hr2. apply teq_s1, H.
+  - fold_head D0 Hr K I Hr2. apply teq_univ; assumption.
+  - (* Π *)
+    fold_head D0 Hr K I Hr2.
+    apply (teq_pi _ _ _ _ _ _ _ _ _ _ RA RB); [| | exact H3].
+    + intros xi sigma; exact (H0 xi sigma (H xi sigma) ltac:(mono) ltac:(mono) _ _ _ _ (H6 xi sigma) ltac:(mono)).
+    + intros xi sigma; pose proof (H xi sigma) as K; pose proof (H6 xi sigma) as K'; fam_prem K K'.
+      refine (teq_trans_fam _ _ _ _ _ _ _ _ _ _ _ _ _ P C E _ _ _ (H1 xi sigma) (H2 xi sigma)
+        (H7 xi sigma)); mono.
+  - (* Σ *)
+    rename D into KA; fold_head D0 Hr K I Hr2.
+    apply (teq_sigma _ _ _ _ _ _ _ _ _ _ RA0 RB0 RA RB); [| | | | | exact H6].
+    + exact (IHD KA Hr Hr' _ _ _ _ H9 Hr3).
+    + fam_prem KA H9. refine (teq_trans_fam _ _ _ _ _ _ _ _ _ _ _ _ _ P C E _ _ _ H H0 H10); mono.
+    + intros xi sigma; exact (H2 xi sigma (H1 xi sigma) ltac:(mono) ltac:(mono) _ _ _ _ (H11 xi sigma) ltac:(mono)).
+    + intros xi sigma; pose proof (H1 xi sigma) as K; pose proof (H11 xi sigma) as K'; fam_prem K K'.
+      refine (teq_trans_fam _ _ _ _ _ _ _ _ _ _ _ _ _ P C E _ _ _ (H3 xi sigma) (H4 xi sigma)
+        (H12 xi sigma)); mono.
+    + intros xi sigma a a2 Ha e He.
+      pose proof (H1 xi sigma) as K; pose proof (H11 xi sigma) as K'; fam_prem K K'.
+      destruct P as [S T].
+      assert (Ha2 : RA xi sigma a2 a2) by (eapply T; [apply S, Ha | exact Ha]).
+      destruct (C _ _ Ha) as [Ca Ca2].
+      pose proof (H3 xi sigma a a2 Ha) as KB; pose proof (H12 xi sigma a2 a2 (proj1 (E _ _) Ha2)) as KB'.
+      xirrel KB KB' EB.
+      destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ KB ltac:(mono) ltac:(mono)) as [_ [_ TB]].
+      eapply TB; [apply H5; assumption | apply EB, H13; [apply E, Ha2 | exact He]].
+  - (* paths *)
+    fold_head D0 Hr K I Hr2.
+    apply (teq_path _ _ _ _ _ _ _ _ _ _ _ _ RA RA0 RA1); [| | | | | exact H3].
+    + intros sigma r; exact (H0 sigma r (H sigma r) ltac:(mono) ltac:(mono) _ _ _ _ (H7 sigma r) ltac:(mono)).
+    + exact (IHD1 D1 Hr Hr' _ _ _ _ H8 Hr3).
+    + exact (IHD2 D2 Hr Hr' _ _ _ _ H9 Hr3).
+    + xirrel D1 H8 E; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D1 Hr Hr') as [_ [_ T]].
+      eapply T; [exact H1 | apply E, H10].
+    + xirrel D2 H9 E; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Hr Hr') as [_ [_ T]].
+      eapply T; [exact H2 | apply E, H17].
+  - (* Glue types off their cofibration *)
+    fold_head D0 Hr K H0 Hr2.
+    assert (H1' : forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a)
+                                  = decide [] (csubst (dcomp s (dcomp sigma delta')) a')).
+    { intros sigma s; rewrite <- !(csubst_seq _ _ _ (dcomp_assoc s sigma _)); apply H1. }
+    xirrel D H21 EB0; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D Hr Hr') as [_ PB0].
+    assert (EB : forall sigma, releq (RB sigma) (RB2 sigma))
+      by (intros sigma; pose proof (H2 sigma) as K; pose proof (H22 sigma) as K'; xirrel K K' E; exact E).
+    assert (PB : forall sigma, per (RB sigma))
+      by (intros sigma; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H2 sigma)); mono).
+    assert (ET : forall sigma (Hs : decide [] (csubst (dcomp sigma delta) a) = true),
+      releq (RT sigma) (RT0 sigma)).
+    { intros sigma Hs; pose proof (H4 sigma Hs) as K.
+      pose proof (H23 sigma ltac:(rewrite <- H1; exact Hs)) as K'; xirrel K K' E; exact E. }
+    assert (PT : forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> per (RT sigma))
+      by (intros sigma Hs; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H4 sigma Hs)); mono).
+    assert (ET2 : forall sigma s (Hs : decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true),
+      releq (RT2 sigma s) (RT1 sigma s)).
+    { intros sigma s Hs; pose proof (H6 sigma s Hs) as K.
+      pose proof (H24 sigma s ltac:(rewrite <- H1'; exact Hs)) as K'; xirrel K K' E; exact E. }
+    assert (PT2 : forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
+      per (RT2 sigma s))
+      by (intros sigma s Hs; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H6 sigma s Hs)); mono).
+    apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2); [exact H | exact H19 | | | | | | | | | | |
+      exact H13].
+    + intros sigma; rewrite H1; apply H20.
+    + exact (IHD D Hr Hr' _ _ _ _ H21 Hr3).
+    + intros sigma; exact (H3 sigma (H2 sigma) ltac:(mono) ltac:(mono) _ _ _ _ (H22 sigma) ltac:(mono)).
+    + intros sigma Hs; refine (H5 sigma Hs (H4 sigma Hs) _ _ _ _ _ _ (H23 sigma _) _);
+        [mono | mono | rewrite <- H1; exact Hs | mono].
+    + intros sigma s Hs; refine (H7 sigma s Hs (H6 sigma s Hs) _ _ _ _ _ _ (H24 sigma s _) _);
+        [mono | mono | rewrite <- H1'; exact Hs | mono].
+    + intros sigma Hs x x2 Hx; destruct (PB sigma) as [_ TB]; destruct (PT sigma Hs) as [ST TT].
+      eapply TB; [apply H8; [exact Hs | exact Hx] |].
+      apply EB, H25; [rewrite <- H1; exact Hs | apply ET; [exact Hs |]].
+      eapply TT; [apply ST, Hx | exact Hx].
+    + eapply (unglue_trans_l _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H9 H26).
+    + eapply (unglue_trans_r _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H10 H27).
+    + intros sigma c c' Hs; revert c c'; pose proof Hs as Hs'; rewrite H1 in Hs'.
+      eapply (unglue_trans_l _ _ _ _ _ _ _ _ _ _ (PB sigma) (EB sigma) (PT2 sigma) (ET2 sigma)
+        (fun s Hs2 => eq_trans (H1' sigma s) Hs2)
+        (fun c c' => H11 sigma c c' Hs) (fun c c' => H34 sigma c c' Hs')).
+    + intros sigma c c' Hs; revert c c'; pose proof Hs as Hs'; rewrite H1 in Hs'.
+      eapply (unglue_trans_r _ _ _ _ _ _ _ _ _ _ (PB sigma) (EB sigma) (PT2 sigma) (ET2 sigma)
+        (fun s Hs2 => eq_trans (H1' sigma s) Hs2)
+        (fun c c' => H12 sigma c c' Hs) (fun c c' => H35 sigma c c' Hs')).
+  - (* unfoldings *)
+    apply teq_glue_l; [exact H | exact (IHD D Hr Hr' _ _ _ _ K Hr2)].
+  - exact (IHD D Hr Hr' _ _ _ _ (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ H0 K) Hr2).
+  - apply teq_el_l; [exact H |]. intros A1 d1 Hc.
+    exact (H1 A1 d1 Hc (H0 _ _ Hc) ltac:(mono) Hr' _ _ _ _ K Hr2).
+  - destruct H0 as (A1 & d1 & Hc).
+    exact (H2 A1 d1 Hc (H1 _ _ Hc) Hr ltac:(mono) _ _ _ _ (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ Hr' Hc K) Hr2).
+  - (* neutral codes *)
+    pose proof H as (e & e' & He & He' & Ee).
+    fold_head D0 Hr K (lhead_ne _ _ _ _ Hr' He') Hr2.
+    all: try (match goal with Hx : exists _ _, ccode _ dvar _ _ |- _ =>
+      let Hc := fresh in destruct Hx as (? & ? & Hc); destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') He' Hc) end).
+    apply (teq_ne _ _ _ _ _ _ _ _ Rs); [| | | exact H3].
+    + destruct H5 as (f & f' & Hf & Hf' & Ef); exists e, f'; split; [exact He | split; [exact Hf' |]].
+      rewrite Ee, (ccne_unique _ _ _ _ (cmono_eval _ _ _ Hr') He' Hf); exact Ef.
+    + intros sigma; destruct (H0 sigma) as [(g & g' & Hg & Hg' & Eg) | (B1 & b1 & B1' & b1' & Hc & Hc')];
+        destruct (H6 sigma) as [(k & k' & Hk & Hk' & Ek) | (C1 & c1 & C1' & c1' & Kc & Kc')].
+      * left; exists g, k'; split; [exact Hg | split; [exact Hk' |]].
+        rewrite Eg, (ccne_unique _ _ _ _ (cmono_eval _ _ _ Hr') Hg' Hk); exact Ek.
+      * destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') Hg' Kc).
+      * destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') Hk Hc').
+      * right; exists B1, b1, C1', c1'; split; assumption.
+    + intros sigma A1 d1 A3 d4 Hc Hc3.
+      destruct (H6 sigma) as [(k & k' & Hk & Hk' & _) | (C1 & c1 & C1' & c1' & Kc & Kc')];
+        [destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr3) Hk' Hc3) |].
+      exact (H2 sigma A1 d1 C1 c1 Hc Kc (H1 _ _ _ _ _ Hc Kc) ltac:(mono) ltac:(mono) _ _ _ _
+        (H7 _ _ _ _ _ Kc Hc3) ltac:(mono)).
+Qed.
+
+End TransThm.
+
+(** * Examples *)
+
+(** [bool] is equal to itself through a Glue type over [bool] on the
+    true cofibration, composing NbePerUnfold.v's and NbePerSym.v's
+    examples; at the level [0] no universe is related. *)
+Example teq_bool_glue_bool rho delta (rho' : cenv) (delta' : stage) (f : tm) (B : ty) :
+  cenv_mono rho -> cenv_mono rho' -> teq 0 TBool rho delta TBool rho delta bool_rel.
+Proof.
+  intros Hr Hr'.
+  exact (teq_trans 0 (uels 0) (fun j Hj => ltac:(lia)) (fun j Hj => ltac:(lia)) _ _ _ _ _ _ _
+    (teq_bool_glue_top 0 rho delta rho' delta' f B Hr) Hr Hr' _ _ _ _
+    (teq_glue_top_bool rho delta rho' delta' f B Hr Hr') Hr).
+Qed.

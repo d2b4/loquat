@@ -6,8 +6,11 @@
     two derivations that meet at a closure equal; the uniqueness of a
     monotone computation's neutral code; and the folding of a right
     closure back from its head ([teq_fold_r]), by which transitivity,
-    part (n3d4d2), inverts the second derivation at a right closure at
-    its head. Part (n3d4d1) of C4's Norm (docs/plans/c4-norm.md).
+    part (n3d4d2) (NbePerTransitivity.v), inverts the second derivation
+    at a right closure at its head; and the composition of the ungluing
+    premises of [teq_glue], which transitivity takes at a Glue type off
+    its cofibration. Part (n3d4d1) of C4's Norm (docs/plans/c4-norm.md),
+    with the ungluings from part (n3d4d2).
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -34,6 +37,53 @@ Proof.
   pose proof (Hc m (max m m') (Nat.le_max_l _ _) sigma) as H1.
   pose proof (Hc m' (max m m') (Nat.le_max_r _ _) sigma) as H2.
   rewrite E in H1; rewrite E' in H2; cbn in H1, H2; rewrite H1 in H2; congruence.
+Qed.
+
+(** * Ungluings *)
+
+(** The ungluing premises of [teq_glue] compose: [u], [u'] and [u'']
+    unglue at the three closures, [P] and [P'] are the cofibrations of
+    the first two, and [R0] and [T0] are the first derivation's
+    relations at the base and the parts, [R1] and [T1] the second's. *)
+Lemma unglue_trans_l (R0 R1 : crel) (T0 T1 : stage -> crel) (P P' : stage -> Prop)
+    (sh : stage -> comp -> comp) (u u' u'' : comp -> comp) :
+  per R0 -> releq R0 R1 -> (forall s, P s -> per (T0 s)) -> (forall s, P s -> releq (T0 s) (T1 s)) ->
+  (forall s, P' s -> P s) ->
+  (forall c c', creg c -> creg c' -> R0 (u c) (u c') ->
+     (forall s, P s -> T0 s (sh s c) (sh s c')) -> R0 (u c) (u' c')) ->
+  (forall c c', creg c -> creg c' -> R1 (u' c) (u' c') ->
+     (forall s, P' s -> T1 s (sh s c) (sh s c')) -> R1 (u' c) (u'' c')) ->
+  forall c c', creg c -> creg c' -> R0 (u c) (u c') ->
+  (forall s, P s -> T0 s (sh s c) (sh s c')) -> R0 (u c) (u'' c').
+Proof.
+  intros [S T] E PT ET HP F G c c' Cc Cc' Hb Ht.
+  pose proof (F c c' Cc Cc' Hb Ht) as X.
+  assert (Y : R0 (u' c') (u' c')) by (eapply T; [apply S, X | exact X]).
+  assert (Z : forall s, P' s -> T1 s (sh s c') (sh s c')).
+  { intros s Hs; apply HP in Hs; apply (ET s Hs); destruct (PT s Hs) as [S' T'].
+    eapply T'; [apply S', Ht, Hs | apply Ht, Hs]. }
+  eapply T; [exact X | apply E, (G c' c' Cc' Cc' (proj1 (E _ _) Y) Z)].
+Qed.
+
+Lemma unglue_trans_r (R0 R1 : crel) (T0 T1 : stage -> crel) (P P' : stage -> Prop)
+    (sh : stage -> comp -> comp) (u u' u'' : comp -> comp) :
+  per R0 -> releq R0 R1 -> (forall s, P s -> per (T0 s)) -> (forall s, P s -> releq (T0 s) (T1 s)) ->
+  (forall s, P' s -> P s) ->
+  (forall c c', creg c -> creg c' -> R0 (u' c) (u' c') ->
+     (forall s, P s -> T0 s (sh s c) (sh s c')) -> R0 (u c) (u' c')) ->
+  (forall c c', creg c -> creg c' -> R1 (u'' c) (u'' c') ->
+     (forall s, P' s -> T1 s (sh s c) (sh s c')) -> R1 (u' c) (u'' c')) ->
+  forall c c', creg c -> creg c' -> R0 (u'' c) (u'' c') ->
+  (forall s, P s -> T0 s (sh s c) (sh s c')) -> R0 (u c) (u'' c').
+Proof.
+  intros [S T] E PT ET HP F G c c' Cc Cc' Hb Ht.
+  assert (X : R0 (u' c) (u'' c')).
+  { apply E, G; [exact Cc | exact Cc' | apply E, Hb |].
+    intros s Hs; apply HP in Hs; apply (ET s Hs), Ht, Hs. }
+  assert (Y : R0 (u' c) (u' c)) by (eapply T; [exact X | apply S, X]).
+  assert (Z : forall s, P s -> T0 s (sh s c) (sh s c)).
+  { intros s Hs; destruct (PT s Hs) as [S' T']. eapply T'; [apply Ht, Hs | apply S', Ht, Hs]. }
+  eapply T; [exact (F c c Cc Cc Y Z) | exact X].
 Qed.
 
 Section Trans.

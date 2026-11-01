@@ -168,6 +168,14 @@ repository also goes into its standards.
   copy first (`pose proof K as K'; revert K'; induction K`) and
   rebuild with `exact K'`: `econstructor; eassumption` does not
   rebuild the Π, Σ, path and Glue cases.
+- 2026-10-31: C4's `mono` tactic (`NbePerIrrel.v`) is a `repeat` over
+  `apply cenv_mono_ren`, `cenv_mono_shift` and the like, so on a goal
+  `cenv_mono ?e` whose environment is still an evar it never stops and
+  grows until a memory cap kills it (status 137). This happens to
+  `ltac:(mono)` placed before the argument that fixes the environment,
+  as in `teq_irrel_x … ltac:(mono) ltac:(mono) ltac:(mono) D D'`: take
+  the derivations first (`fun h1 h2 h3 => teq_irrel_x … h1 h2 h3 D D'`,
+  then `specialize`), or `refine` with `_` and run `mono` after.
 
 ## Exports and shadowing
 

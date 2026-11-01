@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4d1), are in
+and may split further; the parts landed, (n1) to (n3d4d2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -48,15 +48,15 @@ fragment, which has no Kan composition and no Glue types.
       relation. Split:
       - (n3d4d1) left and cross irrelevance, and the folding of a
         right closure back from its head (`NbePerTrans.v`), landed;
-      - (n3d4d2) the theorem, by induction on the first derivation:
-        a left unfolding composes through its part; a right unfolding
-        inverts the second derivation (`NbePerUnfold.v`); at a head,
-        `teq_fold_r` inverts the second derivation at a right closure
-        at its head, and its relations at the meeting closure are the
-        first one's by cross irrelevance, as McTT's
-        `per_univ_elem_trans`;
+      - (n3d4d2) the theorem (`NbePerTransitivity.v`), landed, by
+        induction on the first derivation, with `teq_fold_r` at a
+        head;
     - (n3d4e) the laws of `teq` at every level, by induction on the
-      level, with `uels`'s;
+      level, with `uels`'s. The transitivity of `univ_rel` meets two
+      codes that the middle computation reads at two fuels, equal only
+      up to pointwise equal stages (`rle` at `RCode`, FuelOrder.v), so
+      it needs `teq_` to respect pointwise equal stages, the
+      extensionality of (n3d5), which may have to come first;
   - (n3d5) regularity, extensionality in pointwise equal closures,
     and the laws under stages and renamings, after C3's `NbePerExt.v`,
     `NbePerShift.v` and `NbePerRen.v`;
