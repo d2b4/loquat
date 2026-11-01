@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the technique of part (n3d5b) of
+  [c4-norm.md](../plans/c4-norm.md), the extensionality of `teq_` and
+  its relations in environments equal pointwise and pointwise equal
+  stages. Options: (a) directly, by induction on `teq_` along
+  `comp_eq`, with the laws of the readings and of the relations at
+  `bool` and the circle stated for `comp_eq` first; (b) as C3's
+  `NbePerExt.v`, from invariance under similarity (C3's `NbeSim*.v`,
+  about 860 lines), which (n3d6) would share. Chosen: (a). Why:
+  pointwise equality is symmetric, so each law is one implication,
+  where similarity's are equivalences proved in both directions, and
+  (n3d4e) waits only on extensionality; similarity stays with (n3d6),
+  as the plan had it. Reversing costs the files of (n3d5b), about two;
+  it stops being cheap once (n3d5c) builds on them.
+  Decided under the reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the order of parts (n3d4e) and (n3d5) of
   [c4-norm.md](../plans/c4-norm.md), found sizing (n3d4e) after
   (n3d4d2) landed. The PER laws of `univ_rel` at a level need the

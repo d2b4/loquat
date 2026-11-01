@@ -82,3 +82,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerTrans.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_left_irrel` and `per_univ_elem_cross_irrel` |
 | `CartesianUniverses/NbePerTransitivity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_trans` |
 | `CartesianUniverses/NbeRegular.v` | written | C3's `NbeRegular.v` |
+| `CartesianUniverses/NbeExtReadings.v` | written | C3's `NbeSimS1.v` and `NbeSimGlue.v` |

@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4d2) and (n3d5a), are in
+and may split further; the parts landed, (n1) to (n3d4d2), (n3d5a) and (n3d5b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -64,10 +64,16 @@ fragment, which has no Kan composition and no Glue types.
       environments (`NbeRegular.v`), landed;
     - (n3d5b) extensionality: `teq_` and its relations respect
       environments equal pointwise (`ceenv`) and pointwise equal
-      stages, after C3's `NbePerExt.v`; either directly, by induction
-      on `teq_`, or from invariance under similarity, as C3 derives it
-      from its `NbeSim.v`, which (n3d6) would then share; chosen when
-      it starts; then (n3d4e);
+      stages, after C3's `NbePerExt.v`, directly along `comp_eq`
+      (decision of 2026-10-31 on the technique of (n3d5b)). Split:
+      - (n3d5b1) the readings, the relations at `bool` and the circle,
+        reflection and `lhead` (`NbeExtReadings.v`), landed;
+      - (n3d5b2) `teq_` and its relations, by induction on `teq_`,
+        proving a derivation moved to equal closures, with the same
+        relation, and that relation closed under `comp_eq` of regular
+        computations, as C3's `cper_cteq_ext`, given the same of the
+        relations at the universes below the level;
+      then (n3d4e);
     - (n3d5c) the laws under stages and renamings, after C3's
       `NbePerShift.v` and `NbePerRen.v`;
   - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
