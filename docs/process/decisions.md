@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C4's Norm part (n3d8g6e) and the split of (n3d8g7)
+  ([c4-norm.md](../plans/c4-norm.md)). (n3d8g6e), composition at the
+  universes, reads `com_u`, a Glue code whose equivalence is
+  `coe_is_equiv`, a coercion along a line of `is_equiv` types built
+  from the tube's decodings; relating two such values asks the Kan
+  predicate at lines of decodings at the level below, which the plan
+  gives only in (n3d8g7). Options: (n3d8g6e) first, with the predicate
+  at those lines as a hypothesis; or (n3d8g6e) moved into (n3d8g7)'s
+  predicate at every valid line, by induction on the level. Chosen the
+  second, as the plan's own condition for (n3d8g6e) directs. (n3d8g7)
+  splits after C3's (d3f4): (n3d8g7a) fibers, contractions and the
+  incoherent composition's premises for the widened tube, in four
+  parts after C3's files; (n3d8g7b) validity at every substitution of
+  dimensions; (n3d8g7c) the predicate at every valid line, with the
+  universes; (n3d8g7d) the semantic rules of composition. Why: C3's
+  order built its predicate at every valid line from these files, and
+  C4's differ from them only in its relations. Reversing it costs
+  re-ordering parts not started; it stops being cheap once (n3d8g7c)
+  is built on the level induction. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C4's Norm parts (n3d8g6d4b) and (n3d8g6d5b)
   ([c4-norm.md](../plans/c4-norm.md)), reached after (n3d8g6d5a) as the
   decision of this date on their order asked. Options: (n3d8g6d4b), a
