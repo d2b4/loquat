@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8e5), the codes of Π, Σ
+  and paths ([c4-norm.md](../plans/c4-norm.md)). Options: one part for
+  the three; one per type former; or the readback at a universe first,
+  then the rules. Chosen: (n3d8e5a) the readback at a universe of the
+  codes of Π and Σ from their parts' readback, which `urel` asks and
+  no file yet gives (readback at a universe reads a code's parts at
+  the domain's reflected variable); (n3d8e5b) the rules of the codes
+  of Π and Σ and their decodings (`E_cpi`, `E_csigma`, `TE_El_pi`,
+  `TE_El_sigma`); (n3d8e5c) the codes of paths and their decodings,
+  split when reached. Why: Π and Σ codes read back alike but for the
+  head, and the readback is the part with no model in C4's files, so
+  it comes first and alone. Reversing costs merging or reordering
+  parts not yet landed; it stays cheap until (n3d8e5b) lands. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C4's Norm part (n3d8e3) ([c4-norm.md](../plans/c4-norm.md)):
   the formation of the universes (`W_U`), which the split of (n3d8e)
   put with the codes of `bool`, the circle and the universes, moves to
