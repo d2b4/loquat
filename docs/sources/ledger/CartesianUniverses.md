@@ -140,3 +140,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSubstWk.v` | written | C3's `NbeSubst.v`, from weakening on, with its laws of `cper` at renamed types and along similar and cofinal computations |
 | `CartesianUniverses/NbeSemJudg.v` | written | C3's `NbeSemJudg.v` and `NbeSemVar.v`, the judgments, their rules of equivalence and conversion and the rule of variables; McTT `theories/Core/Completeness/LogicalRelation/Definitions.v` at `2643df3` (MIT), `rel_exp_under_ctx` |
 | `CartesianUniverses/NbeSemComplete.v` | written | C3's `NbeSemJudg.v`, the environment of a context and completeness from semantic equality |
+| `CartesianUniverses/NbePerLeft.v` | written | C4's relations indexed by their elements' relation (`NbePer.v`); `NbeRbPi.v`'s `creflect_rel` at every level |
+| `CartesianUniverses/NbeSemForm.v` | written | C3's `NbeSemForm.v`, the rules of `bool`, Π and Σ formation, context conversion and absurd and split hypotheses |

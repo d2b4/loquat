@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8d), the rules of
+  formation, `bool`, the circle, Π, Σ, paths, `if` and splits
+  ([c4-norm.md](../plans/c4-norm.md)). C3's counterpart spans about
+  twenty files (`NbeSemForm.v` to `NbeSemSplit.v`). Options: one part
+  per C3 file; or five parts by type former, in C3's order of
+  dependence. Chosen: five, (n3d8d1) formation, `bool`, context
+  conversion and hypotheses; (n3d8d2) Π and Σ terms; (n3d8d3) paths;
+  (n3d8d4) the circle, split when reached; (n3d8d5) `if` and splits,
+  since each type former's rules share its relation's premises. The
+  rules choose the relations at a Π or Σ type's parts as the relations
+  at their left closures (`cteq_cper` in `NbePerLeft.v`), so no choice
+  of relations is needed. Reversing costs reordering later parts; it
+  stays cheap. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where C4's semantic judgments choose their level, in
   C4's Norm part (n3d8c) ([c4-norm.md](../plans/c4-norm.md)). The plan
   asks a level chosen before the related substitutions, as McTT's
