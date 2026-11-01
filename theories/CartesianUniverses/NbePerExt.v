@@ -29,13 +29,17 @@ From Loquat.CartesianUniverses Require Import Fuel EvalStageExt.
 From Loquat.CartesianUniverses Require Export NbeExtReadings NbePerIrrel.
 Import ListNotations.
 
+(** A relation respects a relation [S] between computations when it
+    holds of regular computations that [S] relates to related ones. *)
+Definition cresp (S : comp -> comp -> Prop) (R : crel) : Prop := forall c c' d d',
+  R c c' -> S c d -> S c' d' -> creg d -> creg d' -> R d d'.
+
+Lemma cresp_releq S R R' : releq R R' -> cresp S R' -> cresp S R.
+Proof. intros E H c c' d d' Hc Ec Ec' Cd Cd'; apply E; apply E in Hc; exact (H _ _ _ _ Hc Ec Ec' Cd Cd'). Qed.
+
 (** A relation is extensional when it holds of regular computations
     pointwise equal to related ones. *)
-Definition cext (R : crel) : Prop := forall c c' d d',
-  R c c' -> comp_eq c d -> comp_eq c' d' -> creg d -> creg d' -> R d d'.
-
-Lemma cext_releq R R' : releq R R' -> cext R' -> cext R.
-Proof. intros E H c c' d d' Hc Ec Ec' Cd Cd'; apply E; apply E in Hc; exact (H _ _ _ _ Hc Ec Ec' Cd Cd'). Qed.
+Definition cext (R : crel) : Prop := cresp comp_eq R.
 
 (** Reflection at an environment of regular computations is regular. *)
 Lemma creg_reflect A rho delta e : cereg rho -> creg (creflect A rho delta e).
@@ -46,21 +50,23 @@ Proof.
 Qed.
 
 (** A clause of the form of [teq_glue]'s on ungluings, moved along
-    maps that send regular computations to regular ones pointwise equal
-    to their images under the moved maps. *)
-Lemma clause_move (R0 : crel) (h w v h1 w1 v1 : comp -> comp) (P P1 : comp -> comp -> Prop) :
-  cext R0 ->
-  (forall c, creg c -> comp_eq (h c) (h1 c) /\ creg (h c) /\ creg (h1 c)) ->
-  (forall c, creg c -> comp_eq (w c) (w1 c) /\ creg (w c) /\ creg (w1 c)) ->
-  (forall c, creg c -> comp_eq (v c) (v1 c) /\ creg (v c) /\ creg (v1 c)) ->
+    maps that send regular computations to regular ones related by [S]
+    to their images under the moved maps, for a relation respecting [S]
+    and its converse [S']. *)
+Lemma clause_move (S S' : comp -> comp -> Prop) (R0 : crel) (h w v h1 w1 v1 : comp -> comp)
+    (P P1 : comp -> comp -> Prop) :
+  cresp S R0 -> cresp S' R0 -> (forall c d, S c d -> S' d c) ->
+  (forall c, creg c -> S (h c) (h1 c) /\ creg (h c) /\ creg (h1 c)) ->
+  (forall c, creg c -> S (w c) (w1 c) /\ creg (w c) /\ creg (w1 c)) ->
+  (forall c, creg c -> S (v c) (v1 c) /\ creg (v c) /\ creg (v1 c)) ->
   (forall c c', P1 c c' -> P c c') ->
   (forall c c', creg c -> creg c' -> R0 (h c) (h c') -> P c c' -> R0 (w c) (v c')) ->
   forall c c', creg c -> creg c' -> R0 (h1 c) (h1 c') -> P1 c c' -> R0 (w1 c) (v1 c').
 Proof.
-  intros X Hh Hw Hv HP K c c' Cc Cc' Hc Pc.
+  intros X X' F Hh Hw Hv HP K c c' Cc Cc' Hc Pc.
   destruct (Hh c Cc) as (Eh & Ch & Ch1), (Hh c' Cc') as (Eh' & Ch' & Ch1').
   destruct (Hw c Cc) as (Ew & Cw & Cw1), (Hv c' Cc') as (Ev & Cv & Cv1).
-  apply (X _ _ _ _ (K c c' Cc Cc' (X _ _ _ _ Hc (comp_eq_sym _ _ Eh) (comp_eq_sym _ _ Eh') Ch Ch') (HP _ _ Pc)));
+  apply (X _ _ _ _ (K c c' Cc Cc' (X' _ _ _ _ Hc (F _ _ Eh) (F _ _ Eh') Ch Ch') (HP _ _ Pc)));
     assumption.
 Qed.
 
@@ -92,10 +98,10 @@ Theorem teq_ext A rho delta A' rho' delta' R :
 Proof.
   induction 1; intros Gr Gr'.
   - split; [intros; apply teq_bool, H |].
-    apply (cext_releq _ _ H); intros c c' d d' Hc; apply bool_rel_ext, Hc.
+    apply (cresp_releq _ _ _ H); intros c c' d d' Hc; apply bool_rel_ext, Hc.
   - split; [intros; apply teq_s1, H |].
-    apply (cext_releq _ _ H); intros c c' d d' Hc; apply s1_rel_ext, Hc.
-  - split; [intros; apply teq_univ; assumption | apply (cext_releq _ _ H0), U_ext, H].
+    apply (cresp_releq _ _ _ H); intros c c' d d' Hc; apply s1_rel_ext, Hc.
+  - split; [intros; apply teq_univ; assumption | apply (cresp_releq _ _ _ H0), U_ext, H].
   - (* Π *)
     assert (CA : forall xi sigma a a', RA xi sigma a a' -> creg a /\ creg a')
       by (intros xi sigma a a' Ha; exact (teq_creg l U U_creg _ _ _ _ _ _ _ (H xi sigma) _ _ Ha)).
@@ -107,7 +113,7 @@ Proof.
       * intros xi sigma; apply H0; [reg | reg | reg | reg | ext | ext | ext | ext].
       * intros xi sigma a a' Ha; destruct (CA _ _ _ _ Ha).
         apply HB; [exact Ha | reg | reg | ext | ext | ext | ext].
-    + apply (cext_releq _ _ H3); intros c c' d d' (Cc & Cc' & Hf) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hf) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]].
       intros xi sigma a a' Ha; destruct (CA _ _ _ _ Ha) as [Ca Ca'].
       apply (proj2 (HB _ _ _ _ Ha) _ _ _ _ (Hf _ _ _ _ Ha)); [ext | ext | reg | reg].
@@ -141,7 +147,7 @@ Proof.
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
           apply (proj2 (HB _ _ _ _ Ha2) _ _ _ _ (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'));
           first [apply comp_eq_refl | apply creflect_ext; ext | reg].
-    + apply (cext_releq _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ec Ec' Rd Rd'.
       assert (Ha' : RA0 (cfst d) (cfst d')) by (apply (XA0 _ _ _ _ Ha); [ext | ext | reg | reg]).
       destruct (CA0 _ _ Ha) as [Ca Ca'], (CA0 _ _ Ha') as [Da Da'].
       (* The family's relation at the first components, by irrelevance
@@ -182,7 +188,7 @@ Proof.
         split; intros (Cc & Cc' & Hp & P0 & P0' & P1 & P1'); (do 3 (split; [assumption |]));
           (split; [apply (X0 _ _ _ _ P0) | split; [apply (X0 _ _ _ _ P0') |
                    split; [apply (X1 _ _ _ _ P1) | apply (X1 _ _ _ _ P1')]]]); solve [reg | ext].
-    + apply (cext_releq _ _ H5); intros c c' d d' (Cc & Cc' & Hp & P0 & P0' & P1 & P1') Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H5); intros c c' d d' (Cc & Cc' & Hp & P0 & P0' & P1 & P1') Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * intros sigma r; apply (proj2 (HA sigma r) _ _ _ _ (Hp sigma r)); solve [reg | ext].
       * split; [apply (X0 _ _ _ _ P0) | split; [apply (X0 _ _ _ _ P0') |
@@ -214,38 +220,38 @@ Proof.
       * intros sigma s Hs; rewrite D2 in Hs; apply HT2; solve [assumption | reg | ext].
       * intros sigma Hs x x' Hx; rewrite D in Hs; destruct (CT _ Hs _ _ Hx).
         apply (proj2 (HB sigma) _ _ _ _ (H9 sigma Hs x x' Hx)); solve [reg | ext].
-      * apply (clause_move RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
+      * apply (clause_move comp_eq comp_eq RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | | exact H10].
+          _ XB0 XB0 comp_eq_sym); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | | exact H10].
         intros c0 c0' HP s Hs; apply HP; rewrite D; exact Hs.
-      * apply (clause_move RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
+      * apply (clause_move comp_eq comp_eq RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | | exact H11].
+          _ XB0 XB0 comp_eq_sym); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | | exact H11].
         intros c0 c0' HP s Hs; apply HP; rewrite D; exact Hs.
       * intros sigma c c' Hs; rewrite D in Hs; revert c c'.
-        apply (clause_move (RB sigma)
+        apply (clause_move comp_eq comp_eq (RB sigma)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | |
+          _ (proj2 (HB sigma)) (proj2 (HB sigma)) comp_eq_sym); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | |
           exact (fun c c' => H12 sigma c c' Hs)].
         intros c0 c0' HP s Hs2; apply HP; rewrite D2; exact Hs2.
       * intros sigma c c' Hs; rewrite D in Hs; revert c c'.
-        apply (clause_move (RB sigma)
+        apply (clause_move comp_eq comp_eq (RB sigma)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | |
+          _ (proj2 (HB sigma)) (proj2 (HB sigma)) comp_eq_sym); [intros c0 C0; cbv beta; split; [ext | split; reg] .. | |
           exact (fun c c' => H13 sigma c c' Hs)].
         intros c0 c0' HP s Hs2; apply HP; rewrite D2; exact Hs2.
       * intros c c'; rewrite (H14 c c').
@@ -253,7 +259,7 @@ Proof.
           [apply (XB0 _ _ _ _ Hb); solve [reg | ext] | intros sigma Hs; apply Ht; rewrite <- D; exact Hs
           | apply (XB0 _ _ _ _ Hb); pose proof (ceenv_sym _ _ E1); pose proof (seq_sym _ _ S1); solve [reg | ext]
           | intros sigma Hs; apply Ht; rewrite D; exact Hs].
-    + apply (cext_releq _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * apply (XB0 _ _ _ _ Hb); solve [reg | ext].
       * intros sigma Hs; apply (proj2 (HT sigma Hs) _ _ _ _ (Ht sigma Hs)); solve [reg | ext].
@@ -354,7 +360,7 @@ Proof.
           [reg | reg | apply ceenv_code; assumption | apply seq_sym, S5
           | apply ceenv_shift, ceenv_code; assumption
           | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
-    + apply (cext_releq _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.
       * intros X; destruct (Hn X) as (x & F & F'); exists x.
         split; [exact (cnf_ext _ _ _ _ Ec F) | exact (cnf_ext _ _ _ _ Ec' F')].

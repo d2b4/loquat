@@ -28,11 +28,10 @@ Import ListNotations.
 
 (** A relation respects similarity when it holds of regular
     computations similar, in either direction, to related ones. *)
-Definition csimx (R : crel) : Prop := forall b c c' d d',
-  R c c' -> dsim b d c -> dsim b d' c' -> creg d -> creg d' -> R d d'.
+Definition csimx (R : crel) : Prop := forall b, cresp (fun c d => dsim b d c) R.
 
 Lemma csimx_releq R R' : releq R R' -> csimx R' -> csimx R.
-Proof. intros E H b c c' d d' Hc Ed Ed' Cd Cd'; apply E; apply E in Hc; exact (H _ _ _ _ _ Hc Ed Ed' Cd Cd'). Qed.
+Proof. intros E H b; exact (cresp_releq _ _ _ E (H b)). Qed.
 
 Lemma csimx_iff R b c c' d d' : csimx R -> creg c -> creg c' -> creg d -> creg d' ->
   dsim b d c -> dsim b d' c' -> R c c' <-> R d d'.
@@ -43,24 +42,6 @@ Qed.
 
 Lemma dcnf b c d sigma t : dsim b c d -> cnf c sigma t <-> cnf d sigma t.
 Proof. destruct b; intros H; [| symmetry]; apply cnf_sim, H. Qed.
-
-(** [clause_move] along similarity. *)
-Lemma clause_move_sim b (R0 : crel) (h w v h1 w1 v1 : comp -> comp) (P P1 : comp -> comp -> Prop) :
-  csimx R0 ->
-  (forall c, creg c -> dsim b (h1 c) (h c) /\ creg (h c) /\ creg (h1 c)) ->
-  (forall c, creg c -> dsim b (w1 c) (w c) /\ creg (w c) /\ creg (w1 c)) ->
-  (forall c, creg c -> dsim b (v1 c) (v c) /\ creg (v c) /\ creg (v1 c)) ->
-  (forall c c', P1 c c' -> P c c') ->
-  (forall c c', creg c -> creg c' -> R0 (h c) (h c') -> P c c' -> R0 (w c) (v c')) ->
-  forall c c', creg c -> creg c' -> R0 (h1 c) (h1 c') -> P1 c c' -> R0 (w1 c) (v1 c').
-Proof.
-  intros X Hh Hw Hv HP K c c' Cc Cc' Hc Pc.
-  destruct (Hh c Cc) as (Eh & Ch & Ch1), (Hh c' Cc') as (Eh' & Ch' & Ch1').
-  destruct (Hw c Cc) as (Ew & Cw & Cw1), (Hv c' Cc') as (Ev & Cv & Cv1).
-  apply (X b _ _ _ _ (K c c' Cc Cc' (X (negb b) _ _ _ _ Hc (dsim_flip _ _ _ Eh) (dsim_flip _ _ _ Eh') Ch Ch')
-                        (HP _ _ Pc)));
-    assumption.
-Qed.
 
 (** Ungluing similar computations at one closure. *)
 Lemma dsim_unglue b a f rho delta c d : dsim b c d ->
@@ -238,19 +219,19 @@ Proof.
           apply dsim_capp; try apply dsim_refl; apply dsim_fst;
           [apply (dclo_glue_f _ _ _ _ _ _ _ _ _ _ _ _ _ (dclo_shift _ _ _ _ _ _ _ sigma HX))
           |apply (dclo_glue_f _ _ _ _ _ _ _ _ _ _ _ _ _ (dclo_shift _ _ _ _ _ _ _ sigma HX'))].
-      * apply (clause_move_sim b RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
+      * apply (clause_move (fun c d => dsim b d c) (fun c d => dsim (negb b) d c) RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [| split; reg] .. | | exact H10];
+          _ (XB0 b) (XB0 (negb b)) (fun c d => dsim_flip b d c)); [intros c0 C0; cbv beta; split; [| split; reg] .. | | exact H10];
           [apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX), dsim_refl ..
           | apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX'), dsim_refl
           | intros c0 c0' HP s Hs; apply HP; rewrite Ds; exact Hs].
-      * apply (clause_move_sim b RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
+      * apply (clause_move (fun c d => dsim b d c) (fun c d => dsim (negb b) d c) RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [| split; reg] .. | | exact H11];
+          _ (XB0 b) (XB0 (negb b)) (fun c d => dsim_flip b d c)); [intros c0 C0; cbv beta; split; [| split; reg] .. | | exact H11];
           [apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX'), dsim_refl
           | apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX), dsim_refl
           | apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX'), dsim_refl
@@ -258,14 +239,14 @@ Proof.
       * intros sigma c c' Hs; rewrite (proj1 (Dss sigma)) in Hs; revert c c'.
         pose proof (dclo_shift _ _ _ _ _ _ _ sigma HX) as HXs.
         pose proof (dclo_shift _ _ _ _ _ _ _ sigma HX') as HXs'.
-        apply (clause_move_sim b (RB sigma)
+        apply (clause_move (fun c d => dsim b d c) (fun c d => dsim (negb b) d c) (RB sigma)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [| split; reg] .. | |
+          _ (proj2 (HB sigma) b) (proj2 (HB sigma) (negb b)) (fun c d => dsim_flip b d c)); [intros c0 C0; cbv beta; split; [| split; reg] .. | |
           exact (fun c c' => H12 sigma c c' Hs)];
           [apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HXs), dsim_refl ..
           | apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HXs'), dsim_refl
@@ -273,14 +254,14 @@ Proof.
       * intros sigma c c' Hs; rewrite (proj1 (Dss sigma)) in Hs; revert c c'.
         pose proof (dclo_shift _ _ _ _ _ _ _ sigma HX) as HXs.
         pose proof (dclo_shift _ _ _ _ _ _ _ sigma HX') as HXs'.
-        apply (clause_move_sim b (RB sigma)
+        apply (clause_move (fun c d => dsim b d c) (fun c d => dsim (negb b) d c) (RB sigma)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [| split; reg] .. | |
+          _ (proj2 (HB sigma) b) (proj2 (HB sigma) (negb b)) (fun c d => dsim_flip b d c)); [intros c0 C0; cbv beta; split; [| split; reg] .. | |
           exact (fun c c' => H13 sigma c c' Hs)];
           [apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HXs'), dsim_refl
           | apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HXs), dsim_refl

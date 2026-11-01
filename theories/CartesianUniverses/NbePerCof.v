@@ -27,28 +27,7 @@ Import ListNotations.
 
 (** A relation respects cofinal equivalence when it holds of regular
     computations cofinally equivalent to related ones. *)
-Definition ccofx (R : crel) : Prop := forall c c' d d',
-  R c c' -> ccof c d -> ccof c' d' -> creg d -> creg d' -> R d d'.
-
-Lemma ccofx_releq R R' : releq R R' -> ccofx R' -> ccofx R.
-Proof. intros E H c c' d d' Hc Ec Ec' Cd Cd'; apply E; apply E in Hc; exact (H _ _ _ _ Hc Ec Ec' Cd Cd'). Qed.
-
-(** [clause_move] along cofinal equivalence. *)
-Lemma clause_move_cof (R0 : crel) (h w v h1 w1 v1 : comp -> comp) (P P1 : comp -> comp -> Prop) :
-  ccofx R0 ->
-  (forall c, creg c -> ccof (h c) (h1 c) /\ creg (h c) /\ creg (h1 c)) ->
-  (forall c, creg c -> ccof (w c) (w1 c) /\ creg (w c) /\ creg (w1 c)) ->
-  (forall c, creg c -> ccof (v c) (v1 c) /\ creg (v c) /\ creg (v1 c)) ->
-  (forall c c', P1 c c' -> P c c') ->
-  (forall c c', creg c -> creg c' -> R0 (h c) (h c') -> P c c' -> R0 (w c) (v c')) ->
-  forall c c', creg c -> creg c' -> R0 (h1 c) (h1 c') -> P1 c c' -> R0 (w1 c) (v1 c').
-Proof.
-  intros X Hh Hw Hv HP K c c' Cc Cc' Hc Pc.
-  destruct (Hh c Cc) as (Eh & Ch & Ch1), (Hh c' Cc') as (Eh' & Ch' & Ch1').
-  destruct (Hw c Cc) as (Ew & Cw & Cw1), (Hv c' Cc') as (Ev & Cv & Cv1).
-  apply (X _ _ _ _ (K c c' Cc Cc' (X _ _ _ _ Hc (ccof_sym _ _ Eh) (ccof_sym _ _ Eh') Ch Ch') (HP _ _ Pc)));
-    assumption.
-Qed.
+Definition ccofx (R : crel) : Prop := cresp ccof R.
 
 (** Cofinal equivalence of the computations and environments the
     clauses of [teq_] build, with their regularity. *)
@@ -77,10 +56,10 @@ Theorem teq_cof A rho delta A' rho' delta' R :
 Proof.
   induction 1; intros Gr Gr'.
   - split; [intros; apply teq_bool, H |].
-    apply (ccofx_releq _ _ H); intros c c' d d' Hc; apply bool_rel_cof, Hc.
+    apply (cresp_releq _ _ _ H); intros c c' d d' Hc; apply bool_rel_cof, Hc.
   - split; [intros; apply teq_s1, H |].
-    apply (ccofx_releq _ _ H); intros c c' d d' Hc; apply s1_rel_cof, Hc.
-  - split; [intros; apply teq_univ; assumption | apply (ccofx_releq _ _ H0), U_cof, H].
+    apply (cresp_releq _ _ _ H); intros c c' d d' Hc; apply s1_rel_cof, Hc.
+  - split; [intros; apply teq_univ; assumption | apply (cresp_releq _ _ _ H0), U_cof, H].
   - (* Π *)
     assert (CA : forall xi sigma a a', RA xi sigma a a' -> creg a /\ creg a')
       by (intros xi sigma a a' Ha; exact (teq_creg l U U_creg _ _ _ _ _ _ _ (H xi sigma) _ _ Ha)).
@@ -92,7 +71,7 @@ Proof.
       * intros xi sigma; apply H0; cof.
       * intros xi sigma a a' Ha; destruct (CA _ _ _ _ Ha).
         apply HB; [exact Ha | cof ..].
-    + apply (ccofx_releq _ _ H3); intros c c' d d' (Cc & Cc' & Hf) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hf) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]].
       intros xi sigma a a' Ha; destruct (CA _ _ _ _ Ha) as [Ca Ca'].
       apply (proj2 (HB _ _ _ _ Ha) _ _ _ _ (Hf _ _ _ _ Ha)); cof.
@@ -125,7 +104,7 @@ Proof.
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
           (apply (proj2 (HB _ _ _ _ Ha2) _ _ _ _ (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm a a' Ha2 e' He'));
            [apply ccof_reflect; [cof | cof | cof | apply seq_refl] | apply ccof_refl | reg | reg]).
-    + apply (ccofx_releq _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H7); intros c c' d d' (Cc & Cc' & Ha & Hb & Hn) Ec Ec' Rd Rd'.
       assert (Ha' : RA0 (cfst d) (cfst d')) by (apply (XA0 _ _ _ _ Ha); cof).
       destruct (CA0 _ _ Ha) as [Ca Ca'], (CA0 _ _ Ha') as [Da Da'].
       (* The family's relation at the first components, by irrelevance
@@ -165,7 +144,7 @@ Proof.
         split; intros (Cc & Cc' & Hp & P0 & P0' & P1 & P1'); (do 3 (split; [assumption |]));
           (split; [apply (X0 _ _ _ _ P0) | split; [apply (X0 _ _ _ _ P0') |
                    split; [apply (X1 _ _ _ _ P1) | apply (X1 _ _ _ _ P1')]]]); cof.
-    + apply (ccofx_releq _ _ H5); intros c c' d d' (Cc & Cc' & Hp & P0 & P0' & P1 & P1') Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H5); intros c c' d d' (Cc & Cc' & Hp & P0 & P0' & P1 & P1') Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * intros sigma r; apply (proj2 (HA sigma r) _ _ _ _ (Hp sigma r)); cof.
       * split; [apply (X0 _ _ _ _ P0) | split; [apply (X0 _ _ _ _ P0') |
@@ -188,40 +167,40 @@ Proof.
       * intros sigma s Hs; apply HT2; cof.
       * intros sigma Hs x x' Hx; destruct (CT _ Hs _ _ Hx).
         apply (proj2 (HB sigma) _ _ _ _ (H9 sigma Hs x x' Hx)); cof.
-      * apply (clause_move_cof RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
+      * apply (clause_move ccof ccof RB0 (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [cof | split; reg] .. | intros c0 c0' HP; exact HP | exact H10].
-      * apply (clause_move_cof RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
+          _ XB0 XB0 ccof_sym); [intros c0 C0; cbv beta; split; [cof | split; reg] .. | intros c0 c0' HP; exact HP | exact H10].
+      * apply (clause_move ccof ccof RB0 (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c)
           (fun c => cunglue a rho delta (ceval f rho delta) c)
           (fun c => cunglue a' rho' delta' (ceval f' rho' delta') c) _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s delta) a) = true -> RT s (comp_shift s c) (comp_shift s c'))
-          _ XB0); [intros c0 C0; cbv beta; split; [cof | split; reg] .. | intros c0 c0' HP; exact HP | exact H11].
+          _ XB0 XB0 ccof_sym); [intros c0 C0; cbv beta; split; [cof | split; reg] .. | intros c0 c0' HP; exact HP | exact H11].
       * intros sigma c c' Hs; revert c c'.
-        apply (clause_move_cof (RB sigma)
+        apply (clause_move ccof ccof (RB sigma)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [cof | split; reg] .. |
+          _ (proj2 (HB sigma)) (proj2 (HB sigma)) ccof_sym); [intros c0 C0; cbv beta; split; [cof | split; reg] .. |
           intros c0 c0' HP; exact HP | exact (fun c c' => H12 sigma c c' Hs)].
       * intros sigma c c' Hs; revert c c'.
-        apply (clause_move_cof (RB sigma)
+        apply (clause_move ccof ccof (RB sigma)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           (fun c => cunglue a (cenv_shift sigma rho) (dcomp sigma delta) (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
           (fun c => cunglue a' (cenv_shift sigma rho') (dcomp sigma delta') (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c)
           _ _ _
           (fun c c' => forall s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
              RT2 sigma s (comp_shift s c) (comp_shift s c'))
-          _ (proj2 (HB sigma))); [intros c0 C0; cbv beta; split; [cof | split; reg] .. |
+          _ (proj2 (HB sigma)) (proj2 (HB sigma)) ccof_sym); [intros c0 C0; cbv beta; split; [cof | split; reg] .. |
           intros c0 c0' HP; exact HP | exact (fun c c' => H13 sigma c c' Hs)].
       * intros c c'; rewrite (H14 c c').
         split; intros (Cc & Cc' & Hb & Ht); (split; [exact Cc | split; [exact Cc' | split; [| exact Ht]]]);
           apply (XB0 _ _ _ _ Hb); cof.
-    + apply (ccofx_releq _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
+    + apply (cresp_releq _ _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * apply (XB0 _ _ _ _ Hb); cof.
       * intros sigma Hs; apply (proj2 (HT sigma Hs) _ _ _ _ (Ht sigma Hs)); cof.
@@ -335,7 +314,7 @@ Proof.
                     (cenv_cof_code _ _ _ (conj Et' Ft')) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et' Ft')))));
           [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
           | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
-    + apply (ccofx_releq _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Cd Cd' Rd Rd'.
+    + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Cd Cd' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.
       * intros X; destruct (Hn X) as (x & F & F'); exists x.
         split; [exact (cnf_cle _ _ _ _ (creg_mono _ Rd) (proj1 Cd) F) | exact (cnf_cle _ _ _ _ (creg_mono _ Rd') (proj1 Cd') F')].
