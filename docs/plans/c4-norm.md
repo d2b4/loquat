@@ -13,8 +13,8 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
-`E_lift_glue`, and (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), are in
+`E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
+(n3d8e), and (n3d8g1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -524,8 +524,29 @@ fragment, which has no Kan composition and no Glue types.
         NbeSemElCodes.v's `csem_el_code` and NbeSemLiftCodes.v's
         `csem_clift_ccon` (`NbeSemCodesGlue.v`), landed, concluding
         (n3d8f);
-    - (n3d8g) composition and the Kan predicate, after C3's (d3f),
-      split when reached;
+    - (n3d8g) composition and the Kan predicate, after C3's (d3f).
+      Split (decision of 2026-11-01 on the split of (n3d8g)):
+      - (n3d8g1) composition at `bool` on computations, the premises
+        of composition read on computations, and the rules at `true`
+        and `false`, after C3's files of those names
+        (`NbeComStage.v`, `NbeComRead.v`, `NbeComBool.v`,
+        `NbeSemComPrem.v`, `NbeSemComBool.v`), landed;
+      - (n3d8g2) the Kan predicate, with the level at which it reads
+        its line decided when reached, and its cases at `bool` and at
+        fillers, after C3's `NbeKan.v`, `NbeKanBool.v` and
+        `NbeKanFill.v`;
+      - (n3d8g3) the predicate at Σ, Π, paths and lines, after C3's
+        `NbeKanSigmaLaws.v` to `NbeKanLinePi.v`, split when reached;
+      - (n3d8g4) the predicate at the circle, after C3's
+        `NbeKanS1Read.v` and `NbeKanS1.v`;
+      - (n3d8g5) the predicate at Glue types, after C3's (d3f3),
+        split when reached;
+      - (n3d8g6) the predicate at the universes and at `TEl`, whose
+        compositions evaluate `com_u` and, at a code, the composition
+        at its decoding (`vcom_el`, Evaluation.v), new, split when
+        reached;
+      - (n3d8g7) the predicate at every valid line and the semantic
+        rules of composition, after C3's (d3f4), split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports.
 - (n4) Gluing for soundness, which gives normalization: a term judged

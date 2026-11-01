@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g), composition and
+  the Kan predicate ([c4-norm.md](../plans/c4-norm.md)). Options:
+  C3's split of its (d3f), with C4's compositions at the universes
+  and at `TEl` folded into the part at every line; or C3's split with
+  those compositions as a part of their own. Chosen the second:
+  (n3d8g1) composition at `bool` on computations, its premises and
+  the rules at `true` and `false`; (n3d8g2) the Kan predicate and its
+  cases at `bool` and fillers; (n3d8g3) Σ, Π, paths and lines;
+  (n3d8g4) the circle; (n3d8g5) Glue types; (n3d8g6) the universes
+  and `TEl`, new; (n3d8g7) every valid line and the semantic rules.
+  Why: the first part reads computations only and does not wait on
+  how the predicate reads C4's levels, which (n3d8g2) decides; the
+  compositions at `TU` and `TEl` have no C3 counterpart, so they get
+  their own part rather than widening one that restates C3. Reversing
+  costs reordering parts not yet landed; it stays cheap until
+  (n3d8g2) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8f), the rules of Glue
   types ([c4-norm.md](../plans/c4-norm.md)). Options: one part per C3
   file of C3's (d3e3); or the relation at a Glue type and the
