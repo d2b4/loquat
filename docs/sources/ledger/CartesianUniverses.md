@@ -84,3 +84,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeRegular.v` | written | C3's `NbeRegular.v` |
 | `CartesianUniverses/NbeExtReadings.v` | written | C3's `NbeSimS1.v` and `NbeSimGlue.v` |
 | `CartesianUniverses/NbePerExt.v` | written | C3's `NbePerExt.v` |
+| `CartesianUniverses/NbePerLaws.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_sym` and `per_univ_elem_trans` at a universe |

@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4d2), (n3d5a) and (n3d5b), are in
+and may split further; the parts landed, (n1) to (n3d5b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -51,8 +51,8 @@ fragment, which has no Kan composition and no Glue types.
       - (n3d4d2) the theorem (`NbePerTransitivity.v`), landed, by
         induction on the first derivation, with `teq_fold_r` at a
         head;
-    - (n3d4e) the laws of `teq` at every level, by induction on the
-      level, with `uels`'s. The transitivity of `univ_rel` meets two
+    - (n3d4e) the laws of `teq` at every level (`NbePerLaws.v`),
+      landed, by induction on the level, with `uels`'s. The transitivity of `univ_rel` meets two
       codes that the middle computation reads at two fuels, equal only
       up to pointwise equal stages (`rle` at `RCode`, FuelOrder.v), so
       it needs `teq_` to respect pointwise equal stages: it comes
