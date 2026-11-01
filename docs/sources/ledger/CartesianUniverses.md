@@ -79,3 +79,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerUnfold.v` | written | none: written here |
 | `CartesianUniverses/NbeS1Laws.v` | written | C3's `NbeS1Laws.v` |
 | `CartesianUniverses/NbePerSym.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_sym`; C3's `NbePerLaws.v` |
+| `CartesianUniverses/NbePerTrans.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_left_irrel` and `per_univ_elem_cross_irrel` |

@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4c), are in
+and may split further; the parts landed, (n1) to (n3d4d1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -44,7 +44,17 @@ fragment, which has no Kan composition and no Glue types.
       derivation swaps into one with the same relation, which is a
       PER, proved together, given that the relations at the
       universes below the level are regular PERs;
-    - (n3d4d) transitivity of `teq_`;
+    - (n3d4d) transitivity of `teq_`, with the first derivation's
+      relation. Split:
+      - (n3d4d1) left and cross irrelevance, and the folding of a
+        right closure back from its head (`NbePerTrans.v`), landed;
+      - (n3d4d2) the theorem, by induction on the first derivation:
+        a left unfolding composes through its part; a right unfolding
+        inverts the second derivation (`NbePerUnfold.v`); at a head,
+        `teq_fold_r` inverts the second derivation at a right closure
+        at its head, and its relations at the meeting closure are the
+        first one's by cross irrelevance, as McTT's
+        `per_univ_elem_trans`;
     - (n3d4e) the laws of `teq` at every level, by induction on the
       level, with `uels`'s;
   - (n3d5) regularity, extensionality in pointwise equal closures,
