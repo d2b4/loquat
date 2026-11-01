@@ -13,15 +13,17 @@
     Glue types, p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomAlign, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeLineStage, CartesianCircle.NbeSubst,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeSemUnglue,
-    CartesianCircle.NbeLineInstance, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeKanIcomAlign,
+    CartesianCircle.NbeSplit, CartesianCircle.NbeLineStage,
+    CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbeSemUnglue, CartesianCircle.NbeLineInstance,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanIcomAlign.
 From Loquat.CartesianCircle Require Import NbeSplit NbeLineStage NbeSubst NbePerShiftGlue NbeSemUnglue
   NbeLineInstance.

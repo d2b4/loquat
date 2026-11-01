@@ -22,13 +22,15 @@
     of 2026-10-31 on [teq_ne]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftCodes, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianUniverses.NbeShiftCodes,
+    CartesianInterval.Decision, CartesianInterval.Stability,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeShiftCodes.
 Import ListNotations.
 

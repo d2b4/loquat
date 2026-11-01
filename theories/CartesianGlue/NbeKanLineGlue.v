@@ -24,12 +24,14 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanLine, CartesianGlue.NbeKanGlueOn,
     CartesianGlue.NbeKanValid, CartesianGlue.NbeSubst,
-    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Instances,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require Export NbeKanLine NbeKanGlueOn NbeKanValid.
 From Loquat.CartesianGlue Require Import NbeSubst.

@@ -14,17 +14,18 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomW, CartesianCircle.NbeKanWglue,
-    CartesianCircle.NbeSemUnglue,
+    Dependencies: CartesianCircle.NbeKanIcomW,
+    CartesianCircle.NbeKanWglue, CartesianCircle.NbeSemUnglue,
     CartesianCircle.NbeKanSigmaLaws, CartesianCircle.NbeSimClo,
-    CartesianCircle.NbeSubst, CartesianCircle.SyntaxLaws, CartesianCircle.ComGlue,
-    CartesianCircle.NbePlam, CartesianInterval.InstanceLaws,
+    CartesianCircle.NbeSubst, CartesianCircle.SyntaxLaws,
+    CartesianCircle.ComGlue, CartesianCircle.NbePlam,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanIcomW.
 From Loquat.CartesianCircle Require Import NbeKanWglue NbeSemUnglue NbeKanSigmaLaws NbeSimClo NbeSubst
   SyntaxLaws ComGlue NbePlam.

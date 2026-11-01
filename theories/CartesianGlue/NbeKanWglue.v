@@ -23,12 +23,14 @@
     CartesianGlue.NbeSemPath, CartesianGlue.NbeSubst,
     CartesianGlue.NbeGlueEval, CartesianGlue.NbeGlue,
     CartesianGlue.NbeCtx, CartesianGlue.ComGlue,
-    CartesianGlue.SyntaxLaws, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianGlue.SyntaxLaws, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeKanFiber.
 From Loquat.CartesianGlue Require Import NbeSemGlue NbeSemUnglue NbePerGlue NbeSplit NbeSemSigma
   NbeSemPath NbeSubst NbeGlueEval NbeGlue NbeCtx ComGlue SyntaxLaws.

@@ -26,12 +26,14 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeSemComPrem, CartesianGlue.Typing,
     CartesianGlue.NbeNeIf, CartesianGlue.NbePerShiftGlue,
-    CartesianInterval.Semantics, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Semantics, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeSemComPrem.
 From Loquat.CartesianGlue Require Import Typing NbeNeIf NbePerShiftGlue.
 Import ListNotations.

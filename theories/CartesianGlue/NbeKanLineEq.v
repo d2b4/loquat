@@ -20,17 +20,19 @@
     (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineAll, CartesianGlue.NbeKanValidDsubst,
-    CartesianGlue.NbeKanGlueOn, CartesianGlue.NbeKanIcomPrem,
-    CartesianGlue.NbeLineInstance, CartesianGlue.NbePerShift,
-    CartesianGlue.NbeSubst, CartesianGlue.NbeSemJudg, CartesianGlue.ContextLaws,
+    Dependencies: CartesianGlue.NbeKanLineAll,
+    CartesianGlue.NbeKanValidDsubst, CartesianGlue.NbeKanGlueOn,
+    CartesianGlue.NbeKanIcomPrem, CartesianGlue.NbeLineInstance,
+    CartesianGlue.NbePerShift, CartesianGlue.NbeSubst,
+    CartesianGlue.NbeSemJudg, CartesianGlue.ContextLaws,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, Stdlib.
+    CartesianInterval.StageDecisions, CartesianInterval.Stability,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws Stability.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions Stability.
 From Loquat.CartesianGlue Require Export NbeKanLineAll.
 From Loquat.CartesianGlue Require Import NbeKanValidDsubst NbeKanGlueOn NbeKanIcomPrem
   NbeLineInstance NbePerShift NbeSubst NbeSemJudg ContextLaws.

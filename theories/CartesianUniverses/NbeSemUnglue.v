@@ -24,16 +24,18 @@
     here.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianUniverses.NbeGlueEval,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeNeUnglue, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.Entailment,
+    CartesianUniverses.NbeGlueEval, CartesianUniverses.ComGlueLaws,
+    CartesianUniverses.NbeBeta, CartesianUniverses.NbeShiftLaws,
+    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSubstWk,
+    CartesianUniverses.NbeNeUnglue, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeGlueEval.
 From Loquat.CartesianUniverses Require Import ComGlueLaws NbeBeta NbeShiftLaws NbeCofReadings
   NbeSubstWk NbeNeUnglue.

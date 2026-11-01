@@ -20,12 +20,13 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingTypeParts, CartesianCircle.NfOf,
     CartesianCircle.EvalStage, CartesianCircle.Presupposition,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws.
+From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export GluingTypeParts NfOf.
 From Loquat.CartesianCircle Require Import EvalStage Presupposition.
 Import ListNotations.

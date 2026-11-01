@@ -15,12 +15,13 @@
     Dependencies: CartesianGlue.NbeKanIcomAlign, CartesianGlue.NbeSplit,
     CartesianGlue.NbeLineStage, CartesianGlue.NbeSubst,
     CartesianGlue.NbePerShiftGlue, CartesianGlue.NbeSemUnglue,
-    CartesianGlue.NbeLineInstance, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianGlue.NbeLineInstance, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeKanIcomAlign.
 From Loquat.CartesianGlue Require Import NbeSplit NbeLineStage NbeSubst NbePerShiftGlue NbeSemUnglue
   NbeLineInstance.

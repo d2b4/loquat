@@ -29,12 +29,14 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.GluingReflectionLaws,
     CartesianGlue.NfOfRen, CartesianGlue.SysFaces,
-    CartesianGlue.EvalStage, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianGlue.EvalStage, CartesianInterval.FacesCanon,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws.
+From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export GluingReflectionLaws NfOfRen.
 From Loquat.CartesianGlue Require Import SysFaces EvalStage.
 Import ListNotations.

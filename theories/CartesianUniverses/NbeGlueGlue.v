@@ -18,15 +18,17 @@
       NbeReflectUnfold.v's [cglue_glue_l] treats it.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflectGlue, CartesianUniverses.NbePerCof,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeShiftCodes, CartesianInterval.FacesCanon,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianUniverses.NbeReflectGlue,
+    CartesianUniverses.NbePerCof, CartesianUniverses.NbePerExt,
+    CartesianUniverses.NbePerSym, CartesianUniverses.NbeShiftCodes,
+    CartesianInterval.FacesCanon, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Import NbePerCof NbePerExt NbePerSym NbeShiftCodes.
 From Loquat.CartesianUniverses Require Export NbeReflectGlue.
 Import ListNotations.

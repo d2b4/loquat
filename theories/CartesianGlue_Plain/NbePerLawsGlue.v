@@ -10,13 +10,14 @@
     habilitation thesis, LMU München, §4.4 (p. 46).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerGlue, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbePerGlue,
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue_Plain Require Export NbePerGlue.
 Import ListNotations.
 

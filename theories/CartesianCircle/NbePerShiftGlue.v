@@ -14,12 +14,14 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbePerExt, CartesianCircle.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Import EvalStage.
 From Loquat.CartesianCircle Require Export NbePerExt.
 

@@ -14,12 +14,13 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanIcomB, CartesianGlue.NbeSplit,
-    CartesianGlue.NbeGlueEval, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianGlue.NbeGlueEval, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeKanIcomB.
 From Loquat.CartesianGlue Require Import NbeSplit NbeGlueEval.
 Import ListNotations.

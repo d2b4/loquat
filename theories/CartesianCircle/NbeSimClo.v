@@ -18,13 +18,16 @@
     may differ from fuel to fuel (backlog, 2026-10-21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeBoolLaws, CartesianCircle.EvalSimilar,
-    CartesianInterval.Decision, CartesianInterval.Stages, LibRen.Renamings, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeBoolLaws,
+    CartesianCircle.EvalSimilar, CartesianInterval.Decision,
+    CartesianInterval.Stages, LibRen.Renamings,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws StageDecisions.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianCircle Require Export NbeBoolLaws EvalSimilar.
 

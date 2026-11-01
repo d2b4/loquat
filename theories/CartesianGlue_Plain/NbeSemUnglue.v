@@ -29,14 +29,15 @@
       [unglue]s from the equality of the two Glue types, a premise.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeGlueEval, CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianGlue.SubstLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbeGlueEval,
+    CartesianGlue_Plain.Typing, CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Import SubstLaws.
 From Loquat.CartesianGlue_Plain Require Import Typing.
 From Loquat.CartesianGlue_Plain Require Export NbeGlueEval.

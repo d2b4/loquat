@@ -18,14 +18,15 @@
     typing of the equivalence, are premises here.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianGlue.NbeSemUnglue,
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, CartesianGlue.NbeSemUnglue,
     CartesianGlue.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeSemUnglue.
 From Loquat.CartesianGlue Require Import ComGlueLaws.
 Import ListNotations.

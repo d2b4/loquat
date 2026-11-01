@@ -14,16 +14,17 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeKanIcomW, CartesianGlue.NbeKanWglue,
-    CartesianGlue.NbeSemUnglue,
-    CartesianGlue.NbeKanSigmaLaws, CartesianGlue.NbeSimClo,
-    CartesianGlue.NbeSubst, CartesianGlue.SyntaxLaws, CartesianGlue.ComGlue,
+    CartesianGlue.NbeSemUnglue, CartesianGlue.NbeKanSigmaLaws,
+    CartesianGlue.NbeSimClo, CartesianGlue.NbeSubst,
+    CartesianGlue.SyntaxLaws, CartesianGlue.ComGlue,
     CartesianGlue.NbePlam, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.StageDecisions, CartesianInterval.Decision,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeKanIcomW.
 From Loquat.CartesianGlue Require Import NbeKanWglue NbeSemUnglue NbeKanSigmaLaws NbeSimClo NbeSubst
   SyntaxLaws ComGlue NbePlam.

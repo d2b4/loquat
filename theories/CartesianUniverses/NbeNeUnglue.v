@@ -21,12 +21,13 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeRbGlue, CartesianUniverses.Fuel,
     CartesianUniverses.NbeShiftCodes, CartesianInterval.FacesCanon,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Import Fuel NbeShiftCodes.
 From Loquat.CartesianUniverses Require Export NbeRbGlue.
 Import ListNotations.

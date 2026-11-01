@@ -29,14 +29,14 @@
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.NbeUnglueCross,
     CartesianGlue_Plain.NbeSemForm, CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.Decision, CartesianInterval.Instances,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
     CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Import SubstLaws.
 From Loquat.CartesianGlue_Plain Require Import Typing.
 From Loquat.CartesianGlue_Plain Require Export NbeUnglueCross NbeSemForm.

@@ -20,14 +20,15 @@
       left Glue type be well formed.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianCircle.NbeUnglueCross,
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, CartesianCircle.NbeUnglueCross,
     CartesianCircle.NbeSemMotive, CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeUnglueCross NbeSemMotive.
 From Loquat.CartesianCircle Require Import ComGlueLaws.
 Import ListNotations.

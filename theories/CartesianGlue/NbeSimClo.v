@@ -18,12 +18,14 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeBoolLaws, CartesianGlue.EvalSimilar,
-    CartesianInterval.Decision, CartesianInterval.Stages, LibRen.Renamings, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stages,
+    LibRen.Renamings, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws StageDecisions.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianGlue Require Export NbeBoolLaws EvalSimilar.
 

@@ -21,13 +21,15 @@
     extensionality of NbePerExt.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeS1Order, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbeS1Order, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbePerShiftGlue NbeS1Order.
 
 Import ListNotations.

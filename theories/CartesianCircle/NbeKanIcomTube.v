@@ -15,12 +15,13 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeKanIcomB, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeGlueEval, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianCircle.NbeGlueEval, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanIcomB.
 From Loquat.CartesianCircle Require Import NbeSplit NbeGlueEval.
 Import ListNotations.

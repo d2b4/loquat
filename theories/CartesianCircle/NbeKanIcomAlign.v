@@ -14,15 +14,16 @@
     Glue types, p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomPrem, CartesianCircle.NbeKanGlueOn,
-    CartesianCircle.NbeGlueGlue, CartesianCircle.NbeSemUnglue,
-    CartesianCircle.NbeKanFill, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeKanIcomPrem,
+    CartesianCircle.NbeKanGlueOn, CartesianCircle.NbeGlueGlue,
+    CartesianCircle.NbeSemUnglue, CartesianCircle.NbeKanFill,
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanIcomPrem.
 From Loquat.CartesianCircle Require Import NbeKanGlueOn NbeGlueGlue NbeSemUnglue NbeKanFill.
 Import ListNotations.

@@ -9,13 +9,15 @@
     (NbeKan.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomPrem, CartesianCircle.NbePerExt,
-    CartesianCircle.NbeSubst, CartesianInterval.Stages, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeKanIcomPrem,
+    CartesianCircle.NbePerExt, CartesianCircle.NbeSubst,
+    CartesianInterval.Stages, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanIcomPrem.
 From Loquat.CartesianCircle Require Import NbePerExt NbeSubst.
 Import ListNotations.

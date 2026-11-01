@@ -16,14 +16,16 @@
     Fig. 7 (p. 9), write the neutral [unglue].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlueGlue, CartesianCircle.NbeNePath,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbePerGlue,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeGlueGlue,
+    CartesianCircle.NbeNePath, CartesianCircle.NbePerShiftGlue,
+    CartesianCircle.NbePerGlue, CartesianInterval.Decision,
+    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision FacesCanon InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision FacesCanon InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeGlueGlue NbeNePath NbePerShiftGlue NbePerGlue.
 Import ListNotations.
 

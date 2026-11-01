@@ -15,13 +15,14 @@
     Domain.v's [vunglue] takes back to the base.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemGlueTy, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue.NbeSemGlueTy,
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeSemGlueTy.
 Import ListNotations.
 

@@ -17,12 +17,14 @@
     Dependencies: CartesianUniverses.NbePer,
     CartesianUniverses.EvalSimilar, CartesianUniverses.NbeRegular,
     CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws,
-    CartesianInterval.Decision, CartesianInterval.Stages, LibRen.Renamings, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stages,
+    LibRen.Renamings, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision InstanceLaws StageDecisions.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianUniverses Require Export EvalSimilar NbePer NbeRegular.
 From Loquat.CartesianUniverses Require Import SyntaxLaws ContextLaws.

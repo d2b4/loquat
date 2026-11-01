@@ -18,15 +18,17 @@
     [csem_clift_ccon].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.FacesCanon,
-    CartesianUniverses.NbeSemLiftCodes, CartesianUniverses.NbeSemCodesPath,
-    CartesianUniverses.NbeSemGlueTy, CartesianUniverses.Equivalences, Stdlib.
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, CartesianInterval.FacesCanon,
+    CartesianUniverses.NbeSemLiftCodes,
+    CartesianUniverses.NbeSemCodesPath, CartesianUniverses.NbeSemGlueTy,
+    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require Instances FacesCanon.
 From Loquat.CartesianUniverses Require Export NbeSemLiftCodes.
 From Loquat.CartesianUniverses Require Import Equivalences NbeSemCodesPath NbeSemGlueTy.

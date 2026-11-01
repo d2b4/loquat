@@ -12,13 +12,15 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanGlueUng, CartesianGlue.NbeLineStage,
-    CartesianGlue.ComGlue, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue.NbeKanGlueUng,
+    CartesianGlue.NbeLineStage, CartesianGlue.ComGlue,
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export NbeKanGlueUng.
 From Loquat.CartesianGlue Require Import NbeLineStage ComGlue.
 Import ListNotations.

@@ -38,12 +38,13 @@
     CartesianUniverses.Typing, CartesianUniverses.NbeNeIf,
     CartesianUniverses.NbeBeta, CartesianUniverses.NbePerUnfold,
     CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeSemComPrem.
 From Loquat.CartesianUniverses Require Import Typing NbeNeIf NbeBeta NbePerUnfold.
 Import ListNotations.

@@ -23,14 +23,16 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLine, CartesianCircle.NbeKanGlueOn,
-    CartesianCircle.NbeKanValid, CartesianCircle.NbeSubst,
-    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeKanLine,
+    CartesianCircle.NbeKanGlueOn, CartesianCircle.NbeKanValid,
+    CartesianCircle.NbeSubst, CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export NbeKanLine NbeKanGlueOn NbeKanValid.
 From Loquat.CartesianCircle Require Import NbeSubst.

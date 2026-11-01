@@ -18,13 +18,14 @@
     CartesianGlue.NbeKanContr, CartesianGlue.NbeSubst,
     CartesianGlue.ComGlue, CartesianGlue.NbeLineStage,
     CartesianGlue.NbeKanWglue, CartesianGlue.NbeSemSigma,
-    CartesianGlue.NbeGlueEval, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianGlue.NbeGlueEval, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianGlue Require Export NbeKanIcomX.
-From Loquat.CartesianInterval Require Import InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Import NbeKanWeak NbeKanContr NbeSubst ComGlue NbeLineStage
   NbeKanWglue NbeSemSigma NbeGlueEval.
 Import ListNotations.

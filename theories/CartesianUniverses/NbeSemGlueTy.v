@@ -28,15 +28,17 @@
       type be well formed.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianUniverses.NbeUnglueCross,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbePerUnfold, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.Entailment,
+    CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlueLaws,
+    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeUnglueCross.
 From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold.
 Import ListNotations.

@@ -736,15 +736,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianInterval/InstanceLaws.v` has 308 lines, over the guideline
-  of 250, since c16da15 added its last two sections, "Decisions along
-  stages" and "Decisions of a cofibration under a dimension binder",
-  which are a subject of their own: laws of `decide` at composite and
-  later stages, where the first sections are about decisions without
-  hypotheses and instances that satisfy hypotheses. What builds on
-  them: 72 files of C2, C2-Plain, C3 and C4. Fix: move the two
-  sections into a new file of `CartesianInterval` that imports
-  `InstanceLaws.v`, with a header and a ledger row, and add the new
-  module to the imports of the files that use its lemmas, keeping
-  every statement.

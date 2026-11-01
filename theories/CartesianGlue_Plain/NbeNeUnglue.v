@@ -19,13 +19,15 @@
     write the neutral [unglue].
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeGlueGlue, CartesianGlue_Plain.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbeGlueGlue,
+    CartesianGlue_Plain.EvalStage, CartesianInterval.Decision,
+    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision FacesCanon InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision FacesCanon InstanceLaws StageDecisions.
 From Loquat.CartesianGlue_Plain Require Import EvalStage.
 From Loquat.CartesianGlue_Plain Require Export NbeGlueGlue.
 Import ListNotations.

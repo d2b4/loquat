@@ -27,12 +27,14 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeSemComPrem, CartesianCircle.Typing,
     CartesianCircle.NbeNeIf, CartesianCircle.NbePerShiftGlue,
-    CartesianInterval.Semantics, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Semantics, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Semantics Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeSemComPrem.
 From Loquat.CartesianCircle Require Import Typing NbeNeIf NbePerShiftGlue.
 Import ListNotations.

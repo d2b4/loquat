@@ -23,18 +23,20 @@
     Glue types.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic, CartesianCircle.GluingRenaming,
-    CartesianCircle.GluingTypeParts, CartesianCircle.EvalStageExt,
-    CartesianCircle.ComGlueLaws, CartesianCircle.GlueTyping,
-    CartesianCircle.Equivalences, CartesianCircle.Presupposition,
-    CartesianCircle.GluingCof, CartesianCircle.EquivTyping,
-    CartesianCircle.IdentityFibers,
-    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.GluingSemantic,
+    CartesianCircle.GluingRenaming, CartesianCircle.GluingTypeParts,
+    CartesianCircle.EvalStageExt, CartesianCircle.ComGlueLaws,
+    CartesianCircle.GlueTyping, CartesianCircle.Equivalences,
+    CartesianCircle.Presupposition, CartesianCircle.GluingCof,
+    CartesianCircle.EquivTyping, CartesianCircle.IdentityFibers,
+    CartesianInterval.Decision, CartesianInterval.Instances,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export GluingSemantic.
 From Loquat.CartesianCircle Require Import GluingRenaming GluingTypeParts EvalStageExt ComGlueLaws
   GlueTyping Equivalences EquivTyping IdentityFibers Presupposition GluingCof.

@@ -13,12 +13,14 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbePerExt, CartesianGlue.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Import EvalStage.
 From Loquat.CartesianGlue Require Export NbePerExt.
 

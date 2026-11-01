@@ -18,12 +18,14 @@
     CartesianGlue.Renaming, CartesianGlue.DimStability,
     CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
     CartesianGlue.SubstLaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export GluingTypes.
 From Loquat.CartesianGlue Require Import StageLaws EvalStage ReadingLaws Renaming DimStability
   ContextLaws SyntaxLaws SubstLaws.

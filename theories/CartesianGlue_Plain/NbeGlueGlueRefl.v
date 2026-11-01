@@ -18,13 +18,15 @@
     [unglue] at the base.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeNeUnglue, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbeNeUnglue,
+    CartesianInterval.Stages, CartesianInterval.Decision,
+    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision FacesCanon InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision FacesCanon InstanceLaws StageDecisions.
 From Loquat.CartesianGlue_Plain Require Export NbeNeUnglue.
 Import ListNotations.
 

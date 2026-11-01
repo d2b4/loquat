@@ -20,17 +20,19 @@
     Glue types.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.GluingRenaming,
-    CartesianGlue.GluingTypeParts, CartesianGlue.EvalStageExt,
-    CartesianGlue.ComGlueLaws, CartesianGlue.GlueTyping,
-    CartesianGlue.Equivalences, CartesianGlue.Presupposition,
-    CartesianGlue.GluingCof, CartesianGlue.Examples,
-    CartesianInterval.Decision, CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue.GluingSemantic,
+    CartesianGlue.GluingRenaming, CartesianGlue.GluingTypeParts,
+    CartesianGlue.EvalStageExt, CartesianGlue.ComGlueLaws,
+    CartesianGlue.GlueTyping, CartesianGlue.Equivalences,
+    CartesianGlue.Presupposition, CartesianGlue.GluingCof,
+    CartesianGlue.Examples, CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianGlue Require Export GluingSemantic.
 From Loquat.CartesianGlue Require Import GluingRenaming GluingTypeParts EvalStageExt ComGlueLaws
   GlueTyping Equivalences Presupposition GluingCof Examples.

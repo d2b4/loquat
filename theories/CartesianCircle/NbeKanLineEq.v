@@ -21,17 +21,19 @@
     (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLineAll, CartesianCircle.NbeKanValidDsubst,
-    CartesianCircle.NbeKanGlueOn, CartesianCircle.NbeKanIcomPrem,
-    CartesianCircle.NbeLineInstance, CartesianCircle.NbePerShift,
-    CartesianCircle.NbeSubst, CartesianCircle.NbeSemJudg, CartesianCircle.ContextLaws,
+    Dependencies: CartesianCircle.NbeKanLineAll,
+    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeKanGlueOn,
+    CartesianCircle.NbeKanIcomPrem, CartesianCircle.NbeLineInstance,
+    CartesianCircle.NbePerShift, CartesianCircle.NbeSubst,
+    CartesianCircle.NbeSemJudg, CartesianCircle.ContextLaws,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, Stdlib.
+    CartesianInterval.StageDecisions, CartesianInterval.Stability,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws Stability.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions Stability.
 From Loquat.CartesianCircle Require Export NbeKanLineAll.
 From Loquat.CartesianCircle Require Import NbeKanValidDsubst NbeKanGlueOn NbeKanIcomPrem
   NbeLineInstance NbePerShift NbeSubst NbeSemJudg ContextLaws.

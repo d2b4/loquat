@@ -20,18 +20,19 @@
     model of NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineEq, CartesianGlue.NbeKanLineGlueAll,
-    CartesianGlue.NbeKanLineGlueOff, CartesianGlue.NbeKanLineGlue,
-    CartesianGlue.NbeKanGlueOn, CartesianGlue.NbeSemJudg,
-    CartesianGlue.ComGlueLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    Dependencies: CartesianGlue.NbeKanLineEq,
+    CartesianGlue.NbeKanLineGlueAll, CartesianGlue.NbeKanLineGlueOff,
+    CartesianGlue.NbeKanLineGlue, CartesianGlue.NbeKanGlueOn,
+    CartesianGlue.NbeSemJudg, CartesianGlue.ComGlueLaws,
+    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
+    CartesianGlue.Equivalences, CartesianInterval.Decision,
+    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
     CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws Stability Stages.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions Stability Stages.
 From Loquat.CartesianGlue Require Export NbeKanLineEq.
 From Loquat.CartesianGlue Require Import NbeKanLineGlueAll NbeKanLineGlueOff NbeKanLineGlue
   NbeKanGlueOn NbeSemJudg ContextLaws SyntaxLaws Equivalences.

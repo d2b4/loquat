@@ -11,13 +11,15 @@
     functions does, at the composite stage.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerExt, CartesianGlue_Plain.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbePerExt,
+    CartesianGlue_Plain.EvalStage, CartesianInterval.Decision,
+    CartesianInterval.Stability, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianGlue_Plain Require Import EvalStage.
 From Loquat.CartesianGlue_Plain Require Export NbePerExt.
 Import ListNotations.

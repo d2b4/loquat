@@ -13,17 +13,19 @@
     dependent type theory, JFP 33, 2023, §7.2 (from p. 30).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingTypes, CartesianCircle.StageLaws,
-    CartesianCircle.EvalStage, CartesianCircle.ReadingLaws,
-    CartesianCircle.Renaming, CartesianCircle.DimStability,
-    CartesianCircle.ContextLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.SubstLaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.Stability, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.GluingTypes,
+    CartesianCircle.StageLaws, CartesianCircle.EvalStage,
+    CartesianCircle.ReadingLaws, CartesianCircle.Renaming,
+    CartesianCircle.DimStability, CartesianCircle.ContextLaws,
+    CartesianCircle.SyntaxLaws, CartesianCircle.SubstLaws,
+    CartesianInterval.Stages, CartesianInterval.Decision,
+    CartesianInterval.Stability, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision Stability InstanceLaws.
+From Loquat.CartesianInterval Require Import Stages Decision Stability InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export GluingTypes.
 From Loquat.CartesianCircle Require Import StageLaws EvalStage ReadingLaws Renaming DimStability
   ContextLaws SyntaxLaws SubstLaws.

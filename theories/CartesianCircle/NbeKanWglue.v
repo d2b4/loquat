@@ -18,18 +18,20 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanFiber, CartesianCircle.NbeSemGlue,
-    CartesianCircle.NbeSemUnglue, CartesianCircle.NbePerGlue,
-    CartesianCircle.NbeSplit, CartesianCircle.NbeSemSigma,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeSubst,
-    CartesianCircle.NbeGlueEval, CartesianCircle.NbeGlue,
-    CartesianCircle.NbeCtx, CartesianCircle.ComGlue,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianCircle.NbeKanFiber,
+    CartesianCircle.NbeSemGlue, CartesianCircle.NbeSemUnglue,
+    CartesianCircle.NbePerGlue, CartesianCircle.NbeSplit,
+    CartesianCircle.NbeSemSigma, CartesianCircle.NbeSemPath,
+    CartesianCircle.NbeSubst, CartesianCircle.NbeGlueEval,
+    CartesianCircle.NbeGlue, CartesianCircle.NbeCtx,
+    CartesianCircle.ComGlue, CartesianCircle.SyntaxLaws,
+    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeKanFiber.
 From Loquat.CartesianCircle Require Import NbeSemGlue NbeSemUnglue NbePerGlue NbeSplit NbeSemSigma
   NbeSemPath NbeSubst NbeGlueEval NbeGlue NbeCtx ComGlue SyntaxLaws.

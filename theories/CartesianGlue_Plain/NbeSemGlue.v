@@ -24,14 +24,15 @@
       Glue type, where C2 rebuilds it from the equivalence.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSemUnglue, CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
+    Dependencies: CartesianGlue_Plain.NbeSemUnglue,
+    CartesianGlue_Plain.Typing, CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianGlue_Plain Require Import Typing.
 From Loquat.CartesianGlue_Plain Require Export NbeSemUnglue.
 Import ListNotations.

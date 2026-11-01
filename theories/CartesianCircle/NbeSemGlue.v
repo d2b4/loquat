@@ -19,14 +19,15 @@
     typing of the equivalence, are premises here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianCircle.NbeSemUnglue,
+    Dependencies: CartesianInterval.Decision,
+    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
+    CartesianInterval.StageDecisions, CartesianCircle.NbeSemUnglue,
     CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws.
+From Loquat.CartesianInterval Require Import Decision Instances InstanceLaws StageDecisions.
 From Loquat.CartesianCircle Require Export NbeSemUnglue.
 From Loquat.CartesianCircle Require Import ComGlueLaws.
 Import ListNotations.
