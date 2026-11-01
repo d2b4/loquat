@@ -105,14 +105,14 @@ Qed.
 
 (** * Formation *)
 
-Theorem csem_ty_path phi Gamma A A' a0 a0' a1 a1' :
-  csem_ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+Lemma csem_ty_lvl_path phi Gamma A A' a0 a0' a1 a1' lA :
+  csem_ty_lvl (cshift_ctx phi) (dshift_ctx Gamma) lA A A' ->
   csem_tm_eq phi Gamma a0 a0' (ty_dsubst1 d0 A) ->
   csem_tm_eq phi Gamma a1 a1' (ty_dsubst1 d1 A) ->
-  csem_ty_eq phi Gamma (TPath A a0 a1) (TPath A' a0' a1').
+  csem_ty_lvl phi Gamma lA (TPath A a0 a1) (TPath A' a0' a1').
 Proof.
-  intros (_ & lA & HA) Ha0 Ha1; pose proof (proj1 (proj1 Ha0)) as HG; split; [exact HG |].
-  exists lA; intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
+  intros HA Ha0 Ha1; pose proof (proj1 (proj1 Ha0)) as HG.
+  intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
   eexists; eapply teq_path with
     (RA := fun sigma r => cper (ty_subst (dlift tau) A) (cenv_shift sigma rho) (dscons r (dcomp sigma delta)))
     (RA0 := cper (ty_subst (dlift tau) A) rho (dscons d0 delta))
@@ -129,6 +129,16 @@ Proof.
   - exact (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Ha0 Hs G G' E).
   - exact (cper_dsubst1_line _ _ _ _ _ _ _ _ _ _ _ Ha1 Hs G G' E).
   - apply releq_refl.
+Qed.
+
+Theorem csem_ty_path phi Gamma A A' a0 a0' a1 a1' :
+  csem_ty_eq (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
+  csem_tm_eq phi Gamma a0 a0' (ty_dsubst1 d0 A) ->
+  csem_tm_eq phi Gamma a1 a1' (ty_dsubst1 d1 A) ->
+  csem_ty_eq phi Gamma (TPath A a0 a1) (TPath A' a0' a1').
+Proof.
+  intros (_ & lA & HA) Ha0 Ha1; split; [exact (proj1 (proj1 Ha0)) |].
+  exists lA; exact (csem_ty_lvl_path _ _ _ _ _ _ _ _ _ HA Ha0 Ha1).
 Qed.
 
 Corollary csem_wf_path phi Gamma A a0 a1 :

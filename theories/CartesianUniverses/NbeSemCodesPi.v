@@ -118,7 +118,8 @@ Proof.
     destruct (csem_kripke _ _ _ _ _ _ _ xi sigma HG Hs G1 G2 E1) as (Hs' & G3 & G3' & E3).
     exact (HA _ _ _ _ _ Hs' G3 G3' E3). }
   pose proof (csem_ctx_csctx _ _ _ HG Hs) as HC.
-  split; [apply (univ_ccon_lvl _ _ (ty_subst tau A) _ _ _ (ty_subst tau' A')); [exact G | exact G' | apply Ht | apply Ht' | intros xi sigma; apply K; assumption] |].
+  split; [apply (univ_ccon_lvl _ _ (ty_subst tau A) _ _ _ (ty_subst tau' A'));
+    [exact G | exact G' | apply Ht | apply Ht' | intros xi sigma; apply K; assumption] |].
   split; [exact (HU _ _ _ _ _ Hs G G' E) |].
   split; [apply (unat_ccon_lvl _ _ (ty_subst tau A)); [exact G | apply Ht |]
          | apply (unat_ccon_lvl _ _ (ty_subst tau' A')); [exact G' | apply Ht' |]];

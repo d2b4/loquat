@@ -170,3 +170,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeUrbCodes.v` | written | C4's `readback_code` (`Evaluation.v`) and `urb_rel` (`NbePer.v`), after C4's `NbeRbPi.v` (`crbty_pi_of`); C3 has no universes |
 | `CartesianUniverses/NbeSemElCodes.v` | written | C4's `urel`, `unat` (`NbePer.v`) and `teq_decode` (`NbeDecode.v`), the rules `TE_El_pi`, `TE_El_sigma` and `TE_El_path` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeSemCodesPi.v` | written | C4's `urel`, `unat` (`NbePer.v`), `NbeUrbCodes.v` and `NbeSemElCodes.v`, the rules `E_cpi` and `E_csigma` of C4's `Typing.v`; C3 has no universes |
+| `CartesianUniverses/NbeSemCodesPath.v` | written | C4's `readback_code` (`Evaluation.v`), `NbeSemCodesPi.v` and `NbeSemPath.v`, after C4's `NbeRbPath.v` (`crbty_path_of`), the rule `E_cpath` of C4's `Typing.v`; C3 has no universes |
