@@ -98,7 +98,7 @@ Qed.
 Lemma univ_rel_shift E tau c c' : univ_rel E c c' -> univ_rel E (comp_shift tau c) (comp_shift tau c').
 Proof.
   intros (Cc & Cc' & H); split; [apply creg_shift, Cc | split; [apply creg_shift, Cc' |]].
-  intros sigma; exact (H (dcomp sigma tau)).
+  intros xi sigma; exact (H xi (dcomp sigma tau)).
 Qed.
 
 (** The relations at the universes hold of the shifts of related

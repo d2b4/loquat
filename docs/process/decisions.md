@@ -19,6 +19,35 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the form of C4's law under renamings, part (n3d5c3) of
+  [c4-norm.md](../plans/c4-norm.md), found while planning it. The law
+  under stages (`NbePerShift.v`) builds a derivation at the shifted
+  closures; under renamings that form fails at Glue types, whose
+  clauses in `teq_glue` on the equivalence and on ungluing quantify
+  over stages and over arbitrary computations but not over renamings,
+  so they do not follow at renamed closures. Options: (i) make those
+  clauses Kripke in renamings too and build the derivation, as under
+  stages; (ii) take the derivation at the renamed closures as given
+  and show that the first's relation carries renamed pairs into its
+  relation, by induction on the first and inversion of the second, as
+  irrelevance does and as C3's `cper_ren` is used; at a universe this
+  needs the relation of `TU j` closed under renaming, so `univ_rel`
+  asks its decodings related under every renaming of their
+  environments, as it already asks them at every stage. Chosen: (ii).
+  Why: (i) restates `teq_glue` and its case in every law file
+  (`NbePerIrrel.v` to `NbePerShift.v`, about ten files), and C3's uses
+  of `cper_ren` (`NbeReach.v`, `NbeContrEq.v`, `NbeSubst.v`) all hold
+  the type at the renamed environment already; (ii) changes
+  `univ_rel` and its three laws by a quantifier. Its cost: the
+  fundamental lemma at a universe must relate decodings under every
+  renaming, and the users of the law take the renamed derivation from
+  the semantic judgments (recorded as open in the plan). Reversing it
+  costs `NbePerRen.v` and the quantifier in `NbePer.v`,
+  `NbePerLaws.v`, `NbeShiftLaws.v` and `NbeRenLaws.v`; it stops being
+  cheap once the fundamental lemma (n3d8) builds on it. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C4's clause `teq_ne` at two neutral codes (`NbePer.v`),
   found while proving part (n3d5c2b) of
   [c4-norm.md](../plans/c4-norm.md), `teq_` under stages. A term that

@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d5b) and (n3d5c1) to (n3d5c2b), are in
+and may split further; the parts landed, (n1) to (n3d5), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -95,7 +95,13 @@ fragment, which has no Kan composition and no Glue types.
           `NbePerShift.v`), landed, with `teq_ne` asking the same
           naturality of each neutral code from every stage at which it
           reads a code (decision of 2026-10-31 on `teq_ne`);
-      - (n3d5c3) the same under renamings;
+      - (n3d5c3) the law under renamings (`NbeRenLaws.v`,
+        `NbePerRen.v`), landed, concluding (n3d5): given a derivation
+        at the renamed closures, the first's relation carries renamed
+        pairs into its relation, by induction on the first and
+        inversion of the second, with `univ_rel` asking its decodings
+        related under every renaming (decision of 2026-10-31 on the
+        law under renamings);
   - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
     neighbours, which first tests the clause at Σ;
@@ -114,6 +120,13 @@ on no part of C3, and by the decision of 2026-10-31 on C4's relations
 the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
+
+- From the decision of 2026-10-31 on the law under renamings: the
+  fundamental lemma at a universe must relate the decodings of codes
+  under every renaming of their environments, as `univ_rel` now asks;
+  and a derivation at renamed closures is not built from one at the
+  closures (`teq_glue`'s clauses are not Kripke in renamings), so its
+  users take it from the semantic judgments at renamed environments.
 
 - From the decision of 2026-10-31 on the clauses at `TEl`: the
   fundamental lemma at `TEl t` must show that the codes `t` reads are

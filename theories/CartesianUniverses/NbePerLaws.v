@@ -52,15 +52,16 @@ Let U_creg : forall j, j < l -> forall c c', uels l j c c' -> creg c /\ creg c' 
 Lemma univ_rel_per : per (univ_rel (teq l)).
 Proof.
   split.
-  - intros c c' (Cc & Cc' & H); split; [exact Cc' | split; [exact Cc |]]; intros sigma.
-    destruct (H sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)].
+  - intros c c' (Cc & Cc' & H); split; [exact Cc' | split; [exact Cc |]]; intros xi sigma.
+    destruct (H xi sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)].
     + left; exists e; split; assumption.
     + right; exists A', d', A, d, R; split; [exact Hc' | split; [exact Hc |]].
       exact (proj1 (teq_sym l (uels l) U_creg U_per _ _ _ _ _ _ _ D
-        (cenv_mono_code _ _ (creg_mono _ Cc)) (cenv_mono_code _ _ (creg_mono _ Cc')))).
-  - intros c c' c'' (Cc & Cc' & H) (_ & Cc'' & H'); split; [exact Cc | split; [exact Cc'' |]]; intros sigma.
-    destruct (H sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)],
-      (H' sigma) as [(e2 & He2 & He2') | (A2 & d2 & A2' & d2' & R2 & Hc2 & Hc2' & D2)].
+        (cenv_mono_ren _ _ (cenv_mono_code _ _ (creg_mono _ Cc)))
+        (cenv_mono_ren _ _ (cenv_mono_code _ _ (creg_mono _ Cc'))))).
+  - intros c c' c'' (Cc & Cc' & H) (_ & Cc'' & H'); split; [exact Cc | split; [exact Cc'' |]]; intros xi sigma.
+    destruct (H xi sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)],
+      (H' xi sigma) as [(e2 & He2 & He2') | (A2 & d2 & A2' & d2' & R2 & Hc2 & Hc2' & D2)].
     + left; exists e; split; [exact He |].
       rewrite (ccne_unique _ _ _ _ (creg_mono _ Cc') He' He2); exact He2'.
     + destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cc') He' Hc2).
@@ -69,25 +70,29 @@ Proof.
       right; exists A, d, A2', d2', R; split; [exact Hc | split; [exact Hc2' |]].
       (* The second derivation, moved to the stage of the first's right
          closure. *)
-      assert (D3 : teq l A' (ccode_env c' sigma) d' A2' (ccode_env c'' sigma) d2' R2)
+      assert (D3 : teq l A' (cenv_ren xi (ccode_env c' sigma)) d'
+                     A2' (cenv_ren xi (ccode_env c'' sigma)) d2' R2)
         by (apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D2
-                            (cereg_code _ _ Cc') (cereg_code _ _ Cc'')));
-            [apply cereg_code, Cc' | apply cereg_code, Cc'' | apply ceenv_refl | apply seq_sym, S
-            | apply ceenv_refl | apply seq_refl]).
-      exact (teq_trans l (uels l) U_creg U_per _ _ _ _ _ _ _ D (cenv_mono_code _ _ (creg_mono _ Cc))
-        (cenv_mono_code _ _ (creg_mono _ Cc')) _ _ _ _ D3 (cenv_mono_code _ _ (creg_mono _ Cc''))).
+                            (cereg_ren _ _ (cereg_code _ _ Cc')) (cereg_ren _ _ (cereg_code _ _ Cc''))));
+            [apply cereg_ren, cereg_code, Cc' | apply cereg_ren, cereg_code, Cc'' | apply ceenv_refl
+            | apply seq_sym, S | apply ceenv_refl | apply seq_refl]).
+      exact (teq_trans l (uels l) U_creg U_per _ _ _ _ _ _ _ D
+        (cenv_mono_ren _ _ (cenv_mono_code _ _ (creg_mono _ Cc)))
+        (cenv_mono_ren _ _ (cenv_mono_code _ _ (creg_mono _ Cc'))) _ _ _ _ D3
+        (cenv_mono_ren _ _ (cenv_mono_code _ _ (creg_mono _ Cc'')))).
 Qed.
 
 Lemma univ_rel_cext : cext (univ_rel (teq l)).
 Proof.
-  intros c c' d d' (Cc & Cc' & H) Ec Ec' Rd Rd'; split; [exact Rd | split; [exact Rd' |]]; intros sigma.
-  destruct (H sigma) as [(e & He & He') | (A & d1 & A' & d1' & R & Hc & Hc' & D)].
+  intros c c' d d' (Cc & Cc' & H) Ec Ec' Rd Rd'; split; [exact Rd | split; [exact Rd' |]]; intros xi sigma.
+  destruct (H xi sigma) as [(e & He & He') | (A & d1 & A' & d1' & R & Hc & Hc' & D)].
   - left; exists e; split; [exact (ccne_ext _ _ _ _ Ec He) | exact (ccne_ext _ _ _ _ Ec' He')].
   - destruct (ccode_ext _ _ _ _ _ Ec Hc) as (d2 & Hd & S), (ccode_ext _ _ _ _ _ Ec' Hc') as (d2' & Hd' & S').
     right; exists A, d2, A', d2', R; split; [exact Hd | split; [exact Hd' |]].
-    apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D (cereg_code _ _ Cc) (cereg_code _ _ Cc')));
-      [apply cereg_code, Rd | apply cereg_code, Rd' | apply ceenv_code, Ec | exact S
-      | apply ceenv_code, Ec' | exact S'].
+    apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D
+                    (cereg_ren _ _ (cereg_code _ _ Cc)) (cereg_ren _ _ (cereg_code _ _ Cc'))));
+      [apply cereg_ren, cereg_code, Rd | apply cereg_ren, cereg_code, Rd' | apply ceenv_ren, ceenv_code, Ec
+      | exact S | apply ceenv_ren, ceenv_code, Ec' | exact S'].
 Qed.
 
 End Univ.

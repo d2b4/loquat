@@ -42,7 +42,10 @@
       by the decodings' relation where a later stage makes them codes.
     - At a universe [TU j], two computations relate when at every
       stage they read the same neutral code, or codes whose decodings
-      are equal at the level [j] ([univ_rel]); [teq_ l] relates [TU j]
+      are equal at the level [j] under every renaming of their
+      environments ([univ_rel]), so that it holds of renamings of
+      related computations (the decision of 2026-10-31 on the law
+      under renamings); [teq_ l] relates [TU j]
       only for [j] below [l], so that [uels] is a fixpoint on the
       level, where McTT's is by well-founded recursion.
     - At [Σ A B], C3's clause on neutral readings, a type equality
@@ -156,12 +159,13 @@ Definition s1_rel : crel := fun c c' =>
 
 (** The relation at a universe, given the equality [E] of the types its
     codes decode to: at every stage, both sides read the same neutral
-    code, or codes whose decodings are equal. *)
+    code, or codes whose decodings are equal under every renaming of
+    their environments. *)
 Definition univ_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) : crel :=
-  fun c c' => creg c /\ creg c' /\ forall sigma,
+  fun c c' => creg c /\ creg c' /\ forall xi sigma,
     (exists e, ccne c sigma e /\ ccne c' sigma e) \/
     (exists A delta1 A' delta1' R, ccode c sigma A delta1 /\ ccode c' sigma A' delta1' /\
-       E A (ccode_env c sigma) delta1 A' (ccode_env c' sigma) delta1' R).
+       E A (cenv_ren xi (ccode_env c sigma)) delta1 A' (cenv_ren xi (ccode_env c' sigma)) delta1' R).
 
 (** A type closure at its head: neither a Glue type whose cofibration
     holds, nor [TEl t] where [t] reads a code at the identity stage. *)
