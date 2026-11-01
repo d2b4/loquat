@@ -149,7 +149,7 @@ Proof.
       rewrite (ty_dsubst_ext t _ _ Hd0).
       apply Hev; [| apply seq_refl | apply seq_refl].
       repeat apply erel_econs; try assumption; [apply vrel_tube; assumption |].
-      intros k; apply vrel_tube; exact (Hr0 k).
+      intros k; apply vrel_tube, Hev; [exact Hr0 | apply seq_refl].
   - intros a rho rho' delta delta' wf wf' g g' Hr Hd Hwf Hg sigma sigma' Hs; simpl.
     rewrite (csubst_ext _ _ a (dcomp_seq _ _ _ _ Hs Hd)).
     destruct (decide _ _); [| apply Hug, Hg, Hs].

@@ -15,7 +15,7 @@
     finds the right side by induction on it, a Glue type on its
     cofibration reducing to its [T]; C4's right sides also unfold the
     decoding of a code, whose composition is the composition at the
-    decoding (Evaluation.v's [vcom_el]), so the right sides that only
+    decoding's abstraction (Evaluation.v's [vcom_el]), so the right sides that only
     unfold to [bool] wait for the predicate at [TEl] (part (n3d8g6)),
     and this file proves the predicate with [bool] on both sides (the
     decision of 2026-11-01 on the Kan predicate's level and right

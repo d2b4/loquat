@@ -16,9 +16,10 @@
     universes: reflection and the projections are by fuel, so their
     laws, C3's Similarity.v's, join the induction, as do [vcom_el] and
     [readback_code], as in EvalStageExt.v; a code is similar to one
-    whose decoding it renames and substitutes, and [vcom_el] at a code
-    composes at its decoding under the code's own renaming and
-    substitution, lifted past the tube and the base.
+    whose decoding it renames and substitutes, and [vcom_el] at similar
+    codes composes at the same abstraction of their decodings (Domain.v's
+    [ty_abs], which forgets the renaming), its slots valued by their
+    term parts, the left's renamed.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Similarity, CartesianUniverses.Induction,
@@ -195,25 +196,22 @@ Proof.
     + destruct ca'; try contradiction; sim_refl.
     + destruct (rsim_code_inv _ _ _ _ Hca)
         as (A2 & rho2 & delta2 & xi1 & tau1 & -> & -> & Hr1 & Hd1).
-      pose proof (Hev (com (ty_ren (fun k => 2 + k)
-                              (ty_subst (fun k => papp (var k) (dvar 0)) (ty_dsubst delta2 A2)))
-                         r r' a (papp (var 1) (dvar 0)) (var 0))
-                    (up_ren (up_ren xi1)) dvar
-                    (econs w (econs (vtube T) (fun k => vtube (rho1 k))))
-                    (econs w' (econs (vtube T') (fun k => vtube (rho2 k)))) dvar dvar)
-        as H.
-      rewrite tm_dsubst_id in H; cbn [tm_ren up_ren] in H.
-      replace (ty_ren (fun k => S (S k)) (ty_subst (fun k => papp (var k) (dvar 0))
-                 (ty_dsubst delta1 (ty_ren xi1 (ty_dsubst tau1 A2)))))
-        with (ty_ren (up_ren (up_ren xi1)) (ty_ren (fun k => 2 + k)
-                (ty_subst (fun k => papp (var k) (dvar 0)) (ty_dsubst delta2 A2)))).
-      * apply H; [| intros i; reflexivity].
-        apply env_sim_econs; [exact Hw |].
-        apply env_sim_econs; [apply vsim_tube, HT | intros k; apply vsim_tube, Hr1].
-      * rewrite ty_dsubst_ren, ty_dsubst_comp,
-          (ty_dsubst_ext A2 (fun k => dsubst delta1 (tau1 k)) delta2 Hd1).
-        rewrite ty_ren_comp, ty_subst_ren, !ty_ren_subst.
-        apply ty_subst_ext; intros k; reflexivity.
+      rewrite ty_dsubst_ren, ty_dsubst_comp,
+        (ty_dsubst_ext A2 (fun k => dsubst delta1 (tau1 k)) delta2 Hd1), ty_abs_ren.
+      pose proof (ty_parts_ren nil xi1 (ty_dsubst delta2 A2)) as EP; cbn [upc] in EP; rewrite EP.
+      pose proof (Hev (com (ty_abs nil 2 (ty_dsubst delta2 A2)) r r' a (papp (var 1) (dvar 0)) (var 0))
+                    (fun k => k) dvar
+                    (econs w (econs (vtube T) (fun j => vtube (eval n (nth j
+                       (map (tm_ren xi1) (ty_parts nil (ty_dsubst delta2 A2))) abort) rho1 dvar))))
+                    (econs w' (econs (vtube T') (fun j => vtube (eval n (nth j
+                       (ty_parts nil (ty_dsubst delta2 A2)) abort) rho2 dvar)))) dvar dvar) as H.
+      rewrite tm_dsubst_id, tm_ren_id in H.
+      refine (H _ (fun i => eq_refl) dvar).
+      intros [| [| k]]; cbn [econs]; [exact Hw | apply vsim_tube, HT | apply vsim_tube].
+      rewrite (map_nth (tm_ren xi1) _ abort k).
+      pose proof (Hev (nth k (ty_parts nil (ty_dsubst delta2 A2)) abort) xi1 dvar rho1 rho2 dvar dvar Hr1
+                    (fun i => eq_refl)) as H'.
+      rewrite tm_dsubst_id in H'; exact H'.
     + subst ca'; sim_refl.
   - intros xi tau a rho rho' delta delta' wf wf' g g' Hr Hd Hwf Hg sigma; simpl.
     rewrite (csubst_sim _ _ _ a (seq_sim_comp sigma _ _ _ Hd)).

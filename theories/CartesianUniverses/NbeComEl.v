@@ -3,9 +3,10 @@
     stage where the direction is trivial it reads, up to the fuel, its
     base; where the cofibration holds, its tube at the target; and
     elsewhere, where the code line reads a code at the identity stage,
-    the composition at the code's decoding, whose term variables are
-    valued by the code's environment read as paths along the line and
-    applied to the line's variable (Evaluation.v's [vcom_el]). The
+    the composition at the abstraction of the code's decoding, whose
+    slots are valued by the decoding's term parts, evaluated under the
+    code's environment and read as paths along the line (Evaluation.v's
+    [vcom_el], Abstraction.v's [ty_abs]). The
     Kan predicate at [TEl] (part (n3d8g6) of C4's Norm) reads its
     compositions through these.
 
@@ -105,11 +106,12 @@ Proof.
     exact (env_le_venv dshift _ _ (env_le_venv sigma _ _ (cat_le rho (S n) (S (S n)) G ltac:(lia)))).
 Qed.
 
-(** The code line, and the environment of the composition at its
-    decoding. *)
+(** The code line, and the environment of the composition at the
+    abstraction of its decoding, whose slots the parts [P] value. *)
 Let cl := ceval c E (dup d).
-Let Ecl := ccons (comp_shift sigma (ceval b rho delta))
-  (ccons (cvtube (ceval t E (dup d))) (fun k => cvtube (ccode_env cl dvar k))).
+Let Ecl (P : list tm) := ccons (comp_shift sigma (ceval b rho delta))
+  (ccons (cvtube (ceval t E (dup d)))
+     (fun j => cvtube (ceval (nth j P abort) (ccode_env cl dvar) dvar))).
 
 (** Readings of the code line: at a fuel and an environment's fuel at
     most [m'], below its reading at [m'], and above it at more. *)
@@ -129,16 +131,16 @@ Qed.
 
 (** Off the cofibration and along a direction not trivial there, where
     the code line reads a code at the identity stage, the composition
-    reads, up to the fuel, the composition at the code's decoding:
-    its term variables become the paths [cvtube] of the code's
-    environment applied to the line's variable, the tube is the
-    composition's tube as a path, applied alike, and the base is the
-    composition's base (Evaluation.v's [vcom_el]). *)
+    reads, up to the fuel, the composition at the abstraction of the
+    code's decoding: its slots are the paths [cvtube] of the
+    decoding's term parts under the code's environment, the tube is the
+    composition's tube as a path, and the base is the composition's
+    base (Evaluation.v's [vcom_el]). *)
 Lemma rcof_com_el_code A1 delta1 : dim_eqb (dsubst d r) (dsubst d r') = false ->
   decide [] (csubst d a) = false -> ccode cl dvar A1 delta1 ->
-  rcof L (fun m => ceval (com (ty_ren (fun k => 2 + k)
-      (ty_subst (fun k => papp (var k) (dvar 0)) (ty_dsubst delta1 A1)))
-    (dsubst d r) (dsubst d r') (csubst d a) (papp (var 1) (dvar 0)) (var 0)) Ecl dvar m dvar).
+  rcof L (fun m => ceval (com (ty_abs [] 2 (ty_dsubst delta1 A1))
+    (dsubst d r) (dsubst d r') (csubst d a) (papp (var 1) (dvar 0)) (var 0))
+    (Ecl (ty_parts [] (ty_dsubst delta1 A1))) dvar m dvar).
 Proof.
   intros Hr Ha (m0 & rhoc & Hc); unfold L; split.
   - intros [| [| n]]; [exists 0; exact I | exists 0; unfold ceval; rewrite eval_com_el; cbv zeta;
@@ -160,7 +162,9 @@ Proof.
         [| apply seq_refl].
       exact (env_le_venv dshift _ _ (env_le_venv sigma _ _
         (cat_le rho (S (S n)) (S (S n) + m0) G ltac:(lia)))).
-    + apply vle_vtube; unfold ccode_env; rewrite EM; exact (HeX k).
+    + apply vle_vtube; unfold ceval; apply (proj1 (fuel_mono n (S (S n) + m0) ltac:(lia)));
+        [| apply seq_refl].
+      intros i; unfold cat, ccode_env; rewrite EM; exact (HeX i).
   - intros [| m]; [exists 0; exact I |].
     exists (S (S (S m + m0))); unfold ceval at 2; rewrite eval_com_el; cbv zeta; fold d; rewrite Hr, Ha.
     assert (HX : rle (RCode A1 rhoc delta1)
@@ -177,11 +181,13 @@ Proof.
         [| apply seq_refl].
       exact (env_le_venv dshift _ _ (env_le_venv sigma _ _
         (cat_le rho (S m) (S (S (S m + m0))) G ltac:(lia)))).
-    + apply vle_vtube; unfold ccode_env.
+    + apply vle_vtube; unfold ceval; apply (proj1 (fuel_mono (S m) (S m + m0) ltac:(lia)));
+        [| apply seq_refl].
+      intros i; unfold cat, ccode_env.
       pose proof (cl_le' (S m) (S (S m + m0)) (S (S (S m + m0))) ltac:(lia) ltac:(lia)) as HY.
       rewrite EX in HY.
       destruct (rle_code_l _ _ _ _ HY) as [EY | (rhoY & deY & EY & _ & HeY)]; rewrite EY;
-        [apply vle_vbot | exact (HeY k)].
+        [apply vle_vbot | exact (HeY i)].
 Qed.
 
 End El.

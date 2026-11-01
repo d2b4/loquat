@@ -19,6 +19,41 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the route of C4's Norm part (n3d8g6b)
+  ([c4-norm.md](../plans/c4-norm.md)), which the decision of
+  2026-11-01 on the split of (n3d8g6) left between the law of
+  evaluation under the substitution of term variables by paths and
+  `vcom_el` restated without it. Found when reached: the law, proved
+  by induction on the fuel for all the evaluator's functions at once
+  as `EvalSimilar.v` is, meets codes whose decodings are already
+  substituted, and composing their substitution with the paths'
+  does not give one of the same form (a variable applied to dimensions
+  becomes a path applied to the line's variable first), so the
+  similarity would have to relate closures through the values of
+  their substituted entries, at a fuel offset that grows with the
+  nesting of compositions at codes; and moving the completeness
+  model's relations along it would restate `NbePerSim.v` and the
+  `NbeSim*.v` files for a new relation. Options: build that law and
+  similarity; or restate `vcom_el` (the split's fallback). Chosen the
+  second: at a code, `vcom_el` composes at the abstraction of the
+  decoding (`Abstraction.v`'s `ty_abs`), each term part of the decoding,
+  closed over the binders above it, evaluated under the code's
+  environment and valued as a path along the line in a variable of
+  the composition's environment, so the composition evaluates no term
+  of the decoding under a changed environment. The decoding's terms
+  then read as the slots' values at one fuel more or less, which is
+  cofinality, which the model's relations already respect for
+  environments (`NbePerCof.v`); (n3d8g6c) moves them from the
+  decoding to its abstraction. The evaluator's laws at a code
+  (`EvalRen.v`, `EvalSimilar.v`, `EvalStageExt.v`, `Fuel.v`,
+  `LiftFuel.v`) and `NbeComEl.v`'s `rcof_com_el_code` are restated.
+  Reversing costs restoring the substitution in `vcom_el` and those
+  cases, and then building the law; it stops being cheap once
+  (n3d8g6c) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6), the Kan predicate
   at the universes and at `TEl` ([c4-norm.md](../plans/c4-norm.md)).
   Found when reached: at a code, composition at `TEl c` is the
@@ -1946,7 +1981,7 @@ or "below", it means the backlog of its date, which
   readback writing `csubst δ a` as it is makes `crb_at` false at Glue
   types, and the neutral `unglue` would differ between related sides.
   Options: (i) write the cofibration by its faces, `disj (faces a)`
-  (`Domain.v`'s `ccanon`), CartesianInterval's canonical form up to
+  (`Abstraction.v`'s `ccanon`), CartesianInterval's canonical form up to
   entailment, in readback of `glue` and of Glue types and in the
   neutral `unglue`, as C1c's stuck composition writes its cofibration;
   (ii) keep the cofibrations and compare readbacks by a relation up to

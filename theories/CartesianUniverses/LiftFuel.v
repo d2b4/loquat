@@ -219,7 +219,7 @@ Proof.
       rewrite (ty_dsubst_ext A _ _ Hd0).
       apply Hev; [| apply seq_refl].
       apply env_lle_econs; [exact Hw |]; apply env_lle_econs; [apply vlle_vtube, HT |].
-      intros k; apply vlle_vtube; intros s; apply Hr0.
+      intros k; apply vlle_vtube, Hev; [exact Hr0 | apply seq_refl].
     + exact I.
   - intros a rho rho' delta delta' wf wf' g g' Hr Hd Hwf Hg sigma; simpl.
     rewrite (csubst_ext _ _ a (dcomp_seq sigma _ _ _ (seq_refl sigma) Hd)).

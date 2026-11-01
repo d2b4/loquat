@@ -34,13 +34,16 @@
     - A composition at [TU l] evaluates the right side of [E_com_U],
       [com_u], as at Π. A composition at [TEl c] reads the code line
       [c] under the binder of the direction: at a code, it is the
-      composition at the decoding, whose term variables, valued along
-      the line, become paths ([vtube]) applied to the line's variable;
+      composition at the decoding with its term parts abstracted
+      (Abstraction.v's [ty_abs]): each part, evaluated along the line under
+      the code's environment, values a variable as a path ([vtube]),
+      applied to the line's variable;
       at a neutral code, it is a neutral composition, as Reduction.v
       leaves it (NormalForms.v's [ne] at [com (TEl e)]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Domain, CartesianUniverses.Typing,
+    Dependencies: CartesianUniverses.Domain, CartesianUniverses.Abstraction,
+    CartesianUniverses.Typing,
     CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
@@ -48,7 +51,7 @@
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianUniverses Require Import Typing.
-From Loquat.CartesianUniverses Require Export Domain.
+From Loquat.CartesianUniverses Require Export Domain Abstraction.
 Import ListNotations.
 
 (** * Systems at faces *)
@@ -186,12 +189,13 @@ Fixpoint eval (n : nat) (t : tm) (rho : nat -> val) (delta : stage) {struct n} :
 (** A composition at [TEl c], stuck neither by its direction nor by its
     cofibration, with [ca] the reading of the code line [c] at the
     stage that extends [d] by the direction's variable [0], [T] the
-    tube there and [w] the base. At a code, the composition at its
-    decoding [A], whose term variables, valued at the stages of the
-    line, become the paths [vtube] of their values applied to the
-    line's variable, and whose dimensions are read at the current
-    stage; the tube and the base are variables valued by the tube, as a
-    path, and the base. At a neutral code, a neutral composition, with
+    tube there and [w] the base. At a code, the composition at the
+    abstraction of its decoding [A] (Abstraction.v's [ty_abs]), whose
+    dimensions are read at the current stage and whose term parts,
+    evaluated under the code's environment at the stages of the line,
+    value its slots as the paths [vtube] of their values; the tube and
+    the base are variables valued by the tube, as a path, and the
+    base. At a neutral code, a neutral composition, with
     its tube read at the faces of [a] and its base at [r]. *)
 with vcom_el (n : nat) (ca : rd) (c : tm) (rho : nat -> val) (d : stage) (r r' : dim)
   (a : cof) (T w : val) {struct n} : rd :=
@@ -200,11 +204,10 @@ with vcom_el (n : nat) (ca : rd) (c : tm) (rho : nat -> val) (d : stage) (r r' :
   | S n =>
       match ca with
       | RCode A rho' delta' =>
-          eval n
-            (com (ty_ren (fun k => 2 + k)
-                    (ty_subst (fun k => papp (var k) (dvar 0)) (ty_dsubst delta' A)))
-               r r' a (papp (var 1) (dvar 0)) (var 0))
-            (econs w (econs (vtube T) (fun k => vtube (rho' k)))) dvar dvar
+          eval n (com (ty_abs [] 2 (ty_dsubst delta' A)) r r' a (papp (var 1) (dvar 0)) (var 0))
+            (econs w (econs (vtube T)
+               (fun j => vtube (eval n (nth j (ty_parts [] (ty_dsubst delta' A)) abort) rho' dvar))))
+            dvar dvar
       | RNf e =>
           let F := faces a in
           match rsys F (fun e' => readback n (TEl c) (venv (dup (face_mgu e')) (venv dshift rho))

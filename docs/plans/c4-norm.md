@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -145,7 +145,7 @@ fragment, which has no Kan composition and no Glue types.
       of (n3d2), in two ways. Split (decision of 2026-10-31 on the
       split of (n3d7b)):
       - (n3d7b1) the lift of a code lifts the codes of its decoding's
-        parts (`Domain.v`'s `ty_lift`), as `E_lift_pi` to
+        parts (`Abstraction.v`'s `ty_lift`), as `E_lift_pi` to
         `E_lift_glue` do, so that a neutral part reads back lifted to
         the universe's level; before it, `clift (cpi x b)` read back
         with `x` unlifted, apart from `cpi (clift x) (clift b)`,
@@ -648,14 +648,19 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8g6a) composition at a decoding read stage by stage:
           its base, its tube, and at a code the composition at its
           decoding (`NbeComEl.v`), landed;
-        - (n3d8g6b) the law of evaluation under the substitution of
-          term variables by paths applied to a dimension, which
-          `vcom_el` applies to a decoding, up to the fuel and a
-          similarity of closures extended by that substitution, new;
-          if it fails, `vcom_el` is restated as a composition at a
-          type closure;
+        - (n3d8g6b) landed as the split's fallback (decision of
+          2026-11-01 on the route of (n3d8g6b)): `vcom_el` composes at
+          the abstraction of a code's decoding (`Abstraction.v`'s
+          `ty_abs`), whose slots its term parts value as paths along
+          the line, in place of the decoding with its term variables
+          substituted; the evaluator's laws at a code and
+          `rcof_com_el_code` restated;
         - (n3d8g6c) the predicate with a decoding of a code on either
-          side, reduced to its decoding's;
+          side, reduced to its decoding's. Split when reached; its
+          first part moves a derivation of `teq_` from a decoding at
+          the identity stage to its abstraction under slots valued by
+          computations cofinal with its term parts', by induction on
+          `teq_`, as `teq_cof` (`NbePerCof.v`) moves environments;
         - (n3d8g6d) neutral codes along the line, whose compositions
           are neutral;
         - (n3d8g6e) the universes, whose compositions relate two

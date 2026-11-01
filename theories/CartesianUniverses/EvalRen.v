@@ -193,7 +193,7 @@ Proof.
       refine (Hev _ xi _ _ _ _ _ (seq_refl _) dvar).
       apply env_req_econs; [exact Hw |]; apply env_req_econs.
       * intros s; apply req_path; intros s'; apply HT.
-      * intros k s; apply req_path; intros s'; apply Hr0.
+      * intros k s; apply req_path; intros s'; apply (Hev _ xi _ _ _ _ Hr0 (seq_refl _)).
   - intros xi a rho rho' delta delta' wf wf' g g' Hr Hd Hwf Hg sigma; unfold vren; simpl.
     rewrite (csubst_ext _ _ a (dcomp_seq sigma _ _ _ (seq_refl sigma) Hd)).
     destruct (decide _ _); [| apply Hug, Hg].
