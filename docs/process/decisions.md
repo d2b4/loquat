@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d6b), similarity
+  ([c4-norm.md](../plans/c4-norm.md)). Options: restate C3's
+  `NbeSim.v` with its neighbours (about 860 lines) as one part; or
+  split it as (n3d6a) was split, into (n3d6b1) similarity of
+  computations and closures, with codes and neutral readings, and the
+  relations at `bool` and the circle under it, and (n3d6b2) `teq_`
+  and its relations under similarity, by induction on `teq_` as
+  `teq_cof`. Chosen: the split, since each half then fits one batch
+  and the second follows the shape of (n3d6a2). Also considered:
+  taking reflection (n3d7) first, as it first tests the clause at Σ;
+  not chosen, since the plan's order was decided with that in view
+  (decision of 2026-10-31 on the split of (n3d6)). Reversing costs
+  only the order of the parts. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split and technique of C4's Norm part (n3d6),
   similarity and the cofinal order ([c4-norm.md](../plans/c4-norm.md)).
   Options: restate C3's `NbeCofinal.v` and `NbeSim.v` with their

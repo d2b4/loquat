@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d6a2), are in
+and may split further; the parts landed, (n1) to (n3d6b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -113,7 +113,15 @@ fragment, which has no Kan composition and no Glue types.
       of the relations at the universes below the level, and at every
       level (`NbeCofLevels.v`), landed;
     - (n3d6b) similarity, after C3's `NbeSim.v` and its neighbours,
-      which C3's later parts use;
+      which C3's later parts use. Split (decision of 2026-10-31 on the
+      split of (n3d6b)):
+      - (n3d6b1) similarity of computations and closures, the closures
+        of a type's parts, of codes and of neutral readings, and the
+        readings and the relations at `bool` and the circle under it
+        (`NbeSimClo.v`, `NbeSimNe.v`, `NbeSimS1.v`), landed;
+      - (n3d6b2) `teq_` and its relations under similarity, in both
+        directions, by induction on `teq_` as `teq_cof`, and at every
+        level;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
     neighbours, which first tests the clause at Σ;
   - (n3d8) the semantic judgments and their rules, composition and the
