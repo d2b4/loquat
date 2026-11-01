@@ -287,6 +287,13 @@ repository also goes into its standards.
   every open goal with its full context; on an induction over C4's
   `teq_` that is over 20,000 characters a call. Focus one goal first
   (`- idtac.` from the state) and clear hypotheses the step does not use.
+- 2026-10-31: `rocq_check` rejects a body containing the word `Cd`
+  (any case) as a forbidden command that changes the working
+  directory, before running it; name hypotheses `Rd` or `Hd`, not
+  `Cd`. And a selector list after a chain that branched
+  (`split; intros ...; apply H; [a | b]`) counts the goals of every
+  branch, failing with "Incorrect number of goals"; close such goals
+  with `first [...]` or `solve [...]` instead.
 
 ## C1c's evaluation model
 
