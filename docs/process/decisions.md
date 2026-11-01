@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8f), the rules of Glue
+  types ([c4-norm.md](../plans/c4-norm.md)). Options: one part per C3
+  file of C3's (d3e3); or the relation at a Glue type and the
+  interchange of `unglue`s first, then formation, then `glue` and
+  `unglue`, then the code. Chosen the second: (n3d8f1) the relation
+  at a Glue type read from any derivation, the function of related
+  equivalences and the interchange of `unglue`s, in the two forms
+  `teq_glue` asks; (n3d8f2) formation, its congruence and the face
+  rule; (n3d8f3) `glue` and `unglue`, split when reached; (n3d8f4)
+  the code of Glue types, its decoding and its lift (`E_cglue`,
+  `TE_El_glue`, `E_lift_glue`), which no part of (n3d8e) gave. Why:
+  formation builds a `teq_glue`, whose premises at the base are the
+  interchange, and the rules of terms read the relation from any
+  derivation, so these come first and alone. Reversing costs
+  reordering parts not yet landed; it stays cheap until (n3d8f2)
+  lands. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the route of C4's Norm part (n3d8e6b2), `E_clift`
   ([c4-norm.md](../plans/c4-norm.md)). Its readback half asks that a
   lifted code read back at the universe above as a function of the
