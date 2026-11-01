@@ -737,18 +737,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/NbeRbPi.v`'s `cvar_rel` (reflection of the
-  variable `var 0` at equal closures is related to itself) is the
-  special case at `var 0` of `NbeSigmaClause.v`'s `creflect_rel`
-  (reflection of any neutral term), and its proof repeats
-  `creflect_rel`'s step for step, `nterm_dsubst` inlined. Fixing it
-  states the step once. What builds on it: `NbeRbPi.v`'s readback at
-  `Π` and `NbeRbSigma.v`'s at `Σ` (through `cvar_rel`), and
-  `NbeSigmaClause.v`'s clause lemmas (through `creflect_rel`); C2's
-  and C3's `cvar_rel` have no general sibling, so no other system has
-  the defect. Fix (one batch): move `nterm_dsubst` and `creflect_rel`
-  into `NbeRbPi.v`, before `cvar_rel`, and prove `cvar_rel` from
-  `creflect_rel`, or replace its four uses by it.
 - `CartesianUniverses/NbeGluePath.v` is at 283 lines (guideline 250)
   and holds two subjects: the endpoints of a computation reading
   neutral paths (`dend`, `tend`, `rcof_papp`, `rcof_papp_ne`,

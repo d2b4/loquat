@@ -1,8 +1,9 @@
 (** Readback, eventual definedness and type readback in C4's
     completeness model at [Π] (C4's Norm, part (n3d7b3c2a),
     docs/plans/c4-norm.md), from reflection at its domain and the same
-    at its family, with the variable [var 0] reflected at a closure,
-    which is related to the variable reflected at an equal closure.
+    at its family, with a neutral, such as the variable [var 0],
+    reflected at a closure, which is related to the neutral reflected
+    at an equal closure.
 
     Source: Written here, following C3's NbeGluePi.v (CartesianCircle),
     whose [cvar_rel], [crb_lam], [crb_pi] and [cdef_pi] it restates.
@@ -10,7 +11,8 @@
     - C3's statements at a type take every closure equal to it; C4's
       are at a derivation of [teq_] at [Π], from the statements at its
       premises, at the successor renaming and the identity stage.
-    - C3's [cvar] is [creflect] at [var 0].
+    - C3's [cvar] is [creflect] at [var 0]; [cvar_rel] is the case at
+      [var 0] of [creflect_rel], at any neutral.
     - Type readback, which C3 does not state at one type, reads the
       domain at the closure renamed by the identity ([crbty_ext]).
 
@@ -26,6 +28,14 @@ From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import Fuel NbePerExt NbePerShift NbePerSym
   NbePerTransitivity NbeShiftLaws.
 From Loquat.CartesianUniverses Require Export NbeNeApp.
+
+(** A neutral term stays one under a dimension substitution. *)
+Lemma nterm_dsubst sigma e : nterm e -> nterm (tm_dsubst sigma e).
+Proof.
+  intros (H1 & H2); split.
+  - intros [E | E]; destruct e; try discriminate; apply H1; auto.
+  - intros [E | (r & E)]; destruct e; try discriminate; apply H2; [left | right]; eauto.
+Qed.
 
 (** * Reading from the identity stage *)
 
@@ -125,23 +135,32 @@ Proof.
            (proj1 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D M M')) M).
 Qed.
 
-(** The variable reflected at equal closures is related to itself: it
-    reads, at each stage, the variable at the shifted closures. *)
-Lemma cvar_rel A rho delta A' rho' delta' R : cereg rho -> cereg rho' ->
+(** A neutral reflected at equal closures is related to itself: it
+    reads, at each stage, the neutral moved by the stage at the
+    shifted closures. *)
+Lemma creflect_rel A rho delta A' rho' delta' R e : cereg rho -> cereg rho' -> nterm e ->
   teq_ l U A rho delta A' rho' delta' R -> crefl_at l U A rho delta R ->
-  R (creflect A rho delta (var 0)) (creflect A' rho' delta' (var 0)).
+  R (creflect A rho delta e) (creflect A' rho' delta' e).
 Proof.
-  intros Gr Gr' D RA; apply RA; [apply creg_reflect, Gr | apply creg_reflect, Gr' |].
+  intros Gr Gr' He D RA; apply RA; [apply creg_reflect, Gr | apply creg_reflect, Gr' |].
   pose proof (teq_refl_l _ _ _ _ _ _ _ (cereg_mono _ Gr) (cereg_mono _ Gr') D) as D0.
-  intros sigma; left; exists (var 0).
-  split; [split; [intros [He | He]; discriminate | intros [He | (r & He)]; discriminate] |].
-  split.
+  intros sigma; left; exists (tm_dsubst sigma e).
+  split; [apply nterm_dsubst, He |]. split.
   - destruct (teq_shift l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ D0 Gr Gr sigma) as (R1 & D1 & _).
     exists A, (cenv_shift sigma rho), (dcomp sigma delta), R1.
     split; [apply cereg_shift, Gr | split; [exact D1 | apply rcof_refl]].
   - destruct (teq_shift l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ D Gr Gr' sigma) as (R1 & D1 & _).
     exists A', (cenv_shift sigma rho'), (dcomp sigma delta'), R1.
     split; [apply cereg_shift, Gr' | split; [exact D1 | apply rcof_refl]].
+Qed.
+
+(** The variable reflected at equal closures is related to itself. *)
+Lemma cvar_rel A rho delta A' rho' delta' R : cereg rho -> cereg rho' ->
+  teq_ l U A rho delta A' rho' delta' R -> crefl_at l U A rho delta R ->
+  R (creflect A rho delta (var 0)) (creflect A' rho' delta' (var 0)).
+Proof.
+  intros Gr Gr'; apply creflect_rel; [exact Gr | exact Gr' |].
+  split; [intros [He | He]; discriminate | intros [He | (r & He)]; discriminate].
 Qed.
 
 (** * Readback, definedness and type readback at [Π] *)

@@ -1,6 +1,5 @@
 (** The neutral-pair clause of [teq_sigma] in C4's completeness model
-    (C4's Norm, part (n3d7b3c3c1), docs/plans/c4-norm.md): a neutral
-    reflected at equal closures is related to itself, and the clause
+    (C4's Norm, part (n3d7b3c3c1), docs/plans/c4-norm.md): the clause
     holds of a computation that reads a neutral pair at a stage, read
     from a derivation to the neutral's closure or from the clause of a
     computation related to itself whose readings are cofinal with the
@@ -9,13 +8,11 @@
     NbeSigmaSndAt.v.
 
     Source: Written here, following C3's NbeNePair.v (CartesianCircle),
-    whose [clause_cneu] and [clause_rcof] it restates, and NbeRbPi.v's
-    [cvar_rel]. Departures:
+    whose [clause_cneu] and [clause_rcof] it restates. Departures:
     - C3's clause asks the families of neutral pairs to be equal to the
       type's; C4's asks their reflections of each neutral to be
       related, which reflection at the family gives from a derivation
-      to the neutral's closure ([creflect_rel], [cvar_rel] at any
-      neutral).
+      to the neutral's closure (NbeRbPi.v's [creflect_rel]).
     - Reading a neutral pair's closure moves its environment to a
       cofinal one ([teq_cof]), so the relation at the universes is
       asked to respect cofinality.
@@ -32,14 +29,6 @@ From Loquat.CartesianUniverses Require Import NbePerExt NbePerShift NbePerSym Nb
   NbeExtReadings.
 From Loquat.CartesianUniverses Require Export NbeSigmaRel NbeReflectPi.
 
-(** A neutral term stays one under a dimension substitution. *)
-Lemma nterm_dsubst sigma e : nterm e -> nterm (tm_dsubst sigma e).
-Proof.
-  intros (H1 & H2); split.
-  - intros [E | E]; destruct e; try discriminate; apply H1; auto.
-  - intros [E | (r & E)]; destruct e; try discriminate; apply H2; [left | right]; eauto.
-Qed.
-
 Section Sigma.
 
 Variables (l : nat) (U : nat -> crel).
@@ -49,26 +38,6 @@ Hypothesis U_per : forall j, j < l -> per (U j).
 Hypothesis U_ext : forall j, j < l -> cext (U j).
 Hypothesis U_shift : forall j, j < l -> forall tau c c', U j c c' -> U j (comp_shift tau c) (comp_shift tau c').
 Hypothesis U_cof : forall j, j < l -> ccofx (U j).
-
-(** * Reflection of a neutral at equal closures *)
-
-(** A neutral reflected at equal closures is related to itself, as
-    NbeRbPi.v's [cvar_rel] states at the variable. *)
-Lemma creflect_rel A rho delta A' rho' delta' R e : cereg rho -> cereg rho' -> nterm e ->
-  teq_ l U A rho delta A' rho' delta' R -> crefl_at l U A rho delta R ->
-  R (creflect A rho delta e) (creflect A' rho' delta' e).
-Proof.
-  intros Gr Gr' He D RA; apply RA; [apply creg_reflect, Gr | apply creg_reflect, Gr' |].
-  pose proof (teq_refl_l l U U_creg U_per _ _ _ _ _ _ _ (cereg_mono _ Gr) (cereg_mono _ Gr') D) as D0.
-  intros sigma; left; exists (tm_dsubst sigma e).
-  split; [apply nterm_dsubst, He |]. split.
-  - destruct (teq_shift l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ D0 Gr Gr sigma) as (R1 & D1 & _).
-    exists A, (cenv_shift sigma rho), (dcomp sigma delta), R1.
-    split; [apply cereg_shift, Gr | split; [exact D1 | apply rcof_refl]].
-  - destruct (teq_shift l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ D Gr Gr' sigma) as (R1 & D1 & _).
-    exists A', (cenv_shift sigma rho'), (dcomp sigma delta'), R1.
-    split; [apply cereg_shift, Gr' | split; [exact D1 | apply rcof_refl]].
-Qed.
 
 (** * The neutral-pair clause *)
 
@@ -154,7 +123,7 @@ Proof.
   assert (M2 : cenv_mono (ccons a' (cenv_ren xi (cenv_shift sigma rho'))))
     by (apply cereg_mono, cereg_ccons; [exact Ra' | apply cereg_ren, cereg_shift, Gr']).
   apply (teq_irrel l U _ _ _ _ _ _ _ U_creg DB4 M0 l U _ _ _ _ D1 M2 (fun j _ _ => releq_refl _)).
-  apply creflect_rel; [exact G0 | apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rd]
+  apply (creflect_rel l U U_creg U_per U_ext U_shift); [exact G0 | apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rd]
                       | exact He | exact DB4 |].
   intros x x' Rx Rx' Hx.
   apply (teq_irrel l U _ _ _ _ _ _ _ U_creg D1 M0 l U _ _ _ _ DB4 M1 (fun j _ _ => releq_refl _)).
