@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the clauses of C4's `teq_` at `TEl` (`NbePer.v`), found
+  while planning part (n3d5c2) of [c4-norm.md](../plans/c4-norm.md),
+  `teq_` under stages. As they stood, `teq_el_l` and `teq_el_r` asked
+  only for the codes read at the identity stage, and a computation
+  reads each stage on its own: a regular computation may read the code
+  of `bool` at the identity stage and the circle's at a later stage
+  `τ`, so `teq_el_l` relates `TEl x` to `TBool` while no derivation
+  relates the closures shifted by `τ`, and (n3d5c2) is false. Options:
+  (i) ask, at every stage, for codes related to the other side's
+  closure shifted there; (ii) ask for a derivation of the whole clause
+  at every later stage; (iii) ask that the term read a code at every
+  stage, related to the shift of the code it reads at the identity
+  stage, so that its codes are natural in the stage. Chosen: (iii). (ii) is
+  not well founded: at a code read at every stage it asks for an
+  infinite descent of derivations, and none exists. (i) ties the codes
+  of one term at two stages only through the other side, so
+  `teq_el_r_any` (`NbePerUnfold.v`) between two such terms would need
+  the shift law it serves. (iii) asks nothing of the other side, so
+  symmetry, transitivity, irrelevance and unfolding carry the new
+  premise unchanged, and the shift law composes it with the shifted
+  derivation of the codes by transitivity. Its cost: the fundamental
+  lemma at `TEl` must show that the codes a term reads are natural,
+  which `univ_rel` does not yet ask (recorded as open in the plan).
+  Reversing it costs the clauses' cases in `NbePer.v`,
+  `NbePerIrrel.v`, `NbePerUnfold.v`, `NbePerSym.v`, `NbePerTrans.v`,
+  `NbePerTransitivity.v` and `NbePerExt.v`, a few lines each; it
+  stops being cheap once (n3d5c2b) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split and technique of C4's Norm part (n3d5c), the
   laws under stages and renamings ([c4-norm.md](../plans/c4-norm.md)).
   Options: restate C3's `NbePerShift.v` and `NbePerRen.v`, which

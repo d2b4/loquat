@@ -322,13 +322,13 @@ Proof.
   - destruct (IHteq_ Hr Hr') as [K P]; split; [| exact P].
     apply teq_glue_l; [exact H0 | exact K].
   - (* decodings *)
-    pose proof H as (A1 & d1 & Hc).
+    pose proof (H dvar) as (A1 & d1 & Hc).
     destruct (H1 _ _ Hc (cenv_mono_code _ _ (cmono_eval _ _ _ Hr)) Hr') as [K P]; split; [| exact P].
-    apply (teq_el_r_any _ _ _ _ _ _ _ _ _ K Hr' _ _ _ _ H).
+    apply (teq_el_r_any _ _ _ _ _ _ _ _ _ K Hr' _ _ _ Rn _ H); [| exact H2].
     intros B1 e1 Hc'; apply (H1 _ _ Hc'); [mono | exact Hr'].
-  - pose proof H0 as (A1 & d1 & Hc).
+  - pose proof (H0 dvar) as (A1 & d1 & Hc).
     destruct (H2 _ _ Hc Hr (cenv_mono_code _ _ (cmono_eval _ _ _ Hr'))) as [K P]; split; [| exact P].
-    apply teq_el_l; [exact H0 |].
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H0 | | exact H3].
     intros B1 e1 Hc'; apply (H2 _ _ Hc'); [exact Hr | mono].
   - (* neutral codes *)
     assert (Eq : forall sigma,

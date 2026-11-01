@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d5b) and (n3d5c1), are in
+and may split further; the parts landed, (n1) to (n3d5b), (n3d5c1) and (n3d5c2a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -80,11 +80,18 @@ fragment, which has no Kan composition and no Glue types.
       - (n3d5c1) the laws of computations (evaluation, ungluing) and
         of the relations at `bool`, the circle and the universes under
         stages (`NbeShiftLaws.v`), landed;
-      - (n3d5c2) `teq_` under stages, by induction on `teq_`: a
-        derivation at closures shifted by a stage, whose relation holds
-        of the shifts of related computations, given the same of the
-        relations at the universes below the level, with the Kripke
-        premises of its clauses moved by `teq_ext`;
+      - (n3d5c2) `teq_` under stages. Split (decision of 2026-10-31
+        on the clauses at `TEl`):
+        - (n3d5c2a) the clauses at `TEl` ask that the term read a code
+          at every stage, related to the shift of its code at the
+          identity stage (`NbePer.v` and its laws), landed;
+        - (n3d5c2b) the law, by induction on `teq_`: a derivation at
+          closures shifted by a stage, whose relation holds of the
+          shifts of related computations, given the same of the
+          relations at the universes below the level, with the Kripke
+          premises of its clauses moved by `teq_ext`, and at `TEl` the
+          shifted derivation of the codes composed with their
+          naturality by `teq_trans`;
       - (n3d5c3) the same under renamings;
   - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
@@ -104,6 +111,12 @@ on no part of C3, and by the decision of 2026-10-31 on C4's relations
 the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
+
+- From the decision of 2026-10-31 on the clauses at `TEl`: the
+  fundamental lemma at `TEl t` must show that the codes `t` reads are
+  natural in the stage, which `univ_rel` does not ask; it may need
+  `univ_rel` to ask it, with its laws in `NbePerLaws.v` and
+  `NbeShiftLaws.v`.
 
 - Untested, from the decision of 2026-10-31 on symmetry at Σ: that the
   fundamental lemma can give `teq_sigma`'s premise, by reflection at

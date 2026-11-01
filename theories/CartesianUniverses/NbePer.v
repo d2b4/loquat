@@ -29,7 +29,13 @@
       decoding ([teq_el_l], [teq_el_r]), as readback and reflection do
       (Evaluation.v), at every code that [t] reads at some fuel, which
       monotonicity in the fuel makes one code up to pointwise equal
-      stages; two neutral codes with the same normal form,
+      stages. A computation reads each stage on its own, so a code
+      read at the identity stage need not be read, shifted, at a later
+      one; the clauses ask that [t] read a code at every stage, equal
+      to the shift of the code it reads at the identity stage, so that
+      they hold under stages (the decision of 2026-10-31 on the
+      clauses at [TEl]).
+      Two neutral codes with the same normal form,
       lifts aside, relate ([teq_ne]), and their computations relate at
       each stage by their normal forms where the codes are neutral and
       by the decodings' relation where a later stage makes them codes.
@@ -305,15 +311,24 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     lhead A rho delta -> decide [] (csubst delta' a') = true ->
     teq_ l U A rho delta T' rho' delta' R ->
     teq_ l U A rho delta (TGlue a' T' f' B') rho' delta' R
-| teq_el_l t rho delta A' rho' delta' R :
-    (exists A1 delta1, ccode (ceval t rho delta) dvar A1 delta1) ->
+| teq_el_l t rho delta A' rho' delta' (Rn : stage -> crel) R :
+    (forall sigma, exists A1 delta1, ccode (ceval t rho delta) sigma A1 delta1) ->
     (forall A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
        teq_ l U A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta' R) ->
+    (forall sigma A1 delta1 A2 delta2, ccode (ceval t rho delta) dvar A1 delta1 ->
+       ccode (ceval t rho delta) sigma A2 delta2 ->
+       teq_ l U A2 (ccode_env (ceval t rho delta) sigma) delta2
+         A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1) (Rn sigma)) ->
     teq_ l U (TEl t) rho delta A' rho' delta' R
-| teq_el_r A rho delta t' rho' delta' R :
-    lhead A rho delta -> (exists A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1) ->
+| teq_el_r A rho delta t' rho' delta' (Rn : stage -> crel) R :
+    lhead A rho delta ->
+    (forall sigma, exists A1 delta1, ccode (ceval t' rho' delta') sigma A1 delta1) ->
     (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
        teq_ l U A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R) ->
+    (forall sigma A1 delta1 A2 delta2, ccode (ceval t' rho' delta') dvar A1 delta1 ->
+       ccode (ceval t' rho' delta') sigma A2 delta2 ->
+       teq_ l U A2 (ccode_env (ceval t' rho' delta') sigma) delta2
+         A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1) (Rn sigma)) ->
     teq_ l U A rho delta (TEl t') rho' delta' R
 | teq_ne t rho delta t' rho' delta' (Rs : stage -> crel) R :
     (exists e e', ccne (ceval t rho delta) dvar e /\ ccne (ceval t' rho' delta') dvar e' /\
@@ -381,9 +396,17 @@ Proof. intros H; inversion H; lia. Qed.
 Example teq_el_bool rho delta rho' delta' :
   teq 0 (TEl (cbool 0)) rho delta (TEl (cbool 0)) rho' delta' bool_rel.
 Proof.
-  apply teq_el_l; [exists TBool, (dcomp dvar delta), 1; eexists; reflexivity |].
-  intros A1 delta1 (n & rho1 & E); destruct n; cbn in E; [discriminate | injection E as <- _].
-  apply teq_el_r; [exact I | exists TBool, (dcomp dvar delta'), 1; eexists; reflexivity |].
-  intros A1 delta1' (n' & rho1' & E'); destruct n'; cbn in E'; [discriminate | injection E' as <- _].
-  apply teq_bool_any.
+  assert (C : forall rho delta sigma A1 delta1, ccode (ceval (cbool 0) rho delta) sigma A1 delta1 ->
+            A1 = TBool)
+    by (intros ? ? ? ? ? (n & rho1 & E); destruct n; cbn in E; [discriminate | injection E as <- _];
+        reflexivity).
+  assert (X : forall rho delta sigma, exists A1 delta1, ccode (ceval (cbool 0) rho delta) sigma A1 delta1)
+    by (intros rho0 delta0 sigma; exists TBool, (dcomp sigma delta0), 1; eexists; reflexivity).
+  assert (Rt : forall rho delta rho' delta', teq 0 TBool rho delta (TEl (cbool 0)) rho' delta' bool_rel).
+  { intros; apply (teq_el_r _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [exact I | apply X | |].
+    - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply teq_bool_any.
+    - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any. }
+  apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [apply X | |].
+  - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply Rt.
+  - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any.
 Qed.

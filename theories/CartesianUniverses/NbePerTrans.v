@@ -136,8 +136,8 @@ Proof.
   all: try solve [apply F; [first [exact I | assumption] | exact Hr2 | exact K']].
   - unfold lhead in Hl; congruence.
   - apply teq_glue_r_any; [apply IHK; assumption | exact Hr | exact H0].
-  - destruct H as (A1 & d1 & Hc); destruct (Hl _ _ Hc).
-  - apply (teq_el_r_any _ _ _ _ _ _ _ _ _ D0 Hr _ _ _ _ H0).
+  - destruct (H dvar) as (A1 & d1 & Hc); destruct (Hl _ _ Hc).
+  - apply (teq_el_r_any _ _ _ _ _ _ _ _ _ D0 Hr _ _ _ Rn _ H0); [| exact H3].
     intros A1 d1 Hc; apply H2; [exact Hc | apply H1, Hc | exact Hl | apply cenv_mono_code, cmono_eval, Hr2 | exact F].
   - pose proof H as (e & e' & _ & He' & _).
     apply F; [exact (lhead_ne _ _ _ e' Hr2 He') | exact Hr2 | exact K'].

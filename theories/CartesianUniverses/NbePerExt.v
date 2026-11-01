@@ -266,28 +266,44 @@ Proof.
     apply teq_glue_r; [apply (lhead_ext _ _ _ _ _ E1 S1 H) | rewrite <- (csubst_seq _ _ a' S1'); exact H0 |
       apply K; assumption].
   - (* decodings *)
-    pose proof H as (A1 & d1 & Hc).
+    pose proof (H dvar) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H1 _ _ Hc (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr'))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
-    apply teq_el_l.
-    + destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t _ _ _ _ E1 S1) Hc) as (d2 & Hc2 & _).
-      exists A1, d2; exact Hc2.
+    pose proof (comp_eq_eval t _ _ _ _ (ceenv_sym _ _ E1) (seq_sym _ _ S1)) as Ft.
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
+    + intros sigma; destruct (H sigma) as (A2 & d2 & Hc2).
+      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t _ _ _ _ E1 S1) Hc2) as (d3 & Hc3 & _).
+      exists A2, d3; exact Hc3.
     + intros A2 d2 Hc2.
-      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t _ _ _ _ (ceenv_sym _ _ E1) (seq_sym _ _ S1)) Hc2)
-        as (d3 & Hc3 & S3).
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (H1 _ _ Hc3 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr');
         [reg | exact G1' | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S3 | exact E1' | exact S1'].
-  - pose proof H0 as (A1 & d1 & Hc).
+    + intros sigma A2 d2 A3 d3 Hc2 Hc3.
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4), (ccode_ext _ _ _ _ _ Ft Hc3) as (d5 & Hc5 & S5).
+      apply (H3 _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr))
+               (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))));
+        [reg | reg | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S5
+        | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+  - pose proof (H0 dvar) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
-    apply teq_el_r; [exact (lhead_ext _ _ _ _ _ E1 S1 H) | |].
-    + destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t' _ _ _ _ E1' S1') Hc) as (d2 & Hc2 & _).
-      exists A1, d2; exact Hc2.
+    pose proof (comp_eq_eval t' _ _ _ _ (ceenv_sym _ _ E1') (seq_sym _ _ S1')) as Ft.
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | |].
+    + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2).
+      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t' _ _ _ _ E1' S1') Hc2) as (d3 & Hc3 & _).
+      exists A2, d3; exact Hc3.
     + intros A2 d2 Hc2.
-      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t' _ _ _ _ (ceenv_sym _ _ E1') (seq_sym _ _ S1')) Hc2)
-        as (d3 & Hc3 & S3).
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (H2 _ _ Hc3 Gr (cereg_code _ _ (creg_eval _ _ _ Gr')));
         [exact G1 | reg | exact E1 | exact S1 | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S3].
+    + intros sigma A2 d2 A3 d3 Hc2 Hc3.
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4), (ccode_ext _ _ _ _ _ Ft Hc3) as (d5 & Hc5 & S5).
+      apply (H4 _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr'))
+               (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr'))));
+        [reg | reg | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S5
+        | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
   - (* neutral codes *)
     split.
     + intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
