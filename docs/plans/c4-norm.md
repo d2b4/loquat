@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d2), are in
+and may split further; the parts landed, (n1) to (n3d3), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -29,8 +29,7 @@ fragment, which has no Kan composition and no Glue types.
   - (n3d2) the relations (`NbePerS1.v`, `NbePer.v`), landed, with
     C3's clause at Σ stated through reflections (decision of
     2026-10-31 on the clause at Σ);
-  - (n3d3) the laws of the levels: `uels l j` is `univ_rel (teq j)`
-    below `l`, and `teq` is cumulative;
+  - (n3d3) the laws of the levels (`NbePerLevels.v`), landed;
   - (n3d4) the PER laws, by induction on `teq_`: the relation of a
     derivation is determined by its closures up to `releq`, and is
     symmetric and transitive, with `teq_` itself, after C3's
