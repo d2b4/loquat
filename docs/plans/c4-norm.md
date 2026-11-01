@@ -12,7 +12,8 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
-(n3d8e6b), are in
+(n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
+`E_lift_glue`, are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -497,8 +498,12 @@ fragment, which has no Kan composition and no Glue types.
               (n3d8e6b2) and (n3d8e6b);
         - (n3d8e6c) the lifts of the codes of Π, Σ and paths
           (`E_lift_pi`, `E_lift_sigma`, `E_lift_path`), by the same
-          cofinality, with (n3d8e6b) and context conversion;
-    - (n3d8f) the rules of Glue types, after C3's (d3e3);
+          cofinality, on the right of the code lifted by `E_clift`,
+          so with no context conversion (`NbeSemLiftCodes.v`), landed,
+          concluding (n3d8e6) and (n3d8e) but for the lift of the code
+          of Glue types (`E_lift_glue`), which goes with (n3d8f);
+    - (n3d8f) the rules of Glue types, after C3's (d3e3), with the
+      lift of their code (`E_lift_glue`);
     - (n3d8g) composition and the Kan predicate, after C3's (d3f),
       split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
