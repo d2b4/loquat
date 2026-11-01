@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d4d2), are in
+and may split further; the parts landed, (n1) to (n3d4d2) and (n3d5a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -55,11 +55,21 @@ fragment, which has no Kan composition and no Glue types.
       level, with `uels`'s. The transitivity of `univ_rel` meets two
       codes that the middle computation reads at two fuels, equal only
       up to pointwise equal stages (`rle` at `RCode`, FuelOrder.v), so
-      it needs `teq_` to respect pointwise equal stages, the
-      extensionality of (n3d5), which may have to come first;
+      it needs `teq_` to respect pointwise equal stages: it comes
+      after (n3d5b), by the decision of 2026-10-31 on the order of
+      (n3d4e) and (n3d5);
   - (n3d5) regularity, extensionality in pointwise equal closures,
-    and the laws under stages and renamings, after C3's `NbePerExt.v`,
-    `NbePerShift.v` and `NbePerRen.v`;
+    and the laws under stages and renamings. Split:
+    - (n3d5a) pointwise equality and regularity of computations and
+      environments (`NbeRegular.v`), landed;
+    - (n3d5b) extensionality: `teq_` and its relations respect
+      environments equal pointwise (`ceenv`) and pointwise equal
+      stages, after C3's `NbePerExt.v`; either directly, by induction
+      on `teq_`, or from invariance under similarity, as C3 derives it
+      from its `NbeSim.v`, which (n3d6) would then share; chosen when
+      it starts; then (n3d4e);
+    - (n3d5c) the laws under stages and renamings, after C3's
+      `NbePerShift.v` and `NbePerRen.v`;
   - (n3d6) similarity and the cofinal order, after C3's `NbeCofinal.v`;
   - (n3d7) reflection and readback, after C3's `NbeGlue.v` and its
     neighbours, which first tests the clause at Σ;

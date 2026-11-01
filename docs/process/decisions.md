@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the order of parts (n3d4e) and (n3d5) of
+  [c4-norm.md](../plans/c4-norm.md), found sizing (n3d4e) after
+  (n3d4d2) landed. The PER laws of `univ_rel` at a level need the
+  decodings that the middle computation reads at two fuels related
+  alike, and those codes are equal only up to pointwise equal stages
+  (`rle` at `RCode`, FuelOrder.v), so (n3d4e) needs `teq_` and its
+  relations to respect pointwise equal stages: (n3d5)'s
+  extensionality. Options: (a) land (n3d5)'s regularity and
+  extensionality first, in parts after C3's `NbeRegular.v` and
+  `NbePerExt.v`, then (n3d4e); (b) restate `univ_rel` to relate
+  every pair of codes read, which moves the same need to the
+  fundamental lemma, where one code is shown related and the others
+  must follow; (c) (n3d4e) for the levels whose relations are not
+  asked transitivity at a universe, leaving the rest. Chosen: (a). Why:
+  it is the plan's own route, with its parts reordered; (b) changes a
+  landed definition and only moves the need; (c) splits a law that is
+  used whole. Reversing costs only the order of the plan's parts; it
+  stops being cheap once (n3d4e) builds on the extensionality.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on symmetry at Σ in C4's equality of type closures, found
   planning part (n3d4b) of [c4-norm.md](../plans/c4-norm.md). The
   clause at Σ chosen by the entry below on the clause at Σ is anchored
