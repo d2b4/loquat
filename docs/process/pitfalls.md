@@ -274,6 +274,12 @@ repository also goes into its standards.
   path's lines only at later stages; C3's relation at a path type
   gives them at the stage itself, which C4's `cper_path_at`
   (`NbeKanPathLaws.v`) now does.
+- 2026-11-01, in C4's `NbeKanLine.v`. C4's `ceenv_shift_ccons`
+  (`NbeShiftLaws.v`) states its equation the other way round from
+  C3's (`NbeNePair.v`), so a C3 call passes `ceenv_sym _ _` around it;
+  and C4's `csub_per_kripke` asks `csctx` at the later stage, which
+  C3's does not, so a C3 call at `dcomp dvar ...` needs `csctx_seq`
+  (`NbeKanLine.v`) with `dcomp_id_l`.
 - 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`
   fails with "Abbreviation is not applied enough": C3's `has_ty` and
   `dshift_ctx` are abbreviations, which `Search` takes only applied.

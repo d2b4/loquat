@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -559,7 +559,10 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8g3c) at paths, after C3's `NbeKanPathLaws.v` and
           `NbeKanPath.v` (`NbeKanPathLaws.v`, `NbeKanPath.v`), landed;
         - (n3d8g3d) at lines, after C3's `NbeKanLine.v` and
-          `NbeKanLinePi.v`;
+          `NbeKanLinePi.v` (`NbeKanLine.v`, `NbeKanLinePi.v`), landed,
+          concluding (n3d8g3), with the families of Σ and Π valid at
+          the predicate's level (decision of 2026-11-01 on the level
+          of the families in `ckan_line`);
       - (n3d8g4) the predicate at the circle, after C3's
         `NbeKanS1Read.v` and `NbeKanS1.v`;
       - (n3d8g5) the predicate at Glue types, after C3's (d3f3),

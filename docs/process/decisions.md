@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the level of the families in C4's `ckan_line`, part
+  (n3d8g3d) of C4's Norm ([c4-norm.md](../plans/c4-norm.md)). C4's
+  `ckan_at` has a level `l`, and its cases at Σ and Π ask the
+  family's instances equal at `l`; C3's `ckan_line_sigma` and
+  `ckan_line_pi` take the family's validity `csem_wf_ty`, whose level
+  C4 chooses inside it. Options: the cases take the family valid at
+  `l` (`csem_ty_lvl`) and the context valid (`csem_ctx`); or they take
+  `csem_wf_ty` and ask `ckan_line` at every level above the family's,
+  by cumulativity. Chosen the first, which states each case at one
+  level, as `ckan_at` is, and leaves the choice of level to the
+  induction over lines in (n3d8g7), where a typing derivation gives
+  each family a level. Reversing costs restating the two cases in
+  `NbeKanLine.v` and `NbeKanLinePi.v`; it stays cheap until (n3d8g7)
+  builds on them. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g3b), the Kan
   predicate at Π ([c4-norm.md](../plans/c4-norm.md)). Options: one
   part, or one part per C3 file. Chosen one per C3 file, (n3d8g3b1)
