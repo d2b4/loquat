@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8d4b), the rules of
+  `s1ind` ([c4-norm.md](../plans/c4-norm.md)), which the decision on
+  its order splits when reached, saying which rules wait on (n3d8g).
+  C3's counterpart: the readings of `s1ind` (`S1indReadings.v`,
+  `NbeNeS1ind.v`); the rule at one stage (`NbeSemS1indStage.v`,
+  `NbeSemS1indNe.v`, `NbeSemS1indLoop.v`), which needs no Kan
+  predicate; the computation rules at `base` and `loop`
+  (`NbeSemS1ind.v`), whose premises are the typing of the `s1ind` and
+  those of `T_s1ind`; and the congruence (`NbeSemS1indCong.v`) and
+  `E_s1ind_com` (`NbeSemS1indComRule.v`), which rest on the stuck
+  compositions of the circle (`NbeS1indVarRule.v` and the files
+  beside it) and so on the Kan predicate. Options: one part before
+  (n3d8g) and one after; or four, (n3d8d4b1) the readings,
+  (n3d8d4b2) the rule at one stage, (n3d8d4b3) the computation rules,
+  and (n3d8d4b4) the congruence and `E_s1ind_com` after (n3d8g).
+  Chosen: four, since the first three are each a batch's worth of
+  C3's files and the last waits on (n3d8g); the reading at a stuck
+  composition goes with (n3d8d4b4), its only user. Reversing costs
+  merging parts; it stays cheap. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the order of C4's Norm parts (n3d8d4b), the rules of
   `s1ind`, and (n3d8d5), the rules of `if` and splits, and on the
   split of (n3d8d5) ([c4-norm.md](../plans/c4-norm.md)). C3's rules of

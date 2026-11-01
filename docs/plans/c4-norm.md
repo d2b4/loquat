@@ -10,7 +10,8 @@ and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8b), (n3d8c), (n3d8d1), (n3d8d2a) to (n3d8d2c), concluding
 (n3d8d2), (n3d8d3a) and (n3d8d3b), concluding (n3d8d3),
-(n3d8d4a), and (n3d8d5a) and (n3d8d5b), concluding (n3d8d5), are in
+(n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5), and
+(n3d8d4b1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -390,12 +391,25 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8d4a) formation, `base` and `loop`, with `cper` at the
           circle read through `teq_s1` (`NbeSemS1.v`), landed;
         - (n3d8d4b) the rules of `s1ind`, after C3's `NbeSemS1ind`
-          files and the readings of `s1ind` they rest on
-          (`NbeNeS1ind.v` and its neighbours), after (n3d8d5) by the
-          decision of 2026-11-01 on their order, split when reached,
-          its split saying which rules wait on (n3d8g), since C3's
-          congruence of `s1ind` takes motives Kan at every
-          substitution of dimensions;
+          files and the readings of `s1ind` they rest on, after
+          (n3d8d5) by the decision of 2026-11-01 on their order.
+          Split (decision of 2026-11-01 on the split of (n3d8d4b)):
+          - (n3d8d4b1) the readings of `s1ind` at `base`, at `loop`
+            at a variable and at a normal form that selects no
+            branch, after C3's `S1indReadings.v` and `NbeNeS1ind.v`
+            (`NbeNeS1ind.v`), landed;
+          - (n3d8d4b2) the rule of `s1ind` at one stage, after C3's
+            `NbeSemS1indStage.v`, `NbeSemS1indNe.v` and
+            `NbeSemS1indLoop.v`;
+          - (n3d8d4b3) the computation rules at `base` and `loop`,
+            after C3's `NbeSemS1ind.v`;
+          - (n3d8d4b4) the congruence of `s1ind` and the rule
+            `E_s1ind_com`, after C3's `NbeSemS1indNf.v`,
+            `NbeSemS1indCong.v`, `NbeSemS1indRhs.v`,
+            `NbeSemS1indComRule.v` and the `NbeS1ind` files they rest
+            on, with the reading at a stuck composition, after
+            (n3d8g), since C3's take motives Kan at every
+            substitution of dimensions; split when reached;
       - (n3d8d5) the rules of `if` and of splits of terms, before
         (n3d8d4b). Split (decision of 2026-11-01 on the order of
         (n3d8d4b) and (n3d8d5)):
