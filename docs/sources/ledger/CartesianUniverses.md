@@ -97,3 +97,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSimClo.v` | written | C3's `NbeSimClo.v` |
 | `CartesianUniverses/NbeSimNe.v` | written | C3's `NbeSimNe.v` |
 | `CartesianUniverses/NbeSimS1.v` | written | C3's `NbeSimS1.v`, and `NbeSimGlue.v`'s `cnf_sim` and `rnfs_sim` |
+| `CartesianUniverses/NbeSimDir.v` | written | C3's `NbeSim.v` |
+| `CartesianUniverses/NbePerSim.v` | written | C3's `NbeSim.v` and `NbeSimGlue.v` |
+| `CartesianUniverses/NbeSimLevels.v` | written | C3's `NbeSim.v` |
