@@ -232,6 +232,14 @@ repository also goes into its standards.
   since it rejects a name declared in two files of one system, and
   `make verify` reaches it only after the full build; better, run
   `About` on each name with the rocq-search skill before writing it.
+- 2026-11-01, restating C3's completeness-model files in C4. C3's
+  `cper_ext` also moves the closure's environment and stage (it takes
+  `ceenv` and `seq` arguments); C4's `cper_ext` (`NbeSubst.v`) changes
+  only the computations, so a C3 call that passes `Ee` and
+  `dcomp_assoc` becomes C4's `cper_eenv` (`NbeSemDsubst.v`) followed
+  by `cper_ext`. The `cteq` argument (`TA`) that C3's `cper_sym`,
+  `cper_trans`, `cper_refl` and gluing lemmas take is gone in C4; they
+  take `cereg` of the environment instead.
 - 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`
   fails with "Abbreviation is not applied enough": C3's `has_ty` and
   `dshift_ctx` are abbreviations, which `Search` takes only applied.

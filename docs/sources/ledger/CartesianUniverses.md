@@ -162,3 +162,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemS1indStage.v` | written | C3's `NbeSemS1indStage.v`, the rule of `s1ind` at a stage where the scrutinees read `base`, the motive at a named level |
 | `CartesianUniverses/NbeSemS1indNe.v` | written | C3's `NbeSemS1indNe.v`, the rule of `s1ind` at a stage where the scrutinees read a normal form that selects no branch; C3's `NbeKanFiber.v`'s `cper_dshift` |
 | `CartesianUniverses/NbeSemS1indLoop.v` | written | C3's `NbeSemS1indLoop.v`, the rule of `s1ind` at a stage where the scrutinees read `loop`; C3's `NbeNePath.v`'s `comp_eq_papp_shift` |
+| `CartesianUniverses/NbeSemS1ind.v` | written | C3's `NbeSemS1ind.v`, the computation rules of `s1ind` at `base` and `loop`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
