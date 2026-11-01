@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g5f), the aligned
+  composition and the predicate at Glue types
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one part for C3's
+  five files (943 lines), or three parts in the order of their
+  imports: (n3d8g5f1) the aligned composition's premises and tube
+  (`NbeKanIcomAlign.v`, `NbeKanAlignTube.v`), (n3d8g5f2) the aligned
+  composition and the extension of a Glue line's premises
+  (`NbeKanAlign.v`, `NbeKanExt.v`) and (n3d8g5f3) the predicate at Glue
+  types (`NbeKanGlue.v`). Chosen the three, since the parts of
+  (n3d8g5) landed so far took two or three of C3's files each, and C4's
+  equal Glue types are read from derivations, so `NbeKanIcomAlign.v`'s
+  lines of `T` need restating. Reversing costs merging parts not yet
+  landed; it stops being cheap once (n3d8g5f2) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g5e), the incoherent
   composition ([c4-norm.md](../plans/c4-norm.md)). Options: one part
   for C3's four files, or (n3d8g5e1) a fiber's elements from their
