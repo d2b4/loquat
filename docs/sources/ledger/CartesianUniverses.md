@@ -61,3 +61,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Domain.v` | written | C3's `Domain.v`; C4-SNe's `Domain.v` for codes read as their decodings |
 | `CartesianUniverses/Evaluation.v` | written | C3's `Evaluation.v`; C4-SNe's `Evaluation.v` for codes; the universes' equations of C4's `Typing.v` (`TE_El_*`, `E_lift_*`, `E_com_U`) |
 | `CartesianUniverses/EvalExamples.v` | written | C3's examples in its `Evaluation.v`; the universes' equations of C4's `Typing.v` |
+| `CartesianUniverses/FuelOrder.v` | written | C3's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianUniverses/Fuel.v` | written | C3's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |

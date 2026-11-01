@@ -28,6 +28,14 @@ fragment, which has no Kan composition and no Glue types.
   (`Evaluation.v`'s `vcom_el`), or is neutral at a neutral code.
 - (n3c) The laws of evaluation, after C3's (d2), with reflection and
   the projections by fuel, and `vcom_el`'s change of environment.
+  Split after C3's (d2a) to (d2d):
+  - (n3c1) the order of readings and monotonicity in the fuel
+    (`FuelOrder.v`, `Fuel.v`);
+  - (n3c2) the laws of readings and evaluation under renaming
+    (`ReadingLaws.v`, `RenLaws.v`, `EvalRen.v`);
+  - (n3c3) under stages (`StageLaws.v`, `EvalStage.v`,
+    `EvalStageExt.v`);
+  - (n3c4) similarity (`Similarity.v`, `EvalSimilar.v`).
 - (n3d) The completeness model, with clauses at `TU l` and `TEl a`,
   and its fundamental lemma.
 - (n4) Gluing for soundness, which gives normalization: a term judged
