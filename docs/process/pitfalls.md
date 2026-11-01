@@ -28,6 +28,8 @@ repository also goes into its standards.
   `apply creg_ren`, `creg_shift`, ... instantiates the evar further,
   and the build grows until the memory cap stops it. Give the
   computations explicitly, or call `reg` as a tactic after `apply`.
+  C4's `cregs` (`NbeKanFill.v`), on `cereg ?rho`, loops the same way
+  (2026-11-01, `NbeKanSigma.v`).
 - 2026-10-23, in C2's `Gluing.v`. `cbn` and `simpl` unfold
   `decide [] c` inside a definition's `if`, so a later
   `destruct (decide [] c)` or `rewrite` of it no longer matches; write

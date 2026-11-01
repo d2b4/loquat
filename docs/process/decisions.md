@@ -19,6 +19,17 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g3), the Kan
+  predicate at Σ, Π, paths and lines ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part for all four, or one part per type former in C3's
+  order. Chosen one per type former, (n3d8g3a) Σ, (n3d8g3b) Π,
+  (n3d8g3c) paths, (n3d8g3d) lines, since C4's relations at Σ and Π
+  carry clauses under renamings that C3's lack, so each case is a
+  batch of its own. Reversing costs merging parts not yet landed.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the Kan predicate's level and right sides in C4's Norm
   part (n3d8g2) ([c4-norm.md](../plans/c4-norm.md)). C4's `cteq` has
   a level, and its right sides unfold not only Glue types on their

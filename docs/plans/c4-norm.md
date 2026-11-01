@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), and (n3d8g1) and (n3d8g2), are in
+(n3d8e), (n3d8g1), (n3d8g2) and (n3d8g3a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -540,7 +540,18 @@ fragment, which has no Kan composition and no Glue types.
         and right sides that unfold to the head, decodings of codes
         and Glue types on their cofibration, go with (n3d8g6);
       - (n3d8g3) the predicate at Σ, Π, paths and lines, after C3's
-        `NbeKanSigmaLaws.v` to `NbeKanLinePi.v`, split when reached;
+        `NbeKanSigmaLaws.v` to `NbeKanLinePi.v`. Split (decision of
+        2026-11-01 on the split of (n3d8g3)):
+        - (n3d8g3a) at Σ, after C3's `NbeKanSigmaLaws.v` and
+          `NbeKanSigma.v` (`NbeKanSigmaLaws.v`, `NbeKanSigma.v`),
+          landed, with the family's instance under renamings as a
+          hypothesis, which the fundamental lemma gives;
+        - (n3d8g3b) at Π, after C3's `NbeKanPiLaws.v`,
+          `NbeKanPiBody.v` and `NbeKanPi.v`;
+        - (n3d8g3c) at paths, after C3's `NbeKanPathLaws.v` and
+          `NbeKanPath.v`;
+        - (n3d8g3d) at lines, after C3's `NbeKanLine.v` and
+          `NbeKanLinePi.v`;
       - (n3d8g4) the predicate at the circle, after C3's
         `NbeKanS1Read.v` and `NbeKanS1.v`;
       - (n3d8g5) the predicate at Glue types, after C3's (d3f3),
@@ -603,6 +614,12 @@ the parts after (n3d1) do not restate C3's files one by one.
 - Untested, from the decision of 2026-10-31 on symmetry at Σ: that the
   fundamental lemma can give `teq_sigma`'s premise, by reflection at
   the family, at every Σ type it relates.
+- From (n3d8g3a): the predicate at Σ (`NbeKanSigma.v`'s
+  `ckan_at_sigma`) asks the family's instance at a term also under
+  renamings of the left environment, since C4's relation at Σ relates
+  second projections under every renaming; the fundamental lemma at
+  `T_com` must give it from the family's validity, as it gives the
+  instance under shifts.
 - Untested, from the decision of 2026-10-22: that gluing needs no
   inversion of type equality at `TEl`. The experiment did not show
   whether codes of Glue types, whose decodings compute only at their
