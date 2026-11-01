@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6d4)
+  ([c4-norm.md](../plans/c4-norm.md)), a right side related along the
+  line to `TEl c` reading, where `c`'s code line reads a neutral code,
+  the reflection of the same neutral composition. The plan's "Open"
+  note, untested, finds that the predicate at every valid line
+  ((n3d8g7)) may reach this case only for a right side `TEl c'` whose
+  code line reads a neutral code with the same `unlift` (`teq_ne`).
+  Options: one part, by induction on the line's derivation; or
+  (n3d8g6d4a) the case of such a right side `TEl c'`, which either
+  route needs (the base of the induction, or all of it), and
+  (n3d8g6d4b) the other right sides or none, decided when reached.
+  Chosen the second: it lands what both routes share first and leaves
+  the open question to evidence. Reversing costs merging the parts; it
+  stops being cheap once (n3d8g6d4b) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on `vcom_el`'s case at a neutral code (`Evaluation.v`), and
   the parts of C4's Norm part (n3d8g6d) not yet landed
   ([c4-norm.md](../plans/c4-norm.md)). Found when planning (n3d8g6d3):
