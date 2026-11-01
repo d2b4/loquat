@@ -30,10 +30,6 @@ Import ListNotations.
 
 (** * Instances at [r] *)
 
-Lemma decide_csubst1 D r e :
-  decide [] (csubst D (csubst1 r e)) = decide [] (csubst (dscons (dsubst D r) D) e).
-Proof. apply Bool.eq_true_iff_eq; rewrite !decide_csubst; apply Semantics.sat_csubst1. Qed.
-
 (** Two lines equal at the stage that reads [r] have equal instances at
     [r] and at a dimension equal to it there. *)
 Lemma cteq_ty1_2 X X' r r1 E E' D : cereg E -> cereg E' -> dsubst D r = dsubst D r1 ->

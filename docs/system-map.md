@@ -737,14 +737,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `decide_csubst1`, whose statement mentions only C1a's cofibrations,
-  dimensions and decisions (the decision at a stage of a cofibration's
-  instance at `r` is the decision at the stage that reads `r`), is
-  stated alike in the `NbeKanIcomW.v` of C2, C3 and C4 (C4's copy came
-  with (n3d8g5e1)), none of which can import another. Fixing it states
-  it once, before C4's (n3d8g5e2) adds a user, and leaves C5 nothing
-  to restate. What builds on it: the `NbeKanIcomW.v` and
-  `NbeKanIcomX.v` of C2 and C3, and C4's `NbeKanIcomW.v`. Fix: state
-  it in `CartesianInterval`'s `InstanceLaws.v`, beside
-  `decide_csubst`, delete the three copies, and import
-  `InstanceLaws.v` where a user does not already.
+None open.

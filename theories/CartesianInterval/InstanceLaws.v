@@ -1,8 +1,9 @@
 (** Laws of decisions without hypotheses and of the instances that
     satisfy a list of cofibrations, which mention no term or type: a
     cofibration is decided true without hypotheses exactly where the
-    generic point satisfies it; an instance satisfies a list up to
-    pointwise equality, along later stages, after a binder of a
+    generic point satisfies it, and its instance at [r] is decided at
+    a stage as it is at the stage that reads [r]; an instance
+    satisfies a list up to pointwise equality, along later stages, after a binder of a
     dimension, and without its head; a cofibration shifted past
     dimensions holds at a stage extended by them where it holds at the
     stage; no instance satisfies hypotheses
@@ -20,6 +21,8 @@
     NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v
     and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v,
     NbeSemSplit.v, NbeKanPathLaws.v and NbeKanLine.v (CartesianPiSigma),
+    and the NbeKanIcomW.v of C2, C3 and C4 (CartesianGlue,
+    CartesianCircle, CartesianUniverses),
     so that each law is stated once; StageDecisions.v continues it. The name [sat] is also that of satisfaction in the cube model
     (Semantics.v), which this file qualifies.
 
@@ -30,6 +33,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Stdlib Require Bool.
 From Loquat.CartesianInterval Require Import Faces Stages.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianInterval Require Import Instances.
@@ -60,6 +64,12 @@ Lemma decide_csubst k a : decide [] (csubst k a) = true <-> Semantics.sat k a.
 Proof.
   rewrite decide_nil, Semantics.sat_csubst. apply Semantics.sat_ext; intros n; apply dsubst_id.
 Qed.
+
+(** The decision at a stage of a cofibration's instance at [r] is the
+    decision at the stage that reads [r]. *)
+Lemma decide_csubst1 D r e :
+  decide [] (csubst D (csubst1 r e)) = decide [] (csubst (dscons (dsubst D r) D) e).
+Proof. apply Bool.eq_true_iff_eq; rewrite !decide_csubst; apply Semantics.sat_csubst1. Qed.
 
 Lemma sat_entails_nil theta a : Semantics.sat theta a -> entails [] (csubst theta a).
 Proof. intros H; apply entails_complete; intros sigma _; apply Semantics.sat_csubst, Semantics.sat_mono, H. Qed.
