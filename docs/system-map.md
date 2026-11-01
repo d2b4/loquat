@@ -736,19 +736,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4 proves the neutral-pair clause of `teq_sigma` twice:
-  `clause_rel` in `NbeSigmaClause.v` is the special case of
-  `clause_rcof` in `NbeSigmaGlue.v` at `x := comp_shift sigma d`,
-  whose cofinality hypothesis `rcof_shift_id` gives, and its 40-line
-  proof is `clause_rcof`'s but for the last step. Both sit in a section
-  `Clause` with the same variables and hypotheses, and
-  `NbeSigmaClause.v`'s header says it restates C3's `clause_rcof`,
-  which is now `NbeSigmaGlue.v`'s. Fixing it proves the clause once,
-  and brings `NbeSigmaGlue.v` under the line guideline. What builds on
-  it: `crefl_sigma` in `NbeReflectSigma.v`, the one use of
-  `clause_rel`, and `cglue_sigma`, which uses `clause_rcof`. The fix,
-  one batch: move `clause_rcof` into `NbeSigmaClause.v`'s section
-  `Clause` in place of `clause_rel`; `crefl_sigma` applies it at the
-  shifted computation with `rcof_shift_id`; both headers are updated.
-  No headline statement changes.

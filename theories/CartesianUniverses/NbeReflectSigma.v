@@ -94,7 +94,8 @@ Proof.
     destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms) as (_ & Sy2 & Tr2).
     assert (Qd : R2 (comp_shift sigma dd) (comp_shift sigma dd))
       by (destruct Hdd as [-> | ->]; [exact (Tr2 _ _ _ Q2 (Sy2 _ _ Q2)) | exact (Tr2 _ _ _ (Sy2 _ _ Q2) Q2)]).
-    exact (clause_rel l U U_creg U_ext _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _ _ _ _ _ _ _ _ _ _ Rdd D2 Qd E Ha He).
+    exact (clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _ _ _ _ _ _ _ _ _ _ _
+             Rdd (creg_shift _ _ Rdd) D2 Qd (rcof_shift_id _ _ Rdd) E Ha He).
 Qed.
 
 End Sigma.

@@ -3,7 +3,8 @@
     reflected at equal closures is related to itself, and the clause
     holds of a computation that reads a neutral pair at a stage, read
     from a derivation to the neutral's closure or from the clause of a
-    computation related to it from that stage on.
+    computation related to itself whose readings are cofinal with the
+    neutral pair's at that stage.
 
     Source: Written here, following C3's NbeNePair.v (CartesianCircle),
     whose [clause_cneu] and [clause_rcof] it restates, and NbeRbPi.v's
@@ -158,40 +159,42 @@ Proof.
   exact (FB _ _ _ _ Ha x x' Rx Rx' Hx).
 Qed.
 
-(** From the clause of a computation related to the neutral pair's
-    from its stage on, at a derivation of the shifted [Σ] type to
-    itself. *)
-Lemma clause_rel d sigma R2 m A1 B1 rho1 delta1 e xi a a' e' :
-  creg d ->
+(** From the clause of a computation related to itself at a derivation
+    of the shifted [Σ] type to itself, whose readings at the identity
+    stage are cofinal with the neutral pair's at its stage. *)
+Lemma clause_rcof c x sigma R2 m A1 B1 rho1 delta1 e xi a a' e' :
+  creg c -> creg x ->
   teq_ l U (TSigma A B) (cenv_shift sigma rho) (dcomp sigma delta)
     (TSigma A B) (cenv_shift sigma rho) (dcomp sigma delta) R2 ->
-  R2 (comp_shift sigma d) (comp_shift sigma d) ->
-  d m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
+  R2 x x -> rcof (fun m => c m sigma) (fun m => x m dvar) ->
+  c m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
   RA xi sigma a a' -> nterm e' ->
   RB xi sigma a a' (creflect B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) e')
-    (creflect B1 (ccons a' (cenv_ren xi (cne_env d sigma))) delta1 e').
+    (creflect B1 (ccons a' (cenv_ren xi (cne_env c sigma))) delta1 e').
 Proof.
-  intros Rd D2 P E Ha He.
+  intros Rc Rx D2 P Ac E Ha He.
   pose proof (cereg_shift sigma _ Gr) as Gs.
   destruct (teq_sigma_clause l U _ _ _ _ _ _ _ _ _ D2) as (RA2 & RB2 & DA2 & DB2 & HC).
   pose proof (clause_arg _ _ _ _ _ _ _ _ Ha DA2 Gs) as Ha2.
   destruct (teq_creg l U U_creg _ _ _ _ _ _ _ (DA xi sigma) _ _ Ha) as (Ra & Ra').
-  (* The neutral pair read at the stage, from the identity stage on. *)
-  pose proof (proj1 (rrel_req _ _ (proj2 Rd m sigma (dcomp dvar sigma) (seq_sym _ _ (dcomp_id_l sigma)))))
-    as L; rewrite E in L.
+  destruct (proj1 Ac m) as (m' & L); rewrite E in L.
   destruct (rle_ne_inv _ _ _ _ _ L) as (rho1' & delta1' & E' & Hd).
-  pose proof (HC _ _ P (comp_shift sigma d) xi dvar m A1 B1 rho1' delta1' e (or_introl eq_refl) E'
-                a a' Ha2 e' He) as Q.
+  pose proof (HC _ _ P x xi dvar m' A1 B1 rho1' delta1' e (or_introl eq_refl) E' a a' Ha2 e' He) as Q.
   assert (G0 : cereg (ccons a (cenv_ren xi (cenv_shift sigma rho))))
     by (apply cereg_ccons; [exact Ra | apply cereg_ren, Gs]).
   assert (G1 : cereg (ccons a (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho)))))
     by (apply cereg_ccons; [exact Ra | apply cereg_ren, cereg_shift, Gs]).
   assert (G1' : cereg (ccons a' (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho)))))
     by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_shift, Gs]).
+  assert (Gc : cereg (ccons a' (cenv_ren xi (cne_env c sigma))))
+    by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rc]).
+  assert (Gx : cereg (ccons a' (cenv_ren xi (cne_env x dvar))))
+    by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rx]).
   assert (E0 : ceenv (ccons a (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho))))
                  (ccons a (cenv_ren xi (cenv_shift sigma rho))))
     by (apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_ren, ceenv_shift_dvar, Gs]).
   destruct (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DB2 xi dvar a a' Ha2) G1 G1') as (Mv & X).
+  destruct (teq_cof l U U_creg U_ext U_cof _ _ _ _ _ _ _ (DB2 xi dvar a a' Ha2) G1 G1') as (_ & Y).
   assert (DB3 : teq_ l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
                   B (ccons a' (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho))))
                   (dcomp dvar (dcomp sigma delta)) (RB2 xi dvar a a'))
@@ -201,13 +204,18 @@ Proof.
     by (apply cereg_mono, cereg_ccons; [exact Ra' | apply cereg_ren, cereg_shift, Gr']).
   apply (teq_irrel l U _ _ _ _ _ _ _ U_creg DB3 (cereg_mono _ G0) l U _ _ _ _ (DB xi sigma a a' Ha) M2
            (fun j _ _ => releq_refl _)).
-  refine (X _ _ _ _ Q _ _ _ _).
+  (* The neutral's environment moved to the cofinal one of [c]. *)
+  refine (X _ _ _ _ (Y _ _ _ _ Q (ccof_refl _)
+           (ccof_reflect B1 _ _ _ _ e' Gx Gc
+              (cenv_cof_ccons _ _ _ _ Ra' Ra' (cereg_ren _ _ (cereg_cne _ _ Rx))
+                 (cereg_ren _ _ (cereg_cne _ _ Rc)) (ccof_refl _)
+                 (cenv_cof_ren _ _ _ (cenv_cof_sym _ _ (rcof_env _ _ Ac))))
+              (seq_sym _ _ Hd))
+           (creg_reflect _ _ _ _ G1) (creg_reflect _ _ _ _ Gc)) _ _ _ _).
   - apply creflect_ext; [exact E0 | apply dcomp_id_l].
-  - apply creflect_ext; [| apply seq_sym, Hd].
-    apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_ren].
-    intros k m0 s; apply rd_env_req, rrel_req, (proj2 Rd m0), dcomp_id_l.
+  - apply comp_eq_refl.
   - apply creg_reflect, G0.
-  - apply creg_reflect, cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rd].
+  - apply creg_reflect, Gc.
 Qed.
 
 End Clause.

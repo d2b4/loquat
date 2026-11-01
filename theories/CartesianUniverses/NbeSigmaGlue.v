@@ -1,16 +1,10 @@
 (** Gluing in C4's completeness model at [Σ] (C4's Norm, parts
-    (n3d7b3c3c2a) and (n3d7b3c3c2b), docs/plans/c4-norm.md): the
-    neutral-pair clause of [teq_sigma] for a computation cofinal, at a
-    stage, with a related one, the first projections of a computation
-    glued at [Σ], and gluing at [Σ] ([cglue_sigma]).
+    (n3d7b3c3c2a) and (n3d7b3c3c2b), docs/plans/c4-norm.md): the first
+    projections of a computation glued at [Σ], and gluing at [Σ]
+    ([cglue_sigma]).
 
-    Source: Written here, following C3's NbeNePair.v and NbeGlueSigma.v
-    (CartesianCircle), whose [clause_rcof] and [cglue_sigma] it
-    restates. Departures:
-    - C3's clause asks the families of neutral pairs to be equal to the
-      type's; C4's asks their reflections of each neutral to be related,
-      so the clause is read from the related computation's and moved to
-      the cofinal neutral's environment ([teq_cof]).
+    Source: Written here, following C3's NbeGlueSigma.v
+    (CartesianCircle), whose [cglue_sigma] it restates. Departures:
     - C3's statements at a type take every closure equal to it; C4's
       are at a derivation of [teq_] at [Σ], from the statements at its
       domain and family. The family's relation at the glued first
@@ -42,83 +36,6 @@ Hypothesis U_per : forall j, j < l -> per (U j).
 Hypothesis U_ext : forall j, j < l -> cext (U j).
 Hypothesis U_shift : forall j, j < l -> forall tau c c', U j c c' -> U j (comp_shift tau c) (comp_shift tau c').
 Hypothesis U_cof : forall j, j < l -> ccofx (U j).
-
-(** * The neutral-pair clause under cofinality *)
-
-Section Clause.
-
-Variables (A B : ty) (rho : cenv) (delta : stage) (A' B' : ty) (rho' : cenv) (delta' : stage)
-  (RA : (nat -> nat) -> stage -> crel) (RB : (nat -> nat) -> stage -> comp -> comp -> crel).
-
-Hypothesis Gr : cereg rho.
-Hypothesis Gr' : cereg rho'.
-Hypothesis DA : forall xi sigma,
-  teq_ l U A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-    A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta') (RA xi sigma).
-Hypothesis DB : forall xi sigma a a', RA xi sigma a a' ->
-  teq_ l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
-    B' (ccons a' (cenv_ren xi (cenv_shift sigma rho'))) (dcomp sigma delta') (RB xi sigma a a').
-
-(** From the clause of a computation related to itself at a derivation
-    of the shifted [Σ] type to itself, whose readings at the identity
-    stage are cofinal with the neutral pair's at its stage. *)
-Lemma clause_rcof c x sigma R2 m A1 B1 rho1 delta1 e xi a a' e' :
-  creg c -> creg x ->
-  teq_ l U (TSigma A B) (cenv_shift sigma rho) (dcomp sigma delta)
-    (TSigma A B) (cenv_shift sigma rho) (dcomp sigma delta) R2 ->
-  R2 x x -> rcof (fun m => c m sigma) (fun m => x m dvar) ->
-  c m sigma = RNe (TSigma A1 B1) rho1 delta1 e ->
-  RA xi sigma a a' -> nterm e' ->
-  RB xi sigma a a' (creflect B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) e')
-    (creflect B1 (ccons a' (cenv_ren xi (cne_env c sigma))) delta1 e').
-Proof.
-  intros Rc Rx D2 P Ac E Ha He.
-  pose proof (cereg_shift sigma _ Gr) as Gs.
-  destruct (teq_sigma_clause l U _ _ _ _ _ _ _ _ _ D2) as (RA2 & RB2 & DA2 & DB2 & HC).
-  pose proof (clause_arg l U U_creg U_ext _ _ _ _ _ _ _ Gr DA _ _ _ _ _ _ _ _ Ha DA2 Gs) as Ha2.
-  destruct (teq_creg l U U_creg _ _ _ _ _ _ _ (DA xi sigma) _ _ Ha) as (Ra & Ra').
-  destruct (proj1 Ac m) as (m' & L); rewrite E in L.
-  destruct (rle_ne_inv _ _ _ _ _ L) as (rho1' & delta1' & E' & Hd).
-  pose proof (HC _ _ P x xi dvar m' A1 B1 rho1' delta1' e (or_introl eq_refl) E' a a' Ha2 e' He) as Q.
-  assert (G0 : cereg (ccons a (cenv_ren xi (cenv_shift sigma rho))))
-    by (apply cereg_ccons; [exact Ra | apply cereg_ren, Gs]).
-  assert (G1 : cereg (ccons a (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho)))))
-    by (apply cereg_ccons; [exact Ra | apply cereg_ren, cereg_shift, Gs]).
-  assert (G1' : cereg (ccons a' (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho)))))
-    by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_shift, Gs]).
-  assert (Gc : cereg (ccons a' (cenv_ren xi (cne_env c sigma))))
-    by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rc]).
-  assert (Gx : cereg (ccons a' (cenv_ren xi (cne_env x dvar))))
-    by (apply cereg_ccons; [exact Ra' | apply cereg_ren, cereg_cne, Rx]).
-  assert (E0 : ceenv (ccons a (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho))))
-                 (ccons a (cenv_ren xi (cenv_shift sigma rho))))
-    by (apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_ren, ceenv_shift_dvar, Gs]).
-  destruct (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DB2 xi dvar a a' Ha2) G1 G1') as (Mv & X).
-  destruct (teq_cof l U U_creg U_ext U_cof _ _ _ _ _ _ _ (DB2 xi dvar a a' Ha2) G1 G1') as (_ & Y).
-  assert (DB3 : teq_ l U B (ccons a (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta)
-                  B (ccons a' (cenv_ren xi (cenv_shift dvar (cenv_shift sigma rho))))
-                  (dcomp dvar (dcomp sigma delta)) (RB2 xi dvar a a'))
-    by (apply Mv; first [exact G0 | exact G1' | exact E0 | apply dcomp_id_l | apply ceenv_refl
-                        | apply seq_refl]).
-  assert (M2 : cenv_mono (ccons a' (cenv_ren xi (cenv_shift sigma rho'))))
-    by (apply cereg_mono, cereg_ccons; [exact Ra' | apply cereg_ren, cereg_shift, Gr']).
-  apply (teq_irrel l U _ _ _ _ _ _ _ U_creg DB3 (cereg_mono _ G0) l U _ _ _ _ (DB xi sigma a a' Ha) M2
-           (fun j _ _ => releq_refl _)).
-  (* The neutral's environment moved to the cofinal one of [c]. *)
-  refine (X _ _ _ _ (Y _ _ _ _ Q (ccof_refl _)
-           (ccof_reflect B1 _ _ _ _ e' Gx Gc
-              (cenv_cof_ccons _ _ _ _ Ra' Ra' (cereg_ren _ _ (cereg_cne _ _ Rx))
-                 (cereg_ren _ _ (cereg_cne _ _ Rc)) (ccof_refl _)
-                 (cenv_cof_ren _ _ _ (cenv_cof_sym _ _ (rcof_env _ _ Ac))))
-              (seq_sym _ _ Hd))
-           (creg_reflect _ _ _ _ G1) (creg_reflect _ _ _ _ Gc)) _ _ _ _).
-  - apply creflect_ext; [exact E0 | apply dcomp_id_l].
-  - apply comp_eq_refl.
-  - apply creg_reflect, G0.
-  - apply creg_reflect, Gc.
-Qed.
-
-End Clause.
 
 (** * The first projections of a glued computation *)
 
@@ -249,7 +166,7 @@ Proof.
   - destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
     pose proof (cereg_mono _ (Gs sigma)) as Ms.
     destruct (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms)) as (Sy2 & Tr2).
-    exact (clause_rcof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _ _ _ _ _ _ _ _ _ _ _ Rc Rx D2
+    exact (clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB _ _ _ _ _ _ _ _ _ _ _ _ _ _ Rc Rx D2
              (Tr2 _ _ _ Px (Sy2 _ _ Px)) (cagree_rcof _ _ _ Rc Ax) E Ha He).
   - exact (clause_cneu l U U_creg U_per U_ext U_shift U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DA DB FB
              _ _ _ _ _ _ _ _ _ _ _ _ _ Rc N E Ha He).
