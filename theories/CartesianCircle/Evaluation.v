@@ -29,12 +29,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.Domain, CartesianCircle.Typing,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianCircle Require Import Typing.
 From Loquat.CartesianCircle Require Export Domain.
 Import ListNotations.

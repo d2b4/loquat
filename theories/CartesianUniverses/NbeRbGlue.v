@@ -24,24 +24,16 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.Fuel, CartesianInterval.Faces, CartesianInterval.Decision,
+    CartesianUniverses.Fuel, CartesianInterval.FacesCanon, CartesianInterval.Decision,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianUniverses Require Import Fuel NbeS1Agree.
 From Loquat.CartesianUniverses Require Export NbeReflectBool.
 Import ListNotations.
-
-(** * Cofibrations written by their faces *)
-
-Lemma ccanon_agree a a' delta delta' :
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
-                 = decide [] (csubst (dcomp sigma delta') a')) ->
-  ccanon (csubst delta a) = ccanon (csubst delta' a').
-Proof. intros H; unfold ccanon; f_equal; apply faces_agree, H. Qed.
 
 (** * Readback where the cofibration holds *)
 

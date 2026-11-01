@@ -23,12 +23,12 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeS1Agree, CartesianCircle.NbeS1Laws,
-    CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import FacesCanon.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianCircle Require Export NbeS1Agree.
 Import ListNotations.

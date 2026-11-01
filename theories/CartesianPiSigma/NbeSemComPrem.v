@@ -17,13 +17,13 @@
     CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemMotive,
     CartesianPiSigma.NbePlam, CartesianPiSigma.EvalSimilar,
     CartesianPiSigma.EvalStageExt, CartesianPiSigma.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
     CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import FacesCanon Semantics.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianPiSigma Require Export NbeComBool NbeSemJudg.
 From Loquat.CartesianPiSigma Require Import NbeSemPath NbeSemMotive NbePlam EvalSimilar

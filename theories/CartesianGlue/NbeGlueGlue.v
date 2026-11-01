@@ -17,29 +17,19 @@
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
     2021, arXiv 2101.11479v2, Fig. 7 (p. 9), whose normal form of an
     element of a Glue type holds the [unglue]'s normal form at the
-    base. CartesianInterval's Faces.v gives the canonical form of a
+    base. CartesianInterval's FacesCanon.v gives the canonical form of a
     cofibration ([faces_iff], [faces_agree]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlue, CartesianInterval.Faces,
+    Dependencies: CartesianGlue.NbeGlue, CartesianInterval.FacesCanon,
     CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Semantics Decision.
 From Loquat.CartesianGlue Require Export NbeGlue.
 Import ListNotations.
-
-(** * Cofibrations written by their faces *)
-
-Lemma ccanon_agree a a' delta delta' :
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
-                 = decide [] (csubst (dcomp sigma delta') a')) ->
-  ccanon (csubst delta a) = ccanon (csubst delta' a').
-Proof.
-  intros H; unfold ccanon; f_equal; apply faces_agree, H.
-Qed.
 
 (** * Readback at a Glue type *)
 

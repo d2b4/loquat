@@ -20,13 +20,13 @@
     CartesianCircle.NbeSemPath, CartesianCircle.NbeSemMotive,
     CartesianCircle.NbePlam, CartesianCircle.EvalSimilar,
     CartesianCircle.EvalStageExt, CartesianCircle.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
     CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import FacesCanon Semantics.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianCircle Require Export NbeComBool NbeSemJudg.
 From Loquat.CartesianCircle Require Import NbeSemPath NbeSemMotive NbePlam EvalSimilar

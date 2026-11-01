@@ -32,12 +32,12 @@
     Dependencies: CartesianCircle.GluingReflectionLaws,
     CartesianCircle.GluingReifyS1, CartesianCircle.NfOfRen,
     CartesianCircle.SysFaces, CartesianCircle.EvalStage,
-    CartesianInterval.Faces, Stdlib.
+    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import FacesCanon.
 From Loquat.CartesianCircle Require Export GluingReflectionLaws GluingReifyS1 NfOfRen.
 From Loquat.CartesianCircle Require Import SysFaces EvalStage.
 Import ListNotations.

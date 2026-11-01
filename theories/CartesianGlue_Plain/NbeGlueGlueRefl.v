@@ -19,12 +19,12 @@
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.NbeNeUnglue, CartesianInterval.Stages,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stages Decision.
+From Loquat.CartesianInterval Require Import Stages Decision FacesCanon.
 From Loquat.CartesianGlue_Plain Require Export NbeNeUnglue.
 Import ListNotations.
 

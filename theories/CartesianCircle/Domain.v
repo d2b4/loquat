@@ -27,13 +27,13 @@
       its cofibration holds.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Syntax, CartesianInterval.Faces,
+    Dependencies: CartesianCircle.Syntax, CartesianInterval.FacesCanon,
     CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianInterval Require Export Stages.
 From Loquat.CartesianCircle Require Export Syntax.
 Import ListNotations.
@@ -133,10 +133,6 @@ Definition vsnd (a : rd) (x : val) : rd :=
   | _ => RNf abort
   end.
 
-(** A cofibration written by its faces, the canonical form of
-    Faces.v: cofibrations that entail each other are written alike
-    ([faces_equiv]), as [rstuck] below writes a stuck composition's. *)
-Definition ccanon (a : cof) : cof := disj (faces a).
 
 (** [unglue] off the cofibration of the Glue type: the base of an
     element, or the neutral [unglue] at the base, its equivalence

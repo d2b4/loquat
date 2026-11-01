@@ -1,11 +1,10 @@
 (** Laws used by reflection and reification for C2's gluing relation
-    (GluingReflection.v): cofibrations that entail each other are
-    decided alike, and one that does not hold entails its canonical
-    form, readback's cofibration of a Glue type, and is entailed by it;
-    a system read back at the faces' stages is related to a term
-    ([nfsys_of]) when its entries are related to the term's instances;
-    and a typed term is glued to the reading out of fuel at a glued
-    type's shape. Part (d6c3c) of C2's Dec (docs/plans/c2-dec.md).
+    (GluingReflection.v), beside the laws of the canonical form of a
+    cofibration, readback's cofibration of a Glue type, in
+    CartesianInterval's FacesCanon.v: a system read back at the faces'
+    stages is related to a term ([nfsys_of]) when its entries are
+    related to the term's instances; and a typed term is glued to the
+    reading out of fuel at a glued type's shape. Part (d6c3c) of C2's Dec (docs/plans/c2-dec.md).
 
     Source: Written here, beside C1c's GluingReflection.v
     (CartesianPiSigma), which glues readings out of fuel by reflecting
@@ -21,30 +20,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianGlue Require Export GluingTypeParts NfOf.
 Import ListNotations.
-
-(** * Cofibrations entailing each other *)
-
-(** Cofibrations that entail each other are decided alike. *)
-Lemma decide_agree c x : entails [c] x -> entails [x] c -> decide [] c = decide [] x.
-Proof.
-  intros H1 H2; destruct (decide [] c) eqn:Hc, (decide [] x) eqn:Hx; try reflexivity; exfalso.
-  - rewrite (decide_complete _ _ (entails_cut _ _ _ (decide_sound _ _ Hc) H1)) in Hx; discriminate.
-  - rewrite (decide_complete _ _ (entails_cut _ _ _ (decide_sound _ _ Hx) H2)) in Hc; discriminate.
-Qed.
-
-(** A cofibration entailing one that does not hold, and entailed by
-    it, entails its canonical form and is entailed by it. *)
-Lemma ccanon_entails c x : entails [c] x -> entails [x] c -> decide [] x = false ->
-  entails [c] (ccanon x) /\ entails [ccanon x] c.
-Proof.
-  intros Hcx Hxc Hx; split.
-  - apply (entails_cut _ _ _ Hcx); apply (entails_weaken _ _ (faces_cover _ Hx)).
-    intros y [<- | []]; now left.
-  - apply (entails_cut _ x).
-    + apply (disj_elim _ _ _ (entails_head _ _)); intros e He.
-      apply (entails_weaken _ _ (faces_sound _ _ He)); intros y [<- | []]; now left.
-    + apply (entails_weaken _ _ Hxc); intros y [<- | []]; now left.
-Qed.
 
 (** * Systems read back *)
 

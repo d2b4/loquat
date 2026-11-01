@@ -4,18 +4,18 @@
 
     Source: Written here, extending NbeCom.v; no source. Equivalent
     cofibrations have the same canonical faces (CartesianInterval's
-    Faces.v, [faces_equiv]), so a stuck composition reads its tube at
+    FacesCanon.v, [faces_equiv]), so a stuck composition reads its tube at
     the same stages under either.
 
     System: CartesianPaths. Layer: algorithms.
     Dependencies: CartesianPaths.NbeCom, CartesianPaths.NbeNatural,
     CartesianPaths.Fundamental, CartesianInterval.Decision,
-    CartesianInterval.Faces, CartesianInterval.Semantics, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Faces Semantics.
+From Loquat.CartesianInterval Require Import Decision FacesCanon Semantics.
 From Loquat.CartesianPaths Require Export NbeCom.
 From Loquat.CartesianPaths Require Import NbeNatural Fundamental.
 Import ListNotations.

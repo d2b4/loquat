@@ -10,12 +10,12 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Evaluation,
-    CartesianInterval.Faces, Stdlib.
+    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import FacesCanon.
 From Loquat.CartesianUniverses Require Import Evaluation.
 Import ListNotations.
 

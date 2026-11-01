@@ -19,13 +19,13 @@
     CartesianGlue.NbeSemPath, CartesianGlue.NbeSemMotive,
     CartesianGlue.NbePlam, CartesianGlue.EvalSimilar,
     CartesianGlue.EvalStageExt, CartesianGlue.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
     CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces Semantics.
+From Loquat.CartesianInterval Require Import FacesCanon Semantics.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianGlue Require Export NbeComBool NbeSemJudg.
 From Loquat.CartesianGlue Require Import NbeSemPath NbeSemMotive NbePlam EvalSimilar

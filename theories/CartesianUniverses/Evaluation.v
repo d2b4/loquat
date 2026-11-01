@@ -37,12 +37,12 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Domain, CartesianUniverses.Typing,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianUniverses Require Import Typing.
 From Loquat.CartesianUniverses Require Export Domain.
 Import ListNotations.

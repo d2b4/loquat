@@ -12,13 +12,13 @@
     type off its cofibration, or the reading of no fuel.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue.Syntax, CartesianInterval.Faces,
+    Dependencies: CartesianGlue.Syntax, CartesianInterval.FacesCanon,
     CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianInterval Require Export Stages.
 From Loquat.CartesianGlue Require Export Syntax.
 Import ListNotations.
@@ -76,8 +76,6 @@ Fixpoint rreflect (A : ty) (rho : nat -> val) (delta : stage) (e : tm) : rd :=
 Definition vreflect (A : ty) (rho : nat -> val) (delta : stage) (e : tm) : val :=
   fun sigma => rreflect A (venv sigma rho) (dcomp sigma delta) (tm_dsubst sigma e).
 
-(** A cofibration written by its faces, as C2 writes it. *)
-Definition ccanon (a : cof) : cof := disj (faces a).
 
 (** [unglue] off the cofibration: the base of an element, or the
     neutral [unglue] at the base, its equivalence replaced by

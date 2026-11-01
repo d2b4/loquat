@@ -29,13 +29,13 @@
       [TEl (clift e)] equals [TEl e].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Syntax, CartesianInterval.Faces,
+    Dependencies: CartesianUniverses.Syntax, CartesianInterval.FacesCanon,
     CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianInterval Require Export Stages.
 From Loquat.CartesianUniverses Require Export Syntax.
 Import ListNotations.
@@ -100,10 +100,6 @@ Definition renv (xi : nat -> nat) (rho : nat -> val) : nat -> val :=
 
 (** * Cofibrations and normal forms at [bool] *)
 
-(** A cofibration written by its faces, the canonical form of
-    Faces.v: cofibrations that entail each other are written alike
-    ([faces_equiv]), as [rstuck] below writes a stuck composition's. *)
-Definition ccanon (a : cof) : cof := disj (faces a).
 
 (** The normal form at [bool] of a reading, [None] out of fuel. *)
 Definition rnfo (a : rd) : option tm :=

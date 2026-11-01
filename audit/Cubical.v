@@ -29,12 +29,12 @@ Print Assumptions Loquat.CartesianInterval.Decision.entails_complete.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_dec.
 Print Assumptions Loquat.CartesianInterval.Decision.entails_nil_or.
 
-From Loquat.CartesianInterval Require EqnSort Faces Unifiers.
+From Loquat.CartesianInterval Require EqnSort Faces FacesCanon Unifiers.
 
 Print Assumptions Loquat.CartesianInterval.EqnSort.sorted_unique.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_sound.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_cover.
-Print Assumptions Loquat.CartesianInterval.Faces.faces_equiv.
+Print Assumptions Loquat.CartesianInterval.FacesCanon.faces_equiv.
 Print Assumptions Loquat.CartesianInterval.Unifiers.face_unifier.
 
 (** * CartesianPaths (C1b) *)

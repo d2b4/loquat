@@ -18,13 +18,13 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbeCofS1, CartesianInterval.Faces,
+    CartesianUniverses.NbeCofS1, CartesianInterval.FacesCanon,
     CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import FacesCanon.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Import NbeCofS1.
 From Loquat.CartesianUniverses Require Export NbeS1Agree.

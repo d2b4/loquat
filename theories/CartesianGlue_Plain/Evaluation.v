@@ -24,12 +24,12 @@
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.Domain, CartesianGlue_Plain.Typing,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
+    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianInterval Require Import FacesCanon Decision.
 From Loquat.CartesianGlue_Plain Require Import Typing.
 From Loquat.CartesianGlue_Plain Require Export Domain.
 Import ListNotations.

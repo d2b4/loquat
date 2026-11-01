@@ -9,11 +9,12 @@
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.Examples,
-    CartesianGlue_Plain.Evaluation, CartesianGlue.Evaluation, Stdlib.
+    CartesianGlue_Plain.Evaluation, CartesianGlue.Evaluation, CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import FacesCanon.
 From Loquat.CartesianGlue_Plain Require Import Examples Evaluation.
 From Loquat.CartesianGlue Require Evaluation.
 Import ListNotations.

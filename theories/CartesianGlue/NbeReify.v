@@ -19,12 +19,12 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbeGlueBool, CartesianGlue.NbeGluePath,
-    CartesianGlue.NbeGlueGlueRefl, CartesianInterval.Decision, Stdlib.
+    CartesianGlue.NbeGlueGlueRefl, CartesianInterval.Decision, CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision FacesCanon.
 From Loquat.CartesianGlue Require Export NbeGlueBool NbeGluePath NbeGlueGlueRefl.
 Import ListNotations.
 
