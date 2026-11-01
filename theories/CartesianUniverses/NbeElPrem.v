@@ -11,9 +11,10 @@
     [ckan_prem]), those of the composition at the abstraction hold at
     the identity stage against [A'] substituted by [d]
     ([ckan_prem_el_abs]): the line by NbeElAbs.v's [teq_el_abs], the
-    base and the tube by its [cper_el_abs], with the tube read off its
-    path ([el_tube_cof]). The right side's composition, so
-    substituted, is similar to the original ([csim_com_dsubst]).
+    base and the tube by its [cper_el_abs] ([el_abs_cper_iff]), with
+    the tube read off its path ([el_tube_cof]). The right side's
+    composition, so substituted, is similar to the original
+    ([csim_com_dsubst]).
 
     Source: Written here, for C4's composition at a decoding
     (NbeComEl.v); C3 (CartesianCircle) has no universes.
@@ -57,7 +58,7 @@ Let Ecl := ccons (ceval b E0 d) (ccons (cvtube (ceval t E (dup d)))
   (fun j => cvtube (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort)
                       (ccode_env (ceval c E (dup d)) dvar) dvar))).
 
-Lemma GE : cereg E.
+Lemma el_GE : cereg E.
 Proof. apply cereg_shift, G. Qed.
 
 (** The line at a point [x, σ], read off the composition's stage. *)
@@ -66,7 +67,7 @@ Lemma el_line sigma x : cteq l (TEl c) (cenv_shift (dscons x sigma) E)
 Proof.
   destruct P as (_ & _ & _ & PL & _).
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-    (cereg_shift _ _ GE) (cereg_shift _ _ G')
+    (cereg_shift _ _ el_GE) (cereg_shift _ _ G')
     (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_shift_seq _ _ _ G (dshift_seq _ _))))
     (seq_sym _ _ (seq_sim_cons _ _ _ _ (seq_refl _))) (ceenv_refl _) (seq_refl _) (PL sigma x)).
 Qed.
@@ -75,17 +76,17 @@ Qed.
 Lemma el_line0 : cteq l (TEl c) E (dup d) A' (cenv_shift dshift E0') (dscons (dvar 0) (dcomp dshift d)).
 Proof. destruct P as (_ & _ & _ & PL & _); exact (PL dshift (dvar 0)). Qed.
 
-Lemma Rb : creg (ceval b E0 d).
+Lemma el_Rb : creg (ceval b E0 d).
 Proof. apply creg_eval, G. Qed.
 
-Lemma RT : creg (cvtube (ceval t E (dup d))).
-Proof. apply creg_cvtube, creg_eval, GE. Qed.
+Lemma el_RT : creg (cvtube (ceval t E (dup d))).
+Proof. apply creg_cvtube, creg_eval, el_GE. Qed.
 
-Lemma Gk : cereg (ccode_env (ceval c E (dup d)) dvar).
+Lemma el_Gk : cereg (ccode_env (ceval c E (dup d)) dvar).
 Proof. reg. Qed.
 
-Lemma GEcl : cereg Ecl.
-Proof. exact (cereg_Ecl (ty_dsubst delta1 A1) _ _ _ Gk Rb RT). Qed.
+Lemma el_GEcl : cereg Ecl.
+Proof. exact (cereg_Ecl (ty_dsubst delta1 A1) _ _ _ el_Gk el_Rb el_RT). Qed.
 
 Lemma seq_cons_id sigma x : seq (dscons x (dcomp sigma dvar)) (dscons x sigma).
 Proof. intros [| i]; [reflexivity | exact (dcomp_id_r sigma i)]. Qed.
@@ -95,9 +96,9 @@ Lemma el_abs_line sigma x : cteq l X (cenv_shift sigma Ecl) (dscons x (dcomp sig
   (ty_dsubst (dup d) A') (cenv_shift sigma E0') (dscons x (dcomp sigma dvar)).
 Proof.
   destruct (el_line sigma x) as (R & Dt); destruct el_line0 as (R0 & D0).
-  destruct (teq_el_abs c E (dup d) A1 delta1 (ceval b E0 d) (cvtube (ceval t E (dup d))) GE Rb RT Hc
+  destruct (teq_el_abs c E (dup d) A1 delta1 (ceval b E0 d) (cvtube (ceval t E (dup d))) el_GE el_Rb el_RT Hc
               l _ _ _ _ sigma x _ _ _ _ (cereg_shift _ _ G') D0 Dt) as (R' & DX).
-  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, GEcl).
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
   assert (GS' : cereg (cenv_shift sigma E0')) by (apply cereg_shift, G').
   pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GS GS' GS GS' (ceenv_refl _)
     (seq_sym _ _ (seq_cons_id sigma x)) (ceenv_refl _)
@@ -107,24 +108,28 @@ Proof.
   exists R2; exact (teq_dsubst_r _ _ _ _ _ _ _ _ _ GS GS' D2).
 Qed.
 
-(** At a point of the line, values related at the decoding are related
-    at the abstraction. *)
-Lemma el_abs_cper sigma x u v :
-  cper (TEl c) (cenv_shift sigma E0) (dscons x (dcomp sigma d)) u v ->
-  cper X (cenv_shift sigma Ecl) (dscons x (dcomp sigma dvar)) u v.
+(** At a point of the line, the abstraction and the decoding relate the
+    same values. *)
+Lemma el_abs_cper_iff sigma x u v :
+  cper X (cenv_shift sigma Ecl) (dscons x (dcomp sigma dvar)) u v <->
+  cper (TEl c) (cenv_shift sigma E0) (dscons x (dcomp sigma d)) u v.
 Proof.
-  intros H.
   destruct (el_line sigma x) as (R & Dt); destruct el_line0 as (R0 & D0).
-  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, GEcl).
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
   assert (GS0 : cereg (cenv_shift sigma E0)) by (apply cereg_shift, G).
-  assert (GX : cereg (cenv_shift (dscons x sigma) E)) by (apply cereg_shift, GE).
-  apply (cper_eenv _ _ _ _ _ _ _ GS GS (ceenv_refl _) (seq_sym _ _ (seq_cons_id sigma x))).
-  apply (proj2 (cper_el_abs c E (dup d) A1 delta1 (ceval b E0 d) (cvtube (ceval t E (dup d))) GE Rb RT
-    Hc l _ _ _ _ sigma x _ _ _ _ u v (cereg_shift _ _ G') D0 Dt)).
-  exact (cper_eenv _ _ _ _ _ _ _ GS0 GX
-    (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G (seq_sym _ _ (dshift_seq x sigma)))
-       (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)))
-    (seq_sym _ _ (seq_sim_cons _ _ _ _ (seq_refl _))) H).
+  assert (GX : cereg (cenv_shift (dscons x sigma) E)) by (apply cereg_shift, el_GE).
+  assert (EE : ceenv (cenv_shift sigma E0) (cenv_shift (dscons x sigma) E))
+    by exact (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G (seq_sym _ _ (dshift_seq x sigma)))
+                (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G))).
+  assert (ES : seq (dscons x (dcomp sigma d)) (dcomp (dscons x sigma) (dup d)))
+    by exact (seq_sym _ _ (seq_sim_cons _ _ _ _ (seq_refl _))).
+  pose proof (cper_el_abs c E (dup d) A1 delta1 (ceval b E0 d) (cvtube (ceval t E (dup d))) el_GE el_Rb el_RT
+    Hc l _ _ _ _ sigma x _ _ _ _ u v (cereg_shift _ _ G') D0 Dt) as I.
+  split; intros H.
+  - apply (cper_eenv _ _ _ _ _ _ _ GX GS0 (ceenv_sym _ _ EE) (seq_sym _ _ ES)), I.
+    exact (cper_eenv _ _ _ _ _ _ _ GS GS (ceenv_refl _) (seq_cons_id sigma x) H).
+  - apply (cper_eenv _ _ _ _ _ _ _ GS GS (ceenv_refl _) (seq_sym _ _ (seq_cons_id sigma x))), I.
+    exact (cper_eenv _ _ _ _ _ _ _ GS0 GX EE ES H).
 Qed.
 
 (** A term substituted by [d] at the identity stage, and the term at
@@ -141,12 +146,12 @@ Lemma el_abs_base : cper X Ecl (dscons (dsubst dvar (dsubst d r)) dvar)
 Proof.
   destruct P as (_ & _ & _ & _ & PB & _).
   assert (G0 : cereg (cenv_shift dvar E0)) by (apply cereg_shift, G).
-  pose proof (el_abs_cper dvar _ _ _ (cper_eenv _ _ _ _ _ _ _ G G0
+  pose proof (proj2 (el_abs_cper_iff dvar _ _ _) (cper_eenv _ _ _ _ _ _ _ G G0
     (ceenv_sym _ _ (ceenv_shift_id _ G)) (seq_sym _ _ (seq_dvar_cons _ d)) PB)) as H.
   rewrite dsubst_id.
-  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ GEcl) GEcl (ceenv_shift_id _ GEcl) (seq_dvar_cons _ _)) in H.
-  apply (cper_r_sim _ _ _ _ _ _ GEcl (creg_eval _ _ _ G') (csim_dsubst _ _)).
-  exact (cper_l_ccof _ _ _ _ _ _ GEcl (creg_eval _ _ _ GEcl) (ccof_sym _ _ (ccof_var 0 Ecl dvar GEcl)) H).
+  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ el_GEcl) el_GEcl (ceenv_shift_id _ el_GEcl) (seq_dvar_cons _ _)) in H.
+  apply (cper_r_sim _ _ _ _ _ _ el_GEcl (creg_eval _ _ _ G') (csim_dsubst _ _)).
+  exact (cper_l_ccof _ _ _ _ _ _ el_GEcl (creg_eval _ _ _ el_GEcl) (ccof_sym _ _ (ccof_var 0 Ecl dvar el_GEcl)) H).
 Qed.
 
 (** The tube at the abstraction, the path of the tube along the line,
@@ -154,13 +159,13 @@ Qed.
 Lemma el_tube_cof sigma x :
   ccof (ctube t E0 d sigma x) (ctube (papp (var 1) (dvar 0)) Ecl dvar sigma x).
 Proof.
-  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, GEcl).
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
   apply ccof_sym; unfold ctube.
   apply (ccof_trans _ _ _ (ccof_eval_papp _ _ _ _ GS)); cbn [dsubst dscons].
   apply (ccof_trans _ (cpapp (comp_shift sigma (cvtube (ceval t E (dup d)))) x)).
-  { apply ccof_papp; [apply creg_eval, GS | apply creg_shift, RT | apply (ccof_var 1 _ _ GS)]. }
-  apply (ccof_trans _ _ _ (ccof_papp_vtube _ _ _ (creg_eval _ _ _ GE))).
-  apply ccof_comp_eq, (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ GE)), comp_eq_eval.
+  { apply ccof_papp; [apply creg_eval, GS | apply creg_shift, el_RT | apply (ccof_var 1 _ _ GS)]. }
+  apply (ccof_trans _ _ _ (ccof_papp_vtube _ _ _ (creg_eval _ _ _ el_GE))).
+  apply ccof_comp_eq, (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ el_GE)), comp_eq_eval.
   - exact (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_shift_seq _ _ _ G (dshift_seq x sigma))).
   - exact (seq_sim_cons _ _ _ _ (seq_refl _)).
 Qed.
@@ -187,8 +192,8 @@ Lemma el_abs_tube sigma x : Semantics.sat (dcomp sigma dvar) (csubst d a) ->
 Proof.
   intros Hs; apply el_sat in Hs.
   destruct P as (_ & _ & _ & _ & _ & PT & _).
-  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, GEcl).
-  pose proof (el_abs_cper _ _ _ _ (PT sigma x Hs)) as H.
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
+  pose proof (proj2 (el_abs_cper_iff _ _ _ _) (PT sigma x Hs)) as H.
   apply (cper_l_ccof _ _ _ _ _ _ GS (creg_eval _ _ _ GS) (el_tube_cof sigma x)) in H.
   refine (cper_r_sim _ _ _ _ _ _ GS (creg_eval _ _ _ (cereg_shift _ _ G')) _ H).
   apply csim_eval; intros m; exists (fun n => n), (dup d); rewrite tm_ren_id.
@@ -202,11 +207,11 @@ Lemma el_abs_tube_base sigma : Semantics.sat (dcomp sigma dvar) (csubst d a) ->
 Proof.
   intros Hs; apply el_sat in Hs; rewrite el_dim.
   destruct P as (_ & _ & _ & _ & _ & _ & PTB).
-  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, GEcl).
-  pose proof (el_abs_cper _ _ _ _ (PTB sigma Hs)) as H.
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
+  pose proof (proj2 (el_abs_cper_iff _ _ _ _) (PTB sigma Hs)) as H.
   apply (cper_l_ccof _ _ _ _ _ _ GS (creg_eval _ _ _ GS) (el_tube_cof _ _)) in H.
-  refine (cper_r_ccof _ _ _ _ _ _ GS (creg_shift _ _ (creg_eval _ _ _ GEcl)) _ H).
-  apply ccof_sym, (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_shift_eval _ _ _ _ GEcl))).
+  refine (cper_r_ccof _ _ _ _ _ _ GS (creg_shift _ _ (creg_eval _ _ _ el_GEcl)) _ H).
+  apply ccof_sym, (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_shift_eval _ _ _ _ el_GEcl))).
   exact (ccof_var 0 _ _ GS).
 Qed.
 

@@ -10,6 +10,12 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-01, in C4's `NbeElPrem.v`. `refine (lemma … ?_ ?_ …)` does
+  not parse there ("[ident] expected after LEFTQMARK"), and `eapply`
+  of the same term with `_` for the Prop arguments it cannot infer
+  shelves them, so the next bullet reports "No more goals". Build the
+  argument proofs inline (`seq_sym _ _ (seq_sim_cons _ _ _ _ …)`) and
+  `exact` the whole term, or `apply` with them given.
 - 2026-10-23, in C2's `Uniqueness.v`. `ltac:(eassumption)` as an
   argument runs when Rocq reaches it, before later arguments fix its
   evars, so with two hypotheses of the shape it may pick the wrong one;

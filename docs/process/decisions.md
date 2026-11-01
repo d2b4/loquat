@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g6c4d), the Kan
+  predicate with a decoding of a code on the left
+  ([c4-norm.md](../plans/c4-norm.md)). Found when reached: assembling
+  the predicate stage by stage (`cper_glue`) needs, besides the code
+  stages, the base and tube stages and the right side's composition
+  related to itself, which ask the right side's Kan predicate with
+  itself at later stages and its premises read off those against
+  `TEl c`; and stages where the code line is neutral, which
+  (n3d8g6d) gives, enter as a hypothesis. Options: one part; or
+  (n3d8g6c4d1) the code stages, where the composition at `TEl c` is
+  related to the right side's through the Kan predicate at the
+  abstraction, and (n3d8g6c4d2) the base and tube stages, the right
+  side's premises with itself, and the assembly. Chosen the second:
+  the code stage is the one that uses the parts (n3d8g6c4a) to
+  (n3d8g6c4c) and would show a gap in them, and it fits one batch.
+  Reversing costs re-splitting a part not yet landed; it stops being
+  cheap once (n3d8g6c4d2) lands. Decided under the reversible-decision
+  rule; the owner may overturn it.
+
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g6c4), the Kan
   predicate with a decoding of a code on either side
   ([c4-norm.md](../plans/c4-norm.md)). Found when reached: off its
