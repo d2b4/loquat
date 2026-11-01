@@ -1238,6 +1238,23 @@ Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianUniverses.SubjectReduction.red_det.
 
+From Loquat.CartesianUniverses Require Fuel ReadingLaws EvalRen EvalStage EvalSimilar.
+
+Print Assumptions Loquat.CartesianUniverses.Fuel.fuel_mono.
+Print Assumptions Loquat.CartesianUniverses.Fuel.norm_fuel_irrel.
+Print Assumptions Loquat.CartesianUniverses.Fuel.normty_fuel_irrel.
+Print Assumptions Loquat.CartesianUniverses.ReadingLaws.eval_ext.
+Print Assumptions Loquat.CartesianUniverses.ReadingLaws.readback_ext.
+Print Assumptions Loquat.CartesianUniverses.ReadingLaws.readback_ty_ext.
+Print Assumptions Loquat.CartesianUniverses.EvalRen.eval_rd_ren.
+Print Assumptions Loquat.CartesianUniverses.EvalRen.readback_vren.
+Print Assumptions Loquat.CartesianUniverses.EvalRen.readback_ty_renv.
+Print Assumptions Loquat.CartesianUniverses.EvalStageExt.eval_vrel.
+Print Assumptions Loquat.CartesianUniverses.EvalStageExt.env_erel.
+Print Assumptions Loquat.CartesianUniverses.EvalStage.eval_nat.
+Print Assumptions Loquat.CartesianUniverses.EvalSimilar.eval_sim.
+Print Assumptions Loquat.CartesianUniverses.EvalSimilar.readback_sim.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition Fundamental Completeness
