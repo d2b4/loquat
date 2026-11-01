@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7), reflection and
+  readback ([c4-norm.md](../plans/c4-norm.md)). Options: plan the
+  whole part, after C3's `NbeGlue.v` and its fourteen neighbours
+  (about 2800 lines), before landing any of it; or land first (n3d7a),
+  the agreement of readings, the shape of neutral and code readings
+  and the readback of a computation, which C3's statements use and
+  which do not depend on how C4 states them, and split (n3d7b), the
+  statements at a derivation of `teq_` and their proof, when its
+  statements are chosen. Chosen: the second, since C4's statements are
+  by induction on `teq_`, not on the type as C3's, and their form,
+  which first tests the clause at Σ, is the open question of the part.
+  Reversing costs only the order of the parts. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d6b), similarity
   ([c4-norm.md](../plans/c4-norm.md)). Options: restate C3's
   `NbeSim.v` with its neighbours (about 860 lines) as one part; or
