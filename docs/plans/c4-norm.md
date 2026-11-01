@@ -13,7 +13,8 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4a), (n3d8d5a) and (n3d8d5b), concluding (n3d8d5),
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
-`E_lift_glue`, and (n3d8f1) to (n3d8f3), are in
+`E_lift_glue`, and (n3d8f1) to (n3d8f4), concluding (n3d8f) and
+(n3d8e), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -518,7 +519,11 @@ fragment, which has no Kan composition and no Glue types.
         `NbeSemUnglue.v` (`NbeGlueEval.v`, `NbeSemUnglue.v`,
         `NbeSemGlue.v`), landed;
       - (n3d8f4) the code of Glue types, its decoding and its lift
-        (`E_cglue`, `TE_El_glue`, `E_lift_glue`);
+        (`E_cglue`, `TE_El_glue`, `E_lift_glue`), by NbeSemCodesPi.v's
+        `csem_code_lvl` at the Glue type of the decodings,
+        NbeSemElCodes.v's `csem_el_code` and NbeSemLiftCodes.v's
+        `csem_clift_ccon` (`NbeSemCodesGlue.v`), landed, concluding
+        (n3d8f);
     - (n3d8g) composition and the Kan predicate, after C3's (d3f),
       split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and

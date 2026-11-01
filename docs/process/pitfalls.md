@@ -237,6 +237,13 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-11-01, writing C4's `NbeSemCodesGlue.v` from a Python script.
+  In a Python string that is not raw, a backslash at the end of a line
+  joins the lines, so Rocq's `/\` written last on a line loses its
+  backslash and the statement fails to parse far from the cause (a
+  `Prop` "expected to have type nat"). Write Rocq text with a quoted
+  shell heredoc (`<<'EOF'`) or a raw Python string, and grep the file
+  for a lone `/` before a run of spaces after a scripted edit.
 - 2026-11-01, in C4. A C3 lemma restated for C4 may already be in
   C4 under its C3 name, in the file of the part that first needed it:
   `crb_glue_on` and `crb_el` were in `NbeReflectBool.v`. Run
