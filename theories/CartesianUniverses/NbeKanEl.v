@@ -32,6 +32,15 @@ From Loquat.CartesianUniverses Require Import NbeKan NbeKanIcomPrem NbeComEl Nbe
   NbeShiftLaws NbeSemDsubst NbeSimClo.
 Import ListNotations.
 
+(** The environment of [vcom_el]'s composition at a stage, as
+    NbeElPrem.v's [ckan_prem_el_abs] gives it. *)
+Definition el_env (c t b : tm) (E0 : cenv) (d : stage) (A1 : ty) (delta1 : stage) : cenv :=
+  ccons (ceval b E0 d) (ccons (cvtube (ceval t (cenv_shift dshift E0) (dup d)))
+    (fun j => cvtube (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort)
+                        (ccode_env (ceval c (cenv_shift dshift E0) (dup d)) dvar) dvar))).
+
+(** * At a code stage *)
+
 Section KanEl.
 
 Variables (l : nat) (c : tm) (A' : ty) (rho rho' : cenv) (delta : stage) (r r1 r' r1' : dim)
@@ -43,15 +52,6 @@ Let L := com (TEl c) r r' a t b.
 Let R := com A' r1 r1' a' t' b'.
 Let D1 := dscons (dsubst delta r') delta.
 
-(** The environment of [vcom_el]'s composition at a stage, as
-    NbeElPrem.v's [ckan_prem_el_abs] gives it. *)
-Let Ecl sigma A1 delta1 :=
-  let E := cenv_shift dshift (cenv_shift sigma rho) in
-  let d := dcomp sigma delta in
-  ccons (ceval b (cenv_shift sigma rho) d) (ccons (cvtube (ceval t E (dup d)))
-    (fun j => cvtube (ceval (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort)
-                        (ccode_env (ceval c E (dup d)) dvar) dvar))).
-
 (** At a stage where the code line reads a code, off the cofibration
     and along a direction not trivial, the composition reads the
     composition at the abstraction, related to the right side's by the
@@ -61,7 +61,8 @@ Lemma el_code_stage sigma A1 delta1 :
   decide [] (csubst (dcomp sigma delta) a) = false ->
   ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
   ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A')
-    (Ecl sigma A1 delta1) (cenv_shift sigma rho') dvar ->
+    (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1)
+    (cenv_shift sigma rho') dvar ->
   exists x, cper (TEl c) (cenv_shift sigma rho) (dcomp sigma D1) x (comp_shift sigma (ceval R rho' delta)) /\
     cagree l (uels l) (TEl c) (cenv_shift sigma rho) (dcomp sigma D1) (ceval L rho delta) sigma x.
 Proof.
@@ -73,7 +74,8 @@ Proof.
     as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
   destruct (K _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (C1 & _); clear E1 E2 E3 E4 E5 E6 E7 K.
   eexists; split; [| left; exact (rcof_com_el_code c r r' a t b rho delta sigma G A1 delta1 Hr Ha Hc)].
-  assert (GX : cereg (Ecl sigma A1 delta1)) by exact (el_GEcl c _ _ t b A1 delta1 Gs).
+  assert (GX : cereg (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1))
+    by exact (el_GEcl c _ _ t b A1 delta1 Gs).
   apply (cper_csim_r _ _ _ _ _ _ _ GX (creg_eval _ _ _ GX) (creg_eval _ _ _ Gs') (csim_refl _)
     (csim_com_dsubst A' r1 r1' a' t' b' (cenv_shift sigma rho') (dcomp sigma delta))) in C1.
   apply (cper_r_eq _ _ _ _ _ _ GX (creg_shift _ _ (creg_eval _ _ _ G'))

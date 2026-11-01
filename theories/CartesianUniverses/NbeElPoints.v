@@ -9,13 +9,17 @@
     each point, the code the line reads there; the coherence premise
     of [teq_el_l], inverted here at the line's own derivation as
     NbePerUnfold.v's [teq_el_l_inv] inverts its second, relates the
-    two.
+    two. A derivation whose left side is a decoding reads, at the
+    identity stage, a code or a neutral code ([teq_el_code_ne]), so a
+    composition at a decoding is read by cases on the code line
+    (NbeKanElLeft.v, part (n3d8g6c4d2)).
 
     Source: Written here, following C4's [teq_el_l_inv]
     (NbePerUnfold.v), with C4's symmetry and transitivity of [teq]
     (NbePerSym.v, NbePerLaws.v) and its moves along cofinal and equal
-    environments (NbePerCof.v, NbeShiftCodes.v); C3 (CartesianCircle)
-    has no universes.
+    environments (NbePerCof.v, NbeShiftCodes.v), and, for
+    [teq_el_code_ne], the induction on [teq_] of C4's [teq_el_cof]
+    (NbeElCof.v); C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeAbsMove, CartesianUniverses.NbePerUnfold,
@@ -95,4 +99,20 @@ Proof.
   destruct (teq_sym l (uels l) Ucr Upe _ _ _ _ _ _ _ DC (cereg_mono _ G2) (cereg_mono _ G1)) as [DC' _].
   exists R'; exact (teq_trans_lvl l _ _ _ _ _ _ _ DC' (cereg_mono _ G1) (cereg_mono _ G2)
                       _ _ _ _ DY' (cereg_mono _ GY)).
+Qed.
+
+(** * Codes and neutral codes *)
+
+(** A derivation with a decoding on the left reads, at the identity
+    stage, a code or a neutral code. *)
+Lemma teq_el_code_ne l U t rho delta A' rho' delta' R :
+  teq_ l U (TEl t) rho delta A' rho' delta' R ->
+  (exists A1 d1, ccode (ceval t rho delta) dvar A1 d1) \/ (exists e, ccne (ceval t rho delta) dvar e).
+Proof.
+  intros D; remember (TEl t) as X eqn:HX; revert t HX.
+  induction D; intros t0 HX; try discriminate HX.
+  - exact (IHD t0 HX).
+  - injection HX as <-; left; exact (H dvar).
+  - destruct (H0 dvar) as (A1 & d1 & Hc); exact (H2 _ _ Hc t0 HX).
+  - injection HX as <-; right; destruct H as (e & _ & He & _); exists e; exact He.
 Qed.
