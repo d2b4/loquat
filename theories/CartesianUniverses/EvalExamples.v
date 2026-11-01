@@ -5,7 +5,8 @@
 
     Source: Written here, following C3's examples in its Evaluation.v
     (CartesianCircle), with the universes' equations of C4's Typing.v:
-    [E_lift_pi], [E_lift_bool], [TE_El_pi], [TE_El_lift] and [E_com].
+    [E_lift_pi], [E_lift_bool], [TE_El_pi], [TE_El_lift] and [E_com],
+    and the lift of a code with a neutral part.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Evaluation,
@@ -139,6 +140,16 @@ Example norm_lift_ne : norm 6 [TU 0] (TU 1) (clift (var 0)) = Some (clift (var 0
 Proof. reflexivity. Qed.
 
 Example normty_El_lift_ne : normty 6 [TU 0] (TEl (clift (var 0))) = Some (TEl (var 0)).
+Proof. reflexivity. Qed.
+
+(** The lift of a code with a neutral part lifts the part: both sides
+    of [E_lift_pi] read back alike, at the higher level. *)
+Example norm_lift_ne_part :
+  norm 8 [TU 0] (TU 1) (clift (cpi (var 0) (cbool 0))) = Some (cpi (clift (var 0)) (cbool 1)).
+Proof. reflexivity. Qed.
+
+Example norm_lift_pushed :
+  norm 8 [TU 0] (TU 1) (cpi (clift (var 0)) (clift (cbool 0))) = Some (cpi (clift (var 0)) (cbool 1)).
 Proof. reflexivity. Qed.
 
 (** A variable of a decoded Π type is read back η-long, and one of the

@@ -445,6 +445,13 @@ repository also goes into its standards.
   on the goal shows it as `fun k => S (S k)`; a `replace` spelt with
   `2 + k` then finds no subterm. Spell the goal's side of a `replace`
   as `simpl` leaves it (`EvalSimilar.v`'s case at a code).
+- 2026-10-31, in C4's Norm part (n3d7b1). Every law of evaluation
+  held while `norm` read the two sides of `E_lift_pi` apart: the lift
+  of a code kept its decoding, so a neutral part read back unlifted.
+  Laws up to stages, renaming and similarity do not test that equal
+  terms read back alike; before a model's readback is stated, compare
+  `norm` on both sides of each equation of the syntax, with neutral
+  parts (`EvalExamples.v`'s `norm_lift_ne_part`).
 
 ## C3's completeness model at the circle
 

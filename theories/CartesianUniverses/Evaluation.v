@@ -10,7 +10,8 @@
     evaluates to the reading of the type it decodes to. C3's departures
     stay. Departures for the universes:
     - A code evaluates to the closure of its decoding (Domain.v), and
-      the lift of a code to the code's value, or [clift] of a neutral.
+      the lift of a code to the code's value with its parts lifted
+      (Domain.v's [rlift]), or [clift] of a neutral.
       Reflection, readback and readback of types at [TEl c] read [c]
       and go on at its decoding, or treat [TEl c] as a neutral type,
       at which elements are neutral, where [c] reads as a neutral code.

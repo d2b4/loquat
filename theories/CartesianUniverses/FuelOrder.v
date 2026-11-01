@@ -123,6 +123,7 @@ Lemma rle_lift a b : rle a b -> rle (rlift a) (rlift b).
 Proof.
   destruct a; simpl; intros H; try (subst; simpl; reflexivity); auto;
     destruct b; try contradiction; simpl; auto.
+  destruct H as (-> & H); split; [reflexivity | exact H].
 Qed.
 
 Lemma vle_code A rho rho' delta delta' :

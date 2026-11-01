@@ -3,7 +3,8 @@
     renaming, the stuck composition at [bool] and the circle's
     readings, with the readings of codes: a code is read as the closure
     of the type it decodes to, a neutral code as a normal form, and the
-    lift of a code as the code, or the lift of the neutral.
+    lift of a code as the code with its parts lifted, or the lift of
+    the neutral.
 
     Source: Written here, following C3's Domain.v (CartesianCircle),
     and through it C2's and C1c's, and, for codes, C4-SNe's Domain.v
@@ -19,10 +20,13 @@
     - Reflection at [TEl a] reads [a] first, which needs evaluation, so
       reflection and the projections that reflect, Domain.v's in C3,
       move to Evaluation.v's block, by fuel.
-    - The lift of a code is the code, as [TE_El_lift] says of its
-      decoding; the level is read off the universe at readback. The
-      lift of a neutral code is the neutral [clift e], which [unlift]
-      strips for its decoding, since [TEl (clift e)] equals [TEl e].
+    - The lift of a code is the code with the codes of its parts
+      lifted in its decoding ([ty_lift]), as [E_lift_pi] to
+      [E_lift_glue] push a lift into a code's parts, so that a neutral
+      part reads back lifted to the universe's level; the level is read
+      off the universe at readback. The lift of a neutral code is the
+      neutral [clift e], which [unlift] strips for its decoding, since
+      [TEl (clift e)] equals [TEl e].
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Syntax, CartesianInterval.Faces,
@@ -173,11 +177,37 @@ Definition vtube (t : val) : val := fun sigma => RPath (fun s => t (dscons s sig
 
 (** * Codes *)
 
-(** The lift of a code's reading: a code is read as its decoding, which
-    the lift keeps; a neutral code [e] gives the neutral [clift e]. *)
+(** The lift of a decoding: each code it decodes its parts by is
+    lifted, as the equations [E_lift_pi] to [E_lift_glue] lift a code's
+    parts. *)
+Fixpoint ty_lift (A : ty) : ty :=
+  match A with
+  | TPi A B => TPi (ty_lift A) (ty_lift B)
+  | TSigma A B => TSigma (ty_lift A) (ty_lift B)
+  | TPath A a0 a1 => TPath (ty_lift A) a0 a1
+  | TGlue a T f B => TGlue a (ty_lift T) f (ty_lift B)
+  | TEl a => TEl (clift a)
+  | A => A
+  end.
+
+Lemma ty_ren_lift xi A : ty_ren xi (ty_lift A) = ty_lift (ty_ren xi A).
+Proof.
+  revert xi; induction A; intros xi; simpl; try reflexivity;
+    rewrite ?IHA1, ?IHA2, ?IHA; reflexivity.
+Qed.
+
+Lemma ty_dsubst_lift sigma A : ty_dsubst sigma (ty_lift A) = ty_lift (ty_dsubst sigma A).
+Proof.
+  revert sigma; induction A; intros sigma; simpl; try reflexivity;
+    rewrite ?IHA1, ?IHA2, ?IHA; reflexivity.
+Qed.
+
+(** The lift of a code's reading: a code is read as its decoding, whose
+    parts the lift lifts; a neutral code [e] gives the neutral
+    [clift e]. *)
 Definition rlift (a : rd) : rd :=
   match a with
-  | RCode A rho delta => RCode A rho delta
+  | RCode A rho delta => RCode (ty_lift A) rho delta
   | RNf e => RNf (clift e)
   | RBot => RBot
   | _ => RNf abort

@@ -203,7 +203,9 @@ Proof. intros H sigma s; apply H. Qed.
 Lemma rsim_lift a b : rsim a b -> rsim (rlift a) (rlift b).
 Proof.
   intros H; destruct a; simpl in H; try (subst; apply rsim_refl);
-    destruct b; try contradiction; simpl; try reflexivity; exact H.
+    destruct b; try contradiction; simpl; try reflexivity.
+  destruct H as (xi & tau & -> & H); exists xi, tau; split; [| exact H].
+  rewrite ty_dsubst_lift, ty_ren_lift; reflexivity.
 Qed.
 
 Lemma vsim_code xi tau A rho rho' delta delta' :

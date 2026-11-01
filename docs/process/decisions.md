@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b), the statements of
+  reflection and readback ([c4-norm.md](../plans/c4-norm.md)).
+  Choosing the statements found that readback at a universe, which
+  they include, fails for the landed definitions: (1) the lift of a
+  code kept its decoding, so `norm` read `clift (cpi x (cbool 0))` in
+  `[TU 0]` as `cpi x (cbool 1)`, ill-typed and apart from the
+  `cpi (clift x) (cbool 1)` of the other side of `E_lift_pi`; (2)
+  `univ_rel` relates a Glue code whose cofibration holds with its
+  part's code, and two with different bases, which `readback_code`
+  reads apart. Options for (1): the lift of a code lifts the codes of
+  its decoding's parts (`ty_lift`), which matches `E_lift_pi` to
+  `E_lift_glue` exactly; or neutral codes read with their level, so
+  that readback lifts them to the universe's, a new reading and every
+  law over readings. Chosen: the first, a change to `rlift` and four
+  reading laws. Split: (n3d7b1) that change, landed with this entry;
+  (n3d7b2) a relation at the universes under which related codes read
+  back alike, its option chosen in that part; (n3d7b3) the statements
+  at a derivation of `teq_` and their proof. Reversing (1) costs the
+  change to `Domain.v` and its four laws; it stops being cheap once
+  the fundamental lemma at `TE_El_lift` builds on `ty_lift`. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7), reflection and
   readback ([c4-norm.md](../plans/c4-norm.md)). Options: plan the
   whole part, after C3's `NbeGlue.v` and its fourteen neighbours
