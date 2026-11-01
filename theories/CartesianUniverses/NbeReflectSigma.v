@@ -2,8 +2,8 @@
     (n3d7b3c3c1) and (n3d7b3c4c2b1), docs/plans/c4-norm.md), from
     reflection at its domain and its family; the projections of
     neutral pairs are read in NbeNePair.v, and the neutral-pair clause
-    of [teq_sigma] and its conjunct on second projections at related
-    first projections in NbeSigmaClause.v.
+    of [teq_sigma] in NbeSigmaClause.v, and its conjunct on second
+    projections at related first projections in NbeSigmaSndAt.v.
 
     Source: Written here, following C3's NbeGlueSigma.v
     (CartesianCircle), whose [crefl_sigma] it restates. Departure: C3's
@@ -14,14 +14,14 @@
     such conjunct (decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaClause, CartesianUniverses.NbeRbSigma,
+    Dependencies: CartesianUniverses.NbeSigmaSndAt, CartesianUniverses.NbeRbSigma,
     CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
     CartesianUniverses.NbePerCof, CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Import NbePerExt NbePerSym NbePerCof NbeShiftLaws.
-From Loquat.CartesianUniverses Require Export NbeSigmaClause NbeRbSigma.
+From Loquat.CartesianUniverses Require Export NbeSigmaSndAt NbeRbSigma.
 
 Section Sigma.
 

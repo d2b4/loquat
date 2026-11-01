@@ -23,14 +23,14 @@
       family (decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaClause, CartesianUniverses.NbePerExt,
+    Dependencies: CartesianUniverses.NbeSigmaSndAt, CartesianUniverses.NbePerExt,
     CartesianUniverses.NbePerCof, CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import NbePerExt NbePerCof NbePerSym.
-From Loquat.CartesianUniverses Require Export NbeSigmaClause.
+From Loquat.CartesianUniverses Require Export NbeSigmaSndAt.
 
 Section Sigma.
 
