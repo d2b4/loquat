@@ -736,3 +736,23 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The canonical form of a cofibration is stated in four systems over
+  CartesianInterval alone: `ccanon` (`disj (faces a)`) in the
+  `Domain.v` of C2, C2-Plain, C3 and C4, `ccanon_agree` in the
+  `NbeGlueGlue.v` of C2, C2-Plain and C3 and in C4's `NbeRbGlue.v`,
+  and `ccanon_entails` in the `GluingReflectionLaws.v` of C2 and C3;
+  each uses only `faces`, `disj`, `decide` and `entails`. Meanwhile
+  `CartesianInterval/Faces.v` is at 320 lines (guideline 250), its
+  section "Faces and later stages" having grown with the face laws
+  moved there by d0c3337. Fixing it states the canonical form once,
+  beside the faces it is made of, and brings `Faces.v` under the
+  guideline. What builds on it: every later part of C4's Norm at Glue
+  types, which uses `ccanon` and `ccanon_agree`. The fix, one batch: a
+  new `CartesianInterval/FacesCanon.v` holding `Faces.v`'s section
+  "Canonicity" and the first three lemmas of its section "Faces and
+  later stages" (about 75 lines, which brings `Faces.v` under 250),
+  with `ccanon`, `ccanon_agree` and `ccanon_entails`; the four
+  definitions and the six lemma copies removed, and the 33 files that
+  use these names importing it; headers and ledger rows updated. No
+  headline statement changes.
