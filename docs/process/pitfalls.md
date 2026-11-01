@@ -177,6 +177,13 @@ repository also goes into its standards.
   the derivations first (`fun h1 h2 h3 => teq_irrel_x … h1 h2 h3 D D'`,
   then `specialize`), or `refine` with `_` and run `mono` after.
 
+- 2026-10-31, in C4's `NbePerShift.v`. `induction D` on `teq_` names
+  a constructor's premise that is itself a `teq_` derivation `D`, with
+  its hypothesis `IHD`, and only the premises under a quantifier `H`,
+  `H0` and so on, so names copied from a case with no such premise
+  (from Π to Σ) are off by one; read the case's names with the MCP
+  before writing its script.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
@@ -294,6 +301,11 @@ repository also goes into its standards.
   (`split; intros ...; apply H; [a | b]`) counts the goals of every
   branch, failing with "Incorrect number of goals"; close such goals
   with `first [...]` or `solve [...]` instead.
+
+- 2026-10-31, in C4. `Show Existentials` through the MCP's
+  `rocq_check`, in a proof with many open evars, prints each evar's
+  whole context and floods the output; show the goal instead, or
+  `Show` one goal by number.
 
 ## C1c's evaluation model
 

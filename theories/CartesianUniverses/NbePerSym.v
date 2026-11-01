@@ -347,7 +347,7 @@ Proof.
       destruct (proj1 (proj2 (Eq sigma)) (ex_intro _ A1 (ex_intro _ d1 Hc))) as (A1' & d1' & Hc').
       apply (H2 _ _ _ _ _ Hc Hc'); mono. }
     split.
-    { apply (teq_ne _ _ _ _ _ _ _ _ Rs).
+    { apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq' Rq); [| | | | exact H7 | exact H8 | exact H4 | exact H5].
       + destruct H as (e & e' & He & He' & E); exists e', e.
         split; [exact He' | split; [exact He | symmetry; exact E]].
       + intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].

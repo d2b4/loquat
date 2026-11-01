@@ -34,7 +34,8 @@
       one; the clauses ask that [t] read a code at every stage, equal
       to the shift of the code it reads at the identity stage, so that
       they hold under stages (the decision of 2026-10-31 on the
-      clauses at [TEl]).
+      clauses at [TEl]); two neutral codes ask the same of each term
+      from every stage where it reads a code.
       Two neutral codes with the same normal form,
       lifts aside, relate ([teq_ne]), and their computations relate at
       each stage by their normal forms where the codes are neutral and
@@ -330,7 +331,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
        teq_ l U A2 (ccode_env (ceval t' rho' delta') sigma) delta2
          A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1) (Rn sigma)) ->
     teq_ l U A rho delta (TEl t') rho' delta' R
-| teq_ne t rho delta t' rho' delta' (Rs : stage -> crel) R :
+| teq_ne t rho delta t' rho' delta' (Rs : stage -> crel) R (Rq Rq' : stage -> stage -> crel) :
     (exists e e', ccne (ceval t rho delta) dvar e /\ ccne (ceval t' rho' delta') dvar e' /\
                   unlift e = unlift e') ->
     (forall sigma,
@@ -346,6 +347,18 @@ Inductive teq_ (l : nat) (U : nat -> crel)
       ((exists e, ccne (ceval t rho delta) sigma e) -> exists x, cnf c sigma x /\ cnf c' sigma x) /\
       ((exists A1 delta1, ccode (ceval t rho delta) sigma A1 delta1) ->
          Rs sigma (comp_shift sigma c) (comp_shift sigma c'))) ->
+    (forall sigma A1 delta1, ccode (ceval t rho delta) sigma A1 delta1 -> forall s,
+       exists A2 delta2, ccode (ceval t rho delta) (dcomp s sigma) A2 delta2) ->
+    (forall sigma s A1 delta1 A2 delta2, ccode (ceval t rho delta) sigma A1 delta1 ->
+       ccode (ceval t rho delta) (dcomp s sigma) A2 delta2 ->
+       teq_ l U A2 (ccode_env (ceval t rho delta) (dcomp s sigma)) delta2
+         A1 (cenv_shift s (ccode_env (ceval t rho delta) sigma)) (dcomp s delta1) (Rq sigma s)) ->
+    (forall sigma A1 delta1, ccode (ceval t' rho' delta') sigma A1 delta1 -> forall s,
+       exists A2 delta2, ccode (ceval t' rho' delta') (dcomp s sigma) A2 delta2) ->
+    (forall sigma s A1 delta1 A2 delta2, ccode (ceval t' rho' delta') sigma A1 delta1 ->
+       ccode (ceval t' rho' delta') (dcomp s sigma) A2 delta2 ->
+       teq_ l U A2 (ccode_env (ceval t' rho' delta') (dcomp s sigma)) delta2
+         A1 (cenv_shift s (ccode_env (ceval t' rho' delta') sigma)) (dcomp s delta1) (Rq' sigma s)) ->
     teq_ l U (TEl t) rho delta (TEl t') rho' delta' R.
 
 (** * The universes *)

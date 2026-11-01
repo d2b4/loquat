@@ -309,7 +309,7 @@ Proof.
     + intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
       pose proof (comp_eq_eval t _ _ _ _ E1 S1) as Et; pose proof (comp_eq_eval t' _ _ _ _ E1' S1') as Et'.
       pose proof (comp_eq_sym _ _ Et) as Ft; pose proof (comp_eq_sym _ _ Et') as Ft'.
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs).
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | ].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [exact (ccne_ext _ _ _ _ Et He) | split; [exact (ccne_ext _ _ _ _ Et' He') | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].
@@ -334,6 +334,26 @@ Proof.
         split; intros (Cc & Cc' & Hs); (split; [exact Cc | split; [exact Cc' |]]);
           intros sigma; destruct (Hs sigma) as [Hn Hcd];
           split; intros X; first [apply Hn, (N sigma), X | apply Hcd, (C sigma), X].
+      * intros sigma A1 d1 Hc s; destruct (ccode_ext _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _).
+        destruct (H4 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (ccode_ext _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
+        exists A3, d4; exact Hc4.
+      * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
+        destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4), (ccode_ext _ _ _ _ _ Ft Hc3) as (d5 & Hc5 & S5).
+        apply (H6 _ _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr))
+                 (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))));
+          [reg | reg | apply ceenv_code; assumption | apply seq_sym, S5
+          | apply ceenv_shift, ceenv_code; assumption
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+      * intros sigma A1 d1 Hc s; destruct (ccode_ext _ _ _ _ _ Ft' Hc) as (d2 & Hc2 & _).
+        destruct (H7 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (ccode_ext _ _ _ _ _ Et' Hc3) as (d4 & Hc4 & _).
+        exists A3, d4; exact Hc4.
+      * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
+        destruct (ccode_ext _ _ _ _ _ Ft' Hc2) as (d4 & Hc4 & S4), (ccode_ext _ _ _ _ _ Ft' Hc3) as (d5 & Hc5 & S5).
+        apply (H9 _ _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr'))
+                 (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr'))));
+          [reg | reg | apply ceenv_code; assumption | apply seq_sym, S5
+          | apply ceenv_shift, ceenv_code; assumption
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
     + apply (cext_releq _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.
       * intros X; destruct (Hn X) as (x & F & F'); exists x.

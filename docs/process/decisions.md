@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-10-31: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C4's clause `teq_ne` at two neutral codes (`NbePer.v`),
+  found while proving part (n3d5c2b) of
+  [c4-norm.md](../plans/c4-norm.md), `teq_` under stages. A term that
+  reads a neutral code at the identity stage may read a code at a
+  later stage `τ`, so the derivation of the closures shifted by `τ`
+  goes through `teq_el_l` or `teq_el_r` at `τ`, whose premises (the
+  decision of 2026-10-31 on the clauses at `TEl`) ask for codes at
+  every stage after `τ`, natural from `τ`; `teq_ne` gave neither.
+  Options: (i) ask in `teq_ne`, of each term, that from every stage at
+  which it reads a code it reads one at every later stage, related to
+  the shift of the first; (ii) ask that a neutral code stay neutral
+  under every stage, against the clause's own premise that a later
+  stage may make the neutral codes codes; (iii) let the clauses at `TEl` ask their codes
+  only from the identity stage, which is the law's counterexample of
+  that earlier decision. Chosen: (i): it asks nothing of the other
+  side, so the laws of `teq_` carry its four premises as they carry
+  the clauses at `TEl`. Its cost: the fundamental lemma at neutral
+  codes must give their naturality from every stage, as at `TEl`
+  (recorded as open in the plan). Reversing it costs the clause's case
+  in `NbePer.v`, `NbePerIrrel.v`, `NbePerSym.v`,
+  `NbePerTransitivity.v` and `NbePerExt.v`, a few lines each, and the
+  neutral case of `teq_shift` (`NbePerShift.v`). Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-10-31: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the clauses of C4's `teq_` at `TEl` (`NbePer.v`), found
   while planning part (n3d5c2) of [c4-norm.md](../plans/c4-norm.md),
   `teq_` under stages. As they stood, `teq_el_l` and `teq_el_r` asked
