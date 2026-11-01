@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d7b3d2), reflection and
+  gluing at Glue types, decodings and neutral codes
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one part after the
+  question under the plan's "Open" on what `cagree` asks; or land
+  first what every answer keeps. Chosen: three parts, (d2a) reflection
+  and gluing at a left closure that unfolds (`teq_glue_l`,
+  `teq_el_l`), moved along derivations between closures at every
+  later stage (`NbeReflectUnfold.v`), (d2b) reflection at Glue types
+  off their cofibration and at neutral codes, (d2c) gluing there.
+  Moving gluing along a derivation reads `cagree` only through the
+  closures of its neutral disjunct (`cagree_conv`), which any answer
+  to the question restates in a few lines. Part (d2a) lands with this
+  entry; the cases at `teq_glue_r` and `teq_el_r` need no move, since
+  the statements are at the left closure. Reversing costs one file.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d7b3d), the cases at
   Glue types, decodings and neutral codes and the statements at every
   derivation ([c4-norm.md](../plans/c4-norm.md)). Options: one batch

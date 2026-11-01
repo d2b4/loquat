@@ -4,7 +4,7 @@ The parts left of C4's Norm (`CartesianUniverses/`), moved from the
 backlog on 2026-10-23 with the owner's decision of that date
 ([decisions.md](../process/decisions.md)). Delete this file in the
 batch that lands its last part. Each part leaves `make verify` green
-and may split further; the parts landed, (n1) to (n3d7b3c4c1) and (n3d7b3d1), are in
+and may split further; the parts landed, (n1) to (n3d7b3c4c1), (n3d7b3d1) and (n3d7b3d2a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -256,8 +256,16 @@ fragment, which has no Kan composition and no Glue types.
             types, decodings and neutral codes (`NbeRbGlue.v`,
             `NbeRbEl.v`), landed;
           - (n3d7b3d2) reflection and gluing at Glue types, decodings
-            and neutral codes; gluing reads `cagree`, so it waits on
-            the question under "Open";
+            and neutral codes. Split (decision of 2026-11-01 on the
+            split of (n3d7b3d2)):
+            - (n3d7b3d2a) reflection and gluing at a left closure that
+              unfolds, along derivations between closures at every
+              later stage (`NbeReflectUnfold.v`), landed;
+            - (n3d7b3d2b) reflection at Glue types off their
+              cofibration, after C3's `NbeGlueGlueRefl.v` and
+              `NbeNeUnglue.v`, and at neutral codes;
+            - (n3d7b3d2c) gluing there, which reads `cagree`, after
+              the question under "Open";
           - (n3d7b3d3) the statements at every derivation;
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma, split when (n3d7) lands.
