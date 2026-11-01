@@ -266,6 +266,14 @@ repository also goes into its standards.
   by `cper_ext`. The `cteq` argument (`TA`) that C3's `cper_sym`,
   `cper_trans`, `cper_refl` and gluing lemmas take is gone in C4; they
   take `cereg` of the environment instead.
+- 2026-11-01, in C4's `NbeKanPathLaws.v`. A C3 name can also be in
+  C4 with another statement: C3's `comp_eq_eval_shift` is C4's
+  `comp_eq_shift_eval` (`NbeShiftLaws.v`), while C3's own
+  `comp_eq_shift_eval` (a composite shift) is not in C4, so copying it
+  under its name would shadow C4's. And C4's `cper_path_line` gives a
+  path's lines only at later stages; C3's relation at a path type
+  gives them at the stage itself, which C4's `cper_path_at`
+  (`NbeKanPathLaws.v`) now does.
 - 2026-10-31, in C3. `Search has_ty ...` or `Search ... dshift_ctx`
   fails with "Abbreviation is not applied enough": C3's `has_ty` and
   `dshift_ctx` are abbreviations, which `Search` takes only applied.
