@@ -7,7 +7,7 @@ batch that lands its last part. Each part leaves `make verify` green
 and may split further; the parts landed, (n1) to (n3d7b3c4c1),
 (n3d7b3c4c2a), (n3d7b3c4c2b1), (n3d7b3c4c2b2a), (n3d7b3c4c2b2b), (n3d7b3c4c2c), (n3d7b3d1),
 (n3d7b3d2a), (n3d7b3d2b), (n3d7b3d2c), (n3d7b3d3a) to (n3d7b3d3d),
-concluding (n3d7), and (n3d8a) are in
+concluding (n3d7), (n3d8a) and (n3d8b1) are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -335,7 +335,15 @@ fragment, which has no Kan composition and no Glue types.
     - (n3d8b) related substitutions, after C3's `NbeSubst.v`, valid at
       a context with each type's level chosen before them, their
       Kripke laws taken from validity at renamed and shifted
-      environments, since no derivation is built at renamed closures;
+      environments, since no derivation is built at renamed closures.
+      Split (decision of 2026-11-01 on the split of (n3d8b)):
+      - (n3d8b1) the relation, validity, their PER laws and the
+        Kripke law (`NbeSubst.v`), landed;
+      - (n3d8b2) weakening, the lifted substitution `up`, and
+        renamings as substitutions, with `cper` at a renamed type by
+        similarity of closures (`teq_sim_lvl`) and at a variable by
+        cofinality (`teq_cof_lvl`), after the rest of C3's
+        `NbeSubst.v`;
     - (n3d8c) the semantic judgments, with a level chosen before the
       related substitutions, as McTT's `rel_exp_under_ctx`; their
       rules of equivalence, conversion and cumulativity, the rule of

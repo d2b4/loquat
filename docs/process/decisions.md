@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8b), related
+  substitutions ([c4-norm.md](../plans/c4-norm.md)). C3's `NbeSubst.v`
+  has two halves: the relation, validity and their laws, which need
+  only `NbeCtx.v` and the Kripke laws of derivations; and weakening,
+  `up` and renamings as substitutions, which need `cper` at a renamed
+  type and at a variable, through similarity and cofinality of
+  closures. Options: one batch, or the two halves in turn. Chosen: the
+  two halves, (n3d8b1) and (n3d8b2), since the first lands green on its
+  own and the second is where C4's relations differ from C3's. C4's
+  Kripke law takes the context valid at the shifted stage, since a
+  derivation at a renamed closure comes from validity, not from one at
+  the closure (decision of 2026-10-31 on the law under renamings).
+  Reversing costs merging two files; it stays cheap. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8), the semantic
   judgments and the fundamental lemma ([c4-norm.md](../plans/c4-norm.md)),
   and on where their levels are chosen. Options for the levels: as
