@@ -209,3 +209,7 @@ batch that lands its last part.
   state in `Restriction.v`, and C1b's `OpenSubst.v`, whose substitutions
   extend under the motive of `if` only, is left. The rest of (s4) is
   left.
+- 2026-11-02: the paragraph on `LibCubical` in
+  `docs/standards/systems-and-layers.md` names open computability as a
+  subject, by subject and naming no files, fixing the second finding of
+  the review 4b36a0f.

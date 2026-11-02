@@ -767,14 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- The paragraph on `LibCubical` in
-  `docs/standards/systems-and-layers.md` describes the library as
-  generic over the terms and the judgments and lists syntactic subjects
-  only; part (s4a) moved the computable substitutions of C1c's to C3's
-  open computability into it (`LibCubical/OpenSubst.v`, semantic
-  metatheory), generic over each row's computability too, and the rest
-  of (s4) will move more of it. Fixing it keeps the standards'
-  description of the layer true. Nothing builds on it. Fix: add the
-  open computability that the rows restate as a subject, by subject and
-  naming no files, as the paragraph does; one batch.

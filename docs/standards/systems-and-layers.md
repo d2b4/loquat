@@ -193,7 +193,9 @@ laws of substitution, renaming and contexts that the rows derive from
 their inductions over their syntax; the judgments at an instance by a
 unifier; the premises of Kan composition and the typing of systems,
 filling and coercion and of the right sides of the Kan equations of
-the type formers; and the typing of equivalences and their fibers.
+the type formers; the typing of equivalences and their fibers; and,
+generic over each row's computability too, the parts of open
+computability that the rows restate, such as computable substitutions.
 Each row takes the parts its syntax has, from C1b on. Since a library
 imports no system, it is generic over C1a's dimension terms and
 cofibrations too.
