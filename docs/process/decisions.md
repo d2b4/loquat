@@ -17,6 +17,39 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-01: open, for the owner (rule 4 of `selecting-work.md`'s
+  "Evidence first, and decide what can be undone"): C4's Glue codes on
+  their cofibration. Found planning C4's Norm part (n3d8g7c4), the
+  Kan predicate at the universes ([c4-norm.md](../plans/c4-norm.md)).
+  `E_com_U` and `E_com_tube` together equate, under the tube's
+  cofibration, `com_u`, a code of a Glue type whose cofibration holds,
+  with the tube's code at the target: `Examples.v`'s `com_u_tube`
+  derives `com_u d0 d1 (ceq d0 d0) (cbool 0) (cbool 0) ≡ cbool 0 : TU
+  0` in the empty context. But `readback_code` reads a Glue code whose
+  cofibration holds as `cglue ctop t abort b`, a normal form
+  (`nf_cglue_face`), apart from its part: at fuel 30, `vm_compute`
+  reads the two sides as `cglue (ceq d0 d0) (cbool 0) abort (cbool 0)`
+  and `cbool 0`. So the completeness model cannot relate them
+  (`urel` asks equal readbacks, `urb_rel`), the Kan predicate at `TU
+  j` fails its clause at the tube, and the fundamental lemma fails at
+  `E_com_tube` in a universe; the plan's (n3d7b2) chose `urb_rel`
+  believing no rule equates such a code with its part. Options: (a)
+  a rule `E_cglue_face`, `cglue c t f b ≡ t : TU l` where `c` holds,
+  as the paper has: it elides `El` (MSCS 2021, published version,
+  §2.12, p. 449), and its `com_U` meets the boundary equation under
+  `α` by the face equation of Glue types (p. 450), with
+  `readback_code` reading such a code as its part's and
+  `nf_cglue_face` removed; it adds a case to every induction on C4's
+  judgments (about eleven syntactic files and the semantic rules at
+  Glue codes) and changes the readback at the universes; (b) C4's
+  Norm, Dec and Cons restricted to terms with no composition in a
+  universe, a weaker target whose fundamental lemma must still avoid
+  the equation through `E_trans`; (c) `E_com_U` dropped, a departure
+  from the paper. Recommendation: (a), which keeps C4 the paper's
+  theory and the route of its Norm; the earlier record of (n3d7b2)
+  names such a rule, a change to C4's syntax and present cells, as the
+  owner's. Until decided, C4's Norm, Dec and Cons are blocked, and so
+  is C5, which starts after them.
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on what C4's Norm part (n3d8g7c3), the Kan predicate at a

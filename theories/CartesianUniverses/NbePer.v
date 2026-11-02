@@ -204,7 +204,9 @@ Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
     that read back alike at [j], each of whose codes persist and are
     natural. A code of a Glue type whose cofibration holds has the
     decoding of its part's code, but does not read back as it
-    ([readback_code]), since no rule equates them. *)
+    ([readback_code]): no rule equates them, though [E_com_U] and
+    [E_com_tube] equate [com_u] with its tube's code under the tube's
+    cofibration (decisions.md, 2026-11-01, open). *)
 Definition urel (j : nat) (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) : crel :=
   fun c c' => univ_rel E c c' /\ urb_rel j c c' /\ unat E c /\ unat E c'.
 

@@ -29,8 +29,10 @@
       faces, or as [ctop] where it holds, and with placeholders, as C2
       reads Glue types: [abort] for its equivalence, and [cbool l] for
       its part off the cofibration. Where the cofibration holds, its
-      part is read, since no rule equates such a code with its part
-      (NormalForms.v's [nf_cglue_face]).
+      part is read too, since no rule equates such a code with its part
+      (NormalForms.v's [nf_cglue_face]), though [E_com_U] and
+      [E_com_tube] equate [com_u] with its tube's code there
+      (decisions.md, 2026-11-01, open).
     - A composition at [TU l] evaluates the right side of [E_com_U],
       [com_u], as at Π. A composition at [TEl c] reads the code line
       [c] under the binder of the direction: at a code, it is the

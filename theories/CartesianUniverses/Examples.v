@@ -3,7 +3,9 @@
     universe are elements of them that decode to the types they code, an
     element of a type is one of the decoding of its code, a lift
     decodes as its code does and commutes with the code of [bool], and
-    the composition in a universe is [com_u].
+    the composition in a universe is [com_u], which under its tube's
+    cofibration equals the tube's code, though no rule equates a Glue
+    code with its part (decisions.md, 2026-11-01).
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -76,3 +78,20 @@ Example com_U phi l r r' a t b :
   has_ty phi [] (com (TU l) r r' a t b) (TU l) ->
   tm_eq phi [] (com (TU l) r r' a t b) (com_u r r' a t b) (TU l).
 Proof. intros H; exact (E_com_U _ _ _ _ _ _ _ _ H). Qed.
+
+(** Under the tube's cofibration, here [0 = 0], the composition is also
+    its tube at the target, so the Glue code [com_u] equals the code
+    [bool] of its part. *)
+Example com_u_tube :
+  tm_eq [] [] (com_u d0 d1 (ceq d0 d0) (cbool 0) (cbool 0)) (cbool 0) (TU 0).
+Proof.
+  assert (H : has_ty [] [] (com (TU 0) d0 d1 (ceq d0 d0) (cbool 0) (cbool 0)) (TU 0)).
+  { change (TU 0) with (ty_dsubst1 d1 (TU 0)) at 2; apply T_com.
+    - apply W_U, C_nil.
+    - apply T_cbool, C_nil.
+    - apply T_cbool, C_nil.
+    - apply Typing.E_refl, T_cbool, C_nil. }
+  apply (E_trans _ _ _ (com (TU 0) d0 d1 (ceq d0 d0) (cbool 0) (cbool 0))).
+  - exact (E_sym _ _ _ _ _ (E_com_U _ _ _ _ _ _ _ _ H)).
+  - exact (E_com_tube _ _ _ _ _ _ _ _ H (Entailment.E_refl _ _)).
+Qed.

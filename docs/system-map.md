@@ -496,20 +496,20 @@ batch adapts code.
   `OpenComputability.v`'s header). Dec is partial: for plain terms, as
   C2's (decided 2026-10-31), with C2's checker's fragment.
 - C4 follows Angiuli et al. (MSCS 2021, §2.12, pp. 449–450), ledger file
-  `CartesianUniverses.md`: C3's rules over terms with universes,
-  restated, as one row, since it adds one family of type formers
-  (decided 2026-10-22 by the batch that wrote its syntax). The paper's
-  universes are closed under Glue types and composed by a Glue type
-  along a system over `α ∨ r = r'`; C3's types have no systems, so a
-  code of a Glue type takes a system of codes. Its Safe is for C3's
-  reduction with steps of lifts on codes and of `com` in `TU l` to its
-  Glue type; codes are values, and `TEl` of a code does not reduce, as
-  C3 reduces no types (decided 2026-10-22 by the batch that wrote Safe;
-  the reason is in `Reduction.v`'s header). Its `E_path_beta` takes the
-  typing of the body, and its lifts' equations the premises of the
-  codes' typing rules, so that presupposition needs no injectivity
-  (decided 2026-10-22 by the batch that restated them; the reason is in
-  `Typing.v`'s header). Norm goes by NbE (decisions.md, 2026-10-22).
+  `CartesianUniverses.md`: C3's rules restated over terms with
+  universes, as one row adding one family of type formers (decided
+  2026-10-22 with its syntax). The paper's universes are closed under
+  Glue types and composed by a Glue type along a system over
+  `α ∨ r = r'`; C3's types have no systems, so a code of a Glue type
+  takes a system of codes. Its Safe is for C3's reduction with steps of
+  lifts on codes and of `com` in `TU l` to its Glue type; codes are
+  values, and `TEl` of a code does not reduce, as C3 reduces no types
+  (decided 2026-10-22 with Safe; why in `Reduction.v`'s header). Its
+  `E_path_beta` takes the typing of the body, and its lifts' equations
+  the premises of the codes' typing rules, so that presupposition needs
+  no injectivity (decided 2026-10-22; why in `Typing.v`'s header). Norm
+  goes by NbE (decisions.md, 2026-10-22); it, Dec and Cons wait on the
+  owner's choice on Glue codes (decisions.md, 2026-11-01).
 - C4-SNe is the variant of the experiment "Injectivity under a cubical
   universe" below (ledger file `CartesianUniverses_SNe.md`): C4's
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
