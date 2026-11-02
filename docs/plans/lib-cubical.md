@@ -213,3 +213,13 @@ batch that lands its last part.
   `docs/standards/systems-and-layers.md` names open computability as a
   subject, by subject and naming no files, fixing the second finding of
   the review 4b36a0f.
+- 2026-11-02: (s4b) landed with `LibCubical/OpenInstances.v`, by the
+  technique of (s4a), its section over C1a's instances and order of
+  cofibrations and the row's judgments and computability, with the
+  row's `dlift`, `up`, `osub`, `kan_ok` and `ocompfam`, and its
+  computations through `var` and Π types, given by their equations.
+  Each row keeps `ofund_ty`, which the library's `ocompfam_inst` takes
+  unfolded, and `ocompty_bool_wf`, which names the row's booleans. Each
+  row file is about 30 lines shorter, and the `identical` exceptions of
+  the rows' copies stay, as (s4a)'s do. `OpenIntro.v` and the files
+  after it are left.

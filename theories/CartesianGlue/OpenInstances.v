@@ -11,17 +11,44 @@
     (CartesianPiSigma), whose statements and proofs hold unchanged
     over C2's terms and judgments, and through it Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17).
+    The proofs are LibCubical.OpenInstances's, taken at this row's
+    syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.OpenSubst, CartesianGlue.CofStability,
-    CartesianGlue.Injectivity, CartesianGlue.KanTyping, Stdlib.
+    CartesianGlue.Injectivity, CartesianGlue.KanTyping,
+    LibCubical.OpenInstances, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export OpenSubst.
 From Loquat.CartesianGlue Require Import CofStability Injectivity KanTyping.
+From Loquat.LibCubical Require OpenInstances.
 Import ListNotations.
+
+(** The lemmas below are proved by LibCubical.OpenInstances's, taken at
+    C1a's and this row's syntax, judgments, computability, definitions
+    and rules: [gen x] applies the library's [x] to them. *)
+
+Local Notation gen x := (x dim cof dvar dsubst dscons dshift dup csubst cshift cshift_ctx
+  cof_le sat ty tm var TPi ty_dsubst tm_dsubst ty_ren tm_ren ty_subst tm_subst ty_dsubst1
+  tm_dsubst1 ty_subst1 dshift_ctx dlift up scons in_ctx wf_ctx wf_ty has_ty ty_eq tm_eq
+  subst_ok ren_ok kan_ok ocompty ocomp osub ocompfam
+  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ => eq_refl)
+  (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  (fun _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  dup_dscons sat_shift sat_comp sat_le cof_le_shift cof_le_cons
+  in_there dctx_id dctx_comp dctx_dscons_dshift ty_dsubst_id ty_dsubst_comp
+  ty_dsubst_dup_dscons tm_dsubst_comp tm_dsubst_ext tm_dsubst_dscons_dshift ty_dsubst_subst
+  tm_dsubst_subst tm_dsubst_ren tm_ren_comp tm_ren_ext ty_ren_subst tm_ren_subst
+  ty_subst_ren ty_subst_ext tm_subst_ext ty_subst1_up ty_subst_dsubst1 tm_subst_dsubst1
+  W_pi wf_pi_inv wf_ctx_dshift wf_ctx_cof_weaken wf_ty_dsubst wf_ty_ren
+  (proj1 (proj2 judg_cof_le)) (proj1 (proj2 (proj2 judg_cof_le)))
+  (proj2 (proj2 (proj2 (proj2 judg_cof_le)))) subst_ok_dshift subst_ok_cof
+  (proj1 (proj2 judg_subst)) (proj1 (proj2 (proj2 judg_subst)))
+  (proj2 (proj2 (proj2 (proj2 judg_subst)))) ty_eq_subst1_arg kan_ok_dsubst ocomp_typed
+  osub_ok osub_dsubst osub_ren osub_scons wf_ty_os ocompfam_stage).
 
 (** * Going under a binder of a dimension *)
 
@@ -33,28 +60,19 @@ Lemma binder_inst phi Gamma rho tau Delta rho' r :
   sat (dscons r (fun m => dsubst rho' (rho m))) (cshift_ctx phi) /\
   osub (fun n => tm_dsubst rho' (tau n))
     (dctx (dscons r (fun m => dsubst rho' (rho m))) (dshift_ctx Gamma)) (dctx rho' Delta).
-Proof.
-  intros Hs Hos; split; [now apply sat_shift, sat_comp |].
-  rewrite dctx_dscons_dshift, <- dctx_comp; now apply osub_dsubst.
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.binder_inst). Qed.
 
 Lemma ty_binder_inst r rho' tau rho A :
   ty_dsubst (dscons r rho') (ty_subst (dlift tau) (ty_dsubst (dup rho) A))
   = ty_subst (fun n => tm_dsubst rho' (tau n))
       (ty_dsubst (dscons r (fun m => dsubst rho' (rho m))) A).
-Proof.
-  rewrite ty_dsubst_subst, ty_dsubst_dup_dscons; apply ty_subst_ext; intros n.
-  apply tm_dsubst_dscons_dshift.
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.ty_binder_inst). Qed.
 
 Lemma tm_binder_inst r rho' tau rho t :
   tm_dsubst (dscons r rho') (tm_subst (dlift tau) (tm_dsubst (dup rho) t))
   = tm_subst (fun n => tm_dsubst rho' (tau n))
       (tm_dsubst (dscons r (fun m => dsubst rho' (rho m))) t).
-Proof.
-  rewrite tm_dsubst_subst, tm_dsubst_comp, (tm_dsubst_ext t _ _ (dup_dscons rho rho' r)).
-  apply tm_subst_ext; intros n; apply tm_dsubst_dscons_dshift.
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.tm_binder_inst). Qed.
 
 (** * A stage of an instance and a substitution *)
 
@@ -65,52 +83,42 @@ Lemma ty_stage xi rho' tau rho A :
   ty_ren xi (ty_dsubst rho' (ty_subst tau (ty_dsubst rho A)))
   = ty_subst (fun n => tm_ren xi (tm_dsubst rho' (tau n)))
       (ty_dsubst (fun m => dsubst rho' (rho m)) A).
-Proof. now rewrite ty_dsubst_subst, ty_dsubst_comp, ty_ren_subst. Qed.
+Proof. apply (gen LibCubical.OpenInstances.ty_stage). Qed.
 
 Lemma tm_stage xi rho' tau rho t :
   tm_ren xi (tm_dsubst rho' (tm_subst tau (tm_dsubst rho t)))
   = tm_subst (fun n => tm_ren xi (tm_dsubst rho' (tau n)))
       (tm_dsubst (fun m => dsubst rho' (rho m)) t).
-Proof. now rewrite tm_dsubst_subst, tm_dsubst_comp, tm_ren_subst. Qed.
+Proof. apply (gen LibCubical.OpenInstances.tm_stage). Qed.
 
 Lemma up_stage xi rho' tau n :
   tm_ren (up_ren xi) (tm_dsubst rho' (up tau n))
   = up (fun n => tm_ren xi (tm_dsubst rho' (tau n))) n.
-Proof.
-  destruct n as [|n]; [reflexivity |]; cbn [up scons].
-  rewrite tm_dsubst_ren, !tm_ren_comp; apply tm_ren_ext; now intros [|m].
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.up_stage). Qed.
 
 Lemma ty_stage_up xi rho' tau rho B :
   ty_ren (up_ren xi) (ty_dsubst rho' (ty_subst (up tau) (ty_dsubst rho B)))
   = ty_subst (up (fun n => tm_ren xi (tm_dsubst rho' (tau n))))
       (ty_dsubst (fun m => dsubst rho' (rho m)) B).
-Proof. rewrite ty_stage; apply ty_subst_ext, up_stage. Qed.
+Proof. apply (gen LibCubical.OpenInstances.ty_stage_up). Qed.
 
 Lemma tm_stage_up xi rho' tau rho t :
   tm_ren (up_ren xi) (tm_dsubst rho' (tm_subst (up tau) (tm_dsubst rho t)))
   = tm_subst (up (fun n => tm_ren xi (tm_dsubst rho' (tau n))))
       (tm_dsubst (fun m => dsubst rho' (rho m)) t).
-Proof. rewrite tm_stage; apply tm_subst_ext, up_stage. Qed.
+Proof. apply (gen LibCubical.OpenInstances.tm_stage_up). Qed.
 
 Lemma osub_stage rho tau Gamma Delta rho' xi Delta' :
   osub tau (dctx rho Gamma) Delta -> ren_ok xi (dctx rho' Delta) Delta' ->
   wf_ctx [] Delta' ->
   osub (fun n => tm_ren xi (tm_dsubst rho' (tau n)))
     (dctx (fun m => dsubst rho' (rho m)) Gamma) Delta'.
-Proof.
-  intros Hos Hxi HD; rewrite <- dctx_comp.
-  exact (osub_ren _ _ _ _ _ (osub_dsubst rho' _ _ _ Hos) Hxi HD).
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.osub_stage). Qed.
 
 (** A computable substitution restricted to the tail of its context. *)
 Lemma osub_tail tau A Gamma Delta :
   osub tau (A :: Gamma) Delta -> osub (fun n => tau (S n)) Gamma Delta.
-Proof.
-  intros [HD H]; split; [exact HD |]; intros n B Hn.
-  pose proof (H _ _ (in_there _ _ A _ Hn)) as H'.
-  rewrite ty_subst_ren in H'; exact H'.
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.osub_tail). Qed.
 
 (** * The premises of [com] at an instance and a substitution *)
 
@@ -118,34 +126,13 @@ Lemma kan_ok_inst_ctx phi Gamma A r r' a t b rho :
   kan_ok phi Gamma A r r' a t b -> sat rho phi ->
   kan_ok [] (dctx rho Gamma) (ty_dsubst (dup rho) A) (dsubst rho r) (dsubst rho r')
     (csubst rho a) (tm_dsubst (dup rho) t) (tm_dsubst rho b).
-Proof.
-  intros HK Hs; destruct (kan_ok_dsubst rho _ _ _ _ _ _ _ _ HK) as (HA & Ht & Hb & Htb).
-  pose proof (sat_le _ _ Hs) as Hle.
-  split; [| split; [| split]].
-  - exact (proj1 (proj2 judg_cof_le) _ _ _ HA _ (cof_le_shift _ _ Hle)).
-  - exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht _
-      (cof_le_cons _ _ _ (cof_le_shift _ _ Hle))).
-  - exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hb _ Hle).
-  - exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ Htb _ (cof_le_cons _ _ _ Hle)).
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.kan_ok_inst_ctx). Qed.
 
 Lemma kan_ok_subst Gamma Delta tau A r r' a t b :
   kan_ok [] Gamma A r r' a t b -> subst_ok [] tau Gamma Delta -> wf_ctx [] Delta ->
   kan_ok [] Delta (ty_subst (dlift tau) A) r r' a (tm_subst (dlift tau) t)
     (tm_subst tau b).
-Proof.
-  intros (HA & Ht & Hb & Htb) Hsub HD.
-  pose proof (subst_ok_dshift _ _ _ _ Hsub) as Hsub'.
-  pose proof (wf_ctx_dshift _ _ HD) as HD'.
-  split; [| split; [| split]].
-  - exact (proj1 (proj2 judg_subst) _ _ _ HA _ _ Hsub' HD').
-  - exact (proj1 (proj2 (proj2 judg_subst)) _ _ _ _ Ht _ _ (subst_ok_cof _ _ _ _ _ Hsub')
-             (wf_ctx_cof_weaken _ _ _ HD')).
-  - rewrite <- ty_subst_dsubst1; exact (proj1 (proj2 (proj2 judg_subst)) _ _ _ _ Hb _ _ Hsub HD).
-  - rewrite <- ty_subst_dsubst1, <- tm_subst_dsubst1.
-    exact (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ Htb _ _
-             (subst_ok_cof _ _ _ _ _ Hsub) (wf_ctx_cof_weaken _ _ _ HD)).
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.kan_ok_subst). Qed.
 
 (** * The family of a Π or a Σ type *)
 
@@ -163,21 +150,7 @@ Lemma ocompfam_inst phi Gamma A B rho tau Delta :
   ofund_ty phi Gamma A -> ofund_ty phi (A :: Gamma) B ->
   sat rho phi -> osub tau (dctx rho Gamma) Delta ->
   ocompfam Delta (ty_subst tau (ty_dsubst rho A)) (ty_subst (up tau) (ty_dsubst rho B)).
-Proof.
-  intros HA HB IHA IHB Hs Hos rho' xi Delta' Hxi HD.
-  pose proof (osub_stage _ _ _ _ _ _ _ Hos Hxi HD) as Hos'.
-  pose proof (sat_comp _ rho' _ Hs) as Hs'.
-  pose proof (wf_ty_os _ _ _ _ _ Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ (W_pi _ _ _ _ HA HB))
-    as Hw.
-  pose proof (wf_ty_ren _ _ _ xi _ Hxi HD (wf_ty_dsubst rho' _ _ Hw)) as Hw'.
-  cbn [ty_subst ty_dsubst ty_ren] in Hw'; apply wf_pi_inv in Hw' as [_ HB'].
-  split; [| split].
-  - rewrite ty_stage; exact (IHA _ _ _ Hs' Hos').
-  - intros a Ha; rewrite ty_stage_up, ty_subst1_up.
-    rewrite ty_stage in Ha; exact (IHB _ _ _ Hs' (osub_scons _ _ _ _ _ Hos' Ha)).
-  - intros a a' Ha _ Haa.
-    exact (ty_eq_subst1_arg _ _ _ _ _ _ HD HB' (ocomp_typed _ _ _ Ha) Haa).
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.ocompfam_inst). Qed.
 
 Lemma ocompty_bool_wf Delta : wf_ctx [] Delta -> ocompty Delta TBool.
 Proof. intros HD; apply ocompty_bool; split; [exact HD | split; [now apply W_bool | exact I]]. Qed.
@@ -186,10 +159,7 @@ Proof. intros HD; apply ocompty_bool; split; [exact HD | split; [now apply W_boo
 Lemma ocompfam_here Gamma A B :
   ocompfam Gamma A B -> wf_ctx [] Gamma ->
   ocompty Gamma A /\ (forall a, ocomp Gamma A a -> ocompty Gamma (ty_subst1 a B)).
-Proof.
-  intros H HG; pose proof (ocompfam_stage _ _ _ dvar H) as H'.
-  rewrite dctx_id, !ty_dsubst_id in H'; destruct (H' HG) as (H1 & H2 & _); now split.
-Qed.
+Proof. apply (gen LibCubical.OpenInstances.ocompfam_here). Qed.
 
 (** * Examples *)
 
