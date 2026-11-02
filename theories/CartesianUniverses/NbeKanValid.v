@@ -3,7 +3,7 @@
     predicate at every valid line (C4's Norm, part (n3d8g7b1),
     docs/plans/c4-norm.md). The right side is read by its head under
     [φ] ([ty_head_at]: Glue types whose cofibration [φ] entails are
-    stripped), a left Glue type on its cofibration is valid as its
+    stripped; NbeHeadAt.v), a left Glue type on its cofibration is valid as its
     [T], and two Glue types off it are valid when their cofibrations
     are interderivable under [φ], their [T] valid under the
     cofibration, their [B] valid, and their equivalences equal under
@@ -31,85 +31,17 @@
     level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemGlueTy,
+    Dependencies: CartesianUniverses.NbeHeadAt,
     CartesianUniverses.ContextLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability Stages.
-From Loquat.CartesianUniverses Require Export NbeSemGlueTy.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Export NbeHeadAt.
 From Loquat.CartesianUniverses Require Import ContextLaws Equivalences.
 Import ListNotations.
-
-(** * The head under hypotheses *)
-
-(** [ty_head_at φ A]: [A] with the Glue types whose cofibration [φ]
-    entails stripped. *)
-Fixpoint ty_head_at (phi : list cof) (A : ty) : ty :=
-  match A with
-  | TGlue a T _ _ => if decide phi a then ty_head_at phi T else A
-  | _ => A
-  end.
-
-(** A Glue type along [0 = 0] is stripped under no hypotheses, one
-    along a line's end only where that end is assumed; a decoding is
-    its own head. *)
-Example ty_head_at_refl f : ty_head_at [] (TGlue (ceq d0 d0) (TU 0) f TBool) = TU 0.
-Proof. reflexivity. Qed.
-
-Example ty_head_at_end f t :
-  ty_head_at [] (TGlue (ceq (dvar 0) d0) (TEl t) f TBool) = TGlue (ceq (dvar 0) d0) (TEl t) f TBool /\
-  ty_head_at [ceq (dvar 0) d0] (TGlue (ceq (dvar 0) d0) (TEl t) f TBool) = TEl t.
-Proof. split; reflexivity. Qed.
-
-(** Stronger hypotheses strip what weaker ones strip. *)
-Lemma ty_head_at_le psi phi A : cof_le psi phi ->
-  ty_head_at psi (ty_head_at phi A) = ty_head_at psi A.
-Proof.
-  intros Hle; induction A as [| | | | a T IHT f B _ | | |]; cbn [ty_head_at]; try reflexivity.
-  destruct (decide phi a) eqn:Ha; [| reflexivity].
-  rewrite IHT, (decide_complete _ _ (entails_le _ _ _ (decide_sound _ _ Ha) Hle)); reflexivity.
-Qed.
-
-(** * Equality at every substitution of dimensions *)
-
-Definition csv (phi : list cof) (Gamma : list ty) (A A' : ty) : Prop :=
-  forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta A) (ty_dsubst zeta A').
-
-Lemma csv_sym phi Gamma A A' : csv phi Gamma A A' -> csv phi Gamma A' A.
-Proof. intros H zeta; exact (csem_ty_sym _ _ _ _ (H zeta)). Qed.
-
-Lemma csv_trans phi Gamma A A' A'' : csv phi Gamma A A' -> csv phi Gamma A' A'' -> csv phi Gamma A A''.
-Proof. intros H H' zeta; exact (csem_ty_trans _ _ _ _ _ (H zeta) (H' zeta)). Qed.
-
-Lemma csv_wf_l phi Gamma A A' : csv phi Gamma A A' -> csv phi Gamma A A.
-Proof. intros H zeta; exact (csem_ty_wf_l _ _ _ _ (H zeta)). Qed.
-
-Lemma csv_wf_r phi Gamma A A' : csv phi Gamma A A' -> csv phi Gamma A' A'.
-Proof. intros H zeta; exact (csem_ty_wf_r _ _ _ _ (H zeta)). Qed.
-
-Lemma csv_le psi phi Gamma A A' : cof_le psi phi -> csv phi Gamma A A' -> csv psi Gamma A A'.
-Proof. intros Hle H zeta; exact (csem_ty_le _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (H zeta)). Qed.
-
-(** A valid Glue type whose cofibration [φ] entails is its [T]. *)
-Lemma csv_glue_face phi Gamma a T f B : csv phi Gamma (TGlue a T f B) (TGlue a T f B) ->
-  entails phi a -> csv phi Gamma (TGlue a T f B) T.
-Proof.
-  intros H Ha zeta; specialize (H zeta); cbn [ty_dsubst] in H |- *.
-  exact (csem_ty_glue_face _ _ _ _ _ _ H (entails_subst _ _ Ha zeta)).
-Qed.
-
-(** A valid type is its head. *)
-Lemma csv_head phi Gamma A : csv phi Gamma A A -> csv phi Gamma A (ty_head_at phi A).
-Proof.
-  induction A as [| | | | a T IHT f B _ | | |]; cbn [ty_head_at]; try exact (fun H => H).
-  intros H; destruct (decide phi a) eqn:Ha; [| exact H].
-  pose proof (csv_glue_face _ _ _ _ _ _ H (decide_sound _ _ Ha)) as HF.
-  exact (csv_trans _ _ _ _ _ HF (IHT (csv_wf_r _ _ _ _ HF))).
-Qed.
 
 (** * The validity of a pair *)
 

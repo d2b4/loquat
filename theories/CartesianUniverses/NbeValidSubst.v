@@ -1,14 +1,12 @@
-(** Semantic substitutions for C4's completeness model, and validity
-    at every substitution of dimensions ([ckv], NbeKanValid.v) under
-    them, for the Kan predicate at every valid line (C4's Norm, part
-    (n3d8g7b3), docs/plans/c4-norm.md). A substitution [σ] from [Γ] to
-    [Δ] is semantic when it takes substitutions related at [Γ] to
-    substitutions related at [Δ]; the semantic judgments of types and
-    terms are closed under it by composition of substitutions, at the
-    level the judgment chose, without evaluating a substituted term. A
-    pair valid at every substitution of dimensions stays so under a
-    substitution semantic at every substitution of dimensions: the
-    instance at one term, weakening, and context conversion. A
+(** Validity at every substitution of dimensions ([ckv],
+    NbeKanValid.v) under semantic substitutions (NbeCsemSubst.v) in
+    C4's completeness model, for the Kan predicate at every valid line
+    (C4's Norm, part (n3d8g7b3), docs/plans/c4-norm.md). A substitution
+    [σ] from [Γ] to [Δ] is semantic when it takes substitutions related
+    at [Γ] to substitutions related at [Δ]. A pair valid at every
+    substitution of dimensions stays so under a substitution semantic at
+    every substitution of dimensions: the instance at one term,
+    weakening, and context conversion. A
     substitution of terms leaves cofibrations alone, so it commutes with
     the right side's head ([ty_head_at]); a decoding stays a decoding,
     so the clauses against a decoding take the substitution in each
@@ -33,139 +31,16 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeKanValidDsubst,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.Stability,
-    CartesianInterval.Syntax, Stdlib.
+    CartesianUniverses.NbeCsemSubst, CartesianUniverses.ComGlueLaws,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Stability.
-From Loquat.CartesianInterval Require Syntax InstanceLaws.
-From Loquat.CartesianUniverses Require Export NbeKanValidDsubst.
-From Loquat.CartesianUniverses Require Import NbeSemMotive ComGlueLaws ContextLaws SubstLaws SyntaxLaws.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Export NbeKanValidDsubst NbeCsemSubst.
+From Loquat.CartesianUniverses Require Import ComGlueLaws.
 Import ListNotations.
-
-(** * Semantic substitutions *)
-
-(** [σ] takes substitutions related at [Γ] to substitutions related at
-    [Δ], at each stage that satisfies [φ]. *)
-Definition csem_subst (phi : list cof) (Gamma : list ty) (sigma : nat -> tm) (Delta : list ty) : Prop :=
-  csem_ctx phi Gamma /\
-  forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
-    csub_per Gamma delta tau rho tau' rho' ->
-    csub_per Delta delta (fun k => tm_subst tau (sigma k)) rho (fun k => tm_subst tau' (sigma k)) rho'.
-
-(** Related substitutions along pointwise equal substitutions. *)
-Lemma csub_per_sext Gamma delta tau1 tau2 rho tau1' tau2' rho' :
-  (forall n, tau1 n = tau2 n) -> (forall n, tau1' n = tau2' n) ->
-  csub_per Gamma delta tau1 rho tau1' rho' -> csub_per Gamma delta tau2 rho tau2' rho'.
-Proof.
-  revert tau1 tau2 tau1' tau2'; induction Gamma as [| A Gamma IH];
-    intros tau1 tau2 tau1' tau2' E E' H; [exact I |].
-  destruct H as (H1 & H2); split.
-  - apply (IH (stl tau1) _ (stl tau1')); [intros n; apply E | intros n; apply E' | exact H1].
-  - simpl; rewrite <- (ty_subst_ext A (stl tau1) (stl tau2)), <- E, <- E'; [exact H2 |].
-    intros n; apply E.
-Qed.
-
-Lemma csem_subst_sext phi Gamma sigma sigma' Delta : (forall n, sigma n = sigma' n) ->
-  csem_subst phi Gamma sigma Delta -> csem_subst phi Gamma sigma' Delta.
-Proof.
-  intros E (HG & H); split; [exact HG |]; intros delta tau rho tau' rho' Hs G G' S.
-  refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ (H _ _ _ _ _ Hs G G' S)); intros n; now rewrite E.
-Qed.
-
-(** The semantic judgments of types under a semantic substitution. *)
-Lemma csem_ty_subst phi Gamma sigma Delta A B :
-  csem_subst phi Gamma sigma Delta -> csem_ty_eq phi Delta A B ->
-  csem_ty_eq phi Gamma (ty_subst sigma A) (ty_subst sigma B).
-Proof.
-  intros (HG & Hs) (_ & l & H); split; [exact HG |]; exists l.
-  intros delta tau rho tau' rho' Hd G G' E; rewrite !ty_subst_comp.
-  exact (H _ _ _ _ _ Hd G G' (Hs _ _ _ _ _ Hd G G' E)).
-Qed.
-
-(** The semantic judgments of terms under a semantic substitution. *)
-Lemma csem_tm_subst phi Gamma sigma Delta t u A :
-  csem_subst phi Gamma sigma Delta -> csem_tm_eq phi Delta t u A ->
-  csem_tm_eq phi Gamma (tm_subst sigma t) (tm_subst sigma u) (ty_subst sigma A).
-Proof.
-  intros S (HA & H); split; [exact (csem_ty_subst _ _ _ _ _ _ S HA) |].
-  destruct S as (_ & Hs); intros delta tau rho tau' rho' Hd G G' E; rewrite ty_subst_comp, !tm_subst_comp.
-  exact (H _ _ _ _ _ Hd G G' (Hs _ _ _ _ _ Hd G G' E)).
-Qed.
-
-(** A semantic substitution under hypotheses is one under any that
-    entail them. *)
-Lemma csem_subst_le psi phi Gamma sigma Delta : cof_le psi phi ->
-  csem_subst phi Gamma sigma Delta -> csem_subst psi Gamma sigma Delta.
-Proof.
-  intros Hle (HG & H); split; [exact (csem_ctx_le _ _ _ Hle HG) |].
-  intros delta tau rho tau' rho' Hs; exact (H _ _ _ _ _ (InstanceLaws.sat_cof_le _ _ _ Hle Hs)).
-Qed.
-
-(** The lifted substitution, at a domain valid after substitution. *)
-Lemma csem_subst_up phi Gamma sigma Delta A :
-  csem_subst phi Gamma sigma Delta -> csem_wf_ty phi Gamma (ty_subst sigma A) ->
-  csem_subst phi (ty_subst sigma A :: Gamma) (up sigma) (A :: Delta).
-Proof.
-  intros (HG & H) HA; split; [exact (csem_ctx_cons _ _ _ HG HA) |].
-  intros delta tau rho tau' rho' Hs G G' (E1 & E2); split.
-  - refine (csub_per_sext _ _ _ _ _ _ _ _ _ _ (H _ _ _ _ _ Hs G G' E1));
-      intros n; unfold stl, up, scons; rewrite tm_subst_ren; reflexivity.
-  - cbn [stl up scons]; rewrite (ty_subst_ext A _ (fun n => tm_subst (stl tau) (sigma n)))
-      by (intros n; unfold stl, up, scons; rewrite tm_subst_ren; reflexivity).
-    rewrite <- ty_subst_comp; exact E2.
-Qed.
-
-(** * At every substitution of dimensions *)
-
-Definition csem_subst_dc (phi : list cof) (Gamma : list ty) (sigma : nat -> tm) (Delta : list ty) : Prop :=
-  forall zeta, csem_subst (map (csubst zeta) phi) (dctx zeta Gamma) (fun k => tm_dsubst zeta (sigma k))
-    (dctx zeta Delta).
-
-Lemma csem_ty_subst_dc phi Gamma sigma Delta A A' : csem_subst_dc phi Gamma sigma Delta ->
-  (forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Delta) (ty_dsubst zeta A) (ty_dsubst zeta A')) ->
-  forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Gamma)
-    (ty_dsubst zeta (ty_subst sigma A)) (ty_dsubst zeta (ty_subst sigma A')).
-Proof. intros S H zeta; rewrite !ty_dsubst_subst; exact (csem_ty_subst _ _ _ _ _ _ (S zeta) (H zeta)). Qed.
-
-Lemma csem_tm_subst_dc phi Gamma sigma Delta t u A : csem_subst_dc phi Gamma sigma Delta ->
-  (forall zeta, csem_tm_eq (map (csubst zeta) phi) (dctx zeta Delta) (tm_dsubst zeta t) (tm_dsubst zeta u)
-    (ty_dsubst zeta A)) ->
-  forall zeta, csem_tm_eq (map (csubst zeta) phi) (dctx zeta Gamma)
-    (tm_dsubst zeta (tm_subst sigma t)) (tm_dsubst zeta (tm_subst sigma u)) (ty_dsubst zeta (ty_subst sigma A)).
-Proof.
-  intros S H zeta; rewrite !tm_dsubst_subst, ty_dsubst_subst; exact (csem_tm_subst _ _ _ _ _ _ _ (S zeta) (H zeta)).
-Qed.
-
-Lemma csem_subst_dc_le psi phi Gamma sigma Delta : cof_le psi phi ->
-  csem_subst_dc phi Gamma sigma Delta -> csem_subst_dc psi Gamma sigma Delta.
-Proof. intros Hle S zeta; exact (csem_subst_le _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (S zeta)). Qed.
-
-Lemma csem_subst_dc_up phi Gamma sigma Delta A : csem_subst_dc phi Gamma sigma Delta ->
-  (forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta (ty_subst sigma A))) ->
-  csem_subst_dc phi (ty_subst sigma A :: Gamma) (up sigma) (A :: Delta).
-Proof.
-  intros S HA zeta; simpl; specialize (HA zeta); rewrite ty_dsubst_subst in HA |- *.
-  refine (csem_subst_sext _ _ _ _ _ _ (csem_subst_up _ _ _ _ _ (S zeta) HA)).
-  intros [| n]; [reflexivity |]; symmetry; apply tm_dsubst_ren.
-Qed.
-
-Lemma csem_subst_dc_dlift phi Gamma sigma Delta : csem_subst_dc phi Gamma sigma Delta ->
-  csem_subst_dc (cshift_ctx phi) (dshift_ctx Gamma) (dlift sigma) (dshift_ctx Delta).
-Proof.
-  intros S zeta; set (z := fun n => dsubst zeta (dshift n)).
-  assert (Ec : map (csubst zeta) (cshift_ctx phi) = map (csubst z) phi).
-  { unfold cshift_ctx, cshift; rewrite map_map; apply map_ext; intros a; apply Syntax.csubst_comp. }
-  rewrite Ec, <- (dctx_dshift Gamma), <- (dctx_dshift Delta), (dctx_comp dshift zeta Gamma),
-    (dctx_comp dshift zeta Delta).
-  refine (csem_subst_sext _ _ _ _ _ _ (S z)); intros n; unfold dlift, tm_dshift.
-  symmetry; apply tm_dsubst_comp.
-Qed.
 
 (** * Validity under a semantic substitution *)
 

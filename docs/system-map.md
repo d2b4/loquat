@@ -746,19 +746,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `NbeKanValid.v` (271 lines, since `f961ebe`) and `NbeValidSubst.v`
-  (262 lines, since `2fe18d3`) in C4 are over the guideline of 250
-  (`docs/standards/`); `scripts/check_standards.py` warns on both. Each
-  splits by subject: `NbeKanValid.v`'s sections "The head under
-  hypotheses" and "Equality at every substitution of dimensions"
-  (`ty_head_at`, `csv` and their laws) are about the head and `csv`, not
-  about the validity of a pair `ckv`; `NbeValidSubst.v`'s sections
-  "Semantic substitutions" and "At every substitution of dimensions"
-  (`csem_subst`, `csem_subst_dc` and their laws) are about semantic
-  substitutions, not about validity under them. Fixing it keeps both
-  within the guideline before C4's later Norm parts add to the files
-  that import them. What builds on it: `NbeKanValidDsubst.v`,
-  `NbeKanLineGlue.v`, `NbeKanLineGlueOff.v`, `NbeKanLineGlueAll.v` and
-  `NbeValidSubst.v`. Fix: move those sections of each into a file of
-  its own, which the old file exports, and give each new file a header
-  and a ledger row.
+None open.
