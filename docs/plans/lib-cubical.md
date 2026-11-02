@@ -99,3 +99,12 @@ batch that lands its last part.
   unifiers; the rows restate the headline theorems and prove them by
   the library's, and keep `in_ctx_wf`, which inverts their `wf_ctx`.
   (s2b) to (s4) are left.
+- 2026-11-02: (s2b) split into (s2b1) `KanSystems.v`, (s2b2)
+  `KanTyping.v`, (s2b3) `FillTyping.v` and `ComPathTyping.v`, (s2b4)
+  `ComPiSigmaTyping.v`, each over C1b, or C1c, to C4. (s2b1) landed with
+  `LibCubical/KanSystems.v`, by the same technique, its section over
+  C1a's dimensions, cofibrations and entailment, with the rules of
+  entailment it uses as hypotheses, and over the row's path types, path
+  application, systems and judgments; C1b imports `LibCubical` from
+  this part. Each row keeps its `hyp` tactic, and C1c to C4 their
+  `tm_eq_cof_le`, which other files use. (s2b2) to (s4) are left.

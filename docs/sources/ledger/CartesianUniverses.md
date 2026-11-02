@@ -41,7 +41,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
 | `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` and `IdentityEquiv.v` |
 | `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
-| `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianUniverses/KanTyping.v` | written | C3's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `CartesianUniverses/FillTyping.v` | written | C3's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442 and 444) |
 | `CartesianUniverses/TypingInversion.v` | written | C3's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |

@@ -34,7 +34,7 @@ published version). No code is adapted.
 | `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7) |
-| `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
