@@ -1289,6 +1289,11 @@ Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_cof_le.
 Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianGlue_Plain.Stability.judg_ren.
 
+From Loquat.CartesianGlue_Plain Require Substitution Functionality.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianGlue_Plain.Functionality.judg_subst_eq.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

@@ -176,11 +176,10 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-10-31: lifting plainness in C2 by variant (a′), after the
-  experiment's verdict (`docs/experiments/lifting-plainness.md`):
-  untested are soundness of (a′)'s readback on C2-Plain (an `NfOf.v`
-  relating terms to normal forms with systems of types, and the
-  decision over them) and then the clause of `com` at Glue types; a
-  failure of either sends the question to option (d). Not planned;
-  C3's Dec is present for plain terms meanwhile (decisions.md,
-  2026-10-31).
+- 2026-11-01: the experiment "Soundness of (a′) on C2-Plain", the
+  first step of lifting plainness in C2 by variant (a′) after the
+  verdict of `docs/experiments/lifting-plainness.md`; part (q1) landed,
+  (q2) to (q6) left: plan in
+  [`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md).
+  The clause of `com` at Glue types, the other untested half, waits on
+  its outcome.

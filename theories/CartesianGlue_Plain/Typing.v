@@ -24,7 +24,10 @@
       [f[h/x]].
     - The congruence of [unglue] asks that the Glue type be a type,
       which C2's presupposes, so that the open terms of the two
-      equivalences are judged in contexts that are well formed.
+      equivalences are judged in contexts that are well formed; and
+      so does [T_unglue], as C2's asks that its equivalence be typed,
+      so that functionality of substitution (Functionality.v) needs
+      no presupposition (decisions.md, 2026-11-01).
     The other departures of C2's rules are kept.
 
     System: CartesianGlue_Plain. Layer: specification.
@@ -74,6 +77,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     tm_eq (a :: phi) Gamma (tm_subst1 t f) u B ->
     has_ty phi Gamma (glue a t u) (TGlue a T (qeqv f g) B)
 | T_unglue phi Gamma a T f g B h :
+    wf_ty phi Gamma (TGlue a T (qeqv f g) B) ->
     has_ty phi Gamma h (TGlue a T (qeqv f g) B) ->
     has_ty phi Gamma (unglue a (qeqv f g) h) B
 | T_abort phi Gamma A :

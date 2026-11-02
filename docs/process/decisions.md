@@ -17,6 +17,41 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C2-Plain's `T_unglue`. Functionality of substitution
+  needs, at `unglue`, the open terms of its equivalence equal at two
+  substitutions, which only the Glue type's formation types, and
+  `T_unglue` asked only the typing of its argument; presupposition,
+  which would give the formation, itself needs functionality at `if`.
+  Options: (a) `T_unglue` takes the Glue type's formation as a
+  premise, as C2's takes its equivalence's typing, admissible once
+  presupposition holds; (b) keep the rule and prove functionality and
+  presupposition in one induction, functionality stated for equations
+  too. Chosen: (a), one premise against an induction over every rule
+  of equality; the completeness proof needed one intro pattern
+  changed. Reversing costs (b)'s induction and the premise's uses; it
+  stops being cheap once (q3) to (q6) of the experiment below read the
+  premise. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the next work after C4's Norm, Dec and Cons were
+  blocked on the owner (entry below) with D4's and D5's Cons. Options:
+  (a) the experiment "Soundness of (a′) on C2-Plain", the first step
+  that the verdict of "Lifting plainness from C2's Dec" names for
+  lifting plainness in C2, the open part of C2's Dec, the first
+  unfinished row of section 7; (b) part (s1) of the shared cubical
+  library, which ranks as the ladder's deduplication (entry of
+  2026-10-22) and so only when no higher item can be started; (c) the
+  cells of the variant rows C2-Plain and C4-SNe that are not part of
+  their experiments, long work no decision waits on (rule 2). Chosen:
+  (a), as an experiment of six batches (rule 1), since its outcome
+  selects how C2's Dec goes on, by (a′) or by option (d), and (b)
+  ranks below it; it decides the open question that the decision of
+  2026-10-31 on C3's Dec left in the backlog as option (b). Reversing
+  costs only the order of batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-01: open, for the owner (rule 4 of `selecting-work.md`'s
   "Evidence first, and decide what can be undone"): C4's Glue codes on
   their cofibration. Found planning C4's Norm part (n3d8g7c4), the

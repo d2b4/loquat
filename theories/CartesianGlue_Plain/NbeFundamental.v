@@ -72,7 +72,7 @@ Proof.
     exact (csem_glue _ _ _ _ _ _ _ _ _ _ _ _ (proj1 HW) (proj1 HT) (proj1 HB) Hf
              (entails_head _ _) (entails_head _ _) (proj1 Ht) (proj1 Hu) (proj1 Hfu)).
   - (* T_unglue *)
-    intros phi Gamma a T f g B h _ Hh.
+    intros phi Gamma a T f g B h _ _ _ Hh.
     destruct (cv_glue_parts _ _ _ _ _ _ _ (proj2 (proj2 Hh))) as (HT & HB & Hf).
     apply cv_typing_intro; [| exact HB | intros * E; discriminate E].
     exact (csem_unglue _ _ _ _ _ _ _ _ _ _ _ _ (entails_head _ _) (entails_head _ _) (proj1 HB) Hf
