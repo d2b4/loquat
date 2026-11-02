@@ -15,65 +15,66 @@
     coercion of [a] to [r]. At [r'] it is [a] itself, so the body has
     the codomain at [a].
 
+    The proofs are LibCubical.ComPiSigmaTyping's, taken at this row's
+    judgments.
+
     System: CartesianPiSigma. Layer: syntactic metatheory.
     Dependencies: CartesianPiSigma.FillTyping, CartesianPiSigma.Injectivity,
-    CartesianPiSigma.Functionality, Stdlib.
+    CartesianPiSigma.Functionality, LibCubical.ComPiSigmaTyping,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export FillTyping.
 From Loquat.CartesianPiSigma Require Import Injectivity Functionality.
+From Loquat.LibCubical Require ComPiSigmaTyping.
 Import ListNotations.
 
-(** * Σ types *)
+(** Two laws of this row's syntax, which the library takes. *)
 
 Lemma ty_dsubst1_subst1 s u C :
   ty_dsubst1 s (ty_subst1 u C) = ty_subst1 (tm_dsubst1 s u) (ty_dsubst1 s C).
 Proof. apply ty_dsubst_subst1. Qed.
 
+Lemma ty_subst_scons_shift u B :
+  ty_subst (scons u (fun n => var (S n))) B = ty_subst1 u (ty_ren (up_ren S) B).
+Proof. unfold ty_subst1; rewrite ty_subst_ren; apply ty_subst_ext; now intros [|n]. Qed.
+
+(** The theorems below are proved by LibCubical.ComPiSigmaTyping's,
+    taken at C1a's and this row's syntax, judgments, definitions and
+    rules: [gen x] applies the library's [x] to them. *)
+
+Local Notation gen x := (x dim cof ceq cbot cshift cshift_ctx entails cof_le
+  ty tm ty_dsubst1 tm_dsubst1 ty_dshift dshift_ctx up_ren ty_ren tm_ren
+  ty_subst scons ty_subst1 TPi TSigma var lam app pair fst snd abort com fill
+  coe com_sigma com_pi in_ctx ren_ok wf_ctx wf_ty has_ty ty_eq tm_eq kan_ok
+  (fun _ _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ => eq_refl)
+  (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
+  (fun _ _ _ _ _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ => eq_refl)
+  (fun _ _ _ _ _ _ _ _ => eq_refl)
+  Entailment.E_refl cof_le_tl ty_dsubst1_subst1
+  (fun xi r t => tm_dsubst_ren t (dscons r dvar) xi) ty_ren_dsubst1
+  ty_subst_scons_shift ty_subst1_var0_shift fill_dsubst1
+  in_here C_cons T_var T_lam T_app T_pair T_fst T_snd T_conv TE_refl TE_trans
+  Typing.E_refl E_sym E_trans E_conv E_app E_fst E_snd E_com_refl
+  wf_pi_inv wf_sigma_inv wf_ctx_dshift wf_ctx_cof_weaken wf_ty_cof_cons
+  has_ty_cof_weaken wf_ty_dsubst1 has_ty_dsubst1 wf_ty_weaken has_ty_weaken
+  ren_ok_shift ren_ok_up wf_ty_ren tm_eq_ren wf_ty_subst1 ty_eq_subst1_arg
+  tm_eq_cof_le has_ty_kan has_ty_fill fill_tube fill_base kan_ok_coe
+  has_ty_coe).
+
+(** * Σ types *)
+
 Lemma kan_ok_sigma_fst phi Gamma A B r r' a t b :
   kan_ok phi Gamma (TSigma A B) r r' a t b -> kan_ok phi Gamma A r r' a (fst t) (fst b).
-Proof.
-  intros (HS & Ht & Hb & Htb); apply wf_sigma_inv in HS as [HA HB].
-  unfold ty_dsubst1 in *; cbn [ty_dsubst] in Hb, Htb.
-  repeat split; [exact HA | eapply T_fst, Ht | eapply T_fst, Hb | eapply E_fst, Htb].
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.kan_ok_sigma_fst). Qed.
 
 Theorem kan_ok_sigma_snd phi Gamma A B r r' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
   kan_ok phi Gamma (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b).
-Proof.
-  intros HG H; pose proof (kan_ok_sigma_fst _ _ _ _ _ _ _ _ _ H) as H1.
-  pose proof (has_ty_fill _ _ _ _ _ _ _ _ H1) as HF.
-  pose proof (fill_tube _ _ _ _ _ _ _ _ H1) as HFt.
-  pose proof (fill_base _ _ _ _ _ _ _ _ H1) as HFb.
-  set (F := fill A r a (fst t) (fst b)) in *.
-  pose proof (wf_ctx_dshift _ _ HG) as HG'.
-  destruct H as (HS & Ht & Hb & Htb); pose proof (wf_ty_dsubst1 _ _ _ r HS) as HSr.
-  apply wf_sigma_inv in HS as [HA HB].
-  unfold ty_dsubst1 in HSr, Hb, Htb |- *; cbn [ty_dsubst] in HSr, Hb, Htb.
-  apply wf_sigma_inv in HSr as [HAr HBr].
-  unfold kan_ok, ty_dsubst1; rewrite ty_dsubst_subst1.
-  fold (tm_dsubst1 r F); unfold ty_dsubst1 in HFb.
-  repeat split.
-  - exact (wf_ty_subst1 _ _ _ _ _ HG' HB HF).
-  - (* On [α] the filler is [fst t]. *)
-    eapply T_conv; [eapply T_snd, Ht |].
-    apply ty_eq_subst1_arg with A;
-      [now apply wf_ctx_cof_weaken | now apply wf_ty_cof_cons | eapply T_fst, Ht
-      | now apply E_sym].
-  - (* At [r] the filler is [fst b]. *)
-    eapply T_conv; [eapply T_snd, Hb |].
-    apply ty_eq_subst1_arg with (ty_dsubst (dscons r dvar) A);
-      [exact HG | exact HBr | eapply T_fst, Hb | now apply E_sym].
-  - eapply E_conv; [eapply E_snd, Htb |].
-    apply ty_eq_subst1_arg with (ty_dsubst (dscons r dvar) A);
-      [now apply wf_ctx_cof_weaken | now apply wf_ty_cof_cons | |].
-    + exact (has_ty_dsubst1 (a :: phi) _ _ _ r (T_fst _ _ _ _ _ Ht)).
-    + eapply E_trans; [eapply E_fst, Htb |].
-      apply E_sym; apply (tm_eq_cof_le _ _ _ _ _ _ HFb), cof_le_tl.
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.kan_ok_sigma_snd). Qed.
 
 (** At [r'] the filler is the first component, so the second
     component has the type of the left side's second projection. *)
@@ -84,43 +85,20 @@ Theorem com_sigma_parts phi Gamma A B r r' a t b :
   has_ty phi Gamma (com A r r' a (fst t) (fst b)) (ty_dsubst1 r' A) /\
   has_ty phi Gamma (com (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b))
     (ty_subst1 (com A r r' a (fst t) (fst b)) (ty_dsubst1 r' B)).
-Proof.
-  intros HG H.
-  pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_sigma_fst _ _ _ _ _ _ _ _ _ H)) as H1.
-  pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_sigma_snd _ _ _ _ _ _ _ _ _ HG H)) as H2.
-  rewrite ty_dsubst1_subst1, fill_dsubst1 in H2.
-  destruct H as (HS & _); pose proof (wf_ty_dsubst1 _ _ _ r' HS) as HSr.
-  unfold ty_dsubst1 in HSr; cbn [ty_dsubst] in HSr; apply wf_sigma_inv in HSr.
-  tauto.
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.com_sigma_parts). Qed.
 
 Theorem has_ty_com_sigma phi Gamma A B r r' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
   has_ty phi Gamma (com_sigma A B r r' a t b) (ty_dsubst1 r' (TSigma A B)).
-Proof.
-  intros HG H; destruct (com_sigma_parts _ _ _ _ _ _ _ _ _ HG H) as (HAr & HBr & H1 & H2).
-  unfold ty_dsubst1 in *; cbn [ty_dsubst]; unfold com_sigma; now apply T_pair.
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.has_ty_com_sigma). Qed.
 
 (** * Π types *)
-
-Lemma ty_subst_scons_shift u B :
-  ty_subst (scons u (fun n => var (S n))) B = ty_subst1 u (ty_ren (up_ren S) B).
-Proof. unfold ty_subst1; rewrite ty_subst_ren; apply ty_subst_ext; now intros [|n]. Qed.
 
 (** The argument [a] under [λa], coerced from [r'] along the domain. *)
 Lemma kan_ok_pi_arg phi Gamma A B r r' r'' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
   kan_ok phi (ty_dsubst1 r' A :: Gamma) (ty_ren S A) r' r'' cbot abort (var 0).
-Proof.
-  intros HG (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  apply wf_pi_inv in HP as [HA _].
-  unfold ty_dsubst1 in HPr; cbn [ty_dsubst] in HPr; apply wf_pi_inv in HPr as [HAr _].
-  fold (ty_dsubst1 r' A) in HAr; pose proof (C_cons _ _ _ HG HAr) as HG1.
-  apply kan_ok_coe.
-  - apply wf_ty_weaken; [exact HA | exact (wf_ctx_dshift _ _ HG1)].
-  - rewrite <- ty_ren_dsubst1; apply T_var; [exact HG1 | constructor].
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.kan_ok_pi_arg). Qed.
 
 (** The [com] under [λa]: its line is [B] at the filler of the
     coercion of [a] from [r']. *)
@@ -129,35 +107,7 @@ Theorem kan_ok_pi_body phi Gamma A B r r' a t b :
   let F := fill (ty_ren S A) r' cbot abort (var 0) in
   kan_ok phi (ty_dsubst1 r' A :: Gamma) (ty_subst (scons F (fun n => var (S n))) B) r r' a
     (app (tm_ren S t) F) (app (tm_ren S b) (coe (ty_ren S A) r' r (var 0))).
-Proof.
-  intros HG H F; pose proof (kan_ok_pi_arg _ _ _ _ _ _ r' _ _ _ HG H) as HK.
-  pose proof (has_ty_fill _ _ _ _ _ _ _ _ HK) as HF; fold F in HF.
-  pose proof (has_ty_coe _ _ _ r' r _ (proj1 HK) (proj1 (proj2 (proj2 HK)))) as HC.
-  rewrite <- ty_ren_dsubst1 in HC; rewrite ty_subst_scons_shift.
-  destruct H as (HP & Ht & Hb & Htb); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  apply wf_pi_inv in HP as [HA HB].
-  unfold ty_dsubst1 in HPr, Hb, Htb; cbn [ty_dsubst] in HPr, Hb, Htb.
-  apply wf_pi_inv in HPr as [HAr _]; fold (ty_dsubst1 r' A) in HAr.
-  pose proof (C_cons _ _ _ HG HAr) as HG1; pose proof (wf_ctx_dshift _ _ HG1) as HG1'.
-  assert (HB' : wf_ty (cshift_ctx phi) (ty_ren S A :: dshift_ctx (ty_dsubst1 r' A :: Gamma))
-                  (ty_ren (up_ren S) B)).
-  { apply (wf_ty_ren _ _ _ _ _ (ren_ok_up _ _ _ A (ren_ok_shift _ _))); [| exact HB].
-    apply C_cons; [exact HG1' | exact (proj1 HK)]. }
-  unfold kan_ok; repeat split.
-  - exact (wf_ty_subst1 _ _ _ _ _ HG1' HB' HF).
-  - eapply T_app; [| apply has_ty_cof_weaken, HF].
-    exact (has_ty_weaken _ _ _ _ _ Ht (wf_ctx_cof_weaken _ _ _ HG1')).
-  - (* At [r] the filler is the coercion of [a] to [r]. *)
-    rewrite ty_dsubst1_subst1, <- ty_ren_dsubst1; unfold F; rewrite fill_dsubst1.
-    change (com (ty_ren S A) r' r cbot abort (var 0)) with (coe (ty_ren S A) r' r (var 0)).
-    eapply T_app; [exact (has_ty_weaken _ _ _ _ _ Hb HG1) | exact HC].
-  - rewrite ty_dsubst1_subst1, <- ty_ren_dsubst1.
-    unfold tm_dsubst1 at 1; cbn [tm_dsubst]; rewrite tm_dsubst_ren.
-    fold (tm_dsubst1 r t) (tm_dsubst1 r F); unfold F; rewrite fill_dsubst1.
-    change (com (ty_ren S A) r' r cbot abort (var 0)) with (coe (ty_ren S A) r' r (var 0)).
-    eapply E_app; [| apply E_refl, has_ty_cof_weaken, HC].
-    exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_shift _ _) (wf_ctx_cof_weaken _ _ _ HG1) Htb).
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.kan_ok_pi_body). Qed.
 
 (** At [r'] the filler is [a] itself, so the body's type is the
     codomain at [a]. *)
@@ -167,21 +117,7 @@ Lemma ty_eq_pi_body phi Gamma A B r r' a t b :
     (ty_dsubst1 r' (ty_subst (scons (fill (ty_ren S A) r' cbot abort (var 0))
        (fun n => var (S n))) B))
     (ty_dsubst1 r' B).
-Proof.
-  intros HG H.
-  pose proof (has_ty_kan _ _ _ _ r' _ _ _ (kan_ok_pi_arg _ _ _ _ _ _ r' _ _ _ HG H)) as Hid.
-  pose proof (E_com_refl _ _ _ _ _ _ _ _ Hid (Entailment.E_refl _ _)) as HE.
-  rewrite <- ty_ren_dsubst1 in Hid, HE.
-  rewrite ty_subst_scons_shift, ty_dsubst1_subst1, <- ty_ren_dsubst1, fill_dsubst1.
-  destruct H as (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  unfold ty_dsubst1 in HPr; cbn [ty_dsubst] in HPr; apply wf_pi_inv in HPr as [HAr HBr].
-  fold (ty_dsubst1 r' A) (ty_dsubst1 r' B) in HAr, HBr; pose proof (C_cons _ _ _ HG HAr) as HG1.
-  eapply TE_trans;
-    [eapply ty_eq_subst1_arg with (u' := var 0); [exact HG1 | | exact Hid | exact HE] |].
-  - apply (wf_ty_ren _ _ _ _ _ (ren_ok_up _ _ _ _ (ren_ok_shift _ _))); [| exact HBr].
-    apply C_cons; [exact HG1 | exact (wf_ty_weaken _ _ _ _ HAr HG1)].
-  - rewrite ty_subst1_var0_shift; apply TE_refl, HBr.
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.ty_eq_pi_body). Qed.
 
 Theorem has_ty_pi_body phi Gamma A B r r' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
@@ -190,18 +126,9 @@ Theorem has_ty_pi_body phi Gamma A B r r' a t b :
     (com (ty_subst (scons F (fun n => var (S n))) B) r r' a
        (app (tm_ren S t) F) (app (tm_ren S b) (coe (ty_ren S A) r' r (var 0))))
     (ty_dsubst1 r' B).
-Proof.
-  intros HG H F.
-  pose proof (has_ty_kan _ _ _ _ r' _ _ _ (kan_ok_pi_body _ _ _ _ _ _ _ _ _ HG H)) as Hbody.
-  exact (T_conv _ _ _ _ _ Hbody (ty_eq_pi_body _ _ _ _ _ _ _ _ _ HG H)).
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.has_ty_pi_body). Qed.
 
 Theorem has_ty_com_pi phi Gamma A B r r' a t b :
   wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
   has_ty phi Gamma (com_pi A B r r' a t b) (ty_dsubst1 r' (TPi A B)).
-Proof.
-  intros HG H; pose proof (has_ty_pi_body _ _ _ _ _ _ _ _ _ HG H) as Hbody.
-  destruct H as (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  unfold ty_dsubst1 in HPr |- *; cbn [ty_dsubst] in HPr |- *; apply wf_pi_inv in HPr as [HAr _].
-  unfold com_pi; apply T_lam; [exact HAr | exact Hbody].
-Qed.
+Proof. apply (gen LibCubical.ComPiSigmaTyping.has_ty_com_pi). Qed.

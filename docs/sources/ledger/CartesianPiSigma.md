@@ -61,7 +61,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `ComPathTyping.v`; its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
-| `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
 | `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1b's `OpenKan.v` |

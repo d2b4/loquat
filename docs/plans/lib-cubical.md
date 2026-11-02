@@ -133,3 +133,12 @@ batch that lands its last part.
   theorems and prove them by the library's. C1b's `ComPathTyping.v`,
   an earlier form with its own proofs, is left. (s2b4), (s3) and (s4)
   are left.
+- 2026-11-02: (s2b4) landed with `LibCubical/ComPiSigmaTyping.v`, by the
+  same technique, over C1c to C4. Its section takes no dimension
+  substitution: the row's computations of `ty_dsubst1` and `tm_dsubst1`
+  through Π, Σ, application and the projections, and of renaming
+  through Π, are hypotheses proved by `eq_refl`, as are the equations of
+  `com_sigma`, `com_pi`, `coe` and `kan_ok`; `FillTyping.v`'s lemmas are
+  hypotheses. Each row keeps `ty_dsubst1_subst1` and
+  `ty_subst_scons_shift`, laws of its own syntax that the library takes
+  and other files use. (s2) is done; (s3) and (s4) are left.

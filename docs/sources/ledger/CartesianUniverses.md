@@ -47,7 +47,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/TypingInversion.v` | written | C3's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |
 | `CartesianUniverses/Functionality.v` | written | C3's `Functionality.v`, with the rules of the universes and codes; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianUniverses/ComPathTyping.v` | written | C3's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
-| `CartesianUniverses/ComPiSigmaTyping.v` | written | C3's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
+| `CartesianUniverses/ComPiSigmaTyping.v` | written | C3's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianUniverses/ComPiSigmaSteps.v` | written | C3's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianUniverses/FiberTyping.v` | written | C3's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448) |
 | `CartesianUniverses/WeakGlueTyping.v` | written | C3's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
