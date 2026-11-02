@@ -66,7 +66,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
 | `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1b's `OpenKan.v`; the proofs of its lemmas but `dctx_ins1` are `LibCubical/OpenKanPath.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445) |
-| `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v` |
+| `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v`; the proofs of its lemmas but `ocomp_com` are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
 | `CartesianPiSigma/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451), equality reflection for dimensions §2.5 (pp. 440–441); C1c's `DimConv.v` and `CtxConv.v` |
 | `CartesianPiSigma/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451) |
 | `CartesianPiSigma/OpenTypeConv.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10); C1c's `OpenConversion.v` |

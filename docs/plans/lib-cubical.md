@@ -281,3 +281,13 @@ batch that lands its last part.
   (`kan_ok_fill`, `fill_tube`, `wf_ctx_dshift`) are hypotheses at it,
   which the rows supply by applying theirs to `[]`. `OpenKanPi.v` and
   the files after it are left.
+- 2026-11-02: (s4i) landed with `LibCubical/OpenKanPi.v`, by the
+  technique of (s4a), over C1c, C2 and C3 (C1c's file keeps its
+  `ocomp_com`), its section over C1a's dimensions, cofibrations and
+  their entailment and the row's judgments and computability, with the
+  row's `ocomp_on`, `kan_comp` and coercion, its computations of
+  substitution through Π types and application, and the irrelevance of
+  `kan_ok` to the target of `com`, given by their equations; the row's
+  `ocomp_fill` is a hypothesis, so C1c's, which stays in its row,
+  serves as C2's and C3's do. `OpenTerms.v` and the files after it are
+  left.
