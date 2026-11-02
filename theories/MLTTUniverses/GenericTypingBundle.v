@@ -225,7 +225,8 @@ Class GenericTypingProperties `(ta : tag)
   wfty_prop :: WfTypeProperties ta ;
   wfty_level_prop :: WfTypeLevelProperties ;
   typ_base_prop :: TypingBaseProperties ta ;
-  typ_prop :: TypingProperties ;
+  typ_prop :: TypingProperties ta ;
+  typ_level_prop :: TypingLevelProperties ;
   convty_base_prop :: ConvTypeBaseProperties ta ;
   convty_prop :: ConvTypeProperties ta ;
   convty_level_prop :: ConvTypeLevelProperties ;
@@ -241,12 +242,39 @@ Class GenericTypingProperties `(ta : tag)
 
 (** Hints for gen_typing *)
 (* Priority 2 *)
-#[export] Hint Resolve wft_wk wft_U wft_nat wft_empty wft_prod wft_sig wft_Id | 2 : gen_typing.
-#[export] Hint Resolve ty_wk ty_var ty_lam ty_app ty_zero ty_succ ty_natElim ty_emptyElim ty_pair ty_fst ty_snd ty_refl ty_IdElim ty_cU ty_cNat ty_cEmpty ty_cProd ty_cSig ty_cId ty_cLift | 2 : gen_typing.
-#[export] Hint Resolve convty_wk convty_uni convty_nat convty_empty convty_prod convty_sig convty_Id | 2 : gen_typing.
+#[export] Hint Resolve wft_wk wft_U wft_nat wft_empty | 2 : gen_typing.
+#[export] Hint Resolve ty_wk ty_cU ty_cNat ty_cEmpty ty_cProd ty_cSig ty_cId ty_cLift | 2 : gen_typing.
+#[export] Hint Resolve convty_wk convty_uni convty_nat convty_empty | 2 : gen_typing.
 #[export] Hint Resolve convtm_wk convtm_eta convtm_zero convtm_succ convtm_eta_sig convtm_refl convtm_cU convtm_cNat convtm_cEmpty convtm_cProd convtm_cSig convtm_cId | 2 : gen_typing.
 #[export] Hint Resolve convneu_wk convneu_var convneu_app convneu_natElim convneu_emptyElim convneu_fst convneu_snd convneu_IdElim convneu_lift | 2 : gen_typing.
 #[export] Hint Resolve redty_ty_src redtm_ty_src | 2 : gen_typing.
+(* The fields that mention a term former taken by instance resolution
+   are hints under a pattern: as a hint to resolve, the conclusion
+   [Γ |- Prod A B] of wft_prod would match any application. *)
+#[export] Hint Extern 2 [ _ |- tRel _ : _ ] => simple eapply ty_var : gen_typing.
+#[export] Hint Extern 2 [ _ |- tLambda _ _ : _ ] => simple eapply ty_lam : gen_typing.
+#[export] Hint Extern 2 [ _ |- tApp _ _ : _ ] => simple eapply ty_app : gen_typing.
+#[export] Hint Extern 2 [ _ |- tZero : _ ] => simple eapply ty_zero : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSucc _ : _ ] => simple eapply ty_succ : gen_typing.
+#[export] Hint Extern 2 [ _ |- tNatElim _ _ _ _ : _ ] =>
+  simple eapply ty_natElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tEmptyElim _ _ : _ ] =>
+  simple eapply ty_emptyElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tPair _ _ _ _ : _ ] => simple eapply ty_pair : gen_typing.
+#[export] Hint Extern 2 [ _ |- tFst _ : _ ] => simple eapply ty_fst : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSnd _ : _ ] => simple eapply ty_snd : gen_typing.
+#[export] Hint Extern 2 [ _ |- tRefl _ _ : _ ] => simple eapply ty_refl : gen_typing.
+#[export] Hint Extern 2 [ _ |- tIdElim _ _ _ _ _ _ : _ ] =>
+  simple eapply ty_IdElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tProd _ _ ] => simple eapply wft_prod : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSig _ _ ] => simple eapply wft_sig : gen_typing.
+#[export] Hint Extern 2 [ _ |- tId _ _ _ ] => simple eapply wft_Id : gen_typing.
+#[export] Hint Extern 2 [ _ |- tProd _ _ ≅ tProd _ _ ] =>
+  simple eapply convty_prod : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSig _ _ ≅ tSig _ _ ] =>
+  simple eapply convty_sig : gen_typing.
+#[export] Hint Extern 2 [ _ |- tId _ _ _ ≅ tId _ _ _ ] =>
+  simple eapply convty_Id : gen_typing.
 (* Priority 4 *)
 #[export] Hint Resolve wft_el convty_el convtm_convneu | 4 : gen_typing.
 (* Priority 6 *)

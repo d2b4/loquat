@@ -112,6 +112,7 @@ Class GenericTypingProperties `(ta : tag)
   wfty_prop :: WfTypeProperties ta ;
   typ_base_prop :: TypingBaseProperties ta ;
   typ_prop :: TypingProperties ta ;
+  typ_univ_prop :: TypingUnivProperties ta ;
   typ_comp_prop :: TypingIdElimCompProperties ;
   convty_base_prop :: ConvTypeBaseProperties ta ;
   convty_univ_prop :: ConvTypeUnivProperties ta ;

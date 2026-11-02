@@ -101,21 +101,9 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_conv (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingIntProperties : TypingProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties (ta := ai) := {}.
   Proof.
     all: unfold_ai; int_to_de.
-    - now eapply (ty_var (ta := de)).
-    - now eapply (ty_lam (ta := de)).
-    - now eapply (ty_app (ta := de)).
-    - now eapply (ty_zero (ta := de)).
-    - now eapply (ty_succ (ta := de)).
-    - now eapply (ty_natElim (ta := de)).
-    - now eapply (ty_emptyElim (ta := de)).
-    - now eapply (ty_pair (ta := de)).
-    - now eapply (ty_fst (ta := de)).
-    - now eapply (ty_snd (ta := de)).
-    - now eapply (ty_refl (ta := de)).
-    - now eapply (ty_IdElim (ta := de)).
     - now eapply (ty_tt (ta := de)).
     - now eapply (ty_true (ta := de)).
     - now eapply (ty_false (ta := de)).
@@ -133,6 +121,23 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_cBool (ta := de)).
     - now eapply (ty_cSum (ta := de)).
     - now eapply (ty_cLift (ta := de)).
+  Qed.
+
+  #[export, refine] Instance TypingIntProperties : TypingProperties ai := {}.
+  Proof.
+    all: unfold_ai; int_to_de.
+    - now eapply (ty_var (ta := de)).
+    - now eapply (ty_lam (ta := de)).
+    - now eapply (ty_app (ta := de)).
+    - now eapply (ty_zero (ta := de)).
+    - now eapply (ty_succ (ta := de)).
+    - now eapply (ty_natElim (ta := de)).
+    - now eapply (ty_emptyElim (ta := de)).
+    - now eapply (ty_pair (ta := de)).
+    - now eapply (ty_fst (ta := de)).
+    - now eapply (ty_snd (ta := de)).
+    - now eapply (ty_refl (ta := de)).
+    - now eapply (ty_IdElim (ta := de)).
   Qed.
 
 End IntermediateWfTypingProperties.

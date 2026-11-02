@@ -128,6 +128,7 @@ Section Irrelevance.
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
+    `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
@@ -310,6 +311,7 @@ Section IrrelevanceLR.
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
+    `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}

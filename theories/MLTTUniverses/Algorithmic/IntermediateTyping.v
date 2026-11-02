@@ -95,7 +95,19 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_conv (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingIntProperties : TypingProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai; int_to_de.
+    - now eapply (ty_cU (ta := de)).
+    - now eapply (ty_cNat (ta := de)).
+    - now eapply (ty_cEmpty (ta := de)).
+    - now eapply (ty_cProd (ta := de)).
+    - now eapply (ty_cSig (ta := de)).
+    - now eapply (ty_cId (ta := de)).
+    - now eapply (ty_cLift (ta := de)).
+  Qed.
+
+  #[export, refine] Instance TypingIntProperties : TypingProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (ty_var (ta := de)).
@@ -110,13 +122,6 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_snd (ta := de)).
     - now eapply (ty_refl (ta := de)).
     - now eapply (ty_IdElim (ta := de)).
-    - now eapply (ty_cU (ta := de)).
-    - now eapply (ty_cNat (ta := de)).
-    - now eapply (ty_cEmpty (ta := de)).
-    - now eapply (ty_cProd (ta := de)).
-    - now eapply (ty_cSig (ta := de)).
-    - now eapply (ty_cId (ta := de)).
-    - now eapply (ty_cLift (ta := de)).
   Qed.
 
 End IntermediateWfTypingProperties.

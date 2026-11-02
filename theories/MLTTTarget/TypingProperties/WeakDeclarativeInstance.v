@@ -63,7 +63,12 @@ Module WeakDeclarativeTypingProperties.
       now apply TypeSym, RedConvTyC.
   Qed.
 
-  #[export, refine] Instance TypingDeclProperties : TypingProperties (ta := de) := {}.
+  #[export, refine] Instance TypingLevelDeclProperties : TypingLevelProperties (ta := de) := {}.
+  Proof.
+    all: intros; now econstructor.
+  Qed.
+
+  #[export, refine] Instance TypingDeclProperties : TypingProperties de := {}.
   Proof.
     all: intros; now econstructor.
   Qed.

@@ -3,9 +3,12 @@
     from LogRel-Coq that have Σ and identity types, generic over the
     terms: the typing rules of variables and of the formers,
     introductions and eliminations of Π, natural numbers, the empty
-    type, Σ and identity types. Each system's GenericTypingProperties.v
-    re-exports the class and names it for its terms, and the bundle of
-    its GenericTypingBundle.v pairs it with the base classes.
+    type, Σ and identity types. The rules that type the formers in the
+    universe are a class of their own, TypingUnivProperties, so that D3
+    and D5, whose universes are a hierarchy of codes, take the rest.
+    Each system's GenericTypingProperties.v re-exports the classes and
+    names them for its terms, and the bundle of its
+    GenericTypingBundle.v pairs them with the base classes.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -60,10 +63,6 @@ Section SigIdTypingProperties.
       [   |- Γ ] ->
       in_ctx Γ n decl ->
       [ Γ |- Rel n : decl ] ;
-    ty_prod {Γ : list term} {A B} :
-        [ Γ |- A : U] ->
-        [Γ ,, A |- B : U ] ->
-        [ Γ |- Prod A B : U ] ;
     ty_lam {Γ : list term}  {A B t} :
         [ Γ |- A ] ->
         [ Γ ,, A |- t : B ] ->
@@ -72,9 +71,6 @@ Section SigIdTypingProperties.
         [ Γ |- f : Prod A B ] ->
         [ Γ |- a : A ] ->
         [ Γ |- App f a : B[a ..] ] ;
-    ty_nat {Γ : list term} :
-        [|-Γ] ->
-        [Γ |- Nat : U] ;
     ty_zero {Γ : list term} :
         [|-Γ] ->
         [Γ |- Zero : Nat] ;
@@ -87,17 +83,10 @@ Section SigIdTypingProperties.
       [Γ |- hs : elimSuccHypTy P] ->
       [Γ |- n : Nat] ->
       [Γ |- NatElim P hz hs n : P[n..]] ;
-    ty_empty {Γ : list term} :
-        [|-Γ] ->
-        [Γ |- Empty : U] ;
     ty_emptyElim {Γ : list term} {P e : term} :
       [Γ ,, (Empty : term) |- P ] ->
       [Γ |- e : Empty] ->
       [Γ |- EmptyElim P e : P[e..]] ;
-    ty_sig {Γ : list term} {A B} :
-        [ Γ |- A : U] ->
-        [Γ ,, A |- B : U ] ->
-        [ Γ |- Sig A B : U ] ;
     ty_pair {Γ : list term} {A B a b} :
         [ Γ |- A ] ->
         [Γ ,, A |- B ] ->
@@ -110,11 +99,6 @@ Section SigIdTypingProperties.
     ty_snd {Γ : list term} {A B p} :
         [Γ |- p : Sig A B] ->
         [Γ |- Snd p : B[(Fst p)..]] ;
-    ty_Id {Γ : list term} {A x y} :
-      [Γ |- A : U] ->
-      [Γ |- x : A] ->
-      [Γ |- y : A] ->
-      [Γ |- Id A x y : U] ;
     ty_refl {Γ : list term} {A x} :
       [Γ |- A] ->
       [Γ |- x : A] ->
@@ -127,6 +111,29 @@ Section SigIdTypingProperties.
       [Γ |- y : A] ->
       [Γ |- e : Id A x y] ->
       [Γ |- IdElim A x P hr y e : P[e .: y..]];
+  }.
+
+  Class TypingUnivProperties :=
+  {
+    ty_prod {Γ : list term} {A B} :
+        [ Γ |- A : U] ->
+        [Γ ,, A |- B : U ] ->
+        [ Γ |- Prod A B : U ] ;
+    ty_nat {Γ : list term} :
+        [|-Γ] ->
+        [Γ |- Nat : U] ;
+    ty_empty {Γ : list term} :
+        [|-Γ] ->
+        [Γ |- Empty : U] ;
+    ty_sig {Γ : list term} {A B} :
+        [ Γ |- A : U] ->
+        [Γ ,, A |- B : U ] ->
+        [ Γ |- Sig A B : U ] ;
+    ty_Id {Γ : list term} {A x y} :
+      [Γ |- A : U] ->
+      [Γ |- x : A] ->
+      [Γ |- y : A] ->
+      [Γ |- Id A x y : U] ;
   }.
 
 End SigIdTypingProperties.

@@ -46,6 +46,7 @@ Module DeclarativeTypingProperties.
   #[export] Existing Instance WfTypeDeclProperties.
   #[export] Existing Instance TypingBaseDeclProperties.
   #[export] Existing Instance TypingDeclProperties.
+  #[export] Existing Instance TypingUnivDeclProperties.
   #[export] Existing Instance ConvTypeBaseDeclProperties.
   #[export] Existing Instance ConvTypeUnivDeclProperties.
   #[export] Existing Instance ConvTypeDeclProperties.

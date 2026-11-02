@@ -68,6 +68,7 @@ Section SigIdGenericDerived.
     `{!ConvTypeProperties (term := term) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
+    `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvNeuProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}.
 

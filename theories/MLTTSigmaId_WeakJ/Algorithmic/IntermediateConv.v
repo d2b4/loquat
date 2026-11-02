@@ -100,6 +100,13 @@ Module IntermediateConvProperties.
     all: unfold_bni ; intros ; gen_typing.
   Qed.
 
+  #[export, refine] Instance TypingUnivIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    TypingUnivProperties bni := {}.
+  Proof.
+    all: unfold_bni ; intros ; gen_typing.
+  Qed.
+
   #[export, refine] Instance TypingIdElimCompIntProperties
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
     TypingIdElimCompProperties (ta := bni) := {}.

@@ -75,6 +75,7 @@ Section SigIdGenericConsequences.
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
+    `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}.
 

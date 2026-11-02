@@ -77,9 +77,13 @@ Notation ConvTermProperties ta :=
     (term := term) (isPosType := isPosType) (ta := ta)).
 
 (** The properties of typing that mention term constructors are generic
-    over the terms and come from LibLogRel.SigIdTypingProperties; the
-    class is named here for this system's terms. *)
+    over the terms and come from LibLogRel.SigIdTypingProperties, those
+    at the universe in a class of their own; the classes are named here
+    for this system's terms. *)
 
 Notation TypingProperties ta :=
   (Loquat.LibLogRel.SigIdTypingProperties.TypingProperties
     (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
+Notation TypingUnivProperties ta :=
+  (Loquat.LibLogRel.SigIdTypingProperties.TypingUnivProperties
+    (term := term) (U := U) (ta := ta)).

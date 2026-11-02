@@ -120,11 +120,6 @@ Module AlgorithmicTypingTyProperties.
       + constructor.
         now eapply in_ctx_wf.
     - intros_bn.
-      + do 2 econstructor ; tea.
-        all: try constructor.
-        all: now eapply (redty_red (ta := de)), red_compl_univ_r.
-      + now do 2 econstructor.
-    - intros_bn.
       + now econstructor.
       + econstructor ; tea.
         2: econstructor.
@@ -143,9 +138,6 @@ Module AlgorithmicTypingTyProperties.
       1: now econstructor.
       now do 2 econstructor.
     - intros_bn.
-      1: now econstructor.
-      now do 2 econstructor.
-    - intros_bn.
       + do 2 econstructor ; tea.
         2: now constructor.
         now eapply (redty_red (ta := de)), red_compl_nat_r.
@@ -164,9 +156,6 @@ Module AlgorithmicTypingTyProperties.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
     - intros_bn.
-      1: econstructor.
-      gen_typing.
-    - intros_bn.
       1: econstructor ; tea.
       + econstructor ; tea.
         2: now constructor.
@@ -175,10 +164,6 @@ Module AlgorithmicTypingTyProperties.
         eapply typing_subst1.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
-    - intros_bn.
-      1: do 2 econstructor; tea ; try constructor.
-      1,2: now eapply (redty_red (ta:=de)), red_compl_univ_r.
-      gen_typing.
     - intros_bn.
       1: do 2 (econstructor; tea); now eapply ty_conv_compl.
       econstructor.
@@ -199,11 +184,6 @@ Module AlgorithmicTypingTyProperties.
       eapply TermConv; refold ; [|now symmetry].
       econstructor. eapply TermRefl.
       now eapply inf_conv_decl.
-    - intros_bn.
-      + econstructor; tea.
-        2,3: econstructor ; tea; now eapply ty_conv_compl.
-        econstructor; tea; [now eapply red_compl_univ_r|constructor].
-      + now do 2 econstructor.
     - intros * tyA tyx.
       pose proof tyA as ?%bn_alg_typing_sound.
       pose proof tyx as ?%bn_typing_sound.
@@ -222,6 +202,32 @@ Module AlgorithmicTypingTyProperties.
         all: now eapply ty_conv_compl.
       + econstructor; eapply typing_subst2; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
+  Qed.
+
+  #[export, refine] Instance TypingUnivAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    TypingUnivProperties bn := {}.
+  Proof.
+    - intros_bn.
+      + do 2 econstructor ; tea.
+        all: try constructor.
+        all: now eapply (redty_red (ta := de)), red_compl_univ_r.
+      + now do 2 econstructor.
+    - intros_bn.
+      1: now econstructor.
+      now do 2 econstructor.
+    - intros_bn.
+      1: econstructor.
+      gen_typing.
+    - intros_bn.
+      1: do 2 econstructor; tea ; try constructor.
+      1,2: now eapply (redty_red (ta:=de)), red_compl_univ_r.
+      gen_typing.
+    - intros_bn.
+      + econstructor; tea.
+        2,3: econstructor ; tea; now eapply ty_conv_compl.
+        econstructor; tea; [now eapply red_compl_univ_r|constructor].
+      + now do 2 econstructor.
   Qed.
 
 End AlgorithmicTypingTyProperties.

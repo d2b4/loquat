@@ -10,6 +10,13 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-02, in D3's and D5's `GenericTypingBundle.v`. A field of a
+  `LibLogRel` class whose conclusion names a term former found by
+  instance resolution (`ty_app`, conclusion `[Γ |- App f a : …]`) must
+  not be a `Hint Resolve` in `gen_typing`: the hint matches any
+  application, and `GenericDerivedComp.v` of both systems ran past ten
+  minutes. Register it under a pattern, `Hint Extern 2 [ _ |- tApp _ _
+  : _ ] => simple eapply ty_app`, as D2's bundle does.
 - 2026-11-02, in C2-Plain's `CheckerGlue.v` and `Checker.v`. In a
   decider ended by `Defined`, whose goal is a `sumbool` or `sumor`,
   `destruct` of a lemma's `exists` (`wf_glue_inv_any … as (f & g & -> &

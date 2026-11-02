@@ -68,6 +68,11 @@ Module WeakDeclarativeTypingProperties.
     all: intros; now econstructor.
   Qed.
 
+  #[export, refine] Instance TypingUnivDeclProperties : TypingUnivProperties de := {}.
+  Proof.
+    all: intros; now econstructor.
+  Qed.
+
   #[export, refine] Instance TypingIdElimCompDeclProperties :
     TypingIdElimCompProperties (ta := de) := {}.
   Proof.

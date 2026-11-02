@@ -8,7 +8,9 @@
     LibLogRel.ConvTypeBaseProperties and
     LibLogRel.ConvTermBaseProperties, and those of type formation and
     type conversion at Π, Σ and identity types from
-    LibLogRel.SigIdTypeProperties, which this file re-exports.
+    LibLogRel.SigIdTypeProperties, and the typing rules of the
+    formers but codes from LibLogRel.SigIdTypingProperties, which this
+    file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -21,6 +23,7 @@
     Dependencies: LibLogRel.GenericProperties,
     LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
     LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
+    LibLogRel.SigIdTypingProperties,
     MLTTTarget.GenericTyping,
     MLTTTarget.Syntax.All, Stdlib.
 
@@ -31,7 +34,8 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
-  ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties.
+  ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties
+  SigIdTypingProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor are generic over the
@@ -61,6 +65,15 @@ Notation WfTypeProperties ta :=
 Notation ConvTypeProperties ta :=
   (Loquat.LibLogRel.SigIdTypeProperties.ConvTypeProperties
     (term := term) (ta := ta)).
+(** The typing rules of variables and of the introductions and
+    eliminations of Π, natural numbers, the empty type, Σ and identity
+    types are those of the systems with one universe and come from
+    LibLogRel.SigIdTypingProperties; this file's class
+    TypingLevelProperties keeps the typing of codes. *)
+
+Notation TypingProperties ta :=
+  (Loquat.LibLogRel.SigIdTypingProperties.TypingProperties
+    (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
 Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
     (term := term) (ta := ta)).
@@ -99,60 +112,8 @@ Section GenericTyping.
       [ Γ |- tEl a ] ;
   }.
 
-  Class TypingProperties :=
+  Class TypingLevelProperties :=
   {
-    ty_var {Γ} {n decl} :
-      [   |- Γ ] ->
-      in_ctx Γ n decl ->
-      [ Γ |- tRel n : decl ] ;
-    ty_lam {Γ}  {A B t} :
-        [ Γ |- A ] ->
-        [ Γ ,, A |- t : B ] ->
-        [ Γ |- tLambda A t : tProd A B] ;
-    ty_app {Γ}  {f a A B} :
-        [ Γ |- f : tProd A B ] ->
-        [ Γ |- a : A ] ->
-        [ Γ |- tApp f a : B[a ..] ] ;
-    ty_zero {Γ} :
-        [|-Γ] ->
-        [Γ |- tZero : tNat] ;
-    ty_succ {Γ n} :
-        [Γ |- n : tNat] ->
-        [Γ |- tSucc n : tNat] ;
-    ty_natElim {Γ P hz hs n} :
-      [Γ ,, tNat |- P ] ->
-      [Γ |- hz : P[tZero..]] ->
-      [Γ |- hs : elimSuccHypTy P] ->
-      [Γ |- n : tNat] ->
-      [Γ |- tNatElim P hz hs n : P[n..]] ;
-    ty_emptyElim {Γ P e} :
-      [Γ ,,  tEmpty |- P ] ->
-      [Γ |- e : tEmpty] ->
-      [Γ |- tEmptyElim P e : P[e..]] ;
-    ty_pair {Γ} {A B a b} :
-        [ Γ |- A ] ->
-        [Γ ,, A |- B ] ->
-        [Γ |- a : A] ->
-        [Γ |- b : B[a..]] ->
-        [Γ |- tPair A B a b : tSig A B] ;
-    ty_fst {Γ A B p} :
-        [Γ |- p : tSig A B] ->
-        [Γ |- tFst p : A] ;
-    ty_snd {Γ A B p} :
-        [Γ |- p : tSig A B] ->
-        [Γ |- tSnd p : B[(tFst p)..]] ;
-    ty_refl {Γ A x} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ |- tRefl A x : tId A x x] ;
-    ty_IdElim {Γ A x P hr y e} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P] ->
-      [Γ |- hr : P[tRefl A x .: x..]] ->
-      [Γ |- y : A] ->
-      [Γ |- e : tId A x y] ->
-      [Γ |- tIdElim A x P hr y e : P[e .: y..]];
     ty_tt {Γ} :
       [|- Γ] ->
       [Γ |- tTt : tUnit] ;

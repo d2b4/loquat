@@ -104,6 +104,11 @@ Module NfTyping.
   all: try constructor.
   Qed.
 
+  #[export, refine] Instance TypingUnivNfProperties : TypingUnivProperties nf := {}.
+  Proof.
+  all: try constructor.
+  Qed.
+
   #[export, refine] Instance ConvTypeBaseNfProperties : ConvTypeBaseProperties nf := {}.
   Proof.
   + intros; split.
