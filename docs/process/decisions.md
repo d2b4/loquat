@@ -19,6 +19,32 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on what C4's Norm part (n3d8g7c3), the Kan predicate at a
+  valid Glue line ([c4-norm.md](../plans/c4-norm.md)), proves and
+  what it leaves to (n3d8g7c5). C4's `ckan_at_glue_glue_valid` and
+  `ic_kan_widened` ask the Glue types' parts equal at the predicate's
+  level `l`, which `ckv` does not record, and the plan put the case of
+  a decoding on the right off the cofibration through
+  `ckan_at_el_r`, whose premises are the predicate at the abstraction
+  of the decoding's code, a line the induction of (n3d8g7c5) reaches.
+  Options: (a) take both as hypotheses of `ckan_line_glue`, for
+  (n3d8g7c5) to give; (b) put a level into `ckv`'s clause at Glue
+  types, and the decoding case into this part with the decodings'
+  premises as hypotheses. Chosen (a): `ckan_line_glue` asks the parts
+  equal at `l` where the right side's head is a Glue type, and the
+  predicate at each stage off the cofibration where it is a decoding,
+  as `ckan_line_glue_cases` states it; the decoding on the cofibration
+  is discharged here, by `ckv_el_r`. Why: `ckan_at l` assumes the two
+  types equal at `l` along the line, so the predicate at a level the
+  types do not reach is vacuous and (n3d8g7c5) can state its induction
+  with the line's equality at `l`, from which it must read the parts';
+  (b) changes landed files (`NbeKanValid.v` and its laws) before the
+  induction that would use the level is written. Reversing it costs
+  restating `NbeKanLineGlueAll.v`'s last theorem; it stops being cheap
+  once (n3d8g7c5) lands. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c), the Kan
   predicate at every valid line ([c4-norm.md](../plans/c4-norm.md)).
   Options: one part per C3 (d3f4c) file, with the universes inside the
