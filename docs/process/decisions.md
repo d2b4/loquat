@@ -19,6 +19,20 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7a4)
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch adapting C3's
+  `NbeKanIcomContr.v` and `NbeKanIcomKan.v`; or two, one per file.
+  Chosen two: (n3d8g7a4a) the fibers over the compositions in the base
+  and the contractions, after `NbeKanIcomContr.v`; (n3d8g7a4b) `ic_kan`
+  of the widened tube, after `NbeKanIcomKan.v`. Why: C4's `fiber_ok`
+  (`NbeKanFiber.v`) also asks a fiber's parts at renamings after later
+  stages, which C3's does not, so the second file is not a restatement
+  of C3's and needs its own plan; the first is. Reversing it costs
+  nothing but merging two parts' plans; it stops being cheap once
+  (n3d8g7a4b) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C4's Norm part (n3d8g6e) and the split of (n3d8g7)
   ([c4-norm.md](../plans/c4-norm.md)). (n3d8g6e), composition at the
   universes, reads `com_u`, a Glue code whose equivalence is

@@ -18,7 +18,7 @@
     are read by [cteq_ty_ren_l] and [cper_ty_ren] and moved to equal
     environments by [cteq_eenv] and [cper_eenv], where C3 reads them by
     similar closures; the function type is built by [teq_pi] at [cper]
-    relations ([cteq_fun_refl]); and the equivalence's parts are read by
+    relations ([cteq_fun_reached]); and the equivalence's parts are read by
     [cper_sigma_fst] and [cper_sigma_snd], where C3 unfolds its clause
     at Σ. C3's file follows C2's NbeEquivContr.v (CartesianGlue),
     written for the definitions of Angiuli, Brunerie, Coquand, Harper,
@@ -70,26 +70,26 @@ Proof.
     + eapply comp_eq_trans; [apply comp_eq_shift, H1 |]; apply comp_eq_fst, comp_eq_shift_eval, G1.
 Qed.
 
-(** A function type whose types are types at every environment reached
-    is equal to itself. *)
-Lemma cteq_fun_refl l T B E D : cereg E ->
-  (forall E1 D1, kreach E E D E1 E1 D1 -> cteq l T E1 D1 T E1 D1) ->
-  (forall E1 D1, kreach E E D E1 E1 D1 -> cteq l B E1 D1 B E1 D1) ->
-  cteq l (TPi T (ty_ren S B)) E D (TPi T (ty_ren S B)) E D.
+(** Two function types whose types are equal at every pair reached are
+    equal. *)
+Lemma cteq_fun_reached l T B T' B' E E' D : cereg E -> cereg E' ->
+  (forall E1 E1' D1, kreach E E' D E1 E1' D1 -> cteq l T E1 D1 T' E1' D1) ->
+  (forall E1 E1' D1, kreach E E' D E1 E1' D1 -> cteq l B E1 D1 B' E1' D1) ->
+  cteq l (TPi T (ty_ren S B)) E D (TPi T' (ty_ren S B')) E' D.
 Proof.
-  intros G HT HB.
-  assert (GK : forall xi sigma, cereg (cenv_ren xi (cenv_shift sigma E)))
-    by (intros; apply cereg_ren, cereg_shift, G).
+  intros G G' HT HB.
+  assert (GK : forall xi sigma E0, cereg E0 -> cereg (cenv_ren xi (cenv_shift sigma E0)))
+    by (intros; apply cereg_ren, cereg_shift; assumption).
   eexists; eapply teq_pi with
     (RA := fun xi sigma => cper T (cenv_ren xi (cenv_shift sigma E)) (dcomp sigma D))
     (RB := fun xi sigma b b' => cper (ty_ren S B) (ccons b (cenv_ren xi (cenv_shift sigma E))) (dcomp sigma D)).
-  - intros xi sigma; exact (cteq_cper _ _ _ _ _ _ _ (GK xi sigma) (GK xi sigma) (HT _ _ (kreach_ren1 _ _ _ _ _))).
+  - intros xi sigma; exact (cteq_cper _ _ _ _ _ _ _ (GK _ _ _ G) (GK _ _ _ G') (HT _ _ _ (kreach_ren1 _ _ _ _ _))).
   - intros xi sigma b b' Hb; destruct (cper_reg _ _ _ _ _ Hb) as (Rb & Rb').
-    assert (GB : cereg (ccons b (cenv_ren xi (cenv_shift sigma E)))) by (apply cereg_ccons; [exact Rb | apply GK]).
-    assert (GB' : cereg (ccons b' (cenv_ren xi (cenv_shift sigma E)))) by (apply cereg_ccons; [exact Rb' | apply GK]).
+    assert (GB : cereg (ccons b (cenv_ren xi (cenv_shift sigma E)))) by (apply cereg_ccons; [exact Rb | apply GK, G]).
+    assert (GB' : cereg (ccons b' (cenv_ren xi (cenv_shift sigma E')))) by (apply cereg_ccons; [exact Rb' | apply GK, G']).
     apply cteq_cper; [exact GB | exact GB' |].
-    apply (cteq_ty_ren_l _ _ _ _ _ _ _ _ GB GB'), (cteq_ty_ren_r _ _ _ _ _ _ _ _ (GK xi sigma) GB').
-    exact (HB _ _ (kreach_ren1 _ _ _ _ _)).
+    apply (cteq_ty_ren_l _ _ _ _ _ _ _ _ GB GB'), (cteq_ty_ren_r _ _ _ _ _ _ _ _ (GK _ _ _ G) GB').
+    exact (HB _ _ _ (kreach_ren1 _ _ _ _ _)).
   - apply releq_refl.
 Qed.
 
@@ -108,8 +108,9 @@ Lemma kreach_fun_refl l T B E D : cereg E ->
   (forall E1 D1, kreach E E D E1 E1 D1 -> cteq l B E1 D1 B E1 D1) ->
   forall E1 D1, kreach E E D E1 E1 D1 -> cteq l (TPi T (ty_ren S B)) E1 D1 (TPi T (ty_ren S B)) E1 D1.
 Proof.
-  intros G HT HB E1 D1 K; apply cteq_fun_refl; [exact (proj1 (kreach_reg _ _ _ _ _ _ G G K)) | |];
-    intros E2 D2 K2; [apply HT | apply HB]; exact (kreach_trans _ _ _ _ _ _ _ _ _ K K2).
+  intros G HT HB E1 D1 K; pose proof (proj1 (kreach_reg _ _ _ _ _ _ G G K)) as G1.
+  apply (cteq_fun_reached _ _ _ _ _ _ _ _ G1 G1); apply kreach_cteq_diag; intros E2 D2 K2;
+    [apply HT | apply HB]; exact (kreach_trans _ _ _ _ _ _ _ _ _ K K2).
 Qed.
 
 (** * The fiber at the environments reached *)
