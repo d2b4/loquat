@@ -79,12 +79,12 @@ re-split when it is built.
       substitution of dimensions in `T` and `B`
       (`glued_com_at_hfiber`). `glued_com_at` asks its line glued as a
       type, which the fiber's line is not yet.
-    - (l4c2b3) glued types closed under renaming of the context
-      (`rglued_ty_ren`, as C2-Plain's `GluingTypes.v`, the Glue clause's
-      readback by `EvalRen.v`'s `readback_vren` and `NfOfRen.v`'s
-      `nf_of_ren`), since the clause of Σ types asks the family at every
-      renaming, and so the fiber of a glued equivalence over a glued
-      point glued as a type at one environment (`glued_ty_hfiber`).
+    - (l4c2b3), landed: glued types closed under renaming of the
+      context (`GluingTypesRen.v`'s `rglued_ty_ren`, `glued_ty_ren`),
+      since the clause of Σ types asks the family at every renaming,
+      and so the fiber of a function glued at a Π type over a glued
+      point glued as a type at one environment (`GluingContrAt.v`'s
+      `glued_ty_hfiber`).
     - (l4c2b4) the weak glue of the extension and `icom_glue` at one
       environment, from `glued_com_at` at `B`'s constant line.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
