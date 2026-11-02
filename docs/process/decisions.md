@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7b) and the clauses
+  of its validity of a pair (`ckv`) at the universes and at `TEl`
+  ([c4-norm.md](../plans/c4-norm.md)). Split: three parts after C3's
+  (d3f4b) files, (n3d8g7b1) `ckv` and its laws (`NbeKanValid.v`),
+  (n3d8g7b2) its closure under substitutions of dimensions
+  (`NbeKanValidDsubst.v`), (n3d8g7b3) its closure under substitutions
+  (`NbeValidSubst.v`). Clauses, options: (i) a decoding valid with any
+  type it equals at every substitution of dimensions, with no
+  components, and a type whose right head is a decoding valid when
+  its own components are valid with themselves; (ii) a decoding
+  valid only with a decoding, its codes' validity asked as a term
+  judgment; (iii) both sides' components asked when either side is a
+  decoding. Chosen (i), with two universes valid with each other with
+  no components, as `bool` is. Why: the Kan predicate at a decoding
+  comes from the codes it reads (`NbeKanElLeft.v`, `NbeKanElEl.v`),
+  whose decoded types are read from values, not from syntactic
+  components, so components of a decoding would not be used; C4's
+  `cteq` relates a decoding to types of every head (`teq_el_l`,
+  `teq_el_r`), so (ii) would leave valid pairs out; and (iii) is not
+  structural in the left side, while (i)'s left side's components keep
+  `ckv_l` true. Untested: whether the predicate at every valid line
+  ((n3d8g7c)) also needs, against a left decoding, the right side's
+  validity with itself, which `ckan_at_el_l` asks as the right side's
+  Kan predicate; if so the clause grows by a validity of one type, as
+  C3's `cvt` (`NbeValidDeep.v`). Reversing it costs restating
+  `NbeKanValid.v` and the parts after it; it stops being cheap once
+  (n3d8g7c) builds on these clauses. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7a4)
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch adapting C3's
   `NbeKanIcomContr.v` and `NbeKanIcomKan.v`; or two, one per file.
