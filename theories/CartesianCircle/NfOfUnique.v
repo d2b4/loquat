@@ -13,7 +13,10 @@
     ([tm_eq_faces], SysFaces.v), which relates the tubes of two stuck
     compositions in the circle as at [bool]; and two neutral [s1ind]s
     are equal by congruence, their branches at [loop] under the
-    binder of its dimension. Part (d6b) of C3's Dec
+    binder of its dimension. Two normal Glue types have parts [T]
+    equal at each face of their cofibration, so under it
+    ([ty_eq_faces]), and then equivalences equal likewise (part (l3)
+    of docs/plans/c3-plainness.md). Part (d6b) of C3's Dec
     (docs/plans/c3-dec.md): the decision of (d7) compares normal
     forms, and gluing relates each term to its normal form.
 
@@ -62,7 +65,10 @@ Theorem nf_of_unique_all :
      (forall e, In e es -> ty_eq [] (dctx (th e) Gamma) (ty_dsubst (th e) T) (ty_dsubst (th e) T2)) ->
      forall e, In e es ->
        tm_eq [] (dctx (th e) Gamma) (tm_dsubst (th e) u1) (tm_dsubst (th e) u2)
-         (ty_dsubst (th e) T)).
+         (ty_dsubst (th e) T)) /\
+  (forall Gamma T1 es S', nftysys_of Gamma T1 es S' -> forall T2, nftysys_of Gamma T2 es S' ->
+     forall e, In e es ->
+       ty_eq [] (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) T1) (ty_dsubst (face_mgu e) T2)).
 Proof.
   apply nf_of_all_mut.
   (* Neutral normal forms *)
@@ -325,6 +331,38 @@ Proof.
     pose proof (IH1 _ (nf_conv _ _ _ _ _ _ H12 (E_refl _ _ _ _ (nf_of_typed _ _ _ _ H12))
       (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d1 EA)))) as E1.
     apply (TE_trans _ _ _ (TPath A2 b0 b1)); [apply TE_path; [exact EA | exact E0 | exact E1] | exact E].
+  - (* A Glue type: the parts [T] are equal at each face, so under the
+       cofibration, and the equivalences then likewise. *)
+    intros Gamma c T f B es T' f' B' Hw Hc Hces Hesc HT IHT Hf IHf HB IHB C2 H2.
+    destruct (nfty_of_inv _ _ _ H2) as (C0 & (c2 & T2 & f2 & B2 & es2 & -> & Hes & Hw2 & Hc2
+      & Hc2es & Hesc2 & HT2 & Hf2 & HB2) & E).
+    apply disj_inj in Hes; subst es2.
+    pose proof (IHB _ HB2) as EB.
+    destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (HBw & HTw & Hfw).
+    destruct (wf_glue_inv _ _ _ _ _ _ Hw2) as (_ & HT2w & Hf2w).
+    assert (Hcc2 : entails [c] c2).
+    { apply (entails_cut_all _ _ Hesc2); intros x [<- | []]; exact Hces. }
+    assert (Hc2c : entails [c2] c).
+    { apply (entails_cut_all _ _ Hesc); intros x [<- | []]; exact Hc2es. }
+    assert (Hle : cof_le [c] [c2]) by (intros x [<- | []]; exact Hcc2).
+    assert (Hle0 : cof_le [c] []) by (intros x []).
+    pose proof (proj1 (proj2 judg_cof_le) _ _ _ HT2w _ Hle) as HT2c.
+    pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hf2w _ Hle) as Hf2c.
+    pose proof (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ EB _ Hle0) as EBc.
+    assert (Hp : forall e, In e es -> proper e = true).
+    { clear -HT; induction HT; intros e0 Hin; [destruct Hin |].
+      destruct Hin as [<- | Hin]; auto. }
+    pose proof (IHT _ HT2) as ETe.
+    pose proof (ty_eq_faces es _ _ _ _ Hp ETe Hces HTw HT2c) as ET.
+    pose proof (equiv_eq _ _ _ _ _ _ HTw (wf_ty_cof_cons _ _ _ _ HBw) ET EBc) as Eeq.
+    assert (Ef : tm_eq [c] Gamma f f2 (equiv T B)).
+    { apply (tm_eq_faces (fun c => c) face_mgu es); auto.
+      - exact sys_ok_glue.
+      - apply (IHf _ _ Hf2); intros e He; rewrite !ty_dsubst_equiv.
+        apply equiv_eq; [exact (proj1 (ty_eq_wf_ty _ _ _ _ (ETe e He))) |
+          exact (wf_ty_dsubst _ _ _ HBw) | exact (ETe e He) | exact (ty_eq_dsubst _ _ _ _ EB)].
+      - exact (T_conv _ _ _ _ _ Hf2c (TE_sym _ _ _ _ Eeq)). }
+    exact (TE_trans _ _ _ _ _ (TE_glue _ _ _ _ _ _ _ _ _ _ Hw Hcc2 Hc2c ET Ef EB) E).
   - intros Gamma C C2 C' _ IH EC C3 H3.
     exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EC) (IH _ H3)).
   (* Systems *)
@@ -336,6 +374,9 @@ Proof.
       exact (TE_sym _ _ _ _ (HT e (or_introl eq_refl))).
     + apply (IHs _ _ H11); [| exact Hin].
       intros e1 He1; apply HT; now right.
+  - intros Gamma T T2 H2 e [].
+  - intros Gamma T e es T0 S0 Hp HT0 IHT0 HS0 IHS0 T2 H2 e0 Hin.
+    inversion H2; subst; destruct Hin as [<- | Hin]; eauto.
 Qed.
 
 Corollary ne_of_unique Gamma u1 u2 e A1 A2 :

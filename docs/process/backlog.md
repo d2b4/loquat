@@ -176,5 +176,5 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-01: C3's Dec, lifting plainness by (a′), parts (l3) to
+- 2026-11-01: C3's Dec, lifting plainness by (a′), parts (l4a) to
   (l6b) left: plan in [`../plans/c3-plainness.md`](../plans/c3-plainness.md).

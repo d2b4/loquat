@@ -6,7 +6,8 @@
     is related, with the instances at a system's faces, and leaves
     cofibrations alone. The gluing relation's clauses at [bool] and the
     circle (Gluing.v) need it to be closed under renaming
-    (GluingRenaming.v). Part (d6c3) of C3's Dec (docs/plans/c3-dec.md).
+    (GluingRenaming.v). Part (d6c3) of C3's Dec (docs/plans/c3-dec.md);
+    normal Glue types added by part (l3) of docs/plans/c3-plainness.md.
 
     Source: Written here, following C2's NfOfRen.v (CartesianGlue),
     with the circle's cases.
@@ -41,7 +42,10 @@ Theorem nf_of_ren_all :
      nfty_of Delta (ty_ren xi C) (ty_ren xi C')) /\
   (forall Gamma T u k th es s, nfsys_of Gamma T u k th es s -> forall xi Delta,
      ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
-     nfsys_of Delta (ty_ren xi T) (tm_ren xi u) k th es (tm_ren xi s)).
+     nfsys_of Delta (ty_ren xi T) (tm_ren xi u) k th es (tm_ren xi s)) /\
+  (forall Gamma T es S', nftysys_of Gamma T es S' -> forall xi Delta,
+     ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
+     nftysys_of Delta (ty_ren xi T) es (ty_ren xi S')).
 Proof.
   apply nf_of_all_mut.
   - intros Gamma n A h xi Delta Hxi HD; apply no_var; exact (has_ty_ren _ _ _ _ _ _ Hxi HD h).
@@ -120,6 +124,11 @@ Proof.
     specialize (IHA xi _ (ren_ok_dshift _ _ _ Hxi) (wf_ctx_dshift _ _ HD)).
     specialize (IH0 xi Delta Hxi HD); specialize (IH1 xi Delta Hxi HD); nfnorm.
     exact (nt_path _ _ _ _ _ _ _ IHA IH0 IH1).
+  - intros Gamma c T f B es T' f' B' Hw Hc Hces Hesc _ IHT _ IHf _ IHB xi Delta Hxi HD.
+    pose proof (wf_ty_ren _ _ _ _ _ Hxi HD Hw) as Hw'.
+    specialize (IHT xi Delta Hxi HD); specialize (IHf xi Delta Hxi HD).
+    specialize (IHB xi Delta Hxi HD); rewrite ty_ren_equiv in IHf.
+    cbn [ty_ren] in Hw' |- *; exact (nt_glue _ _ _ _ _ _ _ _ _ Hw' Hc Hces Hesc IHT IHf IHB).
   - intros Gamma C C2 C' _ IH E xi Delta Hxi HD.
     exact (nt_conv _ _ _ _ (IH xi Delta Hxi HD) (ty_eq_ren _ _ _ _ _ _ Hxi HD E)).
   - intros Gamma T u k th xi Delta Hxi HD; exact (ns_nil _ _ _ _ _).
@@ -128,6 +137,12 @@ Proof.
     specialize (IHs xi Delta Hxi HD).
     apply (ns_cons _ _ _ _ _ _ _ _ _ Hp); [| exact IHs].
     rewrite ty_dsubst_ren, tm_dsubst_ren; exact IHn.
+  - intros Gamma T xi Delta Hxi HD; exact (nts_nil _ _).
+  - intros Gamma T e es T0 S0 Hp _ IHT _ IHS xi Delta Hxi HD.
+    specialize (IHT xi _ (ren_ok_dsubst _ _ _ _ Hxi) (wf_ctx_dsubst _ _ HD)).
+    specialize (IHS xi Delta Hxi HD).
+    cbn [ty_ren tm_ren]; apply (nts_cons _ _ _ _ _ _ Hp); [| exact IHS].
+    rewrite ty_dsubst_ren; exact IHT.
 Qed.
 
 Corollary nf_of_ren xi Gamma Delta A u t :

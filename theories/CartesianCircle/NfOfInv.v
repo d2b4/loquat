@@ -148,19 +148,24 @@ Definition nfty_root (Gamma : list ty) (C X : ty) : Prop :=
   | TPath A' t0 t1 =>
       exists A a0 a1, C = TPath A a0 a1 /\ nfty_of (dshift_ctx Gamma) A A' /\
         nf_of Gamma (ty_dsubst1 d0 A) a0 t0 /\ nf_of Gamma (ty_dsubst1 d1 A) a1 t1
-  | TGlue _ _ _ _ => False
+  | TGlue a T' f' B' =>
+      exists c T f B es, C = TGlue c T f B /\ a = disj es /\ wf_ty [] Gamma C /\
+        ~ entails [] c /\ entails [c] (disj es) /\ entails [disj es] c /\
+        nftysys_of Gamma T es T' /\ nfsys_of Gamma (equiv T B) f (fun c => c) face_mgu es f' /\
+        nfty_of Gamma B B'
   end.
 
 Theorem nfty_of_inv Gamma C X :
   nfty_of Gamma C X -> exists C0, nfty_root Gamma C0 X /\ ty_eq [] Gamma C0 C.
 Proof.
-  intros H; induction H as [| | | | | Gamma C C2 C' H (C0 & Hr & E) E'].
-  6: exists C0; exact (conj Hr (TE_trans _ _ _ _ _ E E')).
+  intros H; induction H as [| | | | | | Gamma C C2 C' H (C0 & Hr & E) E'].
+  7: exists C0; exact (conj Hr (TE_trans _ _ _ _ _ E E')).
   all: match goal with
        | |- exists C0, nfty_root ?G C0 ?X /\ ty_eq [] _ C0 ?C =>
            assert (HC : wf_ty [] G C) by (apply (nfty_of_wf G _ X); econstructor; eassumption)
        end.
   all: eexists; split; [| exact (TE_refl _ _ _ HC)]; cbn; eauto 12.
+  exists c, T, f, B, es; tauto.
 Qed.
 
 (** A neutral normal form at [nf_of], inverted: at [bool] or at the

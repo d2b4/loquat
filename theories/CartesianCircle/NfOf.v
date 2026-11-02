@@ -10,14 +10,15 @@
     normal form of the term's instance at the face's unifier, and its
     base a normal form of the term's [unglue]; readback reads the part
     so, at the faces' stages ([rbsys]). A neutral [unglue] keeps
-    readback's placeholder [abort] for its equivalence, and an [if]
-    motive is a normal type with no Glue type ([nfty_of]). At the
-    circle, [base], [loop] at a dimension variable and neutrals are
+    readback's placeholder [abort] for its equivalence. A normal Glue
+    type keeps its [T] as a chain of normal types at the faces of its
+    cofibration and its equivalence as a system of normal forms at
+    [equiv T B], as readback writes them since part (l2) of
+    docs/plans/c3-plainness.md (part (l3)). At the circle, [base], [loop] at a dimension variable and neutrals are
     normal forms, and so is a stuck composition, its tube a system of
     normal forms at the faces under the binder of the direction, as a
     stuck composition at [bool] is a neutral one; a neutral [s1ind]
-    has a normal type with no Glue type for its motive, as [if] has,
-    and its branch at [loop] is read under the binder of its
+    has a normal type for its motive, as [if] has, and its branch at [loop] is read under the binder of its
     dimension. Each relation is closed under judgmental equality and
     conversion. Here: the relations and their typing. The inversion
     of a derivation by the head of its normal form is NfOfInv.v,
@@ -45,14 +46,19 @@ Import ListNotations.
 
 (** [ne_of Γ u e A]: [e] is a neutral normal form of [u], of type [A];
     [nf_of Γ A u t]: [t] is a normal form of [u] at [A]; [nfty_of Γ C C']:
-    [C'] is a normal form of the type [C], which has no Glue type;
+    [C'] is a normal form of the type [C];
     [nfsys_of Γ T u k θ es s]: [s] is a system over [es], with
     cofibrations written by [k], whose entry at [e] is a normal form of
     [u]'s instance at [θ e]. A [glue]'s part is one with [k] the
     identity and [θ] the faces' unifiers; a stuck composition's tube,
     under the binder of the direction, one with [k] the weakening and
     [θ] the unifiers under that binder, as is a stuck composition's
-    in the circle. *)
+    in the circle; [nftysys_of Γ T es S']: [S'] is a chain of Glue
+    types over [bool], one along each face [e] of [es], whose [T] is a
+    normal type of [T]'s instance at [e]'s unifier, as readback writes
+    a Glue type's [T] (Evaluation.v's [rbsys_ty]). A normal Glue type
+    keeps its [T] so, and its equivalence as a system at
+    [equiv T B]. *)
 Inductive ne_of : list ty -> tm -> tm -> ty -> Prop :=
 | no_var Gamma n A : has_ty [] Gamma (var n) A -> ne_of Gamma (var n) (var n) A
 | no_app Gamma u e v t A B :
@@ -130,6 +136,11 @@ with nfty_of : list ty -> ty -> ty -> Prop :=
     nfty_of (dshift_ctx Gamma) A A' ->
     nf_of Gamma (ty_dsubst1 d0 A) a0 t0 -> nf_of Gamma (ty_dsubst1 d1 A) a1 t1 ->
     nfty_of Gamma (TPath A a0 a1) (TPath A' t0 t1)
+| nt_glue Gamma c T f B es T' f' B' :
+    wf_ty [] Gamma (TGlue c T f B) -> ~ entails [] c ->
+    entails [c] (disj es) -> entails [disj es] c ->
+    nftysys_of Gamma T es T' -> nfsys_of Gamma (equiv T B) f (fun c => c) face_mgu es f' ->
+    nfty_of Gamma B B' -> nfty_of Gamma (TGlue c T f B) (TGlue (disj es) T' f' B')
 | nt_conv Gamma C C2 C' : nfty_of Gamma C C' -> ty_eq [] Gamma C C2 -> nfty_of Gamma C2 C'
 
 with nfsys_of :
@@ -139,13 +150,22 @@ with nfsys_of :
     proper e = true ->
     nf_of (dctx (th e) Gamma) (ty_dsubst (th e) T) (tm_dsubst (th e) u) n ->
     nfsys_of Gamma T u k th es s ->
-    nfsys_of Gamma T u k th (e :: es) (tsplit (k (eqc e)) n (k (disj es)) s).
+    nfsys_of Gamma T u k th (e :: es) (tsplit (k (eqc e)) n (k (disj es)) s)
+
+with nftysys_of : list ty -> ty -> list eqn -> ty -> Prop :=
+| nts_nil Gamma T : nftysys_of Gamma T [] TBool
+| nts_cons Gamma T e es T0 S0 :
+    proper e = true ->
+    nfty_of (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) T) T0 ->
+    nftysys_of Gamma T es S0 ->
+    nftysys_of Gamma T (e :: es) (TGlue (eqc e) T0 abort S0).
 
 Scheme ne_of_mut := Induction for ne_of Sort Prop
   with nf_of_mut := Induction for nf_of Sort Prop
   with nfty_of_mut := Induction for nfty_of Sort Prop
-  with nfsys_of_mut := Induction for nfsys_of Sort Prop.
-Combined Scheme nf_of_all_mut from ne_of_mut, nf_of_mut, nfty_of_mut, nfsys_of_mut.
+  with nfsys_of_mut := Induction for nfsys_of Sort Prop
+  with nftysys_of_mut := Induction for nftysys_of Sort Prop.
+Combined Scheme nf_of_all_mut from ne_of_mut, nf_of_mut, nfty_of_mut, nfsys_of_mut, nftysys_of_mut.
 
 (** * Typing *)
 
@@ -153,7 +173,8 @@ Theorem nf_of_typed_all :
   (forall Gamma u e A, ne_of Gamma u e A -> has_ty [] Gamma u A) /\
   (forall Gamma A u t, nf_of Gamma A u t -> has_ty [] Gamma u A) /\
   (forall Gamma C C', nfty_of Gamma C C' -> wf_ty [] Gamma C) /\
-  (forall Gamma T u k th es s, nfsys_of Gamma T u k th es s -> True).
+  (forall Gamma T u k th es s, nfsys_of Gamma T u k th es s -> True) /\
+  (forall Gamma T es S', nftysys_of Gamma T es S' -> True).
 Proof.
   apply nf_of_all_mut; intros; try exact I; try assumption.
   - now apply T_app with A.

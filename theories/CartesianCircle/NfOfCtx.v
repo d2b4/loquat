@@ -101,7 +101,9 @@ Theorem nf_of_ctx_all :
   (forall Gamma C C', nfty_of Gamma C C' ->
      forall Gamma', ctx_sub Gamma Gamma' -> nfty_of Gamma' C C') /\
   (forall Gamma T u k th es s, nfsys_of Gamma T u k th es s ->
-     forall Gamma', ctx_sub Gamma Gamma' -> nfsys_of Gamma' T u k th es s).
+     forall Gamma', ctx_sub Gamma Gamma' -> nfsys_of Gamma' T u k th es s) /\
+  (forall Gamma T es S', nftysys_of Gamma T es S' ->
+     forall Gamma', ctx_sub Gamma Gamma' -> nftysys_of Gamma' T es S').
 Proof.
   apply nf_of_all_mut; intros;
     try (econstructor; solve [eauto using ctx_sub_has_ty, ctx_sub_tm_eq, ctx_sub_ty_eq,

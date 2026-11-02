@@ -20,14 +20,15 @@ reading back alike, as C2's `5e6970f`, with the case of C3's own
 `EvalSubstOrder.v`; C2's later move of type readback out of
 `NbeReify.v` (`9ccd5ec`) is not ported, since C3's file stays near
 its earlier length.
+Part (l3) relates types to normal Glue types that keep `T` as a
+chain at the faces and their equivalence as a system (`NfOf.v`'s
+`nt_glue`, `nftysys_of`), closed under renaming and conversion of the
+context, inverted, and unique (`NfOfUnique.v`, `SysFaces.v`'s
+`ty_eq_faces`), as C2's `5795e93`.
 
 Parts left, in order, each leaving `make verify` green; a part may be
 re-split when it is built.
 
-- (l3) normal Glue types keep `T` as a chain at the faces and their
-  equivalence as a system (`NfOf.v`'s `nt_glue`, `nftysys_of`), closed
-  under renaming and conversion of the context, inverted, and unique
-  (`NfOfUnique.v`, `SysFaces.v`'s `ty_eq_faces`), as C2's `5795e93`.
 - (l4a) glued Glue types relate their equivalence to its readback at
   `equiv T B`, which the rule of Glue types gets where `equiv T B` is
   glued valid (`GluingEquiv.v`), as C2's `c09ed9e`, with the glued
