@@ -766,11 +766,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Two corollaries in C2-Plain are used by nothing and are not headline
-  theorems: `nfty_of_ctx` (`NfOfCtx.v`, since `48066eb`) and
-  `nfty_of_ren` (`NfOfRen.v`, since `013dc15`), the types' instances
-  of `nf_of_ctx_all` and `nf_of_ren_all`, whose ne and nf instances
-  are used. C2 has neither. Fixing it removes dead statements, as the
-  defect of `5f46ff0` did for four others. Nothing builds on them.
-  Fix: delete both; any later need takes the instance from the mutual
-  lemma.
+None open.

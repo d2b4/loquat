@@ -189,11 +189,6 @@ Corollary nf_of_ren xi Gamma Delta A u t :
   nf_of Delta (ty_ren xi A) (tm_ren xi u) (tm_ren xi t).
 Proof. intros Hxi HD H; exact (proj1 (proj2 nf_of_ren_all) _ _ _ _ H _ _ Hxi HD). Qed.
 
-Corollary nfty_of_ren xi Gamma Delta C C' :
-  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> nfty_of Gamma C C' ->
-  nfty_of Delta (ty_ren xi C) (ty_ren xi C').
-Proof. intros Hxi HD H; exact (proj1 (proj2 (proj2 nf_of_ren_all)) _ _ _ H _ _ Hxi HD). Qed.
-
 (** * Examples *)
 
 (** [true] stays its own normal form after weakening. *)

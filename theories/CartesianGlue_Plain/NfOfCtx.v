@@ -147,10 +147,6 @@ Corollary nf_of_ctx Gamma Gamma' A u t :
   ctx_sub Gamma Gamma' -> nf_of Gamma A u t -> nf_of Gamma' A u t.
 Proof. intros H Hn; exact (proj1 (proj2 nf_of_ctx_all) _ _ _ _ Hn _ H). Qed.
 
-Corollary nfty_of_ctx Gamma Gamma' C C' :
-  ctx_sub Gamma Gamma' -> nfty_of Gamma C C' -> nfty_of Gamma' C C'.
-Proof. intros H Hn; exact (proj1 (proj2 (proj2 nf_of_ctx_all)) _ _ _ Hn _ H). Qed.
-
 (** A system under a binder whose type is converted at its faces. *)
 Corollary nfsys_of_binder Gamma A A' T u es s :
   (forall e, In e es -> proper e = true ->
