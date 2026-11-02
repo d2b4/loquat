@@ -161,3 +161,7 @@ batch that lands its last part.
   `contr_path_ty`, `papp_shift_end` and `hfiber_path_ty`, as before, and
   `ty_subst1_pi_shift` and `equiv_contr_ty`, new. (s3c), (s3d) and (s4)
   are left.
+- 2026-11-02: C1b's `SyntaxLaws.v`, `CtxConv.v` and `ComPathTyping.v`
+  take the laws of `DimSubst.v` but `inst_inst`, the judgments at a
+  unifier of `UnifierInst.v` and the two theorems of `ComPathTyping.v`
+  by `gen`, as C1c's do, fixing the finding of the review f56f4ec.
