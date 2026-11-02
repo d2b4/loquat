@@ -76,7 +76,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenIf.v` | written | C2's `OpenIf.v`; Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
 | `CartesianCircle/OpenTypeEq.v` | written | C2's `OpenTypeEq.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); the proofs of its lemmas are `LibCubical/OpenTypeEq.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenTypeEqGlue.v` | written | C2's `OpenTypeEqGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3, Remark 4.2 (5) (p. 17); the proofs of its lemmas are `LibCubical/OpenTypeEqPath.v`'s and `LibCubical/OpenTypeEqGlue.v`'s since 2026-11-02 |
-| `CartesianCircle/OpenTerms.v` | written | C2's `OpenTerms.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTerms.v` | written | C2's `OpenTerms.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); the proofs of its lemmas are `LibCubical/OpenTerms.v`'s and `LibCubical/OpenTermsBool.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenTermsPiSigma.v` | written | C2's `OpenTermsPiSigma.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
 | `CartesianCircle/OpenTermsGlue.v` | written | C2's `OpenTermsGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
 | `CartesianCircle/OpenTermsCircle.v` | written | C2's `OpenTerms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
