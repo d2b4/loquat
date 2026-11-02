@@ -301,3 +301,13 @@ batch that lands its last part.
   equations; the row's normal forms at `bool` are a predicate on terms,
   with `nf_true` and `nf_false` as hypotheses. Each row keeps its
   example. `OpenTermsPiSigma.v` and the files after it are left.
+- 2026-11-02: (s4k) landed with `LibCubical/OpenTermsPiSigma.v` and
+  `LibCubical/OpenTermsPathCom.v`, split by subject from the rows'
+  `OpenTermsPiSigma.v`, by the technique of (s4a), over C2 and C3,
+  their sections over C1a's cofibrations, entailment and instances and
+  the row's judgments and computability, with the row's `kan_ok`,
+  `ocomp_on`, `osub`, `ofund_ty` and `ofund_tm`, and its computations
+  of substitution and renaming through Π, Σ and path types, their terms
+  and `com`, given by their equations; the row's `ocomp_com` is a
+  hypothesis. Each row keeps its example. `OpenTermsGlue.v` and the
+  files after it are left.
