@@ -64,10 +64,19 @@ re-split when it is built.
     `GluingReflectionLaws.v`'s `rglued_unglue_at`, the `unglue` of a
     term glued at the stages of a property closed under further
     stages, such as a tube's.
-  - (l4c2b) the rest of `icom_glue` at one environment: the fiber of
-    the tube over `b'`, its contraction by the equivalence's second
-    component and the weak glue of its extension (`GluingComGlue.v`'s
-    `glued_icom_glue`, through `GluingFiber.v`), at the value level.
+  - (l4c2b) the rest of `icom_glue` at one environment, at the value
+    level (`GluingComGlue.v`'s `glued_icom_glue`, through
+    `GluingFiber.v`), split when started:
+    - (l4c2b1), landed: `glue_to_fiber` of an element glued at a
+      glued Glue line, where the cofibration holds, and an
+      equivalence's contraction of the fiber over a glued point
+      (`GluingFiberAt.v`'s `rglued_glue_to_fiber_eval`,
+      `glued_equiv_contr_eval`).
+    - (l4c2b2) `contr_extend` of the fiber of the tube over `b'` at one
+      environment, from `glued_com_at` at the fiber's constant line, a
+      Σ line of `T` and paths in `B`.
+    - (l4c2b3) the weak glue of the extension and `icom_glue` at one
+      environment, from `glued_com_at` at `B`'s constant line.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,
     `com_glue` elsewhere), and `glued_com_at_all` at every line.
