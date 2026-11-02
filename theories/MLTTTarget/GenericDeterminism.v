@@ -41,9 +41,9 @@ Section GenericConsequences.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties}.
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
 
   Lemma redtmwf_det {Γ t u u' A A'} :
     whnf u -> whnf u' ->
@@ -68,7 +68,11 @@ Section GenericConsequences.
 End GenericConsequences.
 
 #[export] Hint Resolve tyr_wf_l tmr_wf_l well_typed_well_formed : gen_typing.
-#[export] Hint Resolve redtywf_wk redtywf_el redtywf_refl redtmwf_wk redtmwf_app redtmwf_refl redtm_beta redtmwf_natElimZero | 2 : gen_typing.
+#[export] Hint Resolve redtywf_wk redtywf_el redtywf_refl redtmwf_wk redtmwf_app redtmwf_refl redtmwf_natElimZero | 2 : gen_typing.
+(* The fields that mention a term former taken by instance resolution
+   are hints under a pattern. *)
+#[export] Hint Extern 2 [ _ |- tApp (tLambda _ _) _ ⤳* _ : _ ] =>
+  simple eapply redtm_beta : gen_typing.
 #[export] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtywf_red : gen_typing.
 #[export] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtmwf_red : gen_typing.
 #[export] Hint Resolve  redtmwf_conv | 6 : gen_typing.

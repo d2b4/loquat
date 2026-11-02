@@ -32,13 +32,22 @@ Section GenericConsequences.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties}.
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
 
   #[local] Hint Resolve tyr_wf_l tmr_wf_l : gen_typing.
-  #[local] Hint Resolve redty_wk redty_el redty_refl redtm_wk redtm_app redtm_refl | 2 : gen_typing.
-  #[local] Hint Resolve redtm_beta redtm_natElimZero redtm_natElimSucc | 2 : gen_typing.
+  #[local] Hint Resolve redty_wk redty_el redty_refl redtm_wk redtm_refl | 2 : gen_typing.
+  (* The fields that mention a term former taken by instance resolution
+     are hints under a pattern. *)
+  #[local] Hint Extern 2 [ _ |- tApp _ _ ⤳* _ : _ ] =>
+    simple eapply redtm_app : gen_typing.
+  #[local] Hint Extern 2 [ _ |- tApp (tLambda _ _) _ ⤳* _ : _ ] =>
+    simple eapply redtm_beta : gen_typing.
+  #[local] Hint Extern 2 [ _ |- tNatElim _ _ _ tZero ⤳* _ : _ ] =>
+    simple eapply redtm_natElimZero : gen_typing.
+  #[local] Hint Extern 2 [ _ |- tNatElim _ _ _ (tSucc _) ⤳* _ : _ ] =>
+    simple eapply redtm_natElimSucc : gen_typing.
   #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.

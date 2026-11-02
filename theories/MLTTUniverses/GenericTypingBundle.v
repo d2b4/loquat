@@ -9,13 +9,15 @@
     the neutral conversion and the typed reduction of types and of
     terms that name no term constructor come from
     LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties and
-    LibLogRel.RedTermBaseProperties.
+    LibLogRel.RedTermBaseProperties, and those of the other term
+    constructors but J from LibLogRel.SigIdConvNeuProperties and
+    LibLogRel.SigIdRedTermProperties.
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: MLTTUniverses.GenericTyping, MLTTUniverses.GenericTypingProperties,
     LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties,
-    MLTTUniverses.Syntax.All, Stdlib.
+    LibLogRel.ConvNeuBaseProperties, LibLogRel.SigIdConvNeuProperties,
+    LibLogRel.SigIdRedTermProperties, MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -24,7 +26,7 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties.
 From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
-  ConvNeuBaseProperties.
+  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties.
 
 (** The properties of neutral conversion and of typed reduction of
     types and of terms that mention no term constructor are generic
@@ -32,8 +34,13 @@ From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
     LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties,
     which this file re-exports; the classes are named here for this
     system's terms, neutral terms and untyped reduction. Those of
-    decoding are the class RedTypeElProperties below, and those of term
-    constructors the classes ConvNeuProperties and RedTermProperties. *)
+    decoding are the class RedTypeElProperties below. The neutral
+    conversion and the typed reduction of terms that mention term
+    constructors but J and lifts are those of the systems
+    with one universe and come from LibLogRel.SigIdConvNeuProperties and
+    LibLogRel.SigIdRedTermProperties, also re-exported; this file's
+    classes ConvNeuLevelProperties and RedTermLevelProperties keep the
+    rest. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
@@ -45,36 +52,21 @@ Notation RedTermBaseProperties ta :=
   (Loquat.LibLogRel.RedTermBaseProperties.RedTermBaseProperties
     (term := term) (red := RedClosureAlg) (ta := ta)).
 
+Notation ConvNeuProperties ta :=
+  (Loquat.LibLogRel.SigIdConvNeuProperties.ConvNeuProperties
+    (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
+Notation RedTermProperties ta :=
+  (Loquat.LibLogRel.SigIdRedTermProperties.RedTermProperties
+    (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
+
 Section GenericTyping.
 
   Context `{ta : tag}
     `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
 
-  Class ConvNeuProperties :=
+  Class ConvNeuLevelProperties :=
   {
-    convneu_var {Γ n A} :
-      [Γ |- tRel n : A] -> [Γ |- tRel n ~ tRel n : A] ;
-    convneu_app {Γ f g t u A B} :
-      [ Γ |- f ~ g : tProd A B ] ->
-      [ Γ |- t ≅ u : A ] ->
-      [ Γ |- tApp f t ~ tApp g u : B[t..] ] ;
-    convneu_natElim {Γ P P' hz hz' hs hs' n n'} :
-        [Γ ,, tNat |- P ≅ P'] ->
-        [Γ |- hz ≅ hz' : P[tZero..]] ->
-        [Γ |- hs ≅ hs' : elimSuccHypTy P] ->
-        [Γ |- n ~ n' : tNat] ->
-        [Γ |- tNatElim P hz hs n ~ tNatElim P' hz' hs' n' : P[n..]] ;
-    convneu_emptyElim {Γ P P' e e'} :
-        [Γ ,, tEmpty |- P ≅ P'] ->
-        [Γ |- e ~ e' : tEmpty] ->
-        [Γ |- tEmptyElim P e ~ tEmptyElim P' e' : P[e..]] ;
-    convneu_fst {Γ A B p p'} :
-      [Γ |- p ~ p' : tSig A B] ->
-      [Γ |- tFst p ~ tFst p' : A] ;
-    convneu_snd {Γ A B p p'} :
-      [Γ |- p ~ p' : tSig A B] ->
-      [Γ |- tSnd p ~ tSnd p' : B[(tFst p)..]] ;
     convneu_IdElim {Γ A A' x x' P P' hr hr' y y' e e'} :
       (* Parameters well formed: required by declarative instance *)
       [Γ |- A] ->
@@ -115,56 +107,8 @@ Section GenericTyping.
       [Γ |- tEl (cLift n) ⤳* tEl n] ;
   }.
 
-  Class RedTermProperties :=
+  Class RedTermLevelProperties :=
   {
-    redtm_beta {Γ A B t u} :
-      [ Γ |- A ] ->
-      [ Γ ,, A |- t : B ] ->
-      [ Γ |- u : A ] ->
-      [ Γ |- tApp (tLambda A t) u ⤳* t[u..] : B[u..] ] ;
-    redtm_natElimZero {Γ P hz hs} :
-        [Γ ,, tNat |- P ] ->
-        [Γ |- hz : P[tZero..]] ->
-        [Γ |- hs : elimSuccHypTy P] ->
-        [Γ |- tNatElim P hz hs tZero ⤳* hz : P[tZero..]] ;
-    redtm_natElimSucc {Γ P hz hs n} :
-        [Γ ,, tNat |- P ] ->
-        [Γ |- hz : P[tZero..]] ->
-        [Γ |- hs : elimSuccHypTy P] ->
-        [Γ |- n : tNat] ->
-        [Γ |- tNatElim P hz hs (tSucc n) ⤳* tApp (tApp hs n) (tNatElim P hz hs n) : P[(tSucc n)..]] ;
-    redtm_app {Γ A B f f' t} :
-      [ Γ |- f ⤳* f' : tProd A B ] ->
-      [ Γ |- t : A ] ->
-      [ Γ |- tApp f t ⤳* tApp f' t : B[t..] ];
-    redtm_natelim {Γ P hz hs n n'} :
-      [ Γ,, tNat |- P ] ->
-      [ Γ |- hz : P[tZero..] ] ->
-      [ Γ |- hs : elimSuccHypTy P ] ->
-      [ Γ |- n ⤳* n' : tNat ] ->
-      [ Γ |- tNatElim P hz hs n ⤳* tNatElim P hz hs n' : P[n..] ];
-    redtm_emptyelim {Γ P n n'} :
-      [ Γ,, tEmpty |- P ] ->
-      [ Γ |- n ⤳* n' : tEmpty ] ->
-      [ Γ |- tEmptyElim P n ⤳* tEmptyElim P n' : P[n..] ];
-    redtm_fst_beta {Γ A B a b} :
-      [Γ |- A] ->
-      [Γ ,, A |- B] ->
-      [Γ |- a : A] ->
-      [Γ |- b : B[a..]] ->
-      [Γ |- tFst (tPair A B a b) ⤳* a : A] ;
-    redtm_fst {Γ A B p p'} :
-      [Γ |- p ⤳* p' : tSig A B] ->
-      [Γ |- tFst p ⤳* tFst p' : A] ;
-    redtm_snd_beta {Γ A B a b} :
-      [Γ |- A] ->
-      [Γ ,, A |- B] ->
-      [Γ |- a : A] ->
-      [Γ |- b : B[a..]] ->
-      [Γ |- tSnd (tPair A B a b) ⤳* b : B[(tFst (tPair A B a b))..]] ;
-    redtm_snd {Γ A B p p'} :
-      [Γ |- p ⤳* p' : tSig A B] ->
-      [Γ |- tSnd p ⤳* tSnd p' : B[(tFst p)..]] ;
     redtm_idElimRefl {Γ A x P hr y A' z} :
       [Γ |- A] ->
       [Γ |- x : A] ->
@@ -234,11 +178,13 @@ Class GenericTypingProperties `(ta : tag)
   convtm_prop :: ConvTermProperties ta ;
   convtm_level_prop :: ConvTermLevelProperties ;
   convne_base_prop :: ConvNeuBaseProperties ta ;
-  convne_prop :: ConvNeuProperties ;
+  convne_prop :: ConvNeuProperties ta ;
+  convne_level_prop :: ConvNeuLevelProperties ;
   redty_prop :: RedTypeProperties ta ;
   redty_el_prop :: RedTypeElProperties ;
   redtm_base_prop :: RedTermBaseProperties ta ;
-  redtm_prop :: RedTermProperties ;
+  redtm_prop :: RedTermProperties ta ;
+  redtm_level_prop :: RedTermLevelProperties ;
 }.
 
 (** Hints for gen_typing *)
@@ -247,7 +193,7 @@ Class GenericTypingProperties `(ta : tag)
 #[export] Hint Resolve ty_wk ty_cU ty_cNat ty_cEmpty ty_cProd ty_cSig ty_cId ty_cLift | 2 : gen_typing.
 #[export] Hint Resolve convty_wk convty_uni convty_nat convty_empty | 2 : gen_typing.
 #[export] Hint Resolve convtm_wk convtm_cU convtm_cNat convtm_cEmpty convtm_cProd convtm_cSig convtm_cId | 2 : gen_typing.
-#[export] Hint Resolve convneu_wk convneu_var convneu_app convneu_natElim convneu_emptyElim convneu_fst convneu_snd convneu_IdElim convneu_lift | 2 : gen_typing.
+#[export] Hint Resolve convneu_wk convneu_IdElim convneu_lift | 2 : gen_typing.
 #[export] Hint Resolve redty_ty_src redtm_ty_src | 2 : gen_typing.
 (* The fields that mention a term former taken by instance resolution
    are hints under a pattern: as a hint to resolve, the conclusion
@@ -267,6 +213,18 @@ Class GenericTypingProperties `(ta : tag)
 #[export] Hint Extern 2 [ _ |- tRefl _ _ : _ ] => simple eapply ty_refl : gen_typing.
 #[export] Hint Extern 2 [ _ |- tIdElim _ _ _ _ _ _ : _ ] =>
   simple eapply ty_IdElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tRel _ ~ _ : _ ] =>
+  simple eapply convneu_var : gen_typing.
+#[export] Hint Extern 2 [ _ |- tApp _ _ ~ _ : _ ] =>
+  simple eapply convneu_app : gen_typing.
+#[export] Hint Extern 2 [ _ |- tNatElim _ _ _ _ ~ _ : _ ] =>
+  simple eapply convneu_natElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tEmptyElim _ _ ~ _ : _ ] =>
+  simple eapply convneu_emptyElim : gen_typing.
+#[export] Hint Extern 2 [ _ |- tFst _ ~ _ : _ ] =>
+  simple eapply convneu_fst : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSnd _ ~ _ : _ ] =>
+  simple eapply convneu_snd : gen_typing.
 #[export] Hint Extern 2 [ _ |- tProd _ _ ] => simple eapply wft_prod : gen_typing.
 #[export] Hint Extern 2 [ _ |- tSig _ _ ] => simple eapply wft_sig : gen_typing.
 #[export] Hint Extern 2 [ _ |- tId _ _ _ ] => simple eapply wft_Id : gen_typing.

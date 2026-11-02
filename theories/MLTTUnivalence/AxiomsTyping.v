@@ -35,9 +35,9 @@ Section AxiomsTyping.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties}.
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
 
   Lemma ty_wk1 {Γ A t B} : [Γ |- A] -> [Γ |- t : B] -> [Γ ,, A |- t⟨↑⟩ : B⟨↑⟩].
   Proof.
