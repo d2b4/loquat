@@ -52,11 +52,19 @@ re-split when it is built.
   line in the glued judgments (`GluingComGlue.v`,
   `GluingComGlueRule.v`, `GluingComGlueValid.v`) restated at one
   environment, as `GluingComAtPi.v` restates the rule at Π lines.
-  The rule there takes the equivalence glued at `equiv T B` from the
-  line's validity, but `glued_com_at` has only the type's clause
-  (`GluingTypes.v`'s `rglued_ty`), which asks its function (`fst f`)
-  glued and not its contractibility, which `com_glue` uses; so the
-  clause may first need to ask the whole equivalence glued.
+  Split when started:
+  - (l4c1), landed: the clause of glued Glue types
+    (`GluingTypes.v`'s `rglued_ty`) asks the whole equivalence glued
+    at `equiv T B` where the cofibration holds, not only its function,
+    since `com_glue` contracts fibers by its second component
+    (`GluingTypeParts.v`'s `glued_ty_equiv_all`).
+  - (l4c2) the parts of `icom_glue` at one environment: the
+    composition of the `unglue`s at `B`, the contraction of the fiber
+    over it and the weak glue of its extension (`GluingComGlue.v`'s
+    `glued_icom_glue`, through `GluingFiber.v`), at the value level.
+  - (l4c3) `com_glue` and `com` at a Glue line at one environment
+    (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,
+    `com_glue` elsewhere), and `glued_com_at_all` at every line.
 - (l4d) plainness dropped from `s1ind` at a composition
   (`GluingS1indHcomCase.v`, `GluingS1indHcom.v`, `GluingS1ind.v`), the
   fundamental lemma (`GluingFundamental.v`) and `norm_sound`,

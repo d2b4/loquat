@@ -89,17 +89,19 @@ Qed.
     reading's base, or, where it holds, the equivalence's function
     applied ([glued_ty_equiv]). *)
 Lemma glued_unglue_at c0 s1 s2 Delta c T1 f B a A1 g B' rho delta u v m :
-  shape_skel s2 = shape_skel (shape_of B) ->
+  shape_skel s1 = shape_skel (shape_of T1) -> shape_skel s2 = shape_skel (shape_of B) ->
   glued_ty (SGlue c0 s1 s2) Delta (TGlue c T1 f B) (TGlue a A1 g B') rho delta ->
   glued (SGlue c0 s1 s2) Delta (TGlue c T1 f B) u v -> vrel v v ->
   glued s2 Delta B (unglue c f u) (vunglue_at m a rho delta (eval m g rho delta) v).
 Proof.
-  intros Hs2 G Hu Hv sigma.
+  intros Hs1 Hs2 G Hu Hv sigma.
   pose proof (glued_typed _ _ _ _ _ Hu) as Hu0.
   pose proof (has_ty_wf_ty _ _ _ _ Hu0) as HT.
   pose proof (glued_ty_dsubst sigma _ _ _ _ _ _ G) as Gs; cbn [ty_dsubst] in Gs.
   destruct (glued_ty_cof _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs) as [Hca' Hac'].
   pose proof (glued_ty_glue_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs) as GBs.
+  assert (Hs1' : shape_skel s1 = shape_skel (shape_of (ty_dsubst sigma T1)))
+    by (now rewrite shape_skel_of_dsubst).
   assert (Hs2' : shape_skel s2 = shape_skel (shape_of (ty_dsubst sigma B)))
     by (now rewrite shape_skel_of_dsubst).
   destruct (wf_glue_inv _ _ _ _ _ _ HT) as (_ & _ & Hf).
@@ -108,7 +110,7 @@ Proof.
   cbn [vunglue_at]; rewrite <- (decide_agree _ _ Hca' Hac').
   destruct (Hu sigma) as [Hus H]; cbn [ty_dsubst] in H, Hus.
   destruct (decide [] (csubst sigma c)) eqn:Hcs; [| exact H].
-  pose proof (glued_ty_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ _ (S m') Gs Hcs) as Heq.
+  pose proof (glued_ty_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ _ (S m') Hs1' Hs2' Gs Hcs) as Heq.
   assert (Hu1 : glued s1 (dctx sigma Delta) (ty_dsubst sigma T1) (tm_dsubst sigma u)
                   (vshift sigma v)).
   { intros tau; destruct (glued_dsubst sigma _ _ _ _ _ Hu tau) as [_ H'].

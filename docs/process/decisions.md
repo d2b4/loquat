@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how part (l4c) of the plan lifting plainness in C3
+  ([c3-plainness.md](../plans/c3-plainness.md)) gets the equivalence
+  of a Glue line at one environment, where `com_glue` contracts fibers
+  by the equivalence's second component but the clause of glued Glue
+  types asked only its function glued. Options: (a) the clause asks
+  the whole equivalence glued at `equiv T B`, as a term by Gluing.v's
+  relation, which the rule of Glue types already has from its premise;
+  (b) `glued_com_at` takes the equivalence's gluing as a hypothesis,
+  which the `s1ind` case would have to supply from the motive's
+  validity at each instance. Chosen: (a), since the rule's premise
+  gives it at no cost and (b) moves the work into every caller; split
+  as (l4c1) to (l4c3), (l4c1) the clause, landed with this entry.
+  Reversing costs (l4c1)'s edits to five files, cheap until (l4c2)
+  builds on the clause. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of part (l4b) of the plan lifting plainness
   in C3 by (a′) ([c3-plainness.md](../plans/c3-plainness.md)). Built,
   (l4b) found that the glued `s1ind` at a stuck composition is glued

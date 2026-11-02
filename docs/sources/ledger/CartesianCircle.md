@@ -243,8 +243,8 @@ published version). No code is adapted.
 | `CartesianCircle/GluingConv.v` | written | C2's `GluingConv.v`, with the case at the circle; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/NfOfRen.v` | written | C2's `NfOfRen.v`, with the circle's cases |
 | `CartesianCircle/GluingRenaming.v` | written | C2's `GluingRenaming.v`, without its representatives, with the case at the circle by induction on `gs1`; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through C2's and C1c's |
-| `CartesianCircle/GluingTypes.v` | written | C2's `GluingTypes.v`, with the circle glued to the circle; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
-| `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v`, unchanged but for its terms; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
+| `CartesianCircle/GluingTypes.v` | written | C2's `GluingTypes.v`, with the circle glued to the circle and a Glue type's whole equivalence glued, not only its function; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
+| `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v`, but for its terms and the function read off the whole equivalence's gluing; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/GluingReflectionLaws.v` | written | C2's `GluingReflectionLaws.v`, with the case at the circle and the base of an `unglue` moved from C2's `GluingReflection.v` |
 | `CartesianCircle/GluingReifyS1.v` | written | C2's `GluingComBool.v`'s `rsys_nfsys`, and the clause at `bool` of C2's `GluingReflection.v`, read at the circle by induction on the fuel; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
 | `CartesianCircle/GluingReflection.v` | written | C2's `GluingReflection.v`, with the circle's cases; Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, p. 34), through C2's and C1c's |
@@ -308,7 +308,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComGlueRule.v` | written | C2's `GluingComGlueRule.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingComGlueValid.v` | written | C2's `GluingComGlueValid.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingCom.v` | written | C2's `GluingCom.v`, with the case at the circle from `GluingS1Rules.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
-| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, but for its imports and the whole equivalence glued; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingSubst.v` | written | C2's `GluingSubst.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/Plain.v` | written | C2's `Plain.v`, with an `s1ind`'s motive free of Glue types, as an `if`'s, and the circle, `base` and `loop` plain |
 | `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |

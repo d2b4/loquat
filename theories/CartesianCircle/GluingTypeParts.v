@@ -7,7 +7,9 @@
     (d6c4) of C3's Dec (docs/plans/c3-dec.md).
 
     Source: Written here, following C2's GluingTypeParts.v
-    (CartesianGlue), unchanged but for its terms, and through it the
+    (CartesianGlue), unchanged but for its terms and for the
+    skeletons [glued_ty_equiv] takes to read the function off the
+    whole equivalence's gluing, and through it the
     parts of glued types in C1c's GluingTypes.v (CartesianPiSigma),
     after Hu, Jang and Pientka, Normalization by evaluation for modal
     dependent type theory, JFP 33, 2023, §7.2 (from p. 30).
@@ -165,19 +167,35 @@ Proof.
   rewrite (decide_dsubst sigma _ Hc) in Hp; exact (proj1 Hp).
 Qed.
 
-(** The function of the equivalence of a glued Glue type whose
-    cofibration holds, glued to the first projection of its value. *)
-Lemma glued_ty_equiv c0 s1 s2 Delta c T1 f B a A1 g B' rho delta n :
+(** The equivalence of a glued Glue type whose cofibration holds,
+    glued to its value. *)
+Lemma glued_ty_equiv_all c0 s1 s2 Delta c T1 f B a A1 g B' rho delta n :
   glued_ty (SGlue c0 s1 s2) Delta (TGlue c T1 f B) (TGlue a A1 g B') rho delta ->
   decide [] c = true ->
-  glued (SPi s1 s2) Delta (TPi T1 (ty_ren S B)) (fst f) (fun sigma => vfst (eval n g rho delta sigma)).
+  glued (shape_of (equiv T1 B)) Delta (equiv T1 B) f (eval n g rho delta).
 Proof.
   intros [Hr H] Hc sigma.
   destruct (H sigma) as (_ & _ & _ & _ & Hp).
   rewrite (decide_dsubst sigma _ Hc) in Hp; destruct Hp as (_ & Hf & _).
-  cbn [ty_dsubst tm_dsubst]; rewrite ty_dsubst_ren.
+  rewrite ty_dsubst_equiv.
+  apply (rglued_skel (shape_of (equiv (ty_dsubst sigma T1) (ty_dsubst sigma B))));
+    [rewrite <- ty_dsubst_equiv, shape_skel_of_dsubst; reflexivity |].
   eapply rglued_req; [| exact (Hf n)].
-  exact (req_fst _ _ (rrel_req _ _ (eval_stage n g rho delta sigma Hr))).
+  exact (rrel_req _ _ (eval_stage n g rho delta sigma Hr)).
+Qed.
+
+(** Its function, glued to the first projection of its value. *)
+Lemma glued_ty_equiv c0 s1 s2 Delta c T1 f B a A1 g B' rho delta n :
+  shape_skel s1 = shape_skel (shape_of T1) -> shape_skel s2 = shape_skel (shape_of B) ->
+  glued_ty (SGlue c0 s1 s2) Delta (TGlue c T1 f B) (TGlue a A1 g B') rho delta ->
+  decide [] c = true ->
+  glued (SPi s1 s2) Delta (TPi T1 (ty_ren S B)) (fst f) (fun sigma => vfst (eval n g rho delta sigma)).
+Proof.
+  intros Hs1 Hs2 G Hc sigma.
+  pose proof (glued_ty_equiv_all _ _ _ _ _ _ _ _ _ _ _ _ _ _ n G Hc sigma) as Hf.
+  unfold equiv in Hf; cbn [shape_of ty_dsubst] in Hf; destruct Hf as [_ [Hf _]].
+  refine (proj1 (rglued_skel _ _ _ _ _ _ _) Hf).
+  cbn [shape_of shape_skel]; rewrite shape_of_ren, Hs1, Hs2; reflexivity.
 Qed.
 
 (** * Examples *)

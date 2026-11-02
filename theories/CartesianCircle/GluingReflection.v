@@ -212,7 +212,7 @@ Proof.
           (vrel_shift _ _ _ _ Hv (seq_refl _)) En).
         intros sigma; destruct (glued_dsubst (face_mgu e) _ _ _ _ _ Hu sigma) as [_ H].
         cbn [ty_dsubst] in H; now rewrite (decide_dsubst sigma _ Hce) in H.
-      * pose proof (glued_unglue_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ m Hs2 G Hu Hv) as Hbase.
+      * pose proof (glued_unglue_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ m Hs1 Hs2 G Hu Hv) as Hbase.
         refine (F2 _ _ _ _ _ _ _ _ _ Hs2 (glued_ty_glue_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ G) Hbase _ Eb).
         apply (proj1 (proj2 (eval_vrel m))); [exact (proj1 G) | apply seq_refl | | exact Hv].
         apply (proj1 (eval_vrel m)); [exact (proj1 G) | apply seq_refl].

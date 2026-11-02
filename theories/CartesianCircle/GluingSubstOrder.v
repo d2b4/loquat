@@ -173,11 +173,11 @@ Proof.
         cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
         exists rho1; split; [exact Hr1 | exact (proj1 (proj2 (proj2 (proj2 (proj2 Hb1)))))].
       * split.
-        -- intros n; apply rglued_sub; [apply rrel_fst, vrel_at, eval_reg, Rr |].
+        -- intros n; apply rglued_sub; [apply vrel_at, eval_reg, Rr |].
            exists (M + n); intros m Hm; destruct (HM m ltac:(lia)) as (rho1 & Hr1 & Hb1).
            cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
-           exists (vfst (eval n h rho1 delta' dvar)); split;
-             [exact (rsub_fst _ _ _ (proj1 (eval_sub m n ltac:(lia)) h sg tau _ _ _ _ Rr Hr1 Hd dvar)) |].
+           exists (eval n h rho1 delta' dvar); split;
+             [exact (proj1 (eval_sub m n ltac:(lia)) h sg tau _ _ _ _ Rr Hr1 Hd dvar) |].
            exact (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Hb1))))) n).
         -- intros n f' Hf; destruct (HM (M + n) ltac:(lia)) as (rho1 & Hr1 & Hb1).
            cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
