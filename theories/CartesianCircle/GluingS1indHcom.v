@@ -18,14 +18,13 @@
     Dependencies: CartesianCircle.GluingS1indHcomCase,
     CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indEnv,
     CartesianCircle.Functionality, CartesianCircle.S1indReadings,
-    CartesianCircle.Plain, Stdlib.
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export GluingS1indHcomCase.
-From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indEnv Functionality S1indReadings
-  Plain.
+From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indEnv Functionality S1indReadings.
 Import ListNotations.
 
 (** * The induction *)
@@ -35,10 +34,10 @@ Import ListNotations.
     [rglued_s1ind_nf_env], at a stuck composition by
     [rglued_s1ind_comt] and [E_s1ind_com]. *)
 Theorem s1ind_ih_gs1 phi Gamma C :
-  glued_wf_ty phi (TS1 :: Gamma) C -> gfree C ->
+  glued_wf_ty phi (TS1 :: Gamma) C ->
   forall Delta u a, gs1 Delta u a -> s1ind_ih phi Gamma C Delta u a.
 Proof.
-  intros GC Hfree Delta x0 a H.
+  intros GC Delta x0 a H.
   induction H as [Delta u Hu | Delta u t Hh Hn | Delta u r r' c tv bv t' b Hc Hu Ht IHt Hb IHb];
     intros tau rho delta b0 l0 wb wl n x Hg HB Ex Gx Rx.
   1,2: apply (rglued_s1ind_nf_env phi Gamma); try assumption;
@@ -72,13 +71,13 @@ Qed.
 (** The glued [s1ind] under a glued environment at a scrutinee glued at
     the circle, with GluingS1indNf.v's glued branches. *)
 Corollary rglued_s1ind_env phi Gamma C Delta tau rho delta b0 l0 wb wl n x0 x :
-  glued_wf_ty phi (TS1 :: Gamma) C -> gfree C -> glued_env phi Gamma Delta tau rho delta ->
+  glued_wf_ty phi (TS1 :: Gamma) C -> glued_env phi Gamma Delta tau rho delta ->
   s1ind_branches (shape_of C) Delta (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 wb wl ->
   glued SS1 Delta TS1 x0 x -> vrel x x ->
   rglued (shape_of C) Delta (ty_subst1 x0 (ty_subst (up tau) (ty_dsubst delta C)))
     (s1ind (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 x0) (vs1ind n C rho delta wb wl x).
 Proof.
-  intros GC Hfree Hg HB Gx Rx.
+  intros GC Hg HB Gx Rx.
   pose proof (Gx dvar) as G0; rewrite dctx_id, tm_dsubst_id in G0; destruct G0 as [_ Gs].
-  exact (s1ind_ih_gs1 _ _ _ GC Hfree _ _ _ Gs _ _ _ _ _ _ _ n x Hg HB eq_refl Gx Rx).
+  exact (s1ind_ih_gs1 _ _ _ GC _ _ _ Gs _ _ _ _ _ _ _ n x Hg HB eq_refl Gx Rx).
 Qed.
