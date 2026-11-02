@@ -13,39 +13,50 @@
     models of Cartesian cubical type theory, Mathematical Structures
     in Computer Science 31, 2021, published version, §2.11
     (pp. 447–449).
+    The proofs but that of [glue_inv], which inducts on this row's
+    typing, are LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
     Dependencies: CartesianGlue.CofStability, CartesianGlue.Injectivity,
-    Stdlib.
+    LibCubical.GlueTyping, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export CofStability.
 From Loquat.CartesianGlue Require Import Injectivity.
+From Loquat.LibCubical Require GlueTyping.
 Import ListNotations.
 
 (** A type weakened past a variable, at any term. *)
 Lemma ty_subst1_shift v B : ty_subst1 v (ty_ren S B) = B.
 Proof. unfold ty_subst1; rewrite ty_subst_ren; apply ty_subst_id. Qed.
 
+(** The lemmas below but [glue_inv] are proved by
+    LibCubical.GlueTyping's, taken at C1a's and this row's syntax,
+    judgments, definitions and rules: [gen x] applies the library's [x]
+    to them. *)
+
+Local Notation gen x := (x cof entails cof_le ty tm ty_ren ty_subst1 TPi TSigma
+  TGlue app fst equiv
+  (fun T B => TPi (ty_ren S B)
+     (contractible (hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))))
+  equiv_fun wf_ty has_ty ty_eq tm_eq
+  (fun _ _ => eq_refl) (fun _ => eq_refl)
+  cof_le_swap ty_subst1_shift W_glue T_app T_fst TE_refl TE_glue E_refl E_app
+  (proj1 (proj2 judg_cof_le)) (proj1 (proj2 (proj2 judg_cof_le))) wf_glue_inv).
+
 (** * The function of an equivalence *)
 
 Lemma has_ty_equiv_app phi Gamma T B f g :
   has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma g T ->
   has_ty phi Gamma (app (equiv_fun f) g) B.
-Proof.
-  intros Hf Hg; pose proof (T_app _ _ _ _ _ _ (T_fst _ _ _ _ _ Hf) Hg) as H.
-  now rewrite ty_subst1_shift in H.
-Qed.
+Proof. apply (gen LibCubical.GlueTyping.has_ty_equiv_app). Qed.
 
 Lemma tm_eq_equiv_app phi Gamma T B f g g' :
   has_ty phi Gamma f (equiv T B) -> tm_eq phi Gamma g g' T ->
   tm_eq phi Gamma (app (equiv_fun f) g) (app (equiv_fun f) g') B.
-Proof.
-  intros Hf Hg; pose proof (E_app _ _ _ _ _ _ _ _ (E_refl _ _ _ _ (T_fst _ _ _ _ _ Hf)) Hg) as H.
-  now rewrite ty_subst1_shift in H.
-Qed.
+Proof. apply (gen LibCubical.GlueTyping.tm_eq_equiv_app). Qed.
 
 (** * Glue *)
 
@@ -53,16 +64,7 @@ Qed.
 Lemma glue_cof_conv phi Gamma a a' T f B :
   wf_ty phi Gamma (TGlue a T f B) -> entails (a :: phi) a' -> entails (a' :: phi) a ->
   wf_ty phi Gamma (TGlue a' T f B) /\ ty_eq phi Gamma (TGlue a' T f B) (TGlue a T f B).
-Proof.
-  intros Hw Ha Ha'; destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (HB & HT & Hf).
-  assert (Hle : cof_le (a' :: phi) (a :: phi)) by exact (cof_le_swap _ _ _ Ha').
-  assert (Hw' : wf_ty phi Gamma (TGlue a' T f B)).
-  { apply W_glue; [exact HB | exact (proj1 (proj2 judg_cof_le) _ _ _ HT _ Hle)
-      | exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hf _ Hle)]. }
-  split; [exact Hw' |]; apply TE_glue; [exact Hw' | exact Ha' | exact Ha | | | now apply TE_refl].
-  - apply TE_refl; exact (proj1 (proj2 judg_cof_le) _ _ _ HT _ Hle).
-  - apply E_refl; exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hf _ Hle).
-Qed.
+Proof. apply (gen LibCubical.GlueTyping.glue_cof_conv). Qed.
 
 (** The partial element of a [glue] is typed at the partial type of a
     Glue type equal to its type. *)

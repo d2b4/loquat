@@ -50,9 +50,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/ComPiSigmaTyping.v` | written | C3's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianUniverses/ComPiSigmaSteps.v` | written | C3's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianUniverses/FiberTyping.v` | written | C3's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
-| `CartesianUniverses/WeakGlueTyping.v` | written | C3's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
+| `CartesianUniverses/WeakGlueTyping.v` | written | C3's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448); the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s since 2026-11-02 |
 | `CartesianUniverses/ComGlueTyping.v` | written | C3's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
-| `CartesianUniverses/GlueTyping.v` | written | C3's `GlueTyping.v`, without its `ty_subst1_shift` (C4's `IdentitySquare.v`); Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
+| `CartesianUniverses/GlueTyping.v` | written | C3's `GlueTyping.v`, without its `ty_subst1_shift` (C4's `IdentitySquare.v`); Angiuli et al., MSCS 2021, §2.11 (pp. 447–449); its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s since 2026-11-02 |
 | `CartesianUniverses/CircleTyping.v` | written | C3's `CircleTyping.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianUniverses/IsEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443) |
 | `CartesianUniverses/ComUTyping.v` | written | Angiuli et al., MSCS 2021, §2.12 (p. 450) |

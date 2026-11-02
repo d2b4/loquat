@@ -169,3 +169,13 @@ batch that lands its last part.
   `docs/standards/systems-and-layers.md` restated by subject, naming no
   files, so that later parts need not change it, fixing the second
   finding of the review f56f4ec.
+- 2026-11-02: (s3c) landed with `LibCubical/GlueTyping.v` and
+  `LibCubical/WeakGlueTyping.v`, by the same technique, over C2 to C4,
+  with the row's `equiv`, `equiv_fun`, `hfiber`, `hcom`, `wglue` and
+  `kan_ok` given by their equations; the second component of `equiv`
+  is an argument, so that `GlueTyping.v` takes no contractibility.
+  Each row keeps `glue_inv`, which inducts on its typing, its `inc`
+  tactic, which other files use, and `papp_shift_plam` and
+  `tm_dsubst1_split`, which the library takes as hypotheses at C4's
+  form (C4's β-law of paths has one more premise). (s3d) and (s4) are
+  left.

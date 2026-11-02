@@ -42,9 +42,9 @@ published version). No code is adapted.
 | `CartesianCircle/FillTyping.v` | written | C2's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/Functionality.v` | written | C2's `Functionality.v`, with the circle's rules; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianCircle/FiberTyping.v` | written | C2's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
-| `CartesianCircle/WeakGlueTyping.v` | written | C2's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
+| `CartesianCircle/WeakGlueTyping.v` | written | C2's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448); the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComGlueTyping.v` | written | C2's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
-| `CartesianCircle/GlueTyping.v` | written | C2's `GlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
+| `CartesianCircle/GlueTyping.v` | written | C2's `GlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449); its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComPathTyping.v` | written | C2's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComPiSigmaTyping.v` | written | C2's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/Restriction.v` | written | C2's `Restriction.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

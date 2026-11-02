@@ -292,6 +292,11 @@ repository also goes into its standards.
   before it: a row lemma declared below the notation fails as "not
   found". Put such lemmas first, then the notation, then the
   statements it proves.
+- 2026-11-02, in C2's `WeakGlueTyping.v`. A binder named `x` inside
+  the body of `Local Notation gen x := (x …)`, as in `(fun psi Gamma B
+  x y u H _ => …)`, is the notation's variable: the library lemma
+  passed as `x` lands in the binder, and the use fails as "Unknown
+  constructor". Name the body's binders anything but `x`.
 
 ## Exports and shadowing
 
