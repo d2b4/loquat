@@ -241,6 +241,13 @@ repository also goes into its standards.
   `rbsys` untouched, so the `None` branch's `discriminate` failed with
   "No primitive equality found". Give each pattern its distinguishing
   head: `destruct (rbsys (fun p => readback_open n A1 B' f' _ _) _)`.
+- 2026-11-01, in C3's `GluingComAtGlue.v`. `refine (glued_tm_eq _ _ _ _
+  _ _ _ (glued_conv _ _ _ _ _ _ _ _ _ _ E) …)`, leaving `glued_conv`'s
+  glued premise as a hole, leaves its source shape an evar, so the
+  shape side goals that `refine` returns name `?s` and `assumption`
+  finds nothing. Give the shape (`glued_conv (SGlue c0 s1 s2) _ …`),
+  and solve shape side conditions after the `refine`, not as
+  `ltac:(rewrite …)` arguments (the 2026-10-21 entry above).
 
 ## Exports and shadowing
 

@@ -126,11 +126,14 @@ re-split when it is built.
       (`rglued_com_glue_tube_at`), as `T`'s filler where `∀z.α` holds
       (`GluingComAtFill.v`'s `glued_fill_at` at the restaged
       composition).
-    - (l4c3c) `glued_com_at` at `TGlue`, from (l4c3a) and (l4c3b) by
-      Evaluation.v's reading, and `glued_com_at_all` at every line
-      (`GluingComAtAll.v`).
+    - (l4c3c), landed: `glued_com_at` at `TGlue` (`GluingComAtGlue.v`'s
+      `glued_com_at_glue`), from (l4c3a) and (l4c3b) by Evaluation.v's
+      reading, and `glued_com_at_all` at every line
+      (`GluingComAtAll.v`), so that `GluingS1indHcomCase.v` no longer
+      asks its motive free of Glue types.
 - (l4d) plainness dropped from `s1ind` at a composition
-  (`GluingS1indHcomCase.v`, `GluingS1indHcom.v`, `GluingS1ind.v`), the
+  (`GluingS1indHcom.v`'s `s1ind_ih_gs1`, whose premise `gfree C` no
+  longer has a use, and `GluingS1ind.v`), the
   fundamental lemma (`GluingFundamental.v`) and `norm_sound`,
   `normty_sound` and `tm_eq_norm` (`Decision.v`), the rest of C2's
   `773cd41`.

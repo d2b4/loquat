@@ -47,7 +47,7 @@ Proof.
   destruct R0 as (_ & _ & _ & Rt & Rb); change (vrel tv tv) in Rt; change (vrel bv bv) in Rb.
   pose proof (proj2 (tm_eq_has_ty _ _ _ _ _ Hu)) as Hcom.
   pose proof (fun m => rglued_s1ind_comt phi Gamma C Delta tau rho delta b0 l0 wb wl r r' c t' b tv bv
-    GC Hfree Hg HB Hcom Rt Rb Ht Hb m
+    GC Hg HB Hcom Rt Rb Ht Hb m
     (fun m' tau' => rglued_s1ind_comt_tube_ih phi Gamma C Delta tau rho delta b0 l0 wb wl r r' c t' b tv bv
        GC Hg HB Hcom Rt Rb Ht m' tau' IHt)
     (fun m' => glued_s1ind_comt_base_ih phi Gamma C Delta tau rho delta b0 l0 wb wl r r' c t' b tv bv

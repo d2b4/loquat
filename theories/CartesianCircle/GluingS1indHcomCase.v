@@ -20,8 +20,8 @@
     Dependencies: CartesianCircle.GluingS1indHcomParts,
     CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indLine,
     CartesianCircle.GluingEnv, CartesianCircle.GluingSemantic,
-    CartesianCircle.Plain, CartesianCircle.SyntaxLaws,
-    CartesianCircle.EvalStageExt, CartesianCircle.S1indReadings,
+    CartesianCircle.SyntaxLaws, CartesianCircle.EvalStageExt,
+    CartesianCircle.S1indReadings,
     CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
@@ -30,7 +30,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianCircle Require Export GluingS1indHcomParts.
 From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indLine GluingEnv GluingSemantic
-  Plain SyntaxLaws EvalStageExt S1indReadings.
+  SyntaxLaws EvalStageExt S1indReadings.
 Import ListNotations.
 
 (** * The statement *)
@@ -58,7 +58,7 @@ Local Notation Cr := (ty_ren (up_ren (fun k => 4 + k)) (ty_dsubst delta C)).
 Local Notation E := (econs bv (econs (vtube tv) (econs wb (econs wl rho)))).
 Local Notation L := (ty_subst1 (fill TS1 r c t b) (ty_dshift C')).
 
-Hypotheses (GC : glued_wf_ty phi (TS1 :: Gamma) C) (Hfree : gfree C)
+Hypotheses (GC : glued_wf_ty phi (TS1 :: Gamma) C)
   (Hg : glued_env phi Gamma Delta tau rho delta)
   (HB : s1ind_branches (shape_of C) Delta C' b0 l0 wb wl)
   (Hcom : has_ty [] Delta (com TS1 r r' c t b) TS1) (Rt : vrel tv tv) (Rb : vrel bv bv)
@@ -93,10 +93,8 @@ Proof.
   pose proof (glued_ty_s1ind_line phi Gamma C Delta tau rho delta r r' c t b tv bv wb wl
     GC Hg HK Rt Rb Rwb Rwl Ht Hb) as GL.
   rewrite motive_dshift_subst1 in GL.
-  assert (HfA : gfree (ty_subst1 (fill TS1 r c (papp (var 1) (dvar 0)) (var 0)) (ty_dshift Cr)))
-    by (unfold ty_subst1, ty_dshift; rewrite gfree_subst, gfree_dsubst, gfree_ren, gfree_dsubst;
-        exact Hfree).
-  pose proof (glued_com_at_all _ HfA (shape_of C) Delta L E dvar r r' c) as GCA.
+  pose proof (glued_com_at_all (ty_subst1 (fill TS1 r c (papp (var 1) (dvar 0)) (var 0)) (ty_dshift Cr))
+    (shape_of C) Delta L E dvar r r' c) as GCA.
   rewrite !dsubst_id, !csubst_id in GCA.
   pose proof (glued_ty_line_wf _ _ _ _ _ _ (GC _ _ _ _ (glued_env_motive_s1 _ _ _ _ _ _ Hg))) as HC.
   pose proof (T_s1ind _ _ _ _ _ _ HC Hb0 Hl Hl0 Hl1 Hcom) as Hty.
