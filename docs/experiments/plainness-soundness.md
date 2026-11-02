@@ -46,7 +46,7 @@ fragment, as C2-Plain's earlier files follow C2's.
 - (q2) Presupposition: a typed term's type is well formed, and both
   sides of an equation are typed; with the conversion of a binder's
   type and of an equivalent cofibration, which `TE_glue`'s right side
-  needs.
+  needs. Landed 2026-11-01.
 - (q3) Normal forms as a relation, after C2's `NfOf.v`: `ne_of`,
   `nf_of`, `nfty_of` and systems, where a normal Glue type relates its
   `T` as a system of normal types at the faces (`rbsys_ty`'s chain) and

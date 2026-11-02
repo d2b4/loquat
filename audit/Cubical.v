@@ -1294,6 +1294,13 @@ From Loquat.CartesianGlue_Plain Require Substitution Functionality.
 Print Assumptions Loquat.CartesianGlue_Plain.Substitution.judg_subst.
 Print Assumptions Loquat.CartesianGlue_Plain.Functionality.judg_subst_eq.
 
+From Loquat.CartesianGlue_Plain Require Presupposition.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.judg_presup.
+Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.has_ty_wf_ty.
+Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.ty_eq_wf_ty.
+Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.tm_eq_has_ty.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.
