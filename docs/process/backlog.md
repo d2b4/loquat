@@ -150,7 +150,7 @@ the work it names lands or its question is answered. Not here:
   [decisions.md](decisions.md); recommendation: a rule
   `E_cglue_face`).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
-  that date), sized, with parts (s1) to (s3c) landed and (s3d) and
+  that date), sized, with parts (s1) to (s3d1) landed and (s3d2) and
   (s4) left: plan in
   [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
 - 2026-10-23: check the published version of the C6 candidate's

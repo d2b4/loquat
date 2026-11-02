@@ -179,3 +179,13 @@ batch that lands its last part.
   `tm_dsubst1_split`, which the library takes as hypotheses at C4's
   form (C4's β-law of paths has one more premise). (s3d) and (s4) are
   left.
+- 2026-11-02: (s3d) split into (s3d1) `ComGlueTyping.v` and (s3d2)
+  `ComGlueLaws.v`, each over C2 to C4 (`ComGlue.v` holds each row's
+  definitions, and the `Gluing*` and `Nbe*` files read them in each
+  row's model). (s3d1) landed with `LibCubical/ComGlueTyping.v`, by the
+  same technique, with the row's `kan_ok`, `icom_glue` and `com_glue`
+  given by their equations, and its dimension substitution through
+  Glue types and `unglue` as equations proved by `eq_refl`. Each row
+  keeps `entails_all_shift`, a law of C1a's entailment that its gluing
+  files use, which the library takes as a hypothesis. (s3d2) and (s4)
+  are left.
