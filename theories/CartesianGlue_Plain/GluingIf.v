@@ -17,14 +17,15 @@
     Departures from C2: the motive need not be free of Glue types,
     since (a′)'s readback keeps a Glue type's parts; and a normal form
     at [bool] is inverted by induction on [nf_of], with the injectivity
-    of Injectivity.v ruling out a [glue], instead of by C2's NfOfInv.v.
+    of Injectivity.v ruling out a [glue], instead of by the inversion
+    of NfOfInv.v, whose heads of neutral normal forms it uses.
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.GluingSemantic,
     CartesianGlue_Plain.GluingReflection,
     CartesianGlue_Plain.GluingReifyTy, CartesianGlue_Plain.EvalStage,
     CartesianGlue_Plain.Functionality, CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.NbeNeIf,
+    CartesianGlue_Plain.NbeNeIf, CartesianGlue_Plain.NfOfInv,
     CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
     CartesianGlue.SubstLaws, CartesianInterval.Decision, Stdlib.
 
@@ -33,18 +34,11 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianGlue_Plain Require Export GluingSemantic GluingReflection GluingReifyTy.
-From Loquat.CartesianGlue_Plain Require Import EvalStage Functionality Stability NbeNeIf.
+From Loquat.CartesianGlue_Plain Require Import EvalStage Functionality Stability NbeNeIf NfOfInv.
 From Loquat.CartesianGlue Require Import ContextLaws SyntaxLaws SubstLaws.
 Import ListNotations.
 
 (** * Normal forms at [bool] *)
-
-(** The head of a neutral normal form. *)
-Definition ne_head (e : tm) : Prop :=
-  match e with var _ | tif _ _ _ _ | unglue _ _ _ => True | _ => False end.
-
-Lemma ne_of_head Gamma u e A : ne_of Gamma u e A -> ne_head e.
-Proof. induction 1; cbn; easy. Qed.
 
 (** A normal form that is a constant equals the term. *)
 Lemma nf_of_const Gamma A u c :

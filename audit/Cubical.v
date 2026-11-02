@@ -1343,6 +1343,13 @@ Print Assumptions Loquat.CartesianGlue_Plain.CtxConv.tm_eq_unifier.
 Print Assumptions Loquat.CartesianGlue_Plain.SysFaces.tm_eq_faces.
 Print Assumptions Loquat.CartesianGlue_Plain.SysFaces.ty_eq_faces.
 
+From Loquat.CartesianGlue_Plain Require NfOfInv NfOfCtx.
+
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfInv.ne_of_inv.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfInv.nf_of_inv.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfInv.nfty_of_inv.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfCtx.nf_of_ctx_all.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

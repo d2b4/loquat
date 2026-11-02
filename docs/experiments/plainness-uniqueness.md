@@ -48,6 +48,8 @@ fragment.
 - (r2) Inversion of the normal-form relation by the head of the normal
   form (`NfOfInv.v`), and its closure under conversion of the context
   (`NfOfCtx.v`), which the open terms of two Glue types need.
+  Landed 2026-11-01, a system's context converted only at its faces
+  (`faces_sub`, `nfsys_of_binder`).
 - (r3) Uniqueness of terms and types related to one normal form
   (`NfOfUnique.v`).
 - (r4) The decision of judgmental equality of terms and of types under
