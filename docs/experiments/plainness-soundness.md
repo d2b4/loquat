@@ -51,7 +51,10 @@ fragment, as C2-Plain's earlier files follow C2's.
   `nf_of`, `nfty_of` and systems, where a normal Glue type relates its
   `T` as a system of normal types at the faces (`rbsys_ty`'s chain) and
   its open terms as systems of normal forms under the binder of their
-  argument; their typing and closure under renaming.
+  argument; their typing and closure under renaming. Landed 2026-11-01:
+  a system of open terms lives in a context extended by `T`, a type
+  only where the cofibration holds, so it is renamed into a context
+  asked to be well formed only at its faces' unifiers.
 - (q4) The gluing relation, after C2's `Gluing.v`, Kripke in renamings
   and stages and closed under judgmental equality, with reflection and
   reification of terms and of types with Glue parts.
