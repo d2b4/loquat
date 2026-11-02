@@ -84,17 +84,10 @@ the work it names lands or its question is answered. Not here:
   (`MLTTUniverses/GenericTypingProperties.v`, `GenericTypingBundle.v`,
   `GenericConsequences.v`, `GenericDeterminism.v` and
   `GenericDerived.v`), and D5's copy of it, restates what D2 now takes
-  from `LibLogRel`. Left: its classes of type formation and type
-  conversion restate the fields of the library's `WfTypeBaseProperties`
-  and `ConvTypeBaseProperties` (`wft_wk`; `convty_equiv`, `convty_wk`,
-  `convty_exp`), which since part (r4b) name no universe, and
-  `GenericDerived.v` restates eight lemmas of `SigIdGenericDerived.v`.
-  D3's cells being done, it is startable, in
-  parts that each leave `make verify` green: (r4c) D3's and D5's
-  classes lose those fields and their bundles take the library's two
-  classes, each instance split, as (r1) did for `RedTypeProperties`;
-  (r5) D3's and D5's `GenericConsequences.v` and `GenericDerived.v`
-  reduced to what the library lacks.
+  from `LibLogRel`. Left: `GenericDerived.v` restates eight lemmas of
+  `SigIdGenericDerived.v`. D3's cells being done, it is startable, as
+  part (r5): D3's and D5's `GenericConsequences.v` and
+  `GenericDerived.v` reduced to what the library lacks.
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports

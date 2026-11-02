@@ -1,11 +1,12 @@
 (** The properties a typing instance of D3 must have for the
     logical relation, first part: context and type formation, typing,
     and conversion of types and terms.
-    The properties of well-formed contexts, and those of typing and
-    term conversion that mention no term constructor, are generic over
-    the terms and come from LibLogRel.GenericProperties,
-    LibLogRel.TypingBaseProperties and LibLogRel.ConvTermBaseProperties,
-    which this file re-exports.
+    The properties of well-formed contexts, and those of type
+    formation, typing and type and term conversion that mention no term
+    constructor, are generic over the terms and come from
+    LibLogRel.GenericProperties, LibLogRel.TypingBaseProperties,
+    LibLogRel.ConvTypeBaseProperties and
+    LibLogRel.ConvTermBaseProperties, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -15,8 +16,9 @@
 
     System: MLTTUniverses. Layer: semantic metatheory.
     Dependencies: LibLogRel.GenericProperties,
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTermBaseProperties,
-    MLTTUniverses.GenericTyping, MLTTUniverses.Syntax.All, Stdlib.
+    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
+    LibLogRel.ConvTermBaseProperties, MLTTUniverses.GenericTyping,
+    MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -25,15 +27,23 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
-  ConvTermBaseProperties.
+  ConvTypeBaseProperties ConvTermBaseProperties.
 
-(** The properties of typing and term conversion that mention no term
-    constructor are generic over the terms and come from
-    LibLogRel.TypingBaseProperties and LibLogRel.ConvTermBaseProperties;
-    the classes are named here for this system's terms. *)
+(** The properties of type formation, typing and type and term
+    conversion that mention no term constructor are generic over the
+    terms and come from LibLogRel.TypingBaseProperties,
+    LibLogRel.ConvTypeBaseProperties and
+    LibLogRel.ConvTermBaseProperties; the classes are named here for
+    this system's terms. *)
 
+Notation WfTypeBaseProperties ta :=
+  (Loquat.LibLogRel.TypingBaseProperties.WfTypeBaseProperties
+    (term := term) (ta := ta)).
 Notation TypingBaseProperties ta :=
   (Loquat.LibLogRel.TypingBaseProperties.TypingBaseProperties
+    (term := term) (ta := ta)).
+Notation ConvTypeBaseProperties ta :=
+  (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeBaseProperties
     (term := term) (ta := ta)).
 Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
@@ -49,8 +59,6 @@ Section GenericTyping.
 
   Class WfTypeProperties :=
   {
-    wft_wk {Γ Δ A} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A] -> [Δ |- A⟨ρ⟩] ;
     wft_U {Γ l} :
       [ |- Γ ] ->
       [ Γ |- U l ] ;
@@ -162,12 +170,6 @@ Section GenericTyping.
   Class ConvTypeProperties :=
   {
     convty_el {Γ l a a'} : [Γ |- a ≅ a' : U l] -> [Γ |- tEl a ≅ tEl a'] ;
-    convty_equiv {Γ : context} :: PER (conv_type Γ) ;
-    convty_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A ≅ B] -> [Δ |- A⟨ρ⟩ ≅ B⟨ρ⟩] ;
-    convty_exp {Γ A A' B B'} :
-      [Γ |- A ⤳* A'] -> [Γ |- B ⤳* B'] ->
-      [Γ |- A' ≅ B'] -> [Γ |- A ≅ B] ;
     convty_uni {Γ l} :
       [|- Γ] -> [Γ |- U l ≅ U l] ;
     convty_nat {Γ} :

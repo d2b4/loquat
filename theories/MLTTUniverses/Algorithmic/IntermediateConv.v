@@ -68,23 +68,6 @@ Module IntermediateConvProperties.
     - intros * [w d]; split.
       + destruct w as [[ha ha']]; constructor; split; now econstructor.
       + exact (fst (snd (snd (snd (snd algo_conv_tm_el)))) _ _ _ _ d _ redIdAlg).
-    - intros Γ; split.
-      + intros A B [w d]; split.
-        * destruct w as [[hA hB]]; now constructor.
-        * apply (fst algo_conv_sym _ _ _ d); destruct w as [[hA hB]]; constructor; tea.
-          exact (ctx_refl _ (boundary_ty_ctx hA)).
-      + intros A B C [w d] [w' d']; split.
-        * destruct w as [[hA _]], w' as [[_ hC]]; now constructor.
-        * apply (fst algo_conv_trans _ _ _ d); [..|exact d'].
-          all: destruct w as [[hA hB]], w' as [[_ hC]]; now constructor.
-    - intros * wΔ [w d]; split.
-      + destruct w as [[hA hB]], wΔ as [wΔ]; constructor.
-        split; [exact (fst (snd typing_wk) _ _ hA _ ρ wΔ)
-          |exact (fst (snd typing_wk) _ _ hB _ ρ wΔ)].
-      + exact (fst algo_conv_wk _ _ _ d _ ρ).
-    - intros * [wA rA] [wB rB] [_ d]; split.
-      + destruct wA as [[hA _ _]], wB as [[hB _ _]]; now constructor.
-      + exact (algo_conv_ty_expand _ _ _ _ _ rA rB d).
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
@@ -108,6 +91,28 @@ Module IntermediateConvProperties.
         destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [c].
         constructor; split; constructor; tea; now eapply wfTermConv.
       + econstructor; [constructor|constructor|now constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTypeBaseIntProperties : ConvTypeBaseProperties ai := {}.
+  Proof.
+    all: unfold_ai.
+    - intros Γ; split.
+      + intros A B [w d]; split.
+        * destruct w as [[hA hB]]; now constructor.
+        * apply (fst algo_conv_sym _ _ _ d); destruct w as [[hA hB]]; constructor; tea.
+          exact (ctx_refl _ (boundary_ty_ctx hA)).
+      + intros A B C [w d] [w' d']; split.
+        * destruct w as [[hA _]], w' as [[_ hC]]; now constructor.
+        * apply (fst algo_conv_trans _ _ _ d); [..|exact d'].
+          all: destruct w as [[hA hB]], w' as [[_ hC]]; now constructor.
+    - intros * wΔ [w d]; split.
+      + destruct w as [[hA hB]], wΔ as [wΔ]; constructor.
+        split; [exact (fst (snd typing_wk) _ _ hA _ ρ wΔ)
+          |exact (fst (snd typing_wk) _ _ hB _ ρ wΔ)].
+      + exact (fst algo_conv_wk _ _ _ d _ ρ).
+    - intros * [wA rA] [wB rB] [_ d]; split.
+      + destruct wA as [[hA _ _]], wB as [[hB _ _]]; now constructor.
+      + exact (algo_conv_ty_expand _ _ _ _ _ rA rB d).
   Qed.
 
   #[export, refine] Instance ConvTermBaseIntProperties : ConvTermBaseProperties ai := {}.

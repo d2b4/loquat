@@ -26,8 +26,8 @@ Section GenericConsequences.
   `{!WfContext ta} `{!WfType ta} `{!Typing ta}
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
-  `{!WfContextProperties} `{!WfTypeProperties}
-  `{!TypingBaseProperties ta} `{!TypingProperties} `{!ConvTypeProperties}
+  `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties}
+  `{!TypingBaseProperties ta} `{!TypingProperties} `{!ConvTypeBaseProperties ta} `{!ConvTypeProperties}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties}
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
