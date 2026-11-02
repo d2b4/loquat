@@ -22,7 +22,7 @@
     Science 31, 2021, published version, §2.7 ([HFiber], p. 443) and
     §2.11 ([glue_to_fiber], p. 448), with the computability predicates
     of Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    §3 (Case Si-C, p. 7).
+    §3 (Cases Si-C and Pa-C, pp. 7–8).
 
     System: LibCubical. Layer: semantic metatheory.
     Dependencies: LibRen.Renamings, Stdlib.

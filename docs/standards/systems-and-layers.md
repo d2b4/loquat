@@ -188,7 +188,7 @@ cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
 `LibCubical` holds what the cubical rows restate from each other, made
 generic over the terms and the judgments, which each row takes at its
-own operations, judgments and rules (`docs/plans/lib-cubical.md`): the
+own operations, judgments and rules (owner request of 2026-10-22): the
 laws of substitution, renaming and contexts that the rows derive from
 their inductions over their syntax; the judgments at an instance by a
 unifier; the premises of Kan composition and the typing of systems,

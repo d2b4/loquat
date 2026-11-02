@@ -70,7 +70,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenIntro.v` | written | C2's `OpenIntro.v`; Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7), Case Pa-C (p. 8); the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenGlueRules.v` | written | C2's `OpenGlueRules.v`; Huber, arXiv 1607.04156v2, Lemma 4.16 (3), (5) (pp. 21–22); the proofs of its theorems are `LibCubical/OpenGlueRules.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenFiber.v` | written | C2's `OpenFiber.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (pp. 7–8); the proofs of its lemmas are `LibCubical/OpenFiber.v`'s and `LibCubical/OpenContr.v`'s since 2026-11-02 |
-| `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |
+| `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3; the proofs of its lemmas are `LibCubical/OpenWeakGlue.v`'s and `LibCubical/OpenIcomGlue.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenKanGlue.v` | written | C2's `OpenKanGlue.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Fig. 11 (p. 21); C2's `OpenIf.v` |
 | `CartesianCircle/OpenIf.v` | written | C2's `OpenIf.v`; Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |

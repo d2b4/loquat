@@ -5,9 +5,9 @@ column.
 
 ## LibCubical
 
-The shared cubical library (plan in `docs/plans/lib-cubical.md`):
-what the cubical rows of map section 7 restate from each other, made
-generic over the terms. Each lemma takes a row's operations and the
+The shared cubical library (owner request of 2026-10-22): what the
+cubical rows of map section 7 restate from each other, made generic
+over the terms. Each lemma takes a row's operations and the
 laws its inductions prove as arguments, and a row takes it at its own
 operations, so that it keeps the row's statement. Written here; the
 laws and their proofs are those the rows had written, following Angiuli,
@@ -46,5 +46,7 @@ No code is adapted.
 | `LibCubical/OpenTermsPiSigma.v` | written | The term clause of the fundamental lemma of open terms for λ, application, pairs and the projections, of C2's and C3's `OpenTermsPiSigma.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
 | `LibCubical/OpenTermsPathCom.v` | written | The term clause of the fundamental lemma of open terms for abstractions of a dimension, their application and `com`, of C2's and C3's `OpenTermsPiSigma.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
 | `LibCubical/OpenTermsGlue.v` | written | The term clause of the fundamental lemma of open terms for the rules of Glue types, of C2's and C3's `OpenTermsGlue.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
-| `LibCubical/OpenFiber.v` | written | The computability of the fiber type, of `com` in it and of `glue_to_fiber`, of C2's and C3's `OpenFiber.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (p. 7) |
+| `LibCubical/OpenFiber.v` | written | The computability of the fiber type, of `com` in it and of `glue_to_fiber`, of C2's and C3's `OpenFiber.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (pp. 7–8) |
 | `LibCubical/OpenContr.v` | written | The computability of systems, contractions, an equivalence's contraction and `contr_extend`, of C2's and C3's `OpenFiber.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 442); Huber, arXiv 1607.04156v2, §3 (pp. 7–8) |
+| `LibCubical/OpenWeakGlue.v` | written | The computability of `unglue` and of paths on a weakened line and of `wglue`, of C2's and C3's `OpenWeakGlue.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 |
+| `LibCubical/OpenIcomGlue.v` | written | The computability of the incoherent composition `icom_glue`, of C2's and C3's `OpenWeakGlue.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 |
