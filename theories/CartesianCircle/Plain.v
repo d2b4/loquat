@@ -5,28 +5,30 @@
     docs/plans/c3-plainness.md (2026-11-01), readback wrote a Glue type
     off its cofibration with placeholders for its partial type and
     equivalence, so a motive with such a type was read back without
-    them, and the decision of term equality is stated for plain terms,
-    types and contexts, until that plan lifts the hypothesis (C2's Plain.v gives the counterexample, at
-    [if]; an [s1ind] whose motive is the same Glue type gives another).
+    them, and the decision of term equality was stated for plain terms,
+    types and contexts, and the checker's domains with it, until parts
+    (l6a) and (l6b) of that plan lifted the hypothesis (C2's Plain.v
+    gives the counterexample, at [if]; an [s1ind] whose motive is the
+    same Glue type gives another). Nothing in C3 uses plainness since;
+    its laws stay as audited results.
     Kan composition and the computation of [s1ind] on a composition
     ([s1ind_com], Evaluation.v), the computations that write new
     syntax, keep the motive of the [s1ind] they write, so plain terms
     evaluate to plain neutrals. Plainness is closed under renaming,
     substitution of dimensions and substitution by plain terms, which
-    the gluing of the soundness half uses.
+    the gluing of the soundness half used.
 
     Source: Written here, following C2's Plain.v (CartesianGlue).
     Departures: an [s1ind]'s motive is free of Glue types, as an
     [if]'s, and the circle, [base] and [loop] are plain.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Syntax, CartesianCircle.SyntaxLaws,
-    CartesianCircle.Equivalences, Stdlib.
+    Dependencies: CartesianCircle.Syntax, CartesianCircle.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianCircle Require Import Syntax SyntaxLaws Equivalences.
+From Loquat.CartesianCircle Require Import Syntax SyntaxLaws.
 Import ListNotations.
 
 (** * Types free of Glue types *)
@@ -125,13 +127,6 @@ Lemma plain_ctx_dsubst sigma Gamma :
 Proof.
   intros H; unfold plain_ctx; apply Forall_map.
   eapply Forall_impl; [| exact H]; intros A; apply plain_ty_dsubst.
-Qed.
-
-(** The type of the equivalences between two plain types is plain. *)
-Lemma plain_equiv T B : plain_ty T -> plain_ty B -> plain_ty (equiv T B).
-Proof.
-  intros PT PB; unfold equiv, contractible, hfiber, ty_dshift; cbn.
-  repeat split; auto; repeat (apply plain_ty_ren || apply plain_ty_dsubst); assumption.
 Qed.
 
 (** * Examples *)

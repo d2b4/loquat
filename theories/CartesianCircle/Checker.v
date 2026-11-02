@@ -3,13 +3,14 @@
     and whose [glue] and [unglue] stand under absurd hypotheses or
     under pointed ones that do not entail their cofibration (decision
     of 2026-10-23 on the checker's fragment); and a decider, by
-    recursion on the syntax, that decides for a plain term of the
-    fragment whether a plain type is well formed, which plain type it
-    infers, and whether it has a given well-formed plain type, with
-    the circle's [base] and [loop] inferred and [s1ind] inferred from
-    its parts (CheckerS1.v). The fragment depends on the hypotheses a subterm stands under, which
+    recursion on the syntax, that decides for a term of the fragment
+    whether a type is well formed, which type it infers, and whether it
+    has a given well-formed type, with the circle's [base] and [loop]
+    inferred and [s1ind] inferred from its parts (CheckerS1.v). The
+    fragment depends on the hypotheses a subterm stands under, which
     the recursion carries. Part (d8c) of C3's Dec
-    (docs/plans/c3-dec.md).
+    (docs/plans/c3-dec.md); its plain terms and types were lifted by
+    part (l6b) of docs/plans/c3-plainness.md.
 
     Source: Written here, following C2's [Checker.v]
     (CartesianGlue), with the circle's cases, which follows C1c's
@@ -27,7 +28,7 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.CheckerRules, CartesianCircle.CheckerIntro,
     CartesianCircle.CheckerGlue, CartesianCircle.CheckerS1,
-    CartesianCircle.Primes, CartesianCircle.Plain,
+    CartesianCircle.Primes,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
@@ -35,7 +36,7 @@
 From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianCircle Require Export CheckerRules CheckerIntro CheckerGlue CheckerS1.
-From Loquat.CartesianCircle Require Import Primes Plain.
+From Loquat.CartesianCircle Require Import Primes.
 Import ListNotations.
 
 (** * The fragment *)
@@ -104,71 +105,55 @@ Definition in_mode (phi : list cof) (t : tm) (c : bool) : Type :=
 Definition by_mode phi t c (i : infers phi t) : in_mode phi t c :=
   if c as c return in_mode phi t c then chk_of_inf phi t i else i.
 
-Fixpoint form (phi : list cof) (A : ty) : bidir_ty phi A = true -> plain_ty A -> forms phi A
-with tc (phi : list cof) (t : tm) : forall c, bidir phi t c = true -> plain_tm t -> in_mode phi t c.
+Fixpoint form (phi : list cof) (A : ty) : bidir_ty phi A = true -> forms phi A
+with tc (phi : list cof) (t : tm) : forall c, bidir phi t c = true -> in_mode phi t c.
 Proof.
-  - destruct A as [| A B | A B | A a0 a1 | a T f B |]; cbn; intros H P.
-    + intros Gamma HG _; left; now apply W_bool.
-    + exact (form_pi _ _ _ (proj1 P) (form phi A (andb_l H) (proj1 P))
-               (form phi B (andb_r H) (proj2 P))).
-    + exact (form_sigma _ _ _ (proj1 P) (form phi A (andb_l H) (proj1 P))
-               (form phi B (andb_r H) (proj2 P))).
-    + exact (form_path _ _ _ _ (proj1 P)
-               (form (cshift_ctx phi) A (andb_l (andb_l H)) (proj1 P))
-               (tc phi a0 true (andb_r (andb_l H)) (proj1 (proj2 P)))
-               (tc phi a1 true (andb_r H) (proj2 (proj2 P)))).
-    + exact (form_glue _ _ _ _ _ (proj1 P) (proj2 (proj2 P))
-               (form phi B (andb_l (andb_l H)) (proj2 (proj2 P)))
-               (form (a :: phi) T (andb_r (andb_l H)) (proj1 P))
-               (tc (a :: phi) f true (andb_r H) (proj1 (proj2 P)))).
+  - destruct A as [| A B | A B | A a0 a1 | a T f B |]; cbn; intros H.
+    + intros Gamma HG; left; now apply W_bool.
+    + exact (form_pi _ _ _ (form phi A (andb_l H)) (form phi B (andb_r H))).
+    + exact (form_sigma _ _ _ (form phi A (andb_l H)) (form phi B (andb_r H))).
+    + exact (form_path _ _ _ _ (form (cshift_ctx phi) A (andb_l (andb_l H)))
+               (tc phi a0 true (andb_r (andb_l H))) (tc phi a1 true (andb_r H))).
+    + exact (form_glue _ _ _ _ _ (form phi B (andb_l (andb_l H)))
+               (form (a :: phi) T (andb_r (andb_l H))) (tc (a :: phi) f true (andb_r H))).
     + exact (form_s1 phi).
   - destruct t as [n | | | C u v1 v2 | t | t u | u v | t | t | t | t r | A r r' a t b | | a t b u
-      | a t u | a f g | | r | C b l x]; intros c H P; cbn in H, P.
-    + exact (by_mode _ _ c (fun Gamma HG PG => infer_var phi Gamma n HG PG)).
-    + exact (by_mode _ ttrue c
-               (fun Gamma HG _ => infer_bool phi Gamma ttrue HG (or_introl eq_refl))).
+      | a t u | a f g | | r | C b l x]; intros c H; cbn in H.
+    + exact (by_mode _ _ c (fun Gamma HG => infer_var phi Gamma n HG)).
+    + exact (by_mode _ ttrue c (fun Gamma HG => infer_bool phi Gamma ttrue HG (or_introl eq_refl))).
     + exact (by_mode _ tfalse c
-               (fun Gamma HG _ => infer_bool phi Gamma tfalse HG (or_intror eq_refl))).
-    + exact (by_mode _ _ c (infer_if _ _ _ _ _ (proj1 (proj2 P)) (proj1 (proj2 (proj2 P)))
-               (form phi C (andb_l (andb_l (andb_l H))) (proj1 (proj2 P)))
-               (tc phi u true (andb_r (andb_l (andb_l H))) (proj1 (proj2 (proj2 P))))
-               (tc phi v1 true (andb_r (andb_l H)) (proj1 (proj2 (proj2 (proj2 P)))))
-               (tc phi v2 true (andb_r H) (proj2 (proj2 (proj2 (proj2 P))))))).
-    + destruct c; cbn in H; [exact (check_lam _ _ (tc phi t true H P)) | discriminate].
-    + exact (by_mode _ _ c (infer_app _ _ _ (proj2 P) (tc phi t false (andb_l H) (proj1 P))
-               (tc phi u true (andb_r H) (proj2 P)))).
+               (fun Gamma HG => infer_bool phi Gamma tfalse HG (or_intror eq_refl))).
+    + exact (by_mode _ _ c (infer_if _ _ _ _ _ (form phi C (andb_l (andb_l (andb_l H))))
+               (tc phi u true (andb_r (andb_l (andb_l H)))) (tc phi v1 true (andb_r (andb_l H)))
+               (tc phi v2 true (andb_r H)))).
+    + destruct c; cbn in H; [exact (check_lam _ _ (tc phi t true H)) | discriminate].
+    + exact (by_mode _ _ c
+               (infer_app _ _ _ (tc phi t false (andb_l H)) (tc phi u true (andb_r H)))).
     + destruct c; cbn in H; [| discriminate].
-      exact (check_pair _ _ _ (proj1 P) (tc phi u true (andb_l H) (proj1 P))
-               (tc phi v true (andb_r H) (proj2 P))).
-    + exact (by_mode _ _ c (infer_fst _ _ (tc phi t false H P))).
-    + exact (by_mode _ _ c (infer_snd _ _ P (tc phi t false H P))).
+      exact (check_pair _ _ _ (tc phi u true (andb_l H)) (tc phi v true (andb_r H))).
+    + exact (by_mode _ _ c (infer_fst _ _ (tc phi t false H))).
+    + exact (by_mode _ _ c (infer_snd _ _ (tc phi t false H))).
     + destruct c;
-        [exact (check_plam _ _ P (tc (cshift_ctx phi) t true H P))
-        | exact (infer_plam _ _ P (tc (cshift_ctx phi) t false H P))].
-    + exact (by_mode _ _ c (infer_papp _ _ r (tc phi t false H P))).
-    + exact (by_mode _ _ c (infer_com _ _ _ _ _ _ _ (proj1 P) (proj1 (proj2 P)) (proj2 (proj2 P))
-               (form (cshift_ctx phi) A (andb_l (andb_l H)) (proj1 P))
-               (tc (cshift a :: cshift_ctx phi) t true (andb_r (andb_l H)) (proj1 (proj2 P)))
-               (tc phi b true (andb_r H) (proj2 (proj2 P))))).
+        [exact (check_plam _ _ (tc (cshift_ctx phi) t true H))
+        | exact (infer_plam _ _ (tc (cshift_ctx phi) t false H))].
+    + exact (by_mode _ _ c (infer_papp _ _ r (tc phi t false H))).
+    + exact (by_mode _ _ c (infer_com _ _ _ _ _ _ _ (form (cshift_ctx phi) A (andb_l (andb_l H)))
+               (tc (cshift a :: cshift_ctx phi) t true (andb_r (andb_l H)))
+               (tc phi b true (andb_r H)))).
     + destruct c; [exact (check_abort phi) | discriminate].
     + destruct c; cbn in H; [| discriminate].
-      exact (check_split _ _ _ _ _ (proj1 P) (proj2 P) (tc (a :: phi) t true (andb_l H) (proj1 P))
-               (tc (b :: phi) u true (andb_r H) (proj2 P))).
+      exact (check_split _ _ _ _ _ (tc (a :: phi) t true (andb_l H))
+               (tc (b :: phi) u true (andb_r H))).
     + destruct c; cbn in H; [| discriminate].
-      exact (check_glue _ _ _ _ (proj1 P) (proj2 P) (decisive_of _ _ (andb_l (andb_l H)))
-               (tc (a :: phi) t true (andb_r (andb_l H)) (proj1 P))
-               (tc phi u true (andb_r H) (proj2 P))).
-    + exact (by_mode _ _ c (infer_unglue _ _ _ _ (proj1 P) (decisive_of _ _ (andb_l (andb_l H)))
-               (tc (a :: phi) f true (andb_r (andb_l H)) (proj1 P))
-               (tc phi g false (andb_r H) (proj2 P)))).
+      exact (check_glue _ _ _ _ (decisive_of _ _ (andb_l (andb_l H)))
+               (tc (a :: phi) t true (andb_r (andb_l H))) (tc phi u true (andb_r H))).
+    + exact (by_mode _ _ c (infer_unglue _ _ _ _ (decisive_of _ _ (andb_l (andb_l H)))
+               (tc (a :: phi) f true (andb_r (andb_l H))) (tc phi g false (andb_r H)))).
     + exact (by_mode _ tbase c
-               (fun Gamma HG _ => infer_point phi Gamma tbase HG (or_introl eq_refl))).
-    + exact (by_mode _ (tloop r) c (fun Gamma HG _ =>
+               (fun Gamma HG => infer_point phi Gamma tbase HG (or_introl eq_refl))).
+    + exact (by_mode _ (tloop r) c (fun Gamma HG =>
                infer_point phi Gamma (tloop r) HG (or_intror (ex_intro _ r eq_refl)))).
-    + exact (by_mode _ _ c (infer_s1ind _ _ _ _ _ (proj1 (proj2 P)) (proj1 (proj2 (proj2 P)))
-               (proj1 (proj2 (proj2 (proj2 P)))) (proj2 (proj2 (proj2 (proj2 P))))
-               (form phi C (andb_l (andb_l (andb_l H))) (proj1 (proj2 P)))
-               (tc phi b true (andb_r (andb_l (andb_l H))) (proj1 (proj2 (proj2 P))))
-               (tc (cshift_ctx phi) l true (andb_r (andb_l H)) (proj1 (proj2 (proj2 (proj2 P)))))
-               (tc phi x true (andb_r H) (proj2 (proj2 (proj2 (proj2 P))))))).
+    + exact (by_mode _ _ c (infer_s1ind _ _ _ _ _ (form phi C (andb_l (andb_l (andb_l H))))
+               (tc phi b true (andb_r (andb_l (andb_l H))))
+               (tc (cshift_ctx phi) l true (andb_r (andb_l H))) (tc phi x true (andb_r H)))).
 Defined. (* computes: a decider, run by reduction *)

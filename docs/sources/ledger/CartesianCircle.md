@@ -229,7 +229,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
 | `CartesianCircle/Consistency.v` | written | C2's `Consistency.v` |
 | `CartesianCircle/FaceDecision.v` | written | C2's `FaceDecision.v`; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
-| `CartesianCircle/Whd.v` | written | C2's `Whd.v` before it dropped plainness (2026-11-01), with the circle's head |
+| `CartesianCircle/Whd.v` | written | C2's `Whd.v`, with the circle's head |
 | `CartesianCircle/Inversion.v` | written | C2's `Inversion.v`, with the rules of `base`, `loop` and `s1ind` |
 | `CartesianCircle/TypeDecision.v` | written | C2's `TypeDecision.v`, with the circle's head; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
 | `CartesianCircle/NfOf.v` | written | C2's `NfOf.v`, with the circle's normal forms of C3's `NormalForms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition in the circle |
@@ -351,12 +351,11 @@ published version). No code is adapted.
 | `CartesianCircle/Decision.v` | written | C2's `Decision.v` as of its part (l6a); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianCircle/Primes.v` | written | C2's `Primes.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces |
 | `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
-| `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` as of its part (l6a), before its domains dropped plainness (2026-11-01) |
-| `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v` before its domains dropped plainness (2026-11-01); Angiuli et al., MSCS 31 (2021), published version, §2.11 |
-| `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` as of its part (l6a), before its domains dropped plainness (2026-11-01) |
-| `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` as of its part (l6a), before its domains dropped plainness (2026-11-01) |
-| `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v` as of its part (l6a), before its domains dropped plainness (2026-11-01); Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
+| `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
+| `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
+| `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
+| `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
+| `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
 | `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
-| `CartesianCircle/Checker.v` | written | C2's `Checker.v` before its domains dropped plainness (2026-11-01), with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
-| `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v` before its domains dropped plainness (2026-11-01), with an example at the circle |
-| `CartesianCircle/PlainDec.v` | written | C2's `PlainDec.v` (removed 2026-11-01), with the circle |
+| `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with an example at the circle |

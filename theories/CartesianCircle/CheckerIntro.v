@@ -15,13 +15,13 @@
     Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published
     version, §§2.4–2.13. Departure from C1c: heads are read by [whd]
-    under the hypotheses, and inferred types are plain.
+    under the hypotheses.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.CheckerCases,
     CartesianCircle.PathInversion, CartesianCircle.TypingInversion,
     CartesianCircle.CofStability, CartesianCircle.Renaming,
-    CartesianCircle.Plain, CartesianInterval.Decision,
+    CartesianInterval.Decision,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
@@ -29,8 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianCircle Require Export CheckerCases.
-From Loquat.CartesianCircle Require Import PathInversion TypingInversion CofStability Renaming
-  Plain.
+From Loquat.CartesianCircle Require Import PathInversion TypingInversion CofStability Renaming.
 Import ListNotations.
 
 (** * Introductions at a type of their head *)
@@ -72,13 +71,13 @@ Qed.
 
 (** * Path abstraction *)
 
-Definition infer_plam phi t : plain_tm t -> infers (cshift_ctx phi) t -> infers phi (plam t).
+Definition infer_plam phi t : infers (cshift_ctx phi) t -> infers phi (plam t).
 Proof.
-  intros Pt it Gamma HG PG.
-  destruct (it _ (wf_ctx_dshift _ _ HG) (plain_ctx_dshift _ PG)) as [[A [HAp PA]] | N];
+  intros it Gamma HG.
+  destruct (it _ (wf_ctx_dshift _ _ HG)) as [[A HAp] | N];
     [| right; intros X (Y & (A & a0 & a1 & _ & Ht & _) & _)%has_ty_inv; exact (N _ Ht)].
   pose proof (proj1 HAp) as HA; pose proof (proj2 HAp) as Hp.
-  left; exists (TPath A (tm_dsubst1 d0 t) (tm_dsubst1 d1 t)); split; [split |].
+  left; exists (TPath A (tm_dsubst1 d0 t) (tm_dsubst1 d1 t)); split.
   - apply T_plam; [exact HA | apply E_refl, has_ty_dsubst1, HA | apply E_refl, has_ty_dsubst1, HA].
   - intros X (Y & (A' & a0 & a1 & -> & Ht & E0 & E1) & E)%has_ty_inv.
     refine (TE_trans _ _ _ _ _ (TE_path _ _ _ _ _ _ _ _ (Hp _ Ht) _ _) E).
@@ -86,18 +85,16 @@ Proof.
       apply ty_eq_dsubst1, TE_sym, Hp, Ht.
     + apply (E_conv _ _ _ _ (ty_dsubst1 d1 A')); [exact E1 |].
       apply ty_eq_dsubst1, TE_sym, Hp, Ht.
-  - split; [exact PA | split; apply plain_tm_dsubst, Pt].
 Defined. (* computes: a decider, run by reduction *)
 
-Definition check_plam phi t : plain_tm t -> checks (cshift_ctx phi) t -> checks phi (plam t).
+Definition check_plam phi t : checks (cshift_ctx phi) t -> checks phi (plam t).
 Proof.
-  intros Pt ct Gamma A HG PG HA PA; pose proof (wf_ctx_dshift _ _ HG) as HG'.
-  pose proof (plain_ctx_dshift _ PG) as PG'.
-  destruct (whd_ok _ _ _ HA PA) as (HW & EW & PW).
+  intros ct Gamma A HG HA; pose proof (wf_ctx_dshift _ _ HG) as HG'.
+  destruct (whd_ok _ _ _ HA) as (HW & EW).
   destruct (path_view (whd phi A)) as [(A1 & a0 & a1 & EV) | NP].
-  - rewrite EV in HW, EW, PW; destruct PW as (PA1 & P0 & P1).
+  - rewrite EV in HW, EW.
     destruct (wf_path_inv _ _ _ _ _ HW) as (HA1 & H0 & H1).
-    destruct (ct _ A1 HG' PG' HA1 PA1) as [Ht | N];
+    destruct (ct _ A1 HG' HA1) as [Ht | N];
       [| right; intros H; exact (N (proj1 (plam_inv_hyp _ _ _ _ _ _ (T_conv _ _ _ _ _ H EW))))].
     destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A1)
                 (wf_ty_dsubst1 _ _ _ _ HA1) (has_ty_dsubst1 _ _ _ _ _ Ht) H0) as [E0 | N];
@@ -108,7 +105,7 @@ Proof.
     + left; exact (T_conv _ _ _ _ _ (T_plam _ _ _ _ _ _ Ht E0 E1) (TE_sym _ _ _ _ EW)).
     + right; intros H; exact (N (proj2 (proj2 (plam_inv_hyp _ _ _ _ _ _ (T_conv _ _ _ _ _ H EW))))).
   - destruct (entails_dec phi cbot) as [Hbot | Hc].
-    + destruct (ct _ TBool HG' PG' (W_bool _ _ HG') I) as [Ht | N].
+    + destruct (ct _ TBool HG' (W_bool _ _ HG')) as [Ht | N].
       * left; apply (has_ty_absurd _ _ _ (TPath TBool (tm_dsubst1 d0 t) (tm_dsubst1 d1 t)));
           [exact Hbot | | exact HA].
         apply T_plam; [exact Ht | |]; apply E_refl, has_ty_dsubst1, Ht.
@@ -123,65 +120,61 @@ Defined. (* computes: a decider, run by reduction *)
 
 Definition check_lam phi t : checks phi t -> checks phi (lam t).
 Proof.
-  intros ct Gamma A HG PG HA PA.
-  assert (Hpi : forall A1 B1, wf_ty phi Gamma (TPi A1 B1) -> plain_ty (TPi A1 B1) ->
+  intros ct Gamma A HG HA.
+  assert (Hpi : forall A1 B1, wf_ty phi Gamma (TPi A1 B1) ->
             checked phi Gamma (lam t) (TPi A1 B1)).
-  { intros A1 B1 HAB [P1 P2]; destruct (wf_pi_inv _ _ _ _ HAB) as [HA1 HB1].
-    destruct (ct _ B1 (C_cons _ _ _ HG HA1) (plain_ctx_cons _ _ P1 PG) HB1 P2) as [Ht | N];
-      [left; now apply T_lam |].
+  { intros A1 B1 HAB; destruct (wf_pi_inv _ _ _ _ HAB) as [HA1 HB1].
+    destruct (ct _ B1 (C_cons _ _ _ HG HA1) HB1) as [Ht | N]; [left; now apply T_lam |].
     right; intros H; exact (N (lam_inv_hyp _ _ _ _ _ H)). }
-  destruct (whd_ok _ _ _ HA PA) as (HW & EW & PW).
+  destruct (whd_ok _ _ _ HA) as (HW & EW).
   destruct (pi_view (whd phi A)) as [(A1 & B1 & EV) | NP].
-  - rewrite EV in HW, EW, PW; destruct (Hpi _ _ HW PW) as [H | N].
+  - rewrite EV in HW, EW; destruct (Hpi _ _ HW) as [H | N].
     + left; exact (T_conv _ _ _ _ _ H (TE_sym _ _ _ _ EW)).
     + right; intros H; exact (N (T_conv _ _ _ _ _ H EW)).
   - destruct (entails_dec phi cbot) as [Hbot | Hc].
-    + exact (checked_absurd _ _ _ _ _ Hbot (wf_pi_bool _ _ HG) HA
-               (Hpi _ _ (wf_pi_bool _ _ HG) (conj I I))).
+    + exact (checked_absurd _ _ _ _ _ Hbot (wf_pi_bool _ _ HG) HA (Hpi _ _ (wf_pi_bool _ _ HG))).
     + right; intros (Y & (A' & B' & -> & _) & E)%has_ty_inv.
       destruct (pi_head _ _ _ _ _ Hc (TE_sym _ _ _ _ E)) as (A1 & B1 & E'); exact (NP _ _ E').
 Defined. (* computes: a decider, run by reduction *)
 
-Definition check_pair phi u v : plain_tm u -> checks phi u -> checks phi v -> checks phi (pair u v).
+Definition check_pair phi u v : checks phi u -> checks phi v -> checks phi (pair u v).
 Proof.
-  intros Pu cu cv Gamma A HG PG HA PA.
-  assert (Hsig : forall A1 B1, wf_ty phi Gamma (TSigma A1 B1) -> plain_ty (TSigma A1 B1) ->
+  intros cu cv Gamma A HG HA.
+  assert (Hsig : forall A1 B1, wf_ty phi Gamma (TSigma A1 B1) ->
             checked phi Gamma (pair u v) (TSigma A1 B1)).
-  { intros A1 B1 HAB [P1 P2]; destruct (wf_sigma_inv _ _ _ _ HAB) as [HA1 HB1].
-    destruct (cu _ A1 HG PG HA1 P1) as [Hu | N];
+  { intros A1 B1 HAB; destruct (wf_sigma_inv _ _ _ _ HAB) as [HA1 HB1].
+    destruct (cu _ A1 HG HA1) as [Hu | N];
       [| right; intros H; exact (N (proj1 (pair_inv_hyp _ _ _ _ _ _ H)))].
-    destruct (cv _ (ty_subst1 u B1) HG PG (wf_ty_subst1 _ _ _ _ _ HG HB1 Hu)
-      (plain_ty_subst1 _ _ Pu P2)) as [Hv | N];
+    destruct (cv _ (ty_subst1 u B1) HG (wf_ty_subst1 _ _ _ _ _ HG HB1 Hu)) as [Hv | N];
       [left; now apply T_pair | right; intros H; exact (N (proj2 (pair_inv_hyp _ _ _ _ _ _ H)))]. }
-  destruct (whd_ok _ _ _ HA PA) as (HW & EW & PW).
+  destruct (whd_ok _ _ _ HA) as (HW & EW).
   destruct (sigma_view (whd phi A)) as [(A1 & B1 & EV) | NS].
-  - rewrite EV in HW, EW, PW; destruct (Hsig _ _ HW PW) as [H | N].
+  - rewrite EV in HW, EW; destruct (Hsig _ _ HW) as [H | N].
     + left; exact (T_conv _ _ _ _ _ H (TE_sym _ _ _ _ EW)).
     + right; intros H; exact (N (T_conv _ _ _ _ _ H EW)).
   - destruct (entails_dec phi cbot) as [Hbot | Hc].
     + exact (checked_absurd _ _ _ _ _ Hbot (wf_sigma_bool _ _ HG) HA
-               (Hsig _ _ (wf_sigma_bool _ _ HG) (conj I I))).
+               (Hsig _ _ (wf_sigma_bool _ _ HG))).
     + right; intros (Y & (A' & B' & -> & _) & E)%has_ty_inv.
       destruct (sigma_head _ _ _ _ _ Hc (TE_sym _ _ _ _ E)) as (A1 & B1 & E'); exact (NS _ _ E').
 Defined. (* computes: a decider, run by reduction *)
 
 Definition check_abort phi : checks phi abort.
 Proof.
-  intros Gamma A HG PG HA PA; destruct (entails_dec phi cbot) as [Hbot | Hc];
+  intros Gamma A HG HA; destruct (entails_dec phi cbot) as [Hbot | Hc];
     [left; now apply T_abort |].
   right; intros (Y & [Hbot _] & _)%has_ty_inv; contradiction.
 Defined. (* computes: a decider, run by reduction *)
 
 Definition check_split phi a t b u :
-  plain_tm t -> plain_tm u -> checks (a :: phi) t -> checks (b :: phi) u ->
-  checks phi (tsplit a t b u).
+  checks (a :: phi) t -> checks (b :: phi) u -> checks phi (tsplit a t b u).
 Proof.
-  intros Pt Pu ct cu Gamma A HG PG HA PA.
+  intros ct cu Gamma A HG HA.
   destruct (entails_dec phi (cor a b)) as [Hab | N];
     [| right; intros H; apply split_inv in H; tauto].
-  destruct (ct Gamma A (wf_ctx_cof_weaken _ _ _ HG) PG (wf_ty_cof_cons _ _ _ _ HA) PA)
+  destruct (ct Gamma A (wf_ctx_cof_weaken _ _ _ HG) (wf_ty_cof_cons _ _ _ _ HA))
     as [Ht | N]; [| right; intros H; apply split_inv in H; tauto].
-  destruct (cu Gamma A (wf_ctx_cof_weaken _ _ _ HG) PG (wf_ty_cof_cons _ _ _ _ HA) PA)
+  destruct (cu Gamma A (wf_ctx_cof_weaken _ _ _ HG) (wf_ty_cof_cons _ _ _ _ HA))
     as [Hu | N]; [| right; intros H; apply split_inv in H; tauto].
   destruct (tm_eq_dec_cof (b :: a :: phi) Gamma t u A
               (wf_ty_cof_cons _ _ _ _ (wf_ty_cof_cons _ _ _ _ HA)) (has_ty_cof_weaken _ _ _ _ _ Ht)

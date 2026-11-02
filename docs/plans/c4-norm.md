@@ -914,8 +914,8 @@ the parts after (n3d1) do not restate C3's files one by one.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since
-  lifted plainness by (a′), and C3 follows
-  ([c3-plainness.md](c3-plainness.md)), so (n4) is stated for all
-  terms, and C4's readback and model take (a′) as C2's parts (l1) to
+  lifted plainness by (a′), and so has C3 (landed 2026-11-01;
+  `git log -- docs/plans/c3-plainness.md` finds that plan), so (n4)
+  is stated for all terms, and C4's readback and model take (a′) as C2's parts (l1) to
   (l4b) do, codes of Glue types under `TEl` included; it is re-split
   when C4 is unblocked (decisions.md, 2026-11-01).

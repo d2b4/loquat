@@ -27,4 +27,4 @@ theorems. Written here. No code is adapted.
 | `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2, D2-W, D3 and D5, and D4's contexts |
 | `Certificates/DecCubical.v` | written | The `Decision.v`, `CheckerDecision.v` and `FaceDecision.v` of C1a, C1b, C1b-SNe and C1c |
 | `Certificates/DecGlue.v` | written | C2's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1c |
-| `Certificates/DecCircle.v` | written | C3's `Decision.v` and `CheckerDecision.v`, for its partial Dec cell, after `DecGlue.v`'s certificate of C2 as of its part (l6a) |
+| `Certificates/DecCircle.v` | written | C3's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecGlue.v`'s certificate of C2 |

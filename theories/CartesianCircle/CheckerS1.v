@@ -15,18 +15,18 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.CheckerCases,
     CartesianCircle.CircleTyping, CartesianCircle.DimStability,
-    CartesianCircle.Plain, Stdlib.
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export CheckerCases.
-From Loquat.CartesianCircle Require Import CircleTyping DimStability Plain.
+From Loquat.CartesianCircle Require Import CircleTyping DimStability.
 Import ListNotations.
 
 (** * Formation, [base] and [loop] *)
 
-Definition form_s1 phi : forms phi TS1 := fun Gamma HG _ => left (W_s1 _ _ HG).
+Definition form_s1 phi : forms phi TS1 := fun Gamma HG => left (W_s1 _ _ HG).
 
 Lemma principal_s1 phi Gamma t :
   wf_ctx phi Gamma -> t = tbase \/ (exists r, t = tloop r) -> principal phi Gamma t TS1.
@@ -38,7 +38,7 @@ Qed.
 Definition infer_point phi Gamma t :
   wf_ctx phi Gamma -> t = tbase \/ (exists r, t = tloop r) -> inferred phi Gamma t.
 Proof.
-  intros HG Ht; left; exists TS1; split; [exact (principal_s1 _ _ _ HG Ht) | exact I].
+  intros HG Ht; left; exists TS1; exact (principal_s1 _ _ _ HG Ht).
 Defined. (* computes: a decider, run by reduction *)
 
 (** * [s1ind] *)
@@ -66,19 +66,16 @@ Proof.
 Qed.
 
 Definition infer_s1ind phi C b l x :
-  plain_ty C -> plain_tm b -> plain_tm l -> plain_tm x ->
   forms phi C -> checks phi b -> checks (cshift_ctx phi) l -> checks phi x ->
   infers phi (s1ind C b l x).
 Proof.
-  intros PC Pb Pl Px fC cb cl cx Gamma HG PG.
-  destruct (fC _ (C_cons _ _ _ HG (W_s1 _ _ HG)) (plain_ctx_cons TS1 _ I PG)) as [HC | N];
+  intros fC cb cl cx Gamma HG.
+  destruct (fC _ (C_cons _ _ _ HG (W_s1 _ _ HG))) as [HC | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
-  pose proof (plain_ty_subst1 tbase C I PC) as PCb.
   pose proof (wf_ty_subst1 _ _ _ _ _ HG HC (T_base _ _ HG)) as HCb.
-  destruct (cb _ _ HG PG HCb PCb) as [Hb | N];
+  destruct (cb _ _ HG HCb) as [Hb | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
-  destruct (cl _ _ (wf_ctx_dshift _ _ HG) (plain_ctx_dshift _ PG) (wf_motive_loop _ _ _ HG HC)
-    (plain_ty_subst1 (tloop (dvar 0)) _ I (plain_ty_dsubst _ _ PC))) as [Hl | N];
+  destruct (cl _ _ (wf_ctx_dshift _ _ HG) (wf_motive_loop _ _ _ HG HC)) as [Hl | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
   pose proof (fun e (He : entails phi (cor (ceq e d0) (ceq e d1))) =>
     has_ty_loop_end _ _ _ _ e HG HC He Hl) as Hend.
@@ -88,9 +85,8 @@ Proof.
   destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d1 l) b _ HCb
     (Hend d1 (Entailment.E_or_r _ _ _ (Entailment.E_refl _ _))) Hb) as [H1 | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
-  destruct (cx _ TS1 HG PG (W_s1 _ _ HG) I) as [Hx | N];
+  destruct (cx _ TS1 HG (W_s1 _ _ HG)) as [Hx | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
-  left; exists (ty_subst1 x C); split;
-    [split; [now apply T_s1ind |] | exact (plain_ty_subst1 _ _ Px PC)].
+  left; exists (ty_subst1 x C); split; [now apply T_s1ind |].
   intros X (Y & (_ & _ & _ & _ & _ & _ & ->) & E)%has_ty_inv; exact E.
 Defined. (* computes: a decider, run by reduction *)

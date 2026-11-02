@@ -380,7 +380,7 @@ batch adapts code.
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
 | C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C2-Plain. Variant of C2's fragment of booleans, Glue types and `if`, without Π, Σ, paths or Kan composition, its equivalences pairs of functions of which one acts (`CartesianGlue_Plain/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | absent | partial (every typed term and type related to its normal form by evaluation and readback, which is complete, under no cofibration hypotheses) | absent | n/a | partial (decision of equality of terms and of types, by evaluation, under no cofibration hypotheses) |
-| C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (consistency, from completeness of normalization by evaluation) | n/a | partial (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing of plain terms, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
+| C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (consistency, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
 | C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | absent | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
 | C5. C4 with natural numbers, the empty type, unit and binary sums, and an identity type with judgmental J, the target of a translation of D4 and D5 into the cubical branch | absent | absent | absent | absent | absent | n/a | absent |
@@ -458,10 +458,9 @@ batch adapts code.
   derivations of its sides and type. C1c's domain of well-formedness
   and typing is also its bidirectional fragment (`LibCert`'s
   `PropDeciders.v`, written 2026-10-22). C2's and C3's domains are
-  given: their fragments, which depend on the hypotheses, C3's for
-  plain inputs, and for conversion all inputs (`PropDecidersOn`,
-  written 2026-10-23; C2's without plainness since 2026-11-01, and
-  C3's conversion since then).
+  given: their fragments, which depend on the hypotheses, and for
+  conversion all inputs (`PropDecidersOn`, written 2026-10-23; without
+  plainness since 2026-11-01).
 - C2 follows the same paper (§2.11), ledger file `CartesianGlue.md`:
   C1c's rules with Glue types over its own terms, as one row (decided
   2026-10-22). Its Spec has the paper's equation of `com` in Glue types
@@ -497,8 +496,8 @@ batch adapts code.
   computability at the circle is inductive, as their `[S1]` (Fig. 10,
   p. 21), so that `ind` is computable by induction on it (decided
   2026-10-22 by the batch that proved it; why in
-  `OpenComputability.v`'s header). Dec is partial: typing of plain
-  terms (2026-10-31), in C2's checker's fragment; equality of all terms.
+  `OpenComputability.v`'s header). Dec, in C2's checker's fragment, was
+  partial from 2026-10-31 to 2026-11-01, for plain terms.
 - C4 follows Angiuli et al. (MSCS 2021, §2.12, pp. 449–450), ledger file
   `CartesianUniverses.md`: C3's rules restated over terms with
   universes, as one row adding one family of type formers (decided
