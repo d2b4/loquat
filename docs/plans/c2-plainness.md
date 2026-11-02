@@ -26,13 +26,10 @@ equivalences read back to one normal form at `equiv T B`.
 
 Parts left, each leaving `make verify` green; a part may be re-split
 when it is built. Part (l1), on which they build, makes `cteq` ask the
-agreement (`NbePer.v`'s `ceqv`).
+agreement (`NbePer.v`'s `ceqv`), and part (l2) reads Glue types so
+(`Evaluation.v`'s `readback_ty`), equal type closures reading back
+alike.
 
-- (l2) (a′)'s readback of Glue types in C2's `readback_ty`, with the
-  laws of readback that cover it, equal type closures reading back
-  alike (`NbeReify.v`'s `crbty_rel`) from `ceqv`, and
-  completeness for types (`nbe_complete_ty`) at the new normal types;
-  C2-Plain's comparison of the two readbacks (`NormExamples.v`).
 - (l3) (a′)'s normal types in C2's `NfOf.v`: a type related to a normal
   type whose Glue types keep their parts at the faces, typed and
   closed under renaming, as C2-Plain's `NfOf.v` and `NfOfRen.v`.

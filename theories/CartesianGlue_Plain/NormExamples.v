@@ -1,8 +1,12 @@
 (** The counterexample of Examples.v under two normalization functions:
-    C2's, whose readback writes placeholders for a motive's Glue parts,
-    gives the two terms one normal form, though their motives differ;
-    C2-Plain's, whose readback keeps those parts (variant (a′) of the
-    experiment "Lifting plainness from C2's Dec"), tells them apart.
+    C2's gives the two terms one normal form, though their motives
+    differ; C2-Plain's, whose readback keeps a motive's Glue parts
+    (variant (a′) of the experiment "Lifting plainness from C2's Dec"),
+    tells them apart. Until 2026-11-01 C2's readback wrote placeholders
+    for those parts; it now reads the equivalence at C2's [equiv T B]
+    (docs/plans/c2-plainness.md, part (l2)), whose second component is
+    a proof of contractibility, not C2-Plain's inverse: there the
+    inverse reads as [abort], so the two still agree.
 
     Source: Written here, after the finding of 2026-10-23 on C2's Dec
     part (d6).
@@ -24,9 +28,9 @@ Definition ty_w : ty := ty_subst1 (var 0) mot_w.
 
 (** C2's normal forms of the two terms agree. *)
 Example c2_norm_agree :
-  Loquat.CartesianGlue.Evaluation.norm 8 [TBool] ty_w t_w
-  = Loquat.CartesianGlue.Evaluation.norm 8 [TBool] ty_w t_x
-  /\ Loquat.CartesianGlue.Evaluation.norm 8 [TBool] ty_w t_w <> None.
+  Loquat.CartesianGlue.Evaluation.norm 30 [TBool] ty_w t_w
+  = Loquat.CartesianGlue.Evaluation.norm 30 [TBool] ty_w t_x
+  /\ Loquat.CartesianGlue.Evaluation.norm 30 [TBool] ty_w t_w <> None.
 Proof. split; vm_compute; [reflexivity | discriminate]. Qed.
 
 (** C2-Plain's differ, in the inverse part of the motive. *)

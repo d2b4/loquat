@@ -29,13 +29,20 @@
       element at the stages of those faces, where [a] holds, and gives
       [glue a s u] (the decision of 2026-10-23 in the backlog: a part
       frozen into a neutral term under a binder of a dimension is out
-      of reach of any later stage, so it is read here). A Glue type is
-      read back as [TGlue a TBool abort B'], with [a] written by its
-      faces (Domain.v's [ccanon]), so that closures whose cofibrations
-      entail each other read back alike; its [T] and equivalence, and
-      the equivalence of a neutral [unglue], are not read: placeholders
-      stand for them (the decision of 2026-10-22, option (a)). So
-      readback is sound only up to those parts.
+      of reach of any later stage, so it is read here). A Glue type off
+      its cofibration is read back with [a] written by its faces
+      (Domain.v's [ccanon]), so that closures whose cofibrations entail
+      each other read back alike, and with its [T] and equivalence read
+      at the stages of those faces, as variant (a′) of the experiment
+      "Lifting plainness from C2's Dec" reads them on C2-Plain
+      (docs/plans/c2-plainness.md, part (l2)): C2's syntax has no
+      systems of types, so [T]'s instances are written as a chain of
+      Glue types over [bool], one for each face ([rbsys_ty]), and the
+      equivalence's as the system [rbsys] of its normal forms at
+      [equiv T B]. Until 2026-11-01 they were placeholders, [TGlue a
+      TBool abort B'] (the decision of 2026-10-22, option (a)). The
+      equivalence of a neutral [unglue] is not read: a placeholder
+      stands for it, so readback is sound only up to it.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.Domain, CartesianGlue.Typing,
@@ -67,6 +74,24 @@ Fixpoint rbsys (rb : eqn -> option tm) (es : list eqn) : option tm :=
 
 Lemma rbsys_ext (rb rb' : eqn -> option tm) es :
   (forall e, rb e = rb' e) -> rbsys rb es = rbsys rb' es.
+Proof. intros H; induction es as [| e es IH]; simpl; [reflexivity | rewrite H, IH; reflexivity]. Qed.
+
+(** The chain of the types [rb e] at the faces [es], C2-Plain's: a Glue
+    type over [bool] along each face, with [rb e] for its [T]; [None]
+    when one of them is. It stands for a system of types, which C2's
+    syntax lacks, in a Glue type read back off its cofibration. *)
+Fixpoint rbsys_ty (rb : eqn -> option ty) (es : list eqn) : option ty :=
+  match es with
+  | [] => Some TBool
+  | e :: es =>
+      match rb e, rbsys_ty rb es with
+      | Some T, Some S' => Some (TGlue (eqc e) T abort S')
+      | _, _ => None
+      end
+  end.
+
+Lemma rbsys_ty_ext (rb rb' : eqn -> option ty) es :
+  (forall e, rb e = rb' e) -> rbsys_ty rb es = rbsys_ty rb' es.
 Proof. intros H; induction es as [| e es IH]; simpl; [reflexivity | rewrite H, IH; reflexivity]. Qed.
 
 (** * Evaluation *)
@@ -289,12 +314,18 @@ with readback_ty (n : nat) (A : ty) (rho : nat -> val) (delta : stage) {struct n
           | Some A', Some t0, Some t1 => Some (TPath A' t0 t1)
           | _, _, _ => None
           end
-      | TGlue a T _ B =>
+      | TGlue a T f B =>
           if decide [] (csubst delta a) then readback_ty n T rho delta
           else
-            match readback_ty n B rho delta with
-            | Some B' => Some (TGlue (ccanon (csubst delta a)) TBool abort B')
-            | None => None
+            let F := faces (csubst delta a) in
+            match rbsys_ty (fun e => readback_ty n T (venv (face_mgu e) rho)
+                                      (dcomp (face_mgu e) delta)) F,
+                  rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho)
+                                   (dcomp (face_mgu e) delta)
+                                   (eval n f (venv (face_mgu e) rho) (dcomp (face_mgu e) delta))) F,
+                  readback_ty n B rho delta with
+            | Some T', Some f', Some B' => Some (TGlue (ccanon (csubst delta a)) T' f' B')
+            | _, _, _ => None
             end
       end
   end.
@@ -367,10 +398,17 @@ Example norm_unglue_face :
   norm 5 [] TBool (unglue (ceq d0 d0) (pair (lam (var 0)) abort) tfalse) = Some tfalse.
 Proof. reflexivity. Qed.
 
-(** A Glue type is read back with placeholders for its parts, and as its
-    [T] where its cofibration holds. *)
-Example normty_glue e :
-  normty 5 [] (glue_x0 e) = Some (TGlue (ccanon (ceq (dvar 0) d0)) TBool abort TBool).
+(** A Glue type is read back with its [T] and its equivalence at each
+    face of its cofibration, and as its [T] where its cofibration
+    holds. Here the equivalence is [abort], read at [equiv bool bool]
+    by its η-expansion. *)
+Example normty_glue :
+  normty 30 [] (glue_x0 abort)
+  = Some (TGlue (ccanon (ceq (dvar 0) d0)) (TGlue (ceq (dvar 0) d0) TBool abort TBool)
+            (tsplit (ceq (dvar 0) d0)
+               (pair (lam abort) (lam (pair (pair abort (plam abort)) (lam (plam (pair abort (plam abort)))))))
+               (ceq d0 d1) abort)
+            TBool).
 Proof. reflexivity. Qed.
 
 Example normty_glue_face e :

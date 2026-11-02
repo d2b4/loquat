@@ -15,6 +15,7 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.RenLaws, CartesianGlue.SyntaxLaws,
+    CartesianGlue.Equivalences,
     CartesianInterval.Faces, CartesianInterval.Decision,
     LibRen.Renamings, Stdlib.
 
@@ -24,7 +25,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianGlue Require Export RenLaws.
-From Loquat.CartesianGlue Require Import SyntaxLaws.
+From Loquat.CartesianGlue Require Import SyntaxLaws Equivalences.
 
 (** * Commutation *)
 
@@ -35,6 +36,14 @@ Lemma rbsys_ren_ext xi (rb rb' : eqn -> option tm) es :
 Proof.
   intros H; induction es as [| e es IH]; simpl; [reflexivity |].
   rewrite <- H, <- IH; destruct (rb e), (rbsys rb es); reflexivity.
+Qed.
+
+Lemma rbsys_ty_ren_ext xi (rb rb' : eqn -> option ty) es :
+  (forall e, option_map (ty_ren xi) (rb e) = rb' e) ->
+  option_map (ty_ren xi) (rbsys_ty rb es) = rbsys_ty rb' es.
+Proof.
+  intros H; induction es as [| e es IH]; simpl; [reflexivity |].
+  rewrite <- H, <- IH; destruct (rb e), (rbsys_ty rb es); reflexivity.
 Qed.
 
 Theorem eval_rd_ren n :
@@ -227,7 +236,18 @@ Proof.
         (readback n A _ _ (eval n a1 _ _)); reflexivity.
     + rewrite (csubst_ext _ _ a Hd); destruct (decide _ _); [apply Hrt; assumption |].
       rewrite (Hrt xi B rho rho' delta delta' Hr Hd).
-      destruct (readback_ty n B _ _); reflexivity.
+      assert (He : forall e, env_req (renv xi (venv (face_mgu e) rho)) (venv (face_mgu e) rho'))
+        by (intros e; apply env_req_venv, Hr).
+      assert (Hs : forall e, seq (dcomp (face_mgu e) delta) (dcomp (face_mgu e) delta'))
+        by (intros e; apply dcomp_seq; [apply seq_refl | exact Hd]).
+      rewrite <- (rbsys_ty_ren_ext xi
+        (fun e => readback_ty n T (venv (face_mgu e) rho) (dcomp (face_mgu e) delta)));
+        [| intros e; symmetry; apply Hrt; [apply He | apply Hs]].
+      rewrite <- (rbsys_ren_ext xi
+        (fun e => readback n (equiv T B) (venv (face_mgu e) rho) (dcomp (face_mgu e) delta)
+                    (eval n f (venv (face_mgu e) rho) (dcomp (face_mgu e) delta))));
+        [| intros e; symmetry; apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]]].
+      destruct (rbsys_ty _ _), (rbsys _ _), (readback_ty n B _ _); reflexivity.
 Qed.
 
 Corollary eval_vren n t xi rho delta :
