@@ -141,7 +141,7 @@ repository also goes into its standards.
 - 2026-10-22, in C2's `ComGlueTyping.v`. In a `rewrite <- (lemma a)`
   whose right side is the variable `a`, every `a` in the goal is
   rewritten; state the instance with `pose proof` instead
-  (`entails_all_shift`).
+  (`entails_all_shift`, now in C1a's `NormalEquiv.v`).
 - 2026-10-22, in C4's `is_equiv_subst1`. `rewrite <- !L` with an
   `L : f x = g (f' x)` whose left side `f x` names a definition that
   also unfolds inside `g (f' x)` (`is_equiv` appears on both sides)

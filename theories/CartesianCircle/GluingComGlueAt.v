@@ -20,12 +20,13 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingGluePartAt,
     CartesianCircle.GluingComAtFill, CartesianCircle.ComGlueTyping,
-    CartesianCircle.Induction, CartesianInterval.Decision, Stdlib.
+    CartesianCircle.Induction, CartesianInterval.Decision,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision NormalEquiv.
 From Loquat.CartesianCircle Require Export GluingGluePartAt.
 From Loquat.CartesianCircle Require Import GluingComAtFill ComGlueTyping Induction.
 Import ListNotations.

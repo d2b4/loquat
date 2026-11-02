@@ -56,7 +56,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451); C1c's `TypingInversion.v` |
 | `CartesianGlue/FiberTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/WeakGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.11 (p. 448); the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s since 2026-11-02 |
-| `CartesianGlue/ComGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449); its proofs but `entails_all_shift`'s are `LibCubical/ComGlueTyping.v`'s since 2026-11-02 |
+| `CartesianGlue/ComGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449); its proofs are `LibCubical/ComGlueTyping.v`'s since 2026-11-02, and `entails_all_shift` is C1a's, in `CartesianInterval/NormalEquiv.v` |
 | `CartesianGlue/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1c's `OpenKan.v` |
 | `CartesianGlue/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPath.v` |
 | `CartesianGlue/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445); C1c's `OpenKanSigma.v` |

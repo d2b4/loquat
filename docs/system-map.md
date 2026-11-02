@@ -768,19 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's, C3's and C4's `ComGlueTyping.v` (`CartesianGlue/`,
-  `CartesianCircle/`, `CartesianUniverses/`) each state and prove
-  `entails_all_shift` (where `∀z.α` holds, `α` holds at the fresh
-  dimension), a law of C1a's entailment with the same statement and
-  proof in the three rows; it compiles over C1a's `NormalEquiv.v`
-  alone (checked in a scratch file outside the repository), and
-  `LibCubical/ComGlueTyping.v` takes it as a hypothesis. Fixing it
-  leaves one proof, in the system whose notion it is. What builds on
-  it: the rows' `ComGlueTyping.v` and C2's and C3's `GluingComGlue.v`,
-  `GluingComGlueRule.v` and `GluingComGlueValid.v`, through the name;
-  no statement changes. Fix: state it once in C1a's `NormalEquiv.v`,
-  remove it from the three rows, and import `NormalEquiv` where its
-  users do not yet; one batch.
 - The paragraph on `LibCubical` in
   `docs/standards/systems-and-layers.md` describes the library as
   generic over the terms and the judgments and lists syntactic subjects

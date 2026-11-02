@@ -19,7 +19,7 @@ code is adapted.
 | `CartesianInterval/Semantics.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), formulas as sieves on the cube category; `sat_cshift` moved from C1c's `NbeKanPathLaws.v`, `sat_csubst_dcomp` from C3's `NbeKanS1Read.v` |
 | `CartesianInterval/Valuations.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), the cube model at substitutions of constants; moved from C1b and C1c; `sat_dec`, `sat_cbot` and `sat_ctop` moved from C1c's `ModelReducts.v` and `ModelReduction.v` |
 | `CartesianInterval/Normal.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
-| `CartesianInterval/NormalEquiv.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here |
+| `CartesianInterval/NormalEquiv.v` | written | Angiuli et al., MSCS 2021, §2.4; elimination of ∀ written here; `entails_all_shift` moved here from C2's to C4's `ComGlueTyping.v` on 2026-11-02 |
 | `CartesianInterval/Unify.v` | written | Written here: unification of dimension terms |
 | `CartesianInterval/Decision.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) and §1.3 (p. 433); the procedure written here |
 | `CartesianInterval/EqnSort.v` | written | Sorting for `Faces.v`, written here |

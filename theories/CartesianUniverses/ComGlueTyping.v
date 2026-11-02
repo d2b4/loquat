@@ -33,14 +33,6 @@ From Loquat.CartesianUniverses Require Import ComGlueLaws.
 From Loquat.LibCubical Require ComGlueTyping.
 Import ListNotations.
 
-(** Where [∀z.α] holds, [α] holds at the fresh dimension. *)
-Lemma entails_all_shift a psi : entails (cshift (call a) :: psi) a.
-Proof.
-  pose proof (E_all_elim (cshift (call a) :: psi) (csubst (dup dshift) a) (dvar 0)
-    (E_hyp _ _ (in_eq _ _))) as H.
-  now rewrite csubst1_var0_up_shift in H.
-Qed.
-
 (** The lemmas below are proved by LibCubical.ComGlueTyping's, taken at
     C1a's and this row's syntax, judgments, definitions and rules:
     [gen x] applies the library's [x] to them. *)

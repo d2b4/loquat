@@ -18,12 +18,13 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.GluingComGlue, CartesianGlue.ComGlueTyping,
-    CartesianInterval.Entailment, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.Entailment, CartesianInterval.InstanceLaws,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Entailment InstanceLaws.
+From Loquat.CartesianInterval Require Import Entailment InstanceLaws NormalEquiv.
 From Loquat.CartesianGlue Require Export GluingComGlue.
 From Loquat.CartesianGlue Require Import ComGlueTyping.
 Import ListNotations.

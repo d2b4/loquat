@@ -26,12 +26,13 @@
     Dependencies: CartesianCircle.GluingFiber, CartesianCircle.ComGlueTyping,
     CartesianCircle.GluingGlue, CartesianCircle.GluingCof,
     CartesianCircle.GluingSim, CartesianCircle.DimStability,
-    CartesianCircle.ComGlueLaws, CartesianInterval.Stability, Stdlib.
+    CartesianCircle.ComGlueLaws, CartesianInterval.Stability,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stability.
+From Loquat.CartesianInterval Require Import Stability NormalEquiv.
 From Loquat.CartesianCircle Require Export GluingFiber.
 From Loquat.CartesianCircle Require Import ComGlueTyping GluingGlue GluingCof GluingSim DimStability
   ComGlueLaws.

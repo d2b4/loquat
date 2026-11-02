@@ -25,12 +25,13 @@
     CartesianGlue.ComGlueTyping, CartesianGlue.Injectivity,
     CartesianGlue.NormalForms, CartesianGlue.ContextLaws,
     CartesianGlue.SubstLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.DimStability, CartesianInterval.Stability, Stdlib.
+    CartesianGlue.DimStability, CartesianInterval.Stability,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Lia.
-From Loquat.CartesianInterval Require Import Stability.
+From Loquat.CartesianInterval Require Import Stability NormalEquiv.
 From Loquat.CartesianGlue Require Export GluingComGlueRule.
 From Loquat.CartesianGlue Require Import GluingPiSigma ComGlueTyping Injectivity NormalForms
   ContextLaws SubstLaws SyntaxLaws DimStability.

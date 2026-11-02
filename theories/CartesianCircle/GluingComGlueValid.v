@@ -26,12 +26,13 @@
     CartesianCircle.ComGlueTyping, CartesianCircle.Injectivity,
     CartesianCircle.NormalForms, CartesianCircle.ContextLaws,
     CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.DimStability, CartesianInterval.Stability, Stdlib.
+    CartesianCircle.DimStability, CartesianInterval.Stability,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Lia.
-From Loquat.CartesianInterval Require Import Stability.
+From Loquat.CartesianInterval Require Import Stability NormalEquiv.
 From Loquat.CartesianCircle Require Export GluingComGlueRule.
 From Loquat.CartesianCircle Require Import GluingPiSigma ComGlueTyping Injectivity NormalForms
   ContextLaws SubstLaws SyntaxLaws DimStability.

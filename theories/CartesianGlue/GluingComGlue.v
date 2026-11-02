@@ -25,12 +25,13 @@
     Dependencies: CartesianGlue.GluingFiber, CartesianGlue.ComGlueTyping,
     CartesianGlue.GluingGlue, CartesianGlue.GluingCof,
     CartesianGlue.GluingSim, CartesianGlue.DimStability,
-    CartesianGlue.ComGlueLaws, CartesianInterval.Stability, Stdlib.
+    CartesianGlue.ComGlueLaws, CartesianInterval.Stability,
+    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Stability.
+From Loquat.CartesianInterval Require Import Stability NormalEquiv.
 From Loquat.CartesianGlue Require Export GluingFiber.
 From Loquat.CartesianGlue Require Import ComGlueTyping GluingGlue GluingCof GluingSim DimStability
   ComGlueLaws.
