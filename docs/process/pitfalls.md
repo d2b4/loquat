@@ -306,6 +306,13 @@ repository also goes into its standards.
   resolves the name where it is declared. Substitute the named contexts
   first: `repeat match goal with x := _ : list cof |- _ => subst x
   end`.
+- 2026-11-02, in `LibCubical/OpenTypeEq.v`. A row proves `scons u tau
+  (S n) = tau n` by computation, but in a library, where `scons` is a
+  variable with the hypothesis `scons_S`, `apply scons_S` fails on the
+  goal `scons (tau 0) (fun m => tau (S m)) (S n) = tau (S n)` with
+  "Unable to unify S n with n": the hypothesis's right side `?tau ?n`
+  matches `tau (S n)` first. Give the arguments: `exact (scons_S _ _
+  n)`.
 
 ## Exports and shadowing
 

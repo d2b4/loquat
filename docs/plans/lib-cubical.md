@@ -250,3 +250,11 @@ batch that lands its last part.
   and the head of a satisfied context by `sat`'s definition; each row
   takes them by two notations, `gen_path` and `gen_glue`. Each row keeps its `ofund_tm`, which
   later files use. `OpenGlueRules.v` and the files after it are left.
+- 2026-11-02: (s4f) landed with `LibCubical/OpenGlueRules.v`, by the
+  technique of (s4a), over C2 and C3, its section over C1a's
+  cofibrations and their entailment and the row's judgments and
+  computability, with the row's computations of substitution and
+  renaming through Glue types, `glue`, `unglue` and the application of
+  an equivalence's function given by their equations, and its
+  `stagewise` and `glue_ann` unfolded in the hypotheses that name them.
+  `OpenKanPath.v` and the files after it are left.
