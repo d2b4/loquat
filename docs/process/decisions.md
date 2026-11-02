@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the re-plan of C3's Dec parts built on plainness and of
+  C4's (n4), which the decision of 2026-10-31 on C3's Dec provides once
+  C2 decides without plainness, as it has since part (l6b) of C2's plan.
+  Options: (a) lift plainness in C3 by (a′), porting C2's parts (l1)
+  to (l6b) onto C3's files, the circle's `s1ind` motive with `if`'s;
+  (b) keep C3's Dec for plain terms and record plainness as a boundary
+  of C3 alone. Chosen: (a), since C3's files are C2's with the circle
+  added, so each part is a port of a landed commit, and (b) would leave
+  C3 deciding less than the system below it; C4's (n4) is stated for
+  all terms, by (a′), when C4 is unblocked. Plan:
+  [c3-plainness.md](../plans/c3-plainness.md), part (l1) landed with
+  this entry. Reversing costs the parts landed, cheap until (l4b)
+  drops plainness from the glued fundamental lemma. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C2's Dec cell once part (l6b) of the plan lifting
   plainness by (a′) landed, and on what that part removes. Equality is
   decided for all terms, and typing by the bidirectional checker on its

@@ -5,7 +5,9 @@
     cofibration, the relation of Glue closures (NbePerGlue.v's [gteq])
     is built at each later stage from the premises, those under the
     cofibration giving the parts at [T] and the equivalences' functions
-    where it holds, and NbeUnglueCross.v the interchange of [unglue]s.
+    where it holds, and NbeUnglueCross.v the interchange of [unglue]s;
+    the equivalences, related at equal [equiv T B]s, read back alike
+    there by reification (NbeReify.v's [crb_rel]).
 
     Source: Written here, following C2's NbeSemGlueTy.v (CartesianGlue),
     unchanged; C2's file was written for C2 following C1c's NbeSemForm.v
@@ -17,7 +19,9 @@
     - The premises under the cofibration, at [a :: φ], are used at the
       later stages where [a] holds, which satisfy [a :: φ].
     - The rule of congruence does not ask Typing.v's premise that the
-      left Glue type be well formed.
+      left Glue type be well formed, and asks the two [equiv T B] equal
+      under the cofibration, which its callers have from the validity
+      of the parts (NbeSemEquiv.v's [csv_equiv]).
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianInterval.Decision,
@@ -69,7 +73,8 @@ Variables (phi : list cof) (Gamma : list ty) (a a' : cof) (T T' : ty) (f f' : tm
 
 Hypotheses (Ha : entails (a :: phi) a') (Ha' : entails (a' :: phi) a)
   (HT : csem_ty_eq (a :: phi) Gamma T T') (Hf : csem_tm_eq (a :: phi) Gamma f f' (equiv T B))
-  (HB : csem_ty_eq phi Gamma B B').
+  (HB : csem_ty_eq phi Gamma B B')
+  (HE : csem_ty_eq (a :: phi) Gamma (equiv T B) (equiv T' B')).
 
 (** At a stage satisfying [φ], under related substitutions, the
     cofibrations hold at the same later stages, the parts at [T] and the
@@ -145,10 +150,25 @@ Proof.
       destruct (csem_glue_stage _ _ _ _ _ (sat_comp _ sigma _ Hs) (cereg_shift sigma _ G)
                   (cereg_shift sigma _ G') (csub_per_shift _ _ _ _ _ _ sigma G G' E))
         as (_ & HTs' & _); exact (HTs' s Es). }
-    split; [exact FF | split; [exact I |]].
-    intros sigma _.
-    exact (proj2 (proj2 (proj2 (csem_glue_stage _ _ _ _ _ (sat_comp _ sigma _ Hs)
-      (cereg_shift sigma _ G) (cereg_shift sigma _ G') (csub_per_shift _ _ _ _ _ _ sigma G G' E))))).
+    split; [exact FF | split; [exact I | split]].
+    { intros sigma _.
+      exact (proj2 (proj2 (proj2 (csem_glue_stage _ _ _ _ _ (sat_comp _ sigma _ Hs)
+        (cereg_shift sigma _ G) (cereg_shift sigma _ G') (csub_per_shift _ _ _ _ _ _ sigma G G' E))))). }
+    (* The equivalences read back alike where the cofibration holds,
+       related at equal types by [Hf] and [HE]. *)
+    intros xi sigma Es.
+    pose proof (csub_per_kripke _ _ _ _ _ _ xi sigma G G' E) as Ek.
+    pose proof (cereg_ren xi _ (cereg_shift sigma _ G)) as Gk.
+    pose proof (cereg_ren xi _ (cereg_shift sigma _ G')) as Gk'.
+    assert (Hk : Instances.sat (dcomp sigma delta) (a :: phi))
+      by (apply sat_cons; [apply (sat_comp _ sigma _ Hs) | apply decide_sound, Es]).
+    pose proof (proj2 Hf _ _ _ _ _ Hk Gk Gk' Ek) as P.
+    pose proof (proj2 HE _ _ _ _ _ Hk Gk Gk' Ek) as Q.
+    rewrite !ty_subst_equiv in P, Q.
+    destruct (crb_rel _ _ _ _ _ _ _ _ Gk Gk' Q P) as (t & R & R').
+    rewrite ?ty_subst_equiv in R'.
+    exists t; split; [exact (crbe_crb _ _ _ _ _ Gk (creg_eval _ _ _ Gk) R)
+                     | exact (crbe_crb _ _ _ _ _ Gk' (creg_eval _ _ _ Gk') R')].
 Qed.
 
 End Formation.
@@ -156,7 +176,7 @@ End Formation.
 Corollary csem_wf_glue phi Gamma a T f B :
   csem_wf_ty phi Gamma B -> csem_wf_ty (a :: phi) Gamma T ->
   csem_has_ty (a :: phi) Gamma f (equiv T B) -> csem_wf_ty phi Gamma (TGlue a T f B).
-Proof. intros HB HT Hf; apply csem_ty_glue; first [apply entails_head | assumption]. Qed.
+Proof. intros HB HT Hf; apply csem_ty_glue; first [apply entails_head | exact (proj1 Hf) | assumption]. Qed.
 
 (** * A Glue type where its cofibration holds *)
 

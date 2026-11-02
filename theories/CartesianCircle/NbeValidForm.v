@@ -84,8 +84,12 @@ Proof.
   assert (H : csv phi Gamma (TGlue a T f B) (TGlue a' T' f' B')).
   { intros zeta; cbn [ty_dsubst].
     pose proof (Hf zeta) as Hz; rewrite ty_dsubst_equiv in Hz.
+    pose proof (csv_equiv _ _ _ _ _ _ (ckv_csv _ _ _ _ HT)
+      (csv_le _ _ _ _ _ (Stability.cof_le_tl _ _) (ckv_csv _ _ _ _ HB)) zeta) as HE.
+    rewrite !ty_dsubst_equiv in HE.
     exact (csem_ty_glue _ _ _ _ _ _ _ _ _ _ (Stability.entails_subst _ _ Ha zeta)
-      (Stability.entails_subst _ _ Ha' zeta) (ckv_csv _ _ _ _ HT zeta) Hz (ckv_csv _ _ _ _ HB zeta)). }
+      (Stability.entails_subst _ _ Ha' zeta) (ckv_csv _ _ _ _ HT zeta) Hz (ckv_csv _ _ _ _ HB zeta)
+      HE). }
   split; [exact H |]; cbn [ckv ty_head_at].
   destruct (decide phi a) eqn:Hd.
   - pose proof (decide_sound _ _ Hd) as Hp.

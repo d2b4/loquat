@@ -73,6 +73,14 @@ Definition crbty (A : ty) (rho : cenv) (delta : stage) (T : ty) : Prop :=
 Lemma cat_le rho k m : cereg rho -> k <= m -> env_le (cat rho k) (cat rho m).
 Proof. intros Gr Hl j; apply (cenv_mono_reg _ Gr j _ _ Hl). Qed.
 
+(** A regular computation that reads back at one fuel reads back alike
+    from it on. *)
+Lemma crbe_crb A rho delta c t : cereg rho -> creg c -> crb A rho delta c t -> crbe A rho delta c t.
+Proof.
+  intros G (Mc & _) (m & E); exists m; intros m' Le.
+  exact (readback_le m m' _ _ _ _ _ _ _ _ Le (cat_le _ _ _ G Le) (seq_refl _) (Mc _ _ Le) E).
+Qed.
+
 (** A family reads back at the variable reflected at its domain. *)
 Lemma crbty_bind A B rho delta TA TB : cereg rho ->
   crbty A rho delta TA ->

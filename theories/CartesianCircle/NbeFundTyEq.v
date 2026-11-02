@@ -106,8 +106,10 @@ Proof.
   split; [| split; [exact (ckanv_glue _ _ _ _ _ _ _ _ _ _ E1 E2 HT HB Hf KT KB) | split; [exact LG |]]].
   - intros zeta; cbn [ty_dsubst].
     pose proof (Hf zeta) as Hz; rewrite ty_dsubst_equiv in Hz.
+    pose proof (csv_equiv _ _ _ _ _ _ HT (csv_le _ _ _ _ _ (Stability.cof_le_tl _ _) HB) zeta) as HE.
+    rewrite !ty_dsubst_equiv in HE.
     exact (csem_ty_glue _ _ _ _ _ _ _ _ _ _ (Stability.entails_subst _ _ E1 zeta)
-      (Stability.entails_subst _ _ E2 zeta) (HT zeta) Hz (HB zeta)).
+      (Stability.entails_subst _ _ E2 zeta) (HT zeta) Hz (HB zeta) HE).
   - apply (cv_ty_glue _ _ _ _ _ _ (cv_ty_le _ _ _ _ Hsw RT) RB).
     intros zeta; apply (csem_tm_le _ _ _ _ _ _ (Stability.cof_le_csubst _ _ zeta Hsw)).
     exact (csem_equiv_conv _ _ _ _ _ _ _ _ HT (csv_le _ _ _ _ _ (Stability.cof_le_tl _ _) HB)

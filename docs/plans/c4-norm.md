@@ -911,10 +911,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   inversion of type equality at `TEl`. The experiment did not show
   whether codes of Glue types, whose decodings compute only at their
   faces, keep injectivity free of an argument over codes.
-- C2's (d6) and (d7) are stated for plain terms, whose `if` motives
-  have no Glue type (decision of 2026-10-23 on plain terms); (n4),
-  restating C2's (d6), meets the same `if` motives. The experiment on
-  lifting plainness (map, "Experiments") ended 2026-10-31 without
-  planning the lift, and C3's Dec is present for plain terms
-  (decisions.md, 2026-10-31), so (n4) is stated for plain terms too,
-  and says what plainness means for codes of Glue types under `TEl`.
+- C2's (d6) and (d7) were stated for plain terms, whose `if` motives
+  have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
+  restating C2's (d6), meets the same `if` motives. C2 has since
+  lifted plainness by (a′), and C3 follows
+  ([c3-plainness.md](c3-plainness.md)), so (n4) is stated for all
+  terms, and C4's readback and model take (a′) as C2's parts (l1) to
+  (l4b) do, codes of Glue types under `TEl` included; it is re-split
+  when C4 is unblocked (decisions.md, 2026-11-01).

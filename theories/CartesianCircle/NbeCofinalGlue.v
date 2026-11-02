@@ -141,6 +141,26 @@ Definition cteq_cle_at (A : ty) : Prop := forall A' rho1 rho1' delta1 rho2 rho2'
 
 (** * Glue types *)
 
+Lemma ceqv_cle a T f B rho1 rho1' delta1 T2 f2 B2 rho2 rho2' delta2 :
+  cereg rho1 -> cereg rho1' -> cereg rho2 -> cereg rho2' ->
+  cenv_cof rho1 rho1' -> cenv_cof rho2 rho2' ->
+  ceqv a T f B rho1 delta1 T2 f2 B2 rho2 delta2 -> ceqv a T f B rho1' delta1 T2 f2 B2 rho2' delta2.
+Proof.
+  assert (M : forall A g rho rho' xi sigma delta t, cereg rho -> cereg rho' -> cenv_cof rho rho' ->
+    crbe A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+      (ceval g (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) t ->
+    crbe A (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta)
+      (ceval g (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta)) t).
+  { intros A g rho rho' xi sigma delta t G G' E.
+    pose proof (cereg_ren xi _ (cereg_shift sigma _ G)) as K.
+    pose proof (cereg_ren xi _ (cereg_shift sigma _ G')) as K'.
+    pose proof (cenv_cof_ren xi _ _ (cenv_cof_shift sigma _ _ E)) as EK.
+    apply crbe_cle; [exact (cenv_mono_reg _ K') | exact (proj1 (creg_eval _ _ _ K')) |
+      exact (proj1 EK) | exact (proj1 (ccof_eval _ _ _ _ K K' EK))]. }
+  intros G1 G1' G2 G2' E1 E2 Q xi sigma Hs. destruct (Q xi sigma Hs) as (t & Q1 & Q2).
+  exists t; split; [exact (M _ _ _ _ _ _ _ _ G1 G1' E1 Q1) | exact (M _ _ _ _ _ _ _ _ G2 G2' E2 Q2)].
+Qed.
+
 Lemma cper_cteq_cle_glue a T f B :
   cper_cle_at T -> cteq_cle_at T -> cper_cle_at B -> cteq_cle_at B ->
   cper_cle_at (TGlue a T f B) /\ cteq_cle_at (TGlue a T f B).
@@ -163,7 +183,7 @@ Proof.
       try contradiction H.
     (* Both heads are Glue types off their cofibrations: each clause
        moves to the cofinal environments, its premises moved back. *)
-    destruct H as (H1 & H2 & H3 & H4 & H5 & H6 & H7 & H8 & H9 & H10).
+    destruct H as (H1 & H2 & H3 & H4 & H5 & H6 & H7 & H8 & H9 & H10 & H11).
     pose proof (cenv_cof_sym _ _ E1) as E1r.
     pose proof (fun s => cereg_shift s _ G1) as G1s. pose proof (fun s => cereg_shift s _ G1') as G1s'.
     pose proof (fun s => cereg_shift s _ G2) as G2s. pose proof (fun s => cereg_shift s _ G2') as G2s'.
@@ -199,7 +219,8 @@ Proof.
           (fun s Hs => IHT _ _ _ _ _ _ _ (G1s' s) (G1s s) (E1rs s) (ccof_refl _) (ccof_refl _)
              (creg_shift _ _ Rc) (creg_shift _ _ Rc') (Ht s Hs))));
         auto using ccof_unglue_eval, creg_unglue, creg_eval, ccof_refl; fail ].
-    split; intros sigma c c' Hs Rc Rc' Hu Ht; first
+    (split; [| split; [| exact (ceqv_cle _ _ _ _ _ _ _ _ _ _ _ _ _ G1 G1' G2 G2' E1 E2 H11)]]);
+      intros sigma c c' Hs Rc Rc' Hu Ht; first
       [ refine (IHB _ _ _ _ _ _ _ (G1s sigma) (G1s' sigma) (E1s sigma) _ _ _ _ (H9 sigma c c' Hs Rc Rc'
           (IHB _ _ _ _ _ _ _ (G1s' sigma) (G1s sigma) (E1rs sigma) _ _ _ _ Hu)
           (fun s Hs' => IHT _ _ _ _ _ _ _ (cereg_shift s _ (G1s' sigma)) (cereg_shift s _ (G1s sigma))

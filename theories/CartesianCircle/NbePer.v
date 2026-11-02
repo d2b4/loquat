@@ -65,18 +65,27 @@
       stages twice shifted too, where the premises of the shifted
       interchange read [T], since NbePerLaws.v has no extensionality
       in the closure to move between the two.
+    - Where the cofibrations hold, at every renaming and later stage,
+      the two equivalences read back to one normal form at their
+      [equiv T B] from some fuel on ([ceqv]), for the readback of
+      variant (a′), which keeps a Glue type's [T] and equivalence at
+      the faces of its cofibration (decisions.md, 2026-11-01). It is
+      asked of their readback, not of [cper], since [equiv T B] is not
+      a subterm of the Glue type.
     Departure for the circle: [cper] there asks [cs1] (NbePerS1.v) at
     every stage.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbePerS1, CartesianCircle.Computations,
-    CartesianCircle.StageLaws, CartesianInterval.Decision, Stdlib.
+    CartesianCircle.StageLaws, CartesianCircle.Equivalences,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianCircle Require Export StageLaws Computations NbePerS1.
+From Loquat.CartesianCircle Require Import Equivalences.
 Import ListNotations.
 
 (** * Normal forms at [bool] *)
@@ -141,6 +150,45 @@ Definition cstable (c : comp) : Prop :=
   forall sigma s t, t = ttrue \/ t = tfalse -> cnf c sigma t -> cnf c (dcomp s sigma) t.
 
 (** A reading at [bool] is a normal form, or undefined. *)
+(** * Readback from some fuel on *)
+
+(** [c] reads back to [t] at the closure [(A, ρ, δ)] with every fuel
+    from some fuel on. *)
+Definition crbe (A : ty) (rho : cenv) (delta : stage) (c : comp) (t : tm) : Prop :=
+  exists m, forall m', m <= m' -> readback m' A (cat rho m') delta (c m') = Some t.
+
+Lemma crbe_unique A rho delta c t t' : crbe A rho delta c t -> crbe A rho delta c t' -> t = t'.
+Proof.
+  intros (m & H) (m' & H').
+  pose proof (H _ (Nat.le_max_l m m')) as E; rewrite (H' _ (Nat.le_max_r m m')) in E.
+  congruence.
+Qed.
+
+(** Readback from some fuel on moves up the cofinal order. *)
+Lemma crbe_cle A rho rho' delta c d t :
+  cenv_mono rho' -> cmono d -> cenv_le rho rho' -> cle c d ->
+  crbe A rho delta c t -> crbe A rho' delta d t.
+Proof.
+  intros Hr Hd H1 H2 (m & H).
+  destruct (readback_cle _ _ _ _ _ _ _ _ Hr Hd H1 H2 (H m (le_n m)) 0) as (m' & _ & E).
+  exists m'; intros m'' Le.
+  refine (readback_le m' m'' _ _ _ _ _ _ _ _ Le _ (seq_refl _) (Hd _ _ Le) E).
+  intros k; apply Hr, Le.
+Qed.
+
+(** The equivalences [f] and [f'] of two Glue closures read back to one
+    normal form at their [equiv T B], at every renaming and later stage
+    where the left cofibration [a] holds: (a′)'s readback of Glue types
+    reads them there, and [equiv T B], not a subterm of the Glue type,
+    is out of reach of [cper]'s recursion. *)
+Definition ceqv (a : cof) (T : ty) (f : tm) (B : ty) (rho : cenv) (delta : stage)
+  (T' : ty) (f' : tm) (B' : ty) (rho' : cenv) (delta' : stage) : Prop :=
+  forall xi sigma, decide [] (csubst (dcomp sigma delta) a) = true -> exists t,
+    crbe (equiv T B) (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+      (ceval f (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) t /\
+    crbe (equiv T' B') (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta')
+      (ceval f' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta')) t.
+
 Definition rnfs (a : rd) : Prop := a = RBot \/ exists t, a = RNf t.
 
 (** A computation behaves as a boolean when it reads only normal forms
@@ -295,7 +343,8 @@ with cteq (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
              (cunglue a (cenv_shift sigma rho) (dcomp sigma delta)
                 (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)
              (cunglue a' (cenv_shift sigma rho') (dcomp sigma delta')
-                (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c'))
+                (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) c')) /\
+        ceqv a T f B rho delta T' f' B' rho' delta'
   | TGlue a T _ _, _ =>
       if decide [] (csubst delta a) then cteq T rho delta A' rho' delta' else False
   | _, _ => False
