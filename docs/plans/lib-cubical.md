@@ -223,3 +223,10 @@ batch that lands its last part.
   row file is about 30 lines shorter, and the `identical` exceptions of
   the rows' copies stay, as (s4a)'s do. `OpenIntro.v` and the files
   after it are left.
+- 2026-11-02: (s4c) landed with `LibCubical/OpenIntro.v`, by the
+  technique of (s4a), its section over C1a's dimensions and the row's
+  syntax, judgments and computability, with the row's `ty_dsubst1` and
+  its computations through Σ and path types, pairs and abstractions
+  given by their equations. Each row file is about 30 lines shorter,
+  and the `identical` exceptions of the rows' copies stay.
+  `OpenTypeEq.v` and the files after it are left.

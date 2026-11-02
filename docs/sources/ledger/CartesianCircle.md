@@ -67,7 +67,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenKanSigma.v` | written | C2's `OpenKanSigma.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (pp. 23, 25–26) |
 | `CartesianCircle/OpenKanPi.v` | written | C2's `OpenKanPi.v`; Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 25) |
 | `CartesianCircle/OpenInstances.v` | written | C2's `OpenInstances.v`; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
-| `CartesianCircle/OpenIntro.v` | written | C2's `OpenIntro.v`; Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7), Case Pa-C (p. 8) |
+| `CartesianCircle/OpenIntro.v` | written | C2's `OpenIntro.v`; Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7), Case Pa-C (p. 8); the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenGlueRules.v` | written | C2's `OpenGlueRules.v`; Huber, arXiv 1607.04156v2, Lemma 4.16 (3), (5) (pp. 21–22) |
 | `CartesianCircle/OpenFiber.v` | written | C2's `OpenFiber.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (pp. 7–8) |
 | `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |

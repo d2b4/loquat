@@ -71,7 +71,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451) |
 | `CartesianPiSigma/OpenTypeConv.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10); C1c's `OpenConversion.v` |
 | `CartesianPiSigma/OpenInstances.v` | written | Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v`; the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
-| `CartesianPiSigma/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8); C1b's `OpenFundamental.v` |
+| `CartesianPiSigma/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8); C1b's `OpenFundamental.v`; the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
 | `CartesianPiSigma/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42, Construction 39 (p. 12); C1b's `Normalization.v` |
 | `CartesianPiSigma/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalTrees.v` |

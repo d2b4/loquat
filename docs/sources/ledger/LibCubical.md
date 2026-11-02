@@ -33,3 +33,4 @@ No code is adapted.
 | `LibCubical/ComGlueTyping.v` | written | The typing of the right side of the Kan equation of Glue types, of C2's to C4's `ComGlueTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
 | `LibCubical/OpenSubst.v` | written | The computable substitutions of C1c's to C3's `OpenSubst.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17) |
 | `LibCubical/OpenInstances.v` | written | Instances and computable substitutions under binders, the premises of `com` at an instance and computable families, of C1c's to C3's `OpenInstances.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17) |
+| `LibCubical/OpenIntro.v` | written | The computability of pairs and of abstractions of a dimension of C1c's to C3's `OpenIntro.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8) |
