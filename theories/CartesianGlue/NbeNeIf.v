@@ -18,12 +18,12 @@
     one fuel less than itself.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReify, CartesianGlue.IfReadings, Stdlib.
+    Dependencies: CartesianGlue.NbeReifyTy, CartesianGlue.IfReadings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianGlue Require Export NbeReify.
+From Loquat.CartesianGlue Require Export NbeReifyTy.
 From Loquat.CartesianGlue Require Import IfReadings.
 
 (** * [if] at one fuel *)

@@ -28,7 +28,7 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.Stability,
-    CartesianGlue.NbeReify,
+    CartesianGlue.NbeReifyTy,
     CartesianGlue.NbeSubst, CartesianGlue.SubstLaws, CartesianGlue.EvalStageExt,
     Stdlib.
 
@@ -36,7 +36,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances InstanceLaws Stability.
-From Loquat.CartesianGlue Require Export NbeReify NbeSubst.
+From Loquat.CartesianGlue Require Export NbeReifyTy NbeSubst.
 From Loquat.CartesianGlue Require Import SubstLaws EvalStageExt.
 Import ListNotations.
 

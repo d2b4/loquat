@@ -766,22 +766,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's `NbeReify.v` has 320 lines, over the guideline of 250, since
-  part (l2) of `docs/plans/c2-plainness.md` (`5e6970f`) grew its
-  second subject, type readback (`crbty` to `crbty_rel`, its
-  "Type readback" section, about 250 lines), from about 150 lines; its
-  first subject, reflection and reification at every type (`creify`
-  and its corollaries), takes 30. The two split cleanly: type readback
-  uses the first only through its corollaries (`crefl`, `crb_rel`). Fixing it keeps the file
-  within the guideline before parts (l4) to (l6) of the plan, which
-  read types back without plainness, add to it. What builds on it: the
-  files using type readback (`NbeComRead.v`, `NbeSemPath.v`,
-  `NbeSplit.v`, `NbeSemJudg.v`, `NbeKan.v`, `NbeSemIfStage.v`,
-  `NbeKanPathLaws.v`, `NbeGlueEval.v`, `NbeBeta.v`, `NbeSemSigma.v`,
-  `NbeNeIf.v`, `NbePlam.v`, `NbeSemGlueTy.v`), each needing its
-  import. Fix: move the "Type readback" section into a new
-  `NbeReifyTy.v` importing `NbeReify.v`, with its own header and ledger
-  row, and import it where type readback is used; no statement changes.
 - Five headers of C2 still say that readback writes placeholders for a
   Glue type's partial type and equivalence, which part (l2) of the plan
   (`5e6970f`) replaced by the chain of `T`'s readbacks and the system

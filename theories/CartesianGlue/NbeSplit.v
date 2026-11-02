@@ -16,14 +16,14 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianGlue.NbeReify,
+    CartesianInterval.Decision, CartesianGlue.NbeReifyTy,
     CartesianGlue.NbeNeIf, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianGlue Require Export NbeReify NbeNeIf.
+From Loquat.CartesianGlue Require Export NbeReifyTy NbeNeIf.
 Import ListNotations.
 
 (** * Readings of an evaluated split *)

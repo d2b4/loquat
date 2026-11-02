@@ -134,6 +134,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeNeUnglue.v` | written | C1c's `NbeNePair.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue/NbeGlueGlueRefl.v` | written | C1c's `NbeGlueSigma.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue/NbeReify.v` | written | C1c's `NbeReify.v`; Abel, habilitation thesis, §4.5 (pp. 47–48) |
+| `CartesianGlue/NbeReifyTyCases.v` | written | C1c's `NbeReify.v`, its type readback; split from `NbeReify.v`; Abel, habilitation thesis, §4.5 (pp. 47–48) |
+| `CartesianGlue/NbeReifyTy.v` | written | C1c's `NbeReify.v`, its type readback; split from `NbeReify.v`; Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianGlue/IfReadings.v` | written | C1c's `IfReadings.v` |
 | `CartesianGlue/NbeNeIf.v` | written | C1c's `NbeNeIf.v`; Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianGlue/NbeSubst.v` | written | C1c's `NbeSubst.v`; LogRel-Coq's `Validity/Validity.v` at the pinned commit (`eqSubst`); Abel, habilitation thesis, §4.4 (p. 46) |
