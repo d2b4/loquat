@@ -95,7 +95,18 @@ re-split when it is built.
       the codes', as `glued_com_at` asks; (l4c3) meets the Glue line's
       cofibrations by judgmental equality.
     - (l4c2b4b) `icom_glue` at one environment, from `glued_com_at` at
-      `B`'s constant line and (l4c2b4a).
+      `B`'s constant line and (l4c2b4a), split when started:
+      - (l4c2b4b1), landed: the tube at the target glued at the
+        stages where `c ∨ r = r'` holds, at any line
+        (`GluingIcomTubeAt.v`'s `rglued_icom_tube_at`), and, where the
+        Glue line's cofibration holds at `r'`, the extension of the
+        fiber over `b'` glued to its value
+        (`GluingIcomFiberAt.v`'s `rglued_icom_fiber_at`), from
+        `glued_com_at` at every substitution of dimensions in `T` and
+        `B`, which `glued_com_at_hfiber` needs.
+      - (l4c2b4b2) `icom_glue` glued to its value by
+        `glued_wglue_eval`, at a Glue line whose cofibration is
+        `csubst (dup delta)` of the code's, as `glued_wglue_eval` asks.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,
     `com_glue` elsewhere), and `glued_com_at_all` at every line.
