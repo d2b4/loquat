@@ -94,3 +94,5 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/NbeFundMotive.v` | written | C2's `NbeFundMotive.v`, for the fragment, its motives without substitutions of dimensions |
 | `CartesianGlue_Plain/NbeFundamental.v` | written | C2's `NbeFundamental.v`, for the fragment; Hu, Jang and Pientka, JFP 33 (2023), §6 |
 | `CartesianGlue_Plain/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`, for the fragment; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |
+| `CartesianGlue_Plain/Reduction.v` | written | C2's `Reduction.v`, for the fragment; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–3; Glue, p. 3) |
+| `CartesianGlue_Plain/SubjectReduction.v` | written | C2's `SubjectReduction.v`, for the fragment; Huber, arXiv 1607.04156v2, §2 (p. 2) |

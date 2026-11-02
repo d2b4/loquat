@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-02: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the next work once C3's Dec was present, with D4's and
+  D5's Cons and C4's Norm, Dec and Cons blocked on the owner and no
+  review, defect or experiment open. Options: (a) the cells of the
+  variant rows C2-Plain and C4-SNe that are not part of their
+  experiments, in map order, starting with C2-Plain's Safe; (b) part
+  (s1) of the shared cubical library; (c) the ladder's deduplication.
+  Chosen: (a), since its cells are items of rule 4 of the selection
+  list, while (b) and (c) are taken only when no item of that list can
+  be started (owner decision of 2026-10-19, entry of 2026-10-22); rule
+  2 defers (a) behind experiments and work on the path to the target,
+  none of which can now start. Reversing costs only the order of
+  batches; it stops being cheap never, since the variants' cells and
+  the libraries do not build on each other. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how part (l4c) of the plan lifting plainness in C3

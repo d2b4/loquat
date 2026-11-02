@@ -1311,6 +1311,12 @@ Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.has_ty_wf_ty.
 Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.ty_eq_wf_ty.
 Print Assumptions Loquat.CartesianGlue_Plain.Presupposition.tm_eq_has_ty.
 
+From Loquat.CartesianGlue_Plain Require SubjectReduction.
+
+Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.red_tm_eq.
+Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.reds_tm_eq.
+Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.red_det.
+
 From Loquat.CartesianGlue_Plain Require NfOf NfOfRen.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NfOf.nf_of_typed_all.
