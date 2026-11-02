@@ -297,6 +297,15 @@ repository also goes into its standards.
   x y u H _ => …)`, is the notation's variable: the library lemma
   passed as `x` lands in the binder, and the use fails as "Unknown
   constructor". Name the body's binders anything but `x`.
+- 2026-11-02, in `LibCubical/ComGlueTyping.v`. A row's `inc` (`intros
+  ? ?; simpl in *; tauto`) closes inclusions between contexts named by
+  `set`, since `simpl` computes the row's `cshift_ctx` through them;
+  in a library, where `cshift_ctx` is a variable rewritten by
+  `cshift_ctx_cons`, the rewrite does not see through the `set` name
+  and `tauto` fails. A tactic cannot `unfold psi` either, since `Ltac`
+  resolves the name where it is declared. Substitute the named contexts
+  first: `repeat match goal with x := _ : list cof |- _ => subst x
+  end`.
 
 ## Exports and shadowing
 
