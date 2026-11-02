@@ -151,3 +151,13 @@ batch that lands its last part.
   keeps `judg_wf_ctx`, `wf_ty_wf_ctx`, `ty_eq_weaken` and
   `ty_eq_dshift`, which induct on or come from its judgments and which
   other files use. (s3b) to (s4) are left.
+- 2026-11-02: (s3b) landed with `LibCubical/FiberTyping.v`, by the same
+  technique, over C2 to C4, with the row's `contractible`, `hfiber`,
+  `equiv`, `equiv_fun`, `contr_extend`, `glue_to_fiber`, `hcom` and
+  `kan_ok` given by their equations, and its dimension shift through
+  path types as an equation with the row's `ty_dsubst (dup dshift)` as
+  an argument. The laws of term substitution that the proofs use are
+  hypotheses stated at the types they rewrite, which each row proves:
+  `contr_path_ty`, `papp_shift_end` and `hfiber_path_ty`, as before, and
+  `ty_subst1_pi_shift` and `equiv_contr_ty`, new. (s3c), (s3d) and (s4)
+  are left.

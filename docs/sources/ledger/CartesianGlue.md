@@ -54,7 +54,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaSteps.v` |
 | `CartesianGlue/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451); C1c's `TypingInversion.v` |
-| `CartesianGlue/FiberTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448) |
+| `CartesianGlue/FiberTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/WeakGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.11 (p. 448) |
 | `CartesianGlue/ComGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
 | `CartesianGlue/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1c's `OpenKan.v` |
