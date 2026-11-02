@@ -91,3 +91,11 @@ batch that lands its last part.
   inversions become one induction. `CtxConv.v` states judgments, so it
   moves to (s2), which is over the typing judgments. (s1) is done; (s2)
   to (s4) are left.
+- 2026-11-02: (s2) split into (s2a) `CtxConv.v` and (s2b) the files
+  the sizing names for (s2). (s2a) landed with
+  `LibCubical/UnifierInst.v`, by the same technique, its section over
+  the row's judgments as variables and the rules and laws its proofs
+  use as hypotheses, and over C1a's cofibrations, their order and
+  unifiers; the rows restate the headline theorems and prove them by
+  the library's, and keep `in_ctx_wf`, which inverts their `wf_ctx`.
+  (s2b) to (s4) are left.

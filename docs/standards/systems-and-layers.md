@@ -189,7 +189,8 @@ state their rules over its entailment.
 `LibCubical` holds what the cubical rows restate from each other, made
 generic over the terms: since 2026-11-02 the laws of term substitution,
 of dimension substitution and renaming, and of contexts, that C1c to C4
-derive from their inductions, which each takes at its own operations
+derive from their inductions, and their judgments at an instance by a
+unifier, which each takes at its own operations and judgments
 (`docs/plans/lib-cubical.md`). Since a library imports no system, it
 is generic over C1a's dimension terms too.
 `CartesianPaths` is C1b, which extends C1a with path types and Kan
