@@ -88,9 +88,6 @@ Qed.
 Corollary rglued_req Delta T u a b : req a b -> rglued Delta T u b -> rglued Delta T u a.
 Proof. intros [Hab _]; exact (rglued_le T Delta u a b Hab). Qed.
 
-Corollary glued_le Delta T u v w : vle v w -> glued Delta T u w -> glued Delta T u v.
-Proof. intros Hvw H sigma; exact (rglued_le _ _ _ _ _ (Hvw sigma) (H sigma)). Qed.
-
 (** * Substitution of dimensions *)
 
 Theorem glued_dsubst tau Delta T u v :

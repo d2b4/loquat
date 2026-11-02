@@ -12,9 +12,10 @@
     open terms under the binder of their argument ([readback_open],
     Evaluation.v), and [unglue] applies the first where the cofibration
     holds ([vunglue_at]), so reification needs both. A glued type at
-    every stage ([glued_ty]) asks the closure's values to be regular;
-    it is invariant under pointwise equal closures, and closed under
-    substitution of dimensions and renaming. Part (q4) of the
+    every stage ([glued_ty]) asks the closure's values to be regular,
+    and is closed under substitution of dimensions and renaming; at
+    one stage, the relation is invariant under pointwise equal
+    closures. Part (q4) of the
     experiment "Soundness of (a′) on C2-Plain"
     (docs/experiments/plainness-soundness.md).
 
@@ -146,15 +147,6 @@ Proof.
   - intros i; apply dsubst_id.
 Qed.
 
-Lemma glued_ty_ext Delta T A rho rho' delta delta' :
-  glued_ty Delta T A rho delta -> erel rho' rho' -> env_req rho rho' -> seq delta delta' ->
-  glued_ty Delta T A rho' delta'.
-Proof.
-  intros [_ H] Hr' Hr Hd; split; [exact Hr' |]; intros sigma.
-  refine (rglued_ty_ext _ _ _ _ _ _ _ _ _ (H sigma)); [intros k z; apply Hr |].
-  intros i; unfold dcomp; now rewrite (Hd i).
-Qed.
-
 (** * Substitution of dimensions *)
 
 Theorem glued_ty_dsubst tau Delta T A rho delta :
@@ -193,11 +185,6 @@ Proof.
   rewrite ty_dsubst_ren.
   exact (rglued_ty_ren _ _ _ _ _ _ _ (ren_ok_dsubst sigma _ _ _ Hz) (wf_ctx_dsubst0 sigma _ HD)
     (H sigma)).
-Qed.
-
-Lemma glued_ty_wf_ctx Delta T A rho delta : glued_ty Delta T A rho delta -> wf_ctx [] Delta.
-Proof.
-  intros H; exact (wf_ty_wf_ctx _ _ _ (rglued_ty_wf _ _ _ _ _ (glued_ty_base _ _ _ _ _ H))).
 Qed.
 
 (** * Examples *)

@@ -21,8 +21,8 @@
     GluingReflectionLaws.v (CartesianGlue) for the fragment, after Hu,
     Jang and Pientka, Normalization by evaluation for modal dependent
     type theory, JFP 33, 2023, §7.2. Departure: the induction is on the
-    size of the type, invariant under substitution of dimensions and
-    renaming, not on a shape.
+    size of the type, invariant under substitution of dimensions, not
+    on a shape.
 
     System: CartesianGlue_Plain. Layer: algorithms.
     Dependencies: CartesianGlue_Plain.GluingTypes,
@@ -44,9 +44,6 @@ Import ListNotations.
 (** * Sizes *)
 
 Lemma ty_size_dsubst sigma A : ty_size (ty_dsubst sigma A) = ty_size A.
-Proof. induction A; cbn; auto. Qed.
-
-Lemma ty_size_ren xi A : ty_size (ty_ren xi A) = ty_size A.
 Proof. induction A; cbn; auto. Qed.
 
 (** * Parts of a glued Glue type *)

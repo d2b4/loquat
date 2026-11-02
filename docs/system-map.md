@@ -760,14 +760,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Four declarations in C2-Plain are used by nothing and are not
-  headline theorems: `glued_le` (`Gluing.v`), `ty_size_ren`
-  (`GluingReflection.v`), and `glued_ty_ext` and `glued_ty_wf_ctx`
-  (`GluingTypes.v`), all since `ea0a248`. C2's copies serve its
-  `GluingTypeParts.v` and `GluingCom.v`, which C2-Plain has no
-  counterpart of; the experiment's soundness half is concluded and
-  the parts left, (r2) to (r4) of
-  `docs/experiments/plainness-uniqueness.md`, work on the normal-form
-  relation, not on the gluing. Fixing it removes dead statements from
-  an experiment's files. Nothing builds on them. Fix: delete the four,
-  after checking that no plan part names them.
+None open.
