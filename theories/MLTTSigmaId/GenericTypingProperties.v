@@ -8,7 +8,8 @@
     LibLogRel.ConvTypeBaseProperties and
     LibLogRel.ConvTermBaseProperties, the classes of type formation
     and type conversion at Π, Σ and identity types come from
-    LibLogRel.SigIdTypeProperties, and the class of term conversion
+    LibLogRel.SigIdTypeProperties, the class of typing comes from
+    LibLogRel.SigIdTypingProperties, and the class of term conversion
     comes from LibLogRel.SigIdConvTermProperties; this file re-exports
     them all and names the classes for its terms.
 

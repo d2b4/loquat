@@ -768,19 +768,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The ledger notes on D3's and D5's `GenericTypingProperties.v`
-  (`MLTTUniverses.md` note 13, `MLTTTarget.md` note 12) are stale:
-  they say only that `WfContextProperties` moved to `LibLogRel` on
-  2026-10-19, but since the parts (r4c) to (r5c) of 2026-11-02 the
-  file names for its terms the classes of `LibLogRel`'s
-  `TypingBaseProperties.v`, `ConvTypeBaseProperties.v`,
-  `ConvTermBaseProperties.v`, `SigIdTypeProperties.v`,
-  `SigIdTypingProperties.v` and `SigIdConvTermProperties.v`, and keeps
-  only the classes at the universe (`WfTypeLevelProperties`,
-  `TypingLevelProperties`, `ConvTypeLevelProperties`,
-  `ConvTermLevelProperties`), as its header says. D2's note 7 records
-  the same moves for D2. Fixing it lets the ledger say where each
-  class of the two files came from; nothing builds on it. Fix: add a
-  sentence to each of the two notes naming the classes taken and kept,
-  as D2's does, and check D1's, D2-W's and D4's ledgers for notes the
-  same parts left behind; one batch, no `.v` file changes.
+None open.
