@@ -258,3 +258,15 @@ batch that lands its last part.
   an equivalence's function given by their equations, and its
   `stagewise` and `glue_ann` unfolded in the hypotheses that name them.
   `OpenKanPath.v` and the files after it are left.
+- 2026-11-02: (s4g) landed with `LibCubical/OpenKanPath.v`, by the
+  technique of (s4a), over C1c, C2 and C3, its section over C1a's
+  dimensions, cofibrations and their entailment and the row's
+  judgments and computability, with the row's `ocomp_on`, `kan_comp`
+  and `kan_ok`, and its computations of substitution through path
+  types, `com` and the tube and base of `com_path`, given by their
+  equations. The pointwise laws of dimension substitution that the
+  rows' proofs computed by `cbn` are lemmas of a new C1a file,
+  `KanPathSubst.v`.
+  Each row keeps `dctx_ins1`; C1b's `OpenKan.v`, whose `ocomp_tm_eq`
+  takes no computable type, keeps its own tube lemma.
+  `OpenKanSigma.v` and the files after it are left.

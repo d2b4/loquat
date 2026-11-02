@@ -63,7 +63,7 @@ published version). No code is adapted.
 | `CartesianCircle/NormalSystems.v` | written | C2's `NormalSystems.v`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/ComPiSigmaSteps.v` | written | C2's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianCircle/OpenKan.v` | written | C2's `OpenKan.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Appendix C, Fig. 12 (p. 22) |
-| `CartesianCircle/OpenKanPath.v` | written | C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23) |
+| `CartesianCircle/OpenKanPath.v` | written | C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); the proofs of its lemmas but `dctx_ins1` are `LibCubical/OpenKanPath.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenKanSigma.v` | written | C2's `OpenKanSigma.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (pp. 23, 25–26) |
 | `CartesianCircle/OpenKanPi.v` | written | C2's `OpenKanPi.v`; Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 25) |
 | `CartesianCircle/OpenInstances.v` | written | C2's `OpenInstances.v`; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
