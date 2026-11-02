@@ -101,3 +101,5 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Restriction.v` | written | C2's `Restriction.v`, its case analysis on the faces, asking no valid type of terms; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianGlue_Plain/FaceDecision.v` | written | C2's `FaceDecision.v`, with C2-Plain's deciders of `Decision.v`; Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12) |
 | `CartesianGlue_Plain/CheckerCases.v` | written | C2's `CheckerCases.v` and the `abort` and system cases of its `CheckerIntro.v`, with the inversions of typing they use and the laws of `Injectivity.v`'s `whd` |
+| `CartesianGlue_Plain/GlueInversion.v` | written | the inversions of C2's `CheckerGlue.v` and its `HypInversion.v`'s `glue_inv_prime`, through `Injectivity.v`'s `ty_eq_inv`, with the inversions of typing at `glue` and `unglue` |
+| `CartesianGlue_Plain/CheckerGlue.v` | written | C2's `CheckerGlue.v` and the Glue case of its `CheckerTypes.v`, an equivalence decided as a pair of open terms |
