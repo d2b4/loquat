@@ -254,6 +254,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeValidSubst.v` | written | C3's `NbeValidSubst.v` (CartesianCircle), with the cases of C4's `ckv` at the universes and at decodings, and C4's semantic judgments at a level |
 | `CartesianUniverses/NbeKanLineGlue.v` | written | C3's `NbeKanLineGlue.v` (CartesianCircle), with C4's levels and right heads that are decodings, a right Glue type on its cofibration folded by `teq_glue_r_any` (`NbePerUnfold.v`) |
 | `CartesianUniverses/NbeKanLineGlueOff.v` | written | C3's `NbeKanLineGlueOff.v` (CartesianCircle), with C4's levels, the lines of `B` equal at the predicate's level |
+| `CartesianUniverses/NbeKanLineConst.v` | written | C3's `NbeKanLineConst.v` (CartesianCircle), with C4's levels, the right side moved by `cteq_eenv` (`NbeSemDsubst.v`) |
 | `CartesianUniverses/LiftOrder.v` | written | C4's `FuelOrder.v`, whose order it extends at the types of reflected neutrals, and `ty_lift` and `rlift` (`Domain.v`); C3 has no universes |
 | `CartesianUniverses/LiftFuel.v` | written | C4's `Fuel.v`, whose `fuel_mono` it restates in the order of `LiftOrder.v`, with fuel `2n` on the right for the lifts of codes; C3 has no universes |
 | `CartesianUniverses/LiftReadback.v` | written | C4's `readback_code` (`Evaluation.v`), `nflift` and `pushlift` (`Domain.v`) and `LiftFuel.v`, after `readback_code`'s clauses in C4's `fuel_mono` (`Fuel.v`); C3 has no universes |
