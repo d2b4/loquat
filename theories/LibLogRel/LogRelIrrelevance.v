@@ -116,9 +116,11 @@ Section Irrelevance.
     `{!WhRedLaws isType whnf whne red}
     `{!WhTermLaws whnf}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!WfTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!WfTypeBaseProperties (term := term) (ta := ta)}
+    `{!WfTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!TypingBaseProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermBaseProperties (term := term) (ta := ta)}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
     `{!RedTypeProperties (term := term) (red := red) (ta := ta)}
@@ -296,9 +298,11 @@ Section IrrelevanceLR.
     `{!WhRedLaws isType whnf whne red}
     `{!WhTermLaws whnf}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!WfTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!WfTypeBaseProperties (term := term) (ta := ta)}
+    `{!WfTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!TypingBaseProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermBaseProperties (term := term) (ta := ta)}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
     `{!RedTypeProperties (term := term) (red := red) (ta := ta)}

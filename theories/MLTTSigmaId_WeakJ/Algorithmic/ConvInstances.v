@@ -63,10 +63,7 @@ Module AlgorithmicConvTmProperties.
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
     ConvTypeBaseProperties bn := {}.
   Proof.
-    2: split.
-    - intros_bn.
-      1-2: now constructor.
-      now eapply algo_conv_tm_ty.
+    1: split.
     - red ; intros_bn.
       eapply algo_conv_sym.
       + now econstructor.
@@ -82,6 +79,15 @@ Module AlgorithmicConvTmProperties.
     - intros_bn.
       1-2: now eapply algo_typing_sound.
       now eapply algo_conv_ty_expand.
+  Qed.
+
+  #[export, refine] Instance ConvTypeUnivAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTypeUnivProperties bn := {}.
+  Proof.
+    - intros_bn.
+      1-2: now constructor.
+      now eapply algo_conv_tm_ty.
     - intros_bn.
       1-2: now econstructor.
       do 2 econstructor.

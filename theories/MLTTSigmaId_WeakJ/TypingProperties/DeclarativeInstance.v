@@ -42,10 +42,12 @@ Module DeclarativeTypingProperties.
 
   #[export] Existing Instance WfCtxDeclProperties.
   #[export] Existing Instance WfTypeBaseDeclProperties.
+  #[export] Existing Instance WfTypeUnivDeclProperties.
   #[export] Existing Instance WfTypeDeclProperties.
   #[export] Existing Instance TypingBaseDeclProperties.
   #[export] Existing Instance TypingDeclProperties.
   #[export] Existing Instance ConvTypeBaseDeclProperties.
+  #[export] Existing Instance ConvTypeUnivDeclProperties.
   #[export] Existing Instance ConvTypeDeclProperties.
   #[export] Existing Instance RedTermDeclProperties.
   #[export] Existing Instance RedTypeDeclProperties.

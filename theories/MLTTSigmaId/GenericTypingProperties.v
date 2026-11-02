@@ -42,6 +42,9 @@ From Loquat.LibLogRel Require Export GenericProperties
 
 Notation WfTypeBaseProperties ta :=
   (Loquat.LibLogRel.TypingBaseProperties.WfTypeBaseProperties
+    (term := term) (ta := ta)).
+Notation WfTypeUnivProperties ta :=
+  (Loquat.LibLogRel.TypingBaseProperties.WfTypeUnivProperties
     (term := term) (U := U) (ta := ta)).
 Notation TypingBaseProperties ta :=
   (Loquat.LibLogRel.TypingBaseProperties.TypingBaseProperties
@@ -49,6 +52,9 @@ Notation TypingBaseProperties ta :=
 
 Notation ConvTypeBaseProperties ta :=
   (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeBaseProperties
+    (term := term) (ta := ta)).
+Notation ConvTypeUnivProperties ta :=
+  (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeUnivProperties
     (term := term) (U := U) (ta := ta)).
 (** The properties of type formation and type conversion at Π, Σ and
     identity types, and of term conversion, are generic over the terms

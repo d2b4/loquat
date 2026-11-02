@@ -74,10 +74,15 @@ Module AlgorithmicTypingTyProperties.
     `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
     WfTypeBaseProperties bn := {}.
   Proof.
-    all: cycle -1.
-    1: intros; now eapply algo_typing_small_large.
-    1: intros_bn; eapply algo_typing_wk ; tea ; intros ; now eapply algo_conv_wk.
+    intros_bn; eapply algo_typing_wk ; tea ; intros ; now eapply algo_conv_wk.
+  Qed.
+
+  #[export, refine] Instance WfTypeUnivAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} `{!ConvImplies de al}:
+    WfTypeUnivProperties bn := {}.
+  Proof.
     1: intros_bn; now econstructor.
+    1: intros; now eapply algo_typing_small_large.
   Qed.
 
   #[export, refine] Instance WfTypeAlgProperties

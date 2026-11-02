@@ -76,7 +76,8 @@ Section WhRedTy.
     `{!RedType term ta} `{!RedTerm term ta}
     `{!WhTypeLaws isType isPosType whne}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}.
 

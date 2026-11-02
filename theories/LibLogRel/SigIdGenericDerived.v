@@ -59,9 +59,11 @@ Section SigIdGenericDerived.
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!WfTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!WfTypeBaseProperties (term := term) (ta := ta)}
+    `{!WfTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!TypingBaseProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (U := U) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!WfTypeProperties (term := term) (ta := ta)}
     `{!ConvTypeProperties (term := term) (ta := ta)}
     `{!TypingProperties (term := term) (elimSuccHypTy := elimSuccHypTy)

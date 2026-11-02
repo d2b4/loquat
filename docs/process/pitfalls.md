@@ -293,6 +293,14 @@ repository also goes into its standards.
   `s1per`. Before restating a C3 name in C4, grep C4's `Syntax.v`
   for it.
 
+- 2026-11-02, in D1's, D2's and D2-W's `DeclarativeInstance.v`. It
+  re-exports the instances of `WeakDeclarativeInstance.v` one by one
+  with `#[export] Existing Instance`; an instance added there for a new
+  class is not seen by the files that import `DeclarativeInstance`
+  until it gets its own line, and `gen_typing` then fails with "Proof
+  search reached its limit". `Print Instances` on the class shows
+  which instances are in scope.
+
 ## Grep and tooling
 
 - 2026-11-01, writing C4's `NbeSemCodesGlue.v` from a Python script.
