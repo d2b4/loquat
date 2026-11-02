@@ -188,8 +188,8 @@ cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
 `LibCubical` holds what the cubical rows restate from each other, made
 generic over the terms: since 2026-11-02 the laws of term substitution,
-and of dimension substitution and renaming, that C1c to C4 derive from
-their inductions, which each takes at its own operations
+of dimension substitution and renaming, and of contexts, that C1c to C4
+derive from their inductions, which each takes at its own operations
 (`docs/plans/lib-cubical.md`). Since a library imports no system, it
 is generic over C1a's dimension terms too.
 `CartesianPaths` is C1b, which extends C1a with path types and Kan

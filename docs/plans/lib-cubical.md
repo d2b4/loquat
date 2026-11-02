@@ -85,3 +85,9 @@ batch that lands its last part.
   system (`docs/standards/systems-and-layers.md`). (s1c) is left. The
   parts (s2) to (s4), stated over C1a's cofibrations and entailment, need
   those generic too, or C1a's interval moved into a library first.
+- 2026-11-02: (s1c) landed with `LibCubical/Contexts.v`, the laws of
+  `ContextLaws.v`, by the same technique; a row's `in_ctx` is an
+  argument given by its constructors and induction principle, and the
+  inversions become one induction. `CtxConv.v` states judgments, so it
+  moves to (s2), which is over the typing judgments. (s1) is done; (s2)
+  to (s4) are left.

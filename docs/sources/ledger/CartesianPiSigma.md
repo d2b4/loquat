@@ -19,7 +19,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1b's `SyntaxLaws.v`; `inst_inst` moved from `GluingValid.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v`; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
 | `CartesianPiSigma/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; `scons_ext`, `ty_inst_comp` and `tm_inst_comp` moved from `SubstLaws.v`, earlier from `GluingValid.v` |
-| `CartesianPiSigma/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1b's `SyntaxDimLaws.v`, the part on contexts |
+| `CartesianPiSigma/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1b's `SyntaxDimLaws.v`, the part on contexts; its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
 | `CartesianPiSigma/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1b's `Induction.v` |
 | `CartesianPiSigma/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1b's `CofStability.v` |
 | `CartesianPiSigma/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1b's `DimStability.v` |

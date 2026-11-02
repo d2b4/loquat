@@ -19,3 +19,4 @@ No code is adapted.
 | --- | --- | --- |
 | `LibCubical/TermSubst.v` | written | The laws of term substitution derived from the inductions of C1c's to C4's `SubstLaws.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus of Abadi et al. |
 | `LibCubical/DimSubst.v` | written | The laws of dimension substitution and renaming derived from the inductions of C1c's to C4's `SyntaxLaws.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus of Abadi et al. |
+| `LibCubical/Contexts.v` | written | The laws of C1c's to C4's `ContextLaws.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441) |
