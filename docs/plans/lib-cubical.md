@@ -142,3 +142,12 @@ batch that lands its last part.
   hypotheses. Each row keeps `ty_dsubst1_subst1` and
   `ty_subst_scons_shift`, laws of its own syntax that the library takes
   and other files use. (s2) is done; (s3) and (s4) are left.
+- 2026-11-02: (s3) split into (s3a) `EquivTyping.v`, (s3b)
+  `FiberTyping.v`, (s3c) `GlueTyping.v` and `WeakGlueTyping.v`, (s3d)
+  the `ComGlue*.v` files, each over C2 to C4. (s3a) landed with
+  `LibCubical/EquivTyping.v`, by the same technique, its section over
+  C1a's cofibrations and the row's judgments, with the row's
+  `contractible`, `hfiber` and `equiv` given by their equations; each row
+  keeps `judg_wf_ctx`, `wf_ty_wf_ctx`, `ty_eq_weaken` and
+  `ty_eq_dshift`, which induct on or come from its judgments and which
+  other files use. (s3b) to (s4) are left.

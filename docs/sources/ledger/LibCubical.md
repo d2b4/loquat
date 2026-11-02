@@ -26,3 +26,4 @@ No code is adapted.
 | `LibCubical/FillTyping.v` | written | Filling and coercion of C1c's to C4's `FillTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (pp. 442 and 444) |
 | `LibCubical/ComPathTyping.v` | written | The typing of the right side of the Kan equation of path types of C1c's to C4's `ComPathTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `LibCubical/ComPiSigmaTyping.v` | written | The typing of the right sides of the Kan equations of Σ and Π types of C1c's to C4's `ComPiSigmaTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
+| `LibCubical/EquivTyping.v` | written | The equal types of equivalences of C2's to C4's `EquivTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
