@@ -1357,6 +1357,13 @@ Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.ne_of_unique.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.nf_of_unique.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.nfty_of_unique.
 
+From Loquat.CartesianGlue_Plain Require Decision.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Decision.tm_eq_norm.
+Print Assumptions Loquat.CartesianGlue_Plain.Decision.ty_eq_norm.
+Print Assumptions Loquat.CartesianGlue_Plain.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianGlue_Plain.Decision.ty_eq_dec.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

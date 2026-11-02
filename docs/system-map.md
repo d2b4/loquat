@@ -748,8 +748,11 @@ runs before the work that depends on it
   equality. Informs whether lifting plainness in C2 goes on by (a′) to
   the clause of `com` at Glue types or returns to option (d). Leaves
   out Kan composition, Π, Σ, paths, universes and the circle. Budget:
-  four batches, from 2026-11-01 (decisions.md, 2026-11-01); plan in
-  `docs/experiments/plainness-uniqueness.md`.
+  four batches, from 2026-11-01 (decisions.md, 2026-11-01). Done
+  2026-11-01, within its budget (`docs/experiments/plainness-uniqueness.md`):
+  unique, Glue types included, so (a′) decides C2-Plain's judgmental
+  equality of terms and of types with no plainness; lifting plainness
+  in C2 goes on by (a′) to the clause of `com` at Glue types.
 
 ## Coherence defects
 

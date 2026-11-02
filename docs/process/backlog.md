@@ -177,9 +177,8 @@ the work it names lands or its question is answered. Not here:
   publication of its Part II. That published version is not in the
   library and is unread.
 - 2026-11-01: lifting plainness in C2 by variant (a′), found sound
-  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md)).
-  The experiment "Uniqueness of (a′)'s normal forms on C2-Plain" runs
-  first (decisions.md, 2026-11-01): plan in
-  [`../experiments/plainness-uniqueness.md`](../experiments/plainness-uniqueness.md).
-  The clause of `com` at Glue types, the other untested half, waits on
-  its outcome.
+  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md))
+  and with unique normal forms, deciding C2-Plain's equality
+  ([`../experiments/plainness-uniqueness.md`](../experiments/plainness-uniqueness.md)).
+  Left untested: the clause of `com` at Glue types, which reads the
+  whole equivalence; it is the next step, to plan.
