@@ -1,7 +1,7 @@
 (** The rule of [s1ind] in the semantic judgments of C3's gluing
     relation (GluingSemantic.v), at one stage where the scrutinee's
-    reading is a normal form or out of fuel, for a motive free of Glue
-    types (Plain.v). A normal form glued at the circle (GluingS1.v) is
+    reading is a normal form or out of fuel, at every motive, Glue
+    types included. A normal form glued at the circle (GluingS1.v) is
     [base], [loop] at a dimension variable, or a neutral the scrutinee
     is related to; at [base] the [s1ind] is glued to the branch's value
     by [E_s1ind_base], at [loop] to the branch at [loop]'s value, a
@@ -10,7 +10,8 @@
     [loop] read back at a fresh dimension, which the [s1ind] is related
     to by the reification of the motive (GluingReifyTy.v) and of the
     branches (GluingReflection.v). Part (d6d4b1) of C3's Dec
-    (docs/plans/c3-dec.md).
+    (docs/plans/c3-dec.md); at every motive since part (l4b) of
+    docs/plans/c3-plainness.md.
 
     Source: Written here, after C3's GluingIf.v, whose rule of [if]
     this follows at the circle's normal forms, and C3's
@@ -21,13 +22,13 @@
     Dependencies: CartesianCircle.GluingIf, CartesianCircle.EvalStageExt,
     CartesianCircle.Functionality,
     CartesianCircle.S1indReadings,
-    CartesianCircle.NfOfInv, CartesianCircle.Plain, Stdlib.
+    CartesianCircle.NfOfInv, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export GluingIf.
-From Loquat.CartesianCircle Require Import EvalStageExt Functionality S1indReadings NfOfInv Plain.
+From Loquat.CartesianCircle Require Import EvalStageExt Functionality S1indReadings NfOfInv.
 Import ListNotations.
 
 (** * Normal forms at the circle *)
@@ -174,7 +175,7 @@ Variables (s : shape) (Delta : list ty) (C0 : ty) (b0 l0 : tm)
 
 Local Notation T1 := (ty_subst1 (tloop (dvar 0)) (ty_dshift C0)).
 
-Hypotheses (Hs : shape_skel s = shape_skel (shape_of C0)) (Hfree : gfree C0)
+Hypotheses (Hs : shape_skel s = shape_skel (shape_of C0))
   (HD : wf_ctx [] Delta) (HC : wf_ty [] (TS1 :: Delta) C0)
   (HB : s1ind_branches s Delta C0 b0 l0 wb wl)
   (GCv : glued_ty s (TS1 :: Delta) C0 C (econs vvar0 (renv S rho)) delta)
@@ -243,7 +244,7 @@ Proof.
       [| apply rglued_bot; [symmetry; apply Hsx | exact Hty]].
     assert (HsT : shape_skel s = shape_skel (shape_of T1))
       by (rewrite shape_of_subst1; unfold ty_dshift; rewrite shape_skel_of_dsubst; exact Hs).
-    pose proof (glued_reify_ty _ _ _ _ _ _ _ _ Hfree Hs GCv EC) as HCn.
+    pose proof (glued_reify_ty _ _ _ _ _ _ _ _ Hs GCv EC) as HCn.
     pose proof (glued_reify _ _ _ _ _ _ _ _ _ _ (Hsx _) GCb Gb Rb Eb) as Nb.
     pose proof (glued_reify _ _ _ _ _ _ _ _ _ _ HsT GCl (glued_plam_fresh _ _ _ _ _ _ _ n HsT Gl)
       (vrel_path_fresh n _ Rl) El) as Nl.

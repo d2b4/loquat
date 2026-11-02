@@ -32,14 +32,36 @@ glued valid (`GluingEquiv.v`), as C2's `c09ed9e`, with the glued
 fundamental lemma's motive at terms `gw_tm` (`61f8c4a`), and the
 case of C3's own `GluingSubstOrder.v`.
 
+Part (l4b) relates glued Glue types to their normal types
+(`GluingReifyTy.v`), so that the rule of `if` (`GluingIf.v`), and that
+of `s1ind` at a scrutinee read as a normal form (`GluingS1indNf.v`,
+`GluingS1indEnv.v`), hold at every motive, with the soundness of type
+readback at plain types (`Decision.v`'s `normty_sound`), as C2's
+`773cd41` without dropping plainness. It was re-split when built
+(decisions.md, 2026-11-01): `s1ind` at a stuck composition is glued to
+a composition at its motive's line, and the gluing's Kan property at
+one environment (`GluingComAtAll.v`'s `glued_com_at_all`) holds only
+at lines free of Glue types, a case C2's `if` does not need.
+
 Parts left, in order, each leaving `make verify` green; a part may be
 re-split when it is built.
 
-- (l4b) glued Glue types reify to their normal types, and every term
-  and type is related to its normal form with no plainness
-  (`GluingReifyTy.v`, `Decision.v`'s `norm_sound`), as C2's `773cd41`;
-  plainness is dropped from the rule of `if` and from the circle's
-  `s1ind` (`GluingS1ind*.v`), which has no counterpart in C2.
+- (l4c) the Kan property of the gluing at one environment at Glue
+  lines (`GluingComAtLine.v`'s `glued_com_at` at `TGlue`), so that
+  `glued_com_at_all` holds at every line: C3's rule of `com` at a Glue
+  line in the glued judgments (`GluingComGlue.v`,
+  `GluingComGlueRule.v`, `GluingComGlueValid.v`) restated at one
+  environment, as `GluingComAtPi.v` restates the rule at Π lines.
+  The rule there takes the equivalence glued at `equiv T B` from the
+  line's validity, but `glued_com_at` has only the type's clause
+  (`GluingTypes.v`'s `rglued_ty`), which asks its function (`fst f`)
+  glued and not its contractibility, which `com_glue` uses; so the
+  clause may first need to ask the whole equivalence glued.
+- (l4d) plainness dropped from `s1ind` at a composition
+  (`GluingS1indHcomCase.v`, `GluingS1indHcom.v`, `GluingS1ind.v`), the
+  fundamental lemma (`GluingFundamental.v`) and `norm_sound`,
+  `normty_sound` and `tm_eq_norm` (`Decision.v`), the rest of C2's
+  `773cd41`.
 - (l6a) equality of terms and of types decided with no plainness,
   under cofibration hypotheses face by face, and the certificate's
   conversion on all inputs (`FaceDecision.v`, `TypeDecision.v`,

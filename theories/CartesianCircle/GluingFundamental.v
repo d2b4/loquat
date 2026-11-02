@@ -7,12 +7,14 @@
     GluingFundamental.v, with the cases of the circle's formation,
     [base] and [loop] by GluingS1Rules.v and of [s1ind] by
     GluingS1ind.v, its premises at the substitution by inversion.
-    Plainness asks the motive of each [if] and [s1ind] free of Glue
-    types, as their rules do. At a Glue type, the type of its
-    equivalences is glued valid by GluingEquiv.v's [gw_equiv], as the
-    rule of Glue types asks. Judgmental equalities need no case. At
-    the identity substitution, the lemma gives the glued judgments
-    themselves. Part (d6d4c) of C3's Dec (docs/plans/c3-dec.md).
+    Plainness asks the motives of [if] and [s1ind] free of Glue
+    types; only the rule of [s1ind] uses it, at a composition. At a
+    Glue type, the type of its equivalences is glued valid by
+    GluingEquiv.v's [gw_equiv], as the rule of Glue types asks.
+    Judgmental equalities need no case. At the identity substitution,
+    the lemma gives the glued judgments themselves. Part (d6d4c) of
+    C3's Dec (docs/plans/c3-dec.md); the rule of [if] at every motive
+    since part (l4b) of docs/plans/c3-plainness.md.
 
     Source: Written here, following C2's GluingFundamental.v
     (CartesianGlue), for the circle of Sterling and Angiuli,
@@ -116,16 +118,14 @@ Proof.
   - (* T_true *) intros phi Gamma _ _ _ psi Delta zeta sigma _; exact (glued_T_true _ _).
   - (* T_false *) intros phi Gamma _ _ _ psi Delta zeta sigma _; exact (glued_T_false _ _).
   - (* T_if *)
-    intros phi Gamma C u v1 v2 HC IHC Hu IHu Hv1 IHv1 Hv2 IHv2 (FC & PC & Pu & P1 & P2)
+    intros phi Gamma C u v1 v2 HC IHC Hu IHu Hv1 IHv1 Hv2 IHv2 (_ & PC & Pu & P1 & P2)
       psi Delta zeta sigma Hs.
     pose proof (glued_subst_up _ _ _ _ _ _ TBool Hs (W_bool _ _ (proj1 (proj2 Hs)))) as Hs'.
     pose proof (has_ty_gsub _ _ _ _ _ _ _ _ Hv1 Hs) as Hv1'.
     pose proof (has_ty_gsub _ _ _ _ _ _ _ _ Hv2 Hs) as Hv2'.
     pose proof (IHv1 P1 _ _ _ _ Hs) as G1; pose proof (IHv2 P2 _ _ _ _ Hs) as G2.
     rewrite ty_dsubst_subst1, ty_subst_subst1 in Hv1', Hv2', G1, G2 |- *.
-    assert (FC' : gfree (ty_subst (up sigma) (ty_dsubst zeta C)))
-      by (rewrite gfree_subst, gfree_dsubst; exact FC).
-    exact (glued_T_if _ _ _ _ _ _ FC' (wf_ty_gsub _ _ _ _ _ _ _ HC Hs')
+    exact (glued_T_if _ _ _ _ _ _ (wf_ty_gsub _ _ _ _ _ _ _ HC Hs')
              (has_ty_gsub _ _ _ _ _ _ _ _ Hu Hs) Hv1' Hv2' (proj1 (IHC PC _ _ _ _ Hs'))
              (IHu Pu _ _ _ _ Hs) G1 G2).
   - (* T_lam *)

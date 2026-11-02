@@ -2,29 +2,34 @@
     cofibration hypotheses: a well-typed plain term of a plain type in
     a plain context (Plain.v) is related, by the normal-form relation
     of NfOf.v, to its normal form at every fuel at which normalization
-    by evaluation (Evaluation.v) returns one; since that relation
-    determines a term up to judgmental equality (NfOfUnique.v), two
-    such terms are equal exactly when they normalize to the same term,
-    and since a well-typed term normalizes at some fuel
-    (NbeCompleteness.v), searching the fuels decides equality. The
-    decider gives TypeDecision.v's decision of the equality of plain
-    types, and FaceDecision.v's and TypeDecision.v's under cofibration
+    by evaluation (Evaluation.v) returns one, and a well-formed plain
+    type to its normal type; since that relation determines a term up
+    to judgmental equality (NfOfUnique.v), two such terms are equal
+    exactly when they normalize to the same term, and since a
+    well-typed term normalizes at some fuel (NbeCompleteness.v),
+    searching the fuels decides equality. Plainness is what the glued
+    fundamental lemma asks (GluingFundamental.v). The decider gives
+    TypeDecision.v's decision of the equality of plain types, and
+    FaceDecision.v's and TypeDecision.v's under cofibration
     hypotheses. Parts (d7a) and (d7b) of C3's Dec
-    (docs/plans/c3-dec.md).
+    (docs/plans/c3-dec.md); the soundness of type readback since part
+    (l4b) of docs/plans/c3-plainness.md.
 
     Source: Written here, following C2's Decision.v (CartesianGlue)
-    as of its part (d7b), unchanged but for its imports; after Hu, Jang
+    as of its part (d7b), unchanged but for its imports, with C2's
+    [normty_sound] of its part (l4b) at plain types; after Hu, Jang
     and Pientka, Normalization by evaluation for modal dependent type
     theory, JFP 33, 2023, §7.5 (Theorem 7.5, soundness, p. 36), and
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
     2021, arXiv 2101.11479v2, Corollary 47 (decidability of equality),
     p. 12. As in C2, soundness gives the normal-form relation, not an
-    equation, since readback writes placeholders in a Glue type's
-    parts.
+    equation, since readback writes the parts of Glue types and of
+    [glue] by the faces of their cofibration.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingFundamental,
-    CartesianCircle.GluingReflection, CartesianCircle.NbeCompleteness,
+    CartesianCircle.GluingReflection, CartesianCircle.GluingReifyTy,
+    CartesianCircle.NbeCompleteness,
     CartesianCircle.NfOfUnique, CartesianCircle.SyntaxDec,
     CartesianCircle.FaceDecision, CartesianCircle.TypeDecision,
     CartesianCircle.Plain, CartesianCircle.Fuel,
@@ -38,7 +43,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export GluingFundamental NbeCompleteness NfOfUnique SyntaxDec.
-From Loquat.CartesianCircle Require Import FaceDecision TypeDecision Plain GluingReflection Fuel
+From Loquat.CartesianCircle Require Import FaceDecision TypeDecision Plain GluingReflection GluingReifyTy Fuel
   EvalStageExt Presupposition ContextLaws SyntaxLaws SubstLaws NormalForms.
 Import ListNotations.
 
@@ -85,6 +90,17 @@ Proof.
   rewrite ty_dsubst_id, ty_subst_id in G, GT; rewrite tm_dsubst_id, tm_subst_id in G.
   refine (glued_reify _ _ _ _ _ _ _ _ n v eq_refl GT G _ E).
   exact (proj1 (eval_vrel n) t _ _ dvar dvar (env_erel _ _) (seq_refl _)).
+Qed.
+
+(** A plain type is related to its normal type. *)
+Theorem normty_sound Gamma A n A' :
+  plain_ctx Gamma -> plain_ty A -> wf_ty [] Gamma A -> normty n Gamma A = Some A' ->
+  nfty_of Gamma A A'.
+Proof.
+  intros PG PA H E; pose proof (glued_env_id _ (wf_ty_wf_ctx _ _ _ H) PG) as Hg.
+  pose proof (glued_wf_ty_of _ _ _ H PA _ _ _ _ Hg) as GT.
+  rewrite ty_dsubst_id, ty_subst_id in GT.
+  exact (glued_reify_ty _ _ _ _ _ _ _ _ eq_refl GT E).
 Qed.
 
 (** * Equality by normal forms *)

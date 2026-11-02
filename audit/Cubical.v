@@ -1215,6 +1215,7 @@ From Loquat.CartesianCircle Require Decision.
 
 Print Assumptions Loquat.CartesianCircle.Decision.glued_env_env.
 Print Assumptions Loquat.CartesianCircle.Decision.norm_sound.
+Print Assumptions Loquat.CartesianCircle.Decision.normty_sound.
 Print Assumptions Loquat.CartesianCircle.Decision.tm_eq_norm.
 Print Assumptions Loquat.CartesianCircle.Decision.tm_eq_dec.
 Print Assumptions Loquat.CartesianCircle.Decision.ty_eq_dec.

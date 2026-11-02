@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of part (l4b) of the plan lifting plainness
+  in C3 by (a′) ([c3-plainness.md](../plans/c3-plainness.md)). Built,
+  (l4b) found that the glued `s1ind` at a stuck composition is glued
+  to a composition at its motive's line, by the gluing's Kan property
+  at one environment, which C3 proves only at lines free of Glue types
+  (`GluingComAtAll.v`); C2's `if`, whose part (l4b) this ports, needs
+  none. Options: (a) land (l4b) for `if`, for type reification and for
+  `s1ind` at normal forms, keeping plainness in the fundamental lemma,
+  and add (l4c), that Kan property at Glue lines, and (l4d), plainness
+  dropped from `s1ind` and the fundamental lemma; (b) hold (l4b) until
+  the Kan property at Glue lines is proved. Chosen: (a), since each
+  part leaves `make verify` green and no statement weakens, the
+  fundamental lemma keeping its plainness premise until (l4d).
+  Reversing costs only the order of parts, cheap until (l4c) lands.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the re-plan of C3's Dec parts built on plainness and of
   C4's (n4), which the decision of 2026-10-31 on C3's Dec provides once
   C2 decides without plainness, as it has since part (l6b) of C2's plan.

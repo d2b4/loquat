@@ -18,13 +18,14 @@
     Dependencies: CartesianCircle.GluingS1indHcomCase,
     CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indEnv,
     CartesianCircle.Functionality, CartesianCircle.S1indReadings,
-    Stdlib.
+    CartesianCircle.Plain, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export GluingS1indHcomCase.
-From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indEnv Functionality S1indReadings.
+From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indEnv Functionality S1indReadings
+  Plain.
 Import ListNotations.
 
 (** * The induction *)

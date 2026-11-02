@@ -21,14 +21,14 @@
     Dependencies: CartesianCircle.GluingComAtAll,
     CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indFill,
     CartesianCircle.GluingEnv, CartesianCircle.GluingSemantic,
-    CartesianCircle.Plain, CartesianCircle.SubstOrder,
+    CartesianCircle.SubstOrder,
     CartesianCircle.SyntaxLaws, CartesianCircle.EvalStageExt, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export GluingComAtAll.
-From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indFill GluingEnv GluingSemantic Plain
+From Loquat.CartesianCircle Require Import GluingS1indNf GluingS1indFill GluingEnv GluingSemantic
   SubstOrder SyntaxLaws EvalStageExt.
 Import ListNotations.
 
@@ -73,19 +73,18 @@ Qed.
 (** GluingS1indNf.v's [rglued_s1ind_nf] at a motive glued at every
     glued environment, read under a glued environment. *)
 Lemma rglued_s1ind_nf_env phi Gamma C Delta tau rho delta b0 l0 wb wl n x0 x :
-  glued_wf_ty phi (TS1 :: Gamma) C -> gfree C -> glued_env phi Gamma Delta tau rho delta ->
+  glued_wf_ty phi (TS1 :: Gamma) C -> glued_env phi Gamma Delta tau rho delta ->
   s1ind_branches (shape_of C) Delta (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 wb wl ->
   glued SS1 Delta TS1 x0 x -> vrel x x ->
   (forall r r' a t u, x dvar <> RHcom r r' a t u) ->
   rglued (shape_of C) Delta (ty_subst1 x0 (ty_subst (up tau) (ty_dsubst delta C)))
     (s1ind (ty_subst (up tau) (ty_dsubst delta C)) b0 l0 x0) (vs1ind n C rho delta wb wl x).
 Proof.
-  intros GC Hfree Hg HB Gx Rx Hx.
+  intros GC Hg HB Gx Rx Hx.
   pose proof (proj1 (proj2 Hg)) as HD.
   pose proof (GC _ _ _ _ (glued_env_motive_s1 _ _ _ _ _ _ Hg)) as GCv.
   apply (rglued_s1ind_nf (shape_of C) Delta _ b0 l0 C rho delta wb wl); try assumption.
   - rewrite shape_of_subst, shape_skel_of_dsubst; reflexivity.
-  - rewrite gfree_subst, gfree_dsubst; exact Hfree.
   - exact (glued_ty_line_wf _ _ _ _ _ _ GCv).
   - rewrite ty_subst1_up.
     exact (GC _ _ _ _ (glued_env_cons _ _ _ _ _ _ TS1 tbase vbase Hg (vrel_nf _) (glued_vbase _ HD))).
