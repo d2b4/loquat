@@ -396,7 +396,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (135): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (136): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -529,6 +529,7 @@ identical theories/CartesianCircle/GluingComGlueRule.v theories/CartesianGlue/Gl
 identical theories/CartesianCircle/GluingComGlueValid.v theories/CartesianGlue/GluingComGlueValid.v  imports C3's GluingComGlueRule, GluingPiSigma, ComGlueTyping, Injectivity and more
 identical theories/CartesianCircle/GluingSubst.v theories/CartesianGlue/GluingSubst.v  imports C3's GluingSim, GluingValid, CofStability, ContextLaws and more
 identical theories/CartesianCircle/SubstInstances.v theories/CartesianGlue/SubstInstances.v  imports C3's SubstLaws
+identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v  imports C3's Typing, Restriction, CofStability, EquivTyping and more
 identical theories/CartesianCircle/Primes.v theories/CartesianGlue/Primes.v  imports C3's Restriction and CofStability
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v  imports C3's Primes, Inversion, Injectivity, TypingInversion and more
 identical theories/CartesianCircle/GluingEquiv.v theories/CartesianGlue/GluingEquiv.v  imports C3's GluingSubst, GluingPiSigma, GluingPaths, GluingValid, Equivalences, EquivTyping and more

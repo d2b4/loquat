@@ -137,7 +137,7 @@ re-split when it is built.
   fundamental lemma (`GluingFundamental.v`) and `norm_sound`,
   `normty_sound` and `tm_eq_norm` (`Decision.v`), the rest of C2's
   `773cd41`.
-- (l6a) equality of terms and of types decided with no plainness,
+- (l6a), landed: equality of terms and of types decided with no plainness,
   under cofibration hypotheses face by face, and the certificate's
   conversion on all inputs (`FaceDecision.v`, `TypeDecision.v`,
   `Certificates/DecCircle.v`), as C2's `79548ef`.

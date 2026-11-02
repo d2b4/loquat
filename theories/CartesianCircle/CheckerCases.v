@@ -65,7 +65,7 @@ Definition check_inferred phi Gamma t A :
 Proof.
   intros PG PA HA [[T [HTp PT]] | N]; [| right; apply N].
   pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
-  destruct (ty_eq_dec_cof _ _ _ _ PG PT PA (has_ty_wf_ty _ _ _ _ HT) HA) as [E | NE].
+  destruct (ty_eq_dec_cof _ _ _ _ (has_ty_wf_ty _ _ _ _ HT) HA) as [E | NE].
   - left; exact (T_conv _ _ _ _ _ HT E).
   - right; intros H; exact (NE (Hp _ H)).
 Defined. (* computes: a decider, run by reduction *)

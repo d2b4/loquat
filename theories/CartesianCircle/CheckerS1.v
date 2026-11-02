@@ -82,10 +82,10 @@ Proof.
     [| right; intros X H; apply s1ind_inv in H; tauto].
   pose proof (fun e (He : entails phi (cor (ceq e d0) (ceq e d1))) =>
     has_ty_loop_end _ _ _ _ e HG HC He Hl) as Hend.
-  destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d0 l) b _ PG PCb (plain_tm_dsubst _ _ Pl) Pb HCb
+  destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d0 l) b _ HCb
     (Hend d0 (Entailment.E_or_l _ _ _ (Entailment.E_refl _ _))) Hb) as [H0 | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
-  destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d1 l) b _ PG PCb (plain_tm_dsubst _ _ Pl) Pb HCb
+  destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d1 l) b _ HCb
     (Hend d1 (Entailment.E_or_r _ _ _ (Entailment.E_refl _ _))) Hb) as [H1 | N];
     [| right; intros X H; apply s1ind_inv in H; tauto].
   destruct (cx _ TS1 HG PG (W_s1 _ _ HG) I) as [Hx | N];

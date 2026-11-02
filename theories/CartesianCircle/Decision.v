@@ -1,4 +1,4 @@
-(** Decision of the judgmental equality of plain terms in C3, under no
+(** Decision of the judgmental equality of terms in C3, under no
     cofibration hypotheses: a well-typed term is related, by the
     normal-form relation of NfOf.v, to its normal form at every fuel at
     which normalization by evaluation (Evaluation.v) returns one, and a
@@ -6,16 +6,17 @@
     a term up to judgmental equality (NfOfUnique.v), two terms are
     equal exactly when they normalize to the same term, and since a
     well-typed term normalizes at some fuel (NbeCompleteness.v),
-    searching the fuels decides equality. The decider is stated for
-    plain terms of a plain type in a plain context (Plain.v), as
-    TypeDecision.v's decision of the equality of plain types, and
+    searching the fuels decides equality. The decider gives
+    TypeDecision.v's decision of the equality of types, and
     FaceDecision.v's and TypeDecision.v's under cofibration
-    hypotheses, use it. Parts (d7a) and (d7b) of C3's Dec
+    hypotheses. Parts (d7a) and (d7b) of C3's Dec
     (docs/plans/c3-dec.md); soundness and equality by normal forms for
-    every term since part (l4d) of docs/plans/c3-plainness.md.
+    every term since part (l4d) of docs/plans/c3-plainness.md, and the
+    deciders since part (l6a), before which they were for plain terms
+    and types (Plain.v).
 
     Source: Written here, following C2's Decision.v (CartesianGlue)
-    as of its part (l4b), unchanged but for its imports; after Hu, Jang
+    as of its part (l6a), unchanged but for its imports; after Hu, Jang
     and Pientka, Normalization by evaluation for modal dependent type
     theory, JFP 33, 2023, §7.5 (Theorem 7.5, soundness, p. 36), and
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
@@ -30,8 +31,7 @@
     CartesianCircle.NbeCompleteness,
     CartesianCircle.NfOfUnique, CartesianCircle.SyntaxDec,
     CartesianCircle.FaceDecision, CartesianCircle.TypeDecision,
-    CartesianCircle.Plain, CartesianCircle.Fuel,
-    CartesianCircle.EvalStageExt,
+    CartesianCircle.Fuel, CartesianCircle.EvalStageExt,
     CartesianCircle.Presupposition, CartesianCircle.ContextLaws,
     CartesianCircle.SyntaxLaws, CartesianCircle.SubstLaws,
     CartesianCircle.NormalForms, CartesianInterval.Instances, Stdlib.
@@ -41,7 +41,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Export GluingFundamental NbeCompleteness NfOfUnique SyntaxDec.
-From Loquat.CartesianCircle Require Import FaceDecision TypeDecision Plain GluingReflection GluingReifyTy Fuel
+From Loquat.CartesianCircle Require Import FaceDecision TypeDecision GluingReflection GluingReifyTy Fuel
   EvalStageExt Presupposition ContextLaws SyntaxLaws SubstLaws NormalForms.
 Import ListNotations.
 
@@ -121,11 +121,10 @@ Defined. (* computes: a search, run by reduction *)
 (** * Decision of equality *)
 
 Theorem tm_eq_dec Gamma t u A :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   has_ty [] Gamma t A -> has_ty [] Gamma u A ->
   {tm_eq [] Gamma t u A} + {~ tm_eq [] Gamma t u A}.
 Proof.
-  intros PG PA Pt Pu Ht Hu.
+  intros Ht Hu.
   destruct (norm_found _ _ _ Ht) as [v Ev], (norm_found _ _ _ Hu) as [w Ew].
   destruct (tm_dec v w) as [<- | Hne]; [left | right].
   - apply (tm_eq_norm _ _ _ _ Ht Hu); exists v; exact (conj Ev Ew).
@@ -135,22 +134,20 @@ Proof.
     reflexivity.
 Defined. (* computes: a decider, run by reduction *)
 
-(** Equality of plain types, by inversion with [tm_eq_dec] for the
+(** Equality of types, by inversion with [tm_eq_dec] for the
     terms they mention. *)
 Definition ty_eq_dec : ty_eq_decider := ty_eq_dec_of tm_eq_dec.
 
 (** * Under cofibration hypotheses *)
 
-(** Face by face, at the instances of plain terms and types, which
-    are plain. *)
+(** Face by face, at the instances of the terms and types. *)
 Definition tm_eq_dec_cof phi Gamma t u A :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   wf_ty phi Gamma A -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
   {tm_eq phi Gamma t u A} + {~ tm_eq phi Gamma t u A} :=
   tm_eq_hyp_dec tm_eq_dec phi Gamma t u A.
 
 Definition ty_eq_dec_cof phi Gamma A B :
-  plain_ctx Gamma -> plain_ty A -> plain_ty B -> wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+  wf_ty phi Gamma A -> wf_ty phi Gamma B ->
   {ty_eq phi Gamma A B} + {~ ty_eq phi Gamma A B} :=
   ty_eq_hyp_dec_of tm_eq_dec phi Gamma A B.
 

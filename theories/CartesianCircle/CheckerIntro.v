@@ -99,13 +99,11 @@ Proof.
     destruct (wf_path_inv _ _ _ _ _ HW) as (HA1 & H0 & H1).
     destruct (ct _ A1 HG' PG' HA1 PA1) as [Ht | N];
       [| right; intros H; exact (N (proj1 (plam_inv_hyp _ _ _ _ _ _ (T_conv _ _ _ _ _ H EW))))].
-    destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A1) PG
-                (plain_ty_dsubst _ _ PA1) (plain_tm_dsubst _ _ Pt) P0
+    destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A1)
                 (wf_ty_dsubst1 _ _ _ _ HA1) (has_ty_dsubst1 _ _ _ _ _ Ht) H0) as [E0 | N];
       [| right; intros H;
          exact (N (proj1 (proj2 (plam_inv_hyp _ _ _ _ _ _ (T_conv _ _ _ _ _ H EW)))))].
-    destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A1) PG
-                (plain_ty_dsubst _ _ PA1) (plain_tm_dsubst _ _ Pt) P1
+    destruct (tm_eq_dec_cof phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A1)
                 (wf_ty_dsubst1 _ _ _ _ HA1) (has_ty_dsubst1 _ _ _ _ _ Ht) H1) as [E1 | N].
     + left; exact (T_conv _ _ _ _ _ (T_plam _ _ _ _ _ _ Ht E0 E1) (TE_sym _ _ _ _ EW)).
     + right; intros H; exact (N (proj2 (proj2 (plam_inv_hyp _ _ _ _ _ _ (T_conv _ _ _ _ _ H EW))))).
@@ -185,7 +183,7 @@ Proof.
     as [Ht | N]; [| right; intros H; apply split_inv in H; tauto].
   destruct (cu Gamma A (wf_ctx_cof_weaken _ _ _ HG) PG (wf_ty_cof_cons _ _ _ _ HA) PA)
     as [Hu | N]; [| right; intros H; apply split_inv in H; tauto].
-  destruct (tm_eq_dec_cof (b :: a :: phi) Gamma t u A PG PA Pt Pu
+  destruct (tm_eq_dec_cof (b :: a :: phi) Gamma t u A
               (wf_ty_cof_cons _ _ _ _ (wf_ty_cof_cons _ _ _ _ HA)) (has_ty_cof_weaken _ _ _ _ _ Ht)
               (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hu _ (cof_le_mid _ _ _)))
     as [E | N]; [left; now apply T_split | right; intros H; apply split_inv in H; tauto].
