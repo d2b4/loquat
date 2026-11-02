@@ -58,9 +58,15 @@ re-split when it is built.
     at `equiv T B` where the cofibration holds, not only its function,
     since `com_glue` contracts fibers by its second component
     (`GluingTypeParts.v`'s `glued_ty_equiv_all`).
-  - (l4c2) the parts of `icom_glue` at one environment: the
-    composition of the `unglue`s at `B`, the contraction of the fiber
-    over it and the weak glue of its extension (`GluingComGlue.v`'s
+  - (l4c2a), landed: the composition `b'` of the `unglue`s of the
+    tube and the base in `B` glued at one environment
+    (`GluingComAtUnglue.v`'s `glued_com_unglue_at`), from
+    `GluingReflectionLaws.v`'s `rglued_unglue_at`, the `unglue` of a
+    term glued at the stages of a property closed under further
+    stages, such as a tube's.
+  - (l4c2b) the rest of `icom_glue` at one environment: the fiber of
+    the tube over `b'`, its contraction by the equivalence's second
+    component and the weak glue of its extension (`GluingComGlue.v`'s
     `glued_icom_glue`, through `GluingFiber.v`), at the value level.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,

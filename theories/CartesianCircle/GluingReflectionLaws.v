@@ -15,7 +15,10 @@
     GluingReflection.v (CartesianPiSigma), which glues readings out of
     fuel by reflecting the term itself, where here reflection needs a
     neutral normal form. The base of an [unglue] ([glued_unglue_at]) is
-    moved here from C2's GluingReflection.v.
+    moved here from C2's GluingReflection.v, and stated at the stages
+    of a property closed under further stages ([rglued_unglue_at]),
+    for a composition's tube (part (l4c2a) of
+    docs/plans/c3-plainness.md).
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingTypeParts, CartesianCircle.NfOf,
@@ -84,19 +87,23 @@ Qed.
 
 (** * The base of a glued element of a Glue type *)
 
-(** The [unglue] of a term glued at a glued Glue type is glued to the
+(** The [unglue] of a term glued at a glued Glue type, at the stages
+    of a property closed under further stages, is glued there to the
     reading [unglue] gives where the cofibration does not hold: the
     reading's base, or, where it holds, the equivalence's function
     applied ([glued_ty_equiv]). *)
-Lemma glued_unglue_at c0 s1 s2 Delta c T1 f B a A1 g B' rho delta u v m :
+Lemma rglued_unglue_at (P : stage -> Prop) c0 s1 s2 Delta c T1 f B a A1 g B' rho delta u v m
+  sigma :
+  (forall tau tau', P tau -> P (dcomp tau' tau)) ->
   shape_skel s1 = shape_skel (shape_of T1) -> shape_skel s2 = shape_skel (shape_of B) ->
   glued_ty (SGlue c0 s1 s2) Delta (TGlue c T1 f B) (TGlue a A1 g B') rho delta ->
-  glued (SGlue c0 s1 s2) Delta (TGlue c T1 f B) u v -> vrel v v ->
-  glued s2 Delta B (unglue c f u) (vunglue_at m a rho delta (eval m g rho delta) v).
+  (forall tau, P tau -> rglued (SGlue c0 s1 s2) (dctx tau Delta) (ty_dsubst tau (TGlue c T1 f B))
+     (tm_dsubst tau u) (v tau)) ->
+  vrel v v -> P sigma ->
+  rglued s2 (dctx sigma Delta) (ty_dsubst sigma B) (tm_dsubst sigma (unglue c f u))
+    (vunglue_at m a rho delta (eval m g rho delta) v sigma).
 Proof.
-  intros Hs1 Hs2 G Hu Hv sigma.
-  pose proof (glued_typed _ _ _ _ _ Hu) as Hu0.
-  pose proof (has_ty_wf_ty _ _ _ _ Hu0) as HT.
+  intros HP Hs1 Hs2 G Hu Hv Hps.
   pose proof (glued_ty_dsubst sigma _ _ _ _ _ _ G) as Gs; cbn [ty_dsubst] in Gs.
   destruct (glued_ty_cof _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs) as [Hca' Hac'].
   pose proof (glued_ty_glue_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs) as GBs.
@@ -104,17 +111,20 @@ Proof.
     by (now rewrite shape_skel_of_dsubst).
   assert (Hs2' : shape_skel s2 = shape_skel (shape_of (ty_dsubst sigma B)))
     by (now rewrite shape_skel_of_dsubst).
-  destruct (wf_glue_inv _ _ _ _ _ _ HT) as (_ & _ & Hf).
-  pose proof (has_ty_dsubst sigma _ _ _ (T_unglue _ _ _ _ _ _ _ Hf Hu0)) as Hug.
+  destruct (Hu sigma Hps) as [Hus H]; cbn [ty_dsubst] in H, Hus.
+  destruct (wf_glue_inv _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ Hus)) as (_ & _ & Hf).
+  pose proof (T_unglue _ _ _ _ _ _ _ Hf Hus) as Hug.
   destruct m as [| m']; [exact (rglued_ty_bot _ _ _ _ _ _ _ GBs Hug) |].
   cbn [vunglue_at]; rewrite <- (decide_agree _ _ Hca' Hac').
-  destruct (Hu sigma) as [Hus H]; cbn [ty_dsubst] in H, Hus.
   destruct (decide [] (csubst sigma c)) eqn:Hcs; [| exact H].
   pose proof (glued_ty_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ _ (S m') Hs1' Hs2' Gs Hcs) as Heq.
   assert (Hu1 : glued s1 (dctx sigma Delta) (ty_dsubst sigma T1) (tm_dsubst sigma u)
                   (vshift sigma v)).
-  { intros tau; destruct (glued_dsubst sigma _ _ _ _ _ Hu tau) as [_ H'].
-    cbn [ty_dsubst] in H'; now rewrite (decide_dsubst tau _ Hcs) in H'. }
+  { intros tau; destruct (Hu _ (HP _ tau Hps)) as [_ H'].
+    assert (Hct : decide [] (csubst (dcomp tau sigma) c) = true)
+      by (rewrite <- (decide_dsubst tau _ Hcs); unfold dcomp; rewrite csubst_comp; reflexivity).
+    rewrite dctx_comp, ty_dsubst_comp, tm_dsubst_comp; cbn [ty_dsubst] in H'.
+    rewrite Hct in H'; exact H'. }
   pose proof (Heq dvar) as Heq0; rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Heq0.
   pose proof (rglued_app _ _ _ _ _ _ _ _ _ m' Heq0 (vrel_shift _ _ _ _ Hv (seq_refl _)) Hu1)
     as Happ.
@@ -125,4 +135,16 @@ Proof.
     - apply vrel_shift; [exact Hv | apply seq_refl]. }
   refine (rglued_tm_eq _ _ _ _ _ _ Hs2' Happ _ Hug).
   exact (E_sym _ _ _ _ _ (E_unglue_face _ _ _ _ _ _ _ Hus (decide_sound _ _ Hcs))).
+Qed.
+
+(** At every stage. *)
+Lemma glued_unglue_at c0 s1 s2 Delta c T1 f B a A1 g B' rho delta u v m :
+  shape_skel s1 = shape_skel (shape_of T1) -> shape_skel s2 = shape_skel (shape_of B) ->
+  glued_ty (SGlue c0 s1 s2) Delta (TGlue c T1 f B) (TGlue a A1 g B') rho delta ->
+  glued (SGlue c0 s1 s2) Delta (TGlue c T1 f B) u v -> vrel v v ->
+  glued s2 Delta B (unglue c f u) (vunglue_at m a rho delta (eval m g rho delta) v).
+Proof.
+  intros Hs1 Hs2 G Hu Hv sigma.
+  exact (rglued_unglue_at (fun _ => True) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ m sigma
+    (fun _ _ _ => I) Hs1 Hs2 G (fun tau _ => Hu tau) Hv I).
 Qed.

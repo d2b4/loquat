@@ -245,7 +245,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingRenaming.v` | written | C2's `GluingRenaming.v`, without its representatives, with the case at the circle by induction on `gs1`; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through C2's and C1c's |
 | `CartesianCircle/GluingTypes.v` | written | C2's `GluingTypes.v`, with the circle glued to the circle and a Glue type's whole equivalence glued, not only its function; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v`, but for its terms and the function read off the whole equivalence's gluing; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
-| `CartesianCircle/GluingReflectionLaws.v` | written | C2's `GluingReflectionLaws.v`, with the case at the circle and the base of an `unglue` moved from C2's `GluingReflection.v` |
+| `CartesianCircle/GluingReflectionLaws.v` | written | C2's `GluingReflectionLaws.v`, with the case at the circle and the base of an `unglue` moved from C2's `GluingReflection.v`, stated also at the stages of a property closed under further stages |
 | `CartesianCircle/GluingReifyS1.v` | written | C2's `GluingComBool.v`'s `rsys_nfsys`, and the clause at `bool` of C2's `GluingReflection.v`, read at the circle by induction on the fuel; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
 | `CartesianCircle/GluingReflection.v` | written | C2's `GluingReflection.v`, with the circle's cases; Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, p. 34), through C2's and C1c's |
 | `CartesianCircle/S1indReadings.v` | written | C3's `IfReadings.v` and `Evaluation.v`, its `vs1ind` |
@@ -327,6 +327,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComAtSigma.v` | written | C3's `GluingComSigma.v` and `GluingPiSigma.v`'s `glued_T_pair` and `glued_T_snd`, at the level of values; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445) |
 | `CartesianCircle/GluingComAtCoe.v` | written | C3's `GluingComPi.v` (the argument coerced and its filler), at the level of values; `FillTyping.v`'s `kan_ok_coe` and `GluingSubstOrder.v`'s `glued_ty_sub` |
 | `CartesianCircle/GluingComAtPi.v` | written | C3's `GluingComPi.v` (`glued_com_pi`, `glued_com_rule_pi`), at the level of values, as `GluingComAtSigma.v`; `ComPiSigmaSteps.v`'s `kan_ok_pi_app` and `com_pi_app`, `GluingRenaming.v`'s `rglued_app` |
+| `CartesianCircle/GluingComAtUnglue.v` | written | C3's `GluingComGlue.v` (`glued_icom_glue`, its composition of the `unglue`s in `B`), at the level of values, as `GluingComAtPi.v`; Angiuli et al., MSCS 31 (2021), §2.11 (pp. 448–449) |
 | `CartesianCircle/GluingComAtAll.v` | written | C3's `GluingCom.v` (`glued_com_rule_all`, its induction on `ty_size`), at the level of values, without its case at Glue types |
 | `CartesianCircle/GluingS1indEnv.v` | written | C3's `GluingS1indNf.v` (`rglued_s1ind_nf`) at a glued environment, `GluingS1Rules.v`'s `glued_T_base` and `glued_T_loop`, `GluingS1indFill.v`'s `glued_ty_motive_fill` |
 | `CartesianCircle/GluingS1indHcomParts.v` | written | C3's `GluingS1indNf.v` (its `s1ind_branches`), `GluingS1indFill.v`'s `glued_fill_s1` and `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
