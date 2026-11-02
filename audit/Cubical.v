@@ -1334,6 +1334,15 @@ Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_sound_ty.
 Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_common.
 Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_common_ty.
 
+From Loquat.CartesianInterval Require FaceSystems.
+From Loquat.CartesianGlue_Plain Require DimConv CtxConv SysFaces.
+
+Print Assumptions Loquat.CartesianInterval.FaceSystems.face_mgu_unifier.
+Print Assumptions Loquat.CartesianGlue_Plain.DimConv.judg_dsubst_conv.
+Print Assumptions Loquat.CartesianGlue_Plain.CtxConv.tm_eq_unifier.
+Print Assumptions Loquat.CartesianGlue_Plain.SysFaces.tm_eq_faces.
+Print Assumptions Loquat.CartesianGlue_Plain.SysFaces.ty_eq_faces.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

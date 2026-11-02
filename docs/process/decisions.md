@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the next step of lifting plainness in C2 after the
+  experiment "Soundness of (a′) on C2-Plain" found (a′) sound
+  (`docs/experiments/plainness-soundness.md`). Two halves stay
+  untested: the clause of `com` at Glue types, and the uniqueness of
+  terms related to one normal form, which the decision of equality
+  needs and which (a′) makes new, since a normal Glue type relates its
+  open terms in contexts extended by two partial types that are equal
+  only at the faces. Options: (a) an experiment on uniqueness on
+  C2-Plain, ending in C2-Plain's decision of equality, then the clause
+  of `com`; (b) the clause of `com` at Glue types first, in C2 or a
+  variant with Π, Σ and paths; (c) plan lifting plainness in C2 now.
+  Chosen: (a), the smallest test that could change the plan (rule 1):
+  a failure sends the question back to option (d) before any work on
+  `com`, and it needs no new system. Budget: four batches. Reversing
+  costs only the order of batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on C2-Plain's `T_unglue`. Functionality of substitution
   needs, at `unglue`, the open terms of its equivalence equal at two
   substitutions, which only the Glue type's formation types, and

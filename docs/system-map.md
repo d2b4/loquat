@@ -740,6 +740,16 @@ runs before the work that depends on it
   motive, Glue types included; lifting plainness in C2 goes on by (a′)
   to the clause of `com` at Glue types, and equality over (a′)'s
   normal forms is not yet decided.
+- **Uniqueness of (a′)'s normal forms on C2-Plain.** Whether two terms,
+  or two types, related to one normal form of (a′) on C2-Plain are
+  judgmentally equal, where a normal Glue type relates its open terms
+  in contexts extended by partial types equal only at its faces; with
+  soundness and completeness, it decides C2-Plain's judgmental
+  equality. Informs whether lifting plainness in C2 goes on by (a′) to
+  the clause of `com` at Glue types or returns to option (d). Leaves
+  out Kan composition, Π, Σ, paths, universes and the circle. Budget:
+  four batches, from 2026-11-01 (decisions.md, 2026-11-01); plan in
+  `docs/experiments/plainness-uniqueness.md`.
 
 ## Coherence defects
 

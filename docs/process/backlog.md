@@ -176,10 +176,14 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-01: lifting plainness in C2 by variant (a′). The experiment
-  "Soundness of (a′) on C2-Plain" found (a′)'s readback sound
-  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md)),
-  so the next step is its other untested half, the clause of `com` at
-  Glue types, not yet planned; that terms related to one normal form
-  of (a′) are equal, which the decision of equality needs, is
-  untested too.
+- 2026-11-01: lifting plainness in C2 by variant (a′), found sound
+  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md)).
+  The experiment "Uniqueness of (a′)'s normal forms on C2-Plain" runs
+  first (decisions.md, 2026-11-01): plan in
+  [`../experiments/plainness-uniqueness.md`](../experiments/plainness-uniqueness.md).
+  The clause of `com` at Glue types, the other untested half, waits on
+  its outcome.
+- 2026-11-01: `eqc_disj` and `face_mgu_inst` are stated in C2's
+  `Representatives.v` and C3's `SysLaws.v` and now once in
+  `CartesianInterval/FaceSystems.v`, which C2-Plain uses; C2's and C3's
+  copies could import it instead (ranks as deduplication).
