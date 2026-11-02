@@ -74,7 +74,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenKanGlue.v` | written | C2's `OpenKanGlue.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Fig. 11 (p. 21); C2's `OpenIf.v` |
 | `CartesianCircle/OpenIf.v` | written | C2's `OpenIf.v`; Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
-| `CartesianCircle/OpenTypeEq.v` | written | C2's `OpenTypeEq.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
+| `CartesianCircle/OpenTypeEq.v` | written | C2's `OpenTypeEq.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); the proofs of its lemmas are `LibCubical/OpenTypeEq.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenTypeEqGlue.v` | written | C2's `OpenTypeEqGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3, Remark 4.2 (5) (p. 17) |
 | `CartesianCircle/OpenTerms.v` | written | C2's `OpenTerms.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |
 | `CartesianCircle/OpenTermsPiSigma.v` | written | C2's `OpenTermsPiSigma.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) |

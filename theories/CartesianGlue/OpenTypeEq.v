@@ -18,19 +18,34 @@
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose
     [Γ ⊨ A = B] is proved with the other judgments by induction on the
     derivation (p. 28), as here, and C1c's OpenFundamental.v, whose
-    cases of the formation of Π and Σ types these follow.
+    cases of the formation of Π and Σ types these follow. The proofs
+    are LibCubical.OpenTypeEq's, taken at this row's syntax, judgments
+    and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.OpenInstances,
     CartesianGlue.OpenConversion, CartesianGlue.Presupposition,
-    CartesianGlue.Injectivity, Stdlib.
+    CartesianGlue.Injectivity, LibCubical.OpenTypeEq, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export OpenInstances OpenConversion Presupposition.
 From Loquat.CartesianGlue Require Import Injectivity.
+From Loquat.LibCubical Require OpenTypeEq.
 Import ListNotations.
+
+(** The lemmas below are proved by LibCubical.OpenTypeEq's, taken at
+    C1a's and this row's syntax, judgments, computability, definitions
+    and rules: [gen x] applies the library's [x] to them. *)
+
+Local Notation gen x := (x dim cof sat ty tm TPi TSigma ty_dsubst ty_ren ty_subst ty_subst1
+  up scons in_ctx wf_ctx wf_ty ty_eq subst_ok ocompty ocomp osub ocompfam ofund_ty
+  (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  in_here ty_subst_ren ty_subst_ext ty_subst1_up
+  W_pi W_sigma TE_sym ty_eq_wf_ty wf_ty_wf_ctx wf_ty_binder ocompty_pi ocompty_sigma
+  ocomp_conv osub_ok osub_scons osub_tail wf_ty_os ty_eq_os ocompfam_here ocompfam_inst).
 
 (** * A binder's type *)
 
@@ -39,25 +54,14 @@ Import ListNotations.
 Lemma osub_binder phi Gamma A A' rho tau Delta :
   ty_eq phi Gamma A' A -> sat rho phi ->
   osub tau (dctx rho (A' :: Gamma)) Delta -> osub tau (dctx rho (A :: Gamma)) Delta.
-Proof.
-  intros E Hs Hos; pose proof (osub_tail _ _ _ _ Hos) as Hos'.
-  destruct Hos as [HD H]; split; [exact HD |]; intros n C Hn; cbn [map] in Hn.
-  inversion Hn as [? ? | ? ? C' ? Hm]; subst.
-  - pose proof (H _ _ (in_here _ _)) as H0; rewrite ty_subst_ren in H0 |- *.
-    pose proof (osub_ok _ _ _ Hos') as Hok.
-    exact (ocomp_conv _ _ _ _ HD (ty_eq_os _ _ _ _ _ Hs Hok HD _ _ E) H0).
-  - exact (H _ _ (in_there _ _ _ _ Hm)).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.osub_binder). Qed.
 
 (** The computability of a type under a binder passes to a binder of an
     equal type. *)
 Lemma ofund_ty_binder phi Gamma A A' B :
   ty_eq phi Gamma A' A ->
   ofund_ty phi (A :: Gamma) B -> ofund_ty phi (A' :: Gamma) B.
-Proof.
-  intros E H rho tau Delta Hs Hos.
-  exact (H _ _ _ Hs (osub_binder _ _ _ _ _ _ _ E Hs Hos)).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_binder). Qed.
 
 (** * The parts of a family *)
 
@@ -67,34 +71,15 @@ Lemma ofund_fam_parts phi Gamma A B :
   (forall rho tau Delta, sat rho phi -> osub tau (dctx rho Gamma) Delta ->
      ocompfam Delta (ty_subst tau (ty_dsubst rho A)) (ty_subst (up tau) (ty_dsubst rho B))) ->
   ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof.
-  intros H; split.
-  - intros rho tau Delta Hs Hos.
-    exact (proj1 (ocompfam_here _ _ _ (H _ _ _ Hs Hos) (proj1 Hos))).
-  - intros rho tau Delta Hs Hos; pose proof (osub_tail _ _ _ _ Hos) as Hos'.
-    destruct (ocompfam_here _ _ _ (H _ _ _ Hs Hos') (proj1 Hos)) as [_ HB].
-    pose proof (proj2 Hos _ _ (in_here _ _)) as H0; rewrite ty_subst_ren in H0.
-    specialize (HB _ H0); rewrite ty_subst1_up in HB.
-    replace (ty_subst tau (ty_dsubst rho B))
-      with (ty_subst (scons (tau 0) (fun n => tau (S n))) (ty_dsubst rho B)); [exact HB |].
-    apply ty_subst_ext; now intros [|n].
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_fam_parts). Qed.
 
 Lemma ofund_ty_pi_parts phi Gamma A B :
   ofund_ty phi Gamma (TPi A B) -> ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof.
-  intros H; apply ofund_fam_parts; intros rho tau Delta Hs Hos.
-  specialize (H _ _ _ Hs Hos); cbn [ty_dsubst ty_subst] in H.
-  exact (proj2 (proj2 (proj1 (ocompty_pi _ _ _) H))).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi_parts). Qed.
 
 Lemma ofund_ty_sigma_parts phi Gamma A B :
   ofund_ty phi Gamma (TSigma A B) -> ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof.
-  intros H; apply ofund_fam_parts; intros rho tau Delta Hs Hos.
-  specialize (H _ _ _ Hs Hos); cbn [ty_dsubst ty_subst] in H.
-  exact (proj2 (proj2 (proj1 (ocompty_sigma _ _ _) H))).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma_parts). Qed.
 
 (** * Formation *)
 
@@ -103,26 +88,12 @@ Qed.
 Lemma ofund_ty_pi phi Gamma A B :
   wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B ->
   ofund_ty phi Gamma A -> ofund_ty phi (A :: Gamma) B -> ofund_ty phi Gamma (TPi A B).
-Proof.
-  intros HA HB IHA IHB rho tau Delta Hs Hos.
-  pose proof (wf_ty_os _ _ _ _ _ Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ (W_pi _ _ _ _ HA HB))
-    as Hw.
-  cbn [ty_dsubst ty_subst] in Hw |- *; apply ocompty_pi.
-  split; [exact (proj1 Hos) | split; [exact Hw |]].
-  exact (ocompfam_inst _ _ _ _ _ _ _ HA HB IHA IHB Hs Hos).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi). Qed.
 
 Lemma ofund_ty_sigma phi Gamma A B :
   wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B ->
   ofund_ty phi Gamma A -> ofund_ty phi (A :: Gamma) B -> ofund_ty phi Gamma (TSigma A B).
-Proof.
-  intros HA HB IHA IHB rho tau Delta Hs Hos.
-  pose proof (wf_ty_os _ _ _ _ _ Hs (osub_ok _ _ _ Hos) (proj1 Hos) _ (W_sigma _ _ _ _ HA HB))
-    as Hw.
-  cbn [ty_dsubst ty_subst] in Hw |- *; apply ocompty_sigma.
-  split; [exact (proj1 Hos) | split; [exact Hw |]].
-  exact (ocompfam_inst _ _ _ _ _ _ _ HA HB IHA IHB Hs Hos).
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma). Qed.
 
 (** * Equal Π and Σ types *)
 
@@ -133,40 +104,14 @@ Theorem ofund_ty_pi_eq phi Gamma A A' B B' :
   (ofund_ty phi Gamma A <-> ofund_ty phi Gamma A') ->
   (ofund_ty phi (A :: Gamma) B <-> ofund_ty phi (A :: Gamma) B') ->
   ofund_ty phi Gamma (TPi A B) <-> ofund_ty phi Gamma (TPi A' B').
-Proof.
-  intros EA EB IA IB.
-  destruct (ty_eq_wf_ty _ _ _ _ EA) as [HA HA'].
-  destruct (ty_eq_wf_ty _ _ _ _ EB) as [HB HB'].
-  pose proof (wf_ty_binder _ _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA' (TE_sym _ _ _ _ EA) _ HB') as HB''.
-  split; intros H.
-  - destruct (ofund_ty_pi_parts _ _ _ _ H) as [H1 H2].
-    apply ofund_ty_pi; [exact HA' | exact HB'' | now apply IA |].
-    apply (ofund_ty_binder _ _ A); [exact (TE_sym _ _ _ _ EA) |].
-    now apply IB.
-  - destruct (ofund_ty_pi_parts _ _ _ _ H) as [H1 H2].
-    apply ofund_ty_pi; [exact HA | exact HB | now apply IA |].
-    apply IB, (ofund_ty_binder _ _ A'); [exact EA | exact H2].
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi_eq). Qed.
 
 Theorem ofund_ty_sigma_eq phi Gamma A A' B B' :
   ty_eq phi Gamma A A' -> ty_eq phi (A :: Gamma) B B' ->
   (ofund_ty phi Gamma A <-> ofund_ty phi Gamma A') ->
   (ofund_ty phi (A :: Gamma) B <-> ofund_ty phi (A :: Gamma) B') ->
   ofund_ty phi Gamma (TSigma A B) <-> ofund_ty phi Gamma (TSigma A' B').
-Proof.
-  intros EA EB IA IB.
-  destruct (ty_eq_wf_ty _ _ _ _ EA) as [HA HA'].
-  destruct (ty_eq_wf_ty _ _ _ _ EB) as [HB HB'].
-  pose proof (wf_ty_binder _ _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA' (TE_sym _ _ _ _ EA) _ HB') as HB''.
-  split; intros H.
-  - destruct (ofund_ty_sigma_parts _ _ _ _ H) as [H1 H2].
-    apply ofund_ty_sigma; [exact HA' | exact HB'' | now apply IA |].
-    apply (ofund_ty_binder _ _ A); [exact (TE_sym _ _ _ _ EA) |].
-    now apply IB.
-  - destruct (ofund_ty_sigma_parts _ _ _ _ H) as [H1 H2].
-    apply ofund_ty_sigma; [exact HA | exact HB | now apply IA |].
-    apply IB, (ofund_ty_binder _ _ A'); [exact EA | exact H2].
-Qed.
+Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma_eq). Qed.
 
 (** * Examples *)
 

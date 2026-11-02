@@ -230,3 +230,12 @@ batch that lands its last part.
   given by their equations. Each row file is about 30 lines shorter,
   and the `identical` exceptions of the rows' copies stay.
   `OpenTypeEq.v` and the files after it are left.
+- 2026-11-02: (s4d) landed with `LibCubical/OpenTypeEq.v`, by the
+  technique of (s4a), over C2 and C3 (C1c has no `OpenTypeEq.v`), its
+  section over C1a's instances and the row's judgments and
+  computability, with the row's `scons`, `osub` and `ofund_ty`, and its
+  computations of substitution through Π and Σ types, given by their
+  equations. Its `osub_binder` extends the substitution's tail by its
+  head with the row's `osub_scons`, so the library takes no induction
+  on the row's membership of contexts. Each row keeps its example.
+  `OpenTypeEqGlue.v` and the files after it are left.
