@@ -1317,6 +1317,11 @@ Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianGlue_Plain.SubjectReduction.red_det.
 
+From Loquat.CartesianGlue_Plain Require Consistency.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Consistency.consistency.
+Print Assumptions Loquat.CartesianGlue_Plain.Consistency.canonicity.
+
 From Loquat.CartesianGlue_Plain Require NfOf NfOfRen.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NfOf.nf_of_typed_all.
