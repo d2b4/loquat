@@ -57,7 +57,11 @@ fragment, as C2-Plain's earlier files follow C2's.
   asked to be well formed only at its faces' unifiers.
 - (q4) The gluing relation, after C2's `Gluing.v`, Kripke in renamings
   and stages and closed under judgmental equality, with reflection and
-  reification of terms and of types with Glue parts.
+  reification of terms and of types with Glue parts. Landed 2026-11-01:
+  without Π the relation recurses on the syntactic type, and a glued
+  Glue type asks, where its cofibration holds, that each open term of
+  its equivalence send glued arguments to terms glued to its value
+  (`open_glued`), which (q5)'s fundamental lemma must supply.
 - (q5) The glued semantic judgments and the glued fundamental lemma.
 - (q6) Soundness: a typed term, and a well-formed type, without
   cofibration hypotheses is related to its readback by `nf_of`, and

@@ -1306,6 +1306,16 @@ From Loquat.CartesianGlue_Plain Require NfOf NfOfRen.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOf.nf_of_typed_all.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOfRen.nf_of_ren_all.
 
+From Loquat.CartesianGlue_Plain Require Injectivity GluingConv GluingRenaming GluingTypes
+  GluingReflection GluingReifyTy.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Injectivity.ty_eq_inv.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingConv.rglued_conv_tm_eq.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingRenaming.rglued_ren.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingTypes.glued_ty_ren.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingReflection.glued_reflect_reify.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingReifyTy.glued_reify_ty.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

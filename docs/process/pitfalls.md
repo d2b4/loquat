@@ -234,6 +234,13 @@ repository also goes into its standards.
   and a dimension left as `_` could not be inferred. Name the
   direction and the type: `apply (proj1 (cper_dshift (ty_ren S B) _ D
   r c c' G)) in H`.
+- 2026-11-01, in C2-Plain's `GluingReifyTy.v`. After `destruct (rbsys
+  _ _) as [f0 |] eqn:Ef` on a hypothesis holding two `rbsys` terms, a
+  second `destruct (rbsys _ _) eqn:Eg` matched the first again (now
+  `Ef`'s left side), leaving `Ef : Some g0 = Some f0` and the second
+  `rbsys` untouched, so the `None` branch's `discriminate` failed with
+  "No primitive equality found". Give each pattern its distinguishing
+  head: `destruct (rbsys (fun p => readback_open n A1 B' f' _ _) _)`.
 
 ## Exports and shadowing
 

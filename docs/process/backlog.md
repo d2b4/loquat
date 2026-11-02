@@ -178,8 +178,8 @@ the work it names lands or its question is answered. Not here:
   library and is unread.
 - 2026-11-01: the experiment "Soundness of (a′) on C2-Plain", the
   first step of lifting plainness in C2 by variant (a′) after the
-  verdict of `docs/experiments/lifting-plainness.md`; parts (q1) to (q3)
-  landed, (q4) to (q6) left: plan in
+  verdict of `docs/experiments/lifting-plainness.md`; parts (q1) to (q4)
+  landed, (q5) and (q6) left: plan in
   [`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md).
   The clause of `com` at Glue types, the other untested half, waits on
   its outcome.

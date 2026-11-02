@@ -25,6 +25,13 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Presupposition.v` | written | C2's `Presupposition.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `CartesianGlue_Plain/NfOf.v` | written | C2's `NfOf.v`, with a normal Glue type's parts as systems; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/NfOfRen.v` | written | C2's `NfOfRen.v`, for the fragment |
+| `CartesianGlue_Plain/Injectivity.v` | written | C2's `Injectivity.v`, for the fragment, with equal open terms of the equivalences; Huber, arXiv 1607.04156v2, §3 (p. 7) |
+| `CartesianGlue_Plain/Gluing.v` | written | C2's `Gluing.v`, for the fragment, by recursion on the type rather than a shape |
+| `CartesianGlue_Plain/GluingConv.v` | written | C2's `GluingConv.v`, for the fragment, by induction on the sizes of the types |
+| `CartesianGlue_Plain/GluingRenaming.v` | written | C2's `GluingRenaming.v`, for the fragment |
+| `CartesianGlue_Plain/GluingTypes.v` | written | C2's `GluingTypes.v`, for the fragment, with both open terms of the equivalence glued at every renaming (`open_glued`) |
+| `CartesianGlue_Plain/GluingReflection.v` | written | C2's `GluingReflection.v` and `GluingReflectionLaws.v`, for the fragment, by induction on the size of the type |
+| `CartesianGlue_Plain/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with a Glue type's parts reified, its open terms under the binder of their argument |
 | `CartesianGlue_Plain/Examples.v` | written | The finding of 2026-10-23 on C2's Dec part (d6), in the history of `docs/process/backlog.md` |
 | `CartesianGlue_Plain/Domain.v` | written | C2's `Domain.v`, for the fragment; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/Evaluation.v` | written | C2's `Evaluation.v`, for the fragment, with a readback of Glue types that keeps their parts; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
