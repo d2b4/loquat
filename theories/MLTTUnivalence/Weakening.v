@@ -76,7 +76,8 @@ Section AxiomVariables.
   `{!WfContext ta} `{!WfType ta} `{!Typing ta}
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
-  `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties}
+  `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
+  `{!WfTypeLevelProperties}
   `{!TypingBaseProperties ta} `{!TypingProperties}.
 
   Theorem ty_ua_axiom {Γ} (D : D4Context Γ) l : l <= axioms_level D -> [|- Γ] ->

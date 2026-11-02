@@ -6,7 +6,9 @@
     constructor, are generic over the terms and come from
     LibLogRel.GenericProperties, LibLogRel.TypingBaseProperties,
     LibLogRel.ConvTypeBaseProperties and
-    LibLogRel.ConvTermBaseProperties, which this file re-exports.
+    LibLogRel.ConvTermBaseProperties, and those of type formation and
+    type conversion at Π, Σ and identity types from
+    LibLogRel.SigIdTypeProperties, which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -18,7 +20,8 @@
     System: MLTTTarget. Layer: semantic metatheory.
     Dependencies: LibLogRel.GenericProperties,
     LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, MLTTTarget.GenericTyping,
+    LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
+    MLTTTarget.GenericTyping,
     MLTTTarget.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -28,7 +31,7 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
-  ConvTypeBaseProperties ConvTermBaseProperties.
+  ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor are generic over the
@@ -46,6 +49,18 @@ Notation TypingBaseProperties ta :=
 Notation ConvTypeBaseProperties ta :=
   (Loquat.LibLogRel.ConvTypeBaseProperties.ConvTypeBaseProperties
     (term := term) (ta := ta)).
+(** The properties of type formation and type conversion at Π, Σ and
+    identity types are those of the systems with one universe and come
+    from LibLogRel.SigIdTypeProperties; this file's classes
+    WfTypeLevelProperties and ConvTypeLevelProperties keep the
+    universes, decodings and the types formed by a rule of their own. *)
+
+Notation WfTypeProperties ta :=
+  (Loquat.LibLogRel.SigIdTypeProperties.WfTypeProperties
+    (term := term) (ta := ta)).
+Notation ConvTypeProperties ta :=
+  (Loquat.LibLogRel.SigIdTypeProperties.ConvTypeProperties
+    (term := term) (ta := ta)).
 Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
     (term := term) (ta := ta)).
@@ -58,7 +73,7 @@ Section GenericTyping.
     `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
 
-  Class WfTypeProperties :=
+  Class WfTypeLevelProperties :=
   {
     wft_U {Γ l} :
       [ |- Γ ] ->
@@ -69,19 +84,6 @@ Section GenericTyping.
     wft_empty {Γ} :
       [ |- Γ ] ->
       [ Γ |- tEmpty ] ;
-    wft_prod {Γ} {A B} :
-      [ Γ |- A ] ->
-      [Γ ,, A |- B ] ->
-      [ Γ |- tProd A B ] ;
-    wft_sig {Γ} {A B} :
-      [ Γ |- A ] ->
-      [Γ ,, A |- B ] ->
-      [ Γ |- tSig A B ] ;
-    wft_Id {Γ} {A x y} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ |- y : A] ->
-      [Γ |- tId A x y] ;
     wft_unit {Γ} :
       [ |- Γ ] ->
       [ Γ |- tUnit ] ;
@@ -221,7 +223,7 @@ Section GenericTyping.
       [Γ |- cLift a : U (S l)] ;
   }.
 
-  Class ConvTypeProperties :=
+  Class ConvTypeLevelProperties :=
   {
     convty_el {Γ l a a'} : [Γ |- a ≅ a' : U l] -> [Γ |- tEl a ≅ tEl a'] ;
     convty_uni {Γ l} :
@@ -230,20 +232,6 @@ Section GenericTyping.
       [|- Γ] -> [Γ |- tNat ≅ tNat] ;
     convty_empty {Γ} :
       [|- Γ] -> [Γ |- tEmpty ≅ tEmpty] ;
-    convty_prod {Γ A A' B B'} :
-      [Γ |- A] ->
-      [Γ |- A ≅ A'] -> [Γ,, A |- B ≅ B'] ->
-      [Γ |- tProd A B ≅ tProd A' B'] ;
-    convty_sig {Γ A A' B B'} :
-      [Γ |- A] ->
-      [Γ |- A ≅ A'] -> [Γ,, A |- B ≅ B'] ->
-      [Γ |- tSig A B ≅ tSig A' B'] ;
-    convty_Id {Γ A A' x x' y y'} :
-      (* [Γ |- A] -> ?  *)
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ |- y ≅ y' : A] ->
-      [Γ |- tId A x y ≅ tId A' x' y' ] ;
     convty_unit {Γ} :
       [|- Γ] -> [Γ |- tUnit ≅ tUnit] ;
     convty_bool {Γ} :

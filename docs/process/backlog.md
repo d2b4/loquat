@@ -84,10 +84,10 @@ the work it names lands or its question is answered. Not here:
   (`MLTTUniverses/GenericTypingProperties.v`, `GenericTypingBundle.v`,
   `GenericConsequences.v`, `GenericDeterminism.v` and
   `GenericDerived.v`), and D5's copy of it, restates what D2 now takes
-  from `LibLogRel`. Left: `GenericDerived.v` restates eight lemmas of
-  `SigIdGenericDerived.v`. D3's cells being done, it is startable, as
-  part (r5): D3's and D5's `GenericConsequences.v` and
-  `GenericDerived.v` reduced to what the library lacks.
+  from `LibLogRel`. Left: part (r5), D3's and D5's
+  `GenericConsequences.v` and `GenericDerived.v` reduced to what the
+  library lacks, in parts (r5a) to (r5e): plan in
+  [`../plans/d3-d5-generic-interface.md`](../plans/d3-d5-generic-interface.md).
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports

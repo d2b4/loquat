@@ -54,6 +54,7 @@ More precisely, an instance consists of giving notions of
 #[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
 #[export] Hint Extern 0 (HasSig _) => exact tSig : typeclass_instances.
 #[export] Hint Extern 0 (HasPair _) => exact tPair : typeclass_instances.
+#[export] Hint Extern 0 (HasId _) => exact tId : typeclass_instances.
 
 Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf isType Γ A) (only parsing) : typing_scope.
 Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) isType Γ A) : typing_scope.

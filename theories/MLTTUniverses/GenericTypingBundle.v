@@ -222,11 +222,13 @@ Class GenericTypingProperties `(ta : tag)
 {
   wfc_prop :: WfContextProperties ;
   wfty_base_prop :: WfTypeBaseProperties ta ;
-  wfty_prop :: WfTypeProperties ;
+  wfty_prop :: WfTypeProperties ta ;
+  wfty_level_prop :: WfTypeLevelProperties ;
   typ_base_prop :: TypingBaseProperties ta ;
   typ_prop :: TypingProperties ;
   convty_base_prop :: ConvTypeBaseProperties ta ;
-  convty_prop :: ConvTypeProperties ;
+  convty_prop :: ConvTypeProperties ta ;
+  convty_level_prop :: ConvTypeLevelProperties ;
   convtm_base_prop :: ConvTermBaseProperties ta ;
   convtm_prop :: ConvTermProperties ;
   convne_base_prop :: ConvNeuBaseProperties ta ;

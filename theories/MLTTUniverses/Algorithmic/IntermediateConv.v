@@ -62,7 +62,7 @@ Qed.
 
 Module IntermediateConvProperties.
 
-  #[export, refine] Instance ConvTypeIntProperties : ConvTypeProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTypeLevelIntProperties : ConvTypeLevelProperties (ta := ai) := {}.
   Proof.
     all: unfold_ai.
     - intros * [w d]; split.
@@ -74,6 +74,11 @@ Module IntermediateConvProperties.
       econstructor; [constructor|constructor|constructor].
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTypeIntProperties : ConvTypeProperties ai := {}.
+  Proof.
+    all: unfold_ai.
     - intros * hA [wA dA] [wB dB]; split.
       + destruct wA as [[_ hA']], wB as [[hB hB']], hA as [hA].
         destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [c].
