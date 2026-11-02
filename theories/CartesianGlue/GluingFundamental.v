@@ -12,7 +12,9 @@
     parts of the term or type, which are plain with it. The motives
     hold at cofibrations stronger than the substitution's instance of
     the source's, since the glued validity's Π and Σ clauses quantify
-    over terms glued under them. Judgmental equalities need no case of
+    over terms glued under them. At a Glue type, the type of its
+    equivalences is glued valid by GluingEquiv.v's [gw_equiv], as the
+    rule of Glue types asks. Judgmental equalities need no case of
     their own. At the identity substitution, the lemma gives the glued
     judgments themselves. Part (d6c8b) of C2's Dec
     (docs/plans/c2-dec.md), concluding (d6c8).
@@ -29,7 +31,7 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.GluingSubst, CartesianGlue.GluingCom,
-    CartesianGlue.GluingGlueType, CartesianGlue.GluingPiSigma,
+    CartesianGlue.GluingEquiv, CartesianGlue.GluingGlueType, CartesianGlue.GluingPiSigma,
     CartesianGlue.GluingPaths, CartesianGlue.GluingIf,
     CartesianGlue.GluingCof, CartesianGlue.Plain,
     CartesianGlue.KanTyping, CartesianGlue.Induction,
@@ -42,7 +44,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stability.
 From Loquat.CartesianGlue Require Export GluingSubst GluingCom.
-From Loquat.CartesianGlue Require Import GluingGlueType GluingPiSigma GluingPaths GluingIf GluingCof
+From Loquat.CartesianGlue Require Import GluingEquiv GluingGlueType GluingPiSigma GluingPaths GluingIf GluingCof
   Plain KanTyping Induction ComGlueLaws SubstInstances SubstLaws SyntaxLaws.
 Import ListNotations.
 
@@ -109,10 +111,13 @@ Proof.
     pose proof (glued_subst_cof _ a _ _ _ _ _ Hs) as Hsa.
     destruct (IHT PT _ _ _ _ Hsa) as [GT KT]; destruct (IHB PB _ _ _ _ Hs) as [GB KB].
     pose proof (IHf Pf _ _ _ _ Hsa) as Gf.
+    pose proof (gw_equiv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hf)
+      (fun _ _ _ _ H => proj1 (IHT PT _ _ _ _ H))
+      (fun _ _ _ _ H => proj1 (IHB PB _ _ _ _ (glued_subst_cof_tl _ _ _ _ _ _ _ H))) _ _ _ _ Hsa) as GE.
     split; [| exact (conj KT (conj KB Gf))].
-    rewrite ty_dsubst_equiv, ty_subst_equiv in Gf.
+    rewrite ty_dsubst_equiv, ty_subst_equiv in Gf, GE.
     exact (glued_W_glue _ _ _ _ _ _ (wf_ty_gsub _ _ _ _ _ _ _ (W_glue _ _ _ _ _ _ HB HT Hf) Hs)
-             GT Gf GB).
+             GT Gf GE GB).
   - (* T_var *)
     intros phi Gamma n A _ _ Hn _ psi Delta zeta sigma (_ & _ & _ & Hg); exact (Hg _ _ Hn).
   - (* T_true *) intros phi Gamma _ _ _ psi Delta zeta sigma _; exact (glued_T_true _ _).

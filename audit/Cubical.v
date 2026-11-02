@@ -868,6 +868,10 @@ Print Assumptions Loquat.CartesianGlue.GluingSim.glued_has_ty_ren.
 Print Assumptions Loquat.CartesianGlue.GluingSubst.glued_subst_kripke.
 Print Assumptions Loquat.CartesianGlue.GluingSubst.glued_subst_dlift.
 
+From Loquat.CartesianGlue Require GluingEquiv.
+
+Print Assumptions Loquat.CartesianGlue.GluingEquiv.gw_equiv.
+
 From Loquat.CartesianGlue Require GluingComBool.
 
 Print Assumptions Loquat.CartesianGlue.GluingComBool.rglued_com_bool.

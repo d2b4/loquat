@@ -396,7 +396,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReify, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (136): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (134): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -509,7 +509,6 @@ identical theories/CartesianCircle/NbeSemComTypes.v theories/CartesianGlue/NbeSe
 identical theories/CartesianCircle/NbeSemComGlue.v theories/CartesianGlue/NbeSemComGlue.v  imports C3's NbeSemCom, NbeKanGlue, NbeKanLineGlueAll, NbeKanLineGlueOff, NbeKanValidDsubst, NbeSemPath, NbeSemEquiv, ContextLaws, ComGlueLaws and SyntaxLaws
 identical theories/CartesianCircle/NbeCompleteness.v theories/CartesianGlue/NbeCompleteness.v  imports C3's NbeFundamental, Typing, ContextLaws and SyntaxLaws
 identical theories/CartesianCircle/Consistency.v theories/CartesianGlue/Consistency.v  imports C3's Typing and NbeCompleteness
-identical theories/CartesianCircle/GluingTypeParts.v theories/CartesianGlue/GluingTypeParts.v  imports C3's GluingTypes, StageLaws, EvalStage, ReadingLaws, Renaming, DimStability, ContextLaws, SyntaxLaws and SubstLaws
 identical theories/CartesianCircle/GluingEnv.v theories/CartesianGlue/GluingEnv.v  imports C3's GluingReflection and OpenSubst
 identical theories/CartesianCircle/GluingSemantic.v theories/CartesianGlue/GluingSemantic.v  imports C3's GluingEnv and EvalStage
 identical theories/CartesianCircle/GluingPiSigma.v theories/CartesianGlue/GluingPiSigma.v  imports C3's GluingSemantic, EvalStage, ReadingLaws, ContextLaws, DimStability, SubstLaws, Functionality and Presupposition
@@ -522,7 +521,6 @@ identical theories/CartesianCircle/GluingFiber.v theories/CartesianGlue/GluingFi
 identical theories/CartesianCircle/GluingComGlue.v theories/CartesianGlue/GluingComGlue.v  imports C3's GluingFiber, ComGlueTyping, GluingGlue, GluingCof and more
 identical theories/CartesianCircle/GluingComGlueRule.v theories/CartesianGlue/GluingComGlueRule.v  imports C3's GluingComGlue and ComGlueTyping
 identical theories/CartesianCircle/GluingComGlueValid.v theories/CartesianGlue/GluingComGlueValid.v  imports C3's GluingComGlueRule, GluingPiSigma, ComGlueTyping, Injectivity and more
-identical theories/CartesianCircle/GluingGlueType.v theories/CartesianGlue/GluingGlueType.v  imports C3's GluingGlue, GluingPiSigma and Injectivity
 identical theories/CartesianCircle/GluingSubst.v theories/CartesianGlue/GluingSubst.v  imports C3's GluingSim, GluingValid, CofStability, ContextLaws and more
 identical theories/CartesianCircle/SubstInstances.v theories/CartesianGlue/SubstInstances.v  imports C3's SubstLaws
 identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v  imports C3's Typing, Restriction, Plain, CofStability and more

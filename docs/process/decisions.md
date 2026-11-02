@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C2's gluing relates a Glue type's equivalence for
+  part (l4) of [c2-plainness.md](../plans/c2-plainness.md), and on the
+  part's split. Reifying a glued Glue type reads its equivalence back
+  at `equiv T B` at the faces, which needs the equivalence related to
+  that readback; `equiv T B` is not a subterm of the Glue type, and the
+  relation of glued types recurs on the shape. Options: (a) glue the
+  whole equivalence at `equiv T B`'s shape, which reification can use
+  only with `equiv T B` glued at any closure, needing laws of glued
+  types under renaming and shifting of the closure that C2 lacks; (b)
+  ask that every readback of the closure's equivalence at `equiv T B`
+  be a normal form the syntactic one is related to, as (l1) asks of
+  `cteq`, which the rule of Glue types gets by reification where
+  `equiv T B` is glued valid, at every glued substitution
+  (`GluingEquiv.v`'s `gw_equiv`, after `NbeSemEquiv.v`). Chosen: (b),
+  since its laws are those of readback and the validity of `equiv T B`
+  composes the glued rules of formation as `NbeSemEquiv.v` composes
+  the semantic ones. Split: (l4a) the clause, `gw_equiv`, the rule of
+  Glue types and the fundamental lemma's case at Glue types, landed
+  with this entry; (l4b) reification of Glue types and plainness
+  dropped from the rule of `if`, the fundamental lemma and
+  `norm_sound`. Reversing costs the clause's conjunct and its uses,
+  cheap until (l4b)'s reification builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of [c2-plainness.md](../plans/c2-plainness.md)
   at part (l3). Adding (a′)'s normal Glue types to C2's `nfty_of` adds
   a constructor to relations that NfOfRen.v, NfOfCtx.v and NfOfUnique.v

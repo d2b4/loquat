@@ -174,7 +174,7 @@ Lemma glued_ty_equiv c0 s1 s2 Delta c T1 f B a A1 g B' rho delta n :
 Proof.
   intros [Hr H] Hc sigma.
   destruct (H sigma) as (_ & _ & _ & _ & Hp).
-  rewrite (decide_dsubst sigma _ Hc) in Hp; destruct Hp as [_ Hf].
+  rewrite (decide_dsubst sigma _ Hc) in Hp; destruct Hp as (_ & Hf & _).
   cbn [ty_dsubst tm_dsubst]; rewrite ty_dsubst_ren.
   eapply rglued_req; [| exact (Hf n)].
   exact (req_fst _ _ (rrel_req _ _ (eval_stage n g rho delta sigma Hr))).

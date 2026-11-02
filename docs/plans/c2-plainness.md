@@ -32,10 +32,17 @@ alike, and part (l3) relates types to (a′)'s normal types (`NfOf.v`'s
 `nt_glue`, its `T` a chain at the faces, `nftysys_of`), closed under
 renaming and conversion of the context, inverted, and unique
 (`NfOfUnique.v`, by `SysFaces.v`'s `ty_eq_faces`), the half of (l5) on
-types taken with it (decisions.md, 2026-11-01).
+types taken with it (decisions.md, 2026-11-01). Part (l4a) makes the
+clause of glued Glue types (`GluingTypes.v`) relate the equivalence to
+its readback at `equiv T B`, which the rule of Glue types gets where
+`equiv T B` is glued valid (`GluingEquiv.v`), split from (l4)
+(decisions.md, 2026-11-01).
 
-- (l4) soundness of type readback and of neutral `if`s whose motives
-  have Glue types: C2's gluing (`Gluing*.v`) without plainness.
+- (l4b) soundness of type readback and of neutral `if`s whose motives
+  have Glue types: reification of Glue types (`GluingReifyTy.v`), by
+  the readback of the equivalence that the clause of glued Glue types
+  relates it to, and plainness dropped from the rule of `if`
+  (`GluingIf.v`), the fundamental lemma and `norm_sound`.
 - (l5) uniqueness of (a′)'s normal forms of terms without plainness,
   whose `if` motives have Glue types (`NfOfUnique.v`), as C2-Plain's
   (r1) to (r3).
