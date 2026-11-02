@@ -53,3 +53,20 @@ batch that lands its last part.
   by evaluation into a domain with one value former per type former)
   is not a candidate: a domain generic over the type formers has no
   precedent here, and C2's Dec restates it with Glue types.
+- 2026-11-01: checked while planning (s1), in scratch files outside
+  the repository. In C4, `ContextLaws.v` (153 body lines) and 117 of
+  `SubstLaws.v`'s are laws derived from the inductions, 55 of
+  `SyntaxLaws.v`'s; the rest are the inductions over each row's
+  syntax. A lemma generic over a class does not rewrite a goal stated
+  with the row's own operation (`rewrite` finds no subterm matching the
+  class's projection, also with `T := ty` given, and with `Keyed
+  Unification` and `Declare Equivalent Keys`); restating each statement
+  in every row would leave only the proofs shared, one to four lines
+  each. A lemma of a `Section` over the operations and their laws as
+  variables, applied to the row's (`Definition x := gen lib_x`, with a
+  local notation `gen` supplying the arguments), has the row's own
+  statement and rewrites; a module functor works too, but its module
+  type needs `Parameter`, which the standards forbid in `theories/`.
+  Not decided: `ContextLaws.v` inducts on and inverts each row's
+  `in_ctx` and states `ren_ok`, so sharing it needs the context's
+  membership generic, or its constructors and inversion as hypotheses.
