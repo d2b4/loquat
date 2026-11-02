@@ -1,8 +1,9 @@
 (** Derived rules of the generic typing interface of the systems built
     from LogRel-Coq that have Σ and identity types, generic over the
-    terms: the typing of the last variable, the formation, conversion
-    and application of simple arrows, the typing of the identity
-    function, and weakening by one type. The derived rules that compute
+    terms: the typing of the last two variables, the formation,
+    conversion and application of simple arrows, the typing of the
+    identity function, and weakening of a type and of a term by one
+    type. The derived rules that compute
     a renaming or a substitution through a term former (redtm_id_beta,
     convtm_id, ty_comp and redtm_comp_beta) stay in each system's
     GenericDerived.v, which re-exports this file.
@@ -17,6 +18,9 @@
     resolution (LibLogRel.TermFormers), the simple arrow Prod A B⟨↑⟩ and
     the identity function Lam A (Rel 0) written out, and the proofs by
     gen_typing, renToWk and asimpl written with the lemmas they use.
+    The lemmas ty_var1 and ty_wk1 are written here, after ty_var0 and
+    wft_wk1, and were moved here from D4's and D5's AxiomsTyping.v
+    (MLTTUnivalence, MLTTTarget).
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
@@ -82,11 +86,26 @@ Section SigIdGenericDerived.
     now eapply wfc_cons; [eapply wfc_wft|].
   Qed.
 
+  Lemma ty_var1 {Γ A B} : [Γ |- A] -> [Γ ,, A |- B] ->
+    [Γ ,, A ,, B |- (Rel 1 : term) : A⟨↑⟩⟨↑⟩].
+  Proof.
+    intros HA HB; refine (ty_var _ (in_there _ _ _ _ (in_here _ _))).
+    apply wfc_cons; [eapply wfc_wft; exact HB | exact HB].
+  Qed.
+
   Lemma wft_wk1 {Γ A B} : [Γ |- A] -> [Γ |- B] -> [Γ ,, A |- B⟨↑⟩].
   Proof.
     intros.
     rewrite <- (wk1_ren_on Γ A).
     eapply wft_wk; tea.
+    now eapply wfc_cons; [eapply wfc_wft|].
+  Qed.
+
+  Lemma ty_wk1 {Γ A t B} : [Γ |- A] -> [Γ |- t : B] -> [Γ ,, A |- t⟨↑⟩ : B⟨↑⟩].
+  Proof.
+    intros.
+    rewrite <- (wk1_ren_on Γ A), <- (wk1_ren_on Γ A).
+    eapply ty_wk; tea.
     now eapply wfc_cons; [eapply wfc_wft|].
   Qed.
 

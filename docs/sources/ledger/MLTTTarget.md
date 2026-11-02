@@ -61,7 +61,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/Substitution.v` | written | `MLTTUniverses/TypingProperties/Substitution.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit, and substitution into the eliminator of sums |
 | `MLTTTarget/Axioms.v` | written | `MLTTUnivalence/Axioms.v`, restated over D5's terms: HoTT book sections 3.5 and 4.4 and Theorem 5.8.4 |
-| `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface |
+| `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface; since 2026-11-02 `ty_wk1` and `ty_var1` are `LibLogRel/SigIdGenericDerived.v`'s |
 | `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
 | `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |

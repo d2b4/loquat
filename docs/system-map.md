@@ -767,19 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D4's and D5's `AxiomsTyping.v` (`MLTTUnivalence/`, `MLTTTarget/`)
-  each state and prove `ty_wk1` (a term weakened by one variable) and
-  `ty_var1` (the second variable of a context is typed), which mention
-  no term former but variables and hold unchanged over any terms;
-  `LibLogRel/SigIdGenericDerived.v` holds their siblings `wft_wk1` and
-  `ty_var0`, and both compile at the end of its section (checked in a
-  scratch file outside the repository). The backlog line of 2026-10-20
-  on D4's and D5's axiom files waits on term formers for levelled
-  universes, which these two lemmas do not need. Fixing it states them
-  once, beside their siblings, and makes them available to D2, D2-W
-  and D3. What builds on it: the well-formedness lemmas of the axioms
-  in D4's and D5's `AxiomsTyping.v`, through the names; no statement
-  changes. Fix: move both into `LibLogRel/SigIdGenericDerived.v` and
-  remove them from the two rows, which reach the library through their
-  `GenericDerived`; one batch.

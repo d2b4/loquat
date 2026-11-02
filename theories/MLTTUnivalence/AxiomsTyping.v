@@ -12,15 +12,15 @@
     System: MLTTUnivalence. Layer: specification.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
     MLTTUniverses.GenericTypingProperties, MLTTUniverses.GenericTypingBundle,
-    MLTTUniverses.GenericTypingRenToWk, MLTTUniverses.GenericConsequences,
-    MLTTUniverses.GenericDerived, MLTTUnivalence.Axioms, Stdlib.
+    MLTTUniverses.GenericConsequences, MLTTUniverses.GenericDerived,
+    MLTTUnivalence.Axioms, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties
-  GenericTypingBundle GenericTypingRenToWk GenericConsequences GenericDerived.
+  GenericTypingBundle GenericConsequences GenericDerived.
 From Loquat.MLTTUnivalence Require Import Axioms.
 
 Section AxiomsTyping.
@@ -38,18 +38,6 @@ Section AxiomsTyping.
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
-
-  Lemma ty_wk1 {Γ A t B} : [Γ |- A] -> [Γ |- t : B] -> [Γ ,, A |- t⟨↑⟩ : B⟨↑⟩].
-  Proof.
-    intros; renToWk; eapply ty_wk; gen_typing.
-  Qed.
-
-  Lemma ty_var1 {Γ A B} : [Γ |- A] -> [Γ ,, A |- B] ->
-    [Γ ,, A ,, B |- tRel 1 : A⟨↑⟩⟨↑⟩].
-  Proof.
-    intros HA HB; refine (ty_var _ (in_there _ _ _ _ (in_here _ _))).
-    apply wfc_cons; [eapply wfc_wft; exact HB | exact HB].
-  Qed.
 
   Lemma wft_isContr {Γ X} : [Γ |- X] -> [Γ |- isContr X].
   Proof.
@@ -114,7 +102,7 @@ Section AxiomsTyping.
     assert [|- Γ ,, U l ,, U l] by now apply wfc_cons.
     apply wft_prod; tea; apply wft_isContr, wft_sig; tea.
     apply wft_Equiv; eapply wft_el.
-    - now apply (ty_var1 (A := U l) (B := U l)).
+    - now refine (ty_var1 (A := U l) (B := U l) _ _).
     - now refine (ty_var0 (A := U l) _).
   Qed.
 
@@ -126,7 +114,7 @@ Section AxiomsTyping.
       by (eapply wft_el; now refine (ty_var0 (A := U (S l)) _)).
     assert [Γ ,, U (S l) |- U l] by (apply wft_U; gen_typing).
     assert [Γ ,, U (S l) ,, U l |- tEl (tRel 1)]
-      by (eapply wft_el; now apply (ty_var1 (A := U (S l)) (B := U l))).
+      by (eapply wft_el; now refine (ty_var1 (A := U (S l)) (B := U l) _ _)).
     assert [Γ ,, U (S l) ,, U l |- tEl (tRel 0)]
       by (eapply wft_el; now refine (ty_var0 (A := U l) _)).
     apply wft_prod; tea; apply wft_simple_arr.
