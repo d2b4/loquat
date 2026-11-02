@@ -768,14 +768,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The paragraph on `LibCubical` in
-  `docs/standards/systems-and-layers.md` lists what the library held
-  after part (s2b1): the laws of substitution and contexts, the
-  judgments at a unifier and the systems that join a path to its
-  endpoints. It omits the Kan premises, filling and coercion, the right
-  sides of the Kan equations of path, Σ and Π types, and the typing of
-  equivalences and fibers, which parts (s2b2) to (s3b) moved into it.
-  Fixing it keeps the standards' description of the layer true. Nothing
-  builds on it. Fix: restate the paragraph by subject, naming no files,
-  so that later parts need not change it; one batch, which may also add
-  the line on it to the plan file.
+None open.

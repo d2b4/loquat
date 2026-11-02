@@ -165,3 +165,7 @@ batch that lands its last part.
   take the laws of `DimSubst.v` but `inst_inst`, the judgments at a
   unifier of `UnifierInst.v` and the two theorems of `ComPathTyping.v`
   by `gen`, as C1c's do, fixing the finding of the review f56f4ec.
+- 2026-11-02: the paragraph on `LibCubical` in
+  `docs/standards/systems-and-layers.md` restated by subject, naming no
+  files, so that later parts need not change it, fixing the second
+  finding of the review f56f4ec.

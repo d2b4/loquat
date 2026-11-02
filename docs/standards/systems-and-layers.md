@@ -187,13 +187,16 @@ translates D2-W into D2, to prove D2-W's consistency from D2's.
 cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
 `LibCubical` holds what the cubical rows restate from each other, made
-generic over the terms: since 2026-11-02 the laws of term substitution,
-of dimension substitution and renaming, and of contexts, that C1c to C4
-derive from their inductions, and their judgments at an instance by a
-unifier, which each takes at its own operations and judgments, and
-the typing of systems that join a path to its endpoints, which C1b
-takes too (`docs/plans/lib-cubical.md`). Since a library imports no
-system, it is generic over C1a's dimension terms and cofibrations too.
+generic over the terms and the judgments, which each row takes at its
+own operations, judgments and rules (`docs/plans/lib-cubical.md`): the
+laws of substitution, renaming and contexts that the rows derive from
+their inductions over their syntax; the judgments at an instance by a
+unifier; the premises of Kan composition and the typing of systems,
+filling and coercion and of the right sides of the Kan equations of
+the type formers; and the typing of equivalences and their fibers.
+Each row takes the parts its syntax has, from C1b on. Since a library
+imports no system, it is generic over C1a's dimension terms and
+cofibrations too.
 `CartesianPaths` is C1b, which extends C1a with path types and Kan
 composition over booleans; its judgments use C1a's cofibrations and
 entailment, so it imports them as an extension.
