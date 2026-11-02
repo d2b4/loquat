@@ -52,6 +52,8 @@ fragment.
   (`faces_sub`, `nfsys_of_binder`).
 - (r3) Uniqueness of terms and types related to one normal form
   (`NfOfUnique.v`).
+  Landed 2026-11-01: unique, Glue types included, their parts equal
+  at the faces and so under the cofibration (`nf_of_unique_all`).
 - (r4) The decision of judgmental equality of terms and of types under
   no cofibration hypotheses, from soundness, completeness and
   uniqueness (`Decision.v`); and this note.

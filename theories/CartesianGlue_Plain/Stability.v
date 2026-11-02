@@ -66,6 +66,25 @@ Proof.
   intros c [<- | Hc]; [exact Ha | now apply E_hyp].
 Qed.
 
+(** Entailment between two single cofibrations is transitive. *)
+Lemma entails_trans1 a b c : entails [a] b -> entails [b] c -> entails [a] c.
+Proof. intros Hab Hbc; apply (entails_cut_all _ _ Hbc); intros x [<- | []]; exact Hab. Qed.
+
+(** A judgment moved to a cofibration entailing the one it is under. *)
+Lemma has_ty_cof_move c c' Gamma t A :
+  entails [c'] c -> has_ty [c] Gamma t A -> has_ty [c'] Gamma t A.
+Proof.
+  intros Hc H; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H).
+  intros x [<- | []]; exact Hc.
+Qed.
+
+Lemma wf_ty_cof_move c c' Gamma A :
+  entails [c'] c -> wf_ty [c] Gamma A -> wf_ty [c'] Gamma A.
+Proof.
+  intros Hc H; apply (proj1 (proj2 judg_cof_le) _ _ _ H).
+  intros x [<- | []]; exact Hc.
+Qed.
+
 (** * Dimensions *)
 
 #[local] Hint Rewrite ty_dsubst_subst1 tm_dsubst_subst1 ty_dsubst_ren

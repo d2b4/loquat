@@ -56,6 +56,27 @@ Proof.
   apply cof_le_cons_r; [apply cof_le_refl | exact (face_holds _ _ _ Hesc He Hp)].
 Qed.
 
+(** A judgment under a cofibration that the faces entail, at the
+    unifier of a face. *)
+Lemma ty_eq_face_inst c es e Gamma A B :
+  entails [disj es] c -> In e es -> proper e = true -> ty_eq [c] Gamma A B ->
+  ty_eq [] (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) A) (ty_dsubst (face_mgu e) B).
+Proof.
+  intros Hesc He Hp H.
+  apply (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _
+    (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H (face_mgu e))).
+  apply cof_le_cons_r; [apply cof_le_refl | exact (face_holds _ _ _ Hesc He Hp)].
+Qed.
+
+(** A system's faces are proper. *)
+Lemma nfsys_of_proper Gamma T u es s :
+  nfsys_of Gamma T u es s -> forall e, In e es -> proper e = true.
+Proof. induction 1; intros e0 Hin; [destruct Hin | destruct Hin as [<- | Hin]; auto]. Qed.
+
+Lemma nftysys_of_proper Gamma T es S :
+  nftysys_of Gamma T es S -> forall e, In e es -> proper e = true.
+Proof. induction 1; intros e0 Hin; [destruct Hin | destruct Hin as [<- | Hin]; auto]. Qed.
+
 (** * Renaming *)
 
 Lemma ty_eq_ren phi Gamma Delta xi A B :

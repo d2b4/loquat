@@ -227,3 +227,14 @@ Proof. apply judg_presup. Qed.
 Corollary tm_eq_has_ty phi Gamma t u A :
   tm_eq phi Gamma t u A -> has_ty phi Gamma t A /\ has_ty phi Gamma u A.
 Proof. intros H; exact (proj2 (proj2 (proj2 (proj2 (proj2 judg_presup))) _ _ _ _ _ H)). Qed.
+
+(** An equality of instances of two equal families at equal terms. *)
+Lemma ty_eq_subst1_both Gamma A B B' u u' :
+  ty_eq [] (A :: Gamma) B B' -> tm_eq [] Gamma u u' A ->
+  ty_eq [] Gamma (ty_subst1 u B) (ty_subst1 u' B').
+Proof.
+  intros EB Eu; pose proof (tm_eq_has_ty _ _ _ _ _ Eu) as [Hu _].
+  pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG.
+  apply (TE_trans _ _ _ _ _ (ty_eq_subst1 _ _ _ _ _ _ HG EB Hu)).
+  exact (ty_eq_subst1_arg _ _ _ _ _ _ HG (proj2 (ty_eq_wf_ty _ _ _ _ EB)) Hu Eu).
+Qed.

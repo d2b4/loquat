@@ -72,6 +72,15 @@ Lemma wf_glue_inv phi Gamma a T f g B :
   has_ty (a :: phi) (B :: Gamma) g (ty_ren S T).
 Proof. intros H; inversion H; subst; now repeat split. Qed.
 
+Lemma var_inv phi Gamma n X :
+  has_ty phi Gamma (var n) X -> exists A, in_ctx Gamma n A /\ ty_eq phi Gamma A X.
+Proof.
+  intros H; remember (var n) as w eqn:E; induction H; inversion E; subst.
+  - exists A; split; [assumption | exact (TE_refl _ _ _ (in_ctx_wf _ _ _ _ H H0))].
+  - destruct (IHhas_ty eq_refl) as (A0 & Hn & EA); exists A0.
+    exact (conj Hn (TE_trans _ _ _ _ _ EA H0)).
+Qed.
+
 Lemma if_inv phi Gamma C u v1 v2 X :
   has_ty phi Gamma (tif C u v1 v2) X ->
   wf_ty phi (TBool :: Gamma) C /\ has_ty phi Gamma u TBool /\

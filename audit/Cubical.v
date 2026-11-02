@@ -1350,6 +1350,13 @@ Print Assumptions Loquat.CartesianGlue_Plain.NfOfInv.nf_of_inv.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOfInv.nfty_of_inv.
 Print Assumptions Loquat.CartesianGlue_Plain.NfOfCtx.nf_of_ctx_all.
 
+From Loquat.CartesianGlue_Plain Require NfOfUnique.
+
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.nf_of_unique_all.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.ne_of_unique.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.nf_of_unique.
+Print Assumptions Loquat.CartesianGlue_Plain.NfOfUnique.nfty_of_unique.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.
