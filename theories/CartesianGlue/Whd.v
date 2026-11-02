@@ -1,10 +1,10 @@
 (** The laws of the head a type of C2 is read with under cofibration
     hypotheses (Injectivity.v's [whd], which unfolds the Glue types
     whose cofibration they entail): reading is idempotent, does not
-    grow a type, keeps plainness, gives a type it equals, and reads
-    further under stronger hypotheses; a reading is stuck on a Glue
-    type's cofibration, and consistent hypotheses have a prime list
-    below them (Primes.v) that reads a type as they do. Used by the
+    grow a type, gives a type it equals, and reads further under
+    stronger hypotheses; a reading is stuck on a Glue type's
+    cofibration, and consistent hypotheses have a prime list below
+    them (Primes.v) that reads a type as they do. Used by the
     decision of type equality (TypeDecision.v) and by the inversion
     of type equality under hypotheses (HypInversion.v).
 
@@ -12,7 +12,7 @@
 
     System: CartesianGlue. Layer: syntactic metatheory.
     Dependencies: CartesianGlue.Injectivity, CartesianGlue.Primes,
-    CartesianGlue.Plain, CartesianGlue.NormalForms,
+    CartesianGlue.NormalForms,
     CartesianGlue.CofStability, CartesianGlue.Restriction,
     CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
@@ -21,7 +21,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianGlue Require NormalForms.
-From Loquat.CartesianGlue Require Import Injectivity Primes Plain CofStability Restriction.
+From Loquat.CartesianGlue Require Import Injectivity Primes CofStability Restriction.
 Import ListNotations.
 
 Local Notation ty_size := NormalForms.ty_size.
@@ -45,13 +45,6 @@ Lemma whd_glue_not psi a T f B : whd psi (TGlue a T f B) = TGlue a T f B -> ~ en
 Proof.
   cbn; destruct (entails_dec psi a) as [Ha | Ha]; [| auto].
   intros E; pose proof (f_equal ty_size E) as Es; pose proof (whd_size psi T); cbn in Es; lia.
-Qed.
-
-(** A plain type's head is plain. *)
-Lemma plain_whd psi A : plain_ty A -> plain_ty (whd psi A).
-Proof.
-  induction A as [| | | | a T IHT f B _]; cbn; auto.
-  destruct (entails_dec psi a); cbn; tauto.
 Qed.
 
 (** * A type equals its reading *)

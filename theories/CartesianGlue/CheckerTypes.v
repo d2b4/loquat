@@ -13,48 +13,43 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.CheckerCases, CartesianGlue.EquivTyping,
-    CartesianGlue.TypeDecision, CartesianGlue.Plain, Stdlib.
+    CartesianGlue.TypeDecision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export CheckerCases.
-From Loquat.CartesianGlue Require Import EquivTyping TypeDecision Plain.
+From Loquat.CartesianGlue Require Import EquivTyping TypeDecision.
 Import ListNotations.
 
 (** * Types *)
 
-Definition form_pi phi A B : plain_ty A -> forms phi A -> forms phi B -> forms phi (TPi A B).
+Definition form_pi phi A B : forms phi A -> forms phi B -> forms phi (TPi A B).
 Proof.
-  intros PA fA fB Gamma HG PG.
-  destruct (fA _ HG PG) as [HA | N];
-    [| right; intros H; exact (N (proj1 (wf_pi_inv _ _ _ _ H)))].
-  destruct (fB _ (C_cons _ _ _ HG HA) (plain_ctx_cons _ _ PA PG)) as [HB | N];
-    [left; now apply W_pi |].
+  intros fA fB Gamma HG.
+  destruct (fA _ HG) as [HA | N]; [| right; intros H; exact (N (proj1 (wf_pi_inv _ _ _ _ H)))].
+  destruct (fB _ (C_cons _ _ _ HG HA)) as [HB | N]; [left; now apply W_pi |].
   right; intros H; exact (N (proj2 (wf_pi_inv _ _ _ _ H))).
 Defined. (* computes: a decider, run by reduction *)
 
-Definition form_sigma phi A B :
-  plain_ty A -> forms phi A -> forms phi B -> forms phi (TSigma A B).
+Definition form_sigma phi A B : forms phi A -> forms phi B -> forms phi (TSigma A B).
 Proof.
-  intros PA fA fB Gamma HG PG.
-  destruct (fA _ HG PG) as [HA | N];
+  intros fA fB Gamma HG.
+  destruct (fA _ HG) as [HA | N];
     [| right; intros H; exact (N (proj1 (wf_sigma_inv _ _ _ _ H)))].
-  destruct (fB _ (C_cons _ _ _ HG HA) (plain_ctx_cons _ _ PA PG)) as [HB | N];
-    [left; now apply W_sigma |].
+  destruct (fB _ (C_cons _ _ _ HG HA)) as [HB | N]; [left; now apply W_sigma |].
   right; intros H; exact (N (proj2 (wf_sigma_inv _ _ _ _ H))).
 Defined. (* computes: a decider, run by reduction *)
 
 Definition form_path phi A a0 a1 :
-  plain_ty A -> forms (cshift_ctx phi) A -> checks phi a0 -> checks phi a1 ->
-  forms phi (TPath A a0 a1).
+  forms (cshift_ctx phi) A -> checks phi a0 -> checks phi a1 -> forms phi (TPath A a0 a1).
 Proof.
-  intros PA fA c0 c1 Gamma HG PG.
-  destruct (fA _ (wf_ctx_dshift _ _ HG) (plain_ctx_dshift _ PG)) as [HA | N];
+  intros fA c0 c1 Gamma HG.
+  destruct (fA _ (wf_ctx_dshift _ _ HG)) as [HA | N];
     [| right; intros H; exact (N (proj1 (wf_path_inv _ _ _ _ _ H)))].
-  destruct (c0 _ (ty_dsubst1 d0 A) HG PG (wf_ty_dsubst1 _ _ _ _ HA) (plain_ty_dsubst _ _ PA))
+  destruct (c0 _ (ty_dsubst1 d0 A) HG (wf_ty_dsubst1 _ _ _ _ HA))
     as [H0 | N]; [| right; intros H; exact (N (proj1 (proj2 (wf_path_inv _ _ _ _ _ H))))].
-  destruct (c1 _ (ty_dsubst1 d1 A) HG PG (wf_ty_dsubst1 _ _ _ _ HA) (plain_ty_dsubst _ _ PA))
+  destruct (c1 _ (ty_dsubst1 d1 A) HG (wf_ty_dsubst1 _ _ _ _ HA))
     as [H1 | N]; [left; now apply W_path |].
   right; intros H; exact (N (proj2 (proj2 (wf_path_inv _ _ _ _ _ H)))).
 Defined. (* computes: a decider, run by reduction *)
@@ -68,15 +63,14 @@ Proof.
 Qed.
 
 Definition form_glue phi a T f B :
-  plain_ty T -> plain_ty B -> forms phi B -> forms (a :: phi) T -> checks (a :: phi) f ->
-  forms phi (TGlue a T f B).
+  forms phi B -> forms (a :: phi) T -> checks (a :: phi) f -> forms phi (TGlue a T f B).
 Proof.
-  intros PT PB fB fT cf Gamma HG PG; pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
-  destruct (fB _ HG PG) as [HB | N];
+  intros fB fT cf Gamma HG; pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
+  destruct (fB _ HG) as [HB | N];
     [| right; intros H; exact (N (proj1 (wf_glue_inv _ _ _ _ _ _ H)))].
-  destruct (fT _ HG' PG) as [HT | N];
+  destruct (fT _ HG') as [HT | N];
     [| right; intros H; exact (N (proj1 (proj2 (wf_glue_inv _ _ _ _ _ _ H))))].
-  destruct (cf _ (equiv T B) HG' PG (wf_equiv _ _ _ _ HT (wf_ty_cof_cons _ _ _ _ HB))
-    (plain_equiv _ _ PT PB)) as [Hf | N]; [left; now apply W_glue |].
+  destruct (cf _ (equiv T B) HG' (wf_equiv _ _ _ _ HT (wf_ty_cof_cons _ _ _ _ HB)))
+    as [Hf | N]; [left; now apply W_glue |].
   right; intros H; exact (N (proj2 (proj2 (wf_glue_inv _ _ _ _ _ _ H)))).
 Defined. (* computes: a decider, run by reduction *)

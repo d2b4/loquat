@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on C2's Dec cell once part (l6b) of the plan lifting
+  plainness by (a′) landed, and on what that part removes. Equality is
+  decided for all terms, and typing by the bidirectional checker on its
+  fragment, which also asks that `glue` and `unglue` stand under absurd
+  hypotheses or pointed ones not entailing their cofibration (decision
+  of 2026-10-23 on the checker's fragment). Options: (a) present, as
+  C1c's Dec is with its checker's fragment; (b) partial, the fragment's
+  dependence on the hypotheses counted as a restriction. Chosen: (a),
+  since in both systems the fragment is where the checker's modes and
+  annotations determine a type, and every judgment is decided on
+  well-formed inputs in that fragment, conversion on all; the map
+  check (`scripts/check_map.py`) admits LibCert's `PropDecidersOn` as a
+  present cell's certificate when its conversion domains are
+  unrestricted. `Plain.v` stays, though nothing in C2 uses it: its
+  three laws are audited, and removing headline theorems is the
+  owner's (rule 4); `PlainDec.v`, `plain_equiv` and `plain_whd`, not
+  audited, are removed. Reversing (a) costs one map cell and the
+  check's line; it stays cheap. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on part (l6) of [c2-plainness.md](../plans/c2-plainness.md),
   the decision without plainness. Its plan compared types by their
   normal forms; with (l4b) every term is related to its normal form, so

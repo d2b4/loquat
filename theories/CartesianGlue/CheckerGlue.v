@@ -20,7 +20,7 @@
     Dependencies: CartesianGlue.CheckerTypes, CartesianGlue.GlueTyping,
     CartesianGlue.EquivTyping, CartesianGlue.CofStability,
     CartesianGlue.Renaming, CartesianGlue.TypeDecision,
-    CartesianGlue.Plain, CartesianInterval.Decision,
+    CartesianInterval.Decision,
     CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
@@ -29,7 +29,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianGlue Require Export CheckerTypes.
 From Loquat.CartesianGlue Require Import GlueTyping EquivTyping CofStability Renaming
-  TypeDecision Plain.
+  TypeDecision.
 Import ListNotations.
 
 (** Where [glue] and [unglue] are decided. *)
@@ -95,16 +95,15 @@ Proof.
 Qed.
 
 Definition check_glue phi a t u :
-  plain_tm t -> plain_tm u -> decisive phi a -> checks (a :: phi) t -> checks phi u ->
-  checks phi (glue a t u).
+  decisive phi a -> checks (a :: phi) t -> checks phi u -> checks phi (glue a t u).
 Proof.
-  intros Pt Pu [Hbot | [Hp Na]] ct cu Gamma A HG PG HA PA;
+  intros [Hbot | [Hp Na]] ct cu Gamma A HG HA;
     pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
   - pose proof (entails_bot_cons _ a Hbot) as Hbot'.
-    destruct (cu _ TBool HG PG (W_bool _ _ HG) I) as [Hu | N];
+    destruct (cu _ TBool HG (W_bool _ _ HG)) as [Hu | N];
       [| right; intros (X & (T & f & B & _ & _ & Hu & _) & _)%has_ty_inv;
          exact (N (has_ty_absurd _ _ _ _ _ Hbot Hu (W_bool _ _ HG)))].
-    destruct (ct _ TBool HG' PG (W_bool _ _ HG') I) as [Ht | N];
+    destruct (ct _ TBool HG' (W_bool _ _ HG')) as [Ht | N];
       [| right; intros (X & (T & f & B & _ & _ & _ & Ht & _) & _)%has_ty_inv;
          exact (N (has_ty_absurd _ _ _ _ _ Hbot' Ht (W_bool _ _ HG')))].
     left; apply (has_ty_absurd _ _ _ (TGlue a TBool abort TBool) _ Hbot); [| exact HA].
@@ -114,19 +113,19 @@ Proof.
     apply (T_glue _ _ _ _ _ _ _ _ HW Hu Ht).
     apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd;
       first [exact Hbot' | exact Hft | exact (has_ty_cof_weaken _ _ _ _ _ Hu)].
-  - destruct (whd_ok _ _ _ HA PA) as (HW & EW & PW).
+  - destruct (whd_ok _ _ _ HA) as (HW & EW).
     destruct (glue_view (whd phi A)) as [(a' & T' & f' & B' & EV) | NG].
     + pose proof (glue_check_inv phi Gamma a t u A _ _ _ _ Hp Na EV) as Inv.
-      rewrite EV in HW, EW, PW; destruct PW as (PT & Pf & PB).
+      rewrite EV in HW, EW.
       destruct (entails_dec (a :: phi) a') as [Ha | N];
         [| right; intros H; exact (N (proj1 (Inv H)))].
       destruct (entails_dec (a' :: phi) a) as [Ha' | N];
         [| right; intros H; exact (N (proj1 (proj2 (Inv H))))].
       destruct (glue_cof_conv _ _ _ _ _ _ _ HW Ha' Ha) as [HWa EWa].
       destruct (wf_glue_inv _ _ _ _ _ _ HWa) as (HB & HT & Hf).
-      destruct (cu _ B' HG PG HB PB) as [Hu | N];
+      destruct (cu _ B' HG HB) as [Hu | N];
         [| right; intros H; exact (N (proj1 (proj2 (proj2 (Inv H)))))].
-      destruct (ct _ T' HG' PG HT PT) as [Ht | N];
+      destruct (ct _ T' HG' HT) as [Ht | N];
         [| right; intros H; exact (N (proj1 (proj2 (proj2 (proj2 (Inv H))))))].
       destruct (tm_eq_dec_cof (a :: phi) Gamma (app (equiv_fun f') t) u B'
                   (wf_ty_cof_cons _ _ _ _ HB) (has_ty_equiv_app _ _ _ _ _ _ Hf Ht)
@@ -142,34 +141,32 @@ Defined. (* computes: a decider, run by reduction *)
 (** * [unglue] *)
 
 Definition infer_unglue phi a f g :
-  plain_tm f -> decisive phi a -> checks (a :: phi) f -> infers phi g ->
-  infers phi (unglue a f g).
+  decisive phi a -> checks (a :: phi) f -> infers phi g -> infers phi (unglue a f g).
 Proof.
-  intros Pf [Hbot | [Hp Na]] cf ig Gamma HG PG; pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
+  intros [Hbot | [Hp Na]] cf ig Gamma HG; pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
   - pose proof (entails_bot_cons _ a Hbot) as Hbot'.
     pose proof (wf_equiv _ _ _ _ (W_bool _ _ HG') (W_bool _ _ HG')) as HE.
-    destruct (cf _ (equiv TBool TBool) HG' PG HE (plain_equiv TBool TBool I I)) as [Hf | N];
+    destruct (cf _ (equiv TBool TBool) HG' HE) as [Hf | N];
       [| right; intros X (Y & (T & B & _ & Hf & _) & _)%has_ty_inv;
          exact (N (has_ty_absurd _ _ _ _ _ Hbot' Hf HE))].
-    destruct (ig _ HG PG) as [[P [[HP _] _]] | N];
+    destruct (ig _ HG) as [[P [HP _]] | N];
       [| right; intros X (Y & (T & B & _ & _ & Hg) & _)%has_ty_inv; exact (N _ Hg)].
-    left; exists TBool; split; [| exact I]; apply principal_absurd; [exact Hbot |].
+    left; exists TBool; apply principal_absurd; [exact Hbot |].
     apply (T_unglue _ _ _ TBool _ _ _ Hf), (has_ty_absurd _ _ _ _ _ Hbot HP).
     apply W_glue; [exact (W_bool _ _ HG) | exact (W_bool _ _ HG') | exact Hf].
-  - destruct (ig _ HG PG) as [[P [[HP Hpr] PP]] | N];
+  - destruct (ig _ HG) as [[P [HP Hpr]] | N];
       [| right; intros X (Y & (T & B & _ & _ & Hg) & _)%has_ty_inv; exact (N _ Hg)].
-    destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HP) PP) as (HW & EW & PW).
+    destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HP)) as (HW & EW).
     destruct (glue_view (whd phi P)) as [(a' & T' & f' & B' & EV) | NG].
     + pose proof (fun X => unglue_infer_inv phi Gamma a f g P X _ _ _ _ Hp Na EV Hpr) as Inv.
-      rewrite EV in HW, EW, PW; destruct PW as (PT & Pf' & PB).
+      rewrite EV in HW, EW.
       destruct (entails_dec (a :: phi) a') as [Ha | N];
         [| right; intros X H; exact (N (proj1 (Inv _ H)))].
       destruct (entails_dec (a' :: phi) a) as [Ha' | N];
         [| right; intros X H; exact (N (proj1 (proj2 (Inv _ H))))].
       destruct (glue_cof_conv _ _ _ _ _ _ _ HW Ha' Ha) as [HWa EWa].
       destruct (wf_glue_inv _ _ _ _ _ _ HWa) as (HB & HT & Hf').
-      destruct (cf _ (equiv T' B') HG' PG (has_ty_wf_ty _ _ _ _ Hf')
-        (plain_equiv _ _ PT PB)) as [Hf | N];
+      destruct (cf _ (equiv T' B') HG' (has_ty_wf_ty _ _ _ _ Hf')) as [Hf | N];
         [| right; intros X H; exact (N (proj1 (proj2 (proj2 (Inv _ H)))))].
       destruct (tm_eq_dec_cof (a :: phi) Gamma f f' (equiv T' B')
                   (has_ty_wf_ty _ _ _ _ Hf) Hf Hf') as [Ef | N];
@@ -180,7 +177,7 @@ Proof.
         apply TE_glue; [exact HWa | apply E_hyp, in_eq | apply E_hyp, in_eq
           | exact (TE_refl _ _ _ HT)
           | exact (E_sym _ _ _ _ _ Ef) | exact (TE_refl _ _ _ HB)]. }
-      left; exists B'; split; [split; [exact (T_unglue _ _ _ _ _ _ _ Hf Hg) |] | exact PB].
+      left; exists B'; split; [exact (T_unglue _ _ _ _ _ _ _ Hf Hg) |].
       intros X H; exact (proj2 (proj2 (proj2 (proj2 (Inv _ H))))).
     + right; intros X (Y & (T & B & _ & _ & Hg) & _)%has_ty_inv.
       destruct (glue_inv_prime _ _ _ _ _ _ _ Hp Na (TE_sym _ _ _ _ (Hpr _ Hg)))

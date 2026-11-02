@@ -6,12 +6,15 @@
     for its partial type and equivalence, so an [if] whose motive has
     such a type was read back without them, and two terms whose motives
     differ only there read back alike although no rule makes them
-    equal; the decision of term equality is stated for plain terms,
-    types and contexts, until that plan lifts the hypothesis. Kan composition, the only computation that
-    writes new syntax (Syntax.v's [com_pi] and the others), writes no
-    [if], so plain terms evaluate to plain neutrals. Plainness is
-    closed under renaming, substitution of dimensions and substitution
-    by plain terms, which the gluing of the soundness half uses.
+    equal; the decision of term equality was stated for plain terms,
+    types and contexts, and the checker's domains with it, until parts
+    (l6a) and (l6b) of that plan lifted the hypothesis. Nothing in C2
+    uses plainness since; its laws stay as audited results. Kan
+    composition, the only computation that writes new syntax
+    (Syntax.v's [com_pi] and the others), writes no [if], so plain
+    terms evaluate to plain neutrals. Plainness is closed under
+    renaming, substitution of dimensions and substitution by plain
+    terms, which the gluing of the soundness half used.
 
     The counterexample (finding of 2026-10-23, planning part (d6) of
     C2's Dec): with [x : Bool -> Bool] and [p : isEquiv (fun z => z)]
@@ -35,13 +38,12 @@
     syntax of types, without systems, cannot.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Syntax, CartesianGlue.SyntaxLaws,
-    CartesianGlue.Equivalences, Stdlib.
+    Dependencies: CartesianGlue.Syntax, CartesianGlue.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianGlue Require Import Syntax SyntaxLaws Equivalences.
+From Loquat.CartesianGlue Require Import Syntax SyntaxLaws.
 Import ListNotations.
 
 (** * Types free of Glue types *)
@@ -139,13 +141,6 @@ Lemma plain_ctx_dsubst sigma Gamma :
 Proof.
   intros H; unfold plain_ctx; apply Forall_map.
   eapply Forall_impl; [| exact H]; intros A; apply plain_ty_dsubst.
-Qed.
-
-(** The type of the equivalences between two plain types is plain. *)
-Lemma plain_equiv T B : plain_ty T -> plain_ty B -> plain_ty (equiv T B).
-Proof.
-  intros PT PB; unfold equiv, contractible, hfiber, ty_dshift; cbn.
-  repeat split; auto; repeat (apply plain_ty_ren || apply plain_ty_dsubst); assumption.
 Qed.
 
 (** * Examples *)

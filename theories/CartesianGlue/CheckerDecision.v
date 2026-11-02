@@ -1,5 +1,5 @@
 (** Decision of the judgments of C2 under cofibration hypotheses, for
-    the plain terms, types and contexts of Checker.v's fragment:
+    the terms, types and contexts of Checker.v's fragment:
     well-formedness of contexts and of types, typing at a type, and
     typability with a principal type, by the checker of Checker.v,
     whose results carry their typings. Part (d8c) of C2's Dec
@@ -10,19 +10,18 @@
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departures from C1c: the fragment depends on the
-    hypotheses, and contexts, types and terms are plain (Plain.v), as
-    the decision of equality the checker uses asks.
+    §§2.4–2.13. Departure from C1c: the fragment depends on the
+    hypotheses.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.Checker, CartesianGlue.Presupposition,
-    CartesianGlue.Plain, Stdlib.
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
 From Loquat.CartesianGlue Require Export Checker.
-From Loquat.CartesianGlue Require Import Presupposition Plain.
+From Loquat.CartesianGlue Require Import Presupposition.
 Import ListNotations.
 
 (** * Contexts *)
@@ -38,59 +37,51 @@ Lemma wf_ctx_cons_inv phi Gamma A :
   wf_ctx phi (A :: Gamma) -> wf_ctx phi Gamma /\ wf_ty phi Gamma A.
 Proof. intros H; inversion H; subst; auto. Qed.
 
-Lemma plain_ctx_tl A Gamma : plain_ctx (A :: Gamma) -> plain_ctx Gamma.
-Proof. intros H; inversion H; assumption. Qed.
-
-Lemma plain_ctx_hd A Gamma : plain_ctx (A :: Gamma) -> plain_ty A.
-Proof. intros H; inversion H; assumption. Qed.
-
 Theorem wf_ctx_dec phi Gamma :
-  bidir_ctx phi Gamma = true -> plain_ctx Gamma -> {wf_ctx phi Gamma} + {~ wf_ctx phi Gamma}.
+  bidir_ctx phi Gamma = true -> {wf_ctx phi Gamma} + {~ wf_ctx phi Gamma}.
 Proof.
-  induction Gamma as [| A Gamma IH]; cbn; intros H PG; [left; apply C_nil |].
-  destruct (IH (andb_l H) (plain_ctx_tl _ _ PG)) as [HG' | N];
+  induction Gamma as [| A Gamma IH]; cbn; intros H; [left; apply C_nil |].
+  destruct (IH (andb_l H)) as [HG' | N];
     [| right; intros H'; exact (N (proj1 (wf_ctx_cons_inv _ _ _ H')))].
-  destruct (form phi A (andb_r H) (plain_ctx_hd _ _ PG) Gamma HG' (plain_ctx_tl _ _ PG))
-    as [HA' | N]; [left; now apply C_cons |].
+  destruct (form phi A (andb_r H) Gamma HG') as [HA' | N]; [left; now apply C_cons |].
   right; intros H'; exact (N (proj2 (wf_ctx_cons_inv _ _ _ H'))).
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Types and terms *)
 
 Theorem wf_ty_dec phi Gamma A :
-  bidir_ctx phi Gamma = true -> plain_ctx Gamma -> bidir_ty phi A = true -> plain_ty A ->
+  bidir_ctx phi Gamma = true -> bidir_ty phi A = true ->
   {wf_ty phi Gamma A} + {~ wf_ty phi Gamma A}.
 Proof.
-  intros HG PG HA PA; destruct (wf_ctx_dec phi Gamma HG PG) as [HG' | N];
-    [exact (form phi A HA PA Gamma HG' PG) | right; intros H; exact (N (wf_ty_wf_ctx _ _ _ H))].
+  intros HG HA; destruct (wf_ctx_dec phi Gamma HG) as [HG' | N];
+    [exact (form phi A HA Gamma HG') | right; intros H; exact (N (wf_ty_wf_ctx _ _ _ H))].
 Defined. (* computes: a decider, run by reduction *)
 
 Theorem has_ty_dec phi Gamma t A :
-  bidir_ctx phi Gamma = true -> plain_ctx Gamma -> bidir_ty phi A = true -> plain_ty A ->
-  bidir phi t true = true -> plain_tm t ->
+  bidir_ctx phi Gamma = true -> bidir_ty phi A = true -> bidir phi t true = true ->
   {has_ty phi Gamma t A} + {~ has_ty phi Gamma t A}.
 Proof.
-  intros HG PG HA PA Ht Pt; destruct (wf_ctx_dec phi Gamma HG PG) as [HG' | N];
+  intros HG HA Ht; destruct (wf_ctx_dec phi Gamma HG) as [HG' | N];
     [| right; intros H; exact (N (has_ty_wf_ctx _ _ _ _ H))].
-  destruct (form phi A HA PA Gamma HG' PG) as [HA' | N];
-    [exact (tc phi t true Ht Pt Gamma A HG' PG HA' PA)
+  destruct (form phi A HA Gamma HG') as [HA' | N];
+    [exact (tc phi t true Ht Gamma A HG' HA')
     | right; intros H; exact (N (has_ty_wf_ty _ _ _ _ H))].
 Defined. (* computes: a decider, run by reduction *)
 
 Theorem infer_dec phi Gamma t :
-  bidir_ctx phi Gamma = true -> plain_ctx Gamma -> bidir phi t false = true -> plain_tm t ->
-  {T | principal phi Gamma t T /\ plain_ty T} + {forall X, ~ has_ty phi Gamma t X}.
+  bidir_ctx phi Gamma = true -> bidir phi t false = true ->
+  {T | principal phi Gamma t T} + {forall X, ~ has_ty phi Gamma t X}.
 Proof.
-  intros HG PG Ht Pt; destruct (wf_ctx_dec phi Gamma HG PG) as [HG' | N];
-    [exact (tc phi t false Ht Pt Gamma HG' PG)
+  intros HG Ht; destruct (wf_ctx_dec phi Gamma HG) as [HG' | N];
+    [exact (tc phi t false Ht Gamma HG')
     | right; intros X H; exact (N (has_ty_wf_ctx _ _ _ _ H))].
 Defined. (* computes: a decider, run by reduction *)
 
 Corollary typable_dec phi Gamma t :
-  bidir_ctx phi Gamma = true -> plain_ctx Gamma -> bidir phi t false = true -> plain_tm t ->
+  bidir_ctx phi Gamma = true -> bidir phi t false = true ->
   {exists A, has_ty phi Gamma t A} + {~ exists A, has_ty phi Gamma t A}.
 Proof.
-  intros HG PG Ht Pt; destruct (infer_dec phi Gamma t HG PG Ht Pt) as [[T [[HT _] _]] | N];
+  intros HG Ht; destruct (infer_dec phi Gamma t HG Ht) as [[T [HT _]] | N];
     [left; now exists T | right; intros [A H]; exact (N _ H)].
 Defined. (* computes: a decider, run by reduction *)
 
@@ -108,7 +99,7 @@ Proof. reflexivity. Qed.
 
 (** A variable of the empty context has no type. *)
 Example infer_var_empty :
-  match infer_dec [] [] (var 0) eq_refl (Forall_nil _) eq_refl I with
+  match infer_dec [] [] (var 0) eq_refl eq_refl with
   | inleft _ => False
   | inright _ => True
   end.
@@ -116,7 +107,7 @@ Proof. exact I. Qed.
 
 (** A path abstraction infers its type from its body. *)
 Example infer_plam_true :
-  match infer_dec [] [] (plam ttrue) eq_refl (Forall_nil _) eq_refl I with
+  match infer_dec [] [] (plam ttrue) eq_refl eq_refl with
   | inleft (exist _ T _) => T = TPath TBool ttrue ttrue
   | inright _ => False
   end.

@@ -378,7 +378,7 @@ batch adapts code.
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
-| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | partial (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing of plain terms, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
+| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (consistency, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C2-Plain. Variant of C2's fragment of booleans, Glue types and `if`, without Π, Σ, paths or Kan composition, its equivalences pairs of functions of which one acts (`CartesianGlue_Plain/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | absent | partial (every typed term and type related to its normal form by evaluation and readback, which is complete, under no cofibration hypotheses) | absent | n/a | partial (decision of equality of terms and of types, by evaluation, under no cofibration hypotheses) |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (consistency, from completeness of normalization by evaluation) | n/a | partial (decision of equality of plain terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing of plain terms, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
@@ -458,10 +458,10 @@ batch adapts code.
   derivations of its sides and type. C1c's domain of well-formedness
   and typing is also its bidirectional fragment (`LibCert`'s
   `PropDeciders.v`, written 2026-10-22). C2's and C3's domains are
-  given: their fragments, which depend on the hypotheses, for plain
-  inputs, and for conversion C3's plain inputs and C2's all inputs
-  (`PropDecidersOn`, written 2026-10-23; C2's conversion since
-  2026-11-01).
+  given: their fragments, which depend on the hypotheses, C3's for
+  plain inputs, and for conversion C3's plain inputs and C2's all
+  inputs (`PropDecidersOn`, written 2026-10-23; C2's without
+  plainness since 2026-11-01).
 - C2 follows the same paper (§2.11), ledger file `CartesianGlue.md`:
   C1c's rules with Glue types over its own terms, as one row (decided
   2026-10-22). Its Spec has the paper's equation of `com` in Glue types
@@ -470,10 +470,10 @@ batch adapts code.
   Angiuli's implicitly, so Stab needs no presupposition (decided
   2026-10-22). Its Safe is for Huber's typed weak-head reduction with
   his rules for Glue (arXiv 1607.04156v2, §2, p. 3). Dec and Cons
-  routes: decisions.md, 2026-10-22. Dec is partial (2026-10-23): typing
-  of plain terms (no Glue type in an `if` motive), `glue` and `unglue`
-  checked only under absurd hypotheses or pointed ones not entailing
-  their cofibration; equality of all terms since 2026-11-01.
+  routes: decisions.md, 2026-10-22. Dec was partial from 2026-10-23
+  to 2026-11-01, for plain terms (no Glue type in an `if` motive); its
+  checker's fragment checks `glue` and `unglue` only under absurd
+  hypotheses or pointed ones not entailing their cofibration.
 - C2-Plain is the variant of the experiment "Lifting plainness from
   C2's Dec" below (ledger file `CartesianGlue_Plain.md`): C2's syntax,
   with judgments of its own for the fragment, whose equivalence

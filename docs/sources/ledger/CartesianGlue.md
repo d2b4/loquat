@@ -268,17 +268,16 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441) |
 | `CartesianGlue/NbeKanLineCong.v` | written | C2's `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxDec.v` | written | C1c's `SyntaxDec.v` |
-| `CartesianGlue/Decision.v` | written | C1c's `Decision.v`, the decider for plain terms, soundness by `NfOf.v`'s relation and `NfOfUnique.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
+| `CartesianGlue/Decision.v` | written | C1c's `Decision.v`, the decider for all terms since part (l6a) of the plan lifting plainness, soundness by `NfOf.v`'s relation and `NfOfUnique.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
 | `CartesianGlue/Primes.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces; CartesianInterval's `entails_nil_or` for the disjunction property at a face's unifier |
 | `CartesianGlue/HypInversion.v` | written | C1c's `Injectivity.v` and `CheckerCases.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
-| `CartesianGlue/CheckerCases.v` | written | C1c's `CheckerCases.v`, parts decided under given hypotheses, heads read by `whd`, inferred types plain |
+| `CartesianGlue/CheckerCases.v` | written | C1c's `CheckerCases.v`, parts decided under given hypotheses, heads read by `whd` |
 | `CartesianGlue/CheckerTypes.v` | written | C1c's `CheckerCases.v`, its formation cases, with Glue types; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
 | `CartesianGlue/CheckerRules.v` | written | C1c's `CheckerRules.v`, eliminations and `com`, heads read by `whd` |
 | `CartesianGlue/CheckerIntro.v` | written | C1c's `CheckerRules.v`, path abstraction and checked introductions; C2's `Inversion.v`, under any hypotheses |
 | `CartesianGlue/CheckerGlue.v` | written | Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
 | `CartesianGlue/Checker.v` | written | C1c's `Checker.v`, the fragment and recursion taking the hypotheses, with `glue` and `unglue` |
-| `CartesianGlue/CheckerDecision.v` | written | C1c's `CheckerDecision.v`, for plain contexts, types and terms |
-| `CartesianGlue/PlainDec.v` | written | The Stdlib's `forallb_forall` (`List`), for boolean tests of `Plain.v`'s plainness |
+| `CartesianGlue/CheckerDecision.v` | written | C1c's `CheckerDecision.v`, for the fragment under given hypotheses |
 | `CartesianGlue/Whd.v` | written | No source: the reading of C2's Glue types under cofibration hypotheses, which C1c has not |
 
 1. `unglue` carries the cofibration and the equivalence of its

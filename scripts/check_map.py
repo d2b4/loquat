@@ -25,7 +25,7 @@ PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
 # records of LibCert a certificate's type may have, the input records
 # of LibCert its index type may be, and the rows whose judgment is
 # another directory's.
-CERT_RECORDS = ["Decider", "TypeDeciders", "PropDeciders"]
+CERT_RECORDS = ["Decider", "TypeDeciders", "PropDeciders", "PropDecidersOn"]
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's
@@ -252,6 +252,12 @@ def run(root):
         head = ty.split()[0] if ty else ""
         if head not in CERT_RECORDS:
             report(f"{cell}'s certificate has type {head}, not a record of LibCert")
+        # Given domains may restrict well-formedness and typing to a
+        # fragment, as PropDeciders' do, but not conversion.
+        if head == "PropDecidersOn" and not (
+            "(fun _ _ _ => True)" in ty and "(fun _ _ _ _ => True)" in ty
+        ):
+            report(f"{cell}'s certificate restricts the inputs of conversion")
         for idx in re.findall(r"\bI := *\(?([A-Za-z_.@]+)", ty):
             if idx not in CERT_INPUTS:
                 report(f"{cell}'s certificate is indexed by {idx}, not an input record of LibCert")
