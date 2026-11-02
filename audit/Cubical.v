@@ -927,6 +927,7 @@ From Loquat.CartesianGlue Require Decision.
 
 Print Assumptions Loquat.CartesianGlue.Decision.glued_env_env.
 Print Assumptions Loquat.CartesianGlue.Decision.norm_sound.
+Print Assumptions Loquat.CartesianGlue.Decision.normty_sound.
 Print Assumptions Loquat.CartesianGlue.Decision.tm_eq_norm.
 Print Assumptions Loquat.CartesianGlue.Decision.tm_eq_dec.
 Print Assumptions Loquat.CartesianGlue.Decision.ty_eq_dec.

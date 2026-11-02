@@ -36,16 +36,15 @@ types taken with it (decisions.md, 2026-11-01). Part (l4a) makes the
 clause of glued Glue types (`GluingTypes.v`) relate the equivalence to
 its readback at `equiv T B`, which the rule of Glue types gets where
 `equiv T B` is glued valid (`GluingEquiv.v`), split from (l4)
-(decisions.md, 2026-11-01).
+(decisions.md, 2026-11-01), and part (l4b) reifies Glue types
+(`GluingReifyTy.v`), so that every term is related to its normal form
+and every type to its normal type (`Decision.v`'s `norm_sound`,
+`normty_sound`), with no plainness. Part (l5), the uniqueness of terms
+whose `if` motives have Glue types, needed no work of its own: (l3)
+made the uniqueness of normal types cover Glue types, which is all the
+case of `if` in `NfOfUnique.v` asks, so with (l4b) `tm_eq_norm`
+holds for every term.
 
-- (l4b) soundness of type readback and of neutral `if`s whose motives
-  have Glue types: reification of Glue types (`GluingReifyTy.v`), by
-  the readback of the equivalence that the clause of glued Glue types
-  relates it to, and plainness dropped from the rule of `if`
-  (`GluingIf.v`), the fundamental lemma and `norm_sound`.
-- (l5) uniqueness of (a′)'s normal forms of terms without plainness,
-  whose `if` motives have Glue types (`NfOfUnique.v`), as C2-Plain's
-  (r1) to (r3).
 - (l6) the decision of equality of terms and of types without
   plainness, types by their normal forms (`Decision.v`,
   `TypeDecision.v`), the checker's domains and the certificate

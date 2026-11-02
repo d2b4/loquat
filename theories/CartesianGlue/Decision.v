@@ -1,16 +1,18 @@
 (** Decision of the judgmental equality of plain terms in C2, under no
-    cofibration hypotheses: a well-typed plain term of a plain type in
-    a plain context (Plain.v) is related, by the normal-form relation
-    of NfOf.v, to its normal form at every fuel at which normalization
-    by evaluation (Evaluation.v) returns one; since that relation
-    determines a term up to judgmental equality (NfOfUnique.v), two
-    such terms are equal exactly when they normalize to the same term,
-    and since a well-typed term normalizes at some fuel
-    (NbeCompleteness.v), searching the fuels decides equality. The
-    decider gives TypeDecision.v's decision of the equality of plain
-    types, and FaceDecision.v's and TypeDecision.v's under cofibration
-    hypotheses. Parts (d7a) and (d7b) of C2's Dec
-    (docs/plans/c2-dec.md).
+    cofibration hypotheses: a well-typed term is related, by the
+    normal-form relation of NfOf.v, to its normal form at every fuel at
+    which normalization by evaluation (Evaluation.v) returns one, and a
+    well-formed type to its normal type; since that relation determines
+    a term up to judgmental equality (NfOfUnique.v), two terms are
+    equal exactly when they normalize to the same term, and since a
+    well-typed term normalizes at some fuel (NbeCompleteness.v),
+    searching the fuels decides equality. The decider is stated for
+    plain terms of a plain type in a plain context (Plain.v), as
+    TypeDecision.v's decision of the equality of plain types, and
+    FaceDecision.v's and TypeDecision.v's under cofibration
+    hypotheses, use it. Parts (d7a) and (d7b) of C2's Dec
+    (docs/plans/c2-dec.md); soundness and equality by normal forms for
+    every term since part (l4b) of docs/plans/c2-plainness.md.
 
     Source: Written here, following C1c's Decision.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
@@ -18,8 +20,8 @@
     (Theorem 7.5, soundness, p. 36), and Sterling and Angiuli,
     Normalization for Cubical Type Theory, LICS 2021, arXiv
     2101.11479v2, Corollary 47 (decidability of equality), p. 12.
-    Departures from C1c: the terms, their type and their context are
-    plain, as the glued fundamental lemma asks (GluingFundamental.v);
+    Departures from C1c: the decider's terms, their type and their
+    context are plain, as TypeDecision.v's decider of types asks;
     soundness gives the normal-form relation, not an equation, since
     readback writes the parts of Glue types and of [glue] by the faces
     of their cofibration, which C2's syntax has no systems to write,
@@ -31,7 +33,7 @@
     CartesianGlue.GluingReflection, CartesianGlue.NbeCompleteness,
     CartesianGlue.NfOfUnique, CartesianGlue.SyntaxDec,
     CartesianGlue.FaceDecision, CartesianGlue.TypeDecision,
-    CartesianGlue.Fuel, CartesianGlue.EvalStageExt,
+    CartesianGlue.Plain, CartesianGlue.Fuel, CartesianGlue.EvalStageExt,
     CartesianGlue.Presupposition, CartesianGlue.ContextLaws,
     CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
     CartesianGlue.NormalForms, CartesianInterval.Instances, Stdlib.
@@ -41,27 +43,27 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require Export GluingFundamental NbeCompleteness NfOfUnique SyntaxDec.
-From Loquat.CartesianGlue Require Import FaceDecision TypeDecision GluingReflection Fuel EvalStageExt Presupposition
+From Loquat.CartesianGlue Require Import FaceDecision TypeDecision Plain GluingReflection Fuel EvalStageExt Presupposition
   ContextLaws SyntaxLaws SubstLaws NormalForms.
 Import ListNotations.
 
 (** * The environment of a context *)
 
-(** A renaming of a plain context's variables is glued to the
+(** A renaming of a context's variables is glued to the
     context's environment of reflected variables (Evaluation.v's
     [env]). *)
-Lemma glued_env_env Gamma : wf_ctx [] Gamma -> plain_ctx Gamma ->
+Lemma glued_env_env Gamma : wf_ctx [] Gamma ->
   forall Delta xi, wf_ctx [] Delta -> ren_ok xi Gamma Delta ->
   glued_env [] Gamma Delta (fun n => var (xi n)) (env Gamma xi) dvar.
 Proof.
-  induction Gamma as [| A Gamma IH]; intros HG PG Delta xi HD Hxi.
+  induction Gamma as [| A Gamma IH]; intros HG Delta xi HD Hxi.
   - split; [apply Instances.sat_nil | split; [exact HD | split; [apply env_erel |]]].
     intros n A Hn; inversion Hn.
-  - inversion HG as [| ? ? ? HG' HA]; subst; inversion PG as [| ? ? PA PG']; subst.
+  - inversion HG as [| ? ? ? HG' HA]; subst.
     assert (Hxi' : ren_ok (fun n => xi (S n)) Gamma Delta).
     { intros n B Hn; rewrite <- ty_ren_comp; exact (Hxi _ _ (in_there _ _ _ _ Hn)). }
-    pose proof (IH HG' PG' Delta _ HD Hxi') as Hg.
-    pose proof (glued_wf_ty_of _ _ _ HA PA _ _ _ _ Hg) as GT.
+    pose proof (IH HG' Delta _ HD Hxi') as Hg.
+    pose proof (glued_wf_ty_of _ _ _ HA _ _ _ _ Hg) as GT.
     split; [apply Instances.sat_nil | split; [exact HD | split; [apply env_erel |]]].
     intros n B Hn; inversion Hn as [? ? | ? ? B' ? Hn']; subst;
       rewrite shape_of_ren, ty_dsubst_id, ty_subst_ren; rewrite ty_dsubst_id in GT.
@@ -71,36 +73,43 @@ Proof.
     + pose proof (proj2 (proj2 (proj2 Hg)) _ _ Hn') as G; rewrite ty_dsubst_id in G; exact G.
 Qed.
 
-Lemma glued_env_id Gamma : wf_ctx [] Gamma -> plain_ctx Gamma ->
+Lemma glued_env_id Gamma : wf_ctx [] Gamma ->
   glued_env [] Gamma Gamma var (env Gamma (fun n => n)) dvar.
-Proof. intros HG PG; exact (glued_env_env _ HG PG _ _ HG (ren_ok_id _)). Qed.
+Proof. intros HG; exact (glued_env_env _ HG _ _ HG (ren_ok_id _)). Qed.
 
 (** * Soundness *)
 
-(** A plain term is related to its normal form. *)
+(** A term is related to its normal form. *)
 Theorem norm_sound Gamma t A n v :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> has_ty [] Gamma t A ->
-  norm n Gamma A t = Some v -> nf_of Gamma A t v.
+  has_ty [] Gamma t A -> norm n Gamma A t = Some v -> nf_of Gamma A t v.
 Proof.
-  intros PG PA Pt H E; pose proof (glued_env_id _ (has_ty_wf_ctx _ _ _ _ H) PG) as Hg.
-  pose proof (glued_has_ty_of _ _ _ _ H Pt _ _ _ _ Hg n) as G.
-  pose proof (glued_wf_ty_of _ _ _ (has_ty_wf_ty _ _ _ _ H) PA _ _ _ _ Hg) as GT.
+  intros H E; pose proof (glued_env_id _ (has_ty_wf_ctx _ _ _ _ H)) as Hg.
+  pose proof (glued_has_ty_of _ _ _ _ H _ _ _ _ Hg n) as G.
+  pose proof (glued_wf_ty_of _ _ _ (has_ty_wf_ty _ _ _ _ H) _ _ _ _ Hg) as GT.
   rewrite ty_dsubst_id, ty_subst_id in G, GT; rewrite tm_dsubst_id, tm_subst_id in G.
   refine (glued_reify _ _ _ _ _ _ _ _ n v eq_refl GT G _ E).
   exact (proj1 (eval_vrel n) t _ _ dvar dvar (env_erel _ _) (seq_refl _)).
 Qed.
 
+(** A type is related to its normal type. *)
+Theorem normty_sound Gamma A n A' :
+  wf_ty [] Gamma A -> normty n Gamma A = Some A' -> nfty_of Gamma A A'.
+Proof.
+  intros H E; pose proof (glued_env_id _ (wf_ty_wf_ctx _ _ _ H)) as Hg.
+  pose proof (glued_wf_ty_of _ _ _ H _ _ _ _ Hg) as GT.
+  rewrite ty_dsubst_id, ty_subst_id in GT.
+  exact (glued_reify_ty _ _ _ _ _ _ _ _ eq_refl GT E).
+Qed.
+
 (** * Equality by normal forms *)
 
 Theorem tm_eq_norm Gamma t u A :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   has_ty [] Gamma t A -> has_ty [] Gamma u A ->
   tm_eq [] Gamma t u A <->
   exists v, (exists n, norm n Gamma A t = Some v) /\ (exists n, norm n Gamma A u = Some v).
 Proof.
-  intros PG PA Pt Pu Ht Hu; split; [apply nbe_complete |]; intros (v & (n & En) & (m & Em)).
-  exact (nf_of_unique _ _ _ _ _ (norm_sound _ _ _ _ _ PG PA Pt Ht En)
-           (norm_sound _ _ _ _ _ PG PA Pu Hu Em)).
+  intros Ht Hu; split; [apply nbe_complete |]; intros (v & (n & En) & (m & Em)).
+  exact (nf_of_unique _ _ _ _ _ (norm_sound _ _ _ _ _ Ht En) (norm_sound _ _ _ _ _ Hu Em)).
 Qed.
 
 (** * Normal forms found by search *)
@@ -121,8 +130,8 @@ Proof.
   intros PG PA Pt Pu Ht Hu.
   destruct (norm_found _ _ _ Ht) as [v Ev], (norm_found _ _ _ Hu) as [w Ew].
   destruct (tm_dec v w) as [<- | Hne]; [left | right].
-  - apply (tm_eq_norm _ _ _ _ PG PA Pt Pu Ht Hu); exists v; exact (conj Ev Ew).
-  - intros H; apply (tm_eq_norm _ _ _ _ PG PA Pt Pu Ht Hu) in H.
+  - apply (tm_eq_norm _ _ _ _ Ht Hu); exists v; exact (conj Ev Ew).
+  - intros H; apply (tm_eq_norm _ _ _ _ Ht Hu) in H.
     destruct H as (x & (n & En) & (m & Em)), Ev as (n' & Ev), Ew as (m' & Ew); apply Hne.
     rewrite (norm_fuel_irrel _ _ _ _ _ _ _ Ev En), (norm_fuel_irrel _ _ _ _ _ _ _ Ew Em).
     reflexivity.
@@ -156,7 +165,6 @@ Proof.
   assert (H : has_ty [] [] (app (lam (var 0)) ttrue) TBool).
   { refine (T_app _ _ TBool TBool _ _ _ (T_true _ _ (C_nil _))).
     exact (T_lam _ _ _ _ _ (W_bool _ _ (C_nil _)) (T_var _ _ _ _ HG (in_here [] TBool))). }
-  apply tm_eq_norm; [constructor | exact I | cbn; auto | exact I | exact H
-    | exact (T_true _ _ (C_nil _)) |].
+  apply tm_eq_norm; [exact H | exact (T_true _ _ (C_nil _)) |].
   exists ttrue; split; exists 10; reflexivity.
 Qed.

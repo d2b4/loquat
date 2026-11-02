@@ -1,5 +1,5 @@
 (** The rule of [if] in the semantic judgments of C2's gluing relation
-    (GluingSemantic.v), for a motive free of Glue types (Plain.v). The
+    (GluingSemantic.v), at every motive, Glue types included. The
     scrutinee's value read at the identity stage is out of fuel or a
     normal form the scrutinee is related to (Gluing.v); at [true] or
     [false] the [if] is glued to the branch's value, by its computation
@@ -7,14 +7,14 @@
     reflection of the [if] of its readbacks, which the [if] is related
     to by the reification of the motive (GluingReifyTy.v) and of the
     branches (GluingReflection.v). Part (d6c5b) of C2's Dec
-    (docs/plans/c2-dec.md).
+    (docs/plans/c2-dec.md); at every motive since part (l4b) of
+    docs/plans/c2-plainness.md.
 
     Source: Written here, following C1c's GluingIf.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.4
     (Definition 7.5, the semantic judgments, p. 36), with C1c's
-    departures. Departures from C1c: the motive is free of Glue types,
-    since readback loses a Glue type's parts (Plain.v); the neutral
+    departures. Departures from C1c: the neutral
     [if] is related to its normal form by [no_if] rather than equal to
     a typed one; and a normal form at [bool] is inverted by [nf_of_inv]
     (NfOfInv.v) to a constant the scrutinee equals or a neutral it is
@@ -24,7 +24,7 @@
     Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.GluingReflection,
     CartesianGlue.GluingReifyTy, CartesianGlue.EvalStageExt,
     CartesianGlue.IfReadings, CartesianGlue.Functionality,
-    CartesianGlue.Injectivity, CartesianGlue.NfOfInv, CartesianGlue.Plain,
+    CartesianGlue.Injectivity, CartesianGlue.NfOfInv,
     Stdlib.
 
     License: MIT. *)
@@ -32,7 +32,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export GluingSemantic GluingReflection GluingReifyTy.
 From Loquat.CartesianGlue Require Import EvalStageExt IfReadings Functionality Injectivity
-  NfOfInv Plain.
+  NfOfInv.
 Import ListNotations.
 
 (** Close a goal that an instance of a type has the type's skeleton. *)
@@ -102,7 +102,6 @@ Qed.
 (** * The rule of [if] *)
 
 Lemma glued_T_if phi Gamma C u v1 v2 :
-  gfree C ->
   wf_ty phi (TBool :: Gamma) C -> has_ty phi Gamma u TBool ->
   has_ty phi Gamma v1 (ty_subst1 ttrue C) -> has_ty phi Gamma v2 (ty_subst1 tfalse C) ->
   glued_wf_ty phi (TBool :: Gamma) C -> glued_has_ty phi Gamma u TBool ->
@@ -110,7 +109,7 @@ Lemma glued_T_if phi Gamma C u v1 v2 :
   glued_has_ty phi Gamma v2 (ty_subst1 tfalse C) ->
   glued_has_ty phi Gamma (tif C u v1 v2) (ty_subst1 u C).
 Proof.
-  intros Hfree HC Hu Hv1 Hv2 GC Gu G1 G2.
+  intros HC Hu Hv1 Hv2 GC Gu G1 G2.
   pose proof (T_if _ _ _ _ _ _ HC Hu Hv1 Hv2) as Hif0.
   apply glued_has_ty_intro; intros Delta tau rho delta Hg [| n];
     [exact (glued_at_bot _ _ _ _ _ _ _ _ _ Hg Hif0) |].
@@ -196,9 +195,8 @@ Proof.
       [| apply rglued_bot; [symmetry; apply Hs | exact Hif]].
     destruct (readback m C (econs vfalse rho) delta _) as [n2 |] eqn:E2;
       [| apply rglued_bot; [symmetry; apply Hs | exact Hif]].
-    assert (Hfree' : gfree C0) by (unfold C0; now rewrite gfree_subst, gfree_dsubst).
     assert (Hs0 : shape_skel (shape_of C) = shape_skel (shape_of C0)) by (unfold C0; skel).
-    pose proof (glued_reify_ty _ _ _ _ _ _ _ _ Hfree' Hs0 GM EC) as HCn.
+    pose proof (glued_reify_ty _ _ _ _ _ _ _ _ Hs0 GM EC) as HCn.
     pose proof (glued_reify _ _ _ _ _ _ _ _ _ _ (Hs _) GT1 G1' Hw1r E1) as N1.
     pose proof (glued_reify _ _ _ _ _ _ _ _ _ _ (Hs _) GT2 G2' Hw2r E2) as N2.
     pose proof (nf_of_bool_ne _ _ _ Hnc (proj1 Hk) (proj2 Hk)) as Hne.
@@ -213,7 +211,7 @@ Example glued_if_true n :
   glued SBool [] TBool (tif TBool ttrue tfalse ttrue)
     (eval n (tif TBool ttrue tfalse ttrue) (fun _ => vtrue) dvar).
 Proof.
-  refine (glued_T_if [] [] TBool ttrue tfalse ttrue I _ _ _ _ (glued_W_bool _ _)
+  refine (glued_T_if [] [] TBool ttrue tfalse ttrue _ _ _ _ (glued_W_bool _ _)
     (glued_T_true _ _) (glued_T_false _ _) (glued_T_true _ _) [] var _ _ glued_env_nil n);
     repeat constructor.
 Qed.
