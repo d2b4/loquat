@@ -20,22 +20,72 @@
     component, a path type in [B], is no smaller than the Glue type
     over [B], so [com] in it is taken from [com] at its components
     (OpenKanSigma.v's [kan_comp_sigma_parts]) rather than from [com] at
-    smaller types.
+    smaller types. The proofs are LibCubical.OpenFiber's and
+    LibCubical.OpenContr's, taken at C1a's and this row's syntax,
+    judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
     Dependencies: CartesianGlue.OpenIntro, CartesianGlue.OpenKanPi,
     CartesianGlue.OpenGlueRules, CartesianGlue.FiberTyping,
     CartesianGlue.ComGlueLaws, CartesianGlue.Injectivity,
     CartesianGlue.Functionality,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, LibCubical.OpenFiber, LibCubical.OpenContr,
+    Stdlib.
 
     License: MIT. *)
 
-From Stdlib Require Import List Lia.
+From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianGlue Require Export OpenIntro OpenKanPi OpenGlueRules FiberTyping.
 From Loquat.CartesianGlue Require Import ComGlueLaws Injectivity Functionality.
+From Loquat.LibCubical Require OpenFiber OpenContr.
 Import ListNotations.
+
+(** The theorems below are proved by LibCubical.OpenFiber's and
+    LibCubical.OpenContr's, taken at C1a's and this row's syntax,
+    judgments, computability, definitions and rules: [gen x] applies
+    the first library's [x] to them, and [genc x] the second's. The
+    second components of [ty_dsubst_hfiber] and [ty_ren_hfiber] give
+    the laws of the fiber's path type. *)
+
+Local Notation gen x := (x dim cof dvar d0 d1 dsubst dscons dshift csubst entails
+  ty tm TPi TSigma TPath TGlue var app pair plam unglue equiv equiv_fun hfiber glue_to_fiber
+  ty_dsubst tm_dsubst ty_ren tm_ren ty_subst1 ty_dsubst1 ty_dshift tm_dshift ty_size
+  wf_ctx wf_ty has_ty ty_eq tm_eq ren_ok ocompty ocomp ocompfam kan_comp
+  (fun _ _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ => eq_refl) (fun _ => eq_refl)
+  (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+  (fun _ _ _ => eq_refl)
+  csubst_id dctx_id ty_dsubst_id tm_dsubst_id ty_dsubst_ren ty_ren_up_shift ty_subst1_shift
+  ty_dsubst1_shift ty_dsubst_dscons_dshift tm_dsubst_dscons_dshift hfiber_path_ty
+  (fun sigma B F v =>
+     f_equal (fun X => match X with TSigma _ P => P | _ => X end) (ty_dsubst_hfiber sigma B B F v))
+  (fun xi B F v =>
+     f_equal (fun X => match X with TSigma _ P => P | _ => X end) (ty_ren_hfiber xi B B F v))
+  ty_size_pos ty_size_dsubst ty_size_ren
+  (fun Gamma => W_path [] Gamma) (fun Gamma A H => proj1 (proj2 judg_dsubst) _ _ _ H dshift)
+  (hfiber_wf []) (wf_sigma_inv []) (ty_eq_subst1_arg []) (wf_glue_inv [])
+  (glue_to_fiber_parts [])
+  ocompty_wf ocomp_typed ocompty_path ocompty_sigma ocompty_glue ocompty_dsubst ocomp_dsubst
+  ocompty_ren ocomp_ren ocomp_app_here ocomp_pair ocomp_plam
+  (fun _ _ _ _ H => proj1 (ocomp_proj _ _ _ _ H)) ocomp_glue_face ocomp_unglue_any
+  kan_comp_sigma_parts).
+
+Local Notation genc x := (x dim cof dvar d0 d1 dsubst dscons dshift cor csubst cshift entails
+  ty tm TPi TSigma TPath var app fst snd papp com tsplit contractible hfiber equiv equiv_fun
+  contr_extend ty_dsubst tm_dsubst ty_ren ty_subst up scons ty_subst1 ty_dsubst1 ty_dshift
+  tm_dshift dshift_ctx wf_ctx wf_ty has_ty tm_eq kan_ok ocompty ocomp ocomp_on kan_comp
+  (fun _ => eq_refl) (fun _ _ => eq_refl) (fun _ => eq_refl) (fun _ _ _ _ => eq_refl)
+  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ => eq_refl) (fun _ _ _ => eq_refl)
+  (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ _ => eq_refl)
+  (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
+  (fun _ => eq_refl)
+  csubst_comp entails_nil_or dctx_id dctx_comp dctx_dshift ty_dsubst_id tm_dsubst_id
+  ty_dsubst_comp tm_dsubst_comp ty_subst1_shift ty_dsubst1_shift ty_dsubst_dscons_dshift
+  ty_dsubst_contractible contr_path_ty equiv_contr_ty
+  E_sym E_split_l E_split_r has_ty_cof_cut (proj1 (proj2 (proj2 judg_dsubst))) wf_ctx_dsubst
+  kan_ok_contr_extend
+  ocompty_wf ocomp_typed ocompty_dsubst ocomp_dsubst ocomp_tm_eq ocomp_proj ocomp_app_here
+  ocomp_path).
 
 (** * Systems *)
 
@@ -45,18 +95,7 @@ Lemma ocomp_on_split Gamma A a t b u :
   ocompty Gamma A -> has_ty [cor a b] Gamma (tsplit a t b u) A ->
   ocomp_on a Gamma A t -> ocomp_on b Gamma A u ->
   ocomp_on (cor a b) Gamma A (tsplit a t b u).
-Proof.
-  intros HA Hs Ht Hu theta Hth.
-  pose proof (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ Hs theta) as Hs'.
-  cbn [map] in Hs'; apply (has_ty_cof_cut _ _ _ _ _ Hth) in Hs'.
-  pose proof (ocompty_dsubst theta _ _ HA) as HAt.
-  cbn [csubst tm_dsubst] in Hth, Hs' |- *.
-  destruct (entails_nil_or _ _ Hth) as [Ha | Hb].
-  - eapply ocomp_tm_eq; [exact HAt | exact (Ht theta Ha) | | exact Hs'].
-    apply E_sym, E_split_l; [exact Hs' | exact Ha].
-  - eapply ocomp_tm_eq; [exact HAt | exact (Hu theta Hb) | | exact Hs'].
-    apply E_sym, E_split_r; [exact Hs' | exact Hb].
-Qed.
+Proof. apply (genc LibCubical.OpenContr.ocomp_on_split). Qed.
 
 (** * The fiber type *)
 
@@ -64,15 +103,7 @@ Qed.
 Lemma ocompty_fiber_path Delta T B F a v :
   ocompty Delta B -> ocomp Delta (TPi T (ty_ren S B)) F -> ocomp Delta T a ->
   ocomp Delta B v -> ocompty Delta (TPath (ty_dshift B) (app F a) v).
-Proof.
-  intros HB HF Ha Hv; destruct (ocompty_wf _ _ HB) as [HD HwB].
-  pose proof (ocomp_app_here _ _ _ _ _ HD HF Ha) as HFa; rewrite ty_subst1_shift in HFa.
-  apply ocompty_path; split; [exact HD | split; [| split]].
-  - apply W_path; [exact (proj1 (proj2 judg_dsubst) _ _ _ HwB dshift) | |];
-      rewrite ty_dsubst1_shift; [exact (ocomp_typed _ _ _ HFa) | exact (ocomp_typed _ _ _ Hv)].
-  - intros rho r; rewrite ty_dsubst_dscons_dshift; exact (ocompty_dsubst rho _ _ HB).
-  - rewrite !ty_dsubst1_shift; split; assumption.
-Qed.
+Proof. apply (gen LibCubical.OpenFiber.ocompty_fiber_path). Qed.
 
 (** The family of the fiber at the stage itself. *)
 Lemma hfiber_fam_here Delta T B F v :
@@ -86,54 +117,21 @@ Lemma hfiber_fam_here Delta T B F v :
      ty_eq [] Delta
        (ty_subst1 a (TPath (ty_dshift (ty_ren S B)) (app (tm_ren S F) (var 0)) (tm_ren S v)))
        (ty_subst1 a' (TPath (ty_dshift (ty_ren S B)) (app (tm_ren S F) (var 0)) (tm_ren S v)))).
-Proof.
-  intros HT HB HF Hv; destruct (ocompty_wf _ _ HT) as [HD HwT].
-  pose proof (hfiber_wf [] Delta T B F v HwT (proj2 (ocompty_wf _ _ HB))
-    (ocomp_typed _ _ _ HF) (ocomp_typed _ _ _ Hv)) as Hw.
-  apply wf_sigma_inv in Hw as [_ HP].
-  split; [exact HT | split].
-  - intros a Ha; rewrite hfiber_path_ty; exact (ocompty_fiber_path _ _ _ _ _ _ HB HF Ha Hv).
-  - intros a a' Ha _ Haa; exact (ty_eq_subst1_arg _ _ _ _ _ _ HD HP (ocomp_typed _ _ _ Ha) Haa).
-Qed.
+Proof. apply (gen LibCubical.OpenFiber.hfiber_fam_here). Qed.
 
 (** The fiber of a computable function over a computable element is a
     computable type. *)
 Theorem ocompty_hfiber Delta T B F v :
   ocompty Delta T -> ocompty Delta B -> ocomp Delta (TPi T (ty_ren S B)) F ->
   ocomp Delta B v -> ocompty Delta (hfiber T B F v).
-Proof.
-  intros HT HB HF Hv; destruct (ocompty_wf _ _ HT) as [HD HwT].
-  pose proof (hfiber_wf [] Delta T B F v HwT (proj2 (ocompty_wf _ _ HB))
-    (ocomp_typed _ _ _ HF) (ocomp_typed _ _ _ Hv)) as Hw.
-  apply ocompty_sigma; split; [exact HD | split; [exact Hw |]].
-  intros rho xi Delta' Hxi HD'.
-  pose proof (f_equal (ty_ren xi) (ty_dsubst_hfiber rho T B F v)) as E.
-  rewrite ty_ren_hfiber in E; unfold hfiber in E; injection E as E E1 E2.
-  set (B' := ty_ren xi (ty_dsubst rho B)) in *; set (F' := tm_ren xi (tm_dsubst rho F)) in *;
-    set (v' := tm_ren xi (tm_dsubst rho v)) in *.
-  assert (EP : ty_ren (up_ren xi) (ty_dsubst rho
-      (TPath (ty_dshift (ty_ren S B)) (app (tm_ren S F) (var 0)) (tm_ren S v)))
-    = TPath (ty_dshift (ty_ren S B')) (app (tm_ren S F') (var 0)) (tm_ren S v'))
-    by (cbn [ty_ren ty_dsubst tm_ren tm_dsubst]; now rewrite E, E1, E2).
-  rewrite EP.
-  pose proof (ocomp_ren _ _ _ _ _ Hxi HD' (ocomp_dsubst rho _ _ _ HF)) as HF'.
-  cbn [ty_dsubst ty_ren] in HF'; rewrite ty_dsubst_ren, ty_ren_up_shift in HF'.
-  exact (hfiber_fam_here _ _ _ _ _ (ocompty_ren _ _ _ _ Hxi HD' (ocompty_dsubst rho _ _ HT))
-    (ocompty_ren _ _ _ _ Hxi HD' (ocompty_dsubst rho _ _ HB)) HF'
-    (ocomp_ren _ _ _ _ _ Hxi HD' (ocomp_dsubst rho _ _ _ Hv))).
-Qed.
+Proof. apply (gen LibCubical.OpenFiber.ocompty_hfiber). Qed.
 
 (** [com] in the fiber, constant along the line, from [com] at the
     types no larger than its components. *)
 Theorem kan_comp_hfiber T B F v :
   (forall C, ty_size C <= ty_size T + ty_size B -> kan_comp C) ->
   kan_comp (ty_dshift (hfiber T B F v)).
-Proof.
-  intros IH; unfold ty_dshift; rewrite ty_dsubst_hfiber; unfold hfiber.
-  pose proof (ty_size_pos T).
-  apply kan_comp_sigma_parts; intros C HC; apply IH; unfold ty_dshift in HC;
-    cbn [ty_size] in HC; rewrite ?ty_size_dsubst, ?ty_size_ren, ?ty_size_dsubst in HC; lia.
-Qed.
+Proof. apply (gen LibCubical.OpenFiber.kan_comp_hfiber). Qed.
 
 (** * Contractions *)
 
@@ -142,27 +140,14 @@ Qed.
 Lemma ocomp_contr_path Delta A c x :
   wf_ctx [] Delta -> ocomp Delta (contractible A) c -> ocomp Delta A x ->
   ocomp Delta (TPath (ty_dshift A) (fst c) x) (app (snd c) x).
-Proof.
-  intros HD Hc Hx; unfold contractible in Hc; destruct (ocomp_proj _ _ _ _ Hc) as [_ Hs].
-  unfold ty_subst1 at 1 in Hs; cbn [ty_subst] in Hs; rewrite ty_subst_ren, ty_subst_id in Hs.
-  rewrite <- contr_path_ty; exact (ocomp_app_here _ _ _ _ _ HD Hs Hx).
-Qed.
+Proof. apply (genc LibCubical.OpenContr.ocomp_contr_path). Qed.
 
 (** The second component of a computable equivalence at a computable
     element contracts the fiber over it. *)
 Lemma ocomp_equiv_contr Delta T B f v :
   wf_ctx [] Delta -> ocomp Delta (equiv T B) f -> ocomp Delta B v ->
   ocomp Delta (contractible (hfiber T B (equiv_fun f) v)) (app (snd f) v).
-Proof.
-  intros HD Hf Hv; unfold equiv in Hf; destruct (ocomp_proj _ _ _ _ Hf) as [_ Hs].
-  unfold ty_subst1 at 1 in Hs; cbn [ty_subst] in Hs.
-  rewrite ty_subst_ren, ty_subst_id, ty_subst_contractible, ty_subst_hfiber in Hs.
-  pose proof (ocomp_app_here _ _ _ _ _ HD Hs Hv) as H.
-  unfold ty_subst1 in H; rewrite ty_subst_contractible, ty_subst_hfiber in H.
-  cbn [tm_subst] in H.
-  rewrite !ty_subst_comp, !ty_subst_ren in H; cbn in H.
-  rewrite tm_subst_ren, tm_subst_id in H; rewrite !ty_subst_id in H; exact H.
-Qed.
+Proof. apply (genc LibCubical.OpenContr.ocomp_equiv_contr). Qed.
 
 (** [contr_extend] is a [com] in the constant line of [A], whose tube
     is computable where [b] holds, by the contraction's paths, and
@@ -170,23 +155,7 @@ Qed.
 Theorem ocomp_contr_extend Gamma A c b x :
   kan_comp (ty_dshift A) -> ocompty Gamma A -> ocomp Gamma (contractible A) c ->
   has_ty [b] Gamma x A -> ocomp_on b Gamma A x -> ocomp Gamma A (contr_extend A c b x).
-Proof.
-  intros HK HA Hc Hx Hon; destruct (ocompty_wf _ _ HA) as [HG Hw].
-  pose proof (kan_ok_contr_extend _ _ _ _ _ _ Hw (ocomp_typed _ _ _ Hc) Hx) as Hk.
-  unfold contr_extend, hcom.
-  pose proof (HK Gamma d0 d1 b _ _ HG Hk) as H; rewrite !ty_dsubst1_shift in H; apply H; clear H.
-  - exact (ocompty_dsubst dshift _ _ HA).
-  - intros theta Hth; set (nu := fun n => dsubst theta (dshift n)).
-    unfold cshift in Hth; rewrite csubst_comp in Hth; fold nu in Hth.
-    rewrite <- dctx_dshift, dctx_comp; unfold ty_dshift; rewrite ty_dsubst_comp; fold nu.
-    cbn [tm_dsubst]; unfold tm_dshift; rewrite tm_dsubst_comp; fold nu.
-    pose proof (wf_ctx_dsubst nu _ HG) as HGn.
-    pose proof (ocomp_dsubst nu _ _ _ Hc) as Hcn; rewrite ty_dsubst_contractible in Hcn.
-    pose proof (ocomp_contr_path _ _ _ _ HGn Hcn (Hon nu Hth)) as Hp.
-    apply ocomp_path in Hp as [_ Hp]; specialize (Hp dvar (dsubst theta (dvar 0))).
-    rewrite dctx_id, tm_dsubst_id, ty_dsubst_dscons_dshift, ty_dsubst_id in Hp; exact Hp.
-  - unfold contractible in Hc; exact (proj1 (ocomp_proj _ _ _ _ Hc)).
-Qed.
+Proof. apply (genc LibCubical.OpenContr.ocomp_contr_extend). Qed.
 
 (** * The fiber of an element of a Glue type *)
 
@@ -196,22 +165,4 @@ Theorem ocomp_glue_to_fiber Gamma a T f B g v :
   ocompty Gamma (TGlue a T f B) -> entails [] a -> ocomp Gamma (TGlue a T f B) g ->
   ocomp Gamma B v -> tm_eq [] Gamma (unglue a f g) v B ->
   ocomp Gamma (hfiber T B (equiv_fun f) v) (glue_to_fiber a f g).
-Proof.
-  intros HA Ha Hg Hv Ev.
-  destruct (proj1 (ocompty_glue _ _ _ _ _) HA) as (HG & Hw & HB & HT).
-  pose proof (HB dvar) as HB0; specialize (HT dvar).
-  rewrite dctx_id, ty_dsubst_id in HB0; rewrite dctx_id, csubst_id, !ty_dsubst_id, tm_dsubst_id in HT.
-  destruct (HT Ha) as [HTc Hfc].
-  assert (Hfun : ocomp Gamma (TPi T (ty_ren S B)) (equiv_fun f))
-    by (unfold equiv in Hfc; exact (proj1 (ocomp_proj _ _ _ _ Hfc))).
-  destruct (glue_to_fiber_parts [] Gamma a T f B g v Hw Ha (ocomp_typed _ _ _ Hg)
-    (ocomp_typed _ _ _ Hv) Ev) as (_ & _ & _ & Hp).
-  destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (_ & _ & Hf).
-  unfold glue_to_fiber; apply ocomp_pair;
-    [exact (ocompty_hfiber _ _ _ _ _ HTc HB0 Hfun Hv) | exact (ocomp_glue_face _ _ _ _ _ _ Hg Ha) |].
-  rewrite hfiber_path_ty.
-  apply (ocomp_plam _ _ _ _ _ HG Hp); intros rho r.
-  rewrite ty_dsubst_dscons_dshift; unfold tm_dshift; rewrite tm_dsubst_dscons_dshift.
-  split; [exact (HB rho) |].
-  exact (ocomp_dsubst rho _ _ _ (ocomp_unglue_any _ _ _ _ _ _ HA Hg Hf)).
-Qed.
+Proof. apply (gen LibCubical.OpenFiber.ocomp_glue_to_fiber). Qed.

@@ -323,3 +323,19 @@ batch that lands its last part.
   cofibration, which nothing else used, are the library's local
   lemmas. Each row keeps its example. `OpenFiber.v` and
   `OpenWeakGlue.v` are left.
+- 2026-11-02: (s4m) landed with `LibCubical/OpenFiber.v` (the fiber
+  type, `com` in it and `glue_to_fiber`) and `LibCubical/OpenContr.v`
+  (systems, contractions, an equivalence's contraction and
+  `contr_extend`), split by subject from the rows' `OpenFiber.v`, by
+  the technique of (s4a), over C2 and C3, their sections over C1a's
+  dimensions and cofibrations and the row's judgments and
+  computability, with the row's definitions of the fiber, of
+  contractions, equivalences, `glue_to_fiber`, `contr_extend`,
+  `ocompfam`, `ocomp_on` and `kan_comp`, and its computations of
+  substitution through Σ, Π and path types, `tsplit`, application and
+  the second projection, given by their equations. The laws of the
+  fiber's path type under dimension substitution and renaming are the
+  second components of the row's `ty_dsubst_hfiber` and
+  `ty_ren_hfiber`, and the judgments at the empty cofibration context
+  the rows' rules taken there. Each row file is about 50 lines
+  shorter. `OpenWeakGlue.v` is left.

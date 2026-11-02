@@ -63,7 +63,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1c's `OpenKanPi.v`, without its `ocomp_com`; the proofs of its lemmas are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenGlueRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.16 (3) and (5) (pp. 21–22); the proofs of its theorems are `LibCubical/OpenGlueRules.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, Cases Si-C (p. 7) and Pa-C (p. 8); C1c's `OpenIntro.v`, unchanged; the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenFiber.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, Cases Si-C and Pa-C (pp. 7–8) |
+| `CartesianGlue/OpenFiber.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, Cases Si-C and Pa-C (pp. 7–8); the proofs of its lemmas are `LibCubical/OpenFiber.v`'s and `LibCubical/OpenContr.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenWeakGlue.v` | written | Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 |
 | `CartesianGlue/OpenKanGlue.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3; C1c's `ocomp_com` (`OpenKanPi.v`) |
 | `CartesianGlue/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `Restriction.v`, with equality from instances in any context, and C1c's `OpenSubst.v` (judgments at an instance) |
