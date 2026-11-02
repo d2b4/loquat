@@ -2,10 +2,9 @@
     terms without cofibration hypotheses read back, at some fuel, to one
     normal form, and so do judgmentally equal types; so a typed term,
     and a valid type, normalize at some fuel. The readback is the one of
-    Evaluation.v, with placeholders for a Glue type's partial type and
-    equivalence and for a neutral [unglue]'s equivalence, so these
-    normal forms agree only up to those parts; they are left to the
-    decision of equality. Each follows from the fundamental lemma
+    Evaluation.v, with a placeholder for a neutral [unglue]'s
+    equivalence, so these normal forms agree only up to it; it is left
+    to the decision of equality. Each follows from the fundamental lemma
     (NbeFundamental.v) at the identity substitution of dimensions and
     the environment of reflected variables (NbeSemJudg.v's
     [csem_complete] and [csem_complete_ty]).

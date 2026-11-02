@@ -18,9 +18,10 @@
     Injectivity.v's inversion, with Inversion.v's [pi_inj] and
     [sigma_inj] for the families under the binder. Departure from C1c: C1c decides the
     equality of types by comparing their normal forms; in C2 readback
-    leaves placeholders in a Glue type's parts (backlog, 2026-10-23),
-    so types are compared by inversion instead, and only terms by
-    their normal forms.
+    left placeholders in a Glue type's parts (backlog, 2026-10-23)
+    until part (l2) of docs/plans/c2-plainness.md (2026-11-01), so
+    types are compared by inversion instead, and only terms by their
+    normal forms; part (l6) of that plan compares types by them.
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.FaceDecision, CartesianGlue.Plain,

@@ -21,7 +21,9 @@
     Departures from C1c: the terms, their type and their context are
     plain, as the glued fundamental lemma asks (GluingFundamental.v);
     soundness gives the normal-form relation, not an equation, since
-    readback writes placeholders in a Glue type's parts; and types are
+    readback writes the parts of Glue types and of [glue] by the faces
+    of their cofibration, which C2's syntax has no systems to write,
+    and a placeholder for a neutral [unglue]'s equivalence; and types are
     not compared by their normal forms (TypeDecision.v).
 
     System: CartesianGlue. Layer: algorithms.

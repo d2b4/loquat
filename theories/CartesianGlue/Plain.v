@@ -1,12 +1,13 @@
 (** Plain terms of C2: those all of whose [if] motives are free of Glue
     types in their type structure, and plain types and contexts, whose
     terms are plain. Part (d6a) of C2's Dec (backlog, 2026-10-23):
-    readback writes a Glue type off its cofibration with placeholders
+    until part (l2) of docs/plans/c2-plainness.md (2026-11-01),
+    readback wrote a Glue type off its cofibration with placeholders
     for its partial type and equivalence, so an [if] whose motive has
-    such a type is read back without them, and two terms whose motives
+    such a type was read back without them, and two terms whose motives
     differ only there read back alike although no rule makes them
     equal; the decision of term equality is stated for plain terms,
-    types and contexts. Kan composition, the only computation that
+    types and contexts, until that plan lifts the hypothesis. Kan composition, the only computation that
     writes new syntax (Syntax.v's [com_pi] and the others), writes no
     [if], so plain terms evaluate to plain neutrals. Plainness is
     closed under renaming, substitution of dimensions and substitution
@@ -19,13 +20,13 @@
     [C'(y) = Glue [i = 0 |-> Bool, (fun z => z, if (x true) p p)] Bool],
     [b = glue [i = 0 |-> true] true], [t = if_C (x true) b b] and
     [u = if_C' (x true) b b]. Both have type [C(x true)], and
-    [unglue t] and [unglue u] read back alike, the motives read as
+    [unglue t] and [unglue u] read back alike, the motives then read as
     [TGlue (ccanon (i = 0)) TBool abort TBool], but [E_if] asks for
     [C = C'], which [glue_eq_inv] refutes. Reading a motive's partial
-    type and equivalence at the faces would need [cteq] to relate the
-    equivalences as elements of their types, which its Glue clause does
-    not (it relates their functions only); strengthening that clause
-    can lift the hypothesis of plainness.
+    type and equivalence at the faces needs [cteq] to relate the
+    equivalences as elements of their types, which its Glue clause did
+    not (it related their functions only) until part (l1) of that plan
+    ([ceqv]); readback reads them so since part (l2).
 
     Source: Written here. No source treats the restriction: Sterling
     and Angiuli, Normalization for Cubical Type Theory, LICS 2021,

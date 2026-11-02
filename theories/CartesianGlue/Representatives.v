@@ -1,8 +1,9 @@
 (** Representatives of the readings of C2: the erasure of readback's
     placeholders, and the normal and neutral forms whose erasure a
-    reading may be, with the laws of their systems. Readback writes a
-    Glue type as [TGlue a TBool abort B] and a neutral [unglue]'s
-    equivalence as [abort] (Evaluation.v); [erase_ty] and [erase_tm]
+    reading may be, with the laws of their systems. Until part (l2) of
+    docs/plans/c2-plainness.md (2026-11-01), readback wrote a Glue type
+    as [TGlue a TBool abort B]; it still writes a neutral [unglue]'s
+    equivalence as [abort] (Evaluation.v). [erase_ty] and [erase_tm]
     write a type or term so, and a representative of a reading is a
     typed term whose erasure is the reading. A representative's [if]
     motives have no Glue type in their type structure, where erasure

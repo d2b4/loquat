@@ -766,18 +766,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Five headers of C2 still say that readback writes placeholders for a
-  Glue type's partial type and equivalence, which part (l2) of the plan
-  (`5e6970f`) replaced by the chain of `T`'s readbacks and the system
-  of the equivalence's at the faces of the cofibration
-  (`Evaluation.v`'s header): `NbeCompleteness.v` (its normal forms
-  "agree only up to those parts"), `Gluing.v`, `Plain.v` (two terms
-  whose motives differ only there "read back alike"), `Decision.v` and
-  `Representatives.v` ("Readback writes a Glue type as
-  `TGlue a TBool abort B`"); `Consistency.v` says the placeholders stand
-  for parts of Glue types and of `unglue`, where only `unglue`'s is
-  left. Fixing it makes the headers say what the files rest on, which
-  parts (l4) to (l6) read when they lift plainness. Nothing builds on
-  the wording. Fix: restate those sentences in the past tense or drop
-  them, keeping the neutral `unglue`'s placeholder, which stays; no
-  `.v` statement changes.
+None open.
