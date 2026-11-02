@@ -626,6 +626,15 @@ repository also goes into its standards.
   `destruct n`, not before, or it reads at `S n` where the goal reads
   at `n`.
 
+- 2026-11-01, in C3's Dec part (l4c2b4b1). After `set (r2 := dsubst
+  delta r') in *`, a later `cbn [ty_dsubst]` on a hypothesis built
+  from a lemma's statement prints `dsubst delta r'` again, so `rewrite
+  <- H` with `H` stated at `r2` finds no subterm; `exact H` still
+  works, by conversion. Close shape equations by `f_equal` and `exact`
+  (`GluingIcomFiberAt.v`). And `glued_fst_eval` does not unify with a
+  hypothesis at `shape_of (equiv T B)` and `equiv T B`: unfold `equiv`
+  and `cbn [shape_of]` in a copy of it first.
+
 ## C3's completeness model at the circle
 
 - 2026-10-24, in C3's Dec part (d4c3e3). Two evaluations that differ
