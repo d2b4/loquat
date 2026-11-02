@@ -19,12 +19,12 @@
     evaluates its scrutinee and branches with one fuel less than itself.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReify, CartesianCircle.IfReadings, Stdlib.
+    Dependencies: CartesianCircle.NbeReifyTy, CartesianCircle.IfReadings, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianCircle Require Export NbeReify.
+From Loquat.CartesianCircle Require Export NbeReifyTy.
 From Loquat.CartesianCircle Require Import IfReadings.
 
 (** * [if] at one fuel *)

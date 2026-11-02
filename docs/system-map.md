@@ -767,19 +767,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's `NbeReify.v` has 325 lines, over the line guideline: part (l2)
-  of `docs/plans/c3-plainness.md` (`3d5d87a`) grew it from 221 by the
-  Glue type's chain and system and their agreement, and it splits by
-  subject as C2's did (`9ccd5ec`, the fix of the review `76d53bd`),
-  `creify` and its corollaries apart from type readback (`crbty` to
-  `crbty_rel`). The plan's reason for not porting `9ccd5ec`, that
-  C3's file stays near its earlier length, no longer holds. Fixing it
-  keeps C3's files one-to-one with C2's before parts (l4a) to (l6b)
-  port more of C2's commits, which name `NbeReifyTy.v`. What builds on
-  it: the files that import `NbeReify` (`NbeNeIf.v`, `NbeSplit.v`,
-  `NbeSemJudg.v`, `NbeKanBool.v`, `NbeUnglueCross.v` and the circle's
-  `NbeNeS1ind.v`, `NbeS1indRule.v`, `NbeS1indBeta.v`). Fix: port
-  `9ccd5ec`, moving the "Type readback" section into new
-  `NbeReifyTyCases.v` and `NbeReifyTy.v` with headers and ledger rows,
-  the importers that use type readback exporting `NbeReifyTy`; no
-  statement changes; drop the plan's sentence on not porting it.
+None open.

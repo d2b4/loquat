@@ -393,10 +393,10 @@ identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLa
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  imports C2's Typing, SubstLaws and ContextLaws
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
-identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReify, NbeSubst, SubstLaws and EvalStageExt
+identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (133): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (134): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v  imports C3's Syntax
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v  imports C3's Equivalences
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v  imports C3's SubstLaws
@@ -441,7 +441,8 @@ identical theories/CartesianCircle/NbePerShiftGlue.v theories/CartesianGlue/NbeP
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianGlue/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
 identical theories/CartesianCircle/NbeNeUnglue.v theories/CartesianGlue/NbeNeUnglue.v  imports C3's NbeGlueGlue, NbeNePath, NbePerShiftGlue and NbePerGlue
 identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v  imports C3's Evaluation
-identical theories/CartesianCircle/NbeNeIf.v theories/CartesianGlue/NbeNeIf.v  imports C3's NbeReify and IfReadings
+identical theories/CartesianCircle/NbeReifyTyCases.v theories/CartesianGlue/NbeReifyTyCases.v  imports C3's NbeReify and Equivalences
+identical theories/CartesianCircle/NbeNeIf.v theories/CartesianGlue/NbeNeIf.v  imports C3's NbeReifyTy and IfReadings
 identical theories/CartesianCircle/NbeSubst.v theories/CartesianGlue/NbeSubst.v  imports C3's NbeSim, NbeCofinal, NbeCtx and more
 identical theories/CartesianCircle/NbeSemForm.v theories/CartesianGlue/NbeSemForm.v  imports C3's NbeSemJudg
 identical theories/CartesianCircle/NbeSemVar.v theories/CartesianGlue/NbeSemVar.v  imports C3's NbeSemForm and SubstLaws
@@ -453,7 +454,7 @@ identical theories/CartesianCircle/NbeSemPath.v theories/CartesianGlue/NbeSemPat
 identical theories/CartesianCircle/NbePlam.v theories/CartesianGlue/NbePlam.v  imports C3's NbeSemPath, SyntaxLaws, ContextLaws and more
 identical theories/CartesianCircle/NbeSemPathLam.v theories/CartesianGlue/NbeSemPathLam.v  imports C3's NbePlam, SubstLaws, ContextLaws and more
 identical theories/CartesianCircle/NbeSemIf.v theories/CartesianGlue/NbeSemIf.v  imports C3's NbeSemIfStage and SubstLaws
-identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue/NbeSplit.v  imports C3's NbeReify and NbeNeIf
+identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue/NbeSplit.v  imports C3's NbeReifyTy and NbeNeIf
 identical theories/CartesianCircle/NbeSemSplit.v theories/CartesianGlue/NbeSemSplit.v  imports C3's NbeSplit, NbeSemPathLam, NbeSemForm and more
 identical theories/CartesianCircle/NbeUnglueCross.v theories/CartesianGlue/NbeUnglueCross.v  imports C3's NbeReify and NbeSubst
 identical theories/CartesianCircle/NbeSemGlueTy.v theories/CartesianGlue/NbeSemGlueTy.v  imports C3's NbeUnglueCross, NbeSemMotive and ComGlueLaws
@@ -547,7 +548,7 @@ identical theories/CartesianCircle/OpenIntro.v theories/CartesianPiSigma/OpenInt
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianPiSigma/NbeBoolLaws.v  imports C3's NbeRegular
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianPiSigma/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
 identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v  imports C3's Evaluation
-identical theories/CartesianCircle/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C3's NbeReify and IfReadings
+identical theories/CartesianCircle/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C3's NbeReifyTy and IfReadings
 identical theories/CartesianCircle/NbeSubst.v theories/CartesianPiSigma/NbeSubst.v  imports C3's NbeSim, NbeCofinal, NbeCtx and more
 identical theories/CartesianCircle/NbeSemForm.v theories/CartesianPiSigma/NbeSemForm.v  imports C3's NbeSemJudg
 identical theories/CartesianCircle/NbeSemVar.v theories/CartesianPiSigma/NbeSemVar.v  imports C3's NbeSemForm and SubstLaws
@@ -556,7 +557,7 @@ identical theories/CartesianCircle/NbeSemSigma.v theories/CartesianPiSigma/NbeSe
 identical theories/CartesianCircle/NbePlam.v theories/CartesianPiSigma/NbePlam.v  imports C3's NbeSemPath, SyntaxLaws, ContextLaws and more
 identical theories/CartesianCircle/NbeSemPathLam.v theories/CartesianPiSigma/NbeSemPathLam.v  imports C3's NbePlam, SubstLaws, ContextLaws and more
 identical theories/CartesianCircle/NbeSemIf.v theories/CartesianPiSigma/NbeSemIf.v  imports C3's NbeSemIfStage and SubstLaws
-identical theories/CartesianCircle/NbeSplit.v theories/CartesianPiSigma/NbeSplit.v  imports C3's NbeReify and NbeNeIf
+identical theories/CartesianCircle/NbeSplit.v theories/CartesianPiSigma/NbeSplit.v  imports C3's NbeReifyTy and NbeNeIf
 identical theories/CartesianCircle/NbeSemSplit.v theories/CartesianPiSigma/NbeSemSplit.v  imports C3's NbeSplit, NbeSemPathLam, NbeSemForm and more
 identical theories/CartesianCircle/NbeComBool.v theories/CartesianPiSigma/NbeComBool.v  imports C3's NbeComRead and NbeCtx
 identical theories/CartesianCircle/NbeComRead.v theories/CartesianPiSigma/NbeComRead.v  imports C3's NbeComStage and NbeNeIf

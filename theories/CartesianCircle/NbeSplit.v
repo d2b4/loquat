@@ -16,14 +16,14 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianCircle.NbeReify,
+    CartesianInterval.Decision, CartesianCircle.NbeReifyTy,
     CartesianCircle.NbeNeIf, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianCircle Require Export NbeReify NbeNeIf.
+From Loquat.CartesianCircle Require Export NbeReifyTy NbeNeIf.
 Import ListNotations.
 
 (** * Readings of an evaluated split *)

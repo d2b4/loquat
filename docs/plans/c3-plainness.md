@@ -18,8 +18,8 @@ cofibration holds (`NbePer.v`'s `ceqv`), as C2's `ceaa20f`. Part
 cofibration (`Evaluation.v`'s `readback_ty`), equal type closures
 reading back alike, as C2's `5e6970f`, with the case of C3's own
 `EvalSubstOrder.v`; C2's later move of type readback out of
-`NbeReify.v` (`9ccd5ec`) is not ported, since C3's file stays near
-its earlier length.
+`NbeReify.v` (`9ccd5ec`) was ported after part (l3), as the fix of the review
+`10971d3`.
 Part (l3) relates types to normal Glue types that keep `T` as a
 chain at the faces and their equivalence as a system (`NfOf.v`'s
 `nt_glue`, `nftysys_of`), closed under renaming and conversion of the

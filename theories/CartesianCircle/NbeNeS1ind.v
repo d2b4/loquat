@@ -15,13 +15,13 @@
     is read back applied at a fresh dimension, as [vs1ind] reads it.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReify, CartesianCircle.S1indReadings,
+    Dependencies: CartesianCircle.NbeReifyTy, CartesianCircle.S1indReadings,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianCircle Require Export NbeReify.
+From Loquat.CartesianCircle Require Export NbeReifyTy.
 From Loquat.CartesianCircle Require Import S1indReadings.
 
 (** * [s1ind] at one fuel *)

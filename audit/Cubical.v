@@ -1025,10 +1025,10 @@ Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cglue_s1.
 Print Assumptions Loquat.CartesianCircle.NbeGlueS1.crb_s1.
 Print Assumptions Loquat.CartesianCircle.NbeGlueS1.cdef_s1.
 
-From Loquat.CartesianCircle Require NbeReify.
+From Loquat.CartesianCircle Require NbeReify NbeReifyTy.
 
 Print Assumptions Loquat.CartesianCircle.NbeReify.creify.
-Print Assumptions Loquat.CartesianCircle.NbeReify.crbty_rel.
+Print Assumptions Loquat.CartesianCircle.NbeReifyTy.crbty_rel.
 
 From Loquat.CartesianCircle Require NbeFundamental NbeCompleteness.
 

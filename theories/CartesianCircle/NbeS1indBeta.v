@@ -18,7 +18,7 @@
     Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), for [ind_S1].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSubst, CartesianCircle.NbeReify, CartesianCircle.Fuel,
+    Dependencies: CartesianCircle.NbeSubst, CartesianCircle.NbeReifyTy, CartesianCircle.Fuel,
     CartesianCircle.EvalSimilar, CartesianCircle.EvalStageExt,
     CartesianCircle.StageLaws, CartesianCircle.ContextLaws, Stdlib.
 
@@ -26,7 +26,7 @@
 
 From Stdlib Require Import Lia.
 From Loquat.CartesianCircle Require Export NbeSubst.
-From Loquat.CartesianCircle Require Import NbeReify Fuel EvalSimilar EvalStageExt StageLaws ContextLaws.
+From Loquat.CartesianCircle Require Import NbeReifyTy Fuel EvalSimilar EvalStageExt StageLaws ContextLaws.
 
 (** * The [s1ind] at a value of its branch at [loop] *)
 

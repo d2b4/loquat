@@ -28,7 +28,7 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.Stability,
-    CartesianCircle.NbeReify,
+    CartesianCircle.NbeReifyTy,
     CartesianCircle.NbeSubst, CartesianCircle.SubstLaws, CartesianCircle.EvalStageExt,
     Stdlib.
 
@@ -36,7 +36,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances InstanceLaws Stability.
-From Loquat.CartesianCircle Require Export NbeReify NbeSubst.
+From Loquat.CartesianCircle Require Export NbeReifyTy NbeSubst.
 From Loquat.CartesianCircle Require Import SubstLaws EvalStageExt.
 Import ListNotations.
 
