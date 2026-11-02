@@ -4,7 +4,9 @@
     Glue type from those at its parts [T] and [B]. Similar Glue closures
     have cofibrations that hold at the same later stages, so both sides
     take the same branch, and every clause off the cofibration moves
-    along similar [unglue]s of the same computations (NbeSimClo.v).
+    along similar [unglue]s of the same computations (NbeSimClo.v); the
+    readbacks of similar equivalences at similar [equiv T B] are equal
+    (EvalSimilar.v's [eval_sim]).
 
     Source: Written here, following C1c's NbeSim.v (CartesianPiSigma),
     whose statements and helpers this states for C2, with the clauses
@@ -12,14 +14,15 @@
     guideline, as NbePerLawsGlue.v is from NbePerLaws.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSimNe, CartesianInterval.Decision,
-    Stdlib.
+    Dependencies: CartesianGlue.NbeSimNe, CartesianGlue.Equivalences,
+    CartesianGlue.ComGlueLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianGlue Require Export NbeSimNe.
+From Loquat.CartesianGlue Require Import Equivalences ComGlueLaws.
 
 Import ListNotations.
 
@@ -87,6 +90,22 @@ Lemma cper_sim_unglue B' a1 T1 f1 B1 rho1 delta1 a1' T1' f1' B1' rho1' delta1'
 Proof.
   intros IH G G' H G1 G1' G2 G2' H1 H2 Rc Rc'; apply IH; auto using creg_unglue, creg_eval;
     (eapply cclo_sim_unglue; [eassumption | apply csim_refl]).
+Qed.
+
+(** Similar Glue closures read back their equivalences alike, at their
+    [equiv T B]. *)
+Lemma cclo_sim_glue_rb a T f B rho delta a' T' f' B' rho' delta' :
+  cclo_sim (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' -> forall t,
+  crbe (equiv T B) rho delta (ceval f rho delta) t <->
+  crbe (equiv T' B') rho' delta' (ceval f' rho' delta') t.
+Proof.
+  intros H t. pose proof (cclo_sim_glue_f _ _ _ _ _ _ _ _ _ _ _ _ H) as Hf.
+  assert (E : forall m, readback m (equiv T B) (cat rho m) delta (ceval f rho delta m)
+                      = readback m (equiv T' B') (cat rho' m) delta' (ceval f' rho' delta' m)).
+  { intros m; destruct (H m) as (z & tau & E & S & R); injection E as _ -> _ ->.
+    rewrite <- ty_ren_equiv, <- ty_dsubst_equiv.
+    exact (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 (eval_sim m)))))) _ _ _ _ _ _ _ _ _ R S (Hf m)). }
+  unfold crbe; split; intros (m & Hm); exists m; intros m' Le; [rewrite <- E | rewrite E]; apply Hm, Le.
 Qed.
 
 Lemma cper_cteq_sim_glue a' T' f' B' :
@@ -164,6 +183,16 @@ Proof.
     apply and_iff; [apply all_iff; intros sigma; apply imp_iff; [rewrite Ds; reflexivity |];
       apply all_iff; intros x; apply all_iff; intros x'; split; intros K Hx;
       destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rx'); apply P2, K, P1; auto |].
+    assert (EQ : ceqv a T f B0 rho1 delta1 T2 f2 B2 rho2 delta2 <->
+                 ceqv a' T' f' B' rho1' delta1' T2' f2' B2' rho2' delta2').
+    { unfold ceqv; apply all_iff; intros xi; apply all_iff; intros sigma;
+        apply imp_iff; [rewrite Ds; reflexivity |].
+      pose proof (cclo_sim_glue_rb _ _ _ _ _ _ _ _ _ _ _ _
+        (cclo_sim_kripke _ _ _ _ _ _ xi sigma HC1)) as R1.
+      pose proof (cclo_sim_glue_rb _ _ _ _ _ _ _ _ _ _ _ _
+        (cclo_sim_kripke _ _ _ _ _ _ xi sigma HH)) as R2.
+      split; intros (t & H1 & H2); exists t; split;
+        first [apply R1; exact H1 | apply R2; exact H2]. }
     (* The interchanges of the [unglue]s, at the closures and at their shifts. *)
     do 2 (apply and_iff; [apply all_iff; intros c; apply all_iff; intros c'; apply imp2_iff;
       intros Rc Rc'; (apply imp_iff; [| apply imp_iff]);
@@ -171,7 +200,8 @@ Proof.
       | apply all_iff; intros s; apply imp_iff;
         [rewrite Ds; reflexivity | apply IHT; auto using cclo_sim_shift, creg_shift, csim_refl]
       | eapply cper_sim_unglue; eauto] |]).
-    apply and_iff; apply all_iff; intros sigma; apply all_iff; intros c; apply all_iff; intros c';
+    apply and_iff; [| apply and_iff; [| exact EQ]];
+      apply all_iff; intros sigma; apply all_iff; intros c; apply all_iff; intros c';
       (apply imp_iff; [rewrite Ds; reflexivity |]); apply imp2_iff; intros Rc Rc';
       (apply imp_iff; [| apply imp_iff]).
     all: first [eapply cper_sim_unglue; eauto; fail | apply all_iff; intros s; apply imp_iff;

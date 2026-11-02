@@ -176,9 +176,5 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-01: lifting plainness in C2 by variant (a′), found sound
-  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md))
-  and with unique normal forms, deciding C2-Plain's equality
-  ([`../experiments/plainness-uniqueness.md`](../experiments/plainness-uniqueness.md)).
-  Left untested: the clause of `com` at Glue types, which reads the
-  whole equivalence; it is the next step, to plan.
+- 2026-11-01: lifting plainness in C2 by variant (a′), parts (l2) to
+  (l6) left: plan in [`../plans/c2-plainness.md`](../plans/c2-plainness.md).

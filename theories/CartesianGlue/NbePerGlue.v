@@ -2,8 +2,9 @@
     cofibrations, restated for the laws of NbePerLawsGlue.v: [cper] as
     the relation of the [unglue]s and of [T] where the cofibration
     holds later, and [cteq] as [gteq], with its interchanges as
-    [ich] (NbeClaws.v); and a closure equal to such a Glue closure has
-    a Glue head off its cofibration.
+    [ich] (NbeClaws.v), with the agreement of the readbacks of their
+    equivalences ([ceqv]), symmetric and transitive; and a closure
+    equal to such a Glue closure has a Glue head off its cofibration.
 
     Source: Written here, following NbePer.v, whose clauses it
     restates, and through it Sterling and Angiuli, Normalization for
@@ -63,7 +64,8 @@ Definition gteq (a : cof) (T : ty) (f : tm) (B : ty) (rho : cenv) (delta : stage
      ich (cper B (cenv_shift sigma rho) (dcomp sigma delta))
        (ctper a T (cenv_shift sigma rho) (dcomp sigma delta))
        (cung a f (cenv_shift sigma rho) (dcomp sigma delta))
-       (cung a' f' (cenv_shift sigma rho') (dcomp sigma delta'))).
+       (cung a' f' (cenv_shift sigma rho') (dcomp sigma delta'))) /\
+  ceqv a T f B rho delta T' f' B' rho' delta'.
 
 Lemma cteq_glue_off a T f B rho delta a' T' f' B' rho' delta' :
   decide [] (csubst delta a) = false -> decide [] (csubst delta' a') = false ->
@@ -71,12 +73,48 @@ Lemma cteq_glue_off a T f B rho delta a' T' f' B' rho' delta' :
   gteq a T f B rho delta a' T' f' B' rho' delta'.
 Proof.
   intros E E'. simpl. rewrite E, E'. unfold gteq, ich, ctper, cung. split.
-  - intros (D & B0 & Bs & Ts & Tss & F & I1 & I2 & I1s & I2s).
+  - intros (D & B0 & Bs & Ts & Tss & F & I1 & I2 & I1s & I2s & Q).
     do 6 (split; [assumption |]). split; [split; assumption |].
+    split; [| exact Q].
     intros sigma Hs; split; intros c c'; [apply I1s | apply I2s]; exact Hs.
-  - intros (D & B0 & Bs & Ts & Tss & F & (I1 & I2) & Is).
+  - intros (D & B0 & Bs & Ts & Tss & F & (I1 & I2) & Is & Q).
     do 6 (split; [assumption |]). split; [exact I1 | split; [exact I2 |]].
-    split; intros sigma c c' Hs; [apply (proj1 (Is sigma Hs)) | apply (proj2 (Is sigma Hs))].
+    split; [| split; [| exact Q]];
+      intros sigma c c' Hs; [apply (proj1 (Is sigma Hs)) | apply (proj2 (Is sigma Hs))].
+Qed.
+
+(** [ceqv] is symmetric and transitive between closures whose
+    cofibrations hold at the same later stages, since a computation
+    reads back to at most one normal form from some fuel on. *)
+Lemma ceqv_sym a T f B rho delta a' T' f' B' rho' delta' :
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
+                 = decide [] (csubst (dcomp sigma delta') a')) ->
+  ceqv a T f B rho delta T' f' B' rho' delta' -> ceqv a' T' f' B' rho' delta' T f B rho delta.
+Proof.
+  intros D Q xi sigma Hs. rewrite <- D in Hs.
+  destruct (Q xi sigma Hs) as (t & H & H'). exists t; split; assumption.
+Qed.
+
+Lemma ceqv_trans_l a T f B rho delta a' T' f' B' rho' delta' T'' f'' B'' rho'' delta'' :
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
+                 = decide [] (csubst (dcomp sigma delta') a')) ->
+  ceqv a T f B rho delta T' f' B' rho' delta' -> ceqv a T f B rho delta T'' f'' B'' rho'' delta'' ->
+  ceqv a' T' f' B' rho' delta' T'' f'' B'' rho'' delta''.
+Proof.
+  intros D Q Q'' xi sigma Hs. rewrite <- D in Hs.
+  destruct (Q xi sigma Hs) as (t & H & H'), (Q'' xi sigma Hs) as (t'' & H1 & H'').
+  rewrite (crbe_unique _ _ _ _ _ _ H1 H) in H''. exists t; split; assumption.
+Qed.
+
+Lemma ceqv_trans_r a T f B rho delta a' T' f' B' rho' delta' T'' f'' B'' rho'' delta'' :
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
+                 = decide [] (csubst (dcomp sigma delta') a')) ->
+  ceqv a T f B rho delta T' f' B' rho' delta' -> ceqv a' T' f' B' rho' delta' T'' f'' B'' rho'' delta'' ->
+  ceqv a T f B rho delta T'' f'' B'' rho'' delta''.
+Proof.
+  intros D Q Q' xi sigma Hs. pose proof Hs as Hs'; rewrite D in Hs'.
+  destruct (Q xi sigma Hs) as (t & H & H'), (Q' xi sigma Hs') as (t' & H1 & H'').
+  rewrite (crbe_unique _ _ _ _ _ _ H1 H') in H''. exists t; split; assumption.
 Qed.
 
 (** A closure equal to a Glue closure off its cofibration has a Glue

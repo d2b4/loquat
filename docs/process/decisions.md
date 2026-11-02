@@ -19,6 +19,26 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C2's completeness model relates the equivalences of
+  two Glue closures for (a′)'s readback of Glue types, part (l1) of
+  [c2-plainness.md](../plans/c2-plainness.md). `cteq` relates them now
+  only by their functions; (a′) reads the whole equivalence `f : equiv
+  T B` at the faces, so equal closures must agree on it, but `equiv T
+  B` is not a subterm of the Glue type and `cteq` recurs on the type.
+  Options: (a) `cteq` asks that the equivalences read back, from some
+  fuel on, to one normal form at `equiv T B`, at every renaming and
+  later stage where the cofibration holds; (b) `cper` at `equiv T B`
+  written out of `T`'s and `B`'s relations; (c) a stronger relation
+  beside `cteq`, with a fundamental lemma of its own for types, as
+  `ckv` is for the Kan predicate. Chosen: (a): type readback is its
+  only reader, its PER laws are those of equality, and the semantic
+  rules get it from reification at `equiv T B`; (b) restates three
+  type formers' clauses inside the Glue clause, and (c) a second set of
+  laws. Reversing costs the conjunct and its uses, cheap until (l2)'s
+  type readback builds on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the next step of lifting plainness in C2 after the
   experiment "Soundness of (a′) on C2-Plain" found (a′) sound
   (`docs/experiments/plainness-soundness.md`). Two halves stay

@@ -111,7 +111,7 @@ Lemma cteq_shift_glue a T f B rho delta a2 T2 f2 B2 rho' delta' tau :
     (cenv_shift tau rho') (dcomp tau delta').
 Proof.
   intros Gr Gr' D D2 Dt H; cbn [cteq ty_head] in H |- *; rewrite D2, D in H.
-  destruct H as (H1 & H2 & H3 & H4 & H5 & H6 & H7 & H8 & H9 & H10).
+  destruct H as (H1 & H2 & H3 & H4 & H5 & H6 & H7 & H8 & H9 & H10 & H11).
   assert (Dt2 : decide [] (csubst (dcomp tau delta') a2) = false) by (rewrite <- H1; exact Dt).
   rewrite Dt2, Dt.
   pose proof (fun sigma => ceenv_shift_comp sigma tau rho Gr) as C.
@@ -137,8 +137,15 @@ Proof.
     refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H6 _ Hs x x' Hx0)); ext_ok C C'. }
   split; [intros c c'; exact (H9 tau c c' Dt) |].
   split; [intros c c'; exact (H10 tau c c' Dt) |].
-  (* The interchanges at later stages, with their premises moved back. *)
-  split; intros sigma c c' Hs Rc Rc' Hu Ht; rewrite DB in Hs;
+  (* The interchanges at later stages, with their premises moved back,
+     and the readbacks of the equivalences at the composite stages. *)
+  (split; [| split]); [| | intros xi sigma Hs; rewrite DB in Hs;
+    destruct (H11 xi (dcomp sigma tau) Hs) as (t & Q1 & Q2); exists t;
+    split; (refine (crbe_ext _ _ _ _ _ _ _ _ _ _ _ (_ : crbe _ _ _ _ _)); [| | | eassumption]);
+    try (apply ceenv_ren, ceenv_sym; first [apply C | apply C']);
+    try (apply comp_eq_eval; [apply ceenv_ren, ceenv_sym; first [apply C | apply C'] |]);
+    first [apply dcomp_assoc | apply seq_sym, dcomp_assoc]];
+  intros sigma c c' Hs Rc Rc' Hu Ht; rewrite DB in Hs;
     [refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H9 _ c c' Hs Rc Rc' _ _))
     |refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (H10 _ c c' Hs Rc Rc' _ _))];
     try (refine (cper_ext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hu));

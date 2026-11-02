@@ -7,7 +7,8 @@
     shifting by the composite, for a regular computation; the
     environment of the neutral readings of a computation ([cne_env] of
     NbePer.v) is regular when the computation is, and respects
-    [comp_eq] and renaming. NbeBoolLaws.v has the laws at [bool].
+    [comp_eq] and renaming; readback from some fuel on ([crbe] of
+    NbePer.v) respects [comp_eq]. NbeBoolLaws.v has the laws at [bool].
 
     Source: Written here, following C1c's NbeRegular.v (CartesianPiSigma),
     with the laws of [unglue] (Computations.v's [cunglue]), which reads
@@ -93,6 +94,14 @@ Qed.
 Lemma comp_eq_eval t rho rho' delta delta' :
   ceenv rho rho' -> seq delta delta' -> comp_eq (ceval t rho delta) (ceval t rho' delta').
 Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
+
+(** Readback from some fuel on is invariant under pointwise equality. *)
+Lemma crbe_ext A rho rho' delta delta' c c' t :
+  ceenv rho rho' -> seq delta delta' -> comp_eq c c' -> crbe A rho delta c t -> crbe A rho' delta' c' t.
+Proof.
+  intros H Hd Hc (m & E); exists m; intros m' Le; rewrite <- (E m' Le); symmetry.
+  apply readback_ext; [intros k; exact (H k m') | exact Hd | exact (Hc m')].
+Qed.
 
 (** * Regularity *)
 

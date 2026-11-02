@@ -10,7 +10,8 @@
     (NbePer.v), and the interchange of [unglue]s is symmetric and
     transitive on related computations (NbeClaws.v), which gives the
     laws of that clause; [cper] at a Glue closure off its cofibration
-    relates the [unglue]s of either closure alike.
+    relates the [unglue]s of either closure alike; and the readbacks of
+    the equivalences agree as equality does (NbePerGlue.v's [ceqv]).
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.NbePerGlue, CartesianInterval.Decision,
@@ -111,7 +112,7 @@ Lemma gteq_sym a' T' f' B' rho delta rho' delta' :
   gteq a T f B rho delta a' T' f' B' rho' delta' ->
   gteq a' T' f' B' rho' delta' a T f B rho delta.
 Proof.
-  intros G. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is).
+  intros G. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is & Q).
   split; [intros sigma; symmetry; apply D |].
   split; [exact (proj1 (proj2 (IHB _ _ _ _ _ B0))) |].
   split; [intros sigma; exact (proj1 (proj2 (IHB _ _ _ _ _ (Bs sigma)))) |].
@@ -126,7 +127,8 @@ Proof.
   - destruct (gteq_base _ _ _ _ _ _ _ _ G) as (LB & PB & PT & ET).
     split.
     + exact (ich_iff _ _ _ _ _ _ (proj1 LB) ET (ich_sym _ _ PB PT _ _ I)).
-    + intros sigma Hs. rewrite <- D in Hs.
+    + split; [| exact (ceqv_sym _ _ _ _ _ _ _ _ _ _ _ _ D Q)].
+      intros sigma Hs. rewrite <- D in Hs.
       destruct (gteq_shift _ _ _ _ _ _ _ _ sigma G) as (LBs & PBs & PTs & ETs).
       exact (ich_iff _ _ _ _ _ _ (proj1 LBs) ETs (ich_sym _ _ PBs PTs _ _ (Is _ Hs))).
 Qed.
@@ -136,8 +138,8 @@ Lemma gteq_trans_l a' T' f' B' rho delta rho' delta' a'' T'' f'' B'' rho'' delta
   gteq a T f B rho delta a'' T'' f'' B'' rho'' delta'' ->
   gteq a' T' f' B' rho' delta' a'' T'' f'' B'' rho'' delta''.
 Proof.
-  intros G G''. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is).
-  destruct G'' as (D'' & B0'' & Bs'' & Ts'' & Tss'' & F'' & I'' & Is'').
+  intros G G''. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is & Q).
+  destruct G'' as (D'' & B0'' & Bs'' & Ts'' & Tss'' & F'' & I'' & Is'' & Q'').
   split; [intros sigma; rewrite <- D; apply D'' |].
   split; [exact (proj1 (proj2 (proj2 (IHB _ _ _ _ _ B0))) _ _ _ B0'') |].
   split; [intros sigma; exact (proj1 (proj2 (proj2 (IHB _ _ _ _ _ (Bs sigma)))) _ _ _ (Bs'' sigma)) |].
@@ -156,7 +158,8 @@ Proof.
   - destruct (gteq_base _ _ _ _ _ _ _ _ G) as (LB & PB & PT & ET).
     split.
     + exact (ich_iff _ _ _ _ _ _ (proj1 LB) ET (ich_trans _ _ PB PT _ _ _ I I'')).
-    + intros sigma Hs. rewrite <- D in Hs.
+    + split; [| exact (ceqv_trans_l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ D Q Q'')].
+      intros sigma Hs. rewrite <- D in Hs.
       destruct (gteq_shift _ _ _ _ _ _ _ _ sigma G) as (LBs & PBs & PTs & ETs).
       exact (ich_iff _ _ _ _ _ _ (proj1 LBs) ETs
         (ich_trans _ _ PBs PTs _ _ _ (Is _ Hs) (Is'' _ Hs))).
@@ -167,8 +170,8 @@ Lemma gteq_trans_r a' T' f' B' rho delta rho' delta' a'' T'' f'' B'' rho'' delta
   gteq a' T' f' B' rho' delta' a'' T'' f'' B'' rho'' delta'' ->
   gteq a T f B rho delta a'' T'' f'' B'' rho'' delta''.
 Proof.
-  intros G G'. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is).
-  destruct G' as (D' & B0' & Bs' & Ts' & Tss' & F' & I' & Is').
+  intros G G'. pose proof G as (D & B0 & Bs & Ts & Tss & F & I & Is & Q).
+  destruct G' as (D' & B0' & Bs' & Ts' & Tss' & F' & I' & Is' & Q').
   split; [intros sigma; rewrite D; apply D' |].
   split; [exact (proj2 (proj2 (proj2 (IHB _ _ _ _ _ B0))) _ _ _ B0') |].
   split; [intros sigma; exact (proj2 (proj2 (proj2 (IHB _ _ _ _ _ (Bs sigma)))) _ _ _ (Bs' sigma)) |].
@@ -190,7 +193,8 @@ Proof.
       by (intros x y; symmetry; apply ET).
     split.
     + exact (ich_trans_r _ _ PB PT _ _ _ I (ich_iff _ _ _ _ _ _ EB EP I')).
-    + intros sigma Hs. pose proof Hs as Hs'; rewrite D in Hs'.
+    + split; [| exact (ceqv_trans_r _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ D Q Q')].
+      intros sigma Hs. pose proof Hs as Hs'; rewrite D in Hs'.
       destruct (gteq_shift _ _ _ _ _ _ _ _ sigma G) as (LBs & PBs & PTs & ETs).
       assert (EBs : forall x y, cper B' (cenv_shift sigma rho') (dcomp sigma delta') x y <->
                 cper B (cenv_shift sigma rho) (dcomp sigma delta) x y)
