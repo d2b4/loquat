@@ -103,3 +103,5 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/CheckerCases.v` | written | C2's `CheckerCases.v` and the `abort` and system cases of its `CheckerIntro.v`, with the inversions of typing they use and the laws of `Injectivity.v`'s `whd` |
 | `CartesianGlue_Plain/GlueInversion.v` | written | the inversions of C2's `CheckerGlue.v` and its `HypInversion.v`'s `glue_inv_prime`, through `Injectivity.v`'s `ty_eq_inv`, with the inversions of typing at `glue` and `unglue` |
 | `CartesianGlue_Plain/CheckerGlue.v` | written | C2's `CheckerGlue.v` and the Glue case of its `CheckerTypes.v`, an equivalence decided as a pair of open terms |
+| `CartesianGlue_Plain/Checker.v` | written | C2's `Checker.v`, for the fragment, refuting the terms and types of C2's syntax that no rule of C2-Plain types |
+| `CartesianGlue_Plain/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with examples of the fragment |

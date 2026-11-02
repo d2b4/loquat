@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-02: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where C2-Plain's checker takes its test of pointed
+  hypotheses (`pointed`, `pointed_prime`), which C2's and C3's
+  `Primes.v` stated identically with the prime faces they rest on.
+  Options: (a) restate them in C2-Plain; (b) require C2's `Primes.v`,
+  qualified, beyond what C2-Plain's row in `systems-and-layers.md`
+  names it as taking from C2; (c) move them, with `face_entails` and
+  `face_prime`, which mention no judgment, into a new
+  `CartesianInterval/Pointed.v`, imported by C2's, C3's and C2-Plain's
+  checkers. Chosen: (c), since a variant does not copy a sibling
+  (`systems-and-layers.md`) and the statements hold unchanged for the
+  interval; no statement changes, and C2's and C3's `Primes.v` stay
+  identical to each other. Reversing costs moving four declarations
+  back; it stays cheap, since nothing else builds on the file's place.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-02: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the next work once C3's Dec was present, with D4's and
   D5's Cons and C4's Norm, Dec and Cons blocked on the owner and no
   review, defect or experiment open. Options: (a) the cells of the

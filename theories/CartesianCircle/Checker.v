@@ -29,12 +29,12 @@
     Dependencies: CartesianCircle.CheckerRules, CartesianCircle.CheckerIntro,
     CartesianCircle.CheckerGlue, CartesianCircle.CheckerS1,
     CartesianCircle.Primes,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Pointed, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision Pointed.
 From Loquat.CartesianCircle Require Export CheckerRules CheckerIntro CheckerGlue CheckerS1.
 From Loquat.CartesianCircle Require Import Primes.
 Import ListNotations.

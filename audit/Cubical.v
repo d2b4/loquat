@@ -1399,6 +1399,14 @@ Print Assumptions Loquat.CartesianGlue_Plain.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianGlue_Plain.FaceDecision.tm_eq_dec_cof.
 Print Assumptions Loquat.CartesianGlue_Plain.FaceDecision.ty_eq_dec_cof.
 
+From Loquat.CartesianGlue_Plain Require CheckerDecision.
+
+Print Assumptions Loquat.CartesianGlue_Plain.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianGlue_Plain.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianGlue_Plain.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianGlue_Plain.CheckerDecision.infer_dec.
+Print Assumptions Loquat.CartesianGlue_Plain.CheckerDecision.typable_dec.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

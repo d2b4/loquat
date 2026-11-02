@@ -23,12 +23,12 @@
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.CheckerRules, CartesianGlue.CheckerIntro,
     CartesianGlue.CheckerGlue, CartesianGlue.Primes,
-    CartesianInterval.Decision, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Pointed, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
-From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Import Decision Pointed.
 From Loquat.CartesianGlue Require Export CheckerRules CheckerIntro CheckerGlue.
 From Loquat.CartesianGlue Require Import Primes.
 Import ListNotations.
