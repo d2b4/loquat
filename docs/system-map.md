@@ -768,4 +768,16 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- `Forall_in_dec`, a decider of `Forall P l` from a decider of `P` on
+  the members of `l`, which names nothing of a row, is stated four
+  times, identically, in `FaceDecision.v` of `CartesianPiSigma/` (C1c),
+  `CartesianGlue/` (C2), `CartesianCircle/` (C3) and
+  `CartesianGlue_Plain/` (C2-Plain), each file importing C1a's
+  `Decision.v`, which defines `choices`, the list it runs over. Fixing
+  it states the lemma once for every later cubical row. What builds on
+  it: the four files' `tm_eq_hyp_dec`, `ty_eq_hyp_dec`,
+  `tm_eq_dec_cof` and `ty_eq_dec_cof`, and C2's and C3's
+  `TypeDecision.v`, which use it by name; the statements do not change.
+  Fix: move it, with its comment, to `CartesianInterval/Decision.v`,
+  delete the four copies, and update the four headers' and C1a's
+  dependencies where they change; one batch.
