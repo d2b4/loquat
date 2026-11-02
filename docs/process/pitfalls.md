@@ -615,6 +615,17 @@ repository also goes into its standards.
   apply releq_refl`) and give its users `cteq_cper` (`NbeContrEq.v`'s
   `HC`, as `NbeFiberEq.v`'s `cteq_fiber_fam`).
 
+- 2026-11-01, in C3's Dec part (l4c2b4a). At a Glue type, `rglued`
+  at stage `σ` of a reading `eval n t ρ δ` decides the term's
+  cofibration as `csubst σ (csubst δ a)`, while the reading decides the
+  code's as `csubst (dcomp σ δ) a`. `destruct (decide [] _) eqn:E`
+  rewrites only one of the two, and the other `if` stays in the goal.
+  First `replace` the reading's `decide` with the term's (`by (rewrite
+  csubst_comp; reflexivity)`), then destruct (`GluingWglueAt.v`'s
+  `glued_wglue_eval`). Pose a hypothesis's instance at fuel `n` after
+  `destruct n`, not before, or it reads at `S n` where the goal reads
+  at `n`.
+
 ## C3's completeness model at the circle
 
 - 2026-10-24, in C3's Dec part (d4c3e3). Two evaluations that differ

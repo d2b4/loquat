@@ -85,8 +85,17 @@ re-split when it is built.
       and so the fiber of a function glued at a Π type over a glued
       point glued as a type at one environment (`GluingContrAt.v`'s
       `glued_ty_hfiber`).
-    - (l4c2b4) the weak glue of the extension and `icom_glue` at one
-      environment, from `glued_com_at` at `B`'s constant line.
+    - (l4c2b4a), landed: the weak glue at one environment
+      (`GluingWglueAt.v`'s `glued_wglue_eval`), from `glued_com_at` at
+      `B`'s constant line, its adjusting composition
+      (`glued_wglue_hcom`) asking the fiber's path, second component
+      and `unglue` glued at the stages where their cofibrations hold
+      (`GluingPartialAt.v`'s `rglued_path_tube_at`, `rglued_snd_at`,
+      `rglued_unglue_eval_at`). Its cofibrations are `csubst delta` of
+      the codes', as `glued_com_at` asks; (l4c3) meets the Glue line's
+      cofibrations by judgmental equality.
+    - (l4c2b4b) `icom_glue` at one environment, from `glued_com_at` at
+      `B`'s constant line and (l4c2b4a).
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,
     `com_glue` elsewhere), and `glued_com_at_all` at every line.

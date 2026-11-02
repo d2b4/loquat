@@ -331,6 +331,8 @@ published version). No code is adapted.
 | `CartesianCircle/GluingFiberAt.v` | written | C3's `GluingFiber.v` (`glued_glue_to_fiber`, `glued_equiv_contr`), at the level of values, as `GluingComAtPi.v`; Angiuli et al., MSCS 31 (2021), §2.7 (p. 443) and §2.11 (p. 448) |
 | `CartesianCircle/GluingContrAt.v` | written | C3's `GluingFiber.v` (`glued_contr_extend`), `GluingEquiv.v` (`gw_hfiber`), at the level of values, as `GluingFiberAt.v`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
 | `CartesianCircle/GluingTypesRen.v` | written | C2-Plain's `GluingTypes.v` (`rglued_ty_ren`, `glued_ty_ren`), at C3's clause of Glue types |
+| `CartesianCircle/GluingPartialAt.v` | written | C3's `GluingFiber.v` (`glued_wglue`'s parts), at the level of values, as `GluingReflectionLaws.v`'s `rglued_unglue_at` |
+| `CartesianCircle/GluingWglueAt.v` | written | C3's `GluingFiber.v` (`glued_wglue`), at the level of values, as `GluingFiberAt.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianCircle/GluingComAtAll.v` | written | C3's `GluingCom.v` (`glued_com_rule_all`, its induction on `ty_size`), at the level of values, without its case at Glue types |
 | `CartesianCircle/GluingS1indEnv.v` | written | C3's `GluingS1indNf.v` (`rglued_s1ind_nf`) at a glued environment, `GluingS1Rules.v`'s `glued_T_base` and `glued_T_loop`, `GluingS1indFill.v`'s `glued_ty_motive_fill` |
 | `CartesianCircle/GluingS1indHcomParts.v` | written | C3's `GluingS1indNf.v` (its `s1ind_branches`), `GluingS1indFill.v`'s `glued_fill_s1` and `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
