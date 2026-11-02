@@ -606,3 +606,6 @@ identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue_Plain/NbeSp
 
 # C2 and C2-Plain, top level (1): the semantic judgments are stated over the completeness model as C2's over C2's; they reach C2-Plain's through C2-Plain's EvalStage, NbeReifyTy and NbeSubst.
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSemJudg.v  imports C2-Plain's EvalStage, NbeReifyTy and NbeSubst
+
+# C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
+identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
