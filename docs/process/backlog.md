@@ -183,7 +183,3 @@ the work it names lands or its question is answered. Not here:
   [`../experiments/plainness-uniqueness.md`](../experiments/plainness-uniqueness.md).
   The clause of `com` at Glue types, the other untested half, waits on
   its outcome.
-- 2026-11-01: `eqc_disj` and `face_mgu_inst` are stated in C2's
-  `Representatives.v` and C3's `SysLaws.v` and now once in
-  `CartesianInterval/FaceSystems.v`, which C2-Plain uses; C2's and C3's
-  copies could import it instead (ranks as deduplication).
