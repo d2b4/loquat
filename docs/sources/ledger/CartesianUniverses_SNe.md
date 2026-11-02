@@ -27,7 +27,9 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/Evaluation.v` | written | C1b-SNe's `Evaluation.v`; Hu, Jang and Pientka, JFP 33 (2023), §5 |
 | `CartesianUniverses_SNe/EvalLaws.v` | written | C1b-SNe's `EvalLaws.v` |
 | `CartesianUniverses_SNe/EvalSubst.v` | written | C1b-SNe's `EvalSubst.v` |
+| `CartesianUniverses_SNe/NormalForms.v` | written | C1b-SNe's `NormalForms.v`, not indexed by shapes, and C4's normal codes; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6, Fig. 12 |
 | `CartesianUniverses_SNe/Model.v` | written | C1b's `TypedReadings.v` and C1b-SNe's `Model.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.1, §6.2 [3] |
+| `CartesianUniverses_SNe/ReadbackNormal.v` | written | No source: readback of values well typed in `Model.v`, with the fuel of `Fuel.v`, is normal |
 | `CartesianUniverses_SNe/ModelRules.v` | written | C1b-SNe's `ModelRules.v` |
 | `CartesianUniverses_SNe/Fundamental.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.7 |
 | `CartesianUniverses_SNe/Completeness.v` | written | C1b-SNe's `Completeness.v`; Hu, Jang and Pientka, JFP 33 (2023), Theorem 6.8 |
@@ -46,6 +48,7 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/CompEnv.v` | written | Following the cases of variables and `if` of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules that read the environment or the model |
 | `CartesianUniverses_SNe/CompFundamental.v` | written | Following the fundamental lemma of `CartesianPaths_SNe/Normalization.v` (C1b-SNe), carrying a type's syntactic path lines [4] |
 | `CartesianUniverses_SNe/Soundness.v` | written | Following `CartesianPaths_SNe/Decision.v` (C1b-SNe): soundness from the fundamental lemma, equality by normal forms |
+| `CartesianUniverses_SNe/Normal.v` | written | C1b-SNe's `Normalization.v` (its `normalization` and `normalization_ty`); Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 |
 | `CartesianUniverses_SNe/Injectivity.v` | written | No source: injectivity of path types and decodings from equal normal forms |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code

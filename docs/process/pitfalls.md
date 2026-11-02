@@ -257,6 +257,15 @@ repository also goes into its standards.
   finds nothing. Give the shape (`glued_conv (SGlue c0 s1 s2) _ …`),
   and solve shape side conditions after the `refine`, not as
   `ltac:(rewrite …)` arguments (the 2026-10-21 entry above).
+- 2026-11-02, in C4-SNe's `NormalForms.v`. `repeat constructor` on a
+  goal `nf (cbool 0)` takes the first constructor that unifies,
+  `nf_ne`, whose premise `ne (cbool 0)` has no proof, and does not
+  backtrack: an inductive with a catch-all constructor (any neutral is
+  normal) needs the constructor named, `apply nf_cbool`.
+- 2026-11-02, in C4-SNe's `ModelRules.v`. `simpl` unfolds `rif (RNf b)
+  …` into a `match b`, after which a rewrite by `rif_ne` finds no
+  `rif`: rewrite before `simpl`, or keep `simpl` to the goals whose
+  scrutinee is a constant.
 
 ## Exports and shadowing
 

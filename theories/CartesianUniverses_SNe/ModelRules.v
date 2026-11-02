@@ -7,14 +7,17 @@
     (C1b-SNe), which follows Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §6.3 (the
     semantic rules), with the code of a path type, which decodes to a
-    small type when its line and endpoints are well typed.
+    small type when its line and endpoints are well typed, and [if] on
+    a neutral, whose motive and branches read back normal
+    (ReadbackNormal.v).
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Model.
+    Dependencies: CartesianUniverses_SNe.ReadbackNormal, Stdlib.
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses_SNe Require Export Model.
+From Stdlib Require Import Lia.
+From Loquat.CartesianUniverses_SNe Require Export ReadbackNormal.
 
 (** * Stability *)
 
@@ -27,7 +30,7 @@ Proof. apply rtyped_req, closed_rwf0. Qed.
 Lemma rwf_rteq' A B : rwf A -> rteq A B -> rwf B.
 Proof. apply rwf_rteq, closed_rwf0. Qed.
 
-Lemma rreflect_typed' A e : rwf A -> rtyped A (rreflect A e).
+Lemma rreflect_typed' A e : ne e -> rwf A -> rtyped A (rreflect A e).
 Proof. apply rreflect_typed. Qed.
 
 Lemma typed_req T v w : typed T v -> (forall sigma, req (v sigma) (w sigma)) -> typed T w.
@@ -57,18 +60,38 @@ Qed.
 
 (** * The rules *)
 
+(** [if] on a neutral reading is the neutral case. *)
+Lemma rif_ne e a1 a2 neu : ne e -> rif (RNf e) a1 a2 neu = neu e.
+Proof. destruct 1; reflexivity. Qed.
+
 Lemma sem_if C u v1 v2 rho delta :
-  erel rho rho -> wf (evalty C rho delta) ->
+  erel rho rho -> eren dvar rho rho -> wf (evalty C rho delta) ->
   typed (fun _ => RTBool) (eval u rho delta) ->
   typed (evalty C rho delta) (eval v1 rho delta) ->
   typed (evalty C rho delta) (eval v2 rho delta) ->
   typed (evalty C rho delta) (eval (tif (ty_ren S C) u v1 v2) rho delta).
 Proof.
-  intros He HC Hu H1 H2 sigma; specialize (Hu sigma); simpl.
+  intros He Hr HC Hu H1 H2 sigma; specialize (Hu sigma); simpl.
   destruct (eval u rho delta sigma) as [b | f | B]; [| destruct Hu ..].
-  destruct b; simpl; auto.
-  all: unfold ifneu; eapply rtyped_rteq'; [apply rreflect_typed'; eapply rwf_rteq';
-         [apply HC | apply rteq_sym, evalty_motive, He] | apply evalty_motive, He].
+  unfold rtyped in Hu; simpl in Hu.
+  destruct Hu as [-> | [-> | Hb]]; [simpl; auto | simpl; auto |].
+  rewrite rif_ne by exact Hb.
+  set (T := evalty (ty_ren S C) (econs vdummy rho) delta).
+  assert (HT : trel T T) by (apply evalty_ext; auto using erel_econs, vrel_dummy, seq_refl).
+  assert (HTr : tren dvar T T) by (apply evalty_rren, eren_econs; auto using vren_dummy).
+  assert (HTC : forall s, rteq (T s) (evalty C rho delta s)) by
+    (intros s; apply evalty_motive, He).
+  assert (HW : wf T) by (eapply wf_conv; [apply HC | intros s; apply rteq_sym, HTC]).
+  assert (Ht1 : typed T (eval v1 rho delta)) by
+    (eapply typed_conv; [apply H1 | intros s; apply rteq_sym, HTC]).
+  assert (Ht2 : typed T (eval v2 rho delta)) by
+    (eapply typed_conv; [apply H2 | intros s; apply rteq_sym, HTC]).
+  (* The neutral [if] has a normal motive and normal branches. *)
+  unfold ifneu; eapply rtyped_rteq'; [| apply HTC].
+  apply rreflect_typed'; [| apply HW].
+  apply ne_if; [apply readback_ty_nfty_shift; auto; lia | exact Hb | |];
+    apply readback_nf_shift; auto using eval_rren; try lia;
+    apply eval_ext; auto using seq_refl.
 Qed.
 
 Lemma sem_papp A a0 a1 t r rho delta :

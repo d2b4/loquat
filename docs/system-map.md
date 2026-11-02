@@ -382,7 +382,7 @@ batch adapts code.
 | C2-Plain. Variant of C2's fragment of booleans, Glue types and `if`, without Π, Σ, paths or Kan composition, its equivalences pairs of functions of which one acts (`CartesianGlue_Plain/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | present (subject reduction, determinism) | present (every typed term and type related to its normal form by evaluation and readback, which is complete; under cofibration hypotheses on each face of them, at its unifier) | present (consistency and canonicity, from normalization by evaluation) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (consistency, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | absent | absent | n/a | absent |
-| C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | partial (every term and type equal to its normalization by evaluation, which equal ones share; computability at the normal type) | absent | n/a | absent |
+| C4-SNe. Variant of C4's fragment of booleans, paths and one universe of their codes, without Kan composition or cofibrations: C1b-SNe with a Tarski universe (`CartesianUniverses_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to its normalization by evaluation, a normal form, which equal ones share; computability at the normal type) | absent | n/a | absent |
 | C5. C4 with natural numbers, the empty type, unit and binary sums, and an identity type with judgmental J, the target of a translation of D4 and D5 into the cubical branch | absent | absent | absent | absent | absent | n/a | absent |
 
 - The branch does not depend on D3. It comes after section 6 in map
@@ -523,14 +523,14 @@ batch adapts code.
   Glue types; its headline theorems are in `audit/Cubical.v`. Its Safe
   and Cons are not part of the experiment. Its Norm is normalization
   by evaluation, sound by computability predicates stated at the
-  normal type and complete by a model, partial since its outputs are
-  not yet shown normal by a predicate of normal forms; from it, path types and
-  decodings are injective and `bool`, path types and the universe
-  distinct, with no inversion of type equality. Its Dec waits on a
-  decision of equality of C4's syntax, to decide judgmental equality
-  by normal forms, and on a checker. Its `E_path_beta` takes the typing of the
-  body, as C4's, and `TE_El_path` the premises of `T_cpath` (decided
-  2026-10-23, decisions.md).
+  normal type and complete by a model whose typed readings are normal,
+  β-normal but not shown η-long (decided 2026-11-02, decisions.md);
+  from it, path types and decodings are injective and `bool`, path
+  types and the universe distinct, with no inversion of type
+  equality. Its Dec waits on a decision of equality of C4's syntax, to
+  decide judgmental equality by normal forms, and on a checker. Its
+  `E_path_beta` takes the typing of the body, as C4's, and
+  `TE_El_path` the premises of `T_cpath` (2026-10-23, decisions.md).
 - C2 states univalence without universes, as Sterling and Angiuli do.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (decisions.md, 2026-10-19).

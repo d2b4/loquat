@@ -27,7 +27,7 @@ From Loquat.CartesianUniverses_SNe Require Export CompConv.
 Theorem stm_var Gamma n A : wf_ctx Gamma -> in_ctx Gamma n A -> sty Gamma A -> stm Gamma (var n) A.
 Proof.
   intros HG Hn HA xi Delta Hr HD [| m]; [exact I |].
-  apply reflect; [apply trel_ev | apply env_ext | apply (proj2 (env_good _ HG xi) _ _ Hn)
+  apply reflect; [apply trel_ev | apply env_ext | apply (proj2 (proj2 (env_good _ HG xi)) _ _ Hn)
     | apply HA; assumption |].
   intros rho; right; cbn [tm_ren tm_dsubst].
   pose proof (T_var _ _ _ HD (proj1 Hr _ _ Hn)) as Hv.

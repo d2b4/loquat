@@ -63,12 +63,12 @@ Proof.
   - (* W_El *)
     intros Gamma a _ IHa rho delta Hg sigma; simpl.
     apply rwf0_rwf, rtyped_U_decode, (IHa _ _ Hg sigma).
-  - (* T_var *) intros Gamma n A _ _ Hin rho delta [_ Hg]; exact (Hg _ _ Hin).
-  - (* T_true *) intros Gamma _ _ rho delta _ sigma; exact I.
-  - (* T_false *) intros Gamma _ _ rho delta _ sigma; exact I.
+  - (* T_var *) intros Gamma n A _ _ Hin rho delta (_ & _ & Hg); exact (Hg _ _ Hin).
+  - (* T_true *) intros Gamma _ _ rho delta _ sigma; now left.
+  - (* T_false *) intros Gamma _ _ rho delta _ sigma; now right; left.
   - (* T_if *)
     intros Gamma C u v1 v2 _ IHC _ IHu _ IH1 _ IH2 rho delta Hg.
-    apply sem_if; [apply Hg | apply IHC, Hg | apply IHu, Hg | apply IH1, Hg | apply IH2, Hg].
+    apply sem_if; [apply Hg | apply (proj1 (proj2 Hg)) | apply IHC, Hg | apply IHu, Hg | apply IH1, Hg | apply IH2, Hg].
   - (* T_plam *)
     intros Gamma A t a0 a1 _ IHt _ IH0 _ IH1 rho delta Hg.
     apply sem_plam; [apply Hg | | apply (IH0 _ _ Hg) | apply (IH1 _ _ Hg)].
@@ -133,7 +133,7 @@ Proof.
     split; [| split]; auto; eapply typed_conv; eauto.
   - (* E_if *)
     intros Gamma C C' u u' v1 v1' v2 v2' HC IHC _ IHu _ IH1 _ IH2 rho delta Hg.
-    pose proof (proj1 Hg) as He.
+    pose proof (proj1 Hg) as He; pose proof (proj1 (proj2 Hg)) as Hr.
     destruct (IHC _ _ Hg) as (WC & WC' & EC), (IHu _ _ Hg) as (Tu & Tu' & Eu),
       (IH1 _ _ Hg) as (T1 & T1' & E1), (IH2 _ _ Hg) as (T2 & T2' & E2).
     split; [| split].
@@ -188,13 +188,15 @@ Proof.
   - (* E_if_true *)
     intros Gamma C v1 v2 _ IHC _ IH1 _ IH2 rho delta Hg.
     split; [| split];
-      [apply sem_if; [apply Hg | apply IHC, Hg | intros ?; exact I | apply IH1, Hg
+      [apply sem_if; [apply Hg | apply (proj1 (proj2 Hg)) | apply IHC, Hg | intros ?; now left
+        | apply IH1, Hg
         | apply IH2, Hg] | auto |].
     intros sigma; apply req_refl.
   - (* E_if_false *)
     intros Gamma C v1 v2 _ IHC _ IH1 _ IH2 rho delta Hg.
     split; [| split];
-      [apply sem_if; [apply Hg | apply IHC, Hg | intros ?; exact I | apply IH1, Hg
+      [apply sem_if; [apply Hg | apply (proj1 (proj2 Hg)) | apply IHC, Hg | intros ?; now right; left
+        | apply IH1, Hg
         | apply IH2, Hg] | auto |].
     intros sigma; apply req_refl.
   - (* E_path_beta *)

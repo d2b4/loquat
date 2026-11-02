@@ -47,7 +47,8 @@ Qed.
 Lemma good_dsubst Delta E rho :
   good Delta E dvar -> good (dctx rho Delta) (venv rho E) dvar.
 Proof.
-  intros [He Hg]; split; [apply erel_venv; [exact He | apply seq_refl] |].
+  intros (He & Hr & Hg); split; [apply erel_venv; [exact He | apply seq_refl] |].
+  split; [apply eren_venv with dvar; [exact Hr | apply seq_sym, seq_ren_id] |].
   intros n B HB s; destruct (in_ctx_dsubst_inv _ _ _ _ HB) as (A & HA & ->).
   eapply rtyped_rteq'; [apply (Hg _ _ HA (dcomp s rho)) |].
   eapply rteq_trans; [apply (evalty_nat A E dvar rho He s s (seq_refl _)) |].

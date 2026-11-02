@@ -23,14 +23,15 @@ From Loquat.CartesianUniverses_SNe Require Export Fundamental.
 
 Lemma env_good Gamma : wf_ctx Gamma -> forall xi, good Gamma (env Gamma xi) dvar.
 Proof.
-  induction 1 as [| Gamma A HG IH HA]; intros xi; split; try apply env_ext.
+  induction 1 as [| Gamma A HG IH HA]; intros xi; split; try apply env_ext;
+    (split; [apply env_rren |]).
   - intros n A Hin; inversion Hin.
   - intros n B Hin sigma; inversion Hin as [? ? | ? ? ? m Hm]; subst;
       eapply rtyped_rteq';
       [| apply rteq_sym, (evalty_ren _ S _ dvar (env_ext _ _)), seq_refl
        | | apply rteq_sym, (evalty_ren _ S _ dvar (env_ext _ _)), seq_refl].
-    + apply rreflect_typed', (wf_ty_wf _ _ _ _ HA (IH _)).
-    + apply (proj2 (IH (fun n => xi (S n))) _ _ Hm).
+    + apply rreflect_typed'; [apply ne_var | apply (wf_ty_wf _ _ _ _ HA (IH _))].
+    + apply (proj2 (proj2 (IH (fun n => xi (S n)))) _ _ Hm).
 Qed.
 
 (** * Completeness *)

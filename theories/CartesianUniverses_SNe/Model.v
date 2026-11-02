@@ -18,18 +18,27 @@
       whether the universe is a type ([u]); the small types are those
       of [rwf0], with no universe, and a reading of the universe is
       well typed when it codes a small type.
+    - A well-typed reading of [bool] is a normal boolean, and one of
+      the universe that is not a code, or of the decoding of a neutral
+      code, a neutral, as is the code of a neutral type's reading
+      (NormalForms.v); a good
+      environment also reads alike along renamings (RenameReadings.v),
+      so that readback's fuel suffices. Together they make readback's
+      outputs normal (ReadbackNormal.v), and [if] on a neutral a
+      neutral.
     - Two values are related when their readings are equal at every
       stage, as in C1b-SNe, so the model needs no semantic universe of
       its own: no rule of C4-SNe relates the universe to anything but
       itself.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.EvalSubst, Stdlib.
+    Dependencies: CartesianUniverses_SNe.EvalSubst,
+    CartesianUniverses_SNe.RenameReadings, CartesianUniverses_SNe.NormalForms, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses_SNe Require Export EvalSubst.
+From Loquat.CartesianUniverses_SNe Require Export EvalSubst RenameReadings NormalForms.
 Import ListNotations.
 
 (** * Well-typed readings *)
@@ -42,8 +51,9 @@ Fixpoint rtyped_ (P : rty -> Prop) (A : rty) (a : rd) : Prop :=
       | RPath f => req (f d0) e0 /\ req (f d1) e1 /\ forall r, rtyped_ P (L r) (f r)
       | _ => False
       end
-  | RTU => match a with RCode B => P B | RNf _ => True | RPath _ => False end
-  | _ => match a with RNf _ => True | _ => False end
+  | RTU => match a with RCode B => P B | RNf e => ne e | RPath _ => False end
+  | RTBool => match a with RNf t => nfb t | _ => False end
+  | RTNe _ => match a with RNf e => ne e | _ => False end
   end.
 
 (** A well-formed reading of a type, where the universe is one when [u]
@@ -53,7 +63,8 @@ Fixpoint rwf_ (u : Prop) (P : rty -> Prop) (A : rty) : Prop :=
   | RTPath L e0 e1 =>
       (forall r, rwf_ u P (L r)) /\ rtyped_ P (L d0) e0 /\ rtyped_ P (L d1) e1
   | RTU => u
-  | _ => True
+  | RTBool => True
+  | RTNe e => ne e
   end.
 
 (** The small types, the codes of the universe. *)
@@ -68,7 +79,7 @@ Definition closed (P : rty -> Prop) : Prop := forall A B, P A -> rteq A B -> P B
 Lemma rtyped_req P A a b : closed P -> rtyped_ P A a -> req a b -> rtyped_ P A b.
 Proof.
   intros HP; revert a b; induction A as [| L IH e0 e1 | |]; intros [x | f | B] [x' | g | B'];
-    simpl; try tauto.
+    simpl; try tauto; try (intros ? ?; subst; assumption).
   - intros (H0 & H1 & H) Hfg; split; [| split].
     + eapply req_trans; [apply req_sym, Hfg | exact H0].
     + eapply req_trans; [apply req_sym, Hfg | exact H1].
@@ -79,7 +90,7 @@ Qed.
 Lemma rtyped_rteq P A B a : rtyped_ P A a -> rteq A B -> rtyped_ P B a.
 Proof.
   revert B a; induction A as [| L IH e0 e1 | |]; intros [| L' e0' e1' | |] [x | f | C];
-    simpl; try tauto.
+    simpl; try tauto; try (intros ? ?; subst; assumption).
   intros (H0 & H1 & H) (HL & H0' & H1'); split; [| split].
   - eapply req_trans; [exact H0 | exact H0'].
   - eapply req_trans; [exact H1 | exact H1'].
@@ -89,7 +100,7 @@ Qed.
 Lemma rwf_rteq u P A B : closed P -> rwf_ u P A -> rteq A B -> rwf_ u P B.
 Proof.
   intros HP; revert B; induction A as [| L IH e0 e1 | |]; intros [| L' e0' e1' | |];
-    simpl; try tauto.
+    simpl; try tauto; try (intros ? ?; subst; assumption).
   intros (HL & H0 & H1) (HLL & H0' & H1'); split; [| split].
   - intros r; eapply IH; [apply HL | apply HLL].
   - eapply rtyped_rteq; [eapply rtyped_req; [exact HP | exact H0 | exact H0'] | apply HLL].
@@ -100,11 +111,12 @@ Lemma closed_rwf0 : closed rwf0.
 Proof. intros A B H E; eapply rwf_rteq; [intros ? ? [] | exact H | exact E]. Qed.
 
 (** Reflection: a neutral read at a well-formed type is well typed. *)
-Lemma rreflect_typed u P A e : rwf_ u P A -> rtyped_ P A (rreflect A e).
+Lemma rreflect_typed u P A e : ne e -> rwf_ u P A -> rtyped_ P A (rreflect A e).
 Proof.
-  revert e; induction A as [| L IH e0 e1 | |]; intros e; simpl; try tauto.
-  intros (HL & H0 & H1); split; [| split]; try apply req_refl.
-  intros [| | j]; auto.
+  revert e; induction A as [| L IH e0 e1 | |]; intros e He; simpl; try tauto.
+  - intros _; right; right; exact He.
+  - intros (HL & H0 & H1); split; [| split]; try apply req_refl.
+    intros [| | j]; auto using ne_papp.
 Qed.
 
 Lemma rtyped_path P A a : rtyped_ P A a -> (exists L e0 e1, A = RTPath L e0 e1) ->
@@ -132,7 +144,7 @@ Qed.
 
 (** A well-typed reading of the universe decodes to a small type. *)
 Lemma rtyped_U_decode a : rtyped RTU a -> rwf0 (decode a).
-Proof. unfold rtyped; destruct a; simpl; intros H; [exact I | destruct H | exact H]. Qed.
+Proof. unfold rtyped; destruct a; simpl; intros H; [exact H | destruct H | exact H]. Qed.
 
 (** * Well-typed values *)
 
@@ -141,9 +153,11 @@ Definition typed (T : tval) (v : val) : Prop := forall sigma, rtyped (T sigma) (
 Definition wf (T : tval) : Prop := forall sigma, rwf (T sigma).
 
 (** An environment fits [Γ] when its values read pointwise equal
-    stages alike and each is well typed at its variable's type. *)
+    stages alike, read alike along renamings (so that readback's fuel
+    suffices, ReadbackNormal.v), and each is well typed at its
+    variable's type. *)
 Definition good (Gamma : list ty) (rho : nat -> val) (delta : stage) : Prop :=
-  erel rho rho /\
+  erel rho rho /\ eren dvar rho rho /\
   forall n A, in_ctx Gamma n A -> typed (evalty A rho delta) (rho n).
 
 (** * Evaluation at a stage *)
@@ -188,7 +202,8 @@ Qed.
 Lemma good_dshift Gamma rho delta sigma r :
   good Gamma rho delta -> good (dshift_ctx Gamma) (venv sigma rho) (dscons r (dcomp sigma delta)).
 Proof.
-  intros [He Hg]; split; [apply erel_venv; auto using seq_refl |].
+  intros (He & Hr & Hg); split; [apply erel_venv; auto using seq_refl |].
+  split; [apply eren_venv with dvar; [exact Hr | apply seq_sym, seq_ren_id] |].
   intros n B HB k; destruct (in_ctx_dshift_inv _ _ _ HB) as (A & HA & ->).
   eapply rtyped_rteq; [apply (Hg _ _ HA (dcomp k sigma)) |].
   eapply rteq_trans; [apply (evalty_nat A rho delta sigma He), seq_refl |].

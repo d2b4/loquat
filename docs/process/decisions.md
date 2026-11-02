@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-02: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the predicate of normal forms that makes C4-SNe's Norm
+  present (entry of 2026-10-23 on its cell). Options: (a) neutral and
+  normal terms indexed by shapes of types, η-long, as C1b-SNe's and
+  C4's, with C4's shape `SEl` admitting any normal form at the decoding
+  of a neutral code; (b) neutral and normal terms with no index:
+  β-normal, with no path application at an endpoint and no `if` on a
+  constant, but a neutral at a path type counts as normal. Chosen: (b).
+  Under (a), a normal code of a path type takes its endpoints at the
+  shape of its line at `0` and `1`, while readback reads the line at a
+  fresh dimension; relating the two needs the shape of a type's
+  reading stable from stage to stage, which C4-SNe's model, read stage
+  by stage, does not give (the reason `Computability.v` asks for
+  `stable`). Readback's outputs are η-long in fact, at path types, but
+  (b) does not say so. Reversing costs restating `NormalForms.v` and
+  the readback lemma with an index, and stays cheap until a Dec or Cons
+  of C4-SNe builds on the predicate. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-02: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where C2-Plain's checker takes its test of pointed
   hypotheses (`pointed`, `pointed_prime`), which C2's and C3's
   `Primes.v` stated identically with the prime faces they rest on.
