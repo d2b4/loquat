@@ -767,16 +767,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's `GluingFundamental.v` states `gv_tm`, the motive of the glued
-  fundamental lemma at terms, which is word for word `gw_tm` of
-  `GluingEquiv.v` (glued validity of a term at every glued
-  substitution), a file it imports: part (l4a) of
-  `docs/plans/c2-plainness.md` (`c09ed9e`) added `gw_tm` beside it.
-  (`gv_ty` is not the same notion: it adds `gkv`.) Fixing it leaves
-  one notion of a glued valid term in C2 before part (l6b) and the
-  re-planning of C3's and C4's Dec, which copy C2's gluing files, copy
-  both. What builds on it: `glue_fundamental`, whose statement names
-  `gv_tm` once, and its corollary `glued_has_ty_of`. Fix: delete
-  `gv_tm` and name `gw_tm` in `glue_fundamental`'s statement; the
-  statement is unchanged up to unfolding, and C3's `gv_tm`, with no
-  `gw_tm` beside it, stays.
+None open.

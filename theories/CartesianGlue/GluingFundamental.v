@@ -48,13 +48,11 @@ Import ListNotations.
 
 (** * The motives *)
 
+(** The motive at terms is GluingEquiv.v's [gw_tm]. *)
+
 Definition gv_ty (phi : list cof) (Gamma : list ty) (A : ty) : Prop :=
   forall psi Delta zeta sigma, glued_subst phi Gamma psi Delta zeta sigma ->
   glued_wf_ty psi Delta (ty_subst sigma (ty_dsubst zeta A)) /\ gkv psi A Delta zeta sigma.
-
-Definition gv_tm (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
-  forall psi Delta zeta sigma, glued_subst phi Gamma psi Delta zeta sigma ->
-  glued_has_ty psi Delta (tm_subst sigma (tm_dsubst zeta t)) (ty_subst sigma (ty_dsubst zeta A)).
 
 (** The family of a Π or Σ type is valid at its domain's glued terms,
     under stronger cofibrations. *)
@@ -77,7 +75,7 @@ Qed.
 Theorem glue_fundamental :
   (forall phi Gamma, wf_ctx phi Gamma -> True) /\
   (forall phi Gamma A, wf_ty phi Gamma A -> gv_ty phi Gamma A) /\
-  (forall phi Gamma t A, has_ty phi Gamma t A -> gv_tm phi Gamma t A) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A -> gw_tm phi Gamma t A) /\
   (forall phi Gamma A B, ty_eq phi Gamma A B -> True) /\
   (forall phi Gamma t u A, tm_eq phi Gamma t u A -> True).
 Proof.
