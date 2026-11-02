@@ -20,6 +20,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/KanEquations.v` | written | C3's `Typing.v`, its right sides of the Kan equations; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianUniverses/SyntaxLaws.v` | written | C3's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus |
 | `CartesianUniverses/SubstLaws.v` | written | C3's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
+| `CartesianUniverses/SyntaxDec.v` | written | C3's `SyntaxDec.v`, with the universes and their codes |
 | `CartesianUniverses/ContextLaws.v` | written | C3's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441) |
 | `CartesianUniverses/ComLaws.v` | written | C3's `Induction.v`, without its induction over the judgments; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianUniverses/ComGlueLaws.v` | written | C3's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |

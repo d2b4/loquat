@@ -1271,7 +1271,8 @@ Print Assumptions Loquat.CartesianUniverses.EvalSimilar.readback_sim.
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
-  Fundamental Completeness CompFundamental Soundness Normal Injectivity Canonicity.
+  Fundamental Completeness CompFundamental Soundness Normal Injectivity Canonicity
+  Decision CheckerSound CheckerComplete CheckerDecision.
 
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
@@ -1300,6 +1301,20 @@ Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.El_inj.
 Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.consistency.
 Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.canonicity.
 Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.no_path_true_false.
+Print Assumptions Loquat.CartesianUniverses_SNe.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianUniverses_SNe.Decision.ty_eq_dec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerSound.checker_sound_k.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerComplete.has_ty_inv.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerComplete.checker_complete_k.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.check_ctx_spec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.check_ty_spec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.check_spec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerSound.infer_sound.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.infer_complete.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianUniverses_SNe.CheckerDecision.typable_dec.
 
 (** * CartesianGlue_Plain (C2-Plain) *)
 
@@ -1427,7 +1442,7 @@ Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_norm_ty.
 
 (** * Certificates of the Dec cells *)
 
-From Loquat.Certificates Require DecCubical DecGlue DecGluePlain DecCircle.
+From Loquat.Certificates Require DecCubical DecGlue DecGluePlain DecCircle DecUniversesSNe.
 
 Print Assumptions Loquat.Certificates.DecCubical.c1a_dec.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_deciders.
@@ -1436,3 +1451,4 @@ Print Assumptions Loquat.Certificates.DecCubical.c1c_deciders.
 Print Assumptions Loquat.Certificates.DecGlue.c2_deciders.
 Print Assumptions Loquat.Certificates.DecGluePlain.c2_plain_deciders.
 Print Assumptions Loquat.Certificates.DecCircle.c3_deciders.
+Print Assumptions Loquat.Certificates.DecUniversesSNe.c4_sne_deciders.

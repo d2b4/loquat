@@ -51,6 +51,11 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/Normal.v` | written | C1b-SNe's `Normalization.v` (its `normalization` and `normalization_ty`); Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 |
 | `CartesianUniverses_SNe/Canonicity.v` | written | C1b-SNe's `Canonicity.v`; Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22, p. 29 |
 | `CartesianUniverses_SNe/Injectivity.v` | written | No source: injectivity of path types and decodings from equal normal forms |
+| `CartesianUniverses_SNe/Decision.v` | written | C1b-SNe's `Decision.v`, its decision of equality; Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 |
+| `CartesianUniverses_SNe/Checker.v` | written | C1b-SNe's `Checker.v`, every type inferred and a path application's read through its normal type |
+| `CartesianUniverses_SNe/CheckerSound.v` | written | C1b-SNe's `CheckerSound.v` |
+| `CartesianUniverses_SNe/CheckerComplete.v` | written | C1b-SNe's `CheckerComplete.v`, path types read through completeness of normalization |
+| `CartesianUniverses_SNe/CheckerDecision.v` | written | C1b-SNe's `CheckerDecision.v` |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code
    of a universe and no lifts; as in C1b-SNe, `if` is non-dependent
