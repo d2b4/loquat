@@ -49,6 +49,7 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/CompFundamental.v` | written | Following the fundamental lemma of `CartesianPaths_SNe/Normalization.v` (C1b-SNe), carrying a type's syntactic path lines [4] |
 | `CartesianUniverses_SNe/Soundness.v` | written | Following `CartesianPaths_SNe/Decision.v` (C1b-SNe): soundness from the fundamental lemma, equality by normal forms |
 | `CartesianUniverses_SNe/Normal.v` | written | C1b-SNe's `Normalization.v` (its `normalization` and `normalization_ty`); Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 |
+| `CartesianUniverses_SNe/Canonicity.v` | written | C1b-SNe's `Canonicity.v`; Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22, p. 29 |
 | `CartesianUniverses_SNe/Injectivity.v` | written | No source: injectivity of path types and decodings from equal normal forms |
 
 1. One universe `TU 0`, with no composition, so no Glue types; no code

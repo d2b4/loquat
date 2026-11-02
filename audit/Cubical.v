@@ -1271,7 +1271,7 @@ Print Assumptions Loquat.CartesianUniverses.EvalSimilar.readback_sim.
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
-  Fundamental Completeness CompFundamental Soundness Normal Injectivity.
+  Fundamental Completeness CompFundamental Soundness Normal Injectivity Canonicity.
 
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_dsubst.
 Print Assumptions Loquat.CartesianUniverses_SNe.Stability.judg_ren.
@@ -1297,6 +1297,9 @@ Print Assumptions Loquat.CartesianUniverses_SNe.Normal.normalization.
 Print Assumptions Loquat.CartesianUniverses_SNe.Normal.normalization_ty.
 Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.path_inj.
 Print Assumptions Loquat.CartesianUniverses_SNe.Injectivity.El_inj.
+Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.consistency.
+Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.canonicity.
+Print Assumptions Loquat.CartesianUniverses_SNe.Canonicity.no_path_true_false.
 
 (** * CartesianGlue_Plain (C2-Plain) *)
 
