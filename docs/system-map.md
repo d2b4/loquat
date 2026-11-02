@@ -763,4 +763,26 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- C2-Plain's Norm and Dec cells read `absent`, "not started", though
+  its files prove both in part: (a′)'s normalization by evaluation is
+  complete (`NbeCompleteness.v`) and sound
+  for every typed term and type, relating each to its normal form
+  (`Soundness.v`), and `Decision.v` (`0e98652`) decides judgmental
+  equality of terms and of types under no cofibration hypotheses; all
+  are in `audit/Cubical.v`. The batches left the cells as they were
+  because the directory is an experiment's, yet the experiment's Stab
+  work did move its Stab cell to `present`. Fixing it makes the row say
+  what the variant proves, which the plan for lifting plainness in C2
+  by (a′) reads. Nothing builds on the cells. Fix: set Norm and Dec to
+  `partial`, the notes saying what each covers (Norm: every typed term
+  and type related to a normal form, with completeness; Dec: equality
+  of terms and of types with no cofibration hypotheses, no typing and
+  no certificate), with `audit/cells.txt` lines for their entries.
+- Two corollaries in C2-Plain are used by nothing and are not headline
+  theorems: `nfty_of_ctx` (`NfOfCtx.v`, since `48066eb`) and
+  `nfty_of_ren` (`NfOfRen.v`, since `013dc15`), the types' instances
+  of `nf_of_ctx_all` and `nf_of_ren_all`, whose ne and nf instances
+  are used. C2 has neither. Fixing it removes dead statements, as the
+  defect of `5f46ff0` did for four others. Nothing builds on them.
+  Fix: delete both; any later need takes the instance from the mutual
+  lemma.
