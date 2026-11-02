@@ -1316,6 +1316,16 @@ Print Assumptions Loquat.CartesianGlue_Plain.GluingTypes.glued_ty_ren.
 Print Assumptions Loquat.CartesianGlue_Plain.GluingReflection.glued_reflect_reify.
 Print Assumptions Loquat.CartesianGlue_Plain.GluingReifyTy.glued_reify_ty.
 
+From Loquat.CartesianGlue_Plain Require GluingEnv GluingSemantic GluingIf GluingGlue
+  GluingFundamental.
+
+Print Assumptions Loquat.CartesianGlue_Plain.GluingEnv.glued_env_tm_eq.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingSemantic.glued_T_split.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingIf.glued_T_if.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingGlue.glued_W_glue.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingGlue.glued_T_unglue.
+Print Assumptions Loquat.CartesianGlue_Plain.GluingFundamental.glue_fundamental.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

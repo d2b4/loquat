@@ -63,6 +63,10 @@ fragment, as C2-Plain's earlier files follow C2's.
   its equivalence send glued arguments to terms glued to its value
   (`open_glued`), which (q5)'s fundamental lemma must supply.
 - (q5) The glued semantic judgments and the glued fundamental lemma.
+  Landed 2026-11-01: without Π, a glued substitution renamed and
+  extended by a glued argument supplies `open_glued`, so the motives
+  are the glued judgments themselves; the rule of `if` holds at every
+  motive, Glue types included, so the lemma asks no plainness.
 - (q6) Soundness: a typed term, and a well-formed type, without
   cofibration hypotheses is related to its readback by `nf_of`, and
   `nfty_of`; and this note.

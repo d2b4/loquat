@@ -423,6 +423,13 @@ repository also goes into its standards.
   scratch files that import each other compile there with the
   repository's `-R` flag and a second `-R <scratch dir>
   Loquat.<System>`, which overlays the system's module path.
+- 2026-11-01, `scripts/check_standards.py`. A soundness file that
+  states a law of the evaluator, such as C2-Plain's `vif_true` in
+  `GluingIf.v`, fails the check after the full build when a
+  completeness file of the same system already states it
+  (`NbeNeIf.v`), though each file builds alone. Before writing such a
+  helper, grep the system's declarations for its name and import the
+  file that has it.
 
 ## C1c's evaluation model
 

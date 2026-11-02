@@ -32,6 +32,11 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/GluingTypes.v` | written | C2's `GluingTypes.v`, for the fragment, with both open terms of the equivalence glued at every renaming (`open_glued`) |
 | `CartesianGlue_Plain/GluingReflection.v` | written | C2's `GluingReflection.v` and `GluingReflectionLaws.v`, for the fragment, by induction on the size of the type |
 | `CartesianGlue_Plain/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with a Glue type's parts reified, its open terms under the binder of their argument |
+| `CartesianGlue_Plain/GluingEnv.v` | written | C2's `GluingEnv.v`, for the fragment, with the judgments at an instance and a typed substitution of C2's `Restriction.v` and `OpenSubst.v` |
+| `CartesianGlue_Plain/GluingSemantic.v` | written | C2's `GluingSemantic.v` and `GluingCof.v`, for the fragment, without shapes |
+| `CartesianGlue_Plain/GluingIf.v` | written | C2's `GluingIf.v`, for the fragment, at every motive, Glue types included |
+| `CartesianGlue_Plain/GluingGlue.v` | written | C2's `GluingGlue.v` and `GluingGlueType.v`, for the fragment, with both open terms of the equivalence glued under the binder of their argument |
+| `CartesianGlue_Plain/GluingFundamental.v` | written | C2's `GluingFundamental.v`, for the fragment, without plainness and with the glued judgments as motives; Hu, Jang and Pientka, JFP 33 (2023), §7.5 |
 | `CartesianGlue_Plain/Examples.v` | written | The finding of 2026-10-23 on C2's Dec part (d6), in the history of `docs/process/backlog.md` |
 | `CartesianGlue_Plain/Domain.v` | written | C2's `Domain.v`, for the fragment; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/Evaluation.v` | written | C2's `Evaluation.v`, for the fragment, with a readback of Glue types that keeps their parts; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
