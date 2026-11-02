@@ -7,7 +7,9 @@
     a consistent equation has one that makes it hold, and so does a
     face of the normal forms of a list for that list, and the unifier
     of a face of a cofibration (Faces.v) for that face weakened by a
-    direction; and the empty list is below every list. Instances.v's satisfaction of a list at
+    direction; and the empty list is below every list. Inserting a
+    variable at index 1 and then giving it a value is swapping and then
+    pinning it. Instances.v's satisfaction of a list at
     an instance is that of each of its cofibrations in the cube model
     (Semantics.v).
     Judgments under cofibrations are recovered from their instance at
@@ -105,6 +107,17 @@ Lemma unifier_pin1 psi c :
 Proof.
   intros H [|[|k]]; simpl; [apply Entailment.E_refl | exact H | apply Entailment.E_refl].
 Qed.
+
+(** Under [z] and [x], inserting [x] under the binder of [z] and then
+    giving it the value [c] is swapping [z] and [x] and then pinning
+    [x] to [c]; at [c = x], the pin is the identity. The Kan equation
+    of path types uses these at its endpoints (LibCubical.KanTyping). *)
+Lemma dins1_dswap n : dsubst (dscons (dvar 1) dvar) (dup dins1 n) = dswap n.
+Proof. now destruct n as [|[|k]]. Qed.
+
+Lemma dins1_dpin1 c n :
+  dsubst (dscons c dvar) (dup dins1 n) = dsubst (dpin1 c) (dswap n).
+Proof. now destruct n as [|[|k]]. Qed.
 
 Lemma unifier_pin0 psi c :
   entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).

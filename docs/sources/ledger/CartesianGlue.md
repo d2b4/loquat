@@ -48,7 +48,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
 | `CartesianGlue/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
-| `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v` |
+| `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `ComPathTyping.v` |
 | `CartesianGlue/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); C1c's `FillTyping.v` |
 | `CartesianGlue/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaTyping.v` |

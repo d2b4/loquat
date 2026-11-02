@@ -36,7 +36,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6); the rules of `Typing.v` |
 | `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6, 3.8 and 3.11 |
 | `CartesianPaths/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the rules of `Typing.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
-| `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
 | `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the parts of `com_path` at a dimension moved from `GluingCom.v` |
 | `CartesianPaths/KanComputability.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6) |
 | `CartesianPaths/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |

@@ -108,3 +108,12 @@ batch that lands its last part.
   application, systems and judgments; C1b imports `LibCubical` from
   this part. Each row keeps its `hyp` tactic, and C1c to C4 their
   `tm_eq_cof_le`, which other files use. (s2b2) to (s4) are left.
+- 2026-11-02: (s2b2) landed with `LibCubical/KanTyping.v`, by the same
+  technique, its section over C1a's dimensions, substitutions and
+  cofibrations and the row's judgments, with the row's `kan_ok`,
+  `com_path_cof` and `com_path_tube` as arguments given by their
+  equations, C1a's computations on `dshift`, `dins1` and `dswap` as
+  hypotheses proved by `eq_refl`, and `split3_typed` and `split3_ends`
+  as hypotheses. Two pointwise laws of `dins1`, `dswap` and `dpin1`
+  moved into C1a's `Unifiers.v`. Each row keeps its definitions and its
+  `dext` tactic, which other files use. (s2b3) to (s4) are left.
