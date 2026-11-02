@@ -311,3 +311,15 @@ batch that lands its last part.
   and `com`, given by their equations; the row's `ocomp_com` is a
   hypothesis. Each row keeps its example. `OpenTermsGlue.v` and the
   files after it are left.
+- 2026-11-02: (s4l) landed with `LibCubical/OpenTermsGlue.v`, by the
+  technique of (s4a), over C2 and C3, its section over C1a's
+  cofibrations, their entailment and order and the instances that
+  satisfy them and the row's judgments and computability, with the
+  row's `ofund_ty` and `ofund_tm`, and its computations of substitution
+  through Glue types, `glue`, `unglue` and the application of an
+  equivalence's function, given by their equations; the row's
+  `osub_dstage`, `ofund_ty_stage`, `ocomp_glue_intro` and
+  `ocomp_unglue_any` are hypotheses. The rows' judgments under a
+  cofibration, which nothing else used, are the library's local
+  lemmas. Each row keeps its example. `OpenFiber.v` and
+  `OpenWeakGlue.v` are left.

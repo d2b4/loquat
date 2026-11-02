@@ -75,7 +75,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenTypeEqGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), Remark 4.2 (5) (p. 17); `OpenTypeEq.v`; the proofs of its lemmas are `LibCubical/OpenTypeEqPath.v`'s and `LibCubical/OpenTypeEqGlue.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTerms.v` | written | C1c's `OpenFundamental.v`, its cases of variables, booleans, conversion and systems; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17); the proofs of its lemmas are `LibCubical/OpenTerms.v`'s and `LibCubical/OpenTermsBool.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTermsPiSigma.v` | written | C1c's `OpenFundamental.v`, its cases of the rules of Π, Σ, paths and `com`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsPiSigma.v`'s and `LibCubical/OpenTermsPathCom.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v` |
+| `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsGlue.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenFundamental.v` | written | C1c's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28) |
 | `CartesianGlue/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42 (p. 12); C1c's `Normalization.v` |
 | `CartesianGlue/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalTrees.v` |
