@@ -24,12 +24,13 @@
     Dependencies: CartesianCircle.NfOfInv, CartesianCircle.NfOfCtx,
     CartesianCircle.SysFaces, CartesianCircle.EquivTyping,
     CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Entailment, Stdlib.
+    CartesianInterval.Entailment, CartesianInterval.FaceSystems,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import Faces FaceSystems.
 From Loquat.CartesianInterval Require Instances Entailment.
 From Loquat.CartesianCircle Require Export NfOfInv NfOfCtx.
 From Loquat.CartesianCircle Require Import SysFaces EquivTyping.

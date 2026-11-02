@@ -22,12 +22,13 @@
     Dependencies: CartesianGlue.NfOfInv, CartesianGlue.NfOfCtx,
     CartesianGlue.SysFaces, CartesianGlue.Uniqueness,
     CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Entailment, Stdlib.
+    CartesianInterval.Entailment, CartesianInterval.FaceSystems,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces.
+From Loquat.CartesianInterval Require Import Faces FaceSystems.
 From Loquat.CartesianInterval Require Instances Entailment.
 From Loquat.CartesianGlue Require Export NfOfInv NfOfCtx.
 From Loquat.CartesianGlue Require Import SysFaces Uniqueness.

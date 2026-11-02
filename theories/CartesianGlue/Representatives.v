@@ -16,8 +16,8 @@
     entry typed at the face's instance, and two systems equal when
     their entries are equal there. Since part (d6b4) the gluing relates
     a term to a normal form (NfOf.v) instead, and of this file only the
-    laws of systems ([sys_ok], [sys_ok_glue], [sys_ok_tube],
-    [eqc_disj], [face_mgu_inst]) are on its route (SysFaces.v,
+    laws of systems ([sys_ok], [sys_ok_glue], [sys_ok_tube], proved from
+    CartesianInterval's FaceSystems.v) are on its route (SysFaces.v,
     NfOfUnique.v, GluingReflection.v); the rest is kept, audited
     (decisions.md, 2026-10-23, "normal forms as a relation").
 
@@ -34,12 +34,13 @@
     CartesianGlue.CtxConv, CartesianGlue.DimConv,
     CartesianGlue.Presupposition, CartesianInterval.Faces,
     CartesianInterval.Unifiers, CartesianInterval.Instances,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Decision, CartesianInterval.Stability,
+    CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces Unifiers Decision Stability.
+From Loquat.CartesianInterval Require Import Faces Unifiers Decision Stability FaceSystems.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require Import SyntaxLaws TypingInversion CofStability Restriction
   CtxConv DimConv Presupposition.
@@ -156,24 +157,10 @@ Definition sys_ok (k : cof -> cof) (u : eqn -> nat -> dim) : Prop :=
      Unify.entails_unifier [k (eqc e)] (u e) /\ Instances.sat (u e) [k (eqc e)]) /\
   (forall e es, In e es -> entails [k (eqc e)] (k (disj es))).
 
-Lemma eqc_disj e es : In e es -> entails [eqc e] (disj es).
-Proof.
-  intros He; apply entails_complete; intros sigma Hs.
-  apply sat_disj; exists e; split; [exact He | exact (Hs _ (or_introl eq_refl))].
-Qed.
-
-Lemma face_mgu_inst e : proper e = true -> Instances.sat (face_mgu e) [eqc e].
-Proof.
-  intros He c [<- | []]; apply entails_complete; intros sigma _.
-  apply sat_csubst; pose proof (face_mgu_sat e He) as Hs; unfold eqc in *; cbn in *.
-  now rewrite <- !dsubst_comp, Hs.
-Qed.
-
 Lemma sys_ok_glue : sys_ok (fun c => c) face_mgu.
 Proof.
-  split; [| exact eqc_disj]; intros e He; split; [| exact (face_mgu_inst e He)].
-  intros k; apply entails_complete; intros sigma Hs.
-  exact (eq_sym (face_mgu_factor e _ He (Hs _ (or_introl eq_refl)) k)).
+  split; [| exact eqc_disj]; intros e He.
+  exact (conj (face_mgu_unifier e He) (face_mgu_inst e He)).
 Qed.
 
 Lemma sys_ok_tube : sys_ok cshift (fun e => dup (face_mgu e)).

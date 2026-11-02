@@ -33,12 +33,13 @@
     CartesianCircle.GluingReifyS1, CartesianCircle.NfOfRen,
     CartesianCircle.SysFaces, CartesianCircle.EvalStage,
     CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
+    CartesianInterval.StageDecisions, CartesianInterval.FaceSystems,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws StageDecisions.
+From Loquat.CartesianInterval Require Import FacesCanon InstanceLaws StageDecisions FaceSystems.
 From Loquat.CartesianCircle Require Export GluingReflectionLaws GluingReifyS1 NfOfRen.
 From Loquat.CartesianCircle Require Import SysFaces EvalStage.
 Import ListNotations.

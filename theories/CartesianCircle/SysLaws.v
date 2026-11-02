@@ -22,12 +22,12 @@
     CartesianCircle.Presupposition, CartesianCircle.Functionality,
     CartesianInterval.Faces, CartesianInterval.Unifiers,
     CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Instances, Stdlib.
+    CartesianInterval.Instances, CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces Unifiers Decision Stability.
+From Loquat.CartesianInterval Require Import Faces Unifiers Decision Stability FaceSystems.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require Import SyntaxLaws TypingInversion CofStability Restriction
   Injectivity Presupposition Functionality.
@@ -44,24 +44,10 @@ Definition sys_ok (k : cof -> cof) (u : eqn -> nat -> dim) : Prop :=
      Unify.entails_unifier [k (eqc e)] (u e) /\ Instances.sat (u e) [k (eqc e)]) /\
   (forall e es, In e es -> entails [k (eqc e)] (k (disj es))).
 
-Lemma eqc_disj e es : In e es -> entails [eqc e] (disj es).
-Proof.
-  intros He; apply entails_complete; intros sigma Hs.
-  apply sat_disj; exists e; split; [exact He | exact (Hs _ (or_introl eq_refl))].
-Qed.
-
-Lemma face_mgu_inst e : proper e = true -> Instances.sat (face_mgu e) [eqc e].
-Proof.
-  intros He c [<- | []]; apply entails_complete; intros sigma _.
-  apply sat_csubst; pose proof (face_mgu_sat e He) as Hs; unfold eqc in *; cbn in *.
-  now rewrite <- !dsubst_comp, Hs.
-Qed.
-
 Lemma sys_ok_glue : sys_ok (fun c => c) face_mgu.
 Proof.
-  split; [| exact eqc_disj]; intros e He; split; [| exact (face_mgu_inst e He)].
-  intros k; apply entails_complete; intros sigma Hs.
-  exact (eq_sym (face_mgu_factor e _ He (Hs _ (or_introl eq_refl)) k)).
+  split; [| exact eqc_disj]; intros e He.
+  exact (conj (face_mgu_unifier e He) (face_mgu_inst e He)).
 Qed.
 
 Lemma sys_ok_tube : sys_ok cshift (fun e => dup (face_mgu e)).

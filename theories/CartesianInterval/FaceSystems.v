@@ -6,9 +6,9 @@
     the disjunction.
 
     Source: Written here, after C2's Representatives.v (CartesianGlue)
-    and C3's SysLaws.v (CartesianCircle), which state [eqc_disj] and
-    [face_mgu_inst] over their own judgments' imports; stated here once
-    for the interval, for the systems that come after them.
+    and C3's SysLaws.v (CartesianCircle), which stated [eqc_disj] and
+    [face_mgu_inst] each for itself; stated here once for the interval,
+    and C2, C2-Plain and C3 import it.
 
     System: CartesianInterval. Layer: syntactic metatheory.
     Dependencies: CartesianInterval.Faces, CartesianInterval.Unify,

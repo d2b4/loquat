@@ -26,12 +26,12 @@
     Dependencies: CartesianGlue.Representatives, CartesianGlue.Inversion,
     CartesianGlue.TypingInversion, CartesianGlue.Functionality,
     CartesianInterval.Entailment, CartesianInterval.Normal,
-    CartesianInterval.Stability, Stdlib.
+    CartesianInterval.Stability, CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Normal Stability.
+From Loquat.CartesianInterval Require Import Normal Stability FaceSystems.
 From Loquat.CartesianInterval Require Entailment.
 From Loquat.CartesianGlue Require Import Representatives Inversion TypingInversion Functionality.
 Import ListNotations.

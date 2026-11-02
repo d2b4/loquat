@@ -760,20 +760,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `eqc_disj` and `face_mgu_inst` are stated three times with one
-  statement: in C2's `Representatives.v`, in C3's `SysLaws.v`, and,
-  since `96e4582`, once for the interval in
-  `CartesianInterval/FaceSystems.v`, whose header says it states them
-  for the systems that come after C2 and C3 (the backlog line of
-  2026-11-01 this entry replaces). C2 and C3 import
-  `CartesianInterval`, so each states a lemma its library now has.
-  Fixing it leaves one statement for later systems to import, as C4's
-  coming gluing would otherwise copy C3's. What builds on the copies:
-  `sys_ok_glue` and `sys_ok_tube` in both files, and C2's and C3's
-  `GluingReflection.v` and `NfOfUnique.v` and C2's `Uniqueness.v`.
-  Fix: delete both copies, import `FaceSystems` in the two files (and
-  qualify uses if a name clashes), and use `face_mgu_unifier` for the
-  unifier half of `sys_ok_glue` where it applies.
 - Four declarations in C2-Plain are used by nothing and are not
   headline theorems: `glued_le` (`Gluing.v`), `ty_size_ren`
   (`GluingReflection.v`), and `glued_ty_ext` and `glued_ty_wf_ctx`
