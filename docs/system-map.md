@@ -768,4 +768,30 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-None open.
+- C1b's `SyntaxLaws.v`, `CtxConv.v` and `ComPathTyping.v`
+  (`CartesianPaths/`) prove with their own proofs fifteen lemmas whose
+  statements LibCubical proves for C1c to C4: the ten laws of
+  `DimSubst.v` but `inst_inst` (`ty_dsubst_up_shift` to
+  `tm_ren_dshift`), `subst_ok_unifier`, `has_ty_unifier` and
+  `tm_eq_unifier` of `UnifierInst.v`, and `kan_ok_path_body` and
+  `has_ty_com_path` of `ComPathTyping.v`. Each is the library's lemma
+  taken at C1b's operations, judgments and lemmas with the arguments
+  C1c's file passes, unchanged (checked in scratch files outside the
+  repository); `TermSubst.v` does not apply, since C1b has no
+  `tm_subst1`. Fixing it removes about 200 lines of proofs and leaves one
+  proof of each lemma; the plan's parts (s1b), (s2a) and (s2b3b) named
+  C1c to C4 only. What builds on it: every later C1b file, through these
+  names; no statement changes. Fix: the three files take the fifteen
+  lemmas by `gen`, as C1c's do, keeping their own other lemmas; their
+  headers and ledger rows say so; one batch.
+- The paragraph on `LibCubical` in
+  `docs/standards/systems-and-layers.md` lists what the library held
+  after part (s2b1): the laws of substitution and contexts, the
+  judgments at a unifier and the systems that join a path to its
+  endpoints. It omits the Kan premises, filling and coercion, the right
+  sides of the Kan equations of path, Σ and Π types, and the typing of
+  equivalences and fibers, which parts (s2b2) to (s3b) moved into it.
+  Fixing it keeps the standards' description of the layer true. Nothing
+  builds on it. Fix: restate the paragraph by subject, naming no files,
+  so that later parts need not change it; one batch, which may also add
+  the line on it to the plan file.
