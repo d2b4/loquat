@@ -111,7 +111,21 @@ re-split when it is built.
         `csubst (dup delta)` of the code's, as `glued_wglue_eval` asks.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,
-    `com_glue` elsewhere), and `glued_com_at_all` at every line.
+    `com_glue` elsewhere), and `glued_com_at_all` at every line. Split
+    when started:
+    - (l4c3a), landed: a glued Glue line glued, and equal, to the Glue
+      type on its code's cofibration under the stage
+      (`GluingGluePartAt.v`'s `glued_ty_glue_cof`), the form
+      `glued_icom_glue_eval` asks; the composition restaged at a stage
+      where `∀z.α` holds, a composition at `T` (`glued_glue_part_at`);
+      and there the composition at the Glue line glued to the value of
+      `com` at `T` (`rglued_com_glue_part_at`).
+    - (l4c3b) `com_glue` at one environment: its tube, `T`'s filler
+      where `∀z.α` holds (`GluingComAtFill.v`'s `glued_fill_at` at the
+      restaged composition), and `glued_icom_glue_eval`.
+    - (l4c3c) `glued_com_at` at `TGlue`, from (l4c3a) and (l4c3b) by
+      Evaluation.v's reading, and `glued_com_at_all` at every line
+      (`GluingComAtAll.v`).
 - (l4d) plainness dropped from `s1ind` at a composition
   (`GluingS1indHcomCase.v`, `GluingS1indHcom.v`, `GluingS1ind.v`), the
   fundamental lemma (`GluingFundamental.v`) and `norm_sound`,

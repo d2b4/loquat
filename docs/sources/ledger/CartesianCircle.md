@@ -336,6 +336,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingIcomTubeAt.v` | written | C3's `GluingComGlue.v` (`glued_icom_glue`'s tube at the target), at the level of values, as `GluingComAtPath.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 449) |
 | `CartesianCircle/GluingIcomFiberAt.v` | written | C3's `GluingComGlue.v` (`glued_icom_glue`'s extension of the fiber), at the level of values, as `GluingWglueAt.v`; Angiuli et al., MSCS 31 (2021), §2.7 (p. 442) and §2.11 (p. 449) |
 | `CartesianCircle/GluingIcomAt.v` | written | C3's `GluingComGlue.v` (`glued_icom_glue`), at the level of values, as `GluingWglueAt.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 449) |
+| `CartesianCircle/GluingGluePartAt.v` | written | C3's `GluingComGlueRule.v` (`glued_com_rule_glue_of`'s reading at `T` where `∀z.α` holds), at the level of values at one stage, as `GluingIcomAt.v`; Angiuli et al., MSCS 31 (2021), §2.11 (pp. 448–449) |
 | `CartesianCircle/GluingComAtAll.v` | written | C3's `GluingCom.v` (`glued_com_rule_all`, its induction on `ty_size`), at the level of values, without its case at Glue types |
 | `CartesianCircle/GluingS1indEnv.v` | written | C3's `GluingS1indNf.v` (`rglued_s1ind_nf`) at a glued environment, `GluingS1Rules.v`'s `glued_T_base` and `glued_T_loop`, `GluingS1indFill.v`'s `glued_ty_motive_fill` |
 | `CartesianCircle/GluingS1indHcomParts.v` | written | C3's `GluingS1indNf.v` (its `s1ind_branches`), `GluingS1indFill.v`'s `glued_fill_s1` and `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
