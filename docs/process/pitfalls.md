@@ -286,6 +286,12 @@ repository also goes into its standards.
   …` into a `match b`, after which a rewrite by `rif_ne` finds no
   `rif`: rewrite before `simpl`, or keep `simpl` to the goals whose
   scrutinee is a constant.
+- 2026-11-02, in the rows' files taken from `LibCubical`. The body of
+  a `Local Notation gen x := (x …)` is resolved where the notation is
+  declared, so every row lemma it passes to the library must come
+  before it: a row lemma declared below the notation fails as "not
+  found". Put such lemmas first, then the notation, then the
+  statements it proves.
 
 ## Exports and shadowing
 
