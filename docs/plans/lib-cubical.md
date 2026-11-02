@@ -270,3 +270,14 @@ batch that lands its last part.
   Each row keeps `dctx_ins1`; C1b's `OpenKan.v`, whose `ocomp_tm_eq`
   takes no computable type, keeps its own tube lemma.
   `OpenKanSigma.v` and the files after it are left.
+- 2026-11-02: (s4h) landed with `LibCubical/OpenKanSigma.v`, by the
+  technique of (s4a), over C2 and C3 (C1c's `OpenKanSigma.v` asks `com`
+  at smaller types, not at the types no larger than either component,
+  and stays), its section over C1a's dimensions, cofibrations and their
+  entailment and the row's judgments and computability, with the row's
+  `ocomp_on`, `kan_comp`, `kan_ok` and `fill`, and its computations of
+  substitution through Σ types and projections, given by their
+  equations; the lemmas the rows state at the empty cofibration context
+  (`kan_ok_fill`, `fill_tube`, `wf_ctx_dshift`) are hypotheses at it,
+  which the rows supply by applying theirs to `[]`. `OpenKanPi.v` and
+  the files after it are left.

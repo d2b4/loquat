@@ -313,6 +313,14 @@ repository also goes into its standards.
   "Unable to unify S n with n": the hypothesis's right side `?tau ?n`
   matches `tau (S n)` first. Give the arguments: `exact (scons_S _ _
   n)`.
+- 2026-11-02, in `LibCubical/OpenKanSigma.v`. A row folds both
+  components of a family with `fold (ty_dsubst1 r' A) (ty_dsubst1 r' B)
+  in H1, H2, H3`; in a library, where `ty_dsubst1` is a variable with
+  the hypothesis `ty_dsubst1_def`, `rewrite <- !ty_dsubst1_def in H1,
+  H2, H3` folds only `A`'s instance in `H2` and `H3` and leaves `B`'s,
+  and the mismatch shows only where they are used. Fold each instance
+  by name: `rewrite <- (ty_dsubst1_def r' A) in H1, H2, H3; rewrite <-
+  (ty_dsubst1_def r' B) in H2, H3`.
 
 ## Exports and shadowing
 
