@@ -1,0 +1,20 @@
+# Source ledger: LibCubical
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## LibCubical
+
+The shared cubical library (plan in `docs/plans/lib-cubical.md`):
+what the cubical rows of map section 7 restate from each other, made
+generic over the terms. Each lemma takes a row's operations and the
+laws its inductions prove as arguments, and a row takes it at its own
+operations, so that it keeps the row's statement. Written here; the
+laws and their proofs are those the rows had written, following Angiuli,
+Brunerie, Coquand, Harper, Hou (Favonia) and Licata, "Syntax and models
+of Cartesian cubical type theory" (MSCS 31, 2021, published version).
+No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `LibCubical/TermSubst.v` | written | The laws of term substitution derived from the inductions of C1c's to C4's `SubstLaws.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus of Abadi et al. |

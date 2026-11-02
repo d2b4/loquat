@@ -32,6 +32,8 @@ The rows are kept in the files of `ledger/`, one per system:
   the translation of D2-W into D2.
 - [`ledger/CartesianInterval.md`](ledger/CartesianInterval.md): C1a,
   the Cartesian interval and its cofibrations.
+- [`ledger/LibCubical.md`](ledger/LibCubical.md): the shared cubical
+  library LibCubical.
 - [`ledger/CartesianPaths.md`](ledger/CartesianPaths.md): C1b, path
   types and Kan composition over booleans.
 - [`ledger/CartesianPaths_SNe.md`](ledger/CartesianPaths_SNe.md):

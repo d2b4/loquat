@@ -20,7 +20,7 @@ published version). No code is adapted.
 | `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21) |
 | `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianCircle/SyntaxLaws.v` | written | C2's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus |
-| `CartesianCircle/SubstLaws.v` | written | C2's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
+| `CartesianCircle/SubstLaws.v` | written | C2's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/ContextLaws.v` | written | C2's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441) |
 | `CartesianCircle/Induction.v` | written | C2's `Induction.v`; the judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §§2.8–2.10 (pp. 445–447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/ComGlueLaws.v` | written | C2's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |

@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-02: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the next work once part (r5) of D3's and D5's generic
+  interface had landed, with no cell startable, no review due and no
+  defect or experiment open. Options: (a) part (s1) of the shared
+  cubical library ([lib-cubical.md](../plans/lib-cubical.md)), starting
+  with the laws of `SubstLaws.v` derived from its inductions, by the
+  technique its entry of 2026-11-01 checked (a `Section` over the
+  operations and laws, each row taking a lemma as `Definition x := gen
+  lib_x`); (b) the ladder's deduplication, whose next step needs a new
+  class of laws of renaming and substitution through the term formers
+  (the backlog's lines on D4's and D5's axiom files), not yet designed.
+  Chosen: (a), since its parts and technique are written down and (b)
+  must be designed first; both rank alike (entry of 2026-10-22).
+  Reversing costs only the order of batches, and (a)'s files, if
+  undone, return to the rows' own proofs. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-02: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the predicate of normal forms that makes C4-SNe's Norm
   present (entry of 2026-10-23 on its cell). Options: (a) neutral and
   normal terms indexed by shapes of types, η-long, as C1b-SNe's and

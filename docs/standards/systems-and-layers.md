@@ -121,13 +121,14 @@ two together.
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `CartesianInterval` | nothing |
+| `LibCubical` | `LibRen` |
 | `CartesianPaths` | `CartesianInterval`, as an extension, and `LibRen` |
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
-| `CartesianPiSigma` | `CartesianInterval`, as an extension, and `LibRen` |
-| `CartesianGlue` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianPiSigma` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
+| `CartesianGlue` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianGlue_Plain` | `CartesianGlue` (its syntax and syntax laws, and its normalization function for a comparison), `CartesianInterval`, and `LibRen`, whose lifting of renamings C2's syntax uses |
-| `CartesianCircle` | `CartesianInterval`, as an extension, and `LibRen` |
-| `CartesianUniverses` | `CartesianInterval`, as an extension, and `LibRen` |
+| `CartesianCircle` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
+| `CartesianUniverses` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, C1a to C1c with C1b-SNe, C2, C2-Plain, C3 and C4-SNe |
@@ -185,6 +186,10 @@ translates D2-W into D2, to prove D2-W's consistency from D2's.
 `CartesianInterval` is C1a, the Cartesian interval and its
 cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
+`LibCubical` holds what the cubical rows restate from each other, made
+generic over the terms: since 2026-11-02 the laws of term substitution
+that C1c to C4 derive from their inductions, which each takes at its
+own operations (`docs/plans/lib-cubical.md`).
 `CartesianPaths` is C1b, which extends C1a with path types and Kan
 composition over booleans; its judgments use C1a's cofibrations and
 entailment, so it imports them as an extension.

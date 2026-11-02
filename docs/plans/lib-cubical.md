@@ -70,3 +70,11 @@ batch that lands its last part.
   Not decided: `ContextLaws.v` inducts on and inverts each row's
   `in_ctx` and states `ren_ok`, so sharing it needs the context's
   membership generic, or its constructors and inversion as hypotheses.
+- 2026-11-02: (s1) split into (s1a) the laws of `SubstLaws.v` derived
+  from its inductions, (s1b) those of `SyntaxLaws.v`, (s1c)
+  `ContextLaws.v` and `CtxConv.v`, each over C1c to C4. (s1a) landed
+  with `LibCubical/TermSubst.v`, by the technique of the entry above:
+  a `Section` whose every lemma takes all its variables (`Default Proof
+  Using "All"`), the row's definitions given as equations it proves by
+  `eq_refl`, and each row taking a lemma as `Definition x := gen x`.
+  (s1b) and (s1c) are left.
