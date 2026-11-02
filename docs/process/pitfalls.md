@@ -10,6 +10,15 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-02, in C2-Plain's `CheckerGlue.v` and `Checker.v`. In a
+  decider ended by `Defined`, whose goal is a `sumbool` or `sumor`,
+  `destruct` of a lemma's `exists` (`wf_glue_inv_any … as (f & g & -> &
+  _)`) fails with "Incorrect elimination in the inductive type ex".
+  Take the witness from a view in `Type` (`qeqv_view`) and use the
+  `Prop` lemma only to refute the other branch. And `exact (by_mode _ _
+  c (infer_untyped phi _ eq_refl))` fails, since `eq_refl` is checked
+  before the goal fixes the term `_`: `apply by_mode, infer_untyped;
+  reflexivity` works.
 - 2026-11-01, in C4's `NbeElPrem.v`. `refine (lemma … ?_ ?_ …)` does
   not parse there ("[ident] expected after LEFTQMARK"), and `eapply`
   of the same term with `_` for the Prop arguments it cannot infer

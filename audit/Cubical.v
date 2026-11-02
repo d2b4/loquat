@@ -1417,11 +1417,12 @@ Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_norm_ty.
 
 (** * Certificates of the Dec cells *)
 
-From Loquat.Certificates Require DecCubical DecGlue DecCircle.
+From Loquat.Certificates Require DecCubical DecGlue DecGluePlain DecCircle.
 
 Print Assumptions Loquat.Certificates.DecCubical.c1a_dec.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_sne_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1c_deciders.
 Print Assumptions Loquat.Certificates.DecGlue.c2_deciders.
+Print Assumptions Loquat.Certificates.DecGluePlain.c2_plain_deciders.
 Print Assumptions Loquat.Certificates.DecCircle.c3_deciders.
