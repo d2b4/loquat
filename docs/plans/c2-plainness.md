@@ -43,12 +43,14 @@ and every type to its normal type (`Decision.v`'s `norm_sound`,
 whose `if` motives have Glue types, needed no work of its own: (l3)
 made the uniqueness of normal types cover Glue types, which is all the
 case of `if` in `NfOfUnique.v` asks, so with (l4b) `tm_eq_norm`
-holds for every term.
+holds for every term. Part (l6a) decides the equality of terms and of
+types with no plainness, types still by inversion (`FaceDecision.v`,
+`TypeDecision.v`, `Decision.v`), and the certificate's conversion on
+all inputs (decisions.md, 2026-11-01).
 
-- (l6) the decision of equality of terms and of types without
-  plainness, types by their normal forms (`Decision.v`,
-  `TypeDecision.v`), the checker's domains and the certificate
-  (`Certificates/DecGlue.v`), and C2's Dec cell.
+- (l6b) the checker's domains without plainness (`Checker*.v`), the
+  certificate's fragments (`Certificates/DecGlue.v`), `Plain.v` and
+  `PlainDec.v` removed if nothing uses them, and C2's Dec cell.
 
 After (l6), C3's Dec parts built on plainness and C4's (n4) are
 re-planned once (decisions.md, 2026-10-31).

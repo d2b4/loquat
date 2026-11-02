@@ -145,8 +145,7 @@ Proof.
     [| right; intros X H; apply com_inv in H; destruct H as (? & ? & ? & ?); tauto].
   destruct (cb _ (ty_dsubst1 r A) HG PG (wf_ty_dsubst1 _ _ _ r HA) (plain_ty_dsubst _ _ PA))
     as [Hb | N]; [| right; intros X H; apply com_inv in H; destruct H as (? & ? & ? & ?); tauto].
-  destruct (tm_eq_dec_cof (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) PG
-              (plain_ty_dsubst _ _ PA) (plain_tm_dsubst _ _ Pt) Pb
+  destruct (tm_eq_dec_cof (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A)
               (wf_ty_cof_cons _ _ _ _ (wf_ty_dsubst1 _ _ _ r HA))
               (has_ty_dsubst1 (a :: phi) _ _ _ r Ht) (has_ty_cof_weaken _ _ _ _ _ Hb))
     as [E | N]; [| right; intros X H; apply com_inv in H; destruct H as (? & ? & ? & ?); tauto].

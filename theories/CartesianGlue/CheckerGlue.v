@@ -128,7 +128,7 @@ Proof.
         [| right; intros H; exact (N (proj1 (proj2 (proj2 (Inv H)))))].
       destruct (ct _ T' HG' PG HT PT) as [Ht | N];
         [| right; intros H; exact (N (proj1 (proj2 (proj2 (proj2 (Inv H))))))].
-      destruct (tm_eq_dec_cof (a :: phi) Gamma (app (equiv_fun f') t) u B' PG PB (conj Pf Pt) Pu
+      destruct (tm_eq_dec_cof (a :: phi) Gamma (app (equiv_fun f') t) u B'
                   (wf_ty_cof_cons _ _ _ _ HB) (has_ty_equiv_app _ _ _ _ _ _ Hf Ht)
                   (has_ty_cof_weaken _ _ _ _ _ Hu)) as [E | N];
         [| right; intros H; exact (N (proj2 (proj2 (proj2 (proj2 (Inv H))))))].
@@ -171,7 +171,7 @@ Proof.
       destruct (cf _ (equiv T' B') HG' PG (has_ty_wf_ty _ _ _ _ Hf')
         (plain_equiv _ _ PT PB)) as [Hf | N];
         [| right; intros X H; exact (N (proj1 (proj2 (proj2 (Inv _ H)))))].
-      destruct (tm_eq_dec_cof (a :: phi) Gamma f f' (equiv T' B') PG (plain_equiv _ _ PT PB) Pf Pf'
+      destruct (tm_eq_dec_cof (a :: phi) Gamma f f' (equiv T' B')
                   (has_ty_wf_ty _ _ _ _ Hf) Hf Hf') as [Ef | N];
         [| right; intros X H; exact (N (proj1 (proj2 (proj2 (proj2 (Inv _ H))))))].
       assert (Hg : has_ty phi Gamma g (TGlue a T' f B')).

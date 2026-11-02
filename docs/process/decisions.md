@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on part (l6) of [c2-plainness.md](../plans/c2-plainness.md),
+  the decision without plainness. Its plan compared types by their
+  normal forms; with (l4b) every term is related to its normal form, so
+  the decider of terms needs no plainness, and the decision of types by
+  inversion (`TypeDecision.v`) asked plainness only to pass it to that
+  decider. Options for types: (a) keep inversion, dropping plainness;
+  (b) compare normal types, which needs completeness of type readback
+  stated for normal types and `nfty_of_unique`. Chosen: (a), since it
+  needs no new lemma and leaves every statement closed; (b) stays open
+  as a technique comparison, at the cost of one batch. Split: (l6a)
+  the deciders of terms and types, under hypotheses face by face, and
+  the certificate's conversion on all inputs, landed with this entry,
+  with the checker's calls to them; (l6b) the checker's domains, the
+  certificate's fragments and C2's Dec cell, since the checker's
+  domains are its own statements, across seven files. Reversing costs
+  the order of a batch. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C2's gluing relates a Glue type's equivalence for
   part (l4) of [c2-plainness.md](../plans/c2-plainness.md), and on the
   part's split. Reifying a glued Glue type reads its equivalence back

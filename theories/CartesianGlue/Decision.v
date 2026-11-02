@@ -1,4 +1,4 @@
-(** Decision of the judgmental equality of plain terms in C2, under no
+(** Decision of the judgmental equality of terms in C2, under no
     cofibration hypotheses: a well-typed term is related, by the
     normal-form relation of NfOf.v, to its normal form at every fuel at
     which normalization by evaluation (Evaluation.v) returns one, and a
@@ -6,13 +6,14 @@
     a term up to judgmental equality (NfOfUnique.v), two terms are
     equal exactly when they normalize to the same term, and since a
     well-typed term normalizes at some fuel (NbeCompleteness.v),
-    searching the fuels decides equality. The decider is stated for
-    plain terms of a plain type in a plain context (Plain.v), as
-    TypeDecision.v's decision of the equality of plain types, and
+    searching the fuels decides equality. The decider gives
+    TypeDecision.v's decision of the equality of types, and
     FaceDecision.v's and TypeDecision.v's under cofibration
-    hypotheses, use it. Parts (d7a) and (d7b) of C2's Dec
+    hypotheses. Parts (d7a) and (d7b) of C2's Dec
     (docs/plans/c2-dec.md); soundness and equality by normal forms for
-    every term since part (l4b) of docs/plans/c2-plainness.md.
+    every term since part (l4b) of docs/plans/c2-plainness.md, and the
+    deciders since part (l6a), before which they were for plain terms
+    and types (Plain.v).
 
     Source: Written here, following C1c's Decision.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
@@ -20,9 +21,7 @@
     (Theorem 7.5, soundness, p. 36), and Sterling and Angiuli,
     Normalization for Cubical Type Theory, LICS 2021, arXiv
     2101.11479v2, Corollary 47 (decidability of equality), p. 12.
-    Departures from C1c: the decider's terms, their type and their
-    context are plain, as TypeDecision.v's decider of types asks;
-    soundness gives the normal-form relation, not an equation, since
+    Departures from C1c: soundness gives the normal-form relation, not an equation, since
     readback writes the parts of Glue types and of [glue] by the faces
     of their cofibration, which C2's syntax has no systems to write,
     and a placeholder for a neutral [unglue]'s equivalence; and types are
@@ -33,7 +32,7 @@
     CartesianGlue.GluingReflection, CartesianGlue.NbeCompleteness,
     CartesianGlue.NfOfUnique, CartesianGlue.SyntaxDec,
     CartesianGlue.FaceDecision, CartesianGlue.TypeDecision,
-    CartesianGlue.Plain, CartesianGlue.Fuel, CartesianGlue.EvalStageExt,
+    CartesianGlue.Fuel, CartesianGlue.EvalStageExt,
     CartesianGlue.Presupposition, CartesianGlue.ContextLaws,
     CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
     CartesianGlue.NormalForms, CartesianInterval.Instances, Stdlib.
@@ -43,7 +42,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require Export GluingFundamental NbeCompleteness NfOfUnique SyntaxDec.
-From Loquat.CartesianGlue Require Import FaceDecision TypeDecision Plain GluingReflection Fuel EvalStageExt Presupposition
+From Loquat.CartesianGlue Require Import FaceDecision TypeDecision GluingReflection Fuel EvalStageExt Presupposition
   ContextLaws SyntaxLaws SubstLaws NormalForms.
 Import ListNotations.
 
@@ -123,11 +122,10 @@ Defined. (* computes: a search, run by reduction *)
 (** * Decision of equality *)
 
 Theorem tm_eq_dec Gamma t u A :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   has_ty [] Gamma t A -> has_ty [] Gamma u A ->
   {tm_eq [] Gamma t u A} + {~ tm_eq [] Gamma t u A}.
 Proof.
-  intros PG PA Pt Pu Ht Hu.
+  intros Ht Hu.
   destruct (norm_found _ _ _ Ht) as [v Ev], (norm_found _ _ _ Hu) as [w Ew].
   destruct (tm_dec v w) as [<- | Hne]; [left | right].
   - apply (tm_eq_norm _ _ _ _ Ht Hu); exists v; exact (conj Ev Ew).
@@ -137,22 +135,20 @@ Proof.
     reflexivity.
 Defined. (* computes: a decider, run by reduction *)
 
-(** Equality of plain types, by inversion with [tm_eq_dec] for the
+(** Equality of types, by inversion with [tm_eq_dec] for the
     terms they mention. *)
 Definition ty_eq_dec : ty_eq_decider := ty_eq_dec_of tm_eq_dec.
 
 (** * Under cofibration hypotheses *)
 
-(** Face by face, at the instances of plain terms and types, which
-    are plain. *)
+(** Face by face, at the instances of the terms and types. *)
 Definition tm_eq_dec_cof phi Gamma t u A :
-  plain_ctx Gamma -> plain_ty A -> plain_tm t -> plain_tm u ->
   wf_ty phi Gamma A -> has_ty phi Gamma t A -> has_ty phi Gamma u A ->
   {tm_eq phi Gamma t u A} + {~ tm_eq phi Gamma t u A} :=
   tm_eq_hyp_dec tm_eq_dec phi Gamma t u A.
 
 Definition ty_eq_dec_cof phi Gamma A B :
-  plain_ctx Gamma -> plain_ty A -> plain_ty B -> wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+  wf_ty phi Gamma A -> wf_ty phi Gamma B ->
   {ty_eq phi Gamma A B} + {~ ty_eq phi Gamma A B} :=
   ty_eq_hyp_dec_of tm_eq_dec phi Gamma A B.
 

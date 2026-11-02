@@ -6,7 +6,8 @@
     contexts and types that [bidir_ctx] and [bidir_ty] accept and the
     terms that [bidir] accepts in checking mode), for plain contexts,
     types and terms (Plain.v, tested by PlainDec.v); conversion is
-    decided for plain inputs. Part (d8d) of C2's Dec
+    decided for all inputs, since part (l6a) of
+    docs/plans/c2-plainness.md. Part (d8d) of C2's Dec
     (docs/plans/c2-dec.md).
 
     Source: Written here (owner request of 2026-10-22, recorded in
@@ -62,7 +63,7 @@ Qed.
 
 (** * The certificate *)
 
-(** Well-formedness and typing on the fragment, conversion on plain
+(** Well-formedness and typing on the fragment, conversion on all
     inputs. *)
 Definition c2_deciders :
   PropDecidersOn
@@ -75,11 +76,8 @@ Definition c2_deciders :
     (fun '(phi, G) => Loquat.CartesianGlue.Typing.wf_ctx phi G)
     (fun '(phi, G) A => Loquat.CartesianGlue.Typing.wf_ty phi G A)
     (fun '(phi, G) t A => Loquat.CartesianGlue.Typing.has_ty phi G t A)
-    (fun '(_, G) A B => Loquat.CartesianGlue.Plain.plain_ctx G
-       /\ Loquat.CartesianGlue.Plain.plain_ty A /\ Loquat.CartesianGlue.Plain.plain_ty B)
-    (fun '(_, G) A t u => Loquat.CartesianGlue.Plain.plain_ctx G
-       /\ Loquat.CartesianGlue.Plain.plain_ty A /\ Loquat.CartesianGlue.Plain.plain_tm t
-       /\ Loquat.CartesianGlue.Plain.plain_tm u)
+    (fun _ _ _ => True)
+    (fun _ _ _ _ => True)
     (fun '(phi, G) A B => Loquat.CartesianGlue.Typing.ty_eq phi G A B)
     (fun '(phi, G) A t u => Loquat.CartesianGlue.Typing.tm_eq phi G t u A).
 Proof.
@@ -121,39 +119,13 @@ Proof.
     exact (proj2 (c2_frag_ctx_spec _ _) HG).
   - refine {| decide i := match i with
       | {| cty_ctx := (phi, G); cty_l := A; cty_r := B; cty_wf_l := HA; cty_wf_r := HB |} =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_ctxb G) (fun PG =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_tyb A) (fun PA =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_tyb B) (fun PB =>
-            sumbool_bool (Loquat.CartesianGlue.Decision.ty_eq_dec_cof phi G A B
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_ctxb_spec G) PG)
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec A) PA)
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec B) PB) HA HB))))
+          sumbool_bool (Loquat.CartesianGlue.Decision.ty_eq_dec_cof phi G A B HA HB)
       end |}.
-    intros [[phi G] A B HA HB] (PG & PA & PB).
-    apply (when_true_correct _ _ (fun _ => when_true_correct _ _
-      (fun _ => when_true_correct _ _ (fun _ => sumbool_bool_correct _)
-        (proj2 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec _) PB))
-        (proj2 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec _) PA))).
-    exact (proj2 (Loquat.CartesianGlue.PlainDec.plain_ctxb_spec _) PG).
+    intros [[phi G] A B HA HB] _; apply sumbool_bool_correct.
   - refine {| decide i := match i with
       | {| cwt_ctx := (phi, G); cwt_ty := A; cwt_l := t; cwt_r := u;
            cwt_wf := HA; cwt_ty_l := Ht; cwt_ty_r := Hu |} =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_ctxb G) (fun PG =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_tyb A) (fun PA =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_tmb t) (fun Pt =>
-          when_true (Loquat.CartesianGlue.PlainDec.plain_tmb u) (fun Pu =>
-            sumbool_bool (Loquat.CartesianGlue.Decision.tm_eq_dec_cof phi G t u A
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_ctxb_spec G) PG)
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec A) PA)
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_tmb_spec t) Pt)
-              (proj1 (Loquat.CartesianGlue.PlainDec.plain_tmb_spec u) Pu) HA Ht Hu)))))
+          sumbool_bool (Loquat.CartesianGlue.Decision.tm_eq_dec_cof phi G t u A HA Ht Hu)
       end |}.
-    intros [[phi G] A t u HA Ht Hu] (PG & PA & Pt & Pu).
-    apply (when_true_correct _ _ (fun _ => when_true_correct _ _
-      (fun _ => when_true_correct _ _ (fun _ => when_true_correct _ _
-        (fun _ => sumbool_bool_correct _)
-          (proj2 (Loquat.CartesianGlue.PlainDec.plain_tmb_spec _) Pu))
-          (proj2 (Loquat.CartesianGlue.PlainDec.plain_tmb_spec _) Pt))
-          (proj2 (Loquat.CartesianGlue.PlainDec.plain_tyb_spec _) PA))).
-    exact (proj2 (Loquat.CartesianGlue.PlainDec.plain_ctxb_spec _) PG).
+    intros [[phi G] A t u HA Ht Hu] _; apply sumbool_bool_correct.
 Defined. (* transparent, so that its [decide] fields unfold *)

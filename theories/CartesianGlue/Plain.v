@@ -36,12 +36,12 @@
 
     System: CartesianGlue. Layer: algorithms.
     Dependencies: CartesianGlue.Syntax, CartesianGlue.SyntaxLaws,
-    Stdlib.
+    CartesianGlue.Equivalences, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianGlue Require Import Syntax SyntaxLaws.
+From Loquat.CartesianGlue Require Import Syntax SyntaxLaws Equivalences.
 Import ListNotations.
 
 (** * Types free of Glue types *)
@@ -139,6 +139,13 @@ Lemma plain_ctx_dsubst sigma Gamma :
 Proof.
   intros H; unfold plain_ctx; apply Forall_map.
   eapply Forall_impl; [| exact H]; intros A; apply plain_ty_dsubst.
+Qed.
+
+(** The type of the equivalences between two plain types is plain. *)
+Lemma plain_equiv T B : plain_ty T -> plain_ty B -> plain_ty (equiv T B).
+Proof.
+  intros PT PB; unfold equiv, contractible, hfiber, ty_dshift; cbn.
+  repeat split; auto; repeat (apply plain_ty_ren || apply plain_ty_dsubst); assumption.
 Qed.
 
 (** * Examples *)
