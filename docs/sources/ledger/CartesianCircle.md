@@ -45,7 +45,7 @@ published version). No code is adapted.
 | `CartesianCircle/WeakGlueTyping.v` | written | C2's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
 | `CartesianCircle/ComGlueTyping.v` | written | C2's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
 | `CartesianCircle/GlueTyping.v` | written | C2's `GlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
-| `CartesianCircle/ComPathTyping.v` | written | C2's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `CartesianCircle/ComPathTyping.v` | written | C2's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComPiSigmaTyping.v` | written | C2's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianCircle/Restriction.v` | written | C2's `Restriction.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/PathInversion.v` | written | C2's `PathInversion.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

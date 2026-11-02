@@ -125,3 +125,11 @@ batch that lands its last part.
   `fill_dsubst1`, `kan_ok_dsubst` and `has_ty_kan` as hypotheses; C1a's
   `Syntax.v` gains the pointwise law of `dup dshift` at `dvar 0`.
   (s2b3b), (s2b4), (s3) and (s4) are left.
+- 2026-11-02: (s2b3b) landed with `LibCubical/ComPathTyping.v`, by the
+  same technique, over C1c to C4. The rows' `dext` steps are C1a's
+  pointwise laws of its substitutions, added to its `Syntax.v`, and their
+  computations through the tube's and the base's term formers are
+  hypotheses proved by `eq_refl`; the rows restate the two audited
+  theorems and prove them by the library's. C1b's `ComPathTyping.v`,
+  an earlier form with its own proofs, is left. (s2b4), (s3) and (s4)
+  are left.

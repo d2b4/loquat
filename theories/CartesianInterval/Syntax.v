@@ -256,6 +256,35 @@ Proof. now destruct r. Qed.
 Lemma dsubst_shift_dim e r : dsubst (dscons e dvar) (dshift_dim r) = r.
 Proof. rewrite dsubst_dscons_shift; apply dsubst_id. Qed.
 
+(** The substitutions of the Kan equation of path types (§2.10,
+    p. 447), pointwise: its line under [z] and [x] at [r] and at the
+    endpoints, and its tube's parts there. *)
+Lemma dswap_dscons_shift r n :
+  dsubst (dscons (dshift_dim r) dvar) (dswap n) = dup (dscons r dvar) n.
+Proof. now destruct n as [|[|n]]. Qed.
+
+Lemma dins1_dscons_shift r n :
+  dsubst (dscons (dshift_dim r) dvar) (dins1 n) = dsubst dshift (dscons r dvar n).
+Proof. now destruct n. Qed.
+
+Lemma dup_dshift_dscons c n : dsubst (dscons c dvar) (dup dshift n) = dscons c dshift n.
+Proof. now destruct n. Qed.
+
+Lemma dshift_dscons c n :
+  dsubst dshift c = c -> dsubst dshift (dscons c dvar n) = dscons c dshift n.
+Proof. intros H; now destruct n. Qed.
+
+Lemma dup_dscons_swap c r n :
+  dsubst (dscons c dvar) (dup (dscons r dvar) n) = dsubst (dscons r (dscons c dvar)) (dswap n).
+Proof. destruct n as [|[|n]]; simpl; [reflexivity | apply dsubst_shift_dim | reflexivity]. Qed.
+
+Lemma dup_dscons2 r c n :
+  dsubst (dscons r dvar) (dup (dscons c dvar) n) = dscons r (dscons c dvar) n.
+Proof. destruct n as [|[|n]]; simpl; [reflexivity | apply dsubst_shift_dim | reflexivity]. Qed.
+
+Lemma dins1_dscons2 r c n : dscons r dvar n = dsubst (dscons r (dscons c dvar)) (dins1 n).
+Proof. now destruct n. Qed.
+
 (** Two shifts undone by instances of the variables they skip. *)
 Lemma csubst_shift2 r' e a :
   csubst (dscons r' dvar) (csubst (dup (dscons e dvar)) (cshift (cshift a))) = a.
