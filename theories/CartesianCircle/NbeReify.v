@@ -10,8 +10,11 @@
     following C1c's NbeReify.v (CartesianPiSigma), with the right closure
     taken at its head (NbeGlue.v): a Glue type whose cofibration holds
     reads back as its [T], with one fuel more, and one off it as [TGlue]
-    of its cofibration written by its faces over its base's readback,
-    which equal Glue closures share (NbeGlueGlue.v's [ccanon_agree]).
+    of its cofibration written by its faces, the chain of its [T]'s
+    readbacks and the system of its equivalence's readbacks at
+    [equiv T B] at those faces, and its base's readback, which equal
+    Glue closures share (NbeGlueGlue.v's [ccanon_agree], and NbePer.v's
+    [ceqv] for the equivalences).
     C1c's file follows Abel, Normalization by Evaluation: Dependent Types
     and Impredicativity, habilitation thesis, LMU München, §4.5
     (pp. 47–48), whose earlier proofs show reflection and reification by
@@ -21,13 +24,15 @@
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.NbeGlueBool, CartesianCircle.NbeGlueS1,
     CartesianCircle.NbeGluePath, CartesianCircle.NbeGlueGlueRefl,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon, Stdlib.
+    CartesianCircle.Equivalences, CartesianInterval.Decision,
+    CartesianInterval.FacesCanon, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision FacesCanon.
+From Loquat.CartesianInterval Require Import Decision FacesCanon Semantics.
 From Loquat.CartesianCircle Require Export NbeGlueBool NbeGlueS1 NbeGluePath NbeGlueGlueRefl.
+From Loquat.CartesianCircle Require Import Equivalences.
 Import ListNotations.
 
 (** * At every type *)
@@ -155,13 +160,88 @@ Proof.
   revert H; apply readback_ty_le; [lia | apply cat_le; [exact Gr | lia] | apply seq_refl].
 Qed.
 
-Lemma crbty_glue_off a T f B rho delta X : cereg rho -> decide [] (csubst delta a) = false ->
-  crbty B rho delta X ->
-  crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) TBool abort X).
+(** The chain of the readbacks of [T] at the faces [es], and the
+    system of the readbacks of [f] at [equiv T B] there, from some fuel
+    on, in environments read with as much fuel or more. *)
+Definition crbtys (T : ty) (rho : cenv) (delta : stage) (es : list eqn) (S' : ty) : Prop :=
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    rbsys_ty (fun e => readback_ty m T (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta)) es
+    = Some S'.
+
+Definition crbeqv (T B : ty) (f : tm) (rho : cenv) (delta : stage) (es : list eqn) (s : tm) : Prop :=
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    rbsys (fun e => readback m (equiv T B) (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta)
+                      (eval m f (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta))) es
+    = Some s.
+
+Lemma env_le_venv_cat rho sigma k k' : cereg rho -> k <= k' ->
+  env_le (venv sigma (cat rho k)) (venv sigma (cat rho k')).
+Proof. intros G Le n; apply vle_shift, (proj1 (G n)), Le. Qed.
+
+(** Readbacks that agree at each face give chains and systems that
+    agree. *)
+Lemma crbtys_agree T rho delta T' rho' delta' es : cereg rho -> cereg rho' ->
+  (forall e, In e es -> exists X,
+     crbty T (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta) X /\
+     crbty T' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta') X) ->
+  exists S', crbtys T rho delta es S' /\ crbtys T' rho' delta' es S'.
 Proof.
-  intros Gr E (k & H); exists (S k); cbn [readback_ty]; rewrite E.
-  rewrite (readback_ty_le k k _ _ _ _ _ _ (le_n k) (cat_le _ k (S k) Gr ltac:(lia))
-             (seq_refl _) H).
+  intros G G' H; induction es as [| e es IH].
+  { exists TBool; split; exists 0; intros; reflexivity. }
+  destruct IH as (S' & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (X & (m2 & H2) & (m2' & H2')).
+  exists (TGlue (eqc e) X abort S'); split;
+    [exists (Nat.max m1 m2) | exists (Nat.max m1' m2')]; intros m k Le Lk; cbn [rbsys_ty].
+  - rewrite (H1 m k ltac:(lia) Lk).
+    rewrite (readback_ty_le m2 m _ _ _ _ _ _ ltac:(lia) (env_le_venv_cat _ _ m2 k G ltac:(lia))
+               (seq_refl _) H2); reflexivity.
+  - rewrite (H1' m k ltac:(lia) Lk).
+    rewrite (readback_ty_le m2' m _ _ _ _ _ _ ltac:(lia) (env_le_venv_cat _ _ m2' k G' ltac:(lia))
+               (seq_refl _) H2'); reflexivity.
+Qed.
+
+Lemma crbe_venv A g rho sigma delta t m0 m k : cereg rho -> m0 <= m -> m <= k ->
+  (forall m', m0 <= m' ->
+    readback m' A (venv sigma (cat rho m')) delta (eval m' g (venv sigma (cat rho m')) delta) = Some t) ->
+  readback m A (venv sigma (cat rho k)) delta (eval m g (venv sigma (cat rho k)) delta) = Some t.
+Proof.
+  intros G Lm Lk H.
+  refine (readback_le m m A _ _ delta delta (eval m g (venv sigma (cat rho m)) delta) _ t (le_n m)
+            (env_le_venv_cat _ _ m k G Lk) (seq_refl _) _ (H m Lm)).
+  intros s'; apply eval_le; [apply le_n | apply env_le_venv_cat; assumption].
+Qed.
+
+Lemma crbeqv_agree T B f rho delta T' B' f' rho' delta' es : cereg rho -> cereg rho' ->
+  (forall e, In e es -> exists t,
+     crbe (equiv T B) (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)
+       (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t /\
+     crbe (equiv T' B') (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')
+       (ceval f' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')) t) ->
+  exists s, crbeqv T B f rho delta es s /\ crbeqv T' B' f' rho' delta' es s.
+Proof.
+  intros G G' H; induction es as [| e es IH].
+  { exists abort; split; exists 0; intros; reflexivity. }
+  destruct IH as (s & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (t & (m2 & H2) & (m2' & H2')).
+  exists (tsplit (eqc e) t (disj es) s); split;
+    [exists (Nat.max m1 m2) | exists (Nat.max m1' m2')]; intros m k Le Lk; cbn [rbsys].
+  - rewrite (H1 m k ltac:(lia) Lk).
+    rewrite (crbe_venv _ _ _ _ _ _ m2 m k G ltac:(lia) Lk H2).
+    reflexivity.
+  - rewrite (H1' m k ltac:(lia) Lk).
+    rewrite (crbe_venv _ _ _ _ _ _ m2' m k G' ltac:(lia) Lk H2').
+    reflexivity.
+Qed.
+
+Lemma crbty_glue_off a T f B rho delta S' s X : cereg rho -> decide [] (csubst delta a) = false ->
+  crbtys T rho delta (faces (csubst delta a)) S' ->
+  crbeqv T B f rho delta (faces (csubst delta a)) s -> crbty B rho delta X ->
+  crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X).
+Proof.
+  intros Gr E (m1 & H1) (m2 & H2) (k & H); exists (S (Nat.max k (Nat.max m1 m2))); cbn [readback_ty]; rewrite E.
+  set (m := Nat.max k (Nat.max m1 m2)).
+  rewrite (H1 m (S m) ltac:(lia) ltac:(lia)), (H2 m (S m) ltac:(lia) ltac:(lia)).
+  rewrite (readback_ty_le k m _ _ _ _ _ _ ltac:(lia) (cat_le _ k (S m) Gr ltac:(lia)) (seq_refl _) H).
   reflexivity.
 Qed.
 
@@ -220,10 +300,26 @@ Proof.
     destruct (crb_rel A _ _ _ _ _ _ _ Gr Gr' T0 E0) as (t0 & H0 & H0').
     destruct (crb_rel A _ _ _ _ _ _ _ Gr Gr' T1 E1) as (t1 & H1 & H1').
     exists (TPath TL t0 t1); split; apply crbty_path; assumption.
-  - pose proof (ty_head_off (TGlue a' T' f' B') delta' a' T' f' B' Hh) as E'.
-    destruct T1 as (D & TB & _).
+  - (* Off the cofibration: [T] and the equivalences at its faces, where
+       the closures relate their [T]s and read their equivalences alike
+       ([ceqv]), and the base. *)
+    pose proof (ty_head_off (TGlue a' T' f' B') delta' a' T' f' B' Hh) as E'.
+    destruct T1 as (D & TB & _ & TT & _ & _ & _ & _ & _ & _ & Q).
     destruct (IHB _ _ _ _ _ Gr Gr' TB) as (X & HX & HX').
-    exists (TGlue (ccanon (csubst delta a)) TBool abort X); split;
-      [| rewrite (ccanon_agree _ _ _ _ D)]; apply crbty_glue_off; assumption.
+    assert (Ee : forall e, In e (faces (csubst delta a)) ->
+                 decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
+      by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
+    destruct (crbtys_agree T rho delta T' rho' delta' (faces (csubst delta a)) Gr Gr')
+      as (S' & HS & HS').
+    { intros e He. exact (IHT _ _ _ _ _ (cereg_shift _ _ Gr) (cereg_shift _ _ Gr') (TT _ (Ee e He))). }
+    destruct (crbeqv_agree T B f rho delta T' B' f' rho' delta' (faces (csubst delta a)) Gr Gr')
+      as (s & Hs & Hs').
+    { intros e He. destruct (Q (fun n => n) (face_mgu e) (Ee e He)) as (t & Q1 & Q2).
+      exists t; split; [revert Q1 | revert Q2]; apply crbe_ext;
+        first [apply ceenv_ren_id | apply seq_refl
+              | apply comp_eq_eval; [apply ceenv_ren_id | apply seq_refl]]. }
+    exists (TGlue (ccanon (csubst delta a)) S' s X); split;
+      [| rewrite (ccanon_agree _ _ _ _ D); rewrite (faces_agree _ _ _ _ D) in HS', Hs'];
+      apply crbty_glue_off; assumption.
   - exists TS1; split; exists 1; reflexivity.
 Qed.

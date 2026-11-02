@@ -12,7 +12,7 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.StageLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Faces,
+    CartesianCircle.Equivalences, CartesianInterval.Faces,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
@@ -20,7 +20,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.CartesianCircle Require Export StageLaws.
-From Loquat.CartesianCircle Require Import SyntaxLaws.
+From Loquat.CartesianCircle Require Import SyntaxLaws Equivalences.
 
 (** * Evaluation reads equal stages alike *)
 
@@ -227,7 +227,18 @@ Proof.
       rewrite (Hrb A _ _ _ _ _ _ Hr (dscons_seq d1 _ _ Hd) (Hev a1 _ _ _ _ Hr Hd)).
       reflexivity.
     + rewrite (csubst_ext _ _ a Hd); destruct (decide _ _); [apply Hrt; assumption |].
-      rewrite (Hrt B _ _ _ _ Hr Hd); reflexivity.
+      rewrite (Hrt B _ _ _ _ Hr Hd).
+      pose proof (fun e => erel_venv _ _ (face_mgu e) _ Hr (seq_refl _)) as He.
+      assert (Hs : forall e, seq (dcomp (face_mgu e) delta) (dcomp (face_mgu e) delta'))
+        by (intros e; apply dcomp_seq; [apply seq_refl | exact Hd]).
+      rewrite (rbsys_ty_ext _ (fun e => readback_ty n T (venv (face_mgu e) rho')
+                                         (dcomp (face_mgu e) delta')));
+        [| intros e; apply Hrt; [apply He | apply Hs]].
+      rewrite (rbsys_ext _ (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')
+                                      (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta'))));
+        [reflexivity |].
+      intros e; apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]].
     + reflexivity.
 Qed.
 

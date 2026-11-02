@@ -13,17 +13,17 @@ batch that lands its last part.
 
 Part (l1), on which the others build, makes `cteq` ask that the
 equivalences of two Glue closures read back alike where the
-cofibration holds (`NbePer.v`'s `ceqv`), as C2's `ceaa20f`.
+cofibration holds (`NbePer.v`'s `ceqv`), as C2's `ceaa20f`. Part
+(l2) reads a Glue type's `T` and equivalence at the faces of its
+cofibration (`Evaluation.v`'s `readback_ty`), equal type closures
+reading back alike, as C2's `5e6970f`, with the case of C3's own
+`EvalSubstOrder.v`; C2's later move of type readback out of
+`NbeReify.v` (`9ccd5ec`) is not ported, since C3's file stays near
+its earlier length.
 
 Parts left, in order, each leaving `make verify` green; a part may be
 re-split when it is built.
 
-- (l2) type readback keeps a Glue type's `T` and equivalence at the
-  faces of its cofibration (`Evaluation.v`'s `readback_ty`), equal type
-  closures reading back alike (`NbeReify.v`), as C2's `5e6970f`; with
-  C2's later move of type readback into `NbeReifyTyCases.v` and
-  `NbeReifyTy.v` (`9ccd5ec`) if C3's `NbeReify.v` passes the line
-  guideline.
 - (l3) normal Glue types keep `T` as a chain at the faces and their
   equivalence as a system (`NfOf.v`'s `nt_glue`, `nftysys_of`), closed
   under renaming and conversion of the context, inverted, and unique
