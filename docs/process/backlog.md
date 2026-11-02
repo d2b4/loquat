@@ -176,10 +176,10 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-01: the experiment "Soundness of (a′) on C2-Plain", the
-  first step of lifting plainness in C2 by variant (a′) after the
-  verdict of `docs/experiments/lifting-plainness.md`; parts (q1) to (q5)
-  landed, (q6) left: plan in
-  [`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md).
-  The clause of `com` at Glue types, the other untested half, waits on
-  its outcome.
+- 2026-11-01: lifting plainness in C2 by variant (a′). The experiment
+  "Soundness of (a′) on C2-Plain" found (a′)'s readback sound
+  ([`../experiments/plainness-soundness.md`](../experiments/plainness-soundness.md)),
+  so the next step is its other untested half, the clause of `com` at
+  Glue types, not yet planned; that terms related to one normal form
+  of (a′) are equal, which the decision of equality needs, is
+  untested too.

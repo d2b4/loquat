@@ -734,8 +734,12 @@ runs before the work that depends on it
   clause of `com` at Glue types, or returns to option (d) or records
   plainness as a boundary. Leaves out Kan composition, Π, Σ, paths,
   universes and the circle, and the decision of equality. Budget: six
-  batches, from 2026-11-01 (decisions.md, 2026-11-01); plan in
-  `docs/experiments/plainness-soundness.md`.
+  batches, from 2026-11-01 (decisions.md, 2026-11-01). Done
+  2026-11-01, within its budget (`docs/experiments/plainness-soundness.md`):
+  sound, by a gluing relation whose fundamental lemma covers every `if`
+  motive, Glue types included; lifting plainness in C2 goes on by (a′)
+  to the clause of `com` at Glue types, and equality over (a′)'s
+  normal forms is not yet decided.
 
 ## Coherence defects
 

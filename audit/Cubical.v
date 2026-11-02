@@ -1326,6 +1326,14 @@ Print Assumptions Loquat.CartesianGlue_Plain.GluingGlue.glued_W_glue.
 Print Assumptions Loquat.CartesianGlue_Plain.GluingGlue.glued_T_unglue.
 Print Assumptions Loquat.CartesianGlue_Plain.GluingFundamental.glue_fundamental.
 
+From Loquat.CartesianGlue_Plain Require Soundness.
+
+Print Assumptions Loquat.CartesianGlue_Plain.Soundness.glued_env_var.
+Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_sound.
+Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_sound_ty.
+Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_common.
+Print Assumptions Loquat.CartesianGlue_Plain.Soundness.nbe_common_ty.
+
 From Loquat.CartesianGlue_Plain Require NbeReifyTy NbeCompleteness.
 
 Print Assumptions Loquat.CartesianGlue_Plain.NbeReifyTy.crbty_rel.

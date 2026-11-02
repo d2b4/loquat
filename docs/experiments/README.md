@@ -57,6 +57,9 @@ the batch that lands the experiment's last variant. It has five parts:
 - [Lifting plainness from C2's Dec](lifting-plainness.md):
   `CartesianGlue_Plain`, a fragment of C2, 2026-10-31: a readback that
   keeps a motive's Glue parts is complete; its soundness is untested.
+- [Soundness of (a′) on C2-Plain](plainness-soundness.md):
+  `CartesianGlue_Plain`, 2026-11-01: (a′)'s readback is sound, with no
+  plainness; Kan composition and the decision of equality untested.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

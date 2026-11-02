@@ -3,9 +3,8 @@
 The experiment of the map's "Experiments" section of that name, started
 2026-11-01 under the reversible-decision rule (decisions.md,
 2026-11-01), after the verdict of
-[lifting-plainness.md](lifting-plainness.md). This file holds its plan
-while it runs; the batch that lands its last part replaces the plan
-with the note that [README.md](README.md) asks for.
+[lifting-plainness.md](lifting-plainness.md), and run in six batches,
+(q1) to (q6), on 2026-11-01.
 
 ## Question
 
@@ -13,60 +12,113 @@ Is (a′)'s readback sound on C2-Plain: is every typed term, and every
 well-formed type, without cofibration hypotheses related to the normal
 form it reads back to, where a normal Glue type carries its `T` and
 both open terms of its equivalence as systems over the faces of its
-cofibration? Each outcome selects a decision:
+cofibration? If sound, a plan lifting plainness in C2 by (a′) goes on
+to its other untested half, the clause of `com` at Glue types; if not,
+or not provable within the budget, the question goes back to option
+(d) of the decision of 2026-10-23 (compare `if` motives by the decision
+of type equality), or plainness is recorded as a boundary of the
+cubical branch.
 
-- sound: a plan lifting plainness in C2 by (a′) goes on to its other
-  untested half, the clause of `com` at Glue types, as the verdict of
-  "Lifting plainness from C2's Dec" asks;
-- not sound, or not provable within the budget: the question goes back
-  to option (d) of the decision of 2026-10-23 (compare `if` motives by
-  the decision of type equality), or plainness is recorded as a
-  boundary of the cubical branch.
+## Variants
 
-## What it leaves out
+One directory, `theories/CartesianGlue_Plain/` (C2-Plain), whose
+specification, evaluation, both readbacks and completeness of (a′)
+[lifting-plainness.md](lifting-plainness.md) describes. The experiment
+added:
 
-C2-Plain's fragment: no Π, Σ, paths or Kan composition, so the result
-does not show soundness of (a′) where `com` reads a Glue type's whole
-equivalence, nor where an equivalence is not a pair of open terms of
-the type, as C2's `equiv T B` is not; no universes (C4), circle (C3) or
-checker. The decision of equality from soundness, completeness and
-uniqueness of normal forms is not in the budget; a part left over after
-(q6) may take it.
+- substitution of terms and its functionality, presupposition, and
+  inversion of typing (`Substitution.v`, `Functionality.v`,
+  `Inversion.v`, `Presupposition.v`);
+- normal forms as a relation whose Glue types keep their parts as
+  systems over the faces, typed and closed under renaming (`NfOf.v`,
+  `NfOfRen.v`);
+- a gluing relation between terms and values, by recursion on the
+  syntactic type, closed under equality and renaming, with glued
+  types, reflection and reification of terms and of types with Glue
+  parts (`Injectivity.v`, `Gluing.v`, `GluingConv.v`,
+  `GluingRenaming.v`, `GluingTypes.v`, `GluingReflection.v`,
+  `GluingReifyTy.v`);
+- glued substitutions, the glued semantic judgments and the
+  fundamental lemma at every `if` motive (`GluingEnv.v`,
+  `GluingSemantic.v`, `GluingIf.v`, `GluingGlue.v`,
+  `GluingFundamental.v`'s `glue_fundamental`);
+- soundness: a typed term in a context under no cofibration hypotheses
+  is related by `nf_of` to its normal form at every fuel that suffices,
+  and a well-formed type by `nfty_of` (`Soundness.v`'s `nbe_sound`,
+  `nbe_sound_ty`); with completeness, equal terms, and equal types,
+  share a normal form both are related to (`nbe_common`,
+  `nbe_common_ty`).
 
-## Plan
+It does not prove that two terms related to one normal form are equal,
+so equality is not yet decided.
 
-Budget: six batches, (q1) to (q6). Each part leaves `make verify`
-green. Written here, following C2's files of the same subjects for the
-fragment, as C2-Plain's earlier files follow C2's.
+## Measures
 
-- (q1) Substitution of terms and its functionality (`Substitution.v`,
-  `Functionality.v`), C2-Plain's Stab. `T_unglue` takes the Glue type's
-  formation, as C2's takes its equivalence's typing (decisions.md,
-  2026-11-01). Landed 2026-11-01.
-- (q2) Presupposition: a typed term's type is well formed, and both
-  sides of an equation are typed; with the conversion of a binder's
-  type and of an equivalent cofibration, which `TE_glue`'s right side
-  needs. Landed 2026-11-01.
-- (q3) Normal forms as a relation, after C2's `NfOf.v`: `ne_of`,
-  `nf_of`, `nfty_of` and systems, where a normal Glue type relates its
-  `T` as a system of normal types at the faces (`rbsys_ty`'s chain) and
-  its open terms as systems of normal forms under the binder of their
-  argument; their typing and closure under renaming. Landed 2026-11-01:
-  a system of open terms lives in a context extended by `T`, a type
-  only where the cofibration holds, so it is renamed into a context
-  asked to be well formed only at its faces' unifiers.
-- (q4) The gluing relation, after C2's `Gluing.v`, Kripke in renamings
-  and stages and closed under judgmental equality, with reflection and
-  reification of terms and of types with Glue parts. Landed 2026-11-01:
-  without Π the relation recurses on the syntactic type, and a glued
-  Glue type asks, where its cofibration holds, that each open term of
-  its equivalence send glued arguments to terms glued to its value
-  (`open_glued`), which (q5)'s fundamental lemma must supply.
-- (q5) The glued semantic judgments and the glued fundamental lemma.
-  Landed 2026-11-01: without Π, a glued substitution renamed and
-  extended by a glued argument supplies `open_glued`, so the motives
-  are the glued judgments themselves; the rule of `if` holds at every
-  motive, Glue types included, so the lemma asks no plainness.
-- (q6) Soundness: a typed term, and a well-formed type, without
-  cofibration hypotheses is related to its readback by `nf_of`, and
-  `nfty_of`; and this note.
+Lines, `wc -l`, 3,222 added to C2-Plain's 8,855:
+
+- Stab and presupposition, (q1) and (q2), 779: `Substitution.v`,
+  `Functionality.v`, `Inversion.v`, `Presupposition.v`.
+- Normal forms, (q3), 345: `NfOf.v`, `NfOfRen.v`.
+- The gluing relation, (q4), 1,130: `Injectivity.v`, `Gluing.v`,
+  `GluingConv.v`, `GluingRenaming.v`, `GluingTypes.v`,
+  `GluingReflection.v`, `GluingReifyTy.v`.
+- The fundamental lemma, (q5), 845: `GluingEnv.v`, `GluingSemantic.v`,
+  `GluingIf.v`, `GluingGlue.v`, `GluingFundamental.v`.
+- Soundness, (q6), 123: `Soundness.v`.
+
+C2's files of these subjects (`Gluing*.v`, `NfOf*.v`,
+`Normalization.v`) count 5,723 lines, for Π, Σ, paths and Kan
+composition besides, and for plain terms only.
+
+Effort: six batches, within the budget, all on 2026-11-01. No proof
+was left stuck, and the plan needed no re-split.
+
+## What broke or surprised
+
+- Functionality of substitution needed `T_unglue` to take the Glue
+  type's formation, as C2's takes its equivalence's typing
+  (decisions.md, 2026-11-01), so that the open terms of two
+  equivalences are judged in well-formed contexts.
+- A system of open terms lives in a context extended by `T`, a type
+  only where the cofibration holds, so its closure under renaming
+  renames into a context asked to be well formed only at its faces'
+  unifiers (`NfOfRen.v`).
+- Without Π the gluing relation needs no shapes: it recurses on the
+  syntactic type, since a Glue type's parts are its subterms.
+- A glued Glue type asks, where its cofibration holds, that each open
+  term of its equivalence send glued arguments to glued values after
+  every renaming (`open_glued`). The fundamental lemma supplies it from
+  the open term's own glued judgment at the glued substitution renamed
+  and extended by the argument, so its motives are the glued judgments
+  themselves, without C2's glued substitutions over cofibrations
+  (`GluingSubst.v`) or its validity (`GluingValid.v`), which serve Π,
+  Σ and Kan composition.
+- The rule of `if` holds at every motive, Glue types included: the
+  reification of types reads a motive's Glue parts, so the lemma asks
+  no plainness. A normal form at `bool` is inverted by induction on
+  `nf_of`, a `glue` ruled out by the injectivity of `Injectivity.v`,
+  without C2's `NfOfInv.v`.
+
+## Verdict
+
+(a′) is sound on C2-Plain's fragment: with the completeness of
+[lifting-plainness.md](lifting-plainness.md), its readback is a
+normalization function whose normal forms keep a motive's Glue parts,
+and its soundness needs no plainness. So the decision selects
+going on by (a′): the next step of lifting plainness in C2 is the
+clause of `com` at Glue types, its other untested half. Confidence is
+moderate. The result does not show:
+
+- Kan composition, whose case at Glue types reads the whole
+  equivalence;
+- Π, Σ and paths, where C2's `equiv T B` is not a pair of open terms
+  of the Glue type, so `open_glued` would be written out of C2's
+  clause at a Π type;
+- that terms related to one normal form are equal (C2's
+  `NfOfUnique.v`), so the decision of equality over (a′)'s normal
+  forms is untested;
+- universes and codes (C4), the circle (C3) and the checker.
+
+A failure of the clause of `com` at Glue types, or of uniqueness over
+normal forms with systems of types, would send the question back to
+option (d).
