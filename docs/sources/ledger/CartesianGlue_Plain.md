@@ -100,3 +100,4 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/FaceNormalization.v` | written | C2's `NormalTrees.v`, its faces without the trees; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianGlue_Plain/Restriction.v` | written | C2's `Restriction.v`, its case analysis on the faces, asking no valid type of terms; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianGlue_Plain/FaceDecision.v` | written | C2's `FaceDecision.v`, with C2-Plain's deciders of `Decision.v`; Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12) |
+| `CartesianGlue_Plain/CheckerCases.v` | written | C2's `CheckerCases.v` and the `abort` and system cases of its `CheckerIntro.v`, with the inversions of typing they use and the laws of `Injectivity.v`'s `whd` |

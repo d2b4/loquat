@@ -166,6 +166,11 @@ the work it names lands or its question is answered. Not here:
   reads them apart (open entry of that date in
   [decisions.md](decisions.md); recommendation: a rule
   `E_cglue_face`).
+- 2026-11-02: C2-Plain's Dec, parts left after (a) and (b1): (b2) the
+  checker's cases of `glue`, `unglue` and Glue types, after C2's
+  `CheckerGlue.v`, `CheckerTypes.v` and `Primes.v`; (b3) its
+  recursion and the decisions of the judgments, after C2's
+  `Checker.v` and `CheckerDecision.v`; (c) the certificate.
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
   that date), sized, with parts (s1) to (s4) not started: plan in
   [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
