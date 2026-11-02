@@ -117,3 +117,11 @@ batch that lands its last part.
   as hypotheses. Two pointwise laws of `dins1`, `dswap` and `dpin1`
   moved into C1a's `Unifiers.v`. Each row keeps its definitions and its
   `dext` tactic, which other files use. (s2b3) to (s4) are left.
+- 2026-11-02: (s2b3) split into (s2b3a) `FillTyping.v` and (s2b3b)
+  `ComPathTyping.v`, each over C1c to C4 (C1b's `ComPathTyping.v` is an
+  earlier form, and C1b has no `FillTyping.v`). (s2b3a) landed with
+  `LibCubical/FillTyping.v`, by the same technique, with the row's
+  `fill`, `coe` and `kan_ok` given by their equations, and its
+  `fill_dsubst1`, `kan_ok_dsubst` and `has_ty_kan` as hypotheses; C1a's
+  `Syntax.v` gains the pointwise law of `dup dshift` at `dvar 0`.
+  (s2b3b), (s2b4), (s3) and (s4) are left.

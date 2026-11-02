@@ -13,75 +13,47 @@
     defines them by [com] and lists the three boundaries of filling
     (p. 442), two of which [fill_base] and [fill_tube] prove here; the
     third is [Induction.v]'s [fill_dsubst1].
+    The proofs are LibCubical.FillTyping's, taken at this row's
+    judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.KanTyping, Stdlib.
+    Dependencies: CartesianGlue.KanTyping, LibCubical.FillTyping, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export KanTyping.
+From Loquat.LibCubical Require FillTyping.
 Import ListNotations.
 
-(** * Filling and coercion *)
+(** * Filling and coercion
 
-Lemma kan_ok_fill phi Gamma A r r' a t b :
-  kan_ok phi Gamma A r r' a t b ->
-  kan_ok (cshift_ctx phi) (dshift_ctx Gamma) (ty_dsubst (dup dshift) A)
-    (dshift_dim r) (dvar 0) (cshift a) (tm_dsubst (dup dshift) t) (tm_dshift b).
-Proof. intros H; exact (kan_ok_dsubst dshift _ _ _ _ _ _ _ _ H). Qed.
+    The lemmas below are LibCubical.FillTyping's, taken at C1a's and
+    this row's syntax, judgments, definitions and rules: [gen x]
+    applies the library's [x] to them. *)
 
-Lemma ty_dsubst1_fill A : ty_dsubst1 (dvar 0) (ty_dsubst (dup dshift) A) = A.
-Proof.
-  unfold ty_dsubst1; rewrite ty_dsubst_comp; etransitivity; [| apply ty_dsubst_id];
-    apply ty_dsubst_ext; intros [|n]; reflexivity.
-Qed.
+Local Notation gen x := (x dim cof dvar dsubst dscons dshift dup dshift_dim
+  csubst cshift cshift_ctx ceq cbot entails cof_le
+  ty tm ty_dsubst tm_dsubst ty_dshift tm_dshift ty_dsubst1 tm_dsubst1
+  dshift_ctx abort com fill coe wf_ty has_ty tm_eq kan_ok
+  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ => eq_refl) eq_refl
+  dvar0_dup_dshift E_hyp Entailment.E_refl cof_le_tl
+  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ => eq_refl)
+  (fun _ => eq_refl) (fun _ _ _ _ _ => eq_refl) (fun _ => eq_refl)
+  (fun _ _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ _ => eq_refl)
+  ty_dsubst_ext tm_dsubst_ext ty_dsubst_id tm_dsubst_id ty_dsubst_comp
+  tm_dsubst_comp fill_dsubst1 kan_ok_dsubst has_ty_kan
+  (proj1 (proj2 judg_cof_le)) has_ty_cof_weaken T_abort E_sym E_absurd
+  E_com_refl E_com_tube).
 
-Lemma has_ty_fill phi Gamma A r r' a t b :
-  kan_ok phi Gamma A r r' a t b ->
-  has_ty (cshift_ctx phi) (dshift_ctx Gamma) (fill A r a t b) A.
-Proof.
-  intros H; pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_fill _ _ _ _ _ _ _ _ H)) as Hf.
-  now rewrite ty_dsubst1_fill in Hf.
-Qed.
-
-Lemma tm_dsubst1_fill_tube t : tm_dsubst1 (dvar 0) (tm_dsubst (dup dshift) t) = t.
-Proof.
-  unfold tm_dsubst1; rewrite tm_dsubst_comp; etransitivity; [| apply tm_dsubst_id];
-    apply tm_dsubst_ext; intros [|n]; reflexivity.
-Qed.
+Definition kan_ok_fill := gen LibCubical.FillTyping.kan_ok_fill.
+Definition ty_dsubst1_fill := gen LibCubical.FillTyping.ty_dsubst1_fill.
+Definition has_ty_fill := gen LibCubical.FillTyping.has_ty_fill.
+Definition tm_dsubst1_fill_tube := gen LibCubical.FillTyping.tm_dsubst1_fill_tube.
 
 (** At [r] the filler is the base, and on [α] the tube. *)
-Lemma fill_base phi Gamma A r r' a t b :
-  kan_ok phi Gamma A r r' a t b ->
-  tm_eq phi Gamma (tm_dsubst1 r (fill A r a t b)) b (ty_dsubst1 r A).
-Proof.
-  intros H; rewrite fill_dsubst1.
-  apply E_com_refl; [exact (has_ty_kan phi Gamma A r r a t b H) | apply Entailment.E_refl].
-Qed.
+Definition fill_base := gen LibCubical.FillTyping.fill_base.
+Definition fill_tube := gen LibCubical.FillTyping.fill_tube.
 
-Lemma fill_tube phi Gamma A r r' a t b :
-  kan_ok phi Gamma A r r' a t b ->
-  tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (fill A r a t b) t A.
-Proof.
-  intros H; assert (Hf : has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma)
-    (fill A r a t b) (ty_dsubst1 (dvar 0) (ty_dsubst (dup dshift) A)))
-    by (rewrite ty_dsubst1_fill; apply has_ty_cof_weaken, (has_ty_fill _ _ _ _ _ _ _ _ H)).
-  pose proof (E_com_tube _ _ _ _ _ _ _ _ Hf (E_hyp _ _ (in_eq _ _))) as He.
-  rewrite tm_dsubst1_fill_tube, ty_dsubst1_fill in He; exact He.
-Qed.
-
-Lemma kan_ok_coe phi Gamma A r r' b :
-  wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A -> has_ty phi Gamma b (ty_dsubst1 r A) ->
-  kan_ok phi Gamma A r r' cbot abort b.
-Proof.
-  intros HA Hb; repeat split; [exact HA | | exact Hb |].
-  - apply T_abort; [apply E_hyp; now left |].
-    apply (proj1 (proj2 judg_cof_le) _ _ _ HA), cof_le_tl.
-  - apply E_sym, E_absurd; [apply E_hyp; now left | now apply has_ty_cof_weaken].
-Qed.
-
-Lemma has_ty_coe phi Gamma A r r' b :
-  wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A -> has_ty phi Gamma b (ty_dsubst1 r A) ->
-  has_ty phi Gamma (coe A r r' b) (ty_dsubst1 r' A).
-Proof. intros HA Hb; exact (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_coe _ _ _ _ r' _ HA Hb)). Qed.
+Definition kan_ok_coe := gen LibCubical.FillTyping.kan_ok_coe.
+Definition has_ty_coe := gen LibCubical.FillTyping.has_ty_coe.

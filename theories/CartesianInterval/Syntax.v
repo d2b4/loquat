@@ -202,6 +202,11 @@ Qed.
 Lemma dup_0 sigma : dup sigma 0 = dvar 0.
 Proof. reflexivity. Qed.
 
+(** Weakening under a binder and then giving index 0 the value [dvar 0]
+    is the identity: the filler's line (§2.7, p. 442). *)
+Lemma dvar0_dup_dshift n : dsubst (dscons (dvar 0) dvar) (dup dshift n) = dvar n.
+Proof. now destruct n. Qed.
+
 (** * Contexts of cofibrations, and two renamings *)
 
 (** Weaken the cofibrations of a context by one dimension variable, to
