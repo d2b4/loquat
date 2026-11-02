@@ -172,12 +172,20 @@ Proof.
         exists M; intros m Hm; destruct (HM m Hm) as (rho1 & Hr1 & Hb1).
         cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
         exists rho1; split; [exact Hr1 | exact (proj1 (proj2 (proj2 (proj2 (proj2 Hb1)))))].
-      * intros n; apply rglued_sub; [apply rrel_fst, vrel_at, eval_reg, Rr |].
-        exists (M + n); intros m Hm; destruct (HM m ltac:(lia)) as (rho1 & Hr1 & Hb1).
-        cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
-        exists (vfst (eval n h rho1 delta' dvar)); split;
-          [exact (rsub_fst _ _ _ (proj1 (eval_sub m n ltac:(lia)) h sg tau _ _ _ _ Rr Hr1 Hd dvar)) |].
-        exact (proj2 (proj2 (proj2 (proj2 (proj2 Hb1)))) n).
+      * split.
+        -- intros n; apply rglued_sub; [apply rrel_fst, vrel_at, eval_reg, Rr |].
+           exists (M + n); intros m Hm; destruct (HM m ltac:(lia)) as (rho1 & Hr1 & Hb1).
+           cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
+           exists (vfst (eval n h rho1 delta' dvar)); split;
+             [exact (rsub_fst _ _ _ (proj1 (eval_sub m n ltac:(lia)) h sg tau _ _ _ _ Rr Hr1 Hd dvar)) |].
+           exact (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Hb1))))) n).
+        -- intros n f' Hf; destruct (HM (M + n) ltac:(lia)) as (rho1 & Hr1 & Hb1).
+           cbn [rglued_ty] in Hb1; rewrite Ed in Hb1.
+           apply (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 Hb1))))) n).
+           rewrite <- ty_subst_equiv, <- ty_dsubst_equiv in Hf.
+           exact (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (eval_sub (M + n) n ltac:(lia))))))))
+                    (equiv A1 B') sg tau _ _ _ _ _ _ f' Rr Hr1 Hd (eval_reg _ _ _ _ Rr)
+                    (proj1 (eval_sub (M + n) n ltac:(lia)) h sg tau _ _ _ _ Rr Hr1 Hd) Hf).
 Qed.
 
 Corollary glued_ty_sub s Delta T A sg tau rho delta delta' :

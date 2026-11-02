@@ -1200,6 +1200,10 @@ From Loquat.CartesianCircle Require GluingS1ind.
 
 Print Assumptions Loquat.CartesianCircle.GluingS1ind.glued_T_s1ind.
 
+From Loquat.CartesianCircle Require GluingEquiv.
+
+Print Assumptions Loquat.CartesianCircle.GluingEquiv.gw_equiv.
+
 From Loquat.CartesianCircle Require GluingFundamental.
 
 Print Assumptions Loquat.CartesianCircle.GluingFundamental.gv_fam.

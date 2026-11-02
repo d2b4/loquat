@@ -26,13 +26,15 @@ chain at the faces and their equivalence as a system (`NfOf.v`'s
 context, inverted, and unique (`NfOfUnique.v`, `SysFaces.v`'s
 `ty_eq_faces`), as C2's `5795e93`.
 
+Part (l4a) relates a glued Glue type's equivalence to its readback
+at `equiv T B`, which the rule of Glue types gets where `equiv T B` is
+glued valid (`GluingEquiv.v`), as C2's `c09ed9e`, with the glued
+fundamental lemma's motive at terms `gw_tm` (`61f8c4a`), and the
+case of C3's own `GluingSubstOrder.v`.
+
 Parts left, in order, each leaving `make verify` green; a part may be
 re-split when it is built.
 
-- (l4a) glued Glue types relate their equivalence to its readback at
-  `equiv T B`, which the rule of Glue types gets where `equiv T B` is
-  glued valid (`GluingEquiv.v`), as C2's `c09ed9e`, with the glued
-  fundamental lemma's motive at terms `gw_tm` (`61f8c4a`).
 - (l4b) glued Glue types reify to their normal types, and every term
   and type is related to its normal form with no plainness
   (`GluingReifyTy.v`, `Decision.v`'s `norm_sound`), as C2's `773cd41`;

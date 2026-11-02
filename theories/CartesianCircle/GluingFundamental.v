@@ -8,7 +8,9 @@
     [base] and [loop] by GluingS1Rules.v and of [s1ind] by
     GluingS1ind.v, its premises at the substitution by inversion.
     Plainness asks the motive of each [if] and [s1ind] free of Glue
-    types, as their rules do. Judgmental equalities need no case. At
+    types, as their rules do. At a Glue type, the type of its
+    equivalences is glued valid by GluingEquiv.v's [gw_equiv], as the
+    rule of Glue types asks. Judgmental equalities need no case. At
     the identity substitution, the lemma gives the glued judgments
     themselves. Part (d6d4c) of C3's Dec (docs/plans/c3-dec.md).
 
@@ -21,7 +23,7 @@
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingSubst, CartesianCircle.GluingCom,
-    CartesianCircle.GluingGlueType, CartesianCircle.GluingPiSigma,
+    CartesianCircle.GluingEquiv, CartesianCircle.GluingGlueType, CartesianCircle.GluingPiSigma,
     CartesianCircle.GluingPaths, CartesianCircle.GluingIf,
     CartesianCircle.GluingCof, CartesianCircle.Plain,
     CartesianCircle.KanTyping, CartesianCircle.Induction,
@@ -35,20 +37,18 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stability.
 From Loquat.CartesianCircle Require Export GluingSubst GluingCom.
-From Loquat.CartesianCircle Require Import GluingGlueType GluingPiSigma GluingPaths GluingIf GluingCof
+From Loquat.CartesianCircle Require Import GluingEquiv GluingGlueType GluingPiSigma GluingPaths GluingIf GluingCof
   Plain KanTyping Induction ComGlueLaws SubstInstances SubstLaws SyntaxLaws GluingS1Rules
   GluingS1ind CircleTyping.
 Import ListNotations.
 
 (** * The motives *)
 
+(** The motive at terms is GluingEquiv.v's [gw_tm]. *)
+
 Definition gv_ty (phi : list cof) (Gamma : list ty) (A : ty) : Prop :=
   forall psi Delta zeta sigma, glued_subst phi Gamma psi Delta zeta sigma ->
   glued_wf_ty psi Delta (ty_subst sigma (ty_dsubst zeta A)) /\ gkv psi A Delta zeta sigma.
-
-Definition gv_tm (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
-  forall psi Delta zeta sigma, glued_subst phi Gamma psi Delta zeta sigma ->
-  glued_has_ty psi Delta (tm_subst sigma (tm_dsubst zeta t)) (ty_subst sigma (ty_dsubst zeta A)).
 
 (** The family of a Π or Σ type is valid at its domain's glued terms,
     under stronger cofibrations. *)
@@ -71,7 +71,7 @@ Qed.
 Theorem glue_fundamental :
   (forall phi Gamma, wf_ctx phi Gamma -> True) /\
   (forall phi Gamma A, wf_ty phi Gamma A -> plain_ty A -> gv_ty phi Gamma A) /\
-  (forall phi Gamma t A, has_ty phi Gamma t A -> plain_tm t -> gv_tm phi Gamma t A) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A -> plain_tm t -> gw_tm phi Gamma t A) /\
   (forall phi Gamma A B, ty_eq phi Gamma A B -> True) /\
   (forall phi Gamma t u A, tm_eq phi Gamma t u A -> True).
 Proof.
@@ -103,10 +103,13 @@ Proof.
     pose proof (glued_subst_cof _ a _ _ _ _ _ Hs) as Hsa.
     destruct (IHT PT _ _ _ _ Hsa) as [GT KT]; destruct (IHB PB _ _ _ _ Hs) as [GB KB].
     pose proof (IHf Pf _ _ _ _ Hsa) as Gf.
+    pose proof (gw_equiv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hf)
+      (fun _ _ _ _ H => proj1 (IHT PT _ _ _ _ H))
+      (fun _ _ _ _ H => proj1 (IHB PB _ _ _ _ (glued_subst_cof_tl _ _ _ _ _ _ _ H))) _ _ _ _ Hsa) as GE.
     split; [| exact (conj KT (conj KB Gf))].
-    rewrite ty_dsubst_equiv, ty_subst_equiv in Gf.
+    rewrite ty_dsubst_equiv, ty_subst_equiv in Gf, GE.
     exact (glued_W_glue _ _ _ _ _ _ (wf_ty_gsub _ _ _ _ _ _ _ (W_glue _ _ _ _ _ _ HB HT Hf) Hs)
-             GT Gf GB).
+             GT Gf GE GB).
   - (* W_s1 *) intros phi Gamma _ _ _ psi Delta zeta sigma _; exact (conj (glued_W_s1 _ _) I).
   - (* T_var *)
     intros phi Gamma n A _ _ Hn _ psi Delta zeta sigma (_ & _ & _ & Hg); exact (Hg _ _ Hn).

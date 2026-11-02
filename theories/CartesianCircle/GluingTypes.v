@@ -7,11 +7,16 @@
     syntactic cofibration and the closure's, at the stage, entail each
     other, and the bases are glued; where the cofibration holds, the
     parts are glued too, and the function of the syntactic equivalence
-    is glued to the first projection of the closure's. Reflection off
+    is glued to the first projection of the closure's, and every
+    readback of the closure's equivalence at its [equiv T B] is a
+    normal form the syntactic one is related to. Reflection off
     the cofibration needs the entailments, to equate an [unglue] with
     one along the cofibration readback writes; reification of an
     [unglue] needs the function, which its reading applies at the
-    stages where the cofibration holds ([vunglue_at], Evaluation.v).
+    stages where the cofibration holds ([vunglue_at], Evaluation.v),
+    and reification of the Glue type the readback of the equivalence,
+    which (a′)'s type readback writes at the faces (part (l4a) of
+    docs/plans/c3-plainness.md).
     A glued type at every stage ([glued_ty]) asks the closure's values
     to be regular, so that it is invariant under pointwise equal
     stages; it is closed under substitution of dimensions. Its parts
@@ -23,8 +28,11 @@
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.2
     (the gluing of types, from p. 30). C2's departure, the clause of
-    Glue types, which C1c lacks, stays. As in Gluing.v, the relation
-    reads the cofibration in the syntactic type, not in the shape.
+    Glue types, which C1c lacks, stays, its equivalence related to its
+    readback rather than glued at [equiv T B], which is not a subterm
+    of the Glue type, so that the relation still recurs on the shape.
+    As in Gluing.v, the relation reads the cofibration in the syntactic
+    type, not in the shape.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.GluingRenaming, CartesianCircle.StageLaws,
@@ -67,8 +75,10 @@ Fixpoint rglued_ty (s : shape) (Delta : list ty) (T A : ty) (rho : nat -> val)
       rglued_ty s2 Delta B B' rho delta /\
       if decide [] c then
         rglued_ty s1 Delta T1 A1 rho delta /\
-        forall n, rglued (SPi s1 s2) Delta (TPi T1 (ty_ren S B)) (fst f)
-                    (vfst (eval n g rho delta dvar))
+        (forall n, rglued (SPi s1 s2) Delta (TPi T1 (ty_ren S B)) (fst f)
+                     (vfst (eval n g rho delta dvar))) /\
+        forall n f', readback n (equiv A1 B') rho delta (eval n g rho delta) = Some f' ->
+          nf_of Delta (equiv T1 B) f f'
       else True
   | _, _, _ => False
   end.
@@ -106,10 +116,12 @@ Proof.
       exact (proj1 (eval_ext n a1 _ _ _ _ (env_req_sym _ _ Hr) (seq_sym _ _ Hd) sigma)).
   - rewrite <- (csubst_ext _ _ a Hd); destruct H as (Hc & Hc' & HB & H).
     split; [exact Hc | split; [exact Hc' | split; [exact (IH2 _ _ _ _ _ _ _ Hr Hd HB) |]]].
-    destruct (decide [] c); [| exact I]; destruct H as [H1 H2].
-    split; [exact (IH1 _ _ _ _ _ _ _ Hr Hd H1) |]; intros n.
-    eapply rglued_req; [| exact (H2 n)].
-    exact (req_fst _ _ (eval_ext n g _ _ _ _ (env_req_sym _ _ Hr) (seq_sym _ _ Hd) dvar)).
+    destruct (decide [] c); [| exact I]; destruct H as (H1 & H2 & H3).
+    split; [exact (IH1 _ _ _ _ _ _ _ Hr Hd H1) | split].
+    + intros n; eapply rglued_req; [| exact (H2 n)].
+      exact (req_fst _ _ (eval_ext n g _ _ _ _ (env_req_sym _ _ Hr) (seq_sym _ _ Hd) dvar)).
+    + intros n f' Hf; apply (H3 n); rewrite <- Hf.
+      exact (readback_ext n _ _ _ _ _ _ _ Hr Hd (eval_ext n g _ _ _ _ Hr Hd)).
 Qed.
 
 (** A regular environment shifted along stages that compose to the

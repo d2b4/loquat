@@ -244,7 +244,7 @@ published version). No code is adapted.
 | `CartesianCircle/NfOfRen.v` | written | C2's `NfOfRen.v`, with the circle's cases |
 | `CartesianCircle/GluingRenaming.v` | written | C2's `GluingRenaming.v`, without its representatives, with the case at the circle by induction on `gs1`; Hu, Jang and Pientka, JFP 33 (2023), §7.3.1 (p. 33), through C2's and C1c's |
 | `CartesianCircle/GluingTypes.v` | written | C2's `GluingTypes.v`, with the circle glued to the circle; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
-| `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v` before its glued Glue types related their equivalence to its readback (2026-11-01), unchanged but for its terms; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
+| `CartesianCircle/GluingTypeParts.v` | written | C2's `GluingTypeParts.v`, unchanged but for its terms; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's |
 | `CartesianCircle/GluingReflectionLaws.v` | written | C2's `GluingReflectionLaws.v`, with the case at the circle and the base of an `unglue` moved from C2's `GluingReflection.v` |
 | `CartesianCircle/GluingReifyS1.v` | written | C2's `GluingComBool.v`'s `rsys_nfsys`, and the clause at `bool` of C2's `GluingReflection.v`, read at the circle by induction on the fuel; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
 | `CartesianCircle/GluingReflection.v` | written | C2's `GluingReflection.v`, with the circle's cases; Hu, Jang and Pientka, JFP 33 (2023), §7.3.2 (Theorem 7.2, p. 34), through C2's and C1c's |
@@ -308,7 +308,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComGlueRule.v` | written | C2's `GluingComGlueRule.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingComGlueValid.v` | written | C2's `GluingComGlueValid.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingCom.v` | written | C2's `GluingCom.v`, with the case at the circle from `GluingS1Rules.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
-| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v` before its glued Glue types related their equivalence to its readback (2026-11-01), unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingSubst.v` | written | C2's `GluingSubst.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/Plain.v` | written | C2's `Plain.v`, with an `s1ind`'s motive free of Glue types, as an `if`'s, and the circle, `base` and `loop` plain |
 | `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |
@@ -333,6 +333,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingS1indHcomCase.v` | written | C3's `CircleTyping.v`'s `has_ty_s1ind_com`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/GluingS1indHcom.v` | written | C3's `GluingS1indNf.v` (its `rglued_s1ind_nf`); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/GluingS1ind.v` | written | C3's `GluingIf.v` (`glued_T_if`), `GluingS1indHcom.v`'s `rglued_s1ind_env` and `GluingPaths.v`'s `glued_T_plam`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
+| `CartesianCircle/GluingEquiv.v` | written | C2's `GluingEquiv.v`, unchanged but for its terms; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443), through it |
 | `CartesianCircle/GluingFundamental.v` | written | C2's `GluingFundamental.v`, with the cases of the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36) |
 | `CartesianCircle/SyntaxDec.v` | written | C2's `SyntaxDec.v`, with the circle's syntax |
 | `CartesianCircle/Decision.v` | written | C2's `Decision.v` as of its part (d7b); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
