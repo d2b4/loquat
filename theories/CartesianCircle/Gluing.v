@@ -1,8 +1,10 @@
 (** A Kripke gluing relation between C3's terms, judged under no
     cofibration hypotheses, and the readings and values of its
     evaluation (Domain.v), toward the soundness of normalization by
-    evaluation. Readback writes placeholders for the parts of Glue
-    types (Evaluation.v), so a term is glued to a reading at [bool] when
+    evaluation. Readback writes the parts of Glue types and of [glue]
+    by the faces of their cofibration, which C3's syntax has no systems
+    to write, and a placeholder for a neutral [unglue]'s equivalence
+    (Evaluation.v), so a term is glued to a reading at [bool] when
     the reading is out of fuel or a normal form the term is related to
     (NfOf.v), whose systems relate the term's instances at the faces of
     a Glue type's cofibration to the readings there.

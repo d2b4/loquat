@@ -1,11 +1,12 @@
 (** Plain terms of C3: those all of whose [if] and [s1ind] motives are
     free of Glue types in their type structure, and plain types and
     contexts, whose terms are plain. Part (d6d4a) of C3's Dec
-    (docs/plans/c3-dec.md): as in C2, readback writes a Glue type off
-    its cofibration with placeholders for its partial type and
-    equivalence, so a motive with such a type is read back without
+    (docs/plans/c3-dec.md): as in C2, until part (l2) of
+    docs/plans/c3-plainness.md (2026-11-01), readback wrote a Glue type
+    off its cofibration with placeholders for its partial type and
+    equivalence, so a motive with such a type was read back without
     them, and the decision of term equality is stated for plain terms,
-    types and contexts (C2's Plain.v gives the counterexample, at
+    types and contexts, until that plan lifts the hypothesis (C2's Plain.v gives the counterexample, at
     [if]; an [s1ind] whose motive is the same Glue type gives another).
     Kan composition and the computation of [s1ind] on a composition
     ([s1ind_com], Evaluation.v), the computations that write new

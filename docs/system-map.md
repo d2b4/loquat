@@ -767,18 +767,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C3's headers of `Gluing.v`, `NbeCompleteness.v`, `Consistency.v`,
-  `Plain.v` and `TypeDecision.v` under `theories/CartesianCircle/` say
-  that readback writes placeholders for a Glue type's partial type and
-  equivalence; since part (l2) of `docs/plans/c3-plainness.md`
-  (`3d5d87a`) it writes them as a chain and a system at the faces of
-  the cofibration, and only a neutral `unglue`'s equivalence keeps a
-  placeholder (`NfOf.v`'s header says so). C2's same headers were
-  fixed by `42061b5` (the review `76d53bd`); the review `10971d3`
-  missed C3's. Fixing it keeps the headers true for the parts (l4c2b)
-  to (l6b) that rest on them, (l6a) and (l6b) rewriting
-  `TypeDecision.v` and `Plain.v`'s users. What builds on it: nothing
-  but comments. Fix: port `42061b5`, restating those sentences, in
-  the past tense where they say what readback wrote before; comments
-  only, no statement changes. C4's placeholders are still current
-  (it has no part (l2)), so its headers stay.
+None open.

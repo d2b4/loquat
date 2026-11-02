@@ -20,8 +20,9 @@
     read through Injectivity.v's inversion, with Inversion.v's
     [pi_inj] and [sigma_inj] for the families under the binder. As in
     C2, types are compared by inversion, and only terms by their
-    normal forms, since readback leaves placeholders in a Glue type's
-    parts.
+    normal forms, since readback left placeholders in a Glue type's
+    parts until part (l2) of docs/plans/c3-plainness.md (2026-11-01);
+    part (l6a) of that plan compares types by them.
 
     System: CartesianCircle. Layer: algorithms.
     Dependencies: CartesianCircle.FaceDecision, CartesianCircle.Plain,

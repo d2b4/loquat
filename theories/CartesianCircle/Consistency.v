@@ -3,8 +3,8 @@
     [false] were equal at the booleans in the empty context,
     completeness (NbeCompleteness.v) would read both back, at some fuel
     each, to one normal form; but at any fuel that reads them back at
-    all, they read back to themselves. The placeholders of the readback
-    stand only for parts of Glue types and of [unglue], so they do not
+    all, they read back to themselves. The readback's one placeholder
+    stands for the equivalence of a neutral [unglue], so it does not
     touch these two constants. This gives consistency, not
     canonicity (system map, C3's row; decisions.md, 2026-10-22).
 
