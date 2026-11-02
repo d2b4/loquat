@@ -120,9 +120,12 @@ re-split when it is built.
       where `∀z.α` holds, a composition at `T` (`glued_glue_part_at`);
       and there the composition at the Glue line glued to the value of
       `com` at `T` (`rglued_com_glue_part_at`).
-    - (l4c3b) `com_glue` at one environment: its tube, `T`'s filler
-      where `∀z.α` holds (`GluingComAtFill.v`'s `glued_fill_at` at the
-      restaged composition), and `glued_icom_glue_eval`.
+    - (l4c3b), landed: `com_glue` at one environment
+      (`GluingComGlueAt.v`'s `glued_com_glue_eval_at`), by
+      `glued_icom_glue_eval`, its tube glued where `c ∨ ∀z.α` holds
+      (`rglued_com_glue_tube_at`), as `T`'s filler where `∀z.α` holds
+      (`GluingComAtFill.v`'s `glued_fill_at` at the restaged
+      composition).
     - (l4c3c) `glued_com_at` at `TGlue`, from (l4c3a) and (l4c3b) by
       Evaluation.v's reading, and `glued_com_at_all` at every line
       (`GluingComAtAll.v`).
