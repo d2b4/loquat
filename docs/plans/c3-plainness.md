@@ -72,10 +72,20 @@ re-split when it is built.
       equivalence's contraction of the fiber over a glued point
       (`GluingFiberAt.v`'s `rglued_glue_to_fiber_eval`,
       `glued_equiv_contr_eval`).
-    - (l4c2b2) `contr_extend` of the fiber of the tube over `b'` at one
-      environment, from `glued_com_at` at the fiber's constant line, a
-      Σ line of `T` and paths in `B`.
-    - (l4c2b3) the weak glue of the extension and `icom_glue` at one
+    - (l4c2b2), landed: `contr_extend` at one environment, where
+      `glued_com_at` holds at the constant line of a glued type
+      (`GluingContrAt.v`'s `glued_contr_extend_eval`), and
+      `glued_com_at` at lines of fibers from `glued_com_at` at every
+      substitution of dimensions in `T` and `B`
+      (`glued_com_at_hfiber`). `glued_com_at` asks its line glued as a
+      type, which the fiber's line is not yet.
+    - (l4c2b3) glued types closed under renaming of the context
+      (`rglued_ty_ren`, as C2-Plain's `GluingTypes.v`, the Glue clause's
+      readback by `EvalRen.v`'s `readback_vren` and `NfOfRen.v`'s
+      `nf_of_ren`), since the clause of Σ types asks the family at every
+      renaming, and so the fiber of a glued equivalence over a glued
+      point glued as a type at one environment (`glued_ty_hfiber`).
+    - (l4c2b4) the weak glue of the extension and `icom_glue` at one
       environment, from `glued_com_at` at `B`'s constant line.
   - (l4c3) `com_glue` and `com` at a Glue line at one environment
     (`GluingComGlueRule.v`'s reading: `com` at `T` where `∀z.α` holds,

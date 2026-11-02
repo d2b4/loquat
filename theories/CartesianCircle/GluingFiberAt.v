@@ -80,7 +80,6 @@ Lemma rglued_glue_to_fiber_eval (P : stage -> Prop) c0 s1 s2 Delta c T1 f B a A1
     (ty_dsubst sigma (hfiber T1 B (equiv_fun f) v)) (tm_dsubst sigma (glue_to_fiber c f u))
     (eval m (glue_to_fiber a g U) rho delta sigma).
 Proof.
-Proof.
   intros HP HPc Hs1 Hs2 Rr GL Hu Hv Ev Hps.
   pose proof (glued_ty_dsubst sigma _ _ _ _ _ _ GL) as Gs; cbn [ty_dsubst] in Gs.
   pose proof (glued_ty_line_wf _ _ _ _ _ _ Gs) as HG.
@@ -136,7 +135,6 @@ Lemma glued_equiv_contr_eval sB Delta T B f v F V rho delta :
   (forall m, glued sB Delta B v (eval m V rho delta)) ->
   forall m, glued (shape_of (contractible (hfiber T B (equiv_fun f) v))) Delta
     (contractible (hfiber T B (equiv_fun f) v)) (app (snd f) v) (eval m (app (snd F) V) rho delta).
-Proof.
 Proof.
   intros Rr HsB Gf Gv m.
   pose proof (glued_typed _ _ _ _ _ (Gf 0)) as Hf.
