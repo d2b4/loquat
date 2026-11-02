@@ -80,14 +80,6 @@ the work it names lands or its question is answered. Not here:
   - Bean (Kellison, Zielinski, Bindel and Hsu, PACMPL 9(PLDI), 2025), a
     graded type system for backward error with no mechanized soundness
     proof found: a candidate row beside NumFuzz, after the license gate.
-- 2026-10-20: the review of D3 found that D3's generic interface
-  (`MLTTUniverses/GenericTypingProperties.v`, `GenericTypingBundle.v`,
-  `GenericConsequences.v`, `GenericDeterminism.v` and
-  `GenericDerived.v`), and D5's copy of it, restates what D2 now takes
-  from `LibLogRel`. Left: part (r5), D3's and D5's
-  `GenericConsequences.v` and `GenericDerived.v` reduced to what the
-  library lacks, in parts (r5a) to (r5e): plan in
-  [`../plans/d3-d5-generic-interface.md`](../plans/d3-d5-generic-interface.md).
 - 2026-10-20: the review of D4 found that D5's `Axioms.v`,
   `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
   `AxiomsTyping.v` and `Weakening.v` with only their headers, imports
@@ -96,13 +88,11 @@ the work it names lands or its question is answered. Not here:
   prefixed `d5_` rather than `d4_`. A shared copy, in
   `LibLogRel` generic over the terms, needs term formers for levelled
   universes and codes, which `LibLogRel/TermFormers.v` lacks, laws
-  for renaming and substitution through each former, and, for the
-  typing half, D3's and D5's generic interfaces split into the
-  library's classes (the line above on D3's interface). It takes
+  for renaming and substitution through each former. It takes
   several batches and ranks below the startable cells, so the review
   records it here rather than as a coherence defect.
-- 2026-10-20: the review of D5 found that, beside its generic
-  interface and its axiom files (the lines above),
+- 2026-10-20: the review of D5 found that, beside its axiom files
+  (the line above),
   `MLTTTarget/TypingProperties/WeakeningCases.v`,
   `WeakeningCasesUniv.v`, `DeclarativeBoundaries.v`,
   `Syntax/Weakening.v` and `Syntax/WeakeningSimpl.v` are D3's but for

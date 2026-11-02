@@ -10,6 +10,13 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-02, in D4's and D5's `AxiomsTyping.v`. `apply (ty_var0 (A
+  := U l))`, once `ty_var0` is `LibLogRel.SigIdGenericDerived`'s, whose
+  conclusion `[Γ ,, A |- Rel 0 : A⟨↑⟩]` names the variable and the
+  judgment through instance resolution, fails on a goal `[Γ ,, U l |-
+  tRel 0 : U ?l]` left by `eapply wft_el`: "Unable to unify ?Typing0 …
+  (U l)⟨↑⟩ (?Rel 0)". `refine (ty_var0 (A := U l) _)` resolves the
+  instances first and succeeds.
 - 2026-11-02, in D3's and D5's `LogicalRelation/NeutralParam.v`.
   `apply convtm_eta`, a field of a `LibLogRel` class whose conclusion
   names Π through instance resolution, fails on a goal whose type is

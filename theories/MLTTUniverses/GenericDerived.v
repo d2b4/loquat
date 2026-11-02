@@ -1,5 +1,8 @@
 (** Derived rules of the generic typing interface of D3: simple
-    arrows, the identity function and composition.
+    arrows, the identity function and composition. The rules that
+    compute no renaming or substitution through a term former are
+    generic over the terms and come from LibLogRel.SigIdGenericDerived,
+    which this file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -9,7 +12,8 @@
     Dependencies: MLTTUniverses.GenericTyping,
     MLTTUniverses.GenericTypingProperties,
     MLTTUniverses.GenericTypingBundle, MLTTUniverses.GenericConsequences,
-    MLTTUniverses.Syntax.All, MLTTUniverses.GenericTypingRenToWk, Stdlib.
+    MLTTUniverses.Syntax.All, MLTTUniverses.GenericTypingRenToWk,
+    LibLogRel.SigIdGenericDerived, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -19,6 +23,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties GenericTypingBundle
   GenericTypingRenToWk
   GenericConsequences.
+From Loquat.LibLogRel Require Export SigIdGenericDerived.
 
 Section GenericConsequences.
   Context `{ta : tag}
@@ -54,79 +59,6 @@ Section GenericConsequences.
 
   (** *** Derived typing, reduction and conversion judgements *)
 
-  Lemma ty_var0 {Γ A} :
-    [Γ |- A] ->
-    [Γ ,, A |- tRel 0 : A⟨↑⟩].
-  Proof.
-    intros; refine (ty_var _ (in_here _ _)); gen_typing.
-  Qed.
-
-  Lemma wft_simple_arr {Γ A B} :
-    [Γ |- A] ->
-    [Γ |- B] ->
-    [Γ |- arr A B].
-  Proof.
-    intros. eapply wft_prod; renToWk; tea.
-    eapply wft_wk; gen_typing.
-  Qed.
-
-  Lemma convty_simple_arr {Γ A A' B B'} :
-    [Γ |- A] ->
-    [Γ |- A ≅ A'] ->
-    [Γ |- B ≅ B'] ->
-    [Γ |- arr A B ≅ arr A' B'].
-  Proof.
-    intros; eapply convty_prod; tea.
-    renToWk; eapply convty_wk; gen_typing.
-  Qed.
-
-  Lemma ty_simple_app {Γ A B f a} :
-    [Γ |- A] ->
-    [Γ |- B] ->
-    [Γ |- f : arr A B] ->
-    [Γ |- a : A] ->
-    [Γ |- tApp f a : B].
-  Proof.
-    intros. replace B with B⟨shift⟩[a..] by now asimpl.
-    eapply ty_app; tea.
-  Qed.
-
-  Lemma convneu_simple_app {Γ f g t u A B} :
-      [ Γ |- f ~ g : arr A B ] ->
-      [ Γ |- t ≅ u : A ] ->
-      [ Γ |- tApp f t ~ tApp g u : B ].
-  Proof.
-    intros.
-    replace B with B⟨↑⟩[t..] by now asimpl.
-    now eapply convneu_app.
-  Qed.
-
-  #[local]
-  Hint Resolve ty_simple_app : gen_typing.
-
-  Lemma ty_id {Γ A B C} :
-    [Γ |- A] ->
-    [Γ |- A ≅ B] ->
-    [Γ |- A ≅ C] ->
-    [Γ |- idterm A : arr B C].
-  Proof.
-    intros.
-    eapply ty_conv.
-    2: eapply convty_simple_arr; cycle 1; tea.
-    eapply ty_lam; tea.
-    now eapply ty_var0.
-  Qed.
-
-  Lemma ty_id' {Γ A} :
-    [Γ |- A] ->
-    [Γ |- idterm A : arr A A].
-  Proof.
-    intros.
-    (* eapply ty_conv. *)
-    (* 2: eapply convty_simple_arr; cycle 1; tea. *)
-    eapply ty_lam; tea.
-    now eapply ty_var0.
-  Qed.
 
   Lemma redtm_id_beta {Γ a A} :
     [Γ |- A] ->
@@ -206,11 +138,6 @@ Section GenericConsequences.
       + replace (arr _ _) with (arr A B)⟨r⟩ by (unfold r; now bsimpl).
         now eapply ty_wk.
       + unfold r; rewrite wk1_ren_on; now refine (ty_var _ (in_here _ _)).
-  Qed.
-
-  Lemma wft_wk1 {Γ A B} : [Γ |- A] -> [Γ |- B] -> [Γ ,, A |- B⟨↑⟩].
-  Proof.
-    intros; renToWk; eapply wft_wk; gen_typing.
   Qed.
 
   Lemma redtm_comp_beta {Γ A B C f g a} :

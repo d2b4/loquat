@@ -1,7 +1,9 @@
 (** First consequences of the generic typing interface of D3:
     well-typed reduction. Conversion up to equality of indices is
     generic over the terms and comes from LibLogRel.GenericProperties,
-    which this file re-exports, the first lemmas on well-formed
+    and the lemmas on well-typed reduction, but for redtywf_el and
+    redtmwf_appwk, from LibLogRel.SigIdGenericConsequences; this file
+    re-exports both. The first lemmas on well-formed
     reduction of types (tyr_wf_l, redty_red, redtywf_red, redtywf_refl
     and redtywf_trans) from LibLogRel.RedTypeProperties, and those on
     well-formed reduction of terms (tmr_wf_l, redtm_red, redtmwf_red,
@@ -14,7 +16,8 @@
     decodings, is written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties, MLTTUniverses.GenericTyping,
+    Dependencies: LibLogRel.GenericProperties,
+    LibLogRel.SigIdGenericConsequences, MLTTUniverses.GenericTyping,
     MLTTUniverses.GenericTypingProperties,
     MLTTUniverses.GenericTypingBundle, MLTTUniverses.Syntax.All, Stdlib.
 
@@ -24,7 +27,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties GenericTypingBundle.
-From Loquat.LibLogRel Require Export GenericProperties.
+From Loquat.LibLogRel Require Export GenericProperties SigIdGenericConsequences.
 
 (** ** Easy consequences of the previous properties. *)
 
@@ -63,47 +66,10 @@ Section GenericConsequences.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
 
-  Lemma redtywf_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-      [|- Δ ] -> [Γ |- A :⤳*: B] -> [Δ |- A⟨ρ⟩ :⤳*: B⟨ρ⟩].
-  Proof.
-    intros ? []; constructor; gen_typing.
-  Qed.
-
   Lemma redtywf_el {Γ l a a'} :
       [ Γ |- a :⤳*: a' : U l] -> [Γ |- tEl a :⤳*: tEl a' ].
   Proof.
     intros []; constructor; gen_typing.
-  Qed.
-
-  Definition convty_wfexp {Γ A A' B B'} :
-    [Γ |- A :⤳*: A'] ->
-    [Γ |- B :⤳*: B'] ->
-    [Γ |- A' ≅ B'] ->
-    [Γ |- A ≅ B].
-  Proof.
-    intros; eapply convty_exp; gtyping.
-  Qed.
-
-  Definition convtm_wfexp {Γ A A' t t' u u'} :
-    [Γ |- A :⤳*: A'] ->
-    [Γ |- t :⤳*: t' : A'] ->
-    [Γ |- u :⤳*: u' : A'] ->
-    [Γ |- t' ≅ u' : A'] ->
-    [Γ |- A' ≅ A'] ->
-    [Γ |- t ≅ u : A].
-  Proof.
-    intros.
-    assert [Γ |- A' ≅ A] by (eapply convty_wfexp; tea; gtyping).
-    eapply convtm_conv; tea.
-    eapply convtm_exp; tea; gtyping.
-  Qed.
-
-  Lemma redtmwf_app {Γ A B f f' t} :
-    [ Γ |- f :⤳*: f' : tProd A B ] ->
-    [ Γ |- t : A ] ->
-    [ Γ |- tApp f t :⤳*: tApp f' t : B[t..] ].
-  Proof.
-    intros [] ?; constructor; gen_typing.
   Qed.
 
   Lemma redtmwf_appwk {Γ Δ A B B' t u a} (ρ : Δ ≤ Γ) :
@@ -117,15 +83,6 @@ Section GenericConsequences.
     eapply redtmwf_app; tea.
     unshelve eapply (redtmwf_wk ρ _ redtu).
     gen_typing.
-  Qed.
-
-  Lemma redtmwf_natElimZero {Γ P hz hs} :
-    [Γ ,, tNat |- P ] ->
-    [Γ |- hz : P[tZero..]] ->
-    [Γ |- hs : elimSuccHypTy P] ->
-    [Γ |- tNatElim P hz hs tZero :⤳*: hz : P[tZero..]].
-  Proof.
-    intros ???; constructor; tea; gen_typing.
   Qed.
 
 End GenericConsequences.

@@ -53,7 +53,10 @@ Section GenericConsequences.
   #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
   #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
-  #[local] Hint Resolve ty_simple_app : gen_typing.
+  (* A lemma that mentions a term former taken by instance resolution
+     is a hint under a pattern. *)
+  #[local] Hint Extern 2 [ _ |- tApp _ _ : _ ] =>
+    simple eapply ty_simple_app : gen_typing.
 
   Lemma convtm_comp_app {Γ A B C f f' g g'} :
     [|- Γ] ->

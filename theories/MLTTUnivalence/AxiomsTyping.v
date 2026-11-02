@@ -115,7 +115,7 @@ Section AxiomsTyping.
     apply wft_prod; tea; apply wft_isContr, wft_sig; tea.
     apply wft_Equiv; eapply wft_el.
     - now apply (ty_var1 (A := U l) (B := U l)).
-    - now apply (ty_var0 (A := U l)).
+    - now refine (ty_var0 (A := U l) _).
   Qed.
 
   Lemma wft_Resize {Γ} l : [|- Γ] -> [Γ |- Resize l].
@@ -123,12 +123,12 @@ Section AxiomsTyping.
     intros HΓ; unfold Resize.
     assert [Γ |- U (S l)] by now apply wft_U.
     assert [Γ ,, U (S l) |- tEl (tRel 0)]
-      by (eapply wft_el; now apply (ty_var0 (A := U (S l)))).
+      by (eapply wft_el; now refine (ty_var0 (A := U (S l)) _)).
     assert [Γ ,, U (S l) |- U l] by (apply wft_U; gen_typing).
     assert [Γ ,, U (S l) ,, U l |- tEl (tRel 1)]
       by (eapply wft_el; now apply (ty_var1 (A := U (S l)) (B := U l))).
     assert [Γ ,, U (S l) ,, U l |- tEl (tRel 0)]
-      by (eapply wft_el; now apply (ty_var0 (A := U l))).
+      by (eapply wft_el; now refine (ty_var0 (A := U l) _)).
     apply wft_prod; tea; apply wft_simple_arr.
     - now apply wft_isProp.
     - apply wft_sig; tea; now apply wft_Equiv.
