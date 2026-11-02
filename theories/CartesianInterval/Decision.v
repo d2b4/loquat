@@ -32,6 +32,16 @@ Fixpoint choices (Ds : list (list eqn)) : list (list eqn) :=
   | D :: Ds => flat_map (fun e => map (cons e) (choices Ds)) D
   end.
 
+(** A property decided on each element of a list is decided on all. *)
+Definition Forall_in_dec {X} (P : X -> Prop) (l : list X) :
+  (forall x, In x l -> {P x} + {~ P x}) -> {Forall P l} + {~ Forall P l}.
+Proof.
+  induction l as [| x l IH]; intros d; [left; constructor |].
+  destruct (d x (or_introl eq_refl)) as [Hx | Hx]; [| right; intros H; inversion H; contradiction].
+  destruct (IH (fun y Hy => d y (or_intror Hy))) as [Hl | Hl]; [left; now constructor |].
+  right; intros H; inversion H; contradiction.
+Defined. (* computes: a decider, run by reduction *)
+
 (** One conjunction entails [a] when it is inconsistent, or when its
     unifier makes an equation of [a]'s normal form trivial. *)
 Definition branch_ok (a : cof) (C : list eqn) : bool :=

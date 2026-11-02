@@ -80,16 +80,6 @@ Proof.
   exact (dec _ _ _ (wf_ty_inst _ _ _ _ HA (proj1 Hf)) (wf_ty_inst _ _ _ _ HB (proj1 Hf))).
 Defined. (* computes: a decider, run by reduction *)
 
-(** A property decided on each element of a list is decided on all. *)
-Definition Forall_in_dec {X} (P : X -> Prop) (l : list X) :
-  (forall x, In x l -> {P x} + {~ P x}) -> {Forall P l} + {~ Forall P l}.
-Proof.
-  induction l as [| x l IH]; intros d; [left; constructor |].
-  destruct (d x (or_introl eq_refl)) as [Hx | Hx]; [| right; intros H; inversion H; contradiction].
-  destruct (IH (fun y Hy => d y (or_intror Hy))) as [Hl | Hl]; [left; now constructor |].
-  right; intros H; inversion H; contradiction.
-Defined. (* computes: a decider, run by reduction *)
-
 (** * Equality of terms *)
 
 Theorem tm_eq_on_faces phi Gamma t u A :
