@@ -78,3 +78,10 @@ batch that lands its last part.
   Using "All"`), the row's definitions given as equations it proves by
   `eq_refl`, and each row taking a lemma as `Definition x := gen x`.
   (s1b) and (s1c) are left.
+- 2026-11-02: (s1b) landed with `LibCubical/DimSubst.v`, the eleven
+  laws of `SyntaxLaws.v` derived from its inductions, by the same
+  technique, generic over C1a's dimension terms too, with C1a's
+  computations and laws of them as arguments, since a library imports no
+  system (`docs/standards/systems-and-layers.md`). (s1c) is left. The
+  parts (s2) to (s4), stated over C1a's cofibrations and entailment, need
+  those generic too, or C1a's interval moved into a library first.

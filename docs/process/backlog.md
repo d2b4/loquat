@@ -150,9 +150,8 @@ the work it names lands or its question is answered. Not here:
   [decisions.md](decisions.md); recommendation: a rule
   `E_cglue_face`).
 - 2026-10-22: a shared cubical library, `LibCubical` (owner request of
-  that date), sized, with part (s1a) landed and (s1b) to (s4) left:
-  plan in
-  [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
+  that date), sized, with parts (s1a) and (s1b) landed and (s1c) to (s4)
+  left: plan in [`../plans/lib-cubical.md`](../plans/lib-cubical.md).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)

@@ -2,8 +2,9 @@
     term variables of C2, C1c's with the cases of Glue:
     extensionality, identity and composition of each, how they commute,
     and their consequences for the single substitution of a dimension
-    term that the typing rules use. The laws of the substitution of
-    terms are in [SubstLaws.v].
+    term that the typing rules use. The consequences are
+    LibCubical.DimSubst's, taken at this row's operations and laws.
+    The laws of the substitution of terms are in [SubstLaws.v].
 
     Source: Written here, following the composition laws of Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
@@ -16,12 +17,13 @@
 
     System: CartesianGlue. Layer: syntax.
     Dependencies: CartesianGlue.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, Stdlib.
+    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 
 From Loquat.CartesianGlue Require Export Syntax.
 From Loquat.CartesianInterval Require Import Stages.
+From Loquat.LibCubical Require DimSubst.
 
 Scheme ty_mut := Induction for ty Sort Prop
   with tm_mut := Induction for tm Sort Prop.
@@ -71,44 +73,6 @@ Qed.
 Definition ty_dsubst_comp A := proj1 dsubst_comp_all A.
 Definition tm_dsubst_comp t := proj2 dsubst_comp_all t.
 
-(** Substitution under a binder commutes with weakening. *)
-Lemma ty_dsubst_up_shift sigma A :
-  ty_dsubst (dup sigma) (ty_dshift A) = ty_dshift (ty_dsubst sigma A).
-Proof. unfold ty_dshift; rewrite !ty_dsubst_comp; now apply ty_dsubst_ext. Qed.
-
-Lemma tm_dsubst_up_shift sigma t :
-  tm_dsubst (dup sigma) (tm_dshift t) = tm_dshift (tm_dsubst sigma t).
-Proof. unfold tm_dshift; rewrite !tm_dsubst_comp; now apply tm_dsubst_ext. Qed.
-
-Lemma ty_dsubst_dsubst1 sigma r A :
-  ty_dsubst sigma (ty_dsubst1 r A)
-  = ty_dsubst1 (dsubst sigma r) (ty_dsubst (dup sigma) A).
-Proof.
-  unfold ty_dsubst1; rewrite !ty_dsubst_comp; apply ty_dsubst_ext.
-  apply dscons_comp.
-Qed.
-
-Lemma tm_dsubst_dsubst1 sigma r t :
-  tm_dsubst sigma (tm_dsubst1 r t)
-  = tm_dsubst1 (dsubst sigma r) (tm_dsubst (dup sigma) t).
-Proof.
-  unfold tm_dsubst1; rewrite !tm_dsubst_comp; apply tm_dsubst_ext.
-  apply dscons_comp.
-Qed.
-
-(** Single substitution cancels weakening. *)
-Lemma ty_dsubst1_shift r A : ty_dsubst1 r (ty_dshift A) = A.
-Proof.
-  unfold ty_dsubst1, ty_dshift; rewrite ty_dsubst_comp.
-  rewrite (ty_dsubst_ext _ _ dvar); [apply ty_dsubst_id | reflexivity].
-Qed.
-
-Lemma tm_dsubst1_shift r t : tm_dsubst1 r (tm_dshift t) = t.
-Proof.
-  unfold tm_dsubst1, tm_dshift; rewrite tm_dsubst_comp.
-  rewrite (tm_dsubst_ext _ _ dvar); [apply tm_dsubst_id | reflexivity].
-Qed.
-
 (** * Renaming of term variables *)
 
 Lemma ren_ext_all :
@@ -141,24 +105,29 @@ Proof. apply ty_tm_mut; intros; simpl; f_equal; auto. Qed.
 Definition ty_dsubst_ren A := proj1 dsubst_ren_all A.
 Definition tm_dsubst_ren t := proj2 dsubst_ren_all t.
 
-(** Renaming commutes with weakening by a dimension and with single
-    substitution of one. *)
-Lemma ty_ren_dsubst1 xi r A :
-  ty_ren xi (ty_dsubst1 r A) = ty_dsubst1 r (ty_ren xi A).
-Proof. symmetry; apply ty_dsubst_ren. Qed.
+(** * Laws derived from those above
 
-Lemma tm_ren_dsubst1 xi r t :
-  tm_ren xi (tm_dsubst1 r t) = tm_dsubst1 r (tm_ren xi t).
-Proof. symmetry; apply tm_dsubst_ren. Qed.
+    They are LibCubical.DimSubst's, taken at C1a's and this row's
+    operations and laws: [gen x] applies the library's [x] to them, so that each law
+    below has this row's statement. *)
 
-Lemma ty_ren_dshift xi A : ty_ren xi (ty_dshift A) = ty_dshift (ty_ren xi A).
-Proof. symmetry; apply ty_dsubst_ren. Qed.
+Local Notation gen x := (x dim dvar dsubst dscons dshift dup dcomp
+  ty tm ty_ren tm_ren ty_dsubst tm_dsubst ty_dshift tm_dshift ty_dsubst1
+  tm_dsubst1
+  (fun _ _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) dscons_comp
+  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl)
+  (fun _ _ => eq_refl)
+  ty_dsubst_ext tm_dsubst_ext ty_dsubst_id tm_dsubst_id ty_dsubst_comp
+  tm_dsubst_comp tm_ren_comp ty_dsubst_ren tm_dsubst_ren).
 
-Lemma tm_ren_dshift xi t : tm_ren xi (tm_dshift t) = tm_dshift (tm_ren xi t).
-Proof. symmetry; apply tm_dsubst_ren. Qed.
-
-(** Two renamings and substitutions of dimensions, one after the other. *)
-Lemma inst_inst xi' zeta'' xi zeta' (t : tm) :
-  tm_ren xi' (tm_dsubst zeta'' (tm_ren xi (tm_dsubst zeta' t)))
-  = tm_ren (fun n => xi' (xi n)) (tm_dsubst (dcomp zeta'' zeta') t).
-Proof. rewrite tm_dsubst_ren, tm_ren_comp, tm_dsubst_comp; reflexivity. Qed.
+Definition ty_dsubst_up_shift := gen DimSubst.ty_dsubst_up_shift.
+Definition tm_dsubst_up_shift := gen DimSubst.tm_dsubst_up_shift.
+Definition ty_dsubst_dsubst1 := gen DimSubst.ty_dsubst_dsubst1.
+Definition tm_dsubst_dsubst1 := gen DimSubst.tm_dsubst_dsubst1.
+Definition ty_dsubst1_shift := gen DimSubst.ty_dsubst1_shift.
+Definition tm_dsubst1_shift := gen DimSubst.tm_dsubst1_shift.
+Definition ty_ren_dsubst1 := gen DimSubst.ty_ren_dsubst1.
+Definition tm_ren_dsubst1 := gen DimSubst.tm_ren_dsubst1.
+Definition ty_ren_dshift := gen DimSubst.ty_ren_dshift.
+Definition tm_ren_dshift := gen DimSubst.tm_ren_dshift.
+Definition inst_inst := gen DimSubst.inst_inst.
