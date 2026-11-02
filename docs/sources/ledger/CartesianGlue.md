@@ -43,7 +43,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); C1c's `Reflection.v` |
 | `CartesianGlue/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `ReflectionTypes.v` |
 | `CartesianGlue/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Functionality.v` |
-| `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1c's `OpenSubst.v` |
+| `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1c's `OpenSubst.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
 | `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |

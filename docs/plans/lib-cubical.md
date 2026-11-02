@@ -189,3 +189,23 @@ batch that lands its last part.
   keeps `entails_all_shift`, a law of C1a's entailment that its gluing
   files use, which the library takes as a hypothesis. (s3d2) and (s4)
   are left.
+- 2026-11-02: (s3d2) left in the rows: its proofs compute through each
+  row's term formers, so the library would take each computation as a
+  hypothesis and add more lines than it removes (decision of that date
+  in [decisions.md](../process/decisions.md)). (s4) split by file, in
+  the order of their imports, each over C1c, or C2, to C3: (s4a)
+  `OpenSubst.v`, then `OpenInstances.v`, `OpenIntro.v`,
+  `OpenTypeEq.v`, `OpenTypeEqGlue.v`, `OpenGlueRules.v`,
+  `OpenKanPath.v`, `OpenKanSigma.v`, `OpenKanPi.v`, `OpenTerms.v`,
+  `OpenTermsPiSigma.v`, `OpenTermsGlue.v`, `OpenFiber.v` and
+  `OpenWeakGlue.v`, the files that the `identical` exceptions of
+  `scripts/duplicate-exceptions.txt` name. (s4a) landed with
+  `LibCubical/OpenSubst.v`, by the same technique, its section over
+  C1a's instances and the row's judgments and computability, with the
+  row's `osub`, `subst_ok`, `dlift`, `up` and `scons` given by their
+  equations, and its `in_ctx` by `in_here` and its induction principle,
+  from which the library proves the inversion the rows took by
+  `inversion`. C1c keeps its judgments at an instance, which C2 and C3
+  state in `Restriction.v`, and C1b's `OpenSubst.v`, whose substitutions
+  extend under the motive of `if` only, is left. The rest of (s4) is
+  left.

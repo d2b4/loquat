@@ -59,7 +59,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenConversion.v` | written | C2's `OpenConversion.v`; Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13) |
 | `CartesianCircle/Reflection.v` | written | C2's `Reflection.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/ReflectionTypes.v` | written | C2's `ReflectionTypes.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
-| `CartesianCircle/OpenSubst.v` | written | C2's `OpenSubst.v`; Huber, arXiv 1607.04156v2, §4 (pp. 16–17) |
+| `CartesianCircle/OpenSubst.v` | written | C2's `OpenSubst.v`; Huber, arXiv 1607.04156v2, §4 (pp. 16–17); the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/NormalSystems.v` | written | C2's `NormalSystems.v`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/ComPiSigmaSteps.v` | written | C2's `ComPiSigmaSteps.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
 | `CartesianCircle/OpenKan.v` | written | C2's `OpenKan.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Appendix C, Fig. 12 (p. 22) |

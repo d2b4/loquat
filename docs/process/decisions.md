@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-02: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on part (s3d2) of the shared cubical library
+  ([lib-cubical.md](../plans/lib-cubical.md)), C2's to C4's
+  `ComGlueLaws.v`: eighteen laws of the three substitutions through the
+  definitions of `ComGlue.v` and `Equivalences.v`, each proved by
+  unfolding, computing through the row's term formers (`cbn [tm_dsubst
+  ...]`) and rewriting with the row's laws. Options: (a) share them by
+  the parts' technique, with each row's computation of each
+  substitution through each term former it meets (Σ, Π and path types,
+  variables, application, pairs, projections, path abstraction and
+  application, `glue`, `unglue`, `tsplit`, `com`, and C1a's through
+  `cor`, `ceq` and `call`) as a hypothesis proved by `eq_refl`: about
+  110 hypotheses in three sections, so that each row keeps its
+  eighteen statements and passes about 40 lines of arguments for about
+  70 lines of proofs, while the library gains about 400 lines; (b)
+  leave the file in the rows, as the sizing of 2026-10-22 left the
+  inductions over each row's syntax, whose proofs also run over each
+  row's constructors, and go on to (s4). Chosen: (b), since (a) adds
+  more lines than it removes. Reversing costs one batch that writes
+  the library file, and nothing builds on the choice. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-02: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the next work once part (r5) of D3's and D5's generic
   interface had landed, with no cell startable, no review due and no
   defect or experiment open. Options: (a) part (s1) of the shared

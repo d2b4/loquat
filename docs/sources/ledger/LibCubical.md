@@ -31,3 +31,4 @@ No code is adapted.
 | `LibCubical/GlueTyping.v` | written | The typing of the function of an equivalence and of Glue on an equivalent cofibration, of C2's to C4's `GlueTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `LibCubical/WeakGlueTyping.v` | written | The typing of weak glue, of C2's to C4's `WeakGlueTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.11 (p. 448) |
 | `LibCubical/ComGlueTyping.v` | written | The typing of the right side of the Kan equation of Glue types, of C2's to C4's `ComGlueTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449) |
+| `LibCubical/OpenSubst.v` | written | The computable substitutions of C1c's to C3's `OpenSubst.v`, moved from them on 2026-11-02; Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17) |
