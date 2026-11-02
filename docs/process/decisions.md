@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c), the Kan
+  predicate at every valid line ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part per C3 (d3f4c) file, with the universes inside the
+  last; or the universes as a part of their own before the last.
+  Chosen five parts: (n3d8g7c1) a valid Glue line by its cases and two
+  valid Glue lines off their cofibrations (C3's `NbeKanLineGlue.v`,
+  `NbeKanLineGlueOff.v`); (n3d8g7c2) constant lines
+  (`NbeKanLineConst.v`); (n3d8g7c3) the predicate at a valid Glue line
+  (`NbeKanLineGlueAll.v`); (n3d8g7c4) the universes, with the predicate
+  at the lines of the level below as a hypothesis; (n3d8g7c5) the
+  predicate at every valid line (`NbeKanLineAll.v`), by induction on
+  the level and the size. Why: the first three restate C3's files with
+  C4's levels and decodings; the universes are new to C4 and large, and
+  stated against a hypothesis they leave the last part an assembly.
+  In (n3d8g7c1), `ckan_line_glue_cases` takes the right side's head
+  that is a decoding by two hypotheses of its own, beside C3's at two
+  Glue types, so C3's later proofs carry over. Reversing it costs
+  re-planning parts not started; it stops being cheap once (n3d8g7c4)
+  lands. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7b) and the clauses
   of its validity of a pair (`ckv`) at the universes and at `TEl`
   ([c4-norm.md](../plans/c4-norm.md)). Split: three parts after C3's
