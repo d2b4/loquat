@@ -26,17 +26,19 @@ equivalences read back to one normal form at `equiv T B`.
 
 Parts left, each leaving `make verify` green; a part may be re-split
 when it is built. Part (l1), on which they build, makes `cteq` ask the
-agreement (`NbePer.v`'s `ceqv`), and part (l2) reads Glue types so
+agreement (`NbePer.v`'s `ceqv`), part (l2) reads Glue types so
 (`Evaluation.v`'s `readback_ty`), equal type closures reading back
-alike.
+alike, and part (l3) relates types to (a′)'s normal types (`NfOf.v`'s
+`nt_glue`, its `T` a chain at the faces, `nftysys_of`), closed under
+renaming and conversion of the context, inverted, and unique
+(`NfOfUnique.v`, by `SysFaces.v`'s `ty_eq_faces`), the half of (l5) on
+types taken with it (decisions.md, 2026-11-01).
 
-- (l3) (a′)'s normal types in C2's `NfOf.v`: a type related to a normal
-  type whose Glue types keep their parts at the faces, typed and
-  closed under renaming, as C2-Plain's `NfOf.v` and `NfOfRen.v`.
 - (l4) soundness of type readback and of neutral `if`s whose motives
   have Glue types: C2's gluing (`Gluing*.v`) without plainness.
-- (l5) uniqueness of (a′)'s normal forms of terms and types without
-  plainness (`NfOfUnique.v`), as C2-Plain's (r1) to (r3).
+- (l5) uniqueness of (a′)'s normal forms of terms without plainness,
+  whose `if` motives have Glue types (`NfOfUnique.v`), as C2-Plain's
+  (r1) to (r3).
 - (l6) the decision of equality of terms and of types without
   plainness, types by their normal forms (`Decision.v`,
   `TypeDecision.v`), the checker's domains and the certificate

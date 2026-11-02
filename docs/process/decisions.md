@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-01: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of [c2-plainness.md](../plans/c2-plainness.md)
+  at part (l3). Adding (a′)'s normal Glue types to C2's `nfty_of` adds
+  a constructor to relations that NfOfRen.v, NfOfCtx.v and NfOfUnique.v
+  prove things of by one mutual induction, so each needs its case in
+  the same batch for `make verify` to stay green. Options: (a) (l3)
+  takes the uniqueness of normal types, the half of (l5) on types,
+  with `ty_eq_faces`; (b) a second relation of normal types beside
+  `nfty_of`, merged later. Chosen: (a), one relation and no merge; (l5)
+  keeps the uniqueness of terms whose `if` motives have Glue types.
+  Reversing costs only the order of parts. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-01: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C2's completeness model relates the equivalences of
   two Glue closures for (a′)'s readback of Glue types, part (l1) of
   [c2-plainness.md](../plans/c2-plainness.md). `cteq` relates them now
