@@ -72,7 +72,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11 and 2.13 (pp. 435–451); C1c's `Presupposition.v`, with the body of a path abstraction carried with an equality of its type to a path type, inverted by `PathInversion.v` |
 | `CartesianGlue/OpenInstances.v` | written | C1c's `OpenInstances.v`, unchanged; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTypeEq.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28); C1c's `OpenFundamental.v`, its cases of Π and Σ types; the proofs of its lemmas are `LibCubical/OpenTypeEq.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenTypeEqGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), Remark 4.2 (5) (p. 17); `OpenTypeEq.v` |
+| `CartesianGlue/OpenTypeEqGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), Remark 4.2 (5) (p. 17); `OpenTypeEq.v`; the proofs of its lemmas are `LibCubical/OpenTypeEqPath.v`'s and `LibCubical/OpenTypeEqGlue.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTerms.v` | written | C1c's `OpenFundamental.v`, its cases of variables, booleans, conversion and systems; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17) |
 | `CartesianGlue/OpenTermsPiSigma.v` | written | C1c's `OpenFundamental.v`, its cases of the rules of Π, Σ, paths and `com`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v` |
 | `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v` |

@@ -239,3 +239,14 @@ batch that lands its last part.
   head with the row's `osub_scons`, so the library takes no induction
   on the row's membership of contexts. Each row keeps its example.
   `OpenTypeEqGlue.v` and the files after it are left.
+- 2026-11-02: (s4e) landed with `LibCubical/OpenTypeEqPath.v` and
+  `LibCubical/OpenTypeEqGlue.v`, split by subject from the rows'
+  `OpenTypeEqGlue.v`, by the technique of (s4a), over C2 and C3, their
+  sections over C1a's dimensions, cofibrations, entailment and
+  instances and the row's judgments and computability, with C1a's
+  computations of `dscons` and of `dsubst` at the endpoints, the row's
+  `osub`, `ofund_ty` and `ofund_tm`, and its computations of
+  substitution through path and Glue types, given by their equations,
+  and the head of a satisfied context by `sat`'s definition; each row
+  takes them by two notations, `gen_path` and `gen_glue`. Each row keeps its `ofund_tm`, which
+  later files use. `OpenGlueRules.v` and the files after it are left.
