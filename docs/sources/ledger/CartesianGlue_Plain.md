@@ -97,3 +97,4 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Reduction.v` | written | C2's `Reduction.v`, for the fragment; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–3; Glue, p. 3) |
 | `CartesianGlue_Plain/SubjectReduction.v` | written | C2's `SubjectReduction.v`, for the fragment; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianGlue_Plain/Consistency.v` | written | C2's `Consistency.v`; for canonicity, Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §1 (p. 1) |
+| `CartesianGlue_Plain/FaceNormalization.v` | written | C2's `NormalTrees.v`, its faces without the trees; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
