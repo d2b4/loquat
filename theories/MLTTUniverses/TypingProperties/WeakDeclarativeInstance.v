@@ -122,7 +122,17 @@ Module WeakDeclarativeTypingProperties.
     all: now eapply RedConvTeC.
   Qed.
 
-  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTermLevelDeclProperties : ConvTermLevelProperties (ta := de) := {}.
+  Proof.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now econstructor.
+  - now econstructor.
+  - now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTermDeclProperties : ConvTermProperties de := {}.
   Proof.
   - intros * ? H; apply H.
   - intros.
@@ -136,12 +146,6 @@ Module WeakDeclarativeTypingProperties.
     eapply TermTrans; [|now constructor].
     eapply TermTrans; [eapply TermSym; now constructor|].
     constructor; tea; now apply TypeRefl.
-  - now econstructor.
-  - now do 2 econstructor.
-  - now do 2 econstructor.
-  - now do 2 econstructor.
-  - now econstructor.
-  - now econstructor.
   - now econstructor.
   Qed.
 

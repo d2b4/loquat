@@ -168,26 +168,6 @@ Module AlgorithmicConvTmProperties.
       + econstructor.
         1-3: reflexivity.
         now econstructor.
-    - intros_bn.
-      + now constructor.
-      + constructor ; tea.
-        eapply stability ; tea.
-        econstructor.
-        1: now apply ctx_refl.
-        eapply algo_conv_sound in bun_conv_tm0 ; tea.
-        symmetry.
-        now constructor.
-      + now do 2 econstructor.
-    - intros_bn.
-      + now constructor.
-      + constructor ; tea.
-        eapply stability ; tea.
-        econstructor.
-        1: now apply ctx_refl.
-        eapply algo_conv_sound in bun_conv_tm0 ; tea.
-        symmetry.
-        now constructor.
-      + now do 2 econstructor.
     - intros * [] [] [] ? [] ? []; constructor; tea.
       + boundary.
       + eauto using inf_conv_decl.
@@ -200,9 +180,6 @@ Module AlgorithmicConvTmProperties.
           match goal with H : [_ |-[bn] ?f ~ ?f : _] |- whne ?f =>
             now destruct H as [?????%algo_conv_wh] end.
         eassumption.
-    - intros_bn.
-      1-3: gen_typing.
-      now do 2 econstructor.
     - intros_bn.
       1-3: gen_typing.
       now do 2 econstructor.
@@ -220,16 +197,6 @@ Module AlgorithmicConvTmProperties.
           match goal with H : isWfPair _ _ _ ?f |- isPair ?f => destruct H end; constructor;
           match goal with H : [_ |-[bn] ?f ~ ?f : _] |- whne ?f =>
             now destruct H as [?????%algo_conv_wh] end.
-    - intros_bn.
-      1-3: gen_typing.
-      now do 2 econstructor.
-    - intros * convA.
-      assert [Γ |-[de] A ≅ A'] by (econstructor; now pose proof convA as ?%bn_conv_sound).
-      revert convA; intros_bn.
-      + now econstructor.
-      + econstructor; tea; now econstructor.
-      + econstructor; try reflexivity.
-        now econstructor.
     - intros * convA convx.
       pose proof convA as ?%bn_conv_sound.
       pose proof convx as ?%bn_conv_sound.
@@ -239,6 +206,45 @@ Module AlgorithmicConvTmProperties.
       + econstructor.
         1: econstructor; tea; now econstructor.
         symmetry; econstructor; tea.
+      + econstructor; try reflexivity.
+        now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTermUnivAlgProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTermUnivProperties bn := {}.
+  Proof.
+    - intros_bn.
+      + now constructor.
+      + constructor ; tea.
+        eapply stability ; tea.
+        econstructor.
+        1: now apply ctx_refl.
+        eapply algo_conv_sound in bun_conv_tm0 ; tea.
+        symmetry.
+        now constructor.
+      + now do 2 econstructor.
+    - intros_bn.
+      + now constructor.
+      + constructor ; tea.
+        eapply stability ; tea.
+        econstructor.
+        1: now apply ctx_refl.
+        eapply algo_conv_sound in bun_conv_tm0 ; tea.
+        symmetry.
+        now constructor.
+      + now do 2 econstructor.
+    - intros_bn.
+      1-3: gen_typing.
+      now do 2 econstructor.
+    - intros_bn.
+      1-3: gen_typing.
+      now do 2 econstructor.
+    - intros * convA.
+      assert [Γ |-[de] A ≅ A'] by (econstructor; now pose proof convA as ?%bn_conv_sound).
+      revert convA; intros_bn.
+      + now econstructor.
+      + econstructor; tea; now econstructor.
       + econstructor; try reflexivity.
         now econstructor.
   Qed.

@@ -150,7 +150,36 @@ Module IntermediateConvProperties.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
   Qed.
 
-  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
+    - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * ha [wa da] [wb db]; split.
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
+        constructor; split; now constructor.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+    - intros * ha [wa da] [wb db]; split.
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
+        constructor; split; now constructor.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+    - intros * [wa da] [wx dx] [wy dy]; split.
+      + destruct wa as [[ha ha']], wx as [[hx hx']], wy as [[hy hy']].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        pose proof (c := TypeElCong ca).
+        constructor; split; constructor; tea; now eapply wfTermConv.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * hP [w T d c]; split; [exact w|].
@@ -178,30 +207,6 @@ Module IntermediateConvProperties.
         eapply wfTermConv; [apply wfTermRefl; [exact hA'|now eapply wfTermConv]|].
         apply TypeSym, TypeIdCong; tea.
       + econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
-        constructor; split; now constructor.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
-        constructor; split; now constructor.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * [wa da] [wx dx] [wy dy]; split.
-      + destruct wa as [[ha ha']], wx as [[hx hx']], wy as [[hy hy']].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        pose proof (c := TypeElCong ca).
-        constructor; split; constructor; tea; now eapply wfTermConv.
-      + econstructor; [constructor|constructor|constructor|now constructor].
   Qed.
 
 End IntermediateConvProperties.

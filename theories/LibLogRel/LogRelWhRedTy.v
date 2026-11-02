@@ -79,7 +79,8 @@ Section WhRedTy.
     `{!ConvTypeBaseProperties (term := term) (ta := ta)}
     `{!ConvTypeUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
-    `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}.
+    `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
+    `{!ConvTermUnivProperties (term := term) (U := U) (ta := ta)}.
 
   (** *** The universe *)
 

@@ -50,6 +50,7 @@ Module DeclarativeTypingProperties.
   #[export] Existing Instance ConvTypeBaseDeclProperties.
   #[export] Existing Instance ConvTypeUnivDeclProperties.
   #[export] Existing Instance ConvTypeDeclProperties.
+  #[export] Existing Instance ConvTermUnivDeclProperties.
   #[export] Existing Instance RedTermDeclProperties.
   #[export] Existing Instance RedTypeDeclProperties.
 
@@ -76,23 +77,16 @@ Module DeclarativeTypingProperties.
   - intros.
     now apply conv_neu_sound.
   - intros.
-    now econstructor.
-  - intros.
-    now econstructor.
-  - intros.
     eapply TermTrans; [|now eapply TermFunEta].
     eapply TermTrans; [now eapply TermSym, TermFunEta|].
     constructor; tea.
     all: now econstructor.
-  - now do 2 econstructor.
   - now do 2 econstructor.
   - now econstructor.
   - intros.
     eapply TermTrans; [|now constructor].
     eapply TermTrans; [eapply TermSym; now constructor|].
     constructor; tea; now apply TypeRefl.
-  - now do 2 econstructor.
-  - now econstructor.
   - now econstructor.
   Qed.
 

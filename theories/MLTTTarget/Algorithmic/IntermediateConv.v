@@ -165,34 +165,9 @@ Module IntermediateConvProperties.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
   Qed.
 
-  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties (ta := ai) := {}.
   Proof.
     all: unfold_ai.
-    - intros * hP [w T d c]; split; [exact w|].
-      econstructor; [constructor|constructor|constructor|].
-      econstructor; [exact d|exact hP].
-    - intros * hA hB hf wf hg wg [_ d]; split.
-      1: destruct hf as [hf], hg as [hg]; now constructor.
-      econstructor; [constructor|constructor|constructor|].
-      constructor; [exact (isWfFun_whnf_int wf)|exact (isWfFun_whnf_int wg)|exact d].
-    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * [w d]; split.
-      + destruct w as [[hn hn']]; constructor; split; now constructor.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * hA hB hp wp hq wq [_ d1] [_ d2]; split.
-      1: destruct hp as [hp], hq as [hq]; now constructor.
-      econstructor; [constructor|constructor|constructor|].
-      constructor; [exact (isWfPair_whnf_int wp)|exact (isWfPair_whnf_int wq)
-        |exact d1|exact d2].
-    - intros * [wA dA] [wx dx]; split.
-      + destruct wA as [[hA hA']], wx as [[hx hx']].
-        destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [cA].
-        destruct (algo_conv_sound_tm _ _ _ _ hx hx' dx) as [cx].
-        constructor; split; [now constructor|].
-        eapply wfTermConv; [apply wfTermRefl; [exact hA'|now eapply wfTermConv]|].
-        apply TypeSym, TypeIdCong; tea.
-      + econstructor; [constructor|constructor|constructor|constructor].
     - intros * ht hu; split; [destruct ht as [ht], hu as [hu]; constructor; split; tea|].
       destruct (normalising_type _ ltac:(destruct ht as [ht]; exact (tm_norm ht)))
         as [nt rt wt].
@@ -253,6 +228,36 @@ Module IntermediateConvProperties.
       + destruct wa as [[ha ha']], wb as [[hb hb']].
         constructor; split; now constructor.
       + econstructor; [constructor|constructor|constructor|now constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTermIntProperties : ConvTermProperties ai := {}.
+  Proof.
+    all: unfold_ai.
+    - intros * hP [w T d c]; split; [exact w|].
+      econstructor; [constructor|constructor|constructor|].
+      econstructor; [exact d|exact hP].
+    - intros * hA hB hf wf hg wg [_ d]; split.
+      1: destruct hf as [hf], hg as [hg]; now constructor.
+      econstructor; [constructor|constructor|constructor|].
+      constructor; [exact (isWfFun_whnf_int wf)|exact (isWfFun_whnf_int wg)|exact d].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * [w d]; split.
+      + destruct w as [[hn hn']]; constructor; split; now constructor.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+    - intros * hA hB hp wp hq wq [_ d1] [_ d2]; split.
+      1: destruct hp as [hp], hq as [hq]; now constructor.
+      econstructor; [constructor|constructor|constructor|].
+      constructor; [exact (isWfPair_whnf_int wp)|exact (isWfPair_whnf_int wq)
+        |exact d1|exact d2].
+    - intros * [wA dA] [wx dx]; split.
+      + destruct wA as [[hA hA']], wx as [[hx hx']].
+        destruct (algo_conv_sound_ty _ _ _ hA hA' dA) as [cA].
+        destruct (algo_conv_sound_tm _ _ _ _ hx hx' dx) as [cx].
+        constructor; split; [now constructor|].
+        eapply wfTermConv; [apply wfTermRefl; [exact hA'|now eapply wfTermConv]|].
+        apply TypeSym, TypeIdCong; tea.
+      + econstructor; [constructor|constructor|constructor|constructor].
   Qed.
 
 End IntermediateConvProperties.

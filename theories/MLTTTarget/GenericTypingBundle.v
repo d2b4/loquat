@@ -313,7 +313,8 @@ Class GenericTypingProperties `(ta : tag)
   convty_prop :: ConvTypeProperties ta ;
   convty_level_prop :: ConvTypeLevelProperties ;
   convtm_base_prop :: ConvTermBaseProperties ta ;
-  convtm_prop :: ConvTermProperties ;
+  convtm_prop :: ConvTermProperties ta ;
+  convtm_level_prop :: ConvTermLevelProperties ;
   convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ;
   redty_prop :: RedTypeProperties ta ;
@@ -327,7 +328,7 @@ Class GenericTypingProperties `(ta : tag)
 #[export] Hint Resolve wft_wk wft_U wft_nat wft_empty wft_unit wft_bool wft_sum | 2 : gen_typing.
 #[export] Hint Resolve ty_wk ty_cU ty_cNat ty_cEmpty ty_cProd ty_cSig ty_cId ty_cLift ty_tt ty_true ty_false ty_boolElim ty_inl ty_inr ty_sumElim ty_cUnit ty_cBool ty_cSum | 2 : gen_typing.
 #[export] Hint Resolve convty_wk convty_uni convty_nat convty_empty convty_unit convty_bool convty_sum | 2 : gen_typing.
-#[export] Hint Resolve convtm_wk convtm_eta convtm_zero convtm_succ convtm_eta_sig convtm_refl convtm_cU convtm_cNat convtm_cEmpty convtm_cProd convtm_cSig convtm_cId convtm_eta_unit convtm_true convtm_false convtm_inl convtm_inr convtm_cUnit convtm_cBool convtm_cSum | 2 : gen_typing.
+#[export] Hint Resolve convtm_wk convtm_cU convtm_cNat convtm_cEmpty convtm_cProd convtm_cSig convtm_cId convtm_eta_unit convtm_true convtm_false convtm_inl convtm_inr convtm_cUnit convtm_cBool convtm_cSum | 2 : gen_typing.
 #[export] Hint Resolve convneu_wk convneu_var convneu_app convneu_natElim convneu_emptyElim convneu_fst convneu_snd convneu_IdElim convneu_lift convneu_boolElim convneu_sumElim | 2 : gen_typing.
 #[export] Hint Resolve redty_ty_src redtm_ty_src | 2 : gen_typing.
 (* The fields that mention a term former taken by instance resolution
@@ -357,6 +358,16 @@ Class GenericTypingProperties `(ta : tag)
   simple eapply convty_sig : gen_typing.
 #[export] Hint Extern 2 [ _ |- tId _ _ _ ≅ tId _ _ _ ] =>
   simple eapply convty_Id : gen_typing.
+#[export] Hint Extern 2 [ _ |- _ ≅ _ : tProd _ _ ] =>
+  simple eapply convtm_eta : gen_typing.
+#[export] Hint Extern 2 [ _ |- tZero ≅ tZero : _ ] =>
+  simple eapply convtm_zero : gen_typing.
+#[export] Hint Extern 2 [ _ |- tSucc _ ≅ tSucc _ : _ ] =>
+  simple eapply convtm_succ : gen_typing.
+#[export] Hint Extern 2 [ _ |- _ ≅ _ : tSig _ _ ] =>
+  simple eapply convtm_eta_sig : gen_typing.
+#[export] Hint Extern 2 [ _ |- tRefl _ _ ≅ tRefl _ _ : _ ] =>
+  simple eapply convtm_refl : gen_typing.
 (* Priority 4 *)
 #[export] Hint Resolve wft_el convty_el convtm_convneu | 4 : gen_typing.
 (* Priority 6 *)

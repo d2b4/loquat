@@ -181,28 +181,6 @@ Module IntermediateConvProperties.
   Proof.
     all: unfold_bni.
     - gen_typing.
-    - intros * ? [] [].
-      split ; tea.
-      + now econstructor.
-      + econstructor ; tea.
-        eapply stability ; tea.
-        econstructor.
-        1: now eapply ctx_refl.
-        symmetry.
-        econstructor.
-        now eapply algo_conv_sound in bun_conv_tm.
-      + now do 2 econstructor.
-    - intros * ? [] [].
-      split ; tea.
-      + now econstructor.
-      + econstructor ; tea.
-        eapply stability ; tea.
-        econstructor.
-        1: now eapply ctx_refl.
-        symmetry.
-        econstructor.
-        now eapply algo_conv_sound in bun_conv_tm.
-      + now do 2 econstructor.
     - intros * ? ? ? ? ? ? [].
       split ; tea.
       + gen_typing.
@@ -212,9 +190,6 @@ Module IntermediateConvProperties.
           match goal with H : isWfFun _ _ _ ?f |- isFun ?f => destruct H end; constructor;
           match goal with H : [_ |-[bni] ?f ~ ?f : _] |- whne ?f =>
             now destruct H as [?????%algo_conv_wh] end.
-    - intros.
-      eapply (convtm_nat (ta := bn)).
-      now econstructor.
     - intros.
       eapply (convtm_zero (ta := bn)).
       now econstructor.
@@ -230,11 +205,43 @@ Module IntermediateConvProperties.
           match goal with H : isWfPair _ _ _ ?f |- isPair ?f => destruct H end; constructor;
           match goal with H : [_ |-[bni] ?f ~ ?f : _] |- whne ?f =>
             now destruct H as [?????%algo_conv_wh] end.
+    - intros. gen_typing.
+  Qed.
+
+  #[export, refine] Instance ConvTermUnivIntProperties
+    `{!TypingSubst de} `{!TypeReductionComplete de} `{!TypeConstructorsInj de} :
+    ConvTermUnivProperties bni := {}.
+  Proof.
+    all: unfold_bni.
+    - intros * ? [] [].
+      split ; tea.
+      + now econstructor.
+      + econstructor ; tea.
+        eapply stability ; tea.
+        econstructor.
+        1: now eapply ctx_refl.
+        symmetry.
+        econstructor.
+        now eapply algo_conv_sound in bun_conv_tm.
+      + now do 2 econstructor.
+    - intros * ? [] [].
+      split ; tea.
+      + now econstructor.
+      + econstructor ; tea.
+        eapply stability ; tea.
+        econstructor.
+        1: now eapply ctx_refl.
+        symmetry.
+        econstructor.
+        now eapply algo_conv_sound in bun_conv_tm.
+      + now do 2 econstructor.
+    - intros.
+      eapply (convtm_nat (ta := bn)).
+      now econstructor.
     - intros ? HΓ.
       eapply (convtm_empty (ta := bn)).
       now econstructor.
     - intros; gen_typing.
-    - intros. gen_typing.
   Qed.
 
   #[export, refine] Instance ConvNeuBaseIntProperties

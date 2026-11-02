@@ -130,6 +130,7 @@ Section Irrelevance.
       (ta := ta)}
     `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
+    `{!ConvTermUnivProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
     `{!TypeHeadLaws isType whne}.
@@ -313,6 +314,7 @@ Section IrrelevanceLR.
       (ta := ta)}
     `{!TypingUnivProperties (term := term) (U := U) (ta := ta)}
     `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
+    `{!ConvTermUnivProperties (term := term) (U := U) (ta := ta)}
     `{!RedTermProperties (term := term) (elimSuccHypTy := elimSuccHypTy)
       (ta := ta)}
     `{!TypeHeadLaws isType whne}.

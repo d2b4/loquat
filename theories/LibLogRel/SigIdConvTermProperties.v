@@ -3,9 +3,12 @@
     systems built from LogRel-Coq that have Σ and identity types,
     generic over the terms: conversion of neutrals at positive types,
     congruence at the type formers and their introductions, and η for
-    functions and pairs. Each system's GenericTypingProperties.v
-    re-exports the class and names it for its terms, and the bundle of
-    its GenericTypingBundle.v pairs it with the base classes.
+    functions and pairs. The congruences at the type formers in the
+    universe are a class of their own, ConvTermUnivProperties, so that
+    D3 and D5, whose universes are a hierarchy of codes, take the rest.
+    Each system's GenericTypingProperties.v re-exports the classes and
+    names them for its terms, and the bundle of its
+    GenericTypingBundle.v pairs them with the base classes.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -52,14 +55,6 @@ Section SigIdConvTermProperties.
     convtm_convneu {Γ : list term} {n n' A} :
       isPosType A ->
       [Γ |- n ~ n' : A] -> [Γ |- n ≅ n' : A] ;
-    convtm_prod {Γ : list term} {A A' B B'} :
-      [Γ |- A : U] ->
-      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
-      [Γ |- Prod A B ≅ Prod A' B' : U] ;
-    convtm_sig {Γ : list term} {A A' B B'} :
-      [Γ |- A : U] ->
-      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
-      [Γ |- Sig A B ≅ Sig A' B' : U] ;
     convtm_eta {Γ : list term} {f g A B} :
       [ Γ |- A ] ->
       [ Γ,, A |- B ] ->
@@ -69,8 +64,6 @@ Section SigIdConvTermProperties.
       isWfFun Γ A B g ->
       [ Γ ,, A |- App f⟨↑⟩ (Rel 0) ≅ App g⟨↑⟩ (Rel 0) : B ] ->
       [ Γ |- f ≅ g : Prod A B ] ;
-    convtm_nat {Γ : list term} :
-      [|-Γ] -> [Γ |- Nat ≅ Nat : U] ;
     convtm_zero {Γ : list term} :
       [|-Γ] -> [Γ |- Zero ≅ Zero : Nat] ;
     convtm_succ {Γ : list term} {n n'} :
@@ -86,6 +79,24 @@ Section SigIdConvTermProperties.
       [Γ |- Fst p ≅ Fst p' : A] ->
       [Γ |- Snd p ≅ Snd p' : B[(Fst p)..]] ->
       [Γ |- p ≅ p' : Sig A B] ;
+    convtm_refl {Γ : list term} {A A' x x'} :
+      [Γ |- A ≅ A'] ->
+      [Γ |- x ≅ x' : A] ->
+      [Γ |- Refl A x ≅ Refl A' x' : Id A x x] ;
+  }.
+
+  Class ConvTermUnivProperties :=
+  {
+    convtm_prod {Γ : list term} {A A' B B'} :
+      [Γ |- A : U] ->
+      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
+      [Γ |- Prod A B ≅ Prod A' B' : U] ;
+    convtm_sig {Γ : list term} {A A' B B'} :
+      [Γ |- A : U] ->
+      [Γ |- A ≅ A' : U] -> [Γ,, A |- B ≅ B' : U] ->
+      [Γ |- Sig A B ≅ Sig A' B' : U] ;
+    convtm_nat {Γ : list term} :
+      [|-Γ] -> [Γ |- Nat ≅ Nat : U] ;
     convtm_empty {Γ : list term} :
       [|-Γ] -> [Γ |- Empty ≅ Empty : U] ;
     convtm_Id {Γ : list term} {A A' x x' y y'} :
@@ -94,10 +105,6 @@ Section SigIdConvTermProperties.
       [Γ |- x ≅ x' : A] ->
       [Γ |- y ≅ y' : A] ->
       [Γ |- Id A x y ≅ Id A' x' y' : U ] ;
-    convtm_refl {Γ : list term} {A A' x x'} :
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ |- Refl A x ≅ Refl A' x' : Id A x x] ;
   }.
 
 End SigIdConvTermProperties.

@@ -120,23 +120,27 @@ Module WeakDeclarativeTypingProperties.
   Proof.
   - intros * ? H; apply H.
   - intros.
-    now econstructor.
-  - intros.
-    now econstructor.
-  - intros.
     eapply TermTrans; [|now eapply TermFunEta].
     eapply TermTrans; [now eapply TermSym, TermFunEta|].
     constructor; tea.
     all: now econstructor.
-  - now do 2 econstructor.
   - now do 2 econstructor.
   - now econstructor.
   - intros.
     eapply TermTrans; [|now constructor].
     eapply TermTrans; [eapply TermSym; now constructor|].
     constructor; tea; now apply TypeRefl.
-  - now do 2 econstructor.
   - now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTermUnivDeclProperties : ConvTermUnivProperties de := {}.
+  Proof.
+  - intros.
+    now econstructor.
+  - intros.
+    now econstructor.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
   - now econstructor.
   Qed.
 

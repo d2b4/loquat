@@ -60,7 +60,8 @@ Section WhRedTm.
     `{!WhTypeLaws isType isPosType whne}
     `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
     `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}
-    `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}.
+    `{!ConvTermProperties (term := term) (isPosType := isPosType) (ta := ta)}
+    `{!ConvTermUnivProperties (term := term) (U := U) (ta := ta)}.
 
   (** *** The universe *)
 

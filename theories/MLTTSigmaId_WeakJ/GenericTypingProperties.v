@@ -76,6 +76,9 @@ Notation ConvTermBaseProperties ta :=
 Notation ConvTermProperties ta :=
   (Loquat.LibLogRel.SigIdConvTermProperties.ConvTermProperties
     (term := term) (isPosType := isPosType) (ta := ta)).
+Notation ConvTermUnivProperties ta :=
+  (Loquat.LibLogRel.SigIdConvTermProperties.ConvTermUnivProperties
+    (term := term) (U := U) (ta := ta)).
 
 (** The properties of typing that mention term constructors are generic
     over the terms and come from LibLogRel.SigIdTypingProperties, those

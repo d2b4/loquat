@@ -160,6 +160,11 @@ Module NfTyping.
     - destruct Hp' as [|? []]; now constructor.
   Qed.
 
+  #[export, refine] Instance ConvTermUnivNfProperties : ConvTermUnivProperties nf := {}.
+  Proof.
+  all: try (intros; split; apply norm_whnf; now constructor).
+  Qed.
+
   #[export, refine] Instance ConvNeuBaseNfProperties : ConvNeuBaseProperties nf := {}.
   Proof.
   + intros; split.

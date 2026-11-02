@@ -120,7 +120,7 @@ Section ReflectPi.
     apply (Build_PiRedTmEq _ _ _ _ _ _ _ _ n n').
     all: try first [exact (redtmwf_refl hn)|exact (redtmwf_refl hn')
       |(apply NeLRFun; exact hnn)|(apply NeLRFun; exact hnn')].
-    - apply convtm_eta; [exact hdTy|exact (codTyL _ _ _ _ ΠA)|exact hn
+    - apply (convtm_eta (Prod := tProd)); [exact hdTy|exact (codTyL _ _ _ _ ΠA)|exact hn
         |constructor; exact hnn|exact hn'|constructor; exact hnn'|exact heta].
     - intros Δ a b ρ wfΔ hab.
       destruct (escapeTm (hdom Δ ρ wfΔ) hab) as [[ha hb habc]].
@@ -193,7 +193,7 @@ Section ReflectSig.
     all: try first [exact (redtmwf_refl hn)|exact (redtmwf_refl hn')
       |(apply NeLRPair; exact hnn)|(apply NeLRPair; exact hnn')
       |exact hfst|exact hsnd].
-    apply convtm_eta_sig; [exact (domTyL _ _ _ _ ΣA)|exact (codTyL _ _ _ _ ΣA)
+    apply (convtm_eta_sig (Sig := tSig)); [exact (domTyL _ _ _ _ ΣA)|exact (codTyL _ _ _ _ ΣA)
       |exact hn|constructor; exact hnn|exact hn'|constructor; exact hnn'
       |exact hfc|exact hsc].
   Qed.

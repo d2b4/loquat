@@ -33,7 +33,8 @@ Section AxiomsTyping.
   `{!TypingBaseProperties ta} `{!TypingProperties ta}
   `{!TypingLevelProperties} `{!ConvTypeBaseProperties ta}
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
-  `{!ConvTermBaseProperties ta} `{!ConvTermProperties}
+  `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
+  `{!ConvTermLevelProperties}
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties}.

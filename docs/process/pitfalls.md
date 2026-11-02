@@ -10,6 +10,12 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-02, in D3's and D5's `LogicalRelation/NeutralParam.v`.
+  `apply convtm_eta`, a field of a `LibLogRel` class whose conclusion
+  names Π through instance resolution, fails on a goal whose type is
+  `outTy … tProd Γ A` with "Unable to unify ?Prod with @outTy …": Rocq
+  tries to take the unfolding function for the former. Give the former,
+  `apply (convtm_eta (Prod := tProd))`, and likewise `(Sig := tSig)`.
 - 2026-11-02, in D3's and D5's `GenericTypingBundle.v`. A field of a
   `LibLogRel` class whose conclusion names a term former found by
   instance resolution (`ty_app`, conclusion `[Γ |- App f a : …]`) must

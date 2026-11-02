@@ -119,6 +119,7 @@ Class GenericTypingProperties `(ta : tag)
   convty_prop :: ConvTypeProperties ta ;
   convtm_base_prop :: ConvTermBaseProperties ta ;
   convtm_prop :: ConvTermProperties ta ;
+  convtm_univ_prop :: ConvTermUnivProperties ta ;
   convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ta ;
   convne_id_prop :: ConvNeuIdElimProperties ;
