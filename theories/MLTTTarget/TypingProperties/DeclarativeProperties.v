@@ -35,9 +35,6 @@ Import DeclarativeTypingData.
 
 (** ** Stability by weakening *)
 
-Lemma shift_up_ren {Γ Δ t} (ρ : Δ ≤ Γ) : t⟨ρ⟩⟨↑⟩ = t⟨↑ >> up_ren ρ⟩.
-Proof. now asimpl. Qed.
-
 Section TypingWk.
 
   Let PCon (Γ : context) := True.
