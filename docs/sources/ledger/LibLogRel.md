@@ -108,7 +108,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/BaseFormerLaws.v` | written | Renaming through the universe, ℕ, zero, the successor and the empty type, as a class [79] |
 | `LibLogRel/WhRenLaws.v` | written | The statements of `whne_ren`, `whnf_ren`, `isType_ren` and `isPosType_ren` of LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, as a class [80] |
 | `LibLogRel/LogRelWeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq`, but for the lemmas at Σ and identity types [81] |
-| `LibLogRel/LogRelWeakeningLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`: `wkΣ`, `wk_up_subst1`, `wk_isLRPair`, `wkSigRedTerm`, `wkLRΣ` and `wkId` [81] |
+| `LibLogRel/LogRelWeakeningLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`: `wkΣ`, `wk_isLRPair`, `wkSigRedTerm`, `wkLRΣ` and `wkId` [81] |
 | `LibLogRel/LogRelWeakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end [81] |
 
 Notes, continuing the Follows cell of the row marked with their number:

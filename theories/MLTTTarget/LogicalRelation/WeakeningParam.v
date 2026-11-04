@@ -148,10 +148,6 @@ Section WeakeningParam.
       exact (eqApp Ξ a b (ρ' ∘w ρ) hΞ hab).
   Qed.
 
-  Lemma wk_up_subst1 (A' P a : term) :
-    P⟨wk_up A' ρ⟩[a⟨ρ⟩..] = P[a..]⟨ρ⟩.
-  Proof. now bsimpl. Qed.
-
   Lemma isLRPair_wk {A B} (ΣA : ParamRedTy tSig Γ A B) (RA : DomRel Γ)
     (RB : CodRel Γ) p :
     isLRPair ΣA RA RB p ->
@@ -161,8 +157,8 @@ Section WeakeningParam.
     - rewrite <- wk_pair; unfold SigRedTy_wk; constructor.
       + exact (wft_wk ρ wfΔ hA').
       + rewrite domL_wk; exact (convty_wk ρ wfΔ hdom).
-      + rewrite wk_up_subst1; exact (wft_wk ρ wfΔ hB').
-      + rewrite codL_wk, 2!wk_up_subst1; exact (convty_wk ρ wfΔ hcod).
+      + rewrite <-subst_ren_wk_up; exact (wft_wk ρ wfΔ hB').
+      + rewrite codL_wk, <-2!subst_ren_wk_up; exact (convty_wk ρ wfΔ hcod).
       + intros Ξ ρ' hΞ; unfold DomRel_wk; rewrite wk_comp_ren_on.
         exact (ha Ξ (ρ' ∘w ρ) hΞ).
       + intros Ξ ρ' hΞ; unfold CodRel_wk; rewrite 2!wk_comp_ren_on.

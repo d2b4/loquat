@@ -6,7 +6,7 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Weakening.v at commit 9ca549d: wkΣ,
-    wk_up_subst1, wk_isLRPair, wkSigRedTerm, wkLRΣ and wkId; the lemmas
+    wk_isLRPair, wkSigRedTerm, wkLRΣ and wkId; the lemmas
     at the other formers are in LibLogRel.LogRelWeakeningLemmas, which
     this file re-exports. Moved here from the copies of
     LogicalRelation/WeakeningLemmas.v in MLTTSigmaId and
@@ -134,9 +134,6 @@ Section WeakeningsSigId.
     [Δ ||-Σ< l > A⟨ρ⟩ ≅ B⟨ρ⟩].
   Proof. eapply wkParamRedTy; tea; intros; now rewrite wk_sig. Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Lemma wk_up_subst1 {Γ Δ F} t a (ρ : Γ ≤ Δ) : t⟨wk_up F ρ⟩[(a⟨ρ⟩)..] = t[a..]⟨ρ⟩.
-  Proof. symmetry; apply subst_ren_wk_up. Qed.
-
   Lemma wk_isLRPair {Γ l A B} (ΣA : [Γ ||-Σ< l > A ≅ B]) {t Δ} (ρ : Δ ≤ Γ) (wfΔ : [|- Δ]) :
     isLRPair (Pair := Pair) ΣA t -> isLRPair (Pair := Pair) (wkΣ ρ wfΔ ΣA) t⟨ρ⟩.
   Proof.
@@ -146,9 +143,9 @@ Section WeakeningsSigId.
   + refold; intros Ξ ρ' wfΞ.
     rewrite wk_comp_ren_on; eapply irrLREq; [|now unshelve eapply Hfst].
     cbn; now rewrite wk_comp_ren_on.
-  + rewrite wk_up_subst1.
+  + rewrite <-subst_ren_wk_up.
     now eapply wft_wk.
-  + cbn; rewrite 2!wk_up_subst1.
+  + cbn; rewrite <-2!subst_ren_wk_up.
     now eapply convty_wk.
   + refold; intros Ξ ρ' wfΞ.
     eapply irrLREq.

@@ -767,13 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `LibLogRel/LogRelWeakeningLemmasSigId.v`'s `wk_up_subst1`
-  (`t⟨wk_up F ρ⟩[(a⟨ρ⟩)..] = t[a..]⟨ρ⟩`, moved from D2 and D2-W on
-  2026-11-04) is `LibLogRel/Syntax/WeakeningSubstLemmas.v`'s
-  `subst_ren_wk_up` read backwards, and D3's and D5's
-  `LogicalRelation/WeakeningParam.v` each state it again, as a section
-  lemma of the same name proved by `asimpl`. Fixing it leaves one
-  statement of the law; the three files' proofs of weakening at Σ types
-  build on it, two `rewrite`s each. Fix, one batch: the three proofs
-  rewrite with `<-subst_ren_wk_up`, and the three `wk_up_subst1` go.
