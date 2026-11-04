@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the backlog line of 2026-10-20 from the review of D4:
+  D5's `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
+  prefixed `d5_`. Options: (a) a `LibLogRel` file generic over the terms
+  whose six definitions take the context of the axioms, its
+  well-formedness and the system's six decision procedures as section
+  hypotheses, each row passing its own; (b) leave the two files in the
+  rows. Chosen: (b), since each definition applies its row's procedure
+  to the axioms in one line, so (a) would replace each application by
+  an application to more arguments and add a library file, as the
+  decision of 2026-11-02 on `ComGlueLaws.v` found for a like case; the
+  examples, which invert the row's own typing, would stay in the rows
+  either way. Each file's header says why. Reversing costs one batch
+  that writes the library file; nothing builds on the choice. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how `LibLogRel` states the laws of renaming and
   substitution through abstraction that the rules of the identity
   function and of composition (`LibLogRel/SigIdGenericComp.v`) need,

@@ -4,8 +4,8 @@
     well-typed reduction of terms is closed under application and the
     computation of the eliminator of natural numbers at zero, and
     conversion is closed under well-typed expansion. The lemma
-    redtmwf_appwk, which computes a renaming of a Π type, stays in each
-    system's GenericConsequences.v, which re-exports this file; the
+    redtmwf_appwk, which computes a renaming of a Π type, is in
+    LibLogRel.SigIdGenericEta; the
     weakening and conversion of well-formed reduction of terms,
     redtmwf_wk and redtmwf_conv, are in LibLogRel.RedTermBaseProperties,
     so that D3 and D5 share them.

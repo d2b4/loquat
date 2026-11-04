@@ -8,9 +8,10 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas
-    typing_eta, lambda_cong, ty_app_ren and convneu_app_ren. Moved here
-    from the copies of GenericDerivedComp.v in MLTTSigmaId,
-    MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget, with the terms
+    typing_eta, lambda_cong, ty_app_ren, convneu_app_ren and
+    redtmwf_appwk. Moved here from the copies of GenericDerivedComp.v
+    and GenericConsequences.v in MLTTSigmaId, MLTTSigmaId_WeakJ,
+    MLTTUniverses and MLTTTarget, with the terms
     made a parameter, the term formers found by instance resolution
     (LibLogRel.TermFormers) and the η-expansion App f⟨↑⟩ (Rel 0)
     written out, and the proofs by gen_typing, renToWk, asimpl and bsimpl
@@ -20,14 +21,16 @@
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
     LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericProperties, LibLogRel.AutoSubst, LibLogRel.Syntax,
+    LibLogRel.GenericJudgments, LibLogRel.GenericProperties,
+    LibLogRel.AutoSubst, LibLogRel.Syntax,
     the property classes of LibLogRel.TypingBaseProperties,
     LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
     LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTermBaseProperties,
     LibLogRel.SigIdTypeProperties, LibLogRel.SigIdTypingProperties,
     LibLogRel.SigIdConvTermProperties, LibLogRel.SigIdConvNeuProperties
     and LibLogRel.SigIdRedTermProperties, and
-    LibLogRel.SigIdGenericDerived and LibLogRel.SigIdGenericComp.
+    LibLogRel.SigIdGenericConsequences, LibLogRel.SigIdGenericDerived
+    and LibLogRel.SigIdGenericComp.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -37,7 +40,8 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers
   ConvTypeBaseProperties ConvTermBaseProperties ConvNeuBaseProperties
   RedTermBaseProperties SigIdTypeProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
-  SigIdGenericDerived SigIdGenericComp.
+  SigIdGenericConsequences SigIdGenericDerived SigIdGenericComp
+  GenericJudgments.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   ContextAccess RawWeakening WellWeakening WellWeakeningLemmas
@@ -227,6 +231,19 @@ Section SigIdGenericEta.
     rewrite <- prod_wk.
     eapply convneu_wk; [now eapply wfc_convtm|].
     now eapply convneu_conv.
+  Qed.
+
+  Lemma redtmwf_appwk {Γ Δ A B B' t u a} (ρ : Δ ≤ Γ) :
+    [Γ |- t :⤳*: u : Prod A B] ->
+    [Δ |- a : A⟨ρ⟩] ->
+    B' = B⟨up_ren ρ⟩[a..] ->
+    [Δ |- App t⟨ρ⟩ a :⤳*: App u⟨ρ⟩ a : B'].
+  Proof.
+    intros redtu Ha ->.
+    pose proof (redtmwf_wk ρ (wfc_ty Ha) redtu) as Hw.
+    assert (E : (Prod A B)⟨ρ⟩ = Prod A⟨ρ⟩ B⟨up_ren ρ⟩) by exact (Prod_ren _ _ _).
+    rewrite E in Hw.
+    now eapply redtmwf_app.
   Qed.
 
 End SigIdGenericEta.

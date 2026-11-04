@@ -14,7 +14,8 @@
     Dependencies: MLTTSigmaId_WeakJ.GenericTyping,
     MLTTSigmaId_WeakJ.GenericTypingProperties,
     MLTTSigmaId_WeakJ.GenericTypingBundle,
-    MLTTSigmaId_WeakJ.GenericConsequences, MLTTSigmaId_WeakJ.Syntax.All,
+    LibLogRel.GenericProperties, LibLogRel.SigIdGenericConsequences,
+    MLTTSigmaId_WeakJ.Syntax.All,
     LibLogRel.GenericDeterminism, MLTTSigmaId_WeakJ.GenericTypingRenToWk,
     Stdlib.
 
@@ -24,7 +25,8 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericTyping GenericTypingProperties GenericTypingBundle
-  GenericTypingRenToWk GenericConsequences.
+  GenericTypingRenToWk.
+From Loquat.LibLogRel Require Import GenericProperties SigIdGenericConsequences.
 From Loquat.LibLogRel Require Export GenericDeterminism.
 
 #[export] Instance WhRedLaws_term : WhRedLaws isType whnf whne RedClosureAlg :=

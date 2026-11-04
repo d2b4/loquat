@@ -80,11 +80,6 @@ the work it names lands or its question is answered. Not here:
   - Bean (Kellison, Zielinski, Bindel and Hsu, PACMPL 9(PLDI), 2025), a
     graded type system for backward error with no mechanized soundness
     proof found: a candidate row beside NumFuzz, after the license gate.
-- 2026-10-20: the review of D4 found that D5's
-  `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
-  prefixed `d5_` rather than `d4_`. A shared copy, in `LibLogRel`
-  generic over the terms, ranks below the startable cells, so the
-  review records it here rather than as a coherence defect.
 - 2026-10-20: the review of D5 found that, beside its axiom files
   (shared since 2026-11-04 in `LibLogRel/UnivalenceAxioms*.v`),
   `MLTTTarget/TypingProperties/WeakeningCases.v`,

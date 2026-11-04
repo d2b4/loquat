@@ -5,7 +5,11 @@
     the well-formedness of the axioms discharges the procedures'
     precondition on the context. The examples show the procedure for
     typing accepting the variable of univalence at its type and
-    rejecting it at ℕ.
+    rejecting it at ℕ. The file is D5's DecidabilityAxioms.v but for
+    its names and its system's checker; it is not shared in LibLogRel,
+    since each definition applies its system's own procedure in one
+    line and a shared copy would take every procedure as an argument
+    (decisions.md, 2026-11-04).
 
     Source: Written here, for the axioms of MLTTUnivalence.Axioms.
 

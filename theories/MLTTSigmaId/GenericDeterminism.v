@@ -13,7 +13,8 @@
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.GenericTyping,
     MLTTSigmaId.GenericTypingProperties, MLTTSigmaId.GenericTypingBundle,
-    MLTTSigmaId.GenericConsequences, MLTTSigmaId.Syntax.All,
+    LibLogRel.GenericProperties, LibLogRel.SigIdGenericConsequences,
+    MLTTSigmaId.Syntax.All,
     LibLogRel.GenericDeterminism, MLTTSigmaId.GenericTypingRenToWk, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -22,7 +23,8 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericTyping GenericTypingProperties GenericTypingBundle
-  GenericTypingRenToWk GenericConsequences.
+  GenericTypingRenToWk.
+From Loquat.LibLogRel Require Import GenericProperties SigIdGenericConsequences.
 From Loquat.LibLogRel Require Export GenericDeterminism.
 
 #[export] Instance WhRedLaws_term : WhRedLaws isType whnf whne RedClosureAlg :=

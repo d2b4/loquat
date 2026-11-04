@@ -1,9 +1,9 @@
 (** First consequences of the generic typing interface of D3:
     well-typed reduction. Conversion up to equality of indices is
     generic over the terms and comes from LibLogRel.GenericProperties,
-    and the lemmas on well-typed reduction, but for redtywf_el and
-    redtmwf_appwk, from LibLogRel.SigIdGenericConsequences; this file
-    re-exports both. The first lemmas on well-formed
+    and the lemmas on well-typed reduction, but for redtywf_el, from
+    LibLogRel.SigIdGenericConsequences, and redtmwf_appwk from
+    LibLogRel.SigIdGenericEta; this file re-exports the first two. The first lemmas on well-formed
     reduction of types (tyr_wf_l, redty_red, redtywf_red, redtywf_refl
     and redtywf_trans) from LibLogRel.RedTypeProperties, and those on
     well-formed reduction of terms (tmr_wf_l, redtm_red, redtmwf_red,
@@ -70,19 +70,6 @@ Section GenericConsequences.
       [ Γ |- a :⤳*: a' : U l] -> [Γ |- tEl a :⤳*: tEl a' ].
   Proof.
     intros []; constructor; gen_typing.
-  Qed.
-
-  Lemma redtmwf_appwk {Γ Δ A B B' t u a} (ρ : Δ ≤ Γ) :
-    [Γ |- t :⤳*: u : tProd A B] ->
-    [Δ |- a : A⟨ρ⟩] ->
-    B' = B⟨upRen_term_term ρ⟩[a..] ->
-    [Δ |- tApp t⟨ρ⟩ a :⤳*: tApp u⟨ρ⟩ a : B'].
-  Proof.
-    intros redtu **.
-    eapply redtmwf_meta_conv_ty; tea.
-    eapply redtmwf_app; tea.
-    unshelve eapply (redtmwf_wk ρ _ redtu).
-    gen_typing.
   Qed.
 
 End GenericConsequences.

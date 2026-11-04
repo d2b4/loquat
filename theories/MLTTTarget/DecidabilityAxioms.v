@@ -8,7 +8,10 @@
     rejecting it at ℕ.
 
     Source: Written here, for the axioms of MLTTTarget.Axioms. The file
-    is D4's MLTTUnivalence.Decidability, over D5's terms and checker.
+    is D4's MLTTUnivalence.Decidability, over D5's terms and checker;
+    it is not shared in LibLogRel, since each definition applies D5's
+    own procedure in one line and a shared copy would take every
+    procedure as an argument (decisions.md, 2026-11-04).
 
     System: MLTTTarget. Layer: algorithms.
     Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,

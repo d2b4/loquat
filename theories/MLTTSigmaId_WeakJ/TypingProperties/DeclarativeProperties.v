@@ -13,7 +13,8 @@
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericConsequences,
+    LibLogRel.GenericProperties,
+    LibLogRel.SigIdGenericConsequences,
     MLTTSigmaId_WeakJ.DeclarativeTyping,
     MLTTSigmaId_WeakJ.DeclarativeInstances,
     MLTTSigmaId_WeakJ.DeclarativeInduction,
@@ -25,7 +26,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericConsequences DeclarativeTyping
+From Loquat.LibLogRel Require Import GenericProperties SigIdGenericConsequences.
+From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import WeakeningCases
   WeakeningCasesIdComp.

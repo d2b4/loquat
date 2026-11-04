@@ -9,7 +9,8 @@
     the corresponding cases of the proof of typing_wk.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericConsequences,
+    Dependencies: MLTTSigmaId.Syntax.All, LibLogRel.GenericProperties,
+    LibLogRel.SigIdGenericConsequences,
     MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
     Stdlib.
 
@@ -18,7 +19,8 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericConsequences DeclarativeTyping
+From Loquat.LibLogRel Require Import GenericProperties SigIdGenericConsequences.
+From Loquat.MLTTSigmaId Require Import DeclarativeTyping
   DeclarativeInstances.
 
 Import DeclarativeTypingData.
