@@ -3,9 +3,8 @@
     level; those through variables, Π types, abstraction and
     application are LibLogRel.Syntax.PiLaws. Each system instantiates
     the class, its fields holding by computation on its terms; the
-    lemma after it moves a shift past a substitution under one binder,
-    as LibLogRel.Syntax.WellWeakeningLemmas's shift_up_ren does past a
-    renaming.
+    lemmas after it rename and substitute Σ and identity types as the
+    systems state it.
 
     Source: Written here, for the deduplication of the systems built
     from LogRel-Coq: the laws are the equations by which AutoSubst's
@@ -14,13 +13,15 @@
     System: LibLogRel. Layer: syntax.
     Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws.
+    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
+    LibLogRel.Syntax.WellWeakening, LibLogRel.Syntax.PiLaws.
 
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
+  WellWeakening PiLaws.
 
 Open Scope asubst_scope.
 
@@ -42,16 +43,35 @@ Section FormerLaws.
 
 Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
-  {RLaws : RenamingLaws term} {SLaws : SubstitutionLaws term}.
+  {RLaws : RenamingLaws term} {SLaws : SubstitutionLaws term}
+  `{Rel : HasRel term} `{Sig : HasSig term} `{Id : HasId term}
+  `{Sort : HasSort term}
+  {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}.
 
-(** A shifted term substituted under a binder is the substituted term
-    shifted. *)
-Lemma shift_up_subst (a : term) (t : term) (σ : nat -> term) :
-  t⟨↑⟩[a .: σ >> ren1 ↑] = t[σ]⟨↑⟩.
+(** ** Σ and identity types under a renaming or a substitution, as the
+    systems state them *)
+
+Lemma wk_sig {Γ Δ : list term} {A B} (ρ : Δ ≤ Γ) :
+  Sig A⟨ρ⟩ B⟨wk_up A ρ⟩ = (Sig A B)⟨ρ⟩.
+Proof. symmetry; exact (Sig_ren _ _ _). Qed.
+
+Lemma wk_Id {Γ Δ : list term} {A x y} (ρ : Δ ≤ Γ) :
+  Id A⟨ρ⟩ x⟨ρ⟩ y⟨ρ⟩ = (Id A x y)⟨ρ⟩.
+Proof. symmetry; exact (Id_ren _ _ _ _). Qed.
+
+Context `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
+  {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
+  (subst_fun : (nat -> term) -> term -> term)
+  (up_ren_fun : (nat -> nat) -> nat -> nat)
+  (up_subst_fun : (nat -> term) -> nat -> term)
+  {SFLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}.
+
+Lemma subst_sig (A B : term) (σ : nat -> term) :
+  (Sig A B)[σ] = Sig A[σ] B[up_subst_fun σ].
 Proof.
-  rewrite (ren_as_subst ↑ t), subst_comp, (ren_as_subst ↑ t[σ]), subst_comp.
-  apply subst_ext; intros n; cbv [funcomp shift]; cbn.
-  rewrite subst_var; cbn; now rewrite ren_as_subst.
+  rewrite Sig_subst; f_equal.
+  apply subst_ext; intros n; rewrite (@up_subst_fun_eq _ _ _ _ _ _ _ SFLaws σ n).
+  destruct n; cbn; [apply Rel_ids|reflexivity].
 Qed.
 
 End FormerLaws.

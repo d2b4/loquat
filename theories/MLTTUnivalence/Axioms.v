@@ -39,10 +39,6 @@ From Loquat.LibLogRel Require UnivalenceAxioms.
 #[export] Hint Extern 0 (HasApp _) => exact tApp : typeclass_instances.
 #[export] Hint Extern 0 (HasSort _) => exact tSort : typeclass_instances.
 
-#[export] Instance FormerLaws_term : FormerLaws (term := term) (Rel := tRel)
-  (Sig := tSig) (Id := tId) (Sort := tSort).
-Proof. split; reflexivity. Qed.
-
 (** ** Contractibility, propositions and equivalences *)
 
 (** [Σ (x : X), Π (y : X), Id X x y]. *)

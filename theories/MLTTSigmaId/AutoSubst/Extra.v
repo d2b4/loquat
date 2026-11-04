@@ -12,7 +12,11 @@
     mention no terms are in LibLogRel.AutoSubst.SubstNotations since
     2026-10-19. The substitution equations that mention no term
     constructor but the variables are in LibLogRel.Syntax.SubstLemmas
-    since 2026-10-19, named here for these terms.
+    since 2026-10-19, named here for these terms. Since 2026-11-04 the
+    substitution of arrows and Π types is LibLogRel.Syntax.PiLaws's,
+    named here, and arr_ren1, which nothing used, is deleted; that of
+    Σ types stays here, since these terms have no universe levels to
+    instantiate LibLogRel.Syntax.FormerLaws.
 
     System: MLTTSigmaId. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
@@ -61,17 +65,6 @@ Notation arr A B := (tProd A B⟨↑⟩).
 Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).
 Notation idterm A  := (tLambda A (tRel 0)).
 
-Lemma arr_ren1 {A B} : forall ρ, (arr A B)⟨ρ⟩ = arr A⟨ρ⟩ B⟨ρ⟩.
-Proof.
-  now asimpl.
-Qed.
-
-Lemma subst_arr A B σ : (arr A B)[σ] = arr A[σ] B[σ].
-Proof. now asimpl. Qed.
-
-Lemma subst_prod X Y σ : (tProd X Y)[σ] = tProd X[σ] Y[up_term_term σ].
-Proof. now asimpl. Qed.
-
 Lemma subst_sig X Y σ : (tSig X Y)[σ] = tSig X[σ] Y[up_term_term σ].
 Proof. now asimpl. Qed.
 
@@ -96,6 +89,15 @@ Proof. now asimpl. Qed.
 #[global] Instance PiLaws_term : PiLaws (term := term) (Rel := tRel)
   (Prod := tProd) (Lam := tLambda) (App := tApp).
 Proof. split; reflexivity. Qed.
+
+(** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)
+Notation subst_arr :=
+  (@Loquat.LibLogRel.Syntax.PiLaws.subst_arr term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term tRel tProd tLambda tApp PiLaws_term).
+Notation subst_prod :=
+  (@Loquat.LibLogRel.Syntax.PiLaws.subst_prod term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term tRel tProd tLambda tApp PiLaws_term
+     subst_term upRen_term_term up_term_term SubstFunctionLaws_term).
 
 (** The substitution equations of LibLogRel.Syntax.SubstLemmas, with
     these terms filled in, so that rewriting with them finds them. *)

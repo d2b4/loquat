@@ -77,9 +77,9 @@ Section UnivalenceAxiomsTyping.
   Context (wft_sort : forall Γ l, [|- Γ] -> [Γ |- Sort l])
     (wft_El : forall Γ l a, [Γ |- a : Sort l] -> [Γ |- El a]).
 
-  (** A simple arrow renamed is the arrow of the renamed types. *)
-  Let arr_ren (A B : term) ρ : (Prod A B⟨↑⟩)⟨ρ⟩ = Prod A⟨ρ⟩ B⟨ρ⟩⟨↑⟩.
-  Proof. now rewrite (@Prod_ren _ _ _ _ _ _ _ PLaws), shift_up_ren. Qed.
+  (** A simple arrow renamed is the arrow of the renamed types, by the
+      section's instance. *)
+  Let arr_ren := arr_ren (PLaws := PLaws).
 
   Lemma wft_isContr {Γ X} : [Γ |- X] -> [Γ |- isContr X].
   Proof.

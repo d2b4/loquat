@@ -178,7 +178,7 @@ Section SigIdGenericEta.
     intros Hf HA Ha.
     rewrite (subst1_ren_wk_up (A := dom) ρ).
     eapply ty_app; [|exact Ha].
-    rewrite <- prod_wk.
+    rewrite wk_prod.
     eapply ty_wk; [now eapply wfc_ty|].
     now eapply ty_conv.
   Qed.
@@ -192,7 +192,7 @@ Section SigIdGenericEta.
     intros Hfg HA Hab.
     rewrite (subst1_ren_wk_up (A := dom) ρ).
     eapply convneu_app; [|exact Hab].
-    rewrite <- prod_wk.
+    rewrite wk_prod.
     eapply convneu_wk; [now eapply wfc_convtm|].
     now eapply convneu_conv.
   Qed.

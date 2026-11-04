@@ -21,4 +21,4 @@ in the context. Its terms and judgments are D3's, imported from
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `MLTTUnivalence/Axioms.v`: contractibility, propositions, fibres, equivalences, univalence as contractibility of the type of equivalences, resizing, and the context `axioms n`; since 2026-11-04 the definitions are abbreviations of `LibLogRel/UnivalenceAxioms.v`'s and the lemmas are proved by it, with the instance of `LibLogRel/Syntax/FormerLaws.v` at D3's terms.
+1. `MLTTUnivalence/Axioms.v`: contractibility, propositions, fibres, equivalences, univalence as contractibility of the type of equivalences, resizing, and the context `axioms n`; since 2026-11-04 the definitions are abbreviations of `LibLogRel/UnivalenceAxioms.v`'s and the lemmas are proved by it, with the instance of `LibLogRel/Syntax/FormerLaws.v` at D3's terms. Since 2026-11-04 that instance is in `MLTTUniverses/AutoSubst/Extra.v`.
