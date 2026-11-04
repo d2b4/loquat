@@ -767,3 +767,36 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `LibLogRel` states three laws of renaming twice. `Syntax/FormerLaws.v`'s
+  `shift_up_ren` (`t⟨↑⟩⟨up_ren ρ⟩ = t⟨ρ⟩⟨↑⟩`, written 2026-11-04 for
+  the axioms) is `Syntax/WeakeningSubstLemmas.v`'s `shift_upRen` read
+  backwards at `up_ren` instead of `up_ren_fun`; `SigIdGenericEta.v`'s
+  `wk_up_wk1_ren` is `wk_up_ren_on` at `wk1` with `wk1_ren`; and
+  `SigIdGenericEta.v`'s syntactic helpers (`Rel_ids`, `up_shift_var`,
+  `prod_wk`) sit in a file of typing rules, apart from the class
+  `PiLaws` they follow from. The sections that restate them lack
+  `SubstFunctionLaws`, which every system of the ladder instantiates.
+  Fixing it leaves one proof of each law; the three `UnivalenceAxioms*.v`,
+  `SigIdGenericComp.v` and `SigIdGenericEta.v` build on them. Fix, one
+  batch: those sections take `SubstFunctionLaws` and use `shift_upRen`
+  and `wk_up_ren_on`, `shift_up_ren` and `wk_up_wk1_ren` go, and
+  `Rel_ids`, `up_shift_var` and `prod_wk` move to `Syntax/PiLaws.v`.
+- D2's, D2-W's, D3's and D5's `Syntax/WeakeningLemmas.v` (`wk_arr`,
+  `wk_prod`, `wk_lam`, `wk_comp`, `wk_sig`, `wk_Id`) and
+  `AutoSubst/Extra.v` (`arr_ren1`, `subst_arr`, `subst_prod`,
+  `subst_sig`) state alike, each proved by `asimpl` at its own terms,
+  laws that follow from `LibLogRel`'s class `PiLaws`, which each of
+  these systems instantiates, and `FormerLaws`, instantiated only by
+  D4's and D5's `Axioms.v` at D3's and D5's terms (D2 and D2-W, without
+  universe levels, cannot, so their `wk_sig` and `wk_Id` stay or wait
+  for a class without the universes). `LibLogRel`'s `prod_wk` already states
+  `wk_prod` backwards. Fixing it proves each law once, generic over the
+  terms, and every rung's renaming of these formers then reads one
+  statement; the rows' typing and logical-relation files use them in
+  some dozens of places, through `rewrite`, so each row keeps its names
+  as notations for the library's lemmas. Fix, one batch: a
+  `LibLogRel/Syntax/PiLawsLemmas.v` with the laws at weakenings and at
+  substitutions, `FormerLaws`' instances at D3's and D5's terms moved
+  into their `AutoSubst/Extra.v`, the rows' lemmas abbreviating them, or, where a row's
+  `rewrite` needs its own constructors, the reason in the row's header.
