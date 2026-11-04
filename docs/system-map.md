@@ -767,3 +767,23 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D1's, D2's, D2-W's, D3's and D5's `TypingProperties/DeclarativeProperties.v`
+  each state `shift_up_ren {Γ Δ t} (ρ : Δ ≤ Γ) : t⟨ρ⟩⟨↑⟩ = t⟨↑ >> up_ren ρ⟩`,
+  proved by `asimpl`, which nothing uses. It mentions no term
+  constructor, so it holds unchanged in the five systems, and its name
+  is that of `LibLogRel/Syntax/WellWeakeningLemmas.v`'s `shift_up_ren`
+  (`t⟨↑⟩⟨up_ren ρ⟩ = t⟨ρ⟩⟨↑⟩`), a different statement, which it shadows
+  in every file importing `DeclarativeProperties.v`. Fixing it removes
+  five unused copies and the shadowing; nothing builds on them. Fix,
+  one batch: delete the five lemmas, or, if a use is wanted, state it
+  once in `LibLogRel/Syntax/WellWeakeningLemmas.v` under another name.
+- `LibLogRel/LogRelWeakeningLemmasSigId.v`'s `wk_up_subst1`
+  (`t⟨wk_up F ρ⟩[(a⟨ρ⟩)..] = t[a..]⟨ρ⟩`, moved from D2 and D2-W on
+  2026-11-04) is `LibLogRel/Syntax/WeakeningSubstLemmas.v`'s
+  `subst_ren_wk_up` read backwards, and D3's and D5's
+  `LogicalRelation/WeakeningParam.v` each state it again, as a section
+  lemma of the same name proved by `asimpl`. Fixing it leaves one
+  statement of the law; the three files' proofs of weakening at Σ types
+  build on it, two `rewrite`s each. Fix, one batch: the three proofs
+  rewrite with `<-subst_ren_wk_up`, and the three `wk_up_subst1` go.
