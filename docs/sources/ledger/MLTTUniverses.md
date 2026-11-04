@@ -46,8 +46,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints [14] |
 | `MLTTUniverses/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic [15] |
 | `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction [16] |
-| `MLTTUniverses/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; since 2026-11-02 the rules that compute no renaming or substitution through a term former are `LibLogRel/SigIdGenericDerived.v`'s |
-| `MLTTUniverses/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
 | `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction [120] |
 | `MLTTUniverses/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
 | `MLTTUniverses/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [17] |

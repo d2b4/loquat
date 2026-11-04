@@ -9,12 +9,15 @@
     System: MLTTTarget. Layer: semantic metatheory.
     Dependencies: MLTTTarget.GenericTyping, MLTTTarget.GenericTypingProperties,
     MLTTTarget.GenericTypingBundle, MLTTTarget.GenericTypingRenToWk,
-    MLTTTarget.GenericConsequences, MLTTTarget.GenericDerived,
-    MLTTTarget.GenericDerivedComp, MLTTTarget.GenericDeterminism.
+    MLTTTarget.GenericConsequences, LibLogRel.SigIdGenericDerived,
+    LibLogRel.SigIdGenericComp, LibLogRel.SigIdGenericEta,
+    MLTTTarget.GenericDeterminism.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTTarget Require Export GenericTyping GenericTypingProperties
   GenericTypingBundle GenericTypingRenToWk GenericConsequences
-  GenericDerived GenericDerivedComp GenericDeterminism.
+  GenericDeterminism.
+From Loquat.LibLogRel Require Export SigIdGenericDerived SigIdGenericComp
+  SigIdGenericEta.

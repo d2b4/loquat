@@ -195,10 +195,8 @@ identical theories/MLTT/Syntax/Weakening.v theories/MLTTTarget/Syntax/Weakening.
 # D1 and D5, TypingProperties/ (1): D1's terms lack D5's Σ, identity types, El, codes, unit, booleans and sums; these reach them through D1's Syntax/All.
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTTarget/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 
-# D2 and D2-W, top level (5): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericTypingProperties and GenericTypingBundle.
+# D2 and D2-W, top level (3): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericTypingProperties and GenericTypingBundle.
 identical theories/MLTTSigmaId/GenericConsequences.v theories/MLTTSigmaId_WeakJ/GenericConsequences.v  imports D2's GenericTypingBundle, GenericTypingProperties
-identical theories/MLTTSigmaId/GenericDerived.v theories/MLTTSigmaId_WeakJ/GenericDerived.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
-identical theories/MLTTSigmaId/GenericDerivedComp.v theories/MLTTSigmaId_WeakJ/GenericDerivedComp.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
 identical theories/MLTTSigmaId/GenericDeterminism.v theories/MLTTSigmaId_WeakJ/GenericDeterminism.v  imports D2's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk
 identical theories/MLTTSigmaId/GenericTyping.v theories/MLTTSigmaId_WeakJ/GenericTyping.v  imports D2's Notations, AutoSubst/Ast, AutoSubst/AstComp and more
 
@@ -280,13 +278,11 @@ identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTUniverses/Sy
 # D2 and D5, Syntax/ (1): D5's terms add El, the codes, unit, booleans and sums to D2's; these reach them through D2's Notations, AutoSubst/Extra and Syntax/Context.
 identical theories/MLTTSigmaId/Syntax/WeakeningSimpl.v theories/MLTTTarget/Syntax/WeakeningSimpl.v  imports D2's Notations, AutoSubst/Extra, Syntax/Context and more
 
-# D3 and D5, top level (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and GenericTypingProperties.
+# D3 and D5, top level (6): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and GenericTypingProperties.
 identical theories/MLTTTarget/AlgorithmicExamples.v theories/MLTTUniverses/AlgorithmicExamples.v  imports D5's AlgorithmicInstances, AlgorithmicJudgments, GenericAll and more
 identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/ExamplesUniverses.v theories/MLTTUniverses/ExamplesUniverses.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/GenericConsequences.v theories/MLTTUniverses/GenericConsequences.v  imports D5's GenericTypingBundle, GenericTypingProperties, Syntax/All
-identical theories/MLTTTarget/GenericDerived.v theories/MLTTUniverses/GenericDerived.v  imports D5's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk and more
-identical theories/MLTTTarget/GenericDerivedComp.v theories/MLTTUniverses/GenericDerivedComp.v  imports D5's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk and more
 identical theories/MLTTTarget/GenericDeterminism.v theories/MLTTUniverses/GenericDeterminism.v  imports D5's GenericTypingBundle, GenericTypingProperties, GenericTypingRenToWk and more
 identical theories/MLTTTarget/GenericTyping.v theories/MLTTUniverses/GenericTyping.v  imports D5's Syntax/All
 

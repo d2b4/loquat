@@ -17,7 +17,8 @@
     System: MLTTSigmaId. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.SubstLemmas,
+    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
+    LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
@@ -31,7 +32,7 @@ From Loquat.MLTTSigmaId.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
+From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -88,6 +89,13 @@ Proof. now asimpl. Qed.
   {| subst_fun_eq := fun _ _ => eq_refl ;
      up_ren_fun_eq := fun _ _ => eq_refl ;
      up_subst_fun_eq := fun _ _ => eq_refl |}.
+
+(** These terms satisfy the laws of renaming and substitution through
+    variables, Π types, abstraction and application, by computation. *)
+
+#[global] Instance PiLaws_term : PiLaws (term := term) (Rel := tRel)
+  (Prod := tProd) (Lam := tLambda) (App := tApp).
+Proof. split; reflexivity. Qed.
 
 (** The substitution equations of LibLogRel.Syntax.SubstLemmas, with
     these terms filled in, so that rewriting with them finds them. *)

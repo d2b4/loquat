@@ -9,12 +9,15 @@
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.GenericTyping, MLTTSigmaId.GenericTypingProperties,
     MLTTSigmaId.GenericTypingBundle, MLTTSigmaId.GenericTypingRenToWk,
-    MLTTSigmaId.GenericConsequences, MLTTSigmaId.GenericDerived,
-    MLTTSigmaId.GenericDerivedComp, MLTTSigmaId.GenericDeterminism.
+    MLTTSigmaId.GenericConsequences, LibLogRel.SigIdGenericDerived,
+    LibLogRel.SigIdGenericComp, LibLogRel.SigIdGenericEta,
+    MLTTSigmaId.GenericDeterminism.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId Require Export GenericTyping GenericTypingProperties
   GenericTypingBundle GenericTypingRenToWk GenericConsequences
-  GenericDerived GenericDerivedComp GenericDeterminism.
+  GenericDeterminism.
+From Loquat.LibLogRel Require Export SigIdGenericDerived SigIdGenericComp
+  SigIdGenericEta.

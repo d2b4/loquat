@@ -13,7 +13,7 @@
     System: MLTTTarget. Layer: specification.
     Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
     MLTTTarget.GenericTypingProperties, MLTTTarget.GenericTypingBundle,
-    MLTTTarget.GenericConsequences, MLTTTarget.GenericDerived,
+    MLTTTarget.GenericConsequences, LibLogRel.SigIdGenericDerived,
     MLTTTarget.Axioms,
     LibLogRel.UnivalenceAxiomsTyping.
 
@@ -21,7 +21,8 @@
 
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties
-  GenericTypingBundle GenericConsequences GenericDerived.
+  GenericTypingBundle GenericConsequences.
+From Loquat.LibLogRel Require Import SigIdGenericDerived.
 From Loquat.MLTTTarget Require Import Axioms.
 From Loquat.LibLogRel Require UnivalenceAxiomsTyping.
 

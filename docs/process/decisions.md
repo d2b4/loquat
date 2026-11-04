@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how `LibLogRel` states the laws of renaming and
+  substitution through abstraction that the rules of the identity
+  function and of composition (`LibLogRel/SigIdGenericComp.v`) need,
+  for D2 and D2-W too, which have no universe levels and so cannot
+  instantiate `FormerLaws`, whose fields include the universe at each
+  level. Options: (a) split `FormerLaws` into a class `PiLaws` of the
+  laws through variables, Π, abstraction and application, which every
+  rung instantiates, and `FormerLaws` of those through Σ, identity
+  types and the universes, its users taking both; (b) a second class
+  restating the laws through variables, Π and application beside
+  `FormerLaws`'s; (c) give D2 and D2-W a universe at each level. Chosen:
+  (a), since (b) states the same laws twice and (c) changes two
+  systems' syntax. Reversing costs merging the two classes back in the
+  three `UnivalenceAxioms*.v` files and D4's and D5's instances; it
+  stops being cheap once more library files take `PiLaws` alone.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on part (a3) of the ladder's deduplication, D4's and D5's
   `AxiomsTyping.v` from `LibLogRel/UnivalenceAxiomsTyping.v`, whose
   proofs need the formation of the universe at each level (`wft_U`)

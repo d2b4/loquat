@@ -11,7 +11,8 @@
     5.8.4) makes equivalent to the usual statement, and propositional
     resizing (section 3.5). The definitions are LibLogRel.UnivalenceAxioms'
     at D5's terms, the lemmas proved by it from the laws of
-    LibLogRel.Syntax.FormerLaws, which hold here by computation.
+    LibLogRel.Syntax.FormerLaws, which hold here by computation, and of
+    LibLogRel.Syntax.PiLaws, given with D5's terms.
 
     System: MLTTTarget. Layer: specification.
     Dependencies: MLTTTarget.Syntax.All, LibLogRel.TermFormers,
@@ -28,13 +29,14 @@ From Loquat.LibLogRel Require UnivalenceAxioms.
 
 #[export] Hint Extern 0 (HasRel _) => exact tRel : typeclass_instances.
 #[export] Hint Extern 0 (HasProd _) => exact tProd : typeclass_instances.
+#[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
 #[export] Hint Extern 0 (HasSig _) => exact tSig : typeclass_instances.
 #[export] Hint Extern 0 (HasId _) => exact tId : typeclass_instances.
 #[export] Hint Extern 0 (HasApp _) => exact tApp : typeclass_instances.
 #[export] Hint Extern 0 (HasSort _) => exact tSort : typeclass_instances.
 
 #[export] Instance FormerLaws_term : FormerLaws (term := term) (Rel := tRel)
-  (Prod := tProd) (Sig := tSig) (Id := tId) (App := tApp) (Sort := tSort).
+  (Sig := tSig) (Id := tId) (Sort := tSort).
 Proof. split; reflexivity. Qed.
 
 (** ** Contractibility, propositions and equivalences *)

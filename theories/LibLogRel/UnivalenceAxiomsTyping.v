@@ -33,7 +33,7 @@ From Loquat.LibLogRel Require Import Tactics TermFormers JudgmentNotations
   SigIdGenericDerived UnivalenceAxioms.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts FormerLaws.
+  ContextAccess Lifts PiLaws FormerLaws.
 Import UnscopedNotations.
 
 Section UnivalenceAxiomsTyping.
@@ -51,8 +51,8 @@ Section UnivalenceAxiomsTyping.
     `{Snd : HasSnd term} `{Id : HasId term} `{Refl : HasRefl term}
     `{IdElim : HasIdElim term}
     `{Sort : HasSort term} `{El : HasEl term} `{Lift : HasLift term}
-    {FLaws : FormerLaws (Rel := Rel) (Prod := Prod) (Sig := Sig) (Id := Id)
-      (App := App) (Sort := Sort)}
+    {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
+    {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
     {LLaws : LiftLaws (Lift := Lift) (El := El)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
@@ -79,7 +79,7 @@ Section UnivalenceAxiomsTyping.
 
   (** A simple arrow renamed is the arrow of the renamed types. *)
   Let arr_ren (A B : term) ρ : (Prod A B⟨↑⟩)⟨ρ⟩ = Prod A⟨ρ⟩ B⟨ρ⟩⟨↑⟩.
-  Proof. now rewrite (@Prod_ren _ _ _ _ _ _ _ _ _ FLaws), shift_up_ren. Qed.
+  Proof. now rewrite (@Prod_ren _ _ _ _ _ _ _ PLaws), shift_up_ren. Qed.
 
   Lemma wft_isContr {Γ X} : [Γ |- X] -> [Γ |- isContr X].
   Proof.
@@ -139,14 +139,14 @@ Section UnivalenceAxiomsTyping.
   Let ty_sort_var0 {Γ l} : [Γ |- Sort l] -> [Γ ,, Sort l |- Rel 0 : Sort l].
   Proof.
     intros H; pose proof (ty_var0 H) as Hv.
-    now rewrite (@Sort_ren _ _ _ _ _ _ _ _ _ FLaws) in Hv.
+    now rewrite (@Sort_ren _ _ _ _ _ _ _ FLaws) in Hv.
   Qed.
 
   Let ty_sort_var1 {Γ l l'} : [Γ |- Sort l] -> [Γ ,, Sort l |- Sort l'] ->
     [Γ ,, Sort l ,, Sort l' |- Rel 1 : Sort l].
   Proof.
     intros H H'; pose proof (ty_var1 H H') as Hv.
-    now rewrite !(@Sort_ren _ _ _ _ _ _ _ _ _ FLaws) in Hv.
+    now rewrite !(@Sort_ren _ _ _ _ _ _ _ FLaws) in Hv.
   Qed.
 
   Lemma wft_UA {Γ} l : [|- Γ] -> [Γ |- UA l].

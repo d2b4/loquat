@@ -46,8 +46,6 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/GenericTypingBundle.v` | adapted | `MLTTUniverses/GenericTypingBundle.v`, from the same file [13] |
 | `MLTTTarget/GenericTypingRenToWk.v` | adapted | `MLTTUniverses/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
 | `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file [14] |
-| `MLTTTarget/GenericDerived.v` | adapted | `MLTTUniverses/GenericDerived.v`, from the same file; since 2026-11-02 the rules that compute no renaming or substitution through a term former are `LibLogRel/SigIdGenericDerived.v`'s |
-| `MLTTTarget/GenericDerivedComp.v` | adapted | `MLTTUniverses/GenericDerivedComp.v`, from the same file |
 | `MLTTTarget/GenericDeterminism.v` | adapted | `MLTTUniverses/GenericDeterminism.v`, from the same file [21] |
 | `MLTTTarget/GenericAll.v` | adapted | `MLTTUniverses/GenericAll.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` |
 | `MLTTTarget/TypingProperties/WeakeningCases.v` | adapted | `MLTTUniverses/TypingProperties/WeakeningCases.v` [15] |

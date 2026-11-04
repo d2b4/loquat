@@ -13,7 +13,7 @@
     System: MLTTUnivalence. Layer: specification.
     Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
     MLTTUniverses.GenericTypingProperties, MLTTUniverses.GenericTypingBundle,
-    MLTTUniverses.GenericConsequences, MLTTUniverses.GenericDerived,
+    MLTTUniverses.GenericConsequences, LibLogRel.SigIdGenericDerived,
     MLTTUnivalence.Axioms,
     LibLogRel.UnivalenceAxiomsTyping.
 
@@ -21,7 +21,8 @@
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties
-  GenericTypingBundle GenericConsequences GenericDerived.
+  GenericTypingBundle GenericConsequences.
+From Loquat.LibLogRel Require Import SigIdGenericDerived.
 From Loquat.MLTTUnivalence Require Import Axioms.
 From Loquat.LibLogRel Require UnivalenceAxiomsTyping.
 

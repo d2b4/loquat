@@ -18,21 +18,22 @@
     MLTTUnivalence and MLTTTarget, with the terms made a parameter, the
     term formers found by instance resolution (LibLogRel.TermFormers),
     and the proofs by asimpl written with the laws of
-    LibLogRel.Syntax.FormerLaws and LibLogRel.Syntax.Lifts.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws and
+    LibLogRel.Syntax.Lifts.
 
     System: LibLogRel. Layer: specification.
     Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
     LibLogRel.Syntax.ContextAccess, LibLogRel.Syntax.Lifts,
-    LibLogRel.Syntax.FormerLaws.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws.
 
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts FormerLaws.
+  ContextAccess Lifts PiLaws FormerLaws.
 
 Open Scope asubst_scope.
 
@@ -126,28 +127,28 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   {RLaws : RenamingLaws term} {SLaws : SubstitutionLaws term}
   `{Rel : HasRel term} `{Prod : HasProd term} `{Sig : HasSig term}
   `{Id : HasId term} `{App : HasApp term} `{Sort : HasSort term}
-  `{El : HasEl term} `{Lift : HasLift term}
-  {FLaws : FormerLaws (Rel := Rel) (Prod := Prod) (Sig := Sig) (Id := Id)
-    (App := App) (Sort := Sort)}
+  `{El : HasEl term} `{Lift : HasLift term} `{Lam : HasLam term}
+  {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
+  {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
   {LLaws : LiftLaws (Lift := Lift) (El := El)}.
 
 (** Pushes a renaming or a substitution through the formers, then
     moves the shifts past it. The laws take the section's instances,
     which rewriting would not find by itself. *)
 Local Ltac push := repeat progress (
-  rewrite ?(@Sig_ren _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Prod_ren _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Id_ren _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@App_ren _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Rel_ren _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Sort_ren _ _ _ _ _ _ _ _ _ FLaws),
+  rewrite ?(@Sig_ren _ _ _ _ _ _ _ FLaws),
+    ?(@Prod_ren _ _ _ _ _ _ _ PLaws),
+    ?(@Id_ren _ _ _ _ _ _ _ FLaws),
+    ?(@App_ren _ _ _ _ _ _ _ PLaws),
+    ?(@Rel_ren _ _ _ _ _ _ _ PLaws),
+    ?(@Sort_ren _ _ _ _ _ _ _ FLaws),
     ?(@El_ren _ _ _ _ _ LLaws),
-    ?(@Sig_subst _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Prod_subst _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Id_subst _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@App_subst _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Rel_subst _ _ _ _ _ _ _ _ _ FLaws),
-    ?(@Sort_subst _ _ _ _ _ _ _ _ _ FLaws),
+    ?(@Sig_subst _ _ _ _ _ _ _ FLaws),
+    ?(@Prod_subst _ _ _ _ _ _ _ PLaws),
+    ?(@Id_subst _ _ _ _ _ _ _ FLaws),
+    ?(@App_subst _ _ _ _ _ _ _ PLaws),
+    ?(@Rel_subst _ _ _ _ _ _ _ PLaws),
+    ?(@Sort_subst _ _ _ _ _ _ _ FLaws),
     ?(@El_subst _ _ _ _ _ LLaws),
     ?shift_up_ren, ?shift_up_subst; cbn).
 
