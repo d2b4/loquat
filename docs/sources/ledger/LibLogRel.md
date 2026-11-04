@@ -100,6 +100,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/FormerLaws.v` | written | Renaming and substitution through variables, Π, Σ, identity types, application and the universes, as a class [72] |
 | `LibLogRel/UnivalenceAxioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4, as D4's `Axioms.v` cites them [73] |
 | `LibLogRel/UnivalenceAxiomsWeakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context with them [74] |
+| `LibLogRel/UnivalenceAxiomsTyping.v` | written | HoTT book sections 3.5 and 4.4, as D4's `AxiomsTyping.v` cites them: the axioms well formed at every instance of the generic typing interface [75] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -177,3 +178,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 72. `LibLogRel/Syntax/FormerLaws.v`: written on 2026-11-04 for the move of D4's and D5's `Axioms.v`; the class `FormerLaws` holds the equations by which Autosubst 2's generated renaming and substitution compute through these formers, which each system instantiates by computation.
 73. `LibLogRel/UnivalenceAxioms.v`: moved from the copies of `Axioms.v` in D4 and D5 on 2026-11-04, generic over the terms, the term formers found by instance resolution; `D4Context` and `D5Context` became `AxiomsContext`, and the proofs by `asimpl` are written with the laws of `Syntax/FormerLaws.v` and `Syntax/Lifts.v`.
 74. `LibLogRel/UnivalenceAxiomsWeakening.v`: moved from D4's `Weakening.v` and D5's `AxiomsWeakening.v` on 2026-11-04, generic over the terms and the instance of the generic typing interface, the term formers found by instance resolution; `ty_ua_axiom` and `ty_resize_axiom` take only the typing of variables.
+75. `LibLogRel/UnivalenceAxiomsTyping.v`: moved from the copies of `AxiomsTyping.v` in D4 and D5 on 2026-11-04, generic over the terms and the instance of the generic typing interface of the systems with Σ and identity types; the formation of the universe at each level and the decoding of its codes, fields of D3's and D5's `WfTypeLevelProperties`, are section hypotheses (decisions.md, 2026-11-04).

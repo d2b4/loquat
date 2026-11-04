@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on part (a3) of the ladder's deduplication, D4's and D5's
+  `AxiomsTyping.v` from `LibLogRel/UnivalenceAxiomsTyping.v`, whose
+  proofs need the formation of the universe at each level (`wft_U`)
+  and the decoding of codes (`wft_el`), fields of D3's and D5's
+  `WfTypeLevelProperties`. Options: (a) split the two fields from both
+  level classes into a library class, as the plan in GOAL.md said,
+  which changes the two classes, their bundles, their four instances
+  and every context that uses the fields; (b) take the two rules as
+  hypotheses of the library's section, each row passing its own
+  fields. Chosen: (b), since it touches no class or instance and only
+  these eight lemmas need the rules. Reversing costs replacing two
+  hypotheses by a class in one library file and the rows' three proofs
+  that pass them; it stops being cheap once another library file
+  takes the same two hypotheses. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how D4 (`MLTTUnivalence`) reaches the axioms stated
   once in `LibLogRel/UnivalenceAxioms.v`, part (a1) of the ladder's
   deduplication. Options: (a) D4 imports `LibLogRel` directly, its row

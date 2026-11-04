@@ -80,19 +80,13 @@ the work it names lands or its question is answered. Not here:
   - Bean (Kellison, Zielinski, Bindel and Hsu, PACMPL 9(PLDI), 2025), a
     graded type system for backward error with no mechanized soundness
     proof found: a candidate row beside NumFuzz, after the license gate.
-- 2026-10-20: the review of D4 found that D5's `Axioms.v`,
-  `AxiomsTyping.v` and `AxiomsWeakening.v` are D4's `Axioms.v`,
-  `AxiomsTyping.v` and `Weakening.v` with only their headers, imports
-  and the names `D4Context` and `D5Context` changed, as D5's
+- 2026-10-20: the review of D4 found that D5's
   `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
-  prefixed `d5_` rather than `d4_`. A shared copy, in
-  `LibLogRel` generic over the terms, needs term formers for levelled
-  universes and codes, which `LibLogRel/TermFormers.v` lacks, laws
-  for renaming and substitution through each former. It takes
-  several batches and ranks below the startable cells, so the review
-  records it here rather than as a coherence defect.
+  prefixed `d5_` rather than `d4_`. A shared copy, in `LibLogRel`
+  generic over the terms, ranks below the startable cells, so the
+  review records it here rather than as a coherence defect.
 - 2026-10-20: the review of D5 found that, beside its axiom files
-  (the line above),
+  (shared since 2026-11-04 in `LibLogRel/UnivalenceAxioms*.v`),
   `MLTTTarget/TypingProperties/WeakeningCases.v`,
   `WeakeningCasesUniv.v`, `DeclarativeBoundaries.v`,
   `Syntax/Weakening.v` and `Syntax/WeakeningSimpl.v` are D3's but for
