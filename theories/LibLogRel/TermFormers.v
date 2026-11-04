@@ -16,6 +16,7 @@
     License: MIT. *)
 
 Class HasU (term : Set) := hasU : term.
+Class HasSort (term : Set) := hasSort : nat -> term.
 Class HasIsType (term : Set) := hasIsType : term -> Set.
 Class HasProd (term : Set) := hasProd : term -> term -> term.
 Class HasLam (term : Set) := hasLam : term -> term -> term.

@@ -67,6 +67,7 @@ More precisely, an instance consists of giving notions of
 #[export] Hint Extern 0 (HasNatElim _) => exact tNatElim : typeclass_instances.
 #[export] Hint Extern 0 (HasEmptyElim _) => exact tEmptyElim : typeclass_instances.
 #[export] Hint Extern 0 (HasIdElim _) => exact tIdElim : typeclass_instances.
+#[export] Hint Extern 0 (HasSort _) => exact tSort : typeclass_instances.
 
 Notation "[ Γ |- A ↘ ]" := (TypeRedWhnf isType Γ A) (only parsing) : typing_scope.
 Notation "[ Γ |-[ ta  ] A ↘ ]" := (TypeRedWhnf (ta := ta) isType Γ A) : typing_scope.

@@ -116,7 +116,7 @@ two together.
 | `MLTT` | `LibLogRel` |
 | `MLTTSigmaId` | `LibLogRel` |
 | `MLTTUniverses` | `LibLogRel` |
-| `MLTTUnivalence` | `MLTTUniverses` |
+| `MLTTUnivalence` | `MLTTUniverses`, `LibLogRel` |
 | `MLTTTarget` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
@@ -164,7 +164,8 @@ library `LibLogRel`.
 `MLTTUniverses` is D3, the third rung, built from D2's files in the
 same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
 and judgments are D3's, so it imports `MLTTUniverses` whole, as an
-extension, and adds only the axioms it assumes in the context.
+extension, and adds only the axioms it assumes in the context, which
+it takes from `LibLogRel` at D3's terms, as D5 does at its own.
 `MLTTTarget` is D5, the target. Its terms add unit, booleans and sums
 to D3's, so it is built from D3's files as D3 was built from D2's.
 `MLTTSigmaId_WeakJ` is D2-W, the variant of D2 with weak J. Its terms

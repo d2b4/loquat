@@ -21,4 +21,24 @@ In this repository, repeatedly fill gaps in docs/system-map.md until no gap can 
 
 ## Current batch
 
-(none)
+The deduplication of the ladder: D4's and D5's axiom files stated once,
+in `LibLogRel`, generic over the terms (backlog line of 2026-10-20 on
+the review of D4; decision of 2026-11-02 in decisions.md). Split:
+
+- (a1), landed 2026-11-04: the formers and their laws.
+  `LibLogRel/TermFormers.v` gained `HasSort`;
+  `LibLogRel/Syntax/FormerLaws.v` and `LibLogRel/UnivalenceAxioms.v`
+  state the laws and the axioms; D4's and D5's `Axioms.v` abbreviate
+  the library's definitions and prove their lemmas by it.
+- (a2), next: D4's `Weakening.v` and D5's `AxiomsWeakening.v` (the axioms as
+  variables) from a library file.
+- (a3): D4's and D5's `AxiomsTyping.v` from a library file, with the
+  formation rules of the universes and decodings split from D3's and
+  D5's level classes into a library class.
+
+Sources: none; the rows' own files (HoTT book, 2013, sections 3.5, 4.4
+and 5.8, as they cite it). Why: every cell not present is blocked on
+the owner, no review is due (seven commits since the empty review
+5e914cd, interval ten), no defect or experiment is open, the shared
+cubical library has landed, and this is the deduplication's step the
+review of D4 recorded.

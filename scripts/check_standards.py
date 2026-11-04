@@ -39,7 +39,7 @@ SYSTEM_IMPORTS = {
     "MLTT": "LibLogRel",
     "MLTTSigmaId": "LibLogRel",
     "MLTTUniverses": "LibLogRel",
-    "MLTTUnivalence": "MLTTUniverses",
+    "MLTTUnivalence": "MLTTUniverses LibLogRel",
     "MLTTTarget": "LibLogRel",
     "MLTTSigmaId_WeakJ": "LibLogRel",
     "MLTTSigmaId_WeakJ_to_MLTTSigmaId": "MLTTSigmaId_WeakJ MLTTSigmaId LibLogRel",

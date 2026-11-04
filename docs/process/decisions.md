@@ -17,6 +17,20 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how D4 (`MLTTUnivalence`) reaches the axioms stated
+  once in `LibLogRel/UnivalenceAxioms.v`, part (a1) of the ladder's
+  deduplication. Options: (a) D4 imports `LibLogRel` directly, its row
+  of the import table in `systems-and-layers.md` and
+  `check_standards.py` gaining `LibLogRel`, as D3's and D5's rows have;
+  (b) D3 re-exports the library's axiom files, so that D4 keeps
+  importing D3 only. Chosen: (a), since D3 does not assume the axioms
+  and (b) would put files about them in a system without them.
+  Reversing costs one line in each copy of the table and a re-export
+  in D3; it stops being cheap once parts (a2) and (a3) import the
+  library from D4's other files as well. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-02: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on part (s3d2) of the shared cubical library
