@@ -99,6 +99,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/Syntax/Lifts.v` | written | Iterated lifts of codes and their renaming and substitution laws, for the universe case of the logical relation [71] |
 | `LibLogRel/Syntax/FormerLaws.v` | written | Renaming and substitution through variables, Π, Σ, identity types, application and the universes, as a class [72] |
 | `LibLogRel/UnivalenceAxioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4, as D4's `Axioms.v` cites them [73] |
+| `LibLogRel/UnivalenceAxiomsWeakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context with them [74] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -175,3 +176,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 71. `LibLogRel/Syntax/Lifts.v`: written for D3 on 2026-10-20; moved from the copies of `Syntax/Lifts.v` in D3 and D5 on 2026-10-22, generic over the terms, the lift and the decoding, with the class `LiftLaws` of their laws under renaming and substitution and `WhneLiftLaw`, which each system's `Syntax/NormalForms.v` instantiates; `lifts_cLift` renamed `lifts_Lift`.
 72. `LibLogRel/Syntax/FormerLaws.v`: written on 2026-11-04 for the move of D4's and D5's `Axioms.v`; the class `FormerLaws` holds the equations by which Autosubst 2's generated renaming and substitution compute through these formers, which each system instantiates by computation.
 73. `LibLogRel/UnivalenceAxioms.v`: moved from the copies of `Axioms.v` in D4 and D5 on 2026-11-04, generic over the terms, the term formers found by instance resolution; `D4Context` and `D5Context` became `AxiomsContext`, and the proofs by `asimpl` are written with the laws of `Syntax/FormerLaws.v` and `Syntax/Lifts.v`.
+74. `LibLogRel/UnivalenceAxiomsWeakening.v`: moved from D4's `Weakening.v` and D5's `AxiomsWeakening.v` on 2026-11-04, generic over the terms and the instance of the generic typing interface, the term formers found by instance resolution; `ty_ua_axiom` and `ty_resize_axiom` take only the typing of variables.

@@ -30,9 +30,10 @@ the review of D4; decision of 2026-11-02 in decisions.md). Split:
   `LibLogRel/Syntax/FormerLaws.v` and `LibLogRel/UnivalenceAxioms.v`
   state the laws and the axioms; D4's and D5's `Axioms.v` abbreviate
   the library's definitions and prove their lemmas by it.
-- (a2), next: D4's `Weakening.v` and D5's `AxiomsWeakening.v` (the axioms as
-  variables) from a library file.
-- (a3): D4's and D5's `AxiomsTyping.v` from a library file, with the
+- (a2), landed 2026-11-04: the axioms as variables.
+  `LibLogRel/UnivalenceAxiomsWeakening.v` states them; D4's
+  `Weakening.v` and D5's `AxiomsWeakening.v` prove theirs by it.
+- (a3), next: D4's and D5's `AxiomsTyping.v` from a library file, with the
   formation rules of the universes and decodings split from D3's and
   D5's level classes into a library class.
 
