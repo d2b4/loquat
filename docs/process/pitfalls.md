@@ -328,6 +328,21 @@ repository also goes into its standards.
   with "cannot unify". Restate it at the wanted dimension: `rewrite
   kan_ok_def, <- (kan_ok_def _ _ _ _ s) in H`.
 
+- 2026-11-04, in `LibLogRel/SigIdGenericEta.v`. `rewrite Prod_ren`
+  (a field of `LibLogRel.Syntax.PiLaws`, over a renaming `nat -> nat`)
+  finds no subterm in `(Prod A B)⟨ρ⟩` when `ρ : Δ ≤ Γ` is a well-formed
+  weakening, whose renaming goes through the instance `Ren1_well_wk`,
+  though the two are convertible. State the equation at the weakening
+  and prove it by conversion, `assert (E : (Prod A B)⟨ρ⟩ = Prod A⟨ρ⟩
+  B⟨wk_up A ρ⟩) by exact (Prod_ren _ _ _)`, then rewrite with `E`. In a
+  library file, `ρ >> ids` with `ρ : Δ ≤ Γ` needs the coercion of
+  `LibLogRel.Syntax.RawWeakening`, which importing `WellWeakening` alone
+  does not bring.
+- 2026-11-04, in `LibLogRel/SigIdGenericComp.v`. `eapply convtm_exp
+  with (t' := t) (u' := t')` fails with "No such bound variable t'":
+  the names are implicit arguments of a class field, so give them as
+  `eapply (convtm_exp (t' := t) (u' := t'))`.
+
 ## Exports and shadowing
 
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
