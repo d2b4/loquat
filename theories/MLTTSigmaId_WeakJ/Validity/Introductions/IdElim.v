@@ -81,9 +81,6 @@ Context `{GenericTypingProperties}.
     t[a .: b..][σ] = t[a[σ] .: (b[σ] .: σ)].
   Proof. now bsimpl. Qed.
 
-  Lemma subst_refl A x σ : (tRefl A x)[σ] = tRefl A[σ] x[σ].
-  Proof. reflexivity. Qed.
-
   Lemma IdElimCompValid {Γ Γ' l A A' x x' P P' hr hr'}
     (VΓ : [||-v Γ ≅ Γ'])
     (VA : [_ ||-v<l> A ≅ A' | VΓ ])

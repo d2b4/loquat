@@ -569,6 +569,14 @@ repository also goes into its standards.
   helper, grep the system's declarations for its name and import the
   file that has it.
 
+- 2026-11-04, reviewing D2-W and `scripts/check_standards.py`. A name
+  declared twice within one system may already be listed in
+  `scripts/duplicate-exceptions.txt` with its reason (`RPext`,
+  `ureflValidTy` and `subst_refl` of D1, D2 and D2-W are). Grep the
+  file for a doubled name before recording it as a finding, and when a
+  batch deletes one of the two declarations, delete its `name` line
+  too: the check fails on a line that no longer matches a duplicate.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
