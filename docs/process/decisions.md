@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how `LibLogRel`'s normalized witnesses of reducibility
+  (`LogRelNormalRed.v`, moved from D2 and D2-W) split an equation
+  between two Π, Σ or identity types, which the rows' `redSubst` did by
+  `injection` on their constructors. Options: (a) three fields,
+  `Prod_inj`, `Sig_inj` and `Id_inj`, added to `TermFormerLaws` beside
+  `Succ_inj` and `Refl_inj`, the two rows' instances gaining a line
+  each; (b) a new class of the three laws; (c) the three laws as
+  hypotheses of the library's section. Chosen: (a), since the class
+  already holds the injectivity of the other formers that the library
+  needs and has only these two instances. Reversing costs moving three
+  fields and their instance lines; it stops being cheap once a system
+  whose formers are not injective instantiates `TermFormerLaws`.
+  Decided under the reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how `LibLogRel`'s reflection for the logical relation
   (`LogRelNeutral.v`, moved from D2 and D2-W) learns that ℕ and
   identity types are positive types, which D2's and D2-W's proofs got

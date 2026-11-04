@@ -59,6 +59,9 @@ Proof.
   - intros n e; discriminate e.
   - intros n n' e; now injection e.
   - intros A A' x x' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' B B' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' B B' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' x x' y y' e; injection e; intros -> -> ->; repeat split.
 Qed.
 
 Notation "[ Γ ||-Π t ≅ u : A | ΠA ]" := (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)

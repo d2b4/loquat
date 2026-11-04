@@ -1,22 +1,26 @@
 (** The inversion principles of the logical relation of the systems
     built from LogRel-Coq that have Σ and identity types, generic over
     the terms: a reducible type whose weak-head normal form has a given
-    head is reducible by the case of the relation for that head. The
+    head is reducible by the case of the relation for that head, and a
+    reducible type already in weak-head normal form at a given type
+    former is reducible by that former's case. The
     library cannot match on a system's weak-head normal types, so the
     heads are the inductive TypeHead, and each system reads a head off
     a witness of its isType by an instance of TypeHeadLaws, which
     computes on its constructors. Each system's
-    LogicalRelation/Inversion.v gives that instance, re-exports this
-    file and keeps the inversions at a given type former.
+    LogicalRelation/Inversion.v gives that instance and re-exports this
+    file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Induction.v at commit 9ca549d: invLRTyEqL,
-    invLREqL, invLREqL_whred and invLREqL_whred'. Moved here from the
+    invLREqL, invLREqL_whred, invLREqL_whred', invLRU, invLRne, invLRΠ,
+    invLRΣ and invLRId. Moved here from the
     copies of Inversion.v in MLTTSigmaId and MLTTSigmaId_WeakJ, with the
     terms made a parameter, the match on isType and the projections
-    pidom to idrhs replaced by TypeHead and TypeHeadLaws, and the
-    untyped reduction a parameter.
+    pidom to idrhs replaced by TypeHead and TypeHeadLaws, the
+    untyped reduction a parameter, and the reflexive reduction at a type
+    former, redIdAlg, replaced by redtywf_refl at the type's escape.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
@@ -165,6 +169,42 @@ Section Inversions.
   Lemma invLREqL_whred' {Γ l l' A B C} (RAB : [Γ ||-<l> A ≅ B]) (lr : [Γ ||-<l'> B ≅ C]) :
     invLRTyEqL lr (tyHeadOf (whredtyR RAB).(tyred_whnf_isType)).
   Proof. eapply invLREqL, redtywf_red, tyred_whnf_red. Qed.
+
+  (** *** Inversion at a type former *)
+
+  Lemma invLREq_whnf {Γ l A B} (lr : [Γ ||-<l> A ≅ B]) (w : isType A) :
+    invLRTyEqL lr (tyHeadOf w).
+  Proof. eapply invLREqL, redtywf_red, redtywf_refl, escape, lr. Qed.
+
+  Lemma invLRU {Γ l B} : [Γ ||-<l> hasU ≅ B] -> URedTy (term := term) (U := U) l Γ hasU B.
+  Proof.
+    intros lr; pose proof (invLREq_whnf lr isType_U) as i.
+    rewrite tyHeadOf_U in i; now destruct i.
+  Qed.
+
+  Lemma invLRne {Γ l A B} : whne A -> [Γ ||-<l> A ≅ B] -> neRedTy (term := term) (U := U) Γ A B.
+  Proof.
+    intros ne lr; pose proof (invLREq_whnf lr (isType_whne ne)) as i.
+    rewrite (tyHeadOf_whne ne) in i; now destruct i.
+  Qed.
+
+  Lemma invLRΠ {Γ l dom cod B} : [Γ ||-<l> Prod dom cod ≅ B] -> [Γ ||-Π<l> Prod dom cod ≅ B].
+  Proof.
+    intros lr; pose proof (invLREq_whnf lr isType_Prod) as i.
+    rewrite tyHeadOf_Prod in i; now destruct i.
+  Qed.
+
+  Lemma invLRΣ {Γ l dom cod B} : [Γ ||-<l> Sig dom cod ≅ B] -> [Γ ||-Σ<l> Sig dom cod ≅ B].
+  Proof.
+    intros lr; pose proof (invLREq_whnf lr isType_Sig) as i.
+    rewrite tyHeadOf_Sig in i; now destruct i.
+  Qed.
+
+  Lemma invLRId {Γ l A x y B} : [Γ ||-<l> Id A x y ≅ B] -> [Γ ||-Id<l> Id A x y ≅ B].
+  Proof.
+    intros lr; pose proof (invLREq_whnf lr isType_Id) as i.
+    rewrite tyHeadOf_Id in i; now destruct i.
+  Qed.
 
 End Inversions.
 

@@ -1,6 +1,7 @@
 (** Inversion of the logical relation of D2-W by the weak-head
     normal form of a type, and the weak-head reducts of reducible types
-    and terms.
+    and terms: the instance of TypeHeadLaws for this system, and the
+    library's inversions, re-exported.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -11,7 +12,9 @@
     LibLogRel.LogRelInversion, which this file re-exports with the
     instance of TypeHeadLaws that reads the head off this system's
     isType; the instances whredTyLR and whredTmLR and the lemma
-    whredL_conv come from LibLogRel.LogRelEscape, also re-exported.
+    whredL_conv come from LibLogRel.LogRelEscape, also re-exported. The
+    inversions at a type former, invLRU, invLRne, invLRΠ, invLRΣ and
+    invLRId, also come from LibLogRel.LogRelInversion.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
@@ -54,35 +57,3 @@ Proof.
   - intros ??? w; now rewrite (isType_uniq w IdType).
   - intros ? ne w; now rewrite (isType_uniq w (NeType ne)).
 Defined. (* data: a witness in Set; matches and projections on it reduce *)
-
-(** ** Inversion principles at a type former *)
-
-Section Inversions.
-  Context `{GenericTypingProperties}.
-
-  Lemma invLRU {Γ l B} : [Γ ||-<l> U ≅ B] -> [Γ ||-U<l> U ≅ B].
-  Proof.
-    intros lr; now destruct (invLREqL lr redIdAlg UnivType).
-  Qed.
-
-  Lemma invLRne {Γ l A B} : whne A -> [Γ ||-<l> A ≅ B] -> [Γ ||-ne A ≅ B].
-  Proof.
-    intros ne lr; now destruct (invLREqL lr redIdAlg (NeType ne)).
-  Qed.
-
-  Lemma invLRΠ {Γ l dom cod B} : [Γ ||-<l> tProd dom cod ≅ B] -> [Γ ||-Π<l> tProd dom cod ≅ B].
-  Proof.
-    intros lr; now destruct (invLREqL lr redIdAlg ProdType).
-  Qed.
-
-  Lemma invLRΣ {Γ l dom cod B} : [Γ ||-<l> tSig dom cod ≅ B] -> [Γ ||-Σ<l> tSig dom cod ≅ B].
-  Proof.
-    intros lr; now destruct (invLREqL lr redIdAlg SigType).
-  Qed.
-
-  Lemma invLRId {Γ l A x y B} : [Γ ||-<l> tId A x y ≅ B] -> [Γ ||-Id<l> tId A x y ≅ B].
-  Proof.
-    intros lr; now destruct (invLREqL lr redIdAlg IdType).
-  Qed.
-
-End Inversions.
