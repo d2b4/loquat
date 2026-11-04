@@ -767,15 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C2's and C3's `OpenKanGlue.v` (`CartesianGlue/`, `CartesianCircle/`)
-  state and prove alike `kan_ok_cut`, `ocomp_on_glue_fill` and
-  `kan_comp_glue` (75 lines); only `ocomp_com`, an induction over each
-  row's types, differs, by C3's circle case. Part (s4) of the shared
-  cubical library took only the files that `identical` exceptions
-  name, so `LibCubical` has no copy. Fixing it leaves one proof of the
-  computability of `com` at Glue types; each row's `ocomp_com`, and
-  through it the fundamental lemma of open terms, builds on it. Fix,
-  one batch: a `LibCubical` file for the three lemmas by the technique
-  of (s4n), whose `OpenWeakGlue.v` and `OpenIcomGlue.v` they follow,
-  each row keeping `ocomp_com`.
