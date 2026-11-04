@@ -321,6 +321,12 @@ repository also goes into its standards.
   and the mismatch shows only where they are used. Fold each instance
   by name: `rewrite <- (ty_dsubst1_def r' A) in H1, H2, H3; rewrite <-
   (ty_dsubst1_def r' B) in H2, H3`.
+- 2026-11-04, in `LibCubical/OpenKanGlue.v`. A row's `kan_ok` does
+  not mention its `r'`, so a row's proof may apply a hypothesis at one
+  `r'` and use it at another, by conversion; in a library, where
+  `kan_ok` is a variable with the hypothesis `kan_ok_def`, that fails
+  with "cannot unify". Restate it at the wanted dimension: `rewrite
+  kan_ok_def, <- (kan_ok_def _ _ _ _ s) in H`.
 
 ## Exports and shadowing
 
