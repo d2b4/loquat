@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D2-W's `Validity/Introductions/IdElim.v` states `subst_refl A x σ :
+  (tRefl A x)[σ] = tRefl A[σ] x[σ]`, proved by `reflexivity`, which
+  nothing in D2-W uses: D2's copy rewrites with it in the validity of
+  J's computation rule on `refl`, which D2-W's weak J does not have.
+  Its name is that of `TypingProperties/SubstConsequences.v`'s
+  `subst_refl` (a well-typed substitution is convertible to itself), a
+  different statement, in the same system. Fixing it removes dead code
+  left from the restatement of D2 and the clash of names; nothing builds
+  on it. Fix, one batch: delete the lemma from D2-W's file.
+- The ledger notes on D2's and D2-W's `LogicalRelation/Definition/Helper.v`
+  (`MLTTSigmaId.md` note 24, `MLTTSigmaId_WeakJ.md` note 28) list what
+  moved from the file to `LibLogRel` but not `instKripke`, which moved to
+  `LibLogRel/LogRelInstKripke.v` on 2026-11-04 (commit 87e5704); the rows
+  of `LogicalRelation/InstKripke.v` say it. Fixing it makes the notes
+  match the files; nothing builds on them. Fix, one batch: add the move
+  to both notes.
