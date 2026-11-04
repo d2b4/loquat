@@ -22,7 +22,8 @@
     Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.Syntax.RawWeakening,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Syntax.SubstLemmas, LibLogRel.Syntax.WellWeakening.
+    LibLogRel.Syntax.SubstLemmas, LibLogRel.Syntax.WellWeakening,
+    LibLogRel.Syntax.WellWeakeningLemmas.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -30,7 +31,7 @@
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RawWeakening RenamingLaws
-  SubstitutionLaws WellWeakening.
+  SubstitutionLaws WellWeakening WellWeakeningLemmas.
 From Loquat.LibLogRel.Syntax Require SubstLemmas.
 Import UnscopedNotations.
 
@@ -161,16 +162,21 @@ Local Ltac subst_fun_pointwise :=
 Lemma upren_subst_rel0 t : t[(ids 0)]⇑ = t.
 Proof. subst_fun_pointwise. Qed.
 
+(** The laws of WellWeakeningLemmas at [up_ren], read at the systems'
+    lifting of renamings. *)
+Local Lemma up_ren_fun_ren ξ (t : term) : t⟨up_ren ξ⟩ = t⟨up_ren_fun ξ⟩.
+Proof. apply ren_ext; intros n; symmetry; apply up_ren_fun_eq'. Qed.
+
 Lemma shift_upRen ρ t : t⟨ρ⟩⟨↑⟩ = t⟨↑⟩⟨up_ren_fun ρ⟩.
-Proof. subst_fun_pointwise. Qed.
+Proof. now rewrite <- up_ren_fun_ren, shift_up_ren. Qed.
 
 Lemma wk_up_ren_on Γ Δ (ρ : Γ ≤ Δ) F (H : term) :
   H⟨wk_up F ρ⟩ = H⟨up_ren_fun ρ⟩.
-Proof. subst_fun_pointwise. Qed.
+Proof. now rewrite <- up_ren_fun_ren, wk_up_up_ren. Qed.
 
 Lemma wk_up_wk1_ren_on Γ F G (H : term) :
   H⟨wk_up F (@wk1 _ _ _ Γ G)⟩ = H⟨up_ren_fun ↑⟩.
-Proof. subst_fun_pointwise. Qed.
+Proof. now rewrite <- up_ren_fun_ren, wk_up_wk1_ren. Qed.
 
 Lemma liftSubstComm Γ F G t σ : G[t]⇑[σ] = G[t[σ] .: @wk1 _ _ _ Γ F >> σ].
 Proof. subst_fun_pointwise. Qed.

@@ -141,6 +141,25 @@ Proof.
   now rewrite !wk_to_ren_id.
 Qed.
 
+(** A shifted term renamed under a binder is the renamed term shifted. *)
+Lemma shift_up_ren (t : term) (ρ : nat -> nat) : t⟨↑⟩⟨up_ren ρ⟩ = t⟨ρ⟩⟨↑⟩.
+Proof. ren_pointwise; reflexivity. Qed.
+
+(** Renaming by a weakening lifted under a binder is renaming by the
+    lifted renaming. *)
+Lemma wk_up_up_ren {Γ Δ} F (ρ : Γ ≤ Δ) (t : term) :
+  t⟨wk_up F ρ⟩ = t⟨up_ren ρ⟩.
+Proof. apply ren_ext; intros [|n]; reflexivity. Qed.
+
+(** The weakening under a binder of a weakening by one type is the
+    shift lifted under the binder. *)
+Lemma wk_up_wk1_ren {Γ A X} (t : term) :
+  t⟨wk_up X (@wk1 _ _ _ Γ A)⟩ = t⟨up_ren ↑⟩.
+Proof.
+  rewrite wk_up_up_ren; apply ren_ext; intros [|n]; [reflexivity|].
+  cbn; now rewrite wk_to_ren_id.
+Qed.
+
 Lemma wk_comp_lunit {Γ Δ} (ρ : Δ ≤ Γ) : wk_id ∘w ρ =1 ρ.
 Proof.
   intros x; cbn.

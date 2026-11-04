@@ -18,22 +18,23 @@
     MLTTUnivalence and MLTTTarget, with the terms made a parameter, the
     term formers found by instance resolution (LibLogRel.TermFormers),
     and the proofs by asimpl written with the laws of
-    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws and
-    LibLogRel.Syntax.Lifts.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws,
+    LibLogRel.Syntax.WellWeakeningLemmas and LibLogRel.Syntax.Lifts.
 
     System: LibLogRel. Layer: specification.
     Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
     LibLogRel.Syntax.ContextAccess, LibLogRel.Syntax.Lifts,
-    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws,
+    LibLogRel.Syntax.WellWeakeningLemmas.
 
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts PiLaws FormerLaws.
+  ContextAccess Lifts PiLaws FormerLaws WellWeakeningLemmas.
 
 Open Scope asubst_scope.
 

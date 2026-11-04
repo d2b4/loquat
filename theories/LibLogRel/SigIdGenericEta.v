@@ -95,44 +95,8 @@ Section SigIdGenericEta.
 
   (** The laws take the section's instance, which rewriting would not
       find by itself. *)
-  Let Rel_ren := @Rel_ren _ _ _ _ _ _ _ PLaws.
-  Let Rel_subst := @Rel_subst _ _ _ _ _ _ _ PLaws.
-  Let App_ren := @App_ren _ _ _ _ _ _ _ PLaws.
-  Let App_subst := @App_subst _ _ _ _ _ _ _ PLaws.
   Let Prod_ren := @Prod_ren _ _ _ _ _ _ _ PLaws.
   Let Lam_ren := @Lam_ren _ _ _ _ _ _ _ PLaws.
-  Let Lam_subst := @Lam_subst _ _ _ _ _ _ _ PLaws.
-
-  (** The variables of the formers are the substitutions' variables. *)
-  Lemma Rel_ids n : Rel n = ids n.
-  Proof.
-    rewrite <- (ren_id (Rel n)), ren_as_subst.
-    now rewrite Rel_subst.
-  Qed.
-
-  (** A term renamed under a binder by the shift, then substituted at
-      the first variable by the first variable, is the term. *)
-  Lemma up_shift_var (t : term) : t⟨up_ren ↑⟩[(Rel 0)..] = t.
-  Proof.
-    rewrite ren_as_subst, subst_comp, <- subst_ids.
-    apply subst_ext; intros [|n]; cbn; rewrite subst_var; cbn.
-    - apply Rel_ids.
-    - reflexivity.
-  Qed.
-
-  (** A Π type under a well-formed weakening. *)
-  Lemma prod_wk {Γ Δ A B} (ρ : Δ ≤ Γ) :
-    (Prod A B)⟨ρ⟩ = Prod A⟨ρ⟩ B⟨wk_up A ρ⟩.
-  Proof. exact (Prod_ren _ _ _). Qed.
-
-  (** The weakening under a binder of a weakening by one type is the
-      shift lifted under the binder. *)
-  Lemma wk_up_wk1_ren {Γ A X} (u : term) :
-    u⟨wk_up X (@wk1 _ _ _ Γ A)⟩ = u⟨up_ren ↑⟩.
-  Proof.
-    apply ren_ext; intros [|n]; [reflexivity|].
-    cbn; rewrite wk_to_ren_id; reflexivity.
-  Qed.
 
   Lemma ty_up1 {Γ A X u T} :
     [Γ |- A] -> [Γ |- X] -> [Γ ,, X |- u : T] ->

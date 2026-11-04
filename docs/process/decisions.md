@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the map's coherence defect from the review 39116fc, that
+  `LibLogRel` states three laws of renaming twice. Options: (a) as the
+  defect's entry proposed, the sections of `UnivalenceAxioms*.v`,
+  `SigIdGenericComp.v` and `SigIdGenericEta.v` take
+  `SubstFunctionLaws` and use `shift_upRen` and `wk_up_ren_on`; (b) the
+  laws are proved once at Autosubst's `up_ren`, which needs only
+  `RenamingLaws`, in `Syntax/WellWeakeningLemmas.v`, and
+  `Syntax/WeakeningSubstLemmas.v` derives the versions at the systems'
+  lifting of renamings (`up_ren_fun`) from them by `up_ren_fun_eq`.
+  Chosen: (b), since it leaves one proof of each law as (a) does, while
+  (a) would add three functions and an instance to every lemma of five
+  files and to every use of them in D2 to D5. Reversing costs one batch
+  in `LibLogRel`; nothing outside the library builds on the choice.
+  Decided under the reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the backlog line of 2026-10-20 from the review of D4:
   D5's `DecidabilityAxioms.v` is D4's `Decidability.v` with its names
   prefixed `d5_`. Options: (a) a `LibLogRel` file generic over the terms

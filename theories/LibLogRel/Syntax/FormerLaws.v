@@ -3,8 +3,9 @@
     level; those through variables, Π types, abstraction and
     application are LibLogRel.Syntax.PiLaws. Each system instantiates
     the class, its fields holding by computation on its terms; the
-    lemmas after it move a shift past a renaming or a substitution
-    under one binder.
+    lemma after it moves a shift past a substitution under one binder,
+    as LibLogRel.Syntax.WellWeakeningLemmas's shift_up_ren does past a
+    renaming.
 
     Source: Written here, for the deduplication of the systems built
     from LogRel-Coq: the laws are the equations by which AutoSubst's
@@ -42,10 +43,6 @@ Section FormerLaws.
 Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
   {RLaws : RenamingLaws term} {SLaws : SubstitutionLaws term}.
-
-(** A shifted term renamed under a binder is the renamed term shifted. *)
-Lemma shift_up_ren (t : term) (ρ : nat -> nat) : t⟨↑⟩⟨up_ren ρ⟩ = t⟨ρ⟩⟨↑⟩.
-Proof. rewrite !ren_comp; now apply ren_ext. Qed.
 
 (** A shifted term substituted under a binder is the substituted term
     shifted. *)

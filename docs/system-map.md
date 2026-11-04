@@ -768,20 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `LibLogRel` states three laws of renaming twice. `Syntax/FormerLaws.v`'s
-  `shift_up_ren` (`t⟨↑⟩⟨up_ren ρ⟩ = t⟨ρ⟩⟨↑⟩`, written 2026-11-04 for
-  the axioms) is `Syntax/WeakeningSubstLemmas.v`'s `shift_upRen` read
-  backwards at `up_ren` instead of `up_ren_fun`; `SigIdGenericEta.v`'s
-  `wk_up_wk1_ren` is `wk_up_ren_on` at `wk1` with `wk1_ren`; and
-  `SigIdGenericEta.v`'s syntactic helpers (`Rel_ids`, `up_shift_var`,
-  `prod_wk`) sit in a file of typing rules, apart from the class
-  `PiLaws` they follow from. The sections that restate them lack
-  `SubstFunctionLaws`, which every system of the ladder instantiates.
-  Fixing it leaves one proof of each law; the three `UnivalenceAxioms*.v`,
-  `SigIdGenericComp.v` and `SigIdGenericEta.v` build on them. Fix, one
-  batch: those sections take `SubstFunctionLaws` and use `shift_upRen`
-  and `wk_up_ren_on`, `shift_up_ren` and `wk_up_wk1_ren` go, and
-  `Rel_ids`, `up_shift_var` and `prod_wk` move to `Syntax/PiLaws.v`.
 - D2's, D2-W's, D3's and D5's `Syntax/WeakeningLemmas.v` (`wk_arr`,
   `wk_prod`, `wk_lam`, `wk_comp`, `wk_sig`, `wk_Id`) and
   `AutoSubst/Extra.v` (`arr_ren1`, `subst_arr`, `subst_prod`,

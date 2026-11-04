@@ -33,7 +33,7 @@ From Loquat.LibLogRel Require Import Tactics TermFormers JudgmentNotations
   SigIdGenericDerived UnivalenceAxioms.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts PiLaws FormerLaws.
+  ContextAccess Lifts PiLaws FormerLaws WellWeakeningLemmas.
 Import UnscopedNotations.
 
 Section UnivalenceAxiomsTyping.
