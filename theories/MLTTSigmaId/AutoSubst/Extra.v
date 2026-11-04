@@ -21,7 +21,7 @@
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.SigIdLaws,
+    LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.BaseFormerLaws,
     LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
@@ -37,7 +37,7 @@ From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws.
+  SigIdLaws BaseFormerLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -94,6 +94,14 @@ Proof. split; reflexivity. Qed.
 #[global] Instance SigIdLaws_term : SigIdLaws (term := term) (Rel := tRel)
   (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd) (Id := tId)
   (Refl := tRefl) (IdElim := tIdElim).
+Proof. split; reflexivity. Qed.
+
+(** These terms satisfy the laws of renaming through the universe, the
+    natural numbers, zero, the successor and the empty type, by
+    computation. *)
+
+#[global] Instance BaseFormerLaws_term : BaseFormerLaws (term := term) (U := U)
+  (Nat := tNat) (Zero := tZero) (Succ := tSucc) (Empty := tEmpty).
 Proof. split; reflexivity. Qed.
 
 (** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)

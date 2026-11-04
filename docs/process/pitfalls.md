@@ -342,6 +342,25 @@ repository also goes into its standards.
   with (t' := t) (u' := t')` fails with "No such bound variable t'":
   the names are implicit arguments of a class field, so give them as
   `eapply (convtm_exp (t' := t) (u' := t'))`.
+- 2026-11-04, in `LibLogRel/LogRelWeakeningLemmas.v`. A section
+  variable `{whnf : term -> Type}` adds its universe to every
+  definition of the polymorphic section, used or not, so `wkStmt@{i j
+  k l}` became `wkStmt@{u u0 u1 i j k l}` and a later file's
+  `wkStmt@{h i j k}` failed with "Universe instance length". Define
+  what is written with explicit universes in a section of its own whose
+  variables live in `Set`.
+- 2026-11-04, in the same file. Over generic terms `(Pair A B a b)⟨ρ⟩`
+  does not compute, so `econstructor` on `isLRPair _ (Pair ..)⟨ρ⟩`
+  silently picks the neutral constructor and the next step fails far
+  away; `rewrite <-?wk_pair` first, as for `wk_lam` and `wk_refl`.
+  `change U with U⟨ρ⟩` fails for the same reason: rewrite with the
+  field of `BaseFormerLaws`, stated at a weakening `ρ : Δ ≤ Γ` so that
+  it matches the goal's renaming instance.
+- 2026-11-04, in D2's `LogicalRelation/WeakeningLemmas.v`. A row file
+  that restates a library lemma by `exact` must import the row's files
+  that export the instances the library section takes (`WhTypeLaws`,
+  `TypeHeadLaws`, ...), not only `LogicalRelation`; otherwise every
+  instance is reported missing at once.
 
 ## Exports and shadowing
 

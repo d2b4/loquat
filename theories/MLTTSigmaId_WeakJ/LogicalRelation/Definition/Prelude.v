@@ -20,7 +20,7 @@
     Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
     MLTTSigmaId_WeakJ.GenericAll, LibLogRel.NotationsLogRel,
     LibLogRel.LogRelPrelude, LibLogRel.LogRelWhRedTy,
-    LibLogRel.LogRelWhRedTm, Stdlib.
+    LibLogRel.LogRelWhRedTm, LibLogRel.WhRenLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -30,7 +30,7 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.LibLogRel Require Export LogRelPrelude LogRelWhRedTy
-  LogRelWhRedTm.
+  LogRelWhRedTm WhRenLaws.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -79,3 +79,10 @@ Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
      isType_whne _ := NeType ;
      isPosType_U := UnivPos ; isPosType_Empty := EmptyPos ;
      isPosType_whne _ := NePos |}.
+
+(** Weak-head normal forms are stable under renaming
+    (LibLogRel.WhRenLaws), by Syntax/NormalFormsRen.v. *)
+
+#[export] Instance WhRenLaws_term : WhRenLaws isType isPosType whnf whne :=
+  {| whne_ren_iff := whne_ren ; whnf_ren_iff := whnf_ren ;
+     isType_ren_iff := isType_ren ; isPosType_ren_iff := isPosType_ren |}.

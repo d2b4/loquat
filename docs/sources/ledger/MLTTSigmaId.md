@@ -77,8 +77,8 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [34] |
 | `MLTTSigmaId/LogicalRelation/Transitivity.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [35] |
 | `MLTTSigmaId/LogicalRelation/TransitivityConsequences.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [36] |
-| `MLTTSigmaId/LogicalRelation/WeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq` |
-| `MLTTSigmaId/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end |
+| `MLTTSigmaId/LogicalRelation/WeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelWeakeningLemmas.v`, which this file re-exports |
+| `MLTTSigmaId/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end; since 2026-11-04 the lemmas are in `LibLogRel/LogRelWeakening.v`, which this file re-exports |
 | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` |
 | `MLTTSigmaId/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end |
 | `MLTTSigmaId/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |

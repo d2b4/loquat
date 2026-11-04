@@ -19,6 +19,26 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how `LibLogRel` states what the weakening of D2's and
+  D2-W's logical relation needs of their terms beyond `PiLaws` and
+  `SigIdLaws`: that renaming fixes the universe, ℕ, zero and the empty
+  type and goes under the successor, and that weak-head normal forms,
+  neutrals and (positive) types are stable under renaming. Options:
+  (a) two new classes, `Syntax/BaseFormerLaws.v` and `WhRenLaws.v`,
+  instantiated in D2's and D2-W's `AutoSubst/Extra.v` and
+  `LogicalRelation/Definition/Prelude.v`; (b) the renaming laws as
+  fields of `PiLaws` and the normal-form laws as fields of
+  `WhTypeLaws`; (c) leave the weakening in the rows. Chosen: (a),
+  since (b) would make D3 and D5, whose universes take levels, give a
+  universe law for `PiLaws`, and would add a renaming to `WhTypeLaws`,
+  which every section of the logical relation takes, while (c) leaves
+  about 300 lines stated twice. Reversing costs merging the fields into
+  the other classes and their instances, one batch; it stops being
+  cheap once more library files take the classes.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how the ladder's deduplication states the laws of
   renaming through Σ types, pairs, the projections, identity types,
   reflexivity and J for D2 and D2-W too, which have no universe levels
