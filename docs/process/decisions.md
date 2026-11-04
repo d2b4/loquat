@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how the ladder's deduplication states the laws of
+  renaming through Σ types, pairs, the projections, identity types,
+  reflexivity and J for D2 and D2-W too, which have no universe levels
+  and so could not instantiate `FormerLaws`, whose fields included the
+  universe's. Options: (a) split the laws through Σ and identity types
+  out of `FormerLaws` into a class `SigIdLaws`, with those through
+  pairs, the projections, reflexivity and J added, `FormerLaws`
+  keeping the universe's, as the entry of 2026-11-04 on `PiLaws` did;
+  (b) make `SigIdLaws` a superclass of `FormerLaws`; (c) leave D2's and
+  D2-W's laws in the rows. Chosen: (a), since (b) changes every
+  explicit use of the fields as (a) does and adds a coercion, and (c)
+  leaves eight laws proved four times. Reversing costs merging the
+  classes back in the three `UnivalenceAxioms*.v` files and the four
+  rows' instances; it stops being cheap once more library files take
+  `SigIdLaws` alone. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the map's coherence defect from the review 39116fc, that
   `LibLogRel` states three laws of renaming twice. Options: (a) as the
   defect's entry proposed, the sections of `UnivalenceAxioms*.v`,

@@ -13,15 +13,15 @@
     2026-10-19. The substitution equations that mention no term
     constructor but the variables are in LibLogRel.Syntax.SubstLemmas
     since 2026-10-19, named here for these terms. Since 2026-11-04 the
-    substitution of arrows and Π types is LibLogRel.Syntax.PiLaws's,
-    named here, and arr_ren1, which nothing used, is deleted; that of
-    Σ types stays here, since these terms have no universe levels to
-    instantiate LibLogRel.Syntax.FormerLaws.
+    substitution of arrows, Π and Σ types is LibLogRel.Syntax.PiLaws's
+    and LibLogRel.Syntax.SigIdLaws's, named here, and arr_ren1, which
+    nothing used, is deleted.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
+    LibLogRel.Syntax.SigIdLaws,
     LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId_WeakJ.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
@@ -36,7 +36,8 @@ From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws.
+From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
+  SigIdLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -65,9 +66,6 @@ Notation arr A B := (tProd A B⟨↑⟩).
 Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).
 Notation idterm A  := (tLambda A (tRel 0)).
 
-Lemma subst_sig X Y σ : (tSig X Y)[σ] = tSig X[σ] Y[up_term_term σ].
-Proof. now asimpl. Qed.
-
 (** These terms satisfy the substitution laws that the files of
     LibLogRel generic over the terms assume, and AutoSubst's functions
     on them are the generic operations. *)
@@ -90,6 +88,14 @@ Proof. now asimpl. Qed.
   (Prod := tProd) (Lam := tLambda) (App := tApp).
 Proof. split; reflexivity. Qed.
 
+(** These terms satisfy the laws of renaming and substitution through
+    Σ and identity types, by computation. *)
+
+#[global] Instance SigIdLaws_term : SigIdLaws (term := term) (Rel := tRel)
+  (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd) (Id := tId)
+  (Refl := tRefl) (IdElim := tIdElim).
+Proof. split; reflexivity. Qed.
+
 (** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)
 Notation subst_arr :=
   (@Loquat.LibLogRel.Syntax.PiLaws.subst_arr term Ren_term Subst_term
@@ -97,6 +103,11 @@ Notation subst_arr :=
 Notation subst_prod :=
   (@Loquat.LibLogRel.Syntax.PiLaws.subst_prod term Ren_term Subst_term
      VarInstance_term SubstitutionLaws_term tRel tProd tLambda tApp PiLaws_term
+     subst_term upRen_term_term up_term_term SubstFunctionLaws_term).
+Notation subst_sig :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.subst_sig term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term
+     tProd tLambda tApp PiLaws_term
      subst_term upRen_term_term up_term_term SubstFunctionLaws_term).
 
 (** The substitution equations of LibLogRel.Syntax.SubstLemmas, with

@@ -18,23 +18,24 @@
     MLTTUnivalence and MLTTTarget, with the terms made a parameter, the
     term formers found by instance resolution (LibLogRel.TermFormers),
     and the proofs by asimpl written with the laws of
-    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws,
-    LibLogRel.Syntax.WellWeakeningLemmas and LibLogRel.Syntax.Lifts.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.SigIdLaws,
+    LibLogRel.Syntax.FormerLaws, LibLogRel.Syntax.WellWeakeningLemmas
+    and LibLogRel.Syntax.Lifts.
 
     System: LibLogRel. Layer: specification.
     Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
     LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
     LibLogRel.Syntax.ContextAccess, LibLogRel.Syntax.Lifts,
-    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.FormerLaws,
-    LibLogRel.Syntax.WellWeakeningLemmas.
+    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.SigIdLaws,
+    LibLogRel.Syntax.FormerLaws, LibLogRel.Syntax.WellWeakeningLemmas.
 
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts PiLaws FormerLaws WellWeakeningLemmas.
+  ContextAccess Lifts PiLaws FormerLaws SigIdLaws WellWeakeningLemmas.
 
 Open Scope asubst_scope.
 
@@ -129,27 +130,31 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   `{Rel : HasRel term} `{Prod : HasProd term} `{Sig : HasSig term}
   `{Id : HasId term} `{App : HasApp term} `{Sort : HasSort term}
   `{El : HasEl term} `{Lift : HasLift term} `{Lam : HasLam term}
+  `{Pair : HasPair term} `{Fst : HasFst term} `{Snd : HasSnd term}
+  `{Refl : HasRefl term} `{IdElim : HasIdElim term}
   {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
-  {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
+  {FLaws : FormerLaws (Sort := Sort)}
+  {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst)
+    (Snd := Snd) (Id := Id) (Refl := Refl) (IdElim := IdElim)}
   {LLaws : LiftLaws (Lift := Lift) (El := El)}.
 
 (** Pushes a renaming or a substitution through the formers, then
     moves the shifts past it. The laws take the section's instances,
     which rewriting would not find by itself. *)
 Local Ltac push := repeat progress (
-  rewrite ?(@Sig_ren _ _ _ _ _ _ _ FLaws),
+  rewrite ?(@Sig_ren _ _ _ _ _ _ _ _ _ _ _ SILaws),
     ?(@Prod_ren _ _ _ _ _ _ _ PLaws),
-    ?(@Id_ren _ _ _ _ _ _ _ FLaws),
+    ?(@Id_ren _ _ _ _ _ _ _ _ _ _ _ SILaws),
     ?(@App_ren _ _ _ _ _ _ _ PLaws),
     ?(@Rel_ren _ _ _ _ _ _ _ PLaws),
-    ?(@Sort_ren _ _ _ _ _ _ _ FLaws),
+    ?(@Sort_ren _ _ _ _ FLaws),
     ?(@El_ren _ _ _ _ _ LLaws),
-    ?(@Sig_subst _ _ _ _ _ _ _ FLaws),
+    ?(@Sig_subst _ _ _ _ _ _ _ _ _ _ _ SILaws),
     ?(@Prod_subst _ _ _ _ _ _ _ PLaws),
-    ?(@Id_subst _ _ _ _ _ _ _ FLaws),
+    ?(@Id_subst _ _ _ _ _ _ _ _ _ _ _ SILaws),
     ?(@App_subst _ _ _ _ _ _ _ PLaws),
     ?(@Rel_subst _ _ _ _ _ _ _ PLaws),
-    ?(@Sort_subst _ _ _ _ _ _ _ FLaws),
+    ?(@Sort_subst _ _ _ _ FLaws),
     ?(@El_subst _ _ _ _ _ LLaws),
     ?shift_up_ren, ?shift_up_subst; cbn).
 

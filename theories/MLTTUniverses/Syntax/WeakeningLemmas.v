@@ -11,14 +11,14 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d. This file is its last
     part. wk_cprod and wk_csig are written here. Since 2026-11-04 wk_prod, wk_lam,
-    wk_sig and wk_Id are LibLogRel.Syntax.PiLaws's and
-    LibLogRel.Syntax.FormerLaws's, named here, and wk_arr and wk_comp,
-    which nothing used, are deleted.
+    wk_sig, wk_pair, wk_fst, wk_snd, wk_Id, wk_refl and wk_idElim are
+    LibLogRel.Syntax.PiLaws's and LibLogRel.Syntax.SigIdLaws's, named
+    here, and wk_arr and wk_comp, which nothing used, are deleted.
 
     System: MLTTUniverses. Layer: syntax.
     Dependencies: LibLogRel.Syntax.WellWeakeningLemmas,
     LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.FormerLaws, LibLogRel.Utils,
+    LibLogRel.Syntax.SigIdLaws, LibLogRel.Utils,
     LibLogRel.Tactics, MLTTUniverses.Notations,
     MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context,
     MLTTUniverses.Syntax.NormalForms,
@@ -138,28 +138,33 @@ Notation wk_lam :=
      tLambda tApp PiLaws_term).
 
 Notation wk_sig :=
-  (@Loquat.LibLogRel.Syntax.FormerLaws.wk_sig term Ren_term Subst_term tRel tSig
-     tId tSort FormerLaws_term).
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_sig term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
-Lemma wk_pair {A B a b Γ Δ} (ρ : Δ ≤ Γ) : tPair A⟨ρ⟩ B⟨wk_up A ρ⟩ a⟨ρ⟩ b⟨ρ⟩ = (tPair A B a b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
+Notation wk_pair :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_pair term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
-Lemma wk_fst {p Γ Δ} (ρ : Δ ≤ Γ) : tFst p⟨ρ⟩ = (tFst p)⟨ρ⟩.
-Proof. now cbn. Qed.
+Notation wk_fst :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_fst term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
-Lemma wk_snd {p Γ Δ} (ρ : Δ ≤ Γ) : tSnd p⟨ρ⟩ = (tSnd p)⟨ρ⟩.
-Proof. now cbn. Qed.
+Notation wk_snd :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_snd term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
 Notation wk_Id :=
-  (@Loquat.LibLogRel.Syntax.FormerLaws.wk_Id term Ren_term Subst_term tRel tSig
-     tId tSort FormerLaws_term).
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_Id term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
-Lemma wk_refl {A x Γ Δ} (ρ : Δ ≤ Γ) : tRefl A⟨ρ⟩ x⟨ρ⟩ = (tRefl A x)⟨ρ⟩.
-Proof. now cbn. Qed.
+Notation wk_refl :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_refl term Ren_term Subst_term
+     tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term).
 
-Lemma wk_idElim {A x P hr y e Δ Γ} (ρ : Δ ≤ Γ) :
-  tIdElim A⟨ρ⟩ x⟨ρ⟩ P⟨wk_up (tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)) (wk_up A ρ)⟩ hr⟨ρ⟩ y⟨ρ⟩ e⟨ρ⟩ = (tIdElim A x P hr y e)⟨ρ⟩.
-Proof.  now cbn. Qed.
+Notation wk_idElim :=
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_idElim term Ren_term Subst_term
+     RenamingLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim
+     SigIdLaws_term).
 
 Lemma wk_cprod {a b Γ Δ} (ρ : Δ ≤ Γ) :
   cProd a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cProd a b)⟨ρ⟩.

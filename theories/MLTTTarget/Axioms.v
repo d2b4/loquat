@@ -32,6 +32,11 @@ From Loquat.LibLogRel Require UnivalenceAxioms.
 #[export] Hint Extern 0 (HasLam _) => exact tLambda : typeclass_instances.
 #[export] Hint Extern 0 (HasSig _) => exact tSig : typeclass_instances.
 #[export] Hint Extern 0 (HasId _) => exact tId : typeclass_instances.
+#[export] Hint Extern 0 (HasPair _) => exact tPair : typeclass_instances.
+#[export] Hint Extern 0 (HasFst _) => exact tFst : typeclass_instances.
+#[export] Hint Extern 0 (HasSnd _) => exact tSnd : typeclass_instances.
+#[export] Hint Extern 0 (HasRefl _) => exact tRefl : typeclass_instances.
+#[export] Hint Extern 0 (HasIdElim _) => exact tIdElim : typeclass_instances.
 #[export] Hint Extern 0 (HasApp _) => exact tApp : typeclass_instances.
 #[export] Hint Extern 0 (HasSort _) => exact tSort : typeclass_instances.
 

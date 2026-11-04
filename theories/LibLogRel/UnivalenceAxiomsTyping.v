@@ -33,7 +33,7 @@ From Loquat.LibLogRel Require Import Tactics TermFormers JudgmentNotations
   SigIdGenericDerived UnivalenceAxioms.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts PiLaws FormerLaws WellWeakeningLemmas.
+  ContextAccess Lifts PiLaws FormerLaws SigIdLaws WellWeakeningLemmas.
 Import UnscopedNotations.
 
 Section UnivalenceAxiomsTyping.
@@ -52,7 +52,9 @@ Section UnivalenceAxiomsTyping.
     `{IdElim : HasIdElim term}
     `{Sort : HasSort term} `{El : HasEl term} `{Lift : HasLift term}
     {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
-    {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
+    {FLaws : FormerLaws (Sort := Sort)}
+    {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst)
+      (Snd := Snd) (Id := Id) (Refl := Refl) (IdElim := IdElim)}
     {LLaws : LiftLaws (Lift := Lift) (El := El)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
@@ -139,14 +141,14 @@ Section UnivalenceAxiomsTyping.
   Let ty_sort_var0 {Γ l} : [Γ |- Sort l] -> [Γ ,, Sort l |- Rel 0 : Sort l].
   Proof.
     intros H; pose proof (ty_var0 H) as Hv.
-    now rewrite (@Sort_ren _ _ _ _ _ _ _ FLaws) in Hv.
+    now rewrite (@Sort_ren _ _ _ _ FLaws) in Hv.
   Qed.
 
   Let ty_sort_var1 {Γ l l'} : [Γ |- Sort l] -> [Γ ,, Sort l |- Sort l'] ->
     [Γ ,, Sort l ,, Sort l' |- Rel 1 : Sort l].
   Proof.
     intros H H'; pose proof (ty_var1 H H') as Hv.
-    now rewrite !(@Sort_ren _ _ _ _ _ _ _ FLaws) in Hv.
+    now rewrite !(@Sort_ren _ _ _ _ FLaws) in Hv.
   Qed.
 
   Lemma wft_UA {Γ} l : [|- Γ] -> [Γ |- UA l].

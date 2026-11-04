@@ -23,7 +23,7 @@ From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
   SigIdTypingProperties UnivalenceAxioms.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
-  ContextAccess Lifts PiLaws FormerLaws.
+  ContextAccess Lifts PiLaws FormerLaws SigIdLaws.
 Import UnscopedNotations.
 
 (** ** Where the axioms are *)
@@ -41,8 +41,12 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   `{Rel : HasRel term} `{Prod : HasProd term} `{Sig : HasSig term}
   `{Id : HasId term} `{App : HasApp term} `{Sort : HasSort term}
   `{El : HasEl term} `{Lift : HasLift term} `{Lam : HasLam term}
+  `{Pair : HasPair term} `{Fst : HasFst term} `{Snd : HasSnd term}
+  `{Refl : HasRefl term} `{IdElim : HasIdElim term}
   {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
-  {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
+  {FLaws : FormerLaws (Sort := Sort)}
+  {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst)
+    (Snd := Snd) (Id := Id) (Refl := Refl) (IdElim := IdElim)}
   {LLaws : LiftLaws (Lift := Lift) (El := El)}.
 
 (** A variable of a closed type keeps its type after the context is
@@ -109,7 +113,9 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   `{IdElim : HasIdElim term}
   `{Sort : HasSort term} `{El : HasEl term} `{Lift : HasLift term}
   {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
-  {FLaws : FormerLaws (Rel := Rel) (Sig := Sig) (Id := Id) (Sort := Sort)}
+  {FLaws : FormerLaws (Sort := Sort)}
+  {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst)
+    (Snd := Snd) (Id := Id) (Refl := Refl) (IdElim := IdElim)}
   {LLaws : LiftLaws (Lift := Lift) (El := El)}
   `{ta : tag}
   `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}

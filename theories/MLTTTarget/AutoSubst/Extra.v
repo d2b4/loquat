@@ -14,15 +14,15 @@
     constructor but the variables are in LibLogRel.Syntax.SubstLemmas
     since 2026-10-19, named here for these terms. Since 2026-11-04 the
     substitution of arrows, Π and Σ types is LibLogRel.Syntax.PiLaws's
-    and LibLogRel.Syntax.FormerLaws's, named here, with the instance of
-    FormerLaws moved here from the axioms' file, and arr_ren1, which
-    nothing used, is deleted.
+    and LibLogRel.Syntax.SigIdLaws's, named here, with the instance of
+    LibLogRel.Syntax.FormerLaws moved here from the axioms' file, and
+    arr_ren1, which nothing used, is deleted.
 
     System: MLTTTarget. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.FormerLaws,
+    LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.FormerLaws,
     LibLogRel.Syntax.SubstLemmas,
     MLTTTarget.AutoSubst.AstNotations,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
@@ -37,7 +37,7 @@ From Loquat.MLTTTarget.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  FormerLaws.
+  SigIdLaws FormerLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -89,11 +89,15 @@ Notation idterm A  := (tLambda A (tRel 0)).
 Proof. split; reflexivity. Qed.
 
 (** These terms satisfy the laws of renaming and substitution through
-    Σ types, identity types and the universe at each level, by
+    Σ and identity types and through the universe at each level, by
     computation. *)
 
-#[global] Instance FormerLaws_term : FormerLaws (term := term) (Rel := tRel)
-  (Sig := tSig) (Id := tId) (Sort := tSort).
+#[global] Instance SigIdLaws_term : SigIdLaws (term := term) (Rel := tRel)
+  (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd) (Id := tId)
+  (Refl := tRefl) (IdElim := tIdElim).
+Proof. split; reflexivity. Qed.
+
+#[global] Instance FormerLaws_term : FormerLaws (term := term) (Sort := tSort).
 Proof. split; reflexivity. Qed.
 
 (** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)
@@ -105,8 +109,8 @@ Notation subst_prod :=
      VarInstance_term SubstitutionLaws_term tRel tProd tLambda tApp PiLaws_term
      subst_term upRen_term_term up_term_term SubstFunctionLaws_term).
 Notation subst_sig :=
-  (@Loquat.LibLogRel.Syntax.FormerLaws.subst_sig term Ren_term Subst_term
-     VarInstance_term SubstitutionLaws_term tRel tSig tId tSort FormerLaws_term
+  (@Loquat.LibLogRel.Syntax.SigIdLaws.subst_sig term Ren_term Subst_term
+     VarInstance_term SubstitutionLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim SigIdLaws_term
      tProd tLambda tApp PiLaws_term
      subst_term upRen_term_term up_term_term SubstFunctionLaws_term).
 
