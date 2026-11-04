@@ -77,8 +77,8 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/TransitivityConsequences.v` | adapted | `MLTTSigmaId/LogicalRelation/TransitivityConsequences.v`, unchanged but for its imports [40] |
 | `MLTTSigmaId_WeakJ/LogicalRelation/WeakeningLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/WeakeningLemmas.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelWeakeningLemmas.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v` | adapted | `MLTTSigmaId/LogicalRelation/Weakening.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelWeakening.v`, which this file re-exports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v` | adapted | `MLTTSigmaId/LogicalRelation/Neutral.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelNeutralLemmas.v`, which this file re-exports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v` | adapted | `MLTTSigmaId/LogicalRelation/Neutral.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelNeutral.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v` | ported | `MLTTSigmaId/LogicalRelation/InstKripke.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v` | adapted | `MLTTSigmaId/LogicalRelation/ReductionLemmas.v`, unchanged but for its imports [41] |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v` | adapted | `MLTTSigmaId/LogicalRelation/Reduction.v`, unchanged but for its imports [42] |

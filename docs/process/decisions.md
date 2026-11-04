@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how `LibLogRel`'s reflection for the logical relation
+  (`LogRelNeutral.v`, moved from D2 and D2-W) learns that ℕ and
+  identity types are positive types, which D2's and D2-W's proofs got
+  from the constructors of their `isPosType`. Options: (a) two fields,
+  `isPosType_Nat` and `isPosType_Id`, added to `WhTypeLaws` beside
+  `isPosType_U` and `isPosType_Empty`, the two rows' instances gaining
+  a line; (b) a new class of the two laws; (c) the two facts as
+  hypotheses of the library's section. Chosen: (a), since the class
+  already holds the positivity of the other formers and has only these
+  two instances. Reversing costs moving two fields and two instance
+  lines; it stops being cheap once a system with no positive ℕ or
+  identity type instantiates `WhTypeLaws`. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how `LibLogRel` states what the weakening of D2's and
   D2-W's logical relation needs of their terms beyond `PiLaws` and
   `SigIdLaws`: that renaming fixes the universe, ℕ, zero and the empty

@@ -77,7 +77,8 @@ Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
      isType_Nat := NatType ; isType_Empty := EmptyType ;
      isType_Sig _ _ := SigType ; isType_Id _ _ _ := IdType ;
      isType_whne _ := NeType ;
-     isPosType_U := UnivPos ; isPosType_Empty := EmptyPos ;
+     isPosType_U := UnivPos ; isPosType_Nat := NatPos ;
+     isPosType_Empty := EmptyPos ; isPosType_Id _ _ _ := IdPos ;
      isPosType_whne _ := NePos |}.
 
 (** Weak-head normal forms are stable under renaming

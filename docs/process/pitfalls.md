@@ -361,6 +361,16 @@ repository also goes into its standards.
   that export the instances the library section takes (`WhTypeLaws`,
   `TypeHeadLaws`, ...), not only `LogicalRelation`; otherwise every
   instance is reported missing at once.
+- 2026-11-04, in `LibLogRel/LogRelNeutral.v`. A library lemma whose
+  conclusion names the variable `Rel 0` of `HasRel` is applied in the
+  rows by `eapply` at goals whose variable is still `(tRel 0 .: σ) 0`:
+  unification solves the instance as `?Rel := tRel 0 .: σ` and then
+  fails at the other side ("Unable to unify ... σ' ... σ"). Restate
+  such lemmas in the row at `tRel 0`, as D2's `LogicalRelation/
+  Neutral.v` does for `var0` and `var0conv`. Likewise, the library's
+  `URedTy`, `URedTm`, `PiRedTm` and `SigRedTm` take the universe,
+  `isType`, `Lam` or `Pair` as plain implicit arguments, not instances:
+  give them by name (`URedTm (term := term) (U := U) (isType := isType)`).
 
 ## Exports and shadowing
 

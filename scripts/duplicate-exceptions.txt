@@ -222,8 +222,8 @@ identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_W
 identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/Irrelevance.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v  imports D2's GenericAll
 identical theories/MLTTSigmaId/LogicalRelation/IrrelevanceSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/IrrelevanceSigId.v  imports D2's GenericAll
-identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v  imports D2's GenericAll, LogicalRelation/Induction
-identical theories/MLTTSigmaId/LogicalRelation/NeutralLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v  imports D2's GenericAll, LogicalRelation/Induction
+identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v  imports D2's GenericAll, LogicalRelation/TransitivityConsequences
+identical theories/MLTTSigmaId/LogicalRelation/NeutralLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NeutralLemmas.v  imports D2's GenericAll, LogicalRelation/TransitivityConsequences
 identical theories/MLTTSigmaId/LogicalRelation/NormalRed.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/Reduction.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v  imports D2's GenericAll, LogicalRelation/Induction
 identical theories/MLTTSigmaId/LogicalRelation/ReductionLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v  imports D2's GenericAll, LogicalRelation/Induction

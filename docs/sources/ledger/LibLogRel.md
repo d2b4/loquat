@@ -110,6 +110,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelWeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq`, but for the lemmas at Σ and identity types [81] |
 | `LibLogRel/LogRelWeakeningLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`: `wkΣ`, `wk_isLRPair`, `wkSigRedTerm`, `wkLRΣ` and `wkId` [81] |
 | `LibLogRel/LogRelWeakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end [81] |
+| `LibLogRel/LogRelNeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` [82] |
+| `LibLogRel/LogRelNeutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end [82] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -194,3 +196,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 79. `LibLogRel/Syntax/BaseFormerLaws.v`: written on 2026-11-04 for the move of D2's and D2-W's weakening of the logical relation; D2 and D2-W instantiate it by computation in their `AutoSubst/Extra.v`
 80. `LibLogRel/WhRenLaws.v`: written on 2026-11-04 for the same move; D2 and D2-W instantiate it in their `LogicalRelation/Definition/Prelude.v` with the lemmas of their `Syntax/NormalFormsRen.v`
 81. `LibLogRel/LogRelWeakeningLemmas.v`, `LibLogRel/LogRelWeakeningLemmasSigId.v` and `LibLogRel/LogRelWeakening.v`: moved from the copies of `LogicalRelation/WeakeningLemmas.v` and `LogicalRelation/Weakening.v` in D2 and D2-W on 2026-11-04, generic over the terms, the lemmas at Σ and identity types split off into the second file; `kripke` and `wkStmt` sit in a section of their own so that they carry no universe of the normal-form predicates; the renaming of the formers comes from `PiLaws`, `SigIdLaws` and `BaseFormerLaws`, and that of normal forms from `WhRenLaws`; `wkLRΣ` and `wkLR`, headline theorems, are restated in the rows
+82. `LibLogRel/LogRelNeutralLemmas.v` and `LibLogRel/LogRelNeutral.v`: moved from the copies of `LogicalRelation/NeutralLemmas.v` and `LogicalRelation/Neutral.v` in D2 and D2-W on 2026-11-04, generic over the terms; the positivity of ℕ and of identity types comes from two fields added to `WhTypeLaws` (`LogRelWhRedTy.v`) for the move; `reflect_Sig`, `reflect_Id` and `reflectLR`, headline theorems, are restated in the rows
