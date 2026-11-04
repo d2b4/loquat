@@ -768,28 +768,14 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C2's and C3's `OpenGlue.v` (`CartesianGlue/`, `CartesianCircle/`)
-  state and prove alike the laws of open computability at Glue types
-  (`ocomp_glue_holds`, the annotations of `unglue` and their typing,
-  `ocomp_equiv_app`), but for `whd_cases`, whose `destruct` names each
-  row's type formers. Part (s4) of the shared cubical library took only
-  the files that `identical` exceptions name, and this one differs by
-  that pattern, so `LibCubical` has no copy. Fixing it leaves one proof
-  of each law; `OpenConversion.v` and so the rest of each row's open
-  computability build on it, so later rows over C3 would restate it
-  again. Fix, one batch: `LibCubical/OpenGlue.v` by the technique of
-  (s4a), each row keeping `whd_cases` and taking the rest by a `gen`
-  notation; if the library's hypotheses would take more lines than the
-  proofs it removes (about 95 per row), as the decision on (s3d2)
-  found, record that in `docs/process/decisions.md` instead.
 - C2's and C3's `OpenKanGlue.v` (`CartesianGlue/`, `CartesianCircle/`)
   state and prove alike `kan_ok_cut`, `ocomp_on_glue_fill` and
   `kan_comp_glue` (75 lines); only `ocomp_com`, an induction over each
-  row's types, differs, by C3's circle case. For the same reason as
-  `OpenGlue.v` above, `LibCubical` has no copy. Fixing it leaves one
-  proof of the computability of `com` at Glue types; each row's
-  `ocomp_com`, and through it the fundamental lemma of open terms,
-  builds on it. Fix, one batch: a
-  `LibCubical` file for the three lemmas by the technique of (s4n),
-  whose `OpenWeakGlue.v` and `OpenIcomGlue.v` they follow, each row
-  keeping `ocomp_com`; or the decision above, if it applies.
+  row's types, differs, by C3's circle case. Part (s4) of the shared
+  cubical library took only the files that `identical` exceptions
+  name, so `LibCubical` has no copy. Fixing it leaves one proof of the
+  computability of `com` at Glue types; each row's `ocomp_com`, and
+  through it the fundamental lemma of open terms, builds on it. Fix,
+  one batch: a `LibCubical` file for the three lemmas by the technique
+  of (s4n), whose `OpenWeakGlue.v` and `OpenIcomGlue.v` they follow,
+  each row keeping `ocomp_com`.
