@@ -112,6 +112,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelWeakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end [81] |
 | `LibLogRel/LogRelNeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` [82] |
 | `LibLogRel/LogRelNeutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end [82] |
+| `LibLogRel/LogRelInstKripke.v` | adapted | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, with `instKripke` of `theories/LogicalRelation/Definition/Helper.v` [83] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -197,3 +198,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 80. `LibLogRel/WhRenLaws.v`: written on 2026-11-04 for the same move; D2 and D2-W instantiate it in their `LogicalRelation/Definition/Prelude.v` with the lemmas of their `Syntax/NormalFormsRen.v`
 81. `LibLogRel/LogRelWeakeningLemmas.v`, `LibLogRel/LogRelWeakeningLemmasSigId.v` and `LibLogRel/LogRelWeakening.v`: moved from the copies of `LogicalRelation/WeakeningLemmas.v` and `LogicalRelation/Weakening.v` in D2 and D2-W on 2026-11-04, generic over the terms, the lemmas at Σ and identity types split off into the second file; `kripke` and `wkStmt` sit in a section of their own so that they carry no universe of the normal-form predicates; the renaming of the formers comes from `PiLaws`, `SigIdLaws` and `BaseFormerLaws`, and that of normal forms from `WhRenLaws`; `wkLRΣ` and `wkLR`, headline theorems, are restated in the rows
 82. `LibLogRel/LogRelNeutralLemmas.v` and `LibLogRel/LogRelNeutral.v`: moved from the copies of `LogicalRelation/NeutralLemmas.v` and `LogicalRelation/Neutral.v` in D2 and D2-W on 2026-11-04, generic over the terms; the positivity of ℕ and of identity types comes from two fields added to `WhTypeLaws` (`LogRelWhRedTy.v`) for the move; `reflect_Sig`, `reflect_Id` and `reflectLR`, headline theorems, are restated in the rows
+83. `LibLogRel/LogRelInstKripke.v`: moved from the copies of `LogicalRelation/InstKripke.v` and of `instKripke` in `LogicalRelation/Definition/Helper.v` in D2 and D2-W on 2026-11-04, generic over the terms, the substitutions written with Autosubst's `ids` in place of the rows' `tRel`; `instKripkeSubstTm`, a headline theorem, is restated in the rows

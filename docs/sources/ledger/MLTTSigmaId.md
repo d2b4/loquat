@@ -81,7 +81,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end; since 2026-11-04 the lemmas are in `LibLogRel/LogRelWeakening.v`, which this file re-exports |
 | `MLTTSigmaId/LogicalRelation/NeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelNeutralLemmas.v`, which this file re-exports |
 | `MLTTSigmaId/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end; since 2026-11-04 the lemmas are in `LibLogRel/LogRelNeutral.v`, which this file re-exports |
-| `MLTTSigmaId/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |
+| `MLTTSigmaId/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`; since 2026-11-04 the lemmas, with `instKripke` of `Definition/Helper.v`, are in `LibLogRel/LogRelInstKripke.v`, which this file re-exports |
 | `MLTTSigmaId/LogicalRelation/ReductionLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [37] |
 | `MLTTSigmaId/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [38] |
 | `MLTTSigmaId/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d` [39] |

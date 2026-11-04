@@ -61,12 +61,6 @@ Proof.
   - intros A A' x x' e; injection e; intros -> ->; split; reflexivity.
 Qed.
 
-Lemma instKripke `{GenericTypingProperties} {Γ A B l} (wfΓ : [|-Γ])
-  (h : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ B⟨ρ⟩]) : [Γ ||-<l> A ≅ B].
-Proof.
-  specialize (h Γ wk_id wfΓ); now rewrite 2!wk_id_ren_on in h.
-Qed.
-
 Notation "[ Γ ||-Π t ≅ u : A | ΠA ]" := (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)
   (App := tApp) (Γ:=Γ) (A:=A) t u (ParamRedTy.toPack ΠA)).
 Notation "[ Γ ||-Σ t ≅ u : A | ΣA ]" := (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig)
