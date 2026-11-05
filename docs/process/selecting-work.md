@@ -30,7 +30,10 @@ the others, in order, each leaving `make verify` green. A split of
 more than a few parts is kept in its own file under
 [`../plans/`](../plans/), or in its experiment's file, with one
 backlog line pointing to it, and the file is deleted in the batch that
-lands its last part (owner decision of 2026-10-23). A cell is
+lands its last part (owner decision of 2026-10-23). A plan holds only
+its open parts: the batch that lands a part deletes its bullet, and the
+commit message records it (owner request of 2026-11-05;
+`scripts/check_standards.py` checks it). A cell is
 blocked only for the two reasons above: a missing dependency, or an
 owner decision, reserved to the owner by rule 4 below, not yet made (owner decision of 2026-10-21).
 
@@ -54,7 +57,7 @@ section.
 3. **Decide reversible questions yourself.** A question is reversible when changing course later costs only work inside Loquat and leaves every landed headline theorem true as stated. Typical examples: proof technique, binder or domain representation, the order and split of parts, and which option of a design question to try. For such a question:
    - choose, using the evidence at hand and any owner preference recorded in [decisions.md](decisions.md) or the backlog;
    - prefer the option that is cheaper to undo when the evidence is even;
-   - record a dated entry in [decisions.md](decisions.md): the options, the choice, why, what reversing it would cost, and "decided under the reversible-decision rule; the owner may overturn it";
+   - record a dated entry in [decisions.md](decisions.md): the options, the choice, why, what reversing it would cost, and "decided under the reversible-decision rule; the owner may overturn it". A split of a part already in a plan file under [`../plans/`](../plans/) is no such entry: it is recorded as the plan's new sub-bullets and in the commit message. A change of route or technique still gets an entry (owner request of 2026-11-05);
    - then proceed.
 
    Reversal gets dearer as work builds on a choice, so the entry also says when it stops being cheap, for example "once C3's Dec builds on it".

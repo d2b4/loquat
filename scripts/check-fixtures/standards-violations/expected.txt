@@ -48,4 +48,5 @@ standards: theories/STLC/Copy5.v is identical to theories/Cost/Copy6.v apart fro
 standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'name STLC gone', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'identical theories/STLC/A.v theories/Cost/B.v', which is no longer a duplicate
+standards: docs/plans/example.md:5 says a part landed: delete the part and let the commit message record it
 status 1

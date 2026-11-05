@@ -296,6 +296,22 @@ class Checker:
             if parts[0] == "theories" and "/".join(parts[1:]) not in named:
                 self.report(f"{f} has no row in docs/sources/ledger/")
 
+    # Plans hold open work only (selecting-work.md, owner request of
+    # 2026-11-05): a line of docs/plans/*.md that says a part landed
+    # fails, but for the sentence pointing to git log.
+    def check_plans(self):
+        d = self.path(os.path.join("docs", "plans"))
+        if not os.path.isdir(d):
+            return
+        for name in sorted(os.listdir(d)):
+            if not name.endswith(".md"):
+                continue
+            rel = os.path.join("docs", "plans", name)
+            for n, line in enumerate(read_lines(os.path.join(d, name))[0], 1):
+                if re.search(r"\blanded\b", line, re.IGNORECASE) and "git log" not in line:
+                    self.report(f"{rel}:{n} says a part landed: delete the part and let "
+                                "the commit message record it")
+
     # Duplicates (systems-and-layers.md): a declaration name defined in
     # two files of one directory, or two files of theories/ identical
     # apart from their headers and imports, fails unless the exceptions
@@ -398,6 +414,7 @@ def run(root, system_imports=SYSTEM_IMPORTS):
     checker.check_notices()
     checker.check_ledger(vfiles)
     checker.check_duplicates(systems, bodies)
+    checker.check_plans()
     if checker.ok:
         print(f"standards: {len(vfiles)} files checked, no violations")
     return 0 if checker.ok else 1
