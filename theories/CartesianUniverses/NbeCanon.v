@@ -50,6 +50,14 @@ Proof.
     first [contradiction | congruence | (do 2 eexists; reflexivity)].
 Qed.
 
+(** A code at its head equal to a path type is a path type. *)
+Lemma teq_path_chead l U A a0 a1 rho delta A1 rho1 delta1 R :
+  chead A1 delta1 -> teq_ l U (TPath A a0 a1) rho delta A1 rho1 delta1 R -> exists A2 x0 x1, A1 = TPath A2 x0 x1.
+Proof.
+  intros Hh D; inversion D; subst; cbn [chead] in Hh;
+    first [contradiction | congruence | (do 3 eexists; reflexivity)].
+Qed.
+
 Lemma teq_glue_off_chead l U a T f B rho delta A1 rho1 delta1 R :
   decide [] (csubst delta a) = false -> chead A1 delta1 ->
   teq_ l U (TGlue a T f B) rho delta A1 rho1 delta1 R ->

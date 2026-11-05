@@ -549,6 +549,12 @@ repository also goes into its standards.
   And an `Example` with a binder its statement never uses fails with
   "Cannot infer the type of b".
 
+- 2026-11-05, in C4's Norm part (n3d8h3c6c). `repeat split` on a goal
+  ending in `csub_per Gamma ...` also splits the `csub_per`, a
+  fixpoint on `Gamma`, once the context is a cons or the term is
+  unfolded, and `assumption` then fails with "No such assumption". Give
+  the conjunction as a term (`conj Hs (conj G (conj G E))`).
+
 ## Exports and shadowing
 
 - 2026-11-04, in C4's `NbeUnatStages.v`. A plan that uses a lemma in a

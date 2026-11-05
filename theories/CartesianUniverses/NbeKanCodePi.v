@@ -119,8 +119,8 @@ Qed.
 
 (** A slot computing cofinally with a part related at [TU l] is
     related at [TU l]. *)
-Lemma slot_part_univ X t E2 d D2 c : cereg E2 -> creg X ->
-  ccof X (ceval (tm_dsubst D t) E2 d) -> seq D2 (dcomp d D) ->
+Lemma slot_part_univ zeta X t E2 d D2 c : cereg E2 -> creg X ->
+  ccof X (ceval (tm_dsubst zeta t) E2 d) -> seq D2 (dcomp d zeta) ->
   cper (TU l) R D (ceval t E2 D2) c -> exists c', cper (TU l) E dvar X c'.
 Proof.
   intros G2 RX C Q H0.
@@ -138,7 +138,7 @@ Proof.
   destruct (kreach_reg _ _ _ _ _ _ GE GE K) as (G1 & _).
   destruct (kreach_reg _ _ _ _ _ _ G G K2) as (GR1 & _).
   destruct (HA _ _ K2) as (c0 & H0).
-  exact (slot_part_univ _ a _ _ _ _ GR1 (creg_eval _ _ _ G1) (S 0 _ Hp0) Q H0).
+  exact (slot_part_univ D _ a _ _ _ _ GR1 (creg_eval _ _ _ G1) (S 0 _ Hp0) Q H0).
 Qed.
 
 Lemma slot_reach_b E1 D1 x e : kreach E E dvar E1 E1 D1 ->
@@ -154,7 +154,7 @@ Proof.
   { exact (proj1 (cper_ty_dsubst_seq (TEl a) D _ _ _ _ _ GR1 (seq_sym _ _ Q)) He1). }
   destruct (HB _ _ _ K2 He2) as (c0 & H0).
   pose proof (slot_cof_lam _ _ _ _ _ _ _ G1 GR1 Re (S 1 _ Hp1)) as C.
-  exact (slot_part_univ _ b _ _ _ _ (cereg_ccons _ _ Re GR1) (creg_eval _ _ _ (cereg_ccons _ _ Re G1)) C Q H0).
+  exact (slot_part_univ D _ b _ _ _ _ (cereg_ccons _ _ Re GR1) (creg_eval _ _ _ (cereg_ccons _ _ Re G1)) C Q H0).
 Qed.
 
 End Reach.
@@ -195,16 +195,16 @@ Qed.
 
 (** * From the parts' judgments *)
 
-Section Parts.
+Section Ctx.
 
-Variables (phi : list cof) (Gamma : list ty) (l : nat) (a b : tm).
-Hypotheses (Ha : csem_tm_eq phi Gamma a a (TU l)) (Hb : csem_tm_eq phi (TEl a :: Gamma) b b (TU l)).
+Variables (phi : list cof) (Gamma : list ty) (l : nat).
+Hypothesis (HG : csem_ctx phi Gamma).
 
 Lemma reach_csub tau R D R1 R1' D1 : Instances.sat D phi -> cereg R ->
   csub_per Gamma D tau R tau R -> kreach R R D R1 R1' D1 ->
   Instances.sat D1 phi /\ cereg R1 /\ cereg R1' /\ csub_per Gamma D1 tau R1 tau R1'.
 Proof.
-  intros Hs G E K; pose proof (proj1 (proj1 Ha)) as HG.
+  intros Hs G E K.
   induction K as [| xi sigma E1 E1' D1 _ (S1 & G1 & G1' & E1a) | s E1 E1' D1 _ (S1 & G1 & G1' & E1a)].
   - exact (conj Hs (conj G (conj G E))).
   - exact (csem_kripke _ _ _ _ _ _ _ xi sigma HG S1 G1 G1' E1a).
@@ -212,22 +212,6 @@ Proof.
     split; [exact S2 | split; [apply cereg_shift, G1 | split; [apply cereg_shift, G1' |]]].
     refine (csub_per_ext _ (dcomp s D1) _ _ _ _ _ _ _ G2 (cereg_shift _ _ G1) G2' (cereg_shift _ _ G1') _ _ (seq_refl _) E2);
       apply ceenv_ren_id.
-Qed.
-
-Lemma ucl_parts_reach tau R D : Instances.sat D phi -> cereg R -> csub_per Gamma D tau R tau R ->
-  (forall R1 D1, kreach R R D R1 R1 D1 -> exists c, cper (TU l) R D (ceval (tm_subst tau a) R1 D1) c) /\
-  (forall R1 D1 e, kreach R R D R1 R1 D1 -> cper (TEl (tm_subst tau a)) R1 D1 e e ->
-     exists c, cper (TU l) R D (ceval (tm_subst (up tau) b) (ccons e R1) D1) c).
-Proof.
-  intros Hs G E; split.
-  - intros R1 D1 K; destruct (reach_csub _ _ _ _ _ _ Hs G E K) as (S1 & G1 & _ & E1).
-    pose proof (proj2 Ha _ _ _ _ _ S1 G1 G1 E1) as H; cbn [ty_subst] in H.
-    eexists; exact (cper_univ_move _ _ _ R D _ _ H).
-  - intros R1 D1 e K He; destruct (reach_csub _ _ _ _ _ _ Hs G E K) as (S1 & G1 & _ & E1).
-    pose proof (csub_per_up _ _ _ _ _ _ (TEl a) _ _ G1 G1 E1 He) as E2.
-    destruct (cper_reg _ _ _ _ _ He) as (Re & _).
-    pose proof (proj2 Hb _ _ _ _ _ S1 (cereg_ccons _ _ Re G1) (cereg_ccons _ _ Re G1) E2) as H; cbn [ty_subst] in H.
-    eexists; exact (cper_univ_move _ _ _ R D _ _ H).
 Qed.
 
 (** The clause at a code whose instances read types, from the predicate
@@ -238,7 +222,7 @@ Lemma csem_kan_code c (X : (nat -> tm) -> ty) : (forall tau, ccon (tm_subst tau 
      ckan_at l (ty_abs [] 2 (ty_dsubst D (X tau))) A' (abs_env u v (ty_parts [] (ty_dsubst D (X tau))) R) rho' dvar) ->
   csem_kan phi Gamma l c.
 Proof.
-  intros HX K delta tau rho tau' rho' Hs G G' E; pose proof (proj1 (proj1 Ha)) as HG.
+  intros HX K delta tau rho tau' rho' Hs G G' E.
   pose proof (csub_per_refl_l _ _ _ _ _ _ (csem_ctx_csctx _ _ _ HG Hs) G G' E) as E0.
   apply (ukel_code _ _ (X tau)); [exact G | apply HX |].
   intros xi s.
@@ -247,9 +231,32 @@ Proof.
   intros u v A' rho1 Ru Rv G2; exact (K _ _ _ _ _ _ _ S1 G1 E1 Ru Rv G2).
 Qed.
 
+End Ctx.
+
+Section Parts.
+
+Variables (phi : list cof) (Gamma : list ty) (l : nat) (a b : tm).
+Hypotheses (Ha : csem_tm_eq phi Gamma a a (TU l)) (Hb : csem_tm_eq phi (TEl a :: Gamma) b b (TU l)).
+
+Lemma ucl_parts_reach tau R D : Instances.sat D phi -> cereg R -> csub_per Gamma D tau R tau R ->
+  (forall R1 D1, kreach R R D R1 R1 D1 -> exists c, cper (TU l) R D (ceval (tm_subst tau a) R1 D1) c) /\
+  (forall R1 D1 e, kreach R R D R1 R1 D1 -> cper (TEl (tm_subst tau a)) R1 D1 e e ->
+     exists c, cper (TU l) R D (ceval (tm_subst (up tau) b) (ccons e R1) D1) c).
+Proof.
+  intros Hs G E; split.
+  - intros R1 D1 K; destruct (reach_csub _ _ (proj1 (proj1 Ha)) _ _ _ _ _ _ Hs G E K) as (S1 & G1 & _ & E1).
+    pose proof (proj2 Ha _ _ _ _ _ S1 G1 G1 E1) as H; cbn [ty_subst] in H.
+    eexists; exact (cper_univ_move _ _ _ R D _ _ H).
+  - intros R1 D1 e K He; destruct (reach_csub _ _ (proj1 (proj1 Ha)) _ _ _ _ _ _ Hs G E K) as (S1 & G1 & _ & E1).
+    pose proof (csub_per_up _ _ _ _ _ _ (TEl a) _ _ G1 G1 E1 He) as E2.
+    destruct (cper_reg _ _ _ _ _ He) as (Re & _).
+    pose proof (proj2 Hb _ _ _ _ _ S1 (cereg_ccons _ _ Re G1) (cereg_ccons _ _ Re G1) E2) as H; cbn [ty_subst] in H.
+    eexists; exact (cper_univ_move _ _ _ R D _ _ H).
+Qed.
+
 Theorem csem_kan_cpi : csem_kan phi Gamma l (cpi a b).
 Proof.
-  apply (csem_kan_code _ (fun tau => TPi (TEl (tm_subst tau a)) (TEl (tm_subst (up tau) b))));
+  apply (csem_kan_code _ _ _ (proj1 (proj1 Ha)) _ (fun tau => TPi (TEl (tm_subst tau a)) (TEl (tm_subst (up tau) b))));
     [intros tau n R D; reflexivity |].
   intros tau R D u v A' rho1 Hs G E Ru Rv G2.
   destruct (ucl_parts_reach _ _ _ Hs G E) as (UA & UB).
@@ -261,7 +268,7 @@ Qed.
 
 Theorem csem_kan_csigma : csem_kan phi Gamma l (csigma a b).
 Proof.
-  apply (csem_kan_code _ (fun tau => TSigma (TEl (tm_subst tau a)) (TEl (tm_subst (up tau) b))));
+  apply (csem_kan_code _ _ _ (proj1 (proj1 Ha)) _ (fun tau => TSigma (TEl (tm_subst tau a)) (TEl (tm_subst (up tau) b))));
     [intros tau n R D; reflexivity |].
   intros tau R D u v A' rho1 Hs G E Ru Rv G2.
   destruct (ucl_parts_reach _ _ _ Hs G E) as (UA & UB).

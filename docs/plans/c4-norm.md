@@ -53,7 +53,12 @@ fragment, which has no Kan composition and no Glue types.
         predicate at its decoding's lines. The formers without parts
         (`bool`, the circle, the universes) present (NbeKanCon.v's
         `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
-        - (n3d8h3d) at path codes and `clift`;
+        - (n3d8h3d2) at `clift`, split from (n3d8h3d).
+          `clift a` is no `ccon`: where `a` reads a code of `A` it
+          reads one of `ty_lift A` (`NbeLiftReadings.v`'s `ccode_clc`).
+          Untested: that the predicate at level `S l` at the abstraction of
+          `ty_lift A` follows from `ukel (teq l)` of `a`, which `urel` gives
+          at `TU l`;
         - (n3d8h3e) at Glue codes;
       - (n3d8h4) deep validity and the motives, after C3's
         `NbeValidDeep.v` and `NbeFundMotive.v`;
