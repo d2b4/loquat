@@ -47,6 +47,32 @@ Proof.
     try match goal with Hl : lhead (TEl t) rho delta |- _ => destruct (Hl _ _ K) end; assumption.
 Qed.
 
+(** The premise of a line with a decoding on the left, read at a code
+    that the decoding reads: the code is at its head, and equal to the
+    right side at the line's generic point of the stage. *)
+Lemma ckan_prem_el_read l c X rho rho' delta r r1 r' r1' a a' t t' b b' sigma A1 d1 : cereg rho -> cereg rho' ->
+  ckan_prem l (TEl c) X rho' rho delta r r1 r' r1' a a' t t' b b' ->
+  ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar A1 d1 ->
+  chead A1 d1 /\ exists R, teq l X (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))
+    A1 (ccode_env (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar) d1 R.
+Proof.
+  intros G G' (_ & _ & _ & PL & _) Hc.
+  pose proof (cereg_shift dshift _ (cereg_shift sigma _ G)) as Gg.
+  pose proof (cereg_shift dshift _ (cereg_shift sigma _ G')) as Gg'.
+  assert (Sg : seq (dscons (dvar 0) (dcomp (dcomp dshift sigma) delta)) (dup (dcomp sigma delta)))
+    by (intros [| n]; [reflexivity | exact (dcomp_assoc dshift sigma delta n)]).
+  destruct (cteq_eenv _ _ _ _ _ _ _ (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))
+    (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))
+    (cereg_shift _ _ G') (cereg_shift _ _ G) Gg' Gg
+    (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) Sg
+    (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) Sg (PL (dcomp dshift sigma) (dvar 0))) as (R & D0).
+  split; [exact (teq_el_cheads _ _ _ _ _ _ _ _ _ _ D0 Hc _ _ _ Hc) |].
+  pose proof (teq_el_inv _ _ _ _ _ _ _ _ _ _ Gg' D0 Hc) as D1.
+  assert (Gk : cereg (ccode_env (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar))
+    by (apply cereg_code, creg_eval, Gg').
+  exists R; exact (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D1 (cereg_mono _ Gk) (cereg_mono _ Gg))).
+Qed.
+
 Lemma seq_dup_id_comp d : seq (dcomp (dup dvar) d) d.
 Proof. intros n; unfold dcomp; destruct (d n); try destruct n0; reflexivity. Qed.
 
@@ -109,19 +135,7 @@ Proof.
     split; [exact (seq_point_later s sigma x) |].
     rewrite (decide_seq a _ _ (dscons_seq x _ _ (dcomp_assoc s sigma delta))).
     exact (decide_call_at a D s x Call).
-  - destruct P as (_ & _ & _ & PL & _).
-    assert (Sg : seq (dscons (dvar 0) (dcomp (dcomp dshift sigma) delta)) (dup D))
-      by (intros [| n]; [reflexivity | exact (dcomp_assoc dshift sigma delta n)]).
-    destruct (cteq_eenv _ _ _ _ _ _ _ (cenv_shift dshift (cenv_shift sigma rho')) (dup D)
-      (cenv_shift dshift (cenv_shift sigma rho)) (dup D)
-      (cereg_shift _ _ G') (cereg_shift _ _ G) Gg' Gg
-      (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) Sg
-      (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) Sg (PL (dcomp dshift sigma) (dvar 0))) as (R & D0).
-    pose proof (teq_el_cheads _ _ _ _ _ _ _ _ _ _ D0 Hc _ _ _ Hc) as Hh.
-    pose proof (teq_el_inv _ _ _ _ _ _ _ _ _ _ Gg' D0 Hc) as D1.
-    assert (Gk : cereg (ccode_env (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup D)) dvar))
-      by (apply cereg_code, creg_eval, Gg').
-    pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D1 (cereg_mono _ Gk) (cereg_mono _ Gg))) as D2.
+  - destruct (ckan_prem_el_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P Hc) as (Hh & R & D2).
     destruct (teq_glue_off_chead _ _ _ _ _ _ _ _ _ _ _ _ Hd Hh D2) as (a1 & T1 & f1 & B1 & -> & Ha1).
     apply (ckan_at_sym _ _ _ _ _ _ Gs GE).
     cbn [ty_dsubst ty_abs].

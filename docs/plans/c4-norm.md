@@ -50,7 +50,15 @@ fragment, which has no Kan composition and no Glue types.
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)), the Kan clauses first:
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
-        predicate at its decoding's lines;
+        predicate at its decoding's lines. The formers without parts
+        (`bool`, the circle, the universes) present (NbeKanCon.v's
+        `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
+        - (n3d8h3b) `csem_kan` asked only at environments related by
+          the context, since a former with parts reads the clause of
+          its parts, which an unrelated environment does not give;
+        - (n3d8h3c) the clause at Π and Σ codes;
+        - (n3d8h3d) at path codes and `clift`;
+        - (n3d8h3e) at Glue codes;
       - (n3d8h4) deep validity and the motives, after C3's
         `NbeValidDeep.v` and `NbeFundMotive.v`;
       - (n3d8h5) the congruence of the Kan predicate along lines at the
