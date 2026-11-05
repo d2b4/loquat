@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1191,43 +1191,23 @@ fragment, which has no Kan composition and no Glue types.
               the right side's reading at the stages where the left
               code line reads a neutral code (decision of 2026-11-05
               on the design and split of (n3d8h1c2b)), split:
-              - (n3d8h1c2b1) the layers at one fuel: composition and
-                reflection at a Glue type whose cofibration holds and
-                at a decoding whose code line reads a code, with the
-                premises moved to the part (`cteq_glue_on_r`) and to
-                the abstraction (`ckan_prem_el_abs` with the sides
-                swapped), landed (`NbeKanRightLayers.v`; reflection
-                there by `NbeReflect.v`'s `reflect_glue_on` and
-                `reflect_el`);
-              - (n3d8h1c2b2) the reading: there the right side's
-                composition reads, up to the fuel, the reflection of the
-                left's neutral composition at a closure equal to the
-                left's target, by induction on the right side's layers
-                rather than on the fuel (decision of 2026-11-05
-                revising the design of (n3d8h1c2b2)), split:
-                - (n3d8h1c2b2a) the layers, landed (`NbeNeLayers.v`'s
-                  `nlay`): read off the derivation at the generic point
-                  (`nlay_teq`) and moved to the abstraction at which a
-                  decoding composes (`nlay_el_abs`);
-                - (n3d8h1c2b2b) the reading by induction on the bound
-                  on the layers, which the moves keep, with the layers
-                  of the next side by `nlay_teq` at the start and
-                  `nlay_el_abs` at each decoding, split:
-                  - (n3d8h1c2b2b1) the left side substituted by the
-                    stage, as `ckan_prem_el_abs_r` has it, reads back
-                    its base and tubes as the left side does
-                    (`NbeKanLeftSubst.v`), so it reads the same neutral
-                    composition, landed;
-                  - (n3d8h1c2b2b2) the induction, with the left side's
-                    readbacks given as `rcof_com_el_reflect` gives them,
-                    and at each decoding `rcof_com_el_code`, the
-                    premises by `ckan_prem_el_abs_r` and the readbacks
-                    by `crb_subst_base` and `crb_subst_tube`; at each
-                    Glue layer `eval_com_glue_on` and
-                    `ckan_prem_glue_on_r`; at the neutral decoding the
-                    readbacks equated as in `rcof_com_el_ne_agree`;
+              - (n3d8h1c2b1) the premises at the layers: at a Glue
+                type whose cofibration holds, moved to the part
+                (`cteq_glue_on_r`), and at a decoding whose code line
+                reads a code, to the abstraction (`ckan_prem_el_abs`
+                with the sides swapped), landed (`NbeKanRightLayers.v`);
+              - (n3d8h1c2b2) the reading, landed: there the right
+                side's composition reads, up to the fuel, the reflection
+                of the left's neutral composition at a closure equal to
+                the left's target (`NbeKanRightRead.v`'s `right_read0`),
+                by induction on a bound on the right side's layers
+                (`NbeNeLayers.v`) rather than on the fuel (decision of
+                2026-11-05 revising the design of (n3d8h1c2b2)), with
+                the left side substituted by the stage at each decoding
+                reading back as the left side (`NbeKanLeftSubst.v`);
               - (n3d8h1c2b3) `NbeKanElNeRR.v` restated for every right
-                side, and `ckan_at_el_l`'s hypotheses at the neutral
+                side, from `right_read0` with the premises shifted to
+                each stage, and `ckan_at_el_l`'s hypotheses at the neutral
                 stages discharged;
           - (n3d8h1c3) `urel` switched to `ukel`, given by
             `ukel_stages`, `ckan_at_el` and `cuniv_all_ukan` from it,

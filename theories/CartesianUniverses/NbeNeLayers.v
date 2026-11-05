@@ -54,6 +54,14 @@ Inductive nlay (u : tm) : nat -> ty -> cenv -> stage -> Prop :=
 
 (** * Moves *)
 
+(** Equivalent environments are cofinally equivalent. *)
+Lemma cenv_cof_eenv rho rho' : ceenv rho rho' -> cenv_cof rho rho'.
+Proof.
+  intros E; split; intros m; exists m; apply env_req_le; intros k sigma;
+    [exact (E k m sigma) | exact (req_sym _ _ (E k m sigma))].
+Qed.
+
+
 (** Along cofinally equivalent environments and stages. *)
 Theorem nlay_cof u n B E d : nlay u n B E d -> cereg E ->
   forall E' d', cereg E' -> cenv_cof E E' -> seq d d' -> nlay u n B E' d'.
@@ -175,8 +183,7 @@ Proof.
   { apply (nlay_cof _ _ _ _ _ HA GR); [apply cereg_shift, GR | | exact (seq_sym _ _ S0)].
     assert (E : ceenv R (cenv_shift s0 R)).
     { exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ GR S0) (ceenv_shift_id _ GR))). }
-    split; intros m; exists m; apply env_req_le; intros k sigma;
-      [exact (E k m sigma) | exact (req_sym _ _ (E k m sigma))]. }
+    exact (cenv_cof_eenv _ _ E). }
   assert (GX : cereg (cenv_shift dshift (abs_env b T (ty_parts [] A) R)))
     by exact (cereg_shift _ _ (cereg_abs_env _ _ _ _ Rb RT GR)).
   pose proof (cabs_com_el A R b T GR Rb RT dshift (dvar 0)) as HX.

@@ -1,19 +1,16 @@
-(** The layers of a right side related to a decoding of a neutral code
-    in C4's completeness model, one fuel at a time (C4's Norm, part
+(** The premises at the layers of a right side related to a decoding of
+    a neutral code in C4's completeness model (C4's Norm, part
     (n3d8h1c2b1), docs/plans/c4-norm.md). Where a decoding's code line
     reads a neutral code, a right side related to it at the generic
     point is, through [teq_glue_r], a Glue type whose cofibration holds
     and, through [teq_el_r], a decoding whose code line reads a code
     whose decoding is so related (the decision of 2026-11-05 on the
     design and split of (n3d8h1c2b)). At the first, the premises of
-    composition move to the part ([ckan_prem_glue_on_r]) and composition
-    evaluates, one fuel lower, composition at the part
-    ([eval_com_glue_on]); at the second, composition evaluates, two
-    fuels lower, composition at the abstraction of the code's decoding
-    ([eval_com_el_code], Evaluation.v's [vcom_el]), and the premises
-    move to the abstraction with the left side substituted by the stage
-    ([ckan_prem_el_abs_r]), whose code line reads the same neutral codes
-    ([ccne_el_dsubst]).
+    composition move to the part ([ckan_prem_glue_on_r]); at the second,
+    to the abstraction of the code's decoding, at which composition
+    composes (Evaluation.v's [vcom_el]), with the left side substituted
+    by the stage ([ckan_prem_el_abs_r]), whose code line reads the same
+    neutral codes ([ccne_el_dsubst]).
 
     Source: Written here, after C4's NbeKan.v ([ckan_at_glue_r]) and
     NbeElPrem.v ([ckan_prem_el_abs]), whose premises it states with the
@@ -50,34 +47,7 @@ Proof.
     (decide_call_at _ _ sigma x Hc) (HA sigma x)).
 Qed.
 
-(** Composition at it evaluates, one fuel lower, composition at its
-    part. *)
-Lemma eval_com_glue_on n c T f B r r' a t b rho delta sigma :
-  decide [] (csubst (dcomp sigma delta) (call c)) = true ->
-  eval (S n) (com (TGlue c T f B) r r' a t b) rho delta sigma = eval n (com T r r' a t b) rho delta sigma.
-Proof. intros Hc; simpl eval at 1; cbv zeta; simpl csubst in Hc; rewrite Hc; reflexivity. Qed.
-
 (** * A decoding whose code line reads a code *)
-
-(** Composition at a decoding whose code line reads a code at the
-    stage, off the cofibration and along a direction not trivial there,
-    evaluates, two fuels lower, composition at the abstraction of the
-    code's decoding (Evaluation.v's [vcom_el]). *)
-Lemma eval_com_el_code n c r r' a t b rho delta sigma A1 rho1 delta1 :
-  let d := dcomp sigma delta in
-  let rz := venv dshift (venv sigma rho) in
-  dim_eqb (dsubst d r) (dsubst d r') = false -> decide [] (csubst d a) = false ->
-  eval (S n) c rz (dup d) dvar = RCode A1 rho1 delta1 ->
-  eval (S (S n)) (com (TEl c) r r' a t b) rho delta sigma =
-  eval n (com (ty_abs [] 2 (ty_dsubst delta1 A1)) (dsubst d r) (dsubst d r') (csubst d a)
-            (papp (var 1) (dvar 0)) (var 0))
-    (econs (vshift sigma (eval (S n) b rho delta))
-       (econs (vtube (eval (S n) t rz (dup d)))
-          (fun j => vtube (eval n (nth j (ty_parts [] (ty_dsubst delta1 A1)) abort) rho1 dvar))))
-    dvar dvar.
-Proof.
-  intros d rz Hr Ha Hc; rewrite eval_com_el; cbv zeta; fold d rz; rewrite Hr, Ha, Hc; reflexivity.
-Qed.
 
 (** The premises against such a decoding give those against the
     abstraction, at the identity stage, with the left side substituted

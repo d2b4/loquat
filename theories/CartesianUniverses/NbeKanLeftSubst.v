@@ -47,6 +47,18 @@ Proof.
   split; [reflexivity | split; [apply seq_refl | apply env_sim_refl]].
 Qed.
 
+(** A decoding at a stage [D0] is equal to the decoding substituted by
+    [ζ] at a stage [D1] with [D1 ∘ ζ = D0]. *)
+Lemma cteq_subst_l l c E0 D0 zeta E1 D1 : cereg E0 -> cereg E1 ->
+  cteq l (TEl c) E0 D0 (TEl c) E0 D0 -> ceenv E1 E0 -> seq (dcomp D1 zeta) D0 ->
+  cteq l (TEl c) E0 D0 (TEl (tm_dsubst zeta c)) E1 D1.
+Proof.
+  intros G0 G1 L E S.
+  destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 G0 G0 G1 (ceenv_refl _) (seq_refl _)
+    (ceenv_sym _ _ E) (seq_sym _ _ S) L) as (R & D).
+  exists R; exact (teq_dsubst_r _ _ _ _ _ _ _ _ _ G0 G1 D).
+Qed.
+
 (** A computation similar to one in the relation at a decoding, read
     at the decoding substituted by [ζ] at a stage [D1] with
     [D1 ∘ ζ = D0], reads back as that one. *)
@@ -56,10 +68,7 @@ Lemma crb_dsubst_l l c E0 D0 zeta E1 D1 x0 x0' x1 t : cereg E0 -> cereg E1 -> cr
   crb (TEl (tm_dsubst zeta c)) E1 D1 x1 t.
 Proof.
   intros G0 G1 R0 R0' R1 L E S Q C H Ht.
-  assert (L1 : cteq l (TEl c) E0 D0 (TEl (tm_dsubst zeta c)) E1 D1).
-  { destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 G0 G0 G1 (ceenv_refl _) (seq_refl _)
-      (ceenv_sym _ _ E) (seq_sym _ _ S) L) as (R & D).
-    exists R; exact (teq_dsubst_r _ _ _ _ _ _ _ _ _ G0 G1 D). }
+  pose proof (cteq_subst_l _ _ _ _ _ _ _ G0 G1 L E S) as L1.
   assert (H1 : cper (TEl c) E0 D0 x0 x1).
   { exact (cper_r_sim _ _ _ _ _ _ G0 R1 C (cper_r_eq _ _ _ _ _ _ G0 R0' Q H)). }
   destruct (cper_crb _ _ _ _ _ _ _ _ _ G0 G1 L1 H1) as (t' & Ht' & Ht1).
