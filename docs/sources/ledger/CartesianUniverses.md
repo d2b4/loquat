@@ -323,4 +323,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalSubstOrder.v` | written | C3's `EvalSubstOrder.v`, with the cases of C4's `EvalSimilar.v`: composition at a code's decoding and at a universe, the codes and their lift, reflection and the projections by fuel, the readback of codes |
 | `CartesianUniverses/SubstOrderSup.v` | written | C4's `SubstOrder.v` and `SubstOrderLaws.v` with the sides swapped: the environment's side on the left, below the substitution's values at one fuel, the grade's successor |
 | `CartesianUniverses/EvalSubstSup.v` | written | C4's `EvalSubstOrder.v` with the sides swapped and the substituted side at the larger fuel `n + S g`; regularity on the substituted side from `EvalStageExt.v`'s `eval_vrel` |
-| `CartesianUniverses/NbeSbClo.v` | written | C4's `NbeSimClo.v` and `NbeSimDir.v`, along the two orders up to a substitution of terms, with a fuel chosen on each side and regularity inside the relation |
+| `CartesianUniverses/NbeSbComp.v` | written | C4's `NbeSimClo.v` and `NbeSimDir.v`, along the two orders up to a substitution of terms, with a fuel chosen on each side and regularity inside the relation |
+| `CartesianUniverses/NbeSbClo.v` | written | C4's `NbeSimClo.v`, at closures related up to a substitution of terms |
+| `CartesianUniverses/NbeSbRead.v` | written | C4's `NbeSimNe.v` and `NbeSimS1.v`'s part at `bool`, along `csb`, one proof serving a code's closure and a neutral's |
+| `CartesianUniverses/NbeSbS1.v` | written | C4's `NbeSimS1.v`'s part at the circle, along `csb` |

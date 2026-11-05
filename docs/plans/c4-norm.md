@@ -57,16 +57,12 @@ fragment, which has no Kan composition and no Glue types.
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
           - (n3d8h3c4) `teq_` moves along the two directions together, after
-            `NbePerSim.v`: by induction on `teq_`, along `NbeSbClo.v`'s `csb`
+            `NbePerSim.v`: by induction on `teq_`, along `NbeSbComp.v`'s `csb`
             and `cclo_sb`. Its use: with `ρ' k := ceval (sg k) E D`,
             `ceval t[sg] E D m` is below `ceval t ρ' D m` by `eval_sub` at the
             grade `m`, and `ceval t ρ' D m` is below `ceval t[sg] E D (2m+1)`
             by `eval_sup` at the grade `m`, with `env_sup` from `rsup_of_rle`
             and the fuel's monotonicity. Split:
-            - (n3d8h3c4b) the readings of related computations, after
-              `NbeSimNe.v` and `NbeSimS1.v`: codes and neutrals with related
-              closures, normal forms, heads, and the relations at `bool` and
-              the circle, whose tubes and bases are regular;
             - (n3d8h3c4c) one induction on `teq_` over the laws of a relation
               of computations and closures, moved from `NbePerSim.v`, of which
               `teq_sim` and the law along `csb` are instances;
