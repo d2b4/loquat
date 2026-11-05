@@ -10,6 +10,12 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-05, in C4's `NbeKanRightRead.v`. A statement of the form
+  `let D := dcomp dvar delta in ...` puts `D` in the context as a
+  local definition after `intros`, and `rewrite` with a lemma stated on
+  `dcomp sigma delta` (`faces_subst`, `el_dim`) then finds no subterm,
+  since keyed matching does not unfold `D`: `unfold D in H` (or in the
+  goal) before such a rewrite; `exact` and `apply` still see through it.
 - 2026-11-05, in C4's `NbePerLower.v`. `ltac:(reg)` (NbePerExt.v's
   regularity tactic) given as an argument before the argument that
   fixes its environment meets the goal `cereg ?ρ`, which its
