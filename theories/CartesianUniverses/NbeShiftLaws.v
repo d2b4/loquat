@@ -184,9 +184,11 @@ Qed.
 Corollary uels_shift l j tau c c' : uels l j c c' -> uels l j (comp_shift tau c) (comp_shift tau c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj) in H; destruct H as (H & B & Nc & Nc'); apply (uels_lt _ _ Hj); split;
+  apply (uels_lt _ _ Hj) in H; destruct H as (H & B & Nc & Nc' & K); apply (uels_lt _ _ Hj); split;
     [apply univ_rel_shift, H | split; [apply urb_rel_shift; [apply (proj1 H) | apply (proj1 (proj2 H)) | exact B] |]].
-  split; apply unat_shift; first [exact (proj1 H) | exact (proj1 (proj2 H)) | assumption].
+  split; [| split; [| intros S; split; apply ukan_shift; first [exact (proj1 H) | exact (proj1 (proj2 H))
+                                                          | exact (proj1 (K S)) | exact (proj2 (K S))]]];
+    apply unat_shift; first [exact (proj1 H) | exact (proj1 (proj2 H)) | assumption].
 Qed.
 
 (** * Examples *)

@@ -3,6 +3,8 @@
     docs/plans/c4-norm.md): each lift equals, at the universe above,
     the code of the level above (Typing.v's [E_lift_bool], [E_lift_s1]
     and [E_lift_U]; NbeSemJudg.v states the judgments).
+    Since part (n3d8g7c5b2b2b) the rules take the codes' Kan clauses
+    as hypotheses ([csem_kan], NbeSemJudg.v).
 
     Source: Written here. C3 (CartesianCircle) has no universes. From
     fuel [2], the lift of a code that evaluates to the code of a type
@@ -52,35 +54,36 @@ Qed.
 
 (** * The rules *)
 
-Lemma csem_lift_bool phi Gamma l : csem_ctx phi Gamma ->
+Lemma csem_lift_bool phi Gamma l : csem_ctx phi Gamma -> csem_kan (S l) (cbool (S l)) ->
   csem_tm_eq phi Gamma (clift (cbool l)) (cbool (S l)) (TU (S l)).
 Proof.
-  intros HG; apply (csem_lift_ccon _ _ _ _ TBool);
-    [apply csem_cbool, HG | intros tau; exact (ccon_cbool l) | intros tau; exact (ccon_cbool (S l))].
+  intros HG HK; apply (csem_lift_ccon _ _ _ _ TBool);
+    [apply csem_cbool; [exact HG | exact HK] | intros tau; exact (ccon_cbool l) | intros tau; exact (ccon_cbool (S l))].
 Qed.
 
-Lemma csem_lift_s1 phi Gamma l : csem_ctx phi Gamma ->
+Lemma csem_lift_s1 phi Gamma l : csem_ctx phi Gamma -> csem_kan (S l) (cs1 (S l)) ->
   csem_tm_eq phi Gamma (clift (cs1 l)) (cs1 (S l)) (TU (S l)).
 Proof.
-  intros HG; apply (csem_lift_ccon _ _ _ _ TS1);
-    [apply csem_cs1, HG | intros tau; exact (ccon_cs1 l) | intros tau; exact (ccon_cs1 (S l))].
+  intros HG HK; apply (csem_lift_ccon _ _ _ _ TS1);
+    [apply csem_cs1; [exact HG | exact HK] | intros tau; exact (ccon_cs1 l) | intros tau; exact (ccon_cs1 (S l))].
 Qed.
 
-Lemma csem_lift_U phi Gamma l j : csem_ctx phi Gamma -> j < l ->
+Lemma csem_lift_U phi Gamma l j : csem_ctx phi Gamma -> j < l -> csem_kan (S l) (cU (S l) j) ->
   csem_tm_eq phi Gamma (clift (cU l j)) (cU (S l) j) (TU (S l)).
 Proof.
-  intros HG Hj; apply (csem_lift_ccon _ _ _ _ (TU j));
-    [apply csem_cU; [exact HG | lia] | intros tau; exact (ccon_cU l j) | intros tau; exact (ccon_cU (S l) j)].
+  intros HG Hj HK; apply (csem_lift_ccon _ _ _ _ (TU j));
+    [apply csem_cU; [exact HG | lia | exact HK] | intros tau; exact (ccon_cU l j) | intros tau; exact (ccon_cU (S l) j)].
 Qed.
 
 (** * Examples *)
 
 (** In the empty context, the lift of the code of [bool] has the type
-    [TU 1], and decodes to [bool]. *)
-Example csem_lift_bool_0 : csem_has_ty [] [] (clift (cbool 0)) (TU 1) /\
+    [TU 1], given the Kan clause of the code of [bool] there, and
+    decodes to [bool]. *)
+Example csem_lift_bool_0 : csem_kan 1 (cbool 1) -> csem_has_ty [] [] (clift (cbool 0)) (TU 1) /\
   csem_ty_eq [] [] (TEl (clift (cbool 0))) TBool.
 Proof.
-  pose proof (csem_lift_bool [] [] 0 I) as H.
+  intros HK; pose proof (csem_lift_bool [] [] 0 I HK) as H.
   split; [exact (csem_tm_trans _ _ _ _ _ _ H (csem_tm_sym _ _ _ _ _ H)) |].
   apply (csem_ty_trans _ _ _ (TEl (cbool 1))); [exact (csem_el _ _ _ _ _ H) | apply csem_el_bool; exact I].
 Qed.

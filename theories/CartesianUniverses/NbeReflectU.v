@@ -12,7 +12,10 @@
     equivalent environments ([ucase_cof]) and reads back alike
     ([urb_cof]).
     Part (n3d8e2) adds the natural codes ([unat]) of reflected and
-    glued computations, from NbeUnatStages.v.
+    glued computations, from NbeUnatStages.v, and part (n3d8g7c5b2b2b)
+    their Kan clauses where the clause glues along the stages
+    ([ukan_stages], NbePer.v): each stage reads a neutral code or
+    agrees with a related computation, Kan there.
 
     Source: Written here. C3 has no universes; the statements are
     C3's NbeGlue.v's at a closure and a relation (NbeReflect.v), and
@@ -196,10 +199,20 @@ Proof.
              (dcomp sigma delta) d sigma e) \/ urel j (teq j) (comp_shift sigma c) (comp_shift sigma c') /\
              (d = c \/ d = c')) -> unat (teq j) d).
   { intros d Rd Hd; apply (unat_stages _ _ Rd); intros sigma A d1 K.
-    destruct (Hd sigma) as [(e & Ne) | ((_ & _ & Nc & Nc') & [-> | ->])]; [| exact Nc | exact Nc'].
+    destruct (Hd sigma) as [(e & Ne) | ((_ & _ & Nc & Nc' & _) & [-> | ->])]; [| exact Nc | exact Nc'].
     destruct (ccne_ccode _ _ _ _ _ (proj1 Rd) (cneu_univ _ _ _ _ _ _ (proj1 Rd) Ne) K). }
-  split; [split; [exact Rc | split; [exact Rc' |]] | split; [| split]];
-    [intros xi sigma; apply (P xi sigma) .. | |].
+  split; [split; [exact Rc | split; [exact Rc' |]] | split; [| split; [| split]]];
+    [intros xi sigma; apply (P xi sigma) .. | | |].
+  3:{ (* Each side reads at each stage a neutral code, or agrees with its
+         shift there, which is Kan where the clause glues. *)
+      intros S; split; apply S; first [exact Rc | exact Rc' | intros sigma];
+        destruct (H sigma) as [(e & _ & Ne & Ne') | (R' & D & HR')];
+        first [left; exists e; first [exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) Ne)
+                                     | exact (cneu_univ _ _ _ _ _ _ (proj1 Rc') Ne')] | right].
+      - exists (comp_shift sigma c); split; [apply creg_shift, Rc | split; [| exact (rcof_shift_id _ _ Rc)]].
+        exact (proj1 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))) S)).
+      - exists (comp_shift sigma c'); split; [apply creg_shift, Rc' | split; [| exact (rcof_shift_id _ _ Rc')]].
+        exact (proj2 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))) S)). }
   - apply (N _ Rc); intros sigma; destruct (H sigma) as [(e & _ & Ne & _) | (R' & D & HR')];
       [left; exists e; exact Ne | right; split; [exact (teq_univ_urel _ _ _ _ _ _ _ _ D HR') | left; reflexivity]].
   - apply (N _ Rc'); intros sigma; destruct (H sigma) as [(e & _ & _ & Ne) | (R' & D & HR')];
@@ -209,7 +222,7 @@ Qed.
 Lemma cglue_univ j rho delta R : j < l -> releq R (U j) -> cglue_at l U (TU j) rho delta R.
 Proof.
   intros Hj HR c d Rc Hd H; apply HR, (U_urel j Hj); apply HR, (U_urel j Hj) in Hd.
-  destruct Hd as ((Rd & _) & _ & Nd & _).
+  destruct Hd as ((Rd & _) & _ & Nd & _ & Kd).
   assert (P : forall xi sigma, ucase j c sigma d sigma xi /\
     exists t, urb j (cren xi (comp_shift sigma c)) t /\ urb j (cren xi (comp_shift sigma d)) t).
   { intros xi sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
@@ -224,8 +237,17 @@ Proof.
     - destruct (Hb xi dvar) as (t & Ht & Ht'); exists t; split.
       + exact (urb_cof _ _ _ _ _ _ _ Rc Rx (proj2 Q) Ht).
       + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rd)) Ht'). }
-  split; [split; [exact Rc | split; [exact Rd |]] | split; [| split; [| exact Nd]]];
-    [intros xi sigma; apply (P xi sigma) .. |].
+  split; [split; [exact Rc | split; [exact Rd |]] | split; [| split; [| split; [exact Nd |]]]];
+    [intros xi sigma; apply (P xi sigma) .. | |].
+  2:{ (* [c] reads at each stage a neutral code, or agrees with a
+         computation related to a shift of [d], which is Kan where the
+         clause glues. *)
+      intros S; split; [apply S; [exact Rc |] | exact (proj2 (Kd S))]; intros sigma.
+      destruct (H sigma) as (x & R' & D & Hx & Ax).
+      destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _ & _ & _ & Kx).
+      destruct Ax as [(L1 & L2) | (e & N & _)];
+        [right; exists x; split; [exact (proj1 U1) | split; [exact (proj1 (Kx S)) | split; assumption]]
+        | left; exists e; exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)]. }
   apply (unat_glue j c d Rc Rd Nd); intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
   destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _).
   exists x; split; [exact (proj1 U1) | split; [exact U1 |]].

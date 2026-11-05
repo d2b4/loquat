@@ -107,8 +107,9 @@ Qed.
     natural. *)
 Lemma urel_sim : csimx (urel l (teq l)).
 Proof.
-  intros b c c' d d' (H & B & Nc & Nc') Ed Ed' Rd Rd'; split; [exact (univ_rel_sim _ _ _ _ _ H Ed Ed' Rd Rd') |].
-  split; [| split; [exact (unat_sim _ _ _ (proj1 H) Rd Ed Nc) | exact (unat_sim _ _ _ (proj1 (proj2 H)) Rd' Ed' Nc')]].
+  intros b c c' d d' (H & B & Nc & Nc' & K) Ed Ed' Rd Rd'; split; [exact (univ_rel_sim _ _ _ _ _ H Ed Ed' Rd Rd') |].
+  split; [| split; [exact (unat_sim _ _ _ (proj1 H) Rd Ed Nc) | split; [exact (unat_sim _ _ _ (proj1 (proj2 H)) Rd' Ed' Nc') |]]].
+  2:{ intros S; split; [exact (ukan_sim _ _ _ _ Ed (proj1 (K S))) | exact (ukan_sim _ _ _ _ Ed' (proj2 (K S)))]. }
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)) Ht)
     | exact (urb_dsim _ _ _ _ _ (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed')) Ht')].

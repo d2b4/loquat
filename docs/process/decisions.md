@@ -19,6 +19,33 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how the clause `ukan` enters `urel` in C4's Norm part
+  (n3d8g7c5b2b2b) ([c4-norm.md](../plans/c4-norm.md)). The plan had
+  each place that builds `urel` take the clause as a hypothesis. Read
+  in the statements as they stand, the codes' rules and `com_u`'s
+  congruence are few (about 30 declarations in 12 files), but
+  reflection and gluing at a universe (`NbeReflectU.v`'s `crefl_univ`
+  and `cglue_univ`) feed `teq_stat` and through it `cper_reflect`,
+  `cper_glue` and `creflect_rel_lvl`: about 200 declarations in 70
+  files would take the hypothesis, by a count of the names each proof
+  uses. Options: (a) as planned, a hypothesis through all of them;
+  (b) the clause in `urel` only where it glues along the stages, that
+  is, where it holds of every computation that at each stage reads a
+  neutral code or agrees with one of which it holds (`ukan_stages`),
+  which is what reflection and gluing give, as `unat_stages` and
+  `unat_glue` do for `unat`. (b) asks of the fundamental lemma the
+  same as (a), `ukan_stages (teq j)` at every level by induction on
+  it, since a statement at level `l` needs it only below `l`, but
+  keeps it out of the statements in between; `cuniv_all j` follows
+  from `ukan_stages (teq j)`. Chosen (b). Untested: that `ukan_stages`
+  holds, which needs the Kan predicate at the lines of neutral codes
+  and its gluing along the stages; if it fails, so does (a)'s
+  hypothesis at reflection. Reversing costs the conjunct's form in
+  `urel` and its uses in `NbeReflectU.v` and `NbeKanCode.v`; it stops
+  being cheap once (n3d8h) proves `ukan_stages`. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how the clause `ukan` (`NbeKanClause.v`) meets the laws
   of `urel` that C4's Norm part (n3d8g7c5b2b) must keep
   ([c4-norm.md](../plans/c4-norm.md)). The plan named only the laws by

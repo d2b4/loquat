@@ -48,5 +48,9 @@ Proof. intros delta tau rho tau' rho' G G' _ _; exact (ckan_at_s1 _ _ _ _ G G').
 Definition cuniv_all (j : nat) : Prop :=
   forall rho rho' delta, cereg rho -> cereg rho' -> cuniv_lines j rho rho' delta.
 
-Lemma ckan_line_univ phi Gamma l j : cuniv_all j -> ckan_line phi Gamma l (TU j) (TU j).
-Proof. intros HK delta tau rho tau' rho' G G' _ _; exact (ckan_at_univ _ _ _ _ _ G G' (HK _ _ _ G G')). Qed.
+Lemma ckan_line_univ phi Gamma l j : cuniv_all j ->
+  (forall rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  ckan_line phi Gamma l (TU j) (TU j).
+Proof.
+  intros HK HC delta tau rho tau' rho' G G' _ _; exact (ckan_at_univ _ _ _ _ _ G G' (HK _ _ _ G G') (HC _ _ _ G G')).
+Qed.

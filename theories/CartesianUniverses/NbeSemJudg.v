@@ -6,7 +6,9 @@
     stronger hypotheses; the empty and the extended context; and the
     rule of variables. A valid context and a type equality choose
     their levels once, before the stages and the related
-    substitutions.
+    substitutions. Part (n3d8g7c5b2b2b) adds the Kan clause at the
+    values of a term's instances ([csem_kan]), which the semantic rules
+    of the codes take.
 
     Source: Written here, following C3's NbeSemJudg.v and NbeSemVar.v
     (CartesianCircle), their judgments and rules named above, and McTT
@@ -79,6 +81,15 @@ Definition csem_tm_eq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : P
 
 Definition csem_has_ty (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   csem_tm_eq phi Gamma t t A.
+
+(** [csem_kan l t]: the Kan clause at the level [l] ([ukan],
+    NbeKanClause.v) holds of the value of every substitution instance
+    of [t], at every regular environment and stage. The semantic rules
+    of the codes take it as a hypothesis, since the relation at a
+    universe asks it ([urel], NbePer.v), and the fundamental lemma is
+    to discharge it. *)
+Definition csem_kan (l : nat) (t : tm) : Prop :=
+  forall tau rho delta, cereg rho -> ukan (teq l) (ceval (tm_subst tau t) rho delta).
 
 (** * Contexts *)
 

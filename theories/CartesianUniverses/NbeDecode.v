@@ -216,7 +216,7 @@ Qed.
 Corollary teq_decode_urel j t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
   urel j (teq j) (ceval t rho delta) (ceval t' rho' delta') ->
   cteq j (TEl t) rho delta (TEl t') rho' delta'.
-Proof. intros G G' (H & _ & N & N'); exact (teq_decode _ _ _ _ _ _ _ G G' H N N'). Qed.
+Proof. intros G G' (H & _ & N & N' & _); exact (teq_decode _ _ _ _ _ _ _ G G' H N N'). Qed.
 
 (** * Examples *)
 

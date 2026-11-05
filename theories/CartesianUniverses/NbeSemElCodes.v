@@ -108,8 +108,8 @@ Proof. intros H; apply (csem_el_code _ _ _ _ l H); intros tau n rho delta; refle
 (** * Examples *)
 
 (** The decoding of the code of [bool] is [bool], read off the relation
-    at [TU 0] alone. *)
-Example csem_el_code_bool : csem_ty_eq [] [] (TEl (cbool 0)) TBool.
+    at [TU 0] alone, given the code's Kan clause. *)
+Example csem_el_code_bool : csem_kan 0 (cbool 0) -> csem_ty_eq [] [] (TEl (cbool 0)) TBool.
 Proof.
-  apply (csem_el_code _ _ _ _ 0); [apply csem_cbool; exact I | intros tau n rho delta; reflexivity].
+  intros HK; apply (csem_el_code _ _ _ _ 0); [apply csem_cbool; [exact I | exact HK] | intros tau n rho delta; reflexivity].
 Qed.

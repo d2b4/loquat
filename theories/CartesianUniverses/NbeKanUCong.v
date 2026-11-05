@@ -9,7 +9,9 @@
     ([cuhyps_part]); the Glue types are equal by NbeGlueStages.v, with
     [cuhyps_fun] for the functions of the equivalences
     ([cuhyps_glue]); and the codes read back alike, as their parts on
-    the cofibration and from their bases off it ([cuhyps_urb]).
+    the cofibration and from their bases off it ([cuhyps_urb]). The
+    codes' Kan clauses, which the relation asks since part
+    (n3d8g7c5b2b2b), are hypotheses ([cuhyps_kan]).
 
     Source: Written here, after NbeSemCodesGlue.v's [csem_cglue],
     whose premises at a substitution become the bundle's facts at every
@@ -224,13 +226,21 @@ End Glue.
 
 (** * The congruence *)
 
-(** Two [com_u] codes whose hypotheses form the bundle are related at
-    the universe. *)
+(** [cuhyps_kan j ρ ρ' δ]: the Kan clauses of the two [com_u] codes of
+    every bundle, which the relation at the universe asks ([urel],
+    NbePer.v) and the fundamental lemma is to give. *)
+Definition cuhyps_kan (j : nat) (rho rho' : cenv) (delta : stage) : Prop :=
+  forall r r1 r' r1' a a' t t' b b', cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
+  ukan (teq j) (ceval (com_u r r' a t b) rho delta) /\ ukan (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta).
+
+(** Two [com_u] codes whose hypotheses form the bundle, and that are
+    Kan, are related at the universe. *)
 Theorem urel_com_u j r r1 r' r1' a a' t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
   cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
+  ukan (teq j) (ceval (com_u r r' a t b) rho delta) -> ukan (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta) ->
   urel j (teq j) (ceval (com_u r r' a t b) rho delta) (ceval (com_u r1 r1' a' t' b') rho' delta).
 Proof.
-  intros G G' H.
+  intros G G' H K K'.
   pose proof (fun xi sigma => cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi sigma H) as Hm.
   pose proof (fun xi sigma => cereg_ren xi _ (cereg_shift sigma _ G)) as Gs.
   pose proof (fun xi sigma => cereg_ren xi _ (cereg_shift sigma _ G')) as Gs'.
@@ -246,4 +256,6 @@ Proof.
     exists u; split.
     + eapply urb_eq; [apply (cmono_at xi sigma), creg_eval, G | apply comp_eq_sym, comp_eq_eval_kripke, G | exact U].
     + eapply urb_eq; [apply (cmono_at xi sigma), creg_eval, G' | apply comp_eq_sym, comp_eq_eval_kripke, G' | exact U'].
+  - exact K.
+  - exact K'.
 Qed.

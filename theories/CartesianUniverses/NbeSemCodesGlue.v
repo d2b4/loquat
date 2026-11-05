@@ -7,6 +7,8 @@
     its lift is the code of the lifted part and base ([E_lift_glue]);
     and where its cofibration holds it equals its part ([E_cglue_face],
     part (n3d8g7c4a2b3)) (NbeSemJudg.v states the judgments).
+    Since part (n3d8g7c5b2b2b) the rules take the codes' Kan clauses
+    as hypotheses ([csem_kan], NbeSemJudg.v).
 
     Source: Written here. C3 (CartesianCircle) has no universes. Since
     the code evaluates as its part where its cofibration holds
@@ -125,10 +127,10 @@ Lemma csem_cglue phi Gamma l c c' t t' f f' b b' :
   entails (c :: phi) c' -> entails (c' :: phi) c ->
   csem_tm_eq (c :: phi) Gamma t t' (TU l) ->
   csem_tm_eq (c :: phi) Gamma f f' (equiv (TEl t) (TEl b)) ->
-  csem_tm_eq phi Gamma b b' (TU l) ->
+  csem_tm_eq phi Gamma b b' (TU l) -> csem_kan l (cglue c t f b) -> csem_kan l (cglue c' t' f' b') ->
   csem_tm_eq phi Gamma (cglue c t f b) (cglue c' t' f' b') (TU l).
 Proof.
-  intros Hc Hc' Ht Hf Hb; pose proof (proj1 (proj1 Hb)) as HG.
+  intros Hc Hc' Ht Hf Hb K K'; pose proof (proj1 (proj1 Hb)) as HG.
   pose proof (csem_ty_lvl_glue _ _ _ _ _ _ _ _ _ _ _ _ Hc Hc' HG (csem_el_lvl _ _ _ _ _ Ht) Hf
                 (csem_el_lvl _ _ _ _ _ Hb)) as HA.
   rewrite Nat.max_id in HA.
@@ -146,6 +148,8 @@ Proof.
     destruct (csem_kripke _ _ _ _ _ _ _ xi sigma HG Hs G G' E) as (Hs' & G3 & G3' & E3).
     exact (HA _ _ _ _ _ Hs' G3 G3' E3).
   - exact (HU _ _ _ _ _ Hs G G' E).
+  - exact (K tau _ _ G).
+  - exact (K' tau' _ _ G').
 Qed.
 
 (** A code of a Glue type decodes to the Glue type of the decodings:
@@ -187,12 +191,13 @@ Qed.
     [ccof_clift_cglue]. *)
 Lemma csem_lift_glue phi Gamma l c t f b : csem_has_ty phi Gamma b (TU l) ->
   csem_has_ty (c :: phi) Gamma t (TU l) -> csem_has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) ->
+  csem_kan l (cglue c t f b) -> csem_kan (S l) (clift (cglue c t f b)) ->
   csem_tm_eq phi Gamma (clift (cglue c t f b)) (cglue c (clift t) f (clift b)) (TU (S l)).
 Proof.
-  intros Hb Ht Hf.
+  intros Hb Ht Hf K K1.
   assert (H : csem_has_ty phi Gamma (cglue c t f b) (TU l))
     by (apply csem_cglue; first [apply entails_head | assumption]).
-  destruct (csem_clift _ _ _ _ _ H) as (HU & H1); split; [exact HU |].
+  destruct (csem_clift _ _ _ _ _ H K1 K1) as (HU & H1); split; [exact HU |].
   intros delta tau rho tau' rho' Hs G G' E.
   pose proof (H1 _ _ _ _ _ Hs G G' E) as P; cbn [tm_subst] in P |- *.
   refine (cper_ccof _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') (ccof_refl _) _ P).
@@ -224,16 +229,17 @@ Qed.
 
 (** In the empty context, the code of a Glue type at a cofibration
     that never holds, over the code of [bool], has the type [TU 0],
-    and decodes to the Glue type of the decodings. *)
-Example csem_cglue_never :
+    given the Kan clauses of the codes, and decodes to the Glue type of
+    the decodings. *)
+Example csem_cglue_never : csem_kan 0 (cbool 0) -> csem_kan 0 (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) ->
   csem_has_ty [] [] (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) (TU 0) /\
   csem_ty_eq [] [] (TEl (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)))
     (TGlue (ceq d0 d1) (TEl (cbool 0)) abort (TEl (cbool 0))).
 Proof.
-  assert (Hb : entails [ceq d0 d1] cbot)
+  intros K0 K; assert (Hb : entails [ceq d0 d1] cbot)
     by (apply (entails_bot01 _ d0); [apply Entailment.E_refl | apply entails_head]).
   assert (H : csem_has_ty [] [] (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) (TU 0)).
-  { apply csem_cglue; first [apply entails_head | apply csem_cbool; exact I | apply csem_tm_absurd];
-      first [exact Hb | apply csem_ctx_nil]. }
+  { apply csem_cglue; first [apply entails_head | exact K | apply csem_cbool; [exact I | exact K0]
+                            | apply csem_tm_absurd]; first [exact Hb | apply csem_ctx_nil]. }
   split; [exact H | apply (csem_el_glue _ _ 0), H].
 Qed.

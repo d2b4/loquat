@@ -56,7 +56,12 @@
       shifts of their decodings, where a neutral code by [TEl]
       ([unat]), as [teq_el_l] and [teq_ne] ask of the codes
       a decoded term reads (the decision of 2026-11-01 on the split of
-      (n3d8e)); [teq_ l] relates [TU j]
+      (n3d8e)), and, wherever the Kan clause holds of every computation
+      that at each stage reads a neutral code or agrees with one of
+      which it holds ([ukan_stages]), the clause of each side ([ukan],
+      NbeKanClause.v), so that reflection and gluing at a universe ask
+      nothing of it (the decision of 2026-11-05 on how the clause
+      enters the relation); [teq_ l] relates [TU j]
       only for [j] below [l], so that [uels] is a fixpoint on the
       level, where McTT's is by well-founded recursion.
     - At [Σ A B], C3's clause on neutral readings, a type equality
@@ -217,14 +222,26 @@ Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
      exists R, E (TEl (var 0)) (fun _ => cren xi (comp_shift (dcomp s sigma) c)) dvar
        A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R).
 
+(** [ukan_stages E]: the Kan clause holds of every computation that
+    at each stage reads a neutral code or agrees, up to the fuel, with
+    a computation of which it holds, read at the identity stage. *)
+Definition ukan_stages (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) : Prop :=
+  forall c, creg c ->
+  (forall sigma, (exists e, ccne c sigma e) \/
+     exists x, creg x /\ ukan E x /\
+       (forall m, exists m', rle (c m sigma) (x m' dvar)) /\
+       (forall m, exists m', rle (x m dvar) (c m' sigma))) ->
+  ukan E c.
+
 (** The relation at the universe [TU j]: codes related by [univ_rel]
     that read back alike at [j], each of whose codes persist and are
-    natural. A code of a Glue type whose cofibration holds has the
+    natural, and each Kan wherever [ukan_stages] holds. A code of a Glue type whose cofibration holds has the
     decoding of its part's code and reads back as it
     ([readback_code], [E_cglue_face]), but is read as a code at every
     stage, where its part may read a neutral code. *)
 Definition urel (j : nat) (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) : crel :=
-  fun c c' => univ_rel E c c' /\ urb_rel j c c' /\ unat E c /\ unat E c'.
+  fun c c' => univ_rel E c c' /\ urb_rel j c c' /\ unat E c /\ unat E c' /\
+    (ukan_stages E -> ukan E c /\ ukan E c').
 
 (** A type closure at its head: neither a Glue type whose cofibration
     holds, nor [TEl t] where [t] reads a code at the identity stage. *)

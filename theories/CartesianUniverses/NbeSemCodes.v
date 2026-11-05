@@ -1,7 +1,8 @@
 (** The semantic rules of C4's completeness model for the codes of
     [bool], the circle and the universes (C4's Norm, part (n3d8e4),
     docs/plans/c4-norm.md): each is related to itself at every universe
-    above it by [urel], and decodes to its type (Typing.v's [T_cbool],
+    above it by [urel], given its Kan clause ([csem_kan], part
+    (n3d8g7c5b2b2b)), and decodes to its type (Typing.v's [T_cbool],
     [T_cs1], [T_cU], [TE_El_bool], [TE_El_s1] and [TE_El_U];
     NbeSemJudg.v states the judgments).
 
@@ -90,22 +91,24 @@ Section Con.
 
   Lemma urel_ccon u t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
     (forall rho delta, readback_code 1 j A rho delta = Some u) ->
-    ccon t A -> ccon t' A -> urel j (teq j) (ceval t rho delta) (ceval t' rho' delta').
+    ccon t A -> ccon t' A -> ukan (teq j) (ceval t rho delta) -> ukan (teq j) (ceval t' rho' delta') ->
+    urel j (teq j) (ceval t rho delta) (ceval t' rho' delta').
   Proof.
-    intros G G' Hu H H'; split; [exact (univ_ccon _ _ _ _ _ _ G G' H H') |].
+    intros G G' Hu H H' K K'; split; [exact (univ_ccon _ _ _ _ _ _ G G' H H') |].
     split; [exact (urb_ccon _ _ _ _ _ _ _ Hu H H') |].
-    split; apply unat_ccon; assumption.
+    split; [| split; [| intros _; split; assumption]]; apply unat_ccon; assumption.
   Qed.
 
   (** A code whose decoding is [A], closed under substitution, has the
       type [TU j]. *)
   Lemma csem_ccon phi Gamma u t : csem_ctx phi Gamma ->
     (forall rho delta, readback_code 1 j A rho delta = Some u) ->
-    ccon t A -> (forall tau, tm_subst tau t = t) -> csem_has_ty phi Gamma t (TU j).
+    ccon t A -> (forall tau, tm_subst tau t = t) ->
+    csem_kan j t -> csem_has_ty phi Gamma t (TU j).
   Proof.
-    intros HG Hu H Ht; split; [apply csem_univ, HG |].
+    intros HG Hu H Ht HK; split; [apply csem_univ, HG |].
     intros delta tau rho tau' rho' _ G G' _; cbn; rewrite !Ht.
-    apply (proj2 (cper_univ_iff _ _ _ _ _)), (urel_ccon u); assumption.
+    apply (proj2 (cper_univ_iff _ _ _ _ _)), (urel_ccon u); first [assumption | rewrite <- (Ht tau); apply HK; assumption].
   Qed.
 
   (** Its decoding is [A], when [A] is closed under substitution. *)
@@ -131,24 +134,30 @@ Proof. intros n rho delta; reflexivity. Qed.
 (** * The rules *)
 
 (** The code of [bool] has every universe as its type. *)
-Lemma csem_cbool phi Gamma l : csem_ctx phi Gamma -> csem_has_ty phi Gamma (cbool l) (TU l).
+Lemma csem_cbool phi Gamma l : csem_ctx phi Gamma ->
+  csem_kan l (cbool l) ->
+  csem_has_ty phi Gamma (cbool l) (TU l).
 Proof.
-  intros HG; apply (csem_ccon l TBool bool_rel (fun _ _ _ _ => teq_bool_any _ _ _ _ _) _ _ (cbool l));
-    [exact HG | reflexivity | apply ccon_cbool | reflexivity].
+  intros HG HK; apply (csem_ccon l TBool bool_rel (fun _ _ _ _ => teq_bool_any _ _ _ _ _) _ _ (cbool l));
+    [exact HG | reflexivity | apply ccon_cbool | reflexivity | exact HK].
 Qed.
 
-Lemma csem_cs1 phi Gamma l : csem_ctx phi Gamma -> csem_has_ty phi Gamma (cs1 l) (TU l).
+Lemma csem_cs1 phi Gamma l : csem_ctx phi Gamma ->
+  csem_kan l (cs1 l) ->
+  csem_has_ty phi Gamma (cs1 l) (TU l).
 Proof.
-  intros HG; apply (csem_ccon l TS1 s1_rel (fun _ _ _ _ => teq_s1 _ _ _ _ _ _ _ (releq_refl _)) _ _ (cs1 l));
-    [exact HG | reflexivity | apply ccon_cs1 | reflexivity].
+  intros HG HK; apply (csem_ccon l TS1 s1_rel (fun _ _ _ _ => teq_s1 _ _ _ _ _ _ _ (releq_refl _)) _ _ (cs1 l));
+    [exact HG | reflexivity | apply ccon_cs1 | reflexivity | exact HK].
 Qed.
 
 (** The code of [TU j] has the type [TU l] above it. *)
-Lemma csem_cU phi Gamma l j : csem_ctx phi Gamma -> j < l -> csem_has_ty phi Gamma (cU l j) (TU l).
+Lemma csem_cU phi Gamma l j : csem_ctx phi Gamma -> j < l ->
+  csem_kan l (cU l j) ->
+  csem_has_ty phi Gamma (cU l j) (TU l).
 Proof.
-  intros HG Hj; apply (csem_ccon l (TU j) (uels l j)
+  intros HG Hj HK; apply (csem_ccon l (TU j) (uels l j)
     (fun _ _ _ _ => teq_univ _ _ _ _ _ _ _ _ Hj (releq_refl _)) _ _ (cU l j));
-    [exact HG | reflexivity | apply ccon_cU | reflexivity].
+    [exact HG | reflexivity | apply ccon_cU | reflexivity | exact HK].
 Qed.
 
 Lemma csem_el_bool phi Gamma l : csem_ctx phi Gamma -> csem_ty_eq phi Gamma (TEl (cbool l)) TBool.
@@ -175,8 +184,9 @@ Qed.
 (** * Examples *)
 
 (** In the empty context, the decoding of the code of [TU 0] in [TU 1]
-    is a type, equal to [TU 0]. *)
-Example csem_el_cU_1_0 : csem_wf_ty [] [] (TEl (cU 1 0)) /\ csem_ty_eq [] [] (TEl (cU 1 0)) (TU 0).
+    is a type, given the code's Kan clause, and equal to [TU 0]. *)
+Example csem_el_cU_1_0 : csem_kan 1 (cU 1 0) ->
+  csem_wf_ty [] [] (TEl (cU 1 0)) /\ csem_ty_eq [] [] (TEl (cU 1 0)) (TU 0).
 Proof.
-  split; [apply (csem_wf_el _ _ _ 1), csem_cU; [exact I | lia] | apply csem_el_U; exact I].
+  intros HK; split; [apply (csem_wf_el _ _ _ 1), csem_cU; [exact I | lia | exact HK] | apply csem_el_U; exact I].
 Qed.

@@ -6,6 +6,8 @@
     at a universe, and whose endpoints are equal at the line's
     decodings at [0] and [1], are equal at the universe (Typing.v's
     [E_cpath]; NbeSemJudg.v states the judgments).
+    Since part (n3d8g7c5b2b2b) the rules take the codes' Kan clauses
+    as hypotheses ([csem_kan], NbeSemJudg.v).
 
     Source: Written here. C3 (CartesianCircle) has no universes; the
     readback follows NbeRbPath.v's [crbty_path_of], at [readback_code]
@@ -144,11 +146,12 @@ Lemma csem_cpath phi Gamma l a a' a0 a0' a1 a1' :
   csem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) a a' (TU l) ->
   csem_tm_eq phi Gamma a0 a0' (TEl (tm_dsubst1 d0 a)) ->
   csem_tm_eq phi Gamma a1 a1' (TEl (tm_dsubst1 d1 a)) ->
+  csem_kan l (cpath a a0 a1) -> csem_kan l (cpath a' a0' a1') ->
   csem_tm_eq phi Gamma (cpath a a0 a1) (cpath a' a0' a1') (TU l).
 Proof.
-  intros Ha Ha0 Ha1; pose proof (proj1 (proj1 Ha0)) as HG.
+  intros Ha Ha0 Ha1 K K'; pose proof (proj1 (proj1 Ha0)) as HG.
   apply (csem_code_lvl _ _ _ _ _ (TPath (TEl a) a0 a1) (TPath (TEl a') a0' a1') HG);
-    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | |].
+    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | | | exact K | exact K'].
   - exact (csem_ty_lvl_path _ _ _ _ _ _ _ _ _ (csem_el_lvl _ _ _ _ _ Ha) Ha0 Ha1).
   - exact (csem_urb_rel _ _ _ _ _ HG (urb_cpath _ _ _ _ _ _ _ _ _ Ha Ha0 Ha1)).
 Qed.
@@ -156,11 +159,13 @@ Qed.
 (** * Examples *)
 
 (** In the empty context, the code of the type of paths in [bool] from
-    [true] to [true] has the type [TU 0]. *)
-Example csem_cpath_bool : csem_has_ty [] [] (cpath (cbool 0) ttrue ttrue) (TU 0).
+    [true] to [true] has the type [TU 0], given the Kan clauses of the
+    codes. *)
+Example csem_cpath_bool : csem_kan 0 (cbool 0) -> csem_kan 0 (cpath (cbool 0) ttrue ttrue) ->
+  csem_has_ty [] [] (cpath (cbool 0) ttrue ttrue) (TU 0).
 Proof.
-  assert (Ht : csem_has_ty [] [] ttrue (TEl (cbool 0))).
+  intros K0 K; assert (Ht : csem_has_ty [] [] ttrue (TEl (cbool 0))).
   { apply (csem_tm_conv _ _ _ _ TBool); [apply csem_true; exact I |].
     apply csem_ty_sym, csem_el_bool; exact I. }
-  apply csem_cpath; [apply csem_cbool; exact I | exact Ht | exact Ht].
+  apply csem_cpath; [apply csem_cbool; [exact I | exact K0] | exact Ht | exact Ht | exact K | exact K].
 Qed.

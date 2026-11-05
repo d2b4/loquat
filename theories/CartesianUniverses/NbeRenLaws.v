@@ -265,8 +265,9 @@ Qed.
 Lemma uels_ren l j xi c c' : uels l j c c' -> uels l j (cren xi c) (cren xi c').
 Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
-  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B & Nc & Nc'); split.
-  2:{ split; [| split; apply unat_ren; assumption].
+  apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B & Nc & Nc' & K); split.
+  2:{ split; [| split; [apply unat_ren; assumption | split; [apply unat_ren; assumption |]]].
+      2:{ intros S; split; apply ukan_ren; [exact (proj1 (K S)) | exact (proj2 (K S))]. }
       intros xi' sigma; destruct (B (fun n => xi' (xi n)) sigma) as (t & Ht & Ht'); exists t; split;
         [refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc))
                    (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c))) Ht)

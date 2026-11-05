@@ -11,7 +11,8 @@
     comes with the predicate at [TEl], as at [bool] (NbeKanBool.v).
     Whether every use of the predicate at [TU j] supplies
     [cuniv_lines] is left to part (n3d8g7c5) (the plan's "Open"
-    section).
+    section); since part (n3d8g7c5b2b2b) the compositions' Kan clauses
+    are asked too ([cuhyps_kan], NbeKanUCong.v).
 
     Source: Written here, following NbeKanBool.v's [ckan_at_bool]. C3
     (CartesianCircle) has no universes. The paper's composition in the
@@ -49,13 +50,14 @@ Definition cuniv_lines (j : nat) (rho rho' : cenv) (delta : stage) : Prop :=
 (** [TU j] along the line on both sides is Kan, at every level, given
     the predicate at the lines of the tubes' decodings. *)
 Theorem ckan_at_univ l j rho rho' delta : cereg rho -> cereg rho' -> cuniv_lines j rho rho' delta ->
-  ckan_at l (TU j) (TU j) rho rho' delta.
+  cuhyps_kan j rho rho' delta -> ckan_at l (TU j) (TU j) rho rho' delta.
 Proof.
-  intros G G' HK r r1 r' r1' a a' t t' b b' Er Er' Ea _ Hb Ht Htb.
+  intros G G' HK HC r r1 r' r1' a a' t t' b b' Er Er' Ea _ Hb Ht Htb.
   assert (H : cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta)
     by exact (conj Er (conj Er' (conj Ea (conj Hb (conj Ht (conj Htb (HK a t t' Ht))))))).
   split; [| split].
-  - pose proof (urel_com_u _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H) as U.
+  - pose proof (urel_com_u _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (proj1 (HC _ _ _ _ _ _ _ _ _ _ H))
+                  (proj2 (HC _ _ _ _ _ _ _ _ _ _ H))) as U.
     apply (cper_univ_iff j rho (dscons (dsubst delta r') delta)) in U.
     refine (cper_ccof _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') _ _ U);
       apply ccof_sym, ccof_unfold; first [exact G | exact G' | intros n e sigma; reflexivity].
@@ -65,8 +67,8 @@ Qed.
 
 (** So is a right side with [TU j] as its head along the line. *)
 Corollary ckan_at_univ_head l j A' rho rho' delta : cereg rho -> cereg rho' -> cuniv_lines j rho rho' delta ->
-  ty_head_line A' delta = TU j -> ckan_at l (TU j) A' rho rho' delta.
+  cuhyps_kan j rho rho' delta -> ty_head_line A' delta = TU j -> ckan_at l (TU j) A' rho rho' delta.
 Proof.
-  intros G G' HK E; apply ckan_at_head_r; [exact G | exact G' |].
-  rewrite E; exact (ckan_at_univ l j rho rho' delta G G' HK).
+  intros G G' HK HC E; apply ckan_at_head_r; [exact G | exact G' |].
+  rewrite E; exact (ckan_at_univ l j rho rho' delta G G' HK HC).
 Qed.

@@ -1,7 +1,8 @@
 (** The lift at a universe in C4's completeness model (C4's Norm, part
     (n3d8e6b2e), docs/plans/c4-norm.md): codes equal at the universe
     [TU l] have lifts equal at [TU (S l)] (Typing.v's [E_clift];
-    NbeSemJudg.v states the judgments).
+    NbeSemJudg.v states the judgments), given the lifts' Kan clauses
+    ([csem_kan], part (n3d8g7c5b2b2b)).
 
     Source: Written here. C3 (CartesianCircle) has no universes. The
     relation at a universe, [urel] (NbePer.v), asks three things of the
@@ -143,11 +144,13 @@ Qed.
 (** Codes related at [TU l] have lifts related at [TU (S l)]. *)
 Theorem urel_clift l t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
   urel l (teq l) (ceval t rho delta) (ceval t' rho' delta') ->
+  ukan (teq (S l)) (ceval (clift t) rho delta) -> ukan (teq (S l)) (ceval (clift t') rho' delta') ->
   urel (S l) (teq (S l)) (ceval (clift t) rho delta) (ceval (clift t') rho' delta').
 Proof.
-  intros G G' (U & B & N & N').
+  intros G G' (U & B & N & N' & _) K K'.
   split; [exact (univ_rel_clift _ _ _ _ _ _ _ G G' U) |].
-  split; [| split; [exact (unat_clift _ _ _ _ G N) | exact (unat_clift _ _ _ _ G' N')]].
+  split; [| split; [exact (unat_clift _ _ _ _ G N) | split; [exact (unat_clift _ _ _ _ G' N') |]]];
+    [| intros _; split; assumption].
   intros xi sigma; destruct (B xi sigma) as (x & H & H').
   exists (nflift x); split; [exact (urb_clift _ _ _ _ _ _ _ G H) | exact (urb_clift _ _ _ _ _ _ _ G' H')].
 Qed.
@@ -156,20 +159,22 @@ Qed.
 
 (** The rule [E_clift]. *)
 Lemma csem_clift phi Gamma l a a' : csem_tm_eq phi Gamma a a' (TU l) ->
+  csem_kan (S l) (clift a) -> csem_kan (S l) (clift a') ->
   csem_tm_eq phi Gamma (clift a) (clift a') (TU (S l)).
 Proof.
-  intros H; split; [apply csem_univ, (proj1 (proj1 H)) |].
+  intros H K K'; split; [apply csem_univ, (proj1 (proj1 H)) |].
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst tm_subst].
-  apply (proj2 (cper_univ_iff _ _ _ _ _)), urel_clift; [exact G | exact G' |].
+  apply (proj2 (cper_univ_iff _ _ _ _ _)), urel_clift; [exact G | exact G' | | exact (K tau _ _ G) | exact (K' tau' _ _ G')].
   exact (proj1 (cper_univ_iff _ _ _ _ _) (proj2 H _ _ _ _ _ Hs G G' E)).
 Qed.
 
 (** * Examples *)
 
-(** The lift of a variable of type [TU 0] has the type [TU 1]. *)
-Example csem_clift_var : csem_has_ty [] [TU 0] (clift (var 0)) (TU 1).
+(** The lift of a variable of type [TU 0] has the type [TU 1], given
+    its Kan clause. *)
+Example csem_clift_var : csem_kan 1 (clift (var 0)) -> csem_has_ty [] [TU 0] (clift (var 0)) (TU 1).
 Proof.
-  assert (HG : csem_ctx [] [TU 0]) by (apply csem_ctx_cons; [exact I | apply csem_univ; exact I]).
-  apply (csem_clift _ _ 0), csem_var; [exact HG |].
+  intros K; assert (HG : csem_ctx [] [TU 0]) by (apply csem_ctx_cons; [exact I | apply csem_univ; exact I]).
+  apply (csem_clift _ _ 0); [apply csem_var; [exact HG |] | exact K | exact K].
   exact (in_here [] (TU 0)).
 Qed.

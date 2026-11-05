@@ -1029,7 +1029,21 @@ fragment, which has no Kan composition and no Glue types.
                       readings, similarity, stages and renamings
                       (`ukan_cext`, `ukan_cof`, `ukan_sim`,
                       `ukan_shift`, `ukan_ren`), landed;
-                    - (n3d8g7c5b2b2b) the clause in `urel`;
+                    - (n3d8g7c5b2b2b) the clause in `urel`, on both
+                      sides, wherever it glues along the stages
+                      (`ukan_stages`, `NbePer.v`; decision of
+                      2026-11-05 on how the clause enters `urel`), so
+                      that reflection and gluing at a universe need no
+                      hypothesis; the codes' semantic rules take the
+                      clause at their codes (`csem_kan`), `ckan_at_univ`
+                      at its compositions (`cuhyps_kan`), and
+                      `cuniv_all` follows from `ukan_stages`
+                      (`cuniv_all_stages`), landed, concluding
+                      (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2).
+                      Left to (n3d8g7c5b3) and (n3d8h): `ukan_stages
+                      (teq j)` at every level, by induction on it, and
+                      the clause at the codes and at `com_u`'s
+                      compositions;
               - (n3d8g7c5b3) the decodings' case, from the clause at
                 the line's generic point, a computation related at the
                 universe, and the induction on the size of the line,

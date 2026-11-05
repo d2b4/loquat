@@ -4,6 +4,8 @@
     there over the domain's decoding, are equal at the universe
     (Typing.v's [E_cpi] and [E_csigma]; NbeSemJudg.v states the
     judgments).
+    Since part (n3d8g7c5b2b2b) the rules take the codes' Kan clauses
+    as hypotheses ([csem_kan], NbeSemJudg.v).
 
     Source: Written here. C3 (CartesianCircle) has no universes. A code
     that evaluates to the code of a type [A] under its environment is
@@ -106,9 +108,9 @@ Lemma csem_code_lvl phi Gamma l t t' A A' : csem_ctx phi Gamma ->
   (forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
      csub_per Gamma delta tau rho tau' rho' ->
      urb_rel l (ceval (tm_subst tau t) rho delta) (ceval (tm_subst tau' t') rho' delta)) ->
-  csem_tm_eq phi Gamma t t' (TU l).
+  csem_kan l t -> csem_kan l t' -> csem_tm_eq phi Gamma t t' (TU l).
 Proof.
-  intros HG Ht Ht' HA HU; split; [apply csem_univ, HG |].
+  intros HG Ht Ht' HA HU Kt Kt'; split; [apply csem_univ, HG |].
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
   apply (proj2 (cper_univ_iff _ _ _ _ _)).
   assert (K : forall tau1 rho1 tau2 rho2 xi sigma, cereg rho1 -> cereg rho2 ->
@@ -123,7 +125,8 @@ Proof.
     [exact G | exact G' | apply Ht | apply Ht' | intros xi sigma; apply K; assumption] |].
   split; [exact (HU _ _ _ _ _ Hs G G' E) |].
   split; [apply (unat_ccon_lvl _ _ (ty_subst tau A)); [exact G | apply Ht |]
-         | apply (unat_ccon_lvl _ _ (ty_subst tau' A')); [exact G' | apply Ht' |]];
+         | split; [apply (unat_ccon_lvl _ _ (ty_subst tau' A')); [exact G' | apply Ht' |]
+                  | intros _; split; [exact (Kt tau _ _ G) | exact (Kt' tau' _ _ G')]]];
     intros xi sigma.
   - apply (cteq_refl _ _ _ _ (ty_subst tau A') (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta));
       [apply cereg_ren, cereg_shift, G | apply cereg_ren, cereg_shift, G |].
@@ -174,11 +177,12 @@ Qed.
 (** * The rules *)
 
 Lemma csem_cpi phi Gamma l a a' b b' : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_tm_eq phi Gamma (cpi a b) (cpi a' b') (TU l).
+  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan l (cpi a b) -> csem_kan l (cpi a' b') ->
+  csem_tm_eq phi Gamma (cpi a b) (cpi a' b') (TU l).
 Proof.
-  intros Ha Hb; pose proof (proj1 (proj1 Ha)) as HG.
+  intros Ha Hb K K'; pose proof (proj1 (proj1 Ha)) as HG.
   apply (csem_code_lvl _ _ _ _ _ (TPi (TEl a) (TEl b)) (TPi (TEl a') (TEl b')) HG);
-    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | |].
+    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | | | exact K | exact K'].
   - pose proof (csem_ty_lvl_pi _ _ _ _ _ _ _ _ HG (csem_el_lvl _ _ _ _ _ Ha) (csem_el_lvl _ _ _ _ _ Hb)) as H.
     rewrite Nat.max_id in H; exact H.
   - intros delta tau rho tau' rho' Hs G G' E; cbn [tm_subst].
@@ -187,11 +191,12 @@ Proof.
 Qed.
 
 Lemma csem_csigma phi Gamma l a a' b b' : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_tm_eq phi Gamma (csigma a b) (csigma a' b') (TU l).
+  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan l (csigma a b) -> csem_kan l (csigma a' b') ->
+  csem_tm_eq phi Gamma (csigma a b) (csigma a' b') (TU l).
 Proof.
-  intros Ha Hb; pose proof (proj1 (proj1 Ha)) as HG.
+  intros Ha Hb K K'; pose proof (proj1 (proj1 Ha)) as HG.
   apply (csem_code_lvl _ _ _ _ _ (TSigma (TEl a) (TEl b)) (TSigma (TEl a') (TEl b')) HG);
-    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | |].
+    [intros tau n rho delta; reflexivity | intros tau n rho delta; reflexivity | | | exact K | exact K'].
   - pose proof (csem_ty_lvl_sigma _ _ _ _ _ _ _ _ HG (csem_el_lvl _ _ _ _ _ Ha) (csem_el_lvl _ _ _ _ _ Hb)) as H.
     rewrite Nat.max_id in H; exact H.
   - intros delta tau rho tau' rho' Hs G G' E; cbn [tm_subst].
@@ -202,13 +207,14 @@ Qed.
 (** * Examples *)
 
 (** In the empty context, the code of [bool → bool] has the type
-    [TU 0], and so its decoding is [bool → bool]. *)
-Example csem_cpi_bool : csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0) /\
+    [TU 0], given the Kan clauses of the codes, and so its decoding is
+    [bool → bool]. *)
+Example csem_cpi_bool : csem_kan 0 (cbool 0) -> csem_kan 0 (cpi (cbool 0) (cbool 0)) -> csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0) /\
   csem_ty_eq [] [] (TEl (cpi (cbool 0) (cbool 0))) (TPi (TEl (cbool 0)) (TEl (cbool 0))).
 Proof.
-  assert (H : csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0)).
-  { assert (Hb : csem_has_ty [] [] (cbool 0) (TU 0)) by (apply csem_cbool; exact I).
-    apply csem_cpi; [exact Hb |].
-    apply csem_cbool, csem_ctx_cons; [exact I | apply (csem_wf_el _ _ _ 0), Hb]. }
+  intros K0 K; assert (H : csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0)).
+  { assert (Hb : csem_has_ty [] [] (cbool 0) (TU 0)) by (apply csem_cbool; [exact I | exact K0]).
+    apply csem_cpi; [exact Hb | | exact K | exact K].
+    apply csem_cbool; [apply csem_ctx_cons; [exact I | apply (csem_wf_el _ _ _ 0), Hb] | exact K0]. }
   split; [exact H | apply (csem_el_pi _ _ _ _ 0), H].
 Qed.
