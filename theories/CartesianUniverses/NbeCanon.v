@@ -42,6 +42,14 @@ Proof.
     first [contradiction | congruence | (do 2 eexists; reflexivity)].
 Qed.
 
+(** A code at its head equal to a Σ type is a Σ type. *)
+Lemma teq_sigma_chead l U A B rho delta A1 rho1 delta1 R :
+  chead A1 delta1 -> teq_ l U (TSigma A B) rho delta A1 rho1 delta1 R -> exists A2 B2, A1 = TSigma A2 B2.
+Proof.
+  intros Hh D; inversion D; subst; cbn [chead] in Hh;
+    first [contradiction | congruence | (do 2 eexists; reflexivity)].
+Qed.
+
 Lemma teq_glue_off_chead l U a T f B rho delta A1 rho1 delta1 R :
   decide [] (csubst delta a) = false -> chead A1 delta1 ->
   teq_ l U (TGlue a T f B) rho delta A1 rho1 delta1 R ->
