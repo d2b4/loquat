@@ -767,3 +767,32 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Eighteen declarations of D5 that nothing in `theories/` or `audit/`
+  uses and that are no headline theorems, kept from LogRel-Coq after
+  the fix d41364b took the same ones out of D2 and D2-W:
+  `GenericDeterminism.v`'s `isWfFun_isFun`; `Syntax/NormalForms.v`'s
+  `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne`,
+  `isNat_uniq`, `isBool_uniq` and `isSum_uniq`;
+  `Syntax/NormalFormsCanonical.v`'s `can_whne_exclusive`,
+  `not_can_whne` and `not_whne_can`; `Syntax/UntypedReduction.v`'s
+  `red_whne`; `Syntax/UntypedReductionLemmas.v`'s four `eta_expand`
+  lemmas; and `TypingProperties/ConvCtx.v`'s `in_ctx_conv_l`. All but
+  `isBool_uniq` and `isSum_uniq` are unused in D3's copies too (D4 and
+  C4, which import D3, do not use them), and `GenericDeterminism.v`
+  and `ConvCtx.v` are identical pairs of D3 and D5 in
+  `scripts/duplicate-exceptions.txt`. The generated
+  `AutoSubst/AstExt.v` stays whole, as in D2. Fixing it removes dead
+  code from the deduplication's path; nothing builds on them. Fix, one
+  batch: delete the eighteen from D5 and the sixteen from D3, and say
+  so in each changed file's ledger note. D1 keeps seven of these names
+  unused too, among further unused declarations from LogRel-Coq, which
+  its own review will list.
+- D5's first note says the row is over "D4's context of axioms
+  restated over D5's terms", but since fc19c5a the axioms and their
+  context are stated once, generic over the terms, in LibLogRel's
+  `UnivalenceAxioms.v`, and D5's `Axioms.v` only abbreviates them at
+  D5's terms, as D4's does at D3's. Fixing it keeps the note a true
+  account of the row's route; nothing builds on it. Fix, one batch
+  (with the one above, if it fits): say in the note that the axioms
+  are LibLogRel's, at D5's terms.
