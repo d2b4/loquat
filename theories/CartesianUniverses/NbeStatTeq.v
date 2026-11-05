@@ -50,7 +50,7 @@ Proof.
     | A rho delta a' T' f' B' rho' delta' R _ _ DT IT
     | t rho delta A' rho' delta' Rn R Hc DA IA Dn _ Dne _
     | A rho delta t' rho' delta' Rn R _ Hc DA IA _ _ _ _
-    | t rho delta t' rho' delta' Rs R Rq Rq' Hn0 Hn DS IS HR Hq1 Dq1 _ Hq2 Dq2 _];
+    | t rho delta t' rho' delta' Rs R Rq Rq' Hn0 Hn DS IS HR Hq1 Dq1 _ Hq2 Dq2 _ Dz1 _ Dz2 _];
     intros Gr Gr'.
   - exact (cstat_bool l U U_creg _ _ _ Hb).
   - exact (cstat_s1 l U U_creg _ _ _ Hs).
@@ -86,7 +86,7 @@ Proof.
   - destruct (Hc dvar) as (A1 & delta1 & Hc0).
     exact (IA _ _ Hc0 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))).
   - refine (cstat_ne l U U_creg U_per U_ext U_shift _ _ _ _ _ _ Rs R Gr Gr'
-              (teq_ne l U _ _ _ _ _ _ Rs R Rq Rq' Hn0 Hn DS HR Hq1 Dq1 Hq2 Dq2) Hn0 Hn HR _).
+              (teq_ne l U _ _ _ _ _ _ Rs R Rq Rq' Hn0 Hn DS HR Hq1 Dq1 Hq2 Dq2 Dz1 Dz2) Hn0 Hn HR _).
     intros sigma A1 delta1 A1' delta1' Hc Hc'.
     exact (IS _ _ _ _ _ Hc Hc' (cereg_code _ _ (creg_eval _ _ _ Gr)) (cereg_code _ _ (creg_eval _ _ _ Gr'))).
 Qed.

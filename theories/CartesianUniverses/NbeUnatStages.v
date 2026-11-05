@@ -29,14 +29,14 @@ Lemma unat_stages j c : creg c ->
   (forall sigma A delta, ccode c sigma A delta -> unat (teq j) (comp_shift sigma c)) ->
   unat (teq j) c.
 Proof.
-  intros C H; split.
+  intros C H; split; [| split].
   - intros sigma A1 d1 K s; destruct (H _ _ _ K) as (P & _).
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & _).
     destruct (P dvar A1 d2 K2 s) as (A2 & d3 & K3).
     destruct (ccode_stage_seq _ _ _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) K3)
       as (d4 & K4 & _).
     exists A2, d4; exact K4.
-  - intros xi sigma s A1 d1 A2 d2 K1 K2; destruct (H _ _ _ K1) as (_ & N).
+  - intros xi sigma s A1 d1 A2 d2 K1 K2; destruct (H _ _ _ K1) as (_ & N & _).
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
     destruct (ccode_stage_seq _ _ _ _ _ C
                 (seq_sym _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))) K2) as (e2 & H2 & S2).
@@ -47,6 +47,20 @@ Proof.
              _ _ _ _ (cereg_ren xi _ (cereg_code _ _ C)) (cereg_ren xi _ (cereg_shift s _ (cereg_code _ _ C)))
              (ceenv_ren _ _ _ (ceenv_code_seq c _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))))
              (seq_sym _ _ S2)
+             (ceenv_ren _ _ _ (ceenv_shift s _ _ (ceenv_code_seq c _ _ C (dcomp_id_l sigma))))
+             (dcomp_seq _ _ _ _ (seq_refl s) (seq_sym _ _ S1))).
+  - intros xi sigma s A1 d1 y K1 Ky; destruct (H _ _ _ K1) as (_ & _ & Q).
+    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
+    assert (Ky2 : ccne (comp_shift sigma c) (dcomp s dvar) y)
+      by exact (ccne_seq _ _ _ _ C (seq_sym _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))) Ky).
+    destruct (Q xi dvar s _ _ _ H1 Ky2) as (R & D); exists R.
+    exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D
+             (fun _ => creg_ren xi _ (creg_shift _ _ (creg_shift sigma _ C)))
+             (cereg_ren xi _ (cereg_shift s _ (cereg_code _ _ (creg_shift sigma _ C)))))
+             _ _ _ _ (fun _ => creg_ren xi _ (creg_shift _ _ C)) (cereg_ren xi _ (cereg_shift s _ (cereg_code _ _ C)))
+             (fun _ => comp_eq_ren _ _ _ (comp_eq_trans _ _ _ (comp_eq_shift_comp _ _ _ C)
+                (comp_eq_shift_seq _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)))))
+             (seq_refl _)
              (ceenv_ren _ _ _ (ceenv_shift s _ _ (ceenv_code_seq c _ _ C (dcomp_id_l sigma))))
              (dcomp_seq _ _ _ _ (seq_refl s) (seq_sym _ _ S1))).
 Qed.
@@ -112,7 +126,7 @@ Lemma unat_glue j c d : creg c -> creg d -> unat (teq j) d ->
      (rcof (fun m => c m sigma) (fun m => x m dvar) \/ exists e, ccne c sigma e /\ ccne x dvar e)) ->
   unat (teq j) c.
 Proof.
-  intros Cc Cd (Pd & Nd) H.
+  intros Cc Cd (Pd & Nd & _) H.
   (* A code [c] reads is one [d] reads, where they agree cofinally. *)
   assert (Fw : forall sigma A delta, ccode c sigma A delta ->
             (exists x, creg x /\ univ_rel (teq j) x (comp_shift sigma d) /\
@@ -133,7 +147,7 @@ Proof.
       [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ (creg_shift sigma _ Cd)) He K1) |].
     destruct Q as [Q | (e & _ & He)]; [| destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cx) He Hx)].
     destruct (ccode_rcof _ _ _ _ _ _ (rcof_sym _ _ Q) Hx) as (a1 & Kc & _); exists A0, a1; exact Kc. }
-  split.
+  split; [| split].
   - intros sigma A1 d1 K s; destruct (Fw _ _ _ K) as (_ & B & f & Kd).
     destruct (Pd _ _ _ Kd s) as (B2 & f2 & Kd2); exact (Bw _ _ _ Kd2).
   - intros xi sigma s A1 d1 A2 d2 K1 K2.
@@ -158,4 +172,7 @@ Proof.
              (teq_trans_lvl _ _ _ _ _ _ _ _ E3 (Md _) (Msd _) _ _ _ _
                 (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ E1r (Msc _) (Msd _))) (Msc _))
              (Msc _)).
+  - intros xi sigma s A1 d1 y K1 Ky; destruct (Fw _ _ _ K1) as (_ & B & f & Kd).
+    destruct (Pd _ _ _ Kd s) as (B2 & f2 & Kd2); destruct (Bw _ _ _ Kd2) as (A2 & d2 & K2).
+    destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cc) Ky K2).
 Qed.

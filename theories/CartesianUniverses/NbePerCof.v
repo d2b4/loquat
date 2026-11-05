@@ -282,7 +282,7 @@ Proof.
     + intros rho1 rho1' G1 G1' E1 E1'.
       pose proof (ccof_eval t _ _ delta Gr G1 E1) as CE; destruct CE as [Et Ft].
       pose proof (ccof_eval t' _ _ delta' Gr' G1' E1') as CE'; destruct CE' as [Et' Ft'].
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | ].
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | ].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [exact (ccne_cle _ _ _ _ Et He) | split; [exact (ccne_cle _ _ _ _ Et' He') | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].
@@ -334,6 +334,24 @@ Proof.
                   (cereg_code _ _ (creg_eval _ _ _ G1')) (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ G1')))
                     (cenv_cof_code _ _ _ (conj Et' Ft')) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et' Ft')))));
           [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+      * intros sigma s A2 d2 y Hc2 Hy.
+        destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4).
+        apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
+                 (proj1 (H11 _ _ _ _ _ Hc4 (ccne_cle _ _ _ _ Ft Hy) (cereg_shift _ _ Gr)
+                           (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) _ _
+                    (cereg_shift _ _ G1) (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ G1)))
+                    (cenv_cof_shift _ _ _ E1) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
+          [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+      * intros sigma s A2 d2 y Hc2 Hy.
+        destruct (ccode_cle _ _ _ _ _ Ft' Hc2) as (d4 & Hc4 & S4).
+        apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
+                 (proj1 (H13 _ _ _ _ _ Hc4 (ccne_cle _ _ _ _ Ft' Hy) (cereg_shift _ _ Gr')
+                           (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) _ _
+                    (cereg_shift _ _ G1') (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ G1')))
+                    (cenv_cof_shift _ _ _ E1') (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et' Ft')))));
+          [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl
           | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
     + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Cd Cd' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.

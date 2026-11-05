@@ -237,7 +237,7 @@ Proof.
       by (apply lhead_ren, (lhead_ne _ _ _ e (cereg_mono _ Gr) He)).
     ren_head K GY Hl.
     all: pose proof (ccne_ext _ _ _ _ (comp_eq_ren_eval xi t rho delta) (ccne_ren xi _ _ _ He)) as He2.
-    1: { destruct (H12 dvar) as (B1 & b1 & Hb).
+    1: { destruct (H16 dvar) as (B1 & b1 & Hb).
          destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ (cereg_ren _ _ Gr))) He2 Hb). }
     apply H3 in Hc; destruct Hc as (Cc & Cc' & Hs).
     pose proof (comp_eq_ren_eval xi t rho delta) as Er.
@@ -249,7 +249,7 @@ Proof.
       destruct (Hn (ex_intro _ f0 Hf0)) as (x2 & Hx & Hx').
       exists (tm_ren xi x2); split; apply cnf_ren; assumption.
     + intros (B & b & Hb).
-      destruct (H13 sigma) as [(f & f' & Hf & _) | (B2 & b2 & B2' & b2' & Hk & Hk')];
+      destruct (H17 sigma) as [(f & f' & Hf & _) | (B2 & b2 & B2' & b2' & Hk & Hk')];
         [destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ (cereg_ren _ _ Gr))) Hf Hb) |].
       destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ Er) Hk) as (b3 & Hk1 & S3).
       pose proof (proj1 (ccode_ren _ _ _ _ _) Hk1) as Hk0.
@@ -257,7 +257,7 @@ Proof.
         [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Ct) Hf Hk0) |].
       assert (KS : teq_ l U B2 (cenv_ren xi (ccode_env (ceval t rho delta) sigma)) b3 B2'
                      (ccode_env (ceval t'0 x0 x1) sigma) b2' (Rs0 sigma)).
-      { apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H14 _ _ _ _ _ Hk Hk')); [reg | reg | reg | reg | | exact S3
+      { apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H18 _ _ _ _ _ Hk Hk')); [reg | reg | reg | reg | | exact S3
           | apply ceenv_refl | apply seq_refl].
         eapply ceenv_trans; [apply ceenv_code, comp_eq_sym, Er | apply ceenv_code_ren]. }
       exact (H2 sigma _ _ _ _ Hk0 Hc3' ltac:(reg) ltac:(reg) xi _ _ _ _ KS ltac:(reg) _ _

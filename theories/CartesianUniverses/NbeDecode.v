@@ -52,7 +52,7 @@ Lemma unat_teq j c : creg c -> unat (teq j) c ->
   teq j A2 (ccode_env c (dcomp s sigma)) delta2 A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1)
     (cnat_rel j c sigma s).
 Proof.
-  intros C (_ & N) sigma s A1 d1 A2 d2 H1 H2.
+  intros C (_ & N & _) sigma s A1 d1 A2 d2 H1 H2.
   destruct (N (fun n => n) sigma s A1 d1 A2 d2 H1 H2) as (R & D).
   apply teq_ren_id in D; [| apply cereg_code, C | apply cereg_shift, cereg_code, C].
   apply (teq_releq _ _ _ _ _ _ _ _ _ D); intros x x'; split.
@@ -121,6 +121,10 @@ Proof.
     + exact (unat_teq j c C Nc).
     + exact (proj1 Nc').
     + exact (unat_teq j c' C' Nc').
+    + intros sigma s A1 d1 x K1 Kx; destruct (proj1 Nc _ _ _ K1 s) as (A2 & d2 & K2).
+      destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) Kx K2).
+    + intros sigma s A1 d1 x K1 Kx; destruct (proj1 Nc' _ _ _ K1 s) as (A2 & d2 & K2).
+      destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C') Kx K2).
   - destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
                 c (cnat_rel j c) A d C K (proj1 Nc) (unat_teq j c C Nc)) as (P & N).
     destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
@@ -156,11 +160,12 @@ Proof. intros G G' (H & _ & N & N'); exact (teq_decode _ _ _ _ _ _ _ G G' H N N'
     [bool], so its codes persist and are natural. *)
 Example unat_cbool j l rho delta : unat (teq j) (ceval (cbool l) rho delta).
 Proof.
-  split.
+  split; [| split].
   - intros sigma A1 d1 _ s; exists TBool, (dcomp (dcomp s sigma) delta), 1; eexists; reflexivity.
   - intros xi sigma s A1 d1 A2 d2 (n & r & E) (n' & r' & E').
     destruct n, n'; cbn in E, E'; try discriminate.
     injection E as <- _; injection E' as <- _; exists bool_rel; apply teq_bool_any.
+  - intros xi sigma s A1 d1 e _ (n & E); destruct n; discriminate.
 Qed.
 
 (** Two computations that read only the neutral code [e], at every
@@ -176,7 +181,7 @@ Proof.
     by (intros c C Ec sigma A1 d1;
         apply (ccne_ccode _ _ e _ _ (creg_mono _ C)); exists 1; apply Ec).
   assert (U : forall c, creg c -> (forall m sigma, c (S m) sigma = RNf e) -> unat (teq j) c)
-    by (intros c C Ec; split; intros * K; destruct (N c C Ec _ _ _ K)).
+    by (intros c C Ec; split; [| split]; intros * K; destruct (N c C Ec _ _ _ K)).
   apply teq_decode; [exact G | exact G' | | apply U, E; apply creg_eval, G | apply U, E'; apply creg_eval, G'].
   split; [apply creg_eval, G | split; [apply creg_eval, G' |]]; intros xi sigma.
   left; exists e; split; exists 1; [apply E | apply E'].

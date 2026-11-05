@@ -343,7 +343,7 @@ Proof.
     + intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
       pose proof (comp_eq_eval t _ _ _ _ E1 S1) as Et; pose proof (comp_eq_eval t' _ _ _ _ E1' S1') as Et'.
       pose proof (comp_eq_sym _ _ Et) as Ft; pose proof (comp_eq_sym _ _ Et') as Ft'.
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | ].
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | ].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [exact (ccne_ext _ _ _ _ Et He) | split; [exact (ccne_ext _ _ _ _ Et' He') | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].
@@ -386,6 +386,18 @@ Proof.
         apply (H9 _ _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr'))
                  (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr'))));
           [reg | reg | apply ceenv_code; assumption | apply seq_sym, S5
+          | apply ceenv_shift, ceenv_code; assumption
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+      * intros sigma s A2 d2 e Hc2 He.
+        destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4).
+        apply (H11 _ _ _ _ _ Hc4 (ccne_ext _ _ _ _ Ft He) ltac:(reg) ltac:(reg));
+          [reg | reg | apply ceenv_shift, E1 | apply dcomp_seq; [apply seq_refl | exact S1]
+          | apply ceenv_shift, ceenv_code; assumption
+          | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+      * intros sigma s A2 d2 e Hc2 He.
+        destruct (ccode_ext _ _ _ _ _ Ft' Hc2) as (d4 & Hc4 & S4).
+        apply (H13 _ _ _ _ _ Hc4 (ccne_ext _ _ _ _ Ft' He) ltac:(reg) ltac:(reg));
+          [reg | reg | apply ceenv_shift, E1' | apply dcomp_seq; [apply seq_refl | exact S1']
           | apply ceenv_shift, ceenv_code; assumption
           | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
     + apply (cresp_releq _ _ _ H3); intros c c' d d' (Cc & Cc' & Hs) Ec Ec' Rd Rd'.

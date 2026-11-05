@@ -131,7 +131,7 @@ Qed.
     decodings moved by [teq_ext]. *)
 Lemma unat_cext c d : creg c -> creg d -> comp_eq c d -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd E (P & N); split.
+  intros Cc Cd E (P & N & Q); split; [| split].
   - intros sigma A1 d1 K s.
     destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K) as (d2 & K2 & _).
     destruct (P _ _ _ K2 s) as (A2 & d3 & K3).
@@ -144,6 +144,15 @@ Proof.
     pose proof (cereg_code _ (dcomp s sigma) Cd) as G1; pose proof (cereg_code _ sigma Cd) as G1'.
     apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg)));
       [reg | reg | apply ceenv_ren, ceenv_code, E | apply seq_sym, S2
+      | apply ceenv_ren, ceenv_shift, ceenv_code, E | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+  - intros xi sigma s A1 d1 e K1 Ke.
+    destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K1) as (e1 & H1 & S1).
+    destruct (Q xi _ _ _ _ _ H1 (ccne_ext _ _ _ _ (comp_eq_sym _ _ E) Ke)) as (R & D); exists R.
+    pose proof (cereg_code _ sigma Cc) as G'; pose proof (cereg_code _ sigma Cd) as G1'.
+    apply (proj1 (teq_ext l (uels l) U_creg U_ext _ _ _ _ _ _ _ D
+                    (fun _ => creg_ren _ _ (creg_shift _ _ Cc)) ltac:(reg)));
+      [exact (fun _ => creg_ren _ _ (creg_shift _ _ Cd)) | reg
+      | exact (fun _ => comp_eq_ren _ _ _ (comp_eq_shift _ _ _ E)) | apply seq_refl
       | apply ceenv_ren, ceenv_shift, ceenv_code, E | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
 Qed.
 

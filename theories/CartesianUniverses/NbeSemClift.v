@@ -78,7 +78,7 @@ Qed.
 Lemma unat_clift l t rho delta : cereg rho -> unat (teq l) (ceval t rho delta) ->
   unat (teq (S l)) (ceval (clift t) rho delta).
 Proof.
-  intros G (P & N); split.
+  intros G (P & N & _); split; [| split].
   - intros sigma A1 d1 K s.
     destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & _).
     destruct (P _ _ _ K0 s) as (A2 & d2 & K2).
@@ -93,6 +93,11 @@ Proof.
       | | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
     + apply cenv_cof_ren, cenv_cof_sym, cenv_cof_lift, G.
     + apply cenv_cof_ren, cenv_cof_shift, cenv_cof_sym, cenv_cof_lift, G.
+  - intros xi sigma s A1 d1 x K Kx.
+    destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & _).
+    destruct (P _ _ _ K0 s) as (A2 & d2 & K2).
+    destruct (ccode_lift_r t rho delta G _ _ _ K2) as (d3 & K3 & _).
+    destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Kx K3).
 Qed.
 
 (** Codes related at [TU l] have lifts related at [TU (S l)]. *)

@@ -89,6 +89,14 @@ Proof.
   destruct Q as (<- & Sd & _); exists d'; split; [exists m, r'; exact E' | exact Sd].
 Qed.
 
+(** A regular computation reads the same neutral code at pointwise
+    equal stages. *)
+Lemma ccne_seq c sigma sigma' e : creg c -> seq sigma sigma' -> ccne c sigma e -> ccne c sigma' e.
+Proof.
+  intros (_ & H) S (m & E); exists m; pose proof (H m _ _ S) as Q; rewrite E in Q.
+  destruct (c m sigma'); try contradiction; simpl in Q; subst; try reflexivity; tauto.
+Qed.
+
 Lemma ceenv_code_seq c sigma sigma' : creg c -> seq sigma sigma' ->
   ceenv (ccode_env c sigma) (ccode_env c sigma').
 Proof. intros (_ & H) S k m s; apply rrel_req, rd_cenv_rrel; [apply H, S | apply seq_refl]. Qed.
@@ -134,7 +142,7 @@ Qed.
     composite stages, which persist and are natural there. *)
 Lemma unat_shift l tau c : creg c -> unat (teq l) c -> unat (teq l) (comp_shift tau c).
 Proof.
-  intros C (P & N); split.
+  intros C (P & N & Q); split; [| split].
   - intros sigma A1 d1 K s; destruct (P _ _ _ K s) as (A2 & d2 & K2).
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_assoc s sigma tau)) K2) as (d3 & K3 & _).
     exists A2, d3; exact K3.
@@ -146,6 +154,15 @@ Proof.
       [apply cereg_ren, cereg_code, creg_shift, C | apply cereg_ren, cereg_shift, cereg_code, creg_shift, C
       | exact (ceenv_ren _ _ _ (ceenv_code_seq c _ _ C (seq_sym _ _ (dcomp_assoc _ _ _))))
       | apply seq_sym, S | apply ceenv_refl | apply seq_refl].
+  - intros xi sigma s A1 d1 e K1 Ke.
+    destruct (Q xi _ _ _ _ _ K1 (ccne_seq _ _ _ _ C (dcomp_assoc s sigma tau) Ke)) as (R & D); exists R.
+    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D
+                    (fun _ => creg_ren _ _ (creg_shift _ _ C)) ltac:(apply cereg_ren, cereg_shift, cereg_code, C)));
+      [exact (fun _ => creg_ren _ _ (creg_shift _ _ (creg_shift _ _ C)))
+      | apply cereg_ren, cereg_shift, cereg_code, creg_shift, C
+      | | apply seq_refl | apply ceenv_refl | apply seq_refl].
+    intros k; apply comp_eq_ren; eapply comp_eq_trans;
+      [apply comp_eq_shift_seq; [exact C | apply seq_sym, dcomp_assoc] | apply comp_eq_sym, comp_eq_shift_comp, C].
 Qed.
 
 (** The relations at the universes hold of the shifts of related

@@ -393,6 +393,12 @@ Proof.
                         (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) b); [reg | reg | |].
         -- apply dclo_code; [reg | reg | exact Ex' | exact Hc3 | exact Hc5].
         -- apply dclo_shift, dclo_code; [reg | reg | exact Ex' | exact Hc2 | exact Hc4].
+      * intros sigma s A1 d1 y Hc Hy; destruct (dcode_r _ _ _ _ _ _ Ex Hc) as (A2 & d2 & Hc2).
+        destruct (H4 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
+        destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Hy Hc4).
+      * intros sigma s A1 d1 y Hc Hy; destruct (dcode_r _ _ _ _ _ _ Ex' Hc) as (A2 & d2 & Hc2).
+        destruct (H7 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (dcode _ _ _ _ _ _ Ex' Hc3) as (A4 & d4 & Hc4).
+        destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G')) Hy Hc4).
     + apply (csimx_releq _ _ H3); intros b c c' d d' (Cc & Cc' & Hs) Ed Ed' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.
       * intros X; destruct (Hn X) as (x & F & F'); exists x.

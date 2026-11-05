@@ -78,7 +78,7 @@ Proof.
       exact (H2 _ _ Hc t0 eq_refl Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) s E dE GE (conj Ft Et)).
   - (* neutral codes *)
     injection HX as E0; subst t0.
-    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8].
+    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8 | | exact H12].
     + destruct H as (e & e' & He & He' & E0); exists e, e'.
       split; [exact (ccne_cle _ _ _ _ Et He) | split; [exact He' | exact E0]].
     + intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E0) | (A1 & d1 & A1' & d1' & Hc & Hc')].
@@ -119,6 +119,9 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Et Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma s0 A1 d1 y Hc Hy; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _).
+      destruct (H4 _ _ _ Hc2 s0) as (A3 & d3 & Hc3); destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ GE)) Hy Hc4).
 Qed.
 
 End ElCof.

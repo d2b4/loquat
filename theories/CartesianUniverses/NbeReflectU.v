@@ -44,9 +44,6 @@ Definition ucase (j : nat) (c : comp) (sigma : stage) (c' : comp) (sigma' : stag
   (exists A delta1 A' delta1' R, ccode c sigma A delta1 /\ ccode c' sigma' A' delta1' /\
      teq j A (cenv_ren xi (ccode_env c sigma)) delta1 A' (cenv_ren xi (ccode_env c' sigma')) delta1' R).
 
-Lemma ccne_seq c sigma sigma' e : creg c -> seq sigma sigma' -> ccne c sigma e -> ccne c sigma' e.
-Proof. intros R S (m & E); exists m; exact (creg_nf c m _ _ e R S E). Qed.
-
 (** The cases at pointwise equal stages. *)
 Lemma ucase_seq j c sigma c' sigma' xi s1 s1' : creg c -> creg c' -> seq sigma s1 -> seq sigma' s1' ->
   ucase j c sigma c' sigma' xi -> ucase j c s1 c' s1' xi.

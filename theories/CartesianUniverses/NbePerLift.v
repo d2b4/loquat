@@ -170,6 +170,14 @@ Proof.
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ (H9 _ _ _ _ _ _ K1 K2 ltac:(reg) ltac:(reg) b' b'));
         [reg | reg | reg | reg | apply cenv_cof_liftb, Gr' | apply seq_sym, S2
         | apply cenv_cof_shift, cenv_cof_liftb, Gr' | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b t rho delta Gr _ _ _ K) as (A1 & d1 & _ & K1 & _).
+      destruct (H4 _ _ _ K1 s) as (A2 & d2 & K2).
+      destruct (ccode_liftb_r b t rho delta Gr _ _ _ K2) as (e2 & K3 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Kx K3).
+    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & _ & K1 & _).
+      destruct (H7 _ _ _ K1 s) as (A2 & d2 & K2).
+      destruct (ccode_liftb_r b' t' rho' delta' Gr' _ _ _ K2) as (e2 & K3 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr')) Kx K3).
 Qed.
 
 Corollary teq_lift_l l A rho delta A' rho' delta' R :

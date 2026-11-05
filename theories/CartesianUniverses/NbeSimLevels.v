@@ -62,7 +62,7 @@ Proof. destruct b; simpl; intros H; [apply (proj2 (urb_sim _ _ _ _ H)) | apply (
     [teq_sim]. *)
 Lemma unat_sim b c d : creg c -> creg d -> dsim b d c -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd Ed (P & N); split.
+  intros Cc Cd Ed (P & N & _); split; [| split].
   - intros sigma B1 e1 K s; destruct (dcode_r _ _ _ _ _ _ Ed K) as (A1 & d1 & H1).
     destruct (P _ _ _ H1 s) as (A2 & d2 & H2); exact (dcode _ _ _ _ _ _ Ed H2).
   - intros xi sigma s B1 e1 B2 e2 K1 K2.
@@ -72,6 +72,9 @@ Proof.
     apply (proj1 (teq_sim l (uels l) U_creg U_sim _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg)) b);
       [reg | reg | apply dclo_ren, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K2 H2)
       | apply dclo_kripke, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K1 H1)].
+  - intros xi sigma s B1 e1 y K1 Ky; destruct (dcode_r _ _ _ _ _ _ Ed K1) as (A1 & d1 & H1).
+    destruct (P _ _ _ H1 s) as (A2 & d2 & H2); destruct (dcode _ _ _ _ _ _ Ed H2) as (A3 & d3 & K3).
+    destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cd) Ky K3).
 Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are

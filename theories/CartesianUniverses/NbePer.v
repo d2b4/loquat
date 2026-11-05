@@ -195,13 +195,20 @@ Definition urb_rel (j : nat) : crel := fun c c' => forall xi sigma, exists t,
 
 (** The codes [c] reads persist: a code read at a stage [σ] is read at
     every later stage [s ∘ σ], and its decoding there is equal, under
-    every renaming, to the shift by [s] of the decoding at [σ]. *)
+    every renaming, to the shift by [s] of the decoding at [σ]; where
+    [c] reads a neutral code at [s ∘ σ] instead, [TEl (var 0)] under
+    the environment holding only [c], renamed and shifted to [s ∘ σ],
+    is equal to that shift, which holds vacuously while codes persist
+    as codes. *)
 Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
   (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s,
      exists A2 delta2, ccode c (dcomp s sigma) A2 delta2) /\
   (forall xi sigma s A1 delta1 A2 delta2, ccode c sigma A1 delta1 ->
      ccode c (dcomp s sigma) A2 delta2 ->
      exists R, E A2 (cenv_ren xi (ccode_env c (dcomp s sigma))) delta2
+       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R) /\
+  (forall xi sigma s A1 delta1 e, ccode c sigma A1 delta1 -> ccne c (dcomp s sigma) e ->
+     exists R, E (TEl (var 0)) (fun _ => cren xi (comp_shift (dcomp s sigma) c)) dvar
        A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R).
 
 (** The relation at the universe [TU j]: codes related by [univ_rel]
@@ -418,6 +425,12 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     (forall sigma s A1 delta1 A2 delta2, ccode (ceval t' rho' delta') sigma A1 delta1 ->
        ccode (ceval t' rho' delta') (dcomp s sigma) A2 delta2 ->
        teq_ l U A2 (ccode_env (ceval t' rho' delta') (dcomp s sigma)) delta2
+         A1 (cenv_shift s (ccode_env (ceval t' rho' delta') sigma)) (dcomp s delta1) (Rq' sigma s)) ->
+    (forall sigma s A1 delta1 e, ccode (ceval t rho delta) sigma A1 delta1 -> ccne (ceval t rho delta) (dcomp s sigma) e ->
+       teq_ l U (TEl t) (cenv_shift (dcomp s sigma) rho) (dcomp (dcomp s sigma) delta)
+         A1 (cenv_shift s (ccode_env (ceval t rho delta) sigma)) (dcomp s delta1) (Rq sigma s)) ->
+    (forall sigma s A1 delta1 e, ccode (ceval t' rho' delta') sigma A1 delta1 -> ccne (ceval t' rho' delta') (dcomp s sigma) e ->
+       teq_ l U (TEl t') (cenv_shift (dcomp s sigma) rho') (dcomp (dcomp s sigma) delta')
          A1 (cenv_shift s (ccode_env (ceval t' rho' delta') sigma)) (dcomp s delta1) (Rq' sigma s)) ->
     teq_ l U (TEl t) rho delta (TEl t') rho' delta' R.
 

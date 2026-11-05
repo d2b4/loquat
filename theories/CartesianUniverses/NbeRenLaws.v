@@ -209,7 +209,7 @@ Qed.
     renaming. *)
 Lemma unat_ren l xi c : creg c -> unat (teq l) c -> unat (teq l) (cren xi c).
 Proof.
-  intros C (P & N); split.
+  intros C (P & N & Q); split; [| split].
   - intros sigma A1 d1 K s; destruct (P _ _ _ (proj1 (ccode_ren _ _ _ _ _) K) s) as (A2 & d2 & K2).
     exists A2, d2; apply ccode_ren, K2.
   - intros xi' sigma s A1 d1 A2 d2 K1 K2.
@@ -219,6 +219,14 @@ Proof.
       | | apply seq_refl]; (eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |]); apply ceenv_ren.
     + apply ceenv_sym, ceenv_code_ren.
     + apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
+  - intros xi' sigma s A1 d1 e K1 Ke.
+    destruct (ccne_ren_inv _ _ _ _ Ke) as (e0 & Ke0 & _).
+    destruct (Q (fun n => xi' (xi n)) _ _ _ _ _ (proj1 (ccode_ren _ _ _ _ _) K1) Ke0) as (R & D); exists R.
+    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D (fun _ => creg_ren _ _ (creg_shift _ _ C)) ltac:(reg)));
+      [exact (fun _ => creg_ren _ _ (creg_shift _ _ (creg_ren _ _ C))) | reg | | apply seq_refl | | apply seq_refl].
+    + intros k; apply comp_eq_sym, (comp_eq_ren_comp xi' xi (comp_shift (dcomp s sigma) c)).
+    + eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |]; apply ceenv_ren.
+      apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
 Qed.
 
 (** The relations at the universes hold of the renamings of related

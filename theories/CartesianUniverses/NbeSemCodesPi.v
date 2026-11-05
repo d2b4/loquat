@@ -79,6 +79,7 @@ Lemma unat_ccon_lvl l t A rho delta : cereg rho -> ccon t A ->
 Proof.
   intros G H HA; pose proof (creg_eval t _ delta G) as C.
   split; [intros sigma _ _ _ s; exact (ccon_read _ _ _ _ _ H) |].
+  split; [| intros xi sigma s A1 d1 e _ He; destruct (ccon_ne _ _ _ _ _ _ H He)].
   intros xi sigma s A1 d1 A2 d2 K1 K2.
   destruct (ccon_ccode_eq _ _ _ _ _ _ _ H K1) as (-> & ->).
   destruct (ccon_ccode_eq _ _ _ _ _ _ _ H K2) as (-> & ->).

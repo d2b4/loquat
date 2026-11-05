@@ -107,6 +107,13 @@ Lemma cenv_cof_ren xi rho rho' :
   cenv_cof rho rho' -> cenv_cof (cenv_ren xi rho) (cenv_ren xi rho').
 Proof. intros []; split; apply cenv_le_ren; assumption. Qed.
 
+(** The environments holding only cofinally equivalent computations. *)
+Lemma cenv_cof_const c d : ccof c d -> cenv_cof (fun _ => c) (fun _ => d).
+Proof.
+  intros [H1 H2]; split; intros m;
+    [destruct (H1 m) as (m' & L) | destruct (H2 m) as (m' & L)]; exists m'; intros k; exact L.
+Qed.
+
 Lemma cenv_cof_ccons x x' rho rho' : creg x -> creg x' -> cereg rho -> cereg rho' ->
   ccof x x' -> cenv_cof rho rho' -> cenv_cof (ccons x rho) (ccons x' rho').
 Proof.

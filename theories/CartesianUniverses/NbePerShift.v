@@ -389,7 +389,11 @@ Proof.
       split.
       * apply (teq_ne _ _ _ _ _ _ _ _ (fun sigma => Rs (dcomp sigma tau)) _ (fun sigma s => Rq (dcomp sigma tau) s)
                  (fun sigma s => Rq' (dcomp sigma tau) s));
-          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1'].
+          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1' | |].
+        4, 5: intros sigma s B1 b1 x Hb Hx; destruct (P1 _ _ _ Hb s) as (B2 & b2 & Hb2) +
+                                      destruct (P1' _ _ _ Hb s) as (B2 & b2 & Hb2);
+          first [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cs) Hx Hb2)
+                | destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cs') Hx Hb2)].
         -- exists e, e'; split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr)), He |].
            split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr')), He' | exact E].
         -- intros sigma; destruct (H0 (dcomp sigma tau)) as [(f & f' & Hf & Hf' & Ef) | (B1 & b1 & B1' & b1' & Hb & Hb')].
