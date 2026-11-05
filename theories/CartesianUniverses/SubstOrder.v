@@ -90,12 +90,6 @@ Proof. rewrite tm_dsubst_id, (tm_subst_ext t _ var up_var); apply tm_subst_id. Q
 Lemma ty_subst_id_dvar A : ty_subst var (ty_dsubst dvar A) = A.
 Proof. rewrite ty_dsubst_id; apply ty_subst_id. Qed.
 
-(** A renaming as the substitution of the variables it renames to. *)
-Lemma tm_ren_as_subst xi t : tm_ren (up_ren xi) t = tm_subst (up (fun k => var (xi k))) t.
-Proof.
-  rewrite <- (tm_subst_id (tm_ren _ t)), tm_subst_ren; apply tm_subst_ext; intros [| n]; reflexivity.
-Qed.
-
 Lemma rsub_of_rle g b : forall a, rle a b -> rsub g a b.
 Proof.
   induction b as [t | A rho IH delta e | t rho IH delta | b1 IH1 b2 IH2 | f IH | b IH | r r' c t IHt u IHu | A rho IH delta |];

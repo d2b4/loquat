@@ -103,33 +103,6 @@ Proof. intros sigma; apply rsup_refl. Qed.
 
 (** * Composition with the order of the fuel and with similarity *)
 
-Lemma rsup_le_l g a : forall a' b, rle a' a -> rsup g a b -> rsup g a' b.
-Proof.
-  induction a as [t | A rho IH delta e | t rho IH delta | a1 IH1 a2 IH2 | f IH | a IH | r r' c t IHt u IHu
-                 | A rho IH delta |];
-    intros [t0 | A0 rho0 delta0 e0 | t0 rho0 delta0 | b1 b2 | f0 | b0 | r0 r0' c0 t1 u1 | A0 rho0 delta0 |]
-      [t2 | A2 rho2 delta2 e2 | t2 rho2 delta2 | c1 c2 | f2 | x0 | r2 r2' cb t3 u3 | A2 rho2 delta2 |] Hab Hbc;
-    cbn in Hab, Hbc |- *; try easy;
-    try (repeat match goal with H : RNf _ = RNf _ |- _ => injection H as H end; subst; reflexivity).
-  - destruct Hab as (-> & Hd & -> & Hr); destruct Hbc as (-> & sg & tau & -> & Hs & Hv).
-    split; [reflexivity |]; exists sg, tau; split; [reflexivity | split].
-    + intros i; rewrite (Hs i); symmetry; apply Hd.
-    + intros k sigma; exact (IH k sigma _ _ (Hr k sigma) (Hv k sigma)).
-  - destruct Hab as (-> & Hd & Hr); destruct Hbc as (sg & tau & -> & Hs & Hv).
-    exists sg, tau; split; [reflexivity | split].
-    + intros i; rewrite (Hs i); symmetry; apply Hd.
-    + intros k sigma; exact (IH k sigma _ _ (Hr k sigma) (Hv k sigma)).
-  - destruct Hab, Hbc; split; [eapply IH1 | eapply IH2]; eassumption.
-  - intros r; eapply IH; [apply Hab | apply Hbc].
-  - eapply IH; eassumption.
-  - destruct Hab as (-> & -> & -> & Ht & Hu); destruct Hbc as (-> & -> & -> & Ht' & Hu').
-    repeat split; intros s; [eapply IHt; [apply Ht | apply Ht'] | eapply IHu; [apply Hu | apply Hu']].
-  - destruct Hab as (-> & Hd & Hr); destruct Hbc as (sg & tau & -> & Hs & Hv).
-    exists sg, tau; split; [reflexivity | split].
-    + intros i; rewrite (Hs i); symmetry; apply Hd.
-    + intros k sigma; exact (IH k sigma _ _ (Hr k sigma) (Hv k sigma)).
-Qed.
-
 Lemma rsup_le_r g a : forall b c, rsup g a b -> rle b c -> rsup g a c.
 Proof.
   induction a as [t | A rho IH delta e | t rho IH delta | a1 IH1 a2 IH2 | f IH | a IH | r r' c t IHt u IHu

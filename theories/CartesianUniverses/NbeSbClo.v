@@ -62,10 +62,6 @@ Lemma cclo_sb_kripke A rho delta A' rho' delta' xi sigma :
     A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta').
 Proof. intros H; apply cclo_sb_ren, cclo_sb_shift, H. Qed.
 
-Lemma cclo_sb_reg A rho delta A' rho' delta' :
-  cclo_sb A rho delta A' rho' delta' -> cereg rho /\ cereg rho'.
-Proof. intros (G & G' & _); split; assumption. Qed.
-
 Lemma cclo_sb_head A rho delta A' rho' delta' :
   cclo_sb A rho delta A' rho' delta' -> ty_same_head A A'.
 Proof.

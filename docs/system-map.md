@@ -767,15 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4 states four lemmas that nothing uses and no open part of
-  `docs/plans/c4-norm.md` needs: `NbeSbClo.v`'s `cclo_sb_reg`,
-  `NbeSbComp.v`'s `csb_app`, `SubstOrderSup.v`'s `rsup_le_l` (26 lines),
-  added for the parts on substitutions of terms, which are finished,
-  and `SubstOrder.v`'s `tm_ren_as_subst`, kept from C3's file, whose use
-  in that file C4's does not have. Fixing it removes about forty lines
-  of dead code. Nothing builds on them. Fix, one batch: delete the
-  four; no other statement changes. C4's other unused declarations are
-  not part of this finding: `NbeValidDeep.v`'s and `NbeFundMotive.v`'s
-  `cv_` laws, `ckv_dc_line`, `ckanv_sigma`, `csem_kan_csigma` and
-  `csem_lift_U`, `csem_lift_s1` wait for the fundamental lemma (n3d8h7).

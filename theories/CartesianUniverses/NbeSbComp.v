@@ -108,11 +108,6 @@ Proof.
     + apply vapp_le; [lia | apply rle_refl | apply vle_refl].
 Qed.
 
-(** Application of a function moved by a Kripke step, at one argument. *)
-Lemma csb_app xi sigma c d a : creg a -> csb c d ->
-  csb (capp (cren xi (comp_shift sigma c)) a) (capp (cren xi (comp_shift sigma d)) a).
-Proof. intros Ca H; apply csb_capp; [apply csb_ren, csb_shift, H | apply csb_refl, Ca]. Qed.
-
 Lemma csb_fst c d : csb c d -> csb (cfst c) (cfst d).
 Proof.
   intros Hc; pose proof Hc as (Cc & Cd & _).
