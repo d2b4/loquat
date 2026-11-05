@@ -38,7 +38,9 @@
       stages (the decisions of 2026-10-31 on the clauses at [TEl] and
       of 2026-11-04 on the clauses at [TEl] for codes that turn
       neutral); two neutral codes ask the same of each term from every
-      stage where it reads a code.
+      stage where it reads a code. Both clauses, and [teq_ne], ask
+      that every code their terms read be at its head ([cheads]; the
+      decision of 2026-11-05 on the route of part (n3d8h2b)).
       Two neutral codes with the same normal form,
       lifts aside, relate ([teq_ne]), and their computations relate at
       each stage by their normal forms where the codes are neutral and
@@ -439,6 +441,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     (forall sigma A1 delta1 e, ccode (ceval t rho delta) dvar A1 delta1 -> ccne (ceval t rho delta) sigma e ->
        teq_ l U (TEl t) (cenv_shift sigma rho) (dcomp sigma delta)
          A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1) (Rn sigma)) ->
+    cheads (ceval t rho delta) ->
     teq_ l U (TEl t) rho delta A' rho' delta' R
 | teq_el_r A rho delta t' rho' delta' (Rn : stage -> crel) R :
     lhead A rho delta ->
@@ -452,6 +455,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     (forall sigma A1 delta1 e, ccode (ceval t' rho' delta') dvar A1 delta1 -> ccne (ceval t' rho' delta') sigma e ->
        teq_ l U (TEl t') (cenv_shift sigma rho') (dcomp sigma delta')
          A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1) (Rn sigma)) ->
+    cheads (ceval t' rho' delta') ->
     teq_ l U A rho delta (TEl t') rho' delta' R
 | teq_ne t rho delta t' rho' delta' (Rs : stage -> crel) R (Rq Rq' : stage -> stage -> crel) :
     (exists e e', ccne (ceval t rho delta) dvar e /\ ccne (ceval t' rho' delta') dvar e' /\
@@ -487,6 +491,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     (forall sigma s A1 delta1 e, ccode (ceval t' rho' delta') sigma A1 delta1 -> ccne (ceval t' rho' delta') (dcomp s sigma) e ->
        teq_ l U (TEl t') (cenv_shift (dcomp s sigma) rho') (dcomp (dcomp s sigma) delta')
          A1 (cenv_shift s (ccode_env (ceval t' rho' delta') sigma)) (dcomp s delta1) (Rq' sigma s)) ->
+    cheads (ceval t rho delta) -> cheads (ceval t' rho' delta') ->
     teq_ l U (TEl t) rho delta (TEl t') rho' delta' R.
 
 (** * The universes *)
@@ -546,12 +551,14 @@ Proof.
     by (intros rho0 delta0 sigma; exists TBool, (dcomp sigma delta0), 1; eexists; reflexivity).
   assert (N : forall rho delta sigma e, ~ ccne (ceval (cbool 0) rho delta) sigma e)
     by (intros ? ? ? ? (n & E); destruct n; discriminate).
+  assert (Hh : forall rho delta, cheads (ceval (cbool 0) rho delta))
+    by (intros ? ? sigma A1 d1 Hc; rewrite (C _ _ _ _ _ Hc); exact I).
   assert (Rt : forall rho delta rho' delta', teq 0 TBool rho delta (TEl (cbool 0)) rho' delta' bool_rel).
-  { intros; apply (teq_el_r _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [exact I | apply ccodes_all, X | | |].
+  { intros; apply (teq_el_r _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [exact I | apply ccodes_all, X | | | | apply Hh].
     - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply teq_bool_any.
     - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any.
     - intros * _ He; destruct (N _ _ _ _ He). }
-  apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [apply ccodes_all, X | | |].
+  apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [apply ccodes_all, X | | | | apply Hh].
   - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply Rt.
   - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any.
   - intros * _ He; destruct (N _ _ _ _ He).

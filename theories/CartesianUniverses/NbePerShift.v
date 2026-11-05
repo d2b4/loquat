@@ -371,6 +371,7 @@ Proof.
       intros sigma B1 e1 B2 e2 s Hb1 Hb2.
       destruct (H3 _ _ _ _ _ Hb1 Hb2 (H2 _ _ _ _ _ Hb1 Hb2) ltac:(reg) ltac:(reg) s) as (Rx & DX & _).
       exists Rx; exact DX.
+    + exact (cheads_eval_shift _ _ _ _ Gr H6).
   - pose proof (creg_eval t' rho' delta' Gr') as Ct.
     destruct (proj1 H0) as (A1 & d1 & Hc1).
     destruct (H2 _ _ Hc1 (H1 _ _ Hc1) Gr ltac:(reg) tau) as (R1 & D1 & M1).
@@ -413,6 +414,7 @@ Proof.
       intros sigma B1 e1 B2 e2 s Hb1 Hb2.
       destruct (H4 _ _ _ _ _ Hb1 Hb2 (H3 _ _ _ _ _ Hb1 Hb2) ltac:(reg) ltac:(reg) s) as (Rx & DX & _).
       exists Rx; exact DX.
+    + exact (cheads_eval_shift _ _ _ _ Gr' H7).
   - (* neutral codes *)
     pose proof (creg_eval t rho delta Gr) as Ct; pose proof (creg_eval t' rho' delta' Gr') as Ct'.
     pose proof (creg_eval t _ _ (cereg_shift tau _ Gr) : creg (ceval t (cenv_shift tau rho) (dcomp tau delta))) as Cs.
@@ -430,7 +432,8 @@ Proof.
       split.
       * apply (teq_ne _ _ _ _ _ _ _ _ (fun sigma => Rs (dcomp sigma tau)) _ (fun sigma s => Rq (dcomp sigma tau) s)
                  (fun sigma s => Rq' (dcomp sigma tau) s));
-          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1' | exact Q1 | exact Q1'].
+          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1' | exact Q1 | exact Q1'
+           | apply cheads_eval_shift; [exact Gr | assumption] | apply cheads_eval_shift; [exact Gr' | assumption]].
         -- exists e, e'; split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr)), He |].
            split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr')), He' | exact E].
         -- intros sigma; destruct (H0 (dcomp sigma tau)) as [(f & f' & Hf & Hf' & Ef) | (B1 & b1 & B1' & b1' & Hb & Hb')].
@@ -461,7 +464,7 @@ Proof.
       destruct (el_of_ne _ _ _ _ Cs' Hd' P1' N1') as (X' & NX').
       pose proof (H1 _ _ _ _ _ Hc2 Hc2') as K.
       exists (Rs (dcomp dvar tau)); split.
-      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact X | | exact NX |];
+      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact X | | exact NX | | apply cheads_eval_shift; [exact Gr | assumption]];
           [| exact (el_ne_of_ne _ _ _ (fun sigma s => Rq (dcomp sigma tau) s) (cereg_shift _ _ Gr) Q1)].
         intros B b Hb; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs) Hd Hb) as [<- Sb].
         assert (K2 : teq_ l U A2 (ccode_env (ceval t (cenv_shift tau rho) (dcomp tau delta)) dvar) b
@@ -470,7 +473,7 @@ Proof.
           by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K); [reg | reg | reg | reg | apply ceenv_code_shift, Gr
                 | eapply seq_trans; [exact S2 | exact Sb] | apply ceenv_code_shift, Gr' | exact S2']).
         apply (teq_el_r_any l U _ _ _ _ _ _ _ K2 (cereg_mono _ (cereg_code _ _ Cs)) _ _ _
-                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ X'); [| exact NX' |];
+                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ X'); [| exact NX' | | apply cheads_eval_shift; [exact Gr' | assumption]];
           [| exact (el_ne_of_ne _ _ _ (fun sigma s => Rq' (dcomp sigma tau) s) (cereg_shift _ _ Gr') Q1')].
         intros B' b' Hb'; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs') Hd' Hb') as [<- Sb'].
         apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K2);

@@ -39,6 +39,13 @@ Proof.
   intros G Hb; exact (ccode_ext _ _ sigma _ _ (comp_eq_shift_eval tau t rho delta G) Hb).
 Qed.
 
+(** Every code at its head, at a later stage (NbePer.v's [cheads]). *)
+Lemma cheads_eval_shift t rho delta tau : cereg rho ->
+  cheads (ceval t rho delta) -> cheads (ceval t (cenv_shift tau rho) (dcomp tau delta)).
+Proof.
+  intros G H; exact (cheads_ext _ _ (comp_eq_sym _ _ (comp_eq_shift_eval tau t rho delta G)) (cheads_shift _ _ H)).
+Qed.
+
 Lemma ceenv_code_shift t rho delta tau sigma : cereg rho ->
   ceenv (ccode_env (ceval t rho delta) (dcomp sigma tau))
     (ccode_env (ceval t (cenv_shift tau rho) (dcomp tau delta)) sigma).

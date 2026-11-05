@@ -121,8 +121,10 @@ Proof.
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ K2);
         [reg | reg | reg | reg | apply cenv_cof_refl | apply seq_refl
         | apply cenv_cof_shift, cenv_cof_liftb, Gr | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + apply cheads_liftb; assumption.
   - (* a code on the right *)
-    rewrite liftb_el; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [apply lhead_liftb; assumption | | | |].
+    rewrite liftb_el; apply (teq_el_r _ _ _ _ _ _ _ _ Rn);
+      [apply lhead_liftb; assumption | | | | | apply cheads_liftb; assumption].
     + exact (ccodes_liftb b' t' rho' delta' Gr' H0).
     + intros B1 e1 K; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & -> & K1 & S1).
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ (H2 _ _ K1 Gr ltac:(reg) b b'));
@@ -203,6 +205,8 @@ Proof.
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ K2);
         [reg | reg | reg | reg | apply cenv_cof_refl | apply seq_refl
         | apply cenv_cof_shift, cenv_cof_liftb, Gr' | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + apply cheads_liftb; assumption.
+    + apply cheads_liftb; assumption.
 Qed.
 
 Corollary teq_lift_l l A rho delta A' rho' delta' R :

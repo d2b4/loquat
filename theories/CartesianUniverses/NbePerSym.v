@@ -336,11 +336,11 @@ Proof.
   - (* decodings *)
     pose proof (proj1 H) as (A1 & d1 & Hc).
     destruct (H1 _ _ Hc (cenv_mono_code _ _ (cmono_eval _ _ _ Hr)) Hr') as [K P]; split; [| exact P].
-    apply (teq_el_r_any _ _ _ _ _ _ _ _ _ K Hr' _ _ _ Rn _ H); [| exact H2 | exact H4].
+    apply (teq_el_r_any _ _ _ _ _ _ _ _ _ K Hr' _ _ _ Rn _ H); [| exact H2 | exact H4 | exact H6].
     intros B1 e1 Hc'; apply (H1 _ _ Hc'); [mono | exact Hr'].
   - pose proof (proj1 H0) as (A1 & d1 & Hc).
     destruct (H2 _ _ Hc Hr (cenv_mono_code _ _ (cmono_eval _ _ _ Hr'))) as [K P]; split; [| exact P].
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H0 | | exact H3 | exact H5].
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H0 | | exact H3 | exact H5 | exact H7].
     intros B1 e1 Hc'; apply (H2 _ _ Hc'); [exact Hr | mono].
   - (* neutral codes *)
     assert (Eq : forall sigma,
@@ -359,7 +359,7 @@ Proof.
       destruct (proj1 (proj2 (Eq sigma)) (ex_intro _ A1 (ex_intro _ d1 Hc))) as (A1' & d1' & Hc').
       apply (H2 _ _ _ _ _ Hc Hc'); mono. }
     split.
-    { apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq' Rq); [| | | | exact H7 | exact H8 | exact H4 | exact H5 | exact H12 | exact H10].
+    { apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq' Rq); [| | | | exact H7 | exact H8 | exact H4 | exact H5 | exact H12 | exact H10 | assumption | assumption].
       + destruct H as (e & e' & He & He' & E); exists e', e.
         split; [exact He' | split; [exact He | symmetry; exact E]].
       + intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].

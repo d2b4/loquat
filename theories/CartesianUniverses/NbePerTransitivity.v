@@ -192,7 +192,7 @@ Proof.
   - (* unfoldings *)
     apply teq_glue_l; [exact H | exact (IHD D Hr Hr' _ _ _ _ K Hr2)].
   - exact (IHD D Hr Hr' _ _ _ _ (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ H0 K) Hr2).
-  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4]. intros A1 d1 Hc.
+  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4 | exact H6]. intros A1 d1 Hc.
     exact (H1 A1 d1 Hc (H0 _ _ Hc) ltac:(mono) Hr' _ _ _ _ K Hr2).
   - destruct (proj1 H0) as (A1 & d1 & Hc).
     exact (H2 A1 d1 Hc (H1 _ _ Hc) Hr ltac:(mono) _ _ _ _ (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ Hr' Hc K) Hr2).
@@ -201,21 +201,21 @@ Proof.
     fold_head D0 Hr K (lhead_ne _ _ _ _ Hr' He') Hr2.
     all: try (match goal with Hx : ccodes _ |- _ =>
       let Hc := fresh in destruct (proj1 Hx) as (? & ? & Hc); destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') He' Hc) end).
-    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'0); [| | | exact H3 | exact H4 | exact H5 | exact H21 | exact H22 | exact H10 | exact H24].
-    + destruct H15 as (f & f' & Hf & Hf' & Ef); exists e, f'; split; [exact He | split; [exact Hf' |]].
+    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'0); [| | | exact H3 | exact H4 | exact H5 | exact H23 | exact H24 | exact H10 | exact H26 | assumption | assumption].
+    + destruct H17 as (f & f' & Hf & Hf' & Ef); exists e, f'; split; [exact He | split; [exact Hf' |]].
       rewrite Ee, (ccne_unique _ _ _ _ (cmono_eval _ _ _ Hr') He' Hf); exact Ef.
     + intros sigma; destruct (H0 sigma) as [(g & g' & Hg & Hg' & Eg) | (B1 & b1 & B1' & b1' & Hc & Hc')];
-        destruct (H16 sigma) as [(k & k' & Hk & Hk' & Ek) | (C1 & c1 & C1' & c1' & Kc & Kc')].
+        destruct (H18 sigma) as [(k & k' & Hk & Hk' & Ek) | (C1 & c1 & C1' & c1' & Kc & Kc')].
       * left; exists g, k'; split; [exact Hg | split; [exact Hk' |]].
         rewrite Eg, (ccne_unique _ _ _ _ (cmono_eval _ _ _ Hr') Hg' Hk); exact Ek.
       * destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') Hg' Kc).
       * destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') Hk Hc').
       * right; exists B1, b1, C1', c1'; split; assumption.
     + intros sigma A1 d1 A3 d4 Hc Hc3.
-      destruct (H16 sigma) as [(k & k' & Hk & Hk' & _) | (C1 & c1 & C1' & c1' & Kc & Kc')];
+      destruct (H18 sigma) as [(k & k' & Hk & Hk' & _) | (C1 & c1 & C1' & c1' & Kc & Kc')];
         [destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr3) Hk' Hc3) |].
       exact (H2 sigma A1 d1 C1 c1 Hc Kc (H1 _ _ _ _ _ Hc Kc) ltac:(mono) ltac:(mono) _ _ _ _
-        (H17 _ _ _ _ _ Kc Hc3) ltac:(mono)).
+        (H19 _ _ _ _ _ Kc Hc3) ltac:(mono)).
 Qed.
 
 End TransThm.

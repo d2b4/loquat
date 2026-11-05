@@ -335,7 +335,7 @@ Proof.
     intros b X rX dX X' rX' dX' G G' HX HX'.
     destruct X as [| | | | | | | x]; hd HX; try contradiction.
     pose proof (dclo_el _ _ _ _ _ _ _ HX) as Ex.
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [| | | | exact (cheads_dsim _ _ _ Ex H6)].
     + exact (dccodes _ _ _ Ex H).
     + intros A2 d2 Hc2; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
       apply (proj1 (H1 _ _ Hc3 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr') b); [reg | reg | | exact HX'].
@@ -356,7 +356,7 @@ Proof.
     intros b X rX dX X' rX' dX' G G' HX HX'.
     destruct X' as [| | | | | | | x']; hd HX'; try contradiction.
     pose proof (dclo_el _ _ _ _ _ _ _ HX') as Ex.
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (proj2 (dlhead _ _ _ _ _ _ _ HX) H) | | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (proj2 (dlhead _ _ _ _ _ _ _ HX) H) | | | | | exact (cheads_dsim _ _ _ Ex H7)].
     + exact (dccodes _ _ _ Ex H0).
     + intros A2 d2 Hc2; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
       apply (proj1 (H2 _ _ Hc3 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))) b); [reg | reg | exact HX |].
@@ -384,7 +384,8 @@ Proof.
                                 (exists A1 d1, ccode (ceval x rX dX) sigma A1 d1))
         by (intros sigma; split; intros (A1 & d1 & Hc);
             [exact (dcode _ _ _ _ _ _ Ex Hc) | exact (dcode_r _ _ _ _ _ _ Ex Hc)]).
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq').
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | | eapply cheads_dsim; [exact Ex | assumption]
+        | eapply cheads_dsim; [exact Ex' | assumption]].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [apply (dccne _ _ _ _ _ Ex), He | split; [apply (dccne _ _ _ _ _ Ex'), He' | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].

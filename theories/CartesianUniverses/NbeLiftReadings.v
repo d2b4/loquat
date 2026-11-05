@@ -131,6 +131,10 @@ Proof. destruct b; reflexivity. Qed.
 Lemma liftb_el b t : liftb b (TEl t) = TEl (tlift b t).
 Proof. destruct b; reflexivity. Qed.
 
+(** Lifting keeps a decoding at its head. *)
+Lemma chead_liftb b A d : chead A d -> chead (liftb b A) d.
+Proof. destruct b, A; cbn [liftb ty_lift chead]; tauto. Qed.
+
 Section LiftedB.
 
 Variables (b : bool) (t : tm) (rho : cenv) (delta : stage).
@@ -170,6 +174,12 @@ Proof.
   - intros sigma; destruct (H sigma) as [(B & e & K1) | (x & K1)];
       [left | right; exists (tlift b x); apply ccne_liftb, K1].
     destruct (ccode_liftb_r _ _ _ K1) as (e' & K' & _); exists (liftb b B), e'; exact K'.
+Qed.
+
+Lemma cheads_liftb : cheads c -> cheads cb.
+Proof.
+  intros H sigma A1 d1 K; destruct (ccode_liftb_l _ _ _ K) as (A & d & -> & K1 & S1).
+  exact (chead_seq _ _ _ (seq_sym _ _ S1) (chead_liftb b _ _ (H _ _ _ K1))).
 Qed.
 
 (** Where [t] reads a neutral or a code, its lift reads a neutral just

@@ -82,14 +82,15 @@ Proof.
                   (cenv_cof_refl _) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S3]].
+    + exact (cheads_cle _ _ Ft H6).
   - (* a code on the right, against a neutral code *)
-    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5].
+    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5 | exact H7].
     + intros A1 d1 Hc; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _); exact (H _ _ Hc2).
     + intros A1 d1 Hc.
       exact (H2 _ _ Hc t0 eq_refl Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) s E dE GE (conj Ft Et)).
   - (* neutral codes *)
     injection HX as E0; subst t0.
-    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8 | | exact H12].
+    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8 | | exact H12 | exact (cheads_cle _ _ Ft H14) | exact H15].
     + destruct H as (e & e' & He & He' & E0); exists e, e'.
       split; [exact (ccne_cle _ _ _ _ Et He) | split; [exact He' | exact E0]].
     + intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E0) | (A1 & d1 & A1' & d1' & Hc & Hc')].

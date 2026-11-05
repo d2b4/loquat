@@ -137,7 +137,7 @@ Proof.
     assert (S1 : forall sigma A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
               tself j A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1))
       by (intros sigma A1 d1 K1; apply tself_shift; [reg | exact (tself_of _ _ _ _ _ _ _ _ (E1 _ _ K1) (cereg_code _ _ (creg_eval _ _ _ G)) G')]).
-    apply teq_el_l with (Rn := Rn); [exact H | exact E1 | |].
+    apply teq_el_l with (Rn := Rn); [exact H | exact E1 | | | exact H6].
     + intros sigma A1 d1 A2 d2 K1 K2; apply H3; [exact K1 | exact K2 | reg | reg | right; exact (S1 _ _ _ K1)].
     + intros sigma A1 d1 e K1 Ke; apply (H5 sigma A1 d1 e); [exact K1 | exact Ke | reg | reg | right; exact (S1 _ _ _ K1)].
   - (* a decoding on the right *)
@@ -148,7 +148,7 @@ Proof.
     assert (S1 : forall sigma A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
               tself j A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1))
       by (intros sigma A1 d1 K1; apply tself_shift; [reg | exact (tself_r _ _ _ _ _ _ _ _ G (cereg_code _ _ (creg_eval _ _ _ G')) (E1 _ _ K1))]).
-    apply teq_el_r with (Rn := Rn); [exact H | exact H0 | exact E1 | |].
+    apply teq_el_r with (Rn := Rn); [exact H | exact H0 | exact E1 | | | exact H7].
     + intros sigma A1 d1 A2 d2 K1 K2; apply H4; [exact K1 | exact K2 | reg | reg | right; exact (S1 _ _ _ K1)].
     + intros sigma A1 d1 e K1 Ke; apply (H6 sigma A1 d1 e); [exact K1 | exact Ke | reg | reg | right; exact (S1 _ _ _ K1)].
   - (* neutral codes *)
@@ -178,7 +178,7 @@ Proof.
     { intros sigma s A1' d1' K1'; destruct (C1' _ _ _ K1') as (A1 & d1 & K1).
       apply tself_shift; [reg | exact (tself_r _ _ _ _ _ _ _ _ (cereg_code _ _ (creg_eval _ _ _ G)) (cereg_code _ _ (creg_eval _ _ _ G')) (E1 _ _ _ _ _ K1 K1'))]. }
     apply teq_ne with (Rs := Rs) (Rq := Rq) (Rq' := Rq'); [exists e, e'; split; [exact He | split; assumption]
-      | exact H0 | exact E1 | exact H3 | exact H4 | | exact H7 | | |].
+      | exact H0 | exact E1 | exact H3 | exact H4 | | exact H7 | | | | exact H14 | exact H15].
     + intros sigma s A1 d1 A2 d2 K1 K2; apply H6; [exact K1 | exact K2 | reg | reg | right; exact (S1 _ _ _ _ K1)].
     + intros sigma s A1 d1 A2 d2 K1 K2; apply H9; [exact K1 | exact K2 | reg | reg | right; exact (S1' _ _ _ _ K1)].
     + intros sigma s A1 d1 e1 K1 Ke; apply (H11 sigma s A1 d1 e1); [exact K1 | exact Ke | reg | reg | right; exact (S1 _ _ _ _ K1)].

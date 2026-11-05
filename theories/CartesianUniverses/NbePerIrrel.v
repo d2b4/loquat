@@ -236,10 +236,10 @@ Proof.
     { intros sigma A1 d1 Hc.
       destruct (H0 sigma) as [(e1 & ? & He1 & _) | (A3 & d3 & A1' & d1' & _ & Hc')];
         [destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He1 Hc) |].
-      destruct (H17 sigma) as [(e1 & ? & He1 & _) | (A4 & d4 & A2' & d2' & _ & Hc'')];
+      destruct (H19 sigma) as [(e1 & ? & He1 & _) | (A4 & d4 & A2' & d2' & _ & Hc'')];
         [destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He1 Hc) |].
-      eapply (H2 sigma A1 d1 A1' d1' Hc Hc'); [mono | apply (H18 _ _ _ _ _ Hc Hc'') | mono | exact HUU]. }
-    intros c c'; rewrite (H3 c c'), (H19 c c').
+      eapply (H2 sigma A1 d1 A1' d1' Hc Hc'); [mono | apply (H20 _ _ _ _ _ Hc Hc'') | mono | exact HUU]. }
+    intros c c'; rewrite (H3 c c'), (H21 c c').
     split; intros (Cc & Cc' & Hs); (split; [exact Cc | split; [exact Cc' |]]); intros sigma;
       destruct (Hs sigma) as [Hn Hcd]; (split; [exact Hn | intros (A1 & d1 & Hc)]).
     + apply (ES _ _ _ Hc), Hcd; exists A1, d1; exact Hc.

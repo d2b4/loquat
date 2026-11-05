@@ -74,7 +74,7 @@ Proof.
   - apply teq_glue_r; [destruct A; cbn [ty_const] in HA; try contradiction; exact I | exact H0 |].
     apply IHD; [exact HA | exact GY].
   - apply (teq_el_r _ _ _ _ _ _ _ _ Rn);
-      [destruct A; cbn [ty_const] in HA; try contradiction; exact I | exact H0 | | exact H3 | exact H5].
+      [destruct A; cbn [ty_const] in HA; try contradiction; exact I | exact H0 | | exact H3 | exact H5 | exact H7].
     intros A1 d1 Hc; apply H2; [exact Hc | exact HA | reg].
 Qed.
 
@@ -110,7 +110,7 @@ Proof.
       destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H xi sigma) Ha) as [Ca Ca'].
       apply HX2; [exact Ca | reg | apply H1, Ha].
   - apply teq_glue_r; [exact I | exact H0 |]; apply IHD; assumption.
-  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5].
+  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5 | exact H7].
     intros A1 d1 Hc; apply H2; [exact Hc | exact HA | exact Hr | exact Hd | reg].
 Qed.
 
@@ -145,7 +145,7 @@ Proof.
         apply (creflect_rel_lvl l); [reg | reg | exact He |].
         apply HXd; [exact Ca | reg | apply H3, Ha].
   - apply teq_glue_r; [exact I | exact H0 |]; apply IHD; assumption.
-  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5].
+  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5 | exact H7].
     intros A1 d1 Hc; apply H2; [exact Hc | exact HA | exact Hr | exact Hd | reg].
 Qed.
 
@@ -177,7 +177,7 @@ Proof.
       * exact (teq_ccofx l _ _ _ _ _ _ _ D2 Gr GY _ _ _ _ H2
                  (ccof_sym _ _ C1) (ccof_refl _) (creg_eval _ _ _ GE) (creg_eval _ _ _ GY)).
   - apply teq_glue_r; [exact I | exact H0 |]; apply IHD; assumption.
-  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5].
+  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact I | exact H0 | | exact H3 | exact H5 | exact H7].
     intros A1 d1 Hc; apply H2; [exact Hc | exact HA | exact Hr | exact Hd | reg].
 Qed.
 
@@ -259,6 +259,6 @@ Proof.
     injection HA as -> -> -> ->; subst.
     apply teq_glue_l; [exact H | apply HX1; [exact GY | exact D]].
   - apply teq_glue_r; [subst; exact H | exact H0 |]; apply IHD; assumption.
-  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [subst; exact H | exact H0 | | exact H3 | exact H5].
+  - apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [subst; exact H | exact H0 | | exact H3 | exact H5 | exact H7].
     intros A1 d1 Hc; apply H2; [exact Hc | exact HA | exact Hr | exact Hd | reg].
 Qed.

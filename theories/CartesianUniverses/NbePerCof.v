@@ -237,7 +237,7 @@ Proof.
     split; [| exact (proj2 (H1 _ _ Hc (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr'))].
     intros rho1 rho1' G1 G1' E1 E1'.
     pose proof (ccof_eval t _ _ delta Gr G1 E1) as CE; destruct CE as [Lt Ft].
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [| | | | exact (cheads_cle _ _ Ft H6)].
     + exact (ccodes_cle _ _ Lt H).
     + intros A2 d2 Hc2; destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
@@ -265,7 +265,7 @@ Proof.
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 rho1' G1 G1' E1 E1'.
     pose proof (ccof_eval t' _ _ delta' Gr' G1' E1') as CE; destruct CE as [Lt Ft].
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cof _ _ _ _ (cereg_mono _ Gr) (proj2 E1) H) | | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cof _ _ _ _ (cereg_mono _ Gr) (proj2 E1) H) | | | | | exact (cheads_cle _ _ Ft H7)].
     + exact (ccodes_cle _ _ Lt H0).
     + intros A2 d2 Hc2; destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
@@ -294,7 +294,8 @@ Proof.
     + intros rho1 rho1' G1 G1' E1 E1'.
       pose proof (ccof_eval t _ _ delta Gr G1 E1) as CE; destruct CE as [Et Ft].
       pose proof (ccof_eval t' _ _ delta' Gr' G1' E1') as CE'; destruct CE' as [Et' Ft'].
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | ].
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | | eapply cheads_cle; [exact Ft | assumption]
+        | eapply cheads_cle; [exact Ft' | assumption]].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [exact (ccne_cle _ _ _ _ Et He) | split; [exact (ccne_cle _ _ _ _ Et' He') | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].

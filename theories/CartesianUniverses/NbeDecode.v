@@ -189,6 +189,8 @@ Proof.
     + exact (unat_teq j c' C' Nc').
     + exact (unat_el_at j t rho delta G Nc).
     + exact (unat_el_at j t' rho' delta' G' Nc').
+    + exact (proj2 (proj2 (proj2 Nc))).
+    + exact (proj2 (proj2 (proj2 Nc'))).
   - destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
                 c (cnat_rel j c) A d C K (proj1 Nc) (unat_teq j c C Nc)) as (P & N).
     destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
@@ -196,7 +198,7 @@ Proof.
     pose proof (univ_teq j c c' H _ _ _ _ _ K K') as D0.
     exists (ccode_rel j c c' dvar).
     apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma));
-      [exact P | | exact N | exact (unat_el_id j t rho delta G Nc)].
+      [exact P | | exact N | exact (unat_el_id j t rho delta G Nc) | exact (proj2 (proj2 (proj2 Nc)))].
     intros A1 d1 K1.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K K1) as (<- & S).
     apply (teq_el_r_any _ _ _ _ _ _ _ _ _
@@ -204,7 +206,7 @@ Proof.
                 _ _ _ _ (cereg_code _ _ C) (cereg_code _ _ C') (ceenv_refl _) S (ceenv_refl _)
                 (seq_refl _))
              (cenv_mono_code _ _ (creg_mono _ C)) _ _ _ (fun sigma => cnat_rel j c' dvar sigma));
-      [exact P' | | exact N' | exact (unat_el_id j t' rho' delta' G' Nc')].
+      [exact P' | | exact N' | exact (unat_el_id j t' rho' delta' G' Nc') | exact (proj2 (proj2 (proj2 Nc')))].
     intros A1' d1' K1'.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C') K' K1') as (<- & S').
     exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D0 (cereg_code _ _ C) (cereg_code _ _ C'))

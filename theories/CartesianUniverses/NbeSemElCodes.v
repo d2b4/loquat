@@ -62,7 +62,7 @@ Proof.
   destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
               c (cnat_rel j c) A1 d1 C K (proj1 Nc) (unat_teq j c C Nc)) as (P & N).
   apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma));
-    [exact P | | exact N | exact (unat_el_id j t rho delta G Nc)].
+    [exact P | | exact N | exact (unat_el_id j t rho delta G Nc) | exact (proj2 (proj2 (proj2 Nc)))].
   intros B1 e1 K1; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K K1) as (<- & S).
   exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D (cereg_code _ _ C) G') _ _ _ _ (cereg_code _ _ C) G'
            (ceenv_refl _) S (ceenv_refl _) (seq_refl _)).

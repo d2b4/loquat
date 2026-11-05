@@ -57,9 +57,8 @@ fragment, which has no Kan composition and no Glue types.
           cofibrations hold and decodings, the latter reading at each
           stage codes at their heads (`NbePer.v`'s `cheads`), so Glue
           types off their cofibrations (decision of 2026-11-05 on the
-          route of (n3d8h2b)). Split:
-          - (n3d8h2b3) `teq_el_l` and `teq_el_r` ask `cheads` of their
-            code lines, with the laws and producers of `teq_`;
+          route of (n3d8h2b); `teq_el_l`, `teq_el_r` and `teq_ne` ask
+          `cheads` of their code lines). Remaining:
           - (n3d8h2b4) the predicate: the right side's head along the
             line, a decoding by `ckan_at_sym` and `ckan_at_el_any`, at
             whose code read at each stage `teq_glue_off_chead` and

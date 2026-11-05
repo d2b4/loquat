@@ -295,7 +295,7 @@ Proof.
     split; [| exact (proj2 (H1 _ _ Hc (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr'))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
     pose proof (comp_eq_eval t _ _ _ _ (ceenv_sym _ _ E1) (seq_sym _ _ S1)) as Ft.
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [| | | | exact (cheads_ext _ _ Ft H6)].
     + exact (ccodes_ext _ _ (comp_eq_eval t _ _ _ _ E1 S1) H).
     + intros A2 d2 Hc2.
       destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
@@ -318,7 +318,7 @@ Proof.
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
     pose proof (comp_eq_eval t' _ _ _ _ (ceenv_sym _ _ E1') (seq_sym _ _ S1')) as Ft.
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | | | | exact (cheads_ext _ _ Ft H7)].
     + exact (ccodes_ext _ _ (comp_eq_eval t' _ _ _ _ E1' S1') H0).
     + intros A2 d2 Hc2.
       destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
@@ -342,7 +342,8 @@ Proof.
     + intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
       pose proof (comp_eq_eval t _ _ _ _ E1 S1) as Et; pose proof (comp_eq_eval t' _ _ _ _ E1' S1') as Et'.
       pose proof (comp_eq_sym _ _ Et) as Ft; pose proof (comp_eq_sym _ _ Et') as Ft'.
-      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | ].
+      apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | | | | | eapply cheads_ext; [exact Ft | assumption]
+        | eapply cheads_ext; [exact Ft' | assumption]].
       * destruct H as (e & e' & He & He' & E); exists e, e'.
         split; [exact (ccne_ext _ _ _ _ Et He) | split; [exact (ccne_ext _ _ _ _ Et' He') | exact E]].
       * intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E) | (A1 & d1 & A1' & d1' & Hc & Hc')].

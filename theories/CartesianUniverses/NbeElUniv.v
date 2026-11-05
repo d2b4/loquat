@@ -148,16 +148,16 @@ Qed.
 Theorem teq_el_univ t rho delta X rX dX R :
   teq j (TEl t) rho delta X rX dX R -> cereg rho -> cereg rX ->
   forall u E dE, cereg E -> univ_rel (teq j) (ceval u E dE) (ceval t rho delta) ->
-  teq j (TEl u) E dE X rX dX R.
+  cheads (ceval u E dE) -> teq j (TEl u) E dE X rX dX R.
 Proof.
   intros D; unfold teq in D; remember (TEl t) as Y eqn:HY; revert t HY.
-  induction D; intros t0 HY Gr Gr' u E dE GE Hu; try discriminate HY.
+  induction D; intros t0 HY Gr Gr' u E dE GE Hu Hhu; try discriminate HY.
   - (* a Glue type on its cofibration on the right *)
-    subst A; apply teq_glue_r; [| exact H0 | exact (IHD t0 eq_refl Gr Gr' u E dE GE Hu)].
+    subst A; apply teq_glue_r; [| exact H0 | exact (IHD t0 eq_refl Gr Gr' u E dE GE Hu Hhu)].
     intros A1 d1 Hc; destruct (proj1 (univ_code _ _ _ _ _ Hu Hc)) as (A2 & d2 & Hc2); exact (H _ _ Hc2).
   - (* a code on the left *)
     injection HY as E0; subst t0.
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
+    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [| | | | exact Hhu].
     + split; [destruct (proj1 H) as (A1 & d1 & K); exact (univ_code_r _ _ _ _ _ _ Hu K) |].
       intros sigma; exact (univ_cread_r _ _ _ _ Hu (proj2 H sigma)).
     + intros A1 d1 K; destruct (proj1 (univ_code _ _ _ _ _ Hu K)) as (B1 & f1 & K').
@@ -169,14 +169,14 @@ Proof.
       apply (univ_el_back _ _ _ _ _ _ _ _ _ _ _ _ Hu K K' (cereg_shift _ _ GE)).
       exact (H5 _ _ _ _ K' (univ_ne _ _ _ _ _ Hu Ke) t eq_refl (cereg_shift _ _ Gr)
                (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))) u _ _ (cereg_shift _ _ GE)
-               (univ_eval_shift _ _ _ _ _ _ _ GE Gr Hu)).
+               (univ_eval_shift _ _ _ _ _ _ _ GE Gr Hu) (cheads_eval_shift _ _ _ _ GE Hhu)).
   - (* a code on the right, against a neutral code *)
-    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5].
+    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5 | exact H7].
     + intros A1 d1 K; destruct (proj1 (univ_code _ _ _ _ _ Hu K)) as (B1 & f1 & K'); exact (H _ _ K').
-    + intros A1 d1 K; exact (H2 _ _ K t0 eq_refl Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) u E dE GE Hu).
+    + intros A1 d1 K; exact (H2 _ _ K t0 eq_refl Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) u E dE GE Hu Hhu).
   - (* neutral codes *)
     injection HY as E0; subst t0.
-    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8 | | exact H12].
+    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); [| | | | | | exact H7 | exact H8 | | exact H12 | exact Hhu | assumption].
     + destruct H as (e & e' & He & He' & E0); exists e, e'.
       split; [exact (univ_ne_r _ _ _ _ _ Hu He) | split; [exact He' | exact E0]].
     + intros sigma; destruct (H0 sigma) as [(e & e' & He & He' & E0) | (A1 & d1 & A1' & d1' & Hc & Hc')].
@@ -207,7 +207,7 @@ Proof.
       apply (univ_el_back _ _ _ _ _ _ _ _ _ _ _ _ Hu K K' (cereg_shift _ _ GE)).
       exact (H11 _ _ _ _ _ K' (univ_ne _ _ _ _ _ Hu Ke) t eq_refl (cereg_shift _ _ Gr)
                (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))) u _ _ (cereg_shift _ _ GE)
-               (univ_eval_shift _ _ _ _ _ _ _ GE Gr Hu)).
+               (univ_eval_shift _ _ _ _ _ _ _ GE Gr Hu) (cheads_eval_shift _ _ _ _ GE Hhu)).
 Qed.
 
 End ElUniv.

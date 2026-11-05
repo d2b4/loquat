@@ -260,7 +260,9 @@ Proof.
       by exact (univ_rel_cof j (uels_cof j) _ _ _ _ (univ_rel_ren j xi _ _ (univ_rel_shift _ (dcomp s sigma) _ _ Ucd))
                   (ccof_sym _ _ (ccof_var 0 _ dvar Gec)) (ccof_sym _ _ (ccof_var 0 _ dvar Ged))
                   (creg_eval _ _ _ Gec) (creg_eval _ _ _ Ged)).
-    pose proof (teq_el_univ j _ _ _ _ _ _ _ E3 Ged Gsd (var 0) _ dvar Gec Uv) as E4.
+    pose proof (teq_el_univ j _ _ _ _ _ _ _ E3 Ged Gsd (var 0) _ dvar Gec Uv
+                  (cheads_cle _ _ (proj1 (ccof_var 0 _ dvar Gec)) (proj2 (cheads_ren _ _) (cheads_shift _ _ Hh))))
+      as E4.
     exists R3.
     exact (teq_trans_lvl _ _ _ _ _ _ _ _ E4 (cereg_mono _ Gec) (cereg_mono _ Gsd) _ _ _ _
              (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ E1r (cereg_mono _ Gsc) (cereg_mono _ Gsd)))
