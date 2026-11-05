@@ -1257,7 +1257,22 @@ fragment, which has no Kan composition and no Glue types.
             for every family of derivations, and (n3d8h1c) may ask
             `ukel` of each side of `urel` with no condition, its
             producers giving it by `ukel_stages`;
-      - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`);
+      - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`), split
+        (decision of 2026-11-05 on the split of (n3d8h2)), in the order
+        (h2a), (h2c), (h2b):
+        - (n3d8h2a) `ukel` reduced to `ucl` at the identity stage under
+          the moved bundle (`cuhyps_move`), and the stages where the
+          code's cofibration holds, where it reads its part's code,
+          the tube's at `r'` or the base's, moved by `ucl_rcof`;
+        - (n3d8h2c) where it fails, against a right side that is a
+          Glue type off its cofibration: `ckan_at_glue_glue` at the
+          abstraction of the code's Glue type, with the bundle's
+          hypotheses moved to the abstraction;
+        - (n3d8h2b) against the other right sides: their layers over
+          a Glue type off its cofibration (Glue types whose
+          cofibrations hold, decodings of codes), read off the
+          derivation as `NbeNeLayers.v` reads them over a neutral
+          decoding, and the predicate by induction on them;
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
         predicate at its decoding's lines;
       - (n3d8h4) deep validity and the motives, after C3's

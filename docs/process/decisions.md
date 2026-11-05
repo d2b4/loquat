@@ -19,6 +19,40 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8h2), the Kan clause at
+  the decodings of `com_u`'s codes (`cuhyps_kan`, NbeKanUCong.v;
+  [c4-norm.md](../plans/c4-norm.md)). Found when planning it: `ukel`
+  of a `com_u` code at every renaming and stage is `ucl` at the
+  identity stage of the code under the moved bundle
+  (NbeKanUHyps.v's `cuhyps_move`); where the code's cofibration
+  (`a ∨ r = r'`) holds there, the code reads its part's code, the
+  tube's at `r'` or the base's, whose clause the bundle's relations at
+  `TU j` give (`urel` asks `ukel`), moved by NbeKanStages.v's
+  `ucl_rcof`; where it fails, `ucl` asks the Kan predicate at the
+  abstraction of a Glue type off its cofibration against every right
+  side related to it, which by `teq_`'s constructors (`teq_glue`,
+  `teq_glue_r`, `teq_el_r`) is Glue types whose cofibrations hold and
+  decodings of codes over a Glue type off its cofibration, as
+  NbeNeLayers.v's layers are over a neutral decoding. Options: (a) one
+  part; (b) three: (h2a) the reduction to the identity stage and the
+  case on the cofibration; (h2b) the right side's layers over a Glue
+  type off its cofibration and the predicate by induction on them,
+  through NbeKanGlueOn.v's `ckan_at_glue_on_l` and `ckan_at_head_r` at
+  the Glue layers and, at the decoding layers, `ckan_at_sym` with
+  NbeKanElNe.v's `ckan_at_el_any` and the left side substituted by the
+  stage (NbeKanLeftSubst.v); (h2c) the two Glue types, by NbeKanGlue.v's
+  `ckan_at_glue_glue` with the bundle's hypotheses moved to the
+  abstraction: the tube's decodings Kan by the bundle, the base's by
+  NbeKanLineEl.v's `ckan_at_el`, and the equivalences as
+  `urel_com_u` reads them. Chosen (b), (h2c) before (h2b), since it is
+  the case that tests whether the bundle gives `ckan_at_glue_glue`'s
+  premises, which would change the bundle if it does not. Untested:
+  that the left Glue type, off its cofibration at the identity stage,
+  meets at later stages only cases `ckan_at_glue_cases` already
+  separates. Reversing costs only the plan's lines. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the design of C4's Norm part (n3d8h1c2b2), the
   reading of the right side's composition at the stages where the left
   code line reads a neutral code ([c4-norm.md](../plans/c4-norm.md)).
