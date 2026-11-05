@@ -67,19 +67,6 @@ Section GenericConsequences.
     intros [] ?; constructor; gen_typing.
   Qed.
 
-  Lemma redtmwf_appwk {Γ Δ A B B' t u a} (ρ : Δ ≤ Γ) :
-    [Γ |- t :⤳*: u : tProd A B] ->
-    [Δ |- a : A⟨ρ⟩] ->
-    B' = B⟨upRen_term_term ρ⟩[a..] ->
-    [Δ |- tApp t⟨ρ⟩ a :⤳*: tApp u⟨ρ⟩ a : B'].
-  Proof.
-    intros redtu **.
-    eapply redtmwf_meta_conv_ty; tea.
-    eapply redtmwf_app; tea.
-    unshelve eapply (redtmwf_wk ρ _ redtu).
-    gen_typing.
-  Qed.
-
   Lemma redtmwf_natElimZero {Γ P hz hs} :
     [Γ ,, tNat |- P ] ->
     [Γ |- hz : P[tZero..]] ->

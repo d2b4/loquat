@@ -80,13 +80,6 @@ Proof.
   etransitivity; [|tea]; now symmetry.
 Qed.
 
-Lemma irrValidTyRfl {Γ Γ' l A B}
-  {VΓ VΓ' : [||-v Γ ≅ Γ']}
-  : [Γ ||-v<l> A ≅ B | VΓ] -> [Γ ||-v<l> A ≅ B | VΓ'].
-Proof.
-  eapply irrValidTy; now eapply lrefl.
-Qed.
-
 Lemma symValidTy' {Γ Γ' l A B} {VΓ : [||-v Γ ≅ Γ']} :
   [_ ||-v<l> A ≅ B | VΓ] -> [_ ||-v<l> B ≅ A | symValid VΓ].
 Proof. eapply symValidTy. Qed.
@@ -94,14 +87,6 @@ Proof. eapply symValidTy. Qed.
 
 
 (* Still useful ?*)
-Lemma irrelevanceLift {l A F G Γ} (VΓ : [||-v Γ])
-  (VFG : [Γ ||-v<l> F ≅ G | VΓ]) :
-  [Γ ,, F ||-v<l> A | validSnoc VΓ VFG] ->
-  [Γ ,, G ||-v<l> A | validSnoc VΓ (symmetry VFG)].
-Proof.
-  intros; eapply irrValidTy; tea; now eapply validSnoc.
-Qed.
-
 Lemma irrValidTm {Γ0 Γ0' Γ1 Γ1' l l0 l1 A0 A0' A1 A1' t u}
   {VΓ0 : [||-v Γ0 ≅ Γ0']}
   {VΓ1 : [||-v Γ1 ≅ Γ1']}

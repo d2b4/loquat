@@ -30,8 +30,4 @@ Section PolyRedPi.
     eapply mkParamRedTy; tea; intros; gtyping.
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Definition LRPiPoly {Γ l A A' B B'} (wfΓ : [|- Γ]) (PAB : PolyRed Γ l A A' B B') :
-    [Γ ||-<l> tProd A B ≅ tProd A' B'] :=
-    LRPi' (LRPiPoly0 wfΓ PAB).
-
 End PolyRedPi.

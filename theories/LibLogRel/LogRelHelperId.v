@@ -101,21 +101,6 @@ Section IdRedTy.
     econstructor; apply IA.(tyRed).
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Lemma beta_pack@{i j k l} {Γ l A B}
-    {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := Id)) Γ A B}
-    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := Id)) (LogRel@{i j k l} l) IA) :
-    toPack (from IAad) = IA.
-  Proof. reflexivity. Qed.
-
-  Lemma beta_ad@{i j k l} {Γ l A B}
-    {IA : (LogRelId.IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := Id)) Γ A B}
-    (IAad : (LogRelId.IdRedTyPack.IdRedTyAdequate@{k l} (term := term) (Id := Id)) (LogRel@{i j k l} l) IA) :
-    to (from IAad) = IAad.
-  Proof. reflexivity. Qed.
-
-  Lemma eta@{i j k l} {Γ l A B} (IA : @IdRedTy@{i j k l} Γ l A B) : from  (to IA) = IA.
-  Proof. reflexivity. Qed.
-
   Definition IdRedTmEq {Γ l A B} (IA : @IdRedTy Γ l A B) :=
     LogRelId.IdRedTmEq.IdRedTmEq (term := term) (Id := Id) (Refl := Refl) (toPack IA).
   Definition IdPropEq {Γ l A B} (IA : @IdRedTy Γ l A B) :=

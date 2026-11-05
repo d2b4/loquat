@@ -141,8 +141,6 @@ same. Both need to be proven simultaneously, because of contravariance in the pr
     - eapply HId; intros; eapply HRec.
   Defined. (* computes: an eliminator, which reduces on constructors *)
 
-  Definition LR_rec@{i j k} := LR_rect@{i j k Set}.
-
   Notation PolyHypLogRel P Γ ΠA G :=
     ((forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ]), P (ΠA.(PolyRed.shpRed) ρ h).(LRAd.adequate)) ->
     (forall {Δ a b} (ρ : Δ ≤ Γ) (h : [ |- Δ ])

@@ -137,19 +137,19 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
 
 Context {Γ0 Γ1 Γ2} (VΓ01 : [||-v Γ0 ≅ Γ1]) (VΓ02 : [||-v Γ0 ≅ Γ2]).
 
-Lemma VΓ12 : [||-v Γ1 ≅ Γ2].
+Example VΓ12 : [||-v Γ1 ≅ Γ2].
 Proof.
   irrValid ().
 Qed.
 
 Context {l A B C D} (VAB : [_ ||-v<l> A ≅ B | VΓ01]) (VDC : [_ ||-v<l> C ≅ D | VΓ12]).
 
-Lemma VBB2 (VΓ22 := urefl VΓ02) : [_ ||-v<l> B |VΓ22].
+Example VBB2 (VΓ22 := urefl VΓ02) : [_ ||-v<l> B |VΓ22].
 Proof.
   irrValid ().
 Qed.
 
-Lemma VAD10 (VΓ10 := symmetry VΓ01) (VCB : [_ ||-v<l> C ≅ B | VΓ12]) :
+Example VAD10 (VΓ10 := symmetry VΓ01) (VCB : [_ ||-v<l> C ≅ B | VΓ12]) :
   [_ ||-v<l> A ≅ D | VΓ10].
 Proof.
   irrValid ().
@@ -157,12 +157,12 @@ Qed.
 
 Context {t u v} (Vtu : [_ ||-v<l> t ≅ u : _ | _ | VAB]) (Vvu : [_ ||-v<l> v ≅ u : _ | _ | VBB2]).
 
-Lemma Vtt :  [_ ||-v<l> t ≅ t : _ | _ | VAB].
+Example Vtt :  [_ ||-v<l> t ≅ t : _ | _ | VAB].
 Proof.
   irrValid ().
 Qed.
 
-Lemma Vvt (VCB : [_ ||-v<l> C ≅ B | VΓ12]) : [_ ||-v<l> v ≅ t : _ | _ | VAD10 VCB].
+Example Vvt (VCB : [_ ||-v<l> C ≅ B | VΓ12]) : [_ ||-v<l> v ≅ t : _ | _ | VAD10 VCB].
 Proof.
   irrValid ().
 Qed.

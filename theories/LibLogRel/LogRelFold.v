@@ -65,18 +65,4 @@ Section LogRelRecFoldLemmas.
     cbn. easy.
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Lemma redTmRecFwd@{i j k l} {l Γ U0 U1 A B t u} (h : URedTy (term := term) (U := U) l Γ U0 U1)
-    (RAB : [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecFwd@{i j k l} h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  Lemma redTmRecBwd@{i j k l} {l Γ U0 U1 A B t u} (h : URedTy (term := term) (U := U) l Γ U0 U1)
-    (RAB : [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecBwd h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Qed.
-
 End LogRelRecFoldLemmas.

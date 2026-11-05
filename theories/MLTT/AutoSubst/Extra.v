@@ -58,11 +58,6 @@ Notation arr A B := (tProd A B⟨↑⟩).
 Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).
 Notation idterm A  := (tLambda A (tRel 0)).
 
-Lemma arr_ren1 {A B} : forall ρ, (arr A B)⟨ρ⟩ = arr A⟨ρ⟩ B⟨ρ⟩.
-Proof.
-  now asimpl.
-Qed.
-
 Lemma subst_arr A B σ : (arr A B)[σ] = arr A[σ] B[σ].
 Proof. now asimpl. Qed.
 

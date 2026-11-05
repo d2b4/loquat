@@ -70,12 +70,6 @@ Section MoreDefs.
   Definition LogRel0@{i j k} :=
     LR@{i j k} rec0@{i j}.
 
-  Definition LRbuild0@{i j k} {Γ A B tmeq} :
-    LogRel0@{i j k} Γ A B tmeq -> [ LogRel0@{i j k} | Γ ||- A ≅ B ] :=
-    fun H => {|
-      LRAd.pack := {| LRPack.eqTm := tmeq |} ;
-      LRAd.adequate := H |}.
-
   Definition LogRelRec@{i j k} (l : TypeLevel) : forall l', l' << l -> RedRel@{j k} :=
     match l with
       | zero => rec0@{j k}
@@ -83,12 +77,6 @@ Section MoreDefs.
     end.
 
   Arguments LogRelRec l l' l_ /.
-
-  Definition rec1 :=
-    LogRelRec one.
-
-  Definition LogRel1@{i j k l} :=
-    LR@{j k l} rec1@{i j k}.
 
   Definition LogRel@{i j k l} (l : TypeLevel) :=
     LR@{j k l} (LogRelRec@{i j k} l).
@@ -106,11 +94,6 @@ Section MoreDefs.
   Definition LRne_@{i j k l} l {Γ A B} (neA : [Γ ||-ne A ≅ B])
     : [ LogRel@{i j k l} l | Γ ||- A ≅ B ] :=
     LRbuild (LRne (LogRelRec l) neA).
-
-  Definition LRPi_@{i j k l} l {Γ A B} (ΠA : (LogRelPi.PiRedTyPack@{k} (term := term) (Prod := tProd)) Γ A B)
-    (ΠAad : PiRedTyAdequate (LR (LogRelRec@{i j k} l)) ΠA)
-    : [ LogRel@{i j k l} l | Γ ||- A  ≅ B] :=
-    LRbuild (LRPi (LogRelRec l) ΠA ΠAad).
 
   Definition LRNat_@{i j k l} l {Γ A B} (NA : [Γ ||-Nat A ≅ B])
     : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
@@ -158,19 +141,5 @@ Section LogRelRecFoldLemmas.
     pattern level, l , lt; induction lt using TypeLevelLt_rect@{l}.
     cbn. easy.
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  Lemma redTmRecFwd@{i j k l} {l Γ U0 U1 A B t u} (h : [Γ ||-U<l> U0 ≅ U1])
-    (RAB : [LogRelRec@{j k l} l (URedTy.level h) (URedTy.lt h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecFwd@{i j k l} h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  Lemma redTmRecBwd@{i j k l} {l Γ U0 U1 A B t u} (h : [Γ ||-U<l> U0 ≅ U1])
-    (RAB : [LogRel@{i j k l} (URedTy.level h) | Γ ||- A ≅ B]) :
-    [RAB | _ ||- t ≅ u : _] -> [redTyRecBwd h RAB | _ ||- t ≅ u : _].
-  Proof.
-    destruct h as [? []]; now cbn.
-  Qed.
 
 End LogRelRecFoldLemmas.

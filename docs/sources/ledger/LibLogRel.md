@@ -53,10 +53,10 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelWhRedTm.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` [25] |
 | `LibLogRel/LogRelWhRedTyHelper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d` [26] |
 | `LibLogRel/LogRelWhRedTmHelper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` [27] |
-| `LibLogRel/LogRelEscape.v` | adapted | LogRel-Coq `theories/LogicalRelation/Escape.v` [28] |
+| `LibLogRel/LogRelEscape.v` | adapted | LogRel-Coq `theories/LogicalRelation/Escape.v`; `escapeConv`, which nothing used, deleted [28] |
 | `LibLogRel/LogRelIrrelevanceSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [29] |
 | `LibLogRel/LogRelInversion.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d` [30] |
-| `LibLogRel/LogRelFold.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d` [31] |
+| `LibLogRel/LogRelFold.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`; `redTmRecFwd` and `redTmRecBwd`, which nothing used, deleted [31] |
 | `LibLogRel/LogRelIrrelevance.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [32] |
 | `LibLogRel/LogRelSymmetryLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [33] |
 | `LibLogRel/LogRelSymmetrySigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [34] |
@@ -73,10 +73,10 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelSig.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d` [45] |
 | `LibLogRel/LogRelId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Id.v` at `9ca549d` [46] |
 | `LibLogRel/TermFormers.v` | written | one class per term former that a definition generic over the terms finds by instance resolution [47] |
-| `LibLogRel/LogRelDef.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d` [48] |
-| `LibLogRel/LogRelHelper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d` [49] |
-| `LibLogRel/LogRelHelperId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d` [50] |
-| `LibLogRel/LogRelInduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d` [51] |
+| `LibLogRel/LogRelDef.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`; `LRbuild0`, `rec1`, `LogRel1`, `LRPi_` and `LRId_`, which nothing used, deleted [48] |
+| `LibLogRel/LogRelHelper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`; `eta`, `beta_pack` and `beta_ad`, which nothing used, deleted [49] |
+| `LibLogRel/LogRelHelperId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`; `eta`, `beta_pack` and `beta_ad`, which nothing used, deleted [50] |
+| `LibLogRel/LogRelInduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d`; `LR_rec`, which nothing used, deleted [51] |
 | `LibLogRel/WellTypedForms.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [52] |
 | `LibLogRel/SigIdTypeProperties.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [53] |
 | `LibLogRel/SigIdConvTermProperties.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [54] |
@@ -106,20 +106,20 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/SigIdGenericEta.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [77] |
 | `LibLogRel/Syntax/SigIdLaws.v` | written | Renaming through Σ types, pairs, projections, identity types, reflexivity and J, and substitution through Σ and identity types, as a class [78] |
 | `LibLogRel/Syntax/BaseFormerLaws.v` | written | Renaming through the universe, ℕ, zero, the successor and the empty type, and substitution through all but the successor, as a class [79] |
-| `LibLogRel/Syntax/ElimLaws.v` | written | Substitution through the eliminators of ℕ and of the empty type, as a class [99] |
+| `LibLogRel/Syntax/ElimLaws.v` | written | Substitution through the eliminators of ℕ and of the empty type, as a class; `subst_natElim`, which nothing used, deleted [99] |
 | `LibLogRel/WhRenLaws.v` | written | The statements of `whne_ren`, `whnf_ren`, `isType_ren` and `isPosType_ren` of LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, as a class [80] |
 | `LibLogRel/LogRelWeakeningLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, up to `wkNeNfEq`, but for the lemmas at Σ and identity types [81] |
 | `LibLogRel/LogRelWeakeningLemmasSigId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`: `wkΣ`, `wk_isLRPair`, `wkSigRedTerm`, `wkLRΣ` and `wkId` [81] |
 | `LibLogRel/LogRelWeakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, from `wkLR_rec` to the end [81] |
 | `LibLogRel/LogRelNeutralLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, to the end of section `ReflectSig` [82] |
-| `LibLogRel/LogRelNeutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end [82] |
-| `LibLogRel/LogRelInstKripke.v` | adapted | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, with `instKripke` of `theories/LogicalRelation/Definition/Helper.v` [83] |
-| `LibLogRel/LogRelNormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d` [84] |
+| `LibLogRel/LogRelNeutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end; `neuTerm`, which nothing used, deleted [82] |
+| `LibLogRel/LogRelInstKripke.v` | adapted | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, with `instKripke` of `theories/LogicalRelation/Definition/Helper.v`; `instKripkeFamConvTm`, which nothing used, deleted [83] |
+| `LibLogRel/LogRelNormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`; `normRedNe0`, which nothing used, deleted [84] |
 | `LibLogRel/LogRelIntroUniverse.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` [85] |
 | `LibLogRel/LogRelIntroPoly.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` [85] |
 | `LibLogRel/LogRelIntroPi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` [85] |
 | `LibLogRel/LogRelIntroApplication.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d` [85] |
-| `LibLogRel/LogRelIntroSimpleArr.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` [85] |
+| `LibLogRel/LogRelIntroSimpleArr.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d`; `polyRedArrExt`, which nothing used, deleted [85] |
 | `LibLogRel/LogRelIntroEmpty.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` [86] |
 | `LibLogRel/LogRelIntroSigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed` [86] |
 | `LibLogRel/LogRelIntroSigmaPair.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, from `pairFstRed` to the end [87] |
@@ -129,20 +129,20 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/ValidityDef.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` [91] |
 | `LibLogRel/ValidityInduction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end [91] |
 | `LibLogRel/ValidityIrrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` [92] |
-| `LibLogRel/ValidityIrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end [92] |
-| `LibLogRel/ValidityProperties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` [93] |
-| `LibLogRel/ValidityEscape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end [93] |
+| `LibLogRel/ValidityIrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end; `irrValidTyRfl` and `irrelevanceLift`, which nothing used, deleted [92] |
+| `LibLogRel/ValidityProperties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne`; `wellformedSubstEq`, which nothing used, deleted [93] |
+| `LibLogRel/ValidityEscape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end; `escapeValid`, which nothing used, deleted [93] |
 | `LibLogRel/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` [94] |
 | `LibLogRel/ValidityIntroUniverse.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` [95] |
 | `LibLogRel/ValidityIntroPoly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` [95] |
-| `LibLogRel/ValidityIntroVar.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` [95] |
+| `LibLogRel/ValidityIntroVar.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`; `var1Valid`, which nothing used, deleted [95] |
 | `LibLogRel/ValidityIntroPi.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` [96] |
 | `LibLogRel/ValidityIntroApplication.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` [96] |
 | `LibLogRel/ValidityIntroLambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid` [97] |
 | `LibLogRel/ValidityIntroSimpleArr.v` | adapted | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` [98] |
 | `LibLogRel/ValidityIntroEta.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, from `redtm_app_helper` to the end [98] |
 | `LibLogRel/ValidityIntroEmpty.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d` [99] |
-| `LibLogRel/ValidityTacticsMore.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, its module `Examples` [94] |
+| `LibLogRel/ValidityTacticsMore.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, its module `Examples`; its lemmas stated as `Example`s, since examples are what they are [94] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

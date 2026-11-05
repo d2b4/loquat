@@ -37,15 +37,6 @@ Ltac redSubst t :=
 Section Normalization.
 Context `{GenericTypingProperties}.
 
-Program Definition normRedNe0 {Γ A B} (h : [Γ ||-ne A ≅ B]) (wh : whne A) :
-  [Γ ||-ne A ≅ B] :=
-  {| neRedTy.tyL := A ; neRedTy.tyR := h.(neRedTy.tyR)|}.
-Next Obligation.
-  pose proof (LRne_ zero h); escape; now eapply redtywf_refl.
-Qed.
-Next Obligation. now destruct h. Qed.
-Next Obligation. destruct h; cbn; now redSubst A. Qed.
-
 Program Definition normRedΠl {Γ F G B l} (h : [Γ ||-Π<l> tProd F G ≅ B])
   : [Γ ||-Π<l> tProd F G ≅ B] :=
   {| ParamRedTy.domL := F ;

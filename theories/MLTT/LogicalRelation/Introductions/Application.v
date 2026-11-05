@@ -33,22 +33,6 @@ Ltac refold_step ::= first
 Section Application.
 Context `{GenericTypingProperties}.
 
-Lemma codSubst {Γ u u' F F' G G' l l'}
-  (RΠ : [Γ ||-<l> tProd F G ≅ tProd F' G'])
-  {RF : [Γ ||-<l'> F ≅ F']}
-  (Ruu' : [Γ ||-<l'> u ≅ u' : F | RF ]) :
-  [Γ ||-<l> G[u..] ≅ G'[u'..]].
-Proof.
-  set (RΠ' :=normRedΠ RΠ).
-  eapply instKripkeSubst; [|now eapply irrLR].
-  intros; eapply RΠ'.(PolyRed.posRed); now eapply irrLR.
-  Unshelve.
-  3: eapply instKripke.
-  2,4: eapply RΠ'.(PolyRed.shpRed).
-  2: tea.
-  escape; gtyping.
-Qed.
-
 Lemma appcongTerm {Γ t t' u u' F F' G G' l l'}
   (RΠ : [Γ ||-<l> tProd F G ≅ tProd F' G'])
   {RF : [Γ ||-<l'> F ≅ F']}

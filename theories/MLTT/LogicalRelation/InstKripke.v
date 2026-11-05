@@ -29,15 +29,6 @@ Set Printing Primitive Projection Parameters.
 Section InstKripke.
 Context `{GenericTypingProperties}.
 
-Lemma instKripkeTm {Γ A A' t u l} (wfΓ : [|-Γ])
-  {h : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-  (eq : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [h Δ ρ wfΔ | Δ ||- t⟨ρ⟩ ≅ u⟨ρ⟩ : _])
-  : [instKripke wfΓ h | Γ ||- t ≅ u : _].
-Proof.
-  specialize (eq Γ wk_id wfΓ); rewrite !wk_id_ren_on in eq.
-  eapply irrLREq; tea; now rewrite wk_id_ren_on.
-Qed.
-
 Lemma instKripkeFam {Γ A A' B B' l} (wfΓ : [|-Γ])
   {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
   (hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
@@ -81,24 +72,6 @@ Proof.
   2: intros; symmetry; eauto.
   1: tea.
   unshelve (intros; eapply hB; now eapply irrLRSym); tea.
-Qed.
-
-Lemma instKripkeFamConvTm {Γ A A' B B' t u l} (wfΓ : [|-Γ])
-  {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-  {hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-    [Δ ||-<l> B[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]]}
-  (eq : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-    [hB Δ a b ρ wfΔ hab | Δ ||- t[a .: ρ >> tRel] ≅ u[b .: ρ >> tRel] : _])
-  : [ instKripkeFamConv wfΓ hB |  Γ ,, A' ||- t ≅ u : _].
-Proof.
-  eapply irrLR.
-  unshelve eapply instKripkeFamTm.
-  2: tea.
-  2: intros; symmetry; eauto.
-  1: unshelve (intros; eapply hB; now eapply irrLRSym); tea.
-  intros; unshelve eapply irrLR, eq; tea; now eapply irrLRSym.
 Qed.
 
 Lemma instKripkeSubst {Γ A A' B B' l}

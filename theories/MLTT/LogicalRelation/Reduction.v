@@ -48,14 +48,6 @@ Proof.
     constructor; tea; now eapply red_redtywf_trans.
 Qed.
 
-Lemma redwfSubst {Γ A B B' l} :
-  [Γ ||-<l> B ≅ B'] ->
-  [Γ |- A :⤳*: B] ->
-  [Γ ||-<l> A ≅ B'].
-Proof.
-  intros ? []; now eapply redSubst.
-Qed.
-
 Lemma redURedTm {Γ l l' A B t u} {h : [Γ ||-U<l> A ≅ B]} :
   [Γ |- t ⤳* u : A] ->
   URedTm l' Γ u ->
@@ -112,26 +104,6 @@ Proof.
   1: eapply redtm_conv; tea; escape; now symmetry.
   eapply redSubstLeftTmEq; tea; symmetry.
   eapply redSubstLeftTmEq; tea; now symmetry.
-Qed.
-
-Lemma redSubstTmEq' {Γ A A' tl tr ul ur l} (RA : [Γ ||-<l> A ≅ A']) :
-  [Γ ||-<l> ul ≅ ur : A | RA] ->
-  [Γ |- tl ⤳* ul : A ] ->
-  [Γ |- tr ⤳* ur : A' ] ->
-  [Γ ||-<l> tl ≅ tr : A | RA] × [Γ ||-<l> tl ≅ ul : _ | lrefl RA] × [Γ ||-<l> tr ≅ ur : _ | urefl RA].
-Proof.
-  intros; split; [|split].
-  + now eapply redSubstTmEq.
-  + eapply redSubstLeftTmEq; tea; now eapply lrefl, irrLR.
-  + eapply redSubstLeftTmEq; tea; now eapply urefl, irrLRConv.
-Qed.
-
-Lemma redwfSubstTmEq {Γ A t u v l} (RA : [Γ ||-<l> A]) :
-  [Γ ||-<l> u ≅ v : A | RA] ->
-  [Γ |- t :⤳*: u : A ] ->
-  [Γ ||-<l> t ≅ v : A | RA].
-Proof.
-  intros ? []; now eapply redSubstLeftTmEq.
 Qed.
 
 Lemma redFwd {Γ l A B} (lr : [Γ ||-<l> A ≅ B]) :

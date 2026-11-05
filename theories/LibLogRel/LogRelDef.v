@@ -104,12 +104,6 @@ Section MoreDefs.
   Definition LogRel0@{i j k} :=
     LR@{i j k} rec0@{i j}.
 
-  Definition LRbuild0@{i j k} {Γ A B tmeq} :
-    LogRel0@{i j k} Γ A B tmeq -> [ LogRel0@{i j k} | Γ ||- A ≅ B ] :=
-    fun H => {|
-      LRAd.pack := {| LRPack.eqTm := tmeq |} ;
-      LRAd.adequate := H |}.
-
   Definition LogRelRec@{i j k} (l : TypeLevel) : forall l', l' << l ->
     list term -> term -> term -> (term -> term -> Type@{j}) -> Type@{k} :=
     match l with
@@ -118,12 +112,6 @@ Section MoreDefs.
     end.
 
   Arguments LogRelRec l l' l_ /.
-
-  Definition rec1 :=
-    LogRelRec one.
-
-  Definition LogRel1@{i j k l} :=
-    LR@{j k l} rec1@{i j k}.
 
   Definition LogRel@{i j k l} (l : TypeLevel) :=
     LR@{j k l} (LogRelRec@{i j k} l).
@@ -142,12 +130,6 @@ Section MoreDefs.
     : [ LogRel@{i j k l} l | Γ ||- A ≅ B ] :=
     LRbuild (LRne (LogRelRec l) neA).
 
-  Definition LRPi_@{i j k l} l {Γ A B}
-    (ΠA : PiRedTyPack@{k} (term := term) (Prod := Prod) Γ A B)
-    (ΠAad : PiRedTyAdequate (term := term) (Prod := Prod) (LR (LogRelRec@{i j k} l)) ΠA)
-    : [ LogRel@{i j k l} l | Γ ||- A  ≅ B] :=
-    LRbuild (LRPi (LogRelRec l) ΠA ΠAad).
-
   Definition LRNat_@{i j k l} l {Γ A B}
     (NA : NatRedTy.NatRedTy (term := term) (Nat := Nat) Γ A B)
     : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
@@ -157,12 +139,6 @@ Section MoreDefs.
     (NA : EmptyRedTy.EmptyRedTy (term := term) (Empty := Empty) Γ A B)
     : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
     LRbuild (LREmpty (LogRelRec l) NA).
-
-  Definition LRId_@{i j k l} l {Γ A B}
-    (IA : IdRedTyPack.IdRedTyPack@{k} (term := term) (Id := Id) Γ A B)
-    (IAad : IdRedTyPack.IdRedTyAdequate (term := term) (Id := Id) (LR (LogRelRec@{i j k} l)) IA)
-    : [LogRel@{i j k l} l | Γ ||- A ≅ B] :=
-    LRbuild (LRId (LogRelRec l) IA IAad).
 
 End MoreDefs.
 

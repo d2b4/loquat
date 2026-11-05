@@ -131,16 +131,6 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
     symmetry; exact (ren_as_subst _ _).
   Qed.
 
-Lemma wellformedSubstEq {Γ Γ' σ σ' Δ} (VΓ : [||-v Γ ≅ Γ' ]) (wfΔ : [|- Δ]) :
-  [Δ ||-v σ ≅ σ' : Γ | VΓ | wfΔ] -> [Δ |-s σ ≅ σ' : Γ].
-Proof.
-  revert Δ wfΔ σ σ'; indValid VΓ.
-  - intros. apply conv_sempty.
-  - intros * ih ???? []. apply conv_scons.
-    + now eapply ih.
-    + now escape.
-Qed.
-
 Lemma consSubst {Γ Γ' σ σ' t u l A A' Δ} (VΓ : [||-v Γ ≅ Γ']) (wfΔ : [|- Δ])
   (Vσσ' : [Δ ||-v σ ≅ σ' : Γ | VΓ | wfΔ ])
   (VA : [Γ ||-v<l> A ≅ A' | VΓ])

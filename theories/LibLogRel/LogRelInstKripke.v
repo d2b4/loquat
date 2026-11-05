@@ -199,24 +199,6 @@ Section InstKripke.
   Qed.
 
 
-  Lemma instKripkeFamConvTm {Γ A A' B B' t u l} (wfΓ : [|-Γ])
-    {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-    {hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-      (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-      [Δ ||-<l> B[a .: ρ >> ids] ≅ B'[b .: ρ >> ids]]}
-    (eq : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-      (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-      [hB Δ a b ρ wfΔ hab | Δ ||- t[a .: ρ >> ids] ≅ u[b .: ρ >> ids] : _])
-    : [ instKripkeFamConv wfΓ hB |  Γ ,, A' ||- t ≅ u : _].
-  Proof.
-    eapply irrLR.
-    unshelve eapply instKripkeFamTm.
-    2: tea.
-    2: intros; symmetry; eauto.
-    1: unshelve (intros; eapply hB; now eapply irrLRSym); tea.
-    intros; unshelve eapply irrLR, eq; tea; now eapply irrLRSym.
-  Qed.
-
   Lemma instKripkeSubst {Γ A A' B B' l}
     {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
     (hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])

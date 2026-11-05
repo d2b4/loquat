@@ -110,14 +110,3 @@ Proof.
   etransitivity; [eauto|].
   symmetry; now eapply hB, urefl.
 Qed.
-
-Lemma kripkeLRurefl `{GenericTypingProperties} {Γ l A A' B B'}
-  {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
-  (hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
-    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
-    [Δ ||-<l> B[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]])
-  [Δ a b] (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]) (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]) :
-  [Δ ||-<l> B'[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]].
-Proof.
-  eapply kripkeLRlrefl; tea; intros; symmetry; eapply hB; now symmetry.
-Qed.

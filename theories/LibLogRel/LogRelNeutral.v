@@ -183,9 +183,6 @@ Section Neutral.
     - now apply reflect_Id.
   Qed.
 
-  Definition neuTerm {l Γ A B} (RA : [Γ ||-<l> A ≅ B]) {n} :=
-    reflect_diag RA (reflectLR RA) n.
-
   Lemma neNfTermEq {Γ l A n n'} (RA : [Γ ||-<l> A]) : NeNf.RedTmEq (term := term) Γ A n n' -> [RA | Γ ||- n ≅ n' : A].
   Proof. intros []; now eapply reflectLR. Qed.
 

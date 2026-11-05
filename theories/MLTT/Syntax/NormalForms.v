@@ -117,28 +117,6 @@ Definition isNat_whnf t (i : isNat t) : whnf t :=
 
 Equations Derive Signature for isNat.
 
-Lemma isNat_zero (n : isNat tZero) : n = ZeroNat.
-Proof.
-  depelim n.
-  1: easy.
-  inversion w.
-Qed.
-
-Lemma isNat_succ t (n : isNat (tSucc t)) : n = SuccNat.
-Proof.
-  depelim n.
-  1: easy.
-  inversion w.
-Qed.
-
-Lemma isNat_ne t (n : isNat t) : whne t -> ∑ w, n = NeNat w.
-Proof.
-  intros w.
-  depelim n.
-  1-2: now inversion w.
-  now eexists.
-Qed.
-
 (** * Unicity of witnesses *)
 
 Definition whne_uniq {t} (w1 w2 : whne t) : w1 = w2.
@@ -152,12 +130,6 @@ Definition isType_uniq {A} (w1 w2 : isType A) : w1 = w2.
 Proof.
   destruct w1; depelim w2; try reflexivity; try solve [inv_whne].
   f_equal; now eapply whne_uniq.
-Qed.
-
-Lemma isNat_uniq {t} (p q : isNat t) : p = q.
-Proof.
-  destruct p; depind q; try easy; try now inversion w.
-  f_equal; eapply whne_uniq.
 Qed.
 
 (** ** Canonical forms *)
@@ -185,18 +157,6 @@ Proof.
   - intros [].
     all: try solve [left ; now constructor | now right].
   - intros [[]|[]] ; now repeat constructor.
-Qed.
-
-Lemma not_can_whne t : whnf t -> ~ isCanonical t -> whne t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
-Qed.
-
-Lemma not_whne_can t : whnf t -> ~ whne t -> isCanonical t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
 Qed.
 
 (** ** Stacks *)

@@ -180,9 +180,6 @@ Proof.
   - now apply reflect_Empty.
 Qed.
 
-Definition neuTerm {l Γ A B} (RA : [Γ ||-<l> A ≅ B]) {n} :=
-  reflect_diag RA (reflectLR RA) n.
-
 Lemma neNfTermEq {Γ l A n n'} (RA : [Γ ||-<l> A]) : [Γ ||-NeNf n ≅ n' : A] -> [RA | Γ ||- n ≅ n' : A].
 Proof. intros []; now eapply reflectLR. Qed.
 

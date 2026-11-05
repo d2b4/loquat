@@ -52,13 +52,6 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
 (** ** The eliminators substituted, at the systems' lifting of
     substitutions *)
 
-Lemma subst_natElim (P hz hs n : term) (σ : nat -> term) :
-  (NatElim P hz hs n)[σ] = NatElim P[up_subst_fun σ] hz[σ] hs[σ] n[σ].
-Proof.
-  rewrite NatElim_subst; f_equal.
-  exact (up_subst_fun_subst subst_fun up_ren_fun up_subst_fun σ P).
-Qed.
-
 Lemma subst_emptyElim (P n : term) (σ : nat -> term) :
   (EmptyElim P n)[σ] = EmptyElim P[up_subst_fun σ] n[σ].
 Proof.

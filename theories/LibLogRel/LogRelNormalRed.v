@@ -130,16 +130,6 @@ Section Normalization.
 
   #[local] Existing Instance perLRTm.
 
-Program Definition normRedNe0 {Γ A B}
-  (h : neRedTy (term := term) (U := U) Γ A B) (wh : whne A) :
-  neRedTy (term := term) (U := U) Γ A B :=
-  {| neRedTy.tyL := A ; neRedTy.tyR := h.(neRedTy.tyR)|}.
-Next Obligation.
-  pose proof (LRne_ zero h); escape; now eapply redtywf_refl.
-Qed.
-Next Obligation. now destruct h. Qed.
-Next Obligation. destruct h; cbn; now redSubst A. Qed.
-
 
 Program Definition normRedΠl {Γ F G B l} (h : [Γ ||-Π<l> Prod F G ≅ B])
   : [Γ ||-Π<l> Prod F G ≅ B] :=

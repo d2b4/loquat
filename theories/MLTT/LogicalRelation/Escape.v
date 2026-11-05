@@ -96,11 +96,6 @@ Section Escapes.
     [Γ |- t ≅ u : A].
   Proof. apply escapeTm. Qed.
 
-  Lemma escapeConv {l Γ A B} :
-    [Γ ||-<l> A ≅ B] ->
-    [Γ |- B].
-  Proof. apply escapeTy. Qed.
-
 End Escapes.
 
 

@@ -82,16 +82,6 @@ Section Inversions.
   Lemma invLREqL_whred' {Γ l l' A B C} (RAB : [Γ ||-<l> A ≅ B]) (lr : [Γ ||-<l'> B ≅ C]) : invLRTyEqL lr (whredtyR RAB).(tyred_whnf_isType).
   Proof. apply invLREqL; gtyping. Qed.
 
-  Lemma invLRU {Γ l B} : [Γ ||-<l> U ≅ B] -> [Γ ||-U<l> U ≅ B].
-  Proof.
-    intros; now unshelve eapply (invLREqL _ redIdAlg UnivType).π1.
-  Qed.
-
-  Lemma invLRne {Γ l A B} : whne A -> [Γ ||-<l> A ≅ B] -> [Γ ||-ne A ≅ B].
-  Proof.
-    intros; now unshelve eapply  (invLREqL _ redIdAlg (NeType _)).π1.
-  Qed.
-
   Lemma invLRΠ {Γ l dom cod B} : [Γ ||-<l> tProd dom cod ≅ B] -> [Γ ||-Π<l> tProd dom cod ≅ B].
   Proof.
     intros; now unshelve eapply  (invLREqL _ redIdAlg ProdType).π1.

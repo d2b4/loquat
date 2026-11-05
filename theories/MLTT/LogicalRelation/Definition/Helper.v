@@ -77,19 +77,6 @@ Section PolyRed.
     - eapply LRAd.adequate; eapply shpRed.
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Lemma eta@{i j k l} (PA : PolyRed@{i j k l}) : from (toAd PA) = PA.
-  Proof. destruct PA; reflexivity. Qed.
-
-  Lemma beta_pack@{i j k l} {PA : PolyRedPack@{k} Γ shp shp' pos pos'}
-    (PAad : PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) PA)
-    : toPack (from PAad) = PA.
-  Proof. destruct PA, PAad; reflexivity. Qed.
-
-  Lemma beta_ad@{i j k l} {PA : PolyRedPack@{k} Γ shp shp' pos pos'}
-    (PAad : PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) PA)
-    : toAd (from PAad) = PAad.
-  Proof. destruct PA, PAad; reflexivity. Qed.
-
 End PolyRed.
 
 Arguments PolyRed : clear implicits.
@@ -148,19 +135,6 @@ Section ParamRedTy.
   Definition toAd@{i j k l} (PA : ParamRedTy@{i j k l}) :
     PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) (toPack PA) :=
     PolyRed.toAd PA.
-
-  Lemma eta@{i j k l} (PA : ParamRedTy@{i j k l}) : from (toAd PA) = PA.
-  Proof. destruct PA; reflexivity. Qed.
-
-  Lemma beta_pack@{i j k l} {PA : ParamRedTyPack@{k} (T:=T) Γ A B}
-    (PAad : PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) PA)
-    : toPack (from PAad) = PA.
-  Proof. destruct PA, PAad; reflexivity. Qed.
-
-  Lemma beta_ad@{i j k l} {PA : ParamRedTyPack@{k} (T:=T) Γ A B}
-    (PAad : PolyRedPackAdequate@{k l} (LogRel@{i j k l} l) PA)
-    : toAd (from PAad) = PAad.
-  Proof. destruct PA, PAad; reflexivity. Qed.
 
   Definition outTyL (PA : ParamRedTy)  := ParamRedTyPack.outTy (toPack PA).
   Definition outTyR (PA : ParamRedTy)  := T PA.(domR) PA.(codR).

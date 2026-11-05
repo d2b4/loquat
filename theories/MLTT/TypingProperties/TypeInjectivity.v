@@ -57,16 +57,6 @@ Section TypeConstructors.
     etransitivity ; [eassumption|now eapply RedConvTyC].
   Qed.
 
-  Corollary conv_univ_r Γ T :
-    isType T ->
-    [Γ |- T ≅ U ] ->
-    T = U.
-  Proof.
-    intros.
-    eapply conv_univ_l ; eauto.
-    now symmetry.
-  Qed.
-
   Corollary red_compl_univ_r Γ T :
     [Γ |- T ≅ U] ->
     [Γ |- T ⤳* U].

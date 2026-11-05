@@ -15,8 +15,8 @@
     MLTTSigmaId_WeakJ, with the terms made a parameter, the universe
     and the weak-head normal types made implicit arguments, and the
     type of the reducibility relation written out in place of RedRel.
-    The lemmas level_unique and level_unique', headline theorems of each
-    system, stay in each system's file.
+    The lemma level_unique, a headline theorem of each system, stays in
+    each system's file.
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,

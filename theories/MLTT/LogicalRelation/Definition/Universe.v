@@ -78,20 +78,6 @@ Proof.
   destruct RA as [? []], RB as [? []]; reflexivity.
 Qed.
 
-Lemma level_unique' `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta}
-  {Γ lA lB l A A' B B'}
-  (RA : [Γ ||-U<lA> A' ≅ A])
-  (RB : [Γ ||-U<lB> B' ≅ B])
-  (RAB : [Γ ||-U<l> A ≅ B]) : RA.(URedTy.level) = RB.(URedTy.level).
-Proof.
-  (* If we introduce more universes this lemma should still hold because
-    RAB entails that A ⤳* U RAB.(level), B ⤳* U RAB.(level)
-    also A ⤳* RA.(level) and B ⤳* RB.(level) and by determinism of reduction
-    RA.(level) = RAB.(level) = RB.(level)
-  *)
-  destruct RA as [? []], RB as [? []]; reflexivity.
-Qed.
-
 Module URedTm.
 
   Definition whred `{ta : tag} `{Typing ta} `{RedTerm ta}

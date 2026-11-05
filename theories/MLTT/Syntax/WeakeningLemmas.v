@@ -118,9 +118,6 @@ Notation liftSubstComm :=
 
 (** Note: should be unnecessary since scons_eta' is in bsimpl now… *)
 
-Lemma wk_arr {A B Γ Δ} (ρ : Δ ≤ Γ) : arr A⟨ρ⟩ B⟨ρ⟩ = (arr A B)⟨ρ⟩.
-Proof. now bsimpl. Qed.
-
 Lemma wk_elimSuccHypTy {P Γ Δ} A (ρ : Δ ≤ Γ) :
   elimSuccHypTy P⟨wk_up A ρ⟩ = (elimSuccHypTy P)⟨ρ⟩.
 Proof.
@@ -131,8 +128,5 @@ Lemma wk_prod {A B Γ Δ} (ρ : Δ ≤ Γ) : tProd A⟨ρ⟩ B⟨wk_up A ρ⟩ =
 Proof. now bsimpl. Qed.
 
 Lemma wk_lam {A t Γ Δ} (ρ : Δ ≤ Γ) : tLambda A⟨ρ⟩ t⟨wk_up A ρ⟩ = (tLambda A t)⟨ρ⟩.
-Proof. now bsimpl. Qed.
-
-Lemma wk_comp {Γ Δ A f g} (ρ : Δ ≤ Γ) : (comp A f g)⟨ρ⟩ = comp A⟨ρ⟩ f⟨ρ⟩ g⟨ρ⟩.
 Proof. now bsimpl. Qed.
 

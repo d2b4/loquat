@@ -25,14 +25,14 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AutoSubst/AstComp.v` | adapted | The same file, the remaining compositions |
 | `MLTT/AutoSubst/AstLaws.v` | adapted | The same file, the σ-calculus laws |
 | `MLTT/AutoSubst/AstNotations.v` | adapted | The same file, instances, notations and `asimpl`; module wrapper removed |
-| `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [2] |
+| `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; `arr_ren1`, which nothing used, deleted [2] |
 | `MLTT/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
-| `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms |
+| `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isNat_uniq`, `not_can_whne` and `not_whne_can`, which nothing used, deleted |
 | `MLTT/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
 | `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [4] |
 | `MLTT/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
-| `MLTT/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors [5] |
+| `MLTT/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors; `wk_arr` and `wk_comp`, which nothing used, deleted [5] |
 | `MLTT/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism, without projections and J; `cored`, which nothing used, deleted on 2026-11-04; its tactic `inv_whne`, which shadowed `Syntax/NormalForms.v`'s, deleted on 2026-11-05, `whnf_nored` proved from `whne_nored` as in D3 |
 | `MLTT/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
 | `MLTT/Syntax/All.v` | ported | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
@@ -44,57 +44,57 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/GenericTypingProperties.v` | adapted | The same file, the property classes for contexts, types, typing and conversion, without Σ and identity types [7] |
 | `MLTT/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints [8] |
 | `MLTT/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic [9] |
-| `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction [10] |
-| `MLTT/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition [11] |
-| `MLTT/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction |
-| `MLTT/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction [12] |
+| `MLTT/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction; `redtmwf_appwk`, which nothing used, deleted [10] |
+| `MLTT/GenericDerived.v` | adapted | The same file, derived rules for arrows, identity and composition; `convneu_simple_app`, `ty_id`, `ty_id'`, `redtm_id_beta`, `convtm_id`, `ty_comp` and `redtm_comp_beta`, which nothing used, deleted [11] |
+| `MLTT/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction; `convtm_comp_app` and `convtm_comp`, which nothing used, deleted |
+| `MLTT/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction; `isWfFun_isFun`, which nothing used, deleted [12] |
 | `MLTT/TypingProperties/DeclarativeProperties.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [13] |
 | `MLTT/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
 | `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases |
 | `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 | `MLTT/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
 | `MLTT/LogicalRelation/Definition/Prelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` [14] |
-| `MLTT/LogicalRelation/Definition/Universe.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` [15] |
+| `MLTT/LogicalRelation/Definition/Universe.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d`; `level_unique'`, which nothing used, deleted [15] |
 | `MLTT/LogicalRelation/Definition/Ne.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` [16] |
 | `MLTT/LogicalRelation/Definition/Poly.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` [17] |
 | `MLTT/LogicalRelation/Definition/Pi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` at `9ca549d` [18] |
 | `MLTT/LogicalRelation/Definition/Nat.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d` [19] |
 | `MLTT/LogicalRelation/Definition/Empty.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d` [20] |
-| `MLTT/LogicalRelation/Definition/Def.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`, without the Σ and identity cases |
-| `MLTT/LogicalRelation/Definition/Helper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`, without the Σ and identity parts |
+| `MLTT/LogicalRelation/Definition/Def.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d`, without the Σ and identity cases; `LRbuild0`, `rec1`, `LogRel1`, `LRPi_`, `redTmRecFwd` and `redTmRecBwd`, which nothing used, deleted |
+| `MLTT/LogicalRelation/Definition/Helper.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Helper.v` at `9ca549d`, without the Σ and identity parts; `eta`, `beta_pack` and `beta_ad`, which nothing used, deleted |
 | `MLTT/LogicalRelation.v` | adapted | LogRel-Coq `theories/LogicalRelation.v` at `9ca549d`, without `Sig` and `Id` |
 | `MLTT/LogicalRelation/Examples.v` | written | The logical relation of LogRel-Coq, as adapted here |
-| `MLTT/LogicalRelation/Induction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d` [21] |
-| `MLTT/LogicalRelation/Inversion.v` | adapted | The same file, its inversion principles, without the Σ and identity cases |
-| `MLTT/LogicalRelation/Escape.v` | adapted | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Induction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Induction.v` at `9ca549d`; `LR_rec`, which nothing used, deleted [21] |
+| `MLTT/LogicalRelation/Inversion.v` | adapted | The same file, its inversion principles, without the Σ and identity cases; `invLRU` and `invLRne`, which nothing used, deleted |
+| `MLTT/LogicalRelation/Escape.v` | adapted | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, without the Σ and identity cases; `escapeConv`, which nothing used, deleted |
 | `MLTT/LogicalRelation/Irrelevance.v` | adapted | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, without the Σ and identity cases |
 | `MLTT/LogicalRelation/Symmetry.v` | adapted | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d`, without the Σ and identity cases |
 | `MLTT/LogicalRelation/TransitivityLemmas.v` | adapted | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [22] |
 | `MLTT/LogicalRelation/Transitivity.v` | adapted | The same file, from there to `transLR`, without the Σ and identity cases |
-| `MLTT/LogicalRelation/TransitivityConsequences.v` | ported | The same file, from `perLRTy` to the end |
+| `MLTT/LogicalRelation/TransitivityConsequences.v` | adapted | The same file, from `perLRTy` to the end; `kripkeLRurefl`, which nothing used, deleted |
 | `MLTT/LogicalRelation/Weakening.v` | adapted | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d`, without the Σ and identity cases |
-| `MLTT/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, without the Σ and identity cases |
-| `MLTT/LogicalRelation/InstKripke.v` | ported | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d` |
-| `MLTT/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [23] |
-| `MLTT/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, without the Σ and identity cases |
+| `MLTT/LogicalRelation/Neutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, without the Σ and identity cases; `neuTerm`, which nothing used, deleted |
+| `MLTT/LogicalRelation/InstKripke.v` | adapted | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`; `instKripkeTm` and `instKripkeFamConvTm`, which nothing used, deleted |
+| `MLTT/LogicalRelation/Reduction.v` | adapted | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d`; `redwfSubst`, `redSubstTmEq'` and `redwfSubstTmEq`, which nothing used, deleted [23] |
+| `MLTT/LogicalRelation/NormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`, without the Σ and identity cases; `normRedNe0`, which nothing used, deleted |
 | `MLTT/LogicalRelation/Properties.v` | adapted | LogRel-Coq `theories/LogicalRelation/Properties.v` at `9ca549d`, listing the split files |
 | `MLTT/LogicalRelation/Introductions/Universe.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Introductions/Poly.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` |
-| `MLTT/LogicalRelation/Introductions/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` |
-| `MLTT/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d` [24] |
-| `MLTT/LogicalRelation/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Pi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d`; `LRPiPoly`, which nothing used, deleted |
+| `MLTT/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`; `codSubst`, which nothing used, deleted [24] |
+| `MLTT/LogicalRelation/Introductions/SimpleArr.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d`; `polyRedArrExt`, which nothing used, deleted |
 | `MLTT/LogicalRelation/Introductions/Nat.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`; since 2026-11-04 without `liftSubst_singleSubst_eq`, `liftSubst_scons_eq` at `ids`, with which this file and `Validity/Introductions/Nat.v` rewrite |
 | `MLTT/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` |
 | `MLTT/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |
 | `MLTT/Validity/Induction.v` | adapted | The same file, from its section `Inductions` to the end |
 | `MLTT/Validity/Irrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` |
-| `MLTT/Validity/IrrelevancePER.v` | adapted | The same file, from `perValid` to the end |
-| `MLTT/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
-| `MLTT/Validity/Escape.v` | adapted | The same file, from `soundCtxId` to the end |
+| `MLTT/Validity/IrrelevancePER.v` | adapted | The same file, from `perValid` to the end; `irrValidTyRfl` and `irrelevanceLift`, which nothing used, deleted |
+| `MLTT/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne`; `wellformedSubstEq`, which nothing used, deleted |
+| `MLTT/Validity/Escape.v` | adapted | The same file, from `soundCtxId` to the end; `escapeValid` and `escapeValidTy`, which nothing used, deleted |
 | `MLTT/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
-| `MLTT/Validity/ValidityTacticsMore.v` | ported | The same file, from its module `Examples` to the end [25] |
+| `MLTT/Validity/ValidityTacticsMore.v` | adapted | The same file, from its module `Examples` to the end; its lemmas stated as `Example`s, since examples are what they are [25] |
 | `MLTT/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
-| `MLTT/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
+| `MLTT/Validity/Introductions/Var.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`; `var1Valid`, which nothing used, deleted |
 | `MLTT/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` |
 | `MLTT/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
 | `MLTT/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
@@ -113,15 +113,15 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [30] |
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [31] |
 | `MLTT/TypingProperties/SubstConsequences.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d` [32] |
-| `MLTT/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
+| `MLTT/TypingProperties/Stability.v` | adapted | The same file, its sections `Stability` and `ElimSuccHyp`; `_convCtxSym`, which nothing used, deleted |
 | `MLTT/TypingProperties/Boundary.v` | adapted | The same file, its section `Boundary` to `conv_ctx_refl_l`, without the Σ and identity cases |
-| `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv` |
+| `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv`; `conv_well_subst`, which nothing used, deleted |
 | `MLTT/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [33] |
-| `MLTT/TypingProperties/TypeInjectivity.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d` [34] |
+| `MLTT/TypingProperties/TypeInjectivity.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`; `conv_univ_r`, which nothing used, deleted [34] |
 | `MLTT/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`, without the cases of projections and J [35] |
 | `MLTT/TypingProperties/NormalisationInstance.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [36] |
 | `MLTT/TypingProperties/Normalisation.v` | adapted | The same file, the section `Normalisation` from `_tm_norm` [37] |
-| `MLTT/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d` [38] |
+| `MLTT/TypingProperties/WhClassification.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`; `nat_isNat`, `neutral_isNeutral` and `isType_ty`, which nothing used, deleted [38] |
 | `MLTT/TypingProperties/Consistency.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d` [39] |
 | `MLTT/TypingProperties/Canonicity.v` | written | The statement of `nat_canonicity` in the same file's section `Canonicity` [40] |
 | `MLTT/TypingProperties/NeutralConv.v` | adapted | LogRel-Coq `theories/TypingProperties/NeutralConvProperties.v` at `9ca549d` [41] |
@@ -139,7 +139,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Algorithmic/BundledConv.v` | adapted | The same file, its section `BundledConv`, without the Σ and identity cases |
 | `MLTT/Algorithmic/ConvSoundness.v` | adapted | The same file, its section `ConvSoundness` and `bn_conv_sound`; `algo_conv_sound_tm` written here |
 | `MLTT/Algorithmic/BundledTyping.v` | adapted | The same file, its section `BundledTyping`, without the Σ and identity cases |
-| `MLTT/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end |
+| `MLTT/Algorithmic/TypingSoundness.v` | adapted | The same file, from `BundledTypingInduction` to the end; `bn_alg_typing_sound`, which nothing used, deleted |
 | `MLTT/Algorithmic/Soundness.v` | written | The soundness theorems of the same file [47] |
 | `MLTT/Algorithmic/ConvWeakening.v` | adapted | LogRel-Coq `theories/Algorithmic/TypedConvProperties.v` at `9ca549d` [48] |
 | `MLTT/Algorithmic/ConvProperties.v` | adapted | The same file, its sections `AlgoConvWh` [49] |

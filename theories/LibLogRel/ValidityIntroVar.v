@@ -168,10 +168,4 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
     Unshelve. 3: now eapply lrefl, convValidTy. now eapply lrefl.
   Qed.
 
-  Lemma var1Valid {Γ l A B} (VΓ : [||-v (Γ,, A) ,, B]) (VA : [_ ||-v<l> A⟨↑⟩⟨↑⟩ | VΓ]) :
-    [(Γ,, A) ,, B ||-v<l> Rel 1 : _ | VΓ | VA ].
-  Proof.
-    eapply varnValid; do 2 constructor.
-  Qed.
-
 End ValidityVar.

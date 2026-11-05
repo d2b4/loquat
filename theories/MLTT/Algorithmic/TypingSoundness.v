@@ -112,23 +112,6 @@ End TypingSoundness.
 Definition algo_typing_sound `{!TypingSubst de} `{!TypeConstructorsInj de} :=
   algo_typing_sound_generic (ta := al) algo_conv_sound_ty.
 
-Theorem bn_alg_typing_sound
-  `{!TypingSubst de}
-  `{!TypeConstructorsInj de} :
-
-  BundledTypingInductionConcl
-    (fun Γ A => [Γ |-[de] A])
-    (fun Γ A t => [Γ |-[de] t : A])
-    (fun Γ A t => [Γ |-[de] t : A])
-    (fun Γ A t => [Γ |-[de] t : A]).
-Proof.
-  red.
-  prod_splitter.
-  all: intros * [].
-  all: match goal with H : context [al] |- _ => eapply (algo_typing_sound_generic (ta := al)) in H end ;
-    auto using algo_conv_sound_ty.
-Qed.
-
 Lemma bn_typing_sound
   `{!TypingSubst de}
   `{!TypeConstructorsInj de}

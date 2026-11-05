@@ -64,16 +64,6 @@ Section Stability.
     all: eassumption.
   Qed.
 
-  Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof.
-    induction 3.
-    all: constructor; inversion H; inversion H0; subst; refold.
-    1: now eauto.
-    eapply _stability ; tea.
-    1: now symmetry.
-    now eauto.
-  Qed.
-
 End Stability.
 
 Section ElimSuccHyp.
