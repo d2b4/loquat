@@ -1268,6 +1268,14 @@ Print Assumptions Loquat.CartesianUniverses.EvalStage.eval_nat.
 Print Assumptions Loquat.CartesianUniverses.EvalSimilar.eval_sim.
 Print Assumptions Loquat.CartesianUniverses.EvalSimilar.readback_sim.
 
+From Loquat.CartesianUniverses Require NbeFundamental NbeCompleteness.
+
+Print Assumptions Loquat.CartesianUniverses.NbeFundamental.cfundamental.
+Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_norm_ty.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

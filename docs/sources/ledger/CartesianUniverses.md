@@ -342,7 +342,15 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanCodeGlue.v` | written | C4's `NbeKanCodePi.v` and `NbeSemCodesGlue.v`; C3 has no universes |
 | `CartesianUniverses/NbeValidForm.v` | written | C3's `NbeValidForm.v`, with the universes' case; Π, Σ and path types named `_parts` beside `NbeKanValidEquiv.v`'s |
 | `CartesianUniverses/NbeValidDeep.v` | written | C3's `NbeValidDeep.v`, with the cases of the universes and the decodings |
-| `CartesianUniverses/NbeFundMotive.v` | written | C3's `NbeFundMotive.v`, with `ckanv_of_ckv` new |
+| `CartesianUniverses/NbeFundMotive.v` | written | C3's `NbeFundMotive.v`, with `ckanv_of_ckv` and `ccode_coh` new |
+| `CartesianUniverses/NbeFundTyEq.v` | written | C3's `NbeFundTyEq.v`, the congruences and a Glue type on its cofibration, with C4's `ckanv_pi`, `ckanv_sigma` and `ckanv_glue` |
+| `CartesianUniverses/NbeFundGlue.v` | written | C3's `NbeFundGlue.v`, the rules of Glue types |
+| `CartesianUniverses/NbeFundS1.v` | written | C3's `NbeFundS1.v`, the rules of the circle |
+| `CartesianUniverses/NbeFundCodes.v` | written | The rules of the codes, which C3 lacks, from the semantic rules of `NbeSemCodes.v` and its siblings |
+| `CartesianUniverses/NbeFundLift.v` | written | The equations of the lift of a code, which C3 lacks, from `NbeSemLiftCon.v`, `NbeSemLiftCodes.v` and `NbeSemCodesGlue.v` |
+| `CartesianUniverses/NbeFundEl.v` | written | The equalities of a decoding of a code with its type, which C3 lacks, from `NbeKanLineEl.v`'s `ckan_line_el` |
+| `CartesianUniverses/NbeFundamental.v` | written | C3's `NbeFundamental.v`, `cfundamental`, with the rules of the universes and the codes |
+| `CartesianUniverses/NbeCompleteness.v` | written | C3's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |
