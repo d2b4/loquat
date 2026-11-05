@@ -102,8 +102,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/IrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIrrelevancePER.v`, which this file re-exports, restating `transValidTm` and declaring the library's five instances, `perValid` transparent so that `iperValidTy`'s type matches the library's |
 | `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityProperties.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end; since 2026-11-04 its lemmas are in `LibLogRel/ValidityEscape.v`, which this file re-exports, restating `wkValidTm`, `escapeValidTm` and `substSTm` |
-| `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
-| `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d` [42] |
+| `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples`; since 2026-11-04 its tactic and definitions are in `LibLogRel/ValidityTactics.v`, which this file re-exports, declaring the library's three instances of packed validity |
 | `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` |
@@ -222,7 +221,6 @@ Notes, continuing the Follows cell of the row marked with their number:
 39. `MLTTSigmaId/LogicalRelation/NormalRed.v`: importing `TransitivityConsequences` for the PER instance it uses, until 2026-11-04, when the library's file took that instance locally
 40. `MLTTSigmaId/LogicalRelation/Introductions/Application.v`: its Smpl hook replaced by a redefinition of the refolding step
 41. `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`: from `pairFstRed` to the end, in a section that imports `SigRedTmEq`
-42. `MLTTSigmaId/Validity/ValidityTacticsMore.v`: from its module `Examples` to the end; since 2026-10-20 its module `HoistLetIn` is `LibLogRel/HoistLetIn.v`
 43. `MLTTSigmaId/Validity/Introductions/Eta.v`: from `redtm_app_helper` to the end, with the section's context restated
 44. `MLTTSigmaId/Validity/Introductions/IdElim.v`: from `IdElimValid` to the end, with the section's context restated
 45. `MLTTSigmaId/TypingProperties/NormalisationDefinition.v`: the record `normalising`; deep normalisation is in `DeepNormDefinition.v`; the record `normalising` is in `LibLogRel/NormalisationDefinition.v` since 2026-10-19 and named here by an abbreviation
