@@ -80,23 +80,22 @@ Qed.
 (** * Two decodings *)
 
 (** A line between two decodings is Kan, given each side's Kan
-    predicate with itself at every later stage, and the Kan predicate
+    predicate with itself at every later stage where the other's code
+    line reads a neutral code, and the Kan predicate
     at the abstraction of either decoding, against the other, where
     its code line reads a code. *)
 Theorem ckan_at_el_el l c c' rho rho' delta : cereg rho -> cereg rho' ->
-  (forall sigma, ckan_at l (TEl c) (TEl c) (cenv_shift sigma rho) (cenv_shift sigma rho) (dcomp sigma delta)) ->
-  (forall sigma, ckan_at l (TEl c') (TEl c') (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
+  (forall sigma e, ccne (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l (TEl c) (TEl c) (cenv_shift sigma rho) (cenv_shift sigma rho) (dcomp sigma delta)) ->
+  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l (TEl c') (TEl c') (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
-     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-     decide [] (csubst (dcomp sigma delta) a) = false ->
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c'))
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c') (TEl c) rho' rho delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
-     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-     decide [] (csubst (dcomp sigma delta) a) = false ->
      ccode (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c))
        (el_env c' t b (cenv_shift sigma rho') (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho) dvar) ->
@@ -164,16 +163,16 @@ Qed.
 
 (** A line between a decoding and a right side at its head at the
     generic point, not a decoding, is Kan, given the right side's Kan
-    predicate with itself at every later stage, and the Kan predicate
+    predicate with itself at every later stage where the code line
+    reads a neutral code, and the Kan predicate
     at the abstraction of the decoding where its code line reads a
     code. *)
 Theorem ckan_at_el_head l c A' rho rho' delta : cereg rho -> cereg rho' ->
   (forall t', A' <> TEl t') -> lhead A' (cenv_shift dshift rho') (dscons (dvar 0) (dcomp dshift delta)) ->
-  (forall sigma, ckan_at l A' A' (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
+  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l A' A' (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
-     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-     decide [] (csubst (dcomp sigma delta) a) = false ->
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A')
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar) ->

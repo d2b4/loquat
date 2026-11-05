@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8h1c)
+  ([c4-norm.md](../plans/c4-norm.md)). The consumers of `ukel` give the
+  Kan predicate at a decoding against every right side, and
+  `NbeKanElLeft.v`'s `ckan_at_el_l` asks for that the right side's own
+  predicate at every stage, which an arbitrary right side does not
+  have. Options: (a) the switch of `urel` first, with the consumers'
+  proofs after it; (b) first weaken what `ckan_at_el_l` asks: at a
+  stage where the code line reads a code, the predicate at the
+  abstraction, against every right side as `ucl` gives it, already
+  relates the right side's composition to itself, its tube and its
+  base, so the right side's own predicate is asked only where the code
+  line reads a neutral code; then that predicate there through
+  `teq_ne`'s relation stage by stage; then the switch. Chosen (b): each
+  part leaves `make verify` green, and the first two test, before the
+  switch builds on them, the plan's claim that the consumers can be
+  given from the clause. Reversing costs restating the four
+  `NbeKanEl*.v` statements that (n3d8h1c1) weakened, which nothing
+  outside them reads yet; it stops being cheap once `ckan_at_el` is
+  proved from them in (n3d8h1c3). Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the order of C4's Norm parts (n3d8h1c) and (n3d8h1d2)
   ([c4-norm.md](../plans/c4-norm.md)). Options: (a) the plan's order,
   switching `urel` from `ukan` to `ukel` first and then proving that

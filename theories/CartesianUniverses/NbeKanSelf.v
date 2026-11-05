@@ -6,10 +6,13 @@
     ([ckan_prem_sym], [ckan_prem_trans]), so they give the right side's
     premises with itself ([ckan_prem_rr]); the right side's Kan
     predicate with itself then relates its composition, at the left
-    side, to itself, to its tube and to its base, and so to the left
-    side's base along a trivial direction and to its tube on the
-    cofibration ([rr_kan], [rr_base], [rr_tube]), as NbeKanElLeft.v
-    asks at the base and tube stages of a composition at a decoding.
+    side, to itself, to its tube and to its base ([ckan_rr], [rr_kan]),
+    and these relations relate it to the left side's base along a
+    trivial direction and to its tube on the cofibration ([rr_base],
+    [rr_tube]), as NbeKanElLeft.v asks at the base and tube stages of
+    a composition at a decoding; part (n3d8h1c1) has those take the
+    relations, which NbeKanEl.v also gives from the Kan predicate at
+    the abstraction of a code's decoding.
     The Kan predicate itself is symmetric ([ckan_at_sym]), which gives
     NbeKanElRight.v's case.
 
@@ -126,26 +129,36 @@ Qed.
 
 (** * The right side's Kan predicate with itself *)
 
+(** [ckan_rr A A' ρ ρ' δ ...]: the right side's composition is related,
+    at the left side, to itself, to its tube at the target on the
+    cofibration, and to its base along a trivial direction. *)
+Definition ckan_rr (A A' : ty) (rho rho' : cenv) (delta : stage) (r r1 r' r1' : dim) (a a' : cof)
+  (t' b' : tm) : Prop :=
+  cper A rho (dscons (dsubst delta r') delta) (ceval (com A' r1 r1' a' t' b') rho' delta)
+    (ceval (com A' r1 r1' a' t' b') rho' delta) /\
+  (Semantics.sat delta a -> cper A rho (dscons (dsubst delta r') delta)
+     (ceval (com A' r1 r1' a' t' b') rho' delta) (ceval t' rho' (dscons (dsubst delta r') delta))) /\
+  (dsubst delta r = dsubst delta r' -> cper A rho (dscons (dsubst delta r') delta)
+     (ceval (com A' r1 r1' a' t' b') rho' delta) (ceval b' rho' delta)).
+
 Section RR.
 
 Variables (l : nat) (A A' : ty) (rho rho' : cenv) (delta : stage) (r r1 r' r1' : dim)
   (a a' : cof) (t t' b b' : tm).
 Hypotheses (G : cereg rho) (G' : cereg rho')
-  (P : ckan_prem l A A' rho rho' delta r r1 r' r1' a a' t t' b b')
-  (KR : ckan_at l A' A' rho' rho' delta).
+  (P : ckan_prem l A A' rho rho' delta r r1 r' r1' a a' t t' b b').
 
 Let D := dscons (dsubst delta r') delta.
 Let R := ceval (com A' r1 r1' a' t' b') rho' delta.
 
 (** The right side's composition, related to itself and to its tube
     and base by its Kan predicate with itself, at the left side. *)
-Lemma rr_kan : cper A rho D R R /\ (Semantics.sat delta a -> cper A rho D R (ceval t' rho' D)) /\
-  (dsubst delta r = dsubst delta r' -> cper A rho D R (ceval b' rho' delta)).
+Lemma rr_kan : ckan_at l A' A' rho' rho' delta -> ckan_rr A A' rho rho' delta r r1 r' r1' a a' t' b'.
 Proof.
-  pose proof P as (Er & Er' & Ea & _).
+  intros KR; pose proof P as (Er & Er' & Ea & _).
   destruct (ckan_prem_rr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P) as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
   destruct (KR _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (K1 & K2 & K3).
-  unfold D; rewrite Er'.
+  unfold ckan_rr; rewrite Er'.
   pose proof (fun u v => cper_teq _ _ _ _ _ _ _ u v G G'
     (ckan_prem_line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (dsubst delta r1') G G' P)) as M.
   split; [apply M, K1 | split].
@@ -157,18 +170,20 @@ Qed.
 
 (** Along a trivial direction, the base is related to the right
     side's composition. *)
-Lemma rr_base : dsubst delta r = dsubst delta r' -> cper A rho D (ceval b rho delta) R.
+Lemma rr_base : ckan_rr A A' rho rho' delta r r1 r' r1' a a' t' b' ->
+  dsubst delta r = dsubst delta r' -> cper A rho D (ceval b rho delta) R.
 Proof.
-  intros Hr; pose proof P as (_ & _ & _ & _ & Hb & _).
+  intros RK Hr; pose proof P as (_ & _ & _ & _ & Hb & _).
   unfold D; rewrite <- Hr.
   refine (cper_trans _ _ _ _ _ _ G Hb (cper_sym _ _ _ _ _ G _)).
-  rewrite Hr; exact (proj2 (proj2 rr_kan) Hr).
+  rewrite Hr; exact (proj2 (proj2 RK) Hr).
 Qed.
 
 (** On the cofibration, the tube at the target is. *)
-Lemma rr_tube : Semantics.sat delta a -> cper A rho D (ceval t rho D) R.
+Lemma rr_tube : ckan_rr A A' rho rho' delta r r1 r' r1' a a' t' b' ->
+  Semantics.sat delta a -> cper A rho D (ceval t rho D) R.
 Proof.
-  intros Ha; refine (cper_trans _ _ _ _ _ _ G _ (cper_sym _ _ _ _ _ G (proj1 (proj2 rr_kan) Ha))).
+  intros RK Ha; refine (cper_trans _ _ _ _ _ _ G _ (cper_sym _ _ _ _ _ G (proj1 (proj2 RK) Ha))).
   exact (ckan_prem_tube0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P Ha).
 Qed.
 

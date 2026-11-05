@@ -4,8 +4,8 @@
     (NbeKanElLeft.v's [ckan_at_el_l]) with the sides swapped, by the
     symmetry of the Kan predicate (NbeKanSelf.v's [ckan_at_sym]). Its
     hypotheses are those of the case on the left, at the swapped sides:
-    the left side's Kan predicate with itself at every later stage, the
-    Kan predicate at the abstractions where the code line reads a code,
+    the left side's Kan predicate with itself at every later stage
+    where the code line reads a neutral code, the Kan predicate at the abstractions where the code line reads a code,
     and the stages where it reads a neutral code.
 
     Source: Written here, with C4's [ckan_at_sym], after C3's
@@ -27,11 +27,10 @@ Import ListNotations.
 (** A line with a decoding of a code on the right is Kan, given the
     hypotheses of the case on the left at the swapped sides. *)
 Corollary ckan_at_el_r l A c rho rho' delta : cereg rho -> cereg rho' ->
-  (forall sigma, ckan_at l A A (cenv_shift sigma rho) (cenv_shift sigma rho) (dcomp sigma delta)) ->
+  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l A A (cenv_shift sigma rho) (cenv_shift sigma rho) (dcomp sigma delta)) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A rho' rho delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
-     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-     decide [] (csubst (dcomp sigma delta) a) = false ->
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A)
        (el_env c t b (cenv_shift sigma rho') (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho) dvar) ->

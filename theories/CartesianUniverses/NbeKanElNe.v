@@ -38,11 +38,10 @@ Import ListNotations.
     code, and, where it reads a neutral code, the right code line's
     reading of a neutral code with the same [unlift]. *)
 Theorem ckan_at_el_ne l c c' rho rho' delta : cereg rho -> cereg rho' ->
-  (forall sigma, ckan_at l (TEl c') (TEl c') (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
+  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l (TEl c') (TEl c') (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
-     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-     decide [] (csubst (dcomp sigma delta) a) = false ->
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c'))
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar) ->
@@ -85,7 +84,7 @@ Proof.
         | exact (proj1 (rrel_req _ _ (Rt m _ _ (seq_sym _ _ (dcomp_id_l _)))))]. }
   exists (ceval R (cenv_shift sigma rho') d); split.
   - apply el_move; [exact G | exact G' | apply creg_eval, Gs' |].
-    exact (proj1 (rr_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS (KR sigma))).
+    exact (proj1 (rr_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS (KR sigma e He))).
   - right; exists N; split.
     + destruct LR as (R1 & D1); exists (TEl c), (cenv_shift sigma rho), (dscons y d), R1.
       split; [exact Gs | split; [exact D1 | exact HL]].
