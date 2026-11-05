@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c5), the Kan
+  predicate at every valid line ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part, or two: (n3d8g7c5a) the lines with no components,
+  the circle and the universes, the latter given the predicate at the
+  decodings of every tube related at the universe at every environment
+  and stage (`cuniv_all`), and a right side read at its head under the
+  hypotheses (C3's `ckan_line_head_r`); (n3d8g7c5b) the rest, the
+  decodings and the induction on the level and the size of the line.
+  Chosen two. Why: the cases of (n3d8g7c5a) need nothing the induction
+  gives but `cuniv_all`, which names what the induction on the level
+  must give at a universe, the open question from (n3d8g7c4b2); the
+  rest waits on how the decodings' predicate is reached. Reversing
+  costs only the order of the parts. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4b3b), two `com_u`
