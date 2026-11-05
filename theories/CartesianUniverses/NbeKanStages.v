@@ -9,7 +9,8 @@
     equivalent environments ([ucl_rcof]), so no induction across the
     stages is needed, as the decision of 2026-11-05 on how gluing at a
     universe gets the clause expected; [ukel_stages] has the premises
-    of NbePer.v's [ukan_stages].
+    of the clause's former condition in NbePer.v's [urel], which part
+    (n3d8h1c3) dropped.
 
     Source: Written here, from C4's NbeCofReadings.v's [ucl_cof]; C3
     (CartesianCircle) has no universes.

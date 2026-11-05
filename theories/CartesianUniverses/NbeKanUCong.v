@@ -231,13 +231,13 @@ End Glue.
     NbePer.v) and the fundamental lemma is to give. *)
 Definition cuhyps_kan (j : nat) (rho rho' : cenv) (delta : stage) : Prop :=
   forall r r1 r' r1' a a' t t' b b', cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
-  ukan (teq j) (ceval (com_u r r' a t b) rho delta) /\ ukan (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta).
+  ukel (teq j) (ceval (com_u r r' a t b) rho delta) /\ ukel (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta).
 
 (** Two [com_u] codes whose hypotheses form the bundle, and that are
     Kan, are related at the universe. *)
 Theorem urel_com_u j r r1 r' r1' a a' t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
   cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
-  ukan (teq j) (ceval (com_u r r' a t b) rho delta) -> ukan (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta) ->
+  ukel (teq j) (ceval (com_u r r' a t b) rho delta) -> ukel (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta) ->
   urel j (teq j) (ceval (com_u r r' a t b) rho delta) (ceval (com_u r1 r1' a' t' b') rho' delta).
 Proof.
   intros G G' H K K'.

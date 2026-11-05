@@ -91,12 +91,12 @@ Section Con.
 
   Lemma urel_ccon u t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
     (forall rho delta, readback_code 1 j A rho delta = Some u) ->
-    ccon t A -> ccon t' A -> ukan (teq j) (ceval t rho delta) -> ukan (teq j) (ceval t' rho' delta') ->
+    ccon t A -> ccon t' A -> ukel (teq j) (ceval t rho delta) -> ukel (teq j) (ceval t' rho' delta') ->
     urel j (teq j) (ceval t rho delta) (ceval t' rho' delta').
   Proof.
     intros G G' Hu H H' K K'; split; [exact (univ_ccon _ _ _ _ _ _ G G' H H') |].
     split; [exact (urb_ccon _ _ _ _ _ _ _ Hu H H') |].
-    split; [| split; [| intros _; split; assumption]]; apply unat_ccon; assumption.
+    split; [| split; [| split; assumption]]; apply unat_ccon; assumption.
   Qed.
 
   (** A code whose decoding is [A], closed under substitution, has the

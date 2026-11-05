@@ -7,7 +7,7 @@
     to itself by [T_com] (NbeSemCom.v), is related to its right side.
     As for [E_com_refl] and [E_com_tube], the equations take the
     premises of the composition's typing, with the line's validity at
-    every substitution of dimensions ([ckv]), and the two hypotheses of
+    every substitution of dimensions ([ckv]), and the hypothesis of
     [ckan_line_ckv] (NbeKanLineAll.v), which the fundamental lemma,
     part (n3d8h), discharges.
 
@@ -35,7 +35,7 @@ Import ListNotations.
 
 (** A composition is equal to a term that it evaluates as, with less
     fuel, under every substitution. *)
-Lemma csem_com_unfold phi Gamma A r r' a t b u : (forall j, ukan_stages (teq j)) ->
+Lemma csem_com_unfold phi Gamma A r r' a t b u :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
@@ -45,14 +45,14 @@ Lemma csem_com_unfold phi Gamma A r r' a t b u : (forall j, ukan_stages (teq j))
      ccof (ceval (tm_subst tau (com A r r' a t b)) rho delta) (ceval (tm_subst tau u) rho delta)) ->
   csem_tm_eq phi Gamma (com A r r' a t b) u (ty_dsubst1 r' A).
 Proof.
-  intros HS HC K Ht Hb Htb U; destruct (csem_com _ _ _ r r' _ _ _ HS HC K Ht Hb Htb) as (W & H).
+  intros HC K Ht Hb Htb U; destruct (csem_com _ _ _ r r' _ _ _ HC K Ht Hb Htb) as (W & H).
   split; [exact W |]; intros delta tau rho tau' rho' Hs G G' E.
   exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G') (U _ _ _ G') (H _ _ _ _ _ Hs G G' E)).
 Qed.
 
 (** * The equations *)
 
-Theorem csem_com_pi phi Gamma A B r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com_pi phi Gamma A B r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) (TPi A B) (TPi A B) ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t (TPi A B) ->
@@ -60,12 +60,12 @@ Theorem csem_com_pi phi Gamma A B r r' a t b : (forall j, ukan_stages (teq j)) -
   csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r (TPi A B)) ->
   csem_tm_eq phi Gamma (com (TPi A B) r r' a t b) (com_pi A B r r' a t b) (ty_dsubst1 r' (TPi A B)).
 Proof.
-  intros HS HC K Ht Hb Htb; apply csem_com_unfold; [exact HS | exact HC | exact K | exact Ht | exact Hb
+  intros HC K Ht Hb Htb; apply csem_com_unfold; [exact HC | exact K | exact Ht | exact Hb
     | exact Htb |].
   intros tau rho delta G; rewrite tm_subst_com_pi; exact (ccof_com_pi _ _ _ _ _ _ _ _ _ G).
 Qed.
 
-Theorem csem_com_sigma phi Gamma A B r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com_sigma phi Gamma A B r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) (TSigma A B) (TSigma A B) ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t (TSigma A B) ->
@@ -74,12 +74,12 @@ Theorem csem_com_sigma phi Gamma A B r r' a t b : (forall j, ukan_stages (teq j)
   csem_tm_eq phi Gamma (com (TSigma A B) r r' a t b) (com_sigma A B r r' a t b)
     (ty_dsubst1 r' (TSigma A B)).
 Proof.
-  intros HS HC K Ht Hb Htb; apply csem_com_unfold; [exact HS | exact HC | exact K | exact Ht | exact Hb
+  intros HC K Ht Hb Htb; apply csem_com_unfold; [exact HC | exact K | exact Ht | exact Hb
     | exact Htb |].
   intros tau rho delta G; rewrite tm_subst_com_sigma; exact (ccof_com_sigma _ _ _ _ _ _ _ _ _ G).
 Qed.
 
-Theorem csem_com_path phi Gamma A a0 a1 r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com_path phi Gamma A a0 a1 r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) (TPath A a0 a1) (TPath A a0 a1) ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t (TPath A a0 a1) ->
@@ -88,7 +88,7 @@ Theorem csem_com_path phi Gamma A a0 a1 r r' a t b : (forall j, ukan_stages (teq
   csem_tm_eq phi Gamma (com (TPath A a0 a1) r r' a t b) (com_path A a0 a1 r r' a t b)
     (ty_dsubst1 r' (TPath A a0 a1)).
 Proof.
-  intros HS HC K Ht Hb Htb; apply csem_com_unfold; [exact HS | exact HC | exact K | exact Ht | exact Hb
+  intros HC K Ht Hb Htb; apply csem_com_unfold; [exact HC | exact K | exact Ht | exact Hb
     | exact Htb |].
   intros tau rho delta G; rewrite tm_subst_com_path; exact (ccof_com_path _ _ _ _ _ _ _ _ _ _ G).
 Qed.

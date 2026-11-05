@@ -114,12 +114,11 @@ Definition ckanv (phi : list cof) (Gamma : list ty) (A A' : ty) : Prop :=
   forall zeta l, ckan_line (map (csubst zeta) phi) (dctx zeta Gamma) l (ty_dsubst zeta A) (ty_dsubst zeta A').
 
 (** A valid pair is Kan at every substitution of dimensions and level,
-    where the Kan clause glues along the stages and the clauses of the
-    [com_u] codes hold at every level. *)
-Lemma ckanv_ckv phi Gamma A A' : (forall j, ukan_stages (teq j)) ->
+    where the clauses of the [com_u] codes hold at every level. *)
+Lemma ckanv_ckv phi Gamma A A' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv phi Gamma A A' -> ckanv phi Gamma A A'.
-Proof. intros S C K zeta l; exact (ckan_line_ckv S C _ _ _ _ _ (ckv_dsubst _ _ _ _ _ K)). Qed.
+Proof. intros C K zeta l; exact (ckan_line_ckv C _ _ _ _ _ (ckv_dsubst _ _ _ _ _ K)). Qed.
 
 Lemma ckanv_sym phi Gamma A A' : csv phi Gamma A A' -> ckanv phi Gamma A A' -> ckanv phi Gamma A' A.
 Proof. intros H K zeta l; exact (ckan_line_sym _ _ _ _ _ (proj1 (H zeta)) (K zeta l)). Qed.

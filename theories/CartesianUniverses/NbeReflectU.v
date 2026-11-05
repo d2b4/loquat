@@ -12,10 +12,11 @@
     equivalent environments ([ucase_cof]) and reads back alike
     ([urb_cof]).
     Part (n3d8e2) adds the natural codes ([unat]) of reflected and
-    glued computations, from NbeUnatStages.v, and part (n3d8g7c5b2b2b)
-    their Kan clauses where the clause glues along the stages
-    ([ukan_stages], NbePer.v): each stage reads a neutral code or
-    agrees with a related computation, Kan there.
+    glued computations, from NbeUnatStages.v, and part (n3d8h1c3)
+    their Kan clauses at the decodings ([ukel], NbeKanClause.v), which
+    glue along the stages (NbeKanStages.v's [ukel_stages]): each stage
+    reads a neutral code or agrees with a related computation, which
+    has the clause.
 
     Source: Written here. C3 has no universes; the statements are
     C3's NbeGlue.v's at a closure and a relation (NbeReflect.v), and
@@ -26,13 +27,13 @@
     CartesianUniverses.NbePerLaws, CartesianUniverses.NbeCofLevels,
     CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeUnatStages,
     CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbePerTrans, CartesianUniverses.NbePerLevels, Stdlib.
+    CartesianUniverses.NbePerTrans, CartesianUniverses.NbePerLevels, CartesianUniverses.NbeKanStages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import NbePerLaws NbeCofLevels NbeShiftCodes NbeRenLaws
-  NbePerTrans NbePerLevels NbeCofReadings NbeUnatStages.
+  NbePerTrans NbePerLevels NbeCofReadings NbeUnatStages NbeKanStages.
 From Loquat.CartesianUniverses Require Export NbeS1Agree.
 
 (** * The cases of [univ_rel] *)
@@ -205,14 +206,14 @@ Proof.
     [intros xi sigma; apply (P xi sigma) .. | | |].
   3:{ (* Each side reads at each stage a neutral code, or agrees with its
          shift there, which is Kan where the clause glues. *)
-      intros S; split; apply S; first [exact Rc | exact Rc' | intros sigma];
+      split; apply ukel_stages; first [exact Rc | exact Rc' | intros sigma];
         destruct (H sigma) as [(e & _ & Ne & Ne') | (R' & D & HR')];
         first [left; exists e; first [exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) Ne)
                                      | exact (cneu_univ _ _ _ _ _ _ (proj1 Rc') Ne')] | right].
       - exists (comp_shift sigma c); split; [apply creg_shift, Rc | split; [| exact (rcof_shift_id _ _ Rc)]].
-        exact (proj1 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))) S)).
+        exact (proj1 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))))).
       - exists (comp_shift sigma c'); split; [apply creg_shift, Rc' | split; [| exact (rcof_shift_id _ _ Rc')]].
-        exact (proj2 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))) S)). }
+        exact (proj2 (proj2 (proj2 (proj2 (proj2 (teq_univ_urel _ _ _ _ _ _ _ _ D HR')))))). }
   - apply (N _ Rc); intros sigma; destruct (H sigma) as [(e & _ & Ne & _) | (R' & D & HR')];
       [left; exists e; exact Ne | right; split; [exact (teq_univ_urel _ _ _ _ _ _ _ _ D HR') | left; reflexivity]].
   - apply (N _ Rc'); intros sigma; destruct (H sigma) as [(e & _ & _ & Ne) | (R' & D & HR')];
@@ -242,11 +243,11 @@ Proof.
   2:{ (* [c] reads at each stage a neutral code, or agrees with a
          computation related to a shift of [d], which is Kan where the
          clause glues. *)
-      intros S; split; [apply S; [exact Rc |] | exact (proj2 (Kd S))]; intros sigma.
+      split; [apply ukel_stages; [exact Rc |] | exact (proj2 Kd)]; intros sigma.
       destruct (H sigma) as (x & R' & D & Hx & Ax).
       destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _ & _ & _ & Kx).
       destruct Ax as [(L1 & L2) | (e & N & _)];
-        [right; exists x; split; [exact (proj1 U1) | split; [exact (proj1 (Kx S)) | split; assumption]]
+        [right; exists x; split; [exact (proj1 U1) | split; [exact (proj1 Kx) | split; assumption]]
         | left; exists e; exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)]. }
   apply (unat_glue j c d Rc Rd Nd); intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
   destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _).

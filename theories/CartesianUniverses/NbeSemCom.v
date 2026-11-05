@@ -13,11 +13,11 @@
     and its conclusions, read at the instance of the line at the
     target, are the rules. The congruence and the equations take the
     left side's agreement of tube and base as a premise. The rules
-    other than the congruence take as premises the two hypotheses of
-    [ckan_line_ckv]: the Kan clause glues along the stages at every
-    level ([ukan_stages], NbePer.v), and the clauses of the [com_u]
-    codes hold at every level ([cuhyps_kan], NbeKanUCong.v), which the
-    fundamental lemma, part (n3d8h), discharges. Unlike C3's, a shift
+    other than the congruence take as a premise the hypothesis of
+    [ckan_line_ckv]: the clauses of the [com_u] codes hold at every
+    level ([cuhyps_kan], NbeKanUCong.v), which the fundamental lemma,
+    part (n3d8h), discharges; until part (n3d8h1c3) they also took the
+    Kan clause glued along the stages at every level. Unlike C3's, a shift
     of related substitutions asks the context valid and the hypotheses
     satisfied ([csem_shift], NbeSemDsubst.v).
 
@@ -167,7 +167,7 @@ Proof.
     (ckan_line_dvar _ _ _ _ _ (fun zeta => K zeta l)) Hr Hr' Ha Ha' Ht Hb Htb Hs G G' E)).
 Qed.
 
-Theorem csem_com phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com phi Gamma A r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
@@ -175,11 +175,11 @@ Theorem csem_com phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) ->
   csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A) ->
   csem_has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
 Proof.
-  intros HS HC K Ht Hb Htb; apply csem_com_cong; try assumption; try apply E_refl;
-    [exact (ckv_csv _ _ _ _ K) | exact (ckanv_ckv _ _ _ _ HS HC K) | ..]; apply E_hyp; left; reflexivity.
+  intros HC K Ht Hb Htb; apply csem_com_cong; try assumption; try apply E_refl;
+    [exact (ckv_csv _ _ _ _ K) | exact (ckanv_ckv _ _ _ _ HC K) | ..]; apply E_hyp; left; reflexivity.
 Qed.
 
-Theorem csem_com_refl phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com_refl phi Gamma A r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
@@ -188,16 +188,16 @@ Theorem csem_com_refl phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) -
   entails phi (ceq r r') ->
   csem_tm_eq phi Gamma (com A r r' a t b) b (ty_dsubst1 r' A).
 Proof.
-  intros HS HC K Ht Hb Htb Hr; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
+  intros HC K Ht Hb Htb Hr; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
   intros delta tau rho tau' rho' Hs G G' E; destruct (ckv_eq _ _ _ _ K) as (_ & l & HAl).
   assert (Ha : entails (a :: phi) a) by (apply E_hyp; left; reflexivity).
   refine (proj2 (proj2 (csem_com_at _ _ l _ _ r r r' r' a a _ _ _ _ _ _ _ _ _ HAl
-    (ckan_line_ckv HS HC _ _ _ l _ K) (E_refl _ _) (E_refl _ _)
+    (ckan_line_ckv HC _ _ _ l _ K) (E_refl _ _) (E_refl _ _)
     Ha Ha Ht Hb Htb Hs G G' E)) _).
   exact (InstanceLaws.sat_entails_eq _ _ _ _ Hs Hr).
 Qed.
 
-Theorem csem_com_tube phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) ->
+Theorem csem_com_tube phi Gamma A r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   ckv (cshift_ctx phi) (dshift_ctx Gamma) A A ->
   csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
@@ -206,11 +206,11 @@ Theorem csem_com_tube phi Gamma A r r' a t b : (forall j, ukan_stages (teq j)) -
   entails phi a ->
   csem_tm_eq phi Gamma (com A r r' a t b) (tm_dsubst1 r' t) (ty_dsubst1 r' A).
 Proof.
-  intros HS HC K Ht Hb Htb Ha; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
+  intros HC K Ht Hb Htb Ha; split; [exact (ckv_wf_dsubst1 _ _ _ _ r' K) |].
   intros delta tau rho tau' rho' Hs G G' E; destruct (ckv_eq _ _ _ _ K) as (_ & l & HAl).
   assert (Ha' : entails (a :: phi) a) by (apply E_hyp; left; reflexivity).
   refine (proj1 (proj2 (csem_com_at _ _ l _ _ r r r' r' a a _ _ _ _ _ _ _ _ _ HAl
-    (ckan_line_ckv HS HC _ _ _ l _ K) (E_refl _ _) (E_refl _ _)
+    (ckan_line_ckv HC _ _ _ l _ K) (E_refl _ _) (E_refl _ _)
     Ha' Ha' Ht Hb Htb Hs G G' E)) _).
   apply InstanceLaws.decide_csubst, decide_complete, (Instances.sat_entails _ _ _ Hs Ha).
 Qed.

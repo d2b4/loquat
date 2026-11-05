@@ -126,7 +126,7 @@ Proof.
   split; [exact (HU _ _ _ _ _ Hs G G' E) |].
   split; [apply (unat_ccon_lvl _ _ (ty_subst tau A)); [exact G | apply Ht |]
          | split; [apply (unat_ccon_lvl _ _ (ty_subst tau' A')); [exact G' | apply Ht' |]
-                  | intros _; split; [exact (Kt tau _ _ G) | exact (Kt' tau' _ _ G')]]];
+                  | split; [exact (Kt tau _ _ G) | exact (Kt' tau' _ _ G')]]];
     intros xi sigma.
   - apply (cteq_refl _ _ _ _ (ty_subst tau A') (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta));
       [apply cereg_ren, cereg_shift, G | apply cereg_ren, cereg_shift, G |].

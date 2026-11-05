@@ -1,9 +1,8 @@
 (** The Kan predicate of C4's completeness model at every line valid at
     every substitution of dimensions ([ckv], NbeKanValid.v), by
     induction on the size of the line (C4's Norm, part (n3d8g7c5b3c2),
-    docs/plans/c4-norm.md), where the Kan clause glues along the stages
-    at every level ([ukan_stages], NbePer.v) and the clauses of the
-    [com_u] codes hold ([cuhyps_kan], NbeKanUCong.v), which the
+    docs/plans/c4-norm.md), where the clauses of the [com_u] codes
+    hold ([cuhyps_kan], NbeKanUCong.v), which the
     fundamental lemma is to give. A decoding is Kan against every right
     side, and every line against a decoding, from the clause at its
     code (NbeKanLineEl.v); the universes, by the relation at a universe
@@ -98,13 +97,13 @@ Qed.
 
 (** * The predicate at every valid line *)
 
-Theorem ckan_line_ckv : (forall j, ukan_stages (teq j)) ->
+Theorem ckan_line_ckv :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   forall A phi Gamma l A', ckv phi Gamma A A' -> ckan_line phi Gamma l A A'.
 Proof.
-  intros S C A; induction A as [A IH] using ty_size_ind; intros phi Gamma l A' HA.
+  intros C A; induction A as [A IH] using ty_size_ind; intros phi Gamma l A' HA.
   destruct A as [| A B | A B | A a0 a1 | a T f B | | j | t];
-    [| | | | | | | exact (ckan_line_ckv_el _ _ _ _ _ S HA)].
+    [| | | | | | | exact (ckan_line_ckv_el _ _ _ _ _ HA)].
   5: { (* Glue types *)
     pose proof HA as (_ & K); cbn [ckv] in K.
     assert (IT : forall zeta psi Delta X', ckv psi Delta (ty_dsubst zeta T) X' ->
@@ -124,12 +123,12 @@ Proof.
       + intros a'' T'' f'' B'' _ Eh'; rewrite Eh in Eh'; injection Eh' as <- <- <- <-.
         split; [apply (csem_ty_lvl_cumu _ _ lT) | apply (csem_ty_lvl_cumu _ _ lB)]; first [lia | assumption].
       + intros t' _ Eh'; rewrite Eh in Eh'; discriminate.
-    - exact (ckan_line_head_el _ _ _ _ _ _ S Eh (proj2 (proj2 (proj2 K)))). }
+    - exact (ckan_line_head_el _ _ _ _ _ _ Eh (proj2 (proj2 (proj2 K)))). }
   all: destruct HA as (HS & K); cbn [ckv] in K;
     destruct (ty_head_at phi A') as [| A1 B1 | A1 B1 | A1 a0' a1' | ? ? ? ? | | j' | t'] eqn:Eh;
     try contradiction; try (apply ckan_line_head_r; rewrite Eh).
   - apply ckan_line_bool.
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl K).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
   - (* Π types *)
     destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB.
     destruct (csem_ty_wf_l _ _ _ _ EB) as (_ & lB & HB).
@@ -139,7 +138,7 @@ Proof.
       try lia; try assumption.
     + apply IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, KA].
     + apply IH; [simpl; lia | exact KB].
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl (proj2 (proj2 K))).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 (proj2 K))).
   - (* Σ types *)
     destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB.
     destruct (csem_ty_wf_l _ _ _ _ EB) as (_ & lB & HB).
@@ -150,14 +149,14 @@ Proof.
     + apply IH; [simpl; lia | exact KA].
     + apply IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, KA].
     + apply IH; [simpl; lia | exact KB].
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl (proj2 (proj2 K))).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 (proj2 K))).
   - (* path types *)
     apply ckan_line_path, IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, K].
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl (proj2 K)).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 K)).
   - apply ckan_line_s1.
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl K).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
   - (* the universes *)
-    apply ckan_line_univ_csv; [| apply cuniv_all_stages, S | apply C].
+    apply ckan_line_univ_csv; [| apply cuniv_all_el | apply C].
     rewrite <- Eh; exact (csv_trans _ _ _ _ _ HS (csv_head _ _ _ (csv_wf_r _ _ _ _ HS))).
-  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' S eq_refl K).
+  - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
 Qed.

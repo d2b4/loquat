@@ -3,8 +3,8 @@
     NbeGlueReadings.v says, two such codes are related at the universe
     ([urel_cglue]) when their parts are related at the stages where the
     cofibrations hold, their Glue types are equal at every stage and
-    renaming, they read back alike, and they are Kan ([ukan],
-    hypotheses from part (n3d8g7c5b2b2b)); their codes persist and are
+    renaming, they read back alike, and they have the Kan clause at
+    the decodings ([ukel], hypotheses since part (n3d8h1c3)); their codes persist and are
     natural ([unat_cglue]).
 
     Source: Written here. C3 (CartesianCircle) has no universes; the
@@ -189,8 +189,8 @@ Hypothesis HA : forall xi sigma,
   cteq l A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
     A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta).
 Hypothesis HU : urb_rel l X X'.
-Hypothesis HK : ukan (teq l) X.
-Hypothesis HK' : ukan (teq l) X'.
+Hypothesis HK : ukel (teq l) X.
+Hypothesis HK' : ukel (teq l) X'.
 
 Theorem urel_cglue : urel l (teq l) X X'.
 Proof.
@@ -199,7 +199,7 @@ Proof.
   pose proof (fun xi sigma => cereg_ren xi _ (cereg_shift sigma _ G')) as Gs'.
   destruct (urel_per l (fun i Hi => proj1 (uels_laws l i Hi)) (fun i Hi => proj2 (uels_laws l i Hi)))
     as (Sy & Tr).
-  unfold urel; split; [| split; [exact HU | split; [| split; [| intros _; split; [exact HK | exact HK']]]]].
+  unfold urel; split; [| split; [exact HU | split; [| split; [| split; [exact HK | exact HK']]]]].
   - split; [exact CX | split; [exact CX' |]]; intros xi sigma.
     destruct (decide [] (csubst (dcomp sigma delta) c)) eqn:Ds.
     + pose proof (eq_trans (eq_sym (Dc sigma)) Ds) as Ds'.

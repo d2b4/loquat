@@ -5,20 +5,16 @@
     and environments ([creg], [cereg]), equal computations
     ([comp_eq]), similar computations ([csim]), a composition's tube
     at a stage ([ctube]), the Kan predicate over a family of derivations
-    ([eper], [ckan_rel]), computations with the same meaning
-    ([csame]), and the clause ([ukan]). The definitions are moved here
-    unchanged from NbePer.v, NbeRegular.v, NbeSimClo.v, NbeComStage.v,
-    NbeKanRel.v and NbeKanCode.v, whose lemmas about them stay there.
-    Part (n3d8g7c5b2b2a) adds cofinal readings to [csame], so that the
-    clause moves along computations each below the other ([ukan_cof]),
-    as the relation at a universe does, and states the move along
-    computations of the same meaning that its other laws, beside
-    [unat]'s, use ([ukan_csame]).
+    ([eper], [ckan_rel]), and the clause. The definitions are moved
+    here unchanged from NbePer.v, NbeRegular.v, NbeSimClo.v,
+    NbeComStage.v and NbeKanRel.v, whose lemmas about them stay there.
     Part (n3d8h1b) states the clause stage by stage, at the decodings
     of the codes a computation reads ([ukel], by the decision of
     2026-11-05 on how gluing at a universe gets the clause), at every
-    closure related to a code's by [clsame], so that its laws, proved
-    beside [ukan]'s, need nothing of [E]; it moves here the notions it
+    closure related to a code's by [clsame], so that its laws need
+    nothing of [E]; part (n3d8h1c3) deleted the clause it replaced,
+    about the lines whose generic point has a computation's meaning, and
+    that meaning ([ukan], [csame]). Part (n3d8h1b) moves here the notions it
     reads, unchanged: the codes a computation reads ([ccode],
     [ccode_env]) from NbePer.v, [ceenv] from NbeRegular.v, [ccof] and
     [cenv_cof] from NbeCofReadings.v, [cclo_sim] from NbeSimClo.v, and
@@ -138,26 +134,6 @@ Definition ckan_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> P
   (dsubst delta r = dsubst delta r' -> eper E A rho (dscons (dsubst delta r') delta)
      (ceval (com A r r' a t b) rho delta) (ceval b' rho' delta)).
 
-(** * The clause *)
-
-(** [csame c d]: [c] and [d] are related by the equivalence generated
-    by equal computations, similarity and cofinal readings, each below
-    the other at some fuel. *)
-Inductive csame : comp -> comp -> Prop :=
-| csame_eq c d : comp_eq c d -> csame c d
-| csame_sim c d : csim c d -> csame c d
-| csame_cof c d : cle c d -> cle d c -> csame c d
-| csame_sym c d : csame c d -> csame d c
-| csame_trans c d e : csame c d -> csame d e -> csame c e.
-
-(** [ukan E c]: every line [TEl t] under [ρ] at [δ] whose generic
-    point has the meaning of [c] renamed by [ξ] at the stage [s] is Kan
-    against every right side, over the derivations [E]. *)
-Definition ukan (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
-  forall xi s t rho delta, cereg rho ->
-  csame (ceval t (cenv_shift dshift rho) (dup delta)) (cren xi (comp_shift s c)) ->
-  forall A' rho', cereg rho' -> ckan_rel E (TEl t) A' rho rho' delta.
-
 (** * The clause at the decodings *)
 
 (** [clsame A ρ δ A' ρ' δ']: the closures are related by the
@@ -194,23 +170,6 @@ Definition ucl (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) 
     the Kan clause). *)
 Definition ukel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
   forall xi s, ucl E (cren xi (comp_shift s c)).
-
-(** * Laws of the clause *)
-
-(** The clause moves along computations whose renamings at every later
-    stage have the same meaning. *)
-Lemma ukan_csame E c d :
-  (forall xi s, csame (cren xi (comp_shift s c)) (cren xi (comp_shift s d))) -> ukan E c -> ukan E d.
-Proof.
-  intros Q K xi s t rho delta G H; apply (K xi s t rho delta G).
-  exact (csame_trans _ _ _ H (csame_sym _ _ (Q xi s))).
-Qed.
-
-Lemma ukan_cof E c d : cle c d -> cle d c -> ukan E c -> ukan E d.
-Proof.
-  intros L L'; apply ukan_csame; intros xi s.
-  apply csame_cof; apply cle_ren, cle_shift; assumption.
-Qed.
 
 (** * Examples *)
 

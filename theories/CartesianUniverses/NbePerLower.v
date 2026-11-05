@@ -2,7 +2,7 @@
     Norm, part (n3d8g7c5b3a), docs/plans/c4-norm.md): a derivation of
     [teq] at the level [l] is one at the level [j], with the same
     relation, when either of its closures is equal to itself at [j]
-    ([teq_lower]). The Kan clause of a code at [TU j] ([ukan],
+    ([teq_lower]). The Kan clause of a code at [TU j] ([ukel],
     NbeKanClause.v) gives the Kan predicate against right sides equal
     at [j], while a valid line asks it against right sides equal at
     the line's level (NbeKanLine.v's [ckan_line]); lowering moves the

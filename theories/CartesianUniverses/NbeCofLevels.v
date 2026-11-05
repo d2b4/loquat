@@ -98,7 +98,8 @@ Lemma urel_cof : ccofx (urel l (teq l)).
 Proof.
   intros c c' d d' (H & B & Nc & Nc' & K) Ec Ec' Rd Rd'; split; [exact (univ_rel_cof _ _ _ _ H Ec Ec' Rd Rd') |].
   split; [| split; [exact (unat_cof _ _ (proj1 H) Rd Ec Nc) | split; [exact (unat_cof _ _ (proj1 (proj2 H)) Rd' Ec' Nc') |]]].
-  2:{ intros S; split; [exact (ukan_cof _ _ _ (proj1 Ec) (proj2 Ec) (proj1 (K S))) | exact (ukan_cof _ _ _ (proj1 Ec') (proj2 Ec') (proj2 (K S)))]. }
+  2:{ split; [exact (ukel_cof _ _ _ (proj1 H) Rd (proj1 Ec) (proj2 Ec) (proj1 K))
+      | exact (ukel_cof _ _ _ (proj1 (proj2 H)) Rd' (proj1 Ec') (proj2 Ec') (proj2 K))]. }
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd) (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec))) Ht)
     | exact (urb_le _ _ _ _ (cmono_at xi sigma _ Rd') (cle_ren _ _ _ (cle_shift _ _ _ (proj1 Ec'))) Ht')].

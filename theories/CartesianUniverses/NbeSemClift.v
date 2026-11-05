@@ -144,13 +144,13 @@ Qed.
 (** Codes related at [TU l] have lifts related at [TU (S l)]. *)
 Theorem urel_clift l t rho delta t' rho' delta' : cereg rho -> cereg rho' ->
   urel l (teq l) (ceval t rho delta) (ceval t' rho' delta') ->
-  ukan (teq (S l)) (ceval (clift t) rho delta) -> ukan (teq (S l)) (ceval (clift t') rho' delta') ->
+  ukel (teq (S l)) (ceval (clift t) rho delta) -> ukel (teq (S l)) (ceval (clift t') rho' delta') ->
   urel (S l) (teq (S l)) (ceval (clift t) rho delta) (ceval (clift t') rho' delta').
 Proof.
   intros G G' (U & B & N & N' & _) K K'.
   split; [exact (univ_rel_clift _ _ _ _ _ _ _ G G' U) |].
   split; [| split; [exact (unat_clift _ _ _ _ G N) | split; [exact (unat_clift _ _ _ _ G' N') |]]];
-    [| intros _; split; assumption].
+    [| split; assumption].
   intros xi sigma; destruct (B xi sigma) as (x & H & H').
   exists (nflift x); split; [exact (urb_clift _ _ _ _ _ _ _ G H) | exact (urb_clift _ _ _ _ _ _ _ G' H')].
 Qed.

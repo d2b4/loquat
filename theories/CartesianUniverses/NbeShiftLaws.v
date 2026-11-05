@@ -6,8 +6,8 @@
     (docs/plans/c4-norm.md).
     Part (n3d8e2) adds [unat] under stages ([unat_shift]), with the
     codes read at pointwise equal stages ([ccode_stage_seq]), and part
-    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_shift]),
-    and part (n3d8h1b) the clause at the decodings ([ukel_shift]).
+    (n3d8h1b) the Kan clause at the decodings of NbeKanClause.v
+    ([ukel_shift]).
 
     Source: Written here, following C3's NbePerShift.v
     (CartesianCircle), whose [cper_shift] proves these cases of C3's
@@ -171,15 +171,6 @@ Proof.
       [apply comp_eq_shift_seq; [exact C | apply seq_sym, dcomp_assoc] | apply comp_eq_sym, comp_eq_shift_comp, C].
 Qed.
 
-(** The Kan clause of a computation holds at its shift, whose renamings
-    at every later stage are its own at the composite stage. *)
-Lemma ukan_shift E tau c : creg c -> ukan E c -> ukan E (comp_shift tau c).
-Proof.
-  intros C K xi s t rho delta G H; apply (K xi (dcomp s tau) t rho delta G).
-  refine (csame_trans _ _ _ H (csame_eq _ _ _)).
-  apply comp_eq_ren, comp_eq_shift_comp, C.
-Qed.
-
 Lemma ukel_shift E tau c : creg c -> ukel E c -> ukel E (comp_shift tau c).
 Proof.
   intros C K xi s; apply (ucl_ext _ _ _ (creg_ren _ _ (creg_shift _ _ C))
@@ -194,8 +185,8 @@ Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
   apply (uels_lt _ _ Hj) in H; destruct H as (H & B & Nc & Nc' & K); apply (uels_lt _ _ Hj); split;
     [apply univ_rel_shift, H | split; [apply urb_rel_shift; [apply (proj1 H) | apply (proj1 (proj2 H)) | exact B] |]].
-  split; [| split; [| intros S; split; apply ukan_shift; first [exact (proj1 H) | exact (proj1 (proj2 H))
-                                                          | exact (proj1 (K S)) | exact (proj2 (K S))]]];
+  split; [| split; [| split; apply ukel_shift; first [exact (proj1 H) | exact (proj1 (proj2 H))
+                                                | exact (proj1 K) | exact (proj2 K)]]];
     apply unat_shift; first [exact (proj1 H) | exact (proj1 (proj2 H)) | assumption].
 Qed.
 

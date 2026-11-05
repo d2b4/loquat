@@ -6,10 +6,9 @@
     Norm (docs/plans/c4-norm.md).
     Part (n3d8e2) adds that the codes of each side persist and are
     natural ([unat]) at equal computations ([unat_cext]), and part
-    (n3d8g7c5b2b2a) that the Kan clause of NbeKanClause.v does too
-    ([ukan_cext]), which part (n3d8g7c5b2b2b) puts in the relation at a
-    universe; part (n3d8h1b) adds the clause at the decodings
-    ([ukel_cext]).
+    (n3d8h1b) that the Kan clause at the decodings of NbeKanClause.v
+    does too ([ukel_cext]), which part (n3d8h1c3) puts in the relation
+    at a universe.
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -159,11 +158,6 @@ Proof.
       | apply ceenv_ren, ceenv_shift, ceenv_code, E | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
 Qed.
 
-(** The Kan clause of a computation holds at an equal computation,
-    whose renamings at every later stage are equal to its own. *)
-Lemma ukan_cext E c d : comp_eq c d -> ukan E c -> ukan E d.
-Proof. intros Q; apply ukan_csame; intros xi s; apply csame_eq, comp_eq_ren, comp_eq_shift, Q. Qed.
-
 (** The clause at the decodings of a regular computation holds at an
     equal one, which reads the same codes at pointwise equal stages,
     with pointwise equal environments. *)
@@ -187,11 +181,11 @@ Lemma urel_per : per (urel l (teq l)).
 Proof.
   destruct univ_rel_per as (Sy & Tr); split.
   - intros c c' (H & B & Nc & Nc' & K); split; [exact (Sy _ _ H) |]; split;
-      [| split; [assumption | split; [assumption | intros S; destruct (K S); split; assumption]]].
+      [| split; [assumption | split; [assumption | destruct K; split; assumption]]].
     intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split; assumption.
   - intros c c' c'' (H & B & Nc & _ & K) (H' & B' & _ & Nc'' & K'); split; [exact (Tr _ _ _ H H') |].
     split; [| split; [assumption | split; [assumption |]]];
-      [| intros S; split; [exact (proj1 (K S)) | exact (proj2 (K' S))]]; intros xi sigma.
+      [| split; [exact (proj1 K) | exact (proj2 K')]]; intros xi sigma.
     destruct (B xi sigma) as (t & Ht & Ht'), (B' xi sigma) as (t2 & Ht2 & Ht2').
     destruct H as (_ & Cc' & _).
     pose proof (urb_unique _ _ _ _ (cmono_at xi sigma _ Cc') Ht' Ht2) as <-.
@@ -202,7 +196,7 @@ Lemma urel_cext : cext (urel l (teq l)).
 Proof.
   intros c c' d d' (H & B & Nc & Nc' & K) Ec Ec' Rd Rd'; split; [exact (univ_rel_cext _ _ _ _ H Ec Ec' Rd Rd') |].
   split; [| split; [exact (unat_cext _ _ (proj1 H) Rd Ec Nc) | split; [exact (unat_cext _ _ (proj1 (proj2 H)) Rd' Ec' Nc') |]]].
-  2:{ intros S; split; [exact (ukan_cext _ _ _ Ec (proj1 (K S))) | exact (ukan_cext _ _ _ Ec' (proj2 (K S)))]. }
+  2:{ split; [exact (ukel_cext _ _ _ (proj1 H) Rd Ec (proj1 K)) | exact (ukel_cext _ _ _ (proj1 (proj2 H)) Rd' Ec' (proj2 K))]. }
   intros xi sigma; destruct (B xi sigma) as (t & Ht & Ht'); exists t; split;
     [exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec)) Ht)
     | exact (urb_eq _ _ _ _ (cmono_at xi sigma _ Rd') (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Ec')) Ht')].

@@ -6,8 +6,8 @@
     circle and the universes hold of the renamings of related
     computations. Part (n3d5c3) of C4's Norm (docs/plans/c4-norm.md).
     Part (n3d8e2) adds [unat] under renamings ([unat_ren]), and part
-    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_ren]), and
-    part (n3d8h1b) the clause at the decodings ([ukel_ren]).
+    (n3d8h1b) the Kan clause at the decodings of NbeKanClause.v
+    ([ukel_ren]).
 
     Source: Written here, following C3's NbePerRen.v and NbeS1Order.v
     (CartesianCircle), whose laws of computations under renaming and
@@ -231,15 +231,6 @@ Proof.
       apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
 Qed.
 
-(** The Kan clause of a computation holds at its renaming, whose
-    renamings at every later stage are its own by the composite
-    renaming. *)
-Lemma ukan_ren E xi0 c : ukan E c -> ukan E (cren xi0 c).
-Proof.
-  intros K xi s t rho delta G H; apply (K (fun n => xi (xi0 n)) s t rho delta G).
-  exact (csame_trans _ _ _ H (csame_eq _ _ (comp_eq_ren_comp xi xi0 (comp_shift s c)))).
-Qed.
-
 Lemma ukel_ren E xi0 c : creg c -> ukel E c -> ukel E (cren xi0 c).
 Proof.
   intros C K xi s; apply (ucl_ext _ _ _ (creg_ren _ _ (creg_shift _ _ C))
@@ -275,7 +266,7 @@ Proof.
   intros H; destruct (Nat.lt_ge_cases j l) as [Hj | Hj]; [| destruct (uels_ge _ _ _ _ Hj H)].
   apply (uels_lt _ _ Hj); apply (uels_lt _ _ Hj) in H; destruct H as ((Cc & Cc' & H) & B & Nc & Nc' & K); split.
   2:{ split; [| split; [apply unat_ren; assumption | split; [apply unat_ren; assumption |]]].
-      2:{ intros S; split; apply ukan_ren; [exact (proj1 (K S)) | exact (proj2 (K S))]. }
+      2:{ split; apply ukel_ren; [exact Cc | exact (proj1 K) | exact Cc' | exact (proj2 K)]. }
       intros xi' sigma; destruct (B (fun n => xi' (xi n)) sigma) as (t & Ht & Ht'); exists t; split;
         [refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc))
                    (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c))) Ht)
