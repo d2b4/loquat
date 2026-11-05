@@ -235,7 +235,8 @@ End Glue.
 (** [cuhyps_equiv j r r1 r' r1' a a' t t' b b' ρ ρ' δ]: the
     equivalences of the two [com_u] codes related where the
     cofibration holds (NbeGlueStages.v's [cglue_equiv_at]), which
-    [teq_glue] asks and part (n3d8h2c2) is to give from the bundle. *)
+    [teq_glue] asks and NbeKanUEquiv.v's [cuhyps_equiv_bundle] gives
+    from the bundle. *)
 Definition cuhyps_equiv (j : nat) (r r1 r' r1' : dim) (a a' : cof) (t t' b b' : tm) (rho rho' : cenv)
   (delta : stage) : Prop :=
   cglue_equiv_at j (cor a (ceq r r')) (TEl (tsplit a (tm_dsubst1 r' t) (ceq r r') b))

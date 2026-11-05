@@ -12,7 +12,8 @@
     given the clause at the stages where the cofibrations fail
     ([cuhyps_off], [cuhyps_kan_off]), which parts (n3d8h2c) and
     (n3d8h2b) are to give, and the equivalences related at every
-    bundle ([cuhyps_equiv]), which part (n3d8h2c2) is to give.
+    bundle ([cuhyps_equiv]), which NbeKanUEquiv.v's
+    [cuhyps_equiv_bundle] gives.
 
     Source: Written here, after NbeKanU.v's [ccof_com_u_part] and
     NbeKanLineEl.v's [ucl_of_ukel]; C3 (CartesianCircle) has no

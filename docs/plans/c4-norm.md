@@ -57,36 +57,11 @@ fragment, which has no Kan composition and no Glue types.
           revising the content of (n3d8g7c4b2)); `teq_glue` asks the
           two equivalences related at `equiv T B` where the
           cofibration holds, at every later stage, since (n3d8h2c1):
-          - (n3d8h2c2) the clause at `com_u`'s equivalences, from the
-            bundle (`cuhyps_equiv`, NbeKanUCong.v, a hypothesis of
-            `cuhyps_kan_off` and carried in `cuhyps_kan` until then):
-            `coe_fun` as `NbeKanUFun.v` relates it, and
-            `coe_is_equiv` at its type, given the bundle's Kan
-            predicate at the tube's decodings. Split, in this order:
-            - (n3d8h2c2d) `coe_is_equiv` related from the identity
-              equivalence at its base, `cuhyps_equiv` from the bundle
-              at each branch of the split, and `cuhyps_kan_off`'s
-              hypothesis removed. Split, in this order:
-              - (n3d8h2c2d3) `cuhyps_equiv` from the bundle at each
-                branch of the split (where `α` holds by
-                NbeKanCoeEquivPair.v's `cuhyps_equiv_tube`, along a
-                trivial direction by `NbeSemIdEquiv.v`'s
-                `cper_id_equiv`), and `cuhyps_kan_off`'s hypothesis
-                removed. Split, in this order, since along a trivial
-                direction the split reads its first branch at the
-                later stages where `α` holds, so NbeSplit.v's
-                `cper_split` asks the pair related to the identity
-                equivalence there:
-                - (n3d8h2c2d3b) `cuhyps_equiv` from the bundle by
-                  `cper_split` at each branch, the first branch
-                  related along a trivial direction to the identity
-                  equivalence by NbeKanCoeEquivRefl.v's
-                  `cper_coe_equiv_id`, and `cuhyps_kan_off`'s
-                  hypothesis removed;
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
             code's Glue type, with the bundle's hypotheses moved to
             the abstraction and the equivalences' relation read off
-            the right side's derivation;
+            the right side's derivation (`com_u`'s own from the bundle
+            by NbeKanUEquiv.v's `cuhyps_equiv_bundle`);
         - (n3d8h2b) against the other right sides: their layers over
           a Glue type off its cofibration (Glue types whose
           cofibrations hold, decodings of codes), read off the
