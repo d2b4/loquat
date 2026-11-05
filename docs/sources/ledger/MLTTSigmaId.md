@@ -96,8 +96,8 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigma.v`, which this file re-exports, restating `sndRed` |
 | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigmaPair.v`, which this file re-exports, restating `sigEtaRed` and `pairCongRed` [41] |
 | `MLTTSigmaId/LogicalRelation/Introductions/Id.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`; since 2026-11-04 the lemmas up to `reflCongRed` are in `LibLogRel/LogRelIntroId.v`, which this file re-exports, restating `reflCongRed`, and the unused `reflCongRed'` is deleted |
-| `MLTTSigmaId/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |
-| `MLTTSigmaId/Validity/Induction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end |
+| `MLTTSigmaId/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions`; since 2026-11-04 its definitions are in `LibLogRel/ValidityDef.v`, which this file re-exports |
+| `MLTTSigmaId/Validity/Induction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end; since 2026-11-04 its definitions are in `LibLogRel/ValidityInduction.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Irrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` |
 | `MLTTSigmaId/Validity/IrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end |
 | `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |

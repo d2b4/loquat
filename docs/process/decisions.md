@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how `LibLogRel/ValidityInduction.v`, moved from D2's and
+  D2-W's `Validity/Induction.v`, gets the uniqueness of identity proofs
+  on contexts that `invValidityEmpty` and `invValiditySnoc` use, which
+  the rows got from their derived `EqDec term`. Options: (a) decidable
+  equality of the terms, `EqDec term`, as a section hypothesis of the
+  two lemmas, found by instance resolution in the rows; (b) `UIP (list
+  term)` as the hypothesis; (c) a field of a class of the terms. Chosen:
+  (a), since every rung derives `EqDec term` with Equations and
+  instance resolution then supplies it with no change in the rows,
+  while (c) would add a field to every instance. Reversing costs
+  changing one hypothesis in one library file; it stops being cheap
+  once other library files take the same hypothesis. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how `LibLogRel`'s normalized witnesses of reducibility
   (`LogRelNormalRed.v`, moved from D2 and D2-W) split an equation
   between two Π, Σ or identity types, which the rows' `redSubst` did by

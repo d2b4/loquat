@@ -61,13 +61,11 @@ identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId/Ty
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
-# D1 and D2, Validity/ (8): D1's terms lack D2's Σ and identity types; these reach them through D1's LogicalRelation/Properties and Syntax/All.
+# D1 and D2, Validity/ (6): D1's terms lack D2's Σ and identity types; these reach them through D1's LogicalRelation/Properties and Syntax/All.
 identical theories/MLTT/Validity/Escape.v theories/MLTTSigmaId/Validity/Escape.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Induction.v theories/MLTTSigmaId/Validity/Induction.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Irrelevance.v theories/MLTTSigmaId/Validity/Irrelevance.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/IrrelevancePER.v theories/MLTTSigmaId/Validity/IrrelevancePER.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Properties.v theories/MLTTSigmaId/Validity/Properties.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Validity.v theories/MLTTSigmaId/Validity/Validity.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/ValidityTactics.v theories/MLTTSigmaId/Validity/ValidityTactics.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/ValidityTacticsMore.v theories/MLTTSigmaId/Validity/ValidityTacticsMore.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 
@@ -118,13 +116,11 @@ identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId_We
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId_WeakJ/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
-# D1 and D2-W, Validity/ (8): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's LogicalRelation/Properties and Syntax/All.
+# D1 and D2-W, Validity/ (6): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's LogicalRelation/Properties and Syntax/All.
 identical theories/MLTT/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Induction.v theories/MLTTSigmaId_WeakJ/Validity/Induction.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Irrelevance.v theories/MLTTSigmaId_WeakJ/Validity/Irrelevance.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/Properties.v theories/MLTTSigmaId_WeakJ/Validity/Properties.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Validity.v theories/MLTTSigmaId_WeakJ/Validity/Validity.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/ValidityTactics.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTactics.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 identical theories/MLTT/Validity/ValidityTacticsMore.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTacticsMore.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
 

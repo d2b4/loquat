@@ -94,8 +94,8 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigma.v`, which this file re-exports, restating `sndRed` |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigmaPair.v`, which this file re-exports, restating `sigEtaRed` and `pairCongRed` |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Id.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Id.v`, with J and `tIdElimComp` reducible by reflection, as neutrals; since 2026-11-04 the lemmas up to `reflCongRed` are in `LibLogRel/LogRelIntroId.v`, which this file re-exports, restating `reflCongRed`, and the unused `reflCongRed'` is deleted |
-| `MLTTSigmaId_WeakJ/Validity/Validity.v` | adapted | `MLTTSigmaId/Validity/Validity.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/Validity/Induction.v` | adapted | `MLTTSigmaId/Validity/Induction.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Validity.v` | adapted | `MLTTSigmaId/Validity/Validity.v`, unchanged but for its imports; since 2026-11-04 its definitions are in `LibLogRel/ValidityDef.v`, which this file re-exports |
+| `MLTTSigmaId_WeakJ/Validity/Induction.v` | adapted | `MLTTSigmaId/Validity/Induction.v`, unchanged but for its imports; since 2026-11-04 its definitions are in `LibLogRel/ValidityInduction.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/Validity/Irrelevance.v` | adapted | `MLTTSigmaId/Validity/Irrelevance.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v` | adapted | `MLTTSigmaId/Validity/IrrelevancePER.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Properties.v` | adapted | `MLTTSigmaId/Validity/Properties.v`, unchanged but for its imports |
