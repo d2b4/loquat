@@ -146,7 +146,7 @@ Lemma csem_cpath phi Gamma l a a' a0 a0' a1 a1' :
   csem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) a a' (TU l) ->
   csem_tm_eq phi Gamma a0 a0' (TEl (tm_dsubst1 d0 a)) ->
   csem_tm_eq phi Gamma a1 a1' (TEl (tm_dsubst1 d1 a)) ->
-  csem_kan l (cpath a a0 a1) -> csem_kan l (cpath a' a0' a1') ->
+  csem_kan phi Gamma l (cpath a a0 a1) -> csem_kan phi Gamma l (cpath a' a0' a1') ->
   csem_tm_eq phi Gamma (cpath a a0 a1) (cpath a' a0' a1') (TU l).
 Proof.
   intros Ha Ha0 Ha1 K K'; pose proof (proj1 (proj1 Ha0)) as HG.
@@ -161,7 +161,7 @@ Qed.
 (** In the empty context, the code of the type of paths in [bool] from
     [true] to [true] has the type [TU 0], given the Kan clauses of the
     codes. *)
-Example csem_cpath_bool : csem_kan 0 (cbool 0) -> csem_kan 0 (cpath (cbool 0) ttrue ttrue) ->
+Example csem_cpath_bool : csem_kan [] [] 0 (cbool 0) -> csem_kan [] [] 0 (cpath (cbool 0) ttrue ttrue) ->
   csem_has_ty [] [] (cpath (cbool 0) ttrue ttrue) (TU 0).
 Proof.
   intros K0 K; assert (Ht : csem_has_ty [] [] ttrue (TEl (cbool 0))).

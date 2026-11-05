@@ -53,9 +53,6 @@ fragment, which has no Kan composition and no Glue types.
         predicate at its decoding's lines. The formers without parts
         (`bool`, the circle, the universes) present (NbeKanCon.v's
         `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
-        - (n3d8h3b) `csem_kan` asked only at environments related by
-          the context, since a former with parts reads the clause of
-          its parts, which an unrelated environment does not give;
         - (n3d8h3c) the clause at Π and Σ codes;
         - (n3d8h3d) at path codes and `clift`;
         - (n3d8h3e) at Glue codes;

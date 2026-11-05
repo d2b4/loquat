@@ -82,14 +82,17 @@ Definition csem_tm_eq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : P
 Definition csem_has_ty (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   csem_tm_eq phi Gamma t t A.
 
-(** [csem_kan l t]: the Kan clause at the level [l] ([ukel],
-    NbeKanClause.v) holds of the value of every substitution instance
-    of [t], at every regular environment and stage. The semantic rules
-    of the codes take it as a hypothesis, since the relation at a
-    universe asks it ([urel], NbePer.v), and the fundamental lemma is
-    to discharge it. *)
-Definition csem_kan (l : nat) (t : tm) : Prop :=
-  forall tau rho delta, cereg rho -> ukel (teq l) (ceval (tm_subst tau t) rho delta).
+(** [csem_kan phi Gamma l t]: the Kan clause at the level [l] ([ukel],
+    NbeKanClause.v) holds of the value of the instance of [t] under
+    each substitution related by [Gamma], at each stage that satisfies
+    [phi]. The semantic rules of the codes take it as a hypothesis,
+    since the relation at a universe asks it ([urel], NbePer.v), and
+    the fundamental lemma is to discharge it; a code with parts reads
+    the clause of its parts, which only related environments give (the
+    decision of 2026-11-05 on where the clause is asked). *)
+Definition csem_kan (phi : list cof) (Gamma : list ty) (l : nat) (t : tm) : Prop :=
+  forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
+    csub_per Gamma delta tau rho tau' rho' -> ukel (teq l) (ceval (tm_subst tau t) rho delta).
 
 (** * Contexts *)
 

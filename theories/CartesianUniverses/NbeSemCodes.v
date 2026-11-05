@@ -122,11 +122,14 @@ Section Con.
   Lemma csem_ccon phi Gamma u t : csem_ctx phi Gamma ->
     (forall rho delta, readback_code 1 j A rho delta = Some u) ->
     ccon t A -> (forall tau, tm_subst tau t = t) ->
-    csem_kan j t -> csem_has_ty phi Gamma t (TU j).
+    csem_kan phi Gamma j t -> csem_has_ty phi Gamma t (TU j).
   Proof.
     intros HG Hu H Ht HK; split; [apply csem_univ, HG |].
-    intros delta tau rho tau' rho' _ G G' _; cbn; rewrite !Ht.
-    apply (proj2 (cper_univ_iff _ _ _ _ _)), (urel_ccon u); first [assumption | rewrite <- (Ht tau); apply HK; assumption].
+    intros delta tau rho tau' rho' Hs G G' E; cbn; rewrite !Ht.
+    pose proof (HK _ _ _ _ _ Hs G G' E) as K.
+    pose proof (HK _ _ _ _ _ Hs G' G (csub_per_sym _ _ (csem_ctx_csctx _ _ _ HG Hs) _ _ _ _ G G' E)) as K'.
+    rewrite Ht in K, K'.
+    apply (proj2 (cper_univ_iff _ _ _ _ _)), (urel_ccon u); assumption.
   Qed.
 
   (** Its decoding is [A], when [A] is closed under substitution. *)
@@ -153,7 +156,7 @@ Proof. intros n rho delta; reflexivity. Qed.
 
 (** The code of [bool] has every universe as its type. *)
 Lemma csem_cbool phi Gamma l : csem_ctx phi Gamma ->
-  csem_kan l (cbool l) ->
+  csem_kan phi Gamma l (cbool l) ->
   csem_has_ty phi Gamma (cbool l) (TU l).
 Proof.
   intros HG HK; apply (csem_ccon l TBool bool_rel (fun _ _ _ _ => teq_bool_any _ _ _ _ _) _ _ (cbool l));
@@ -161,7 +164,7 @@ Proof.
 Qed.
 
 Lemma csem_cs1 phi Gamma l : csem_ctx phi Gamma ->
-  csem_kan l (cs1 l) ->
+  csem_kan phi Gamma l (cs1 l) ->
   csem_has_ty phi Gamma (cs1 l) (TU l).
 Proof.
   intros HG HK; apply (csem_ccon l TS1 s1_rel (fun _ _ _ _ => teq_s1 _ _ _ _ _ _ _ (releq_refl _)) _ _ (cs1 l));
@@ -170,7 +173,7 @@ Qed.
 
 (** The code of [TU j] has the type [TU l] above it. *)
 Lemma csem_cU phi Gamma l j : csem_ctx phi Gamma -> j < l ->
-  csem_kan l (cU l j) ->
+  csem_kan phi Gamma l (cU l j) ->
   csem_has_ty phi Gamma (cU l j) (TU l).
 Proof.
   intros HG Hj HK; apply (csem_ccon l (TU j) (uels l j)
@@ -203,7 +206,7 @@ Qed.
 
 (** In the empty context, the decoding of the code of [TU 0] in [TU 1]
     is a type, given the code's Kan clause, and equal to [TU 0]. *)
-Example csem_el_cU_1_0 : csem_kan 1 (cU 1 0) ->
+Example csem_el_cU_1_0 : csem_kan [] [] 1 (cU 1 0) ->
   csem_wf_ty [] [] (TEl (cU 1 0)) /\ csem_ty_eq [] [] (TEl (cU 1 0)) (TU 0).
 Proof.
   intros HK; split; [apply (csem_wf_el _ _ _ 1), csem_cU; [exact I | lia | exact HK] | apply csem_el_U; exact I].

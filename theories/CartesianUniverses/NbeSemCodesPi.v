@@ -108,7 +108,7 @@ Lemma csem_code_lvl phi Gamma l t t' A A' : csem_ctx phi Gamma ->
   (forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
      csub_per Gamma delta tau rho tau' rho' ->
      urb_rel l (ceval (tm_subst tau t) rho delta) (ceval (tm_subst tau' t') rho' delta)) ->
-  csem_kan l t -> csem_kan l t' -> csem_tm_eq phi Gamma t t' (TU l).
+  csem_kan phi Gamma l t -> csem_kan phi Gamma l t' -> csem_tm_eq phi Gamma t t' (TU l).
 Proof.
   intros HG Ht Ht' HA HU Kt Kt'; split; [apply csem_univ, HG |].
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
@@ -126,7 +126,8 @@ Proof.
   split; [exact (HU _ _ _ _ _ Hs G G' E) |].
   split; [apply (unat_ccon_lvl _ _ (ty_subst tau A)); [exact G | apply Ht |]
          | split; [apply (unat_ccon_lvl _ _ (ty_subst tau' A')); [exact G' | apply Ht' |]
-                  | split; [exact (Kt tau _ _ G) | exact (Kt' tau' _ _ G')]]];
+                  | split; [exact (Kt _ _ _ _ _ Hs G G' E)
+                          | exact (Kt' _ _ _ _ _ Hs G' G (csub_per_sym _ _ HC _ _ _ _ G G' E))]]];
     intros xi sigma.
   - apply (cteq_refl _ _ _ _ (ty_subst tau A') (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta));
       [apply cereg_ren, cereg_shift, G | apply cereg_ren, cereg_shift, G |].
@@ -177,7 +178,7 @@ Qed.
 (** * The rules *)
 
 Lemma csem_cpi phi Gamma l a a' b b' : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan l (cpi a b) -> csem_kan l (cpi a' b') ->
+  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan phi Gamma l (cpi a b) -> csem_kan phi Gamma l (cpi a' b') ->
   csem_tm_eq phi Gamma (cpi a b) (cpi a' b') (TU l).
 Proof.
   intros Ha Hb K K'; pose proof (proj1 (proj1 Ha)) as HG.
@@ -191,7 +192,7 @@ Proof.
 Qed.
 
 Lemma csem_csigma phi Gamma l a a' b b' : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan l (csigma a b) -> csem_kan l (csigma a' b') ->
+  csem_tm_eq phi (TEl a :: Gamma) b b' (TU l) -> csem_kan phi Gamma l (csigma a b) -> csem_kan phi Gamma l (csigma a' b') ->
   csem_tm_eq phi Gamma (csigma a b) (csigma a' b') (TU l).
 Proof.
   intros Ha Hb K K'; pose proof (proj1 (proj1 Ha)) as HG.
@@ -209,12 +210,12 @@ Qed.
 (** In the empty context, the code of [bool → bool] has the type
     [TU 0], given the Kan clauses of the codes, and so its decoding is
     [bool → bool]. *)
-Example csem_cpi_bool : csem_kan 0 (cbool 0) -> csem_kan 0 (cpi (cbool 0) (cbool 0)) -> csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0) /\
+Example csem_cpi_bool : (forall Gamma, csem_kan [] Gamma 0 (cbool 0)) -> csem_kan [] [] 0 (cpi (cbool 0) (cbool 0)) -> csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0) /\
   csem_ty_eq [] [] (TEl (cpi (cbool 0) (cbool 0))) (TPi (TEl (cbool 0)) (TEl (cbool 0))).
 Proof.
   intros K0 K; assert (H : csem_has_ty [] [] (cpi (cbool 0) (cbool 0)) (TU 0)).
-  { assert (Hb : csem_has_ty [] [] (cbool 0) (TU 0)) by (apply csem_cbool; [exact I | exact K0]).
+  { assert (Hb : csem_has_ty [] [] (cbool 0) (TU 0)) by (apply csem_cbool; [exact I | exact (K0 _)]).
     apply csem_cpi; [exact Hb | | exact K | exact K].
-    apply csem_cbool; [apply csem_ctx_cons; [exact I | apply (csem_wf_el _ _ _ 0), Hb] | exact K0]. }
+    apply csem_cbool; [apply csem_ctx_cons; [exact I | apply (csem_wf_el _ _ _ 0), Hb] | exact (K0 _)]. }
   split; [exact H | apply (csem_el_pi _ _ _ _ 0), H].
 Qed.

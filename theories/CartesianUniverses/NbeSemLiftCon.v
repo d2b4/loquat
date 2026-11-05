@@ -54,21 +54,21 @@ Qed.
 
 (** * The rules *)
 
-Lemma csem_lift_bool phi Gamma l : csem_ctx phi Gamma -> csem_kan (S l) (cbool (S l)) ->
+Lemma csem_lift_bool phi Gamma l : csem_ctx phi Gamma -> csem_kan phi Gamma (S l) (cbool (S l)) ->
   csem_tm_eq phi Gamma (clift (cbool l)) (cbool (S l)) (TU (S l)).
 Proof.
   intros HG HK; apply (csem_lift_ccon _ _ _ _ TBool);
     [apply csem_cbool; [exact HG | exact HK] | intros tau; exact (ccon_cbool l) | intros tau; exact (ccon_cbool (S l))].
 Qed.
 
-Lemma csem_lift_s1 phi Gamma l : csem_ctx phi Gamma -> csem_kan (S l) (cs1 (S l)) ->
+Lemma csem_lift_s1 phi Gamma l : csem_ctx phi Gamma -> csem_kan phi Gamma (S l) (cs1 (S l)) ->
   csem_tm_eq phi Gamma (clift (cs1 l)) (cs1 (S l)) (TU (S l)).
 Proof.
   intros HG HK; apply (csem_lift_ccon _ _ _ _ TS1);
     [apply csem_cs1; [exact HG | exact HK] | intros tau; exact (ccon_cs1 l) | intros tau; exact (ccon_cs1 (S l))].
 Qed.
 
-Lemma csem_lift_U phi Gamma l j : csem_ctx phi Gamma -> j < l -> csem_kan (S l) (cU (S l) j) ->
+Lemma csem_lift_U phi Gamma l j : csem_ctx phi Gamma -> j < l -> csem_kan phi Gamma (S l) (cU (S l) j) ->
   csem_tm_eq phi Gamma (clift (cU l j)) (cU (S l) j) (TU (S l)).
 Proof.
   intros HG Hj HK; apply (csem_lift_ccon _ _ _ _ (TU j));
@@ -80,7 +80,7 @@ Qed.
 (** In the empty context, the lift of the code of [bool] has the type
     [TU 1], given the Kan clause of the code of [bool] there, and
     decodes to [bool]. *)
-Example csem_lift_bool_0 : csem_kan 1 (cbool 1) -> csem_has_ty [] [] (clift (cbool 0)) (TU 1) /\
+Example csem_lift_bool_0 : csem_kan [] [] 1 (cbool 1) -> csem_has_ty [] [] (clift (cbool 0)) (TU 1) /\
   csem_ty_eq [] [] (TEl (clift (cbool 0))) TBool.
 Proof.
   intros HK; pose proof (csem_lift_bool [] [] 0 I HK) as H.

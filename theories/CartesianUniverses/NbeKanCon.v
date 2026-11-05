@@ -9,7 +9,7 @@
     swapped, each code the decoding reads being [X] at its head
     (NbeKanGlueAny.v's [ckan_prem_el_read]). The clause follows at every
     code whose decoding is [X] ([ucl_con], [ukel_con]), at every regular
-    environment ([csem_kan_cbool], [csem_kan_cs1], [csem_kan_cU]). At
+    environment, so under every context ([csem_kan_cbool], [csem_kan_cs1], [csem_kan_cU]). At
     [TU j] the predicate needs the decodings of tubes related at [TU j]
     (NbeKanLineEl.v's [cuniv_all_el]) and the clauses of [com_u]'s codes
     (NbeKanUGlueOff.v's [cuhyps_kan_all]).
@@ -98,21 +98,21 @@ Ltac con_inv :=
   intros E D A1 E1 D1 R Dt Hh; unfold teq in Dt; inversion Dt; subst; cbn [chead] in Hh;
   first [reflexivity | contradiction | congruence].
 
-Lemma csem_kan_cbool l : csem_kan l (cbool l).
+Lemma csem_kan_cbool phi Gamma l : csem_kan phi Gamma l (cbool l).
 Proof.
-  intros tau rho delta G; apply (ukel_con l TBool); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cbool].
+  intros delta tau rho tau' rho' _ G _ _; apply (ukel_con l TBool); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cbool].
   intros E E' D GE GE'; exact (ckan_at_bool _ _ _ _ GE GE').
 Qed.
 
-Lemma csem_kan_cs1 l : csem_kan l (cs1 l).
+Lemma csem_kan_cs1 phi Gamma l : csem_kan phi Gamma l (cs1 l).
 Proof.
-  intros tau rho delta G; apply (ukel_con l TS1); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cs1].
+  intros delta tau rho tau' rho' _ G _ _; apply (ukel_con l TS1); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cs1].
   intros E E' D GE GE'; exact (ckan_at_s1 _ _ _ _ GE GE').
 Qed.
 
-Lemma csem_kan_cU l j : csem_kan l (cU l j).
+Lemma csem_kan_cU phi Gamma l j : csem_kan phi Gamma l (cU l j).
 Proof.
-  intros tau rho delta G; apply (ukel_con l (TU j)); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cU].
+  intros delta tau rho tau' rho' _ G _ _; apply (ukel_con l (TU j)); [reflexivity | reflexivity | con_inv | | exact G | apply ccon_cU].
   intros E E' D GE GE'.
   exact (ckan_at_univ _ _ _ _ _ GE GE' (cuniv_all_el _ _ _ _ GE GE') (cuhyps_kan_all _ _ _ _ GE GE')).
 Qed.

@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where C4's Norm asks the Kan clause at a code
+  (`csem_kan`, `NbeSemJudg.v`; [c4-norm.md](../plans/c4-norm.md),
+  part (n3d8h3b)). Found when planning (n3d8h3): `csem_kan` asked the
+  clause at every regular environment, which the formers without parts
+  meet (`NbeKanCon.v`), but a code with parts reads the clause of its
+  parts: at `cpi a b` the predicate at the abstraction asks it at
+  `TEl a`'s code line (`ckan_at_el_any`), and an environment related to
+  nothing gives no clause of `a`'s value, and no induction on the
+  derivation at the line is available (the decision of 2026-11-05 on
+  the design and split of (n3d8h1c2b)). Every consumer reads the clause
+  under a substitution related by the context. Options: (a) keep the
+  statement and discharge it at each former, which has no proof at a
+  former with parts; (b) ask it at the substitutions related by the
+  context, at the stages satisfying its hypotheses, as `csem_tm_eq`
+  relates values; (c) drop the definition and give each rule the clause
+  through its own premises at once, which would mix the restatement
+  with the proofs of (n3d8h3c) to (n3d8h3e). Chosen (b). Untested: the
+  clause at Π and Σ, whose codomain's slot reads `b` under a variable
+  related at the abstraction's domain, must move that variable to one
+  related at `TEl a` to use `csem_tm_eq`'s premise on `b`. Reversing
+  costs the definition's arguments in eight files; it stops being cheap
+  once (n3d8h3c) builds on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), changing the route of C4's Norm part (n3d8h2b), the Kan
   predicate at a Glue type off its cofibration against right sides
   that are decodings ([c4-norm.md](../plans/c4-norm.md)). Found when

@@ -161,12 +161,13 @@ Qed.
 
 (** The rule [E_clift]. *)
 Lemma csem_clift phi Gamma l a a' : csem_tm_eq phi Gamma a a' (TU l) ->
-  csem_kan (S l) (clift a) -> csem_kan (S l) (clift a') ->
+  csem_kan phi Gamma (S l) (clift a) -> csem_kan phi Gamma (S l) (clift a') ->
   csem_tm_eq phi Gamma (clift a) (clift a') (TU (S l)).
 Proof.
   intros H K K'; split; [apply csem_univ, (proj1 (proj1 H)) |].
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst tm_subst].
-  apply (proj2 (cper_univ_iff _ _ _ _ _)), urel_clift; [exact G | exact G' | | exact (K tau _ _ G) | exact (K' tau' _ _ G')].
+  apply (proj2 (cper_univ_iff _ _ _ _ _)), urel_clift; [exact G | exact G' | | exact (K _ _ _ _ _ Hs G G' E)
+    | exact (K' _ _ _ _ _ Hs G' G (csub_per_sym _ _ (csem_ctx_csctx _ _ _ (proj1 (proj1 H)) Hs) _ _ _ _ G G' E))].
   exact (proj1 (cper_univ_iff _ _ _ _ _) (proj2 H _ _ _ _ _ Hs G G' E)).
 Qed.
 
@@ -174,7 +175,7 @@ Qed.
 
 (** The lift of a variable of type [TU 0] has the type [TU 1], given
     its Kan clause. *)
-Example csem_clift_var : csem_kan 1 (clift (var 0)) -> csem_has_ty [] [TU 0] (clift (var 0)) (TU 1).
+Example csem_clift_var : csem_kan [] [TU 0] 1 (clift (var 0)) -> csem_has_ty [] [TU 0] (clift (var 0)) (TU 1).
 Proof.
   intros K; assert (HG : csem_ctx [] [TU 0]) by (apply csem_ctx_cons; [exact I | apply csem_univ; exact I]).
   apply (csem_clift _ _ 0); [apply csem_var; [exact HG |] | exact K | exact K].

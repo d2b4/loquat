@@ -789,6 +789,14 @@ repository also goes into its standards.
   batch deletes one of the two declarations, delete its `name` line
   too: the check fails on a line that no longer matches a duplicate.
 
+- 2026-11-05: a failed `rocq_check` returns `last_valid_state_id` with the
+  commands before the failing one already run, an opening `{` or a
+  `rewrite` among them, so resume from it without repeating those.
+- 2026-11-05: a `( ... ) &` inside a Bash call run in the background makes
+  the call report completion at once while the job goes on; run
+  `make verify` directly in the background call, so its notification means
+  it ended.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.

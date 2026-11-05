@@ -127,7 +127,7 @@ Lemma csem_cglue phi Gamma l c c' t t' f f' b b' :
   entails (c :: phi) c' -> entails (c' :: phi) c ->
   csem_tm_eq (c :: phi) Gamma t t' (TU l) ->
   csem_tm_eq (c :: phi) Gamma f f' (equiv (TEl t) (TEl b)) ->
-  csem_tm_eq phi Gamma b b' (TU l) -> csem_kan l (cglue c t f b) -> csem_kan l (cglue c' t' f' b') ->
+  csem_tm_eq phi Gamma b b' (TU l) -> csem_kan phi Gamma l (cglue c t f b) -> csem_kan phi Gamma l (cglue c' t' f' b') ->
   csem_tm_eq phi Gamma (cglue c t f b) (cglue c' t' f' b') (TU l).
 Proof.
   intros Hc Hc' Ht Hf Hb K K'; pose proof (proj1 (proj1 Hb)) as HG.
@@ -148,8 +148,8 @@ Proof.
     destruct (csem_kripke _ _ _ _ _ _ _ xi sigma HG Hs G G' E) as (Hs' & G3 & G3' & E3).
     exact (HA _ _ _ _ _ Hs' G3 G3' E3).
   - exact (HU _ _ _ _ _ Hs G G' E).
-  - exact (K tau _ _ G).
-  - exact (K' tau' _ _ G').
+  - exact (K _ _ _ _ _ Hs G G' E).
+  - exact (K' _ _ _ _ _ Hs G' G (csub_per_sym _ _ (csem_ctx_csctx _ _ _ HG Hs) _ _ _ _ G G' E)).
 Qed.
 
 (** A code of a Glue type decodes to the Glue type of the decodings:
@@ -191,7 +191,7 @@ Qed.
     [ccof_clift_cglue]. *)
 Lemma csem_lift_glue phi Gamma l c t f b : csem_has_ty phi Gamma b (TU l) ->
   csem_has_ty (c :: phi) Gamma t (TU l) -> csem_has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) ->
-  csem_kan l (cglue c t f b) -> csem_kan (S l) (clift (cglue c t f b)) ->
+  csem_kan phi Gamma l (cglue c t f b) -> csem_kan phi Gamma (S l) (clift (cglue c t f b)) ->
   csem_tm_eq phi Gamma (clift (cglue c t f b)) (cglue c (clift t) f (clift b)) (TU (S l)).
 Proof.
   intros Hb Ht Hf K K1.
@@ -231,7 +231,7 @@ Qed.
     that never holds, over the code of [bool], has the type [TU 0],
     given the Kan clauses of the codes, and decodes to the Glue type of
     the decodings. *)
-Example csem_cglue_never : csem_kan 0 (cbool 0) -> csem_kan 0 (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) ->
+Example csem_cglue_never : csem_kan [] [] 0 (cbool 0) -> csem_kan [] [] 0 (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) ->
   csem_has_ty [] [] (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)) (TU 0) /\
   csem_ty_eq [] [] (TEl (cglue (ceq d0 d1) (cbool 0) abort (cbool 0)))
     (TGlue (ceq d0 d1) (TEl (cbool 0)) abort (TEl (cbool 0))).
