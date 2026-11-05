@@ -208,6 +208,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanCode.v` | written | C4's `ckan_rel` (`NbeKanRel.v`) and `cuniv_all` (`NbeKanLineUniv.v`); C3 has no universes |
 | `CartesianUniverses/NbePerSelf.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose inversions it follows; C3 has no levels |
 | `CartesianUniverses/NbePerLower.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose induction it follows; C3 has no levels |
+| `CartesianUniverses/NbeKanLineEl.v` | written | C4's `cuniv_all_ukan` (`NbeKanCode.v`), whose move of the generic point it follows, and `teq_lower` (`NbePerLower.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |

@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of the decodings' case of C4's Norm part
+  (n3d8g7c5b3b) ([c4-norm.md](../plans/c4-norm.md)). Read in the
+  statements as they stand: the case needs only the code's typing at
+  `TU j` and `ukan_stages (teq j)`, while putting the typing in
+  `ckv`'s clause at `TEl t` changes a fixpoint whose laws
+  (`NbeKanValid.v`: monotone in `φ`, under the shifts of the path
+  case, its left side valid) and users each read the clause.
+  Options: (a) prove the case first as a lemma from the typing
+  (`ckan_line_el`), then change `ckv`'s clause; (b) both in one
+  batch. Chosen (a): (b3b1) the case (`NbeKanLineEl.v`), (b3b2) the
+  clause in `ckv`, whose typing at every substitution of dimensions
+  gives `ckan_line_el`'s premise. Reversing costs one file's
+  placement. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the levels of the decodings' case of C4's Norm part
   (n3d8g7c5b3) ([c4-norm.md](../plans/c4-norm.md)). Read in the
   statements as they stand: the clause `ukan (teq j)` of a code at

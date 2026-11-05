@@ -1,0 +1,87 @@
+(** The Kan predicate of C4's completeness model along a line that is a
+    decoding (C4's Norm, part (n3d8g7c5b3b1), docs/plans/c4-norm.md):
+    a decoding [TEl t] of a term of type [TU j] is Kan along every
+    valid line, at every level, against every right side
+    ([ckan_line_el]), where the Kan clause glues along the stages at
+    [j] ([ukan_stages], NbePer.v). The relation at [TU j] asks the
+    clause ([urel]) of the line's generic point, and the clause gives
+    the predicate against right sides equal at [j] ([ckan_rel_iff]);
+    the line's closures are equal to themselves at [j], by the rule of
+    the decoding ([teq_decode_urel]), so lowering moves the right
+    side's equality from the line's level to [j] ([ckan_at_lower], by
+    NbePerLower.v's [teq_lower]; the decision of 2026-11-05 on the
+    levels of the decodings' case).
+
+    Source: Written here, for C4's relations; C3 (CartesianCircle) has
+    no universes. The generic point is moved to the clause's stage as
+    in NbeKanCode.v's [cuniv_all_ukan].
+
+    System: CartesianUniverses. Layer: algorithms.
+    Dependencies: CartesianUniverses.NbeKanCode,
+    CartesianUniverses.NbePerLower, CartesianUniverses.NbeSemEl,
+    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeGlueCodes,
+    CartesianInterval.Stages, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Stages.
+From Loquat.CartesianUniverses Require Export NbeKanCode NbePerLower.
+From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes.
+Import ListNotations.
+
+(** * Lowering the level of the predicate *)
+
+(** The Kan predicate at [j] is one at any level where the left lines
+    are equal to themselves at [j]: a right side equal at the level is
+    equal at [j]. *)
+Lemma ckan_at_lower l j A A' rho rho' delta : cereg rho -> cereg rho' ->
+  (forall sigma x, tself j A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) ->
+  ckan_at j A A' rho rho' delta -> ckan_at l A A' rho rho' delta.
+Proof.
+  intros G G' S K r r1 r' r1' a a' t t' b b' Er Er' Ea HA.
+  apply (K r r1 r' r1' a a' t t' b b' Er Er' Ea).
+  intros sigma x; destruct (HA sigma x) as (R & D); exists R.
+  exact (teq_lower _ _ _ _ _ _ _ _ _ D (cereg_shift _ _ G) (cereg_shift _ _ G') (or_introl (S sigma x))).
+Qed.
+
+(** * The decodings *)
+
+(** The generic point of a line, at the stage of its direction. *)
+Lemma seq_dup_dshift delta : seq (dscons (dvar 0) (dcomp dshift delta)) (dup delta).
+Proof. intros [| n]; reflexivity. Qed.
+
+(** A decoding whose code is related at [TU j] at every point of the
+    line is Kan at every level, where the clause glues along the stages
+    at [j]. *)
+Lemma ckan_at_el l j u A' rho rho' delta : cereg rho -> cereg rho' -> ukan_stages (teq j) ->
+  (forall sigma x, exists c', cper (TU j) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+     (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) c') ->
+  ckan_at l (TEl u) A' rho rho' delta.
+Proof.
+  intros G G' S HU.
+  assert (Hu : forall sigma x, urel j (teq j) (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
+     (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))).
+  { intros sigma x; destruct (HU sigma x) as (c' & H).
+    exact (proj1 (cper_univ_iff _ _ _ _ _) (cper_refl _ _ _ _ _ (cereg_shift _ _ G) H)). }
+  apply ckan_at_lower with j; [exact G | exact G' | |].
+  - intros sigma x; destruct (teq_decode_urel _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G) (Hu sigma x)) as (R & D).
+    exact (tself_of _ _ _ _ _ _ _ _ D (cereg_shift _ _ G) (cereg_shift _ _ G)).
+  - apply (ckan_rel_iff _ _ _ _ _ _ G G').
+    refine (proj1 (proj2 (proj2 (proj2 (proj2 (Hu dshift (dvar 0))))) S) (fun n => n) dvar u rho delta G _ A' rho' G').
+    refine (csame_trans _ _ _ (csame_eq _ _ (comp_eq_eval u _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_dup_dshift delta)))) _).
+    apply csame_eq, comp_eq_sym.
+    refine (comp_eq_trans _ _ _ (comp_eq_ren_id _) _).
+    apply comp_eq_shift_dvar, creg_eval, cereg_shift, G.
+Qed.
+
+(** A decoding of a term of type [TU j] is Kan along every valid line,
+    at every level and against every right side. *)
+Theorem ckan_line_el phi Gamma l j t A' : ukan_stages (teq j) -> csem_has_ty phi Gamma t (TU j) ->
+  ckan_line phi Gamma l (TEl t) A'.
+Proof.
+  intros S (_ & H) delta tau rho tau' rho' G G' Hp Hs.
+  apply (ckan_at_el _ j _ _ _ _ _ G G' S); intros sigma x.
+  exists (ceval (tm_subst tau' t) (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
+  exact (H _ _ _ _ _ (Hp sigma x) (cereg_shift _ _ G) (cereg_shift _ _ G') (Hs sigma x)).
+Qed.
