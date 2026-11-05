@@ -1174,11 +1174,11 @@ fragment, which has no Kan composition and no Glue types.
               slot by slot, and the abstraction at equal code closures
               (`NbeKanSim.v`), landed;
             - (n3d8h1d1b2) the abstraction at similar code closures,
-              untested, whose types differ by a renaming and a
-              substitution of dimensions, chosen fuel by fuel: `ty_abs`
-              unchanged by a renaming, `ty_parts` renamed, so that the
-              abstraction's environments are similar slot by slot and
-              `ckan_at_denv` applies;
+              in either direction (`NbeKanSim.v`), landed: the
+              decodings differ by a renaming chosen fuel by fuel,
+              which leaves `ty_abs` unchanged and renames `ty_parts`,
+              so that the abstraction's environments are similar slot
+              by slot and `ckan_at_denv` applies;
             - (n3d8h1d1b3) the predicate along the abstraction at every
               closure related by `clsame` to one where it holds, by
               induction on `clsame`;

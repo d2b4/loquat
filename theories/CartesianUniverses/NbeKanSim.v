@@ -1,10 +1,11 @@
 (** The Kan predicate of C4's completeness model is invariant under
     environments similar slot by slot, in either direction
     ([ckan_at_denv]), and the Kan predicate along the abstraction of a
-    decoding moves along equal code closures ([ckan_at_abs_eq]), as
-    the producers of the Kan clause at the decodings ([ukel],
-    NbeKanClause.v) need at the similar and equal closures of [clsame]
-    (C4's Norm, part (n3d8h1d1b1), docs/plans/c4-norm.md).
+    decoding moves along equal code closures ([ckan_at_abs_eq]) and
+    similar ones ([ckan_at_abs_sim]), as the producers of the Kan
+    clause at the decodings ([ukel], NbeKanClause.v) need at the
+    similar and equal closures of [clsame] (C4's Norm, parts
+    (n3d8h1d1b1) and (n3d8h1d1b2), docs/plans/c4-norm.md).
 
     Source: Written here, after C4's NbeKanCof.v, with the moves of
     NbeSimLevels.v's [teq_sim_lvl] at the identity renaming; C3
@@ -151,4 +152,66 @@ Proof.
   rewrite <- (ty_dsubst_ext A _ _ Q).
   apply (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G) G'
     (cereg_abs_env _ _ _ _ Ru Rv G1) G' (ceenv_abs_env _ _ _ _ _ E) (ceenv_refl _) (seq_refl _) K).
+Qed.
+
+(** * Along the abstraction of a decoding at similar code closures *)
+
+(** At each fuel, the decoding of a closure is the decoding of a
+    similar one renamed, through which the environments are similar. *)
+Lemma cclo_sim_dsubst A rho delta A' rho' delta' : cclo_sim A rho delta A' rho' delta' ->
+  forall m, exists xi, ty_dsubst delta A = ty_ren xi (ty_dsubst delta' A') /\
+    env_sim xi (cat rho m) (cat rho' m).
+Proof.
+  intros H m; destruct (H m) as (xi & tau & -> & Q & S); exists xi; split; [| exact S].
+  rewrite ty_dsubst_ren, ty_dsubst_comp; f_equal; apply ty_dsubst_ext, Q.
+Qed.
+
+(** The abstraction's environments at similar code closures are
+    similar slot by slot: their parts are renamed fuel by fuel. *)
+Lemma denv_abs_env_sim u v A rho delta A' rho' delta' : cclo_sim A rho delta A' rho' delta' ->
+  denv true (abs_env u v (ty_parts [] (ty_dsubst delta A)) rho)
+    (abs_env u v (ty_parts [] (ty_dsubst delta' A')) rho').
+Proof.
+  intros H [| [| j]]; [apply (dsim_refl true) | apply (dsim_refl true) |].
+  intros m; apply vsim_tube; revert m; apply csim_eval; intros m.
+  destruct (cclo_sim_dsubst _ _ _ _ _ _ H m) as (xi & E & S).
+  pose proof (ty_parts_ren [] xi (ty_dsubst delta' A')) as P; cbn [upc] in P.
+  exists xi, dvar; rewrite E, P, tm_dsubst_id.
+  split; [exact (map_nth (tm_ren xi) _ abort j) |].
+  split; [intros i; reflexivity | exact S].
+Qed.
+
+(** The Kan predicate along the abstraction of a decoding moves along
+    similar code closures, in either direction. *)
+Theorem ckan_at_abs_sim l A rho delta A' rho' delta' u v A2 rho2 :
+  creg u -> creg v -> cereg rho -> cereg rho' -> cereg rho2 -> cclo_sim A rho delta A' rho' delta' ->
+  ckan_at l (ty_abs [] 2 (ty_dsubst delta A)) A2 (abs_env u v (ty_parts [] (ty_dsubst delta A)) rho) rho2 dvar <->
+  ckan_at l (ty_abs [] 2 (ty_dsubst delta' A')) A2
+    (abs_env u v (ty_parts [] (ty_dsubst delta' A')) rho') rho2 dvar.
+Proof.
+  intros Ru Rv G G' G2 H.
+  assert (T : ty_abs [] 2 (ty_dsubst delta A) = ty_abs [] 2 (ty_dsubst delta' A')).
+  { destruct (cclo_sim_dsubst _ _ _ _ _ _ H 0) as (xi & -> & _); apply ty_abs_ren. }
+  rewrite T; pose proof (denv_abs_env_sim u v _ _ _ _ _ _ H) as D.
+  assert (D2 : forall b, denv b rho2 rho2) by (intros b k; apply dsim_refl).
+  pose proof (cereg_abs_env _ _ (ty_parts [] (ty_dsubst delta A)) _ Ru Rv G) as GE.
+  pose proof (cereg_abs_env _ _ (ty_parts [] (ty_dsubst delta' A')) _ Ru Rv G') as GE'.
+  split; intros K.
+  - exact (ckan_at_denv false _ _ _ _ _ _ _ _ GE G2 GE' G2 (denv_flip _ _ _ D) (D2 _) K).
+  - exact (ckan_at_denv true _ _ _ _ _ _ _ _ GE' G2 GE G2 D (D2 _) K).
+Qed.
+
+(** The same, for the predicate over the derivations of [teq], as the
+    clause at the decodings states it. *)
+Corollary ckan_rel_abs_sim l A rho delta A' rho' delta' u v A2 rho2 :
+  creg u -> creg v -> cereg rho -> cereg rho' -> cereg rho2 -> cclo_sim A rho delta A' rho' delta' ->
+  ckan_rel (teq l) (ty_abs [] 2 (ty_dsubst delta A)) A2
+    (abs_env u v (ty_parts [] (ty_dsubst delta A)) rho) rho2 dvar <->
+  ckan_rel (teq l) (ty_abs [] 2 (ty_dsubst delta' A')) A2
+    (abs_env u v (ty_parts [] (ty_dsubst delta' A')) rho') rho2 dvar.
+Proof.
+  intros Ru Rv G G' G2 H.
+  rewrite <- (ckan_rel_iff _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G) G2),
+    <- (ckan_rel_iff _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G') G2).
+  apply ckan_at_abs_sim; assumption.
 Qed.
