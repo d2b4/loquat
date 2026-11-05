@@ -340,3 +340,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanSb.v` | written | C4's `NbeKanSim.v`, with one fuel for all slots of an environment |
 | `CartesianUniverses/NbeKanCodeLift.v` | written | C4's `NbeKanCodePi.v` and `NbeElPrem.v`; a lifted composition compared with the right side through the plain one |
 | `CartesianUniverses/NbeKanCodeGlue.v` | written | C4's `NbeKanCodePi.v` and `NbeSemCodesGlue.v`; C3 has no universes |
+| `CartesianUniverses/NbeValidForm.v` | written | C3's `NbeValidForm.v`, with the universes' case; Π, Σ and path types named `_parts` beside `NbeKanValidEquiv.v`'s |
+| `CartesianUniverses/NbeValidDeep.v` | written | C3's `NbeValidDeep.v`, with the cases of the universes and the decodings |
+| `CartesianUniverses/NbeFundMotive.v` | written | C3's `NbeFundMotive.v`, with `ckanv_of_ckv` new |

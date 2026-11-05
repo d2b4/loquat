@@ -49,8 +49,6 @@ fragment, which has no Kan composition and no Glue types.
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)):
-      - (n3d8h4) deep validity and the motives, after C3's
-        `NbeValidDeep.v` and `NbeFundMotive.v`;
       - (n3d8h5) the congruence of the Kan predicate along lines at the
         universes and the decodings, after C3's `NbeKanLineCong.v`
         (decision of 2026-11-05 on the order of (n3d8h5)); C4's

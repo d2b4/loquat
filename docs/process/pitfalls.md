@@ -821,6 +821,13 @@ repository also goes into its standards.
   ...` can fail on a plain file left there, silently skipping the rest of the
   `&&` chain. Make scratch directories with `mktemp -d`.
 
+- 2026-11-05, in C4's Norm part (n3d8h3e). `rocq_query` with several
+  `Check` or `About` commands in one `command` fails as a whole, with
+  reason `crashed`, at the first name not in scope or at `Print
+  Instances.sat` (`Print Instances` is a command), and returns none of
+  the other answers. Add the imports to its preamble, and `Check` a name
+  under the qualifier `Instances`.
+
 ## C1c's evaluation model
 
 - 2026-10-21, in C1c's `NbeNeIf.v` and `NbeSemIfStage.v`.
