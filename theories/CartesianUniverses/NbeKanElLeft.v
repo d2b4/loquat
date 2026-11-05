@@ -19,7 +19,9 @@
     predicate at the abstraction relates the right side's composition
     to itself, its tube and its base (NbeKanEl.v's [el_code_rr]), as
     the base and tube stages and the composition itself ask
-    ([el_rr], [el_rr0]).
+    ([el_rr], [el_rr0]). Since part (n3d8h1c2a) only those relations
+    are asked where it reads a neutral code ([ckan_rr]), which the
+    right side's own predicate gives ([el_kr]).
 
     Source: Written here, after C4's NbeKanGlue.v, which glues
     composition at Glue types stage by stage; C3 (CartesianCircle)
@@ -62,14 +64,15 @@ Let D1 := dscons (dsubst delta r') delta.
 (** The code line at a stage. *)
 Let line sigma := ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta)).
 
-(** The right side's Kan predicate with itself at every later stage
-    where the code line reads a neutral code, the Kan predicate at the
-    abstractions where it reads a code, and the stages off the
-    cofibration and along a direction not trivial where it reads a
-    neutral code. *)
+(** The right side's composition related to itself, its tube and its
+    base at every later stage where the code line reads a neutral code,
+    the Kan predicate at the abstractions where it reads a code, and
+    the stages off the cofibration and along a direction not trivial
+    where it reads a neutral code. *)
 Hypotheses
   (KR : forall sigma e, ccne (line sigma) dvar e ->
-     ckan_at l A' A' (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta))
+     ckan_rr (TEl c) A' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
+       r r1 r' r1' a a' t' b')
   (KA : forall sigma A1 delta1, ccode (line sigma) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A')
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar)
@@ -87,13 +90,11 @@ Hypotheses
 Lemma el_rr sigma : ckan_rr (TEl c) A' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
   r r1 r' r1' a a' t' b'.
 Proof.
-  assert (Gs : cereg (cenv_shift sigma rho)) by (apply cereg_shift, G).
-  assert (Gs' : cereg (cenv_shift sigma rho')) by (apply cereg_shift, G').
   pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as PS.
   destruct (el_line0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PS) as (R0 & D0).
   destruct (teq_el_code_ne _ _ _ _ _ _ _ _ _ D0) as [(A1 & delta1 & Hc) | (e & He)].
   - exact (el_code_rr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P sigma A1 delta1 Hc (KA sigma A1 delta1 Hc)).
-  - exact (rr_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS (KR sigma e He)).
+  - exact (KR sigma e He).
 Qed.
 
 (** The same at the composition's own stage. *)
@@ -208,16 +209,19 @@ End KanElLeft.
 
 (** * The case with a decoding on the left *)
 
-(** A line with a decoding of a code on the left is Kan, given the
-    right side's Kan predicate with itself at every later stage where
-    the code line reads a neutral code, and, for every composition
-    data, the Kan predicate at the abstraction of the decoding where
-    the code line reads a code, and the composition related to the
-    right side's where it reads a neutral code, off the cofibration
+(** A line with a decoding of a code on the left is Kan, given, for
+    every composition data, the right side's composition related to
+    itself, its tube and its base at every later stage where the code
+    line reads a neutral code, the Kan predicate at the abstraction of
+    the decoding where it reads a code, and the composition related to
+    the right side's where it reads a neutral code, off the cofibration
     along a direction not trivial. *)
 Theorem ckan_at_el_l l c A' rho rho' delta : cereg rho -> cereg rho' ->
-  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
-     ckan_at l A' A' (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
+     forall sigma e,
+     ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     ckan_rr (TEl c) A' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
+       r r1 r' r1' a a' t' b') ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
@@ -237,9 +241,27 @@ Proof.
   intros G G' KR KA KN r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
   assert (P : ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b')
     by exact (conj Er (conj Er' (conj Ea (conj HA (conj Hb (conj Ht Htb)))))).
+  pose proof (KR _ _ _ _ _ _ _ _ _ _ P) as KR0.
   pose proof (KA _ _ _ _ _ _ _ _ _ _ P) as KA0; pose proof (KN _ _ _ _ _ _ _ _ _ _ P) as KN0.
   split; [| split].
-  - exact (el_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR KA0 KN0).
-  - exact (el_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR KA0 KN0).
-  - exact (el_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR KA0 KN0).
+  - exact (el_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR0 KA0 KN0).
+  - exact (el_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR0 KA0 KN0).
+  - exact (el_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KR0 KA0 KN0).
+Qed.
+
+(** The right side's Kan predicate with itself at a stage gives its
+    composition there related to itself, its tube and its base, as
+    [ckan_at_el_l] asks. *)
+Lemma el_kr l c A' rho rho' delta : cereg rho -> cereg rho' ->
+  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     ckan_at l A' A' (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
+  forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
+  forall sigma e,
+  ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+  ckan_rr (TEl c) A' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
+    r r1 r' r1' a a' t' b'.
+Proof.
+  intros G G' KR r r1 r' r1' a a' t t' b b' P sigma e He.
+  exact (rr_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
+    (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) (KR sigma e He)).
 Qed.

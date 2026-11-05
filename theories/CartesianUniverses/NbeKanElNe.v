@@ -6,18 +6,21 @@
     left composition agrees. Where the right side is a decoding [TEl c']
     whose code line reads there a neutral code with the same [unlift],
     as [teq_ne] relates them, the right side's composition is one: it
-    is related to itself by [rr_kan] (NbeKanSelf.v), and the two
+    is related to itself, since part (n3d8h1c2a) with no Kan predicate
+    of the right side (NbeKanElNeRR.v's [rr_at]), and the two
     compositions read the reflections of one neutral composition
     (NbeComElNeAgree.v's [rcof_com_el_ne_agree]), which [cagree]'s
-    neutral disjunct ([cneu]) compares ([ckan_at_el_ne]).
+    neutral disjunct ([cneu]) compares ([ckan_at_el_ne]). So a decoding
+    is Kan with itself, given only the Kan predicate at the abstraction
+    of its decoding where its code line reads a code
+    ([ckan_at_el_self]).
 
     Source: Written here, after C4's NbeKanElLeft.v, whose
     [el_stage] gives the stages where the code line reads a code; C3
     has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanElLeft, CartesianUniverses.NbeComElNeAgree,
-    CartesianUniverses.NbeKanSelf, CartesianUniverses.NbeKanIcomPrem,
+    Dependencies: CartesianUniverses.NbeKanElNeRR, CartesianUniverses.NbeKanSelf, CartesianUniverses.NbeKanIcomPrem,
     CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCtx,
     CartesianUniverses.NbeShiftLaws, CartesianInterval.Decision, CartesianInterval.Stages, Stdlib.
 
@@ -25,21 +28,20 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stages.
-From Loquat.CartesianUniverses Require Export NbeKanElLeft NbeComElNeAgree.
+From Loquat.CartesianUniverses Require Export NbeKanElNeRR.
 From Loquat.CartesianUniverses Require Import NbeKanSelf NbeKanIcomPrem NbeSemDsubst NbeCtx
   NbeShiftLaws.
 Import ListNotations.
 
 (** * Two decodings at neutral codes *)
 
-(** A line between two decodings is Kan, given the right side's Kan
-    predicate with itself at every later stage, the Kan predicate at
+(** A line between two decodings is Kan, given the Kan predicate at
     the abstraction of the left decoding where its code line reads a
     code, and, where it reads a neutral code, the right code line's
-    reading of a neutral code with the same [unlift]. *)
+    reading of a neutral code with the same [unlift]: the right side's
+    composition is then related to itself, its tube and its base
+    (NbeKanElNeRR.v's [rr_at]). *)
 Theorem ckan_at_el_ne l c c' rho rho' delta : cereg rho -> cereg rho' ->
-  (forall sigma e, ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
-     ckan_at l (TEl c') (TEl c') (cenv_shift sigma rho') (cenv_shift sigma rho') (dcomp sigma delta)) ->
   (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
@@ -51,11 +53,19 @@ Theorem ckan_at_el_ne l c c' rho rho' delta : cereg rho -> cereg rho' ->
        unlift e = unlift e') ->
   ckan_at l (TEl c) (TEl c') rho rho' delta.
 Proof.
-  intros G G' KR KA HN; apply ckan_at_el_l; [exact G | exact G' | exact KR | exact KA |].
+  intros G G' KA HN.
+  assert (KR : forall r r1 r' r1' a a' t t' b b' (P : ckan_prem l (TEl c) (TEl c') rho rho' delta
+      r r1 r' r1' a a' t t' b b') sigma,
+    ckan_rr (TEl c) (TEl c') (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
+      r r1 r' r1' a a' t' b')
+    by (intros r r1 r' r1' a a' t t' b b' P;
+        exact (rr_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P (KA _ _ _ _ _ _ _ _ _ _ P) HN)).
+  apply ckan_at_el_l; [exact G | exact G' | | exact KA |].
+  { intros r r1 r' r1' a a' t t' b b' P sigma e _; exact (KR _ _ _ _ _ _ _ _ _ _ P sigma). }
   intros r r1 r' r1' a a' t t' b b' P sigma e Hr Ha He.
   destruct (HN sigma e He) as (e' & He' & Hu).
   destruct (rcof_com_el_ne_agree l c c' r r1 r' r1' a a' t t' b b' rho rho' delta sigma e e'
-    G G' P Hr Ha He He' Hu) as (N & HL & HR).
+    G G' P Hr Ha He He' Hu) as (N & _ & HL & HR).
   assert (Gs : cereg (cenv_shift sigma rho)) by (apply cereg_shift, G).
   assert (Gs' : cereg (cenv_shift sigma rho')) by (apply cereg_shift, G').
   pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as PS.
@@ -84,11 +94,25 @@ Proof.
         | exact (proj1 (rrel_req _ _ (Rt m _ _ (seq_sym _ _ (dcomp_id_l _)))))]. }
   exists (ceval R (cenv_shift sigma rho') d); split.
   - apply el_move; [exact G | exact G' | apply creg_eval, Gs' |].
-    exact (proj1 (rr_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS (KR sigma e He))).
+    exact (proj1 (KR _ _ _ _ _ _ _ _ _ _ P sigma)).
   - right; exists N; split.
     + destruct LR as (R1 & D1); exists (TEl c), (cenv_shift sigma rho), (dscons y d), R1.
       split; [exact Gs | split; [exact D1 | exact HL]].
     + destruct LM as (R2 & D2); exists (TEl c'), (cenv_shift sigma rho'), (dscons y d), R2.
       split; [exact Gs' | split; [exact D2 |]].
       exact (rcof_trans _ _ _ HX HR).
+Qed.
+
+(** So a decoding is Kan with itself, given only the Kan predicate at
+    the abstraction of its decoding where its code line reads a code. *)
+Corollary ckan_at_el_self l c rho delta : cereg rho ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c) rho rho delta r r1 r' r1' a a' t t' b b' ->
+     forall sigma A1 delta1,
+     ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
+     ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c))
+       (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho) dvar) ->
+  ckan_at l (TEl c) (TEl c) rho rho delta.
+Proof.
+  intros G KA; apply (ckan_at_el_ne _ _ _ _ _ _ G G KA).
+  intros sigma e He; exists e; split; [exact He | reflexivity].
 Qed.

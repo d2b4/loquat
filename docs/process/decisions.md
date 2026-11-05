@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design of C4's Norm part (n3d8h1c2), the right
+  side's own Kan predicate where a decoding's code line reads a neutral
+  code ([c4-norm.md](../plans/c4-norm.md)). `ckan_at_el_l` used that
+  predicate only for the right side's composition related to itself,
+  its tube and its base (`ckan_rr`), and asking it of a decoding with
+  itself is circular, since its own neutral stages ask it again.
+  Options: (a) the right side's predicate from an induction on stages
+  or on the line; (b) `ckan_at_el_l` asking only `ckan_rr`, given
+  without the right side's predicate: by reflection (`cper_reflect`),
+  which relates a computation to itself stage by stage where it reads
+  one neutral, and by gluing to its tube and base, which are related
+  to themselves by the premises. Chosen (b), split into (c2a) the case
+  of `teq_ne`, where both code lines read neutral codes alike and the
+  two compositions one neutral composition, and (c2b) the right sides
+  that `teq_el_r` and `teq_glue_r` relate to a neutral decoding. (c2a)
+  landed with it: a decoding is Kan with itself given only the
+  predicate at its abstractions (`ckan_at_el_self`), which the clause
+  at the decodings gives. Reversing costs `NbeKanElNeRR.v` and the
+  weakened hypothesis of `ckan_at_el_l` in four files; it stops being
+  cheap once (n3d8h1c3) builds `ckan_at_el` on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the order of C4's Norm parts (n3d8h1c2) and (n3d8h5)
   ([c4-norm.md](../plans/c4-norm.md)). (n3d8h1c2), the right side's own
   Kan predicate where a decoding's code line reads a neutral code,

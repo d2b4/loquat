@@ -123,7 +123,8 @@ End Agree.
     code lines of two decodings related by the premises both read
     neutral codes with the same [unlift], the two compositions read, up
     to the fuel, the reflections of one neutral composition, each at
-    its own decoding at the target. *)
+    its own decoding at the target; a composition, it is not read as a
+    canonical form ([nterm]). *)
 Theorem rcof_com_el_ne_agree l c c' r r1 r' r1' a a' t t' b b' rho rho' delta sigma e e' :
   cereg rho -> cereg rho' ->
   ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
@@ -132,7 +133,7 @@ Theorem rcof_com_el_ne_agree l c c' r r1 r' r1' a a' t t' b b' rho rho' delta si
   ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
   ccne (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e' ->
   unlift e = unlift e' ->
-  exists N,
+  exists N, nterm N /\
     rcof (fun m => ceval (com (TEl c) r r' a t b) rho delta m sigma)
       (fun m => reflect m (TEl c) (cat (cenv_shift sigma rho) m)
          (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta)) N) /\
@@ -166,5 +167,6 @@ Proof.
         e0 _ _ He0 (Hf e0 He0) (Hf' e0 He0)). }
   rewrite HT in HT'; injection HT' as <-.
   exists (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj (faces (csubst d a))) Ts xb).
+  split; [split; [intros [Hc | Hc]; discriminate | intros [Hc | (x & Hc)]; discriminate] |].
   split; [exact HL | exact HR].
 Qed.

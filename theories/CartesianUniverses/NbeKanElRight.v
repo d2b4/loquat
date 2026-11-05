@@ -46,5 +46,5 @@ Corollary ckan_at_el_r l A c rho rho' delta : cereg rho -> cereg rho' ->
   ckan_at l A (TEl c) rho rho' delta.
 Proof.
   intros G G' KR KA KN.
-  exact (ckan_at_sym _ _ _ _ _ _ G' G (ckan_at_el_l _ _ _ _ _ _ G' G KR KA KN)).
+  exact (ckan_at_sym _ _ _ _ _ _ G' G (ckan_at_el_l _ _ _ _ _ _ G' G (el_kr _ _ _ _ _ _ G' G KR) KA KN)).
 Qed.

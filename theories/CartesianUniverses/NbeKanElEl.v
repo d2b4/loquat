@@ -130,7 +130,8 @@ Proof.
   assert (M : cmono L0) by (apply creg_mono, creg_eval, GL).
   destruct (teq_el_el_cases _ _ _ _ _ _ _ _ _ D0) as [HC | [HC | HN]].
   - (* the left code line reads a code at the identity stage *)
-    refine (ckan_at_el_l _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
+    refine (ckan_at_el_l _ _ _ _ _ _ G G' (el_kr _ _ _ _ _ _ G G' KR) KA _ r r1 r' r1' a a' t t' b b'
+    Er Er' Ea HA Hb Ht Htb).
     intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
     exact (KT _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
   - (* the right code line reads a code at the identity stage *)
@@ -138,7 +139,7 @@ Proof.
     intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
     exact (KT' _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
   - (* neutral codes with the same [unlift], or codes *)
-    refine (ckan_at_el_ne _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
+    refine (ckan_at_el_ne _ _ _ _ _ _ G G' KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
     intros sigma e He; apply (el_line_ne _ _ _ _ _ G) in He.
     destruct (HN (dcomp dvar (dup sigma))) as [(e0 & e0' & H0 & H0' & U0) | (A1 & d1 & A1' & d1' & Hc & _)].
     + exists e0'; split; [exact (proj2 (el_line_ne _ _ _ _ _ G') H0') |].
@@ -194,7 +195,8 @@ Proof.
   assert (M : cmono (ceval c (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta))))
     by (apply creg_mono, creg_eval, GL).
   pose proof (teq_el_head_cases _ _ _ _ _ _ _ _ _ D0 N H) as HC.
-  refine (ckan_at_el_l _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
+  refine (ckan_at_el_l _ _ _ _ _ _ G G' (el_kr _ _ _ _ _ _ G G' KR) KA _ r r1 r' r1' a a' t t' b b'
+    Er Er' Ea HA Hb Ht Htb).
   intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
   exact (KT _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
 Qed.
