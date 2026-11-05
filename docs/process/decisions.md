@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the levels of the decodings' case of C4's Norm part
+  (n3d8g7c5b3) ([c4-norm.md](../plans/c4-norm.md)). Read in the
+  statements as they stand: the clause `ukan (teq j)` of a code at
+  `TU j` gives the Kan predicate against right sides equal at `j`
+  (`ckan_rel (teq j)`), while `ckan_line` at a line's level `l` asks
+  it against right sides equal at `l`; `teq_cumu` raises a derivation
+  but nothing lowered one, and `urel j` cannot name `teq` at higher
+  levels, since `uels` is a fixpoint on the level. And `ckv`'s clause
+  at `TEl t` asks nothing of `t`, while the clause needs the line's
+  generic point related at `TU j`, which the semantic equality of
+  `TEl t` with a type does not record. Options: (a) lower the right
+  side's equality from `l` to `j`, a derivation at `l` being one at
+  `j` when either closure is equal to itself at `j`, and ask `t` of
+  type `TU j` in `ckv`; (b) make `ckan_at` free of levels, which the
+  clause at `TU j` still cannot state. Chosen (a), splitting
+  (n3d8g7c5b3) into (b3a) the lowering (`NbePerLower.v`), (b3b) the
+  decodings' case with `ckv`'s clause at `TEl t`, and (b3c) the
+  induction. The lowering carries its hypothesis on either side, since
+  the codes' naturality at `teq_el_r` and `teq_ne` has the right
+  side's codes on the left. Reversing costs (b3a)'s file and the
+  clause in `ckv`; it stops being cheap once (b3c) builds on them.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how the clause `ukan` enters `urel` in C4's Norm part
   (n3d8g7c5b2b2b) ([c4-norm.md](../plans/c4-norm.md)). The plan had
   each place that builds `urel` take the clause as a hypothesis. Read

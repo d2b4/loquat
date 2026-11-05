@@ -206,6 +206,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanClause.v` | written | C4's definitions moved from `NbePer.v`, `NbeRegular.v`, `NbeSimClo.v`, `NbeComStage.v`, `NbeKanRel.v` and `NbeKanCode.v`; C3's `creg`, `cereg`, `comp_eq`, `csim` and `ctube`; C3 has no universes |
 | `CartesianUniverses/NbeKanRel.v` | written | C4's `ckan_at` (`NbeKan.v`), over a family of derivations, and `cper_iff` (`NbeCtx.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanCode.v` | written | C4's `ckan_rel` (`NbeKanRel.v`) and `cuniv_all` (`NbeKanLineUniv.v`); C3 has no universes |
+| `CartesianUniverses/NbePerSelf.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose inversions it follows; C3 has no levels |
+| `CartesianUniverses/NbePerLower.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose induction it follows; C3 has no levels |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |

@@ -10,6 +10,24 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-05, in C4's `NbePerLower.v`. `ltac:(reg)` (NbePerExt.v's
+  regularity tactic) given as an argument before the argument that
+  fixes its environment meets the goal `cereg ?ρ`, which its
+  `apply cereg_ren` and `apply cereg_shift` refine without end: the
+  compile ran out of memory. Give such arguments as terms
+  (`cereg_code _ _ (creg_eval _ _ _ G)`), or order the lemma so the
+  derivation comes first. Likewise `eauto` over a context of
+  derivations of `teq` searched past every limit; name the hypothesis,
+  or bound the search (`eapply H; eauto 1`).
+- 2026-11-05, in C4's `NbePerLower.v`. `induction 1` on `teq_` names a
+  premise under no binder `IHteq_` (numbered, `IHteq_1`, when there
+  are several) and places it after the `H`s, so the `H`s of a
+  constructor with such a premise shift from those of `teq_pi`. List
+  the names with `all: (idtac "--"; try (match reverse goal with H : _
+  |- _ => idtac H; fail end))` in a scratch copy. `intros D; induction
+  D` names them otherwise again; `unfold teq at 1; induction 1` keeps
+  them.
+
 - 2026-11-04, in C4's `NbeKanUFun.v`. A premise `Semantics.sat _ cbot`
   is an equation of two distinct dimensions, not `False`: `match F
   with end` fails ("Non exhaustive pattern-matching"); discharge
