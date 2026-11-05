@@ -211,6 +211,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanLineEl.v` | written | C4's `cuniv_all_ukan` (`NbeKanCode.v`), whose move of the generic point it follows, and `teq_lower` (`NbePerLower.v`); C3 has no universes; `ckan_line_ckv_el`, the case from `ckv`'s clause at decodings, added by Norm part (n3d8g7c5b3b2); `ckan_line_el_r`, by C4's `ckan_at_sym` (`NbeKanSelf.v`), added by Norm part (n3d8g7c5b3c1) |
 | `CartesianUniverses/NbeKanLineAll.v` | written | C3's `NbeKanLineAll.v` (CartesianCircle), with C4's levels, by cumulativity of the predicate, and the cases at the universes, at one level by the relation at a universe, and at decodings, from `NbeKanLineEl.v`; the size of a type as C3's `NormalForms.v`'s, with the universes and decodings |
 | `CartesianUniverses/NbeKanLineEq.v` | written | C3's `NbeKanLineEq.v` (CartesianCircle), with C4's levels: transitivity along a line at a level asks the middle pair equal there, and `ckanv` holds at every level; `ckan_at_trans` through C4's `ckan_prem_sym` and `ckan_prem_trans` (`NbeKanSelf.v`), whose `ckan_at_sym` C4 already has |
+| `CartesianUniverses/NbeSemEquiv.v` | written | C3's `NbeSemEquiv.v` (CartesianCircle), unchanged but for C4's names; C4's `csem_var` is in `NbeSemJudg.v`, which C3's `NbeSemVar.v` adds |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
