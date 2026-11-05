@@ -127,6 +127,11 @@ Proof. intros Hx H [| k]; [exact Hx | apply H]. Qed.
 Lemma cereg_mono rho : cereg rho -> cenv_mono rho.
 Proof. intros H k; apply H. Qed.
 
+(** The environment read at a fuel is below itself read at a larger
+    one. *)
+Lemma cat_le rho m m' : cereg rho -> m <= m' -> env_le (cat rho m) (cat rho m').
+Proof. intros G Hl k; exact (cereg_mono _ G k m m' Hl). Qed.
+
 Lemma creg_app f x : creg f -> creg x -> creg (capp f x).
 Proof.
   intros (Mf & Hf) (Mx & Hx); split; [apply cmono_app; assumption |].

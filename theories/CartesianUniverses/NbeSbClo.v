@@ -109,12 +109,12 @@ Proof.
   - destruct (H m) as (sg & tau & m1 & EA & Sd & K), (csb_sub _ _ m Ha) as (m2 & H2).
     exists (up sg), tau, (m1 + m2); split; [apply E, EA | split; [exact Sd |]].
     apply env_sub_ccons.
-    + apply (env_sub_up_fuel _ _ _ _ (cat rho' m1)); [apply env_le_cat; [exact G' | lia] | exact K].
+    + apply (env_sub_up_fuel _ _ _ _ (cat rho' m1)); [apply cat_le; [exact G' | lia] | exact K].
     + apply H2; lia.
   - destruct (H' m) as (sg & tau & m1 & EA & Sd & K), (csb_sup _ _ m Ha) as (m2 & H2).
     exists (up sg), tau, (m1 + m2); split; [apply E, EA | split; [exact Sd |]].
     apply env_sup_ccons.
-    + apply (env_sup_up_fuel _ _ (cat rho m1)); [apply env_le_cat; [exact G | lia] | exact K].
+    + apply (env_sup_up_fuel _ _ (cat rho m1)); [apply cat_le; [exact G | lia] | exact K].
     + apply H2; lia.
 Qed.
 
@@ -217,7 +217,7 @@ Proof.
     apply (rsub_le_r _ _ _ (vunglue_at m a' (cat rho' m1) delta' (ceval f' rho' delta' M) (c' M) sigma)).
     + apply (Hun sg tau); [apply erel_cat, G | exact K | exact Sd | apply Cf | apply H2; lia
                           | apply Cc | apply H3; lia].
-    + apply vunglue_at_le; [lia | apply env_le_cat; [exact G' | lia] | apply seq_refl
+    + apply vunglue_at_le; [lia | apply cat_le; [exact G' | lia] | apply seq_refl
                            | apply vle_refl | apply vle_refl].
   - destruct (H' m) as (sg & tau & m1 & EA & Sd & K); injection EA as -> _ _ _.
     destruct (csb_sup _ _ m Hf) as (m2 & H2), (csb_sup _ _ m Hc) as (m3 & H3).
@@ -227,7 +227,7 @@ Proof.
                               (ceval f rho delta M) (c M) sigma)).
     + apply (Hun sg tau); [apply erel_cat, G | exact K | exact Sd | apply Cf | apply H2; lia
                           | apply Cc | apply H3; lia].
-    + apply vunglue_at_le; [lia | apply env_le_cat; [exact G | lia] | apply seq_refl
+    + apply vunglue_at_le; [lia | apply cat_le; [exact G | lia] | apply seq_refl
                            | apply vle_refl | apply vle_refl].
 Qed.
 
@@ -243,7 +243,7 @@ Proof.
     + destruct (eval_sub m m (le_n _)) as (_ & _ & _ & _ & _ & _ & _ & Hre & _).
       apply Hre; [apply erel_venv; [apply erel_cat, G | apply seq_refl]
                  | apply env_sub_venv; [apply erel_cat, G | exact K] | apply seq_sim_comp, Sd].
-    + apply reflect_le; [lia | apply env_le_venv, env_le_cat; [exact G' | lia] | apply seq_refl].
+    + apply reflect_le; [lia | apply env_le_venv, cat_le; [exact G' | lia] | apply seq_refl].
   - destruct (H' m) as (sg & tau & m1 & -> & Sd & K).
     exists (m + S m + m1); intros sigma; unfold creflect, vreflect; set (M := m + S m + m1).
     apply (rsup_le_r _ _ (reflect (m + S m) (ty_subst sg (ty_dsubst tau A')) (venv sigma (cat rho m1))
@@ -251,7 +251,7 @@ Proof.
     + destruct (eval_sup m m) as (_ & _ & _ & _ & _ & _ & _ & Hre & _).
       apply Hre; [apply erel_venv; [apply erel_cat, G | apply seq_refl]
                  | apply env_sup_venv; [apply erel_cat, G | exact K] | apply seq_sim_comp, Sd].
-    + apply reflect_le; [lia | apply env_le_venv, env_le_cat; [exact G | lia] | apply seq_refl].
+    + apply reflect_le; [lia | apply env_le_venv, cat_le; [exact G | lia] | apply seq_refl].
 Qed.
 
 (** A closure with itself. *)

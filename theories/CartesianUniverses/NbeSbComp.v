@@ -53,9 +53,6 @@ Qed.
 Lemma erel_cat rho m : cereg rho -> erel (cat rho m) (cat rho m).
 Proof. intros G k; exact (proj2 (G k) m). Qed.
 
-Lemma env_le_cat rho m m' : cereg rho -> m <= m' -> env_le (cat rho m) (cat rho m').
-Proof. intros G L k; exact (proj1 (G k) _ _ L). Qed.
-
 (** An environment above the substitution's values at one fuel is above
     them at a larger fuel of its own, and an environment below them is
     below them at a larger fuel of theirs. *)
@@ -189,12 +186,12 @@ Proof.
     exists (m + m1); intros sigma; unfold ceval.
     apply (rsub_le_r _ _ _ (eval m t' (cat rho' m1) delta' sigma)).
     + exact (proj1 (eval_sub m m (le_n _)) t' sg tau _ _ _ _ (erel_cat _ _ G) K Sd sigma).
-    + apply eval_le; [lia | apply env_le_cat; [exact G' | lia]].
+    + apply eval_le; [lia | apply cat_le; [exact G' | lia]].
   - destruct (H' m) as (sg & tau & m1 & -> & Sd & K).
     exists (m + S m + m1); intros sigma; unfold ceval; set (M := m + S m + m1).
     apply (rsup_le_r _ _ (eval (m + S m) (tm_subst sg (tm_dsubst tau t')) (cat rho m1) delta sigma)).
     + exact (proj1 (eval_sup m m) t' sg tau _ _ _ _ (erel_cat _ _ G) K Sd sigma).
-    + apply eval_le; [lia | apply env_le_cat; [exact G | lia]].
+    + apply eval_le; [lia | apply cat_le; [exact G | lia]].
 Qed.
 
 (** * Examples *)

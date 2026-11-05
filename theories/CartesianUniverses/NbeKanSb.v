@@ -151,7 +151,7 @@ Proof.
           (env_sub_dsubst _ _ _ _ _ _ (env_sub_seq _ _ _ _ _ _ K (fun n => eq_sym (dcomp_id_l _ n))))
           (dcomp_id_r _) s) as X.
         rewrite tm_dsubst_id in X; exact X.
-      * apply eval_le; [lia | apply env_le_cat; [exact G' | lia]].
+      * apply eval_le; [lia | apply cat_le; [exact G' | lia]].
   - destruct (H' m) as (sg & tau & m1 & -> & Sd & K).
     exists (m + S m + m1); intros [| [| j]] sigma; cbn [abs_env ccons scons].
     + apply rsup_of_rle, (proj1 Cu); lia.
@@ -164,7 +164,7 @@ Proof.
           (env_sup_dsubst _ _ _ _ _ _ (env_sup_seq _ _ _ _ _ _ K (fun n => eq_sym (dcomp_id_l _ n))))
           (dcomp_id_r _) s) as X.
         rewrite tm_dsubst_id in X; exact X.
-      * apply eval_le; [lia | apply env_le_cat; [exact G | lia]].
+      * apply eval_le; [lia | apply cat_le; [exact G | lia]].
 Qed.
 
 (** The Kan predicate along the abstraction of a decoding moves along

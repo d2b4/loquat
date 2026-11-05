@@ -25,11 +25,6 @@ From Loquat.CartesianUniverses Require Import EvalStage Fuel FuelOrder StageLaws
 
 (** * Evaluated applications *)
 
-(** The environment read at a fuel is below itself read at a larger
-    one. *)
-Lemma cat_le rho m m' : cereg rho -> m <= m' -> env_le (cat rho m) (cat rho m').
-Proof. intros G Hl k; exact (cereg_mono _ G k m m' Hl). Qed.
-
 Lemma ccof_eval_app t u rho delta : cereg rho ->
   ccof (ceval (app t u) rho delta) (capp (ceval t rho delta) (ceval u rho delta)).
 Proof.

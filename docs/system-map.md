@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `NbeBeta.v` and `NbeSbComp.v` state one lemma twice: `cat_le`
-  and `env_le_cat`, an environment read at a larger fuel is above
-  itself. Sixteen files use the first, `NbeKanSb.v` and `NbeSbClo.v`
-  the second. Fixing it leaves one name for the law. Nothing else
-  builds on either. Fix, one batch: delete `env_le_cat` from
-  `NbeSbComp.v`, move `cat_le` to `NbeRegular.v`, below both, and rename the
-  uses; no headline statement changes.
-
 - C4 states four lemmas that nothing uses and no open part of
   `docs/plans/c4-norm.md` needs: `NbeSbClo.v`'s `cclo_sb_reg`,
   `NbeSbComp.v`'s `csb_app`, `SubstOrderSup.v`'s `rsup_le_l` (26 lines),
