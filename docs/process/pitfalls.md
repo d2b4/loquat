@@ -10,6 +10,18 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-04, in `LibLogRel/ValidityProperties.v` and
+  `ValidityEscape.v`. Generic over the terms, `rewrite ren_as_subst`
+  finds no `t⟨ρ⟩` when ρ is a well-formed weakening (`Γ ≤ Δ`), whose
+  renaming goes through the instance `Ren1_well_wk`; reach it by
+  conversion, `transitivity (t[ρ >> ids]); [exact (ren_as_subst _ _)|]`,
+  or under a context by `f_equal`. `eapply var0` on a goal
+  `[Γ ,, A ||-<l> ids var_zero : _ | _]` leaves its instances shelved
+  and unsolvable, since unifying `Rel 0` with `ids var_zero` fixes no
+  former; `rewrite <- (Rel_ids (Rel := Rel) var_zero)` first. And
+  `rewrite up_subst_fun_eq` fails, its law being pointwise: rewrite
+  `(up_subst_fun_eq (SubstFunctionLaws := FLaws) _ _)` at a variable.
+
 - 2026-11-02, in D4's and D5's `AxiomsTyping.v`. `apply (ty_var0 (A
   := U l))`, once `ty_var0` is `LibLogRel.SigIdGenericDerived`'s, whose
   conclusion `[Γ ,, A |- Rel 0 : A⟨↑⟩]` names the variable and the

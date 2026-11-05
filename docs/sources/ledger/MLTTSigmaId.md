@@ -100,8 +100,8 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Induction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end; since 2026-11-04 its definitions are in `LibLogRel/ValidityInduction.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Irrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIrrelevance.v`, which this file re-exports, restating `transValid` |
 | `MLTTSigmaId/Validity/IrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIrrelevancePER.v`, which this file re-exports, restating `transValidTm` and declaring the library's five instances, `perValid` transparent so that `iperValidTy`'s type matches the library's |
-| `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne` |
-| `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end |
+| `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityProperties.v`, which this file re-exports |
+| `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end; since 2026-11-04 its lemmas are in `LibLogRel/ValidityEscape.v`, which this file re-exports, restating `wkValidTm`, `escapeValidTm` and `substSTm` |
 | `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples` |
 | `MLTTSigmaId/Validity/ValidityTacticsMore.v` | ported | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d` [42] |
 | `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |

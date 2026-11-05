@@ -182,7 +182,7 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedId.
 
 From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Application Nat Empty Sigma
   SigmaPair Id.
-From Loquat.MLTTSigmaId.Validity Require Escape.
+From Loquat.MLTTSigmaId.Validity Require Irrelevance IrrelevancePER Escape.
 
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Application.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Nat.natElimRedEq.
@@ -1000,7 +1000,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.NormalRed.normRedId.
 
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Application Nat Empty
   Sigma SigmaPair Id.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Escape.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Irrelevance IrrelevancePER Escape.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Application.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Nat.natElimRedEq.

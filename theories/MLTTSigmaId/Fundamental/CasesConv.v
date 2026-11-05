@@ -139,7 +139,7 @@ Section FundamentalCasesConv.
   Proof.
     intros * [? VP0] [VΓ0] [] []; opector; tea.
     (** Here [opector] leaves the type of the conversion first. *)
-    1: eapply (Escape.substS (VF := natValid v)); irrValid.
+    1: eapply (ValidityEscape.substS (VF := natValid v)); irrValid.
     unshelve (eapply irrValidTm; [|eapply natElimCongValid]; irrValid); irrValid.
   Qed.
 
@@ -174,7 +174,7 @@ Section FundamentalCasesConv.
     FundTmEq Γ P[n..] (tEmptyElim P n) (tEmptyElim P' n').
   Proof.
     intros * [? VP0 ] [VΓ0]; opector; tea.
-    1: eapply (Escape.substS (VF := emptyValid v)); irrValid.
+    1: eapply (ValidityEscape.substS (VF := emptyValid v)); irrValid.
     eapply irrValidTm.
     2: eapply emptyElimCongValid; irrValid.
     tea.
