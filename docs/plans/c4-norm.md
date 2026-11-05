@@ -67,14 +67,13 @@ fragment, which has no Kan composition and no Glue types.
               types that `coe_is_equiv` coerces along, by
               NbeKanLineAll.v's `ckan_line_ckv_free` (decisions.md,
               2026-11-05). Left:
-              - (n3d8h2c2c3b) the hypotheses of NbeKanIsEquiv.v's
-                `ckan_at_is_equiv` for the line that `coe_is_equiv`
-                coerces along, from the bundle where its cofibration
-                holds: the codes `tm_dshift (tm_dsubst1 r' t)` and `t`
-                related at `TU j` along the line, and `coe_fun` from
-                `r'` to the line's point related at the functions
-                between their decodings, as NbeKanUFun.v's
-                `cper_coe_tube` relates it at `r`;
+              - (n3d8h2c2c3b2) `coe_fun` from `r'` to the line's
+                point related along the line at the functions between
+                the codes' decodings, the hypothesis of
+                NbeKanIsEquivLine.v's `ckan_at_line_is_equiv`, from the
+                bundle's Kan predicate at the tube's decodings, as
+                NbeKanUFun.v's `cper_coe_tube` relates it at `r`, under
+                every renaming and later stage (`cper_pi_iff`);
             - (n3d8h2c2d) `coe_is_equiv` related from the identity
               equivalence at its base (`NbeSemIdEquiv.v`'s
               `cper_id_is_equiv`, and `cper_id_equiv` along a trivial
