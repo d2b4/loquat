@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the content of C4's Norm part (n3d8g7c4b2)
+  ([c4-norm.md](../plans/c4-norm.md)), which the entry on the split of
+  (n3d8g7c4b) below planned as `com_u`'s equivalences, `coe_fun` and
+  `coe_is_equiv`, related at their types. Found when planning it: the
+  congruence clause (n3d8g7c4b3) reaches the Glue types of two `com_u`
+  codes through `urel_cglue`, whose hypothesis is `teq` at those Glue
+  types, and `teq_glue` (`NbePer.v`) asks of an equivalence only that
+  its first component, applied, relate related arguments, as the
+  ungluing (`vunglue_at`) reads only it. Options: relate both
+  components, as planned, which asks the Kan predicate at lines of
+  `is_equiv` types (Π, Σ and path types over the decodings) before
+  (n3d8g7c4b3); or relate the function alone in (n3d8g7c4b2), and move
+  `coe_is_equiv`'s relation to (n3d8g7c5), where a composition at the
+  decoding of a `com_u` code meets it. Chosen the second. Why: it is
+  what (n3d8g7c4b3) waits on, and the predicate at those lines is
+  (n3d8g7c5)'s own subject. Reversing costs moving the relation of
+  `coe_is_equiv` back before (n3d8g7c4b3); it stops being cheap once
+  (n3d8g7c5) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4b), the Kan
   predicate at the universes ([c4-norm.md](../plans/c4-norm.md)).
   Options: one part, or three: (n3d8g7c4b1) the boundary clauses, a

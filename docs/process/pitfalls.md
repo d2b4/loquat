@@ -10,6 +10,11 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-04, in C4's `NbeKanUFun.v`. A premise `Semantics.sat _ cbot`
+  is an equation of two distinct dimensions, not `False`: `match F
+  with end` fails ("Non exhaustive pattern-matching"); discharge
+  `ckan_at`'s tube premises at a coercion (`coe` is `com` at `cbot`)
+  with `ltac:(intros ? ? F; discriminate F)`.
 - 2026-11-04, in `LibLogRel/ValidityIntroPi.v`. `rewrite <- (U_subst σ)`
   fails to infer the class's other formers (`Nat`, `Zero`, ...) from
   `U` alone; name the instance, `U_subst (BaseFormerLaws := BLaws) σ`.
