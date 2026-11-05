@@ -50,21 +50,9 @@ fragment, which has no Kan composition and no Glue types.
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)), the Kan clauses first:
       - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`), split
-        (decision of 2026-11-05 on the split of (n3d8h2)), in the order
-        (h2a), (h2c1) to (h2c3), (h2b):
-        - (n3d8h2c) where it fails, against a right side that is a
-          Glue type off its cofibration, split (decision of 2026-11-05
-          revising the content of (n3d8g7c4b2)); `teq_glue` asks the
-          two equivalences related at `equiv T B` where the
-          cofibration holds, at every later stage, since (n3d8h2c1):
-          - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
-            code's Glue type against a Glue type off its cofibration,
-            split (decision of 2026-11-05 on the types at `r'`):
-            - (n3d8h2c3c) the instance at `com_u`'s abstraction, the
-              codes related at `TU j` by the bundle through the slots
-              (NbeAbsSlots.v's `cabs_com_el`), in `ucl`'s form by
-              `ckan_rel_abs_same`, `ckan_rel_abs_cof` and
-              `ckan_rel_iff`;
+        (decision of 2026-11-05 on the split of (n3d8h2)); against a
+        Glue type off its cofibration present (NbeKanUGlueOff.v's
+        `ucl_glue`), one part remains:
         - (n3d8h2b) against the other right sides: their layers over
           a Glue type off its cofibration (Glue types whose
           cofibrations hold, decodings of codes), read off the
