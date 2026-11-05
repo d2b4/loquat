@@ -67,21 +67,12 @@ fragment, which has no Kan composition and no Glue types.
               equivalence at its base, `cuhyps_equiv` from the bundle
               at each branch of the split, and `cuhyps_kan_off`'s
               hypothesis removed. Split, in this order:
-              - (n3d8h2c2d2) where `α` holds, the pair of `coe_fun t r' r`
-                and `coe_is_equiv t r r'` related at
-                `equiv (TEl P) (TEl b)`, and the types of equivalences
-                equal there. Left: (n3d8h2c2d2b) the pair by
-                NbeSemSigmaRel.v's `cper_sigma_iff`, at every renaming
-                and later stage (the bundle moved by `cuhyps_move`):
-                its function by NbeKanUFun.v's `cper_com_u_fun_tube`,
-                its proof by NbeKanCoeEquivSnd.v's
-                `cper_coe_is_equiv_fam`, the split read on its first
-                branch (`ccof_split_l`); and the types of equivalences
-                equal by NbeEquivLower.v's `cteq_equiv_parts`;
               - (n3d8h2c2d3) `cuhyps_equiv` from the bundle at each
-                branch of the split (`NbeSemIdEquiv.v`'s
-                `cper_id_equiv` along a trivial direction), and
-                `cuhyps_kan_off`'s hypothesis removed;
+                branch of the split (where `α` holds by
+                NbeKanCoeEquivPair.v's `cuhyps_equiv_tube`, along a
+                trivial direction by `NbeSemIdEquiv.v`'s
+                `cper_id_equiv`), and `cuhyps_kan_off`'s hypothesis
+                removed;
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
             code's Glue type, with the bundle's hypotheses moved to
             the abstraction and the equivalences' relation read off
