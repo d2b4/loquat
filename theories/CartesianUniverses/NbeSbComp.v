@@ -8,7 +8,7 @@
     substitution's values are related, in the two directions that
     [eval_sub] and [eval_sup] give. This file has the laws of [csb] at
     the operations on computations, as NbeSimClo.v's are of similarity;
-    NbeSbClo.v has those of [cclo_sb]. C4's Norm, part (n3d8h3c4a)
+    NbeSbClo.v has those of [cclo_sb], which NbeKanClause.v states. C4's Norm, part (n3d8h3c4a)
     (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbeSimClo.v and NbeSimDir.v,
@@ -34,17 +34,6 @@ Definition csb (c d : comp) : Prop :=
   creg c /\ creg d /\
   (forall m, exists m', vsub m (c m) (d m')) /\
   (forall m, exists m', vsup m (d m) (c m')).
-
-(** [cclo_sb A ρ δ A' ρ' δ']: at each fuel on either side, [A] is [A']
-    substituted of dimensions by [τ] and of terms by some [sg], [δ ∘ τ]
-    is [δ'], and [ρ'] is related to the values of [sg] under [ρ]. *)
-Definition cclo_sb (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
-  (delta' : stage) : Prop :=
-  cereg rho /\ cereg rho' /\
-  (forall m, exists sg tau m', A = ty_subst sg (ty_dsubst tau A') /\ seq (dcomp delta tau) delta' /\
-     env_sub m sg (cat rho m) delta (cat rho' m')) /\
-  (forall m, exists sg tau m', A = ty_subst sg (ty_dsubst tau A') /\ seq (dcomp delta tau) delta' /\
-     env_sup m sg (cat rho m') delta (cat rho' m)).
 
 (** * Fuel *)
 

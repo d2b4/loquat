@@ -249,6 +249,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanExt.v` | written | C3's `NbeKanExt.v`, with the moves of `cper_move` (`NbeKanFill.v`) and `cteq_eenv` (`NbeSemDsubst.v`) |
 | `CartesianUniverses/NbeKanCof.v` | written | C4's `NbeKanExt.v`, with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanSim.v` | written | C4's `NbeKanCof.v`, with the moves of `teq_sim_lvl` (`NbeSimLevels.v`) at the identity renaming; C3 has no universes |
+| `CartesianUniverses/NbeKanMove.v` | written | proof moved from C4's `NbeKanSim.v`, over a relation of environments in a direction |
 | `CartesianUniverses/NbeKanSame.v` | written | by induction on `clsame`, from the moves of C4's `NbeKanCof.v` and `NbeKanSim.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanStages.v` | written | from C4's `NbeCofReadings.v`'s `ucl_cof`, the clause read at the identity stage; C3 has no universes |
 | `CartesianUniverses/NbeKanGlue.v` | written | C3's `NbeKanGlue.v`, with C4's PER laws and gluing (`cper_glue`, `NbeCperStat.v`), without C3's line at the identity |
@@ -329,3 +330,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSbS1.v` | written | C4's `NbeSimS1.v`'s part at the circle, along `csb` |
 | `CartesianUniverses/NbePerMove.v` | written | moved from C4's `NbePerSim.v`, over the laws of a relation as hypotheses |
 | `CartesianUniverses/NbePerSb.v` | written | C4's `NbeSimDir.v` and `NbePerSim.v`, along `csb` and `cclo_sb` |
+| `CartesianUniverses/NbeSbLevels.v` | written | C4's `NbeSimLevels.v`, with the readback clauses of `eval_sub` and `eval_sup` |
+| `CartesianUniverses/NbeKanSb.v` | written | C4's `NbeKanSim.v`, with one fuel for all slots of an environment |

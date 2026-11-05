@@ -12,7 +12,8 @@
     (CartesianCircle) has no universes, and needs no such move.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCof, CartesianUniverses.NbeSimLevels,
+    Dependencies: CartesianUniverses.NbeKanCof, CartesianUniverses.NbeKanMove,
+    CartesianUniverses.NbeSimLevels,
     CartesianUniverses.NbeComEl, CartesianUniverses.Abstraction,
     CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws, Stdlib.
 
@@ -20,7 +21,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Import Abstraction NbeSimLevels NbeComEl SyntaxLaws ContextLaws.
-From Loquat.CartesianUniverses Require Export NbeKanCof.
+From Loquat.CartesianUniverses Require Export NbeKanCof NbeKanMove.
 Import ListNotations.
 
 (** * Environments similar slot by slot *)
@@ -85,47 +86,8 @@ Theorem ckan_at_denv b l A A' rho rho' delta rho2 rho2' :
   denv b rho2 rho -> denv b rho2' rho' ->
   ckan_at l A A' rho rho' delta -> ckan_at l A A' rho2 rho2' delta.
 Proof.
-  intros G G' G2 G2' E E' K r r1 r' r1' a a' t t' b0 b0' Er Er' Ea HA Hb Ht Htb.
-  assert (GS : forall sigma E0, cereg E0 -> cereg (cenv_shift sigma E0)) by (intros; apply cereg_shift; assumption).
-  set (nb := negb b).
-  assert (F : denv nb rho rho2) by exact (denv_flip _ _ _ E).
-  assert (F' : denv nb rho' rho2') by exact (denv_flip _ _ _ E').
-  assert (HA0 : forall sigma x, cteq l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-      A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
-  { intros sigma x.
-    exact (cteq_denv nb _ _ _ _ _ _ _ _ _ (GS _ _ G2) (GS _ _ G2') (GS _ _ G) (GS _ _ G')
-      (denv_shift _ _ _ _ F) (denv_shift _ _ _ _ F') (HA sigma x)). }
-  assert (Hb0 : cper A rho (dscons (dsubst delta r) delta) (ceval b0 rho delta) (ceval b0' rho' delta)).
-  { exact (cper_denv nb _ _ _ _ _ _ _ _ G2 G F (creg_eval _ _ _ G2) (creg_eval _ _ _ G2')
-      (creg_eval _ _ _ G) (creg_eval _ _ _ G') (dsim_eval _ _ _ _ _ F) (dsim_eval _ _ _ _ _ F') Hb). }
-  assert (Ht0 : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     cper A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)).
-  { intros sigma x Hs.
-    exact (cper_denv nb _ _ _ _ _ _ _ _ (GS _ _ G2) (GS _ _ G) (denv_shift _ _ _ _ F)
-      (creg_eval _ _ _ (GS _ _ G2)) (creg_eval _ _ _ (GS _ _ G2'))
-      (creg_eval _ _ _ (GS _ _ G)) (creg_eval _ _ _ (GS _ _ G'))
-      (dsim_eval _ _ _ _ _ (denv_shift _ _ _ _ F)) (dsim_eval _ _ _ _ _ (denv_shift _ _ _ _ F'))
-      (Ht sigma x Hs)). }
-  assert (Htb0 : forall sigma, Semantics.sat (dcomp sigma delta) a ->
-     cper A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
-       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r)) (comp_shift sigma (ceval b0 rho delta))).
-  { intros sigma Hs.
-    exact (cper_denv nb _ _ _ _ _ _ _ _ (GS _ _ G2) (GS _ _ G) (denv_shift _ _ _ _ F)
-      (creg_eval _ _ _ (GS _ _ G2)) (creg_shift _ _ (creg_eval _ _ _ G2))
-      (creg_eval _ _ _ (GS _ _ G)) (creg_shift _ _ (creg_eval _ _ _ G))
-      (dsim_eval _ _ _ _ _ (denv_shift _ _ _ _ F)) (dsim_shift _ _ _ _ (dsim_eval _ _ _ _ _ F))
-      (Htb sigma Hs)). }
-  destruct (K r r1 r' r1' a a' t t' b0 b0' Er Er' Ea HA0 Hb0 Ht0 Htb0) as (C1 & C2 & C3).
-  assert (CE : dsim b (ceval (com A r r' a t b0) rho2 delta) (ceval (com A r r' a t b0) rho delta))
-    by exact (dsim_eval _ _ _ _ _ E).
-  split; [| split].
-  - exact (cper_denv b _ _ _ _ _ _ _ _ G G2 E (creg_eval _ _ _ G) (creg_eval _ _ _ G')
-      (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') CE (dsim_eval _ _ _ _ _ E') C1).
-  - intros Ha; exact (cper_denv b _ _ _ _ _ _ _ _ G G2 E (creg_eval _ _ _ G) (creg_eval _ _ _ G')
-      (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') CE (dsim_eval _ _ _ _ _ E') (C2 Ha)).
-  - intros Hr; exact (cper_denv b _ _ _ _ _ _ _ _ G G2 E (creg_eval _ _ _ G) (creg_eval _ _ _ G')
-      (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') CE (dsim_eval _ _ _ _ _ E') (C3 Hr)).
+  exact (ckan_at_move denv dsim denv_flip denv_shift dsim_eval dsim_shift cper_denv cteq_denv
+    b l A A' rho rho' delta rho2 rho2').
 Qed.
 
 (** * Along the abstraction of a decoding at equal code closures *)

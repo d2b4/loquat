@@ -5,24 +5,24 @@
     code only (C4's Norm, part (n3d8h1d1b3), docs/plans/c4-norm.md).
 
     Source: Written here, by induction on [clsame], from the moves of
-    C4's NbeKanCof.v and NbeKanSim.v; C3 (CartesianCircle) has no
-    universes.
+    C4's NbeKanCof.v, NbeKanSim.v and NbeKanSb.v; C3 (CartesianCircle)
+    has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanSim,
+    Dependencies: CartesianUniverses.NbeKanSim, CartesianUniverses.NbeKanSb,
     CartesianUniverses.NbeRegular, CartesianUniverses.NbeComEl,
     CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import NbeRegular NbeComEl SyntaxLaws.
+From Loquat.CartesianUniverses Require Import NbeRegular NbeComEl SyntaxLaws NbeKanSb.
 From Loquat.CartesianUniverses Require Export NbeKanSim.
 Import ListNotations.
 
 (** Closures related by [clsame] have regular environments. *)
 Lemma clsame_reg A rho delta A' rho' delta' : clsame A rho delta A' rho' delta' -> cereg rho /\ cereg rho'.
-Proof. induction 1; tauto. Qed.
+Proof. induction 1 as [| | | ? ? ? ? ? ? H | |]; try tauto; destruct H as (G & G' & _); tauto. Qed.
 
 (** The Kan predicate along the abstraction of a decoding, with any base
     and tube, holds at a closure exactly when it holds at one related by
@@ -34,7 +34,7 @@ Theorem ckan_at_abs_same l A rho delta A1 rho1 delta1 : clsame A rho delta A1 rh
     (abs_env u v (ty_parts [] (ty_dsubst delta1 A1)) rho1) rho2 dvar.
 Proof.
   induction 1 as [A rho delta rho' delta' G G' E Q | A rho delta rho' delta' G G' E Q
-    | A rho delta A' rho' delta' G G' H | A rho delta A' rho' delta' _ IH
+    | A rho delta A' rho' delta' G G' H | A rho delta A' rho' delta' H | A rho delta A' rho' delta' _ IH
     | A rho delta A1 rho1 delta1 A' rho' delta' _ IH1 _ IH2]; intros u v A2 rho2 Ru Rv G2.
   - split; intros K.
     + exact (ckan_at_abs_eq _ _ _ _ _ _ _ _ _ _ Ru Rv G G' G2 E Q K).
@@ -43,6 +43,7 @@ Proof.
     + exact (ckan_at_abs_cof _ _ _ _ _ _ _ _ Ru Rv G G' G2 E K).
     + exact (ckan_at_abs_cof _ _ _ _ _ _ _ _ Ru Rv G' G G2 (conj (proj2 E) (proj1 E)) K).
   - apply ckan_at_abs_sim; assumption.
+  - apply ckan_at_abs_sb; assumption.
   - symmetry; apply IH; assumption.
   - rewrite (IH1 u v A2 rho2 Ru Rv G2); apply IH2; assumption.
 Qed.
