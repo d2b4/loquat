@@ -56,10 +56,17 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c3) the other direction: evaluation under the environment
-            below evaluation under the substitution at a larger fuel;
           - (n3d8h3c4) `teq_` moves along the two directions together, after
-            `NbePerSim.v` and `NbePerCof.v`;
+            `NbePerSim.v` and `NbePerCof.v`: by induction on `teq_`, along
+            the relation of closures `(A, E, D) ~ (A', E', D')` that asks,
+            at every `m`, a substitution `sg`, a dimension substitution
+            `tau`, `g` and `m'` with `A = A'[sg]⟨tau⟩`, the stages agreeing,
+            `env_sub g sg (cat E m) D (cat E' m')`, and, at every `m`, such
+            data with `env_sup g sg (cat E m') D (cat E' m)`. Its use: with
+            `ρ' k := ceval (sg k) E D`, `ceval t[sg] E D m` is below `ceval t
+            ρ' D m` by `eval_sub` at the grade `m`, and `ceval t ρ' D m` is
+            below `ceval t[sg] E D (2m+1)` by `eval_sup` at the grade `m`,
+            with `env_sup` from `rsup_of_rle` and the fuel's monotonicity;
           - (n3d8h3c5) `ckan_at_pi` and `ckan_at_sigma` without their family
             instances, from (n3d8h3c4);
           - (n3d8h3c6) the predicate at a Π or Σ type of decodings of codes

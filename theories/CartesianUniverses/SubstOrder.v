@@ -126,29 +126,6 @@ Proof. apply rsub_of_rle, rle_refl. Qed.
 Lemma vsub_refl g v : vsub g v v.
 Proof. intros sigma; apply rsub_refl. Qed.
 
-Lemma rsub_of_rsim g b : forall a, rsim a b -> rsub g a b.
-Proof.
-  induction b as [t | A rho IH delta e | t rho IH delta | b1 IH1 b2 IH2 | f IH | b IH | r r' c t IHt u IHu | A rho IH delta |];
-    intros [t0 | A0 rho0 delta0 e0 | t0 rho0 delta0 | a1 a2 | f0 | a0 | r0 r0' c0 t1 u1 | A0 rho0 delta0 |] H;
-    cbn in H |- *; try easy; try (injection H as ->; reflexivity).
-  - destruct H as (-> & xi & tau & -> & Hd & Hr); split; [reflexivity |].
-    exists (fun k => var (xi k)), tau; split; [symmetry; apply ty_subst_var_ren |]; split; [exact Hd |].
-    intros k j sigma _; destruct (eval_var_cases j (xi k) rho0 delta0 sigma) as [-> | ->];
-      [apply rsub_bot | apply IH, Hr].
-  - destruct H as (xi & tau & -> & Hd & Hr); exists (fun k => var (xi k)), tau.
-    split; [apply tm_ren_as_subst |]; split; [exact Hd |].
-    intros k j sigma _; destruct (eval_var_cases j (xi k) rho0 delta0 sigma) as [-> | ->];
-      [apply rsub_bot | apply IH, Hr].
-  - destruct H; split; [apply IH1 | apply IH2]; assumption.
-  - intros r; apply IH, H.
-  - apply IH, H.
-  - destruct H as (-> & -> & -> & Ht & Hu); repeat split; intros s; [apply IHt, Ht | apply IHu, Hu].
-  - destruct H as (xi & tau & -> & Hd & Hr).
-    exists (fun k => var (xi k)), tau; split; [symmetry; apply ty_subst_var_ren |]; split; [exact Hd |].
-    intros k j sigma _; destruct (eval_var_cases j (xi k) rho0 delta0 sigma) as [-> | ->];
-      [apply rsub_bot | apply IH, Hr].
-Qed.
-
 (** * Composition with the order of the fuel and with similarity *)
 
 Lemma rsub_le_l g c : forall a b, rle a b -> rsub g b c -> rsub g a c.

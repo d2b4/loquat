@@ -321,3 +321,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/SubstOrder.v` | written | C3's `SubstOrder.v`, with a clause at the codes, related as closures are |
 | `CartesianUniverses/SubstOrderLaws.v` | written | C3's `SubstOrderLaws.v`, with the clause at the codes; reflection and the projections left to the induction on the fuel, since C4's are by fuel |
 | `CartesianUniverses/EvalSubstOrder.v` | written | C3's `EvalSubstOrder.v`, with the cases of C4's `EvalSimilar.v`: composition at a code's decoding and at a universe, the codes and their lift, reflection and the projections by fuel, the readback of codes |
+| `CartesianUniverses/SubstOrderSup.v` | written | C4's `SubstOrder.v` and `SubstOrderLaws.v` with the sides swapped: the environment's side on the left, below the substitution's values at one fuel, the grade's successor |
+| `CartesianUniverses/EvalSubstSup.v` | written | C4's `EvalSubstOrder.v` with the sides swapped and the substituted side at the larger fuel `n + S g`; regularity on the substituted side from `EvalStageExt.v`'s `eval_vrel` |

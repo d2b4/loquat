@@ -1016,6 +1016,15 @@ repository also goes into its standards.
   hypothesis at `shape_of (equiv T B)` and `equiv T B`: unfold `equiv`
   and `cbn [shape_of]` in a copy of it first.
 
+- 2026-11-05, in C4's Norm part (n3d8h3c3). A goal `rsup g a (eval
+  (S (n + S g)) (sg k) rho delta sigma)` that `simpl` has unfolded on a
+  stuck `sg k` no longer unifies with `fuel_mono`'s statement under
+  `refine`; state the fuel's order on `eval (S (n + S g))` in an
+  `assert` and close by `exact`, by conversion (`EvalSubstSup.v`). And
+  `apply vrel_tube, eval_reg, Rr1` fails to unify a hypothesis from
+  destructing `rrel` at `RCode`: use `apply vrel_tube, eval_reg; exact
+  Rr1`.
+
 ## C3's completeness model at the circle
 
 - 2026-10-24, in C3's Dec part (d4c3e3). Two evaluations that differ
