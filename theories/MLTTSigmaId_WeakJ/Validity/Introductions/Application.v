@@ -2,7 +2,11 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Application.v at commit 9ca549d.
+    theories/Validity/Introductions/Application.v at commit 9ca549d. The
+    lemmas are generic over the terms and come from
+    LibLogRel.ValidityIntroApplication, which this file re-exports;
+    appValid, a headline theorem, is restated here and proved by the
+    library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -10,12 +14,15 @@
     MLTTSigmaId_WeakJ.LogicalRelation,
     MLTTSigmaId_WeakJ.LogicalRelation.Properties,
     MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Application,
-    MLTTSigmaId_WeakJ.Validity.Validity, MLTTSigmaId_WeakJ.Validity.Induction,
+    MLTTSigmaId_WeakJ.Validity.Validity,
+    MLTTSigmaId_WeakJ.Validity.Induction,
     MLTTSigmaId_WeakJ.Validity.Irrelevance,
     MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
-    MLTTSigmaId_WeakJ.Validity.Properties, MLTTSigmaId_WeakJ.Validity.Escape,
+    MLTTSigmaId_WeakJ.Validity.Properties,
+    MLTTSigmaId_WeakJ.Validity.Escape,
     MLTTSigmaId_WeakJ.Validity.Introductions.Pi,
-    MLTTSigmaId_WeakJ.Validity.ValidityTactics.
+    MLTTSigmaId_WeakJ.Validity.ValidityTactics,
+    LibLogRel.ValidityIntroApplication.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -32,52 +39,15 @@ From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelev
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Pi.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import ValidityTactics.
 
+From Loquat.LibLogRel Require Export ValidityIntroApplication.
+
 Set Universe Polymorphism.
-Set Printing Primitive Projection Parameters.
 
-Section Application.
-Context `{GenericTypingProperties}.
-
-Set Printing Universes.
-
-Lemma appcongValid {Γ Γ' F F' G G' t u a b l}
-  {VΓ : [||-v Γ ≅ Γ']}
-  {VΠFG : [Γ ||-v<l> tProd F G ≅ tProd F' G' | VΓ]}
-  (Vtu : [Γ ||-v<l> t ≅ u : tProd F G | VΓ | VΠFG])
-  (Vab : [Γ ||-v<l> a ≅ b : F | VΓ | _])
-  (VGa := substSΠ VΠFG Vab) :
-  [Γ ||-v<l> tApp t a ≅ tApp u b : G[a..] | VΓ | VGa].
-Proof.
-  constructor; intros; instValid Vσσ'; cbn.
-  unshelve eapply irrLREq; cycle -1.
-  1: eapply (appcongTerm RVΠFG RVtu RVab).
-  all: refold; now rewrite <-!singleSubstComm'.
-Qed.
-
-Lemma appcongValid' {Γ Γ' F F' G G' C C' t u a b l}
-  {VΓ : [||-v Γ ≅ Γ']}
-  {VΠFG : [Γ ||-v<l> tProd F G ≅ tProd F' G' | VΓ]}
-  (Vtu : [Γ ||-v<l> t ≅ u : tProd F G | VΓ | VΠFG])
-  (Vab : [Γ ||-v<l> a ≅ b : F | VΓ | validΠdom VΠFG])
-  (VC : [Γ ||-v<l> C ≅ C' | VΓ])
-  (eqC : C = G[a..]):
-  [Γ ||-v<l> tApp t a ≅ tApp u b : C | VΓ | VC].
-Proof.
-  eapply irrValidTm, appcongValid; tea.
-  rewrite <-eqC; irrValid.
-  Unshelve. all: irrValid.
-Qed.
-
-Lemma appValid {Γ F G t u l}
+Lemma appValid `{GenericTypingProperties} {Γ F G t u l}
   {VΓ : [||-v Γ]}
-  (* {VF : [Γ ||-v<l> F | VΓ]} *)
   {VΠFG : [Γ ||-v<l> tProd F G | VΓ]}
   (Vt : [Γ ||-v<l> t : tProd F G | VΓ | VΠFG])
   (Vu : [Γ ||-v<l> u : F | VΓ | _])
   (VGu := substSΠ VΠFG Vu) :
   [Γ ||-v<l> tApp t u : G[u..] | VΓ | VGu].
-Proof.
-  eapply lrefl, appcongValid; tea.
-Qed.
-
-End Application.
+Proof. exact (ValidityIntroApplication.appValid Vt Vu). Qed.

@@ -104,8 +104,8 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Universe.v` | adapted | `MLTTSigmaId/Validity/Introductions/Universe.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroUniverse.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Var.v` | adapted | `MLTTSigmaId/Validity/Introductions/Var.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroVar.v`, which this file re-exports, restating `varnValid` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Poly.v` | adapted | `MLTTSigmaId/Validity/Introductions/Poly.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroPoly.v`, which this file re-exports |
-| `MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v` | adapted | `MLTTSigmaId/Validity/Introductions/Pi.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/Validity/Introductions/Application.v` | adapted | `MLTTSigmaId/Validity/Introductions/Application.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v` | adapted | `MLTTSigmaId/Validity/Introductions/Pi.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroPi.v`, which this file re-exports, restating `PiValidU` |
+| `MLTTSigmaId_WeakJ/Validity/Introductions/Application.v` | adapted | `MLTTSigmaId/Validity/Introductions/Application.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroApplication.v`, which this file re-exports, restating `appValid` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v` | adapted | `MLTTSigmaId/Validity/Introductions/Lambda.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Eta.v` | adapted | `MLTTSigmaId/Validity/Introductions/Eta.v`, unchanged but for its imports; since 2026-11-04 it names `ValidityIntroPoly.eq_subst_2` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/SimpleArr.v` | adapted | `MLTTSigmaId/Validity/Introductions/SimpleArr.v`, unchanged but for its imports |

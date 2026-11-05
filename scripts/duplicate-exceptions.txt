@@ -59,9 +59,7 @@ identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId/Ty
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
-# D1 and D2, Validity/Introductions/ (3): D1's terms lack D2's Σ and identity types; these reach them through D1's LogicalRelation/Properties and Syntax/All.
-identical theories/MLTT/Validity/Introductions/Application.v theories/MLTTSigmaId/Validity/Introductions/Application.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Introductions/Pi.v theories/MLTTSigmaId/Validity/Introductions/Pi.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
+# D1 and D2, Validity/Introductions/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's LogicalRelation/Properties and Syntax/All.
 identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId/Validity/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
 
 # D1 and D2-W, top level (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and DeclarativeInstances.
@@ -100,9 +98,7 @@ identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId_We
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId_WeakJ/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
-# D1 and D2-W, Validity/Introductions/ (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's LogicalRelation/Properties and Syntax/All.
-identical theories/MLTT/Validity/Introductions/Application.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Application.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
-identical theories/MLTT/Validity/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All
+# D1 and D2-W, Validity/Introductions/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's LogicalRelation/Properties and Syntax/All.
 identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
 
 # D1 and D3, top level (3): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's Syntax/All and DeclarativeInstances.
@@ -215,12 +211,14 @@ identical theories/MLTTSigmaId/Validity/Irrelevance.v theories/MLTTSigmaId_WeakJ
 identical theories/MLTTSigmaId/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 identical theories/MLTTSigmaId/Validity/ValidityTactics.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTactics.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 
-# D2 and D2-W, Validity/Introductions/ (8): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER and Validity/Induction.
+# D2 and D2-W, Validity/Introductions/ (10): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER and Validity/Induction.
+identical theories/MLTTSigmaId/Validity/Introductions/Application.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Application.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Eta.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Eta.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Id.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Id.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
+identical theories/MLTTSigmaId/Validity/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more
 identical theories/MLTTSigmaId/Validity/Introductions/Var.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Var.v  imports D2's GenericAll, Validity/Escape, Validity/Induction and more

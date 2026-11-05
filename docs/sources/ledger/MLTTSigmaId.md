@@ -106,8 +106,8 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Introductions/Universe.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroUniverse.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Introductions/Var.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroVar.v`, which this file re-exports, restating `varnValid` |
 | `MLTTSigmaId/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroPoly.v`, which this file re-exports |
-| `MLTTSigmaId/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Pi.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroPi.v`, which this file re-exports, restating `PiValidU` |
+| `MLTTSigmaId/Validity/Introductions/Application.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroApplication.v`, which this file re-exports, restating `appValid` |
 | `MLTTSigmaId/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid`, with the substitution equations stated in `Poly.v` and `LibLogRel` used from there |
 | `MLTTSigmaId/Validity/Introductions/Eta.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [43] |
 | `MLTTSigmaId/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |

@@ -10,6 +10,14 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-04, in `LibLogRel/ValidityIntroPi.v`. `rewrite <- (U_subst σ)`
+  fails to infer the class's other formers (`Nat`, `Zero`, ...) from
+  `U` alone; name the instance, `U_subst (BaseFormerLaws := BLaws) σ`.
+  And `tea` is `try eassumption`, so a typing premise it leaves stays a
+  goal: list the goals with `all: match goal with |- ?g => idtac g
+  end; fail` in a dune build rather than an MCP state, whose output
+  prints the whole section context for every goal.
+
 - 2026-11-04, in `LibLogRel/ValidityIntroVar.v`. `rewrite wk1_ren_on in
   h` found no subterm in a hypothesis from `wk1ValidTm`, though the
   printed term was `(Rel n)⟨wk1 d⟩`: the hypothesis reaches the
