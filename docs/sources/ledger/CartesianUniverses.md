@@ -209,6 +209,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbePerSelf.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose inversions it follows; C3 has no levels |
 | `CartesianUniverses/NbePerLower.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose induction it follows; C3 has no levels |
 | `CartesianUniverses/NbeKanLineEl.v` | written | C4's `cuniv_all_ukan` (`NbeKanCode.v`), whose move of the generic point it follows, and `teq_lower` (`NbePerLower.v`); C3 has no universes; `ckan_line_ckv_el`, the case from `ckv`'s clause at decodings, added by Norm part (n3d8g7c5b3b2); `ckan_line_el_r`, by C4's `ckan_at_sym` (`NbeKanSelf.v`), added by Norm part (n3d8g7c5b3c1) |
+| `CartesianUniverses/NbeKanLineAll.v` | written | C3's `NbeKanLineAll.v` (CartesianCircle), with C4's levels, by cumulativity of the predicate, and the cases at the universes, at one level by the relation at a universe, and at decodings, from `NbeKanLineEl.v`; the size of a type as C3's `NormalForms.v`'s, with the universes and decodings |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
