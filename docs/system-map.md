@@ -767,3 +767,27 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `LibLogRel/Syntax/ElimSuccLaws.v` states `liftSubst_singleSubst_eq :
+  t[u .: ↑ >> ids][v..] = t[u[v..]..]`, which is
+  `Syntax/SubstLemmas.v`'s `liftSubst_scons_eq` at the substitution
+  `ids`, since `v..` is `v .: ids`. Its uses are `LogRelIntroNat.v`'s
+  recursor case and D2's and D2-W's `Validity/Introductions/Nat.v`,
+  through the name that their `AutoSubst/Extra.v` gives it. Fixing it
+  states the law once; the validity of the recursor, which the
+  deduplication will move to the library, builds on it. Fix, one batch:
+  delete the lemma and its names in the rows, rewriting with
+  `liftSubst_scons_eq` at `ids`; in `LogRelIntroNat.v`, which has no
+  AutoSubst functions, at an instance of `SubstFunctionLaws` for the
+  generic substitution itself.
+- Eleven declarations of `LibLogRel` that nothing in `theories/` or
+  `audit/` uses and that are no headline theorems, all kept from
+  LogRel-Coq: `LogRelIntroSigma.v`'s `redtmwf_fst` and `redtmwf_snd`
+  (moved there on 2026-11-04, unused in the rows' copies too),
+  `GenericDeterminism.v`'s `redtmwf_whne` and `redtywf_whne`,
+  `GenericJudgments.v`'s `term_class_ty` and `type_class_ty`,
+  `PackedPER.v`'s `mk_packed_iper`, `packed_iper_per` and
+  `mk_packed_ciper`, `Syntax/BasicAst.v`'s `sort_of_product` and
+  `Syntax/WellWeakening.v`'s `wk_section`. Fixing it removes dead code
+  from the shared library; nothing builds on them. Fix, one batch:
+  delete them, saying so in each file's ledger note.
