@@ -19,6 +19,25 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4b), the Kan
+  predicate at the universes ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part, or three: (n3d8g7c4b1) the boundary clauses, a
+  composition in `TU j` related to its tube at the target where its
+  cofibration holds and to its base along a trivial direction;
+  (n3d8g7c4b2) the relation of `com_u`'s equivalences, `coe_fun` and
+  `coe_is_equiv`, at their types, given the predicate at the lines of
+  the level below; (n3d8g7c4b3) the congruence clause by
+  `NbeGlueCodes.v`'s `urel_cglue`, and `ckan_at` at `TU j` with its
+  right sides. Chosen: three. Why: the boundary clauses need only that
+  `com_u`'s Glue code evaluates as its part where its cofibration
+  holds, which (n3d8g7c4a2b2) gave, and the split of the part, while
+  the congruence needs the equivalences related, a composition at an
+  `is_equiv` type of each line; one batch for all would restate C3's
+  Kan predicate at Σ and Π types inside the universe's case. Reversing
+  costs only the order of the parts. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4a2b1c2b)
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
   `unat`'s persistence with every use, as planned; or two, the lemma
@@ -63,7 +82,7 @@ or "below", it means the backlog of its date, which
   persistence in `teq_ne` and `unat`, with the laws using
   (n3d8g7c4a2b1b)'s. Why: the first is consistent alone, since
   `teq_ne` and `unat` still give codes at every stage where
-  `NbeShiftNat.v`'s `el_of_ne` builds `teq_el_l` from them, and each
+  `NbeShiftCodes.v`'s `el_of_ne` builds `teq_el_l` from them, and each
   half touches about twenty files, near one batch. Reversing it costs
   nothing but merging two parts' plans; it stops being cheap once
   (n3d8g7c4a2b1c2) lands. Decided under the reversible-decision rule;

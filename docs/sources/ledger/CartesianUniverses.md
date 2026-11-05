@@ -195,6 +195,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemComBool.v` | written | C3's `NbeSemComBool.v` |
 | `CartesianUniverses/NbeKan.v` | written | C3's `NbeKan.v` |
 | `CartesianUniverses/NbeKanBool.v` | written | C3's `NbeKanBool.v` |
+| `CartesianUniverses/NbeKanU.v` | written | C4's `NbeKanBool.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
