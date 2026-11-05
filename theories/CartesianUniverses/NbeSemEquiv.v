@@ -15,7 +15,8 @@
     the right side's with this.
 
     Source: Written here, following C3's NbeSemEquiv.v (CartesianCircle),
-    unchanged but for C4's names; C3's file follows C2's, written here
+    unchanged but for C4's names and the path type of [csem_contr_fam]'s
+    family, a lemma of its own ([csem_contr_path]); C3's file follows C2's, written here
     after EquivTyping.v's [equiv_eq], for the definitions of Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
@@ -86,14 +87,13 @@ Proof. intros HA HB zeta; exact (csem_ty_pi _ _ _ _ _ _ (HA zeta) (HB zeta)). Qe
 
 (** The families of a contractible type, of a homotopy fiber and of the
     type of equivalences, which the rules of their elements take. *)
-Lemma csem_contr_fam phi Gamma X X' : csv phi Gamma X X' ->
-  csem_ty_eq phi (X :: Gamma) (TPi (ty_ren S X) (TPath (ty_dshift (ty_ren S (ty_ren S X))) (var 1) (var 0)))
-    (TPi (ty_ren S X') (TPath (ty_dshift (ty_ren S (ty_ren S X'))) (var 1) (var 0))).
+Lemma csem_contr_path phi Gamma X X' : csv phi Gamma X X' ->
+  csem_ty_eq phi (ty_ren S X :: X :: Gamma) (TPath (ty_dshift (ty_ren S (ty_ren S X))) (var 1) (var 0))
+    (TPath (ty_dshift (ty_ren S (ty_ren S X'))) (var 1) (var 0)).
 Proof.
   intros H; pose proof (csv_id _ _ _ _ H) as H0; pose proof (csem_ty_wf_l _ _ _ _ H0) as W0.
   pose proof (csv_dshift _ _ _ _ H) as H1; pose proof (csem_ty_wf_l _ _ _ _ H1) as W1.
   pose proof (csem_ty_wk _ _ _ _ _ W0 W0) as W2.
-  apply csem_ty_pi; [exact (csem_ty_wk _ _ _ _ _ W0 H0) |].
   apply csem_ty_path.
   - cbn [dshift_ctx map]; fold (dshift_ctx Gamma); unfold ty_dshift; rewrite !ty_dsubst_ren.
     exact (csem_ty_wk _ _ _ _ _ (csem_ty_wk _ _ _ _ _ W1 W1) (csem_ty_wk _ _ _ _ _ W1 H1)).
@@ -101,6 +101,14 @@ Proof.
     apply in_there, in_here.
   - rewrite ty_dsubst1_shift; apply csem_var; [exact (proj1 (csem_ty_wk _ _ _ _ _ W2 W2)) |].
     apply in_here.
+Qed.
+
+Lemma csem_contr_fam phi Gamma X X' : csv phi Gamma X X' ->
+  csem_ty_eq phi (X :: Gamma) (TPi (ty_ren S X) (TPath (ty_dshift (ty_ren S (ty_ren S X))) (var 1) (var 0)))
+    (TPi (ty_ren S X') (TPath (ty_dshift (ty_ren S (ty_ren S X'))) (var 1) (var 0))).
+Proof.
+  intros H; pose proof (csv_id _ _ _ _ H) as H0; pose proof (csem_ty_wf_l _ _ _ _ H0) as W0.
+  apply csem_ty_pi; [exact (csem_ty_wk _ _ _ _ _ W0 H0) | exact (csem_contr_path _ _ _ _ H)].
 Qed.
 
 Lemma csem_contractible phi Gamma X X' : csv phi Gamma X X' ->

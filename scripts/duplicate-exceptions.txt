@@ -522,7 +522,7 @@ identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/Su
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv
 
-# C3 and C4, top level (16): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping and TypingInversion, whose cases the proofs cover unchanged, and through the semantic judgments of C4's completeness model, which relate types at a level they choose. C2's and C1c's copies are listed above with C3's.
+# C3 and C4, top level (15): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping and TypingInversion, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianUniverses/ContextLaws.v  imports C4's SubstLaws
@@ -538,7 +538,6 @@ identical theories/CartesianCircle/ComPathTyping.v theories/CartesianUniverses/C
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianUniverses/ComPiSigmaTyping.v  imports C4's FillTyping, Inversion and Functionality
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianUniverses/FiberTyping.v  imports C4's FillTyping, EquivTyping, ComGlueLaws and Functionality
 identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianUniverses/ComGlueTyping.v  imports C4's WeakGlueTyping, TypingInversion and ComGlueLaws
-identical theories/CartesianCircle/NbeSemEquiv.v theories/CartesianUniverses/NbeSemEquiv.v  imports C4's NbeKanValidDsubst, NbeValidSubst, NbeSemForm, NbeSemPath, NbeSemPi, NbeSubst, ComGlueLaws, SyntaxLaws, SubstLaws, ContextLaws and Equivalences
 
 # C3 and C2-Plain, top level (3): C2-Plain's relations are C2's at bool and Glue types, and the statement of their laws, the interchange of unglues, the rules of if and the gluing of an if's branches read no clause of them; these reach them through C2-Plain's NbePer, NbeSemIfStage, NbeReify and NbeNeIf. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue_Plain/NbeClaws.v  imports C2-Plain's NbePer

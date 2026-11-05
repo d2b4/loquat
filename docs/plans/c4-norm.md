@@ -67,12 +67,9 @@ fragment, which has no Kan composition and no Glue types.
               types that `coe_is_equiv` coerces along, by
               NbeKanLineAll.v's `ckan_line_ckv_free` (decisions.md,
               2026-11-05). Split, in this order:
-              - (n3d8h2c2c2) `ckv` of `is_equiv` over two decodings
-                and a function between them: builders at Π, Σ and
-                Path types from `ckv` of the parts and `csv` of the
-                whole, and `ckv` of `contractible` and `hfiber`;
               - (n3d8h2c2c3) the Kan predicate at `is_equiv` over
-                two code variables and a function variable,
+                two code variables and a function variable, from its
+                `ckv` (NbeKanValidEquiv.v's `ckv_is_equiv`),
                 instantiated at the line's substitution
                 (`ty_subst_is_equiv`), with the bundle's codes and
                 `coe_fun` from `r'` to the line's point related along
