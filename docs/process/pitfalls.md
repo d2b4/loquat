@@ -875,6 +875,18 @@ repository also goes into its standards.
 
 ## C3's and C4's evaluation
 
+- 2026-11-05, in C4's NbeKanCoeIsEquiv.v (`cper_univ_src`). In
+  `refine (cper_l_eq _ _ _ _ _ _ G R (comp_eq_eval _ _ _ _ _ E _) _)`
+  the stage of the hypothesis side is an evar until the last argument
+  is given, so the `seq` goal left by `_` is solved (or fails) against
+  the wrong stage, and the next `cper_r_eq` cannot unify. Give
+  `comp_eq_eval` its term and first stage explicitly
+  (`comp_eq_eval t _ _ (dscons x D) _ ...`). And a Kan predicate at
+  stage `δ` (`ckan_at ... δ`) cannot coerce to a point `x` of a line
+  over `δ`: no dimension evaluated at `δ` names `x`; take the
+  predicate at the stage `dscons x δ` for the line with the point
+  skipped (`tm_dsubst (dup dshift) t`), as NbeKanIsEquivFun.v does
+  from `cuniv_all_el`.
 - 2026-11-01, in C4's Norm part (n3d8e5a). After `cbn` unfolds
   `readback_code` at a code of Π or Σ, the family's environment shows
   the fresh variable as `fun sigma => reflect n A (venv sigma _) _
