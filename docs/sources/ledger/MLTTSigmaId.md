@@ -92,8 +92,8 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroApplication.v`, which this file re-exports, restating `appcongTerm` [40] |
 | `MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSimpleArr.v`, which this file re-exports |
 | `MLTTSigmaId/LogicalRelation/Introductions/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
-| `MLTTSigmaId/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` |
-| `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroEmpty.v`, which this file re-exports, restating `emptyElimRedEq` |
+| `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed`; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigma.v`, which this file re-exports, restating `sndRed` |
 | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [41] |
 | `MLTTSigmaId/LogicalRelation/Introductions/Id.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |

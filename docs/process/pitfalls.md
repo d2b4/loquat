@@ -371,6 +371,20 @@ repository also goes into its standards.
   `URedTy`, `URedTm`, `PiRedTm` and `SigRedTm` take the universe,
   `isType`, `Lam` or `Pair` as plain implicit arguments, not instances:
   give them by name (`URedTm (term := term) (U := U) (isType := isType)`).
+- 2026-11-04, in `LibLogRel/LogRelIntroPoly.v`. A section whose
+  context lacks one class that a called library lemma takes
+  (`ConvNeuProperties` for `instKripkeFam`) is reported as another,
+  present instance not found ("Cannot infer the implicit parameter
+  SILaws"); compare the class names of the two sections' contexts.
+- 2026-11-04, in `LibLogRel/LogRelIntroEmpty.v`. At the relation of a
+  reducible type let-bound in a section's `Context` (`RN := LREmpty_ _
+  NN`), `urefl` shelves and `symmetry` fails to find `PER (LRPack.eqTm
+  RN)`, though `apply perLRTm` proves it: add `#[local] Hint Extern 1
+  (PER (LRPack.eqTm _)) => apply perLRTm : typeclass_instances.`
+- 2026-11-04, in `LibLogRel/LogRelIntroSigma.v`. A row's `erewrite
+  <-wk_id_ren_on` that turns `tSnd t` into `(tSnd t)⟨wk_id⟩` relies on
+  renaming computing to `tSnd t⟨wk_id⟩`; over generic terms it does
+  not, so rewrite under the former: `rewrite <-(wk_id_ren_on Δ t)`.
 
 ## Exports and shadowing
 
