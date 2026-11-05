@@ -9,7 +9,8 @@
     each point, the code the line reads there; the coherence premise
     of [teq_el_l], inverted here at the line's own derivation as
     NbePerUnfold.v's [teq_el_l_inv] inverts its second, relates the
-    two. A derivation whose left side is a decoding reads, at the
+    two, and where the line reads a neutral code at that point, its
+    last premise does. A derivation whose left side is a decoding reads, at the
     identity stage, a code or a neutral code ([teq_el_code_ne]), so a
     composition at a decoding is read by cases on the code line
     (NbeKanElLeft.v, part (n3d8g6c4d2)).
@@ -39,19 +40,25 @@ Import ListNotations.
 (** * The coherence premise *)
 
 (** A derivation whose left side is a decoding [TEl t], where [t]
-    reads a code at the identity stage, reads codes at every stage,
-    each related to the shift of the first. *)
+    reads a code at the identity stage, reads at every stage a code
+    related to the shift of the first, or a neutral code, where [TEl t]
+    is related to that shift. *)
 Lemma teq_el_l_coh l U t rho delta A1 delta1 Y rho' delta' R :
   cenv_mono rho -> ccode (ceval t rho delta) dvar A1 delta1 ->
   teq_ l U (TEl t) rho delta Y rho' delta' R ->
-  (forall sigma, exists A2 delta2, ccode (ceval t rho delta) sigma A2 delta2) /\
+  ccodes (ceval t rho delta) /\
   (forall sigma A2 delta2, ccode (ceval t rho delta) sigma A2 delta2 ->
      exists R', teq_ l U A2 (ccode_env (ceval t rho delta) sigma) delta2
+       A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1) R') /\
+  (forall sigma e, ccne (ceval t rho delta) sigma e ->
+     exists R', teq_ l U (TEl t) (cenv_shift sigma rho) (dcomp sigma delta)
        A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1) R').
 Proof.
   intros Hr Hc H; inversion H; subst.
   all: try (match goal with Hl : lhead (TEl _) _ _ |- _ => destruct (Hl _ _ Hc) end).
-  - split; [assumption |]; intros sigma A2 d2 Hc2; exists (Rn sigma); auto.
+  - split; [assumption | split].
+    + intros sigma A2 d2 Hc2; exists (Rn sigma); auto.
+    + intros sigma e He; exists (Rn sigma); eauto.
   - destruct H1 as (e & ? & He & _). destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He Hc).
 Qed.
 
@@ -75,8 +82,15 @@ Proof.
   assert (Ucf : forall j, j < l -> ccofx (uels l j)) by (intros j Hj; exact (uels_cof _ _ Hj)).
   set (k := ceval c E D) in *.
   assert (Gk : creg k) by (apply creg_eval, GE).
-  destruct (teq_el_l_coh _ _ _ _ _ _ _ _ _ _ _ (cereg_mono _ GE) Hc D0) as [Codes Coh].
-  destruct (Codes theta) as (A2 & d2 & Hc2).
+  destruct (teq_el_l_coh _ _ _ _ _ _ _ _ _ _ _ (cereg_mono _ GE) Hc D0) as (Codes & Coh & Ne).
+  assert (G1 : cereg (cenv_shift theta (ccode_env k dvar))) by reg.
+  destruct (proj2 Codes theta) as [(A2 & d2 & Hc2) | (x & Hx)].
+  2: { (* A neutral code at [θ]: the clause's last premise there. *)
+    destruct (Ne _ _ Hx) as (R' & DN).
+    destruct (teq_sym l (uels l) Ucr Upe _ _ _ _ _ _ _ DN (cereg_mono _ (cereg_shift _ _ GE)) (cereg_mono _ G1))
+      as [DN' _].
+    exists R'; exact (teq_trans_lvl l _ _ _ _ _ _ _ DN' (cereg_mono _ G1) (cereg_mono _ (cereg_shift _ _ GE))
+                        _ _ _ _ Dt (cereg_mono _ GY)). }
   destruct (Coh _ _ _ Hc2) as (R' & DC).
   (* The line read at [θ] is the shift of [k]. *)
   pose proof (comp_eq_shift_eval theta c E D GE) as EQ; fold k in EQ.
@@ -95,7 +109,6 @@ Proof.
       intros i; unfold dcomp; destruct (theta i); reflexivity.
     - exact (seq_sym _ _ (seq_trans _ _ _ S3 S4)). }
   assert (G2 : cereg (ccode_env k theta)) by reg.
-  assert (G1 : cereg (cenv_shift theta (ccode_env k dvar))) by reg.
   destruct (teq_sym l (uels l) Ucr Upe _ _ _ _ _ _ _ DC (cereg_mono _ G2) (cereg_mono _ G1)) as [DC' _].
   exists R'; exact (teq_trans_lvl l _ _ _ _ _ _ _ DC' (cereg_mono _ G1) (cereg_mono _ G2)
                       _ _ _ _ DY' (cereg_mono _ GY)).
@@ -112,7 +125,7 @@ Proof.
   intros D; remember (TEl t) as X eqn:HX; revert t HX.
   induction D; intros t0 HX; try discriminate HX.
   - exact (IHD t0 HX).
-  - injection HX as <-; left; exact (H dvar).
-  - destruct (H0 dvar) as (A1 & d1 & Hc); exact (H2 _ _ Hc t0 HX).
+  - injection HX as <-; left; exact (proj1 H).
+  - destruct (proj1 H0) as (A1 & d1 & Hc); exact (H2 _ _ Hc t0 HX).
   - injection HX as <-; right; destruct H as (e & _ & He & _); exists e; exact He.
 Qed.

@@ -46,6 +46,10 @@ Proof. split; apply cenv_le_refl. Qed.
 Lemma cenv_cof_sym rho rho' : cenv_cof rho rho' -> cenv_cof rho' rho.
 Proof. intros []; split; assumption. Qed.
 
+(** Pointwise equal computations are cofinal. *)
+Lemma ccof_comp_eq c d : comp_eq c d -> ccof c d.
+Proof. intros E; split; intros m; exists m; intros s; apply (E m s). Qed.
+
 Lemma ccof_shift tau c d : ccof c d -> ccof (comp_shift tau c) (comp_shift tau d).
 Proof. intros []; split; apply cle_shift; assumption. Qed.
 
@@ -164,6 +168,14 @@ Proof. intros []; split; apply cenv_le_cne; assumption. Qed.
 
 Lemma cenv_le_code c d sigma : cle c d -> cenv_le (ccode_env c sigma) (ccode_env d sigma).
 Proof. intros H m; destruct (H m) as (m' & Hm); exists m'; intros k s; apply rd_cenv_rle, Hm. Qed.
+
+Lemma ccodes_cle c d : cle c d -> ccodes c -> ccodes d.
+Proof.
+  intros H [(A & e & Hc) Hs]; split.
+  - destruct (ccode_cle _ _ _ _ _ H Hc) as (e' & Hc' & _); exists A, e'; exact Hc'.
+  - intros sigma; destruct (Hs sigma) as [(B & b & Hb) | (x & Hx)]; [left | right; exists x; exact (ccne_cle _ _ _ _ H Hx)].
+    destruct (ccode_cle _ _ _ _ _ H Hb) as (b' & Hb' & _); exists B, b'; exact Hb'.
+Qed.
 
 Lemma cenv_cof_code c d sigma : ccof c d -> cenv_cof (ccode_env c sigma) (ccode_env d sigma).
 Proof. intros []; split; apply cenv_le_code; assumption. Qed.

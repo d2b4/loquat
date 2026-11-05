@@ -119,7 +119,7 @@ Proof.
     intros c c' Hc; apply H21 in Hc; tauto.
   - congruence.
   - unfold lhead in Hl; congruence.
-  - destruct (H0 dvar) as (A3 & delta3 & Hc); destruct (Hl _ _ Hc).
+  - destruct (proj1 H0) as (A3 & delta3 & Hc); destruct (Hl _ _ Hc).
 Qed.
 
 (** [unglue] of a neutral read at a Glue closure off its cofibration is

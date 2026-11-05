@@ -52,7 +52,7 @@ Proof.
   intros H Hl; inversion H; subst.
   - split; [reflexivity | assumption].
   - unfold lhead in Hl; congruence.
-  - destruct (H1 dvar) as (A2 & delta2 & Hc); destruct (Hl _ _ Hc).
+  - destruct (proj1 H1) as (A2 & delta2 & Hc); destruct (Hl _ _ Hc).
 Qed.
 
 Lemma teq_s1_rel rho delta rho1 delta1 R :

@@ -31,15 +31,14 @@
       monotonicity in the fuel makes one code up to pointwise equal
       stages. A computation reads each stage on its own, so a code
       read at the identity stage need not be read, shifted, at a later
-      one; the clauses ask that [t] read a code at every stage, equal
-      to the shift of the code it reads at the identity stage, so that
-      they hold under stages (the decision of 2026-10-31 on the
-      clauses at [TEl]), and, at each stage where [t] reads a neutral
-      code, [TEl t] there related to the shift of the decoding at the
-      identity stage, vacuous while [t] reads a code at every stage
-      (the decision of 2026-11-04 on the clauses at [TEl] for codes
-      that turn neutral); two neutral codes ask the same of each term
-      from every stage where it reads a code.
+      one; the clauses ask that [t] read at every stage a code, equal
+      to the shift of the code it reads at the identity stage, or a
+      neutral code ([ccodes]), with [TEl t] there related to the shift
+      of the decoding at the identity stage, so that they hold under
+      stages (the decisions of 2026-10-31 on the clauses at [TEl] and
+      of 2026-11-04 on the clauses at [TEl] for codes that turn
+      neutral); two neutral codes ask the same of each term from every
+      stage where it reads a code.
       Two neutral codes with the same normal form,
       lifts aside, relate ([teq_ne]), and their computations relate at
       each stage by their normal forms where the codes are neutral and
@@ -149,6 +148,16 @@ Definition ccode (c : comp) (sigma : stage) (A : ty) (delta : stage) : Prop :=
 
 (** [c] reads at the stage [σ], at some fuel, the neutral code [e]. *)
 Definition ccne (c : comp) (sigma : stage) (e : tm) : Prop := exists m, c m sigma = RNf e.
+
+(** [c] reads a code at the identity stage, and a code or a neutral
+    code at every stage. *)
+Definition ccodes (c : comp) : Prop :=
+  (exists A1 delta1, ccode c dvar A1 delta1) /\
+  forall sigma, (exists A1 delta1, ccode c sigma A1 delta1) \/ (exists e, ccne c sigma e).
+
+(** A computation that reads a code at every stage meets [ccodes]. *)
+Lemma ccodes_all c : (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ccodes c.
+Proof. intros H; split; [apply H | intros sigma; left; apply H]. Qed.
 
 (** Reflection of the neutral [e] at a type closure, fuel by fuel. *)
 Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
@@ -374,7 +383,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     teq_ l U A rho delta T' rho' delta' R ->
     teq_ l U A rho delta (TGlue a' T' f' B') rho' delta' R
 | teq_el_l t rho delta A' rho' delta' (Rn : stage -> crel) R :
-    (forall sigma, exists A1 delta1, ccode (ceval t rho delta) sigma A1 delta1) ->
+    ccodes (ceval t rho delta) ->
     (forall A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
        teq_ l U A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta' R) ->
     (forall sigma A1 delta1 A2 delta2, ccode (ceval t rho delta) dvar A1 delta1 ->
@@ -387,7 +396,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     teq_ l U (TEl t) rho delta A' rho' delta' R
 | teq_el_r A rho delta t' rho' delta' (Rn : stage -> crel) R :
     lhead A rho delta ->
-    (forall sigma, exists A1 delta1, ccode (ceval t' rho' delta') sigma A1 delta1) ->
+    ccodes (ceval t' rho' delta') ->
     (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
        teq_ l U A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R) ->
     (forall sigma A1 delta1 A2 delta2, ccode (ceval t' rho' delta') dvar A1 delta1 ->
@@ -492,11 +501,11 @@ Proof.
   assert (N : forall rho delta sigma e, ~ ccne (ceval (cbool 0) rho delta) sigma e)
     by (intros ? ? ? ? (n & E); destruct n; discriminate).
   assert (Rt : forall rho delta rho' delta', teq 0 TBool rho delta (TEl (cbool 0)) rho' delta' bool_rel).
-  { intros; apply (teq_el_r _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [exact I | apply X | | |].
+  { intros; apply (teq_el_r _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [exact I | apply ccodes_all, X | | |].
     - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply teq_bool_any.
     - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any.
     - intros * _ He; destruct (N _ _ _ _ He). }
-  apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [apply X | | |].
+  apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => bool_rel)); [apply ccodes_all, X | | |].
   - intros * Hc; rewrite (C _ _ _ _ _ Hc); apply Rt.
   - intros * Hc Hc2; rewrite (C _ _ _ _ _ Hc), (C _ _ _ _ _ Hc2); apply teq_bool_any.
   - intros * _ He; destruct (N _ _ _ _ He).

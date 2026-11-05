@@ -51,9 +51,9 @@ Lemma teq_ne_inv t rho delta K rhoK deltaK R e : cenv_mono rho ->
 Proof.
   intros Hr D He Hl; inversion D; subst.
   all: try (unfold lhead in Hl; congruence).
-  - destruct (H0 dvar) as (A1 & d1 & Hc).
+  - destruct (proj1 H0) as (A1 & d1 & Hc).
     destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He Hc).
-  - destruct (H0 dvar) as (A1 & d1 & Hc). destruct (Hl _ _ Hc).
+  - destruct (proj1 H0) as (A1 & d1 & Hc). destruct (Hl _ _ Hc).
   - destruct H0 as (e1 & e2 & _ & He2 & _).
     split; [exists t', e2; split; [reflexivity | exact He2] |].
     intros x x' P; apply H3 in P as (_ & _ & P). exact (proj1 (P dvar) (ex_intro _ e He)).

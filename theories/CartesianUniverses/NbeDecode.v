@@ -131,7 +131,7 @@ Proof.
                 c' (cnat_rel j c') A' d' C' K' (proj1 Nc') (unat_teq j c' C' Nc')) as (P' & N').
     pose proof (univ_teq j c c' H _ _ _ _ _ K K') as D0.
     exists (ccode_rel j c c' dvar).
-    apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma)); [exact P | | exact N |];
+    apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma)); [exact (ccodes_all _ P) | | exact N |];
       [| intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ C) P Hx)].
     intros A1 d1 K1.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K K1) as (<- & S).
@@ -140,7 +140,7 @@ Proof.
                 _ _ _ _ (cereg_code _ _ C) (cereg_code _ _ C') (ceenv_refl _) S (ceenv_refl _)
                 (seq_refl _))
              (cenv_mono_code _ _ (creg_mono _ C)) _ _ _ (fun sigma => cnat_rel j c' dvar sigma));
-      [exact P' | | exact N' | intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ C') P' Hx)].
+      [exact (ccodes_all _ P') | | exact N' | intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ C') P' Hx)].
     intros A1' d1' K1'.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C') K' K1') as (<- & S').
     exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D0 (cereg_code _ _ C) (cereg_code _ _ C'))

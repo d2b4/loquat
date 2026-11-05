@@ -157,6 +157,15 @@ Proof.
   intros K; apply (ccne_ccode _ _ _ _ _ (creg_mono _ (creg_eval _ _ _ G)) K).
 Qed.
 
+Lemma ccodes_liftb : ccodes c -> ccodes cb.
+Proof.
+  intros [(A & d & K) H]; split.
+  - destruct (ccode_liftb_r _ _ _ K) as (d' & K' & _); exists (liftb b A), d'; exact K'.
+  - intros sigma; destruct (H sigma) as [(B & e & K1) | (x & K1)];
+      [left | right; exists (tlift b x); apply ccne_liftb, K1].
+    destruct (ccode_liftb_r _ _ _ K1) as (e' & K' & _); exists (liftb b B), e'; exact K'.
+Qed.
+
 (** Where [t] reads a neutral or a code, its lift reads a neutral just
     where it does. *)
 Lemma ccne_liftb_iff sigma : ((exists e, ccne c sigma e) \/ (exists A d, ccode c sigma A d)) ->
@@ -167,6 +176,14 @@ Proof.
   - exists (tlift b e1); apply ccne_liftb, K1.
   - destruct (ccne_liftb_code _ _ _ _ K1 K).
   - exists (tlift b e1); apply ccne_liftb, K1.
+Qed.
+
+(** Where the lift of a term that meets [ccodes] reads a neutral, the
+    term reads one. *)
+Lemma ccne_liftb_back sigma e1 : ccodes c -> ccne cb sigma e1 -> exists e, ccne c sigma e.
+Proof.
+  intros [_ H] K; apply (proj1 (ccne_liftb_iff sigma ltac:(destruct (H sigma); [right | left]; assumption))).
+  exists e1; exact K.
 Qed.
 
 Lemma ccode_liftb_iff sigma : (exists A d, ccode cb sigma A d) <-> (exists A d, ccode c sigma A d).

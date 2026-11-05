@@ -52,8 +52,8 @@ Proof.
                   (exact I || assumption)].
   - unfold lhead in Hl; congruence.
   - exact (IHteq_ Hr' Hl).
-  - destruct (H dvar) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
-  - destruct (H0 dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 H) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
+  - destruct (proj1 H0) as (A1 & delta1 & Hc0).
     exact (H2 _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Hr')) Hl).
   - exists (TEl t'), rho', delta'; split; [exact Hr' | split; [| eapply teq_ne; eassumption]].
     destruct H as (e & e' & _ & He' & _).
@@ -68,8 +68,8 @@ Ltac ren_head K GY Hl :=
   destruct (teq_rhead_reg _ _ _ _ _ _ _ K GY Hl) as (? & ? & ? & ? & Hh3 & K3); clear K;
   inversion K3; subst;
   try (unfold lhead in Hh3; congruence);
-  try (match goal with H : forall _, exists _ _, ccode _ _ _ _ |- _ =>
-         let Hc := fresh in destruct (H dvar) as (? & ? & Hc); destruct (Hh3 _ _ Hc) end).
+  try (match goal with H : ccodes _ |- _ =>
+         let Hc := fresh in destruct (proj1 H) as (? & ? & Hc); destruct (Hh3 _ _ Hc) end).
 
 (** * The law *)
 
@@ -218,7 +218,7 @@ Proof.
   - (* decodings: the renamed term reads the same code, at a renamed
        environment *)
     pose proof (creg_eval t rho delta Gr) as Ct.
-    destruct (H dvar) as (A1 & d1 & Hc1).
+    destruct (proj1 H) as (A1 & d1 & Hc1).
     destruct (ccode_ext _ _ _ _ _ (comp_eq_ren_eval xi t rho delta) (proj2 (ccode_ren xi _ _ _ _) Hc1))
       as (d2 & Hc2 & S).
     pose proof (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ (cereg_mono _ (cereg_ren _ _ Gr)) Hc2 K) as K1.
@@ -227,7 +227,7 @@ Proof.
         | apply seq_refl].
       eapply ceenv_trans; [apply ceenv_code, comp_eq_sym, comp_eq_ren_eval | apply ceenv_code_ren]. }
     exact (H1 _ _ Hc1 (cereg_code _ _ Ct) Gr' xi _ _ _ _ K2 GY _ _ Hc).
-  - destruct (H0 dvar) as (A1 & d1 & Hc1).
+  - destruct (proj1 H0) as (A1 & d1 & Hc1).
     exact (H2 _ _ Hc1 Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) xi _ _ _ _ K GY _ _ Hc).
   - (* neutral codes: the renamed term reads the renamed neutral codes,
        and the same codes elsewhere *)
@@ -237,7 +237,7 @@ Proof.
       by (apply lhead_ren, (lhead_ne _ _ _ e (cereg_mono _ Gr) He)).
     ren_head K GY Hl.
     all: pose proof (ccne_ext _ _ _ _ (comp_eq_ren_eval xi t rho delta) (ccne_ren xi _ _ _ He)) as He2.
-    1: { destruct (H16 dvar) as (B1 & b1 & Hb).
+    1: { destruct (proj1 H16) as (B1 & b1 & Hb).
          destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ (cereg_ren _ _ Gr))) He2 Hb). }
     apply H3 in Hc; destruct Hc as (Cc & Cc' & Hs).
     pose proof (comp_eq_ren_eval xi t rho delta) as Er.

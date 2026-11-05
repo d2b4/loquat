@@ -81,7 +81,7 @@ Section Con.
   Lemma teq_el_ccon t rho delta rho' delta' : ccon t A ->
     teq j (TEl t) rho delta A rho' delta' R.
   Proof.
-    intros H; apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => R)); [intros sigma; exact (ccon_read _ _ _ _ _ H) | | |].
+    intros H; apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => R)); [apply ccodes_all; intros sigma; exact (ccon_read _ _ _ _ _ H) | | |].
     - intros A1 d1 K; rewrite (ccon_ccode _ _ _ _ _ _ _ H K); apply HA.
     - intros sigma A1 d1 A2 d2 K1 K2.
       rewrite (ccon_ccode _ _ _ _ _ _ _ H K1), (ccon_ccode _ _ _ _ _ _ _ H K2); apply HA.

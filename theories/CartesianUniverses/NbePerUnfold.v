@@ -68,14 +68,13 @@ Qed.
 
 (** A left closure related to every decoding of the codes that [t']
     reads at the identity stage is related to [TEl t'], when [t']
-    reads at every stage a code equal to the shift of those, and at
-    each stage where it reads a neutral code is related there to their
-    shifts. The first hypothesis gives the induction its shape; any
+    reads at every stage a code equal to the shift of those, or a
+    neutral code, where [TEl t'] is related to their shifts. The first hypothesis gives the induction its shape; any
     derivation from the left closure does. *)
 Lemma teq_el_r_any A rho delta Y rho1 delta1 R1 :
   teq_ l U A rho delta Y rho1 delta1 R1 -> cenv_mono rho ->
   forall t' rho' delta' Rn R,
-  (forall sigma, exists A1 delta1, ccode (ceval t' rho' delta') sigma A1 delta1) ->
+  ccodes (ceval t' rho' delta') ->
   (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
      teq_ l U A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R) ->
   (forall sigma A1 delta1 A2 delta2, ccode (ceval t' rho' delta') dvar A1 delta1 ->

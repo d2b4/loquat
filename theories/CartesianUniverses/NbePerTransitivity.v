@@ -50,8 +50,8 @@ Ltac fold_head D0 Hr K Hl Hr2 :=
   apply (teq_fold_r l U _ _ _ _ _ _ _ _ Hr D0 _ _ _ _ _ _ _ K Hl Hr2); clear K;
   intros A3 r3 d3 Hl3 Hr3 K3; inversion K3; subst; clear K3;
   try (unfold lhead in Hl3; congruence);
-  try (match goal with H : forall _, exists _ _, ccode _ _ _ _ |- _ =>
-         let Hc := fresh in destruct (H dvar) as (? & ? & Hc); destruct (Hl3 _ _ Hc) end).
+  try (match goal with H : ccodes _ |- _ =>
+         let Hc := fresh in destruct (proj1 H) as (? & ? & Hc); destruct (Hl3 _ _ Hc) end).
 
 (** [E]: the relations of the derivations [D] and [D'], which meet at a
     closure, are equal. *)
@@ -189,13 +189,13 @@ Proof.
   - exact (IHD D Hr Hr' _ _ _ _ (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ H0 K) Hr2).
   - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4]. intros A1 d1 Hc.
     exact (H1 A1 d1 Hc (H0 _ _ Hc) ltac:(mono) Hr' _ _ _ _ K Hr2).
-  - destruct (H0 dvar) as (A1 & d1 & Hc).
+  - destruct (proj1 H0) as (A1 & d1 & Hc).
     exact (H2 A1 d1 Hc (H1 _ _ Hc) Hr ltac:(mono) _ _ _ _ (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ Hr' Hc K) Hr2).
   - (* neutral codes *)
     pose proof H as (e & e' & He & He' & Ee).
     fold_head D0 Hr K (lhead_ne _ _ _ _ Hr' He') Hr2.
-    all: try (match goal with Hx : forall _, exists _ _, ccode _ _ _ _ |- _ =>
-      let Hc := fresh in destruct (Hx dvar) as (? & ? & Hc); destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') He' Hc) end).
+    all: try (match goal with Hx : ccodes _ |- _ =>
+      let Hc := fresh in destruct (proj1 Hx) as (? & ? & Hc); destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr') He' Hc) end).
     apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'0); [| | | exact H3 | exact H4 | exact H5 | exact H21 | exact H22 | exact H10 | exact H24].
     + destruct H15 as (f & f' & Hf & Hf' & Ef); exists e, f'; split; [exact He | split; [exact Hf' |]].
       rewrite Ee, (ccne_unique _ _ _ _ (cmono_eval _ _ _ Hr') He' Hf); exact Ef.

@@ -134,8 +134,8 @@ Proof.
   - destruct (IHteq_ Hr' Hl) as (A2 & rho2 & delta2 & M & Hh & D & Hc).
     exists A2, rho2, delta2; split; [exact M | split; [exact Hh | split; [exact D |]]].
     intros e; exact (rcof_trans _ _ _ (rcof_reflect_glue_on _ _ _ _ _ _ e (cereg_mono _ Hr') H0) (Hc e)).
-  - destruct (H dvar) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
-  - destruct (H0 dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 H) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
+  - destruct (proj1 H0) as (A1 & delta1 & Hc0).
     destruct (H2 _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Hr')) Hl)
       as (A2 & rho2 & delta2 & M & Hh & D & Hc).
     exists A2, rho2, delta2; split; [exact M | split; [exact Hh | split; [exact D |]]].

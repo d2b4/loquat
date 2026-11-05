@@ -53,6 +53,13 @@ Lemma dcode_r b c d sigma A delta : dsim b c d -> ccode c sigma A delta ->
   exists A' delta', ccode d sigma A' delta'.
 Proof. intros H; apply (dcode (negb b)), dsim_flip, H. Qed.
 
+Lemma dccodes b c d : dsim b c d -> ccodes d -> ccodes c.
+Proof.
+  intros E [(A & e & H) H']; split; [exact (dcode _ _ _ _ _ _ E H) |].
+  intros sigma; destruct (H' sigma) as [(B & e' & Hb) | (x & Hx)];
+    [left; exact (dcode _ _ _ _ _ _ E Hb) | right; exists x; apply (dccne _ _ _ _ _ E), Hx].
+Qed.
+
 Section Sim.
 
 Variables (l : nat) (U : nat -> crel).
@@ -310,13 +317,13 @@ Proof.
     apply (K b); [reg | reg | exact HX | apply (dclo_glue_T _ _ _ _ _ _ _ _ _ _ _ _ _ HX')].
   - (* decodings: a code read by a similar computation has a similar
        decoding *)
-    pose proof (H dvar) as (A1 & d1 & Hc).
+    pose proof (proj1 H) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H1 _ _ Hc (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr'))].
     intros b X rX dX X' rX' dX' G G' HX HX'.
     destruct X as [| | | | | | | x]; hd HX; try contradiction.
     pose proof (dclo_el _ _ _ _ _ _ _ HX) as Ex.
     apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
-    + intros sigma; destruct (H sigma) as (A2 & d2 & Hc2); exact (dcode _ _ _ _ _ _ Ex Hc2).
+    + exact (dccodes _ _ _ Ex H).
     + intros A2 d2 Hc2; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
       apply (proj1 (H1 _ _ Hc3 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr') b); [reg | reg | | exact HX'].
       apply dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc3].
@@ -326,16 +333,18 @@ Proof.
                       (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) b); [reg | reg | |].
       * apply dclo_code; [reg | reg | exact Ex | exact Hc3 | exact Hc5].
       * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc4].
-    + intros sigma A2 d2 x0 _ Hx; destruct (H sigma) as (A3 & d3 & Hc3).
-      destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Hx Hc4).
-  - pose proof (H0 dvar) as (A1 & d1 & Hc).
+    + intros sigma A2 d2 x0 Hc2 Hx; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
+      apply (proj1 (H5 _ _ _ _ Hc3 (proj1 (dccne _ _ _ _ _ Ex) Hx) (cereg_shift _ _ Gr)
+                      (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) b); [reg | reg | |].
+      * apply dclo_shift, HX.
+      * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc3].
+  - pose proof (proj1 H0) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros b X rX dX X' rX' dX' G G' HX HX'.
     destruct X' as [| | | | | | | x']; hd HX'; try contradiction.
     pose proof (dclo_el _ _ _ _ _ _ _ HX') as Ex.
     apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (proj2 (dlhead _ _ _ _ _ _ _ HX) H) | | | |].
-    + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2); exact (dcode _ _ _ _ _ _ Ex Hc2).
+    + exact (dccodes _ _ _ Ex H0).
     + intros A2 d2 Hc2; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
       apply (proj1 (H2 _ _ Hc3 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))) b); [reg | reg | exact HX |].
       apply dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc3].
@@ -345,9 +354,11 @@ Proof.
                       (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) b); [reg | reg | |].
       * apply dclo_code; [reg | reg | exact Ex | exact Hc3 | exact Hc5].
       * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc4].
-    + intros sigma A2 d2 x0 _ Hx; destruct (H0 sigma) as (A3 & d3 & Hc3).
-      destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G')) Hx Hc4).
+    + intros sigma A2 d2 x0 Hc2 Hx; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
+      apply (proj1 (H6 _ _ _ _ Hc3 (proj1 (dccne _ _ _ _ _ Ex) Hx) (cereg_shift _ _ Gr')
+                      (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) b); [reg | reg | |].
+      * apply dclo_shift, HX'.
+      * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc3].
   - (* neutral codes *)
     split.
     + intros b X rX dX X' rX' dX' G G' HX HX'.

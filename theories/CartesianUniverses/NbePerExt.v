@@ -288,14 +288,12 @@ Proof.
     apply teq_glue_r; [apply (lhead_ext _ _ _ _ _ E1 S1 H) | rewrite <- (csubst_seq _ _ a' S1'); exact H0 |
       apply K; assumption].
   - (* decodings *)
-    pose proof (H dvar) as (A1 & d1 & Hc).
+    pose proof (proj1 H) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H1 _ _ Hc (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr'))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
     pose proof (comp_eq_eval t _ _ _ _ (ceenv_sym _ _ E1) (seq_sym _ _ S1)) as Ft.
     apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
-    + intros sigma; destruct (H sigma) as (A2 & d2 & Hc2).
-      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t _ _ _ _ E1 S1) Hc2) as (d3 & Hc3 & _).
-      exists A2, d3; exact Hc3.
+    + exact (ccodes_ext _ _ (comp_eq_eval t _ _ _ _ E1 S1) H).
     + intros A2 d2 Hc2.
       destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (H1 _ _ Hc3 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr');
@@ -313,14 +311,12 @@ Proof.
         [reg | reg | apply ceenv_shift, E1 | apply dcomp_seq; [apply seq_refl | exact S1]
         | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
-  - pose proof (H0 dvar) as (A1 & d1 & Hc).
+  - pose proof (proj1 H0) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
     pose proof (comp_eq_eval t' _ _ _ _ (ceenv_sym _ _ E1') (seq_sym _ _ S1')) as Ft.
     apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | | |].
-    + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2).
-      destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t' _ _ _ _ E1' S1') Hc2) as (d3 & Hc3 & _).
-      exists A2, d3; exact Hc3.
+    + exact (ccodes_ext _ _ (comp_eq_eval t' _ _ _ _ E1' S1') H0).
     + intros A2 d2 Hc2.
       destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (H2 _ _ Hc3 Gr (cereg_code _ _ (creg_eval _ _ _ Gr')));

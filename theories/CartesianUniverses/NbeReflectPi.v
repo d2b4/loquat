@@ -50,7 +50,7 @@ Proof.
   intros H Hl; inversion H; subst.
   - eexists; eexists; reflexivity.
   - unfold lhead in Hl; congruence.
-  - destruct (H1 dvar) as (A3 & delta3 & Hc); destruct (Hl _ _ Hc).
+  - destruct (proj1 H1) as (A3 & delta3 & Hc); destruct (Hl _ _ Hc).
 Qed.
 
 (** Reflection at a [Π] type is its neutral reading, up to the fuel. *)

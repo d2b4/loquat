@@ -79,10 +79,6 @@ Proof.
     [destruct (H1 m) as (m' & H) | destruct (H2 m) as (m' & H)]; exists m'; apply H.
 Qed.
 
-(** Pointwise equal computations are cofinal. *)
-Lemma ccof_comp_eq c d : comp_eq c d -> ccof c d.
-Proof. intros E; split; intros m; exists m; intros s; apply (E m s). Qed.
-
 (** * The shape of neutral readings and of codes *)
 
 (** A computation that reads a neutral at some fuel reads, at every

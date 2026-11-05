@@ -3,9 +3,10 @@
     docs/plans/c4-norm.md). A line between two decodings [TEl c] and
     [TEl c'] is related at its generic point by one of three
     constructors: [teq_el_l], whose left code line reads a code at
-    every stage, so that NbeKanElLeft.v's [ckan_at_el_l] asks nothing
-    at neutral codes; [teq_el_r], whose right code line does, so that
-    NbeKanElRight.v's [ckan_at_el_r] asks nothing there; or [teq_ne],
+    the identity stage, so that NbeKanElLeft.v's [ckan_at_el_l] asks
+    at neutral codes only where the code line turns neutral at a later
+    stage, which is a hypothesis; [teq_el_r], whose right code line
+    does, and NbeKanElRight.v's [ckan_at_el_r] likewise; or [teq_ne],
     whose code lines read, at every stage, neutral codes with the same
     [unlift] or codes, which is the hypothesis of NbeKanElNe.v's
     [ckan_at_el_ne] ([ckan_at_el_el]). Against a right side at its
@@ -68,8 +69,7 @@ Qed.
 
 Lemma teq_el_el_cases l U c rho delta c' rho' delta' R :
   teq_ l U (TEl c) rho delta (TEl c') rho' delta' R ->
-  (forall s, exists A1 d1, ccode (ceval c rho delta) s A1 d1) \/
-  (forall s, exists A1 d1, ccode (ceval c' rho' delta') s A1 d1) \/
+  ccodes (ceval c rho delta) \/ ccodes (ceval c' rho' delta') \/
   (forall s,
      (exists e e', ccne (ceval c rho delta) s e /\ ccne (ceval c' rho' delta') s e' /\ unlift e = unlift e') \/
      (exists A1 d1 A1' d1', ccode (ceval c rho delta) s A1 d1 /\ ccode (ceval c' rho' delta') s A1' d1')).
@@ -100,27 +100,44 @@ Theorem ckan_at_el_el l c c' rho rho' delta : cereg rho -> cereg rho' ->
      ccode (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c))
        (el_env c' t b (cenv_shift sigma rho') (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho) dvar) ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
+     forall sigma e A0 d0,
+     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
+     decide [] (csubst (dcomp sigma delta) a) = false ->
+     ccode (ceval c (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta))) dvar A0 d0 ->
+     ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     exists x, cper (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta)) x
+         (comp_shift sigma (ceval (com (TEl c') r1 r1' a' t' b') rho' delta)) /\
+       cagree l (uels l) (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta))
+         (ceval (com (TEl c) r r' a t b) rho delta) sigma x) ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c') (TEl c) rho' rho delta r r1 r' r1' a a' t t' b b' ->
+     forall sigma e A0 d0,
+     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
+     decide [] (csubst (dcomp sigma delta) a) = false ->
+     ccode (ceval c' (cenv_shift dshift rho') (dscons (dvar 0) (dcomp dshift delta))) dvar A0 d0 ->
+     ccne (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e ->
+     exists x, cper (TEl c') (cenv_shift sigma rho') (dcomp sigma (dscons (dsubst delta r') delta)) x
+         (comp_shift sigma (ceval (com (TEl c) r1 r1' a' t' b') rho delta)) /\
+       cagree l (uels l) (TEl c') (cenv_shift sigma rho') (dcomp sigma (dscons (dsubst delta r') delta))
+         (ceval (com (TEl c') r r' a t b) rho' delta) sigma x) ->
   ckan_at l (TEl c) (TEl c') rho rho' delta.
 Proof.
-  intros G G' KL KR KA KA' r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
+  intros G G' KL KR KA KA' KT KT' r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
   assert (GL : cereg (cenv_shift dshift rho)) by (apply cereg_shift, G).
   assert (GL' : cereg (cenv_shift dshift rho')) by (apply cereg_shift, G').
   destruct (HA dshift (dvar 0)) as (R0 & D0).
   set (L0 := ceval c (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta))) in *.
   set (L0' := ceval c' (cenv_shift dshift rho') (dscons (dvar 0) (dcomp dshift delta))) in *.
   assert (M : cmono L0) by (apply creg_mono, creg_eval, GL).
-  assert (M' : cmono L0') by (apply creg_mono, creg_eval, GL').
   destruct (teq_el_el_cases _ _ _ _ _ _ _ _ _ D0) as [HC | [HC | HN]].
-  - (* the left code line reads codes at every stage *)
+  - (* the left code line reads a code at the identity stage *)
     refine (ckan_at_el_l _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
-    intros ? ? ? ? ? ? ? ? ? ? _ sigma e _ _ He; exfalso.
-    destruct (HC (dcomp dvar (dup sigma))) as (A1 & d1 & Hc).
-    exact (ccne_ccode _ _ _ _ _ M (proj1 (el_line_ne _ _ _ _ _ G) He) Hc).
-  - (* the right code line reads codes at every stage *)
+    intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
+    exact (KT _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
+  - (* the right code line reads a code at the identity stage *)
     refine (ckan_at_el_r _ _ _ _ _ _ G G' KL KA' _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
-    intros ? ? ? ? ? ? ? ? ? ? _ sigma e _ _ He; exfalso.
-    destruct (HC (dcomp dvar (dup sigma))) as (A1 & d1 & Hc).
-    exact (ccne_ccode _ _ _ _ _ M' (proj1 (el_line_ne _ _ _ _ _ G') He) Hc).
+    intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
+    exact (KT' _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
   - (* neutral codes with the same [unlift], or codes *)
     refine (ckan_at_el_ne _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
     intros sigma e He; apply (el_line_ne _ _ _ _ _ G) in He.
@@ -133,11 +150,11 @@ Qed.
 (** * A right side at its head *)
 
 (** Against a right side at its head that is not a decoding, the left
-    code line reads a code at every stage, since only [teq_el_l]
-    relates them. *)
+    code line reads a code at the identity stage, and a code or a
+    neutral code at every stage, since only [teq_el_l] relates them. *)
 Lemma teq_el_head_cases l U c rho delta A' rho' delta' R :
   teq_ l U (TEl c) rho delta A' rho' delta' R -> (forall t', A' <> TEl t') -> lhead A' rho' delta' ->
-  forall s, exists A1 d1, ccode (ceval c rho delta) s A1 d1.
+  ccodes (ceval c rho delta).
 Proof.
   intros D N H; inversion D; subst; try assumption.
   - simpl in H; congruence.
@@ -160,16 +177,25 @@ Theorem ckan_at_el_head l c A' rho rho' delta : cereg rho -> cereg rho' ->
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A')
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar) ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
+     forall sigma e A0 d0,
+     dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
+     decide [] (csubst (dcomp sigma delta) a) = false ->
+     ccode (ceval c (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta))) dvar A0 d0 ->
+     ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+     exists x, cper (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta)) x
+         (comp_shift sigma (ceval (com A' r1 r1' a' t' b') rho' delta)) /\
+       cagree l (uels l) (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta))
+         (ceval (com (TEl c) r r' a t b) rho delta) sigma x) ->
   ckan_at l (TEl c) A' rho rho' delta.
 Proof.
-  intros G G' N H KR KA r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
+  intros G G' N H KR KA KT r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
   assert (GL : cereg (cenv_shift dshift rho)) by (apply cereg_shift, G).
   destruct (HA dshift (dvar 0)) as (R0 & D0).
   assert (M : cmono (ceval c (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta))))
     by (apply creg_mono, creg_eval, GL).
   pose proof (teq_el_head_cases _ _ _ _ _ _ _ _ _ D0 N H) as HC.
   refine (ckan_at_el_l _ _ _ _ _ _ G G' KR KA _ r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb).
-  intros ? ? ? ? ? ? ? ? ? ? _ sigma e _ _ He; exfalso.
-  destruct (HC (dcomp dvar (dup sigma))) as (A1 & d1 & Hc).
-  exact (ccne_ccode _ _ _ _ _ M (proj1 (el_line_ne _ _ _ _ _ G) He) Hc).
+  intros ? ? ? ? ? ? ? ? ? ? P sigma e Hr Ha He; destruct (proj1 HC) as (A0 & d0 & Hc0).
+  exact (KT _ _ _ _ _ _ _ _ _ _ P sigma e A0 d0 Hr Ha Hc0 He).
 Qed.

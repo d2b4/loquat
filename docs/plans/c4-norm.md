@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -867,12 +867,27 @@ fragment, which has no Kan composition and no Glue types.
                   - (n3d8g7c4a2b1c) the clauses asking a code at the
                     identity stage and a code or a neutral code at the
                     others, and the persistence of codes giving a code
-                    or a neutral code, with the laws of `teq_`
-                    (`NbePerShift.v` and the files beside it) using the
-                    new premises where (b1a) and (b1b) dismissed them
-                    by the persistence of codes (the laws under stages,
-                    similarity and lifts, `teq_el_cof`, and the
-                    decodings of `NbeDecode.v` and `NbeSemElCodes.v`);
+                    or a neutral code, with the laws of `teq_` using
+                    the new premises where (b1a) and (b1b) dismissed
+                    them by the persistence of codes. Split (decision
+                    of 2026-11-04 on the split of (n3d8g7c4a2b1c)):
+                    - (n3d8g7c4a2b1c1) `teq_el_l` and `teq_el_r`
+                      asking `ccodes`, a code at the identity stage and
+                      a code or a neutral code at every stage, the laws
+                      under stages, similarity, cofinal environments
+                      and lifts and `teq_el_cof` using (b1a)'s premise,
+                      and `NbeKanElEl.v`'s cases at them taking the
+                      stages where a code line turns neutral as a
+                      hypothesis, landed;
+                    - (n3d8g7c4a2b1c2) the persistence of codes in
+                      `teq_ne` and `unat` giving a code or a neutral
+                      code, with the laws using (b1b)'s premise and
+                      clause where they dismiss them (the laws under
+                      stages, similarity and lifts, `unat_sim`,
+                      `unat_glue`, `unat_clift`, and the decodings of
+                      `NbeDecode.v` and `NbeSemElCodes.v`, whose
+                      `el_of_ne` reads codes at every stage from that
+                      persistence);
                 - (n3d8g7c4a2b2) a Glue code evaluated as its part's
                   value at the stages where its cofibration holds, as
                   tried in (n3d8g7c4a2a), with `NbeSemCodesGlue.v`'s
@@ -929,8 +944,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   on how the model takes the rule). The stability of `teq_` under
   stages, at a stage where a code read at the identity stage turns
   neutral, needs a premise relating the decoding there to the shifted
-  decoding, which (n3d8g7c4a2b1) adds; untested is that symmetry and
-  transitivity carry it, and that the fundamental lemma gives `unat`'s
+  decoding, which (n3d8g7c4a2b1) adds; (n3d8g7c4a2b1c1) found that
+  symmetry and transitivity carry it at `teq_el_l` and `teq_el_r`, and
+  that the law under stages composes it there with the shifted
+  decoding (`NbeShiftCodes.v`'s `teq_ne_shift`); untested is the same
+  at `teq_ne`, and that the fundamental lemma gives `unat`'s
   clause at a Glue code through `teq_glue_l`'s inversion, as
   `csem_ty_glue_face` uses it.
 
@@ -948,7 +966,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   leaves the hypothesis vacuous (`NbeKanElEl.v`). Untested is
   `teq_glue_r`, a right side that is a Glue type whose cofibration
   holds, which should go through the predicate at Glue types to the
-  line from `TEl c` to its part.
+  line from `TEl c` to its part. Since (n3d8g7c4a2b1c1), `teq_el_l`
+  no longer leaves the hypothesis vacuous: `NbeKanElEl.v` asks it
+  where the code line reads a code at the identity stage and a
+  neutral code at a later one, which (n3d8g7c5) must give, from the
+  clause's last premise.
 - From the decision of 2026-11-01 on what `cagree` asks (in
   `decisions.md`, with the analysis that rejects uniform cofinality
   and agreement through other related computations): `crefl_sigma`

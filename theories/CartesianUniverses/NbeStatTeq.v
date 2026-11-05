@@ -79,11 +79,11 @@ Proof.
     intros sigma Hs; apply (IT sigma Hs); apply cereg_shift; assumption.
   - exact (cstat_glue_l l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ _ Gr Gr' Ha DT (IT Gr Gr')).
   - exact (IT Gr Gr').
-  - destruct (Hc dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 Hc) as (A1 & delta1 & Hc0).
     exact (cstat_el_l l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ Gr Gr'
              (teq_el_l l U _ _ _ _ _ _ Rn R Hc DA Dn Dne) Hc0
              (IA _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr')).
-  - destruct (Hc dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 Hc) as (A1 & delta1 & Hc0).
     exact (IA _ _ Hc0 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))).
   - refine (cstat_ne l U U_creg U_per U_ext U_shift _ _ _ _ _ _ Rs R Gr Gr'
               (teq_ne l U _ _ _ _ _ _ Rs R Rq Rq' Hn0 Hn DS HR Hq1 Dq1 Hq2 Dq2 Dz1 Dz2) Hn0 Hn HR _).

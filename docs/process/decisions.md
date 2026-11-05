@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4a2b1c)
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
+  the persistence of codes in `teq_el_l`, `teq_el_r`, `teq_ne` and
+  `unat` together; or two, the clauses at `TEl` first. Chosen two:
+  (n3d8g7c4a2b1c1) `teq_el_l` and `teq_el_r` asking a code at the
+  identity stage and a code or a neutral code at every stage, with
+  the laws using (n3d8g7c4a2b1a)'s premise; (n3d8g7c4a2b1c2) the
+  persistence in `teq_ne` and `unat`, with the laws using
+  (n3d8g7c4a2b1b)'s. Why: the first is consistent alone, since
+  `teq_ne` and `unat` still give codes at every stage where
+  `NbeShiftCodes.v`'s `el_of_ne` builds `teq_el_l` from them, and each
+  half touches about twenty files, near one batch. Reversing it costs
+  nothing but merging two parts' plans; it stops being cheap once
+  (n3d8g7c4a2b1c2) lands. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the clauses at `TEl` for codes that turn neutral, for
   C4's Norm part (n3d8g7c4a2b1) ([c4-norm.md](../plans/c4-norm.md)).
   Option (i) of the entry below lets a code read at one stage turn

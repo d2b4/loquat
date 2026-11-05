@@ -41,8 +41,8 @@ Proof.
   rewrite E in H1; rewrite E' in H2; cbn in H1; rewrite H1 in H2; exact H2.
 Qed.
 (** A computation that reads a code at every stage reads no neutral
-    code, so it meets the last premise of [teq_el_l] and [teq_el_r]
-    at once. *)
+    code, so a decoding of it meets the last premise of [teq_el_l]
+    and [teq_el_r] at once. *)
 Lemma ccode_all_ne c sigma e : cmono c ->
   (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ~ ccne c sigma e.
 Proof. intros M H He; destruct (H sigma) as (A1 & d1 & Hc); exact (ccne_ccode _ _ _ _ _ M He Hc). Qed.
@@ -91,8 +91,8 @@ Proof.
   - eapply U_creg; eassumption.
   - eauto.
   - eauto.
-  - destruct (H dvar) as (A1 & delta1 & Hc0); eauto.
-  - destruct (H0 dvar) as (A1 & delta1 & Hc0); eauto.
+  - destruct (proj1 H) as (A1 & delta1 & Hc0); eauto.
+  - destruct (proj1 H0) as (A1 & delta1 & Hc0); eauto.
 Qed.
 
 (** * Moving a right closure to its head *)
@@ -109,8 +109,8 @@ Proof.
                   (exact I || assumption)].
   - unfold lhead in Hl; congruence.
   - exact (IHteq_ Hr' Hl).
-  - destruct (H dvar) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
-  - destruct (H0 dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 H) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
+  - destruct (proj1 H0) as (A1 & delta1 & Hc0).
     exact (H2 _ _ Hc0 (cenv_mono_code _ _ (cmono_eval _ _ _ Hr')) Hl).
   - exists (TEl t'), rho', delta'; split; [exact Hr' | split; [| eapply teq_ne; eassumption]].
     destruct H as (e & e' & _ & He' & _).
@@ -133,8 +133,8 @@ Ltac irrel_head K Hr2 Hl :=
   destruct (teq_rhead _ _ _ _ _ _ _ _ _ K Hr2 Hl) as (? & ? & ? & ? & Hh3 & K3); clear K;
   inversion K3; subst;
   try (unfold lhead in Hh3; congruence);
-  try (match goal with H : forall _, exists _ _, ccode _ _ _ _ |- _ =>
-         let Hc := fresh in destruct (H dvar) as (? & ? & Hc); destruct (Hh3 _ _ Hc) end).
+  try (match goal with H : ccodes _ |- _ =>
+         let Hc := fresh in destruct (proj1 H) as (? & ? & Hc); destruct (Hh3 _ _ Hc) end).
 
 (** Two relations equal to a third. *)
 Ltac releq_by := eapply releq_trans; [eassumption | apply releq_sym; eassumption].
@@ -224,20 +224,20 @@ Proof.
   - eapply IHteq_; eassumption.
   - (* decodings *)
     inversion K; subst.
-    all: destruct (H dvar) as (A1 & d1 & Hc).
+    all: destruct (proj1 H) as (A1 & d1 & Hc).
     all: try (match goal with Hl : lhead (TEl _) _ _ |- _ => destruct (Hl _ _ Hc) end).
     all: try (match goal with He : exists e e', ccne _ dvar e /\ _ |- _ =>
                 destruct He as (e & ? & He & _);
                 destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He Hc) end).
     eapply (H1 _ _ Hc); [mono | match goal with HK : forall _ _, ccode _ dvar _ _ -> _ |- _ => apply HK, Hc end
       | exact Hr2 | exact HUU].
-  - destruct (H0 dvar) as (A1 & d1 & Hc).
+  - destruct (proj1 H0) as (A1 & d1 & Hc).
     eapply (H2 _ _ Hc); [exact Hr | exact K | mono | exact HUU].
   - (* neutral codes *)
     pose proof H as H'; destruct H' as (e & e' & He & _ & _).
     irrel_head K Hr2 (lhead_ne _ _ _ e Hr He).
-    all: try (match goal with Hx : forall _, exists _ _, ccode _ _ _ _ |- _ =>
-                let Hc := fresh in destruct (Hx dvar) as (? & ? & Hc);
+    all: try (match goal with Hx : ccodes _ |- _ =>
+                let Hc := fresh in destruct (proj1 Hx) as (? & ? & Hc);
                 destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ Hr) He Hc) end).
     assert (ES : forall sigma A1 d1, ccode (ceval t rho delta) sigma A1 d1 -> releq (Rs sigma) (Rs0 sigma)).
     { intros sigma A1 d1 Hc.

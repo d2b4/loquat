@@ -48,6 +48,15 @@ Proof.
   exists delta'; split; [exists m, rho'; exact Hd | exact Hs].
 Qed.
 
+Lemma ccodes_ext c d : comp_eq c d -> ccodes c -> ccodes d.
+Proof.
+  intros E [(A & e & H) H']; split.
+  - destruct (ccode_ext _ _ _ _ _ E H) as (e' & H2 & _); exists A, e'; exact H2.
+  - intros sigma; destruct (H' sigma) as [(B & b & Hb) | (x & Hx)];
+      [left | right; exists x; exact (ccne_ext _ _ _ _ E Hx)].
+    destruct (ccode_ext _ _ _ _ _ E Hb) as (b' & Hb' & _); exists B, b'; exact Hb'.
+Qed.
+
 Lemma rnfs_ext a b : req a b -> rnfs a -> rnfs b.
 Proof.
   intros Q [-> | (t & ->)]; [left; apply req_bot_inv, Q | right; exists t; apply req_nf_inv, Q].

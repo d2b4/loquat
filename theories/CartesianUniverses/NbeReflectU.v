@@ -153,7 +153,7 @@ Proof.
   intros H Hl; inversion H; subst.
   - split; [reflexivity | split; assumption].
   - unfold lhead in Hl; congruence.
-  - destruct (H1 dvar) as (A2 & delta2 & Hc); destruct (Hl _ _ Hc).
+  - destruct (proj1 H1) as (A2 & delta2 & Hc); destruct (Hl _ _ Hc).
 Qed.
 
 Lemma teq_univ_urel j rho delta rho1 delta1 R c c' :

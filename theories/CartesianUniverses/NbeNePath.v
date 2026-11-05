@@ -64,8 +64,8 @@ Proof.
   - do 3 eexists; reflexivity.
   - unfold lhead in Hl; congruence.
   - match goal with
-    | Hc : forall sigma, exists A1 delta1, ccode _ sigma A1 delta1 |- _ =>
-        destruct (Hc dvar) as (A3 & delta3 & Hc0); destruct (Hl _ _ Hc0)
+    | Hc : ccodes _ |- _ =>
+        destruct (proj1 Hc) as (A3 & delta3 & Hc0); destruct (Hl _ _ Hc0)
     end.
 Qed.
 

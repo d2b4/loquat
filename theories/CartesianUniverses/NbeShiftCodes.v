@@ -158,6 +158,62 @@ Proof.
     | apply ceenv_shift, ceenv_code_shift, G | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
 Qed.
 
+(** A term that reads a code at [τ], and a code or a neutral code at
+    every stage, does so under the closure shifted by [τ] from its
+    identity stage on. *)
+Lemma ccodes_shift t rho delta tau A d : cereg rho -> ccodes (ceval t rho delta) ->
+  ccode (ceval t rho delta) tau A d -> ccodes (ceval t (cenv_shift tau rho) (dcomp tau delta)).
+Proof.
+  intros G [_ H] Hc; pose proof (creg_eval t rho delta G) as Ct; split.
+  - destruct (ccode_stage_seq _ _ _ _ _ Ct (seq_sym _ _ (dcomp_id_l tau)) Hc) as (d1 & Hc1 & _).
+    destruct (ccode_shift_r _ _ _ _ _ _ _ G Hc1) as (d2 & Hc2 & _); exists A, d2; exact Hc2.
+  - intros sigma; destruct (H (dcomp sigma tau)) as [(B & e & Hb) | (x & Hx)].
+    + left; destruct (ccode_shift_r _ _ _ _ _ _ _ G Hb) as (e' & Hb' & _); exists B, e'; exact Hb'.
+    + right; exists x; apply (proj2 (ccne_shift _ _ _ _ _ _ G)), Hx.
+Qed.
+
+(** The last premise of [teq_el_l] under a closure shifted by [τ]: at
+    a stage [σ] where the shifted closure reads a neutral code, the
+    premise at [σ ∘ τ], composed with the shift by [σ] of the
+    naturality at [τ]. *)
+Lemma teq_ne_shift t rho delta tau (Rn : stage -> crel) A0 d0 : cereg rho ->
+  ccode (ceval t rho delta) dvar A0 d0 ->
+  (forall sigma A1 delta1 e, ccode (ceval t rho delta) dvar A1 delta1 -> ccne (ceval t rho delta) sigma e ->
+     teq_ l U (TEl t) (cenv_shift sigma rho) (dcomp sigma delta)
+       A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1) (Rn sigma)) ->
+  (forall sigma A1 delta1 A2 delta2 s, ccode (ceval t rho delta) dvar A1 delta1 ->
+     ccode (ceval t rho delta) sigma A2 delta2 -> exists Rx,
+     teq_ l U A2 (cenv_shift s (ccode_env (ceval t rho delta) sigma)) (dcomp s delta2)
+       A1 (cenv_shift s (cenv_shift sigma (ccode_env (ceval t rho delta) dvar))) (dcomp s (dcomp sigma delta1)) Rx) ->
+  forall sigma B1 e1 x, ccode (ceval t (cenv_shift tau rho) (dcomp tau delta)) dvar B1 e1 ->
+  ccne (ceval t (cenv_shift tau rho) (dcomp tau delta)) sigma x ->
+  teq_ l U (TEl t) (cenv_shift sigma (cenv_shift tau rho)) (dcomp sigma (dcomp tau delta))
+    B1 (cenv_shift sigma (ccode_env (ceval t (cenv_shift tau rho) (dcomp tau delta)) dvar)) (dcomp sigma e1)
+    (Rn (dcomp sigma tau)).
+Proof.
+  intros G Hc0 Ne IN sigma B1 e1 x Hb1 Hx.
+  pose proof (creg_eval t rho delta G) as Ct.
+  destruct (ccode_shift _ _ _ _ _ _ _ G Hb1) as (e1' & Hc1 & S1).
+  pose proof (Ne _ _ _ _ Hc0 (proj1 (ccne_shift _ _ _ _ _ _ G) Hx)) as N3.
+  destruct (IN (dcomp dvar tau) _ _ _ _ sigma Hc0 Hc1) as (Rx & DX).
+  pose proof (proj1 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ DX ltac:(apply cereg_mono; reg)
+                       ltac:(apply cereg_mono; reg))) as SX.
+  assert (N3m : teq_ l U (TEl t) (cenv_shift sigma (cenv_shift tau rho)) (dcomp sigma (dcomp tau delta))
+                  A0 (cenv_shift sigma (cenv_shift (dcomp dvar tau) (ccode_env (ceval t rho delta) dvar)))
+                  (dcomp sigma (dcomp (dcomp dvar tau) d0)) (Rn (dcomp sigma tau))).
+  { apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ N3); [reg | reg | reg | reg | apply ceenv_sym, ceenv_shift_comp, G
+      | apply dcomp_assoc | |].
+    - eapply ceenv_trans; [intros k; apply comp_eq_shift_seq; [apply (cereg_code _ _ Ct) |] |
+        apply ceenv_sym, ceenv_shift_comp, (cereg_code _ _ Ct)].
+      apply dcomp_seq; [apply seq_refl | apply seq_sym, dcomp_id_l].
+    - eapply seq_trans; [apply dcomp_assoc |].
+      apply dcomp_seq; [apply seq_refl | apply dcomp_seq; [apply seq_sym, dcomp_id_l | apply seq_refl]]. }
+  pose proof (teq_trans l U U_creg U_per _ _ _ _ _ _ _ N3m ltac:(apply cereg_mono; reg) ltac:(apply cereg_mono; reg)
+                _ _ _ _ SX ltac:(apply cereg_mono; reg)) as T3.
+  apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ T3); [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl
+    | apply ceenv_shift, ceenv_code_shift, G | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+Qed.
+
 (** Codes that persist and are natural from every stage where they are
     read, under a closure shifted by [τ]. *)
 Lemma ne_nat_shift t rho delta tau (Rq : stage -> stage -> crel) : cereg rho ->

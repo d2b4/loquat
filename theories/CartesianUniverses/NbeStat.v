@@ -34,9 +34,9 @@ Import ListNotations.
 Ltac lhead_contra Hh :=
   first [unfold lhead in Hh; congruence
         | match goal with
-          | Hc : forall sigma, exists A1 delta1, ccode _ sigma A1 delta1 |- _ =>
+          | Hc : ccodes _ |- _ =>
               let A1 := fresh in let d1 := fresh in let Hc0 := fresh in
-              destruct (Hc dvar) as (A1 & d1 & Hc0); destruct (Hh _ _ Hc0)
+              destruct (proj1 Hc) as (A1 & d1 & Hc0); destruct (Hh _ _ Hc0)
           end].
 
 Section Stat.
@@ -81,8 +81,8 @@ Proof.
     + intros X; refine (crb_glue_r _ _ _ _ _ _ _ _ _ _ Hr' _ ltac:(eassumption) (Hb X)).
       intros c c' Hc; eapply (teq_creg l U U_creg); eassumption.
     + intros X; exact (crbty_glue_r _ _ _ _ _ _ _ _ _ Hr' ltac:(eassumption) (Hy X)).
-  - destruct (H dvar) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
-  - destruct (H0 dvar) as (A1 & delta1 & Hc0).
+  - destruct (proj1 H) as (A1 & delta1 & Hc0); destruct (Hl _ _ Hc0).
+  - destruct (proj1 H0) as (A1 & delta1 & Hc0).
     destruct (H2 _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Hr')) Hl)
       as (A2 & rho2 & delta2 & M & Hh & D & Hb & Hy).
     exists A2, rho2, delta2; split; [exact M | split; [exact Hh | split; [exact D | split]]].

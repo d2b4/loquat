@@ -49,8 +49,7 @@ Proof.
   - (* a code on the left *)
     injection HX as E0; subst t0.
     apply (teq_el_l _ _ _ _ _ _ _ _ Rn).
-    + intros sigma; destruct (H sigma) as (A2 & d2 & Hc2).
-      destruct (ccode_cle _ _ _ _ _ Et Hc2) as (d3 & Hc3 & _); exists A2, d3; exact Hc3.
+    + exact (ccodes_cle _ _ Et H).
     + intros A2 d2 Hc2; destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
       apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
                (proj1 (teq_cof l U U_creg U_ext U_cof _ _ _ _ _ _ _ (H0 _ _ Hc3)
@@ -68,9 +67,21 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Et Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
-    + intros sigma A2 d2 x _ Hx; destruct (H sigma) as (A3 & d3 & Hc3).
-      destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ GE)) Hx Hc4).
+    + intros sigma A2 d2 x Hc2 Hx; destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
+      assert (CS : ccof (ceval s (cenv_shift sigma E) (dcomp sigma dE))
+                     (ceval t (cenv_shift sigma rho) (dcomp sigma delta))).
+      { eapply ccof_trans; [apply ccof_comp_eq, comp_eq_sym, comp_eq_shift_eval, GE |].
+        eapply ccof_trans; [apply ccof_shift; split; [exact Ft | exact Et] |].
+        apply ccof_comp_eq, comp_eq_shift_eval, Gr. }
+      pose proof (H5 _ _ _ _ Hc3 (ccne_cle _ _ _ _ Ft Hx) t eq_refl (cereg_shift _ _ Gr)
+                    (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))) s _ _ (cereg_shift sigma _ GE) CS) as K.
+      apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
+               (proj1 (teq_cof l U U_creg U_ext U_cof _ _ _ _ _ _ _ K (cereg_shift _ _ GE)
+                         (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) _ _
+                  (cereg_shift _ _ GE) (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ GE)))
+                  (cenv_cof_refl _) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
+        [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S3]].
   - (* a code on the right, against a neutral code *)
     subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5].
     + intros A1 d1 Hc; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _); exact (H _ _ Hc2).
