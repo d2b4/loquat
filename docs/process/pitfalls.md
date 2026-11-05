@@ -23,6 +23,18 @@ repository also goes into its standards.
   `outTy … tProd Γ A` with "Unable to unify ?Prod with @outTy …": Rocq
   tries to take the unfolding function for the former. Give the former,
   `apply (convtm_eta (Prod := tProd))`, and likewise `(Sig := tSig)`.
+- 2026-11-04, in D2's and D2-W's `Validity/Introductions/Id.v`.
+  `eapply IdRed`, a `LibLogRel` lemma whose conclusion names `Id A t u`
+  through instance resolution, fails on a goal `(tId A x y)[σ] ≅ …`
+  with "Unable to unify @subst1 … with tId", where the rows' own lemma
+  unified by computing the substitution. Give the former, `eapply (IdRed
+  (Id := tId))`, or `cbn` first.
+- 2026-11-04, in `LibLogRel/LogRelIntroId.v`. In a section whose
+  context names the universe instance `U : HasU term`, a statement
+  `[LogRel l | Γ ||- U ≅ U]` reads `U` as that variable, so Rocq takes
+  `HasU term` for the terms and leaves evars such as `HasRel (HasU
+  term)`. Write `(U : term) ≅ U`; after a colon, `: U]`, the expected
+  type already fixes it.
 - 2026-11-02, in D3's and D5's `GenericTypingBundle.v`. A field of a
   `LibLogRel` class whose conclusion names a term former found by
   instance resolution (`ty_app`, conclusion `[Γ |- App f a : …]`) must
