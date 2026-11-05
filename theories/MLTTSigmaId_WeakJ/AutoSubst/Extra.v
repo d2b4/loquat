@@ -15,14 +15,17 @@
     since 2026-10-19, named here for these terms. Since 2026-11-04 the
     substitution of arrows, Π and Σ types is LibLogRel.Syntax.PiLaws's
     and LibLogRel.Syntax.SigIdLaws's, named here, and arr_ren1, which
-    nothing used, is deleted.
+    nothing used, is deleted. Since 2026-11-04 these terms instantiate
+    LibLogRel.Syntax.ElimSuccLaws's class at elimSuccHypTy, and
+    liftSubst_singleSubst_eq, moved there from
+    LogicalRelation/Introductions/Nat.v, is named here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
     LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
     LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.BaseFormerLaws,
-    LibLogRel.Syntax.SubstLemmas,
+    LibLogRel.Syntax.ElimSuccLaws, LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId_WeakJ.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
@@ -37,7 +40,7 @@ From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws BaseFormerLaws.
+  SigIdLaws BaseFormerLaws ElimSuccLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -159,6 +162,19 @@ Notation liftSubst_scons_eq :=
 
 Definition elimSuccHypTy P :=
   tProd tNat (arr P P[tSucc (tRel 0)]⇑).
+
+(** These terms satisfy the law of the type of the successor case, and
+    substitute through the successor, by computation. *)
+
+#[global] Instance ElimSuccHypLaws_term : ElimSuccHypLaws (term := term)
+  (Rel := tRel) (Prod := tProd) (Nat := tNat) (Succ := tSucc) elimSuccHypTy.
+Proof. split; reflexivity. Qed.
+
+(** The substitution for the variable of a lifted substitution, by
+    LibLogRel.Syntax.ElimSuccLaws. *)
+Notation liftSubst_singleSubst_eq :=
+  (@Loquat.LibLogRel.Syntax.ElimSuccLaws.liftSubst_singleSubst_eq term
+     Ren_term Subst_term VarInstance_term SubstitutionLaws_term).
 
 Equations Derive NoConfusion EqDec for sort.
 Equations Derive NoConfusion Subterm EqDec for term.
