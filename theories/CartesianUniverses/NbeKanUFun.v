@@ -64,14 +64,6 @@ Hypothesis K : forall sigma x x', creg x -> creg x' -> Semantics.sat (dcomp sigm
   ckan_at j (TEl (tm_ren S t)) (TEl (tm_ren S t')) (ccons x (cenv_shift sigma rho))
     (ccons x' (cenv_shift sigma rho')) (dcomp sigma delta).
 
-(** At a stage, the tube at a point is the line at that point. *)
-Lemma comp_eq_tube_dvar t0 rho0 x : cereg rho0 ->
-  comp_eq (ctube t0 rho0 delta dvar x) (ceval t0 rho0 (dscons x delta)).
-Proof.
-  intros G0; apply comp_eq_eval; [exact (ceenv_shift_dvar _ G0) |].
-  intros [| n]; [reflexivity | apply (dcomp_id_l delta n)].
-Qed.
-
 (** Where [α] holds, the tube's decoding at [r] is the base's. *)
 Lemma cteq_tube_base s : Semantics.sat (dcomp s delta) a ->
   cteq j (TEl t) (cenv_shift s rho) (dscons (dsubst (dcomp s delta) r) (dcomp s delta))

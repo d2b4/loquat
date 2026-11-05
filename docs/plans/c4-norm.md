@@ -960,9 +960,10 @@ fragment, which has no Kan composition and no Glue types.
                     (`NbeKanUHyps.v`), landed;
                   - (n3d8g7c4b3b2) the congruence: the parts by the
                     splits of the tube and the base, the Glue types by
-                    (n3d8g7c4b3a) with `cuhyps_fun_at`, and the
-                    readbacks by `NbeSemCodesGlue.v`'s `urb_cglue_on`
-                    and `urb_cglue_off` (`NbeKanUCong.v`), landed,
+                    (n3d8g7c4b3a) with `cuhyps_fun` and
+                    `cuhyps_move`, and the readbacks by
+                    `NbeSemCodesGlue.v`'s `urb_cglue_on` and
+                    `urb_cglue_off` (`NbeKanUCong.v`), landed,
                     concluding (n3d8g7c4b3b);
                 - (n3d8g7c4b3c) `ckan_at` at `TU j` with its right
                   sides, given the predicate at the lines of the

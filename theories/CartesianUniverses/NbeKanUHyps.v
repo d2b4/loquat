@@ -162,24 +162,6 @@ Qed.
 
 End Move.
 
-(** So it gives the clause at every renaming of every later stage. *)
-Corollary cuhyps_fun_at j r r1 r' r1' a a' t t' b b' rho rho' delta xi sigma x x' :
-  cereg rho -> cereg rho' -> cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
-  let E := cenv_ren xi (cenv_shift sigma rho) in
-  let E' := cenv_ren xi (cenv_shift sigma rho') in
-  Semantics.sat (dcomp sigma delta) (cor a (ceq r r')) ->
-  cper (TEl (tsplit a (tm_dsubst1 r' t) (ceq r r') b)) E (dcomp sigma delta) x x' ->
-  cper (TEl b) E (dcomp sigma delta)
-    (capp (cfst (ceval (tsplit a (pair (coe_fun t r' r) (coe_is_equiv t r r')) (ceq r r') (id_equiv (TEl b)))
-                   E (dcomp sigma delta))) x)
-    (capp (cfst (ceval (tsplit a' (pair (coe_fun t' r1' r1) (coe_is_equiv t' r1 r1')) (ceq r1 r1')
-                          (id_equiv (TEl b'))) E' (dcomp sigma delta))) x').
-Proof.
-  intros G G' H E E'.
-  exact (cuhyps_fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ G))
-           (cereg_ren _ _ (cereg_shift _ _ G')) x x' (cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi sigma H)).
-Qed.
-
 (** * Equal environments *)
 
 (** The bundle holds at environments equal to its own. *)

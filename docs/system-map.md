@@ -768,18 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-
-- C4's `NbeKanUFun.v` and `NbeKanUHyps.v` (`CartesianUniverses/`)
-  each state a lemma that nothing uses: `comp_eq_tube_dvar`, added by
-  part (n3d8g7c4b2) of C4's Norm and proved again inline where
-  `NbeKanU.v` needs it, and the corollary `cuhyps_fun_at`, added by
-  part (n3d8g7c4b3b1) for the congruence of (n3d8g7c4b3b2), which
-  `NbeKanUCong.v` proved instead from `cuhyps_fun` and `cuhyps_move`;
-  `docs/plans/c4-norm.md` still names `cuhyps_fun_at` as used there.
-  Fixing it removes about twenty lines of dead code and a stale line
-  of the plan. Nothing builds on either lemma. Fix, one batch: delete
-  both, and say in the plan's entry for (n3d8g7c4b3b2) what the
-  congruence uses; no other statement changes. C4's other unused
-  declarations are not part of this finding: the semantic rules wait
-  for the fundamental lemma (n3d8h), the Kan predicate at lines for
-  (n3d8g7c5), and the rest were adapted from C3 with their siblings.
