@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8h), the fundamental
+  lemma ([c4-norm.md](../plans/c4-norm.md)). C3's took
+  `NbeValidDeep.v`, `NbeFundMotive.v`, `NbeKanLineCong.v`, the rules
+  of `NbeSemComGlue.v` and `NbeSemS1indComRule.v`, and
+  `NbeFundTyEq.v`, `NbeFundGlue.v`, `NbeFundS1.v` and
+  `NbeFundamental.v`, none of which C4 has; C4 adds the Kan clause at
+  each code, at `com_u`'s codes (`cuhyps_kan`), and wherever it glues
+  along the stages (`ukan_stages`), untested in Rocq. Options: (a) the
+  files restated from C3 first, with the clauses as hypotheses, and
+  the clauses last; (b) the clauses first, `ukan_stages` before the
+  others, then the files. Chosen (b), by rule 1: whether
+  `ukan_stages` holds as stated could change the relation at a
+  universe, which every later part reads, while the files restated
+  from C3 are predictable. Planning (n3d8h1) found already that the
+  clause given by gluing at a universe is not reached through the
+  clause of the computation glued to (the plan's (n3d8h1)), so its
+  first part is that question. Reversing costs only the plan's lines.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7d), the semantic
   rules of composition ([c4-norm.md](../plans/c4-norm.md)). C3's
   (d3f4d) took four files: `NbeKanLineEq.v`, the Kan predicate as a
