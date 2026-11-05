@@ -22,7 +22,7 @@
     .LogRelReduction, .LogRelWeakening, .LogRelNeutralLemmas,
     .LogRelNeutral, .LogRelIntroUniverse, .LogRelIntroPoly,
     .LogRelIntroPi, .LogRelIntroApplication, .LogRelIntroSimpleArr,
-    .Syntax.ElimSuccLaws, Equations, Stdlib.
+    .Syntax.ElimSuccLaws, .Syntax.SubstLemmas, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -54,7 +54,8 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   RawWeakening ContextAccess WellWeakening WellWeakeningLemmas
-  WeakeningSubstLemmas PiLaws SigIdLaws BaseFormerLaws ElimSuccLaws.
+  WeakeningSubstLemmas PiLaws SigIdLaws BaseFormerLaws ElimSuccLaws
+  SubstLemmas.
 From Loquat.LibLogRel Require Import WhRenLaws.
 
 Import UnscopedNotations.
@@ -132,6 +133,12 @@ Section NatRed.
 
   (** The law of the type of the successor case, at this system's. *)
   Local Definition ESeq := elimSuccHypTy_eq (elimSuccHypTy := elimSuccHypTy).
+
+  (** Substituting for the variable of a lifted substitution, at the
+      generic substitution. *)
+  Local Definition LSeq {t u v : term} :=
+    liftSubst_scons_eq _ _ _ (FLaws := SubstFunctionLaws_subst1)
+      (t := t) (u := u) (v := v) ids.
 
   (** The simple arrow, as the rows write it. *)
   Local Notation arr A B := (Prod A B⟨↑⟩).
@@ -246,9 +253,9 @@ Section NatRed.
           unshelve eapply simple_appcongTerm; [..| eauto]; tea.
           generalize RPQs Rhs; rewrite 2!ESeq; intros RPQs' Rhs'.
           unshelve (eapply irrLREq, appcongTerm; tea;
-            now rewrite subst_arr, liftSubst_singleSubst_eq, Succ_subst,
+            now rewrite subst_arr, LSeq, Succ_subst,
               Rel_subst).
-          now rewrite 2!subst_arr, 2!liftSubst_singleSubst_eq, 2!Succ_subst,
+          now rewrite 2!subst_arr, 2!LSeq, 2!Succ_subst,
             2!Rel_subst.
       - intros n n' Rn RP0.
         pose proof (neNfTermEq RN Rn).

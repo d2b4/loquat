@@ -178,7 +178,7 @@ Section NatElimRedValid.
       2: now eapply natElimCongValid.
       eapply appcongValid'; tea.
       1: eapply irrValidTm; tea; now eapply natValid.
-      now rewrite subst_arr, liftSubst_singleSubst_eq.
+      now rewrite subst_arr, liftSubst_scons_eq.
       Unshelve. 2,4: tea. 2: now eapply lrefl.
         eapply simpleArrValid; tea; now eapply substS.
   Qed.

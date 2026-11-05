@@ -768,18 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `LibLogRel/Syntax/ElimSuccLaws.v` states `liftSubst_singleSubst_eq :
-  t[u .: ↑ >> ids][v..] = t[u[v..]..]`, which is
-  `Syntax/SubstLemmas.v`'s `liftSubst_scons_eq` at the substitution
-  `ids`, since `v..` is `v .: ids`. Its uses are `LogRelIntroNat.v`'s
-  recursor case and D2's and D2-W's `Validity/Introductions/Nat.v`,
-  through the name that their `AutoSubst/Extra.v` gives it. Fixing it
-  states the law once; the validity of the recursor, which the
-  deduplication will move to the library, builds on it. Fix, one batch:
-  delete the lemma and its names in the rows, rewriting with
-  `liftSubst_scons_eq` at `ids`; in `LogRelIntroNat.v`, which has no
-  AutoSubst functions, at an instance of `SubstFunctionLaws` for the
-  generic substitution itself.
 - Eleven declarations of `LibLogRel` that nothing in `theories/` or
   `audit/` uses and that are no headline theorems, all kept from
   LogRel-Coq: `LogRelIntroSigma.v`'s `redtmwf_fst` and `redtmwf_snd`

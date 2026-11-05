@@ -83,7 +83,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/LogicalRelation/Introductions/Pi.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` |
 | `MLTT/LogicalRelation/Introductions/Application.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d` [24] |
 | `MLTT/LogicalRelation/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` |
-| `MLTT/LogicalRelation/Introductions/Nat.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` |
+| `MLTT/LogicalRelation/Introductions/Nat.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`; since 2026-11-04 without `liftSubst_singleSubst_eq`, `liftSubst_scons_eq` at `ids`, with which this file and `Validity/Introductions/Nat.v` rewrite |
 | `MLTT/LogicalRelation/Introductions/Empty.v` | ported | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` |
 | `MLTT/Validity/Validity.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` |
 | `MLTT/Validity/Induction.v` | adapted | The same file, from its section `Inductions` to the end |

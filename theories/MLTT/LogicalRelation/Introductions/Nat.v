@@ -80,9 +80,6 @@ Proof.
   Unshelve. all: tea; constructor.
 Qed.
 
-Lemma liftSubst_singleSubst_eq {t u v: term} : t[u]⇑[v..] = t[u[v..]..].
-Proof. now bsimpl. Qed.
-
 Section NatElimRedEq.
   Context {Γ l P Q hs hs' hz hz'}
     (NN : [Γ ||-Nat tNat ≅ tNat])
@@ -132,8 +129,8 @@ Section NatElimRedEq.
       + assert [Γ ||-<l> arr P[n..] P[(tSucc n)..] ≅ arr Q[n'..] Q[(tSucc n')..]].
         1: now eapply ArrRedTy; eapply RPQext;[|eapply succRed].
         unshelve eapply simple_appcongTerm; [..| eauto]; tea.
-        unshelve (eapply irrLREq, appcongTerm; tea; now rewrite subst_arr, liftSubst_singleSubst_eq).
-        now rewrite 2!subst_arr, 2!liftSubst_singleSubst_eq.
+        unshelve (eapply irrLREq, appcongTerm; tea; now rewrite subst_arr, liftSubst_scons_eq).
+        now rewrite 2!subst_arr, 2!liftSubst_scons_eq.
     - intros n n' Rn RP0.
       pose proof (neNfTermEq RN Rn).
       eapply reflectLR.

@@ -16,9 +16,7 @@
     substitution of arrows, Π and Σ types is LibLogRel.Syntax.PiLaws's
     and LibLogRel.Syntax.SigIdLaws's, named here, and arr_ren1, which
     nothing used, is deleted. Since 2026-11-04 these terms instantiate
-    LibLogRel.Syntax.ElimSuccLaws's class at elimSuccHypTy, and
-    liftSubst_singleSubst_eq, moved there from
-    LogicalRelation/Introductions/Nat.v, is named here.
+    LibLogRel.Syntax.ElimSuccLaws's class at elimSuccHypTy.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
     Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
@@ -169,12 +167,6 @@ Definition elimSuccHypTy P :=
 #[global] Instance ElimSuccHypLaws_term : ElimSuccHypLaws (term := term)
   (Rel := tRel) (Prod := tProd) (Nat := tNat) (Succ := tSucc) elimSuccHypTy.
 Proof. split; reflexivity. Qed.
-
-(** The substitution for the variable of a lifted substitution, by
-    LibLogRel.Syntax.ElimSuccLaws. *)
-Notation liftSubst_singleSubst_eq :=
-  (@Loquat.LibLogRel.Syntax.ElimSuccLaws.liftSubst_singleSubst_eq term
-     Ren_term Subst_term VarInstance_term SubstitutionLaws_term).
 
 Equations Derive NoConfusion EqDec for sort.
 Equations Derive NoConfusion Subterm EqDec for term.
