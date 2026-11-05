@@ -84,6 +84,15 @@ Proof.
   exact (X b _ _ _ _ H E E' Cd Cd').
 Qed.
 
+(** The left computation of a relation may move along [csb]. *)
+Lemma cper_l_sb A rho delta c c2 d : cereg rho -> creg c2 -> csb c2 c ->
+  cper A rho delta c d -> cper A rho delta c2 d.
+Proof.
+  intros G R2 H P; destruct (cper_reg _ _ _ _ _ P) as (_ & Rd); destruct P as (l & R & D & P).
+  destruct (teq_sb_lvl _ _ _ _ _ _ _ _ D G G) as (_ & X).
+  exists l, R; split; [exact D | exact (X true _ _ _ _ P H (dsb_refl true d Rd) R2 Rd)].
+Qed.
+
 Lemma cteq_desb b l A rho delta A' rho' delta' rho2 rho2' : cereg rho -> cereg rho' ->
   cereg rho2 -> cereg rho2' -> desb b rho2 rho -> desb b rho2' rho' ->
   cteq l A rho delta A' rho' delta' -> cteq l A rho2 delta A' rho2' delta'.

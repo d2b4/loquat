@@ -34,6 +34,14 @@ Import ListNotations.
     fails is one too: [teq_glue_l] asks the cofibration to hold,
     [teq_glue_r] the right side's to hold, and [teq_el_r] a decoding on
     the right. *)
+(** A code at its head equal to a Π type is a Π type. *)
+Lemma teq_pi_chead l U A B rho delta A1 rho1 delta1 R :
+  chead A1 delta1 -> teq_ l U (TPi A B) rho delta A1 rho1 delta1 R -> exists A2 B2, A1 = TPi A2 B2.
+Proof.
+  intros Hh D; inversion D; subst; cbn [chead] in Hh;
+    first [contradiction | congruence | (do 2 eexists; reflexivity)].
+Qed.
+
 Lemma teq_glue_off_chead l U a T f B rho delta A1 rho1 delta1 R :
   decide [] (csubst delta a) = false -> chead A1 delta1 ->
   teq_ l U (TGlue a T f B) rho delta A1 rho1 delta1 R ->

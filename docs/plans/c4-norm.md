@@ -56,9 +56,17 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c6) the predicate at a Π or Σ type of decodings of codes
+          - (n3d8h3c6b) the predicate at a Σ type of decodings of codes
             related at `TU j`, against every right side, after
-            `NbeKanGlueAny.v`, and `csem_kan` at `cpi` and `csigma`;
+            `NbeKanPiAny.v`, whose `reach_later` and `seq_point_dup_comp` it
+            shares;
+          - (n3d8h3c6c) `csem_kan` at `cpi` and `csigma`, from the
+            predicate at the abstraction of their decodings: `ckan_rel_abs_same`
+            reduces `ucl` to the code's own closure, and `csb_eval_inst`
+            or a sibling reads a slot of the abstraction as the part under
+            the closure's environment, at an argument for the family's
+            slot. Untested: that the slots meet `NbeKanPiAny.v`'s `UA` and
+            `UW` from the parts' judgments;
         - (n3d8h3d) at path codes and `clift`;
         - (n3d8h3e) at Glue codes;
       - (n3d8h4) deep validity and the motives, after C3's

@@ -26,22 +26,47 @@ From Loquat.CartesianUniverses Require Import NbeSbLevels NbeCtx NbeKanPiLaws Nb
 
 (** * The instance *)
 
-(** The substitution of a term and variables, and the environment of
-    the term's value and those variables' values. *)
+(** The values of a term and variables, and the environment of the
+    term's value and those variables' values, at one fuel. *)
+Lemma env_sub_inst (xi : nat -> nat) u E D m :
+  env_sub m (scons u (fun n => var (xi n))) (cat E m) D (cat (ccons (ceval u E D) (fun k => E (xi k))) m).
+Proof.
+  intros [| k] j sigma Hj; cbn [scons].
+  - apply rsub_of_rle, eval_le; [exact Hj | apply env_le_refl].
+  - destruct (eval_var_cases j (xi k) (cat E m) D sigma) as [-> | ->]; [apply rsub_bot | apply rsub_refl].
+Qed.
+
+Lemma env_sup_inst (xi : nat -> nat) u E D m :
+  env_sup m (scons u (fun n => var (xi n))) (cat E m) D (cat (ccons (ceval u E D) (fun k => E (xi k))) m).
+Proof.
+  intros [| k] sigma; cbn [scons].
+  - apply rsup_of_rle, eval_le; [lia | apply env_le_refl].
+  - apply rsup_refl.
+Qed.
+
+Lemma cereg_inst (xi : nat -> nat) u E D : cereg E -> cereg (ccons (ceval u E D) (fun k => E (xi k))).
+Proof. intros G; apply cereg_ccons; [apply creg_eval, G | intros k; apply G]. Qed.
+
+(** The substitution of a term and variables, and that environment. *)
 Lemma cclo_sb_inst (xi : nat -> nat) u B E D : cereg E ->
   cclo_sb (ty_subst (scons u (fun n => var (xi n))) B) E D
     B (ccons (ceval u E D) (fun k => E (xi k))) D.
 Proof.
-  intros G; assert (GZ : cereg (ccons (ceval u E D) (fun k => E (xi k)))).
-  { apply cereg_ccons; [apply creg_eval, G | intros k; apply G]. }
-  split; [exact G | split; [exact GZ | split]]; intros m; exists (scons u (fun n => var (xi n))), dvar, m;
-    (split; [rewrite ty_dsubst_id; reflexivity | split; [apply dcomp_id_r |]]).
-  - intros [| k] j sigma Hj; cbn [scons].
-    + apply rsub_of_rle, eval_le; [exact Hj | apply env_le_refl].
-    + destruct (eval_var_cases j (xi k) (cat E m) D sigma) as [-> | ->]; [apply rsub_bot | apply rsub_refl].
-  - intros [| k] sigma; cbn [scons].
-    + apply rsup_of_rle, eval_le; [lia | apply env_le_refl].
-    + apply rsup_refl.
+  intros G; split; [exact G | split; [apply cereg_inst, G | split]]; intros m;
+    exists (scons u (fun n => var (xi n))), dvar, m;
+    (split; [rewrite ty_dsubst_id; reflexivity | split; [apply dcomp_id_r |]]);
+    [apply env_sub_inst | apply env_sup_inst].
+Qed.
+
+(** A term so substituted, and that environment. *)
+Lemma csb_eval_inst (xi : nat -> nat) u t E D : cereg E ->
+  csb (ceval (tm_subst (scons u (fun n => var (xi n))) t) E D)
+    (ceval t (ccons (ceval u E D) (fun k => E (xi k))) D).
+Proof.
+  intros G; apply csb_eval; [exact G | apply cereg_inst, G | |]; intros m;
+    exists (scons u (fun n => var (xi n))), dvar, m;
+    (split; [rewrite tm_dsubst_id; reflexivity | split; [apply dcomp_id_r |]]);
+    [apply env_sub_inst | apply env_sup_inst].
 Qed.
 
 (** A type's equality with itself at the value's environment gives the

@@ -543,6 +543,11 @@ repository also goes into its standards.
   names the constructors' arguments `s`, `t`, `r`; a later `intros s`
   fails with "s is already used", and inside `first [...]` that shows
   only as "No applicable tactic". Use `intros ?` after such a `destruct`.
+- 2026-11-05: an `apply (lemma R) with (b := ...)` fails with "No such
+  bound variable b" when `R`'s instance ignores `b`: after instantiation
+  the product no longer depends on it. Give it by position, with `refine`.
+  And an `Example` with a binder its statement never uses fails with
+  "Cannot infer the type of b".
 
 ## Exports and shadowing
 
@@ -806,6 +811,9 @@ repository also goes into its standards.
   completed at once, while the subshell goes on; the task's notification
   says nothing of the inner command. Run `make verify` as the command
   itself, with the tool's `run_in_background`, and read its log.
+- 2026-11-05: other sessions write under `/tmp` too, so `mkdir -p /tmp/d2 &&
+  ...` can fail on a plain file left there, silently skipping the rest of the
+  `&&` chain. Make scratch directories with `mktemp -d`.
 
 ## C1c's evaluation model
 
