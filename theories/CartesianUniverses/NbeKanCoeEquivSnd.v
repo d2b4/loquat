@@ -9,7 +9,8 @@
     at [r] ([is_equiv_line_at]); and so at the family of
     [equiv (TEl P) (TEl b)], for the part [P] and the base [b], at
     every function related to [coe_fun t r' r]
-    ([cper_coe_is_equiv_fam]), since there the tube at [r'] is related
+    ([cper_coe_is_equiv_fam], as any computations related at that
+    type, [cper_is_equiv_fam]), since there the tube at [r'] is related
     at [TU j] to the part ([cper_univ_part]) and the tube at [r] to the
     base ([cper_univ_base]), and NbeIsEquivEq.v's [cteq_is_equiv]
     equates the types from their parts.
@@ -98,15 +99,16 @@ Proof.
   exact (cper_coe_is_equiv_line j r r1 r' r1' a t t' rho rho' delta G G' Er Er' Ht Ha).
 Qed.
 
-(** Where [α] holds, the coercions of the identity equivalences are
-    related at the family of the type of equivalences from the part to
-    the base, at every function related to [coe_fun t r' r]. *)
-Theorem cper_coe_is_equiv_fam f0 :
+(** Where [α] holds, computations related at the type of proofs that
+    [coe_fun t r' r] is an equivalence are related at the family of
+    the type of equivalences from the part to the base, at every
+    function related to [coe_fun t r' r]. *)
+Lemma cper_is_equiv_fam f0 c c' :
   cper (TPi (TEl P) (ty_ren S (TEl b))) rho delta f0 (ceval (coe_fun t r' r) rho delta) ->
-  cper (is_equiv (ty_ren S (TEl P)) (ty_ren S (TEl b)) (var 0)) (ccons f0 rho) delta
-    (ceval (coe_is_equiv t r r') rho delta) (ceval (coe_is_equiv t' r1 r1') rho' delta).
+  cper (is_equiv (TEl (tm_dsubst1 r' t)) (TEl (tm_dsubst1 r t)) (coe_fun t r' r)) rho delta c c' ->
+  cper (is_equiv (ty_ren S (TEl P)) (ty_ren S (TEl b)) (var 0)) (ccons f0 rho) delta c c'.
 Proof.
-  intros Hf0; destruct (cper_reg _ _ _ _ _ Hf0) as (Rf & _).
+  intros Hf0 Hc; destruct (cper_reg _ _ _ _ _ Hf0) as (Rf & _).
   pose proof (cereg_ccons _ _ Rf G) as Gc.
   pose proof cper_univ_part as U1; pose proof cper_univ_base as U2.
   pose proof (cper_r_sim _ _ _ _ _ _ G (creg_eval _ _ _ Gc) (csim_ren_cons P f0 rho delta) U1) as U1'.
@@ -121,7 +123,16 @@ Proof.
   pose proof (cteq_is_equiv j (TEl (tm_dsubst1 r' t)) (TEl (tm_dsubst1 r t)) (coe_fun t r' r) (TEl (tm_ren S P))
     (TEl (tm_ren S b)) (var 0) rho (ccons f0 rho) delta G Gc (kreach_cteq_el _ _ _ _ _ _ G Gc U1')
     (kreach_cteq_el _ _ _ _ _ _ G Gc U2') Hf) as T.
-  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G Gc T) cper_coe_is_equiv_at).
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G Gc T) Hc).
 Qed.
+
+(** So where [α] holds, the coercions of the identity equivalences are
+    related at the family of the type of equivalences from the part to
+    the base, at every function related to [coe_fun t r' r]. *)
+Theorem cper_coe_is_equiv_fam f0 :
+  cper (TPi (TEl P) (ty_ren S (TEl b))) rho delta f0 (ceval (coe_fun t r' r) rho delta) ->
+  cper (is_equiv (ty_ren S (TEl P)) (ty_ren S (TEl b)) (var 0)) (ccons f0 rho) delta
+    (ceval (coe_is_equiv t r r') rho delta) (ceval (coe_is_equiv t' r1 r1') rho' delta).
+Proof. intros Hf0; exact (cper_is_equiv_fam f0 _ _ Hf0 cper_coe_is_equiv_at). Qed.
 
 End Snd.

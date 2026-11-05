@@ -12,8 +12,9 @@
     ([cper_com_u_fun_tube]); along a trivial direction, the equivalence
     is a split whose branches, applied, are each related to the
     argument, by the predicate's clause at a trivial direction or as
-    the identity, and the split is glued to it ([cper_com_u_fun_refl],
-    by NbeSplitFun.v's [cper_app_fst_split]).
+    the identity, and the split is glued to it ([cper_com_u_fun_id],
+    and so [cper_com_u_fun_refl], by NbeSplitFun.v's
+    [cper_app_fst_split]).
 
     Source: Written here, following NbeKanU.v for the decodings of the
     tube and the base. C3 (CartesianCircle) has no universes.
@@ -148,12 +149,13 @@ Proof.
     exact (K3 (eq_sym Ed)).
 Qed.
 
-(** Along a trivial direction, the functions of the two equivalences,
-    applied to arguments related at the part, are related at the
-    base's decoding. *)
-Lemma cper_com_u_fun_refl x x' : dsubst delta r = dsubst delta r' ->
+(** Along a trivial direction, the function of each equivalence,
+    applied to an argument related at the part, is related to the
+    right argument at the base's decoding. *)
+Lemma cper_com_u_fun_id x x' : dsubst delta r = dsubst delta r' ->
   cper (TEl P) rho delta x x' ->
-  cper (TEl b) rho delta (capp (cfst (ceval F rho delta)) x) (capp (cfst (ceval F' rho' delta)) x').
+  cper (TEl b) rho delta (capp (cfst (ceval F rho delta)) x) x' /\
+  cper (TEl b) rho delta (capp (cfst (ceval F' rho' delta)) x') x'.
 Proof.
   intros Ed Hx; destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rx').
   assert (TP : cteq j (TEl P) rho delta (TEl b) rho delta).
@@ -179,7 +181,7 @@ Proof.
     destruct (cper_coe_tube sigma _ _ Hs Hxs) as (C1 & C3); pose proof (C3 (Eds sigma)) as C2.
     split; [exact C2 |].
     exact (cper_trans _ _ _ _ _ _ Gs (cper_sym _ _ _ _ _ Gs C1) C2). }
-  apply (cper_trans _ _ _ _ x' _ G).
+  split.
   - apply (cper_app_fst_split _ _ _ _ _ _ _ _ _ _ G G Rx Hxx).
     + intros sigma Hs; pose proof (cereg_shift sigma _ G) as Gs.
       refine (cper_ccof _ _ _ _ _ _ _ Gs (creg_shift _ _ (creg_app _ _ (creg_fst _ (creg_eval _ _ _ G)) Rx))
@@ -189,8 +191,7 @@ Proof.
     + intros sigma _; apply (cper_shift _ _ _ _ _ sigma G).
       exact (cper_ccof _ _ _ _ _ _ _ G (creg_app _ _ (creg_fst _ (creg_eval _ _ _ G)) Rx) Rx'
                (ccof_sym _ _ (ccof_app_fst_id_equiv _ _ _ _ G Rx)) (ccof_refl _) Hxb).
-  - apply cper_sym; [exact G |].
-    apply (cper_app_fst_split _ _ _ _ _ _ _ _ _ _ G G' Rx' Hxx).
+  - apply (cper_app_fst_split _ _ _ _ _ _ _ _ _ _ G G' Rx' Hxx).
     + intros sigma Hs; pose proof (cereg_shift sigma _ G) as Gs; pose proof (cereg_shift sigma _ G') as Gs'.
       refine (cper_ccof _ _ _ _ _ _ _ Gs (creg_shift _ _ (creg_app _ _ (creg_fst _ (creg_eval _ _ _ G')) Rx'))
                 (creg_shift _ _ Rx') (ccof_sym _ _ (ccof_trans _ _ _ (ccof_app_fst_shift _ _ _ _ _ G' Rx')
@@ -199,6 +200,17 @@ Proof.
     + intros sigma _; apply (cper_shift _ _ _ _ _ sigma G).
       exact (cper_ccof _ _ _ _ _ _ _ G (creg_app _ _ (creg_fst _ (creg_eval _ _ _ G')) Rx') Rx'
                (ccof_sym _ _ (ccof_app_fst_id_equiv _ _ _ _ G' Rx')) (ccof_refl _) Hxx).
+Qed.
+
+(** So along a trivial direction the functions of the two
+    equivalences, applied to arguments related at the part, are
+    related at the base's decoding. *)
+Lemma cper_com_u_fun_refl x x' : dsubst delta r = dsubst delta r' ->
+  cper (TEl P) rho delta x x' ->
+  cper (TEl b) rho delta (capp (cfst (ceval F rho delta)) x) (capp (cfst (ceval F' rho' delta)) x').
+Proof.
+  intros Ed Hx; destruct (cper_com_u_fun_id x x' Ed Hx) as (H1 & H2).
+  exact (cper_trans _ _ _ _ _ _ G H1 (cper_sym _ _ _ _ _ G H2)).
 Qed.
 
 (** Where [α] holds, the function of each equivalence, applied, is

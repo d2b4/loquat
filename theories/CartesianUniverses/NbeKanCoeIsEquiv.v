@@ -4,7 +4,9 @@
     in a universe holds, the coercions from [r'] to [r] of the identity
     equivalences of the tube at [r'] along the line of [is_equiv] types
     are related at the line's type at [r] ([cper_coe_is_equiv_line]),
-    by the line's Kan predicate (NbeKanIsEquivFun.v's
+    and along a trivial direction the left one to the right identity
+    equivalence ([cper_coe_is_equiv_line_refl]), by the line's Kan
+    predicate (NbeKanIsEquivFun.v's
     [ckan_at_line_coe_is_equiv]). Its base, the identity equivalences,
     is related at the line's type at [r'] ([cper_id_src]): there they
     are related at the type over the identity (NbeSemIdEquiv.v's
@@ -180,10 +182,15 @@ Proof.
 Qed.
 
 (** Where [α] holds, the coercions of the identity equivalences along
-    the line are related at the line's type at [r]. *)
-Theorem cper_coe_is_equiv_line :
+    the line are related at the line's type at [r], and along a
+    trivial direction the left one is related to the right identity
+    equivalence. *)
+Lemma cper_coe_is_equiv_clauses :
   cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r) delta)
-    (ceval (coe_is_equiv t r r') rho delta) (ceval (coe_is_equiv t' r1 r1') rho' delta).
+    (ceval (coe_is_equiv t r r') rho delta) (ceval (coe_is_equiv t' r1 r1') rho' delta) /\
+  (dsubst delta r' = dsubst delta r ->
+   cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r) delta)
+     (ceval (coe_is_equiv t r r') rho delta) (ceval (id_is_equiv (TEl (tm_dsubst1 r1' t'))) rho' delta)).
 Proof.
   pose proof (ckan_at_line_coe_is_equiv j r' r1' a t t' rho rho' delta G G' Er' Ht Ha j) as K.
   assert (HA : forall sigma x,
@@ -209,8 +216,21 @@ Proof.
     rewrite (dsubst_seq _ _ r' (dcomp_id_l delta)); exact (dscons_seq _ _ _ (dcomp_id_l delta)). }
   destruct (K r' r1' r r1 cbot cbot abort abort (id_is_equiv (TEl (tm_dsubst1 r' t)))
               (id_is_equiv (TEl (tm_dsubst1 r1' t'))) Er' Er (fun _ => iff_refl _) HA Hb
-              ltac:(intros ? ? F; discriminate F) ltac:(intros ? F; discriminate F)) as (K1 & _ & _).
-  exact K1.
+              ltac:(intros ? ? F; discriminate F) ltac:(intros ? F; discriminate F)) as (K1 & _ & K3).
+  exact (conj K1 K3).
 Qed.
+
+Theorem cper_coe_is_equiv_line :
+  cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r) delta)
+    (ceval (coe_is_equiv t r r') rho delta) (ceval (coe_is_equiv t' r1 r1') rho' delta).
+Proof. exact (proj1 cper_coe_is_equiv_clauses). Qed.
+
+(** Along a trivial direction where [α] holds, the coercion of the
+    identity equivalence is related to the other side's identity
+    equivalence at the line's type at [r]. *)
+Theorem cper_coe_is_equiv_line_refl : dsubst delta r' = dsubst delta r ->
+  cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r) delta)
+    (ceval (coe_is_equiv t r r') rho delta) (ceval (id_is_equiv (TEl (tm_dsubst1 r1' t'))) rho' delta).
+Proof. exact (proj2 cper_coe_is_equiv_clauses). Qed.
 
 End CoeIsEquiv.

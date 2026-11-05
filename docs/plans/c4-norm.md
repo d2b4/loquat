@@ -72,7 +72,17 @@ fragment, which has no Kan composition and no Glue types.
                 NbeKanCoeEquivPair.v's `cuhyps_equiv_tube`, along a
                 trivial direction by `NbeSemIdEquiv.v`'s
                 `cper_id_equiv`), and `cuhyps_kan_off`'s hypothesis
-                removed;
+                removed. Split, in this order, since along a trivial
+                direction the split reads its first branch at the
+                later stages where `α` holds, so NbeSplit.v's
+                `cper_split` asks the pair related to the identity
+                equivalence there:
+                - (n3d8h2c2d3b) `cuhyps_equiv` from the bundle by
+                  `cper_split` at each branch, the first branch
+                  related along a trivial direction to the identity
+                  equivalence by NbeKanCoeEquivRefl.v's
+                  `cper_coe_equiv_id`, and `cuhyps_kan_off`'s
+                  hypothesis removed;
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
             code's Glue type, with the bundle's hypotheses moved to
             the abstraction and the equivalences' relation read off

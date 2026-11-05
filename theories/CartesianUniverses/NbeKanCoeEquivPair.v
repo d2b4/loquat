@@ -4,8 +4,9 @@
     cofibration [α] of a composition in a universe holds, the parts
     [P] and [P'] of the two [com_u] codes are related at [TU j]
     ([cper_univ_parts]), so the types of equivalences from the parts to
-    the bases are equal at [j] ([cteq_equiv_parts_bases], from
-    NbeSemEquiv.v's [csem_ty_equiv] over two code variables, lowered
+    the bases are equal at [j] ([cteq_equiv_parts_bases], as the
+    types of equivalences between any codes related at [TU j]
+    ([cteq_equiv_el]), from NbeSemEquiv.v's [csem_ty_equiv] over two code variables, lowered
     by NbeEquivLower.v's [tself_equiv_lower] and [cteq_equiv_parts]);
     the two [coe_fun]s are related at the type of functions from the
     part to the base ([cper_coe_fun_pi], applied by NbeKanUHyps.v's
@@ -43,6 +44,37 @@ Proof.
   intros GE Hc; refine (ccof_trans _ _ _ (ccof_fst _ _ (creg_eval _ _ _ GE) (creg_eval _ _ _ GE)
     (ccof_split_l _ _ _ _ _ _ GE (sat_entails_nil _ _ Hc))) _).
   exact (ccof_fst_pair _ _ _ _ GE).
+Qed.
+
+(** The types of equivalences between the decodings of codes related
+    at [TU j] are equal at [j]. *)
+Lemma cteq_equiv_el j X X' Y Y' rho rho' delta : cereg rho -> cereg rho' ->
+  cper (TU j) rho delta (ceval X rho delta) (ceval X' rho' delta) ->
+  cper (TU j) rho delta (ceval Y rho delta) (ceval Y' rho' delta) ->
+  cteq j (equiv (TEl X) (TEl Y)) rho delta (equiv (TEl X') (TEl Y')) rho' delta.
+Proof.
+  intros G G' UP UB.
+  assert (KP := kreach_cteq_el _ _ _ _ _ _ G G' UP).
+  assert (KB := kreach_cteq_el _ _ _ _ _ _ G G' UB).
+  assert (Sl : forall Z Z' F1 F1' d1, cereg F1 -> cereg F1' -> cteq j Z F1 d1 Z' F1' d1 -> tself j Z F1 d1)
+    by (intros Z Z' F1 F1' d1 G1 G1' (R1 & D1); exact (tself_l _ _ _ _ _ _ _ _ G1 G1' D1)).
+  assert (GK : forall xi sigma E0, cereg E0 -> cereg (cenv_ren xi (cenv_shift sigma E0)))
+    by (intros; apply cereg_ren, cereg_shift; assumption).
+  apply cteq_equiv_parts; [exact G | exact G' | exact (KP _ _ _ (kreach_refl _ _ _))
+    | intros xi sigma; exact (KP _ _ _ (kreach_ren1 _ _ _ xi sigma)) | exact (KB _ _ _ (kreach_refl _ _ _))
+    | intros xi sigma; exact (KB _ _ _ (kreach_ren1 _ _ _ xi sigma)) |].
+  (* the type of equivalences equal to itself at some level, over two
+     code variables *)
+  destruct (cuniv_codes j) as (C1 & C0).
+  destruct (csem_ty_equiv _ _ _ _ _ _ (cuniv_csv _ _ _ C1) (cuniv_csv _ _ _ C0)) as (_ & l & E).
+  assert (T : cteq l (equiv (TEl X) (TEl Y)) rho delta (equiv (TEl X) (TEl Y)) rho delta).
+  { pose proof (E delta (scons Y (scons X var)) rho (scons Y (scons X var)) rho ltac:(intros e []) G G) as T.
+    rewrite ty_subst_equiv in T; cbn [ty_subst] in T; apply T.
+    split; [split; [exact I | exact (cper_refl _ _ _ _ _ G UP)] | exact (cper_refl _ _ _ _ _ G UB)]. }
+  destruct T as (R0 & D0).
+  apply (tself_equiv_lower l _ _ _ _ _ G); [exact (Sl _ _ _ _ _ G G' (KP _ _ _ (kreach_refl _ _ _))) | |
+    exact (Sl _ _ _ _ _ G G' (KB _ _ _ (kreach_refl _ _ _))) | | exact (tself_l _ _ _ _ _ _ _ _ G G D0)];
+    intros xi sigma; refine (Sl _ _ _ _ _ (GK _ _ _ G) (GK _ _ _ G') _); [apply KP | apply KB]; apply kreach_ren1.
 Qed.
 
 Section Parts.
@@ -84,30 +116,7 @@ Proof. destruct H as (_ & _ & _ & Hb & _); exact (cper_univ_move _ _ _ _ _ _ _ H
     at [j]. *)
 Theorem cteq_equiv_parts_bases :
   cteq j (equiv (TEl P) (TEl b)) rho delta (equiv (TEl P') (TEl b')) rho' delta.
-Proof.
-  pose proof cper_univ_parts as UP; pose proof cper_univ_bases as UB.
-  assert (KP := kreach_cteq_el _ _ _ _ _ _ G G' UP).
-  assert (KB := kreach_cteq_el _ _ _ _ _ _ G G' UB).
-  assert (Sl : forall X X' F1 F1' d1, cereg F1 -> cereg F1' -> cteq j X F1 d1 X' F1' d1 -> tself j X F1 d1)
-    by (intros X X' F1 F1' d1 G1 G1' (R1 & D1); exact (tself_l _ _ _ _ _ _ _ _ G1 G1' D1)).
-  assert (GK : forall xi sigma E0, cereg E0 -> cereg (cenv_ren xi (cenv_shift sigma E0)))
-    by (intros; apply cereg_ren, cereg_shift; assumption).
-  apply cteq_equiv_parts; [exact G | exact G' | exact (KP _ _ _ (kreach_refl _ _ _))
-    | intros xi sigma; exact (KP _ _ _ (kreach_ren1 _ _ _ xi sigma)) | exact (KB _ _ _ (kreach_refl _ _ _))
-    | intros xi sigma; exact (KB _ _ _ (kreach_ren1 _ _ _ xi sigma)) |].
-  (* the type of equivalences equal to itself at some level, over two
-     code variables *)
-  destruct (cuniv_codes j) as (C1 & C0).
-  destruct (csem_ty_equiv _ _ _ _ _ _ (cuniv_csv _ _ _ C1) (cuniv_csv _ _ _ C0)) as (_ & l & E).
-  assert (T : cteq l (equiv (TEl P) (TEl b)) rho delta (equiv (TEl P) (TEl b)) rho delta).
-  { pose proof (E delta (scons b (scons P var)) rho (scons b (scons P var)) rho ltac:(intros e []) G G) as T.
-    rewrite ty_subst_equiv in T; cbn [ty_subst] in T; apply T.
-    split; [split; [exact I | exact (cper_refl _ _ _ _ _ G UP)] | exact (cper_refl _ _ _ _ _ G UB)]. }
-  destruct T as (R0 & D0).
-  apply (tself_equiv_lower l _ _ _ _ _ G); [exact (Sl _ _ _ _ _ G G' (KP _ _ _ (kreach_refl _ _ _))) | |
-    exact (Sl _ _ _ _ _ G G' (KB _ _ _ (kreach_refl _ _ _))) | | exact (tself_l _ _ _ _ _ _ _ _ G G D0)];
-    intros xi sigma; refine (Sl _ _ _ _ _ (GK _ _ _ G) (GK _ _ _ G') _); [apply KP | apply KB]; apply kreach_ren1.
-Qed.
+Proof. exact (cteq_equiv_el _ _ _ _ _ _ _ _ G G' cper_univ_parts cper_univ_bases). Qed.
 
 (** The two coercions' functions are related at the type of functions
     from the part to the base. *)
