@@ -424,6 +424,16 @@ repository also goes into its standards.
 
 ## Exports and shadowing
 
+- 2026-11-04, in D2's and D2-W's `Validity/IrrelevancePER.v`. An
+  instance of `LibLogRel` generic over the terms (`perValid`) is not
+  found by resolution in a row, since its implicit non-class arguments
+  (`isPosType`, `red`, `elimSuccHypTy`) are fixed by no goal; keep it
+  `#[local]` in the library and declare the row's own, proved by the
+  library's. An instance whose type names another (`iperValidTy`,
+  whose `IPER` takes the `PER` of valid contexts) then fails against
+  the library's unless the row's `perValid` ends with `Defined`, so
+  that it unfolds to the library's.
+
 - 2026-10-21, in NumFuzz's `BoundVectors.v`. `NumFuzz.Syntax` names term
   constructors `fst`, `snd`, `inl` and `inr`, which shadow the pair
   projections and sum injections of `Datatypes`; write

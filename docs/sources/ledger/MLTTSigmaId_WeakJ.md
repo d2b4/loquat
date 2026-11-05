@@ -96,8 +96,8 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Id.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Id.v`, with J and `tIdElimComp` reducible by reflection, as neutrals; since 2026-11-04 the lemmas up to `reflCongRed` are in `LibLogRel/LogRelIntroId.v`, which this file re-exports, restating `reflCongRed`, and the unused `reflCongRed'` is deleted |
 | `MLTTSigmaId_WeakJ/Validity/Validity.v` | adapted | `MLTTSigmaId/Validity/Validity.v`, unchanged but for its imports; since 2026-11-04 its definitions are in `LibLogRel/ValidityDef.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/Validity/Induction.v` | adapted | `MLTTSigmaId/Validity/Induction.v`, unchanged but for its imports; since 2026-11-04 its definitions are in `LibLogRel/ValidityInduction.v`, which this file re-exports |
-| `MLTTSigmaId_WeakJ/Validity/Irrelevance.v` | adapted | `MLTTSigmaId/Validity/Irrelevance.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v` | adapted | `MLTTSigmaId/Validity/IrrelevancePER.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/Validity/Irrelevance.v` | adapted | `MLTTSigmaId/Validity/Irrelevance.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIrrelevance.v`, which this file re-exports, restating `transValid` |
+| `MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v` | adapted | `MLTTSigmaId/Validity/IrrelevancePER.v`, unchanged but for its imports; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIrrelevancePER.v`, which this file re-exports, restating `transValidTm` and declaring the library's five instances, `perValid` transparent so that `iperValidTy`'s type matches the library's |
 | `MLTTSigmaId_WeakJ/Validity/Properties.v` | adapted | `MLTTSigmaId/Validity/Properties.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Escape.v` | adapted | `MLTTSigmaId/Validity/Escape.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/ValidityTactics.v` | adapted | `MLTTSigmaId/Validity/ValidityTactics.v`, unchanged but for its imports |

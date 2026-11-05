@@ -127,6 +127,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelIntroId.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, up to `reflCongRed` [90] |
 | `LibLogRel/ValidityDef.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, up to its section `Inductions` [91] |
 | `LibLogRel/ValidityInduction.v` | adapted | LogRel-Coq `theories/Validity/Validity.v` at `9ca549d`, from its section `Inductions` to the end [91] |
+| `LibLogRel/ValidityIrrelevance.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, up to `transValid` [92] |
+| `LibLogRel/ValidityIrrelevancePER.v` | adapted | LogRel-Coq `theories/Validity/Irrelevance.v` at `9ca549d`, from `perValid` to the end [92] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -221,3 +223,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 89. `LibLogRel/Syntax/BasicAst.v`: ported, but for `sort_of_product`, which nothing used, deleted on 2026-11-04.
 90. `LibLogRel/LogRelIntroId.v`: moved from the copies of `LogicalRelation/Introductions/Id.v` in D2 and D2-W on 2026-11-04, which differ after `reflCongRed'`, generic over the terms, the typing of identity types and reflexivity proved by the fields `wft_Id`, `ty_Id`, `ty_refl`, `convty_Id`, `convtm_Id` and `convtm_refl` and the law `isType_Id`, where the rows used `gen_typing` and constructors; `reflCongRed'`, which nothing used, not kept; `reflCongRed`, a headline theorem, is restated in the rows.
 91. `LibLogRel/ValidityDef.v` and `LibLogRel/ValidityInduction.v`: moved from the copies of `Validity/Validity.v` and `Validity/Induction.v` in D2 and D2-W on 2026-11-04, generic over the terms, the term formers found by instance resolution as in `LogRelDef.v`; the inversions `invValidityEmpty` and `invValiditySnoc` take decidable equality of the terms, which the rows derive, for uniqueness of identity proofs on contexts, and `wfCtxOfsubstS` takes the judgments alone in place of the rows' bundle `GenericTypingProperties`.
+92. `LibLogRel/ValidityIrrelevance.v` and `LibLogRel/ValidityIrrelevancePER.v`: moved from the copies of `Validity/Irrelevance.v` and `Validity/IrrelevancePER.v` in D2 and D2-W on 2026-11-04, generic over the terms, the partial equivalences of the logical relation declared locally, the instances `perValid`, `perSubst`, `perValidTy`, `iperValidTy` and `perValidTm` local, each row declaring its own, and in `irrelevanceSubstEqExt` the extensionality of substitution the law `subst_ext`, where the rows rewrote with their AutoSubst instances; `transValid` and `transValidTm`, headline theorems, are restated in the rows.
