@@ -1,9 +1,10 @@
-(** The semantic equations of Kan composition at Π, Σ and path types in
-    C4's completeness model (C4's Norm, part (n3d8g7d4),
-    docs/plans/c4-norm.md): [E_com_pi], [E_com_sigma] and
-    [E_com_path]. A composition at one of these types evaluates as its
-    right side with one fuel less (NbeKan.v's [ccof_com_pi],
-    [ccof_com_sigma] and [ccof_com_path]), so the composition, related
+(** The semantic equations of Kan composition at Π, Σ and path types and
+    at the universes in C4's completeness model (C4's Norm, parts
+    (n3d8g7d4) and (n3d8h6), docs/plans/c4-norm.md): [E_com_pi],
+    [E_com_sigma], [E_com_path] and [E_com_U]. A composition at one of
+    these types evaluates as its right side with one fuel less
+    (NbeKan.v's [ccof_com_pi], [ccof_com_sigma] and [ccof_com_path], and
+    [ccof_com_u] here), so the composition, related
     to itself by [T_com] (NbeSemCom.v), is related to its right side.
     As for [E_com_refl] and [E_com_tube], the equations take the
     premises of the composition's typing, with the line's validity at
@@ -22,13 +23,13 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSemCom, CartesianUniverses.NbeKan,
-    CartesianUniverses.ComLaws, Stdlib.
+    CartesianUniverses.ComLaws, CartesianUniverses.ComU, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeSemCom.
-From Loquat.CartesianUniverses Require Import NbeKan ComLaws.
+From Loquat.CartesianUniverses Require Import NbeKan ComLaws ComU.
 Import ListNotations.
 
 (** * A composition and a term it unfolds to *)
@@ -51,6 +52,25 @@ Proof.
 Qed.
 
 (** * The equations *)
+
+(** A composition at a universe evaluates as [com_u] with one fuel less
+    (Evaluation.v). *)
+Lemma ccof_com_u l r r' a t b rho delta : cereg rho ->
+  ccof (ceval (com (TU l) r r' a t b) rho delta) (ceval (com_u r r' a t b) rho delta).
+Proof. intros G; apply ccof_unfold; [exact G | intros; reflexivity]. Qed.
+
+Theorem csem_com_univ phi Gamma l r r' a t b :
+  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) (TU l) (TU l) ->
+  csem_has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t (TU l) ->
+  csem_has_ty phi Gamma b (ty_dsubst1 r (TU l)) ->
+  csem_tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r (TU l)) ->
+  csem_tm_eq phi Gamma (com (TU l) r r' a t b) (com_u r r' a t b) (ty_dsubst1 r' (TU l)).
+Proof.
+  intros HC K Ht Hb Htb; apply csem_com_unfold; [exact HC | exact K | exact Ht | exact Hb
+    | exact Htb |].
+  intros tau rho delta G; rewrite tm_subst_com_u; exact (ccof_com_u _ _ _ _ _ _ _ _ G).
+Qed.
 
 Theorem csem_com_pi phi Gamma A B r r' a t b :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->

@@ -37,8 +37,6 @@ fragment, which has no Kan composition and no Glue types.
         `NbeKanLineCong.v` has it at the formers C4 shares with C3; at
         the universes and the decodings it takes the clause at the
         decodings and comes with (n3d8h7);
-      - (n3d8h6) the rules left, `E_com_glue` and `E_com_U`, after
-        C3's `NbeSemComGlue.v`;
       - (n3d8h7) the fundamental lemma, after C3's `NbeFundTyEq.v`,
         `NbeFundGlue.v`, `NbeFundS1.v` and `NbeFundamental.v`, with the
         universes' rules.

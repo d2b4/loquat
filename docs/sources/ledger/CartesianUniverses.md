@@ -212,7 +212,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanLineEq.v` | written | C3's `NbeKanLineEq.v` (CartesianCircle), with C4's levels: transitivity along a line at a level asks the middle pair equal there, and `ckanv` holds at every level; `ckan_at_trans` through C4's `ckan_prem_sym` and `ckan_prem_trans` (`NbeKanSelf.v`), whose `ckan_at_sym` C4 already has |
 | `CartesianUniverses/NbeSemEquiv.v` | written | C3's `NbeSemEquiv.v` (CartesianCircle), unchanged but for C4's names and the path type of `csem_contr_fam`'s family, a lemma of its own (`csem_contr_path`); C4's `csem_var` is in `NbeSemJudg.v`, which C3's `NbeSemVar.v` adds |
 | `CartesianUniverses/NbeSemCom.v` | written | C3's `NbeSemCom.v` (CartesianCircle), with C4's levels: the Kan predicate at the level at which the line's sides are equal, the hypotheses of `ckan_line_ckv` (`NbeKanLineAll.v`) as premises of the rules but the congruence, and C4's `csem_shift` (`NbeSemDsubst.v`) in place of C3's `csub_per_shift` |
-| `CartesianUniverses/NbeSemComTypes.v` | written | C3's `NbeSemComTypes.v` (CartesianCircle), with the hypotheses of `ckan_line_ckv` (`NbeKanLineAll.v`) as premises; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447) |
+| `CartesianUniverses/NbeSemComTypes.v` | written | C3's `NbeSemComTypes.v` (CartesianCircle), with `E_com_U` by `ccof_com_u`, and the hypotheses of `ckan_line_ckv` (`NbeKanLineAll.v`) as premises; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447) |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
@@ -378,3 +378,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemFill.v` | written | C3's `NbeSemFill.v`, the filler in the model, with `cuhyps_kan_all` |
 | `CartesianUniverses/NbeSemS1indRhs.v` | written | C3's `NbeSemS1indRhs.v`, the right side of the rule typed, along a trivial direction and on the cofibration |
 | `CartesianUniverses/NbeSemS1indComRule.v` | written | C3's `NbeSemS1indComRule.v`, `csem_s1ind_com_rule` and `cv_s1ind_com_rule`, by `cper_s1ind_hcom` |
+| `CartesianUniverses/NbeSemComGlue.v` | written | C3's `NbeSemComGlue.v`, `csem_com_glue`, at the largest level of the line and its parts |
