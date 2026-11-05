@@ -767,13 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- The backlog's line of 2026-10-20 on merging the groups of
-  `scripts/duplicate-exceptions.txt` is stale for D2: it names groups
-  of D1 with D2 and with D2-W in `LogicalRelation/Introductions/`,
-  `Validity/` and `Validity/Introductions/`, which the moves of the
-  logical relation and of validity to LibLogRel emptied, and omits the
-  group of D2 with D2-W in `Validity/` (four files), which the file
-  still lists. Fixing it keeps the line a true list of the merges left;
-  the deduplication's batches choose their work from it. Fix, one batch:
-  make the line's lists match the file's group headings.

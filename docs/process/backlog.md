@@ -106,12 +106,11 @@ the work it names lands or its question is answered. Not here:
   None fits one batch, since each needs the modules its lines name
   generic first. The groups, by pair and subdirectory: D1 with D2 and
   with D2-W (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
-  `LogicalRelation/Introductions/`, `TypingProperties/`, `Validity/`,
-  `Validity/Introductions/`); D1 with D3 and with D5 (top level,
+  `TypingProperties/`); D1 with D3 and with D5 (top level,
   `TypingProperties/`); D2 with D2-W
   (top level, `Algorithmic/`, `Checker/`, `Fundamental/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
-  `TypingProperties/`, `Validity/Introductions/`); D3 with D5 (top
+  `TypingProperties/`, `Validity/` and its `Introductions/`); D3 with D5 (top
   level, `Algorithmic/`, `Checker/`, `Fundamental/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
   `TypingProperties/`, `Validity/` and its `Introductions/`); D4 with
