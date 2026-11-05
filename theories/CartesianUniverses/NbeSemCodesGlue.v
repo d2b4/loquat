@@ -4,8 +4,9 @@
     under the cofibration with equal equivalences, and whose bases are
     equal at the universe are equal there (Typing.v's [E_cglue]); such
     a code decodes to the Glue type of the decodings ([TE_El_glue]);
-    and its lift is the code of the lifted part and base
-    ([E_lift_glue]) (NbeSemJudg.v states the judgments).
+    its lift is the code of the lifted part and base ([E_lift_glue]);
+    and where its cofibration holds it equals its part ([E_cglue_face],
+    part (n3d8g7c4a2b3)) (NbeSemJudg.v states the judgments).
 
     Source: Written here. C3 (CartesianCircle) has no universes. Since
     the code evaluates as its part where its cofibration holds
@@ -196,6 +197,27 @@ Proof.
   pose proof (H1 _ _ _ _ _ Hs G G' E) as P; cbn [tm_subst] in P |- *.
   refine (cper_ccof _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') (ccof_refl _) _ P).
   apply ccof_clift_cglue, G'.
+Qed.
+
+(** Where its cofibration holds, a code of a Glue type equals its part
+    at the universe ([E_cglue_face]): it evaluates as its part at every
+    stage, so cofinally with it. *)
+Theorem csem_cglue_face phi Gamma l c t f b : csem_has_ty phi Gamma b (TU l) ->
+  csem_has_ty (c :: phi) Gamma t (TU l) -> csem_has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) ->
+  entails phi c -> csem_tm_eq phi Gamma (cglue c t f b) t (TU l).
+Proof.
+  intros ((HG & _) & _) (_ & Ht) _ Hc; split; [apply csem_univ, HG |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  pose proof (Ht _ _ _ _ _ (Instances.sat_cons _ _ _ Hs (Instances.sat_entails _ _ _ Hs Hc)) G G' E) as P.
+  cbn [tm_subst ty_subst] in P |- *.
+  assert (Ed : decide [] (csubst (dcomp dvar delta) c) = true)
+    by exact (decide_complete _ _ (Instances.sat_entails _ _ _ (Instances.sat_comp _ dvar _ Hs) Hc)).
+  pose proof (creg_eval (tm_subst tau t) _ delta G) as CT.
+  pose proof (creg_cglue c (tm_subst tau t) (tm_subst tau f) (tm_subst tau b) rho delta G) as CX.
+  refine (cper_ccof _ _ _ _ _ _ _ G CX (creg_eval _ _ _ G') _ (ccof_refl _) P).
+  refine (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ CT))) _).
+  refine (ccof_trans _ _ _ (ccof_sym _ _ (ccof_cglue_on c _ _ _ rho delta G dvar Ed)) _).
+  exact (ccof_comp_eq _ _ (comp_eq_shift_dvar _ CX)).
 Qed.
 
 (** * Examples *)
