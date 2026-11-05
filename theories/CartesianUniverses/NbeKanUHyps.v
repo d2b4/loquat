@@ -10,7 +10,8 @@
     later stage ([cuhyps_move]), and gives NbeKanUFun.v's clause of
     [teq_glue] at [com_u]'s equivalence there ([cuhyps_fun]), as
     NbeGlueCodes.v's [urel_cglue] asks the Glue types equal at every
-    renaming and stage.
+    renaming and stage. It also holds at environments equal to its own
+    ([cuhyps_eenv]), so at every later stage ([cuhyps_shift]).
 
     Source: Written here, with the moves of NbeNeApp.v's
     [ceenv_ren_shift] and NbeSubst.v's [comp_eq_eval_kripke].
@@ -177,4 +178,52 @@ Proof.
   intros G G' H E E'.
   exact (cuhyps_fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ G))
            (cereg_ren _ _ (cereg_shift _ _ G')) x x' (cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi sigma H)).
+Qed.
+
+(** * Equal environments *)
+
+(** The bundle holds at environments equal to its own. *)
+Lemma cuhyps_eenv j r r1 r' r1' a a' t t' b b' rho rho' rho2 rho2' delta :
+  cereg rho -> cereg rho' -> cereg rho2 -> cereg rho2' -> ceenv rho rho2 -> ceenv rho' rho2' ->
+  cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta -> cuhyps j r r1 r' r1' a a' t t' b b' rho2 rho2' delta.
+Proof.
+  intros G G' G2 G2' E E' (Er & Er' & Ea & Hb & Ht & Htb & K).
+  assert (Es : forall sigma, ceenv (cenv_shift sigma rho) (cenv_shift sigma rho2)) by (intros; apply ceenv_shift, E).
+  assert (Es' : forall sigma, ceenv (cenv_shift sigma rho') (cenv_shift sigma rho2')) by (intros; apply ceenv_shift, E').
+  split; [exact Er | split; [exact Er' | split; [exact Ea | split; [| split; [| split]]]]].
+  - apply (cper_univ_move _ _ _ rho2 (dscons (dsubst delta r) delta)) in Hb.
+    exact (cper_r_eq _ _ _ _ _ _ G2 (creg_eval _ _ _ G2') (comp_eq_eval _ _ _ _ _ E' (seq_refl _))
+             (cper_l_eq _ _ _ _ _ _ G2 (creg_eval _ _ _ G2) (comp_eq_eval _ _ _ _ _ E (seq_refl _)) Hb)).
+  - intros sigma x Hs; pose proof (cereg_shift sigma _ G2) as Gs.
+    pose proof (cper_univ_move _ _ _ (cenv_shift sigma rho2) (dscons x (dcomp sigma delta)) _ _ (Ht sigma x Hs)) as T.
+    unfold ctube in T |- *.
+    exact (cper_r_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ (cereg_shift _ _ G2')) (comp_eq_eval _ _ _ _ _ (Es' sigma) (seq_refl _))
+             (cper_l_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) (comp_eq_eval _ _ _ _ _ (Es sigma) (seq_refl _)) T)).
+  - intros sigma Hs; pose proof (cereg_shift sigma _ G2) as Gs.
+    pose proof (cper_univ_move _ _ _ (cenv_shift sigma rho2) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
+                  _ _ (Htb sigma Hs)) as T.
+    unfold ctube in T |- *.
+    refine (cper_r_eq _ _ _ _ _ _ Gs (creg_shift _ _ (creg_eval _ _ _ G2)) _
+             (cper_l_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) (comp_eq_eval _ _ _ _ _ (Es sigma) (seq_refl _)) T)).
+    refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ b rho delta G) _).
+    refine (comp_eq_trans _ _ _ (comp_eq_eval _ _ _ _ _ (Es sigma) (seq_refl _)) _).
+    exact (comp_eq_sym _ _ (comp_eq_shift_eval _ b rho2 delta G2)).
+  - intros xi sigma x x' Rx Rx' Hs.
+    assert (GK : forall rho0 y, cereg rho0 -> creg y -> cereg (ccons y (cenv_ren xi (cenv_shift sigma rho0))))
+      by (intros rho0 y G0 Ry; exact (cereg_ccons _ _ Ry (cereg_ren _ _ (cereg_shift _ _ G0)))).
+    refine (ckan_at_ext _ _ _ _ _ _ _ _ _ (GK _ _ G Rx) (GK _ _ G' Rx') (GK _ _ G2 Rx) (GK _ _ G2' Rx')
+              (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_ren _ _ _ (Es sigma)))
+              (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_ren _ _ _ (Es' sigma))) (seq_refl _) _).
+    exact (K _ _ _ _ Rx Rx' Hs).
+Qed.
+
+(** So it holds at every later stage. *)
+Corollary cuhyps_shift j r r1 r' r1' a a' t t' b b' rho rho' delta sigma : cereg rho -> cereg rho' ->
+  cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
+  cuhyps j r r1 r' r1' a a' t t' b b' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta).
+Proof.
+  intros G G' H.
+  pose proof (cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' (fun n => n) sigma H) as H1.
+  exact (cuhyps_eenv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ G)) (cereg_ren _ _ (cereg_shift _ _ G'))
+           (cereg_shift _ _ G) (cereg_shift _ _ G') (ceenv_ren_id _) (ceenv_ren_id _) H1).
 Qed.
