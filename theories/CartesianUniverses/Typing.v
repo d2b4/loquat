@@ -32,7 +32,14 @@
       equivalence from [El t] to the decoding of its base, under its
       cofibration, and decodes to the Glue type; its lift lifts [t] and
       the base and keeps the equivalence, whose type the lift does not
-      change up to the decoding.
+      change up to the decoding. Where its cofibration holds it equals
+      [t] ([E_cglue_face]), as the Glue type equals its part
+      ([TE_glue_face]): the paper elides [El] (p. 449), so its
+      composition in [U l] meets its boundary under [α] (p. 450) by
+      that equation of Glue types, which a code needs as its own
+      (owner decision of 2026-11-04). Like the commuting of a lift,
+      the rule takes the premises of the code's typing rule, so that
+      [t] is typed in [U l].
     - The composition in [U l] equals [com_u] of [ComU.v], the paper's
       Glue type along the system [α ↦ T⟨r'/z⟩, r = r' ↦ B] of codes.
     The right sides of C3's other equations of [com] are in
@@ -304,6 +311,10 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
     tm_eq (c :: phi) Gamma f f' (equiv (TEl t) (TEl b)) ->
     tm_eq phi Gamma b b' (TU l) ->
     tm_eq phi Gamma (cglue c t f b) (cglue c' t' f' b') (TU l)
+| E_cglue_face phi Gamma l c t f b :
+    has_ty phi Gamma b (TU l) -> has_ty (c :: phi) Gamma t (TU l) ->
+    has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)) -> entails phi c ->
+    tm_eq phi Gamma (cglue c t f b) t (TU l)
 | E_clift phi Gamma l a a' :
     tm_eq phi Gamma a a' (TU l) -> tm_eq phi Gamma (clift a) (clift a') (TU (S l))
 (* Booleans *)

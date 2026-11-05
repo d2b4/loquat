@@ -141,7 +141,8 @@ Proof.
   | eapply E_lam | eapply E_app | eapply E_pair | eapply E_fst | eapply E_snd
   | eapply E_plam | eapply E_papp | eapply E_com | eapply E_split
   | eapply E_glue | eapply E_unglue | eapply E_cpi | eapply E_csigma
-  | eapply E_cpath | eapply E_cglue | eapply E_clift | eapply E_if_true
+  | eapply E_cpath | eapply E_cglue | eapply E_cglue_face | eapply E_clift
+  | eapply E_if_true
   | eapply E_if_false | eapply E_app_beta | eapply E_lam_eta
   | eapply E_fst_beta | eapply E_snd_beta | eapply E_pair_eta
   | eapply E_path_beta | eapply E_path_eta | eapply E_papp0 | eapply E_papp1

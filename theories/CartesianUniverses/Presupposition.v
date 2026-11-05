@@ -356,6 +356,10 @@ Proof.
     apply equiv_eq; [eapply W_El; exact Ht | eapply W_El; exact (Lhas _ _ _ _ Hb _ (cof_le_tl _ _))
       | apply (TE_El _ _ l), Ett |].
     apply (TE_El _ _ l); exact (Ltm _ _ _ _ _ Ebb _ (cof_le_tl _ _)).
+  - (* E_cglue_face *)
+    intros phi Gamma l c t f b Hb _ Ht _ Hf _ Hc.
+    repeat split; [exact (W_U _ _ _ (has_ty_wf_ctx _ _ _ _ Hb)) | now apply T_cglue |].
+    exact (has_ty_cof_cut _ _ _ _ _ Hc Ht).
   - (* E_clift *)
     intros phi Gamma l a a' _ (_ & Ha & Ha').
     repeat split; [exact (W_U _ _ _ (has_ty_wf_ctx _ _ _ _ Ha)) | now apply T_clift
