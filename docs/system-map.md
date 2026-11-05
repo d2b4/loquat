@@ -768,3 +768,21 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- The tactic `inv_whne` is defined twice in each rung's syntax, with
+  different bodies: `Syntax/NormalForms.v` defines one that closes
+  every goal refuted by inverting a `whne` hypothesis, and
+  `Syntax/UntypedReduction.v`, which imports it, defines another (one
+  `inversion` of the first `whne` hypothesis) that shadows it there
+  and in modules that import both. Found in D3
+  (`MLTTUniverses/`); D1, D2, D2-W and D5 (`MLTT/`, `MLTTSigmaId/`,
+  `MLTTSigmaId_WeakJ/`, `MLTTTarget/`) have the same pair. In D3,
+  `whne_nored`, the second's only use, is proved with the first in its
+  place. Fixing it leaves one tactic of that name per rung. Nothing
+  builds on the second but `whne_nored` and the uses of `inv_whne` in
+  modules importing both, such as D3's
+  `Algorithmic/ConvTransitivityBasics.v`. Fix, one batch: delete the
+  definition in `Syntax/UntypedReduction.v` of the five rungs, keeping
+  the copies of each `scripts/duplicate-exceptions.txt` group
+  identical, and repair any proof the first does not close; no
+  statement changes.
