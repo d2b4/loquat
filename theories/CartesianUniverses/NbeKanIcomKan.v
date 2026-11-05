@@ -5,7 +5,8 @@
     of [ckan_at_glue_glue] (NbeKanGlue.v), from the Kan predicates of
     [B], of the constant lines at [B⟨r'/z⟩] and [T⟨r'/z⟩], also with a
     dimension inserted, and the types at [r'] equal at every pair of
-    environments reached. The fiber over the composition in [B] is Kan
+    environments reached where the cofibration holds at [r'] (part
+    (n3d8h2c3a) asks no more of [B]). The fiber over the composition in [B] is Kan
     by [ckan_at_hfiber] (NbeKanFiber.v), its parts read at the stage
     with the line's dimension dropped; the last two clauses are
     NbeKanIcomContr.v's.
@@ -120,7 +121,7 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
        (dscons y (dcomp sigma (dcomp s delta))))
   (HTr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
      cteq l (ty_dsubst1 r' T) E1 D1 (ty_dsubst1 r1' T') E1' D1)
-  (HBr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 ->
+  (HBr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
      cteq l (ty_dsubst1 r' B) E1 D1 (ty_dsubst1 r1' B') E1' D1).
 
 Let W := tsplit (cshift c) t (cshift (call a)) (fill T r c t b).
@@ -149,7 +150,7 @@ Proof.
   intros K Ha; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
   apply (cteq_fun_reached _ _ _ _ _ _ _ _ G1 G1'); intros E2 E2' D2 K2.
   - apply HTr; [exact (kreach_trans _ _ _ _ _ _ _ _ _ K K2) | exact (kreach_sat _ _ _ _ _ _ _ Ha K2)].
-  - exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ K K2)).
+  - exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ K K2) (kreach_sat _ _ _ _ _ _ _ Ha K2)).
 Qed.
 
 (** The functions of the two equivalences at [r'], related at the left
@@ -188,7 +189,8 @@ Proof.
       [exact (kreach_trans _ _ _ _ _ _ _ _ _ Ks K2) | exact (kreach_sat _ _ _ _ _ _ _ Ha K2)]. }
   assert (HB : forall E2 E2' D2, kreach (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta) E2 E2' D2 ->
     cteq l (ty_dsubst1 r' B) E2 D2 (ty_dsubst1 r1' B') E2' D2)
-    by (intros E2 E2' D2 K2; exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ Ks K2))).
+    by (intros E2 E2' D2 K2;
+        exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ Ks K2) (kreach_sat _ _ _ _ _ _ _ Ha K2))).
   split; [exact (HB _ _ _ K) | split; [exact (HF _ _ _ K) | split]].
   - apply (kreach_cper_eval _ _ _ _ _ _ _ _ _ _ _ Gs Gs' HF); [| exact K].
     exact (cper_eval_shift_dvar _ _ _ _ _ _ Gs Gs' (ick_fun s dvar Ha)).

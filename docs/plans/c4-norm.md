@@ -58,10 +58,24 @@ fragment, which has no Kan composition and no Glue types.
           two equivalences related at `equiv T B` where the
           cofibration holds, at every later stage, since (n3d8h2c1):
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
-            code's Glue type, with the bundle's hypotheses moved to
-            the abstraction and the equivalences' relation read off
-            the right side's derivation (`com_u`'s own from the bundle
-            by NbeKanUEquiv.v's `cuhyps_equiv_bundle`);
+            code's Glue type against a Glue type off its cofibration,
+            split (decision of 2026-11-05 on the types at `r'`):
+            - (n3d8h2c3b) the Kan predicate at two Glue types off their
+              cofibrations at the line's generic point, whose `T` and
+              `B` are decodings of codes related at `TU j`, against a
+              right side related at the later stages only:
+              `ckan_at_glue_glue`'s premises read off the `teq_glue`
+              derivation at the generic point, `T` and `B` Kan by
+              NbeKanLineEl.v's `ckan_at_el`, and `ic_kan` by
+              `ic_kan_widened`, the types at `r'` at the pairs reached
+              where the cofibration holds read off the equivalences'
+              types (NbeEquivParts.v's `teq_equiv_parts`), by induction
+              on `kreach`;
+            - (n3d8h2c3c) the instance at `com_u`'s abstraction, the
+              codes related at `TU j` by the bundle through the slots
+              (NbeAbsSlots.v's `cabs_com_el`), in `ucl`'s form by
+              `ckan_rel_abs_same`, `ckan_rel_abs_cof` and
+              `ckan_rel_iff`;
         - (n3d8h2b) against the other right sides: their layers over
           a Glue type off its cofibration (Glue types whose
           cofibrations hold, decodings of codes), read off the

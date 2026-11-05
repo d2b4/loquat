@@ -19,6 +19,37 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C4's Norm part (n3d8h2c3) gets the types at `r'`
+  that `ic_kan_widened` (NbeKanIcomKan.v) asks
+  ([c4-norm.md](../plans/c4-norm.md)). Found when planning it: `ucl`
+  asks the Kan predicate against a right side related only at the
+  later stages of the line (`ckan_rel`'s premise), and
+  `ic_kan_widened` asks the two Glue types' `T` and `B` at `r'` equal
+  at every pair of environments reached by renamings and later stages
+  (`HTr`, `HBr`); `teq_glue`'s clauses at the parts hold at later
+  stages only, and `teq_` is not closed under renamings (decision of
+  2026-10-31 on the law under renamings), so neither the derivation nor
+  the bundle gives them against such a right side. Options: (a) make
+  `teq_glue`'s clauses at `T` and `B` Kripke in renamings, restating
+  its case in the ten or so law files and its producers; (b) read
+  them off `teq_glue`'s clause at the equivalences, whose types are a
+  Σ of Π types and relate `T` and `B` at every renaming (`T` as the
+  functions' domain, `B` as the domain of the second component's type
+  at the two functions), which holds only where the cofibration holds,
+  and ask `HBr` only there, as `HTr` already is, which every use of it
+  allows. Chosen (b): it changes two hypotheses and their five uses,
+  and the clause it reads exists since (n3d8h2c1). (n3d8h2c3) is split
+  into (h2c3a) the inversion (NbeEquivParts.v) and the weaker `HBr`;
+  (h2c3b) the Kan predicate at two Glue types of decodings off their
+  cofibrations against a right side related at the later stages;
+  (h2c3c) its instance at `com_u`'s abstraction. Untested: that
+  `kreach`'s pairs normalise to a renaming of a later stage of the
+  line's generic point, as (h2c3b) needs. Reversing costs the
+  quantifier on `HBr` and NbeEquivParts.v; it stops being cheap once
+  (h2c3b) builds on it. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), changing the source of the Kan predicate in C4's Norm part
   (n3d8h2c2c3b2) ([c4-norm.md](../plans/c4-norm.md)), `coe_fun` from
   `r'` to the point of the line of `is_equiv` types related along it.

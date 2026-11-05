@@ -179,7 +179,7 @@ Proof.
     apply (cteq_point (a :: phi) Gamma _ _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
       HT); [| exact Ht1].
     exact (Instances.sat_cons _ _ _ Hs1 (InstanceLaws.sat_entails_nil _ _ (proj1 (Semantics.sat_csubst1 _ _ _) Ha))).
-  - intros E1 E1' D1 K; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
+  - intros E1 E1' D1 K _; destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
     destruct (line_reach_point _ _ _ (dsubst D1 r') K) as (Hs1 & Ht1).
     exact (cteq_point phi Gamma _ _ _ _ _ _ _ _ _ _ G1 G1' (kreach_dim _ _ _ _ _ _ _ _ K Er)
       HB Hs1 Ht1).

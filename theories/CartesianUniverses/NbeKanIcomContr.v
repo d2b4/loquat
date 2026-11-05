@@ -8,7 +8,10 @@
     NbeKanAlign.v's [ic_kan]; NbeKanIcomKan.v gets them for the widened
     tube of [ckan_at_glue_glue] (NbeKanGlue.v). The types at [r'] are
     asked to be equal at every pair of environments reached by
-    renamings and later stages (NbeReach.v's [kreach]).
+    renamings and later stages (NbeReach.v's [kreach]) where the
+    cofibration holds at [r'], since the clauses are asked only there
+    (part (n3d8h2c3a)): there a Glue type relates its equivalences, whose
+    types relate the parts at every renaming (NbeEquivParts.v).
 
     Source: Written here, following C3's NbeKanIcomContr.v
     (CartesianCircle), with a level on [cteq] and [ckan_at] and C4's
@@ -73,7 +76,7 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
   (KB : forall s, ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
   (HTr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
      cteq l (ty_dsubst1 r' T) E1 D1 (ty_dsubst1 r1' T') E1' D1)
-  (HBr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 ->
+  (HBr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
      cteq l (ty_dsubst1 r' B) E1 D1 (ty_dsubst1 r1' B') E1' D1).
 
 Let v := com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b).
@@ -148,7 +151,8 @@ Proof.
   apply (cteq_hfiber_reached _ _ _ _ _ _ _ _ _ _ _ _ GE GE').
   - intros E1 E1' D1 K; apply HTr; [exact (kreach_trans _ _ _ _ _ _ _ _ _ (KS s sigma) K) |].
     exact (kreach_sat _ _ _ _ _ _ _ (sat_later _ _ _ Ha) K).
-  - intros E1 E1' D1 K; exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ (KS s sigma) K)).
+  - intros E1 E1' D1 K; exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ (KS s sigma) K)
+      (kreach_sat _ _ _ _ _ _ _ (sat_later _ _ _ Ha) K)).
   - unfold equiv_fun.
     refine (cper_l_ccof _ _ _ _ _ _ GE (creg_eval _ _ _ GE) (ccof_sym _ _ (ccof_eval_fst _ _ _ GE)) _).
     exact (cper_r_ccof _ _ _ _ _ _ GE (creg_eval _ _ _ GE') (ccof_sym _ _ (ccof_eval_fst _ _ _ GE')) PF).
@@ -174,7 +178,7 @@ Proof.
   - intros E1 D1 K; destruct (kreach_swap _ _ _ _ _ _ (cenv_shift sigma (cenv_shift s rho')) K) as (E1' & K').
     destruct (kreach_reg _ _ _ _ _ _ GE GE' K') as (G1 & G1').
     apply (cteq_refl _ _ _ _ (ty_dsubst1 r1' B') E1' D1 G1 G1').
-    exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ (KS s sigma) K')).
+    exact (HBr _ _ _ (kreach_trans _ _ _ _ _ _ _ _ _ (KS s sigma) K') (kreach_sat _ _ _ _ _ _ _ (sat_later _ _ _ Ha) K')).
 Qed.
 
 End IcContr.
