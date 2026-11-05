@@ -25,6 +25,16 @@ repository also goes into its standards.
   derivation comes first. Likewise `eauto` over a context of
   derivations of `teq` searched past every limit; name the hypothesis,
   or bound the search (`eapply H; eauto 1`).
+- 2026-11-05, in C4's `teq_` laws. A new relation binder on a
+  constructor (`teq_glue`'s `RE`, placed after `R`) makes
+  `apply (teq_glue _ … RB0 RB RT RT2)` fail with "Unable to find an
+  instance for the variable RE": pass it (`… RT2 _ RE`). `inversion …
+  as [… RB0 RB RT RT2 ? …]` and named `induction 1 as [… RT2 R Ha …]`
+  patterns need a slot for it. Two premises appended last, one a
+  derivation, add three names to an induction case (the premise, its
+  hypothesis, the other premise), so the names of an `inversion` made
+  inside the case shift by three from the first name after the case's
+  own.
 - 2026-11-05, in C4's `NbePerLower.v`. `induction 1` on `teq_` names a
   premise under no binder `IHteq_` (numbered, `IHteq_1`, when there
   are several) and places it after the `H`s, so the `H`s of a

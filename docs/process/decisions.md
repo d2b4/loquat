@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8h2c1), `teq_glue`'s
+  clause at the equivalences ([c4-norm.md](../plans/c4-norm.md)).
+  Found by building it (the change was reverted): with the clause in
+  `teq_glue` (the relation `RE` a constructor argument, the derivation
+  at `equiv T B` and the relation of `f` and `f'` appended last), the
+  laws of `teq` carry it with a few lines each (symmetry,
+  transitivity, irrelevance, extensionality, cofinality, similarity,
+  shifts, renamings, lifts, lowering), given three small lemmas: the
+  similarity of the `equiv` types of similar Glue types, the lift of
+  an `equiv` type, and a Glue type equal to itself giving its `equiv`
+  type equal to itself where the cofibration holds. Two files do not
+  follow: NbeAbsMove.v's `teq_abs` moves a derivation to an
+  abstraction along `cabs`, a Fixpoint on the type, which has no
+  clause at `equiv X1 X2` and cannot recurse there (`equiv B1 B2` is
+  no subterm of the Glue type), so it needs `cabs` moved along
+  renamings and dimension shifts of both types; and NbeGlueStages.v's
+  `cteq_glue_off` needs the clause from `cglue_stage_at`, whose
+  producer at `com_u`'s codes (NbeKanUCong.v's `cuhyps_stage`) cannot
+  give it before (n3d8h2c2). Options: (a) one part; (b) (n3d8h2c1a)
+  `cabs` along renamings and dimension shifts, and so at the `equiv`
+  types of two Glue types it relates, before the change; (n3d8h2c1b)
+  the change, with the laws, `teq_abs` by (h2c1a), and
+  `cglue_stage_at`'s new clause, which NbeSemGlueTy.v gives from the
+  typing and `cuhyps_stage` takes as a hypothesis carried as
+  `cuhyps_kan` is, until (n3d8h2c2). Chosen (b): (h2c1a) builds
+  without the change, and (h2c1b) is then mechanical. Reversing costs
+  only the plan's lines. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the decision of 2026-11-04 on the content of C4's
   Norm part (n3d8g7c4b2) and the plan of (n3d8h2c)
   ([c4-norm.md](../plans/c4-norm.md)). Found when planning (n3d8h2c):

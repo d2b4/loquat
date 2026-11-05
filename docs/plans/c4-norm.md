@@ -1279,7 +1279,19 @@ fragment, which has no Kan composition and no Glue types.
             `equiv T B` where the cofibration holds, at every later
             stage; the laws of `teq` carry the clause, the producers
             from the syntax give it, and the others take it as a
-            hypothesis;
+            hypothesis; split (decision of 2026-11-05 on the split of
+            (n3d8h2c1)):
+            - (n3d8h2c1a) NbeAbsMove.v's `cabs` moved along renamings
+              and dimension shifts of both types, and so holding at the
+              `equiv` types of two Glue types it relates, at every
+              later stage;
+            - (n3d8h2c1b) the clause, its relation an argument of the
+              constructor and its two premises appended last; the laws
+              with it, `teq_abs` by (h2c1a), and `cglue_stage_at`
+              (NbeGlueStages.v) with the clause, given by
+              NbeSemGlueTy.v from the typing and taken by
+              NbeKanUCong.v's `cuhyps_stage` as a hypothesis carried as
+              `cuhyps_kan` is, until (n3d8h2c2);
           - (n3d8h2c2) the clause at `com_u`'s equivalences, from the
             bundle: `coe_fun` as `NbeKanUFun.v` relates it, and
             `coe_is_equiv` at its type, given the bundle's Kan
