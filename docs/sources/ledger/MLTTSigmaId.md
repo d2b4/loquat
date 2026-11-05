@@ -103,16 +103,16 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Properties.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, up to `embValidTyOne`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityProperties.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Escape.v` | adapted | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, from `soundCtxId` to the end; since 2026-11-04 its lemmas are in `LibLogRel/ValidityEscape.v`, which this file re-exports, restating `wkValidTm`, `escapeValidTm` and `substSTm` |
 | `MLTTSigmaId/Validity/ValidityTactics.v` | adapted | LogRel-Coq `theories/Validity/ValidityTactics.v` at `9ca549d`, up to its module `Examples`; since 2026-11-04 its tactic and definitions are in `LibLogRel/ValidityTactics.v`, which this file re-exports, declaring the library's three instances of packed validity |
-| `MLTTSigmaId/Validity/Introductions/Universe.v` | ported | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Var.v` | ported | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1` |
+| `MLTTSigmaId/Validity/Introductions/Universe.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroUniverse.v`, which this file re-exports |
+| `MLTTSigmaId/Validity/Introductions/Var.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroVar.v`, which this file re-exports, restating `varnValid` |
+| `MLTTSigmaId/Validity/Introductions/Poly.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Poly.v` at `9ca549d`, without the unused `eq_subst_1`; since 2026-11-04 its lemmas are in `LibLogRel/ValidityIntroPoly.v`, which this file re-exports |
 | `MLTTSigmaId/Validity/Introductions/Pi.v` | ported | LogRel-Coq `theories/Validity/Introductions/Pi.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Application.v` | ported | LogRel-Coq `theories/Validity/Introductions/Application.v` at `9ca549d` |
 | `MLTTSigmaId/Validity/Introductions/Lambda.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, up to `betaValid`, with the substitution equations stated in `Poly.v` and `LibLogRel` used from there |
 | `MLTTSigmaId/Validity/Introductions/Eta.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [43] |
 | `MLTTSigmaId/Validity/Introductions/SimpleArr.v` | ported | LogRel-Coq `theories/Validity/Introductions/SimpleArr.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Nat.v` | ported | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` |
-| `MLTTSigmaId/Validity/Introductions/Empty.v` | ported | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d` |
+| `MLTTSigmaId/Validity/Introductions/Nat.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d`; since 2026-11-04 `natValidU` relates its term by `irrLREq` to the reducible universe of `UValid`, LibLogRel's |
+| `MLTTSigmaId/Validity/Introductions/Empty.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d`; since 2026-11-04 `emptyValidU` relates its term by `irrLREq` to the reducible universe of `UValid`, LibLogRel's |
 | `MLTTSigmaId/Validity/Introductions/Sigma.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, up to section `ProjRed` |
 | `MLTTSigmaId/Validity/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, its section `PairRed` |
 | `MLTTSigmaId/Validity/Introductions/Id.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, up to `idElimMotiveScons2Red` |
@@ -221,7 +221,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 39. `MLTTSigmaId/LogicalRelation/NormalRed.v`: importing `TransitivityConsequences` for the PER instance it uses, until 2026-11-04, when the library's file took that instance locally
 40. `MLTTSigmaId/LogicalRelation/Introductions/Application.v`: its Smpl hook replaced by a redefinition of the refolding step
 41. `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`: from `pairFstRed` to the end, in a section that imports `SigRedTmEq`
-43. `MLTTSigmaId/Validity/Introductions/Eta.v`: from `redtm_app_helper` to the end, with the section's context restated
+43. `MLTTSigmaId/Validity/Introductions/Eta.v`: from `redtm_app_helper` to the end, with the section's context restated; since 2026-11-04 it names `ValidityIntroPoly.eq_subst_2`.
 44. `MLTTSigmaId/Validity/Introductions/IdElim.v`: from `IdElimValid` to the end, with the section's context restated
 45. `MLTTSigmaId/TypingProperties/NormalisationDefinition.v`: the record `normalising`; deep normalisation is in `DeepNormDefinition.v`; the record `normalising` is in `LibLogRel/NormalisationDefinition.v` since 2026-10-19 and named here by an abbreviation
 46. `MLTTSigmaId/TypingProperties/PropertiesDefinition.v`: the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies`; `TypeReductionComplete`, `ConvNeutralConv`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies` are in `LibLogRel/PropertiesDefinition.v` since 2026-10-19 and named here by abbreviations

@@ -10,6 +10,27 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-04, in `LibLogRel/ValidityIntroVar.v`. `rewrite wk1_ren_on in
+  h` found no subterm in a hypothesis from `wk1ValidTm`, though the
+  printed term was `(Rel n)⟨wk1 d⟩`: the hypothesis reaches the
+  renaming through another instance path. Rewrite the goal instead,
+  `replace (Rel (S n)) with (Rel n)⟨@wk1 _ _ _ Γ d⟩ by (...)`, and let
+  unification close the difference by conversion.
+
+- 2026-11-04, in D2's and D2-W's `Validity/Introductions/Empty.v` and
+  `Nat.v`. Once `UValid` is `LibLogRel`'s, its reducibility at a
+  substitution is built at `U[σ]` through `U_subst`, so a row's
+  `eapply emptyTermRed`, stated at `LRU_ (redUOneCtx wfΔ)`, no longer
+  unifies with it; relate the two by `eapply irrLREq; [reflexivity |
+  exact (emptyTermRed wfΔ)]`, giving `wfΔ`, which nothing else fixes.
+
+- 2026-11-04, in `LibLogRel/LogRelWeakening.v` and
+  `LogRelWeakeningLemmas.v`. A class field applied with `@` and every
+  argument (`@U_ren term U Nat Zero Succ Empty RenT BLaws ρ`) breaks
+  when the class gains a parameter (`BaseFormerLaws`'s `SubstT`); grep
+  for `@<field>` across `theories/` when extending a class, and write
+  `_` for the new argument.
+
 - 2026-11-04, in `LibLogRel/ValidityProperties.v` and
   `ValidityEscape.v`. Generic over the terms, `rewrite ren_as_subst`
   finds no `t⟨ρ⟩` when ρ is a well-formed weakening (`Γ ≤ Δ`), whose

@@ -136,16 +136,16 @@ Section Weakenings.
   (** The fields of BaseFormerLaws at this section's formers, under a
       well-formed weakening. *)
   Let U_wk {Γ Δ : list term} (ρ : Δ ≤ Γ) : @eq term (U : term)⟨ρ⟩ U :=
-    @U_ren term U Nat Zero Succ Empty RenT BLaws ρ.
+    @U_ren term U Nat Zero Succ Empty RenT _ BLaws ρ.
   Let Nat_wk {Γ Δ : list term} (ρ : Δ ≤ Γ) : @eq term (Nat : term)⟨ρ⟩ Nat :=
-    @Nat_ren term U Nat Zero Succ Empty RenT BLaws ρ.
+    @Nat_ren term U Nat Zero Succ Empty RenT _ BLaws ρ.
   Let Zero_wk {Γ Δ : list term} (ρ : Δ ≤ Γ) : @eq term (Zero : term)⟨ρ⟩ Zero :=
-    @Zero_ren term U Nat Zero Succ Empty RenT BLaws ρ.
+    @Zero_ren term U Nat Zero Succ Empty RenT _ BLaws ρ.
   Let Succ_wk n {Γ Δ : list term} (ρ : Δ ≤ Γ) :
     @eq term (Succ n)⟨ρ⟩ (Succ n⟨ρ⟩) :=
-    @Succ_ren term U Nat Zero Succ Empty RenT BLaws n ρ.
+    @Succ_ren term U Nat Zero Succ Empty RenT _ BLaws n ρ.
   Let Empty_wk {Γ Δ : list term} (ρ : Δ ≤ Γ) : @eq term (Empty : term)⟨ρ⟩ Empty :=
-    @Empty_ren term U Nat Zero Succ Empty RenT BLaws ρ.
+    @Empty_ren term U Nat Zero Succ Empty RenT _ BLaws ρ.
 
   Lemma wkLR_rec@{h i j k l} {l} (ih : forall l', l' << l -> wkStmt@{h i j k} l') :
     wkStmt@{i j k l} l.

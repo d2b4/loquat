@@ -128,7 +128,7 @@ Proof.
       1: pose proof (urefl (PiRedTmEq.eqApp Rf ρ' h (lrefl ha))); now eapply irrLREq.
       eapply redtm_app_helper; tea; [| now escape].
       now destruct (PiRedTmEq.redR Rf) as [? []].
-    + eapply irrLREq; tea; now rewrite Poly.eq_subst_2.
+    + eapply irrLREq; tea; now rewrite ValidityIntroPoly.eq_subst_2.
     + eapply redSubstLeftTmEq.
       1: pose proof (rg := PiRedTmEq.eqApp Rg ρ' h ha); now eapply irrLREq.
       eapply redtm_app_helper; tea; [| now escape].

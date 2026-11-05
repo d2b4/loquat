@@ -98,8 +98,8 @@ Proof. split; reflexivity. Qed.
 Proof. split; reflexivity. Qed.
 
 (** These terms satisfy the laws of renaming through the universe, the
-    natural numbers, zero, the successor and the empty type, by
-    computation. *)
+    natural numbers, zero, the successor and the empty type, and of
+    substitution through all but the successor, by computation. *)
 
 #[global] Instance BaseFormerLaws_term : BaseFormerLaws (term := term) (U := U)
   (Nat := tNat) (Zero := tZero) (Succ := tSucc) (Empty := tEmpty).

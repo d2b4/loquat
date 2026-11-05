@@ -53,7 +53,7 @@ Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma natValidU {Γ} (VΓ : [||-v Γ]):  [Γ ||-v<one> tNat : U | VΓ | UValid VΓ].
 Proof.
-  constructor; intros; eapply natTermRed.
+  constructor; intros; eapply irrLREq; [reflexivity | exact (natTermRed wfΔ)].
 Qed.
 
 Lemma zeroValid {Γ Γ' l} (VΓ : [||-v Γ ≅ Γ']):

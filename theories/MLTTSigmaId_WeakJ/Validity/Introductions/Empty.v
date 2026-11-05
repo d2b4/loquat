@@ -48,7 +48,7 @@ Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
 Lemma emptyValidU {Γ Γ'} (VΓ : [||-v Γ ≅ Γ']):  [Γ ||-v<one> tEmpty : U | VΓ | UValid VΓ].
 Proof.
-  constructor; intros; eapply emptyTermRed.
+  constructor; intros; eapply irrLREq; [reflexivity | exact (emptyTermRed wfΔ)].
 Qed.
 
 Section EmptyElimValid.
