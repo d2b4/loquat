@@ -390,6 +390,25 @@ repository also goes into its standards.
   module that imported it (`Sigma.sndRed` through `SigmaPair`), so
   dropping that import from a row file breaks `audit/Dependent.v` only
   at `make verify`; grep the audit files for the module's name first.
+- 2026-11-04, in `LibLogRel/LogRelIntroNat.v`. Naming a former's
+  implicit argument alone, `NatPropEq (Nat := Nat) ...`, where `Nat :
+  HasNat term`, makes Rocq take `term` to be `HasNat term`, and the
+  statement fails with undefined evars for `Typing (HasNat term)`; give
+  `(term := term)` too, as `LogRelTransitivity.v` does.
+- 2026-11-04, in `LibLogRel/LogRelIntroNat.v`. A class field whose
+  class parameter is a function, `elimSuccHypTy_eq P : elimSuccHypTy P
+  = ...`, rewrites with the parameter an evar, so `rewrite` matches
+  the first application in the goal (`subst1 n..`) and fails on
+  unresolved instances; abbreviate the field at the section's function
+  (`Local Definition ESeq := elimSuccHypTy_eq (elimSuccHypTy :=
+  elimSuccHypTy)`). To rewrite it in hypotheses that depend on each
+  other (`RPQs` and `Rhs`), `generalize RPQs Rhs; rewrite ESeq; intros`.
+- 2026-11-04, in `LibLogRel/LogRelIntroNat.v`. `apply` with a combined
+  scheme (`NatRedTmEq._NatRedEqInduction`) does not unify its product
+  with a goal written with `×`, even given the motives; use `unshelve
+  epose proof (h := scheme motives _ _ _ _)`, prove the premises, then
+  `destruct h; split; assumption`, and `cbv beta` the premises first,
+  since `intros` does not introduce under the motive's β-redex.
 
 ## Exports and shadowing
 
