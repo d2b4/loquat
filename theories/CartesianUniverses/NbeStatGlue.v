@@ -107,8 +107,8 @@ Proof.
   split; [refine (cdef_glue _ _ _ _ RB0 RT R HR CB0 _) |].
   { intros sigma Hs; exact (proj1 (proj2 (proj2 (ST sigma Hs)))). }
   apply (crb_every_head l U U_creg); [exact Ha |]; intros Y rY dY RY D G Hh.
-  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB02 RB2 RT2 RT22 ? Ha2 Ha2' Hd2 DB02 _ DT2 _ _
-                  Hu2 _ _ _ HR2 | | | | |]; subst; try lhead_contra Hh; try congruence.
+  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB02 RB2 RT2 RT22 ? ? Ha2 Ha2' Hd2 DB02 _ DT2 _ _
+                  Hu2 _ _ _ HR2 _ _ | | | | |]; subst; try lhead_contra Hh; try congruence.
   split.
   - refine (crb_glue _ _ _ _ _ _ _ _ _ _ _ _ RB02 RT2 RY Gr G Ha2 Ha2' Hd2 Hu2 HR2
               (proj1 (BB0 _ _ _ _ DB02 G)) _).

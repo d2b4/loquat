@@ -14,16 +14,18 @@
     (NbeAbsCong.v): at decodings by [teq_el_cof] (NbeElCof.v); at Σ,
     path and Glue types, whose relations read the left side's
     reflections, endpoints and [unglue]s, by the clause rebuilt at the
-    moved closure. C3 (CartesianCircle) has no universes.
+    moved closure; at the type of a Glue type's equivalences by
+    NbeAbsEquiv.v's [amov_equiv]. C3 (CartesianCircle) has no
+    universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAbsCong, CartesianInterval.Decision, Stdlib.
+    Dependencies: CartesianUniverses.NbeAbsEquiv, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export NbeAbsCong.
+From Loquat.CartesianUniverses Require Export NbeAbsEquiv.
 Import ListNotations.
 
 (** * The relation *)
@@ -34,7 +36,8 @@ Import ListNotations.
     stages at which the clauses of [teq_] read the parts: under every
     renaming and shift of the environments and a regular argument for
     a family, along a path type's line, and under the shifts of a Glue
-    type's parts. *)
+    type's parts, and under every renaming of those shifts, at which
+    the derivation from the type of its equivalences reads them. *)
 Fixpoint cabs (X B : ty) (E rho : cenv) (delta : stage) {struct B} : Prop :=
   match X, B with
   | TBool, TBool | TS1, TS1 => True
@@ -63,7 +66,11 @@ Fixpoint cabs (X B : ty) (E rho : cenv) (delta : stage) {struct B} : Prop :=
       (forall sigma, cabs X2 B2 (cenv_shift sigma E) (cenv_shift sigma rho) (dcomp sigma delta)) /\
       ccof (ceval g E delta) (ceval f rho delta) /\
       (forall sigma, ccof (ceval g (cenv_shift sigma E) (dcomp sigma delta))
-                       (ceval f (cenv_shift sigma rho) (dcomp sigma delta)))
+                       (ceval f (cenv_shift sigma rho) (dcomp sigma delta))) /\
+      (forall sigma xi s, cabs X1 B1 (cenv_ren xi (cenv_shift s (cenv_shift sigma E)))
+                            (cenv_ren xi (cenv_shift s (cenv_shift sigma rho))) (dcomp s (dcomp sigma delta))) /\
+      (forall sigma xi s, cabs X2 B2 (cenv_ren xi (cenv_shift s (cenv_shift sigma E)))
+                            (cenv_ren xi (cenv_shift s (cenv_shift sigma rho))) (dcomp s (dcomp sigma delta)))
   | TEl x, TEl t => ccof (ceval x E delta) (ceval t rho delta)
   | _, _ => False
   end.
@@ -95,12 +102,17 @@ Proof.
                      | exact C0 | exact C1].
     intros sigma r; apply IH1; [reg | reg | apply HXa].
   - destruct X as [| | | | aX X1 g X2 | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (-> & HX1 & HX2 & HX3 & HX4 & HX5 & Cg & Cgs).
+    destruct HX as (-> & HX1 & HX2 & HX3 & HX4 & HX5 & Cg & Cgs & HX6 & HX7).
     apply amov_glue; [exact GE | exact Gr | apply IHT; assumption | apply IHB; assumption | | | | exact Cg
-                     | exact Cgs].
+                     | exact Cgs |].
     + intros sigma; apply IHT; [reg | reg | apply HX3].
     + intros sigma s; apply IHT; [reg | reg | apply HX4].
     + intros sigma; apply IHB; [reg | reg | apply HX5].
+    + intros sigma; apply amov_equiv; [reg | reg | split | split].
+      * apply IHT; [reg | reg | apply HX3].
+      * intros xi s; apply IHT; [reg | reg | apply HX6].
+      * apply IHB; [reg | reg | apply HX5].
+      * intros xi s; apply IHB; [reg | reg | apply HX7].
   - destruct X; cbn [cabs] in HX; try contradiction; apply amov_const; exact I.
   - destruct X; cbn [cabs] in HX; try contradiction; subst; apply amov_const; exact I.
   - destruct X as [| | | | | | | x]; cbn [cabs] in HX; try contradiction.

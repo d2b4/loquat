@@ -11,7 +11,8 @@
     NbeCofReadings.v's [ucl_cof] ([cuhyps_ucl_on]). So [cuhyps_kan] holds
     given the clause at the stages where the cofibrations fail
     ([cuhyps_off], [cuhyps_kan_off]), which parts (n3d8h2c) and
-    (n3d8h2b) are to give.
+    (n3d8h2b) are to give, and the equivalences related at every
+    bundle ([cuhyps_equiv]), which part (n3d8h2c2) is to give.
 
     Source: Written here, after NbeKanU.v's [ccof_com_u_part] and
     NbeKanLineEl.v's [ucl_of_ukel]; C3 (CartesianCircle) has no
@@ -90,9 +91,11 @@ Qed.
 (** The Kan clauses of [com_u]'s codes hold given them at the identity
     stage where the cofibrations fail, at every closure. *)
 Theorem cuhyps_kan_off j : (forall rho rho' delta, cereg rho -> cereg rho' -> cuhyps_off j rho rho' delta) ->
+  (forall r r1 r' r1' a a' t t' b b' rho rho' delta, cereg rho -> cereg rho' ->
+     cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta -> cuhyps_equiv j r r1 r' r1' a a' t t' b b' rho rho' delta) ->
   forall rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
 Proof.
-  intros Off rho rho' delta G G' r r1 r' r1' a a' t t' b b' H.
+  intros Off Eqv rho rho' delta G G' r r1 r' r1' a a' t t' b b' H.
   assert (X : forall xi s, ucl (teq j) (ceval (com_u r r' a t b) (cenv_ren xi (cenv_shift s rho)) (dcomp s delta)) /\
                 ucl (teq j) (ceval (com_u r1 r1' a' t' b') (cenv_ren xi (cenv_shift s rho')) (dcomp s delta))).
   { intros xi s.
@@ -100,11 +103,13 @@ Proof.
     pose proof (cereg_ren xi _ (cereg_shift s _ G')) as Gs'.
     exact (cuhyps_ucl _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' (cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi s H)
              (Off _ _ _ Gs Gs')). }
-  split; intros xi s.
+  split; [| split]; intros xi s.
   - refine (ucl_ext _ _ _ (creg_eval _ _ _ (cereg_ren xi _ (cereg_shift s _ G))) _
               (comp_eq_sym _ _ (comp_eq_eval_kripke _ _ _ _ _ G)) (proj1 (X xi s))).
     exact (creg_ren _ _ (creg_shift _ _ (creg_eval _ _ _ G))).
   - refine (ucl_ext _ _ _ (creg_eval _ _ _ (cereg_ren xi _ (cereg_shift s _ G'))) _
               (comp_eq_sym _ _ (comp_eq_eval_kripke _ _ _ _ _ G')) (proj2 (X xi s))).
     exact (creg_ren _ _ (creg_shift _ _ (creg_eval _ _ _ G'))).
+  - apply Eqv; [exact (cereg_ren xi _ (cereg_shift s _ G)) | exact (cereg_ren xi _ (cereg_shift s _ G')) |].
+    exact (cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi s H).
 Qed.

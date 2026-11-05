@@ -292,7 +292,7 @@ Proof.
         by (intros s Hs; eapply (TT s Hs); [apply (ST s Hs), Ht, Hs | apply Ht, Hs]).
       eapply TB0; [apply (H11 c c' Cc Cc' Hb Ht) | apply SB0, (H11 c' c' Cc' Cc' Hcc Htc)]. }
     split.
-    { apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2).
+    { apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE).
       + exact H0.
       + exact H.
       + intros sigma; symmetry; apply H1.
@@ -317,7 +317,11 @@ Proof.
         * apply L; assumption.
         * intros sigma Hs; apply Ht; rewrite H1; exact Hs.
         * apply L'; [exact Cc | exact Cc' | exact Hb |]. intros s Hs; apply Ht; rewrite <- H1; exact Hs.
-        * intros sigma Hs; apply Ht; rewrite <- H1; exact Hs. }
+        * intros sigma Hs; apply Ht; rewrite <- H1; exact Hs.
+      + intros sigma Hs; rewrite <- H1 in Hs; apply H16; [exact Hs | mono | mono].
+      + intros sigma Hs; rewrite <- H1 in Hs.
+        assert (PE : per (RE sigma)) by (apply (H16 sigma Hs); mono).
+        apply (proj1 PE), H17, Hs. }
     { apply (per_releq _ _ H14); split.
       + intros c c' (Cc & Cc' & Hb & Ht); split; [exact Cc' | split; [exact Cc | split; [apply SB0, Hb |]]].
         intros sigma Hs; apply (ST _ Hs), Ht, Hs.

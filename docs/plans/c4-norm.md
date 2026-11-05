@@ -54,39 +54,13 @@ fragment, which has no Kan composition and no Glue types.
         (h2a), (h2c1) to (h2c3), (h2b):
         - (n3d8h2c) where it fails, against a right side that is a
           Glue type off its cofibration, split (decision of 2026-11-05
-          revising the content of (n3d8g7c4b2)): `teq_glue` relates
-          two equivalences only by their functions, and composition at
-          a Glue type reads their contractions, so the clause cannot
-          hold at a Glue code against every right side until it asks
-          more:
-          - (n3d8h2c1) `teq_glue` asks the two equivalences related at
-            `equiv T B` where the cofibration holds, at every later
-            stage; the laws of `teq` carry the clause, the producers
-            from the syntax give it, and the others take it as a
-            hypothesis; split (decision of 2026-11-05 on the split of
-            (n3d8h2c1)):
-            - (n3d8h2c1b) split when reached: the clause asks a
-              derivation from `equiv T B` to `equiv T' B'` at the Glue
-              type's level, the larger of `T`'s and `B`'s, so that its
-              laws follow from the premises' by induction, while the
-              typing gives `equiv T B` equal to itself, on the left
-              only, at a level of its own. `NbeEquivLower.v`
-              ((n3d8h2c1b1)) lowers it and gives the right side:
-              - (n3d8h2c1b2) the clause, its relation an argument of
-                the constructor and its two premises appended last,
-                the derivation from `equiv T B` to `equiv T' B'` and
-                the relation of `f` and `f'`; the laws with it,
-                `teq_abs` by (h2c1a2), `cabs`'s Glue clause asking its
-                parts under every renaming and shift as its Π clause
-                does (`NbeAbsSlots.v` gives them by
-                `slots_cof_kripke`), and `cglue_stage_at`
-                (NbeGlueStages.v) with the clause, given by
-                NbeSemGlueTy.v from the typing through
-                `tself_equiv_lower` and `cteq_equiv_parts` and taken
-                by NbeKanUCong.v's `cuhyps_stage` as a hypothesis
-                carried as `cuhyps_kan` is, until (n3d8h2c2);
+          revising the content of (n3d8g7c4b2)); `teq_glue` asks the
+          two equivalences related at `equiv T B` where the
+          cofibration holds, at every later stage, since (n3d8h2c1):
           - (n3d8h2c2) the clause at `com_u`'s equivalences, from the
-            bundle: `coe_fun` as `NbeKanUFun.v` relates it, and
+            bundle (`cuhyps_equiv`, NbeKanUCong.v, a hypothesis of
+            `cuhyps_kan_off` and carried in `cuhyps_kan` until then):
+            `coe_fun` as `NbeKanUFun.v` relates it, and
             `coe_is_equiv` at its type, given the bundle's Kan
             predicate at the tube's decodings;
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the

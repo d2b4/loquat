@@ -71,7 +71,7 @@ Lemma cper_glue_off_iff l a T f B rho delta R c c' : cereg rho -> decide [] (csu
       cper T (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c) (comp_shift sigma c').
 Proof.
   intros G E D; rewrite (cper_iff _ _ _ _ _ _ _ _ c c' G G D).
-  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB0 RB RT RT2 ? _ _ _ HB0 _ HT _ _ _ _ _ _ HR
+  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB0 RB RT RT2 ? ? _ _ _ HB0 _ HT _ _ _ _ _ _ HR _ _
                  | | | | | ]; subst; try congruence.
   rewrite (HR c c').
   assert (IB : forall x y, cper B rho delta x y <-> RB0 x y)

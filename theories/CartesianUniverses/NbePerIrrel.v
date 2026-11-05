@@ -200,10 +200,10 @@ Proof.
         split; [apply E0, P0 | split; [apply E0, P0' | split; [apply E1, P1 | apply E1, P1']]]]).
   - (* Glue types off their cofibration *)
     irrel_head K Hr2 H.
-    assert (EB0 : releq RB0 RB1) by (eapply IHteq_; [exact Hr | exact H23 | exact H15 | exact HUU]).
+    assert (EB0 : releq RB0 RB1) by (eapply IHteq_; [exact Hr | exact H26 | exact H18 | exact HUU]).
     assert (ET : forall sigma, Decision.decide nil (csubst (dcomp sigma delta) a) = true ->
                    releq (RT sigma) (RT0 sigma))
-      by (intros sigma Hs; eapply H6; [exact Hs | mono | apply H25, Hs | mono | exact HUU]).
+      by (intros sigma Hs; eapply H6; [exact Hs | mono | apply H28, Hs | mono | exact HUU]).
     intros c c'; rewrite (H14 c c'); match goal with HR : releq R2 _ |- _ => rewrite (HR c c') end.
     split; intros (Cc & Cc' & Hb & Ht); (split; [exact Cc | split; [exact Cc' | split]]).
     + apply EB0, Hb.

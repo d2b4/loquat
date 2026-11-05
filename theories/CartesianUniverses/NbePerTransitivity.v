@@ -143,47 +143,52 @@ Proof.
     assert (H1' : forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a)
                                   = decide [] (csubst (dcomp s (dcomp sigma delta')) a')).
     { intros sigma s; rewrite <- !(csubst_seq _ _ _ (dcomp_assoc s sigma _)); apply H1. }
-    xirrel D H21 EB0; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D Hr Hr') as [_ PB0].
+    xirrel D H24 EB0; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D Hr Hr') as [_ PB0].
     assert (EB : forall sigma, releq (RB sigma) (RB2 sigma))
-      by (intros sigma; pose proof (H2 sigma) as K; pose proof (H22 sigma) as K'; xirrel K K' E; exact E).
+      by (intros sigma; pose proof (H2 sigma) as K; pose proof (H25 sigma) as K'; xirrel K K' E; exact E).
     assert (PB : forall sigma, per (RB sigma))
       by (intros sigma; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H2 sigma)); mono).
     assert (ET : forall sigma (Hs : decide [] (csubst (dcomp sigma delta) a) = true),
       releq (RT sigma) (RT0 sigma)).
     { intros sigma Hs; pose proof (H4 sigma Hs) as K.
-      pose proof (H23 sigma ltac:(rewrite <- H1; exact Hs)) as K'; xirrel K K' E; exact E. }
+      pose proof (H26 sigma ltac:(rewrite <- H1; exact Hs)) as K'; xirrel K K' E; exact E. }
     assert (PT : forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> per (RT sigma))
       by (intros sigma Hs; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H4 sigma Hs)); mono).
     assert (ET2 : forall sigma s (Hs : decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true),
       releq (RT2 sigma s) (RT1 sigma s)).
     { intros sigma s Hs; pose proof (H6 sigma s Hs) as K.
-      pose proof (H24 sigma s ltac:(rewrite <- H1'; exact Hs)) as K'; xirrel K K' E; exact E. }
+      pose proof (H27 sigma s ltac:(rewrite <- H1'; exact Hs)) as K'; xirrel K K' E; exact E. }
     assert (PT2 : forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
       per (RT2 sigma s))
       by (intros sigma s Hs; apply (teq_sym l U U_creg U_per _ _ _ _ _ _ _ (H6 sigma s Hs)); mono).
-    apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2); [exact H | exact H19 | | | | | | | | | | |
-      exact H13].
-    + intros sigma; rewrite H1; apply H20.
-    + exact (IHD D Hr Hr' _ _ _ _ H21 Hr3).
-    + intros sigma; exact (H3 sigma (H2 sigma) ltac:(mono) ltac:(mono) _ _ _ _ (H22 sigma) ltac:(mono)).
-    + intros sigma Hs; refine (H5 sigma Hs (H4 sigma Hs) _ _ _ _ _ _ (H23 sigma _) _);
+    apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE); [exact H | exact H22 | | | | | | | | | | |
+      exact H13 | |].
+    + intros sigma; rewrite H1; apply H23.
+    + exact (IHD D Hr Hr' _ _ _ _ H24 Hr3).
+    + intros sigma; exact (H3 sigma (H2 sigma) ltac:(mono) ltac:(mono) _ _ _ _ (H25 sigma) ltac:(mono)).
+    + intros sigma Hs; refine (H5 sigma Hs (H4 sigma Hs) _ _ _ _ _ _ (H26 sigma _) _);
         [mono | mono | rewrite <- H1; exact Hs | mono].
-    + intros sigma s Hs; refine (H7 sigma s Hs (H6 sigma s Hs) _ _ _ _ _ _ (H24 sigma s _) _);
+    + intros sigma s Hs; refine (H7 sigma s Hs (H6 sigma s Hs) _ _ _ _ _ _ (H27 sigma s _) _);
         [mono | mono | rewrite <- H1'; exact Hs | mono].
     + intros sigma Hs x x2 Hx; destruct (PB sigma) as [_ TB]; destruct (PT sigma Hs) as [ST TT].
       eapply TB; [apply H8; [exact Hs | exact Hx] |].
-      apply EB, H25; [rewrite <- H1; exact Hs | apply ET; [exact Hs |]].
+      apply EB, H28; [rewrite <- H1; exact Hs | apply ET; [exact Hs |]].
       eapply TT; [apply ST, Hx | exact Hx].
-    + eapply (unglue_trans_l _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H9 H26).
-    + eapply (unglue_trans_r _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H10 H27).
+    + eapply (unglue_trans_l _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H9 H29).
+    + eapply (unglue_trans_r _ _ _ _ _ _ _ _ _ _ PB0 EB0 PT ET (fun s Hs => eq_trans (H1 s) Hs) H10 H30).
     + intros sigma c c' Hs; revert c c'; pose proof Hs as Hs'; rewrite H1 in Hs'.
       eapply (unglue_trans_l _ _ _ _ _ _ _ _ _ _ (PB sigma) (EB sigma) (PT2 sigma) (ET2 sigma)
         (fun s Hs2 => eq_trans (H1' sigma s) Hs2)
-        (fun c c' => H11 sigma c c' Hs) (fun c c' => H34 sigma c c' Hs')).
+        (fun c c' => H11 sigma c c' Hs) (fun c c' => H31 sigma c c' Hs')).
     + intros sigma c c' Hs; revert c c'; pose proof Hs as Hs'; rewrite H1 in Hs'.
       eapply (unglue_trans_r _ _ _ _ _ _ _ _ _ _ (PB sigma) (EB sigma) (PT2 sigma) (ET2 sigma)
         (fun s Hs2 => eq_trans (H1' sigma s) Hs2)
-        (fun c c' => H12 sigma c c' Hs) (fun c c' => H35 sigma c c' Hs')).
+        (fun c c' => H12 sigma c c' Hs) (fun c c' => H32 sigma c c' Hs')).
+    + intros sigma Hs; refine (H15 sigma Hs (H14 sigma Hs) _ _ _ _ _ _ (H40 sigma _) _);
+        [mono | mono | rewrite <- H1; exact Hs | mono].
+    + intros sigma Hs; pose proof (H14 sigma Hs) as K; pose proof (H40 sigma ltac:(rewrite <- H1; exact Hs)) as K'.
+      xirrel K K' EE; destruct (teq_sym l U U_creg U_per _ _ _ _ _ _ _ K ltac:(mono) ltac:(mono)) as [_ [_ TE]].
+      eapply TE; [apply H16, Hs | apply EE, H41; rewrite <- H1; exact Hs].
   - (* unfoldings *)
     apply teq_glue_l; [exact H | exact (IHD D Hr Hr' _ _ _ _ K Hr2)].
   - exact (IHD D Hr Hr' _ _ _ _ (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ H0 K) Hr2).

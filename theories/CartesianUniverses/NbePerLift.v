@@ -15,13 +15,14 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeLiftReadings, CartesianUniverses.NbeCofLevels,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeShiftCodes, Stdlib.
+    CartesianUniverses.NbeShiftCodes, CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia Bool.
 From Loquat.CartesianUniverses Require Export NbeLiftReadings NbeCofLevels NbePerLeft NbeCtx
   NbeShiftCodes.
+From Loquat.CartesianUniverses Require Import Equivalences.
 Import ListNotations.
 
 (** * Moving a derivation *)
@@ -40,6 +41,13 @@ Qed.
 Lemma teq_creg_lvl l A rho delta A' rho' delta' R c c' :
   teq l A rho delta A' rho' delta' R -> R c c' -> creg c /\ creg c'.
 Proof. intros D; exact (teq_creg l (uels l) (fun j _ => uels_creg l j) _ _ _ _ _ _ _ D c c'). Qed.
+
+(** The type of equivalences lifted is that of the lifted parts. *)
+Lemma liftb_equiv b T B : liftb b (equiv T B) = equiv (liftb b T) (liftb b B).
+Proof.
+  destruct b; [| reflexivity]; unfold liftb, equiv, contractible, hfiber, ty_dshift; cbn [ty_lift].
+  repeat first [progress cbn [ty_lift] | rewrite <- ty_ren_lift | rewrite <- ty_dsubst_lift]; reflexivity.
+Qed.
 
 (** * The lift of a decoding *)
 
@@ -88,10 +96,11 @@ Proof.
       [intros sigma r; apply H0; reg | apply IHteq_1; assumption | apply IHteq_2; assumption
       | exact H3 | exact H4 | exact H5].
   - (* Glue types off their cofibration *)
-    rewrite !liftb_glue; apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2);
+    rewrite !liftb_glue; apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE);
       [exact H | exact H0 | exact H1 | apply IHteq_; assumption | intros sigma; apply H4; reg
       | intros sigma Hs; apply H6; [exact Hs | reg ..] | intros sigma s Hs; apply H8; [exact Hs | reg ..]
-      | exact H9 | exact H10 | exact H11 | exact H12 | exact H13 | exact H14].
+      | exact H9 | exact H10 | exact H11 | exact H12 | exact H13 | exact H14
+      | intros sigma Hs; rewrite <- !liftb_equiv; apply H16; [exact Hs | reg ..] | exact H17].
   - rewrite !liftb_glue; apply teq_glue_l; [exact H | apply IHteq_; assumption].
   - rewrite !liftb_glue; apply teq_glue_r; [apply lhead_liftb; assumption | exact H0 | apply IHteq_; assumption].
   - (* a code on the left *)

@@ -224,6 +224,7 @@ Proof.
     pose proof (fun sigma Hs => H6 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HT.
     pose proof (fun sigma s Hs => H8 sigma s Hs (cereg_shift s _ (cereg_shift sigma _ Gr))
                                     (cereg_shift s _ (cereg_shift sigma _ Gr'))) as HT2.
+    pose proof (fun sigma Hs => H16 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HE.
     assert (CT : forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
                  forall x x', RT sigma x x' -> creg x /\ creg x')
       by (intros sigma Hs x x' Hx; exact (teq_creg l U U_creg _ _ _ _ _ _ _ (H5 sigma Hs) _ _ Hx)).
@@ -233,7 +234,7 @@ Proof.
       destruct (dclo_glue_dec _ _ _ _ _ _ _ _ _ _ _ _ _ HX) as [Dd Ds].
       destruct (dclo_glue_dec _ _ _ _ _ _ _ _ _ _ _ _ _ HX') as [Dd' Ds'].
       pose proof (fun sigma => dclo_glue_dec _ _ _ _ _ _ _ _ _ _ _ _ _ (dclo_shift _ _ _ _ _ _ _ sigma HX)) as Dss.
-      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2).
+      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE).
       * rewrite Dd; exact H.
       * rewrite Dd'; exact H0.
       * intros sigma; rewrite Ds, Ds'; apply H1.
@@ -304,6 +305,12 @@ Proof.
           [apply (XB0 b _ _ _ _ Hb) | intros sigma Hs; apply Ht; rewrite <- Ds; exact Hs
           | apply (XB0 (negb b) _ _ _ _ Hb) | intros sigma Hs; apply Ht; rewrite Ds; exact Hs];
           try reg; try apply dsim_flip; apply (dclo_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HX), dsim_refl.
+      * intros sigma Hs; rewrite Ds in Hs; apply (proj1 (HE sigma Hs) b); [reg | reg | |]; apply dclo_shift;
+          [apply (dclo_glue_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ HX) | apply (dclo_glue_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ HX')].
+      * intros sigma Hs; rewrite Ds in Hs.
+        apply (proj2 (HE sigma Hs) b _ _ _ _ (H17 sigma Hs)); [| | reg | reg];
+          [apply (dclo_glue_f _ _ _ _ _ _ _ _ _ _ _ _ _ (dclo_shift _ _ _ _ _ _ _ sigma HX))
+          |apply (dclo_glue_f _ _ _ _ _ _ _ _ _ _ _ _ _ (dclo_shift _ _ _ _ _ _ _ sigma HX'))].
     + apply (csimx_releq _ _ H14); intros b c c' d d' (Cc & Cc' & Hb & Ht) Ed Ed' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * apply (XB0 b _ _ _ _ Hb); [apply dsim_unglue, Ed | apply dsim_unglue, Ed' | reg | reg].

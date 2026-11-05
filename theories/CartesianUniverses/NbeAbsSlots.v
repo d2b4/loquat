@@ -112,7 +112,7 @@ Proof.
     assert (HB : slots_cof ctx (S (j + n)) B E rho delta).
     { intros k t Hk; replace (S (j + n) + k) with (j + (n + S k)) by lia; apply H; cbn [ty_parts].
       unfold n; rewrite slots_nth_r; exact Hk. }
-    split; [reflexivity | split; [| split; [| split; [| split; [| split; [| split]]]]]].
+    split; [reflexivity | split; [| split; [| split; [| split; [| split; [| split; [| split; [| split]]]]]]]].
     + apply IHT; assumption.
     + apply IHB; assumption.
     + intros sigma; apply IHT; [reg | reg |]; apply slots_cof_shift; assumption.
@@ -121,6 +121,10 @@ Proof.
     + intros sigma; apply IHB; [reg | reg |]; apply slots_cof_shift; assumption.
     + exact Hf.
     + intros sigma; apply slot_cof_shift; assumption.
+    + intros sigma xi s; apply IHT; [reg | reg |]; apply slots_cof_kripke; [reg | reg |].
+      apply slots_cof_shift; assumption.
+    + intros sigma xi s; apply IHB; [reg | reg |]; apply slots_cof_kripke; [reg | reg |].
+      apply slots_cof_shift; assumption.
   - (* the universes *)
     reflexivity.
   - (* decodings *)

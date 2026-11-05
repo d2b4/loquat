@@ -14,14 +14,15 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianInterval.Decision, CartesianUniverses.NbeUnglueCross,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold, Stdlib.
+    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
+    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeUnglueCross.
-From Loquat.CartesianUniverses Require Import NbePerLeft NbePerUnfold.
+From Loquat.CartesianUniverses Require Import NbePerLeft NbePerUnfold Equivalences.
 Import ListNotations.
 
 (** * The facts at a stage *)
@@ -40,6 +41,18 @@ Definition cglue_stage_at (lT : nat) (a : cof) (T : ty) (f : tm) (B : ty) (a' : 
      cper B (cenv_shift sigma rho) (dcomp sigma delta)
        (capp (cfst (ceval f (cenv_shift sigma rho) (dcomp sigma delta))) x)
        (capp (cfst (ceval f' (cenv_shift sigma rho') (dcomp sigma delta))) x')).
+
+(** Where the cofibration holds at a later stage, the types of
+    equivalences are equal, at the level [l], and the equivalences
+    related at the left one ([teq_glue]'s clause at the
+    equivalences). *)
+Definition cglue_equiv_at (l : nat) (a : cof) (T : ty) (f : tm) (B : ty) (T' : ty) (f' : tm) (B' : ty)
+  (rho : cenv) (delta : stage) (rho' : cenv) : Prop :=
+  forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+    cteq l (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)
+      (equiv T' B') (cenv_shift sigma rho') (dcomp sigma delta) /\
+    cper (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)
+      (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) (ceval f' (cenv_shift sigma rho') (dcomp sigma delta)).
 
 (** * Equal Glue types *)
 
@@ -67,9 +80,10 @@ Theorem cteq_glue_off : decide [] (csubst delta a) = false ->
   (forall sigma, cglue_stage_at lT a T f B a' T' f' (cenv_shift sigma rho) (dcomp sigma delta)
                    (cenv_shift sigma rho')) ->
   cglue_stage_at lT a T f B a' T' f' rho delta rho' ->
+  cglue_equiv_at (max lT lB) a T f B T' f' B' rho delta rho' ->
   cteq (max lT lB) (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta.
 Proof.
-  intros Ed HBs BB St (D & HTs & FF).
+  intros Ed HBs BB St (D & HTs & FF) HE.
   assert (Ed' : decide [] (csubst delta a') = false).
   { rewrite <- Ed; symmetry; pose proof (D dvar) as D0.
     rewrite !(csubst_seq _ _ _ (dcomp_id_l delta)) in D0; exact D0. }
@@ -83,7 +97,8 @@ Proof.
     (RB0 := cper B rho delta)
     (RB := fun sigma => cper B (cenv_shift sigma rho) (dcomp sigma delta))
     (RT := fun sigma => cper T (cenv_shift sigma rho) (dcomp sigma delta))
-    (RT2 := fun sigma s => cper T (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))).
+    (RT2 := fun sigma s => cper T (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta)))
+    (RE := fun sigma => cper (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)).
   - exact Ed.
   - exact Ed'.
   - exact D.
@@ -105,6 +120,9 @@ Proof.
     exact (cper_cung_cross_r _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
              (BBs0 sigma) D' FF' _ _ Rc Rc' H P).
   - apply releq_refl.
+  - intros sigma Hs; exact (cteq_cper_le _ _ _ _ _ _ _ _ (le_n _) (cereg_shift _ _ G) (cereg_shift _ _ G')
+                              (proj1 (HE sigma Hs))).
+  - intros sigma Hs; exact (proj2 (HE sigma Hs)).
 Qed.
 
 End Glue.

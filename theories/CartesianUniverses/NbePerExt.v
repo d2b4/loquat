@@ -215,6 +215,7 @@ Proof.
     pose proof (fun sigma Hs => H6 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HT.
     pose proof (fun sigma s Hs => H8 sigma s Hs (cereg_shift s _ (cereg_shift sigma _ Gr))
                                     (cereg_shift s _ (cereg_shift sigma _ Gr'))) as HT2.
+    pose proof (fun sigma Hs => H16 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HE.
     assert (CT : forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
                  forall x x', RT sigma x x' -> creg x /\ creg x')
       by (intros sigma Hs x x' Hx; exact (teq_creg l U U_creg _ _ _ _ _ _ _ (H5 sigma Hs) _ _ Hx)).
@@ -226,7 +227,7 @@ Proof.
         by (intros sigma; apply csubst_seq, dcomp_seq; [apply seq_refl | apply seq_sym, S1']).
       assert (D2 : forall sigma s, csubst (dcomp s (dcomp sigma delta1)) a = csubst (dcomp s (dcomp sigma delta)) a)
         by (intros sigma s; apply csubst_seq, dcomp_seq; [apply seq_refl | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]]).
-      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2).
+      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE).
       * rewrite <- (csubst_seq _ _ a S1); exact H.
       * rewrite <- (csubst_seq _ _ a' S1'); exact H0.
       * intros sigma; rewrite D, D'; apply H1.
@@ -275,6 +276,8 @@ Proof.
           [apply (XB0 _ _ _ _ Hb); solve [reg | ext] | intros sigma Hs; apply Ht; rewrite <- D; exact Hs
           | apply (XB0 _ _ _ _ Hb); pose proof (ceenv_sym _ _ E1); pose proof (seq_sym _ _ S1); solve [reg | ext]
           | intros sigma Hs; apply Ht; rewrite D; exact Hs].
+      * intros sigma Hs; rewrite D in Hs; apply HE; solve [assumption | reg | ext].
+      * intros sigma Hs; rewrite D in Hs; apply (proj2 (HE sigma Hs) _ _ _ _ (H17 sigma Hs)); solve [reg | ext].
     + apply (cresp_releq _ _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * apply (XB0 _ _ _ _ Hb); solve [reg | ext].

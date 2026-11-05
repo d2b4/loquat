@@ -109,7 +109,7 @@ Proof.
                                  decide [] (csubst (dcomp s (dcomp sigma delta')) a')).
     { intros sigma s; rewrite <- (csubst_seq _ _ a (dcomp_assoc s sigma delta)),
         <- (csubst_seq _ _ a' (dcomp_assoc s sigma delta')); apply H1. }
-    apply teq_glue with (RB0 := RB0) (RB := RB) (RT := RT) (RT2 := RT2); try assumption.
+    apply teq_glue with (RB0 := RB0) (RB := RB) (RT := RT) (RT2 := RT2) (RE := RE); try assumption.
     + apply IHteq_; [exact G | exact G' |].
       destruct K as [K | K]; [left; apply (tself_glue _ _ _ _ _ _ _ G H K) | right; apply (tself_glue _ _ _ _ _ _ _ G' H0 K)].
     + intros sigma; apply H4; [reg | reg |].
@@ -120,6 +120,9 @@ Proof.
     + intros sigma s Hs; apply H8; [exact Hs | reg | reg |].
       destruct K as [K | K]; [left; apply (tself_glue _ _ _ _ _ _ _ G H K), Hs
                              | right; apply (tself_glue _ _ _ _ _ _ _ G' H0 K); rewrite <- Dg; exact Hs].
+    + intros sigma Hs; apply H16; [exact Hs | reg | reg |].
+      destruct K as [K | K]; [left; apply (tself_glue _ _ _ _ _ _ _ G H K), Hs
+                             | right; apply (tself_glue _ _ _ _ _ _ _ G' H0 K); rewrite <- H1; exact Hs].
   - (* a Glue type on its cofibration on the left *)
     apply teq_glue_l; [exact H | apply IHteq_; [exact G | exact G' |]].
     destruct K as [K | K]; [left; exact (tself_glue_on _ _ _ _ _ _ _ G H K) | right; exact K].

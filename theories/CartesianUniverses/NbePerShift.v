@@ -267,8 +267,9 @@ Proof.
           RT2 tau sigma (comp_shift sigma c) (comp_shift sigma c')).
       split.
       * apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ (RB tau) (fun sigma => RB (dcomp sigma tau))
-                 (fun sigma => RT2 tau sigma) (fun sigma s => RT2 (dcomp sigma tau) s));
-          [exact Ht | exact Hf' | | exact (H2 tau) | | | | | | | | | apply releq_refl].
+                 (fun sigma => RT2 tau sigma) (fun sigma s => RT2 (dcomp sigma tau) s) _
+                 (fun sigma => RE (dcomp sigma tau)));
+          [exact Ht | exact Hf' | | exact (H2 tau) | | | | | | | | | apply releq_refl | |].
         -- intros sigma; rewrite !decide_assoc; apply H1.
         -- intros sigma; apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H2 (dcomp sigma tau)));
              [reg | reg | reg | reg | apply EP, Gr | apply dcomp_assoc | apply EP, Gr' | apply dcomp_assoc].
@@ -308,6 +309,12 @@ Proof.
                     (H12 _ c c' Hd' Cc Cc' X' (fun s Hs => Y s (eq_trans (eq_sym (decide_seq a _ _
                        (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_assoc sigma tau delta)))) Hs))));
              [apply comp_eq_unglue_comp, Gr | apply comp_eq_unglue_comp, Gr' | reg | reg].
+        -- intros sigma Hd; pose proof Hd as Hd'; rewrite decide_assoc in Hd'.
+           apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H14 _ Hd'));
+             [reg | reg | reg | reg | apply EP, Gr | apply dcomp_assoc | apply EP, Gr' | apply dcomp_assoc].
+        -- intros sigma Hd; pose proof Hd as Hd'; rewrite decide_assoc in Hd'.
+           apply (teq_cext _ _ _ _ _ _ _ (H14 _ Hd') ltac:(reg) ltac:(reg) _ _ _ _ (H16 _ Hd')); [| | reg | reg];
+             (apply comp_eq_eval; [apply EP; assumption | apply dcomp_assoc]).
       * intros c c' Hc; apply H13 in Hc; destruct Hc as (Cc & Cc' & Hb & Ht2).
         split; [apply creg_shift, Cc | split; [apply creg_shift, Cc' | split]].
         -- apply (teq_cext _ _ _ _ _ _ _ (H2 tau) ltac:(reg) ltac:(reg) _ _ _ _ (proj1 (IB _ _) (MB _ _ Hb)));

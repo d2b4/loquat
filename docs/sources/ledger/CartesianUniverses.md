@@ -75,7 +75,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalSimilar.v` | written | C3's `EvalSimilar.v` |
 | `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/NbePerS1.v` | written | C3's `NbePerS1.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
-| `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem` |
+| `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem`; at Glue types the equivalences related at `equiv` (`Equivalences.v`) |
 | `CartesianUniverses/NbePerLevels.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_cumu` and `per_univ_elem_cumu_ge` |
 | `CartesianUniverses/NbePerIrrel.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_right_irrel` |
 | `CartesianUniverses/NbePerUnfold.v` | written | none: written here |
@@ -181,7 +181,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemClift.v` | written | C4's `urel` (`NbePer.v`), `NbeLiftReadings.v`, `teq_lift_lr` (`NbePerLift.v`), `teq_cumu` (`NbePerLevels.v`) and `LiftReadback.v`, the rule `E_clift` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeSemLiftCodes.v` | written | C4's `csem_cpi`, `csem_csigma` (`NbeSemCodesPi.v`), `csem_cpath` (`NbeSemCodesPath.v`), `csem_clift` (`NbeSemClift.v`) and `ccof_clift_ccon` (`NbeSemLiftCon.v`), the rules `E_lift_pi`, `E_lift_sigma` and `E_lift_path` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeUnglueCross.v` | written | C3's `NbeUnglueCross.v`, and C3's `cper_equiv_app` (`NbeSemGlueTy.v`) |
-| `CartesianUniverses/NbeSemGlueTy.v` | written | C3's `NbeSemGlueTy.v`; C4's `NbeSemForm.v` for the relations at the parts |
+| `CartesianUniverses/NbeSemGlueTy.v` | written | C3's `NbeSemGlueTy.v`; C4's `NbeSemForm.v` for the relations at the parts, and `tself_equiv_lower` and `cteq_equiv_parts` (`NbeEquivLower.v`) for the equivalences |
 | `CartesianUniverses/NbeGlueStages.v` | written | C4's `csem_ty_lvl_glue` (`NbeSemGlueTy.v`), stated for closures |
 | `CartesianUniverses/NbeGlueEval.v` | written | C3's `NbeGlueEval.v` |
 | `CartesianUniverses/NbeSemUnglue.v` | written | C3's `NbeSemUnglue.v` |
@@ -260,7 +260,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeLower.v` | written | C4's `teq_lower` (`NbePerLower.v`), applied to the premises of a derivation of a Π, Σ or path type from itself, under every renaming and shift as `NbeAbsKripke.v`'s `kmov`; C3 has no universes |
 | `CartesianUniverses/NbeEquivLower.v` | written | the types of equivalences layer by layer as `NbeAbsEquiv.v` takes them, lowered by `NbeLower.v`, and equal from their parts' by `NbeAbsEquiv.v`'s `kmov_equiv`; C3 has no universes |
 | `CartesianUniverses/NbeAbsKripke.v` | written | the clauses of C4's `teq_` (`NbePer.v`) under every renaming and shift, with the moves of `NbeAbsCong.v`, `teq_ext_lvl` (`NbePerLaws.v`), `teq_sim_lvl` (`NbeSimLevels.v`) and `cclo_sim_ren_r` (`NbeSubstWk.v`); C3 has no universes |
-| `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), by induction on the type through the moves of `NbeAbsCong.v`; C3 has no universes |
+| `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), by induction on the type through the moves of `NbeAbsCong.v` and `amov_equiv` (`NbeAbsEquiv.v`); C3 has no universes |
 | `CartesianUniverses/NbeSlotCof.v` | written | C4's abstraction (`Abstraction.v`), whose slots it reads as spines, with C4's laws of cofinality under renamings, shifts and β (`NbeCofReadings.v`, `NbeBeta.v`, `NbePlam.v`); C3 has no universes |
 | `CartesianUniverses/NbeAbsSlots.v` | written | C4's `cabs` (`NbeAbsMove.v`), by induction on the type, with `NbeSlotCof.v` at its binders and at the slots of `vcom_el` (`Evaluation.v`); C3 has no universes |
 | `CartesianUniverses/NbeElPoints.v` | written | C4's `teq_el_l_inv` (`NbePerUnfold.v`), whose inversion it repeats for the coherence premise of `teq_el_l`, with C4's symmetry and transitivity of `teq` (`NbePerSym.v`, `NbePerLaws.v`), and the induction on `teq_` of C4's `teq_el_cof` (`NbeElCof.v`) for `teq_el_code_ne`; C3 has no universes |

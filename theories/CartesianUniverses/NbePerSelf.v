@@ -15,14 +15,15 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerIrrel,
     CartesianUniverses.NbePerLevels, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbePerExt, CartesianInterval.Decision,
+    CartesianUniverses.NbePerExt, CartesianUniverses.Equivalences,
+    CartesianInterval.Decision,
     CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision Stages.
-From Loquat.CartesianUniverses Require Import NbePerIrrel NbePerLevels NbePerExt.
+From Loquat.CartesianUniverses Require Import NbePerIrrel NbePerLevels NbePerExt Equivalences.
 From Loquat.CartesianUniverses Require Export NbeSubst.
 Import ListNotations.
 
@@ -144,10 +145,12 @@ Lemma tself_glue j a T f B rho delta : cereg rho -> decide [] (csubst delta a) =
   (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
      tself j T (cenv_shift sigma rho) (dcomp sigma delta)) /\
   (forall sigma s, decide [] (csubst (dcomp s (dcomp sigma delta)) a) = true ->
-     tself j T (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))).
+     tself j T (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))) /\
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     tself j (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)).
 Proof.
   intros G Ha (R0 & K); inversion K; subst; dismiss G.
-  split; [| split; [intros sigma | split; [intros sigma Hs | intros sigma s Hs]]];
+  split; [| split; [intros sigma | split; [intros sigma Hs | split; [intros sigma s Hs | intros sigma Hs]]]];
     tof.
 Qed.
 

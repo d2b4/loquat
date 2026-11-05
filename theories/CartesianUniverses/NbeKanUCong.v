@@ -11,7 +11,9 @@
     ([cuhyps_glue]); and the codes read back alike, as their parts on
     the cofibration and from their bases off it ([cuhyps_urb]). The
     codes' Kan clauses, which the relation asks since part
-    (n3d8g7c5b2b2b), are hypotheses ([cuhyps_kan]).
+    (n3d8g7c5b2b2b), are hypotheses ([cuhyps_kan]), and so are their
+    equivalences related where the cofibration holds, which
+    [teq_glue] asks since part (n3d8h2c1b2) ([cuhyps_equiv]).
 
     Source: Written here, after NbeSemCodesGlue.v's [csem_cglue],
     whose premises at a substitution become the bundle's facts at every
@@ -178,11 +180,14 @@ Local Notation P' := (tsplit a' (tm_dsubst1 r1' t') (ceq r1 r1') b').
 Local Notation F := (tsplit a (pair (coe_fun t r' r) (coe_is_equiv t r r')) (ceq r r') (id_equiv (TEl b))).
 Local Notation F' := (tsplit a' (pair (coe_fun t' r1' r1) (coe_is_equiv t' r1 r1')) (ceq r1 r1') (id_equiv (TEl b'))).
 
+Hypothesis HE : cglue_equiv_at j C (TEl P) F (TEl b) (TEl P') F' (TEl b') rho delta rho'.
+
 Let Hs sigma := cuhyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' H.
 Let Gs sigma := cereg_shift sigma _ G.
 Let Gs' sigma := cereg_shift sigma _ G'.
 
-(** The Glue types are equal. *)
+(** The Glue types are equal, given the equivalences related where
+    the cofibration holds. *)
 Lemma cuhyps_glue : cteq j (TGlue C (TEl P) F (TEl b)) rho delta (TGlue C' (TEl P') F' (TEl b')) rho' delta.
 Proof.
   rewrite <- (Nat.max_id j).
@@ -194,7 +199,8 @@ Proof.
     apply teq_decode_urel; [exact G | exact G' |].
     apply (cper_univ_iff j rho delta).
     exact (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (proj1 (decide_csubst _ _) Ed)).
-  - apply cteq_glue_off; [exact G | exact G' | exact Ed | | | | exact (cuhyps_stage _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H)].
+  - apply cteq_glue_off; [exact G | exact G' | exact Ed | | | | exact (cuhyps_stage _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H)
+                         | rewrite Nat.max_id; exact HE].
     + intros sigma; exact (cuhyps_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs sigma) (Gs' sigma) (Hs sigma)).
     + exact (cuhyps_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H).
     + intros sigma; exact (cuhyps_stage _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs sigma) (Gs' sigma) (Hs sigma)).
@@ -226,21 +232,38 @@ End Glue.
 
 (** * The congruence *)
 
+(** [cuhyps_equiv j r r1 r' r1' a a' t t' b b' ρ ρ' δ]: the
+    equivalences of the two [com_u] codes related where the
+    cofibration holds (NbeGlueStages.v's [cglue_equiv_at]), which
+    [teq_glue] asks and part (n3d8h2c2) is to give from the bundle. *)
+Definition cuhyps_equiv (j : nat) (r r1 r' r1' : dim) (a a' : cof) (t t' b b' : tm) (rho rho' : cenv)
+  (delta : stage) : Prop :=
+  cglue_equiv_at j (cor a (ceq r r')) (TEl (tsplit a (tm_dsubst1 r' t) (ceq r r') b))
+    (tsplit a (pair (coe_fun t r' r) (coe_is_equiv t r r')) (ceq r r') (id_equiv (TEl b))) (TEl b)
+    (TEl (tsplit a' (tm_dsubst1 r1' t') (ceq r1 r1') b'))
+    (tsplit a' (pair (coe_fun t' r1' r1) (coe_is_equiv t' r1 r1')) (ceq r1 r1') (id_equiv (TEl b'))) (TEl b')
+    rho delta rho'.
+
 (** [cuhyps_kan j ρ ρ' δ]: the Kan clauses of the two [com_u] codes of
     every bundle, which the relation at the universe asks ([urel],
-    NbePer.v) and the fundamental lemma is to give. *)
+    NbePer.v) and the fundamental lemma is to give, and their
+    equivalences related under every renaming and shift. *)
 Definition cuhyps_kan (j : nat) (rho rho' : cenv) (delta : stage) : Prop :=
   forall r r1 r' r1' a a' t t' b b', cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
-  ukel (teq j) (ceval (com_u r r' a t b) rho delta) /\ ukel (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta).
+  ukel (teq j) (ceval (com_u r r' a t b) rho delta) /\ ukel (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta) /\
+  (forall xi sigma, cuhyps_equiv j r r1 r' r1' a a' t t' b b' (cenv_ren xi (cenv_shift sigma rho))
+                      (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta)).
 
-(** Two [com_u] codes whose hypotheses form the bundle, and that are
-    Kan, are related at the universe. *)
+(** Two [com_u] codes whose hypotheses form the bundle, that are Kan
+    and whose equivalences are related, are related at the universe. *)
 Theorem urel_com_u j r r1 r' r1' a a' t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
   cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta ->
   ukel (teq j) (ceval (com_u r r' a t b) rho delta) -> ukel (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta) ->
+  (forall xi sigma, cuhyps_equiv j r r1 r' r1' a a' t t' b b' (cenv_ren xi (cenv_shift sigma rho))
+                      (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta)) ->
   urel j (teq j) (ceval (com_u r r' a t b) rho delta) (ceval (com_u r1 r1' a' t' b') rho' delta).
 Proof.
-  intros G G' H K K'.
+  intros G G' H K K' HE.
   pose proof (fun xi sigma => cuhyps_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' xi sigma H) as Hm.
   pose proof (fun xi sigma => cereg_ren xi _ (cereg_shift sigma _ G)) as Gs.
   pose proof (fun xi sigma => cereg_ren xi _ (cereg_shift sigma _ G')) as Gs'.
@@ -250,7 +273,7 @@ Proof.
     apply (cper_univ_move _ (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)).
     exact (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma)
              (proj1 (decide_csubst _ _) Ds)).
-  - intros xi sigma; exact (cuhyps_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma)).
+  - intros xi sigma; exact (cuhyps_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma) (HE xi sigma)).
   - intros xi sigma.
     destruct (cuhyps_urb _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma)) as (u & U & U').
     exists u; split.

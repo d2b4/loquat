@@ -15,14 +15,15 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSimS1, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences,
+    CartesianUniverses.ComGlueLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeSimS1.
-From Loquat.CartesianUniverses Require Import SyntaxLaws ContextLaws.
+From Loquat.CartesianUniverses Require Import SyntaxLaws ContextLaws Equivalences ComGlueLaws.
 Import ListNotations.
 
 (** * Similarity in a direction *)
@@ -149,6 +150,14 @@ Lemma dclo_glue_f b a T f B rho delta a' T' f' B' rho' delta' :
   dclo b (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' ->
   dsim b (ceval f rho delta) (ceval f' rho' delta').
 Proof. destruct b; apply cclo_sim_glue_f. Qed.
+
+Lemma dclo_glue_equiv b a T f B rho delta a' T' f' B' rho' delta' :
+  dclo b (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' ->
+  dclo b (equiv T B) rho delta (equiv T' B') rho' delta'.
+Proof.
+  destruct b; intros H m; destruct (H m) as (z & tau & E & S & R); injection E as _ ET _ EB;
+    exists z, tau; rewrite ty_dsubst_equiv, ty_ren_equiv, <- ET, <- EB; auto.
+Qed.
 
 Lemma dclo_el b t rho delta t' rho' delta' :
   dclo b (TEl t) rho delta (TEl t') rho' delta' -> dsim b (ceval t rho delta) (ceval t' rho' delta').

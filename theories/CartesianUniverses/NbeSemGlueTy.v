@@ -31,7 +31,8 @@
     CartesianInterval.Instances, CartesianInterval.Entailment,
     CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlueLaws,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbeGlueStages,
+    CartesianUniverses.NbeGlueStages, CartesianUniverses.NbeEquivLower,
+    CartesianUniverses.NbePerSelf, CartesianUniverses.NbePerLevels,
     CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
     Stdlib.
 
@@ -40,7 +41,8 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeUnglueCross.
-From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold NbeGlueStages.
+From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold NbeGlueStages
+  NbeEquivLower NbePerSelf NbePerLevels.
 Import ListNotations.
 
 (** * Glue formation and its congruence *)
@@ -81,6 +83,51 @@ Proof.
     apply (proj2 Hf); [apply Hss, Ed | apply cereg_shift, G | apply cereg_shift, G' | apply Es].
 Qed.
 
+(** Where the cofibration holds, the types of equivalences are equal
+    at the larger of the levels of [T] and [B], lowered from the level
+    at which the typing gives the left one, and the equivalences
+    related at it. *)
+Lemma csem_glue_equiv delta tau rho tau' rho' :
+  Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+  cglue_equiv_at (max lT lB) a (ty_subst tau T) (tm_subst tau f) (ty_subst tau B)
+    (ty_subst tau' T') (tm_subst tau' f') (ty_subst tau' B') rho delta rho'.
+Proof.
+  intros Hs0 G0 G0' E0 sigma Ed.
+  pose proof (Instances.sat_comp _ sigma _ Hs0) as Hs.
+  pose proof (cereg_shift sigma _ G0) as G; pose proof (cereg_shift sigma _ G0') as G'.
+  pose proof (csem_shift _ _ _ _ _ _ _ sigma HG Hs0 G0 G0' E0) as E.
+  set (F := cenv_shift sigma rho) in *; set (F' := cenv_shift sigma rho') in *; set (d := dcomp sigma delta) in *.
+  pose proof (sat_cons _ _ _ Hs (decide_sound _ _ Ed)) as Ha0.
+  assert (KT : forall xi s, cteq (max lT lB) (ty_subst tau T) (cenv_ren xi (cenv_shift s F)) (dcomp s d)
+                 (ty_subst tau' T') (cenv_ren xi (cenv_shift s F')) (dcomp s d)).
+  { intros xi s; destruct (csem_kripke _ _ _ _ _ _ _ xi s HG Hs G G' E) as (_ & G1 & G1' & E1).
+    destruct (HT _ _ _ _ _ (Instances.sat_comp _ s _ Ha0) G1 G1' E1) as (R1 & D1).
+    exists R1; exact (teq_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1). }
+  assert (KB : forall xi s, cteq (max lT lB) (ty_subst tau B) (cenv_ren xi (cenv_shift s F)) (dcomp s d)
+                 (ty_subst tau' B') (cenv_ren xi (cenv_shift s F')) (dcomp s d)).
+  { intros xi s; destruct (csem_kripke _ _ _ _ _ _ _ xi s HG Hs G G' E) as (Hs1 & G1 & G1' & E1).
+    destruct (HB _ _ _ _ _ Hs1 G1 G1' E1) as (R1 & D1).
+    exists R1; exact (teq_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) D1). }
+  assert (T0 : cteq (max lT lB) (ty_subst tau T) F d (ty_subst tau' T') F' d).
+  { destruct (HT _ _ _ _ _ Ha0 G G' E) as (R1 & D1).
+    exists R1; exact (teq_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1). }
+  assert (B0 : cteq (max lT lB) (ty_subst tau B) F d (ty_subst tau' B') F' d).
+  { destruct (HB _ _ _ _ _ Hs G G' E) as (R1 & D1).
+    exists R1; exact (teq_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) D1). }
+  assert (Sl : forall X X' F1 F1' d1, cereg F1 -> cereg F1' -> cteq (max lT lB) X F1 d1 X' F1' d1 ->
+                 tself (max lT lB) X F1 d1)
+    by (intros X X' F1 F1' d1 G1 G1' (R1 & D1); exact (tself_l _ _ _ _ _ _ _ _ G1 G1' D1)).
+  split.
+  - apply cteq_equiv_parts; [exact G | exact G' | exact T0 | exact KT | exact B0 | exact KB |].
+    destruct (proj1 Hf) as (_ & lE & HE).
+    destruct (HE _ _ _ _ _ Ha0 G G' E) as (RE & DE); rewrite !ty_subst_equiv in DE.
+    apply (tself_equiv_lower lE _ _ _ _ _ G); [exact (Sl _ _ _ _ _ G G' T0) | | exact (Sl _ _ _ _ _ G G' B0) |
+                                               | exact (tself_l _ _ _ _ _ _ _ _ G G' DE)].
+    + intros xi s; refine (Sl _ _ _ _ _ _ _ (KT xi s)); reg.
+    + intros xi s; refine (Sl _ _ _ _ _ _ _ (KB xi s)); reg.
+  - rewrite <- ty_subst_equiv; exact (proj2 Hf _ _ _ _ _ Ha0 G G' E).
+Qed.
+
 (** Glue types are equal at the larger of the levels of [T] and [B]. *)
 Theorem csem_ty_lvl_glue : csem_ty_lvl phi Gamma (max lT lB) (TGlue a T f B) (TGlue a' T' f' B').
 Proof.
@@ -99,6 +146,7 @@ Proof.
     + intros sigma; apply csem_glue_stage;
         [apply (sat_comp _ sigma _ Hs) | apply cereg_shift, G | apply cereg_shift, G' | apply Es].
     + exact (csem_glue_stage _ _ _ _ _ Hs G G' E).
+    + exact (csem_glue_equiv _ _ _ _ _ Hs G G' E).
 Qed.
 
 End Formation.

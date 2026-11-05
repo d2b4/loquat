@@ -60,7 +60,7 @@ Proof.
     pose proof P as (l0 & R0 & D0 & _).
     destruct (proj1 (cper_glue_off_iff _ _ _ _ _ _ _ _ _ _ G Ea D0) P) as (_ & _ & PB & PT).
     destruct HG as (R & DR).
-    inversion DR as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB0 RB RT RT2 ? _ _ _ HB0 _ HT _ _ I1 _ _ _ _
+    inversion DR as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB0 RB RT RT2 ? ? _ _ _ HB0 _ HT _ _ I1 _ _ _ _ _ _
                    | | | | | ]; subst; try congruence.
     assert (IB : forall x y, cper B E D x y <-> RB0 x y)
       by (intros x y; apply (cper_iff _ _ _ _ _ _ _ _ _ _ G G' HB0)).

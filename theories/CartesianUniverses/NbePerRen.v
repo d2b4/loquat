@@ -207,10 +207,10 @@ Proof.
     apply H13 in Hc; destruct Hc as (Cc & Cc' & Hb & Ht).
     match goal with HR : releq R2 _ |- _ => apply HR end.
     split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' | split]].
-    + apply (teq_cext _ _ _ _ _ _ _ H22 ltac:(reg) ltac:(reg) _ _ _ _ (IHD Gr Gr' xi _ _ _ _ H22 H14 _ _ Hb));
+    + apply (teq_cext _ _ _ _ _ _ _ H25 ltac:(reg) ltac:(reg) _ _ _ _ (IHD Gr Gr' xi _ _ _ _ H25 H17 _ _ Hb));
         [apply comp_eq_ren_unglue | apply comp_eq_ren_unglue | reg | reg].
     + intros sigma Hs.
-      exact (H5 sigma Hs ltac:(reg) ltac:(reg) xi _ _ _ _ (H24 sigma Hs) ltac:(reg) _ _ (Ht sigma Hs)).
+      exact (H5 sigma Hs ltac:(reg) ltac:(reg) xi _ _ _ _ (H27 sigma Hs) ltac:(reg) _ _ (Ht sigma Hs)).
   - (* Glue types on their cofibration *)
     inversion K; subst; try (unfold lhead in *; congruence).
     eapply IHD; eassumption.

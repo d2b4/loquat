@@ -44,8 +44,8 @@ Proof.
     | A B rho delta A' B' rho' delta' RA RB R DA IA DB IB HR
     | A B rho delta A' B' rho' delta' RA0 RB0 RA RB R DA0 IA0 DB0 IB0 DA IA DB IB _ HR
     | A a0 a1 rho delta A' a0' a1' rho' delta' RA RA0 RA1 R DA IA DA0 IA0 DA1 IA1 E0 E1 HR
-    | a T f B rho delta a' T' f' B' rho' delta' RB0 RB RT RT2 R Ha _ _ DB0 IB0 DB _ DT IT _ _ Hf
-        _ _ _ _ HR
+    | a T f B rho delta a' T' f' B' rho' delta' RB0 RB RT RT2 R RE Ha _ _ DB0 IB0 DB _ DT IT _ _ Hf
+        _ _ _ _ HR _ _ _
     | a T f B rho delta A' rho' delta' R Ha DT IT
     | A rho delta a' T' f' B' rho' delta' R _ _ DT IT
     | t rho delta A' rho' delta' Rn R Hc DA IA Dn _ Dne _

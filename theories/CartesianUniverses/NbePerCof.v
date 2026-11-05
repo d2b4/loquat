@@ -170,12 +170,14 @@ Proof.
     pose proof (fun sigma Hs => H6 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HT.
     pose proof (fun sigma s Hs => H8 sigma s Hs (cereg_shift s _ (cereg_shift sigma _ Gr))
                                     (cereg_shift s _ (cereg_shift sigma _ Gr'))) as HT2.
+    pose proof (fun sigma Hs => H16 sigma Hs (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')) as HE.
     assert (CT : forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
                  forall x x', RT sigma x x' -> creg x /\ creg x')
       by (intros sigma Hs x x' Hx; exact (teq_creg l U U_creg _ _ _ _ _ _ _ (H5 sigma Hs) _ _ Hx)).
     clear H4 H6 H8; split.
     + intros rho1 rho1' G1 G1' E1 E1'; pose proof (cenv_cof_sym _ _ E1) as E2.
-      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2); [exact H | exact H0 | exact H1 | | | | | | | | | |].
+      apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE);
+        [exact H | exact H0 | exact H1 | | | | | | | | | | | |].
       * apply MB0; assumption.
       * intros sigma; apply HB; cof.
       * intros sigma Hs; apply HT; cof.
@@ -215,6 +217,8 @@ Proof.
       * intros c c'; rewrite (H14 c c').
         split; intros (Cc & Cc' & Hb & Ht); (split; [exact Cc | split; [exact Cc' | split; [| exact Ht]]]);
           apply (XB0 _ _ _ _ Hb); cof.
+      * intros sigma Hs; apply HE; cof.
+      * intros sigma Hs; apply (proj2 (HE sigma Hs) _ _ _ _ (H17 sigma Hs)); cof.
     + apply (cresp_releq _ _ _ H14); intros c c' d d' (Cc & Cc' & Hb & Ht) Ec Ec' Rd Rd'.
       split; [exact Rd | split; [exact Rd' | split]].
       * apply (XB0 _ _ _ _ Hb); cof.

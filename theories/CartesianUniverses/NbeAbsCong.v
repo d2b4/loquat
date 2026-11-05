@@ -24,14 +24,15 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeElCof, CartesianUniverses.NbePerTrans,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerLift,
-    CartesianUniverses.NbePerLaws, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.NbePerLaws, CartesianUniverses.Equivalences,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeElCof.
-From Loquat.CartesianUniverses Require Import NbePerTrans NbePerLeft NbePerLift NbePerLaws.
+From Loquat.CartesianUniverses Require Import NbePerTrans NbePerLeft NbePerLift NbePerLaws Equivalences.
 Import ListNotations.
 
 (** * The move *)
@@ -193,9 +194,11 @@ Lemma amov_glue l a X1 g X2 T f B E rho delta : cereg E -> cereg rho ->
   ccof (ceval g E delta) (ceval f rho delta) ->
   (forall sigma, ccof (ceval g (cenv_shift sigma E) (dcomp sigma delta))
                    (ceval f (cenv_shift sigma rho) (dcomp sigma delta))) ->
+  (forall sigma, amov l (equiv X1 X2) (cenv_shift sigma E) (dcomp sigma delta)
+                   (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)) ->
   amov l (TGlue a X1 g X2) E delta (TGlue a T f B) rho delta.
 Proof.
-  intros GE Gr HX1 HX2 HX3 HX4 HX5 Cg Cgs.
+  intros GE Gr HX1 HX2 HX3 HX4 HX5 Cg Cgs HXE.
   enough (K : forall A r d Y rY dY R, teq l A r d Y rY dY R -> A = TGlue a T f B -> r = rho ->
             d = delta -> cereg rY -> teq l (TGlue a X1 g X2) E delta Y rY dY R)
     by (intros Y rY dY R GY D; exact (K _ _ _ _ _ _ _ D eq_refl eq_refl eq_refl GY)).
@@ -216,9 +219,9 @@ Proof.
     { intros sigma c Rc; apply ccof_unglue;
         [apply creg_eval; reg | apply creg_eval; reg | exact Rc | exact Rc | apply Cgs | apply ccof_refl]. }
     refine (teq_relabel l (TGlue a T f B) rho _ E delta _ _ _ R _ Gr GE GY _ _).
-    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2); assumption.
-    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2);
-        [exact H | exact H0 | exact H1 | | | | | | | | | | apply releq_refl].
+    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE); assumption.
+    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2 _ RE);
+        [exact H | exact H0 | exact H1 | | | | | | | | | | apply releq_refl | |].
       * apply HX2; [exact GY | exact D].
       * intros sigma; apply HX5; [reg | apply H2].
       * intros sigma Hd; apply HX3; [reg | apply H4, Hd].
@@ -247,6 +250,11 @@ Proof.
         refine (KB sigma _ _ _ _ (H12 sigma c c' Hd Rc Rc' Hcc Ht) (ccof_sym _ _ (Us sigma c Rc))
                   (ccof_refl _) _ _);
           apply creg_unglue; first [apply creg_eval; reg | assumption].
+      * intros sigma Hd; apply HXE; [reg | apply H14, Hd].
+      * intros sigma Hd.
+        refine (teq_ccofx l _ _ _ _ _ _ _ (H14 sigma Hd) (cereg_shift _ _ Gr) (cereg_shift _ _ GY) _ _ _ _
+                  (H16 sigma Hd) _ (ccof_refl _) _ _); [apply ccof_sym, Cgs | apply creg_eval; reg
+                                                         | apply creg_eval; reg].
   - (* on the cofibration *)
     injection HA as -> -> -> ->; subst.
     apply teq_glue_l; [exact H | apply HX1; [exact GY | exact D]].

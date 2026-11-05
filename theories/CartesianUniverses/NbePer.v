@@ -80,17 +80,25 @@
       projection: C3's gluing at Σ reads a neutral pair's family
       through its clause, and this conjunct stands in for it (the
       decision of 2026-11-01 on what [cagree] asks).
+    - At a Glue type, C3's clause relates the two equivalences only by
+      their functions; composition at a Glue type reads their
+      contractions too, so [teq_glue] also asks, at every later stage
+      where the cofibration holds, a derivation from [equiv T B] to
+      [equiv T' B'] (Equivalences.v) whose relation relates [f] and
+      [f'] (the decision of 2026-11-05 revising the content of
+      (n3d8g7c4b2)).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
     CartesianUniverses.StageLaws, CartesianUniverses.NbeKanClause,
-    CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.Equivalences, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export StageLaws Computations NbePerS1 NbeKanClause.
+From Loquat.CartesianUniverses Require Import Equivalences.
 Import ListNotations.
 
 (** * Normal forms at [bool] *)
@@ -305,7 +313,7 @@ Inductive teq_ (l : nat) (U : nat -> crel)
       RA1 (cpapp c d1) (ceval a1 rho delta) /\ RA1 (cpapp c' d1) (ceval a1 rho delta)) ->
     teq_ l U (TPath A a0 a1) rho delta (TPath A' a0' a1') rho' delta' R
 | teq_glue a T f B rho delta a' T' f' B' rho' delta' (RB0 : crel) (RB : stage -> crel)
-    (RT : stage -> crel) (RT2 : stage -> stage -> crel) R :
+    (RT : stage -> crel) (RT2 : stage -> stage -> crel) R (RE : stage -> crel) :
     decide [] (csubst delta a) = false -> decide [] (csubst delta' a') = false ->
     (forall sigma, decide [] (csubst (dcomp sigma delta) a)
                    = decide [] (csubst (dcomp sigma delta') a')) ->
@@ -364,6 +372,12 @@ Inductive teq_ (l : nat) (U : nat -> crel)
       RB0 (cunglue a rho delta (ceval f rho delta) c) (cunglue a rho delta (ceval f rho delta) c') /\
       forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
         RT sigma (comp_shift sigma c) (comp_shift sigma c')) ->
+    (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+       teq_ l U (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)
+         (equiv T' B') (cenv_shift sigma rho') (dcomp sigma delta') (RE sigma)) ->
+    (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+       RE sigma (ceval f (cenv_shift sigma rho) (dcomp sigma delta))
+         (ceval f' (cenv_shift sigma rho') (dcomp sigma delta'))) ->
     teq_ l U (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' R
 | teq_glue_l a T f B rho delta A' rho' delta' R :
     decide [] (csubst delta a) = true -> teq_ l U T rho delta A' rho' delta' R ->

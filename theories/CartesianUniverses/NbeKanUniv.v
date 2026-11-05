@@ -56,8 +56,8 @@ Proof.
   assert (H : cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta)
     by exact (conj Er (conj Er' (conj Ea (conj Hb (conj Ht (conj Htb (HK a t t' Ht))))))).
   split; [| split].
-  - pose proof (urel_com_u _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (proj1 (HC _ _ _ _ _ _ _ _ _ _ H))
-                  (proj2 (HC _ _ _ _ _ _ _ _ _ _ H))) as U.
+  - destruct (HC _ _ _ _ _ _ _ _ _ _ H) as (K & K' & HE).
+    pose proof (urel_com_u _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K K' HE) as U.
     apply (cper_univ_iff j rho (dscons (dsubst delta r') delta)) in U.
     refine (cper_ccof _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (creg_eval _ _ _ G') _ _ U);
       apply ccof_sym, ccof_unfold; first [exact G | exact G' | intros n e sigma; reflexivity].
