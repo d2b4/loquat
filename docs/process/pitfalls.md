@@ -480,6 +480,18 @@ repository also goes into its standards.
   elaboration fails on an unresolved `?Lam`. Injectivity of a generic
   former is `Prod_inj` of `TermFormerLaws`, where the rows used an
   injection pattern `[= e3 e4]`.
+- 2026-11-04, in `LibLogRel/ValidityIntroEta.v`. Where a row's
+  `(tApp f⟨ρ⟩ (tRel 0))[up_term_term σ]` computed to `tApp
+  f⟨ρ⟩[up_term_term σ] (tRel 0)`, the generic `(App f⟨ρ⟩ (Rel
+  0))[up_subst_fun σ]` does not, so the hypotheses `instValid` and
+  `escape` produce keep the substitution outside; state helper lemmas
+  with the term substituted whole and rewrite with `App_subst` and the
+  variable's law only where a reduction needs the application form.
+- 2026-11-04, in `LibLogRel/ValidityIntroEta.v`. After `eapply` of a
+  lemma with a let-bound binder (`(ρ := @wk1 _ _ _ Γ F)`), the new goal
+  holds `wk1 F` where the current lemma's own `ρ` is a local
+  definition, so `rewrite` with an equation stated at `ρ` finds no
+  subterm; `fold ρ` first.
 
 ## Exports and shadowing
 

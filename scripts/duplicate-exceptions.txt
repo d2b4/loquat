@@ -59,9 +59,6 @@ identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId/Ty
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 
-# D1 and D2, Validity/Introductions/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's LogicalRelation/Properties and Syntax/All.
-identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId/Validity/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
-
 # D1 and D2-W, top level (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId_WeakJ/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
 identical theories/MLTT/GenericTypingRenToWk.v theories/MLTTSigmaId_WeakJ/GenericTypingRenToWk.v  imports D1's Syntax/All
@@ -97,9 +94,6 @@ identical theories/MLTT/TypingProperties/DeclarativeBoundaries.v theories/MLTTSi
 identical theories/MLTT/TypingProperties/Normalisation.v theories/MLTTSigmaId_WeakJ/TypingProperties/Normalisation.v  imports D1's DeclarativeInstances, DeclarativeTyping, LogicalRelation and more
 identical theories/MLTT/TypingProperties/NormalisationDefinition.v theories/MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v  imports D1's Syntax/All
 identical theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId_WeakJ/TypingProperties/Stability.v  imports D1's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
-
-# D1 and D2-W, Validity/Introductions/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's LogicalRelation/Properties and Syntax/All.
-identical theories/MLTT/Validity/Introductions/SimpleArr.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SimpleArr.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
 
 # D1 and D3, top level (3): D1's terms lack D3's Σ, identity types, El and codes; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTUniverses/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
