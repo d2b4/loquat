@@ -48,12 +48,7 @@ fragment, which has no Kan composition and no Glue types.
             substitution of dimensions; split when reached;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports. Split (decision of 2026-11-05 on the split
-      of (n3d8h)), the Kan clauses first:
-      - (n3d8h3) the clause at each code former (`csem_kan`), from the
-        predicate at its decoding's lines. The formers without parts
-        (`bool`, the circle, the universes) present (NbeKanCon.v's
-        `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
-        - (n3d8h3e) at Glue codes;
+      of (n3d8h)):
       - (n3d8h4) deep validity and the motives, after C3's
         `NbeValidDeep.v` and `NbeFundMotive.v`;
       - (n3d8h5) the congruence of the Kan predicate along lines at the

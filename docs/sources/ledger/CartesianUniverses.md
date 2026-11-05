@@ -339,3 +339,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSbLevels.v` | written | C4's `NbeSimLevels.v`, with the readback clauses of `eval_sub` and `eval_sup` |
 | `CartesianUniverses/NbeKanSb.v` | written | C4's `NbeKanSim.v`, with one fuel for all slots of an environment |
 | `CartesianUniverses/NbeKanCodeLift.v` | written | C4's `NbeKanCodePi.v` and `NbeElPrem.v`; a lifted composition compared with the right side through the plain one |
+| `CartesianUniverses/NbeKanCodeGlue.v` | written | C4's `NbeKanCodePi.v` and `NbeSemCodesGlue.v`; C3 has no universes |
