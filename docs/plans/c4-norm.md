@@ -1181,7 +1181,8 @@ fragment, which has no Kan composition and no Glue types.
               by slot and `ckan_at_denv` applies;
             - (n3d8h1d1b3) the predicate along the abstraction at every
               closure related by `clsame` to one where it holds, by
-              induction on `clsame`;
+              induction on `clsame` (`NbeKanSame.v`), landed,
+              concluding (n3d8h1d1b);
           - (n3d8h1d2) `ukan_stages (teq j)` itself: at each stage,
             from the clause of the computation agreed with at its
             identity stage;
