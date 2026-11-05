@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where `LibLogRel` states the substitution of the
+  eliminators of ℕ and of the empty type, which
+  `LibLogRel/ValidityIntroEmpty.v` (moved from D2's and D2-W's
+  `Validity/Introductions/Empty.v`) needs and the rows got by
+  computation. Options: (a) two fields added to `BaseFormerLaws`, whose
+  class would then take the eliminators and the variables as
+  parameters, changing the `Context` line of every library file that
+  names it; (b) a new class `ElimLaws` in `LibLogRel/Syntax/ElimLaws.v`,
+  instantiated in the rows' `AutoSubst/Extra.v`; (c) the laws as
+  hypotheses of the library's section. Chosen: (b), since it leaves the
+  files that already take `BaseFormerLaws` unchanged and, like
+  `SigIdLaws`, groups the laws of formers with binders. Reversing costs
+  merging two fields into `BaseFormerLaws` and one `Context` line per
+  file taking `ElimLaws`; it stops being cheap once many library files
+  take both classes. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how `LibLogRel/ValidityInduction.v`, moved from D2's and
   D2-W's `Validity/Induction.v`, gets the uniqueness of identity proofs
   on contexts that `invValidityEmpty` and `invValiditySnoc` use, which
