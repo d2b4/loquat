@@ -370,3 +370,11 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeS1indSides.v` | written | C3's `NbeS1indSides.v`, both sides of the case, moving along the motives by `cper_teq` at each level |
 | `CartesianUniverses/NbeS1indVarRule.v` | written | C3's `NbeS1indVarRule.v`, `s1var_rule`, the motive's level from `s1v_lvl` |
 | `CartesianUniverses/NbeSemS1indCong.v` | written | C3's `NbeSemS1indCong.v`, unchanged but for its imports |
+| `CartesianUniverses/NbeS1indTermSyntax.v` | written | C3's `NbeS1indTermSyntax.v`, the right side of `E_s1ind_com` read past the four entries, `s1ind_com` from `KanEquations.v` |
+| `CartesianUniverses/NbeS1indTermLine.v` | written | C3's `NbeS1indTermLine.v`, the line against a filler of terms, equal at the motive's level |
+| `CartesianUniverses/NbeS1indTermInst.v` | written | C3's `NbeS1indTermInst.v`, the instances of `s1var` against the `s1ind`s of terms, by `cper_csim` and `csem_shift` |
+| `CartesianUniverses/NbeS1indTermCom.v` | written | C3's `NbeS1indTermCom.v`, `s1t_com_at`, the bases moved between stages by `cper_s1_iff` |
+| `CartesianUniverses/NbeS1indTermStuck.v` | written | C3's `NbeS1indTermStuck.v`, `s1t_stuck`, clauses moved by `s1per_move` |
+| `CartesianUniverses/NbeSemFill.v` | written | C3's `NbeSemFill.v`, the filler in the model, with `cuhyps_kan_all` |
+| `CartesianUniverses/NbeSemS1indRhs.v` | written | C3's `NbeSemS1indRhs.v`, the right side of the rule typed, along a trivial direction and on the cofibration |
+| `CartesianUniverses/NbeSemS1indComRule.v` | written | C3's `NbeSemS1indComRule.v`, `csem_s1ind_com_rule` and `cv_s1ind_com_rule`, by `cper_s1ind_hcom` |

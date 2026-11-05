@@ -1055,6 +1055,13 @@ repository also goes into its standards.
   `apply vrel_tube, eval_reg, Rr1` fails to unify a hypothesis from
   destructing `rrel` at `RCode`: use `apply vrel_tube, eval_reg; exact
   Rr1`.
+- 2026-11-05, in C4's `NbeS1indTermCom.v`. C3's relation at the circle
+  ignores its stage, so C3's terms pass between `cper TS1 _ dvar` and
+  `cper TS1 _ (dscons _ dvar)` by conversion; C4's does not reduce, and
+  they pass through `cper_s1_iff` both ways. `cper_csim` rewrites the
+  relation's sides from the right of `csim`, `cper_csim_r` from the left:
+  a term read past the four entries of `cs1envp` is on the left of
+  `csim_eval`, so a C3 proof's `cper_r_sim` may become either.
 - 2026-11-05, in C4's `NbeS1indSides.v`. C3's `comp_eq_csim` and
   `req_rsim` have no C4 counterpart: C4's clauses move along `comp_eq`
   by `s1per_ext`, `chcom_ext` and `s1parts_ext`. A lemma stated in a

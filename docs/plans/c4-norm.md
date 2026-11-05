@@ -28,27 +28,6 @@ fragment, which has no Kan composition and no Glue types.
   - (n3d8) the semantic judgments and their rules, composition and the
     Kan predicate, and the fundamental lemma. Split (decision of
     2026-11-01 on the split of (n3d8)):
-    - (n3d8d) the rules of formation, `bool`, the circle, Π, Σ, paths,
-      `if` and splits, after C3's (d3e1) and (d3e2), a family related
-      at its judgment's level at every argument. Split (decision of
-      2026-11-01 on the split of (n3d8d)):
-      - (n3d8d4) the rules of the circle and its eliminator, after
-        C3's `NbeSemS1.v` and its `NbeSemS1ind` files. Split (decision
-        of 2026-11-01 on the split of (n3d8d4)):
-        - (n3d8d4b) the rules of `s1ind`, after C3's `NbeSemS1ind`
-          files and the readings of `s1ind` they rest on, after
-          (n3d8d5) by the decision of 2026-11-01 on their order.
-          Split (decision of 2026-11-01 on the split of (n3d8d4b)):
-          - (n3d8d4b4) the congruence of `s1ind` and the rule
-            `E_s1ind_com`, after C3's `NbeSemS1indNf.v`,
-            `NbeSemS1indCong.v`, `NbeSemS1indRhs.v`,
-            `NbeSemS1indComRule.v` and the `NbeS1ind` files they rest
-            on, with the reading at a stuck composition, after
-            (n3d8g), since C3's take motives Kan at every
-            substitution of dimensions. Split:
-            - (n3d8d4b4e) the rule, after C3's `NbeS1indTerm*.v`,
-              `NbeSemFill.v`, `NbeSemS1indRhs.v` and
-              `NbeSemS1indComRule.v`;
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)):
@@ -58,9 +37,8 @@ fragment, which has no Kan composition and no Glue types.
         `NbeKanLineCong.v` has it at the formers C4 shares with C3; at
         the universes and the decodings it takes the clause at the
         decodings and comes with (n3d8h7);
-      - (n3d8h6) the rules left, `E_com_glue`, `E_s1ind_com` and
-        `E_com_U`, after C3's `NbeSemComGlue.v` and
-        `NbeSemS1indComRule.v`;
+      - (n3d8h6) the rules left, `E_com_glue` and `E_com_U`, after
+        C3's `NbeSemComGlue.v`;
       - (n3d8h7) the fundamental lemma, after C3's `NbeFundTyEq.v`,
         `NbeFundGlue.v`, `NbeFundS1.v` and `NbeFundamental.v`, with the
         universes' rules.
