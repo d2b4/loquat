@@ -63,11 +63,9 @@ fragment, which has no Kan composition and no Glue types.
             `coe_fun` as `NbeKanUFun.v` relates it, and
             `coe_is_equiv` at its type, given the bundle's Kan
             predicate at the tube's decodings. Split, in this order:
-            - (n3d8h2c2b) types `is_equiv T B f` equal from their parts,
-              `f` related at the function type, as
-              `cteq_equiv_parts` for `equiv`;
             - (n3d8h2c2c) the Kan predicate at the line of `is_equiv`
-              types that `coe_is_equiv` coerces along, by
+              types that `coe_is_equiv` coerces along, equal at each
+              point by `NbeIsEquivEq.v`'s `cteq_is_equiv`, by
               `ckan_at_pi`, `ckan_at_sigma`, `ckan_at_path`,
               `ckan_at_hfiber` and `ckan_at_el`;
             - (n3d8h2c2d) `coe_is_equiv` related from the identity
