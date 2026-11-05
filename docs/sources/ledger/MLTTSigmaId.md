@@ -34,7 +34,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [3] |
 | `MLTTSigmaId/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl`; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors [4] |
-| `MLTTSigmaId/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism; `red_whne`, `cored` and `whne_nored`, which nothing used, deleted on 2026-11-04 |
+| `MLTTSigmaId/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`, reduction and determinism; `red_whne`, `cored` and `whne_nored`, which nothing used, deleted on 2026-11-04; its tactic `inv_whne`, which shadowed `Syntax/NormalForms.v`'s, deleted on 2026-11-05, its one step inlined in `whnf_nored` |
 | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTSigmaId/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [5] |

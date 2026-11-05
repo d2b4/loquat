@@ -208,7 +208,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 3. `MLTTTarget/Notations.v`: the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class`
 4. `MLTTTarget/Syntax/NormalForms.v`: the normal forms of unit, booleans and sums, `isBool` and `isSum` written here
 5. `MLTTTarget/Syntax/NormalFormsCanonical.v`: the canonical forms and destructors of booleans and sums written here
-6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here; `cored`, which nothing used, deleted on 2026-11-04
+6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here; `cored`, which nothing used, deleted on 2026-11-04; its tactic `inv_whne`, which shadowed `Syntax/NormalForms.v`'s, deleted on 2026-11-05
 7. `MLTTTarget/DeclarativeTyping.v`: the rules of unit (with η), booleans, sums and their codes written here
 8. `MLTTTarget/DeclarativeInstances.v`: the neutral conversion of the eliminators of booleans and sums written here
 9. `MLTTTarget/DeclarativeInduction.v`: the generation data of the new formers and `sum_ty_inv` written here

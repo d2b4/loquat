@@ -123,9 +123,6 @@ Inductive RedClosureAlg : term -> term -> Type :=
 
 (** *** Weak-head normal forms do not reduce *)
 
-Ltac inv_whne :=
-  match goal with [ H : whne _ |- _ ] => inversion H end.
-
 Lemma whne_nored n u :
   whne n -> [n ⤳ u] -> False.
 Proof.

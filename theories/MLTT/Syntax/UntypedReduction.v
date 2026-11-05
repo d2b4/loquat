@@ -75,9 +75,6 @@ Inductive RedClosureAlg : term -> term -> Type :=
 
 (** *** Weak-head normal forms do not reduce *)
 
-Ltac inv_whne :=
-  match goal with [ H : whne _ |- _ ] => inversion H end.
-
 Lemma whne_nored n u :
   whne n -> [n ⤳ u] -> False.
 Proof.
@@ -92,9 +89,8 @@ Lemma whnf_nored n u :
   whnf n -> [n ⤳ u] -> False.
 Proof.
   intros nf red.
-  induction red in nf |- *.
-  2,3,6: inversion nf; subst; inv_whne; subst; apply IHred; now constructor.
-  all: inversion nf; subst; inv_whne; subst; try now inv_whne.
+  destruct nf ; [..|now eapply whne_nored].
+  all: inversion red.
 Qed.
 
 (** *** Determinism of reduction *)
