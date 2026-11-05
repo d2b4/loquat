@@ -1,14 +1,15 @@
 (** Pointwise equality and regularity of C4's computations: [comp_eq],
     the pointwise equality [req] of ReadingLaws.v at each fuel and
     stage, for computations and their environments, and regularity
-    ([creg] of NbePer.v) of environments; both preserved by shifting by
+    ([creg] of NbeKanClause.v) of environments, [cereg]; both preserved by shifting by
     a stage, renaming, application, the projections, path application,
     ungluing and evaluation; shifting twice is shifting by the
     composite, for a regular computation; and the environments of the
     neutral readings ([cne_env] of NbePer.v) and of the codes
     ([ccode_env]) of a computation are regular when the computation is,
     and respect [comp_eq]. Part (n3d5a) of C4's Norm
-    (docs/plans/c4-norm.md), the first of its extensionality.
+    (docs/plans/c4-norm.md), the first of its extensionality. [comp_eq]
+    and [cereg] are defined in NbeKanClause.v, before the relations.
 
     Source: Written here, following C3's NbeRegular.v (CartesianCircle),
     and through it C2's and C1c's. Departures: C4's projections are by
@@ -29,7 +30,6 @@ From Loquat.CartesianUniverses Require Export NbePer.
 
 (** * Pointwise equality *)
 
-Definition comp_eq (c d : comp) : Prop := forall m sigma, req (c m sigma) (d m sigma).
 Definition ceenv (rho rho' : cenv) : Prop := forall k, comp_eq (rho k) (rho' k).
 
 Lemma comp_eq_refl c : comp_eq c c.
@@ -103,8 +103,6 @@ Lemma comp_eq_eval t rho rho' delta delta' :
 Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
 
 (** * Regularity *)
-
-Definition cereg (rho : cenv) : Prop := forall k, creg (rho k).
 
 Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
 Proof.

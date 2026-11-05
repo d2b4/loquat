@@ -553,6 +553,13 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-11-05, the rocq-search skill in C4. It loads every module
+  with `Require`, not `Import`, so a `Search` pattern naming a short
+  name (`Search comp_eq (comp_shift _ _)`) fails with "The reference
+  comp_eq was not found"; `Locate` and `About` on qualified names
+  work. To search by a pattern, open a preamble state with the MCP
+  server's `rocq_start` (the system's imports) and run `rocq_query`
+  from it, or qualify every name in the pattern.
 - 2026-11-04, `make verify` after deleting lemmas from five rows. Its
   dune build exited 1 with only warnings printed, no error, while the
   map was being edited; `dune build` and `make verify` run again at

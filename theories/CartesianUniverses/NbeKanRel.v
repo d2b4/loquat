@@ -8,7 +8,8 @@
     2026-11-05 on how part (n3d8g7c5b) reaches the predicate at the
     decodings of codes makes it a clause of that relation. At the
     derivations of a level, [ckan_rel] is [ckan_at] at that level
-    ([ckan_rel_iff]), by NbeCtx.v's [cper_iff].
+    ([ckan_rel_iff]), by NbeCtx.v's [cper_iff]. The definitions are in
+    NbeKanClause.v, before the relation, which states the clause.
 
     Source: Written here, for C4's relations; C3's universe-free model
     has no counterpart.
@@ -23,38 +24,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeKan.
 From Loquat.CartesianUniverses Require Import NbeLineInstance.
 Import ListNotations.
-
-(** * The predicate *)
-
-(** [eper E A ρ δ c c']: [c] and [c'] are related by the relation of a
-    derivation of [E] from the closure [A ρ δ] to itself. *)
-Definition eper (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
-  (A : ty) (rho : cenv) (delta : stage) (c c' : comp) : Prop :=
-  exists R, E A rho delta A rho delta R /\ R c c'.
-
-(** [ckan_rel E A A' ρ ρ' δ]: [ckan_at], with the lines' equality and
-    the relations at their closures read from [E]. *)
-Definition ckan_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
-  (A A' : ty) (rho rho' : cenv) (delta : stage) : Prop :=
-  forall r r1 r' r1' a a' t t' b b',
-  dsubst delta r = dsubst delta r1 -> dsubst delta r' = dsubst delta r1' ->
-  (forall sigma, Semantics.sat (dcomp sigma delta) a <-> Semantics.sat (dcomp sigma delta) a') ->
-  (forall sigma x, exists R, E A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-     A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta)) R) ->
-  eper E A rho (dscons (dsubst delta r) delta) (ceval b rho delta) (ceval b' rho' delta) ->
-  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     eper E A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)) ->
-  (forall sigma, Semantics.sat (dcomp sigma delta) a ->
-     eper E A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
-       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
-       (comp_shift sigma (ceval b rho delta))) ->
-  eper E A rho (dscons (dsubst delta r') delta)
-    (ceval (com A r r' a t b) rho delta) (ceval (com A' r1 r1' a' t' b') rho' delta) /\
-  (Semantics.sat delta a -> eper E A rho (dscons (dsubst delta r') delta)
-     (ceval (com A r r' a t b) rho delta) (ceval t' rho' (dscons (dsubst delta r') delta))) /\
-  (dsubst delta r = dsubst delta r' -> eper E A rho (dscons (dsubst delta r') delta)
-     (ceval (com A r r' a t b) rho delta) (ceval b' rho' delta)).
 
 (** * At the derivations of a level *)
 

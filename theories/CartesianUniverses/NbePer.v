@@ -78,13 +78,14 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
-    CartesianUniverses.StageLaws, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.StageLaws, CartesianUniverses.NbeKanClause,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export StageLaws Computations NbePerS1.
+From Loquat.CartesianUniverses Require Export StageLaws Computations NbePerS1 NbeKanClause.
 Import ListNotations.
 
 (** * Normal forms at [bool] *)
@@ -107,10 +108,6 @@ Lemma cnf_unique c sigma t t' : cnf c sigma t -> cnf c sigma t' -> t = t'.
 Proof. apply evnf_unique. Qed.
 
 (** * Computations and their readings *)
-
-(** A computation is regular when it is monotone in the fuel and at
-    each fuel reads pointwise equal stages alike (StageLaws.v). *)
-Definition creg (c : comp) : Prop := cmono c /\ forall m, vrel (c m) (c m).
 
 (** A computation is stable at [bool] when it reads [true] or [false]
     at a stage only if it reads it at every later stage. *)
@@ -172,8 +169,6 @@ Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
 Definition nterm (e : tm) : Prop := ~ (e = ttrue \/ e = tfalse) /\ ~ s1canon e.
 
 (** * Relations on computations *)
-
-Definition crel : Type := comp -> comp -> Prop.
 
 (** Relations with the same pairs. *)
 Definition releq (R R' : crel) : Prop := forall c c', R c c' <-> R' c c'.

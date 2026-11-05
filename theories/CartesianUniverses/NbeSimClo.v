@@ -6,6 +6,7 @@
     types are similar, and similar Glue closures have cofibrations that
     hold at the same later stages, and similar [unglue]s. NbeSimNe.v
     has the codes and neutral readings of similar computations.
+    [csim] is defined in NbeKanClause.v, before the relations.
 
     Source: Written here, following C3's NbeSimClo.v (CartesianCircle),
     whose header explains why the witnesses are chosen fuel by fuel.
@@ -32,7 +33,6 @@ Import ListNotations.
 
 (** * Similarity of computations and of closures *)
 
-Definition csim (c d : comp) : Prop := forall m, vsim (c m) (d m).
 
 (** [cclo_sim A ρ δ A' ρ' δ']: at each fuel, [A] is [A'] renamed by
     some [ξ] and substituted by some [τ], [ρ] read through [ξ] is

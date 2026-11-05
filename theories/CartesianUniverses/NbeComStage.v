@@ -7,7 +7,8 @@
     of its cofibration do, and a boolean only when they all read it.
 
     Source: Written here, following C3's NbeComStage.v
-    (CartesianCircle), unchanged but for its imports, since C4's
+    (CartesianCircle), unchanged but for its imports and [ctube], which
+    is defined in NbeKanClause.v, before the relations, since C4's
     evaluation at [bool] is C3's (Evaluation.v), and with C3's laws
     [evnf_sandwich], [evnf_succ] and [evnf_ext] of C3's NbePer.v, which
     C4's NbePer.v does not state. C3's file follows C2's and C1c's
@@ -68,11 +69,6 @@ Proof.
   intros i; rewrite (dcomp_dup_r_seq k _ i); destruct i; [reflexivity |]; cbn [dscons].
   symmetry; apply (dcomp_assoc_seq _ _ _ _ (seq_refl _)).
 Qed.
-
-(** The tube at the stage [σ] and the direction [x], as the premise of
-    [T_com] reads it. *)
-Definition ctube (t : tm) (rho : cenv) (delta sigma : stage) (x : dim) : comp :=
-  ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta)).
 
 Lemma ctube_seq t rho delta sigma sigma' x m : cereg rho -> seq sigma sigma' ->
   vrel (ctube t rho delta sigma x m) (ctube t rho delta sigma' x m).

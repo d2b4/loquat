@@ -16,6 +16,8 @@
     similarity. Where every computation related at [TU j] has the
     clause, the decodings of the tubes related at [TU j] are Kan
     ([cuniv_all_ukan]), as NbeKanLineUniv.v's [ckan_line_univ] asks.
+    [csame] and [ukan] are defined in NbeKanClause.v, before the
+    relation, which states the clause.
 
     Source: Written here, for C4's relations; C3's universe-free model
     has no counterpart.
@@ -38,14 +40,6 @@ Import ListNotations.
 
 (** * Computations with the same meaning *)
 
-(** [csame c d]: [c] and [d] are related by the equivalence generated
-    by equal computations and similarity. *)
-Inductive csame : comp -> comp -> Prop :=
-| csame_eq c d : comp_eq c d -> csame c d
-| csame_sim c d : csim c d -> csame c d
-| csame_sym c d : csame c d -> csame d c
-| csame_trans c d e : csame c d -> csame d e -> csame c e.
-
 Lemma csame_kripke xi s c d : csame c d -> csame (cren xi (comp_shift s c)) (cren xi (comp_shift s d)).
 Proof.
   induction 1.
@@ -56,14 +50,6 @@ Proof.
 Qed.
 
 (** * The clause *)
-
-(** [ukan E c]: every line [TEl t] under [ρ] at [δ] whose generic
-    point has the meaning of [c] renamed by [ξ] at the stage [s] is Kan
-    against every right side, over the derivations [E]. *)
-Definition ukan (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
-  forall xi s t rho delta, cereg rho ->
-  csame (ceval t (cenv_shift dshift rho) (dup delta)) (cren xi (comp_shift s c)) ->
-  forall A' rho', cereg rho' -> ckan_rel E (TEl t) A' rho rho' delta.
 
 Lemma ukan_cext E c d : comp_eq c d -> ukan E c -> ukan E d.
 Proof.
