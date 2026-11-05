@@ -822,11 +822,13 @@ fragment, which has no Kan composition and no Glue types.
             right off the cofibration as hypotheses (decision of
             2026-11-01 on (n3d8g7c3));
           - (n3d8g7c4) the universes ((n3d8g6e)), with the predicate
-            at the lines of the level below as a hypothesis; blocked:
-            the predicate fails its clause at the tube, since a Glue
-            code on its cofibration reads back apart from its part's
-            code, which `E_com_U` and `E_com_tube` equate (open entry
-            of 2026-11-01 in `decisions.md`);
+            at the lines of the level below as a hypothesis; it waits
+            on the rule `E_cglue_face`: the predicate fails its clause
+            at the tube while a Glue code on its cofibration reads back
+            apart from its part's code, which `E_com_U` and
+            `E_com_tube` equate (entry of 2026-11-01 in
+            `decisions.md`); the owner chose the rule on 2026-11-04,
+            and the plan is to be re-split to add it first;
           - (n3d8g7c5) the predicate at every valid line, after C3's
             `NbeKanLineAll.v`, by induction on the level and the size
             of the line, with the decodings, giving
@@ -918,4 +920,5 @@ the parts after (n3d1) do not restate C3's files one by one.
   `git log -- docs/plans/c3-plainness.md` finds that plan), so (n4)
   is stated for all terms, and C4's readback and model take (a′) as C2's parts (l1) to
   (l4b) do, codes of Glue types under `TEl` included; it is re-split
-  when C4 is unblocked (decisions.md, 2026-11-01).
+  once the rule `E_cglue_face` is added (owner decision of 2026-11-04
+  in decisions.md).

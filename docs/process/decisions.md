@@ -17,6 +17,16 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-04: owner decision, relayed by another session working for
+  the owner, on the open entry of 2026-11-01 below, C4's Glue codes on
+  their cofibration: option (a), a rule `E_cglue_face` equating a Glue
+  code whose cofibration holds with its part, `cglue c t f b ≡ t : TU
+  l` where `c` holds, as the paper has, with `readback_code` reading
+  such a code as its part's and `nf_cglue_face` removed. The owner
+  approved the entry's recommendation and said nothing further. C4's
+  Norm, Dec and Cons, and so C5, are no longer blocked on it; the rule
+  and the changes it brings to C4's syntactic and semantic files come
+  first, in the plan [c4-norm.md](../plans/c4-norm.md).
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where `LibLogRel` states the substitution of the

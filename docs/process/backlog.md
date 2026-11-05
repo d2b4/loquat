@@ -135,12 +135,6 @@ the work it names lands or its question is answered. Not here:
 - 2026-10-22: C4's Norm, parts (n3d8d4b4) and (n3d8g) to (n4)
   left: plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
-- 2026-11-01: C4's Norm, Dec and Cons, and so C5, are blocked on the
-  owner's choice for Glue codes on their cofibration, which `E_com_U`
-  and `E_com_tube` equate with their part's code where the readback
-  reads them apart (open entry of that date in
-  [decisions.md](decisions.md); recommendation: a rule
-  `E_cglue_face`).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)

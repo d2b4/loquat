@@ -514,8 +514,9 @@ batch adapts code.
   `E_path_beta` takes the typing of the body, and its lifts' equations
   the premises of the codes' typing rules, so that presupposition needs
   no injectivity (decided 2026-10-22; why in `Typing.v`'s header). Norm
-  goes by NbE (decisions.md, 2026-10-22); it, Dec and Cons wait on the
-  owner's choice on Glue codes (decisions.md, 2026-11-01).
+  goes by NbE (decisions.md, 2026-10-22); for it, Dec and Cons, a Glue
+  code whose cofibration holds equals its part, by a rule
+  `E_cglue_face` (owner decision of 2026-11-04 in decisions.md).
 - C4-SNe is the variant of the experiment "Injectivity under a cubical
   universe" below (ledger file `CartesianUniverses_SNe.md`): C4's
   syntax, with C1b-SNe's judgments and one universe `TU 0` of codes of
