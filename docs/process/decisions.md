@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the route of C4's Norm part (n3d8h2c1a)
+  ([c4-norm.md](../plans/c4-norm.md)), `teq_abs`'s move at the `equiv`
+  types of two Glue types. Found when building it: the planned route,
+  `cabs` moved along renamings and shifts of dimensions of both types,
+  is false. An abstraction's slot computes to the closure the original
+  part computes to, say `RLam u ρ δ`, while the renamed original
+  computes to `RLam (ren (up S) u) (a :: ρ) δ`; `ccof` compares
+  closure bodies syntactically, so the two are not cofinal, and
+  `cabs (ty_ren S X) (ty_ren S B)` fails where `cabs X B` holds.
+  Similarity relates them (`csim_ren_cons`, `cclo_sim_ren_r`), and
+  `teq` is closed under it (NbeSimLevels.v's `teq_sim_lvl`), but only
+  for whole derivations, which an induction on one derivation does not
+  reach. Options: (a) leaves of `cabs` related up to similarity, with
+  a move of `teq` at decodings along `csim` of codes, which no lemma
+  gives; (b) the move as a relation on left closures, `amov X E B ρ`
+  (every derivation at `B` under `ρ` moves to `X` under `E`), proved
+  one former at a time and composed along the type, so that at the
+  `equiv` types the parts are moved by `teq_sim_lvl` for every
+  derivation; (c) the clause at the equivalences stated without their
+  type, as relations built from those of `T` and `B`, which C3's Kan
+  proofs at Glue types, read at `equiv T B`, would not follow. Chosen
+  (b): it reuses `teq_abs`'s cases unchanged and needs no new lemma
+  about evaluation. Split: (h2c1a1) `amov` one former at a time, with
+  `teq_abs` by induction on the type through it; (h2c1a2) `amov` along
+  similarity and cofinal environments, and at `equiv` types. Reversing
+  costs NbeAbsCong.v and `teq_abs`'s proof, and stops being cheap
+  once (n3d8h2c1b)'s `teq_abs` builds on (h2c1a2). Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8h2c1), `teq_glue`'s
   clause at the equivalences ([c4-norm.md](../plans/c4-norm.md)).
   Found by building it (the change was reverted): with the clause in

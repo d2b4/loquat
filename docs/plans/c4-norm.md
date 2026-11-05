@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), (n3d8h1c2b3), concluding (n3d8h1c2b) and (n3d8h1c2), (n3d8h1c3), concluding (n3d8h1c), (n3d8h1d) and (n3d8h1), (n3d8h2a), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), (n3d8h1c2b3), concluding (n3d8h1c2b) and (n3d8h1c2), (n3d8h1c3), concluding (n3d8h1c), (n3d8h1d) and (n3d8h1), (n3d8h2a), (n3d8h2c1a1), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1281,13 +1281,31 @@ fragment, which has no Kan composition and no Glue types.
             from the syntax give it, and the others take it as a
             hypothesis; split (decision of 2026-11-05 on the split of
             (n3d8h2c1)):
-            - (n3d8h2c1a) NbeAbsMove.v's `cabs` moved along renamings
-              and dimension shifts of both types, and so holding at the
-              `equiv` types of two Glue types it relates, at every
-              later stage;
+            - (n3d8h2c1a) `teq_abs`'s move at the `equiv` types of
+              two Glue types `cabs` relates, at every later stage.
+              Found when building it (2026-11-05): `cabs` does not hold
+              there, since a renaming of the original type renames the
+              bodies of the closures its parts compute to, while the
+              abstraction's slots read the original closures, which
+              `ccof` tells apart; the renamings and the shifts of
+              dimensions in `equiv` are taken instead by similarity,
+              which `teq` carries (NbeSimLevels.v), so the move is
+              stated for every derivation at the parts (decision of
+              2026-11-05 revising (n3d8h2c1a)). Split:
+              - (n3d8h2c1a1) the move as a relation (`amov`), one
+                former at a time, and `teq_abs` by induction on the
+                type through it (NbeAbsCong.v), landed;
+              - (n3d8h2c1a2) `amov` along similar closures and cofinal
+                environments, and at `equiv X1 X2` against `equiv T B`
+                given it at `X1`, `T` and at `X2`, `B` under every
+                renaming and shift, the renamings and the shifts of
+                dimensions in `equiv` taken by similarity;
             - (n3d8h2c1b) the clause, its relation an argument of the
               constructor and its two premises appended last; the laws
-              with it, `teq_abs` by (h2c1a), and `cglue_stage_at`
+              with it, `teq_abs` by (h2c1a2), `cabs`'s Glue clause
+              asking its parts under every renaming and shift as its Π
+              clause does (`NbeAbsSlots.v` gives them by
+              `slots_cof_kripke`), and `cglue_stage_at`
               (NbeGlueStages.v) with the clause, given by
               NbeSemGlueTy.v from the typing and taken by
               NbeKanUCong.v's `cuhyps_stage` as a hypothesis carried as

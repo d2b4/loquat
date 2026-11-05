@@ -10,24 +10,20 @@
     this theorem.
 
     Source: Written here, following C4's [teq_cof] (NbePerCof.v), by
-    induction on [teq_]: at decodings by [teq_el_cof] (NbeElCof.v); at
-    Σ, path and Glue types, whose relations read the left side's
+    induction on the type, each former moved when its parts are
+    (NbeAbsCong.v): at decodings by [teq_el_cof] (NbeElCof.v); at Σ,
+    path and Glue types, whose relations read the left side's
     reflections, endpoints and [unglue]s, by the clause rebuilt at the
-    moved closure, whose relation is the original's by [teq_irrel_l]
-    (NbePerTrans.v), the right side being the same. C3
-    (CartesianCircle) has no universes.
+    moved closure. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElCof, CartesianUniverses.NbePerTrans,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerLift,
-    CartesianUniverses.NbePerLaws, CartesianInterval.Decision, Stdlib.
+    Dependencies: CartesianUniverses.NbeAbsCong, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export NbeElCof.
-From Loquat.CartesianUniverses Require Import NbePerTrans NbePerLeft NbePerLift NbePerLaws.
+From Loquat.CartesianUniverses Require Export NbeAbsCong.
 Import ListNotations.
 
 (** * The relation *)
@@ -72,143 +68,48 @@ Fixpoint cabs (X B : ty) (E rho : cenv) (delta : stage) {struct B} : Prop :=
   | _, _ => False
   end.
 
-(** A closure related to one at its head is at its head. *)
-Lemma lhead_cabs X B E rho delta : cabs X B E rho delta -> lhead B rho delta -> lhead X E delta.
-Proof.
-  destruct X, B; cbn [cabs lhead]; try tauto.
-  - intros (-> & _); tauto.
-  - intros [Ft _] H A1 d1 Hc; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _); exact (H _ _ Hc2).
-Qed.
-
 (** * The move *)
+
+(** A closure related to one moves its derivations there, along the
+    type, former by former (NbeAbsCong.v). *)
+Theorem cabs_amov l B : forall X E rho delta, cereg E -> cereg rho -> cabs X B E rho delta ->
+  amov l X E delta B rho delta.
+Proof.
+  induction B as [| B1 IH1 B2 IH2 | B1 IH1 B2 IH2 | B1 IH1 b0 b1 | a T IHT f B IHB | | j | t];
+    intros X E rho delta GE Gr HX.
+  - destruct X; cbn [cabs] in HX; try contradiction; apply amov_const; exact I.
+  - destruct X as [| X1 X2 | | | | | |]; cbn [cabs] in HX; try contradiction.
+    destruct HX as (HX1 & HX2).
+    apply amov_pi; [exact GE | exact Gr | |].
+    + intros xi sigma; apply IH1; [reg | reg | apply HX1].
+    + intros xi sigma a Ha; apply IH2; [reg | reg | apply HX2, Ha].
+  - destruct X as [| | X1 X2 | | | | |]; cbn [cabs] in HX; try contradiction.
+    destruct HX as (HXa & HXb & HXc & HXd).
+    apply amov_sigma; [exact GE | exact Gr | apply IH1; assumption | | |].
+    + intros a Ha; apply IH2; [reg | reg | apply HXb, Ha].
+    + intros xi sigma; apply IH1; [reg | reg | apply HXc].
+    + intros xi sigma a Ha; apply IH2; [reg | reg | apply HXd, Ha].
+  - destruct X as [| | | X1 x0 x1 | | | |]; cbn [cabs] in HX; try contradiction.
+    destruct HX as (HXa & HXb & HXc & C0 & C1).
+    apply amov_path; [exact GE | exact Gr | | apply IH1; assumption | apply IH1; assumption
+                     | exact C0 | exact C1].
+    intros sigma r; apply IH1; [reg | reg | apply HXa].
+  - destruct X as [| | | | aX X1 g X2 | | |]; cbn [cabs] in HX; try contradiction.
+    destruct HX as (-> & HX1 & HX2 & HX3 & HX4 & HX5 & Cg & Cgs).
+    apply amov_glue; [exact GE | exact Gr | apply IHT; assumption | apply IHB; assumption | | | | exact Cg
+                     | exact Cgs].
+    + intros sigma; apply IHT; [reg | reg | apply HX3].
+    + intros sigma s; apply IHT; [reg | reg | apply HX4].
+    + intros sigma; apply IHB; [reg | reg | apply HX5].
+  - destruct X; cbn [cabs] in HX; try contradiction; apply amov_const; exact I.
+  - destruct X; cbn [cabs] in HX; try contradiction; subst; apply amov_const; exact I.
+  - destruct X as [| | | | | | | x]; cbn [cabs] in HX; try contradiction.
+    apply amov_el; assumption.
+Qed.
 
 Theorem teq_abs l B rho delta A' rho' delta' R :
   teq l B rho delta A' rho' delta' R -> cereg rho -> cereg rho' ->
   forall X E, cereg E -> cabs X B E rho delta -> teq l X E delta A' rho' delta' R.
 Proof.
-  unfold teq; intros D.
-  assert (Ucr : forall j, j < l -> forall c c', uels l j c c' -> creg c /\ creg c')
-    by (intros j _; apply uels_creg).
-  assert (Uex : forall j, j < l -> cext (uels l j)) by (intros j Hj; exact (proj2 (uels_laws _ _ Hj))).
-  assert (Upe : forall j, j < l -> per (uels l j)) by (intros j Hj; exact (proj1 (uels_laws _ _ Hj))).
-  assert (Ucf : forall j, j < l -> ccofx (uels l j)) by (intros j Hj; exact (uels_cof _ _ Hj)).
-  (* The relation of a rebuilt clause is the original's: the right side is the same. *)
-  assert (Irr : forall B rho X E delta Y rY dY R RX, cereg rho -> cereg E -> cereg rY ->
-            teq_ l (uels l) B rho delta Y rY dY R -> teq_ l (uels l) X E delta Y rY dY RX ->
-            teq_ l (uels l) X E delta Y rY dY R).
-  { intros B0 r0 X0 E0 d0' Y rY dY R0 RX G0 GE0 GY D0 DX.
-    apply (teq_releq _ _ _ _ _ _ _ _ _ DX).
-    exact (teq_irrel_l l (uels l) Ucr Upe _ _ _ _ _ _ _ _ _ _ _
-             (cereg_mono _ G0) (cereg_mono _ GE0) (cereg_mono _ GY) D0 DX). }
-  induction D; intros Gr Gr' X E GE HX.
-  - (* bool *)
-    destruct X; cbn [cabs] in HX; try contradiction; apply teq_bool, H.
-  - (* the circle *)
-    destruct X; cbn [cabs] in HX; try contradiction; apply teq_s1, H.
-  - (* the universes *)
-    destruct X; cbn [cabs] in HX; try contradiction; subst; apply teq_univ; assumption.
-  - (* Π *)
-    destruct X as [| X1 X2 | | | | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (HX1 & HX2).
-    apply (teq_pi _ _ _ _ _ _ _ _ _ _ RA RB); [| | exact H3].
-    + intros xi sigma; apply H0; [reg | reg | reg | apply HX1].
-    + intros xi sigma a a' Ha.
-      destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H xi sigma) Ha) as [Ca Ca'].
-      apply H2; [exact Ha | reg | reg | reg | apply HX2, Ca].
-  - (* Σ, whose relation reads the reflections at the left family *)
-    destruct X as [| | X1 X2 | | | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (HXa & HXb & HXc & HXd).
-    refine (Irr (TSigma A B) rho _ E delta _ _ _ R _ Gr GE Gr' _ _).
-    + apply (teq_sigma _ _ _ _ _ _ _ _ _ _ RA0 RB0 RA RB); assumption.
-    + apply (teq_sigma _ _ _ _ _ _ _ _ _ _ RA0 RB0 RA RB); [| | | | | apply releq_refl].
-      * apply IHD; [exact Gr | exact Gr' | exact GE | exact HXa].
-      * intros a a' Ha; destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ D Ha) as [Ca Ca'].
-        apply H0; [exact Ha | reg | reg | reg | apply HXb, Ca].
-      * intros xi sigma; apply H2; [reg | reg | reg | apply HXc].
-      * intros xi sigma a a' Ha; destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H1 xi sigma) Ha) as [Ca Ca'].
-        apply H4; [exact Ha | reg | reg | reg | apply HXd, Ca].
-      * intros xi sigma a a' Ha e' He.
-        destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H1 xi sigma) Ha) as [Ca Ca'].
-        apply (creflect_rel_lvl l); [reg | reg | exact He |].
-        apply H4; [exact Ha | reg | reg | reg | apply HXd, Ca].
-  - (* path types, whose relation reads the left endpoints *)
-    destruct X as [| | | X1 x0 x1 | | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (HXa & HXb & HXc & C0 & C1).
-    refine (Irr (TPath A a0 a1) rho _ E delta _ _ _ R _ Gr GE Gr' _ _).
-    + apply (teq_path _ _ _ _ _ _ _ _ _ _ _ _ RA RA0 RA1); assumption.
-    + apply (teq_path _ _ _ _ _ _ _ _ _ _ _ _ RA RA0 RA1); [| | | | | apply releq_refl].
-      * intros sigma r; apply H0; [reg | reg | reg | apply HXa].
-      * apply IHD1; [exact Gr | exact Gr' | exact GE | exact HXb].
-      * apply IHD2; [exact Gr | exact Gr' | exact GE | exact HXc].
-      * exact (proj2 (teq_cof l (uels l) Ucr Uex Ucf _ _ _ _ _ _ _ D1 Gr Gr') _ _ _ _ H1
-                 (ccof_sym _ _ C0) (ccof_refl _) (creg_eval _ _ _ GE) (creg_eval _ _ _ Gr')).
-      * exact (proj2 (teq_cof l (uels l) Ucr Uex Ucf _ _ _ _ _ _ _ D2 Gr Gr') _ _ _ _ H2
-                 (ccof_sym _ _ C1) (ccof_refl _) (creg_eval _ _ _ GE) (creg_eval _ _ _ Gr')).
-  - (* Glue types off their cofibrations, whose relation reads the left [unglue]s *)
-    destruct X as [| | | | aX X1 g X2 | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (-> & HX1 & HX2 & HX3 & HX4 & HX5 & Cg & Cgs).
-    pose proof (proj2 (teq_cof l (uels l) Ucr Uex Ucf _ _ _ _ _ _ _ D Gr Gr')) as K0.
-    assert (KB : forall sigma, ccofx (RB sigma)).
-    { intros sigma; exact (proj2 (teq_cof l (uels l) Ucr Uex Ucf _ _ _ _ _ _ _ (H2 sigma)
-                                    (cereg_shift _ _ Gr) (cereg_shift _ _ Gr'))). }
-    assert (U0 : forall c, creg c -> ccof (cunglue a E delta (ceval g E delta) c)
-                                       (cunglue a rho delta (ceval f rho delta) c)).
-    { intros c Rc; apply ccof_unglue;
-        [apply creg_eval, GE | apply creg_eval, Gr | exact Rc | exact Rc | exact Cg | apply ccof_refl]. }
-    assert (Us : forall sigma c, creg c ->
-      ccof (cunglue a (cenv_shift sigma E) (dcomp sigma delta) (ceval g (cenv_shift sigma E) (dcomp sigma delta)) c)
-        (cunglue a (cenv_shift sigma rho) (dcomp sigma delta)
-           (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) c)).
-    { intros sigma c Rc; apply ccof_unglue;
-        [apply creg_eval; reg | apply creg_eval; reg | exact Rc | exact Rc | apply Cgs | apply ccof_refl]. }
-    refine (Irr (TGlue a T f B) rho _ E delta _ _ _ R _ Gr GE Gr' _ _).
-    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2); assumption.
-    + apply (teq_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT RT2);
-        [exact H | exact H0 | exact H1 | | | | | | | | | | apply releq_refl].
-      * apply IHD; [exact Gr | exact Gr' | exact GE | exact HX2].
-      * intros sigma; apply H3; [reg | reg | reg | apply HX5].
-      * intros sigma Hd; apply H5; [exact Hd | reg | reg | reg | apply HX3].
-      * intros sigma s0 Hd; apply H7; [exact Hd | reg | reg | reg | apply HX4].
-      * intros sigma Hd x x' Hx.
-        destruct (teq_creg_lvl l _ _ _ _ _ _ _ _ _ (H4 sigma Hd) Hx) as [Rx Rx'].
-        refine (KB sigma _ _ _ _ (H8 sigma Hd x x' Hx) _ (ccof_refl _) _ _).
-        -- apply ccof_app; [apply creg_fst, creg_eval; reg | apply creg_fst, creg_eval; reg
-                           | exact Rx | exact Rx | | apply ccof_refl].
-           apply ccof_fst; [apply creg_eval; reg | apply creg_eval; reg | apply ccof_sym, Cgs].
-        -- apply creg_app; [apply creg_fst, creg_eval; reg | exact Rx].
-        -- apply creg_app; [apply creg_fst, creg_eval; reg | exact Rx'].
-      * intros c c' Rc Rc' Hcc Ht.
-        refine (K0 _ _ _ _ (H9 c c' Rc Rc' (K0 _ _ _ _ Hcc (U0 c Rc) (U0 c' Rc') _ _) Ht)
-                  (ccof_sym _ _ (U0 c Rc)) (ccof_refl _) _ _);
-          apply creg_unglue; first [apply creg_eval; reg | assumption].
-      * intros c c' Rc Rc' Hcc Ht.
-        refine (K0 _ _ _ _ (H10 c c' Rc Rc' Hcc Ht) (ccof_sym _ _ (U0 c Rc)) (ccof_refl _) _ _);
-          apply creg_unglue; first [apply creg_eval; reg | assumption].
-      * intros sigma c c' Hd Rc Rc' Hcc Ht.
-        refine (KB sigma _ _ _ _ (H11 sigma c c' Hd Rc Rc'
-                  (KB sigma _ _ _ _ Hcc (Us sigma c Rc) (Us sigma c' Rc') _ _) Ht)
-                  (ccof_sym _ _ (Us sigma c Rc)) (ccof_refl _) _ _);
-          apply creg_unglue; first [apply creg_eval; reg | assumption].
-      * intros sigma c c' Hd Rc Rc' Hcc Ht.
-        refine (KB sigma _ _ _ _ (H12 sigma c c' Hd Rc Rc' Hcc Ht) (ccof_sym _ _ (Us sigma c Rc))
-                  (ccof_refl _) _ _);
-          apply creg_unglue; first [apply creg_eval; reg | assumption].
-  - (* a Glue type on its cofibration on the left *)
-    destruct X as [| | | | aX X1 g X2 | | |]; cbn [cabs] in HX; try contradiction.
-    destruct HX as (-> & HX1 & _).
-    apply teq_glue_l; [exact H | apply IHD; [exact Gr | exact Gr' | exact GE | exact HX1]].
-  - (* a Glue type on its cofibration on the right *)
-    apply teq_glue_r; [exact (lhead_cabs _ _ _ _ _ HX H) | exact H0 |].
-    apply IHD; [exact Gr | exact Gr' | exact GE | exact HX].
-  - (* a code on the left *)
-    destruct X as [| | | | | | | x]; cbn [cabs] in HX; try contradiction.
-    apply (teq_el_cof l (uels l) Ucr Uex Ucf t rho delta _ _ _ R); [| exact Gr | exact Gr' | exact GE | exact HX].
-    apply (teq_el_l _ _ _ _ _ _ _ _ Rn); assumption.
-  - (* a code on the right *)
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cabs _ _ _ _ _ HX H) | exact H0 | | exact H3 | exact H5].
-    intros A1 d1 Hc; apply H2; [exact Hc | exact Gr | reg | exact GE | exact HX].
-  - (* neutral codes *)
-    destruct X as [| | | | | | | x]; cbn [cabs] in HX; try contradiction.
-    apply (teq_el_cof l (uels l) Ucr Uex Ucf t rho delta _ _ _ R); [| exact Gr | exact Gr' | exact GE | exact HX].
-    apply (teq_ne _ _ _ _ _ _ _ _ Rs _ Rq Rq'); assumption.
+  intros D Gr Gr' X E GE HX; exact (cabs_amov l B X E rho delta GE Gr HX _ _ _ _ Gr' D).
 Qed.
