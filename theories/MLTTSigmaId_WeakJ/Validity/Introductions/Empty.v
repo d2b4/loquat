@@ -2,7 +2,11 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Empty.v at commit 9ca549d.
+    theories/Validity/Introductions/Empty.v at commit 9ca549d. The
+    lemmas are generic over the terms and come from
+    LibLogRel.ValidityIntroEmpty, which this file re-exports;
+    emptyElimValid, a headline theorem, is restated here and proved by
+    the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -18,7 +22,7 @@
     MLTTSigmaId_WeakJ.Validity.Introductions.Pi,
     MLTTSigmaId_WeakJ.Validity.Introductions.SimpleArr,
     MLTTSigmaId_WeakJ.Validity.Introductions.Var,
-    MLTTSigmaId_WeakJ.Validity.Introductions.Application, Stdlib.
+    MLTTSigmaId_WeakJ.Validity.Introductions.Application, Stdlib, LibLogRel.ValidityIntroEmpty.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -35,46 +39,11 @@ From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelev
   IrrelevancePER Properties Escape.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe Pi SimpleArr Var Application.
 
+From Loquat.LibLogRel Require Export ValidityIntroEmpty.
+
 Set Universe Polymorphism.
-Set Printing Primitive Projection Parameters.
 
-Section Empty.
-Context `{GenericTypingProperties}.
-
-Lemma emptyValid {Γ Γ' l} (VΓ : [||-v Γ ≅ Γ']) : [Γ ||-v<l> tEmpty | VΓ].
-Proof.
-  constructor; intros; now apply emptyRed.
-Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-Lemma emptyValidU {Γ Γ'} (VΓ : [||-v Γ ≅ Γ']):  [Γ ||-v<one> tEmpty : U | VΓ | UValid VΓ].
-Proof.
-  constructor; intros; eapply irrLREq; [reflexivity | exact (emptyTermRed wfΔ)].
-Qed.
-
-Section EmptyElimValid.
-  Context {Γ Γ' l}
-    (VΓ : [||-v Γ ≅ Γ'])
-    (VN := emptyValid (l:=l) VΓ)
-    (VΓN := validSnoc VΓ VN)
-    { P P' }
-    (VP : [Γ ,, tEmpty ||-v<l> P ≅ P' | VΓN]).
-
-  Lemma emptyElimCongValid {n n'}
-    (Vn : [Γ ||-v<l> n ≅ n' : tEmpty | VΓ | VN])
-    (VPn := substS VP Vn)
-    : [Γ ||-v<l> tEmptyElim P n ≅ tEmptyElim P' n' : _ | VΓ | VPn].
-  Proof.
-    constructor; intros; instValid Vσσ'; epose proof (Vuσ := liftSubst' VN Vσσ').
-    instValid Vuσ; cbn in *; escape.
-    eapply irrLREq. 1: now rewrite singleSubstComm'.
-    unshelve eapply emptyElimRedEq; rewrite ?elimSuccHypTy_subst; tea.
-    + now apply emptyRedTy.
-    + intros ; rewrite 2!up_single_subst; eapply validTyExt; tea.
-      now unshelve econstructor.
-  Qed.
-End EmptyElimValid.
-
-Lemma emptyElimValid {Γ l P n n'}
+Lemma emptyElimValid `{GenericTypingProperties} {Γ l P n n'}
     (VΓ : [||-v Γ])
     (VN := emptyValid (l:=l) VΓ)
     (VΓN := validSnoc VΓ VN)
@@ -82,8 +51,4 @@ Lemma emptyElimValid {Γ l P n n'}
     (Vn : [Γ ||-v<l> n ≅ n' : _ | VΓ | VN])
     (VPn := substS VP Vn):
     [Γ ||-v<l> tEmptyElim P n : _ | VΓ | VPn].
-Proof.
-  eapply lrefl , emptyElimCongValid; tea.
-Qed.
-
-End Empty.
+Proof. exact (ValidityIntroEmpty.emptyElimValid VΓ VP Vn). Qed.

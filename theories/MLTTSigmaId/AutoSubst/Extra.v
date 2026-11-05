@@ -23,7 +23,8 @@
     LibLogRel.AutoSubst.SubstNotations,
     LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
     LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.BaseFormerLaws,
-    LibLogRel.Syntax.ElimSuccLaws, LibLogRel.Syntax.SubstLemmas,
+    LibLogRel.Syntax.ElimSuccLaws, LibLogRel.Syntax.ElimLaws,
+    LibLogRel.Syntax.SubstLemmas,
     MLTTSigmaId.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
     LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
@@ -38,7 +39,7 @@ From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws BaseFormerLaws ElimSuccLaws.
+  SigIdLaws BaseFormerLaws ElimSuccLaws ElimLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -103,6 +104,14 @@ Proof. split; reflexivity. Qed.
 
 #[global] Instance BaseFormerLaws_term : BaseFormerLaws (term := term) (U := U)
   (Nat := tNat) (Zero := tZero) (Succ := tSucc) (Empty := tEmpty).
+Proof. split; reflexivity. Qed.
+
+(** These terms satisfy the laws of substitution through the
+    eliminators of the natural numbers and of the empty type, by
+    computation. *)
+
+#[global] Instance ElimLaws_term : ElimLaws (term := term) (Rel := tRel)
+  (NatElim := tNatElim) (EmptyElim := tEmptyElim).
 Proof. split; reflexivity. Qed.
 
 (** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)
