@@ -606,6 +606,13 @@ repository also goes into its standards.
   by `cper_ext`. The `cteq` argument (`TA`) that C3's `cper_sym`,
   `cper_trans`, `cper_refl` and gluing lemmas take is gone in C4; they
   take `cereg` of the environment instead.
+- 2026-11-05, in C4's `NbeSemCom.v`. C3's `csub_per_shift`
+  (`NbeSemMotive.v`), related substitutions at a shifted stage, is not
+  in C4: its analogue `csem_shift` (`NbeSemDsubst.v`) also asks the
+  context valid and the hypotheses satisfied, so a C3 helper that
+  shifts substitutions takes those two premises, and `com_tube_rel`
+  and `com_adj_rel` (`NbeSemComPrem.v`) take the context's validity,
+  which `proj1 (proj1 H)` reads off any `csem_tm_eq` premise `H`.
 - 2026-11-01, in C4's `NbeKanPathLaws.v`. A C3 name can also be in
   C4 with another statement: C3's `comp_eq_eval_shift` is C4's
   `comp_eq_shift_eval` (`NbeShiftLaws.v`), while C3's own
