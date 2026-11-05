@@ -19,6 +19,48 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the design and split of C4's Norm part (n3d8h1c2b), the
+  right sides that `teq_el_r` and `teq_glue_r` relate to a decoding of
+  a neutral code ([c4-norm.md](../plans/c4-norm.md)). Found when
+  planning it: at a stage where the left code line reads a neutral
+  code, `ckan_at_el_l` asks the right side's composition related to
+  itself and to one that the left composition agrees with there, and
+  for an arbitrary right side both need what that composition reads
+  there. The right side, related at the generic point to a neutral
+  decoding, is through `teq_glue_r` a Glue type whose cofibration
+  holds and through `teq_el_r` a decoding whose code reads a code with
+  a decoding so related, down to `teq_ne`. Taking the agreement from the
+  full Kan predicate at the stage instead regresses: where the left
+  reads a neutral code and the right a code, `NbeKanEl.v`'s
+  `el_code_stage` gives agreement only in the other direction, so each
+  such stage asks the predicate at a later stage where the readings
+  flip back, with no bound on the flips. Options: (a) the right side's
+  reading, by induction on the fuel: there the right side's composition
+  reads, up to the fuel, the reflection of the left's neutral
+  composition at a closure equal to the left's target, each layer
+  consuming fuel (composition at a Glue type whose cofibration holds
+  evaluates at its part one fuel lower, and `vcom_el` at a code the
+  composition at the abstraction lower still, whose premises
+  `ckan_prem_el_abs` gives with the sides swapped); (b) induction on the
+  derivation at the generic point, which fails at `teq_el_r`, since the
+  abstraction's premises carry another derivation than its
+  subderivation; (c) evaluation reading the codes of types equal to
+  neutral decodings as neutral codes, which reverses the reading of
+  Glue codes that `urel` records and reopens the files that read
+  `vcom_el`. Chosen (a). Split: (c2b1) the layers at one fuel,
+  composition and reflection at a Glue type whose cofibration holds
+  and at a decoding whose code line reads a code, with the premises
+  moved to the part and to the abstraction; (c2b2) the reading, by
+  induction on the fuel; (c2b3) `NbeKanElNeRR.v` restated for every
+  right side, the stages where it reads its base or tube reached
+  through the Glue layers and the decoding's own check of the
+  direction and cofibration, and `ckan_at_el_l`'s hypotheses at neutral
+  stages discharged. Reversing costs only the plan's lines until (c2b1)
+  lands; it stops being cheap once (c2b3) builds on the reading.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the design of C4's Norm part (n3d8h1c2), the right
   side's own Kan predicate where a decoding's code line reads a neutral
   code ([c4-norm.md](../plans/c4-norm.md)). `ckan_at_el_l` used that

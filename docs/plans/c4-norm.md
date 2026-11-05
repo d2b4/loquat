@@ -1187,10 +1187,23 @@ fragment, which has no Kan composition and no Glue types.
               it and a decoding is Kan with itself given only the
               predicate at its abstractions (`ckan_at_el_self`);
             - (n3d8h1c2b) the right sides that `teq_el_r` and
-              `teq_glue_r` relate to a decoding of a neutral code,
-              whose compositions read through the decoding of their
-              code or the part of their Glue type, planned when
-              reached;
+              `teq_glue_r` relate to a decoding of a neutral code, by
+              the right side's reading at the stages where the left
+              code line reads a neutral code (decision of 2026-11-05
+              on the design and split of (n3d8h1c2b)), split:
+              - (n3d8h1c2b1) the layers at one fuel: composition and
+                reflection at a Glue type whose cofibration holds and
+                at a decoding whose code line reads a code, with the
+                premises moved to the part (`cteq_glue_on_r`) and to
+                the abstraction (`ckan_prem_el_abs` with the sides
+                swapped);
+              - (n3d8h1c2b2) the reading, by induction on the fuel:
+                there the right side's composition reads, up to the
+                fuel, the reflection of the left's neutral composition
+                at a closure equal to the left's target;
+              - (n3d8h1c2b3) `NbeKanElNeRR.v` restated for every right
+                side, and `ckan_at_el_l`'s hypotheses at the neutral
+                stages discharged;
           - (n3d8h1c3) `urel` switched to `ukel`, given by
             `ukel_stages`, `ckan_at_el` and `cuniv_all_ukan` from it,
             and `ukan`, `ukan_stages` and `csame` deleted if nothing
