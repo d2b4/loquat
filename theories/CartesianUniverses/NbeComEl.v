@@ -10,7 +10,8 @@
     code, [vcom_el] at that neutral, the neutral composition of the
     readbacks of its tube and base, reflected at the decoding at the
     target ([rcof_com_el_ne], part (n3d8g6d1)). The Kan predicate at [TEl] (part (n3d8g6) of C4's
-    Norm) reads its compositions through these.
+    Norm) reads its compositions through these. [cvtube] and
+    [abs_env] are defined in NbeKanClause.v, before the relations.
 
     Source: Written here, after C4's NbeSplit.v ([rcof_branch]) and
     NbeKan.v ([ccof_com_glue_on]), which read a composition by the
@@ -50,20 +51,11 @@ Proof. reflexivity. Qed.
 
 (** * Paths and environments along the line *)
 
-(** The tube of a path read as a computation. *)
-Definition cvtube (c : comp) : comp := fun m => vtube (c m).
-
 (** The path of a computation along the line is regular. *)
 Lemma creg_cvtube c : creg c -> creg (cvtube c).
 Proof.
   intros [M V]; split; [intros m m' Hm; apply vle_vtube, M, Hm | intros m; apply vrel_tube, V].
 Qed.
-
-(** The environment of a composition at the abstraction of a type: its
-    base [b], its tube [T], and the paths along the line of the terms
-    [P] that value the abstraction's slots, under [R]. *)
-Definition abs_env (b T : comp) (P : list tm) (R : cenv) : cenv :=
-  ccons b (ccons T (fun j => cvtube (ceval (nth j P abort) R dvar))).
 
 Lemma cereg_abs_env b T P R : creg b -> creg T -> cereg R -> cereg (abs_env b T P R).
 Proof.

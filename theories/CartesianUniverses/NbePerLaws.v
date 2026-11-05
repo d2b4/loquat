@@ -8,7 +8,8 @@
     natural ([unat]) at equal computations ([unat_cext]), and part
     (n3d8g7c5b2b2a) that the Kan clause of NbeKanClause.v does too
     ([ukan_cext]), which part (n3d8g7c5b2b2b) puts in the relation at a
-    universe.
+    universe; part (n3d8h1b) adds the clause at the decodings
+    ([ukel_cext]).
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -162,6 +163,23 @@ Qed.
     whose renamings at every later stage are equal to its own. *)
 Lemma ukan_cext E c d : comp_eq c d -> ukan E c -> ukan E d.
 Proof. intros Q; apply ukan_csame; intros xi s; apply csame_eq, comp_eq_ren, comp_eq_shift, Q. Qed.
+
+(** The clause at the decodings of a regular computation holds at an
+    equal one, which reads the same codes at pointwise equal stages,
+    with pointwise equal environments. *)
+Lemma ucl_ext E c d : creg c -> creg d -> comp_eq c d -> ucl E c -> ucl E d.
+Proof.
+  intros Cc Cd Q K A1 d1 H A rho delta S.
+  destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ Q) H) as (d2 & H2 & E2).
+  apply (K _ _ H2), (clsame_trans _ _ _ _ _ _ _ _ _ (clsame_eq _ _ _ _ _ (cereg_code _ _ Cc)
+    (cereg_code _ _ Cd) (ceenv_code _ _ _ Q) (seq_sym _ _ E2)) S).
+Qed.
+
+Lemma ukel_cext E c d : creg c -> creg d -> comp_eq c d -> ukel E c -> ukel E d.
+Proof.
+  intros Cc Cd Q K xi s; apply (ucl_ext _ _ _ (creg_ren _ _ (creg_shift _ _ Cc))
+    (creg_ren _ _ (creg_shift _ _ Cd)) (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ Q)) (K xi s)).
+Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are
     natural. *)

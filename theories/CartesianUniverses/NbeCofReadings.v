@@ -6,7 +6,9 @@
     reads moves up the order (normal forms, neutral codes, codes up to
     pointwise equal stages); and the relation at [bool] respects
     cofinal equivalence. The circle's laws are in NbeCofS1.v. Part
-    (n3d6a1) of C4's Norm (docs/plans/c4-norm.md).
+    (n3d6a1) of C4's Norm (docs/plans/c4-norm.md); part (n3d8h1b) adds
+    the clause at the decodings of NbeKanClause.v ([ukel_cof]). [ccof]
+    and [cenv_cof] are defined in NbeKanClause.v, before the relations.
 
     Source: Written here, following C3's NbeCofinalGlue.v
     (CartesianCircle), whose definitions of cofinal equivalence and
@@ -27,9 +29,6 @@ From Loquat.CartesianUniverses Require Import Fuel FuelOrder.
 From Loquat.CartesianUniverses Require Export NbeExtReadings.
 
 (** * Cofinal equivalence *)
-
-Definition ccof (c d : comp) : Prop := cle c d /\ cle d c.
-Definition cenv_cof (rho rho' : cenv) : Prop := cenv_le rho rho' /\ cenv_le rho' rho.
 
 Lemma ccof_refl c : ccof c c.
 Proof. split; apply cle_refl. Qed.
@@ -185,6 +184,24 @@ Qed.
 
 Lemma cenv_cof_code c d sigma : ccof c d -> cenv_cof (ccode_env c sigma) (ccode_env d sigma).
 Proof. intros []; split; apply cenv_le_code; assumption. Qed.
+
+(** The clause at the decodings of a regular computation holds at a
+    cofinally equivalent one, which reads the same codes at pointwise
+    equal stages, with cofinally equivalent environments. *)
+Lemma ucl_cof E c d : creg c -> creg d -> ccof c d -> ucl E c -> ucl E d.
+Proof.
+  intros Cc Cd Q K A1 d1 H A rho delta S.
+  destruct (ccode_cle _ _ _ _ _ (proj2 Q) H) as (d2 & H2 & E2).
+  apply (K _ _ H2), (clsame_trans _ _ _ _ _ _ _ _ _ (clsame_cof _ _ _ _ _ (cereg_code _ _ Cc)
+    (cereg_code _ _ Cd) (cenv_cof_code _ _ _ Q) (seq_sym _ _ E2)) S).
+Qed.
+
+Lemma ukel_cof E c d : creg c -> creg d -> cle c d -> cle d c -> ukel E c -> ukel E d.
+Proof.
+  intros Cc Cd L L' K xi s; apply (ucl_cof _ _ _ (creg_ren _ _ (creg_shift _ _ Cc))
+    (creg_ren _ _ (creg_shift _ _ Cd)) (conj (cle_ren _ _ _ (cle_shift _ _ _ L))
+    (cle_ren _ _ _ (cle_shift _ _ _ L'))) (K xi s)).
+Qed.
 
 (** A closure at its head stays at its head at a cofinal environment. *)
 Lemma lhead_cof A rho rho' delta : cenv_mono rho -> cenv_le rho' rho ->

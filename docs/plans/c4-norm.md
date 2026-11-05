@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1140,14 +1140,20 @@ fragment, which has no Kan composition and no Glue types.
           the decodings of the codes a computation reads, since
           agreement from a stage on fails in seven of the ten files
           that glue;
-        - (n3d8h1b) `ukan` restated stage by stage: at every stage
+        - (n3d8h1b) `ukan` restated stage by stage, landed as
+          `ukel` beside `ukan` (`NbeKanClause.v`): at every stage
           where the computation, renamed, reads a code, the Kan
-          predicate along the abstraction of its decoding that
-          `ckan_at_el_l`'s third premise reads, against every right
-          side; its laws (`ukan_cext`, `ukan_cof`, `ukan_sim`,
-          `ukan_shift`, `ukan_ren`), with the predicate along the
-          abstraction under cofinal code environments;
-        - (n3d8h1c) the clause's consumers (`NbeKanCode.v`'s
+          predicate along the abstraction of the decoding of every
+          closure related to the code's by `clsame` (equal, cofinal or
+          similar environments), against every right side; closing it
+          under `clsame` keeps its laws (`ukel_cext`, `ukel_cof`,
+          `ukel_sim`, `ukel_shift`, `ukel_ren`) generic in the
+          derivations, and leaves the predicate along the abstraction
+          under related closures at `teq j` to (n3d8h1d), whose
+          producers must give it at every such closure;
+        - (n3d8h1c) `urel` switched from `ukan` to `ukel`, `ukan` and
+          `csame` deleted if nothing else reads them, and the clause's
+          consumers (`NbeKanCode.v`'s
           `cuniv_all_ukan`, `NbeKanLineEl.v`'s `ckan_at_el`): the
           predicate at a line of decodings from the clause, by
           `ckan_at_el_l` and `ckan_at_el_ne`; the right side's own
@@ -1157,7 +1163,10 @@ fragment, which has no Kan composition and no Glue types.
           through the relation of `teq_ne` stage by stage rather than
           through `cper_glue`;
         - (n3d8h1d) `ukan_stages (teq j)`: at each stage, from the
-          clause of the computation agreed with at its identity stage;
+          clause of the computation agreed with at its identity stage,
+          with the predicate along the abstraction moved along
+          `clsame` at `teq j` (untested at similar closures, whose
+          types differ by a renaming and a substitution of dimensions);
       - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`);
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
         predicate at its decoding's lines;

@@ -6,7 +6,8 @@
     (docs/plans/c4-norm.md).
     Part (n3d8e2) adds [unat] under stages ([unat_shift]), with the
     codes read at pointwise equal stages ([ccode_stage_seq]), and part
-    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_shift]).
+    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_shift]),
+    and part (n3d8h1b) the clause at the decodings ([ukel_shift]).
 
     Source: Written here, following C3's NbePerShift.v
     (CartesianCircle), whose [cper_shift] proves these cases of C3's
@@ -177,6 +178,13 @@ Proof.
   intros C K xi s t rho delta G H; apply (K xi (dcomp s tau) t rho delta G).
   refine (csame_trans _ _ _ H (csame_eq _ _ _)).
   apply comp_eq_ren, comp_eq_shift_comp, C.
+Qed.
+
+Lemma ukel_shift E tau c : creg c -> ukel E c -> ukel E (comp_shift tau c).
+Proof.
+  intros C K xi s; apply (ucl_ext _ _ _ (creg_ren _ _ (creg_shift _ _ C))
+    (creg_ren _ _ (creg_shift _ _ (creg_shift _ _ C)))
+    (comp_eq_ren _ _ _ (comp_eq_sym _ _ (comp_eq_shift_comp _ _ _ C))) (K xi (dcomp s tau))).
 Qed.
 
 (** The relations at the universes hold of the shifts of related

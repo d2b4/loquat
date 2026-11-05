@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how to state the Kan clause stage by stage, C4's Norm
+  part (n3d8h1b) ([c4-norm.md](../plans/c4-norm.md)). The clause at a
+  stage where a computation reads a code is the Kan predicate along
+  the abstraction of the code's decoding; its laws move it along equal,
+  cofinal and similar computations, whose codes have equal, cofinal or
+  similar closures. Options: (a) the predicate at the code's closure
+  only, with the laws proved for `teq l` by moving the predicate along
+  related closures, inside the induction on the level that proves the
+  relation's laws; (b) the predicate at every closure related to the
+  code's by `clsame`, the equivalence those relations generate on
+  regular closures, so that the laws need nothing of the derivations
+  and the move is proved once, at `teq j`, by the producers. Chosen
+  (b): the relation's laws stay as they are, and the move is needed by
+  the producers in either option. Also chosen: the clause lands as
+  `ukel` beside `ukan`, and `urel` switches to it with its consumers in
+  (n3d8h1c), so that each part leaves `make verify` green. Reversing
+  costs `ucl`, `ukel` and their five laws (`NbeKanClause.v`,
+  `NbePerLaws.v`, `NbeCofReadings.v`, `NbeSimLevels.v`,
+  `NbeShiftLaws.v`, `NbeRenLaws.v`); it stops being cheap once the
+  producers ((n3d8h1d)) are proved in this form. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how gluing at a universe gets the Kan clause, C4's Norm
   part (n3d8h1a) ([c4-norm.md](../plans/c4-norm.md)). The clause
   `ukan` (`NbeKanClause.v`, decision of 2026-11-05 on its form) is

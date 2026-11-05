@@ -6,7 +6,8 @@
     types are similar, and similar Glue closures have cofibrations that
     hold at the same later stages, and similar [unglue]s. NbeSimNe.v
     has the codes and neutral readings of similar computations.
-    [csim] is defined in NbeKanClause.v, before the relations.
+    [csim] and [cclo_sim] are defined in NbeKanClause.v, before the
+    relations.
 
     Source: Written here, following C3's NbeSimClo.v (CartesianCircle),
     whose header explains why the witnesses are chosen fuel by fuel.
@@ -32,15 +33,6 @@ From Loquat.CartesianUniverses Require Import SyntaxLaws ContextLaws.
 Import ListNotations.
 
 (** * Similarity of computations and of closures *)
-
-
-(** [cclo_sim A ρ δ A' ρ' δ']: at each fuel, [A] is [A'] renamed by
-    some [ξ] and substituted by some [τ], [ρ] read through [ξ] is
-    similar to [ρ'], and [δ ∘ τ] is [δ']. *)
-Definition cclo_sim (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv)
-  (delta' : stage) : Prop :=
-  forall m, exists xi tau, A = ty_ren xi (ty_dsubst tau A') /\ seq (dcomp delta tau) delta' /\
-    env_sim xi (cat rho m) (cat rho' m).
 
 Lemma csim_refl c : csim c c.
 Proof. intros m; apply vsim_refl. Qed.

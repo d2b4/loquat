@@ -8,8 +8,9 @@
     neutral readings ([cne_env] of NbePer.v) and of the codes
     ([ccode_env]) of a computation are regular when the computation is,
     and respect [comp_eq]. Part (n3d5a) of C4's Norm
-    (docs/plans/c4-norm.md), the first of its extensionality. [comp_eq]
-    and [cereg] are defined in NbeKanClause.v, before the relations.
+    (docs/plans/c4-norm.md), the first of its extensionality. [comp_eq],
+    [cereg], [ceenv] and [ccode_env] are defined in NbeKanClause.v,
+    before the relations.
 
     Source: Written here, following C3's NbeRegular.v (CartesianCircle),
     and through it C2's and C1c's. Departures: C4's projections are by
@@ -29,8 +30,6 @@ From Loquat.CartesianUniverses Require Import Fuel ReadingLaws EvalStageExt.
 From Loquat.CartesianUniverses Require Export NbePer.
 
 (** * Pointwise equality *)
-
-Definition ceenv (rho rho' : cenv) : Prop := forall k, comp_eq (rho k) (rho' k).
 
 Lemma comp_eq_refl c : comp_eq c c.
 Proof. intros m sigma; apply req_refl. Qed.

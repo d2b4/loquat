@@ -135,20 +135,6 @@ Definition rd_env (a : rd) : nat -> val :=
     fuel by fuel. *)
 Definition cne_env (c : comp) (sigma : stage) : cenv := fun k m => rd_env (c m sigma) k.
 
-(** The environment of a reading that is a code, and [vbot] for any
-    other reading. *)
-Definition rd_cenv (a : rd) : nat -> val :=
-  match a with RCode _ rho _ => rho | _ => fun _ => vbot end.
-
-(** The environment of the codes that [c] reads at the stage [σ], fuel
-    by fuel. *)
-Definition ccode_env (c : comp) (sigma : stage) : cenv := fun k m => rd_cenv (c m sigma) k.
-
-(** [c] reads at the stage [σ], at some fuel, a code whose decoding is
-    [A] at the stage [δ]. *)
-Definition ccode (c : comp) (sigma : stage) (A : ty) (delta : stage) : Prop :=
-  exists m rho, c m sigma = RCode A rho delta.
-
 (** [c] reads at the stage [σ], at some fuel, the neutral code [e]. *)
 Definition ccne (c : comp) (sigma : stage) (e : tm) : Prop := exists m, c m sigma = RNf e.
 

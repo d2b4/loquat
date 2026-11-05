@@ -7,7 +7,8 @@
     and part (n3d8g7c4a2b1c2b2) its clause at a neutral code, through
     closures under environments holding similar computations
     ([dclo_one]); part (n3d8g7c5b2b2a) adds the Kan clause of
-    NbeKanClause.v at similar computations ([ukan_sim]).
+    NbeKanClause.v at similar computations ([ukan_sim]), and part
+    (n3d8h1b) the clause at the decodings ([ukel_sim]).
 
     Source: Written here, following C3's NbeSim.v (CartesianCircle),
     whose universe-free [cper] needs no such induction; the induction on
@@ -101,6 +102,26 @@ Lemma ukan_sim E b c d : dsim b d c -> ukan E c -> ukan E d.
 Proof.
   intros Ed; apply ukan_csame; intros xi s.
   destruct b; [apply csame_sym |]; apply csame_sim; exact (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)).
+Qed.
+
+(** The clause at the decodings of a regular computation holds at a
+    similar one, in either direction, which reads codes at the same
+    stages, with similar closures. *)
+Lemma ucl_sim E b c d : creg c -> creg d -> dsim b d c -> ucl E c -> ucl E d.
+Proof.
+  intros Cc Cd Ed K A1 d1 H A rho delta S; destruct b.
+  - destruct (ccode_sim _ _ _ _ _ Ed H) as (A2 & d2 & xi & tau & H2 & _ & _).
+    apply (K _ _ H2), (clsame_trans _ _ _ _ _ _ _ _ _ (clsame_sym _ _ _ _ _ _ (clsame_sim _ _ _ _ _ _
+      (cereg_code _ _ Cd) (cereg_code _ _ Cc) (cclo_sim_code _ _ _ _ _ _ _ Cd Cc Ed H H2))) S).
+  - destruct (ccode_sim_r _ _ _ _ _ Ed H) as (A2 & d2 & xi & tau & H2 & _ & _).
+    apply (K _ _ H2), (clsame_trans _ _ _ _ _ _ _ _ _ (clsame_sim _ _ _ _ _ _
+      (cereg_code _ _ Cc) (cereg_code _ _ Cd) (cclo_sim_code _ _ _ _ _ _ _ Cc Cd Ed H2 H)) S).
+Qed.
+
+Lemma ukel_sim E b c d : creg c -> creg d -> dsim b d c -> ukel E c -> ukel E d.
+Proof.
+  intros Cc Cd Ed K xi s; apply (ucl_sim _ b _ _ (creg_ren _ _ (creg_shift _ _ Cc))
+    (creg_ren _ _ (creg_shift _ _ Cd)) (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)) (K xi s)).
 Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are
