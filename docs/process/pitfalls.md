@@ -836,6 +836,9 @@ repository also goes into its standards.
   component no longer matches the goal; state the component's equation
   and prove it by `cbn` and the parts' equations (`ocompty_hfiber`), or
   rewrite the goal back with the folded lemma (`ocomp_contr_path`).
+  Or `change` the goal's component to a projection of the whole type
+  under the substitution and rewrite with the whole's law
+  (2026-11-05, C4's NbeKanValidEquiv.v, `ty_fam`).
 - 2026-10-22, in C2's `NbeKan.v`. `simpl` turns `csubst d (call c)`
   into `call (csubst (dup d) c)`, so a stage-by-stage `if` on a
   cofibration under `call` (C2's composition at a Glue type) is
