@@ -592,6 +592,12 @@ repository also goes into its standards.
   search reached its limit". `Print Instances` on the class shows
   which instances are in scope.
 
+- 2026-11-05, in C4's (`CartesianUniverses/`) model files. `ccanon` is
+  already `FacesCanon.v`'s canonical cofibration, which C4's
+  `Evaluation.v` uses; a definition of that name in C4's `NbePer.v`
+  shadows it in every file below. Before naming a definition there,
+  `grep -rnw <name> theories/CartesianInterval theories/CartesianUniverses`.
+
 ## Grep and tooling
 
 - 2026-11-05, the rocq-search skill in C4. It loads every module

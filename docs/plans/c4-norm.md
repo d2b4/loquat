@@ -53,11 +53,20 @@ fragment, which has no Kan composition and no Glue types.
         (decision of 2026-11-05 on the split of (n3d8h2)); against a
         Glue type off its cofibration present (NbeKanUGlueOff.v's
         `ucl_glue`), one part remains:
-        - (n3d8h2b) against the other right sides: their layers over
-          a Glue type off its cofibration (Glue types whose
-          cofibrations hold, decodings of codes), read off the
-          derivation as `NbeNeLayers.v` reads them over a neutral
-          decoding, and the predicate by induction on them;
+        - (n3d8h2b) against the other right sides, Glue types whose
+          cofibrations hold and decodings, the latter reading at each
+          stage codes at their heads (`NbeCanon.v`'s `cheads`), so Glue
+          types off their cofibrations (decision of 2026-11-05 on the
+          route of (n3d8h2b)). Split:
+          - (n3d8h2b2) `urel` asks `cheads` of its computations, with
+            its producers and laws;
+          - (n3d8h2b3) `teq_el_l` and `teq_el_r` ask `cheads` of their
+            code lines, with the laws and producers of `teq_`;
+          - (n3d8h2b4) the predicate: the right side's head along the
+            line, a decoding by `ckan_at_sym` and `ckan_at_el_any`, at
+            whose code read at each stage `teq_glue_off_chead` and
+            `ckan_at_glue_el` apply against the left side substituted
+            by the stage;
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
         predicate at its decoding's lines;
       - (n3d8h4) deep validity and the motives, after C3's
@@ -125,6 +134,10 @@ fragment, which has no Kan composition and no Glue types.
   clause at a Glue code through `teq_glue_l`'s inversion, as
   `csem_ty_glue_face` uses it.
 
+- From the decision of 2026-11-05 on the route of (n3d8h2b): untested
+  is that reflection at a universe reads, at the later stages where a
+  neutral code reads a code, that code at its head, as (n3d8h2b2) asks
+  of `urel`'s computations.
 - From (n3d8g7c4b2): `NbeKanUFun.v` takes as a hypothesis the Kan
   predicate at the lines of the tube's decodings, at level `j`. But
   `ckan_at` at `TU j` quantifies over tubes that are any terms whose

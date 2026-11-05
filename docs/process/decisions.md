@@ -19,6 +19,48 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), changing the route of C4's Norm part (n3d8h2b), the Kan
+  predicate at a Glue type off its cofibration against right sides
+  that are decodings ([c4-norm.md](../plans/c4-norm.md)). Found when
+  planning it: the plan read the right side's layers off the
+  derivation at the line's generic point and went by induction on
+  them, through NbeKanElNe.v's `ckan_at_el_any` with the sides swapped;
+  but `ckan_at_el_any` asks the predicate at the abstraction of the
+  code read at every later stage, whose layers come from the derivation
+  at that stage, and no bound on them holds across the stages:
+  `teq_el_r` relates the left side only to the code read at the
+  identity stage, and the code read at a later stage only to that
+  code shifted, by a derivation that may add layers. NbeNeLayers.v's
+  layers serve the reading of a neutral composition, which asks one
+  stage at a time, not a relation. Options: (a) add to `teq_el_l` and
+  `teq_el_r` the relation of the other side to the code read at every
+  later stage, and read layers by structural induction on an
+  infinitely branching predicate, parametrised by where the left
+  side's cofibration fails; (b) ask of every code a computation reads,
+  in `urel` and in `teq_el_l` and `teq_el_r`, that its decoding be at
+  its head (NbePer.v's `chead`: neither a decoding nor a Glue type whose
+  cofibration holds), as every code evaluation reads is; then a
+  decoding on the right related to a Glue type off its cofibration
+  reads, at each stage, a Glue type off its cofibration
+  (NbeCanon.v's `teq_glue_off_chead`), where NbeKanGlueEl.v's
+  `ckan_at_glue_el` applies, with no induction; (c) restrict `ucl`'s
+  right sides, which fails since the cases at Π, Σ and Glue types ask
+  the predicate against arbitrary parts. Chosen (b): it adds a property
+  of computations, which the laws move as they move `ccode`, rather
+  than a family of derivations to every law of `teq_`, and it serves
+  the same case of (n3d8h3) at every code former, where a decoding on
+  the right reads a code with the left side's head. (n3d8h2b) is split
+  into (h2b1) `chead`, `cheads` and their moves (NbeCanon.v, landed
+  with this entry); (h2b2) `urel` asks `cheads` of its computations,
+  with its producers; (h2b3) `teq_el_l` and `teq_el_r` ask it of their
+  code lines, with the laws and producers of `teq_`; (h2b4) the
+  predicate. Untested: that reflection at a universe, whose neutral
+  codes may read codes at later stages, reads them at their heads.
+  Reversing costs NbeCanon.v and, once (h2b2) lands, the new conjunct
+  of `urel`; it stops being cheap once (h2b3) changes `teq_`. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C4's Norm part (n3d8h2c3) gets the types at `r'`
   that `ic_kan_widened` (NbeKanIcomKan.v) asks
   ([c4-norm.md](../plans/c4-norm.md)). Found when planning it: `ucl`

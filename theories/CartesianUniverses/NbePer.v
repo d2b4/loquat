@@ -159,6 +159,20 @@ Definition ccodes (c : comp) : Prop :=
 Lemma ccodes_all c : (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ccodes c.
 Proof. intros H; split; [apply H | intros sigma; left; apply H]. Qed.
 
+(** [chead A δ]: the decoding [A] of a code read at [δ] is at its head,
+    as every code that evaluation reads is (Evaluation.v): neither a
+    decoding nor a Glue type whose cofibration holds. *)
+Definition chead (A : ty) (delta : stage) : Prop :=
+  match A with
+  | TEl _ => False
+  | TGlue a _ _ _ => decide [] (csubst delta a) = false
+  | _ => True
+  end.
+
+(** [cheads c]: every code [c] reads, at every stage, is at its head. *)
+Definition cheads (c : comp) : Prop :=
+  forall sigma A1 delta1, ccode c sigma A1 delta1 -> chead A1 delta1.
+
 (** Reflection of the neutral [e] at a type closure, fuel by fuel. *)
 Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
   fun m => vreflect m A (cat rho m) delta e.
