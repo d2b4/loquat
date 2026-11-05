@@ -141,13 +141,13 @@ Hypotheses (GR : cereg R) (Rb : creg b) (RT : creg T).
     slots [A]'s parts value. *)
 Let Ecl := abs_env b T (ty_parts [] A) R.
 
-(** At every point of the line, the abstraction of [A] under the
-    composition's environment is related to [A] under [R]. *)
-Theorem cabs_com_el sigma x :
-  cabs (ty_abs [] 2 A) A (cenv_shift sigma Ecl) (cenv_shift (dscons x sigma) R) (dscons x sigma).
+(** At every point of the line, the slots under the composition's
+    environment compute as the parts of [A] under [R]. *)
+Lemma slots_com_el sigma x :
+  slots_cof [] 2 A (cenv_shift sigma Ecl) (cenv_shift (dscons x sigma) R) (dscons x sigma).
 Proof.
   pose proof (cereg_abs_env b T (ty_parts [] A) R Rb RT GR) as GE.
-  apply cabs_ty_abs; [reg | reg |]; intros k t Hk; cbn [close_ctx] in Hk.
+  intros k t Hk; cbn [close_ctx] in Hk.
   unfold slot_cof, tslot; cbn [open_ctx].
   apply (ccof_trans _ _ _ (ccof_eval_papp _ _ (cenv_shift sigma Ecl) _ ltac:(reg))); cbn [dsubst dscons].
   apply (ccof_trans _ (cpapp (comp_shift sigma (Ecl (2 + k))) x)).
@@ -155,6 +155,15 @@ Proof.
   unfold Ecl, abs_env; cbn [ccons Nat.add]; rewrite (nth_error_nth _ _ abort Hk).
   apply (ccof_trans _ _ _ (ccof_papp_vtube _ _ _ (creg_eval _ _ _ GR))).
   apply ccof_comp_eq, comp_eq_shift_eval, GR.
+Qed.
+
+(** So, at every point of the line, the abstraction of [A] under the
+    composition's environment is related to [A] under [R]. *)
+Theorem cabs_com_el sigma x :
+  cabs (ty_abs [] 2 A) A (cenv_shift sigma Ecl) (cenv_shift (dscons x sigma) R) (dscons x sigma).
+Proof.
+  pose proof (cereg_abs_env b T (ty_parts [] A) R Rb RT GR) as GE.
+  apply cabs_ty_abs; [reg | reg | apply slots_com_el].
 Qed.
 
 End ComEl.

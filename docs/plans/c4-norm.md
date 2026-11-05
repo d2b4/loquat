@@ -53,16 +53,6 @@ fragment, which has no Kan composition and no Glue types.
         predicate at its decoding's lines. The formers without parts
         (`bool`, the circle, the universes) present (NbeKanCon.v's
         `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
-        - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
-          on an arbitrary right side comes from a law of evaluation under
-          a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c6c) `csem_kan` at `cpi` and `csigma`, from the
-            predicate at the abstraction of their decodings: `ckan_rel_abs_same`
-            reduces `ucl` to the code's own closure, and `csb_eval_inst`
-            or a sibling reads a slot of the abstraction as the part under
-            the closure's environment, at an argument for the family's
-            slot. Untested: that the slots meet `NbeKanPiAny.v`'s and
-            `NbeKanSigmaAny.v`'s `UA` and `UW` from the parts' judgments;
         - (n3d8h3d) at path codes and `clift`;
         - (n3d8h3e) at Glue codes;
       - (n3d8h4) deep validity and the motives, after C3's
