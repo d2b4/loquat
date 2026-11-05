@@ -26,14 +26,14 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AutoSubst/Extra.v` | adapted | `MLTTUniverses/AutoSubst/Extra.v`, from LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [2] |
 | `MLTTTarget/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
-| `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [4] |
-| `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file [5] |
+| `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne`, `isNat_uniq`, `isBool_uniq` and `isSum_uniq`, which nothing used, deleted on 2026-11-05 [4] |
+| `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05 [5] |
 | `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/Weakening.v` | adapted | `MLTTUniverses/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`; `wk_up_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/WeakeningSimpl.v` | adapted | `MLTTUniverses/Syntax/WeakeningSimpl.v`, from the same file; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/WeakeningLemmas.v` | adapted | `MLTTUniverses/Syntax/WeakeningLemmas.v`, from the same file; `wk_boolElim` and `wk_sumElim` written here; since 2026-11-04 `wk_prod`, `wk_lam`, `wk_sig`, `wk_pair`, `wk_fst`, `wk_snd`, `wk_Id`, `wk_refl` and `wk_idElim` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, and the unused `wk_arr` and `wk_comp` are deleted |
-| `MLTTTarget/Syntax/UntypedReduction.v` | adapted | `MLTTUniverses/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d` [6] |
-| `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here |
+| `MLTTTarget/Syntax/UntypedReduction.v` | adapted | `MLTTUniverses/Syntax/UntypedReduction.v`, from LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`; `red_whne`, which nothing used, deleted on 2026-11-05 [6] |
+| `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-05 |
 | `MLTTTarget/Syntax/All.v` | adapted | `MLTTUniverses/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTTarget/DeclarativeTyping.v` | adapted | `MLTTUniverses/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [7] |
 | `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file [8] |
@@ -46,7 +46,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/GenericTypingBundle.v` | adapted | `MLTTUniverses/GenericTypingBundle.v`, from the same file [13] |
 | `MLTTTarget/GenericTypingRenToWk.v` | adapted | `MLTTUniverses/GenericTypingRenToWk.v`, from the same file; since 2026-10-19 the tactics are in `LibLogRel/RenToWk.v` |
 | `MLTTTarget/GenericConsequences.v` | adapted | `MLTTUniverses/GenericConsequences.v`, from the same file [14] |
-| `MLTTTarget/GenericDeterminism.v` | adapted | `MLTTUniverses/GenericDeterminism.v`, from the same file [21] |
+| `MLTTTarget/GenericDeterminism.v` | adapted | `MLTTUniverses/GenericDeterminism.v`, from the same file; `isWfFun_isFun`, which nothing used, deleted on 2026-11-05 [21] |
 | `MLTTTarget/GenericAll.v` | adapted | `MLTTUniverses/GenericAll.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` |
 | `MLTTTarget/TypingProperties/WeakeningCases.v` | adapted | `MLTTUniverses/TypingProperties/WeakeningCases.v` [15] |
 | `MLTTTarget/TypingProperties/WeakeningCasesUniv.v` | written | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v`, unchanged but for its imports |
@@ -165,7 +165,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/ConvWeakening.v` | adapted | `MLTTUniverses/Algorithmic/ConvWeakening.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/TypingWeakening.v` | adapted | `MLTTUniverses/Algorithmic/TypingWeakening.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/TypingProperties/Stability.v` | adapted | `MLTTUniverses/TypingProperties/Stability.v`, unchanged but for its imports |
-| `MLTTTarget/TypingProperties/ConvCtx.v` | adapted | `MLTTUniverses/TypingProperties/ConvCtx.v`, unchanged but for its imports |
+| `MLTTTarget/TypingProperties/ConvCtx.v` | adapted | `MLTTUniverses/TypingProperties/ConvCtx.v`, unchanged but for its imports; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05 |
 | `MLTTTarget/TypingProperties/TypeUniqueness.v` | written | `MLTTUniverses/TypingProperties/TypeUniqueness.v`, with the case of the code of sums |
 | `MLTTTarget/Algorithmic/ConvSoundness.v` | adapted | `MLTTUniverses/Algorithmic/ConvSoundness.v`, with the cases of unit, booleans, sums and their codes, and the substitution of the branches of the eliminator of sums |
 | `MLTTTarget/Algorithmic/TypingSoundness.v` | adapted | `MLTTUniverses/Algorithmic/TypingSoundness.v`, with the cases of unit, booleans, sums and their codes |

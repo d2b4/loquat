@@ -27,14 +27,14 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [4] |
 | `MLTTUniverses/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [5] |
-| `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [6] |
-| `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
+| `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-05 [6] |
+| `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05 |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [7] |
 | `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl`; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors [8] |
-| `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d` [9] |
-| `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here |
+| `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d`; `red_whne`, which nothing used, deleted on 2026-11-05 [9] |
+| `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-05 |
 | `MLTTUniverses/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTUniverses/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [10] |
 | `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
@@ -46,7 +46,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/GenericTypingBundle.v` | adapted | The same file, the classes for neutral conversion and reduction, the bundle and its hints [14] |
 | `MLTTUniverses/GenericTypingRenToWk.v` | adapted | The same file, the `renToWk` tactic [15] |
 | `MLTTUniverses/GenericConsequences.v` | adapted | The same file, meta-conversion and well-typed reduction [16] |
-| `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction [120] |
+| `MLTTUniverses/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction; `isWfFun_isFun`, which nothing used, deleted on 2026-11-05 [120] |
 | `MLTTUniverses/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
 | `MLTTUniverses/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [17] |
 | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v` | written | The cases of `typing_wk` for decoding [18] |
@@ -135,7 +135,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/Consistency.v` | written | following LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d` [81] |
 | `MLTTUniverses/TypingProperties/Canonicity.v` | written | following `MLTTSigmaId/TypingProperties/Canonicity.v`, with the conversion under `inhabited` |
 | `MLTTUniverses/TypingProperties/Stability.v` | adapted | `MLTTSigmaId/TypingProperties/Stability.v` and `SubstConsequences.v` [82] |
-| `MLTTUniverses/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v` [83] |
+| `MLTTUniverses/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05 [83] |
 | `MLTTUniverses/TypingProperties/TypeUniqueness.v` | written | following the generation lemma and injectivity of type constructors of LogRel-Coq at `9ca549d` [84] |
 | `MLTTUniverses/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d` [85] |
 | `MLTTUniverses/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports; added 2026-10-20 |

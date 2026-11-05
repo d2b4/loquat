@@ -124,20 +124,6 @@ Proof.
     now econstructor.
 Qed.
 
-Lemma in_ctx_conv_l Γ' Γ n decl' :
-  [|-[de] Γ' ≅ Γ] ->
-  in_ctx Γ' n decl' ->
-  inhabited (∑ decl, (in_ctx Γ n decl) × ([Γ' |-[de] decl' ≅ decl])).
-Proof.
-  intros Hconv Hin.
-  destruct (conv_ctx_sym Hconv) as [Hconv'].
-  destruct (in_ctx_conv_r _ _ _ _ Hconv' Hin) as [[decl [Hin' Hd]]].
-  destruct (stability) as (_ & _ & _ & hst & _).
-  destruct (hst _ _ _ Hd _ Hconv) as [Hd'].
-  constructor; eexists ; split ; tea.
-  now symmetry.
-Qed.
-
 (** ** Changing the last type of a context *)
 
 Theorem stability1 (Γ : context) A A' :

@@ -229,44 +229,7 @@ Definition isSum_whnf t (i : isSum t) : whnf t :=
 
 Equations Derive Signature for isNat.
 
-Lemma isNat_zero (n : isNat tZero) : n = ZeroNat.
-Proof.
-  depelim n.
-  1: easy.
-  inversion w.
-Qed.
-
-Lemma isNat_succ t (n : isNat (tSucc t)) : n = SuccNat.
-Proof.
-  depelim n.
-  1: easy.
-  inversion w.
-Qed.
-
-Lemma isNat_ne t (n : isNat t) : whne t -> ∑ w, n = NeNat w.
-Proof.
-  intros w.
-  depelim n.
-  1-2: now inversion w.
-  now eexists.
-Qed.
-
 Derive Signature for isId.
-
-Lemma isId_refl A a (n : isId (tRefl A a)) : n = ReflId.
-Proof.
-  depelim n.
-  1: reflexivity.
-  inversion w ; cbn ; easy.
-Qed.
-
-Lemma isId_ne t (n : isId t) : whne t -> ∑ w, n = NeId w.
-Proof.
-  intros w.
-  dependent inversion n ; subst.
-  1: inversion w.
-  now eexists.
-Qed.
 
 (** * Unicity of witnesses *)
 
@@ -284,12 +247,6 @@ Proof.
   f_equal; now eapply whne_uniq.
 Qed.
 
-Lemma isNat_uniq {t} (p q : isNat t) : p = q.
-Proof.
-  destruct p; depind q; try easy; try now inversion w.
-  f_equal; eapply whne_uniq.
-Qed.
-
 Lemma isId_uniq {t} (p q : isId t) : p = q.
 Proof.
   destruct p; depind q; try easy; try now inversion w.
@@ -298,18 +255,6 @@ Qed.
 
 Derive Signature for isBool.
 Derive Signature for isSum.
-
-Lemma isBool_uniq {t} (p q : isBool t) : p = q.
-Proof.
-  destruct p; depind q; try easy; try now inversion w.
-  f_equal; eapply whne_uniq.
-Qed.
-
-Lemma isSum_uniq {t} (p q : isSum t) : p = q.
-Proof.
-  destruct p; depind q; try easy; try now inversion w.
-  f_equal; eapply whne_uniq.
-Qed.
 
 (** ** The lift and the decoding as the formers of LibLogRel.Syntax.Lifts *)
 

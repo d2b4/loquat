@@ -57,32 +57,6 @@ Inductive isCanonical : term -> Type :=
 
 #[global] Hint Constructors isCanonical : gen_typing.
 
-Lemma can_whne_exclusive t : isCanonical t -> whne t -> False.
-Proof.
-  intros Hcan Hne.
-  inversion Hcan ; subst ; inversion Hne.
-Qed.
-
-Lemma whnf_can_whne t : whnf t <~> isCanonical t + whne t.
-Proof.
-  split.
-  - intros [].
-    all: try solve [left ; now constructor | now right].
-  - intros [[]|[]] ; now repeat constructor.
-Qed.
-
-Lemma not_can_whne t : whnf t -> ~ isCanonical t -> whne t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
-Qed.
-
-Lemma not_whne_can t : whnf t -> ~ whne t -> isCanonical t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
-Qed.
-
 (** ** Stacks *)
 (** A representation of evaluation contexts as lists of destructors with a hole.
   Every neutral is a variable in an evaluation context; the decoding of a
