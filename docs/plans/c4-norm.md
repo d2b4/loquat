@@ -64,13 +64,21 @@ fragment, which has no Kan composition and no Glue types.
             `coe_is_equiv` at its type, given the bundle's Kan
             predicate at the tube's decodings. Split, in this order:
             - (n3d8h2c2d) `coe_is_equiv` related from the identity
-              equivalence at its base, along a line Kan where the
-              cofibration holds (NbeKanIsEquivFun.v's
-              `ckan_at_line_coe_is_equiv`) (`NbeSemIdEquiv.v`'s
-              `cper_id_is_equiv`, and `cper_id_equiv` along a trivial
-              direction), `cuhyps_equiv` from the bundle
+              equivalence at its base, `cuhyps_equiv` from the bundle
               at each branch of the split, and `cuhyps_kan_off`'s
-              hypothesis removed;
+              hypothesis removed. Split, in this order:
+              - (n3d8h2c2d2) where `α` holds, the pair of `coe_fun t r' r`
+                and `coe_is_equiv t r r'` related at
+                `equiv (TEl P) (TEl b)`, and the types of equivalences
+                equal there: NbeKanCoeIsEquiv.v's
+                `cper_coe_is_equiv_line` read at the type over
+                `coe_fun t r' r` at the stage, NbeKanUFun.v's
+                `cper_com_u_fun_tube` for the function, and the pair at
+                Σ;
+              - (n3d8h2c2d3) `cuhyps_equiv` from the bundle at each
+                branch of the split (`NbeSemIdEquiv.v`'s
+                `cper_id_equiv` along a trivial direction), and
+                `cuhyps_kan_off`'s hypothesis removed;
           - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
             code's Glue type, with the bundle's hypotheses moved to
             the abstraction and the equivalences' relation read off
