@@ -19,6 +19,27 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), changing the technique of C4's Norm part (n3d8h2c2c)
+  ([c4-norm.md](../plans/c4-norm.md)), the Kan predicate along the
+  line of `is_equiv` types that `coe_is_equiv` coerces along. Options:
+  (a) as planned, the predicate assembled by hand at each former of
+  `is_equiv`, by `ckan_at_pi`, `ckan_at_sigma`, `ckan_at_path`,
+  `ckan_at_hfiber` and `ckan_at_el`, each fed the equalities of its
+  parts at every reached pair; (b) NbeKanLineAll.v's induction on
+  `ckv`, which already composes those lemmas along a type, freed of
+  its hypothesis at universes (`cuhyps_kan`, the clause this part
+  helps to prove) for types without a universe in them
+  (`ty_univ_free`, `ckan_line_ckv_free`), and applied to `is_equiv`
+  over two code variables and a function variable, instantiated at
+  the line's substitution. Chosen (b): `is_equiv` over decodings has
+  no universe in it, the induction is proved once, and (a) would
+  repeat its cases at a fixed type. It needs `ckv` of `is_equiv` over
+  decodings, which no lemma gives yet. Reversing it costs the
+  `ckv` builders and the generalised induction, both kept as lemmas
+  that stand on their own. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the route of C4's Norm part (n3d8h2c1a)
   ([c4-norm.md](../plans/c4-norm.md)), `teq_abs`'s move at the `equiv`
   types of two Glue types. Found when building it: the planned route,

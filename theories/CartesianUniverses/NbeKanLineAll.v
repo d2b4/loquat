@@ -3,7 +3,9 @@
     induction on the size of the line (C4's Norm, part (n3d8g7c5b3c2),
     docs/plans/c4-norm.md), where the clauses of the [com_u] codes
     hold ([cuhyps_kan], NbeKanUCong.v), which the
-    fundamental lemma is to give. A decoding is Kan against every right
+    fundamental lemma is to give, or at a line whose left type has no
+    universe in it ([ty_univ_free], [ckan_line_ckv_free]; part
+    (n3d8h2c2c1)), where those clauses are not used. A decoding is Kan against every right
     side, and every line against a decoding, from the clause at its
     code (NbeKanLineEl.v); the universes, by the relation at a universe
     (NbeKanUniv.v), at one level, since two universes equal at a stage
@@ -31,7 +33,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List Lia Wf_nat.
+From Stdlib Require Import List Lia Wf_nat Bool.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeKanLineEl NbeKanLineGlueAll NbeKanLinePi.
 From Loquat.CartesianUniverses Require Import NbeSemForm NbeKanValidDsubst.
@@ -97,21 +99,42 @@ Qed.
 
 (** * The predicate at every valid line *)
 
-Theorem ckan_line_ckv :
-  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  forall A phi Gamma l A', ckv phi Gamma A A' -> ckan_line phi Gamma l A A'.
+(** [ty_univ_free A]: no universe is among [A]'s type components. The
+    clause at [com_u]'s codes is asked only at the universes. *)
+Fixpoint ty_univ_free (A : ty) : bool :=
+  match A with
+  | TBool | TS1 | TEl _ => true
+  | TU _ => false
+  | TPi A B | TSigma A B => ty_univ_free A && ty_univ_free B
+  | TPath A _ _ => ty_univ_free A
+  | TGlue _ T _ B => ty_univ_free T && ty_univ_free B
+  end.
+
+Lemma ty_univ_free_dsubst sigma A : ty_univ_free (ty_dsubst sigma A) = ty_univ_free A.
+Proof. revert sigma; induction A; intros sigma; cbn [ty_dsubst ty_univ_free]; congruence. Qed.
+
+(** A component with a universe is one of [A]'s. *)
+Local Ltac univ_sub C :=
+  let Hf := fresh in
+  intros Hf; apply C; cbn [ty_univ_free]; rewrite ?ty_univ_free_dsubst in Hf; rewrite Hf;
+  rewrite ?andb_false_r; reflexivity.
+
+Theorem ckan_line_ckv_gen :
+  forall A, (ty_univ_free A = false ->
+             forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  forall phi Gamma l A', ckv phi Gamma A A' -> ckan_line phi Gamma l A A'.
 Proof.
-  intros C A; induction A as [A IH] using ty_size_ind; intros phi Gamma l A' HA.
+  intros A; induction A as [A IH] using ty_size_ind; intros C phi Gamma l A' HA.
   destruct A as [| A B | A B | A a0 a1 | a T f B | | j | t];
     [| | | | | | | exact (ckan_line_ckv_el _ _ _ _ _ HA)].
   5: { (* Glue types *)
     pose proof HA as (_ & K); cbn [ckv] in K.
     assert (IT : forall zeta psi Delta X', ckv psi Delta (ty_dsubst zeta T) X' ->
       forall m, ckan_line psi Delta m (ty_dsubst zeta T) X')
-      by (intros; apply IH; [simpl; rewrite ty_size_dsubst; lia | assumption]).
+      by (intros; apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | assumption]).
     assert (IB : forall zeta psi Delta X', ckv psi Delta (ty_dsubst zeta B) X' ->
       forall m, ckan_line psi Delta m (ty_dsubst zeta B) X')
-      by (intros; apply IH; [simpl; rewrite ty_size_dsubst; lia | assumption]).
+      by (intros; apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | assumption]).
     destruct (decide phi a) eqn:Ha.
     { apply (ckan_line_glue _ _ _ _ _ _ _ _ HA); [intros; apply IT; assumption | intros; apply IB; assumption
         | intros ? ? ? ? Ha'; rewrite Ha in Ha'; discriminate | intros ? Ha'; rewrite Ha in Ha'; discriminate]. }
@@ -136,8 +159,8 @@ Proof.
     apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
     apply ckan_line_pi; [exact (proj1 EA) | | | apply (csem_ty_lvl_cumu _ _ lB) | apply (csem_ty_lvl_cumu _ _ lB')];
       try lia; try assumption.
-    + apply IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, KA].
-    + apply IH; [simpl; lia | exact KB].
+    + apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | apply ckv_dsubst, KA].
+    + apply IH; [simpl; lia | univ_sub C | exact KB].
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 (proj2 K))).
   - (* Σ types *)
     destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB.
@@ -146,17 +169,28 @@ Proof.
     apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
     apply ckan_line_sigma; [exact (proj1 EA) | | | | apply (csem_ty_lvl_cumu _ _ lB) | apply (csem_ty_lvl_cumu _ _ lB')];
       try lia; try assumption.
-    + apply IH; [simpl; lia | exact KA].
-    + apply IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, KA].
-    + apply IH; [simpl; lia | exact KB].
+    + apply IH; [simpl; lia | univ_sub C | exact KA].
+    + apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | apply ckv_dsubst, KA].
+    + apply IH; [simpl; lia | univ_sub C | exact KB].
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 (proj2 K))).
   - (* path types *)
-    apply ckan_line_path, IH; [simpl; rewrite ty_size_dsubst; lia | apply ckv_dsubst, K].
+    apply ckan_line_path, IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | apply ckv_dsubst, K].
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 K)).
   - apply ckan_line_s1.
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
   - (* the universes *)
-    apply ckan_line_univ_csv; [| apply cuniv_all_el | apply C].
+    apply ckan_line_univ_csv; [| apply cuniv_all_el | apply C; reflexivity].
     rewrite <- Eh; exact (csv_trans _ _ _ _ _ HS (csv_head _ _ _ (csv_wf_r _ _ _ _ HS))).
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
 Qed.
+
+Corollary ckan_line_ckv :
+  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  forall A phi Gamma l A', ckv phi Gamma A A' -> ckan_line phi Gamma l A A'.
+Proof. intros C A; exact (ckan_line_ckv_gen A (fun _ => C)). Qed.
+
+(** A valid pair whose left side has no universe is Kan along every
+    line, with no hypothesis on [com_u]'s codes. *)
+Corollary ckan_line_ckv_free A phi Gamma l A' : ty_univ_free A = true ->
+  ckv phi Gamma A A' -> ckan_line phi Gamma l A A'.
+Proof. intros Hf; apply ckan_line_ckv_gen; intros Hf'; rewrite Hf in Hf'; discriminate. Qed.

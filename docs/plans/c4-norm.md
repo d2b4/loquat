@@ -64,10 +64,19 @@ fragment, which has no Kan composition and no Glue types.
             `coe_is_equiv` at its type, given the bundle's Kan
             predicate at the tube's decodings. Split, in this order:
             - (n3d8h2c2c) the Kan predicate at the line of `is_equiv`
-              types that `coe_is_equiv` coerces along, equal at each
-              point by `NbeIsEquivEq.v`'s `cteq_is_equiv`, by
-              `ckan_at_pi`, `ckan_at_sigma`, `ckan_at_path`,
-              `ckan_at_hfiber` and `ckan_at_el`;
+              types that `coe_is_equiv` coerces along, by
+              NbeKanLineAll.v's `ckan_line_ckv_free` (decisions.md,
+              2026-11-05). Split, in this order:
+              - (n3d8h2c2c2) `ckv` of `is_equiv` over two decodings
+                and a function between them: builders at Π, Σ and
+                Path types from `ckv` of the parts and `csv` of the
+                whole, and `ckv` of `contractible` and `hfiber`;
+              - (n3d8h2c2c3) the Kan predicate at `is_equiv` over
+                two code variables and a function variable,
+                instantiated at the line's substitution
+                (`ty_subst_is_equiv`), with the bundle's codes and
+                `coe_fun` from `r'` to the line's point related along
+                the line;
             - (n3d8h2c2d) `coe_is_equiv` related from the identity
               equivalence at its base (`NbeSemIdEquiv.v`'s
               `cper_id_is_equiv`, and `cper_id_equiv` along a trivial
