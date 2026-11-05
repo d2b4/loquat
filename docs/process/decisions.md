@@ -19,6 +19,34 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the clauses at `TEl` for codes that turn neutral, for
+  C4's Norm part (n3d8g7c4a2b1) ([c4-norm.md](../plans/c4-norm.md)).
+  Option (i) of the entry below lets a code read at one stage turn
+  neutral at a later one. Weakening `teq_el_l` and `teq_el_r` to ask a
+  code at the identity stage and a code or a neutral code at the others
+  makes `teq_shift` (`NbePerShift.v`) false: `TEl (var 0)` under an
+  environment reading the code of `bool` at the identity stage and a
+  neutral code at a stage `τ` meets the clause against `bool`, and,
+  shifted by `τ`, no constructor relates it to `bool`. Options: (a)
+  keep option (i) and let the clauses also ask, at each stage where the
+  term reads a neutral code, its decoding there (`TEl t` at the shifted
+  closure, at its head) related to the shift of the decoding at the
+  identity stage, with the like premise in `teq_ne` and clause in
+  `unat` from a stage where a code is read to a later one where a
+  neutral code is; (b) turn to option (ii) of the entry below. Chosen:
+  (a). The case shows any model in which codes turn neutral needs that
+  link, and the premise is a derivation at a closure at its head, so it
+  adds no regress to the inductive; (b) still meets the obstacle
+  recorded below, `univ_rel`'s transitivity through a code. Tried
+  only as far as the failing case: the change of the clauses broke
+  twenty-three files, of which those reading the premise at the
+  identity stage only took it with one change each. Reversing (a)
+  costs nothing until (n3d8g7c4a2b1a) lands, then the premise's cases
+  in the laws of `teq_`; it stops being cheap once (n3d8g7c4a2b1c)
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C4's completeness model takes the rule
   `E_cglue_face`, for C4's Norm parts (n3d8g7c4a2b) and (n3d8g7c4b)
   ([c4-norm.md](../plans/c4-norm.md), "Open"). A Glue code whose

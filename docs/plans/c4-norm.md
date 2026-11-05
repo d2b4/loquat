@@ -841,11 +841,35 @@ fragment, which has no Kan composition and no Glue types.
                 `NbeSemGlueTy.v`'s `TE_glue_face`, by option (i) of the
                 "Open" note on `E_cglue_face` below (decision of
                 2026-11-04 on how the model takes the rule). Split:
-                - (n3d8g7c4a2b1) `teq_el_l`, `teq_el_r` and `unat`
-                  asking a code at the identity stage and, at the other
-                  stages, a code or a neutral code, their users
-                  restated, over the present evaluation, at which the
-                  constructions give a code;
+                - (n3d8g7c4a2b1) the clauses at `TEl`, `teq_ne` and
+                  `unat` for a code that turns neutral at a later
+                  stage. Tried as first planned, `teq_el_l` and
+                  `teq_el_r` asking a code at the identity stage and a
+                  code or a neutral code at the others, `teq_shift`
+                  fails: `TEl (var 0)` under an environment reading the
+                  code of `bool` at the identity stage and a neutral
+                  code at a stage `τ` relates to `bool`, and, shifted
+                  by `τ`, only to a decoding of the same neutral or a
+                  Glue type on its cofibration. So the clauses also
+                  ask, at each stage where the term reads a neutral
+                  code, its decoding there related to the shift of the
+                  decoding at the identity stage (decision of
+                  2026-11-04 on the clauses at `TEl` for codes that
+                  turn neutral). Split:
+                  - (n3d8g7c4a2b1a) `teq_el_l` and `teq_el_r` with that
+                    premise, vacuous while the term reads a code at
+                    every stage, their users restated;
+                  - (n3d8g7c4a2b1b) the like premise of `teq_ne` and
+                    clause of `unat`, from a stage where a code is read
+                    to a later one where a neutral code is, `unat`'s at
+                    `TEl (var 0)` under an environment holding the
+                    computation, vacuous likewise;
+                  - (n3d8g7c4a2b1c) the clauses asking a code at the
+                    identity stage and a code or a neutral code at the
+                    others, and the persistence of codes giving a code
+                    or a neutral code, with the laws of `teq_`
+                    (`NbePerShift.v` and the files beside it) using the
+                    new premises;
                 - (n3d8g7c4a2b2) a Glue code evaluated as its part's
                   value at the stages where its cofibration holds, as
                   tried in (n3d8g7c4a2a), with `NbeSemCodesGlue.v`'s
@@ -899,10 +923,13 @@ the parts after (n3d1) do not restate C3's files one by one.
   `univ_rel` also relating, at a stage, a code and a neutral code
   whose decodings are equal, the neutral's as `TEl (var 0)` under an
   environment holding it. Option (i) chosen (decision of 2026-11-04
-  on how the model takes the rule): untested is that the stability of
-  `teq_` under stages, at a stage where a Glue code read at the
-  identity stage reads a neutral code, goes through `teq_glue_l`'s
-  inversion, as `csem_ty_glue_face` uses it.
+  on how the model takes the rule). The stability of `teq_` under
+  stages, at a stage where a code read at the identity stage turns
+  neutral, needs a premise relating the decoding there to the shifted
+  decoding, which (n3d8g7c4a2b1) adds; untested is that symmetry and
+  transitivity carry it, and that the fundamental lemma gives `unat`'s
+  clause at a Glue code through `teq_glue_l`'s inversion, as
+  `csem_ty_glue_face` uses it.
 
 - From (n3d8g7c1) and (n3d8g7c3): `ckan_at_glue_glue_valid` and
   `ckan_line_glue` ask the parts of two Glue types equal at the
