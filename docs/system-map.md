@@ -767,3 +767,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `NbeShiftCodes.v` (`CartesianUniverses/`) has 317 lines, over
+  the line guideline since parts (n3d8g7c4a2b1c1) and (n3d8g7c4a2b1c2a)
+  of C4's Norm added to it, and splits by subject: the readings,
+  ungluing and derivations at later stages (`ccode_shift` to
+  `teq_irr`, about 115 lines), which a dozen of C4's files use, and the
+  naturality of the codes a term reads under a stage
+  (`teq_nat_shift` to `el_ne_of_ne`, about 200 lines), which only
+  `NbePerShift.v`, `NbeDecode.v` and `NbeSemElCodes.v` use. Fixing it
+  keeps each file to one subject; the clauses of `teq_` at `TEl` that
+  later parts of C4's Norm may change again are stated by the second,
+  which would grow further. Fix, one batch: move the second subject to
+  a new file, say `NbeShiftNat.v`, importing `NbeShiftCodes.v` and
+  restating its section's three hypotheses, with a ledger row, and
+  import it where those three files use it; no statement changes.
