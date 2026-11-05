@@ -19,13 +19,13 @@
     both cases share (part (n3d8g7c4a2b1c2b2)).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbePerUnfold,
+    Dependencies: CartesianUniverses.NbeShiftNat, CartesianUniverses.NbePerUnfold,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbeElCof,
     CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require Export NbeShiftCodes.
+From Loquat.CartesianUniverses Require Export NbeShiftNat.
 From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerLeft NbeElCof NbeCofLevels NbeSubstWk.
 
 (** * Natural codes *)

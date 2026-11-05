@@ -16,14 +16,14 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSemCodes, CartesianUniverses.NbePerLaws,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeShiftCodes, Stdlib.
+    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeShiftNat, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemCodes.
 From Loquat.CartesianUniverses Require Import NbePerLaws NbeNeApp NbeCofReadings NbeCofLevels
-  NbeShiftCodes.
+  NbeShiftNat.
 Import ListNotations.
 
 (** * Codes of a type under their environment *)

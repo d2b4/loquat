@@ -101,7 +101,7 @@ fragment, which has no Kan composition and no Glue types.
           relations at the universes below the level, with the Kripke
           premises of its clauses moved by `teq_ext`, and at `TEl` the
           shifted derivation of the codes composed with their
-          naturality by `teq_trans` (`NbeShiftCodes.v`,
+          naturality by `teq_trans` (`NbeShiftNat.v`,
           `NbePerShift.v`), landed, with `teq_ne` asking the same
           naturality of each neutral code from every stage at which it
           reads a code (decision of 2026-10-31 on `teq_ne`);
@@ -887,7 +887,7 @@ fragment, which has no Kan composition and no Glue types.
                       - (n3d8g7c4a2b1c2a) `teq_ne`'s persistence, with
                         the laws under stages, similarity, cofinal
                         environments and lifts and `teq_el_cof` using
-                        (b1b)'s premise, and `NbeShiftCodes.v`'s
+                        (b1b)'s premise, and `NbeShiftNat.v`'s
                         `el_of_ne` giving `ccodes`, landed;
                       - (n3d8g7c4a2b1c2b) `unat`'s persistence, with
                         `unat_sim`, `unat_glue`, `unat_clift` and the
@@ -978,7 +978,7 @@ the parts after (n3d1) do not restate C3's files one by one.
   decoding, which (n3d8g7c4a2b1) adds; (n3d8g7c4a2b1c1) found that
   symmetry and transitivity carry it at `teq_el_l` and `teq_el_r`, and
   that the law under stages composes it there with the shifted
-  decoding (`NbeShiftCodes.v`'s `teq_ne_shift`), and (n3d8g7c4a2b1c2a)
+  decoding (`NbeShiftNat.v`'s `teq_ne_shift`), and (n3d8g7c4a2b1c2a)
   the same at `teq_ne`; (n3d8g7c4a2b1c2b1) found that a decoding
   moves along computations related at the universe by the same
   induction as `teq_el_cof`'s, and (n3d8g7c4a2b1c2b2) that `unat`'s

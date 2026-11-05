@@ -63,7 +63,7 @@ or "below", it means the backlog of its date, which
   persistence in `teq_ne` and `unat`, with the laws using
   (n3d8g7c4a2b1b)'s. Why: the first is consistent alone, since
   `teq_ne` and `unat` still give codes at every stage where
-  `NbeShiftCodes.v`'s `el_of_ne` builds `teq_el_l` from them, and each
+  `NbeShiftNat.v`'s `el_of_ne` builds `teq_el_l` from them, and each
   half touches about twenty files, near one batch. Reversing it costs
   nothing but merging two parts' plans; it stops being cheap once
   (n3d8g7c4a2b1c2) lands. Decided under the reversible-decision rule;
