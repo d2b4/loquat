@@ -65,16 +65,26 @@ fragment, which has no Kan composition and no Glue types.
             from the syntax give it, and the others take it as a
             hypothesis; split (decision of 2026-11-05 on the split of
             (n3d8h2c1)):
-            - (n3d8h2c1b) the clause, its relation an argument of the
-              constructor and its two premises appended last; the laws
-              with it, `teq_abs` by (h2c1a2), `cabs`'s Glue clause
-              asking its parts under every renaming and shift as its Π
-              clause does (`NbeAbsSlots.v` gives them by
-              `slots_cof_kripke`), and `cglue_stage_at`
-              (NbeGlueStages.v) with the clause, given by
-              NbeSemGlueTy.v from the typing and taken by
-              NbeKanUCong.v's `cuhyps_stage` as a hypothesis carried as
-              `cuhyps_kan` is, until (n3d8h2c2);
+            - (n3d8h2c1b) split when reached: the clause asks a
+              derivation from `equiv T B` to `equiv T' B'` at the Glue
+              type's level, the larger of `T`'s and `B`'s, so that its
+              laws follow from the premises' by induction, while the
+              typing gives `equiv T B` equal to itself, on the left
+              only, at a level of its own. `NbeEquivLower.v`
+              ((n3d8h2c1b1)) lowers it and gives the right side:
+              - (n3d8h2c1b2) the clause, its relation an argument of
+                the constructor and its two premises appended last,
+                the derivation from `equiv T B` to `equiv T' B'` and
+                the relation of `f` and `f'`; the laws with it,
+                `teq_abs` by (h2c1a2), `cabs`'s Glue clause asking its
+                parts under every renaming and shift as its Π clause
+                does (`NbeAbsSlots.v` gives them by
+                `slots_cof_kripke`), and `cglue_stage_at`
+                (NbeGlueStages.v) with the clause, given by
+                NbeSemGlueTy.v from the typing through
+                `tself_equiv_lower` and `cteq_equiv_parts` and taken
+                by NbeKanUCong.v's `cuhyps_stage` as a hypothesis
+                carried as `cuhyps_kan` is, until (n3d8h2c2);
           - (n3d8h2c2) the clause at `com_u`'s equivalences, from the
             bundle: `coe_fun` as `NbeKanUFun.v` relates it, and
             `coe_is_equiv` at its type, given the bundle's Kan
