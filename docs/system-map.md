@@ -767,3 +767,42 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D1 states fifty-three declarations kept from LogRel-Coq that nothing
+  in `theories/` or `audit/` uses and that are no headline theorems,
+  thirteen of them those that `d41364b3` deleted from D2 and D2-W, a fix
+  that reached only D1's identical copies. In `theories/MLTT/`: `Algorithmic/TypingSoundness.v`'s
+  `bn_alg_typing_sound`; `GenericConsequences.v`'s `redtmwf_appwk`;
+  `GenericDerived.v`'s `convneu_simple_app`, `ty_id'` and `convtm_id`;
+  `GenericDerivedComp.v`'s `convtm_comp`; `GenericDeterminism.v`'s
+  `isWfFun_isFun`; `LogicalRelation/Definition/Def.v`'s `LRbuild0`,
+  `LogRel1`, `LRPi_`, `redTmRecFwd` and `redTmRecBwd`;
+  `Definition/Helper.v`'s `eta`, `beta_pack` and `beta_ad`;
+  `Definition/Universe.v`'s `level_unique'`;
+  `LogicalRelation/Escape.v`'s `escapeConv`; `Induction.v`'s `LR_rec`;
+  `InstKripke.v`'s `instKripkeTm` and `instKripkeFamConvTm`;
+  `Introductions/Application.v`'s `codSubst`; `Introductions/Pi.v`'s
+  `LRPiPoly`; `Introductions/SimpleArr.v`'s `polyRedArrExt`;
+  `Inversion.v`'s `invLRU` and `invLRne`; `Neutral.v`'s `neuTerm`;
+  `NormalRed.v`'s `normRedNe0`; `Reduction.v`'s `redwfSubst`,
+  `redSubstTmEq'` and `redwfSubstTmEq`;
+  `TransitivityConsequences.v`'s `kripkeLRurefl`;
+  `Syntax/NormalForms.v`'s `isNat_zero`, `isNat_succ`, `isNat_ne`,
+  `isNat_uniq`, `not_can_whne` and `not_whne_can`;
+  `Syntax/WeakeningLemmas.v`'s `wk_arr` and `wk_comp`;
+  `TypingProperties/ConvCtx.v`'s `conv_well_subst`; `Stability.v`'s
+  `_convCtxSym`; `TypeInjectivity.v`'s `conv_univ_r`;
+  `WhClassification.v`'s `nat_isNat`, `neutral_isNeutral` and
+  `isType_ty`; `Validity/Escape.v`'s `escapeValid` and `escapeValidTy`;
+  `Introductions/Var.v`'s `var1Valid`; `IrrelevancePER.v`'s
+  `irrValidTyRfl` and `irrelevanceLift`; `Properties.v`'s
+  `wellformedSubstEq`; `ValidityTacticsMore.v`'s `Vtt` and `Vvt`. Each
+  was counted by its tokens over `theories/MLTT/`, `audit/` and
+  `theories/Certificates/`, D1's only importers; `Example`s and
+  instances, which resolution finds, are not counted. Fixing it removes
+  dead code from the reference system of the ladder's first rung.
+  Nothing builds on them. Fix, one batch: delete the fifty-three, rescan
+  (a deletion can orphan another), name them in the changed files' ledger
+  notes, and turn a `ported` row among those files `adapted`; no other
+  statement changes. A pair of `scripts/duplicate-exceptions.txt` that
+  names a changed file is deleted from both copies or its line updated.
