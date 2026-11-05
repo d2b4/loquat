@@ -19,6 +19,30 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the design of C4's Norm part (n3d8h1c2b2), the
+  reading of the right side's composition at the stages where the left
+  code line reads a neutral code ([c4-norm.md](../plans/c4-norm.md)).
+  Found when planning it: the reading is cofinal in both directions,
+  and the direction in which the composition reads at all needs the
+  right side's layers (Glue types whose cofibration holds, decodings
+  whose code reads a code) to be finitely many. Induction on the fuel,
+  as the decision on the design and split of (n3d8h1c2b) chose, bounds
+  the composition's reading by the reflection's but gives no such
+  bound, since the abstraction at which a decoding composes reads its
+  parts only cofinally (`cabs`), not at the same fuel. Options: (a)
+  induction on the fuel, as planned; (b) induction on an inductive
+  predicate of layers, read off the derivation at the generic point,
+  which is finite, and moved to the abstraction along `cabs`,
+  similarity and cofinal readings, which the derivation is not; (c)
+  induction on the derivation, which fails at `teq_el_r`, as that
+  decision found. Chosen (b), split into (c2b2a) the layers and their
+  moves and (c2b2b) the reading by induction on them; (c2b2a) landed
+  with it (`NbeNeLayers.v`). Reversing costs `NbeNeLayers.v`, which
+  nothing else reads yet; it stops being cheap once (c2b2b) builds on
+  it. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the design and split of C4's Norm part (n3d8h1c2b), the
   right sides that `teq_el_r` and `teq_glue_r` relate to a decoding of
   a neutral code ([c4-norm.md](../plans/c4-norm.md)). Found when
