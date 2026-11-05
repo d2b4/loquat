@@ -63,19 +63,10 @@ fragment, which has no Kan composition and no Glue types.
             `coe_fun` as `NbeKanUFun.v` relates it, and
             `coe_is_equiv` at its type, given the bundle's Kan
             predicate at the tube's decodings. Split, in this order:
-            - (n3d8h2c2c) the Kan predicate at the line of `is_equiv`
-              types that `coe_is_equiv` coerces along, by
-              NbeKanLineAll.v's `ckan_line_ckv_free` (decisions.md,
-              2026-11-05). Left:
-              - (n3d8h2c2c3b2) `coe_fun` from `r'` to the line's
-                point related along the line at the functions between
-                the codes' decodings, the hypothesis of
-                NbeKanIsEquivLine.v's `ckan_at_line_is_equiv`, from the
-                bundle's Kan predicate at the tube's decodings, as
-                NbeKanUFun.v's `cper_coe_tube` relates it at `r`, under
-                every renaming and later stage (`cper_pi_iff`);
             - (n3d8h2c2d) `coe_is_equiv` related from the identity
-              equivalence at its base (`NbeSemIdEquiv.v`'s
+              equivalence at its base, along a line Kan where the
+              cofibration holds (NbeKanIsEquivFun.v's
+              `ckan_at_line_coe_is_equiv`) (`NbeSemIdEquiv.v`'s
               `cper_id_is_equiv`, and `cper_id_equiv` along a trivial
               direction), `cuhyps_equiv` from the bundle
               at each branch of the split, and `cuhyps_kan_off`'s

@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), changing the source of the Kan predicate in C4's Norm part
+  (n3d8h2c2c3b2) ([c4-norm.md](../plans/c4-norm.md)), `coe_fun` from
+  `r'` to the point of the line of `is_equiv` types related along it.
+  The plan took the predicate from the bundle's (`cuhyps`, at the
+  tube's decodings at every renaming of every later stage of the
+  composition's stage), but the coercion's target is the line's
+  point, which no dimension at those stages names, so the bundle's
+  predicate cannot be instantiated there. Options: (a) add to the
+  bundle the predicate at the tube with a dimension skipped, at every
+  later stage and point; (b) take it from NbeKanLineEl.v's
+  `cuniv_all_el`, the predicate at the decodings of every tube related
+  at `TU j`, at every environment and stage, at the stage of the
+  point, for the tube with that point skipped. Chosen (b): it is
+  proved, and (a) would move the same obligation to every producer of
+  the bundle, which take it from `cuniv_all_el` anyway. Reversing it
+  costs only NbeKanIsEquivFun.v's `cper_coe_fun_line`. It also
+  suggests that the bundle's own predicate is derivable from
+  `cuniv_all_el` wherever the bundle is built, which a later part may
+  use to drop it. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), changing the technique of C4's Norm part (n3d8h2c2c)
   ([c4-norm.md](../plans/c4-norm.md)), the Kan predicate along the
   line of `is_equiv` types that `coe_is_equiv` coerces along. Options:
