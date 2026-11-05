@@ -3,12 +3,13 @@
     docs/plans/c4-norm.md). Under the premises of the Kan predicate at
     [TEl c] against a right side [A'], the readbacks of the two bases,
     and of the two tubes on each face of the cofibration, agree
-    ([crb_com_el_base_eq], [crb_com_el_tube_eq]). Where the right side
-    is a decoding [TEl c'] and, off the cofibration and along a
-    direction not trivial, both code lines read neutral codes with the
-    same [unlift], the two compositions therefore read, up to the fuel,
-    the reflections of one neutral composition, each at its own decoding
-    at the target ([rcof_com_el_ne_agree]).
+    ([crb_com_el_base_eq], [crb_com_el_tube_eq]), so that, off the
+    cofibration and along a direction not trivial, the two compositions
+    read the reflections of one neutral composition
+    (NbeKanRightRead.v). Until part (n3d8h1c2b3) this file also read
+    them where the right side is a decoding whose code line reads a
+    neutral code with the same [unlift], which NbeKanRightStages.v's
+    [rcof_com_el_ne_read] now gives for every right side.
 
     Source: Written here, after C4's NbeComElNe.v, whose
     [rcof_com_el_reflect] reads each composition; C3 has no universes.
@@ -116,57 +117,3 @@ Proof.
 Qed.
 
 End Agree.
-
-(** * Two decodings at neutral codes *)
-
-(** Off the cofibration and along a direction not trivial, where the
-    code lines of two decodings related by the premises both read
-    neutral codes with the same [unlift], the two compositions read, up
-    to the fuel, the reflections of one neutral composition, each at
-    its own decoding at the target; a composition, it is not read as a
-    canonical form ([nterm]). *)
-Theorem rcof_com_el_ne_agree l c c' r r1 r' r1' a a' t t' b b' rho rho' delta sigma e e' :
-  cereg rho -> cereg rho' ->
-  ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
-  dim_eqb (dsubst (dcomp sigma delta) r) (dsubst (dcomp sigma delta) r') = false ->
-  decide [] (csubst (dcomp sigma delta) a) = false ->
-  ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
-  ccne (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e' ->
-  unlift e = unlift e' ->
-  exists N, nterm N /\
-    rcof (fun m => ceval (com (TEl c) r r' a t b) rho delta m sigma)
-      (fun m => reflect m (TEl c) (cat (cenv_shift sigma rho) m)
-         (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta)) N) /\
-    rcof (fun m => ceval (com (TEl c') r1 r1' a' t' b') rho' delta m sigma)
-      (fun m => reflect m (TEl c') (cat (cenv_shift sigma rho') m)
-         (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta)) N).
-Proof.
-  intros G G' P Hr Ha He He' Hu.
-  set (d := dcomp sigma delta) in *.
-  pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as (Er & Er' & Ea & _).
-  fold d in Er, Er', Ea.
-  assert (Hr' : dim_eqb (dsubst d r1) (dsubst d r1') = false) by (rewrite <- Er, <- Er'; exact Hr).
-  assert (Hdec : forall s, decide [] (csubst (dcomp s d) a) = decide [] (csubst (dcomp s d) a'))
-    by (intros s; apply Bool.eq_true_iff_eq; rewrite !InstanceLaws.decide_csubst; apply Ea).
-  assert (FF : faces (csubst d a) = faces (csubst d a')) by exact (faces_agree _ _ _ _ Hdec).
-  assert (Ha' : decide [] (csubst d a') = false).
-  { rewrite <- Ha; symmetry; apply Bool.eq_true_iff_eq.
-    rewrite !InstanceLaws.decide_csubst, <- !(Semantics.sat_ext _ _ _ (dcomp_id_l d)); apply Ea. }
-  destruct (rcof_com_el_reflect c r r' a t b rho delta sigma G l (TEl c') rho' r1 r1' a' t' b' G' P
-    e Hr Ha He) as (xb & f & Ts & Hb & Hf & HT & HL).
-  destruct (rcof_com_el_reflect c' r1 r1' a' t' b' rho' delta sigma G' l (TEl c) rho r r' a t b G
-    (ckan_prem_sym _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P) e' Hr' Ha' He')
-    as (xb' & f' & Ts' & Hb' & Hf' & HT' & HR).
-  fold d in Hb, Hf, HT, HL, Hb', Hf', HT', HR.
-  rewrite <- Er in Hb'; rewrite <- FF in Hf', HT'; rewrite <- Er, <- Er', <- FF, <- Hu in HR.
-  rewrite <- (crb_com_el_base_eq l c (TEl c') r r1 r' r1' a a' t t' b b' rho rho' delta sigma G G' P
-    _ _ Hb Hb') in HR.
-  rewrite (rsys_ext _ _ (fun e0 => Some (f e0))) in HT'.
-  2:{ intros e0 He0; f_equal; symmetry.
-      exact (crb_com_el_tube_eq l c (TEl c') r r1 r' r1' a a' t t' b b' rho rho' delta sigma G G' P
-        e0 _ _ He0 (Hf e0 He0) (Hf' e0 He0)). }
-  rewrite HT in HT'; injection HT' as <-.
-  exists (com (TEl (unlift e)) (dsubst d r) (dsubst d r') (disj (faces (csubst d a))) Ts xb).
-  split; [split; [intros [Hc | Hc]; discriminate | intros [Hc | (x & Hc)]; discriminate] |].
-  split; [exact HL | exact HR].
-Qed.

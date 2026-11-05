@@ -1,19 +1,20 @@
-(** The Kan predicate at two decodings whose code lines read neutral
-    codes alike in C4's completeness model (C4's Norm, part (n3d8g6d5a),
+(** The Kan predicate at a decoding against every right side in C4's
+    completeness model (C4's Norm, parts (n3d8g6d5a) and (n3d8h1c2b3),
     docs/plans/c4-norm.md). NbeKanElLeft.v's [ckan_at_el_l] asks, at
-    each stage where the left code line reads a neutral code, a
-    computation related to the right side's composition with which the
-    left composition agrees. Where the right side is a decoding [TEl c']
-    whose code line reads there a neutral code with the same [unlift],
-    as [teq_ne] relates them, the right side's composition is one: it
-    is related to itself, since part (n3d8h1c2a) with no Kan predicate
-    of the right side (NbeKanElNeRR.v's [rr_at]), and the two
-    compositions read the reflections of one neutral composition
-    (NbeComElNeAgree.v's [rcof_com_el_ne_agree]), which [cagree]'s
-    neutral disjunct ([cneu]) compares ([ckan_at_el_ne]). So a decoding
-    is Kan with itself, given only the Kan predicate at the abstraction
+    each stage where the left code line reads a neutral code, the right
+    side's composition related to itself, its tube and its base, which
+    NbeKanElNeRR.v's [rr_at] gives with no Kan predicate of the right
+    side, and a computation related to the right side's composition
+    with which the left composition agrees: the right side's
+    composition is one, since off the direction and the cofibration the
+    two compositions read the reflections of one neutral composition
+    (NbeKanRightStages.v's [rcof_com_el_ne_read]), which [cagree]'s
+    neutral disjunct ([cneu]) compares. So a decoding is Kan against
+    every right side, given only the Kan predicate at the abstraction
     of its decoding where its code line reads a code
-    ([ckan_at_el_self]).
+    ([ckan_at_el_any]), and with itself ([ckan_at_el_self]). Until part
+    (n3d8h1c2b3) the right side was a decoding whose code line reads
+    neutral codes alike (the case of [teq_ne]).
 
     Source: Written here, after C4's NbeKanElLeft.v, whose
     [el_stage] gives the stages where the code line reads a code; C3
@@ -33,54 +34,36 @@ From Loquat.CartesianUniverses Require Import NbeKanSelf NbeKanIcomPrem NbeSemDs
   NbeShiftLaws.
 Import ListNotations.
 
-(** * Two decodings at neutral codes *)
+(** * A decoding against every right side *)
 
-(** A line between two decodings is Kan, given the Kan predicate at
-    the abstraction of the left decoding where its code line reads a
-    code, and, where it reads a neutral code, the right code line's
-    reading of a neutral code with the same [unlift]: the right side's
-    composition is then related to itself, its tube and its base
-    (NbeKanElNeRR.v's [rr_at]). *)
-Theorem ckan_at_el_ne l c c' rho rho' delta : cereg rho -> cereg rho' ->
-  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) (TEl c') rho rho' delta r r1 r' r1' a a' t t' b b' ->
+(** A line with a decoding on the left is Kan against every right side,
+    given the Kan predicate at the abstraction of the decoding where its
+    code line reads a code. *)
+Theorem ckan_at_el_any l c A' rho rho' delta : cereg rho -> cereg rho' ->
+  (forall r r1 r' r1' a a' t t' b b', ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b' ->
      forall sigma A1 delta1,
      ccode (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar A1 delta1 ->
-     ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c'))
+     ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) A')
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho') dvar) ->
-  (forall sigma e,
-     ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
-     exists e', ccne (ceval c' (cenv_shift dshift (cenv_shift sigma rho')) (dup (dcomp sigma delta))) dvar e' /\
-       unlift e = unlift e') ->
-  ckan_at l (TEl c) (TEl c') rho rho' delta.
+  ckan_at l (TEl c) A' rho rho' delta.
 Proof.
-  intros G G' KA HN.
-  assert (KR : forall r r1 r' r1' a a' t t' b b' (P : ckan_prem l (TEl c) (TEl c') rho rho' delta
-      r r1 r' r1' a a' t t' b b') sigma,
-    ckan_rr (TEl c) (TEl c') (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
+  intros G G' KA.
+  assert (KR : forall r r1 r' r1' a a' t t' b b' (P : ckan_prem l (TEl c) A' rho rho' delta
+      r r1 r' r1' a a' t t' b b') sigma e,
+    ccne (ceval c (cenv_shift dshift (cenv_shift sigma rho)) (dup (dcomp sigma delta))) dvar e ->
+    ckan_rr (TEl c) A' (cenv_shift sigma rho) (cenv_shift sigma rho') (dcomp sigma delta)
       r r1 r' r1' a a' t' b')
     by (intros r r1 r' r1' a a' t t' b b' P;
-        exact (rr_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P (KA _ _ _ _ _ _ _ _ _ _ P) HN)).
-  apply ckan_at_el_l; [exact G | exact G' | | exact KA |].
-  { intros r r1 r' r1' a a' t t' b b' P sigma e _; exact (KR _ _ _ _ _ _ _ _ _ _ P sigma). }
+        exact (rr_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P (KA _ _ _ _ _ _ _ _ _ _ P))).
+  apply ckan_at_el_l; [exact G | exact G' | exact KR | exact KA |].
   intros r r1 r' r1' a a' t t' b b' P sigma e Hr Ha He.
-  destruct (HN sigma e He) as (e' & He' & Hu).
-  destruct (rcof_com_el_ne_agree l c c' r r1 r' r1' a a' t t' b b' rho rho' delta sigma e e'
-    G G' P Hr Ha He He' Hu) as (N & _ & HL & HR).
+  destruct (rcof_com_el_ne_read l c A' r r1 r' r1' a a' t t' b b' rho rho' delta sigma e
+    G G' P Hr Ha He) as (N & _ & (C0 & rC0 & dC0 & GC0 & LC0 & HL) & C & rC & dC & GC & LC & HR).
   assert (Gs : cereg (cenv_shift sigma rho)) by (apply cereg_shift, G).
   assert (Gs' : cereg (cenv_shift sigma rho')) by (apply cereg_shift, G').
-  pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as PS.
   set (d := dcomp sigma delta) in *; set (y := dsubst d r') in *.
-  set (R := com (TEl c') r1 r1' a' t' b') in *.
-  pose proof (ckan_prem_line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ y Gs Gs' PS) as LN.
+  set (R := com A' r1 r1' a' t' b') in *.
   pose proof (seq_shift_cons sigma delta r') as S; fold d y in S.
-  assert (LM : cteq l (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta))
-                 (TEl c') (cenv_shift sigma rho') (dscons y d))
-    by exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs Gs' Gs Gs' (ceenv_refl _) (seq_sym _ _ S)
-      (ceenv_refl _) (seq_refl _) LN).
-  assert (LR : cteq l (TEl c) (cenv_shift sigma rho) (dcomp sigma (dscons (dsubst delta r') delta))
-                 (TEl c) (cenv_shift sigma rho) (dscons y d))
-    by exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs Gs Gs Gs (ceenv_refl _) (seq_sym _ _ S)
-      (ceenv_refl _) (seq_refl _) (cteq_refl _ _ _ _ _ _ _ Gs Gs' LN)).
   (* the right side's composition at the shifted environment, read at
      the identity stage, is its composition read at [σ] *)
   assert (HX : rcof (fun m => ceval R (cenv_shift sigma rho') d m dvar)
@@ -94,12 +77,14 @@ Proof.
         | exact (proj1 (rrel_req _ _ (Rt m _ _ (seq_sym _ _ (dcomp_id_l _)))))]. }
   exists (ceval R (cenv_shift sigma rho') d); split.
   - apply el_move; [exact G | exact G' | apply creg_eval, Gs' |].
-    exact (proj1 (KR _ _ _ _ _ _ _ _ _ _ P sigma)).
+    exact (proj1 (KR _ _ _ _ _ _ _ _ _ _ P sigma e He)).
   - right; exists N; split.
-    + destruct LR as (R1 & D1); exists (TEl c), (cenv_shift sigma rho), (dscons y d), R1.
-      split; [exact Gs | split; [exact D1 | exact HL]].
-    + destruct LM as (R2 & D2); exists (TEl c'), (cenv_shift sigma rho'), (dscons y d), R2.
-      split; [exact Gs' | split; [exact D2 |]].
+    + destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs GC0 Gs GC0 (ceenv_refl _) (seq_sym _ _ S)
+        (ceenv_refl _) (seq_refl _) LC0) as (R1 & D1).
+      exists C0, rC0, dC0, R1; split; [exact GC0 | split; [exact D1 | exact HL]].
+    + destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs GC Gs GC (ceenv_refl _) (seq_sym _ _ S)
+        (ceenv_refl _) (seq_refl _) LC) as (R2 & D2).
+      exists C, rC, dC, R2; split; [exact GC | split; [exact D2 |]].
       exact (rcof_trans _ _ _ HX HR).
 Qed.
 
@@ -112,7 +97,4 @@ Corollary ckan_at_el_self l c rho delta : cereg rho ->
      ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp sigma delta)) (TEl c))
        (el_env c t b (cenv_shift sigma rho) (dcomp sigma delta) A1 delta1) (cenv_shift sigma rho) dvar) ->
   ckan_at l (TEl c) (TEl c) rho rho delta.
-Proof.
-  intros G KA; apply (ckan_at_el_ne _ _ _ _ _ _ G G KA).
-  intros sigma e He; exists e; split; [exact He | reflexivity].
-Qed.
+Proof. intros G KA; exact (ckan_at_el_any _ _ _ _ _ _ G G KA). Qed.

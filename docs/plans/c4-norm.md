@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), (n3d8h1c2b3), concluding (n3d8h1c2b) and (n3d8h1c2), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1206,11 +1206,20 @@ fragment, which has no Kan composition and no Glue types.
                 the left side substituted by the stage at each decoding
                 reading back as the left side (`NbeKanLeftSubst.v`);
               - (n3d8h1c2b3) `NbeKanElNeRR.v` restated for every right
-                side, from `right_read0` with the premises shifted to
-                each stage, and `ckan_at_el_l`'s hypotheses at the neutral
-                stages discharged;
+                side, landed: where the left code line reads a neutral
+                code the right side is Glue types whose cofibrations
+                hold over a decoding (`NbeKanRightStages.v`'s `gsh`),
+                there and after, so its composition reads its base and
+                tube as a decoding's, and off both a neutral composition
+                that the left's reads too (`rcof_com_el_ne_read`, from
+                `right_read0` shifted to the stage); so a decoding is
+                Kan against every right side given only the predicate
+                at its abstractions (`NbeKanElNe.v`'s `ckan_at_el_any`),
+                and `NbeKanElEl.v` and `NbeKanElRight.v`, which took the
+                neutral stages as hypotheses, were deleted;
           - (n3d8h1c3) `urel` switched to `ukel`, given by
-            `ukel_stages`, `ckan_at_el` and `cuniv_all_ukan` from it,
+            `ukel_stages`, `ckan_at_el` (by `ckan_at_el_any`) and
+            `cuniv_all_ukan` from it,
             and `ukan`, `ukan_stages` and `csame` deleted if nothing
             else reads them;
         - (n3d8h1d) `ukan_stages (teq j)`, split (2026-11-05); its
@@ -1344,21 +1353,6 @@ the parts after (n3d1) do not restate C3's files one by one.
   stage by stage at the decodings of the codes read instead
   ((n3d8h1b)), so that invariance becomes one under cofinal code
   environments.
-- Found 2026-11-01 when planning (n3d8g6d4), and checked in Rocq by
-  (n3d8g6d5b) but for one case: in the predicate at every valid line
-  ((n3d8g7)), `ckan_at_el_l`'s neutral hypothesis is reached only at
-  `teq_ne`, and `teq_el_r` goes through `ckan_at_el_r`, and `teq_el_l`
-  leaves the hypothesis vacuous (`NbeKanElEl.v`). Untested is
-  `teq_glue_r`, a right side that is a Glue type whose cofibration
-  holds, which should go through the predicate at Glue types to the
-  line from `TEl c` to its part. Since (n3d8g7c4a2b1c1), `teq_el_l`
-  no longer leaves the hypothesis vacuous: `NbeKanElEl.v` asks it
-  where the code line reads a code at the identity stage and a
-  neutral code at a later one. (n3d8g7c5)'s induction reads the
-  decodings from the clause at their codes (`NbeKanLineEl.v`) and
-  does not reach it; the fundamental lemma, giving the clause at each
-  code former by these lemmas ((n3d8h)), must, from the clause's last
-  premise.
 - From the decision of 2026-11-01 on what `cagree` asks (in
   `decisions.md`, with the analysis that rejects uniform cofinality
   and agreement through other related computations): `crefl_sigma`

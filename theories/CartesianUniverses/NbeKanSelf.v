@@ -13,8 +13,7 @@
     a composition at a decoding; part (n3d8h1c1) has those take the
     relations, which NbeKanEl.v also gives from the Kan predicate at
     the abstraction of a code's decoding.
-    The Kan predicate itself is symmetric ([ckan_at_sym]), which gives
-    NbeKanElRight.v's case.
+    The Kan predicate itself is symmetric ([ckan_at_sym]).
 
     Source: Written here, after C3's [ckan_at_sym] and [ckan_at_trans]
     (CartesianCircle's NbeKanLineEq.v), whose premises at the swapped

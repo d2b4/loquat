@@ -15,10 +15,11 @@
     (NbeComEl.v's [rcof_com_el_code]), against the left side
     substituted by the stage ([ckan_prem_el_abs_r]), which reads the
     same neutral composition (NbeKanLeftSubst.v); at a decoding of a
-    neutral code both sides read one neutral composition, as in
-    NbeComElNeAgree.v's [rcof_com_el_ne_agree] ([read_ne]).
+    neutral code both sides read one neutral composition, their
+    readbacks agreeing by NbeComElNeAgree.v ([read_ne]).
 
-    Source: Written here, after C4's NbeComElNeAgree.v; C3 has no
+    Source: Written here, after C4's NbeComElNeAgree.v, which read two
+    decodings of neutral codes until part (n3d8h1c2b3); C3 has no
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
