@@ -320,3 +320,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeCanon.v` | written | C4's evaluation of codes (`Evaluation.v`), whose readings at their heads it states, by inversion of C4's `teq_` (`NbePer.v`); C3 has no universes |
 | `CartesianUniverses/SubstOrder.v` | written | C3's `SubstOrder.v`, with a clause at the codes, related as closures are |
 | `CartesianUniverses/SubstOrderLaws.v` | written | C3's `SubstOrderLaws.v`, with the clause at the codes; reflection and the projections left to the induction on the fuel, since C4's are by fuel |
+| `CartesianUniverses/EvalSubstOrder.v` | written | C3's `EvalSubstOrder.v`, with the cases of C4's `EvalSimilar.v`: composition at a code's decoding and at a universe, the codes and their lift, reflection and the projections by fuel, the readback of codes |

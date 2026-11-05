@@ -56,10 +56,6 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c2) `EvalSubstOrder.v`, evaluation under a substitution
-            below evaluation under an environment above its values, after
-            C3's, with reflection and the projections in its induction, as
-            `EvalSimilar.v`'s are;
           - (n3d8h3c3) the other direction: evaluation under the environment
             below evaluation under the substitution at a larger fuel;
           - (n3d8h3c4) `teq_` moves along the two directions together, after
