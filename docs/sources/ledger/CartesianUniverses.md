@@ -343,3 +343,12 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeValidForm.v` | written | C3's `NbeValidForm.v`, with the universes' case; Π, Σ and path types named `_parts` beside `NbeKanValidEquiv.v`'s |
 | `CartesianUniverses/NbeValidDeep.v` | written | C3's `NbeValidDeep.v`, with the cases of the universes and the decodings |
 | `CartesianUniverses/NbeFundMotive.v` | written | C3's `NbeFundMotive.v`, with `ckanv_of_ckv` new |
+| `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
+| `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
+| `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |
+| `CartesianUniverses/NbeFillS1End.v` | written | C3's `NbeFillS1End.v` |
+| `CartesianUniverses/NbeS1indLine.v` | written | C3's `NbeS1indLine.v`, with the motive's level |
+| `CartesianUniverses/NbeS1indVar.v` | written | C3's `NbeS1indVar.v`, the context's validity added |
+| `CartesianUniverses/NbeS1indComTy.v` | written | C3's `NbeS1indComTy.v`, each type equality at a level |
+| `CartesianUniverses/NbeS1indCom.v` | written | C3's `NbeS1indCom.v`, the line's `ckan_at` at the level of `s1line_teq` |
+| `CartesianUniverses/NbeS1indComEnd.v` | written | C3's `NbeS1indComEnd.v`, with levels and the context's validity |
