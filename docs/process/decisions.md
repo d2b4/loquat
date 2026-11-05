@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7d), the semantic
+  rules of composition ([c4-norm.md](../plans/c4-norm.md)). C3's
+  (d3f4d) took four files: `NbeKanLineEq.v`, the Kan predicate as a
+  relation between types with `ckanv`, the congruence's motive;
+  `NbeSemEquiv.v`; `NbeSemCom.v`; and `NbeSemComTypes.v`. C4 has none
+  of them, and its predicate has a level, so transitivity along a line
+  asks the middle pair equal at that level, which `ckanv`, at every
+  level, recovers by the predicate's cumulativity (`ckan_line_cumu`).
+  Options: (a) one part per file, in that order, each a later part's
+  dependency; (b) the four in one batch. Chosen (a), (d1) to (d4), as
+  the files' sizes in C3 (about 200 lines each) suit one batch each.
+  Reversing costs nothing but the plan's lines. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how the induction on the line of C4's Norm part
   (n3d8g7c5b3c) ([c4-norm.md](../plans/c4-norm.md)) meets a right
   side whose head is a decoding. Read in the statements as they stand:
