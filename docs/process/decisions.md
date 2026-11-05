@@ -34,7 +34,10 @@ or "below", it means the backlog of its date, which
   (b): the relation's laws stay as they are, and the move is needed by
   the producers in either option. Also chosen: the clause lands as
   `ukel` beside `ukan`, and `urel` switches to it with its consumers in
-  (n3d8h1c), so that each part leaves `make verify` green. Reversing
+  (n3d8h1c), so that each part leaves `make verify` green; and the
+  moves of the predicate along `clsame`, the first parts of (n3d8h1d),
+  come before (n3d8h1c), which they do not wait on, since they test
+  what the decision on the clause's form left untested. Reversing
   costs `ucl`, `ukel` and their five laws (`NbeKanClause.v`,
   `NbePerLaws.v`, `NbeCofReadings.v`, `NbeSimLevels.v`,
   `NbeShiftLaws.v`, `NbeRenLaws.v`); it stops being cheap once the

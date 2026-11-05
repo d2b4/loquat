@@ -248,6 +248,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanAlignTube.v` | written | C3's `NbeKanAlignTube.v`, with C4's PER laws and `cper_split`, which ask no equal types |
 | `CartesianUniverses/NbeKanAlign.v` | written | C3's `NbeKanAlign.v`, with C4's PER laws and `cper_split`, without C3's line at the identity |
 | `CartesianUniverses/NbeKanExt.v` | written | C3's `NbeKanExt.v`, with the moves of `cper_move` (`NbeKanFill.v`) and `cteq_eenv` (`NbeSemDsubst.v`) |
+| `CartesianUniverses/NbeKanCof.v` | written | C4's `NbeKanExt.v`, with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanGlue.v` | written | C3's `NbeKanGlue.v`, with C4's PER laws and gluing (`cper_glue`, `NbeCperStat.v`), without C3's line at the identity |
 | `CartesianUniverses/NbeComEl.v` | written | C4's `rcof_branch` (`NbeSplit.v`) and `ccof_com_glue_on` (`NbeKan.v`), at the branches of composition at `TEl` (`Evaluation.v`); C3 has no universes |
 | `CartesianUniverses/ReadingOrder.v` | written | C4's order on readings (`FuelOrder.v`'s `rle` and `vle`), by cases; split from `NbeComEl.v`; C3 has no universes |
