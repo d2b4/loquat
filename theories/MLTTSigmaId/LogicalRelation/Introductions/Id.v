@@ -3,13 +3,17 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Introductions/Id.v at commit 9ca549d.
+    theories/LogicalRelation/Introductions/Id.v at commit 9ca549d. The
+    lemmas up to reflCongRed are generic over the terms and come from
+    LibLogRel.LogRelIntroId, which this file re-exports; reflCongRed, a
+    headline theorem, is restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
     LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Universe.
+    MLTTSigmaId.LogicalRelation.Introductions.Universe,
+    LibLogRel.LogRelIntroId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -19,6 +23,7 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Universe.
+From Loquat.LibLogRel Require Export LogRelIntroId.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.
@@ -26,90 +31,17 @@ Set Printing Primitive Projection Parameters.
 Section IdRed.
   Context `{GenericTypingProperties}.
 
-  Lemma IdRed0 {Γ l A A' t t' u u'} (RA : [Γ ||-<l> A ≅ A']) :
-      [RA | Γ ||- t ≅ t' : _] ->
-      [RA | Γ ||- u ≅ u' : _] ->
-      [Γ ||-Id<l> tId A t u ≅ tId A' t' u'].
-  Proof.
-    intros; exists A A' t t' u u' RA; tea.
-    1,2: eapply redtywf_refl; escape; gtyping.
-    1: escape; gtyping.
-    typeclasses eauto.
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
+  (** IdRed0, IdRed, IdCongRedU and reflCongRed0 are generic over the
+      terms and come from LibLogRel.LogRelIntroId, which this file
+      re-exports; reflCongRed, a headline theorem, is stated here for
+      this system's logical relation. *)
 
-  Lemma IdRed {Γ l A A' t t' u u'} (RA : [Γ ||-<l> A ≅ A']) :
-      [RA | Γ ||- t ≅ t' : _] ->
-      [RA | Γ ||- u ≅ u' : _] ->
-      [Γ ||-<l> tId A t u ≅ tId A' t' u'].
-  Proof. intros; apply LRId'; now eapply IdRed0. Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-
-  Lemma IdCongRedU@{i j k l} {Γ l A A' t t' u u'}
-      (RU : [LogRel@{i j k l} l | Γ ||- U ≅ U])
-      (RU' := invLRU RU)
-      (RA : [LogRel@{i j k l} (URedTy.level RU') | Γ ||- A ≅ A']) :
-    [RU | _ ||- A ≅ A' : U] ->
-    [RA | _ ||- t ≅ t' : _] ->
-    [RA | _ ||- u ≅ u' : _] ->
-    [RU | _ ||- tId A t u ≅ tId A' t' u' : U].
-  Proof.
-    intros RAU Rtt' Ruu'.
-    enough [LRU_ RU' | _ ||- tId A t u ≅ tId A' t' u': U] by now eapply irrLREq.
-    escape.
-    unshelve eexists {| URedTm.te := tId A t u |} {| URedTm.te := tId A' t' u' |}; cbn.
-    2,4: constructor.
-    1,2: eapply redtmwf_refl.
-    1-3: gtyping.
-    unshelve eapply redTyRecBwd, IdRed.
-    1: now eapply cumLR.
-    all: now eapply irrLR.
-  Qed.
-
-
-Lemma reflCongRed0 {Γ l A A0 A' B x x'}
-  (RA : [Γ ||-<l> A ≅ A0])
-  (wfA' : [Γ |- A'])
-  (eqA : [Γ |- A ≅ A'])
-  (Rxx : [RA | _ ||- x ≅ x' : _])
-  (RIA : [Γ ||-<l> tId A x x ≅ B]) :
-  [RIA | _ ||- tRefl A x ≅ tRefl A' x' : _].
-Proof.
-  set (RIA' := normRedIdl (invLRId RIA)).
-  enough [LRId' RIA' | _ ||- tRefl A x ≅ tRefl A' x' : _] by now eapply irrLREq.
-  escape.
-  assert [Γ |- tId A' x' x' ≅ tId A x x] by (symmetry; gtyping).
-  exists (tRefl A x) (tRefl A' x').
-  1,2: eapply redtmwf_refl; cbn.
-  1: gtyping.
-  1: eapply ty_conv; [|tea]; gtyping.
-  1: cbn; gtyping.
-  constructor; tea.
-  1: eapply ty_conv; tea.
-  1: cbn; now eapply lrefl.
-  all: first [now eapply irrLREq| now eapply lrefl, irrLREq].
-Qed.
-
-Lemma reflCongRed {Γ l A A' x x'}
+Theorem reflCongRed {Γ l A A' x x'}
   (RA : [Γ ||-<l> A ≅ A'])
   (Rxx : [RA | _ ||- x ≅ x' : _])
   (RIA : [Γ ||-<l> tId A x x ≅ tId A' x' x']) :
   [RIA | _ ||- tRefl A x ≅ tRefl A' x' : _].
-Proof.
-  escape; now eapply reflCongRed0.
-Qed.
-
-(* Unused ? *)
-Lemma reflCongRed' {Γ l A Al Ar x xl xr}
-  (RA : [Γ ||-<l> A])
-  (wtyAl : [Γ |- Al])
-  (wtyAr : [Γ |- Ar])
-  (convtyAAl : [Γ |- A ≅ Al])
-  (convtyAAr : [Γ |- A ≅ Ar])
-  (Rxxl : [RA | _ ||- x ≅ xl : _])
-  (Rxxr : [RA | _ ||- x ≅ xr : _])
-  (RIA : [Γ ||-<l> tId A x x]) :
-  [RIA | _ ||- tRefl Al xl ≅ tRefl Ar xr : _].
-Proof. etransitivity; [symmetry|]; now eapply (reflCongRed0 RA), irrLR. Qed.
+Proof. now eapply LogRelIntroId.reflCongRed. Qed.
 
 Lemma idElimPropCongRed {Γ l A A' x x' P P' hr hr' y y' e e'}
   (RA : [Γ ||-<l> A ≅ A'])

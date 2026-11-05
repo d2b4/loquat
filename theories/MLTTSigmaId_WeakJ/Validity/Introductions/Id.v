@@ -47,7 +47,7 @@ Context `{GenericTypingProperties}.
     (Vy : [_ ||-v<l> y ≅ y' : _ | _ | VA]) :
     [_ ||-v<l> tId A x y ≅ tId A' x' y' | VΓ].
   Proof.
-    constructor; intros; instValid vσσ'; now eapply IdRed.
+    constructor; intros; instValid vσσ'; now eapply (IdRed (Id := tId)).
   Qed.
 
   Lemma IdValidU {Γ Γ' l A A' x x' y y'}
@@ -60,7 +60,7 @@ Context `{GenericTypingProperties}.
     [_ ||-v<one> tId A x y ≅ tId A' x' y' : _ | VΓ | VU].
   Proof.
     constructor; intros; instValid Vσσ'.
-    unshelve eapply IdCongRedU; refold; tea.
+    unshelve eapply (IdCongRedU (Id := tId)); refold; tea.
     1: now eapply univValid.
     1,2: now eapply irrLR.
   Qed.
@@ -73,7 +73,7 @@ Context `{GenericTypingProperties}.
     [_ ||-v<l> tRefl A x ≅ tRefl A' x' : _ | _ | VId].
   Proof.
     constructor; intros; instValid Vσσ'; escape.
-    now eapply reflCongRed0.
+    now eapply (reflCongRed0 (Id := tId) (Refl := tRefl)).
   Qed.
 
 
