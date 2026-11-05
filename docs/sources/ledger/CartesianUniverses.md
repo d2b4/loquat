@@ -318,3 +318,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeElUniv.v` | written | C4's `teq_el_cof` (`NbeElCof.v`), whose induction on `teq_` at decodings it repeats for two code computations related at the universe, with C4's transitivity and symmetry at the level (`NbePerLaws.v`) and `teq_irrel_x` (`NbePerTrans.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanUReduce.v` | written | C4's `ccof_com_u_part` (`NbeKanU.v`) and `ucl_of_ukel` (`NbeKanLineEl.v`), the clause at `com_u`'s codes moved with `NbeKanUHyps.v`'s bundle; C3 has no universes |
 | `CartesianUniverses/NbeCanon.v` | written | C4's evaluation of codes (`Evaluation.v`), whose readings at their heads it states, by inversion of C4's `teq_` (`NbePer.v`); C3 has no universes |
+| `CartesianUniverses/SubstOrder.v` | written | C3's `SubstOrder.v`, with a clause at the codes, related as closures are |
+| `CartesianUniverses/SubstOrderLaws.v` | written | C3's `SubstOrderLaws.v`, with the clause at the codes; reflection and the projections left to the induction on the fuel, since C4's are by fuel |

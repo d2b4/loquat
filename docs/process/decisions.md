@@ -19,6 +19,46 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C4's Norm part (n3d8h3c) gets the family's instance
+  on the right of a Π or Σ type ([c4-norm.md](../plans/c4-norm.md)).
+  Found when planning it: `ucl` asks the Kan predicate against every
+  right side, and a composition at `TPi A' B'` evaluates to a body at
+  `B'[F]` (`KanEquations.v`'s `com_pi`). So `ckan_at_pi`'s `HF'` and
+  `ckan_at_sigma`'s counterpart, `B'[u]` under an environment equal to
+  `B'` under that environment extended by `u`'s value, are needed at
+  arbitrary `B'`, where the fundamental lemma's `ckan_line_pi` has them
+  from the family's validity. Options: (a) `teq_pi` and `teq_sigma`
+  carry the instance on each side, as `teq_glue` carries its
+  equivalences; but `teq_sim` moves a derivation up a similarity, from
+  `⟨τ⟩B` to `B`, where an instance of `B` is an instance of `⟨τ⟩B` only
+  at the term `⟨τ⟩u`, and `cclo_sim` chooses its renaming and
+  substitution fuel by fuel, so no one term serves; (b) ask `ucl` only
+  against right sides with a predicate of stable instances; its
+  instances sit at a level, `ucl` at `teq j` sees only levels up to
+  `j`, and a right side valid at a higher level does not lower without
+  its left side; (c) ask `ucl` only against abstractions and decodings
+  and reach raw right sides by transitivity through their abstractions,
+  which needs validity of the right side in `ckv`'s clause at `TEl`,
+  where a Fixpoint on the left side cannot recur on it; (d) evaluate
+  every composition at its type's abstraction, whose instances hold by
+  form, which changes `Evaluation.v` and every `NbeKan` file reading
+  `com_pi`; (e) prove the law for every type: a substituted term and
+  the term under the environment of the substitution's values compute
+  alike, in both directions, up to closures under a substitution, and
+  `teq_` moves along that, as it does along similarity and cofinality.
+  Abel's habilitation thesis, §3.5 (p. 26, footnote 8), as C3's
+  `SubstOrder.v` cites it, notes the extensional equality. Chosen (e):
+  it is true of every term without typing, so it removes `HF` and `HF'`
+  rather than moving them; C3's `SubstOrder.v`, `SubstOrderLaws.v` and
+  `EvalSubstOrder.v` give one direction as a template; and each part is
+  additive, leaving the present files alone until the last. Split in
+  the plan as (n3d8h3c1) to (n3d8h3c6). Untested: the second direction,
+  and `teq_` moving along an order that is not pointwise in the fuel.
+  Reversing costs only the new files until (n3d8h3c5) removes the
+  hypotheses. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where C4's Norm asks the Kan clause at a code
   (`csem_kan`, `NbeSemJudg.v`; [c4-norm.md](../plans/c4-norm.md),
   part (n3d8h3b)). Found when planning (n3d8h3): `csem_kan` asked the

@@ -53,7 +53,22 @@ fragment, which has no Kan composition and no Glue types.
         predicate at its decoding's lines. The formers without parts
         (`bool`, the circle, the universes) present (NbeKanCon.v's
         `csem_kan_cbool`, `csem_kan_cs1`, `csem_kan_cU`). Split:
-        - (n3d8h3c) the clause at Π and Σ codes;
+        - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
+          on an arbitrary right side comes from a law of evaluation under
+          a substitution (decision of 2026-11-05 on that instance). Split:
+          - (n3d8h3c2) `EvalSubstOrder.v`, evaluation under a substitution
+            below evaluation under an environment above its values, after
+            C3's, with reflection and the projections in its induction, as
+            `EvalSimilar.v`'s are;
+          - (n3d8h3c3) the other direction: evaluation under the environment
+            below evaluation under the substitution at a larger fuel;
+          - (n3d8h3c4) `teq_` moves along the two directions together, after
+            `NbePerSim.v` and `NbePerCof.v`;
+          - (n3d8h3c5) `ckan_at_pi` and `ckan_at_sigma` without their family
+            instances, from (n3d8h3c4);
+          - (n3d8h3c6) the predicate at a Π or Σ type of decodings of codes
+            related at `TU j`, against every right side, after
+            `NbeKanGlueAny.v`, and `csem_kan` at `cpi` and `csigma`;
         - (n3d8h3d) at path codes and `clift`;
         - (n3d8h3e) at Glue codes;
       - (n3d8h4) deep validity and the motives, after C3's
