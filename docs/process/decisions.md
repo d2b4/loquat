@@ -19,6 +19,38 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how the clause `ukan` (`NbeKanClause.v`) meets the laws
+  of `urel` that C4's Norm part (n3d8g7c5b2b) must keep
+  ([c4-norm.md](../plans/c4-norm.md)). The plan named only the laws by
+  equal computations and under renamings and stages (`ukan_cext`,
+  `ukan_kripke`), but `urel` has two more, read in the statements as
+  they stand: it respects cofinal readings (`urel_cof`,
+  `NbeCofLevels.v`, `ccof c d` being `cle c d /\ cle d c`) and
+  similarity in either direction (`urel_sim`, `NbeSimLevels.v`). Each
+  law is proved in its own file, beside `unat`'s, before `NbeKanCode.v`.
+  Similarity is in `csame` already; cofinal readings are not, and
+  nothing derives them from it. Options: (a) add a constructor to
+  `csame` for computations each below the other (`cle` both ways), so
+  that the clause is closed under cofinal readings as under the other
+  two; (b) leave `csame` and keep the clause out of `urel_cof` by
+  weakening that law at universes; (c) compare generic points by
+  `ccof` only, which equal computations imply but similarity does not.
+  (b) changes a law every level's relation uses, and (c) loses the
+  similarity `csim_ren_cons` gives a renamed line. Chosen (a), with
+  (n3d8g7c5b2b2) re-split into (b2b2a) the clause's laws at each of
+  `urel`'s, beside `unat`'s (`ukan_cext` in `NbePerLaws.v`, `ukan_cof`
+  in `NbeKanClause.v`, `ukan_sim` in `NbeSimLevels.v`, `ukan_shift` in
+  `NbeShiftLaws.v`, `ukan_ren` in `NbeRenLaws.v`), replacing
+  `NbeKanCode.v`'s `ukan_cext` and `ukan_kripke`, and (b2b2b) the
+  clause in `urel`. A larger `csame` asks the fundamental lemma
+  ((n3d8h)) for the Kan predicate along more lines, but those lines'
+  decodings are related by `teq`'s own law at cofinal readings
+  (`teq_cof`), as for similar ones. Reversing costs the constructor
+  and `ukan_cof`; it stops being cheap once (n3d8h) discharges the
+  clause. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the form of the clause that the decision below, on how
   C4's Norm part (n3d8g7c5b) reaches `cuniv_all`, appends to `urel`
   ([c4-norm.md](../plans/c4-norm.md), (n3d8g7c5b2)). Options: (a) as

@@ -5,7 +5,9 @@
     extensionality hold of [teq] at every level. Part (n3d4e) of C4's
     Norm (docs/plans/c4-norm.md).
     Part (n3d8e2) adds that the codes of each side persist and are
-    natural ([unat]) at equal computations ([unat_cext]).
+    natural ([unat]) at equal computations ([unat_cext]), and part
+    (n3d8g7c5b2b2a) that the Kan clause of NbeKanClause.v does too
+    ([ukan_cext]).
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -154,6 +156,11 @@ Proof.
       | exact (fun _ => comp_eq_ren _ _ _ (comp_eq_shift _ _ _ E)) | apply seq_refl
       | apply ceenv_ren, ceenv_shift, ceenv_code, E | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
 Qed.
+
+(** The Kan clause of a computation holds at an equal computation,
+    whose renamings at every later stage are equal to its own. *)
+Lemma ukan_cext E c d : comp_eq c d -> ukan E c -> ukan E d.
+Proof. intros Q; apply ukan_csame; intros xi s; apply csame_eq, comp_eq_ren, comp_eq_shift, Q. Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are
     natural. *)

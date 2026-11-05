@@ -5,7 +5,8 @@
     of the shifts of related computations. Part (n3d5c1) of C4's Norm
     (docs/plans/c4-norm.md).
     Part (n3d8e2) adds [unat] under stages ([unat_shift]), with the
-    codes read at pointwise equal stages ([ccode_stage_seq]).
+    codes read at pointwise equal stages ([ccode_stage_seq]), and part
+    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_shift]).
 
     Source: Written here, following C3's NbePerShift.v
     (CartesianCircle), whose [cper_shift] proves these cases of C3's
@@ -167,6 +168,15 @@ Proof.
       | | apply seq_refl | apply ceenv_refl | apply seq_refl].
     intros k; apply comp_eq_ren; eapply comp_eq_trans;
       [apply comp_eq_shift_seq; [exact C | apply seq_sym, dcomp_assoc] | apply comp_eq_sym, comp_eq_shift_comp, C].
+Qed.
+
+(** The Kan clause of a computation holds at its shift, whose renamings
+    at every later stage are its own at the composite stage. *)
+Lemma ukan_shift E tau c : creg c -> ukan E c -> ukan E (comp_shift tau c).
+Proof.
+  intros C K xi s t rho delta G H; apply (K xi (dcomp s tau) t rho delta G).
+  refine (csame_trans _ _ _ H (csame_eq _ _ _)).
+  apply comp_eq_ren, comp_eq_shift_comp, C.
 Qed.
 
 (** The relations at the universes hold of the shifts of related

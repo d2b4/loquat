@@ -9,6 +9,11 @@
     ([csame]), and the clause ([ukan]). The definitions are moved here
     unchanged from NbePer.v, NbeRegular.v, NbeSimClo.v, NbeComStage.v,
     NbeKanRel.v and NbeKanCode.v, whose lemmas about them stay there.
+    Part (n3d8g7c5b2b2a) adds cofinal readings to [csame], so that the
+    clause moves along computations each below the other ([ukan_cof]),
+    as the relation at a universe does, and states the move along
+    computations of the same meaning that its other laws, beside
+    [unat]'s, use ([ukan_csame]).
 
     Source: Written here, for C4's relations; [creg], [cereg],
     [comp_eq], [csim] and [ctube] follow C3's definitions of those
@@ -81,10 +86,12 @@ Definition ckan_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> P
 (** * The clause *)
 
 (** [csame c d]: [c] and [d] are related by the equivalence generated
-    by equal computations and similarity. *)
+    by equal computations, similarity and cofinal readings, each below
+    the other at some fuel. *)
 Inductive csame : comp -> comp -> Prop :=
 | csame_eq c d : comp_eq c d -> csame c d
 | csame_sim c d : csim c d -> csame c d
+| csame_cof c d : cle c d -> cle d c -> csame c d
 | csame_sym c d : csame c d -> csame d c
 | csame_trans c d e : csame c d -> csame d e -> csame c e.
 
@@ -95,3 +102,20 @@ Definition ukan (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
   forall xi s t rho delta, cereg rho ->
   csame (ceval t (cenv_shift dshift rho) (dup delta)) (cren xi (comp_shift s c)) ->
   forall A' rho', cereg rho' -> ckan_rel E (TEl t) A' rho rho' delta.
+
+(** * Laws of the clause *)
+
+(** The clause moves along computations whose renamings at every later
+    stage have the same meaning. *)
+Lemma ukan_csame E c d :
+  (forall xi s, csame (cren xi (comp_shift s c)) (cren xi (comp_shift s d))) -> ukan E c -> ukan E d.
+Proof.
+  intros Q K xi s t rho delta G H; apply (K xi s t rho delta G).
+  exact (csame_trans _ _ _ H (csame_sym _ _ (Q xi s))).
+Qed.
+
+Lemma ukan_cof E c d : cle c d -> cle d c -> ukan E c -> ukan E d.
+Proof.
+  intros L L'; apply ukan_csame; intros xi s.
+  apply csame_cof; apply cle_ren, cle_shift; assumption.
+Qed.

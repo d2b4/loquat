@@ -6,7 +6,8 @@
     Part (n3d8e2) adds [unat] at similar computations ([unat_sim]),
     and part (n3d8g7c4a2b1c2b2) its clause at a neutral code, through
     closures under environments holding similar computations
-    ([dclo_one]).
+    ([dclo_one]); part (n3d8g7c5b2b2a) adds the Kan clause of
+    NbeKanClause.v at similar computations ([ukan_sim]).
 
     Source: Written here, following C3's NbeSim.v (CartesianCircle),
     whose universe-free [cper] needs no such induction; the induction on
@@ -92,6 +93,14 @@ Proof.
       [exact (fun _ => creg_ren _ _ (creg_shift _ _ Cd)) | reg
       | apply dclo_one, dsim_ren, dsim_shift, Ed
       | apply dclo_kripke, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K1 H1)].
+Qed.
+
+(** The Kan clause of a computation holds at a similar one, in either
+    direction. *)
+Lemma ukan_sim E b c d : dsim b d c -> ukan E c -> ukan E d.
+Proof.
+  intros Ed; apply ukan_csame; intros xi s.
+  destruct b; [apply csame_sym |]; apply csame_sim; exact (dsim_ren _ _ _ _ (dsim_shift _ _ _ _ Ed)).
 Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are

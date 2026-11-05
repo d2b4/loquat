@@ -5,7 +5,8 @@
     its neutral codes and normal forms; and the relations at [bool], the
     circle and the universes hold of the renamings of related
     computations. Part (n3d5c3) of C4's Norm (docs/plans/c4-norm.md).
-    Part (n3d8e2) adds [unat] under renamings ([unat_ren]).
+    Part (n3d8e2) adds [unat] under renamings ([unat_ren]), and part
+    (n3d8g7c5b2b2a) the Kan clause of NbeKanClause.v ([ukan_ren]).
 
     Source: Written here, following C3's NbePerRen.v and NbeS1Order.v
     (CartesianCircle), whose laws of computations under renaming and
@@ -227,6 +228,15 @@ Proof.
     + intros k; apply comp_eq_sym, (comp_eq_ren_comp xi' xi (comp_shift (dcomp s sigma) c)).
     + eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |]; apply ceenv_ren.
       apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
+Qed.
+
+(** The Kan clause of a computation holds at its renaming, whose
+    renamings at every later stage are its own by the composite
+    renaming. *)
+Lemma ukan_ren E xi0 c : ukan E c -> ukan E (cren xi0 c).
+Proof.
+  intros K xi s t rho delta G H; apply (K (fun n => xi (xi0 n)) s t rho delta G).
+  exact (csame_trans _ _ _ H (csame_eq _ _ (comp_eq_ren_comp xi xi0 (comp_shift s c)))).
 Qed.
 
 (** The relation at a universe holds of the renamings of related
