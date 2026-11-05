@@ -50,27 +50,7 @@ Class IPER {A : Type} {R} `{PER A R} {B : A -> Type}
 }.
 Arguments IPER {_} _ {_}.
 
-Section PackedIPER.
-  Context {A : Type} {R} `{PER A R} {B S} `{IPER A R B S}.
-  Arguments S {_ _}.
-
-  Definition packed_iper : crelation (∑& a : A, B a) :=
-    fun p q => ∑& (w : R (dfst p) (dfst q)), S w (dsnd p) (dsnd q).
-
-  Definition mk_packed_iper p q (w : R (dfst p) (dfst q)) :
-    S w (dsnd p) (dsnd q) -> packed_iper p q :=
-    dpair w.
-
-  Definition packed_iper_per : PER packed_iper.
-  Proof.
-    constructor; red.
-    - intros ?? w; exists (symmetry w.(dfst)); apply isym; exact (w.(dsnd)).
-    - intros ??? w w' ; exists (transitivity w.(dfst) w'.(dfst)).
-      eapply itrans ; [exact w.(dsnd) | exact w'.(dsnd)].
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
-End PackedIPER.
-
-(* Special case where the family B is constant
+(* The packed form of an IPER whose family B is constant
   CIPER := Constant Indexed PER*)
 Section PackedCIPER.
   Context {A : Type} {R} `{PER A R} {B S} `{IPER A R (fun _ => B) S}.
@@ -78,10 +58,6 @@ Section PackedCIPER.
 
   Definition packed_ciper : crelation (A <&> B) :=
     fun p q => ∑& (w : R (nfst p) (nfst q)), S w (nsnd p) (nsnd q).
-
-  Definition mk_packed_ciper p q (w : R (nfst p) (nfst q)) :
-    S w (nsnd p) (nsnd q) -> packed_ciper p q :=
-    dpair w.
 
   Definition packed_ciper_per : PER packed_ciper.
   Proof.

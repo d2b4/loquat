@@ -12,5 +12,3 @@
 
 Inductive sort : Set :=
   | set : sort.
-
-Definition sort_of_product (s s' : sort) := set.

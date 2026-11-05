@@ -172,23 +172,6 @@ Section SigmaRed.
       2: now unshelve now rewrite 2!wk_snd; eapply wkLR.
       rewrite wk_fst; now rewrite subst_ren_subst_mixed.
   Qed.
-
-  Lemma redtmwf_fst {F G f f'} :
-    [ Γ |- f :⤳*: f' : Sig F G ] ->
-    [ Γ |- Fst f :⤳*: Fst f' : F ].
-  Proof.
-    intros [] ; constructor; [| now eapply redtm_fst].
-    now eapply ty_fst.
-  Qed.
-
-  Lemma redtmwf_snd {F G f f'} :
-    [ Γ |- f :⤳*: f' : Sig F G ] ->
-    [ Γ |- G[(Fst f)..] ≅ G[(Fst f')..]] ->
-    [ Γ |- Snd f :⤳*: Snd f' : G[(Fst f)..] ].
-  Proof.
-    intros [] ? ; constructor; [| now eapply redtm_snd].
-    eapply ty_conv; [| now symmetry]; now eapply ty_snd.
-  Qed.
   End Helpers.
 
   Lemma build_sigRedTmEq' {Γ l F F' G G'}

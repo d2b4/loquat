@@ -74,11 +74,6 @@ Section GenericDeterminism.
     intros []; now eapply redtm_whnf.
   Qed.
 
-  Lemma redtmwf_whne {Γ t u A} : [Γ |- t :⤳*: u : A] -> whne t -> t = u.
-  Proof.
-    intros ? ?%whnf_of_whne; now eapply redtmwf_whnf.
-  Qed.
-
   Lemma redty_whnf {Γ A B} : [Γ |- A ⤳* B] -> whnf A -> A = B.
   Proof.
     intros.
@@ -89,11 +84,6 @@ Section GenericDeterminism.
   Lemma redtywf_whnf {Γ A B} : [Γ |- A :⤳*: B] -> whnf A -> A = B.
   Proof.
     intros []; now eapply redty_whnf.
-  Qed.
-
-  Lemma redtywf_whne {Γ A B} : [Γ |- A :⤳*: B] -> whne A -> A = B.
-  Proof.
-    intros ? ?%whnf_of_whne; now eapply redtywf_whnf.
   Qed.
 
   Lemma redtywf_det {Γ A B B'} :

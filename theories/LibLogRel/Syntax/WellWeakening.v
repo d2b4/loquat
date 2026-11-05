@@ -168,17 +168,6 @@ Proof.
   - now apply section_up.
 Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-Lemma wk_section {Γ Δ} (ρ : Γ ≤ Δ) (t : term) :
-  t⟨ρ⟩⟨section_wk ρ⟩ = t.
-Proof.
-  change (t⟨wk_to_ren ρ.(wk)⟩⟨sec_fun (section_wk ρ)⟩ = t).
-  rewrite ren_comp.
-  etransitivity.
-  2: apply ren_id.
-  apply ren_ext.
-  apply (section_wk ρ).
-Qed.
-
 End WellWeakening.
 
 Arguments wk_well_wk {_ _} Γ Δ.
