@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4b3), the congruence
+  clause of the Kan predicate at the universes and the predicate at
+  `TU j` with its right sides ([c4-norm.md](../plans/c4-norm.md)).
+  Options: one part, or three: (n3d8g7c4b3a) two Glue type closures
+  equal from their facts at every stage, as computations;
+  (n3d8g7c4b3b) two `com_u` codes related at `TU j` by `urel_cglue`;
+  (n3d8g7c4b3c) `ckan_at` at `TU j` with its right sides. Chosen three.
+  Why: `urel_cglue` asks the two Glue types equal, and the only
+  derivation of that, `NbeSemGlueTy.v`'s `csem_ty_lvl_glue`, reads its
+  premises at a substitution of terms, while `com_u`'s parts are
+  computations; stating it for closures first lets the rule of
+  formation use it, so the notion is stated once. Reversing costs only
+  the order of the parts. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the content of C4's Norm part (n3d8g7c4b2)
   ([c4-norm.md](../plans/c4-norm.md)), which the entry on the split of
   (n3d8g7c4b) below planned as `com_u`'s equivalences, `coe_fun` and

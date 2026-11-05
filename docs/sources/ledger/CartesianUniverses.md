@@ -182,6 +182,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemLiftCodes.v` | written | C4's `csem_cpi`, `csem_csigma` (`NbeSemCodesPi.v`), `csem_cpath` (`NbeSemCodesPath.v`), `csem_clift` (`NbeSemClift.v`) and `ccof_clift_ccon` (`NbeSemLiftCon.v`), the rules `E_lift_pi`, `E_lift_sigma` and `E_lift_path` of C4's `Typing.v`; C3 has no universes |
 | `CartesianUniverses/NbeUnglueCross.v` | written | C3's `NbeUnglueCross.v`, and C3's `cper_equiv_app` (`NbeSemGlueTy.v`) |
 | `CartesianUniverses/NbeSemGlueTy.v` | written | C3's `NbeSemGlueTy.v`; C4's `NbeSemForm.v` for the relations at the parts |
+| `CartesianUniverses/NbeGlueStages.v` | written | C4's `csem_ty_lvl_glue` (`NbeSemGlueTy.v`), stated for closures |
 | `CartesianUniverses/NbeGlueEval.v` | written | C3's `NbeGlueEval.v` |
 | `CartesianUniverses/NbeSemUnglue.v` | written | C3's `NbeSemUnglue.v` |
 | `CartesianUniverses/NbeSemGlue.v` | written | C3's `NbeSemGlue.v` |

@@ -3,11 +3,10 @@
     congruence ([TE_glue], with [W_glue] as a corollary), and a Glue
     type where its cofibration holds ([TE_glue_face]) (NbeSemJudg.v
     states the judgments). Off the cofibration, a derivation by
-    [teq_glue] is built from the premises at every later stage, with
-    the relations at the closures as its relations, those under the
-    cofibration giving the parts at [T] and the equivalences'
-    functions where it holds, and NbeUnglueCross.v the interchange of
-    [unglue]s at the base.
+    [teq_glue] is built from the premises at every later stage
+    (NbeGlueStages.v's [cteq_glue_off]), those under the cofibration
+    giving the parts at [T] and the equivalences' functions where it
+    holds ([csem_glue_stage]).
 
     Source: Written here, following C3's NbeSemGlueTy.v
     (CartesianCircle), whose rules it restates. C3's file follows C2's
@@ -32,6 +31,7 @@
     CartesianInterval.Instances, CartesianInterval.Entailment,
     CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlueLaws,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
+    CartesianUniverses.NbeGlueStages,
     CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
     Stdlib.
 
@@ -40,7 +40,7 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision Instances Entailment InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeUnglueCross.
-From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold.
+From Loquat.CartesianUniverses Require Import ComGlueLaws NbePerLeft NbePerUnfold NbeGlueStages.
 Import ListNotations.
 
 (** * Glue formation and its congruence *)
@@ -58,16 +58,8 @@ Hypotheses (Ha : entails (a :: phi) a') (Ha' : entails (a' :: phi) a) (HG : csem
     same later stages, and the parts at [T] and the functions of the
     equivalences relate where they hold. *)
 Definition csem_glue_stage_at delta tau rho tau' rho' : Prop :=
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a)
-                 = decide [] (csubst (dcomp sigma delta) a')) /\
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
-     cteq lT (ty_subst tau T) (cenv_shift sigma rho) (dcomp sigma delta)
-       (ty_subst tau' T') (cenv_shift sigma rho') (dcomp sigma delta)) /\
-  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> forall x x',
-     cper (ty_subst tau T) (cenv_shift sigma rho) (dcomp sigma delta) x x' ->
-     cper (ty_subst tau B) (cenv_shift sigma rho) (dcomp sigma delta)
-       (capp (cfst (ceval (tm_subst tau f) (cenv_shift sigma rho) (dcomp sigma delta))) x)
-       (capp (cfst (ceval (tm_subst tau' f') (cenv_shift sigma rho') (dcomp sigma delta))) x')).
+  cglue_stage_at lT a (ty_subst tau T) (tm_subst tau f) (ty_subst tau B)
+    a' (ty_subst tau' T') (tm_subst tau' f') rho delta rho'.
 
 (** They give it at each stage satisfying [φ], under related
     substitutions. *)
@@ -99,53 +91,14 @@ Proof.
     by (intros delta1 Hs1; exact (decide_entails_iff phi a a' delta1 Hs1 Ha Ha')).
   destruct (decide [] (csubst delta a)) eqn:Ed.
   - assert (Ed' : decide [] (csubst delta a') = true) by (rewrite <- (Ds _ Hs); exact Ed).
-    destruct (HT _ _ _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ Ed)) G G' E) as (R & D).
-    exists R; apply teq_glue_l; [exact Ed |].
-    apply (teq_glue_r_any _ _ _ _ _ _ _ _ _ (teq_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) D)
-             (cereg_mono _ G) _ _ _ Ed').
-  - assert (Ed' : decide [] (csubst delta a') = false) by (rewrite <- (Ds _ Hs); exact Ed).
-    pose proof (fun sigma => cteq_cper_le _ _ _ _ _ _ _ _ (Nat.le_max_r lT lB)
-      (cereg_shift sigma _ G) (cereg_shift sigma _ G')
-      (HB _ _ _ _ _ (sat_comp _ sigma _ Hs) (cereg_shift _ _ G) (cereg_shift _ _ G') (Es sigma)))
-      as BBs.
-    destruct (csem_glue_stage _ _ _ _ _ Hs G G' E) as (D & HTs & FF).
-    pose proof (HB _ _ _ _ _ Hs G G' E) as BB.
-    assert (St : forall sigma,
-      csem_glue_stage_at (dcomp sigma delta) tau (cenv_shift sigma rho) tau' (cenv_shift sigma rho'))
-      by (intros sigma; apply csem_glue_stage;
-          [apply (sat_comp _ sigma _ Hs) | apply cereg_shift, G | apply cereg_shift, G' | apply Es]).
-    assert (BBs0 : forall sigma, cteq lB (ty_subst tau B) (cenv_shift sigma rho) (dcomp sigma delta)
-                                   (ty_subst tau B) (cenv_shift sigma rho) (dcomp sigma delta))
-      by (intros sigma; exact (cteq_refl _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-            (HB _ _ _ _ _ (sat_comp _ sigma _ Hs) (cereg_shift _ _ G) (cereg_shift _ _ G') (Es sigma)))).
-    pose proof (cteq_refl _ _ _ _ _ _ _ G G' BB) as BB0.
-    eexists; eapply teq_glue with
-      (RB0 := cper (ty_subst tau B) rho delta)
-      (RB := fun sigma => cper (ty_subst tau B) (cenv_shift sigma rho) (dcomp sigma delta))
-      (RT := fun sigma => cper (ty_subst tau T) (cenv_shift sigma rho) (dcomp sigma delta))
-      (RT2 := fun sigma s => cper (ty_subst tau T) (cenv_shift s (cenv_shift sigma rho))
-                (dcomp s (dcomp sigma delta))).
-    + exact Ed.
-    + exact Ed'.
-    + exact D.
-    + exact (cteq_cper_le _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) G G' BB).
-    + exact BBs.
-    + intros sigma Es1.
-      exact (cteq_cper_le _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) (cereg_shift _ _ G) (cereg_shift _ _ G')
-               (HTs sigma Es1)).
-    + intros sigma s1 Es1; destruct (St sigma) as (_ & HTs' & _).
-      exact (cteq_cper_le _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) (cereg_shift _ _ (cereg_shift _ _ G))
-               (cereg_shift _ _ (cereg_shift _ _ G')) (HTs' s1 Es1)).
-    + exact FF.
-    + intros c c' Rc Rc' H P; exact (cper_cung_cross_l _ _ _ _ _ _ _ _ _ _ _ G G' BB0 D FF _ _ Rc Rc' H P).
-    + intros c c' Rc Rc' H P; exact (cper_cung_cross_r _ _ _ _ _ _ _ _ _ _ _ G G' BB0 D FF _ _ Rc Rc' H P).
-    + intros sigma c c' _ Rc Rc' H P; destruct (St sigma) as (D' & _ & FF').
-      exact (cper_cung_cross_l _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-               (BBs0 sigma) D' FF' _ _ Rc Rc' H P).
-    + intros sigma c c' _ Rc Rc' H P; destruct (St sigma) as (D' & _ & FF').
-      exact (cper_cung_cross_r _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-               (BBs0 sigma) D' FF' _ _ Rc Rc' H P).
-    + apply releq_refl.
+    exact (cteq_glue_on_intro _ _ _ _ _ _ _ _ _ _ _ _ _ G Ed Ed'
+             (HT _ _ _ _ _ (sat_cons _ _ _ Hs (decide_sound _ _ Ed)) G G' E)).
+  - apply (cteq_glue_off _ _ _ _ _ _ _ _ _ _ _ _ _ G G' Ed).
+    + intros sigma; exact (HB _ _ _ _ _ (sat_comp _ sigma _ Hs) (cereg_shift _ _ G) (cereg_shift _ _ G') (Es sigma)).
+    + exact (HB _ _ _ _ _ Hs G G' E).
+    + intros sigma; apply csem_glue_stage;
+        [apply (sat_comp _ sigma _ Hs) | apply cereg_shift, G | apply cereg_shift, G' | apply Es].
+    + exact (csem_glue_stage _ _ _ _ _ Hs G G' E).
 Qed.
 
 End Formation.
