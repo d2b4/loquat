@@ -84,13 +84,15 @@ Proof. intros HA HB zeta; exact (csem_ty_pi _ _ _ _ _ _ (HA zeta) (HB zeta)). Qe
 
 (** * Contractible types and fibers *)
 
-Lemma csem_contractible phi Gamma X X' : csv phi Gamma X X' ->
-  csem_ty_eq phi Gamma (contractible X) (contractible X').
+(** The families of a contractible type, of a homotopy fiber and of the
+    type of equivalences, which the rules of their elements take. *)
+Lemma csem_contr_fam phi Gamma X X' : csv phi Gamma X X' ->
+  csem_ty_eq phi (X :: Gamma) (TPi (ty_ren S X) (TPath (ty_dshift (ty_ren S (ty_ren S X))) (var 1) (var 0)))
+    (TPi (ty_ren S X') (TPath (ty_dshift (ty_ren S (ty_ren S X'))) (var 1) (var 0))).
 Proof.
   intros H; pose proof (csv_id _ _ _ _ H) as H0; pose proof (csem_ty_wf_l _ _ _ _ H0) as W0.
   pose proof (csv_dshift _ _ _ _ H) as H1; pose proof (csem_ty_wf_l _ _ _ _ H1) as W1.
   pose proof (csem_ty_wk _ _ _ _ _ W0 W0) as W2.
-  unfold contractible; apply csem_ty_sigma; [exact H0 |].
   apply csem_ty_pi; [exact (csem_ty_wk _ _ _ _ _ W0 H0) |].
   apply csem_ty_path.
   - cbn [dshift_ctx map]; fold (dshift_ctx Gamma); unfold ty_dshift; rewrite !ty_dsubst_ren.
@@ -101,15 +103,21 @@ Proof.
     apply in_here.
 Qed.
 
-Lemma csem_hfiber phi Gamma T T' B B' f b : csv phi Gamma T T' -> csv phi Gamma B B' ->
+Lemma csem_contractible phi Gamma X X' : csv phi Gamma X X' ->
+  csem_ty_eq phi Gamma (contractible X) (contractible X').
+Proof.
+  intros H; unfold contractible; apply csem_ty_sigma; [exact (csv_id _ _ _ _ H) | exact (csem_contr_fam _ _ _ _ H)].
+Qed.
+
+Lemma csem_hfiber_fam phi Gamma T T' B B' f b : csv phi Gamma T T' -> csv phi Gamma B B' ->
   csem_has_ty phi Gamma f (TPi T (ty_ren S B)) -> csem_has_ty phi Gamma b B ->
-  csem_ty_eq phi Gamma (hfiber T B f b) (hfiber T' B' f b).
+  csem_ty_eq phi (T :: Gamma) (TPath (ty_dshift (ty_ren S B)) (app (tm_ren S f) (var 0)) (tm_ren S b))
+    (TPath (ty_dshift (ty_ren S B')) (app (tm_ren S f) (var 0)) (tm_ren S b)).
 Proof.
   intros HT HB Hf Hb; pose proof (csv_id _ _ _ _ HT) as T0; pose proof (csem_ty_wf_l _ _ _ _ T0) as WT.
   pose proof (csem_ty_wf_l _ _ _ _ (csv_id _ _ _ _ HB)) as WB.
   pose proof (csv_dshift _ _ _ _ HT) as T1; pose proof (csv_dshift _ _ _ _ HB) as B1.
   pose proof (csem_ty_wk _ _ _ _ _ WT WT) as WT1.
-  unfold hfiber; apply csem_ty_sigma; [exact T0 |].
   apply csem_ty_path.
   - cbn [dshift_ctx map]; fold (dshift_ctx Gamma); unfold ty_dshift; rewrite !ty_dsubst_ren.
     exact (csem_ty_wk _ _ _ _ _ (csem_ty_wf_l _ _ _ _ T1) B1).
@@ -121,16 +129,24 @@ Proof.
   - rewrite ty_dsubst1_shift; exact (csem_tm_wk _ _ _ _ _ _ WT Hb).
 Qed.
 
+Lemma csem_hfiber phi Gamma T T' B B' f b : csv phi Gamma T T' -> csv phi Gamma B B' ->
+  csem_has_ty phi Gamma f (TPi T (ty_ren S B)) -> csem_has_ty phi Gamma b B ->
+  csem_ty_eq phi Gamma (hfiber T B f b) (hfiber T' B' f b).
+Proof.
+  intros HT HB Hf Hb; unfold hfiber; apply csem_ty_sigma;
+    [exact (csv_id _ _ _ _ HT) | exact (csem_hfiber_fam _ _ _ _ _ _ _ _ HT HB Hf Hb)].
+Qed.
+
 (** * Equivalences *)
 
-Theorem csem_ty_equiv phi Gamma T T' B B' : csv phi Gamma T T' -> csv phi Gamma B B' ->
-  csem_ty_eq phi Gamma (equiv T B) (equiv T' B').
+Lemma csem_equiv_fam phi Gamma T T' B B' : csv phi Gamma T T' -> csv phi Gamma B B' ->
+  csem_ty_eq phi (TPi T (ty_ren S B) :: Gamma)
+    (TPi (ty_ren S B) (contractible (hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))))
+    (TPi (ty_ren S B') (contractible (hfiber (ty_ren S (ty_ren S T')) (ty_ren S (ty_ren S B')) (var 1) (var 0)))).
 Proof.
   intros HT HB; pose proof (csv_wf_l _ _ _ _ HT) as WT; pose proof (csv_wf_l _ _ _ _ HB) as WB.
   pose proof (csv_pi _ _ _ _ _ _ WT (csv_wk _ _ _ _ _ WT WB)) as WP.
   pose proof (csv_wk _ _ _ _ _ WP WB) as WB1.
-  unfold equiv; apply csem_ty_sigma.
-  { exact (csv_id _ _ _ _ (csv_pi _ _ _ _ _ _ HT (csv_wk _ _ _ _ _ WT HB))). }
   apply csem_ty_pi; [exact (csv_id _ _ _ _ (csv_wk _ _ _ _ _ WP HB)) |].
   apply csem_contractible; intros zeta; rewrite !ty_dsubst_hfiber.
   pose proof (WB1 zeta) as W; cbn [map ty_dsubst] in W; rewrite !ty_dsubst_ren in W.
@@ -144,6 +160,14 @@ Proof.
     apply csem_var; [exact (csem_ctx_cons _ _ _ (proj1 W) W) | apply in_there, in_here].
   - cbn [map ty_dsubst tm_dsubst]; rewrite !ty_dsubst_ren.
     apply csem_var; [exact (csem_ctx_cons _ _ _ (proj1 W) W) | apply in_here].
+Qed.
+
+Theorem csem_ty_equiv phi Gamma T T' B B' : csv phi Gamma T T' -> csv phi Gamma B B' ->
+  csem_ty_eq phi Gamma (equiv T B) (equiv T' B').
+Proof.
+  intros HT HB; pose proof (csv_wf_l _ _ _ _ HT) as WT; pose proof (csv_wf_l _ _ _ _ HB) as WB.
+  unfold equiv; apply csem_ty_sigma; [| exact (csem_equiv_fam _ _ _ _ _ _ HT HB)].
+  exact (csv_id _ _ _ _ (csv_pi _ _ _ _ _ _ HT (csv_wk _ _ _ _ _ WT HB))).
 Qed.
 
 Corollary csv_equiv phi Gamma T T' B B' : csv phi Gamma T T' -> csv phi Gamma B B' ->
