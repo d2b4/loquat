@@ -7,7 +7,7 @@
     scrutinees related by [s1per] give, as does a scrutinee related to
     itself, against its own shifted tube and base, at a later stage
     where it is stuck again: [s1parts_stuck]; the clauses move along
-    [csim] on the scrutinee: [s1parts_sim]), the fillers are related
+    [comp_eq] on the scrutinee: [s1parts_ext]), the fillers are related
     at every stage of the line, to the tube where the cofibration
     holds, and to the base at the source.
 
@@ -19,7 +19,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeHcomS1ind, CartesianUniverses.NbeKanFill,
     CartesianUniverses.NbeKanS1, CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbeSbS1, CartesianUniverses.NbeSimS1,
+    CartesianUniverses.NbeSbS1,
     CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeSemPath,
     CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeRegular,
     CartesianUniverses.NbeSemS1, CartesianUniverses.NbeKanS1Read,
@@ -31,7 +31,7 @@
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Export NbeHcomS1ind.
-From Loquat.CartesianUniverses Require Import NbeKanFill NbeKanS1 NbeS1Agree NbeSbS1 NbeSimS1 NbeExtReadings NbeSemPath NbeSubstWk NbeRegular NbeSemS1 NbeKanS1Read NbeCofS1 NbeSlotCof.
+From Loquat.CartesianUniverses Require Import NbeKanFill NbeKanS1 NbeS1Agree NbeSbS1 NbeExtReadings NbeSemPath NbeSubstWk NbeRegular NbeSemS1 NbeKanS1Read NbeCofS1 NbeSlotCof.
 
 (** * A tube read as a path *)
 
@@ -99,14 +99,15 @@ Proof.
     apply comp_eq_sym, comp_eq_shift_comp, Ru.
 Qed.
 
-(** The clauses move along [csim] on the scrutinee. *)
-Lemma s1parts_sim X Y r a T' B' a' : csim X Y -> s1parts X r a T' B' a' -> s1parts Y r a T' B' a'.
+(** The clauses move along [comp_eq] on the scrutinee. *)
+Lemma s1parts_ext X Y r a T' B' a' : comp_eq X Y -> s1parts X r a T' B' a' -> s1parts Y r a T' B' a'.
 Proof.
-  intros S (Ea & Ht & Hb & Htb); destruct (csim_tube_base _ _ S) as (St & Sb).
+  intros S (Ea & Ht & Hb & Htb).
+  pose proof (chtube_ext _ _ S) as St; pose proof (chbase_ext _ _ S) as Sb.
   split; [exact Ea | split; [| split]].
-  - intros sigma z Hs; exact (s1per_sim_r _ _ (Ht _ _ Hs) _ _ (csim_shift _ _ _ St) (csim_refl _)).
-  - intros sigma; exact (s1per_sim_r _ _ (Hb _) _ _ (csim_shift _ _ _ Sb) (csim_refl _)).
-  - intros sigma Hs; exact (s1per_sim_r _ _ (Htb _ Hs) _ _ (csim_shift _ _ _ St) (csim_shift _ _ _ Sb)).
+  - intros sigma z Hs; exact (s1per_ext _ _ (Ht _ _ Hs) _ _ (comp_eq_shift _ _ _ St) (comp_eq_refl _)).
+  - intros sigma; exact (s1per_ext _ _ (Hb _) _ _ (comp_eq_shift _ _ _ Sb) (comp_eq_refl _)).
+  - intros sigma Hs; exact (s1per_ext _ _ (Htb _ Hs) _ _ (comp_eq_shift _ _ _ St) (comp_eq_shift _ _ _ Sb)).
 Qed.
 
 (** * The filler *)

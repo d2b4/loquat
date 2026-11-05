@@ -1055,6 +1055,13 @@ repository also goes into its standards.
   `apply vrel_tube, eval_reg, Rr1` fails to unify a hypothesis from
   destructing `rrel` at `RCode`: use `apply vrel_tube, eval_reg; exact
   Rr1`.
+- 2026-11-05, in C4's `NbeS1indSides.v`. C3's `comp_eq_csim` and
+  `req_rsim` have no C4 counterpart: C4's clauses move along `comp_eq`
+  by `s1per_ext`, `chcom_ext` and `s1parts_ext`. A lemma stated in a
+  section loses the section's hypotheses it no longer uses, so C3's
+  call shapes shift by one where C4's proof drops a `cteq` premise.
+  `csem_ctx` is a Fixpoint, so `proj1` of a hypothesis about a cons
+  needs a type annotation to unify.
 
 ## C3's completeness model at the circle
 

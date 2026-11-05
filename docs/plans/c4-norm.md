@@ -46,14 +46,6 @@ fragment, which has no Kan composition and no Glue types.
             on, with the reading at a stuck composition, after
             (n3d8g), since C3's take motives Kan at every
             substitution of dimensions. Split:
-            - (n3d8d4b4c) the instances of `s1ind`'s premises, after
-              C3's `NbeS1indCtx.v`, `NbeSemS1indNf.v`, `NbeS1indRule.v`,
-              `NbeS1indSub.v`, `NbeS1indInst.v`, `NbeS1indBeta.v` and
-              `NbeS1indMove.v`;
-            - (n3d8d4b4d) the `s1ind` of a variable at a stuck
-              scrutinee and the congruence, after C3's `NbeS1indSelf*.v`,
-              `NbeS1indStuck*.v`, `NbeS1indSide.v`, `NbeS1indSides.v`,
-              `NbeS1indVarRule.v` and `NbeSemS1indCong.v`;
             - (n3d8d4b4e) the rule, after C3's `NbeS1indTerm*.v`,
               `NbeSemFill.v`, `NbeSemS1indRhs.v` and
               `NbeSemS1indComRule.v`;

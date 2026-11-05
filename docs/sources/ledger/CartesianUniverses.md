@@ -352,3 +352,21 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeS1indComTy.v` | written | C3's `NbeS1indComTy.v`, each type equality at a level |
 | `CartesianUniverses/NbeS1indCom.v` | written | C3's `NbeS1indCom.v`, the line's `ckan_at` at the level of `s1line_teq` |
 | `CartesianUniverses/NbeS1indComEnd.v` | written | C3's `NbeS1indComEnd.v`, with levels and the context's validity |
+| `CartesianUniverses/NbeS1indCtx.v` | written | C3's `NbeS1indCtx.v`, the context of `s1var`, with its validity in `csem_ctx` |
+| `CartesianUniverses/NbeSemS1indNf.v` | written | C3's `NbeSemS1indNf.v`, the rule at a normal form, with `cper_reflect` for `crefl` |
+| `CartesianUniverses/NbeS1indRule.v` | written | C3's `NbeS1indRule.v`, `s1vrel` at the level of the motive (`s1v_lvl`), induction on `s1per` |
+| `CartesianUniverses/NbeS1indSub.v` | written | C3's `NbeS1indSub.v`, `s1sub` at the base, with the motive's validity as a premise |
+| `CartesianUniverses/NbeS1indInst.v` | written | C3's `NbeS1indInst.v`, the instances of `s1var` inside `s1ind_comt`, with levels |
+| `CartesianUniverses/NbeS1indBeta.v` | written | C3's `NbeS1indBeta.v`, the `s1ind` of a path eta, unchanged but for names |
+| `CartesianUniverses/NbeS1indMove.v` | written | C3's `NbeS1indMove.v`, what moves along `c1sim`, at `s1per` |
+| `CartesianUniverses/NbeS1indSelf.v` | written | C3's `NbeS1indSelf.v`, `s1self`'s instance of `s1var`, with levels |
+| `CartesianUniverses/NbeS1indSelfSub.v` | written | C3's `NbeS1indSelfSub.v`, `s1self` related to `s1sub`, with the context's validity |
+| `CartesianUniverses/NbeS1indSelfOn.v` | written | C3's `NbeS1indSelfOn.v`, `s1var` along a trivial direction, with levels |
+| `CartesianUniverses/NbeS1indSelfTube.v` | written | C3's `NbeS1indSelfTube.v`, `s1var` where the cofibration holds, with levels |
+| `CartesianUniverses/NbeS1indStuck.v` | written | C3's `NbeS1indStuck.v`, `s1v_com_stuck` by `s1parts_ext` for `s1parts_sim` |
+| `CartesianUniverses/NbeS1indStuckInst.v` | written | C3's `NbeS1indStuckInst.v`, unchanged but for its imports |
+| `CartesianUniverses/NbeS1indStuckSrc.v` | written | C3's `NbeS1indStuckSrc.v`, its premise at the source, with levels |
+| `CartesianUniverses/NbeS1indSide.v` | written | C3's `NbeS1indSide.v`, one side of the case `s1per_hcom`, relations by `cper_trans` at regular environments |
+| `CartesianUniverses/NbeS1indSides.v` | written | C3's `NbeS1indSides.v`, both sides of the case, moving along the motives by `cper_teq` at each level |
+| `CartesianUniverses/NbeS1indVarRule.v` | written | C3's `NbeS1indVarRule.v`, `s1var_rule`, the motive's level from `s1v_lvl` |
+| `CartesianUniverses/NbeSemS1indCong.v` | written | C3's `NbeSemS1indCong.v`, unchanged but for its imports |
