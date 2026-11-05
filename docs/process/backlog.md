@@ -37,7 +37,11 @@ the work it names lands or its question is answered. Not here:
   and the files after them need the typing judgments made generic over
   the terms. The copies left to
   remove are the groups of `scripts/duplicate-exceptions.txt` that the
-  merge line of 2026-10-20 names.
+  merge line of 2026-10-20 names. D2's and D2-W's
+  `LogicalRelation/Introductions/Nat.v` needs a law stating
+  `elimSuccHypTy P` as the Π type it unfolds to, which the library's
+  section variable `elimSuccHypTy` hides; `Id.v` differs between the
+  rows by D2-W's `tIdElimComp`.
 - 2026-10-19: candidate work from the owner's theorem-prover research
   (2026-08-14 to 2026-10-18), not ordered. Its recommended goal is to
   machine-check UniMath's foundations against an explicitly stated,

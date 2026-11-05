@@ -228,11 +228,11 @@ identical theories/MLTTSigmaId/LogicalRelation/Definition/Prelude.v theories/MLT
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Sig.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Sig.v  imports D2's GenericAll, LogicalRelation/Definition/Poly
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Universe.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v  imports D2's GenericAll
 
-# D2 and D2-W, LogicalRelation/Introductions/ (4): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll, LogicalRelation/Properties and LogicalRelation/Introductions/Universe.
+# D2 and D2-W, LogicalRelation/Introductions/ (4): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Properties.
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Application.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
-identical theories/MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v  imports D2's GenericAll, LogicalRelation/Introductions/Poly, LogicalRelation/Introductions/Universe
+identical theories/MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 
 # D2 and D2-W, Syntax/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Syntax/NormalFormsCanonical and Syntax/Context.
 identical theories/MLTTSigmaId/Syntax/NormalFormsRen.v theories/MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v  imports D2's Syntax/Context, Syntax/NormalForms, Syntax/NormalFormsCanonical

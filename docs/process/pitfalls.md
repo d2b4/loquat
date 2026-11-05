@@ -385,6 +385,11 @@ repository also goes into its standards.
   <-wk_id_ren_on` that turns `tSnd t` into `(tSnd t)⟨wk_id⟩` relies on
   renaming computing to `tSnd t⟨wk_id⟩`; over generic terms it does
   not, so rewrite under the former: `rewrite <-(wk_id_ren_on Δ t)`.
+- 2026-11-04, in D2's `LogicalRelation/Introductions/SigmaPair.v`. An
+  audit file prints a module's theorem after `Require`-ing another
+  module that imported it (`Sigma.sndRed` through `SigmaPair`), so
+  dropping that import from a row file breaks `audit/Dependent.v` only
+  at `make verify`; grep the audit files for the module's name first.
 
 ## Exports and shadowing
 

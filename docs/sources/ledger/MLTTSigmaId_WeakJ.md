@@ -92,7 +92,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Nat.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroEmpty.v`, which this file re-exports, restating `emptyElimRedEq` |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigma.v`, which this file re-exports, restating `sndRed` |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSigmaPair.v`, which this file re-exports, restating `sigEtaRed` and `pairCongRed` |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Id.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Id.v`, with J and `tIdElimComp` reducible by reflection, as neutrals |
 | `MLTTSigmaId_WeakJ/Validity/Validity.v` | adapted | `MLTTSigmaId/Validity/Validity.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Validity/Induction.v` | adapted | `MLTTSigmaId/Validity/Induction.v`, unchanged but for its imports |

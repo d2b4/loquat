@@ -116,9 +116,9 @@ Section EmptyRed.
 
   #[local] Existing Instance perLRTy.
   #[local] Existing Instance perLRTm.
-  (** The relation at a reducible type whose universe instance is fixed
-      by the section, as RN's below, is a PER that resolution does not
-      find through perLRTm; apply finds it. *)
+  (** Resolution does not find the PER of the relation at RN below,
+      a reducible type let-bound in a section context, through
+      perLRTm; apply finds it. *)
   #[local] Hint Extern 1 (PER (LRPack.eqTm _)) => apply perLRTm : typeclass_instances.
 
   Lemma emptyRedTy {Γ} : [|- Γ] ->
