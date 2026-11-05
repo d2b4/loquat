@@ -53,18 +53,6 @@ Proof.
   - intros [[]|[]] ; now repeat constructor.
 Qed.
 
-Lemma not_can_whne t : whnf t -> ~ isCanonical t -> whne t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
-Qed.
-
-Lemma not_whne_can t : whnf t -> ~ whne t -> isCanonical t.
-Proof.
-  intros []%whnf_can_whne ; eauto.
-  now intros [].
-Qed.
-
 (** ** Stacks *)
 (** A representation of evaluation contexts as lists of destructors with a hole.
   A neutral is exactly a variable in an evaluation context. *)

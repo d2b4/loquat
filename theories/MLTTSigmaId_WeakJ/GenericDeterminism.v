@@ -57,11 +57,6 @@ Section GenericConsequences.
     all: now eapply redtm_sound.
   Qed.
 
-  Lemma isWfFun_isFun : forall Γ A B t, isWfFun Γ A B t -> isFun t.
-  Proof.
-  intros * []; constructor; now eapply convneu_whne.
-  Qed.
-
   Lemma isWfPair_isPair : forall Γ A B t, isWfPair Γ A B t -> isPair t.
   Proof.
   intros * []; constructor; now eapply convneu_whne.

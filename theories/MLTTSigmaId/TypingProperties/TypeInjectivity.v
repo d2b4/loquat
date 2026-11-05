@@ -59,16 +59,6 @@ Section TypeConstructors.
     etransitivity ; [eassumption|now eapply RedConvTyC].
   Qed.
 
-  Corollary conv_univ_r Γ T :
-    isType T ->
-    [Γ |- T ≅ U ] ->
-    T = U.
-  Proof.
-    intros.
-    eapply conv_univ_l ; eauto.
-    now symmetry.
-  Qed.
-
   Corollary red_compl_univ_r Γ T :
     [Γ |- T ≅ U] ->
     [Γ |- T ⤳* U].
@@ -179,21 +169,6 @@ Section TypeConstructors.
     eauto.
   Qed.
 
-  Corollary red_compl_prod_l Γ A B T :
-    [Γ |- tProd A B ≅ T] ->
-    ∑ A' B', [× [Γ |- T ⤳* tProd A' B'], [Γ |- A' ≅ A] & [Γ,, A' |- B ≅ B']].
-  Proof.
-    intros [? [T' [? nfT]]%red_ty_complete_l]%dup.
-    2: now gen_typing.
-    assert [Γ |- tProd A B ≅ T'] as Hconv by
-      (etransitivity ; [eassumption|now eapply RedConvTyC]).
-    unshelve eapply ty_conv_inj in Hconv.
-    1-2: now gen_typing.
-    destruct nfT, Hconv.
-    do 2 eexists ; split.
-    all: eassumption.
-  Qed.
-
   Corollary conv_prod_r Γ A B T :
     isType T ->
     [Γ |- T ≅ tProd A B] ->
@@ -239,21 +214,6 @@ Section TypeConstructors.
     1-2: now gen_typing.
     destruct nfT, Hconv.
     eauto.
-  Qed.
-
-  Corollary red_compl_sig_l Γ A B T :
-    [Γ |- tSig A B ≅ T] ->
-    ∑ A' B', [× [Γ |- T ⤳* tSig A' B'], [Γ |- A ≅ A'] & [Γ,, A |- B ≅ B']].
-  Proof.
-    intros [? [T' [? nfT]]%red_ty_complete_l]%dup.
-    2: now gen_typing.
-    assert [Γ |- tSig A B ≅ T'] as Hconv by
-      (etransitivity ; [eassumption|now eapply RedConvTyC]).
-    unshelve eapply ty_conv_inj in Hconv.
-    1-2: now gen_typing.
-    destruct nfT, Hconv.
-    do 2 eexists ; split.
-    all: eassumption.
   Qed.
 
   Corollary conv_sig_r Γ A B T :

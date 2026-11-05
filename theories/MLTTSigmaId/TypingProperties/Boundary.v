@@ -6,9 +6,9 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
-    lemmas idElimMotiveCtx and _idElimMotiveCtxConv (the context of
-    J's motive is well-formed and respects conversion), its section
-    Boundary, and the lemmas after it up to conv_ctx_refl_l.
+    lemmas idElimMotiveCtx and _idElimMotiveCtxConv (the context of J's
+    motive is well-formed and respects conversion), its section Boundary,
+    and the lemmas after it up to boundary_ctx_conv_l.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
@@ -379,12 +379,3 @@ Proof.
 Qed.
 
 #[export] Hint Resolve boundary_ctx_conv_l : boundary.
-
-Corollary conv_ctx_refl_l `{!TypingSubst de} (Γ Δ : context) :
-[ |- Γ ≅ Δ] ->
-[|- Γ ≅ Γ].
-Proof.
-  intros.
-  eapply ctx_refl ; boundary.
-Qed.
-

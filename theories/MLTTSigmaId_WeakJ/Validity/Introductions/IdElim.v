@@ -77,10 +77,6 @@ Context `{GenericTypingProperties}.
     - eapply irrLREq; tea; clear; now bsimpl.
   Qed.
 
-  Lemma subst_subst_twice t a b σ :
-    t[a .: b..][σ] = t[a[σ] .: (b[σ] .: σ)].
-  Proof. now bsimpl. Qed.
-
   Lemma IdElimCompValid {Γ Γ' l A A' x x' P P' hr hr'}
     (VΓ : [||-v Γ ≅ Γ'])
     (VA : [_ ||-v<l> A ≅ A' | VΓ ])

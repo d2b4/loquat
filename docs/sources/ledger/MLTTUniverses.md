@@ -31,7 +31,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here |
 | `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [7] |
-| `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |
+| `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl`; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors [8] |
 | `MLTTUniverses/Syntax/UntypedReduction.v` | adapted | LogRel-Coq `theories/Syntax/UntypedReduction.v` at `9ca549d` [9] |
 | `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here |
@@ -183,7 +183,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 4. `MLTTUniverses/AutoSubst/Extra.v`: the universe takes a level; the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 Since 2026-11-04 `subst_arr`, `subst_prod` and `subst_sig` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, with the instance `SigIdLaws_term` and the instance `FormerLaws_term`, moved here from the axioms' file, and the unused `arr_ren1` is deleted.
 5. `MLTTUniverses/Notations.v`: the judgment notations; logical relation and validity notations left out; the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class`
 6. `MLTTUniverses/Syntax/NormalForms.v`: normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here
-7. `MLTTUniverses/Syntax/Weakening.v`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19
+7. `MLTTUniverses/Syntax/Weakening.v`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19; `wk_up_ren`, which nothing used, deleted on 2026-11-04
 8. `MLTTUniverses/Syntax/WeakeningLemmas.v`: (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19); `wk_cprod` and `wk_csig` written here Since 2026-11-04 `wk_prod`, `wk_lam`, `wk_sig`, `wk_pair`, `wk_fst`, `wk_snd`, `wk_Id`, `wk_refl` and `wk_idElim` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, and the unused `wk_arr` and `wk_comp` are deleted.
 9. `MLTTUniverses/Syntax/UntypedReduction.v`: reduction and determinism; the reductions of decoding and lifts written here
 10. `MLTTUniverses/DeclarativeTyping.v`: the five mutual judgments; its Russell universe replaced by the universes, codes, decoding and lifts written here

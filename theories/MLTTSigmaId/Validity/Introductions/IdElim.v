@@ -73,10 +73,6 @@ Context `{GenericTypingProperties}.
     - eapply irrLREq; tea; clear; now bsimpl.
   Qed.
 
-  Lemma subst_subst_twice t a b σ :
-    t[a .: b..][σ] = t[a[σ] .: (b[σ] .: σ)].
-  Proof. now bsimpl. Qed.
-
   Lemma subst_refl A x σ : (tRefl A x)[σ] = tRefl A[σ] x[σ].
   Proof. reflexivity. Qed.
 

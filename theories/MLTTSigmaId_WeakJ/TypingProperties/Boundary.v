@@ -8,8 +8,8 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     lemmas idElimMotiveCtx and _idElimMotiveCtxConv (the context of
     J's motive is well-formed and respects conversion), its section
-    Boundary, and the lemmas after it up to conv_ctx_refl_l, as adapted
-    in MLTTSigmaId/TypingProperties/Boundary.v. The case of J's
+    Boundary, and the lemmas after it up to boundary_ctx_conv_l, as
+    adapted in MLTTSigmaId/TypingProperties/Boundary.v. The case of J's
     computation rule is removed, and the cases of tIdElimComp are
     written here.
 
@@ -397,12 +397,3 @@ Proof.
 Qed.
 
 #[export] Hint Resolve boundary_ctx_conv_l : boundary.
-
-Corollary conv_ctx_refl_l `{!TypingSubst de} (Γ Δ : context) :
-[ |- Γ ≅ Δ] ->
-[|- Γ ≅ Γ].
-Proof.
-  intros.
-  eapply ctx_refl ; boundary.
-Qed.
-

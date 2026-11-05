@@ -1,14 +1,15 @@
-(** Classification of the weak-head normal forms of D2 by their type:
-    a weak-head normal term at the universe is a type, at a Π type a
-    function, at a Σ type a pair (sig_isPair), at the natural numbers a
-    numeral head, at an identity type a reflexivity proof (id_isId), and
-    at the empty type or a neutral type a neutral.
+(** Classification of the weak-head normal forms of D2 by their type,
+    at the types where D2 uses it: a weak-head normal term at the
+    universe is a type, and at the empty type a neutral; and the
+    inversion of a conversion between two uses of J (idElimConv).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/TypeInjectivityConsequences.v at commit
     9ca549d, its section WhClassification and the lemma idElimConv
-    after it.
+    after it. The section's lemmas at Π, Σ, ℕ, identity and neutral
+    types (fun_isFun, sig_isPair, nat_isNat, id_isId, neutral_isNeutral)
+    and isType_ty, which nothing used, are left out.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
@@ -71,66 +72,6 @@ Section WhClassification.
     all: econstructor.
   Qed.
 
-  Lemma fun_isFun Γ A B t:
-    [Γ |-[de] t : tProd A B] ->
-    whnf t ->
-    isFun t.
-  Proof.
-    intros Hty Hwh.
-    destruct Hwh.
-    all: try now econstructor.
-    all: eapply termGen' in Hty ; cbn in *.
-    all: exfalso.
-    all: prod_hyp_splitter ; try easy.
-    all: subst.
-    all:
-      match goal with
-        H : [_ |-[de] _ ≅ tProd _ _] |- _ => unshelve eapply ty_conv_inj in H as Hconv
-      end.
-    all: try now econstructor.
-    all: now cbn in Hconv.
-  Qed.
-
-  Lemma sig_isPair Γ A B t:
-    [Γ |-[de] t : tSig A B] ->
-    whnf t ->
-    isPair t.
-  Proof.
-    intros Hty Hwh.
-    destruct Hwh.
-    all: try now econstructor.
-    all: eapply termGen' in Hty ; cbn in *.
-    all: exfalso.
-    all: prod_hyp_splitter ; try easy.
-    all: subst.
-    all:
-      match goal with
-        H : [_ |-[de] _ ≅ tSig _ _] |- _ => unshelve eapply ty_conv_inj in H as Hconv
-      end.
-    all: try now econstructor.
-    all: now cbn in Hconv.
-  Qed.
-
-  Lemma nat_isNat Γ t:
-    [Γ |-[de] t : tNat] ->
-    whnf t ->
-    isNat t.
-  Proof.
-    intros Hty Hwh.
-    destruct Hwh.
-    all: try now econstructor.
-    all: eapply termGen' in Hty ; cbn in *.
-    all: exfalso.
-    all: prod_hyp_splitter ; try easy.
-    all: subst.
-    all:
-      match goal with
-        H : [_ |-[de] _ ≅ tNat] |- _ => unshelve eapply ty_conv_inj in H as Hconv
-      end.
-    all: try now econstructor.
-    all: now cbn in Hconv.
-  Qed.
-
   Lemma empty_isEmpty Γ t:
     [Γ |-[de] t : tEmpty] ->
     whnf t ->
@@ -148,53 +89,6 @@ Section WhClassification.
       end.
     all: try now econstructor.
     all: now cbn in Hconv.
-  Qed.
-
-  Lemma id_isId Γ t {A x y} :
-    [Γ |-[de] t : tId A x y] ->
-    whnf t ->
-    isId t.
-  Proof.
-    intros Hty wh; destruct wh.
-    all: try now econstructor.
-    all: eapply termGen' in Hty; cbn in *.
-    all: exfalso.
-    all: prod_hyp_splitter ; try easy; subst.
-    all:
-      match goal with
-        H : [_ |-[de] _ ≅ tId _ _ _] |- _ => unshelve eapply ty_conv_inj in H as Hconv
-      end; try econstructor.
-    all: now cbn in Hconv.
-  Qed.
-
-  Lemma neutral_isNeutral Γ A t :
-    [Γ |-[de] t : A] ->
-    whne A ->
-    whnf t ->
-    whne t.
-  Proof.
-    intros (?&Hgen&Hconv)%termGen' HwA Hwh.
-    set (iA := NeType HwA).
-    destruct Hwh ; cbn in * ; try easy.
-    all: exfalso.
-    all: prod_hyp_splitter.
-    all: subst.
-    all: unshelve eapply ty_conv_inj in Hconv ; tea.
-    all: try now econstructor.
-    all: now cbn in Hconv.
-  Qed.
-
-  Lemma isType_ty Γ T t :
-    [Γ |-[de] t : T] ->
-    isType t ->
-    isCanonical t ->
-    [Γ |-[de] U ≅ T].
-  Proof.
-    intros Hty HisT Hcan.
-    all: inversion HisT ; subst ; clear HisT ; cycle -1.
-    1: now edestruct can_whne_exclusive.
-    all: eapply termGen' in Hty as (?&[]&?); subst.
-    all: eassumption.
   Qed.
 
 End WhClassification.

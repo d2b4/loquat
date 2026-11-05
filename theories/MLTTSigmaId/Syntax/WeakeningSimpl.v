@@ -57,11 +57,6 @@ Section RenWlWhnf.
     apply isFun_ren.
   Qed.
 
-  Lemma isPair_ren_wl f : isPair f -> isPair (f⟨ρ⟩).
-  Proof.
-    apply isPair_ren.
-  Qed.
-
   Lemma isCanonical_ren_wl t : isCanonical t <~> isCanonical (t⟨ρ⟩).
   Proof.
     symmetry.

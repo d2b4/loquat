@@ -65,8 +65,6 @@ Ltac refold_step ::= first [ progress change_autosubst | progress fold_autosubst
 Arguments Ren_term _ _ /.
 
 Notation arr A B := (tProd A B⟨↑⟩).
-Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).
-Notation idterm A  := (tLambda A (tRel 0)).
 
 (** These terms satisfy the substitution laws that the files of
     LibLogRel generic over the terms assume, and AutoSubst's functions

@@ -41,13 +41,6 @@ Section ConvCtx.
 
   Context `{!TypingSubst de}.
 
-  Lemma conv_well_subst (Γ Δ : context) :
-    [ |- Γ ≅ Δ] ->
-    [Γ |-s tRel : Δ].
-  Proof.
-    intros; eapply _conv_well_subst; tea; boundary.
-  Qed.
-
   Let PCon (Γ : context) := True.
   Let PTy (Γ : context) (A : term) := forall Δ,
     [|- Δ ≅ Γ] -> [Δ |- A].

@@ -8,7 +8,7 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/NeutralConvProperties.v at commit
-    9ca549d, its section NeuConvProperties up to conv_neu_refl.
+    9ca549d, its section NeuConvProperties up to conv_neu_neu_inj.
     As adapted in MLTTSigmaId/TypingProperties/NeutralConv.v, with J's
     last argument compared by conversion; the cases of tIdElimComp are
     written here.
@@ -273,19 +273,6 @@ Section NeuConvProperties.
     all: repeat eexists ; eauto using conv_neu_sound.
   Qed.
 
-
-  Lemma conv_neu_refl Γ A n :
-    whne n ->
-    [Γ |- n : A] ->
-    [Γ |- n ~ n : A].
-  Proof.
-    intros wn Hty.
-    induction wn in A, Hty |- *.
-    all: eapply termGen' in Hty ; cbn in * ; prod_hyp_splitter ; subst.
-    all: eapply neuConvConv ; tea.
-    all: econstructor ; eauto.
-    all: now econstructor.
-  Qed.
 
 End NeuConvProperties.
 

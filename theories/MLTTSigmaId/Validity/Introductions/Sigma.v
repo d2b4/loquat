@@ -60,13 +60,6 @@ Proof.
   cbn -[wk1]; now rewrite 2!eta_up_single_subst.
 Qed.
 
-Lemma substSΣ {Γ Γ' F F' G G' t u l}
-  {VΓ : [||-v Γ ≅ Γ']}
-  (VΣ : [Γ ||-v<l> tSig F G ≅ tSig F' G' | VΓ])
-  (Vt : [Γ ||-v<l> t ≅ u : F | VΓ | validΣdom VΣ]) :
-  [_ ||-v<l> G[t..] ≅ G'[u..] | VΓ].
-Proof. eapply substS ; tea; eapply validΣcod. Qed.
-
 Lemma SigRed {Γ Γ' F G F' G' l}
   (VΓ : [||-v Γ ≅ Γ'])
   (VF : [ Γ ||-v< l > F ≅ F' | VΓ ])
@@ -95,16 +88,6 @@ Section SigTmValidity.
     (VU : [ Γ ,, F ||-v< one > U | validSnoc VΓ VF ])
     (VFeqU : [ Γ ||-v< one > F ≅ F' : U | VΓ | UValid VΓ ])
     (VGeqU : [ Γ ,, F ||-v< one > G ≅ G' : U | validSnoc VΓ VF | VU ]).
-
-
-  Lemma sigTmEq {Δ σ σ'} (tΔ : [ |-[ ta ] Δ])
-    (Vσσ' : [VΓ | Δ ||-v σ ≅ σ' : _ | tΔ ])
-    : [Δ |-[ ta ] tSig F[σ] G[up_term_term σ] ≅ tSig F'[σ'] G'[up_term_term σ'] : U].
-  Proof.
-    pose proof (Vuσ := liftSubst' VF Vσσ').
-    instValid Vσσ'; instValid Vuσ; escape.
-    eapply convtm_sig; tea.
-  Qed.
 
 
   Lemma SigURedTm {Δ σ σ'} (tΔ : [ |-[ ta ] Δ]) (Vσ : [VΓ | Δ ||-v σ ≅ σ' : _ | tΔ])

@@ -140,13 +140,6 @@ Section ElimInvariants.
     now econstructor.
   Qed.
 
-  Lemma neuConvRed_prem0 (Γ : context) (m n : term) :
-    well_typed (ta := de) Γ m × well_typed (ta := de) Γ n ->
-    well_typed (ta := de) Γ m × well_typed (ta := de) Γ n.
-  Proof.
-    easy.
-  Qed.
-
   Lemma neuConvRed_concl (Γ : context) (m n A A' : term) :
     [Γ |-[ de ] m ~ n : A] ->
     [A ⤳* A'] ->

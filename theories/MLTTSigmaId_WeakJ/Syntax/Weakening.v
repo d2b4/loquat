@@ -11,8 +11,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d: fold_wk_ren to
-    wk_up_ren. The rest of that file is in
-    MLTTSigmaId_WeakJ.Syntax.WeakeningSimpl and
+    wk_up_ren, without wk_up_ren itself, which nothing used. The rest of
+    that file is in MLTTSigmaId_WeakJ.Syntax.WeakeningSimpl and
     MLTTSigmaId_WeakJ.Syntax.WeakeningLemmas.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
@@ -63,9 +63,3 @@ Ltac change_well_wk :=
 Ltac refold_step ::= first
   [ progress change_well_wk | progress fold_wk_ren
   | progress change_autosubst | progress fold_autosubst ].
-
-Lemma wk_up_ren {Γ Δ A} (ρ : Δ ≤ Γ) :
-  wk_up A ρ =1 upRen_term_term ρ.
-Proof.
-  intros; cbn; now asimpl.
-Qed.
