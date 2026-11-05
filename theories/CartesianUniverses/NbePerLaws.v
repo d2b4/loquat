@@ -134,8 +134,7 @@ Proof.
   intros Cc Cd E (P & N & Q); split; [| split].
   - intros sigma A1 d1 K s.
     destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K) as (d2 & K2 & _).
-    destruct (P _ _ _ K2 s) as (A2 & d3 & K3).
-    destruct (ccode_ext _ _ _ _ _ E K3) as (d4 & K4 & _); exists A2, d4; exact K4.
+    exact (cread_ext _ _ _ E (P _ _ _ K2 s)).
   - intros xi sigma s A1 d1 A2 d2 K1 K2.
     destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K1) as (e1 & H1 & S1).
     destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K2) as (e2 & H2 & S2).

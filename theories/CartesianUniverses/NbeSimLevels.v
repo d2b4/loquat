@@ -3,7 +3,10 @@
     either direction, so the relations at the universes of every level
     do, and a derivation of [teq] moves to similar closures. Part
     (n3d6b2) of C4's Norm (docs/plans/c4-norm.md).
-    Part (n3d8e2) adds [unat] at similar computations ([unat_sim]).
+    Part (n3d8e2) adds [unat] at similar computations ([unat_sim]),
+    and part (n3d8g7c4a2b1c2b2) its clause at a neutral code, through
+    closures under environments holding similar computations
+    ([dclo_one]).
 
     Source: Written here, following C3's NbeSim.v (CartesianCircle),
     whose universe-free [cper] needs no such induction; the induction on
@@ -11,12 +14,12 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerSim, CartesianUniverses.NbePerLaws,
-    Stdlib.
+    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import NbePerLaws.
+From Loquat.CartesianUniverses Require Import NbePerLaws SyntaxLaws ContextLaws.
 From Loquat.CartesianUniverses Require Export NbePerSim.
 
 (** * The universe *)
@@ -60,11 +63,19 @@ Proof. destruct b; simpl; intros H; [apply (proj2 (urb_sim _ _ _ _ H)) | apply (
 (** The codes of a computation persist and are natural at a similar
     one, which reads similar codes, with their decodings moved by
     [teq_sim]. *)
+(** Closures under environments holding only similar computations are
+    similar. *)
+Lemma dclo_one b A c d : dsim b c d -> dclo b A (fun _ => c) dvar A (fun _ => d) dvar.
+Proof.
+  destruct b; intros H m; exists (fun k => k), dvar;
+    (split; [rewrite ty_dsubst_id, ty_ren_id; reflexivity | split; [intros i; reflexivity | intros k; apply H]]).
+Qed.
+
 Lemma unat_sim b c d : creg c -> creg d -> dsim b d c -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd Ed (P & N & _); split; [| split].
+  intros Cc Cd Ed (P & N & Q); split; [| split].
   - intros sigma B1 e1 K s; destruct (dcode_r _ _ _ _ _ _ Ed K) as (A1 & d1 & H1).
-    destruct (P _ _ _ H1 s) as (A2 & d2 & H2); exact (dcode _ _ _ _ _ _ Ed H2).
+    exact (dcread _ _ _ _ Ed (P _ _ _ H1 s)).
   - intros xi sigma s B1 e1 B2 e2 K1 K2.
     destruct (dcode_r _ _ _ _ _ _ Ed K1) as (A1 & d1 & H1).
     destruct (dcode_r _ _ _ _ _ _ Ed K2) as (A2 & d2 & H2).
@@ -73,8 +84,14 @@ Proof.
       [reg | reg | apply dclo_ren, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K2 H2)
       | apply dclo_kripke, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K1 H1)].
   - intros xi sigma s B1 e1 y K1 Ky; destruct (dcode_r _ _ _ _ _ _ Ed K1) as (A1 & d1 & H1).
-    destruct (P _ _ _ H1 s) as (A2 & d2 & H2); destruct (dcode _ _ _ _ _ _ Ed H2) as (A3 & d3 & K3).
-    destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cd) Ky K3).
+    destruct (P _ _ _ H1 s) as [(A2 & d2 & H2) | (x & Hx)];
+      [destruct (dcode _ _ _ _ _ _ Ed H2) as (A3 & d3 & K3); destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cd) Ky K3) |].
+    destruct (Q xi _ _ _ _ _ H1 Hx) as (R & D); exists R.
+    apply (proj1 (teq_sim l (uels l) U_creg U_sim _ _ _ _ _ _ _ D
+                    (fun _ => creg_ren _ _ (creg_shift _ _ Cc)) ltac:(reg)) b);
+      [exact (fun _ => creg_ren _ _ (creg_shift _ _ Cd)) | reg
+      | apply dclo_one, dsim_ren, dsim_shift, Ed
+      | apply dclo_kripke, (dclo_code _ _ _ _ _ _ _ _ Cd Cc Ed K1 H1)].
 Qed.
 
 (** Codes that read back alike as well, and whose codes persist and are

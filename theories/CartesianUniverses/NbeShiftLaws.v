@@ -149,9 +149,7 @@ Qed.
 Lemma unat_shift l tau c : creg c -> unat (teq l) c -> unat (teq l) (comp_shift tau c).
 Proof.
   intros C (P & N & Q); split; [| split].
-  - intros sigma A1 d1 K s; destruct (P _ _ _ K s) as (A2 & d2 & K2).
-    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_assoc s sigma tau)) K2) as (d3 & K3 & _).
-    exists A2, d3; exact K3.
+  - intros sigma A1 d1 K s; exact (cread_seq _ _ _ C (seq_sym _ _ (dcomp_assoc s sigma tau)) (P _ _ _ K s)).
   - intros xi sigma s A1 d1 A2 d2 K1 K2.
     destruct (ccode_stage_seq _ _ _ _ _ C (dcomp_assoc s sigma tau) K2) as (d3 & K3 & S).
     destruct (N xi _ _ _ _ _ _ K1 K3) as (R & D); exists R.

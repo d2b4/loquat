@@ -60,10 +60,9 @@ Proof.
   intros G G' Nc K D; pose proof (creg_eval t _ delta G) as C.
   set (c := ceval t rho delta) in *.
   destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
-              c (cnat_rel j c) A1 d1 C K (cread_persist _ (proj1 Nc)) (unat_teq j c C Nc)) as (P & N).
-  apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma)); [exact P | | exact N |];
-    [| intros sigma ? ? x K1 Hx; destruct (proj1 Nc _ _ _ K1 sigma) as (B & b & Hb);
-       destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) (ccne_seq _ _ _ _ C (seq_sym _ _ (dcomp_id_r sigma)) Hx) Hb)].
+              c (cnat_rel j c) A1 d1 C K (proj1 Nc) (unat_teq j c C Nc)) as (P & N).
+  apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma));
+    [exact P | | exact N | exact (unat_el_id j t rho delta G Nc)].
   intros B1 e1 K1; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K K1) as (<- & S).
   exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D (cereg_code _ _ C) G') _ _ _ _ (cereg_code _ _ C) G'
            (ceenv_refl _) S (ceenv_refl _) (seq_refl _)).

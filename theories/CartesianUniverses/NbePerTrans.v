@@ -10,7 +10,9 @@
     at a right closure at its head; and the composition of the ungluing
     premises of [teq_glue], which transitivity takes at a Glue type off
     its cofibration. Part (n3d4d1) of C4's Norm (docs/plans/c4-norm.md),
-    with the ungluings from part (n3d4d2).
+    with the ungluings from part (n3d4d2), and the move of a derivation
+    along an equal relation ([teq_releq]), from NbePerLeft.v in part
+    (n3d8g7c4a2b1c2b2), for NbeElUniv.v.
 
     Source: Written here, following McTT,
     theories/Core/Semantic/PER/Lemmas.v at commit 2643df3 (MIT), whose
@@ -84,6 +86,15 @@ Proof.
   assert (Z : forall s, P s -> T0 s (sh s c) (sh s c)).
   { intros s Hs; destruct (PT s Hs) as [S' T']. eapply T'; [apply Ht, Hs | apply S', Ht, Hs]. }
   eapply T; [exact (F c c Cc Cc Y Z) | exact X].
+Qed.
+
+(** A derivation moves along an equal relation. *)
+Lemma teq_releq l U A rho delta A' rho' delta' R :
+  teq_ l U A rho delta A' rho' delta' R -> forall R', releq R' R ->
+  teq_ l U A rho delta A' rho' delta' R'.
+Proof.
+  induction 1; intros R2 E.
+  all: try (econstructor; solve [eassumption | eapply releq_trans; eassumption | eauto]).
 Qed.
 
 Section Trans.

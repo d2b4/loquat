@@ -12,24 +12,50 @@
     codes. [univ_rel] relates the codes read at each stage, but not the
     codes one side reads at two stages, which [teq_el_l] and [teq_ne]
     ask; [unat] (NbePer.v) asks it, under every renaming as [univ_rel] does (the
-    decision of 2026-11-01 on the split of (n3d8e)).
+    decision of 2026-11-01 on the split of (n3d8e)). Where a code turns
+    neutral at a later stage, [unat]'s last clause gives the premises
+    at [TEl t] by [teq_el_cof] (NbeElCof.v) ([unat_el]); the relation
+    [cnat_rel] is that of the shift of the earlier decoding, which
+    both cases share (part (n3d8g7c4a2b1c2b2)).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbePerLeft.
+    CartesianUniverses.NbePerLeft, CartesianUniverses.NbeElCof,
+    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export NbeShiftCodes.
-From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerLeft.
+From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerLeft NbeElCof NbeCofLevels NbeSubstWk.
 
 (** * Natural codes *)
 
-(** The relation of the decodings [c] reads at [σ] and at [s ∘ σ]. *)
+(** The relation of the shift by [s] of the decoding [c] reads at
+    [σ], as the right side of a derivation: the relation of the
+    decodings at [σ] and at [s ∘ σ], or, where [c] reads a neutral code
+    at [s ∘ σ], of [TEl] there and the shift. *)
 Definition cnat_rel (j : nat) (c : comp) (sigma s : stage) : crel := fun x x' =>
-  exists A1 delta1 A2 delta2 R, ccode c sigma A1 delta1 /\ ccode c (dcomp s sigma) A2 delta2 /\
-    teq j A2 (ccode_env c (dcomp s sigma)) delta2
-      A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) R /\ R x x'.
+  exists A1 delta1 Z rZ dZ R, ccode c sigma A1 delta1 /\ cereg rZ /\
+    teq j Z rZ dZ A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) R /\ R x x'.
+
+(** A derivation into the shift of a decoding has the relation
+    [cnat_rel]. *)
+Lemma cnat_releq j c sigma s A1 delta1 Z rZ dZ R : creg c -> cereg rZ -> ccode c sigma A1 delta1 ->
+  teq j Z rZ dZ A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) R ->
+  teq j Z rZ dZ A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) (cnat_rel j c sigma s).
+Proof.
+  intros C GZ K D; apply (teq_releq _ _ _ _ _ _ _ _ _ D); intros x x'; split.
+  - intros (B1 & e1 & Z' & rZ' & dZ' & R' & K1 & GZ' & D2 & Hx).
+    destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K1 K) as (-> & S1).
+    pose proof (cereg_shift s _ (cereg_code _ sigma C)) as Gs.
+    pose proof (cenv_mono_shift s _ (cenv_mono_code _ sigma (creg_mono _ C))) as Ms.
+    pose proof (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D2 GZ' Gs) _ _ _ _ GZ' Gs (ceenv_refl _) (seq_refl _)
+                  (ceenv_refl _) (dcomp_seq _ _ _ _ (seq_refl s) S1)) as D2e.
+    exact (proj1 (teq_irrel_lvl j j _ _ _ _ _ _ _ _ _ _ _ Ms (cereg_mono _ GZ)
+                    (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D2e (cereg_mono _ GZ') Ms))
+                    (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ GZ) Ms)) x x') Hx).
+  - intros Hx; exists A1, delta1, Z, rZ, dZ, R; exact (conj K (conj GZ (conj D Hx))).
+Qed.
 
 (** The relation of the decodings [c] and [c'] read at [σ]. *)
 Definition ccode_rel (j : nat) (c c' : comp) (sigma : stage) : crel := fun x x' =>
@@ -55,17 +81,57 @@ Proof.
   intros C (_ & N & _) sigma s A1 d1 A2 d2 H1 H2.
   destruct (N (fun n => n) sigma s A1 d1 A2 d2 H1 H2) as (R & D).
   apply teq_ren_id in D; [| apply cereg_code, C | apply cereg_shift, cereg_code, C].
-  apply (teq_releq _ _ _ _ _ _ _ _ _ D); intros x x'; split.
-  - intros (B1 & e1 & B2 & e2 & R' & K1 & K2 & D2 & Hx).
-    destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) H1 K1) as (<- & S1).
-    destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) H2 K2) as (<- & S2).
-    apply (teq_irrel_lvl j j _ _ _ _ _ _ _ _ _ _ _
-             (cenv_mono_code _ _ (creg_mono _ C)) (cenv_mono_shift _ _ (cenv_mono_code _ _ (creg_mono _ C)))
-             D2 (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D (cereg_code _ _ C) (cereg_shift _ _ (cereg_code _ _ C)))
-                   _ _ _ _ (cereg_code _ _ C) (cereg_shift _ _ (cereg_code _ _ C))
-                   (ceenv_refl _) S2 (ceenv_refl _) (dcomp_seq _ _ _ _ (seq_refl _) S1))).
-    exact Hx.
-  - intros Hx; exists A1, d1, A2, d2, R; repeat split; assumption.
+  exact (cnat_releq j c sigma s A1 d1 _ _ _ R C (cereg_code _ _ C) H1 D).
+Qed.
+
+(** At a stage [s ∘ σ] where [c] reads a neutral code after a code at
+    [σ], [TEl t], for a [t] that evaluates cofinally with [c] there,
+    is equal to the shift of the decoding at [σ], at [cnat_rel]:
+    [unat]'s last clause, moved by [teq_el_cof]. *)
+Lemma unat_el j c : creg c -> unat (teq j) c ->
+  forall sigma s A1 delta1 e, ccode c sigma A1 delta1 -> ccne c (dcomp s sigma) e ->
+  forall t E dE, cereg E -> ccof (ceval t E dE) (comp_shift (dcomp s sigma) c) ->
+  teq j (TEl t) E dE A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) (cnat_rel j c sigma s).
+Proof.
+  intros C (_ & _ & Q) sigma s A1 d1 e K Ke t E dE GE F.
+  destruct (Q (fun n => n) sigma s A1 d1 e K Ke) as (R & D).
+  assert (G0 : cereg (fun _ : nat => cren (fun n => n) (comp_shift (dcomp s sigma) c)))
+    by exact (fun _ => creg_ren _ _ (creg_shift _ _ C)).
+  pose proof (cereg_shift s _ (cereg_code _ sigma C)) as Gs.
+  pose proof (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D G0 (cereg_ren _ _ Gs)) _ _ _ _ G0 Gs
+                (ceenv_refl _) (seq_refl _) (ceenv_ren_id _) (seq_refl _)) as D1.
+  pose proof (teq_el_cof j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
+                (fun i Hi => uels_cof j i Hi) _ _ _ _ _ _ _ D1 G0 Gs t E dE GE
+                (ccof_trans _ _ _ F (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ (ceenv_ren_id (fun _ : nat => comp_shift (dcomp s sigma) c) 0)))
+                   (ccof_sym _ _ (ccof_var 0 _ dvar G0))))) as D2.
+  exact (cnat_releq j c sigma s A1 d1 _ _ _ R C GE K D2).
+Qed.
+
+(** [unat_el] at [TEl t] under [ρ] and [δ] shifted to the stage, the
+    decoding read at [σ] or at the identity stage. *)
+Lemma unat_el_at j t rho delta : cereg rho -> unat (teq j) (ceval t rho delta) ->
+  forall sigma s A1 delta1 e, ccode (ceval t rho delta) sigma A1 delta1 ->
+  ccne (ceval t rho delta) (dcomp s sigma) e ->
+  teq j (TEl t) (cenv_shift (dcomp s sigma) rho) (dcomp (dcomp s sigma) delta)
+    A1 (cenv_shift s (ccode_env (ceval t rho delta) sigma)) (dcomp s delta1)
+    (cnat_rel j (ceval t rho delta) sigma s).
+Proof.
+  intros G N sigma s A1 d1 e K Ke.
+  apply (unat_el j _ (creg_eval t _ delta G) N _ _ _ _ _ K Ke); [apply cereg_shift, G |].
+  apply ccof_comp_eq, comp_eq_sym, comp_eq_shift_eval, G.
+Qed.
+
+Lemma unat_el_id j t rho delta : cereg rho -> unat (teq j) (ceval t rho delta) ->
+  forall sigma A1 delta1 e, ccode (ceval t rho delta) dvar A1 delta1 -> ccne (ceval t rho delta) sigma e ->
+  teq j (TEl t) (cenv_shift sigma rho) (dcomp sigma delta)
+    A1 (cenv_shift sigma (ccode_env (ceval t rho delta) dvar)) (dcomp sigma delta1)
+    (cnat_rel j (ceval t rho delta) dvar sigma).
+Proof.
+  intros G N sigma A1 d1 e K Ke; pose proof (creg_eval t _ delta G) as C.
+  apply (unat_el j _ C N _ _ _ _ _ K (ccne_seq _ _ _ _ C (seq_sym _ _ (dcomp_id_r sigma)) Ke));
+    [apply cereg_shift, G |].
+  exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ (comp_eq_shift_eval sigma t rho delta G)))
+           (ccof_comp_eq _ _ (comp_eq_shift_seq _ _ _ C (seq_sym _ _ (dcomp_id_r sigma))))).
 Qed.
 
 (** The decodings that two computations related at a universe read at
@@ -117,23 +183,20 @@ Proof.
       * right; exists A1, d1, A1', d1'; split; assumption.
     + exact (univ_teq j c c' H).
     + apply releq_refl.
-    + exact (cread_persist _ (proj1 Nc)).
+    + exact (proj1 Nc).
     + exact (unat_teq j c C Nc).
-    + exact (cread_persist _ (proj1 Nc')).
+    + exact (proj1 Nc').
     + exact (unat_teq j c' C' Nc').
-    + intros sigma s A1 d1 x K1 Kx; destruct (proj1 Nc _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) Kx K2).
-    + intros sigma s A1 d1 x K1 Kx; destruct (proj1 Nc' _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C') Kx K2).
+    + exact (unat_el_at j t rho delta G Nc).
+    + exact (unat_el_at j t' rho' delta' G' Nc').
   - destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
-                c (cnat_rel j c) A d C K (cread_persist _ (proj1 Nc)) (unat_teq j c C Nc)) as (P & N).
+                c (cnat_rel j c) A d C K (proj1 Nc) (unat_teq j c C Nc)) as (P & N).
     destruct (el_of_ne j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj2 (uels_laws j i Hi))
-                c' (cnat_rel j c') A' d' C' K' (cread_persist _ (proj1 Nc')) (unat_teq j c' C' Nc')) as (P' & N').
+                c' (cnat_rel j c') A' d' C' K' (proj1 Nc') (unat_teq j c' C' Nc')) as (P' & N').
     pose proof (univ_teq j c c' H _ _ _ _ _ K K') as D0.
     exists (ccode_rel j c c' dvar).
-    apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma)); [exact P | | exact N |];
-      [| intros sigma ? ? x K1 Hx; destruct (proj1 Nc _ _ _ K1 sigma) as (B & b & Hb);
-         destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) (ccne_seq _ _ _ _ C (seq_sym _ _ (dcomp_id_r sigma)) Hx) Hb)].
+    apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => cnat_rel j c dvar sigma));
+      [exact P | | exact N | exact (unat_el_id j t rho delta G Nc)].
     intros A1 d1 K1.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C) K K1) as (<- & S).
     apply (teq_el_r_any _ _ _ _ _ _ _ _ _
@@ -141,8 +204,7 @@ Proof.
                 _ _ _ _ (cereg_code _ _ C) (cereg_code _ _ C') (ceenv_refl _) S (ceenv_refl _)
                 (seq_refl _))
              (cenv_mono_code _ _ (creg_mono _ C)) _ _ _ (fun sigma => cnat_rel j c' dvar sigma));
-      [exact P' | | exact N' | intros sigma ? ? x K2 Hx; destruct (proj1 Nc' _ _ _ K2 sigma) as (B & b & Hb);
-         destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C') (ccne_seq _ _ _ _ C' (seq_sym _ _ (dcomp_id_r sigma)) Hx) Hb)].
+      [exact P' | | exact N' | exact (unat_el_id j t' rho' delta' G' Nc')].
     intros A1' d1' K1'.
     destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ C') K' K1') as (<- & S').
     exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D0 (cereg_code _ _ C) (cereg_code _ _ C'))
@@ -163,7 +225,7 @@ Proof. intros G G' (H & _ & N & N'); exact (teq_decode _ _ _ _ _ _ _ G G' H N N'
 Example unat_cbool j l rho delta : unat (teq j) (ceval (cbool l) rho delta).
 Proof.
   split; [| split].
-  - intros sigma A1 d1 _ s; exists TBool, (dcomp (dcomp s sigma) delta), 1; eexists; reflexivity.
+  - intros sigma A1 d1 _ s; left; exists TBool, (dcomp (dcomp s sigma) delta), 1; eexists; reflexivity.
   - intros xi sigma s A1 d1 A2 d2 (n & r & E) (n' & r' & E').
     destruct n, n'; cbn in E, E'; try discriminate.
     injection E as <- _; injection E' as <- _; exists bool_rel; apply teq_bool_any.

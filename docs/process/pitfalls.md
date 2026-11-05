@@ -495,6 +495,15 @@ repository also goes into its standards.
 
 ## Exports and shadowing
 
+- 2026-11-04, in C4's `NbeUnatStages.v`. A plan that uses a lemma in a
+  file low in the import graph can meet a cycle: `NbeElUniv.v`
+  imported `NbePerLeft.v`, which reaches `NbeUnatStages.v` through
+  `NbeStat.v` and `NbeReflectU.v`, so `unat_glue` could not use
+  `teq_el_univ` until `teq_releq`, its one use of `NbePerLeft.v`, moved
+  to `NbePerTrans.v`. Before planning such a use, compute the target's
+  import closure from the `Require` lines (a short script over
+  `theories/<Dir>/*.v`), and move the few lemmas that close the cycle.
+
 - 2026-11-04, in D2's and D2-W's `Validity/IrrelevancePER.v`. An
   instance of `LibLogRel` generic over the terms (`perValid`) is not
   found by resolution in a row, since its implicit non-class arguments

@@ -9,20 +9,23 @@
     natural ([unat]): a lifted code reads the lifts of the codes it
     lifts, at cofinal environments (NbeLiftReadings.v), and the lift of
     a decoding is equal to it with the same relation ([teq_lift_lr],
-    NbePerLift.v), which holds at the level above ([teq_cumu]). And they
+    NbePerLift.v), which holds at the level above ([teq_cumu]); where a
+    code turns neutral, [TEl (var 0)] under the lift's computation is
+    cofinally the lift of it under the code's ([teq_el_cof]). And they
     read back alike at [S l]: a lifted code reads back there to the
     [nflift] of the code's readback at [l] (LiftReadback.v).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeSemElLift,
     CartesianUniverses.NbePerLevels, CartesianUniverses.LiftReadback,
-    Stdlib.
+    CartesianUniverses.NbeElCof, CartesianUniverses.NbeCofLevels,
+    CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemElLift.
-From Loquat.CartesianUniverses Require Import NbePerLevels LiftReadback.
+From Loquat.CartesianUniverses Require Import NbePerLevels LiftReadback NbeElCof NbeCofLevels NbeSubstWk.
 Import ListNotations.
 
 (** * The readback of a lift *)
@@ -75,13 +78,28 @@ Proof.
       apply cenv_cof_ren, cenv_cof_sym, cenv_cof_lift; assumption.
 Qed.
 
+(** Lifting the readings commutes with shifts and renamings, and keeps
+    computations cofinal. *)
+Lemma comp_eq_ren_shift_clc xi tau c :
+  comp_eq (cren xi (comp_shift tau (clc c))) (clc (cren xi (comp_shift tau c))).
+Proof.
+  intros [| m] sigma; unfold cren, comp_shift, clc, vren, vshift; [apply req_refl |].
+  rewrite rd_ren_lift; apply req_refl.
+Qed.
+
+Lemma ccof_clc c d : ccof c d -> ccof (clc c) (clc d).
+Proof.
+  intros (L & L'); split; intros [| m]; try (exists 0; intros s; exact I);
+    [destruct (L m) as (m' & H) | destruct (L' m) as (m' & H)]; exists (S m'); intros s; apply rle_lift, H.
+Qed.
+
 Lemma unat_clift l t rho delta : cereg rho -> unat (teq l) (ceval t rho delta) ->
   unat (teq (S l)) (ceval (clift t) rho delta).
 Proof.
-  intros G (P & N & _); split; [| split].
+  intros G (P & N & Q); split; [| split].
   - intros sigma A1 d1 K s.
     destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & _).
-    destruct (P _ _ _ K0 s) as (A2 & d2 & K2).
+    destruct (P _ _ _ K0 s) as [(A2 & d2 & K2) | (e & He)]; [left | right; exists (clift e); exact (ccne_lift t rho delta G _ _ He)].
     destruct (ccode_lift_r t rho delta G _ _ _ K2) as (d3 & K3 & _); exists (ty_lift A2), d3; exact K3.
   - intros xi sigma s A1 d1 A2 d2 K1 K2.
     destruct (ccode_lift_l t rho delta G _ _ _ K1) as (B1 & e1 & -> & K1' & S1).
@@ -94,10 +112,32 @@ Proof.
     + apply cenv_cof_ren, cenv_cof_sym, cenv_cof_lift, G.
     + apply cenv_cof_ren, cenv_cof_shift, cenv_cof_sym, cenv_cof_lift, G.
   - intros xi sigma s A1 d1 x K Kx.
-    destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & _).
-    destruct (P _ _ _ K0 s) as (A2 & d2 & K2).
-    destruct (ccode_lift_r t rho delta G _ _ _ K2) as (d3 & K3 & _).
-    destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Kx K3).
+    destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & S0).
+    destruct (P _ _ _ K0 s) as [(A2 & d2 & K2) | (e & He)];
+      [destruct (ccode_lift_r t rho delta G _ _ _ K2) as (d3 & K3 & _);
+       destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Kx K3) |].
+    destruct (Q xi _ _ _ _ _ K0 He) as (R & D); exists R.
+    pose proof (creg_eval t _ delta G) as Ct; pose proof (creg_eval (clift t) _ delta G) as Cl.
+    assert (Gt : cereg (fun _ : nat => cren xi (comp_shift (dcomp s sigma) (ceval t rho delta))))
+      by exact (fun _ => creg_ren _ _ (creg_shift _ _ Ct)).
+    assert (Gl : cereg (fun _ : nat => cren xi (comp_shift (dcomp s sigma) (ceval (clift t) rho delta))))
+      by exact (fun _ => creg_ren _ _ (creg_shift _ _ Cl)).
+    pose proof (cereg_ren xi _ (cereg_shift s _ (cereg_code _ sigma Ct))) as Gst.
+    pose proof (cereg_ren xi _ (cereg_shift s _ (cereg_code _ sigma Cl))) as Gsl.
+    (* The lift of [TEl (var 0)] under [t]'s computation is [TEl (var 0)]
+       under its lift's, cofinally. *)
+    pose proof (teq_lift_lr _ _ _ _ _ _ _ _ D Gt Gst) as D1; cbn [ty_lift] in D1.
+    pose proof (teq_el_cof l (uels l) (fun i _ => uels_creg l i) (fun i Hi => proj2 (uels_laws l i Hi))
+                  (fun i Hi => uels_cof l i Hi) _ _ _ _ _ _ _ D1 Gt Gst (var 0) _ dvar Gl
+                  (ccof_trans _ _ _ (ccof_var 0 _ dvar Gl)
+                     (ccof_trans _ _ _ (ccof_ren xi _ _ (ccof_shift _ _ _ (ccof_clift t rho delta G)))
+                        (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_ren_shift_clc _ _ _))
+                           (ccof_trans _ _ _ (ccof_clc _ _ (ccof_sym _ _ (ccof_var 0 _ dvar Gt)))
+                              (ccof_sym _ _ (ccof_clift (var 0) _ dvar Gt))))))) as D2.
+    apply (teq_cumu l); [lia |].
+    apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ D2 Gl Gst Gl Gsl (cenv_cof_refl _) (seq_refl _));
+      [apply cenv_cof_ren, cenv_cof_shift, cenv_cof_sym, cenv_cof_lift, G
+      | apply dcomp_seq; [apply seq_refl | apply seq_sym, S0]].
 Qed.
 
 (** Codes related at [TU l] have lifts related at [TU (S l)]. *)

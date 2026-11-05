@@ -52,7 +52,7 @@ Section Con.
   Lemma unat_ccon t rho delta : ccon t A -> unat (teq j) (ceval t rho delta).
   Proof.
     intros H; split; [| split].
-    - intros sigma A1 d1 _ s; exact (ccon_read _ _ _ _ _ H).
+    - intros sigma A1 d1 _ s; left; exact (ccon_read _ _ _ _ _ H).
     - intros xi sigma s A1 d1 A2 d2 K1 K2.
       rewrite (ccon_ccode _ _ _ _ _ _ _ H K1), (ccon_ccode _ _ _ _ _ _ _ H K2).
       exists R; apply HA.

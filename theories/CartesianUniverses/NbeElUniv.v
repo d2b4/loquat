@@ -20,13 +20,12 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerShift,
-    CartesianUniverses.NbePerTrans, CartesianUniverses.NbePerLeft,
-    Stdlib.
+    CartesianUniverses.NbePerTrans, Stdlib.
 
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export NbePerShift.
-From Loquat.CartesianUniverses Require Import NbePerTrans NbePerLeft.
+From Loquat.CartesianUniverses Require Import NbePerTrans.
 
 (** * Computations related at a universe *)
 

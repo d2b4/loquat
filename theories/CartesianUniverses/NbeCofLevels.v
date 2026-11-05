@@ -61,8 +61,7 @@ Lemma unat_cof c d : creg c -> creg d -> ccof c d -> unat (teq l) c -> unat (teq
 Proof.
   intros Cc Cd Ec (P & N & Q); split; [| split].
   - intros sigma B1 e1 K s; destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K) as (f1 & H1 & _).
-    destruct (P _ _ _ H1 s) as (A2 & d2 & H2).
-    destruct (ccode_cle _ _ _ _ _ (proj1 Ec) H2) as (f2 & K2 & _); exists A2, f2; exact K2.
+    exact (cread_cle _ _ _ (proj1 Ec) (P _ _ _ H1 s)).
   - intros xi sigma s B1 e1 B2 e2 K1 K2.
     destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K1) as (f1 & H1 & S1).
     destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K2) as (f2 & H2 & S2).

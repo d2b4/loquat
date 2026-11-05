@@ -210,8 +210,8 @@ Qed.
 Lemma unat_ren l xi c : creg c -> unat (teq l) c -> unat (teq l) (cren xi c).
 Proof.
   intros C (P & N & Q); split; [| split].
-  - intros sigma A1 d1 K s; destruct (P _ _ _ (proj1 (ccode_ren _ _ _ _ _) K) s) as (A2 & d2 & K2).
-    exists A2, d2; apply ccode_ren, K2.
+  - intros sigma A1 d1 K s; destruct (P _ _ _ (proj1 (ccode_ren _ _ _ _ _) K) s) as [(A2 & d2 & K2) | (e & He)];
+      [left; exists A2, d2; apply ccode_ren, K2 | right; exists (tm_ren xi e); apply ccne_ren, He].
   - intros xi' sigma s A1 d1 A2 d2 K1 K2.
     destruct (N (fun n => xi' (xi n)) _ _ _ _ _ _ (proj1 (ccode_ren _ _ _ _ _) K1)
                 (proj1 (ccode_ren _ _ _ _ _) K2)) as (R & D); exists R.
@@ -229,6 +229,25 @@ Proof.
       apply (ceenv_shift s _ _ (ceenv_sym _ _ (ceenv_code_ren xi c sigma))).
 Qed.
 
+(** The relation at a universe holds of the renamings of related
+    computations: the decodings of the renamed codes are related at the
+    composite renaming. *)
+Lemma univ_rel_ren l xi c c' : univ_rel (teq l) c c' -> univ_rel (teq l) (cren xi c) (cren xi c').
+Proof.
+  intros (Cc & Cc' & H).
+  split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' |]]; intros xi' sigma.
+  destruct (H (fun n => xi' (xi n)) sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)].
+  - left; exists (tm_ren xi e); split; apply ccne_ren; assumption.
+  - right; exists A, d, A', d', R.
+    split; [apply ccode_ren, Hc | split; [apply ccode_ren, Hc' |]].
+    assert (E : forall c0, creg c0 -> ceenv (cenv_ren (fun n => xi' (xi n)) (ccode_env c0 sigma))
+                                        (cenv_ren xi' (ccode_env (cren xi c0) sigma)))
+      by (intros c0 C0; eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |];
+          apply ceenv_ren, ceenv_sym, ceenv_code_ren).
+    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg))); [reg | reg | | apply seq_refl
+      | | apply seq_refl]; apply E; assumption.
+Qed.
+
 (** The relations at the universes hold of the renamings of related
     computations, at every level: the decodings of the renamed codes
     are related, and the codes read back alike, at the composite
@@ -243,17 +262,7 @@ Proof.
                    (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c))) Ht)
         | refine (urb_eq _ _ _ _ (cmono_at xi' sigma _ (creg_ren xi _ Cc'))
                    (comp_eq_sym _ _ (comp_eq_ren_comp xi' xi (comp_shift sigma c'))) Ht')]. }
-  split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' |]]; intros xi' sigma.
-  destruct (H (fun n => xi' (xi n)) sigma) as [(e & He & He') | (A & d & A' & d' & R & Hc & Hc' & D)].
-  - left; exists (tm_ren xi e); split; apply ccne_ren; assumption.
-  - right; exists A, d, A', d', R.
-    split; [apply ccode_ren, Hc | split; [apply ccode_ren, Hc' |]].
-    assert (E : forall c0, creg c0 -> ceenv (cenv_ren (fun n => xi' (xi n)) (ccode_env c0 sigma))
-                                        (cenv_ren xi' (ccode_env (cren xi c0) sigma)))
-      by (intros c0 C0; eapply ceenv_trans; [apply ceenv_sym, ceenv_ren_comp |];
-          apply ceenv_ren, ceenv_sym, ceenv_code_ren).
-    apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D ltac:(reg) ltac:(reg))); [reg | reg | | apply seq_refl
-      | | apply seq_refl]; apply E; assumption.
+  exact (univ_rel_ren j xi c c' (conj Cc (conj Cc' H))).
 Qed.
 
 (** * Examples *)

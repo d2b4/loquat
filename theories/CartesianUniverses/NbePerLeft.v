@@ -1,9 +1,9 @@
 (** Derivations at the relation of their left closure, for C4's
     completeness model (C4's Norm, part (n3d8d1),
-    docs/plans/c4-norm.md): a derivation moves along an equal relation,
-    so closures equal at a level are equal there with the relation at
-    the left closure ([cper]) as their relation, at that level and any
-    larger; and a neutral reflected at equal closures is related to
+    docs/plans/c4-norm.md): by NbePerTrans.v's [teq_releq], which moves
+    a derivation along an equal relation, closures equal at a level are
+    equal there with the relation at the left closure ([cper]) as their
+    relation, at that level and any larger; and a neutral reflected at equal closures is related to
     itself, at every level. The rules of formation (NbeSemForm.v)
     choose these relations at the parts of [Π] and [Σ] types.
 
@@ -23,15 +23,6 @@ From Loquat.CartesianUniverses Require Import NbeStatTeq NbeRbPi NbePerLevels Nb
 From Loquat.CartesianUniverses Require Export NbeCtx.
 
 (** * Derivations at the relation of their left closure *)
-
-(** A derivation moves along an equal relation. *)
-Lemma teq_releq l U A rho delta A' rho' delta' R :
-  teq_ l U A rho delta A' rho' delta' R -> forall R', releq R' R ->
-  teq_ l U A rho delta A' rho' delta' R'.
-Proof.
-  induction 1; intros R2 E.
-  all: try (econstructor; solve [eassumption | eapply releq_trans; eassumption | eauto]).
-Qed.
 
 (** Equal closures are equal with the relation at the left closure as
     their relation. *)

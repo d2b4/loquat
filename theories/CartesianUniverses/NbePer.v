@@ -51,9 +51,10 @@
       under renamings), and that read back alike at [j] at every stage
       and renaming ([urb_rel]), since codes with equal decodings need
       not read back alike (the decision of 2026-10-31 on the split of
-      (n3d7b)), and each of whose codes persist to later stages,
-      equal there under every renaming to the shifts of their
-      decodings ([unat]), as [teq_el_l] and [teq_ne] ask of the codes
+      (n3d7b)), and each of whose codes persist to later stages as
+      codes or neutral codes, equal there under every renaming to the
+      shifts of their decodings, where a neutral code by [TEl]
+      ([unat]), as [teq_el_l] and [teq_ne] ask of the codes
       a decoded term reads (the decision of 2026-11-01 on the split of
       (n3d8e)); [teq_ l] relates [TU j]
       only for [j] below [l], so that [uels] is a fixpoint on the
@@ -162,12 +163,6 @@ Definition ccodes (c : comp) : Prop :=
 Lemma ccodes_all c : (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ccodes c.
 Proof. intros H; split; [apply H | intros sigma; left; apply H]. Qed.
 
-(** Codes that persist as codes are read as codes or neutral codes. *)
-Lemma cread_persist c :
-  (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, exists A2 delta2, ccode c (dcomp s sigma) A2 delta2) ->
-  forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, cread c (dcomp s sigma).
-Proof. intros P sigma A1 d1 K s; left; exact (P _ _ _ K s). Qed.
-
 (** Reflection of the neutral [e] at a type closure, fuel by fuel. *)
 Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
   fun m => vreflect m A (cat rho m) delta e.
@@ -211,16 +206,14 @@ Definition urb (j : nat) (c : comp) (t : tm) : Prop :=
 Definition urb_rel (j : nat) : crel := fun c c' => forall xi sigma, exists t,
   urb j (cren xi (comp_shift sigma c)) t /\ urb j (cren xi (comp_shift sigma c')) t.
 
-(** The codes [c] reads persist: a code read at a stage [σ] is read at
-    every later stage [s ∘ σ], and its decoding there is equal, under
-    every renaming, to the shift by [s] of the decoding at [σ]; where
-    [c] reads a neutral code at [s ∘ σ] instead, [TEl (var 0)] under
-    the environment holding only [c], renamed and shifted to [s ∘ σ],
-    is equal to that shift, which holds vacuously while codes persist
-    as codes. *)
+(** The codes [c] reads persist: after a stage [σ] where [c] reads a
+    code, it reads a code or a neutral code at every later stage
+    [s ∘ σ]; where a code, its decoding there is equal, under every
+    renaming, to the shift by [s] of the decoding at [σ]; where a
+    neutral code, [TEl (var 0)] under the environment holding only
+    [c], renamed and shifted to [s ∘ σ], is equal to that shift. *)
 Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
-  (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s,
-     exists A2 delta2, ccode c (dcomp s sigma) A2 delta2) /\
+  (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, cread c (dcomp s sigma)) /\
   (forall xi sigma s A1 delta1 A2 delta2, ccode c sigma A1 delta1 ->
      ccode c (dcomp s sigma) A2 delta2 ->
      exists R, E A2 (cenv_ren xi (ccode_env c (dcomp s sigma))) delta2
