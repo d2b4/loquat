@@ -17,6 +17,40 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C4's completeness model takes the rule
+  `E_cglue_face`, for C4's Norm parts (n3d8g7c4a2b) and (n3d8g7c4b)
+  ([c4-norm.md](../plans/c4-norm.md), "Open"). A Glue code whose
+  cofibration holds evaluates to a code at every stage, while its part
+  may read a neutral code, and `univ_rel` relates at a stage two
+  neutral codes or two codes. Options: (i) evaluate such a code as its
+  part's value at the stages where its cofibration holds, as a
+  composition at a Glue type evaluates, with `teq_`'s clauses at `TEl`
+  (`teq_el_l`, `teq_el_r`) and `unat` asking a code at the identity
+  stage and, at the other stages, a code or a neutral code; (ii) keep
+  the evaluation and let `univ_rel` relate, at a stage, a code and a
+  neutral code whose decodings are equal, the neutral's read as `TEl`
+  of a variable valued by it. Chosen: (i). It evaluates by the paper's
+  face equation, under `α` a Glue type equal to its part (Angiuli et
+  al., MSCS 2021, published version, §2.11, p. 447), as the evaluation
+  of compositions at Glue types already does, and it adds to the model
+  the converse of what it already allows, a neutral code turning into
+  a code at a later stage. Its evaluation laws took
+  the change with one case each (`Fuel.v`, `LiftFuel.v`, `EvalRen.v`,
+  `EvalSimilar.v`, `EvalStage.v`, `EvalStageExt.v`), tried in Norm part
+  (n3d8g7c4a2a), and a probe of the clauses at `TEl` found their uses
+  read the code mostly at the identity stage (`NbePerIrrel.v`'s
+  `teq_creg` and `teq_rhead`). Option (ii) relates a type that reads a
+  computation at every later stage inside a relation stated stage by
+  stage: its transitivity through a code would need `teq_` at `TEl` to
+  respect related environments, which only `urel`'s `unat` gives
+  (`NbeDecode.v`), so `univ_rel`'s laws could no longer be proved on
+  their own. Reversing (i) costs the evaluation's case in the six files
+  above and the clauses' premise in their users, about twenty-five
+  files; it stops being cheap once (n3d8g7c4b) or the fundamental lemma
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
 - 2026-11-04: owner decision, relayed by another session working for
   the owner, on the open entry of 2026-11-01 below, C4's Glue codes on
   their cofibration: option (a), a rule `E_cglue_face` equating a Glue

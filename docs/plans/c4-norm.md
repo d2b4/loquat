@@ -838,9 +838,19 @@ fragment, which has no Kan composition and no Glue types.
                 types, with `nf_cglue_face` removed and the files that
                 state or use them restated, landed;
               - (n3d8g7c4a2b) the rule's semantic case, beside
-                `NbeSemGlueTy.v`'s `TE_glue_face`, after the change to
-                the model that the "Open" note on `E_cglue_face` below
-                asks;
+                `NbeSemGlueTy.v`'s `TE_glue_face`, by option (i) of the
+                "Open" note on `E_cglue_face` below (decision of
+                2026-11-04 on how the model takes the rule). Split:
+                - (n3d8g7c4a2b1) `teq_el_l`, `teq_el_r` and `unat`
+                  asking a code at the identity stage and, at the other
+                  stages, a code or a neutral code, their users
+                  restated, over the present evaluation, at which the
+                  constructions give a code;
+                - (n3d8g7c4a2b2) a Glue code evaluated as its part's
+                  value at the stages where its cofibration holds, as
+                  tried in (n3d8g7c4a2a), with `NbeSemCodesGlue.v`'s
+                  `csem_cglue` and `csem_el_glue` restated;
+                - (n3d8g7c4a2b3) the rule's semantic case;
             - (n3d8g7c4b) the universes, as above, once (n3d8g7c4a2b)
               lets the predicate meet its clause at the tube;
           - (n3d8g7c5) the predicate at every valid line, after C3's
@@ -888,8 +898,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   may already turn into a code; (ii) the present evaluation, with
   `univ_rel` also relating, at a stage, a code and a neutral code
   whose decodings are equal, the neutral's as `TEl (var 0)` under an
-  environment holding it. To be decided under rule 3 of
-  `selecting-work.md` when (n3d8g7c4a2b) is planned.
+  environment holding it. Option (i) chosen (decision of 2026-11-04
+  on how the model takes the rule): untested is that the stability of
+  `teq_` under stages, at a stage where a Glue code read at the
+  identity stage reads a neutral code, goes through `teq_glue_l`'s
+  inversion, as `csem_ty_glue_face` uses it.
 
 - From (n3d8g7c1) and (n3d8g7c3): `ckan_at_glue_glue_valid` and
   `ckan_line_glue` ask the parts of two Glue types equal at the
