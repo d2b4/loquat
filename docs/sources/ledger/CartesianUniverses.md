@@ -201,6 +201,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanUFun.v` | written | C4's `NbeSplit.v` and `NbeKanU.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanUHyps.v` | written | C4's `ceenv_ren_shift` (`NbeNeApp.v`) and `comp_eq_eval_kripke` (`NbeSubst.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanUCong.v` | written | C4's `csem_cglue` (`NbeSemCodesGlue.v`), its premises at a substitution read from `NbeKanUHyps.v`'s bundle at every renaming and stage, with `NbeKanU.v`'s boundary clauses for the parts; C3 has no universes |
+| `CartesianUniverses/NbeKanUniv.v` | written | C4's `ckan_at_bool` (`NbeKanBool.v`), with `NbeKanUCong.v`'s congruence and `NbeKanU.v`'s boundary clauses; C3 has no universes |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
