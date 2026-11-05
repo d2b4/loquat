@@ -553,6 +553,12 @@ repository also goes into its standards.
 
 ## Grep and tooling
 
+- 2026-11-04, `make verify` after deleting lemmas from five rows. Its
+  dune build exited 1 with only warnings printed, no error, while the
+  map was being edited; `dune build` and `make verify` run again at
+  once both exited 0. Edit no file in the repository while `make
+  verify` runs, and when its build fails without an `Error:` line, run
+  it once more before looking for a cause.
 - 2026-11-01, writing C4's `NbeSemCodesGlue.v` from a Python script.
   In a Python string that is not raw, a backslash at the end of a line
   joins the lines, so Rocq's `/\` written last on a line loses its

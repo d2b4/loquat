@@ -86,28 +86,12 @@ Inductive RedClosureAlg : term -> term -> Type :=
       now econstructor.
   Qed.
 
-(** *** Co-reduction *)
-(** The symmetric of reduction, in Prop. The well-founded relation on which the reduction
-  machine operates. *)
-
-Record cored t t' : Prop := { _ : [t' ⤳ t] }.
-
 (** ** Properties *)
 
 (** *** Weak-head normal forms do not reduce *)
 
 Ltac inv_whne :=
   match goal with [ H : whne _ |- _ ] => inversion H end.
-
-Lemma whne_nored n u :
-  whne n -> [n ⤳ u] -> False.
-Proof.
-  intros ne red.
-  induction red in ne |- *.
-  all: inversion ne ; subst ; clear ne.
-  2: auto.
-  all: now inv_whne.
-Qed.
 
 Lemma whnf_nored n u :
   whnf n -> [n ⤳ u] -> False.

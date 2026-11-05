@@ -29,7 +29,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [5] |
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [6] |
 | `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here |
-| `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here |
+| `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [7] |
 | `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl`; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/WeakeningLemmas.v` | adapted | The same file, rewriting equations that mention term constructors [8] |
@@ -185,7 +185,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 6. `MLTTUniverses/Syntax/NormalForms.v`: normal and neutral forms and their restricted classes; `isLift`, the normal forms of codes, decodings and lifts, and `isCode` written here
 7. `MLTTUniverses/Syntax/Weakening.v`: the renaming laws of the terms, `wk1` named for them, `fold_wk_ren` to `wk_up_ren`; the weakenings are in `LibLogRel/Syntax/WellWeakening.v` since 2026-10-19; `wk_up_ren`, which nothing used, deleted on 2026-11-04
 8. `MLTTUniverses/Syntax/WeakeningLemmas.v`: (context access and the rest in `LibLogRel/Syntax/WellWeakeningLemmas.v`, and the equations on weakenings and substitution in `LibLogRel/Syntax/WeakeningSubstLemmas.v`, since 2026-10-19); `wk_cprod` and `wk_csig` written here Since 2026-11-04 `wk_prod`, `wk_lam`, `wk_sig`, `wk_pair`, `wk_fst`, `wk_snd`, `wk_Id`, `wk_refl` and `wk_idElim` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, and the unused `wk_arr` and `wk_comp` are deleted.
-9. `MLTTUniverses/Syntax/UntypedReduction.v`: reduction and determinism; the reductions of decoding and lifts written here
+9. `MLTTUniverses/Syntax/UntypedReduction.v`: reduction and determinism; the reductions of decoding and lifts written here; `cored`, which nothing used, deleted on 2026-11-04
 10. `MLTTUniverses/DeclarativeTyping.v`: the five mutual judgments; its Russell universe replaced by the universes, codes, decoding and lifts written here
 11. `MLTTUniverses/Examples.v`: since 2026-10-20 the examples of the universes are in `ExamplesUniverses.v`
 12. `MLTTUniverses/GenericTyping.v`: the generic definitions, as adapted for D2; since 2026-10-19 the bundled judgments, the reductions to weak-head normal form, reduction at a class, well-typed substitutions, context conversion and typing and conversion at a class are in `LibLogRel/GenericJudgments.v`; since 2026-10-19 the well-typed functions and pairs in weak-head normal form are in `LibLogRel/WellTypedForms.v`, and this file gives the term formers they take as instances of `LibLogRel/TermFormers.v`

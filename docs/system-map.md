@@ -768,22 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Three declarations of D2 that nothing in `theories/` or `audit/`
-  uses and that are no headline theorems, kept from LogRel-Coq and
-  missed by the fix d41364b: `Syntax/NormalFormsRen.v`'s `isPair_ren`,
-  unused in D2-W's identical copy and in D3's and D5's too;
-  `Syntax/UntypedReduction.v`'s record `cored`, unused in D1's, D2-W's,
-  D3's and D5's copies too; and `Syntax/UntypedReduction.v`'s
-  `whne_nored`, which D2-W's `Examples.v` and D5's
-  `UntypedReduction.v` use in their own copies. `AutoSubst/AstNotations.v`'s
-  tactic `substify`, unused in D2 and D2-W, stays: the file is an
-  identical pair with D1's, whose row uses it, as D3's and D5's do.
-  Fixing it removes dead code from the deduplication's path; nothing
-  builds on them. Fix, one batch: delete `isPair_ren` from D2, D2-W,
-  D3 and D5, `cored` from D1, D2, D2-W, D3 and D5, and `whne_nored`
-  from D2; say so in each file's ledger note. D1, D3 and D5 keep
-  further unused declarations from LogRel-Coq outside D2's copies,
-  which their own reviews will list.
 - The backlog's line of 2026-10-20 on merging the groups of
   `scripts/duplicate-exceptions.txt` is stale for D2: it names groups
   of D1 with D2 and with D2-W in `LogicalRelation/Introductions/`,
@@ -791,6 +775,5 @@ techniques.
   logical relation and of validity to LibLogRel emptied, and omits the
   group of D2 with D2-W in `Validity/` (four files), which the file
   still lists. Fixing it keeps the line a true list of the merges left;
-  the deduplication's batches choose their work from it. Fix, one batch
-  (with the one above, if it fits): make the line's lists match the
-  file's group headings.
+  the deduplication's batches choose their work from it. Fix, one batch:
+  make the line's lists match the file's group headings.

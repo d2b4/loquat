@@ -28,7 +28,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
 | `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [4] |
 | `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file [5] |
-| `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here |
+| `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/Weakening.v` | adapted | `MLTTUniverses/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`; `wk_up_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/WeakeningSimpl.v` | adapted | `MLTTUniverses/Syntax/WeakeningSimpl.v`, from the same file; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/WeakeningLemmas.v` | adapted | `MLTTUniverses/Syntax/WeakeningLemmas.v`, from the same file; `wk_boolElim` and `wk_sumElim` written here; since 2026-11-04 `wk_prod`, `wk_lam`, `wk_sig`, `wk_pair`, `wk_fst`, `wk_snd`, `wk_Id`, `wk_refl` and `wk_idElim` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, and the unused `wk_arr` and `wk_comp` are deleted |
@@ -208,7 +208,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 3. `MLTTTarget/Notations.v`: the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class`
 4. `MLTTTarget/Syntax/NormalForms.v`: the normal forms of unit, booleans and sums, `isBool` and `isSum` written here
 5. `MLTTTarget/Syntax/NormalFormsCanonical.v`: the canonical forms and destructors of booleans and sums written here
-6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here
+6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here; `cored`, which nothing used, deleted on 2026-11-04
 7. `MLTTTarget/DeclarativeTyping.v`: the rules of unit (with η), booleans, sums and their codes written here
 8. `MLTTTarget/DeclarativeInstances.v`: the neutral conversion of the eliminators of booleans and sums written here
 9. `MLTTTarget/DeclarativeInduction.v`: the generation data of the new formers and `sum_ty_inv` written here
