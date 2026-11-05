@@ -22,12 +22,9 @@
     asks the context valid at the later stage, so
     [csub_per_line_kripke] asks it at every point of the line, and
     [csctx_seq], new, moves that validity between equal stages; and
-    the case at Σ takes the context's validity and the family's at the
-    level [l] on each side ([csem_ty_lvl]), where C3's takes the
-    family's validity ([csem_wf_ty]), since C4's [csem_wf_ty] chooses
-    its own level. The family's instance under renamings that C4's
-    [ckan_at_sigma] asks, and C3's does not, comes from the family's
-    validity and [csub_per_kripke] ([cmot_inst], new). C3's file
+    the case at Σ takes neither the family's validity, as C3's does
+    ([csem_wf_ty]), nor the context's, since C4's [ckan_at_sigma]
+    no longer asks the family's instances. C3's file
     follows C2's and C1c's NbeKanLine.v, and through them C1c's
     OpenKan.v, whose Kan property of every type ([kan_comp]) is proved
     by induction on the type, after Huber, Canonicity for Cubical Type
@@ -180,57 +177,18 @@ Proof.
 Qed.
 
 
-(** The family of a Σ or Π type valid at the level [l], under a
-    substitution related to itself, at a term related to itself at the
-    domain, is the family under its value. *)
-Lemma cmot_inst phi Gamma l A B D tau E u : csem_ty_lvl phi (A :: Gamma) l B B ->
-  Instances.sat D phi -> cereg E -> csub_per Gamma D tau E tau E ->
-  cper (ty_subst tau A) E D (ceval u E D) (ceval u E D) ->
-  cteq l (ty_subst1 u (ty_subst (up tau) B)) E D (ty_subst (up tau) B) (ccons (ceval u E D) E) D.
-Proof.
-  intros HB Hs GE Et Hu; rewrite ty_subst1_up.
-  destruct (cper_reg _ _ _ _ _ Hu) as (Ru & _).
-  apply (cteq_sym _ _ _ _ _ _ _ (cereg_ccons _ _ Ru GE) GE).
-  exact (cmot _ _ _ _ _ _ HB _ _ _ _ _ _ _ Hs GE GE Et Hu).
-Qed.
-
 (** A Σ type is Kan where its first component is, also with a
-    dimension inserted, and its family is, the family valid at the
-    level on each side. *)
-Lemma ckan_line_sigma phi Gamma l A B A' B' : csem_ctx phi Gamma ->
+    dimension inserted, and its family is. *)
+Lemma ckan_line_sigma phi Gamma l A B A' B' :
   ckan_line phi Gamma l A A' ->
   ckan_line (map (csubst (dup dshift)) phi) (map (ty_dsubst (dup dshift)) Gamma)
     l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A') ->
   ckan_line phi (A :: Gamma) l B B' ->
-  csem_ty_lvl phi (A :: Gamma) l B B -> csem_ty_lvl phi (A' :: Gamma) l B' B' ->
   ckan_line phi Gamma l (TSigma A B) (TSigma A' B').
 Proof.
-  intros HG KA KA1 KB HB HB' delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
-  assert (HGs : forall sigma x, csctx Gamma (dscons x (dcomp sigma delta)))
-    by (intros sigma x; exact (csem_ctx_csctx _ _ _ HG (Hs sigma x))).
-  apply ckan_at_sigma; [exact G | exact G' | exact (KA _ _ _ _ _ G G' Hs Ht) | | | | |].
+  intros KA KA1 KB delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
+  apply ckan_at_sigma; [exact G | exact G' | exact (KA _ _ _ _ _ G G' Hs Ht) | |].
   - exact (ckan_line_dup _ _ _ _ _ KA1 _ _ _ _ _ G G' Hs Ht).
   - intros u u' Hu; rewrite !ty_subst1_up.
     apply KB; [exact G | exact G' | exact Hs |]; intros sigma x; split; [apply Ht | apply Hu].
-  - intros u sigma x E D Hu.
-    assert (GE : cereg E) by apply cereg_shift, G.
-    refine (cmot_inst _ _ _ _ _ _ _ _ _ HB (Hs sigma x) GE _ Hu).
-    exact (csub_per_refl_l _ _ _ _ _ _ (HGs sigma x) GE (cereg_shift _ _ G') (Ht sigma x)).
-  - intros u sigma x E D Hu.
-    assert (GE : cereg E) by apply cereg_shift, G'.
-    refine (cmot_inst _ _ _ _ _ _ _ _ _ HB' (Hs sigma x) GE _ Hu).
-    exact (csub_per_refl_r _ _ _ _ _ _ (HGs sigma x) (cereg_shift _ _ G) GE (Ht sigma x)).
-  - intros u xi sigma x E D Hu.
-    assert (GE : cereg E) by apply cereg_ren, cereg_shift, G.
-    assert (Q : seq (dscons x (dcomp dvar delta)) (dscons x delta))
-      by (intros [| n]; [reflexivity | apply (dcomp_id_l delta n)]).
-    assert (HsD : Instances.sat D phi)
-      by exact (Instances.sat_comp _ sigma _ (InstanceLaws.sat_seq _ _ _ Q (Hs dvar x))).
-    refine (cmot_inst _ _ _ _ _ _ _ _ _ HB HsD GE _ Hu).
-    pose proof (csub_per_refl_l _ _ _ _ _ _ (HGs dvar x) (cereg_shift _ _ G) (cereg_shift _ _ G')
-      (Ht dvar x)) as T.
-    apply (csub_per_ext _ _ (dscons x delta) _ _ rho _ _ rho) in T;
-      [| apply cereg_shift, G | exact G | apply cereg_shift, G | exact G
-       | apply ceenv_shift_dvar, G | apply ceenv_shift_dvar, G | exact Q].
-    exact (csub_per_kripke _ _ _ _ _ _ xi sigma G G (csem_ctx_csctx _ _ _ HG HsD) T).
 Qed.

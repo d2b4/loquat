@@ -56,13 +56,6 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c5) `ckan_at_pi` and `ckan_at_sigma` without their family
-            instances, from `NbeSbLevels.v`'s `teq_sb_lvl` along `NbeSbComp.v`'s
-            `csb` and `cclo_sb`: with `ρ' k := ceval (sg k) E D`,
-            `ceval t[sg] E D m` is below `ceval t ρ' D m` by `eval_sub` at the
-            grade `m`, and `ceval t ρ' D m` is below `ceval t[sg] E D (2m+1)`
-            by `eval_sup` at the grade `m`, with `env_sup` from `rsup_of_rle`
-            and the fuel's monotonicity;
           - (n3d8h3c6) the predicate at a Π or Σ type of decodings of codes
             related at `TU j`, against every right side, after
             `NbeKanGlueAny.v`, and `csem_kan` at `cpi` and `csigma`;
@@ -193,12 +186,6 @@ fragment, which has no Kan composition and no Glue types.
 - Untested, from the decision of 2026-10-31 on symmetry at Σ: that the
   fundamental lemma can give `teq_sigma`'s premise, by reflection at
   the family, at every Σ type it relates.
-- From (n3d8g3a): the predicate at Σ (`NbeKanSigma.v`'s
-  `ckan_at_sigma`) asks the family's instance at a term also under
-  renamings of the left environment, since C4's relation at Σ relates
-  second projections under every renaming; the fundamental lemma at
-  `T_com` must give it from the family's validity, as it gives the
-  instance under shifts.
 - Untested, from the decision of 2026-10-22: that gluing needs no
   inversion of type equality at `TEl`. The experiment did not show
   whether codes of Glue types, whose decodings compute only at their

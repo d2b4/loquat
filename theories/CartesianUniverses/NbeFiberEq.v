@@ -22,8 +22,7 @@
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version, §2.7
-    ([HFiber], p. 443), two-sided where NbeKanFiber.v's [hfiber_fam]
-    relates a fiber's family to itself.
+    ([HFiber], p. 443), two-sided.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeKanFiber,

@@ -153,22 +153,14 @@ Proof.
   - apply ckan_line_bool.
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl K).
   - (* Π types *)
-    destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB.
-    destruct (csem_ty_wf_l _ _ _ _ EB) as (_ & lB & HB).
-    destruct (csem_ty_wf_r _ _ _ _ (csem_ty_ctx_conv _ _ _ _ _ _ EA EB)) as (_ & lB' & HB').
-    apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
-    apply ckan_line_pi; [exact (proj1 EA) | | | apply (csem_ty_lvl_cumu _ _ lB) | apply (csem_ty_lvl_cumu _ _ lB')];
-      try lia; try assumption.
+    destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA.
+    apply ckan_line_pi; [exact (proj1 EA) | |].
     + apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | apply ckv_dsubst, KA].
     + apply IH; [simpl; lia | univ_sub C | exact KB].
   - exact (ckan_line_head_el _ _ _ _ (TEl t') t' eq_refl (proj2 (proj2 K))).
   - (* Σ types *)
-    destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB.
-    destruct (csem_ty_wf_l _ _ _ _ EB) as (_ & lB & HB).
-    destruct (csem_ty_wf_r _ _ _ _ (csem_ty_ctx_conv _ _ _ _ _ _ EA EB)) as (_ & lB' & HB').
-    apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
-    apply ckan_line_sigma; [exact (proj1 EA) | | | | apply (csem_ty_lvl_cumu _ _ lB) | apply (csem_ty_lvl_cumu _ _ lB')];
-      try lia; try assumption.
+    destruct K as (KA & KB).
+    apply ckan_line_sigma.
     + apply IH; [simpl; lia | univ_sub C | exact KA].
     + apply IH; [simpl; rewrite ty_size_dsubst; lia | univ_sub C | apply ckv_dsubst, KA].
     + apply IH; [simpl; lia | univ_sub C | exact KB].

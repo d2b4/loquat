@@ -7,9 +7,8 @@
     [B[u/x]] for terms [u] related at [A] along the line, together with
     the family's instance at such a term: [B[u/x]] under [ρ] is [B]
     under [u] consed to [ρ]. That instance is the substitution lemma of
-    evaluation, which the semantic judgments give from the family's
-    validity ([csem_motive]) and which does not hold of closures in
-    general, so it is a hypothesis here.
+    evaluation, a section hypothesis here, which [ckan_at_sigma] takes
+    from the type's equality with itself (NbeKanInst.v).
 
     Source: Written here, following C3's NbeKanSigma.v
     (CartesianCircle), unchanged but for its imports and C4's relations.
@@ -23,8 +22,8 @@
     component's composition is related at the line's instance at the
     filler, which renamings and shifts preserve (NbeSubst.v's
     [cper_kripke]), and the instance is moved to the family by the
-    family's instance under renamings, a further hypothesis ([HFr]),
-    since equal closures need not stay equal under renamings
+    family's instance under renamings, a further section hypothesis
+    ([HFr]) that [ckan_at_sigma] takes from NbeKanInst.v, since equal closures need not stay equal under renamings
     (decisions.md, 2026-10-31, on the law under renamings). The right
     side is a Σ type (the decision of 2026-11-01 on the Kan
     predicate's level and right sides). C3's file follows C2's and
@@ -34,7 +33,7 @@
     1607.04156v2, Theorem 4.19 (1), case Si-C (pp. 25–26).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanSigmaLaws,
+    Dependencies: CartesianUniverses.NbeKanSigmaLaws, CartesianUniverses.NbeKanInst,
     CartesianUniverses.KanEquations, CartesianUniverses.NbeNeApp,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSemDsubst,
     CartesianInterval.Semantics, Stdlib.
@@ -44,7 +43,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics.
 From Loquat.CartesianUniverses Require Export NbeKanSigmaLaws.
-From Loquat.CartesianUniverses Require Import KanEquations NbeNeApp NbeCperStat NbeSemDsubst.
+From Loquat.CartesianUniverses Require Import KanEquations NbeNeApp NbeCperStat NbeSemDsubst NbeKanInst.
 Import ListNotations.
 
 (** * The case at Σ *)
@@ -475,9 +474,8 @@ End Sigma.
 
 (** The predicate at a Σ type follows from it at the line of the first
     components, at the filler's line, and at the line of the second
-    components over terms related along the line, with the family's
-    instance at a term related to itself on each side, and on the left
-    under renamings too. *)
+    components over terms related along the line; the family's instances
+    follow from the type's equality with itself ([cteq_subst1_inst]). *)
 Theorem ckan_at_sigma l A B A' B' rho rho' delta : cereg rho -> cereg rho' ->
   ckan_at l A A' rho rho' delta ->
   (forall sigma y, ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A')
@@ -487,19 +485,31 @@ Theorem ckan_at_sigma l A B A' B' rho rho' delta : cereg rho -> cereg rho' ->
          (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
          (ceval u' (cenv_shift sigma rho') (dscons x (dcomp sigma delta)))) ->
      ckan_at l (ty_subst1 u B) (ty_subst1 u' B') rho rho' delta) ->
-  (forall u sigma x,
-     let E := cenv_shift sigma rho in let D := dscons x (dcomp sigma delta) in
-     cper A E D (ceval u E D) (ceval u E D) -> cteq l (ty_subst1 u B) E D B (ccons (ceval u E D) E) D) ->
-  (forall u sigma x,
-     let E := cenv_shift sigma rho' in let D := dscons x (dcomp sigma delta) in
-     cper A' E D (ceval u E D) (ceval u E D) -> cteq l (ty_subst1 u B') E D B' (ccons (ceval u E D) E) D) ->
-  (forall u xi sigma x,
-     let E := cenv_ren xi (cenv_shift sigma rho) in let D := dcomp sigma (dscons x delta) in
-     cper A E D (ceval u E D) (ceval u E D) -> cteq l (ty_subst1 u B) E D B (ccons (ceval u E D) E) D) ->
   ckan_at l (TSigma A B) (TSigma A' B') rho rho' delta.
 Proof.
-  intros G G' K1 Kf K2 HF HF' HFr r r1 r' r1' a a' t t' b b' Er Er' Ea HL Hb Ht Htb.
-  eapply sigma_kan; eassumption.
+  intros G G' K1 Kf K2 r r1 r' r1' a a' t t' b b' Er Er' Ea HL Hb Ht Htb.
+  assert (GS : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
+  assert (GS' : forall sigma, cereg (cenv_shift sigma rho')) by (intros; apply cereg_shift, G').
+  assert (HS : forall sigma x, cteq l (TSigma A B) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (TSigma A B) (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
+    by (intros sigma x; exact (cteq_refl _ _ _ _ _ _ _ (GS _) (GS' _) (HL sigma x))).
+  assert (HS' : forall sigma x, cteq l (TSigma A' B') (cenv_shift sigma rho') (dscons x (dcomp sigma delta))
+    (TSigma A' B') (cenv_shift sigma rho') (dscons x (dcomp sigma delta)))
+    by (intros sigma x; exact (cteq_refl _ _ _ _ _ _ _ (GS' _) (GS _)
+      (cteq_sym _ _ _ _ _ _ _ (GS _) (GS' _) (HL sigma x)))).
+  refine (sigma_kan l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb
+    K1 Kf K2 _ _ _).
+  - intros u sigma x E D Hu; apply cteq_subst1_inst; [apply GS |].
+    exact (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (GS _) (GS _) (HS sigma x)) _ _ Hu).
+  - intros u sigma x E D Hu; apply cteq_subst1_inst; [apply GS' |].
+    exact (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (GS' _) (GS' _) (HS' sigma x)) _ _ Hu).
+  - intros u xi sigma x E D Hu.
+    assert (GE : cereg E) by apply cereg_ren, GS.
+    apply cteq_subst1_inst; [exact GE |].
+    assert (S0 : cteq l (TSigma A B) rho (dscons x delta) (TSigma A B) rho (dscons x delta)).
+    { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS _) (GS _) G G (ceenv_shift_id _ G) _ (ceenv_shift_id _ G) _
+        (HS dvar x)); apply dscons_seq, dcomp_id_l. }
+    exact (proj2 (cteq_sigma_fam _ _ _ _ _ xi sigma _ _ G S0) Hu).
 Qed.
 
 (** * Examples *)
@@ -509,6 +519,5 @@ Example ckan_at_sigma_bool l rho rho' delta : cereg rho -> cereg rho' ->
   ckan_at l (TSigma TBool TBool) (TSigma TBool TBool) rho rho' delta.
 Proof.
   intros G G'; apply ckan_at_sigma; [exact G | exact G' | apply ckan_at_bool; assumption
-    | intros; apply ckan_at_bool; cregs | intros; apply ckan_at_bool; assumption | ..];
-    intros; exists bool_rel; apply teq_bool_any.
+    | intros; apply ckan_at_bool; cregs | intros; apply ckan_at_bool; assumption].
 Qed.

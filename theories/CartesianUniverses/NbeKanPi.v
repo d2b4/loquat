@@ -9,8 +9,8 @@
     direction the coercion of the argument is the argument. The
     predicate at Π follows from it at the domain weakened past the
     argument and the filler's dimension, and at the lines [B[u/x]] for
-    terms [u] related along the line, with the family's instance at a
-    term related to itself, as at Σ (NbeKanSigma.v).
+    terms [u] related along the line; the family's instance at a term
+    related to itself comes from NbeKanInst.v, as at Σ (NbeKanSigma.v).
 
     Source: Written here, following C3's NbeKanPi.v (CartesianCircle),
     unchanged but for its imports and C4's relations. Departures: the
@@ -28,7 +28,7 @@
     Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanPiBody,
+    Dependencies: CartesianUniverses.NbeKanPiBody, CartesianUniverses.NbeKanInst,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbeSemDsubst,
     CartesianInterval.Semantics.
 
@@ -36,7 +36,7 @@
 
 From Loquat.CartesianInterval Require Import Semantics.
 From Loquat.CartesianUniverses Require Export NbeKanPiBody.
-From Loquat.CartesianUniverses Require Import NbeNeApp NbeSemDsubst.
+From Loquat.CartesianUniverses Require Import NbeNeApp NbeSemDsubst NbeKanInst.
 
 (** * The case at Π *)
 
@@ -304,29 +304,15 @@ End Pi.
 
 (** The predicate at a Π type follows from it at the domain weakened
     past an argument and the filler's dimension, and at the lines
-    [B[u/x]] for terms [u] related along the line, with the family's
-    instance at a term related to itself on each side, at every
-    argument related at the domain. *)
+    [B[u/x]] for terms [u] related along the line, at every argument
+    related at the domain; the family's instances follow from the type's
+    equality with itself ([cteq_pi_inst]). *)
 Theorem ckan_at_pi l A B A' B' rho rho' delta : cereg rho -> cereg rho' ->
   (forall xi sigma z e e', cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma (dscons z delta)) e e' ->
      forall s x, ckan_at l (ty_dsubst (dup dshift) (ty_ren S A)) (ty_dsubst (dup dshift) (ty_ren S A'))
        (cenv_shift s (ccons e (cenv_ren xi (cenv_shift sigma rho))))
        (cenv_shift s (ccons e' (cenv_ren xi (cenv_shift sigma rho'))))
        (dscons x (dcomp s (dcomp sigma delta)))) ->
-  (forall xi sigma z e e', cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma (dscons z delta)) e e' ->
-     forall u s x,
-     let E := cenv_shift s (ccons e (cenv_ren xi (cenv_shift sigma rho))) in
-     let D := dscons x (dcomp s (dcomp sigma delta)) in
-     cper (ty_ren S A) E D (ceval u E D) (ceval u E D) ->
-     cteq l (ty_subst (scons u (fun n => var (S n))) B) E D B
-       (ccons (ceval u E D) (cenv_shift s (cenv_ren xi (cenv_shift sigma rho)))) D) ->
-  (forall xi sigma z e e', cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma (dscons z delta)) e e' ->
-     forall u s x,
-     let E := cenv_shift s (ccons e' (cenv_ren xi (cenv_shift sigma rho'))) in
-     let D := dscons x (dcomp s (dcomp sigma delta)) in
-     cper (ty_ren S A') E D (ceval u E D) (ceval u E D) ->
-     cteq l (ty_subst (scons u (fun n => var (S n))) B') E D B'
-       (ccons (ceval u E D) (cenv_shift s (cenv_ren xi (cenv_shift sigma rho')))) D) ->
   (forall xi sigma z e e', cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma (dscons z delta)) e e' ->
      forall u u',
      (forall s x,
@@ -339,9 +325,15 @@ Theorem ckan_at_pi l A B A' B' rho rho' delta : cereg rho -> cereg rho' ->
        (dcomp sigma delta)) ->
   ckan_at l (TPi A B) (TPi A' B') rho rho' delta.
 Proof.
-  intros G G' Kf HF HF' K2 r r1 r' r1' a a' t t' b b' Er Er' Ea HL Hb Ht Htb.
-  exact (pi_kan l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb
-    Kf HF HF' K2).
+  intros G G' Kf K2 r r1 r' r1' a a' t t' b b' Er Er' Ea HL Hb Ht Htb.
+  assert (GS : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
+  assert (GS' : forall sigma, cereg (cenv_shift sigma rho')) by (intros; apply cereg_shift, G').
+  refine (pi_kan l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb Kf _ _ K2);
+    intros xi sigma z e e' He u s x E D Hu; destruct (cper_reg _ _ _ _ _ He) as (R & R').
+  - exact (cteq_pi_inst _ _ _ _ _ G (fun s0 x0 => cteq_refl _ _ _ _ _ _ _ (GS _) (GS' _) (HL s0 x0))
+      xi sigma e u s x R Hu).
+  - exact (cteq_pi_inst _ _ _ _ _ G' (fun s0 x0 => cteq_refl _ _ _ _ _ _ _ (GS' _) (GS _)
+      (cteq_sym _ _ _ _ _ _ _ (GS _) (GS' _) (HL s0 x0))) xi sigma e' u s x R' Hu).
 Qed.
 
 (** * Examples *)
@@ -352,6 +344,5 @@ Example ckan_at_pi_bool l rho rho' delta : cereg rho -> cereg rho' ->
 Proof.
   intros G G'; apply ckan_at_pi; [exact G | exact G'
     | intros xi sigma z e e' He s x; destruct (cper_reg _ _ _ _ _ He); apply ckan_at_bool; reg
-    | intros; exists bool_rel; apply teq_bool_any | intros; exists bool_rel; apply teq_bool_any
     | intros xi sigma z e e' He u u' _; destruct (cper_reg _ _ _ _ _ He); apply ckan_at_bool; reg].
 Qed.

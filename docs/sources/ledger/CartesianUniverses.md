@@ -249,6 +249,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanExt.v` | written | C3's `NbeKanExt.v`, with the moves of `cper_move` (`NbeKanFill.v`) and `cteq_eenv` (`NbeSemDsubst.v`) |
 | `CartesianUniverses/NbeKanCof.v` | written | C4's `NbeKanExt.v`, with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanSim.v` | written | C4's `NbeKanCof.v`, with the moves of `teq_sim_lvl` (`NbeSimLevels.v`) at the identity renaming; C3 has no universes |
+| `CartesianUniverses/NbeKanInst.v` | written | Abel's habilitation thesis §3.5, as C3's `SubstOrder.v` cites it, for the extensional equality; `teq_sb_lvl` at a term and variables |
 | `CartesianUniverses/NbeKanMove.v` | written | proof moved from C4's `NbeKanSim.v`, over a relation of environments in a direction |
 | `CartesianUniverses/NbeKanSame.v` | written | by induction on `clsame`, from the moves of C4's `NbeKanCof.v` and `NbeKanSim.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanStages.v` | written | from C4's `NbeCofReadings.v`'s `ucl_cof`, the clause read at the identity stage; C3 has no universes |

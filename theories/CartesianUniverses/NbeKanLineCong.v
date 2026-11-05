@@ -17,9 +17,8 @@
 
     Source: Written here, following C3's NbeKanLineCong.v
     (CartesianCircle), with C4's levels: the predicate at every level, the
-    families' and the Glue types' parts equal at a level, and the
-    context's validity, which C4's [ckan_line_pi], [ckan_line_sigma]
-    and [ic_kan_line] ask.
+    Glue types' parts equal at a level, and the context's validity,
+    which C4's [ckan_line_pi] and [ic_kan_line] ask.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeKanLineEq,
@@ -69,28 +68,17 @@ Lemma ckanv_s1 phi Gamma : ckanv phi Gamma TS1 TS1.
 Proof. intros zeta l; exact (ckan_line_s1 _ _ _). Qed.
 
 Lemma ckanv_pi phi Gamma A B A' B' : csv phi Gamma A A' -> ckanv phi Gamma A A' ->
-  ckanv phi (A :: Gamma) B B' -> csv phi (A :: Gamma) B B -> csv phi (A' :: Gamma) B' B' ->
-  ckanv phi Gamma (TPi A B) (TPi A' B').
+  ckanv phi (A :: Gamma) B B' -> ckanv phi Gamma (TPi A B) (TPi A' B').
 Proof.
-  intros HA KA KB HB HB' zeta l; cbn [ty_dsubst].
-  destruct (HB zeta) as (_ & lB & LB); destruct (HB' zeta) as (_ & lB' & LB').
-  apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
-  apply ckan_line_pi; [exact (proj1 (HA zeta)) | exact (ckanv_inst _ _ _ _ _ _ _ KA) | exact (KB zeta _) | |].
-  - apply (csem_ty_lvl_cumu _ _ lB); [lia | exact LB].
-  - apply (csem_ty_lvl_cumu _ _ lB'); [lia | exact LB'].
+  intros HA KA KB zeta l; cbn [ty_dsubst].
+  exact (ckan_line_pi _ _ _ _ _ _ _ (proj1 (HA zeta)) (ckanv_inst _ _ _ _ _ _ _ KA) (KB zeta _)).
 Qed.
 
-Lemma ckanv_sigma phi Gamma A B A' B' : csv phi Gamma A A' -> ckanv phi Gamma A A' ->
-  ckanv phi (A :: Gamma) B B' -> csv phi (A :: Gamma) B B -> csv phi (A' :: Gamma) B' B' ->
-  ckanv phi Gamma (TSigma A B) (TSigma A' B').
+Lemma ckanv_sigma phi Gamma A B A' B' : ckanv phi Gamma A A' ->
+  ckanv phi (A :: Gamma) B B' -> ckanv phi Gamma (TSigma A B) (TSigma A' B').
 Proof.
-  intros HA KA KB HB HB' zeta l; cbn [ty_dsubst].
-  destruct (HB zeta) as (_ & lB & LB); destruct (HB' zeta) as (_ & lB' & LB').
-  apply (ckan_line_cumu _ _ l (max l (max lB lB'))); [lia |].
-  apply ckan_line_sigma; [exact (proj1 (HA zeta)) | exact (KA zeta _) | exact (ckanv_inst _ _ _ _ _ _ _ KA) |
-    exact (KB zeta _) | |].
-  - apply (csem_ty_lvl_cumu _ _ lB); [lia | exact LB].
-  - apply (csem_ty_lvl_cumu _ _ lB'); [lia | exact LB'].
+  intros KA KB zeta l; cbn [ty_dsubst].
+  exact (ckan_line_sigma _ _ _ _ _ _ _ (KA zeta _) (ckanv_inst _ _ _ _ _ _ _ KA) (KB zeta _)).
 Qed.
 
 Lemma ckanv_path phi Gamma A A' a0 a1 a0' a1' : ckanv (cshift_ctx phi) (dshift_ctx Gamma) A A' ->
