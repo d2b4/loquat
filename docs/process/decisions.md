@@ -19,6 +19,44 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how gluing at a universe gets the Kan clause, C4's Norm
+  part (n3d8h1a) ([c4-norm.md](../plans/c4-norm.md)). The clause
+  `ukan` (`NbeKanClause.v`, decision of 2026-11-05 on its form) is
+  about syntactic lines whose generic point is a shift of the
+  computation, and a line varies only through its term's dimensions,
+  so the clause of a computation that a glued one agrees with at one
+  stage covers no line through the glued one. A survey of the ten
+  files whose `cper_glue` reaches `cglue_univ` found that agreement
+  from the stage on, which would let `ukan_cof` carry the clause, holds
+  only where the stage's choice persists (a constant scrutinee, a true
+  cofibration, `r = r'`), and fails in seven of them, wherever a later
+  stage can flip the choice (`cper_split`, `cper_app_fst_split`,
+  `cper_s1ind_shift_loop`, `cper_unglue_glue`, `cper_cung_glue_l` and
+  `_r`, `NbeKanGlue.v`'s `gk_left` and `gk_right`, `el_stage`).
+  Options: (a) agreement from the stage on in `cagree`, which breaks
+  those seven; (b) `cglue_univ` taking the glued computation's clause
+  as a hypothesis, which its users, gluing at an arbitrary type, cannot
+  give; (c) the clause stated stage by stage: at every stage where the
+  computation, renamed, reads a code, the Kan predicate along the
+  abstraction of its decoding that `ckan_at_el_l`'s third premise
+  reads (`el_env`'s environment over the code's), against every right
+  side. Chosen (c): it depends on a computation only through the code
+  it reads at each stage, which agreement at that stage preserves up
+  to cofinal environments, so gluing and reflection give it stage by
+  stage and `ukan_stages` needs no induction across stages; the
+  predicate at a line of decodings is then assembled from it by
+  `ckan_at_el_l` and `ckan_at_el_ne`, whose other premises (the right
+  side's own predicate, and the stages that read a neutral code) move
+  from `ukan_stages` to the clause's consumers. Untested: the Kan
+  predicate along the abstraction under cofinal code environments, and
+  those consumers. Reversing costs `ukan`'s definition and laws
+  (`NbeKanClause.v`, `NbePerLaws.v`, `NbeRenLaws.v`, `NbeSimLevels.v`,
+  `NbeShiftLaws.v`) and its consumers (`NbeKanCode.v`,
+  `NbeKanLineEl.v`); it stops being cheap once the clause at the code
+  formers, (n3d8h3), is proved in this form. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8h), the fundamental
   lemma ([c4-norm.md](../plans/c4-norm.md)). C3's took
   `NbeValidDeep.v`, `NbeFundMotive.v`, `NbeKanLineCong.v`, the rules

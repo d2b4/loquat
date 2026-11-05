@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1121,8 +1121,9 @@ fragment, which has no Kan composition and no Glue types.
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)), the Kan clauses first:
-      - (n3d8h1) `ukan_stages (teq j)` at every level, by induction on
-        it. Found when planning it (2026-11-05): a line of the Kan
+      - (n3d8h1) the Kan clause where it glues along the stages,
+        `ukan_stages (teq j)` at every level. Found when planning it
+        (2026-11-05): a line of the Kan
         predicate varies only through the dimensions of its term, since
         `Evaluation.v` reads a variable as the environment's
         computation at every stage, so the clause of a computation `x`
@@ -1133,32 +1134,30 @@ fragment, which has no Kan composition and no Glue types.
         it; where gluing does (`cglue_univ`), `x` agrees with `c` at
         one stage only, and its clause covers no line through `c`.
         Split:
-        - (n3d8h1a) how gluing at a universe gets the clause.
-          `cglue_univ` is the universe's case of `teq_stat`
-          (`NbeStat.v`), which `cper_glue` reads in ten files: the
-          neutral eliminations (`NbeNeIf.v`, `NbeSplit.v`,
-          `NbeSplitFun.v`, `NbeNeS1ind.v`), Glue types (`NbeGlueEval.v`,
-          `NbeUnglueCross.v`, `NbeKanGlue.v`), the Kan predicate at
-          decodings (`NbeKanEl.v`, `NbeKanElLeft.v`) and
-          `NbeCperStat.v`. Find what each glued computation agrees
-          with from a stage on, not only at it (a neutral `if` whose
-          scrutinee turns `true` stays its branch), and decide among
-          `ukan_stages` in reflection's form (each stage reads a
-          neutral code or the shift there has the clause) with gluing
-          taking the clause another way, and a clause over
-          computations rather than over lines;
-        - (n3d8h1b) at a stage where the line reads a code, the Kan
-          predicate at its decoding against the right side there
-          (`ckan_at_el_l`'s third premise), from the clause of the
-          shift there, `ckan_at_sym` and `ckan_at_trans`, and the right
-          side's predicate at such a stage by the same two;
-        - (n3d8h1c) at a stage where the line reads a neutral code:
-          the composition there, and the right side's predicate, which
-          `ckan_at_el_ne` takes as a hypothesis and which for a right
-          side that is the line itself is the goal, so it is to be
-          reached through the relation of `teq_ne` stage by stage
-          rather than through `cper_glue`;
-        - (n3d8h1d) `ukan_stages` assembled, by induction on the level;
+        - (n3d8h1a) how gluing at a universe gets the clause:
+          decided (decision of 2026-11-05 on how gluing at a universe
+          gets the Kan clause), the clause stated stage by stage, at
+          the decodings of the codes a computation reads, since
+          agreement from a stage on fails in seven of the ten files
+          that glue;
+        - (n3d8h1b) `ukan` restated stage by stage: at every stage
+          where the computation, renamed, reads a code, the Kan
+          predicate along the abstraction of its decoding that
+          `ckan_at_el_l`'s third premise reads, against every right
+          side; its laws (`ukan_cext`, `ukan_cof`, `ukan_sim`,
+          `ukan_shift`, `ukan_ren`), with the predicate along the
+          abstraction under cofinal code environments;
+        - (n3d8h1c) the clause's consumers (`NbeKanCode.v`'s
+          `cuniv_all_ukan`, `NbeKanLineEl.v`'s `ckan_at_el`): the
+          predicate at a line of decodings from the clause, by
+          `ckan_at_el_l` and `ckan_at_el_ne`; the right side's own
+          predicate at a stage that reads a code by `ckan_at_sym` and
+          `ckan_at_trans`, and at a stage that reads a neutral code,
+          which for a right side that is the line itself is the goal,
+          through the relation of `teq_ne` stage by stage rather than
+          through `cper_glue`;
+        - (n3d8h1d) `ukan_stages (teq j)`: at each stage, from the
+          clause of the computation agreed with at its identity stage;
       - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`);
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
         predicate at its decoding's lines;
@@ -1250,7 +1249,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   (n3d8g7c5b2a) proved the clause's laws and `cuniv_all` from it.
   Untested in Rocq is the fundamental lemma giving it at `com_u`
   codes and at neutral codes, which must show the Kan predicate at a
-  line invariant under `csame` of its generic point.
+  line invariant under `csame` of its generic point. The decision of
+  2026-11-05 on how gluing at a universe gets the clause states it
+  stage by stage at the decodings of the codes read instead
+  ((n3d8h1b)), so that invariance becomes one under cofinal code
+  environments.
 - Found 2026-11-01 when planning (n3d8g6d4), and checked in Rocq by
   (n3d8g6d5b) but for one case: in the predicate at every valid line
   ((n3d8g7)), `ckan_at_el_l`'s neutral hypothesis is reached only at
