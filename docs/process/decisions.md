@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the order of C4's Norm parts (n3d8h1c2) and (n3d8h5)
+  ([c4-norm.md](../plans/c4-norm.md)). (n3d8h1c2), the right side's own
+  Kan predicate where a decoding's code line reads a neutral code,
+  needs a design for the right sides a neutral decoding is equal to,
+  and its relation at the composition's target, where the code line
+  may read a code although the generic point reads a neutral one.
+  Options: (a) that design next; (b) first the congruence of the
+  predicate at the formers C4 shares with C3 ((n3d8h5)), which reads
+  neither the clause nor the decodings. Chosen (b): it is on the path
+  to the fundamental lemma either way and waits on nothing, and (a)
+  then starts from a fresh reading of the case analysis. Reversing
+  costs nothing but the order. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8h1c)
   ([c4-norm.md](../plans/c4-norm.md)). The consumers of `ukel` give the
   Kan predicate at a decoding against every right side, and
