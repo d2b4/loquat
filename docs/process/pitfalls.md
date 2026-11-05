@@ -10,6 +10,13 @@ repository also goes into its standards.
 
 ## Rocq tactics
 
+- 2026-11-05, in C4's `NbeAbsEquiv.v`. NbePerExt.v's `reg` does not
+  fail on a goal it cannot finish: `cereg (fun k => F (S k))`, the
+  environment a renaming by `S` reads (`cclo_sim_ren_r`), matches none
+  of its lemmas, so `[reg | reg | ...]` leaves it open and the error
+  comes later, as "This proof is focused, but cannot be unfocused this
+  way" at the closing brace. NbeAbsKripke.v's `regd` applies
+  `cereg_drop` first.
 - 2026-11-05, in C4's `NbeKanRightRead.v`. A statement of the form
   `let D := dcomp dvar delta in ...` puts `D` in the context as a
   local definition after `intros`, and `rewrite` with a lemma stated on
