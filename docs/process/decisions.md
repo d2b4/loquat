@@ -19,6 +19,53 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the decision of 2026-11-04 on the content of C4's
+  Norm part (n3d8g7c4b2) and the plan of (n3d8h2c)
+  ([c4-norm.md](../plans/c4-norm.md)). Found when planning (n3d8h2c):
+  `ucl` (NbeKanClause.v) asks the Kan predicate at the abstraction of
+  a decoding against every right side that `teq j` relates to it, and
+  `teq_glue` (NbePer.v) relates two Glue types' equivalences only by
+  their first components applied (`capp (cfst f)`) and by the
+  ungluings, which read only those. Composition at a Glue type off its
+  cofibration reads the whole equivalence: where the cofibration holds
+  at the target it extends a fiber by the equivalence's contraction
+  (NbeKanIcomContr.v's `icc_equiv` reads `ic_hyps`'s clause, the two
+  equivalences related at `equiv T B`). So a right Glue type whose
+  equivalence has the left's function and another second component, a
+  neutral one say, is related by `teq_glue`, but its composition need
+  not be related to the left's, and `ucl` cannot hold at a Glue code
+  off its cofibration: neither at `com_u`'s codes ((n3d8h2c)) nor at
+  `cglue`'s ((n3d8h3)). `ckan_at_glue_glue`'s premise `HE` is that
+  clause, which `NbeKanLineGlueAll.v` gets from the syntax and
+  `teq_glue` cannot give. Options: (a) `teq_glue` asks the two
+  equivalences related at `equiv T B` where the cofibration holds, at
+  every later stage, as the congruence rule of Glue types asks
+  `f ≡ f' : equiv T B`; its producers give it (from the typing at the
+  rules, and at `com_u`'s codes from the bundle, which relates
+  `coe_is_equiv` too, the relation the decision of 2026-11-04 moved
+  away); (b) keep `teq` and ask `ucl` only against right sides related
+  by a stronger family that relates the equivalences, which every
+  consumer of the clause against every right side (NbeKanElNe.v's
+  `ckan_at_el_any`, through `teq_el_r` and `teq_glue_r`) would then
+  have to produce, a second copy of `teq`. Chosen (a): it is the
+  semantic reading of the rule's premise, and (b) duplicates the
+  relation. The clause takes its relation as an argument of the
+  constructor, as `RT` is, so that inductions on `teq_` get its
+  hypothesis; under an existential it would be a nested occurrence,
+  for which Rocq's induction principle gives none. Untested: that
+  `com_u`'s `coe_is_equiv` is related at its type given only the
+  bundle's Kan predicate at the tube's decodings. (n3d8h2c) is split into
+  (n3d8h2c1) the clause in `teq_glue` and the laws of `teq`, with the
+  producers that have it from the syntax, and the others taking it as
+  a hypothesis; (n3d8h2c2) the clause at `com_u`'s equivalences from
+  the bundle; (n3d8h2c3) the Kan predicate at the abstraction of
+  `com_u`'s Glue type against a Glue type off its cofibration, by
+  `ckan_at_glue_glue`, as planned before. Reversing costs the clause
+  and its producers' proofs; it stops being cheap once (n3d8h2c3)
+  builds on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8h2), the Kan clause at
   the decodings of `com_u`'s codes (`cuhyps_kan`, NbeKanUCong.v;
   [c4-norm.md](../plans/c4-norm.md)). Found when planning it: `ukel`

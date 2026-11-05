@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), (n3d8h1c2b3), concluding (n3d8h1c2b) and (n3d8h1c2), (n3d8h1c3), concluding (n3d8h1c), (n3d8h1d) and (n3d8h1), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), (n3d8g7c4a2b1a), (n3d8g7c4a2b1b), (n3d8g7c4a2b1c1), (n3d8g7c4a2b1c2a), (n3d8g7c4a2b1c2b1), (n3d8g7c4a2b1c2b2), concluding (n3d8g7c4a2b1c2b), (n3d8g7c4a2b1c2), (n3d8g7c4a2b1c) and (n3d8g7c4a2b1), (n3d8g7c4a2b2), (n3d8g7c4a2b3), concluding (n3d8g7c4a2b) and (n3d8g7c4a2), (n3d8g7c4b1), (n3d8g7c4b2), (n3d8g7c4b3a), (n3d8g7c4b3b1), (n3d8g7c4b3b2), concluding (n3d8g7c4b3b), (n3d8g7c4b3c), concluding (n3d8g7c4b3), (n3d8g7c4b) and (n3d8g7c4), (n3d8g7c5a), (n3d8g7c5b1), (n3d8g7c5b2a), (n3d8g7c5b2b1), (n3d8g7c5b2b2a), (n3d8g7c5b2b2b), concluding (n3d8g7c5b2b2), (n3d8g7c5b2b) and (n3d8g7c5b2), (n3d8g7c5b3a), (n3d8g7c5b3b1), (n3d8g7c5b3b2), concluding (n3d8g7c5b3b), (n3d8g7c5b3c1), (n3d8g7c5b3c2), concluding (n3d8g7c5b3c), (n3d8g7c5b3), (n3d8g7c5b), (n3d8g7c5) and (n3d8g7c), (n3d8g7d1), (n3d8g7d2), (n3d8g7d3), (n3d8g7d4), concluding (n3d8g7d), (n3d8g7) and (n3d8g), (n3d8h1a), (n3d8h1b), (n3d8h1d1a), (n3d8h1d1b1) to (n3d8h1d1b3), concluding (n3d8h1d1b), (n3d8h1d2), (n3d8h1c1), (n3d8h5), (n3d8h1c2a), (n3d8h1c2b1), (n3d8h1c2b2a), (n3d8h1c2b2b1), (n3d8h1c2b2b2), concluding (n3d8h1c2b2b) and (n3d8h1c2b2), (n3d8h1c2b3), concluding (n3d8h1c2b) and (n3d8h1c2), (n3d8h1c3), concluding (n3d8h1c), (n3d8h1d) and (n3d8h1), (n3d8h2a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -1259,7 +1259,7 @@ fragment, which has no Kan composition and no Glue types.
             producers giving it by `ukel_stages`;
       - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`), split
         (decision of 2026-11-05 on the split of (n3d8h2)), in the order
-        (h2a), (h2c), (h2b):
+        (h2a), (h2c1) to (h2c3), (h2b):
         - (n3d8h2a) `ukel` reduced to `ucl` at the identity stage under
           the moved bundle (`cuhyps_move`), and the stages where the
           code's cofibration holds, where it reads its part's code,
@@ -1269,9 +1269,25 @@ fragment, which has no Kan composition and no Glue types.
           holds given the clauses at the identity stage where the
           cofibrations fail (`cuhyps_off`, `cuhyps_kan_off`);
         - (n3d8h2c) where it fails, against a right side that is a
-          Glue type off its cofibration: `ckan_at_glue_glue` at the
-          abstraction of the code's Glue type, with the bundle's
-          hypotheses moved to the abstraction;
+          Glue type off its cofibration, split (decision of 2026-11-05
+          revising the content of (n3d8g7c4b2)): `teq_glue` relates
+          two equivalences only by their functions, and composition at
+          a Glue type reads their contractions, so the clause cannot
+          hold at a Glue code against every right side until it asks
+          more:
+          - (n3d8h2c1) `teq_glue` asks the two equivalences related at
+            `equiv T B` where the cofibration holds, at every later
+            stage; the laws of `teq` carry the clause, the producers
+            from the syntax give it, and the others take it as a
+            hypothesis;
+          - (n3d8h2c2) the clause at `com_u`'s equivalences, from the
+            bundle: `coe_fun` as `NbeKanUFun.v` relates it, and
+            `coe_is_equiv` at its type, given the bundle's Kan
+            predicate at the tube's decodings;
+          - (n3d8h2c3) `ckan_at_glue_glue` at the abstraction of the
+            code's Glue type, with the bundle's hypotheses moved to
+            the abstraction and the equivalences' relation read off
+            the right side's derivation;
         - (n3d8h2b) against the other right sides: their layers over
           a Glue type off its cofibration (Glue types whose
           cofibrations hold, decodings of codes), read off the
