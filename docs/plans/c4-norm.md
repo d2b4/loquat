@@ -49,21 +49,6 @@ fragment, which has no Kan composition and no Glue types.
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
       the files it imports. Split (decision of 2026-11-05 on the split
       of (n3d8h)), the Kan clauses first:
-      - (n3d8h2) the clause at `com_u`'s codes (`cuhyps_kan`), split
-        (decision of 2026-11-05 on the split of (n3d8h2)); against a
-        Glue type off its cofibration present (NbeKanUGlueOff.v's
-        `ucl_glue`), one part remains:
-        - (n3d8h2b) against the other right sides, Glue types whose
-          cofibrations hold and decodings, the latter reading at each
-          stage codes at their heads (`NbePer.v`'s `cheads`), so Glue
-          types off their cofibrations (decision of 2026-11-05 on the
-          route of (n3d8h2b); `teq_el_l`, `teq_el_r` and `teq_ne` ask
-          `cheads` of their code lines). Remaining:
-          - (n3d8h2b4) the predicate: the right side's head along the
-            line, a decoding by `ckan_at_sym` and `ckan_at_el_any`, at
-            whose code read at each stage `teq_glue_off_chead` and
-            `ckan_at_glue_el` apply against the left side substituted
-            by the stage;
       - (n3d8h3) the clause at each code former (`csem_kan`), from the
         predicate at its decoding's lines;
       - (n3d8h4) deep validity and the motives, after C3's

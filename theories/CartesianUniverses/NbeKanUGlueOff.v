@@ -1,26 +1,28 @@
-(** The Kan clause at a [com_u] code where its cofibration fails,
-    against a Glue type off its cofibration, in C4's completeness model
-    (C4's Norm, part (n3d8h2c3c), docs/plans/c4-norm.md). Off its
-    cofibration a Glue code reads its Glue type (NbeGlueReadings.v's
-    [ccode_cglue_off_eq]) under an environment cofinal with its own, so
-    every closure related to the code's by [clsame] is related to the
-    Glue type's, and [ucl]'s abstraction moves to that type's
-    ([ckan_rel_abs_same]). That abstraction is a Glue type whose [T]
-    and [B] are decodings of slots, each slot computing, at every point
-    of the line, cofinally with its part (NbeAbsSlots.v's
-    [cabs_com_el]); so where the parts are codes related at [TU j],
-    the slots are too ([slot_univ]), and NbeKanGlueEl.v's
-    [ckan_at_glue_el] gives the predicate ([ucl_glue],
-    [ucl_glue_off]). [com_u]'s bundle relates its base at [TU j], and
-    its part where the cofibration holds ([cuhyps_ucl_glue_off]).
+(** The Kan clause at a [com_u] code where its cofibration fails, in
+    C4's completeness model (C4's Norm, parts (n3d8h2c3c) and
+    (n3d8h2b4), docs/plans/c4-norm.md). Off its cofibration a Glue code
+    reads its Glue type (NbeGlueReadings.v's [ccode_cglue_off_eq]) under
+    an environment cofinal with its own, so every closure related to the
+    code's by [clsame] is related to the Glue type's, and [ucl]'s
+    abstraction moves to that type's ([ckan_rel_abs_same]). That
+    abstraction is a Glue type whose [T] and [B] are decodings of slots,
+    each slot computing, at every point of the line, cofinally with its
+    part (NbeAbsSlots.v's [cabs_com_el]); so where the parts are codes
+    related at [TU j], the slots are too ([slot_univ]), and
+    NbeKanGlueAny.v's [ckan_at_glue_any] gives the predicate against
+    every right side ([ucl_glue_off]). [com_u]'s bundle relates its base
+    at [TU j], and its part where the cofibration holds
+    ([cuhyps_ucl_glue_off]), so the Kan clauses of [com_u]'s codes hold
+    at every closure ([cuhyps_kan_all]).
 
     Source: Written here, following NbeNeLayers.v's [nlay_el_abs] for
     the move to the abstraction; C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanGlueEl,
+    Dependencies: CartesianUniverses.NbeKanGlueAny,
     CartesianUniverses.NbeKanSame, CartesianUniverses.NbeKanRel,
     CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeGlueReadings,
+    CartesianUniverses.NbeKanUEquiv, CartesianUniverses.NbeKanUReduce,
     CartesianUniverses.NbeKanUCong, CartesianUniverses.NbeKanCoeEquivPair,
     CartesianUniverses.NbeKanCof, CartesianUniverses.NbeComEl,
     CartesianUniverses.NbeKanU, CartesianUniverses.NbeCofReadings,
@@ -31,19 +33,10 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Export NbeKanGlueEl.
+From Loquat.CartesianUniverses Require Export NbeKanGlueAny.
 From Loquat.CartesianUniverses Require Import NbeKanSame NbeKanRel NbeAbsSlots NbeGlueReadings NbeKanUCong
-  NbeKanCoeEquivPair NbeKanCof NbeComEl NbeKanU NbeCofReadings NbeKanLeftSubst ComU.
+  NbeKanUReduce NbeKanUEquiv NbeKanCoeEquivPair NbeKanCof NbeComEl NbeKanU NbeCofReadings NbeKanLeftSubst ComU.
 Import ListNotations.
-
-(** [ucl_glue j c]: [ucl]'s predicate at [c] against the Glue types
-    off their cofibrations at the line's identity stage. *)
-Definition ucl_glue (j : nat) (c : comp) : Prop :=
-  forall A1 delta1, ccode c dvar A1 delta1 ->
-  forall A2 rho2 delta2, clsame A1 (ccode_env c dvar) delta1 A2 rho2 delta2 ->
-  forall u v a' T' f' B' rho', creg u -> creg v -> cereg rho' -> decide [] (csubst (dup dvar) a') = false ->
-  ckan_rel (teq j) (ty_abs [] 2 (ty_dsubst delta2 A2)) (TGlue a' T' f' B')
-    (abs_env u v (ty_parts [] (ty_dsubst delta2 A2)) rho2) rho' dvar.
 
 (** * A Glue code off its cofibration *)
 
@@ -96,10 +89,10 @@ Proof.
 Qed.
 
 (** The Kan predicate at the abstraction of every closure related to
-    the code's, against a Glue type off its cofibration. *)
-Theorem ucl_glue_off : ucl_glue j X.
+    the code's, against every right side. *)
+Theorem ucl_glue_off : ucl (teq j) X.
 Proof.
-  intros A1 d1 Hc A2 r2 d2 Hs u v a' T' f' B' r' Ru Rv G' Ea'.
+  intros A1 d1 Hc A2 r2 d2 Hs u v A' r' Ru Rv G'.
   pose proof (clsame_trans _ _ _ _ _ _ _ _ _ (clsame_glue_off _ _ Hc) Hs) as Hs2.
   apply (proj1 (ckan_rel_abs_same _ _ _ _ _ _ _ Hs2 u v _ _ Ru Rv G')).
   assert (GX : cereg (abs_env u v (ty_parts [] (ty_dsubst delta A)) rho)) by exact (cereg_abs_env _ _ _ _ Ru Rv G).
@@ -109,7 +102,7 @@ Proof.
   unfold A in *; cbn [ty_dsubst ty_abs ty_parts length Nat.add] in *.
   assert (S0 : seq (dcomp (dup dvar) delta) delta)
     by (intros n; unfold dcomp; destruct (delta n); try destruct n0; reflexivity).
-  apply (ckan_at_glue_el j j _ _ _ _ _ _ _ _ E r' dvar GX G').
+  apply (ckan_at_glue_any j j _ _ _ _ E r' dvar GX G').
   - intros sigma x; destruct (HX sigma x) as (_ & _ & HBc & _).
     exact (slot_univ w 4 E sigma x HBc GX (HB _)).
   - intros sigma x Hd; destruct (HX sigma x) as (_ & HT & _).
@@ -117,7 +110,6 @@ Proof.
     rewrite (decide_sim cf delta _ (dcomp (dscons x sigma) delta)) in Hd; [exact Hd |].
     exact (dcomp_seq _ _ _ _ (dscons_seq x _ _ (fun n => eq_refl)) (seq_refl delta)).
   - rewrite (decide_sim cf delta _ delta S0); exact Ed.
-  - exact Ea'.
 Qed.
 
 End GlueOff.
@@ -129,7 +121,7 @@ End GlueOff.
     parts where the cofibration holds. *)
 Corollary cuhyps_ucl_glue_off j r r1 r' r1' a a' t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
   cuhyps j r r1 r' r1' a a' t t' b b' rho rho' delta -> decide [] (csubst delta (cor a (ceq r r'))) = false ->
-  ucl_glue j (ceval (com_u r r' a t b) rho delta) /\ ucl_glue j (ceval (com_u r1 r1' a' t' b') rho' delta).
+  ucl (teq j) (ceval (com_u r r' a t b) rho delta) /\ ucl (teq j) (ceval (com_u r1 r1' a' t' b') rho' delta).
 Proof.
   intros G G' H Off.
   pose proof (fun s => cuhyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H) as Hs.
@@ -153,4 +145,11 @@ Proof.
       { apply (proj2 (decide_csubst _ _)), (proj2 (cuhyps_sat _ _ _ _ _ _ _ _ _ _ _ _ _ _ H s)).
         exact (proj1 (decide_csubst _ _) Ds'). }
       eexists; exact (cper_univ_move _ _ _ rho' delta _ _ (cper_sym _ _ _ _ _ (cereg_shift s _ G) (HP s Ds))).
+Qed.
+
+(** So the Kan clauses of [com_u]'s codes hold at every closure. *)
+Theorem cuhyps_kan_all j rho rho' delta : cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
+Proof.
+  apply cuhyps_kan_of_off; intros E E' D GE GE' r r1 r' r1' a a' t t' b b' H Off.
+  exact (cuhyps_ucl_glue_off _ _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE' H Off).
 Qed.
