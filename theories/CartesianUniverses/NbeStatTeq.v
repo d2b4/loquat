@@ -48,8 +48,8 @@ Proof.
         _ _ _ _ HR
     | a T f B rho delta A' rho' delta' R Ha DT IT
     | A rho delta a' T' f' B' rho' delta' R _ _ DT IT
-    | t rho delta A' rho' delta' Rn R Hc DA IA Dn _
-    | A rho delta t' rho' delta' Rn R _ Hc DA IA _ _
+    | t rho delta A' rho' delta' Rn R Hc DA IA Dn _ Dne _
+    | A rho delta t' rho' delta' Rn R _ Hc DA IA _ _ _ _
     | t rho delta t' rho' delta' Rs R Rq Rq' Hn0 Hn DS IS HR Hq1 Dq1 _ Hq2 Dq2 _];
     intros Gr Gr'.
   - exact (cstat_bool l U U_creg _ _ _ Hb).
@@ -81,7 +81,7 @@ Proof.
   - exact (IT Gr Gr').
   - destruct (Hc dvar) as (A1 & delta1 & Hc0).
     exact (cstat_el_l l U U_creg U_per U_ext U_shift _ _ _ _ _ _ _ _ _ Gr Gr'
-             (teq_el_l l U _ _ _ _ _ _ Rn R Hc DA Dn) Hc0
+             (teq_el_l l U _ _ _ _ _ _ Rn R Hc DA Dn Dne) Hc0
              (IA _ _ Hc0 (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr')).
   - destruct (Hc dvar) as (A1 & delta1 & Hc0).
     exact (IA _ _ Hc0 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))).

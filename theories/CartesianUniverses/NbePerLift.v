@@ -107,8 +107,11 @@ Proof.
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ (H3 _ _ _ _ _ K1 K2 ltac:(reg) ltac:(reg) b b));
         [reg | reg | reg | reg | apply cenv_cof_liftb, Gr | apply seq_sym, S2
         | apply cenv_cof_shift, cenv_cof_liftb, Gr | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + intros sigma ? ? x _ Hx; exfalso; refine (ccode_all_ne _ _ _ _ _ Hx); [exact (cmono_eval _ _ _ (cereg_mono _ Gr)) |].
+      intros sigma'; destruct (H sigma') as (A3 & d3 & K).
+      destruct (ccode_liftb_r b t rho delta Gr _ _ _ K) as (d' & K' & _); exists (liftb b A3), d'; exact K'.
   - (* a code on the right *)
-    rewrite liftb_el; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [apply lhead_liftb; assumption | | |].
+    rewrite liftb_el; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [apply lhead_liftb; assumption | | | |].
     + intros sigma; destruct (H0 sigma) as (A1 & d1 & K).
       destruct (ccode_liftb_r b' t' rho' delta' Gr' _ _ _ K) as (d' & K' & _); exists (liftb b' A1), d'; exact K'.
     + intros B1 e1 K; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & -> & K1 & S1).
@@ -120,6 +123,9 @@ Proof.
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ (H4 _ _ _ _ _ K1 K2 ltac:(reg) ltac:(reg) b' b'));
         [reg | reg | reg | reg | apply cenv_cof_liftb, Gr' | apply seq_sym, S2
         | apply cenv_cof_shift, cenv_cof_liftb, Gr' | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + intros sigma ? ? x _ Hx; exfalso; refine (ccode_all_ne _ _ _ _ _ Hx); [exact (cmono_eval _ _ _ (cereg_mono _ Gr')) |].
+      intros sigma'; destruct (H0 sigma') as (A3 & d3 & K).
+      destruct (ccode_liftb_r b' t' rho' delta' Gr' _ _ _ K) as (d' & K' & _); exists (liftb b' A3), d'; exact K'.
   - (* neutral codes *)
     rewrite !liftb_el; apply (teq_ne _ _ _ _ _ _ _ _ Rs R Rq Rq').
     + destruct H as (e & e' & K & K' & E); exists (tlift b e), (tlift b' e').

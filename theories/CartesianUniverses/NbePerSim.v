@@ -326,12 +326,15 @@ Proof.
                       (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) b); [reg | reg | |].
       * apply dclo_code; [reg | reg | exact Ex | exact Hc3 | exact Hc5].
       * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc4].
+    + intros sigma A2 d2 x0 _ Hx; destruct (H sigma) as (A3 & d3 & Hc3).
+      destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Hx Hc4).
   - pose proof (H0 dvar) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros b X rX dX X' rX' dX' G G' HX HX'.
     destruct X' as [| | | | | | | x']; hd HX'; try contradiction.
     pose proof (dclo_el _ _ _ _ _ _ _ HX') as Ex.
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (proj2 (dlhead _ _ _ _ _ _ _ HX) H) | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (proj2 (dlhead _ _ _ _ _ _ _ HX) H) | | | |].
     + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2); exact (dcode _ _ _ _ _ _ Ex Hc2).
     + intros A2 d2 Hc2; destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A3 & d3 & Hc3).
       apply (proj1 (H2 _ _ Hc3 Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))) b); [reg | reg | exact HX |].
@@ -342,6 +345,9 @@ Proof.
                       (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) b); [reg | reg | |].
       * apply dclo_code; [reg | reg | exact Ex | exact Hc3 | exact Hc5].
       * apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc4].
+    + intros sigma A2 d2 x0 _ Hx; destruct (H0 sigma) as (A3 & d3 & Hc3).
+      destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G')) Hx Hc4).
   - (* neutral codes *)
     split.
     + intros b X rX dX X' rX' dX' G G' HX HX'.

@@ -307,11 +307,17 @@ Proof.
         [reg | reg | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S5
         | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma A2 d2 e Hc2 He.
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4).
+      apply (H5 _ _ _ _ Hc4 (ccne_ext _ _ _ _ Ft He) ltac:(reg) ltac:(reg));
+        [reg | reg | apply ceenv_shift, E1 | apply dcomp_seq; [apply seq_refl | exact S1]
+        | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
   - pose proof (H0 dvar) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 delta1 rho1' delta1' G1 G1' E1 S1 E1' S1'.
     pose proof (comp_eq_eval t' _ _ _ _ (ceenv_sym _ _ E1') (seq_sym _ _ S1')) as Ft.
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_ext _ _ _ _ _ E1 S1 H) | | | |].
     + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2).
       destruct (ccode_ext _ _ _ _ _ (comp_eq_eval t' _ _ _ _ E1' S1') Hc2) as (d3 & Hc3 & _).
       exists A2, d3; exact Hc3.
@@ -324,6 +330,12 @@ Proof.
       apply (H4 _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr'))
                (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr'))));
         [reg | reg | apply ceenv_code, comp_eq_eval; assumption | apply seq_sym, S5
+        | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma A2 d2 e Hc2 He.
+      destruct (ccode_ext _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4).
+      apply (H6 _ _ _ _ Hc4 (ccne_ext _ _ _ _ Ft He) ltac:(reg) ltac:(reg));
+        [reg | reg | apply ceenv_shift, E1' | apply dcomp_seq; [apply seq_refl | exact S1']
         | apply ceenv_shift, ceenv_code, comp_eq_eval; assumption
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
   - (* neutral codes *)

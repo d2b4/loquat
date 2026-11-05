@@ -60,7 +60,7 @@ Proof.
   all: try solve [apply teq_glue_r; [exact I | exact Ha2 | exact H'] |
                   apply teq_glue_r; [assumption | exact Ha2 | exact H']].
   - apply teq_glue_l; [exact H | exact (IHteq_ H0 Hr _ _ _ Ha2)].
-  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2]. intros A1 d1 Hc.
+  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4]. intros A1 d1 Hc.
     apply H1; [exact Hc | exact (H0 _ _ Hc) | apply cenv_mono_code, cmono_eval, Hr | exact Ha2].
   - destruct H as (e & ? & He & _).
     apply teq_glue_r; [exact (lhead_ne _ _ _ e Hr He) | exact Ha2 | exact H'].
@@ -68,9 +68,10 @@ Qed.
 
 (** A left closure related to every decoding of the codes that [t']
     reads at the identity stage is related to [TEl t'], when [t']
-    reads at every stage a code equal to the shift of those. The first
-    hypothesis gives the induction its shape; any derivation from the
-    left closure does. *)
+    reads at every stage a code equal to the shift of those, and at
+    each stage where it reads a neutral code is related there to their
+    shifts. The first hypothesis gives the induction its shape; any
+    derivation from the left closure does. *)
 Lemma teq_el_r_any A rho delta Y rho1 delta1 R1 :
   teq_ l U A rho delta Y rho1 delta1 R1 -> cenv_mono rho ->
   forall t' rho' delta' Rn R,
@@ -81,19 +82,22 @@ Lemma teq_el_r_any A rho delta Y rho1 delta1 R1 :
      ccode (ceval t' rho' delta') sigma A2 delta2 ->
      teq_ l U A2 (ccode_env (ceval t' rho' delta') sigma) delta2
        A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1) (Rn sigma)) ->
+  (forall sigma A1 delta1 e, ccode (ceval t' rho' delta') dvar A1 delta1 -> ccne (ceval t' rho' delta') sigma e ->
+     teq_ l U (TEl t') (cenv_shift sigma rho') (dcomp sigma delta')
+       A1 (cenv_shift sigma (ccode_env (ceval t' rho' delta') dvar)) (dcomp sigma delta1) (Rn sigma)) ->
   teq_ l U A rho delta (TEl t') rho' delta' R.
 Proof.
-  induction 1; intros Hr t2 r2 d2 Rn2 R2 Hex Hall Hnat.
-  all: try solve [apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [exact I | exact Hex | exact Hall | exact Hnat] |
-                  apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [assumption | exact Hex | exact Hall | exact Hnat]].
+  induction 1; intros Hr t2 r2 d2 Rn2 R2 Hex Hall Hnat Hne.
+  all: try solve [apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [exact I | exact Hex | exact Hall | exact Hnat | exact Hne] |
+                  apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [assumption | exact Hex | exact Hall | exact Hnat | exact Hne]].
   - apply teq_glue_l; [exact H |].
-    apply (IHteq_ Hr _ _ _ Rn2); [exact Hex | | exact Hnat].
+    apply (IHteq_ Hr _ _ _ Rn2); [exact Hex | | exact Hnat | exact Hne].
     intros A1 d1 Hc; exact (teq_glue_l_inv _ _ _ _ _ _ _ _ _ _ H (Hall _ _ Hc)).
-  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2]. intros B1 e1 Hc.
-    apply (H1 _ _ Hc (cenv_mono_code _ _ (cmono_eval _ _ _ Hr)) _ _ _ Rn2); [exact Hex | | exact Hnat].
+  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4]. intros B1 e1 Hc.
+    apply (H1 _ _ Hc (cenv_mono_code _ _ (cmono_eval _ _ _ Hr)) _ _ _ Rn2); [exact Hex | | exact Hnat | exact Hne].
     intros A1 d1 Hc'; exact (teq_el_l_inv _ _ _ _ _ _ _ _ _ Hr Hc (Hall _ _ Hc')).
   - destruct H as (e & ? & He & _).
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [exact (lhead_ne _ _ _ e Hr He) | exact Hex | exact Hall | exact Hnat].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn2); [exact (lhead_ne _ _ _ e Hr He) | exact Hex | exact Hall | exact Hnat | exact Hne].
 Qed.
 
 End Unfold.

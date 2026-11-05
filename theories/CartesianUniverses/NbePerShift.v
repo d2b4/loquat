@@ -341,6 +341,9 @@ Proof.
       intros sigma B1 e1 B2 e2 s Hb1 Hb2.
       destruct (H3 _ _ _ _ _ Hb1 Hb2 (H2 _ _ _ _ _ Hb1 Hb2) ltac:(reg) ltac:(reg) s) as (Rx & DX & _).
       exists Rx; exact DX.
+    + intros sigma B1 e1 x _ Hx; destruct (H (dcomp sigma tau)) as (B & e & Hb).
+      destruct (ccode_shift_r _ _ _ _ _ _ _ Gr Hb) as (e' & Hb' & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ (cereg_shift _ _ Gr))) Hx Hb').
   - pose proof (creg_eval t' rho' delta' Gr') as Ct.
     destruct (H0 dvar) as (A1 & d1 & Hc1).
     destruct (H0 (dcomp dvar tau)) as (A2 & d2 & Hc2).
@@ -366,6 +369,9 @@ Proof.
       intros sigma B1 e1 B2 e2 s Hb1 Hb2.
       destruct (H4 _ _ _ _ _ Hb1 Hb2 (H3 _ _ _ _ _ Hb1 Hb2) ltac:(reg) ltac:(reg) s) as (Rx & DX & _).
       exists Rx; exact DX.
+    + intros sigma B1 e1 x _ Hx; destruct (H0 (dcomp sigma tau)) as (B & e & Hb).
+      destruct (ccode_shift_r _ _ _ _ _ _ _ Gr' Hb) as (e' & Hb' & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ (cereg_shift _ _ Gr'))) Hx Hb').
   - (* neutral codes *)
     pose proof (creg_eval t rho delta Gr) as Ct; pose proof (creg_eval t' rho' delta' Gr') as Ct'.
     pose proof (creg_eval t _ _ (cereg_shift tau _ Gr) : creg (ceval t (cenv_shift tau rho) (dcomp tau delta))) as Cs.
@@ -414,7 +420,8 @@ Proof.
       destruct (el_of_ne _ _ _ _ Cs' Hd' P1' N1') as (X' & NX').
       pose proof (H1 _ _ _ _ _ Hc2 Hc2') as K.
       exists (Rs (dcomp dvar tau)); split.
-      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact X | | exact NX].
+      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact X | | exact NX |];
+          [| intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ Cs) X Hx)].
         intros B b Hb; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs) Hd Hb) as [<- Sb].
         assert (K2 : teq_ l U A2 (ccode_env (ceval t (cenv_shift tau rho) (dcomp tau delta)) dvar) b
                        A2' (ccode_env (ceval t' (cenv_shift tau rho') (dcomp tau delta')) dvar) e2'
@@ -422,7 +429,8 @@ Proof.
           by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K); [reg | reg | reg | reg | apply ceenv_code_shift, Gr
                 | eapply seq_trans; [exact S2 | exact Sb] | apply ceenv_code_shift, Gr' | exact S2']).
         apply (teq_el_r_any l U _ _ _ _ _ _ _ K2 (cereg_mono _ (cereg_code _ _ Cs)) _ _ _
-                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ X'); [| exact NX'].
+                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ X'); [| exact NX' |];
+          [| intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ Cs') X' Hx)].
         intros B' b' Hb'; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs') Hd' Hb') as [<- Sb'].
         apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K2);
           [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl | exact Sb'].

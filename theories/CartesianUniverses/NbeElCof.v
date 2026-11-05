@@ -68,8 +68,11 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Et Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma A2 d2 x _ Hx; destruct (H sigma) as (A3 & d3 & Hc3).
+      destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ GE)) Hx Hc4).
   - (* a code on the right, against a neutral code *)
-    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3].
+    subst A; apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [| exact H0 | | exact H3 | exact H5].
     + intros A1 d1 Hc; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _); exact (H _ _ Hc2).
     + intros A1 d1 Hc.
       exact (H2 _ _ Hc t0 eq_refl Gr (cereg_code _ _ (creg_eval _ _ _ Gr')) s E dE GE (conj Ft Et)).

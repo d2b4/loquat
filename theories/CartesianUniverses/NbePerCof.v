@@ -250,11 +250,14 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Lt Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Lt Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma A2 d2 x _ Hx; destruct (H sigma) as (A3 & d3 & Hc3).
+      destruct (ccode_cle _ _ _ _ _ Lt Hc3) as (d4 & Hc4 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G1)) Hx Hc4).
   - pose proof (H0 dvar) as (A1 & d1 & Hc).
     split; [| exact (proj2 (H2 _ _ Hc Gr (cereg_code _ _ (creg_eval _ _ _ Gr'))))].
     intros rho1 rho1' G1 G1' E1 E1'.
     pose proof (ccof_eval t' _ _ delta' Gr' G1' E1') as CE; destruct CE as [Lt Ft].
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cof _ _ _ _ (cereg_mono _ Gr) (proj2 E1) H) | | |].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cof _ _ _ _ (cereg_mono _ Gr) (proj2 E1) H) | | | |].
     + intros sigma; destruct (H0 sigma) as (A2 & d2 & Hc2).
       destruct (ccode_cle _ _ _ _ _ Lt Hc2) as (d3 & Hc3 & _); exists A2, d3; exact Hc3.
     + intros A2 d2 Hc2; destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d3 & Hc3 & S3).
@@ -271,6 +274,9 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Lt Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Lt Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
+    + intros sigma A2 d2 x _ Hx; destruct (H0 sigma) as (A3 & d3 & Hc3).
+      destruct (ccode_cle _ _ _ _ _ Lt Hc3) as (d4 & Hc4 & _).
+      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G1')) Hx Hc4).
   - (* neutral codes *)
     split.
     + intros rho1 rho1' G1 G1' E1 E1'.

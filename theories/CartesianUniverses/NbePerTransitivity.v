@@ -187,7 +187,7 @@ Proof.
   - (* unfoldings *)
     apply teq_glue_l; [exact H | exact (IHD D Hr Hr' _ _ _ _ K Hr2)].
   - exact (IHD D Hr Hr' _ _ _ _ (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ H0 K) Hr2).
-  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2]. intros A1 d1 Hc.
+  - apply (teq_el_l _ _ _ _ _ _ _ _ Rn); [exact H | | exact H2 | exact H4]. intros A1 d1 Hc.
     exact (H1 A1 d1 Hc (H0 _ _ Hc) ltac:(mono) Hr' _ _ _ _ K Hr2).
   - destruct (H0 dvar) as (A1 & d1 & Hc).
     exact (H2 A1 d1 Hc (H1 _ _ Hc) Hr ltac:(mono) _ _ _ _ (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ Hr' Hc K) Hr2).

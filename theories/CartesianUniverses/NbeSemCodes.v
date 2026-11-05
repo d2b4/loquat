@@ -40,6 +40,9 @@ Proof.
   unfold ceval; rewrite H; reflexivity.
 Qed.
 
+Lemma ccon_ne t A rho delta sigma e : ccon t A -> ~ ccne (ceval t rho delta) sigma e.
+Proof. intros H (m & E); destruct m; [discriminate |]; unfold ceval in E; rewrite H in E; discriminate. Qed.
+
 (** The laws of such a code, given the equality of [A] with itself at
     the level [j] at the relation [R], at any environments. *)
 Section Con.
@@ -77,10 +80,11 @@ Section Con.
   Lemma teq_el_ccon t rho delta rho' delta' : ccon t A ->
     teq j (TEl t) rho delta A rho' delta' R.
   Proof.
-    intros H; apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => R)); [intros sigma; exact (ccon_read _ _ _ _ _ H) | |].
+    intros H; apply (teq_el_l _ _ _ _ _ _ _ _ (fun _ => R)); [intros sigma; exact (ccon_read _ _ _ _ _ H) | | |].
     - intros A1 d1 K; rewrite (ccon_ccode _ _ _ _ _ _ _ H K); apply HA.
     - intros sigma A1 d1 A2 d2 K1 K2.
       rewrite (ccon_ccode _ _ _ _ _ _ _ H K1), (ccon_ccode _ _ _ _ _ _ _ H K2); apply HA.
+    - intros sigma A1 d1 e _ He; destruct (ccon_ne _ _ _ _ _ _ H He).
   Qed.
 
   Lemma urel_ccon u t rho delta t' rho' delta' : cereg rho -> cereg rho' ->

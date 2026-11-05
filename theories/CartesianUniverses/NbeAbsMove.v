@@ -205,7 +205,7 @@ Proof.
     apply (teq_el_cof l (uels l) Ucr Uex Ucf t rho delta _ _ _ R); [| exact Gr | exact Gr' | exact GE | exact HX].
     apply (teq_el_l _ _ _ _ _ _ _ _ Rn); assumption.
   - (* a code on the right *)
-    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cabs _ _ _ _ _ HX H) | exact H0 | | exact H3].
+    apply (teq_el_r _ _ _ _ _ _ _ _ Rn); [exact (lhead_cabs _ _ _ _ _ HX H) | exact H0 | | exact H3 | exact H5].
     intros A1 d1 Hc; apply H2; [exact Hc | exact Gr | reg | exact GE | exact HX].
   - (* neutral codes *)
     destruct X as [| | | | | | | x]; cbn [cabs] in HX; try contradiction.
