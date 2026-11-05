@@ -192,10 +192,10 @@ End Reach.
 (** On its cofibration under [a :: φ], a Glue line's [T] is valid with
     the decoding that is the head of the right side under [φ]. *)
 Lemma ckv_glue_el phi Gamma a T f B A' t' :
-  ckv phi Gamma (TGlue a T f B) A' -> ty_head_at phi A' = TEl t' ->
+  ckv phi Gamma (TGlue a T f B) A' -> ty_head_at phi A' = TEl t' -> cuniv_tm phi Gamma t' ->
   ckv (a :: phi) Gamma T T -> ckv (a :: phi) Gamma T (TEl t').
 Proof.
-  intros (HS & _) Hh KT; apply (ckv_el_r _ _ _ _ t' KT); [| reflexivity].
+  intros (HS & _) Hh Ht KT; apply (ckv_el_r _ _ _ _ t' KT); [| reflexivity | exact (cuniv_tm_le _ _ _ _ (cof_le_tl phi a) Ht)].
   pose proof (cof_le_tl phi a) as L.
   apply (csv_trans _ _ _ (TGlue a T f B)).
   - apply csv_sym, csv_glue_face; [| apply entails_head].
@@ -231,8 +231,8 @@ Proof.
   - intros Ha; apply IT0; destruct HK as (_ & K); cbn [ckv] in K; rewrite Ha in K; exact K.
   - intros a' T' f' B' Ha Hh; destruct HK as (_ & K); cbn [ckv] in K; rewrite Ha, Hh in K.
     exact (IT0 _ _ _ (proj1 (proj2 (proj2 K)))).
-  - intros t' Ha Hh; apply IT0, (ckv_glue_el _ _ _ _ _ _ _ _ HK Hh).
-    destruct HK as (_ & K); cbn [ckv] in K; rewrite Ha, Hh in K; exact (proj1 K).
+  - intros t' Ha Hh; pose proof HK as (_ & K); cbn [ckv] in K; rewrite Ha, Hh in K.
+    apply IT0, (ckv_glue_el _ _ _ _ _ _ _ _ HK Hh (proj2 (proj2 (proj2 K))) (proj1 K)).
   - intros a' T' f' B' Ha Hh delta tau rho tau' rho' G G' Hs Ht _ _.
     destruct (HL _ _ _ _ Ha Hh) as (LT & LB); pose proof (proj1 (ckv_eq _ _ _ _ HK)) as HC.
     destruct HK as (_ & K); cbn [ckv] in K; rewrite Ha, Hh in K; destruct K as (E1 & E2 & HT & HB & Hf).

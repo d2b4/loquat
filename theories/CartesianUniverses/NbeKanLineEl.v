@@ -14,6 +14,10 @@
     its term of a universe at every substitution of dimensions
     ([ckv], NbeKanValid.v; part (n3d8g7c5b3b2)), so a decoding valid
     with a type is Kan along every valid line ([ckan_line_ckv_el]).
+    By the symmetry of the predicate, every line is Kan against a
+    decoding of a term of a universe ([ckan_line_el_r]), and so against
+    a right side whose head is one, which [ckv] asks of a decoding on
+    the right (part (n3d8g7c5b3c1); [ckan_line_head_el]).
 
     Source: Written here, for C4's relations; C3 (CartesianCircle) has
     no universes. The generic point is moved to the clause's stage as
@@ -23,14 +27,15 @@
     Dependencies: CartesianUniverses.NbeKanCode,
     CartesianUniverses.NbePerLower, CartesianUniverses.NbeSemEl,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbeGlueCodes,
-    CartesianUniverses.NbeKanValid, CartesianInterval.Stages, Stdlib.
+    CartesianUniverses.NbeKanValid, CartesianUniverses.NbeKanSelf,
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanCode NbePerLower.
-From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes NbeKanValid.
+From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes NbeKanValid NbeKanSelf.
 Import ListNotations.
 
 (** * Lowering the level of the predicate *)
@@ -96,6 +101,32 @@ Corollary ckan_line_ckv_el phi Gamma l t A' : (forall j, ukan_stages (teq j)) ->
   ckv phi Gamma (TEl t) A' -> ckan_line phi Gamma l (TEl t) A'.
 Proof.
   intros S (_ & j & Ht); apply (ckan_line_el _ _ _ j); [apply S |].
+  pose proof (Ht dvar) as H; rewrite map_csubst_id, ContextLaws.dctx_id, SyntaxLaws.tm_dsubst_id in H.
+  exact H.
+Qed.
+
+(** * A decoding on the right *)
+
+(** Every line is Kan against a decoding of a term of type [TU j], by
+    the symmetry of the predicate ([ckan_at_sym], NbeKanSelf.v). *)
+Theorem ckan_line_el_r phi Gamma l j A t' : ukan_stages (teq j) -> csem_has_ty phi Gamma t' (TU j) ->
+  ckan_line phi Gamma l A (TEl t').
+Proof.
+  intros S Ht delta tau rho tau' rho' G G' Hp Hs.
+  pose proof (proj1 (proj1 Ht)) as HG.
+  apply (ckan_at_sym _ _ _ _ _ _ G' G), (ckan_line_el _ _ _ _ _ _ S Ht _ _ _ _ _ G' G Hp).
+  intros sigma x; apply (csub_per_sym _ _ (csem_ctx_csctx _ _ _ HG (Hp sigma x)));
+    [apply cereg_shift, G | apply cereg_shift, G' | apply Hs].
+Qed.
+
+(** A line is Kan against a right side whose head under the hypotheses
+    is a decoding of a term of a universe at every substitution of
+    dimensions, where the clause glues along the stages at every
+    level. *)
+Corollary ckan_line_head_el phi Gamma l A A' t' : (forall j, ukan_stages (teq j)) ->
+  ty_head_at phi A' = TEl t' -> cuniv_tm phi Gamma t' -> ckan_line phi Gamma l A A'.
+Proof.
+  intros S Eh (j & Ht); apply ckan_line_head_r; rewrite Eh; apply (ckan_line_el_r _ _ _ j); [apply S |].
   pose proof (Ht dvar) as H; rewrite map_csubst_id, ContextLaws.dctx_id, SyntaxLaws.tm_dsubst_id in H.
   exact H.
 Qed.

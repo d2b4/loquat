@@ -19,6 +19,31 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how the induction on the line of C4's Norm part
+  (n3d8g7c5b3c) ([c4-norm.md](../plans/c4-norm.md)) meets a right
+  side whose head is a decoding. Read in the statements as they stand:
+  `ckv`'s clauses against a decoding ask only the left side's
+  components valid with themselves, while the Kan predicate against
+  a decoding needs either the codes it reads (`ckan_at_el_r`'s
+  hypotheses, about the codes' decodings, which no induction on the
+  syntax gives) or its term related at a universe, which the
+  symmetry of the predicate turns into `ckan_line_el`'s case; and
+  `ckan_line_glue` already takes the case off its cofibration as a
+  hypothesis. Options: (a) the clauses against a decoding also ask
+  its term of a universe at every substitution of dimensions, as the
+  clause at a decoding on the left does since (n3d8g7c5b3b2), and the
+  case follows by symmetry; (b) the induction takes the predicate
+  against decodings as a hypothesis, for the fundamental lemma to
+  give. Chosen (a): the fundamental lemma gives the term's typing by
+  the type's well-formedness on either side alike, and (a) keeps the
+  induction's hypotheses to the clause's. Split into (b3c1) the
+  clauses and the case, and (b3c2) the induction. Reversing costs the
+  clauses' conjuncts in `NbeKanValid.v` and its two substitution
+  files; it stops being cheap once the fundamental lemma builds
+  `ckv`. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of the decodings' case of C4's Norm part
   (n3d8g7c5b3b) ([c4-norm.md](../plans/c4-norm.md)). Read in the
   statements as they stand: the case needs only the code's typing at

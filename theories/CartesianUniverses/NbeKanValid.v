@@ -14,7 +14,10 @@
     substitution of dimensions (part (n3d8g7c5b3b2), so that the Kan
     predicate at it comes from the relation at the universe,
     NbeKanLineEl.v), and a type with a decoding as its right
-    head when its own components are valid with themselves: the Kan
+    head when its own components are valid with themselves and the
+    decoding's term is of a universe at every substitution of
+    dimensions ([cuniv_tm]; part (n3d8g7c5b3c1), so that the Kan
+    predicate against it comes from the predicate's symmetry): the Kan
     predicate at a decoding comes from the codes it reads, not from
     syntactic components (decision of 2026-11-01 on the clauses of
     [ckv] at [TEl]). This file states [ckv] and the laws that keep [φ]
@@ -48,25 +51,29 @@ Import ListNotations.
 
 (** * The validity of a pair *)
 
+(** [cuniv_tm φ Γ t]: [t] is of a universe, at one level, at every
+    substitution of dimensions. *)
+Definition cuniv_tm (phi : list cof) (Gamma : list ty) (t : tm) : Prop :=
+  exists j, forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta t) (TU j).
+
 (** [ckv φ Γ A A']: [A] and [A'] are equal types in [Γ] under [φ] at
     every substitution of dimensions, and so are their components, the
-    right side read by its head under [φ]; a decoding's term is of a
-    universe; against a decoding, the components of the left side are
-    valid with themselves. *)
+    right side read by its head under [φ]; a decoding's term, on either
+    side, is of a universe; against a decoding, the components of the
+    left side are valid with themselves. *)
 Fixpoint ckv (phi : list cof) (Gamma : list ty) (A A' : ty) {struct A} : Prop :=
   csv phi Gamma A A' /\
   match A, ty_head_at phi A' with
-  | TEl t, _ => exists j, forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma)
-      (tm_dsubst zeta t) (TU j)
+  | TEl t, _ => cuniv_tm phi Gamma t
   | TBool, TBool => True
   | TS1, TS1 => True
   | TU _, TU _ => True
   | TPi A B, TPi A' B' => ckv phi Gamma A A' /\ ckv phi (A :: Gamma) B B'
-  | TPi A B, TEl _ => ckv phi Gamma A A /\ ckv phi (A :: Gamma) B B
+  | TPi A B, TEl t' => ckv phi Gamma A A /\ ckv phi (A :: Gamma) B B /\ cuniv_tm phi Gamma t'
   | TSigma A B, TSigma A' B' => ckv phi Gamma A A' /\ ckv phi (A :: Gamma) B B'
-  | TSigma A B, TEl _ => ckv phi Gamma A A /\ ckv phi (A :: Gamma) B B
+  | TSigma A B, TEl t' => ckv phi Gamma A A /\ ckv phi (A :: Gamma) B B /\ cuniv_tm phi Gamma t'
   | TPath A _ _, TPath A' _ _ => ckv (cshift_ctx phi) (dshift_ctx Gamma) A A'
-  | TPath A _ _, TEl _ => ckv (cshift_ctx phi) (dshift_ctx Gamma) A A
+  | TPath A _ _, TEl t' => ckv (cshift_ctx phi) (dshift_ctx Gamma) A A /\ cuniv_tm phi Gamma t'
   | TGlue a T f B, H =>
       if decide phi a then ckv phi Gamma T A' else
       match H with
@@ -75,26 +82,28 @@ Fixpoint ckv (phi : list cof) (Gamma : list ty) (A A' : ty) {struct A} : Prop :=
           ckv phi Gamma B B' /\
           (forall zeta, csem_tm_eq (map (csubst zeta) (a :: phi)) (dctx zeta Gamma)
              (tm_dsubst zeta f) (tm_dsubst zeta f') (ty_dsubst zeta (equiv T B)))
-      | TEl _ =>
+      | TEl t' =>
           ckv (a :: phi) Gamma T T /\ ckv phi Gamma B B /\
           (forall zeta, csem_tm_eq (map (csubst zeta) (a :: phi)) (dctx zeta Gamma)
-             (tm_dsubst zeta f) (tm_dsubst zeta f) (ty_dsubst zeta (equiv T B)))
+             (tm_dsubst zeta f) (tm_dsubst zeta f) (ty_dsubst zeta (equiv T B))) /\
+          cuniv_tm phi Gamma t'
       | _ => False
       end
-  | _, TEl _ => True
+  | _, TEl t' => cuniv_tm phi Gamma t'
   | _, _ => False
   end.
 
 (** A decoding of a term of a universe at every substitution of
     dimensions is valid with a type it equals; [bool] with a decoding
-    it equals. *)
+    of such a term it equals. *)
 Example ckv_el phi Gamma t j A' : csv phi Gamma (TEl t) A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta t) (TU j)) ->
   ckv phi Gamma (TEl t) A'.
 Proof. intros H Ht; exact (conj H (ex_intro _ j Ht)). Qed.
 
-Example ckv_bool_el phi Gamma t : csv phi Gamma TBool (TEl t) -> ckv phi Gamma TBool (TEl t).
-Proof. intros H; exact (conj H I). Qed.
+Example ckv_bool_el phi Gamma t : csv phi Gamma TBool (TEl t) -> cuniv_tm phi Gamma t ->
+  ckv phi Gamma TBool (TEl t).
+Proof. intros H Ht; exact (conj H Ht). Qed.
 
 (** A valid pair is equal at every substitution of dimensions. *)
 Lemma ckv_csv phi Gamma A A' : ckv phi Gamma A A' -> csv phi Gamma A A'.
@@ -139,8 +148,9 @@ Proof.
     cbn [ckv ty_head_at] in K |- *; [| | | | | exact I | exact I | exact K].
   1: exact I.
   1, 2: destruct (ty_head_at phi A'); try contradiction;
-    destruct K as (KA & KB); split; first [exact (IHA _ _ _ KA) | exact (IHB _ _ _ KB)].
-  1: destruct (ty_head_at phi A'); try contradiction; exact (IHA _ _ _ K).
+    [destruct K as (KA & KB) | destruct K as (KA & KB & _)];
+    split; first [exact (IHA _ _ _ KA) | exact (IHB _ _ _ KB)].
+  1: destruct (ty_head_at phi A'); try contradiction; [exact (IHA _ _ _ K) | exact (IHA _ _ _ (proj1 K))].
   destruct (decide phi a) eqn:Ha.
   - apply (ckv_head_r _ _ _ _ _ (IHT _ _ _ K)); [cbn [ty_head_at]; rewrite Ha; reflexivity |].
     exact (csv_sym _ _ _ _ (csv_glue_face _ _ _ _ _ _ (csv_wf_l _ _ _ _ H) (decide_sound _ _ Ha))).
@@ -149,36 +159,46 @@ Proof.
       split; [apply entails_head |]; split; [apply entails_head |].
       split; [exact (IHT _ _ _ KT) |]; split; [exact (IHB _ _ _ KB) |].
       intros zeta; exact (csem_tm_trans _ _ _ _ _ _ (Hf zeta) (csem_tm_sym _ _ _ _ _ (Hf zeta))).
-    + destruct K as (KT & KB & Hf).
+    + destruct K as (KT & KB & Hf & _).
       split; [apply entails_head |]; split; [apply entails_head |].
       split; [exact KT |]; split; [exact KB | exact Hf].
 Qed.
 
 (** A type valid with itself is valid with a type whose head is a
-    decoding and which it equals. *)
+    decoding of a term of a universe and which it equals. *)
 Lemma ckv_el_r A : forall phi Gamma A' t, ckv phi Gamma A A -> csv phi Gamma A A' ->
-  ty_head_at phi A' = TEl t -> ckv phi Gamma A A'.
+  ty_head_at phi A' = TEl t -> cuniv_tm phi Gamma t -> ckv phi Gamma A A'.
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t0];
-    intros phi Gamma A' t (_ & K) H Eh; (split; [exact H |]); cbn [ckv ty_head_at] in K |- *;
-    try rewrite Eh; try exact I; try exact K.
-  destruct (decide phi a) eqn:Ha; [| destruct K as (_ & _ & KT & KB & Hf); exact (conj KT (conj KB Hf))].
+    intros phi Gamma A' t (_ & K) H Eh Ht; (split; [exact H |]); cbn [ckv ty_head_at] in K |- *;
+    try rewrite Eh; try exact Ht; try exact K; try exact (conj K Ht);
+    try exact (conj (proj1 K) (conj (proj2 K) Ht)).
+  destruct (decide phi a) eqn:Ha;
+    [| destruct K as (_ & _ & KT & KB & Hf); exact (conj KT (conj KB (conj Hf Ht)))].
   pose proof (csv_glue_face _ _ _ _ _ _ (csv_wf_l _ _ _ _ H) (decide_sound _ _ Ha)) as HF.
-  exact (IHT _ _ _ _ (ckv_l _ _ _ _ K) (csv_trans _ _ _ _ _ (csv_sym _ _ _ _ HF) H) Eh).
+  exact (IHT _ _ _ _ (ckv_l _ _ _ _ K) (csv_trans _ _ _ _ _ (csv_sym _ _ _ _ HF) H) Eh Ht).
 Qed.
 
 (** Validity is monotone in the hypotheses. *)
+Lemma cuniv_tm_le psi phi Gamma t : cof_le psi phi -> cuniv_tm phi Gamma t -> cuniv_tm psi Gamma t.
+Proof.
+  intros Hle (j & Ht); exists j; intros zeta.
+  exact (csem_tm_le _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (Ht zeta)).
+Qed.
+
 Lemma ckv_le A : forall psi phi Gamma A', cof_le psi phi -> ckv phi Gamma A A' -> ckv psi Gamma A A'.
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros psi phi Gamma A' Hle (H & K); (split; [exact (csv_le _ _ _ _ _ Hle H) |]);
-    cbn [ckv] in K |- *; [| | | | | | |
-    destruct K as (j & Ht); exists j; intros zeta;
-    exact (csem_tm_le _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (Ht zeta))].
+    cbn [ckv] in K |- *; [| | | | | | | exact (cuniv_tm_le _ _ _ _ Hle K)].
   1-4, 6, 7: rewrite <- (ty_head_at_le _ _ A' Hle);
-    destruct (ty_head_at phi A'); cbn [ty_head_at]; try contradiction; try exact I.
-  1-4: destruct K as (KA & KB); split; [exact (IHA _ _ _ _ Hle KA) | exact (IHB _ _ _ _ Hle KB)].
-  1, 2: exact (IHA _ _ _ _ (cof_le_shift _ _ Hle) K).
+    destruct (ty_head_at phi A'); cbn [ty_head_at]; try contradiction; try exact I;
+    try exact (cuniv_tm_le _ _ _ _ Hle K).
+  1, 3: destruct K as (KA & KB); split; [exact (IHA _ _ _ _ Hle KA) | exact (IHB _ _ _ _ Hle KB)].
+  1, 2: destruct K as (KA & KB & Ht); split; [exact (IHA _ _ _ _ Hle KA) |];
+    split; [exact (IHB _ _ _ _ Hle KB) | exact (cuniv_tm_le _ _ _ _ Hle Ht)].
+  1: exact (IHA _ _ _ _ (cof_le_shift _ _ Hle) K).
+  1: exact (conj (IHA _ _ _ _ (cof_le_shift _ _ Hle) (proj1 K)) (cuniv_tm_le _ _ _ _ Hle (proj2 K))).
   destruct (decide phi a) eqn:Ha.
   { rewrite (decide_complete _ _ (entails_le _ _ _ (decide_sound _ _ Ha) Hle)).
     exact (IHT _ _ _ _ Hle K). }
@@ -197,7 +217,7 @@ Proof.
       split; [exact (entails_le _ _ _ E2 (cof_le_cons _ _ a' Hle)) |].
       split; [exact (IHT _ _ _ _ Hlea KT) |]; split; [exact (IHB _ _ _ _ Hle KB) |].
       intros zeta; exact (csem_tm_le _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hlea) (Hf zeta)).
-  - destruct K as (KT & KB & Hf).
+  - destruct K as (KT & KB & Hf & Ht).
     destruct (decide psi a) eqn:Hpa.
     + pose proof (cof_le_cons_r _ _ _ Hle (decide_sound _ _ Hpa)) as Hle1.
       pose proof (IHT _ _ _ _ Hle1 KT) as KT1.
@@ -206,8 +226,10 @@ Proof.
       apply (ckv_el_r _ _ _ _ t' KT1).
       * exact (csv_trans _ _ _ _ _ (csv_sym _ _ _ _ HF) (csv_le _ _ _ _ _ Hle H)).
       * rewrite <- (ty_head_at_le _ _ A' Hle), Eh; reflexivity.
+      * exact (cuniv_tm_le _ _ _ _ Hle Ht).
     + rewrite <- (ty_head_at_le _ _ A' Hle), Eh; cbn [ty_head_at].
       pose proof (cof_le_cons _ _ a Hle) as Hlea.
       split; [exact (IHT _ _ _ _ Hlea KT) |]; split; [exact (IHB _ _ _ _ Hle KB) |].
+      split; [| exact (cuniv_tm_le _ _ _ _ Hle Ht)].
       intros zeta; exact (csem_tm_le _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hlea) (Hf zeta)).
 Qed.

@@ -10,7 +10,8 @@
     substitution of terms leaves cofibrations alone, so it commutes with
     the right side's head ([ty_head_at]); a decoding stays a decoding,
     so the clauses against a decoding take the substitution in each
-    component valid with itself, and the clauses at two Glue types off
+    component valid with itself and in the decoding's term, of a
+    universe ([cuniv_tm_subst]), and the clauses at two Glue types off
     their cofibration take it under the cofibration, where it is still
     semantic, and the equivalences' equality by the closure of the
     semantic judgments of terms.
@@ -51,19 +52,29 @@ Proof.
   destruct (decide phi a); [exact IHT | reflexivity].
 Qed.
 
+(** A term of a universe at every substitution of dimensions is one
+    after a substitution that is semantic at every one. *)
+Lemma cuniv_tm_subst phi Gamma sigma Delta t : csem_subst_dc phi Gamma sigma Delta ->
+  cuniv_tm phi Delta t -> cuniv_tm phi Gamma (tm_subst sigma t).
+Proof. intros S (j & Ht); exists j; exact (csem_tm_subst_dc _ _ _ _ _ _ (TU j) S Ht). Qed.
+
 Lemma ckv_subst B : forall phi Gamma sigma Delta B', csem_subst_dc phi Gamma sigma Delta ->
   ckv phi Delta B B' -> ckv phi Gamma (ty_subst sigma B) (ty_subst sigma B').
 Proof.
   induction B as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros phi Gamma sigma Delta B' S (H & K); (split; [exact (csem_ty_subst_dc _ _ _ _ _ _ S H) |]);
     cbn [ckv ty_subst] in K |- *; try exact I.
-  8: destruct K as (j & Ht); exists j; exact (csem_tm_subst_dc _ _ _ _ _ _ (TU j) S Ht).
+  8: exact (cuniv_tm_subst _ _ _ _ _ S K).
   all: rewrite ty_head_at_subst.
   1-4, 6, 7: destruct (ty_head_at phi B'); cbn [ty_subst]; try contradiction; try exact I;
-    try (assert (HA := IHA _ _ _ _ _ S (proj1 K)); split; [exact HA |];
-      refine (IHB _ _ _ (A :: Delta) _ _ (proj2 K));
-      exact (csem_subst_dc_up _ _ _ _ _ S (fun zeta => csem_ty_wf_l _ _ _ _ (ckv_csv _ _ _ _ HA zeta))));
-    exact (IHA _ _ _ _ _ (csem_subst_dc_dlift _ _ _ _ S) K).
+    try exact (cuniv_tm_subst _ _ _ _ _ S K).
+  1-4: assert (HA := IHA _ _ _ _ _ S (proj1 K)); split; [exact HA |];
+    assert (SA : csem_subst_dc phi (ty_subst sigma A :: Gamma) (up sigma) (A :: Delta))
+      by exact (csem_subst_dc_up _ _ _ _ _ S (fun zeta => csem_ty_wf_l _ _ _ _ (ckv_csv _ _ _ _ HA zeta))).
+  1, 3: exact (IHB _ _ _ (A :: Delta) _ SA (proj2 K)).
+  1, 2: exact (conj (IHB _ _ _ (A :: Delta) _ SA (proj1 (proj2 K))) (cuniv_tm_subst _ _ _ _ _ S (proj2 (proj2 K)))).
+  1: exact (IHA _ _ _ _ _ (csem_subst_dc_dlift _ _ _ _ S) K).
+  1: exact (conj (IHA _ _ _ _ _ (csem_subst_dc_dlift _ _ _ _ S) (proj1 K)) (cuniv_tm_subst _ _ _ _ _ S (proj2 K))).
   destruct (decide phi a) eqn:Ha.
   { exact (IHT _ _ _ _ _ S K). }
   pose proof (csem_subst_dc_le _ _ _ _ _ (cof_le_tl phi a) S) as Sa.
@@ -72,8 +83,9 @@ Proof.
     split; [exact E1 |]; split; [exact E2 |]; split; [exact (IHT _ _ _ _ _ Sa KT) |].
     split; [exact (IHB _ _ _ _ _ S KB) |].
     rewrite <- ty_subst_equiv; exact (csem_tm_subst_dc _ _ _ _ _ _ _ Sa Hf).
-  - destruct K as (KT & KB & Hf).
+  - destruct K as (KT & KB & Hf & Ht).
     split; [exact (IHT _ _ _ _ _ Sa KT) |]; split; [exact (IHB _ _ _ _ _ S KB) |].
+    split; [| exact (cuniv_tm_subst _ _ _ _ _ S Ht)].
     rewrite <- ty_subst_equiv; exact (csem_tm_subst_dc _ _ _ _ _ _ _ Sa Hf).
 Qed.
 
