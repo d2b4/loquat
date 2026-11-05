@@ -1263,7 +1263,11 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h2a) `ukel` reduced to `ucl` at the identity stage under
           the moved bundle (`cuhyps_move`), and the stages where the
           code's cofibration holds, where it reads its part's code,
-          the tube's at `r'` or the base's, moved by `ucl_rcof`;
+          the tube's at `r'` or the base's, landed: the code is
+          cofinal with its part there, moved by `ucl_cof`
+          (`NbeKanUReduce.v`'s `cuhyps_ucl_on`), so `cuhyps_kan`
+          holds given the clauses at the identity stage where the
+          cofibrations fail (`cuhyps_off`, `cuhyps_kan_off`);
         - (n3d8h2c) where it fails, against a right side that is a
           Glue type off its cofibration: `ckan_at_glue_glue` at the
           abstraction of the code's Glue type, with the bundle's
