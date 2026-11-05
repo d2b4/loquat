@@ -61,7 +61,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NormalForms.v` | written | C3's `NormalForms.v`, with normal codes and the decodings of neutral codes |
 | `CartesianUniverses/Domain.v` | written | C3's `Domain.v`; C4-SNe's `Domain.v` for codes read as their decodings |
 | `CartesianUniverses/Abstraction.v` | written | C4's `vcom_el` (`Evaluation.v`), whose substitution of term variables by paths it replaces; C3 has no universes |
-| `CartesianUniverses/Evaluation.v` | written | C3's `Evaluation.v`; C4-SNe's `Evaluation.v` for codes; the universes' equations of C4's `Typing.v` (`TE_El_*`, `E_lift_*`, `E_com_U`) |
+| `CartesianUniverses/Evaluation.v` | written | C3's `Evaluation.v`; C4-SNe's `Evaluation.v` for codes; the universes' equations of C4's `Typing.v` (`TE_El_*`, `E_lift_*`, `E_com_U`), and `E_cglue_face` for the readback of Glue codes |
 | `CartesianUniverses/EvalExamples.v` | written | C3's examples in its `Evaluation.v`; the universes' equations of C4's `Typing.v` |
 | `CartesianUniverses/FuelOrder.v` | written | C3's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/Fuel.v` | written | C3's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |

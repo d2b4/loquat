@@ -474,11 +474,9 @@ Proof.
                  (eval n a1 rho' delta') Hr (dscons_seq _ _ _ Hd) (Hev a1 xi _ _ _ _ Hr Hd)).
       destruct (readback_code n l A _ _), (readback n A _ _ (eval n a0 _ _)),
         (readback n A _ _ (eval n a1 _ _)); reflexivity.
-    + rewrite (Hrc xi l B rho rho' delta delta' Hr Hd).
-      rewrite (csubst_ext _ _ c Hd); destruct (decide _ _).
-      * rewrite (Hrc xi l T rho rho' delta delta' Hr Hd).
-        destruct (readback_code n l B _ _), (readback_code n l T _ _); reflexivity.
-      * destruct (readback_code n l B _ _); reflexivity.
+    + rewrite (csubst_ext _ _ c Hd); destruct (decide _ _); [apply Hrc; assumption |].
+      rewrite (Hrc xi l B rho rho' delta delta' Hr Hd).
+      destruct (readback_code n l B _ _); reflexivity.
     + reflexivity.
     + reflexivity.
     + apply Hrb; [exact Hr | exact Hd | apply (Hev c xi _ _ _ _ Hr Hd)].

@@ -92,11 +92,10 @@ Proof.
     rewrite (readback_lle n m A (ty_lift A) _ _ _ _ _ _ _ ltac:(lia) (tlle_lift _) Hr
       (dscons_seq _ _ _ Hd) (eval_lle n m _ _ _ _ _ ltac:(lia) Hr Hd) E3).
     reflexivity.
-  - destruct (readback_code n l B rho delta) as [b |] eqn:E1; [| discriminate].
+  - rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _);
+      [exact (IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ _ Hr Hd E) |].
+    destruct (readback_code n l B rho delta) as [b |] eqn:E1; [| discriminate].
     rewrite (IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ _ Hr Hd E1).
-    rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _); [| injection E as <-; reflexivity].
-    destruct (readback_code n l T rho delta) as [t |] eqn:E2; [| discriminate].
-    rewrite (IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ _ Hr Hd E2).
     injection E as <-; reflexivity.
   - injection E as <-; reflexivity.
   - injection E as <-; reflexivity.

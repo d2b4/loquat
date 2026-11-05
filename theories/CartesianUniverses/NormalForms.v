@@ -21,9 +21,8 @@
       neutral, or a lift of a neutral, since the lifts commute with the
       codes of the type formers and of the universes ([E_lift_U] to
       [E_lift_glue]). As C3's normal Glue types, a normal code of a
-      Glue type normalizes only its base where its cofibration does not
-      hold; where it holds, no rule equates the code with its part, so
-      the part is normal too.
+      Glue type normalizes only its base, and its cofibration does not
+      hold: where it holds, the code equals its part ([E_cglue_face]).
     - [TEl] of a code does not reduce (Reduction.v), so a composition at
       [TEl e], for a neutral [e], is stuck between distinct dimensions
       and under a cofibration that does not hold, as at [bool].
@@ -199,8 +198,6 @@ with nf_tm : shape -> tm -> Prop :=
     nf_tm (code_shape (tm_dsubst1 d1 a)) a1 ->
     nf_tm SU (cpath a a0 a1)
 | nf_cglue c t f b : ~ entails [] c -> nf_tm SU b -> nf_tm SU (cglue c t f b)
-| nf_cglue_face c t f b :
-    entails [] c -> nf_tm SU t -> nf_tm SU b -> nf_tm SU (cglue c t f b)
 | nf_clift e : ne e -> nf_tm SU (clift e)
 | nf_clift_lift a : nf_tm SU (clift a) -> nf_tm SU (clift (clift a))
 (** At the decoding of a code of no type former, a normal form of any

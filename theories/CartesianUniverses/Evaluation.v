@@ -25,14 +25,11 @@
       (Domain.v's [pushlift]), so that the readback of a lift is the
       lift of the code's readback (Domain.v's [nflift]), also where a
       neutral code is a code former. A
-      code of a Glue type is read with its cofibration written by its
-      faces, or as [ctop] where it holds, and with placeholders, as C2
-      reads Glue types: [abort] for its equivalence, and [cbool l] for
-      its part off the cofibration. Where the cofibration holds, its
-      part is read too, since no rule equates such a code with its part
-      (NormalForms.v's [nf_cglue_face]), though [E_com_U] and
-      [E_com_tube] equate [com_u] with its tube's code there
-      (decisions.md, 2026-11-01, open).
+      code of a Glue type is read as C2 reads Glue types: where its
+      cofibration holds, as its part's code, as [E_cglue_face] says;
+      off it, with its cofibration written by its faces and with
+      placeholders, [abort] for its equivalence and [cbool l] for its
+      part.
     - A composition at [TU l] evaluates the right side of [E_com_U],
       [com_u], as at Π. A composition at [TEl c] reads the code line
       [c] under the binder of the direction: at a code, it is the
@@ -524,11 +521,10 @@ with readback_ty (n : nat) (A : ty) (rho : nat -> val) (delta : stage) {struct n
 
 (** The code at the level [l] whose decoding is [A] under [ρ] and [δ]:
     each type former's code, with the codes of its parts; a Glue
-    type's with placeholders for its equivalence and, off its
-    cofibration, its part, as C2 reads Glue types back, and with its
-    cofibration written by its faces off it and as [ctop] where it
-    holds, since a cofibration that holds has no faces; and at [TEl c],
-    [c]'s value read back in the universe. *)
+    type's, as C2 reads Glue types back, as its part's code where its
+    cofibration holds, and off it with its cofibration written by its
+    faces and placeholders for its part and its equivalence; and at
+    [TEl c], [c]'s value read back in the universe. *)
 with readback_code (n : nat) (l : nat) (A : ty) (rho : nat -> val) (delta : stage)
   {struct n} : option tm :=
   match n with
@@ -566,16 +562,12 @@ with readback_code (n : nat) (l : nat) (A : ty) (rho : nat -> val) (delta : stag
           | _, _, _ => None
           end
       | TGlue c T _ B =>
-          match readback_code n l B rho delta with
-          | Some b =>
-              if decide [] (csubst delta c) then
-                match readback_code n l T rho delta with
-                | Some t => Some (cglue ctop t abort b)
-                | None => None
-                end
-              else Some (cglue (ccanon (csubst delta c)) (cbool l) abort b)
-          | None => None
-          end
+          if decide [] (csubst delta c) then readback_code n l T rho delta
+          else
+            match readback_code n l B rho delta with
+            | Some b => Some (cglue (ccanon (csubst delta c)) (cbool l) abort b)
+            | None => None
+            end
       | TEl c => readback n (TU l) rho delta (eval n c rho delta)
       end
   end.

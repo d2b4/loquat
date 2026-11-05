@@ -168,7 +168,7 @@ Proof. reflexivity. Qed.
 
 Example norm_cglue_face :
   norm 8 [] (TU 0) (cglue (ceq d0 d0) (cs1 0) abort (cbool 0))
-  = Some (cglue ctop (cs1 0) abort (cbool 0)).
+  = Some (cs1 0).
 Proof. reflexivity. Qed.
 
 (** Coercion along the decoding of a code, written as the code or as a

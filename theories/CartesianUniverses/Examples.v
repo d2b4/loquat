@@ -4,8 +4,8 @@
     element of a type is one of the decoding of its code, a lift
     decodes as its code does and commutes with the code of [bool], and
     the composition in a universe is [com_u], which under its tube's
-    cofibration equals the tube's code, though no rule equates a Glue
-    code with its part (decisions.md, 2026-11-01).
+    cofibration equals the tube's code, as [E_cglue_face] equates a
+    Glue code with its part where its cofibration holds.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical

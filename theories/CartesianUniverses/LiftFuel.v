@@ -552,11 +552,10 @@ Proof.
       rewrite (Hrb _ _ _ _ _ _ _ _ Hr (dscons_seq _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E2).
       rewrite (Hrb _ _ _ _ _ _ _ _ Hr (dscons_seq _ _ _ Hd) (Hev _ _ _ _ _ Hr Hd) E3).
       exact E.
-    + destruct (readback_code n l B rho delta) eqn:E1; [| discriminate].
-      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1).
-      rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _); [| exact E].
-      destruct (readback_code n l T rho delta) eqn:E2; [| discriminate].
-      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E2); exact E.
+    + rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _);
+        [exact (Hrc _ _ _ _ _ _ _ Hr Hd E) |].
+      destruct (readback_code n l B rho delta) eqn:E1; [| discriminate].
+      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1); exact E.
     + exact E.
     + exact E.
     + exact (Hrb _ _ _ _ _ _ _ _ Hr Hd (Hev _ _ _ _ _ Hr Hd) E).

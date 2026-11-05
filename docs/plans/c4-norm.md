@@ -14,7 +14,7 @@ concluding (n3d7), (n3d8a), (n3d8b1) and (n3d8b2), concluding
 (n3d8d4b1) to (n3d8d4b3), (n3d8e1) to (n3d8e4), (n3d8e5a) to (n3d8e5d), concluding (n3d8e5), (n3d8e6a), (n3d8e6b1), (n3d8e6b2a) to (n3d8e6b2e), concluding (n3d8e6b2) and
 (n3d8e6b), (n3d8e6c), concluding (n3d8e6) and (n3d8e) but for
 `E_lift_glue`, (n3d8f1) to (n3d8f4), concluding (n3d8f) and
-(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), are in
+(n3d8e), (n3d8g1), (n3d8g2), (n3d8g3a), (n3d8g3b1) to (n3d8g3b3), concluding (n3d8g3b), (n3d8g3c), (n3d8g3d), concluding (n3d8g3), (n3d8g4), (n3d8g5a), (n3d8g5b1), (n3d8g5b2), concluding (n3d8g5b), (n3d8g5c), (n3d8g5d1), (n3d8g5d2), concluding (n3d8g5d), (n3d8g5e1), (n3d8g5e2), concluding (n3d8g5e), (n3d8g5f1), (n3d8g5f2), (n3d8g5f3), concluding (n3d8g5f) and (n3d8g5), (n3d8g6a), (n3d8g6b), (n3d8g6c1) to (n3d8g6c3), (n3d8g6c4a) to (n3d8g6c4c), (n3d8g6c4d1), (n3d8g6c4d2), concluding (n3d8g6c4d), (n3d8g6c4e), concluding (n3d8g6c4), (n3d8g6d1) to (n3d8g6d3), (n3d8g6d4a), (n3d8g6d5a), (n3d8g6d5b), with (n3d8g6d4b) none, concluding (n3d8g6d4), (n3d8g6d5) and (n3d8g6d), (n3d8g7a1), (n3d8g7a2), (n3d8g7a3), (n3d8g7a4a), (n3d8g7a4b), concluding (n3d8g7a4) and (n3d8g7a), (n3d8g7b1) to (n3d8g7b3), concluding (n3d8g7b), (n3d8g7c1) to (n3d8g7c3), (n3d8g7c4a1), (n3d8g7c4a2a), are in
 `git log -- theories/CartesianUniverses`.
 
 ## Route
@@ -832,11 +832,16 @@ fragment, which has no Kan composition and no Glue types.
               of `T_cglue`, and its cases in `Presupposition.v` and
               the stability files, landed;
             - (n3d8g7c4a2) `readback_code` reading a Glue code whose
-              cofibration holds as its part's code, `nf_cglue_face`
-              removed, the files that state or use them restated, and
-              the rule's semantic case beside `NbeSemGlueTy.v`'s
-              `TE_glue_face`;
-            - (n3d8g7c4b) the universes, as above, once (n3d8g7c4a2)
+              cofibration holds as its part's code, and the rule's
+              semantic case. Split:
+              - (n3d8g7c4a2a) the readback, as `readback_ty` reads Glue
+                types, with `nf_cglue_face` removed and the files that
+                state or use them restated, landed;
+              - (n3d8g7c4a2b) the rule's semantic case, beside
+                `NbeSemGlueTy.v`'s `TE_glue_face`, after the change to
+                the model that the "Open" note on `E_cglue_face` below
+                asks;
+            - (n3d8g7c4b) the universes, as above, once (n3d8g7c4a2b)
               lets the predicate meet its clause at the tube;
           - (n3d8g7c5) the predicate at every valid line, after C3's
             `NbeKanLineAll.v`, by induction on the level and the size
@@ -861,6 +866,30 @@ on no part of C3, and by the decision of 2026-10-31 on C4's relations
 the parts after (n3d1) do not restate C3's files one by one.
 
 ## Open
+
+- From (n3d8g7c4a2a), for (n3d8g7c4a2b) and (n3d8g7c4b): the
+  semantic case of `E_cglue_face` relates at `TU l` a Glue code whose
+  cofibration holds, which evaluates to a code at every stage, with
+  its part, which may read a neutral code, such as a variable of type
+  `TU l`; `univ_rel` relates at each stage two neutral codes or two
+  codes, so the case fails in the model as it stands. The predicate
+  at `TU j` meets the same pair at its clause at the tube, `com_u`
+  against a tube that may be neutral. Evaluating such a code as its
+  part's value at the stages where its cofibration holds, as a
+  composition at a Glue type evaluates (`Evaluation.v`), was tried
+  in (n3d8g7c4a2a): the evaluation laws (`Fuel.v`, `LiftFuel.v`,
+  `EvalRen.v`, `EvalSimilar.v`, `EvalStage.v`, `EvalStageExt.v`) took
+  one case each, but a term then reads a code at one stage and a
+  neutral code at a later one (`cglue (ceq (dvar 0) d0) x f b` at the
+  stage `0`), which `unat` and the clauses of `teq_` at `TEl`, asking a
+  term that reads a code to read one at every later stage, exclude.
+  Options: (i) that evaluation, with `unat` and the clauses at `TEl`
+  allowing a code to turn neutral at a later stage, as a neutral code
+  may already turn into a code; (ii) the present evaluation, with
+  `univ_rel` also relating, at a stage, a code and a neutral code
+  whose decodings are equal, the neutral's as `TEl (var 0)` under an
+  environment holding it. To be decided under rule 3 of
+  `selecting-work.md` when (n3d8g7c4a2b) is planned.
 
 - From (n3d8g7c1) and (n3d8g7c3): `ckan_at_glue_glue_valid` and
   `ckan_line_glue` ask the parts of two Glue types equal at the
@@ -929,5 +958,5 @@ the parts after (n3d1) do not restate C3's files one by one.
   `git log -- docs/plans/c3-plainness.md` finds that plan), so (n4)
   is stated for all terms, and C4's readback and model take (a′) as C2's parts (l1) to
   (l4b) do, codes of Glue types under `TEl` included; it is re-split
-  once (n3d8g7c4a2) reads a Glue code on its cofibration as its
-  part's.
+  when planned, now that (n3d8g7c4a2a) reads a Glue code on its
+  cofibration as its part's.

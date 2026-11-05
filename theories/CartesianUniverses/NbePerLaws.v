@@ -207,19 +207,9 @@ Proof. apply teq_ext; [intros j _; apply uels_creg | intros j Hj; apply (uels_la
 Example univ_rel_0_per : per (univ_rel (teq 0)).
 Proof. apply univ_rel_per; intros j Hj; lia. Qed.
 
-(** A code of a Glue type whose cofibration holds does not read back
-    as its part's code, whose decoding it has: the relation at a
-    universe tells them apart. *)
-Example urb_glue_face rho : cereg rho ->
-  ~ urb_rel 0 (ceval (cglue ctop (cbool 0) abort (cs1 0)) rho dvar) (ceval (cbool 0) rho dvar).
-Proof.
-  intros G B; destruct (B (fun n => n) dvar) as (t & H1 & H2).
-  assert (E1 : exists u, urb 0 (cren (fun n => n) (comp_shift dvar
-                 (ceval (cglue ctop (cbool 0) abort (cs1 0)) rho dvar))) u /\ u <> cbool 0)
-    by (eexists; split; [exists 8; vm_compute; reflexivity | discriminate]).
-  destruct E1 as (u & E1 & N).
-  assert (E2 : urb 0 (cren (fun n => n) (comp_shift dvar (ceval (cbool 0) rho dvar))) (cbool 0))
-    by (exists 8; vm_compute; reflexivity).
-  apply N; rewrite <- (urb_unique _ _ _ _ (cmono_at _ _ _ (creg_eval _ _ _ G)) H1 E1).
-  exact (urb_unique _ _ _ _ (cmono_at _ _ _ (creg_eval _ _ _ G)) H2 E2).
-Qed.
+(** A code of a Glue type whose cofibration holds reads back as its
+    part's code, as [E_cglue_face] says. *)
+Example urb_glue_face rho :
+  urb 0 (cren (fun n => n) (comp_shift dvar
+           (ceval (cglue ctop (cbool 0) abort (cs1 0)) rho dvar))) (cbool 0).
+Proof. exists 8; vm_compute; reflexivity. Qed.

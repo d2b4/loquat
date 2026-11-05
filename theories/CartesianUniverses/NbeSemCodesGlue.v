@@ -12,8 +12,8 @@
     and paths, the congruence is NbeSemCodesPi.v's [csem_code_lvl], at
     the Glue type of the decodings ([csem_ty_lvl_glue], NbeSemGlueTy.v),
     with the code read back at the universe as Evaluation.v reads it:
-    its base, and, where its cofibration holds, its part, or else the
-    cofibration's canonical form with placeholders. The decoding is
+    where its cofibration holds, as its part, and off it, as its base
+    with the cofibration's canonical form and placeholders. The decoding is
     NbeSemElCodes.v's [csem_el_code], and the lift NbeSemLiftCodes.v's
     [csem_clift_ccon].
 
@@ -41,39 +41,31 @@ Lemma eval_cglue n c t f b rho delta :
 Proof. reflexivity. Qed.
 
 Lemma rb_cglue n l c T f B rho delta : readback_code (S n) l (TGlue c T f B) rho delta =
-  match readback_code n l B rho delta with
-  | Some b =>
-      if decide [] (csubst delta c) then
-        match readback_code n l T rho delta with
-        | Some t => Some (cglue ctop t abort b)
-        | None => None
-        end
-      else Some (cglue (FacesCanon.ccanon (csubst delta c)) (cbool l) abort b)
-  | None => None
-  end.
+  if decide [] (csubst delta c) then readback_code n l T rho delta
+  else
+    match readback_code n l B rho delta with
+    | Some b => Some (cglue (FacesCanon.ccanon (csubst delta c)) (cbool l) abort b)
+    | None => None
+    end.
 Proof. reflexivity. Qed.
 
-Lemma urb_cglue_on j c t f b rho delta ta tb : cereg rho ->
+(** On its cofibration, a code of a Glue type reads back as its part
+    ([E_cglue_face]). *)
+Lemma urb_cglue_on j c t f b rho delta ta : cereg rho ->
   decide [] (csubst (dcomp dvar delta) c) = true ->
   urb j (ceval t (cenv_shift dvar rho) (dcomp dvar delta)) ta ->
-  urb j (ceval b (cenv_shift dvar rho) (dcomp dvar delta)) tb ->
-  urb j (ceval (cglue c t f b) rho delta) (cglue ctop ta abort tb).
+  urb j (ceval (cglue c t f b) rho delta) ta.
 Proof.
-  intros G Ed (ma & Ha) (mb & Hb); exists (S (S (S (Nat.max ma mb)))).
-  set (n := Nat.max ma mb).
+  intros G Ed (n & Ha); exists (S (S (S n))).
   change (readback (S (S (S n))) (TU j) (fun _ => vbot) dvar
-            (vcode (TGlue c (TEl t) f (TEl b)) (cat rho (S (S (S n)))) delta) = Some (cglue ctop ta abort tb)).
-  cbn [readback]; unfold vcode; rewrite rb_cglue; cbn [readback_code].
+            (vcode (TGlue c (TEl t) f (TEl b)) (cat rho (S (S (S n)))) delta) = Some ta).
+  cbn [readback]; unfold vcode; rewrite rb_cglue, Ed; cbn [readback_code].
   set (r := venv dvar (cat rho (S (S (S n))))).
-  assert (Hr : forall m, m <= n -> env_le (venv dvar (cat rho m)) r)
-    by (intros m Hm; apply env_le_venv; intros i; apply (cereg_mono _ G); lia).
-  rewrite !(readback_univ_any n j r (dcomp dvar delta) (fun _ => vbot) dvar).
-  rewrite (readback_le mb n (TU j) _ _ _ _ _ (eval n b r (dcomp dvar delta)) _ ltac:(lia)
-             (env_le_refl _) (seq_refl _) (fun s => eval_le mb n b _ _ _ s ltac:(lia) (Hr mb ltac:(lia))) Hb).
-  rewrite Ed.
-  rewrite (readback_le ma n (TU j) _ _ _ _ _ (eval n t r (dcomp dvar delta)) _ ltac:(lia)
-             (env_le_refl _) (seq_refl _) (fun s => eval_le ma n t _ _ _ s ltac:(lia) (Hr ma ltac:(lia))) Ha).
-  reflexivity.
+  assert (Hr : env_le (venv dvar (cat rho n)) r)
+    by (apply env_le_venv; intros i; apply (cereg_mono _ G); lia).
+  rewrite (readback_univ_any n j r (dcomp dvar delta) (fun _ => vbot) dvar).
+  exact (readback_le n n (TU j) _ _ _ _ _ (eval n t r (dcomp dvar delta)) _ ltac:(lia)
+           (env_le_refl _) (seq_refl _) (fun s => eval_le n n t _ _ _ s ltac:(lia) Hr) Ha).
 Qed.
 
 (** Off its cofibration, a code of a Glue type reads back from its
@@ -88,14 +80,14 @@ Proof.
   change (readback (S (S (S n))) (TU j) (fun _ => vbot) dvar
             (vcode (TGlue c (TEl t) f (TEl b)) (cat rho (S (S (S n)))) delta)
           = Some (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) (cbool j) abort tb)).
-  cbn [readback]; unfold vcode; rewrite rb_cglue; cbn [readback_code].
+  cbn [readback]; unfold vcode; rewrite rb_cglue, Ed; cbn [readback_code].
   set (r := venv dvar (cat rho (S (S (S n))))).
   assert (Hr : env_le (venv dvar (cat rho n)) r)
     by (apply env_le_venv; intros i; apply (cereg_mono _ G); lia).
   rewrite (readback_univ_any n j r (dcomp dvar delta) (fun _ => vbot) dvar).
   rewrite (readback_le n n (TU j) _ _ _ _ _ (eval n b r (dcomp dvar delta)) _ ltac:(lia)
              (env_le_refl _) (seq_refl _) (fun s => eval_le n n b _ _ _ s ltac:(lia) Hr) Hb).
-  rewrite Ed; reflexivity.
+  reflexivity.
 Qed.
 
 (** Codes of Glue types whose cofibrations entail each other, whose
@@ -120,7 +112,7 @@ Proof.
   - pose proof (Ht _ _ _ _ _ (Instances.sat_cons _ _ _ Hs1 (decide_sound _ _ Ed)) G1 G1' E1) as V.
     apply cper_univ_iff in V; destruct V as ((D & D' & _) & V & _).
     destruct (urb_rel_id _ _ _ D D' V) as (ta & Ta & Ta').
-    exists (cglue ctop ta abort tb); split; apply urb_cglue_on; try assumption.
+    exists ta; split; apply urb_cglue_on; try assumption.
     exact (eq_trans (eq_sym D0) Ed).
   - exists (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) (cbool l) abort tb); split;
       [apply urb_cglue_off; assumption |].
