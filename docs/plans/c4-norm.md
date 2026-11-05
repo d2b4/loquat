@@ -979,15 +979,38 @@ fragment, which has no Kan composition and no Glue types.
               universe, and a right side read at its head under the
               hypotheses (`NbeKanLineUniv.v`), landed;
             - (n3d8g7c5b) the rest: the decodings, and the induction,
-              giving `cuniv_all` at the levels below and
-              `ckan_line_glue`'s hypotheses: the parts of two Glue
-              types equal at the level, and a Glue type off its
+              giving `ckan_line_glue`'s hypotheses: the parts of two
+              Glue types equal at the level, and a Glue type off its
               cofibration against a decoding by `ckan_at_el_r`; and,
               where a composition at the decoding of a `com_u` code
               composes at its Glue type off its cofibration, the
               values of `coe_is_equiv` related at their `is_equiv`
               types, a coercion along a line of them, given the
-              predicate at the lines of the level below;
+              predicate at the lines of the level below. Split
+              (decision of 2026-11-05 on how (n3d8g7c5b) reaches
+              `cuniv_all`), the relation at a universe carrying the
+              predicate at its codes' decodings:
+              - (n3d8g7c5b1) the predicate stated over the relations
+                of one level's derivations, `teq_ l U`'s in place of
+                `cper` and `cteq`, and its equivalence with `ckan_at
+                l` at `U = uels l` by `cper_iff`; no change to the
+                relation;
+              - (n3d8g7c5b2) a clause appended last to `urel`: two
+                related codes' decodings Kan with each other at the
+                level, at every renaming and stage, in the form of
+                (n3d8g7c5b1) so that `uels` can state it; the
+                relation's laws restated (symmetry by `ckan_at_sym`,
+                transitivity by chaining two compositions through the
+                right side's tube, renamings and stages as `unat`'s),
+                and `cuniv_all` from the clause;
+              - (n3d8g7c5b3) the decodings' case, from the clause at
+                the codes they read (`ckan_at_el_el`,
+                `ckan_at_el_head`, `ckan_at_el_ne`, `ckan_at_el_r`),
+                and the induction on the size of the line, as C3's
+                `ckan_line_ckv`, with `ckan_line_glue`'s hypotheses;
+                the fundamental lemma ((n3d8h)) then gives the clause
+                at each code former from the predicate at its
+                decoding's lines;
         - (n3d8g7d) the semantic rules of composition, after C3's
           (d3f4d);
     - (n3d8h) the fundamental lemma, after C3's `NbeFundamental.v` and
@@ -1064,7 +1087,11 @@ the parts after (n3d1) do not restate C3's files one by one.
   ((n3d8g7c4b3c)) takes it as `cuniv_lines`, for every tube related at
   `TU j` where its cofibration holds, and `NbeKanLineUniv.v`'s
   `ckan_line_univ` ((n3d8g7c5a)) as `cuniv_all`, at every environment
-  and stage, so (n3d8g7c5b) must give that.
+  and stage, so (n3d8g7c5b) must give that. The decision of 2026-11-05
+  on how it does makes the predicate a clause of `urel`
+  ((n3d8g7c5b2)); untested in Rocq are the clause's transitivity and
+  its stability under renamings and stages, and the fundamental
+  lemma giving it at `com_u` codes and at neutral codes.
 - From (n3d8g7c1) and (n3d8g7c3): `ckan_at_glue_glue_valid` and
   `ckan_line_glue` ask the parts of two Glue types equal at the
   predicate's level `l` (`csem_ty_lvl`), as C4's cases at Σ and Π ask

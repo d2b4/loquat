@@ -19,6 +19,37 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C4's Norm part (n3d8g7c5b) reaches the Kan
+  predicate at the decodings of codes related at a universe
+  (`cuniv_all`, [c4-norm.md](../plans/c4-norm.md)), the open question
+  from (n3d8g7c4b2). Options: (a) induction on the size of the line,
+  as C3's; (b) induction on the derivation of the line's equality;
+  (c) every use of the predicate at a universe supplies it; (d) the
+  relation at a universe carries it, as a clause of `urel`. Read in
+  the statements as they stand: (a) cannot reach a decoding, since a
+  code's decoding (`Evaluation.v`, e.g. `TPi (TEl a) (TEl b)` for
+  `cpi a b`) reads its components' codes under the code's own
+  environment, where any term, an application among them, may compute
+  them; (b) fails at Π, since `ckan_at_pi` asks the predicate at the
+  domain line reversed by a substitution of dimensions and at renamed
+  environments, which no subderivation gives (`teq_glue`'s clauses are
+  not Kripke in renamings); (c) fails at a variable of a universe,
+  since a context relates its values by `cper` alone, so the
+  predicate at its decodings must come from the relation. (d) cannot
+  name `ckan_at` inside `uels` as it stands, since `ckan_at` uses
+  `cper`, which ranges over every level; stated over one level's
+  derivations it can, and `cper_iff` gives the two forms equal.
+  Chosen (d), re-splitting (n3d8g7c5b) into (b1) the predicate over
+  one level's relations, (b2) the clause in `urel` with the relation's
+  laws, and (b3) the decodings and the induction. Untested in Rocq:
+  the clause's transitivity and stability, and the fundamental lemma
+  giving it at `com_u` and neutral codes; if one fails, (b2) records
+  it and the choice is reopened. Reversing costs only the plan until
+  (b2) lands, and then the clause's uses in the laws of `urel`; it
+  stops being cheap once (n3d8h) builds on the clause. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c5), the Kan
   predicate at every valid line ([c4-norm.md](../plans/c4-norm.md)).
   Options: one part, or two: (n3d8g7c5a) the lines with no components,
