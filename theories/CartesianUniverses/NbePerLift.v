@@ -38,10 +38,6 @@ Proof.
   exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D1 G1 G1') _ _ _ _ G1 G1' (ceenv_refl _) S (ceenv_refl _) S').
 Qed.
 
-Lemma teq_creg_lvl l A rho delta A' rho' delta' R c c' :
-  teq l A rho delta A' rho' delta' R -> R c c' -> creg c /\ creg c'.
-Proof. intros D; exact (teq_creg l (uels l) (fun j _ => uels_creg l j) _ _ _ _ _ _ _ D c c'). Qed.
-
 (** The type of equivalences lifted is that of the lifted parts. *)
 Lemma liftb_equiv b T B : liftb b (equiv T B) = equiv (liftb b T) (liftb b B).
 Proof.

@@ -768,15 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `NbePerLift.v` and `NbePerSelf.v` (`CartesianUniverses/`) state
-  one lemma twice: `teq_creg_lvl` and `rel_creg`, a derivation's
-  relation holds of regular computations, each `NbePerIrrel.v`'s
-  `teq_creg` at `uels`. `NbeAbsCong.v` uses the first; `NbeLower.v` and
-  `NbePerLower.v` use the second. Fixing it leaves one name for the
-  law. Nothing else builds on either. Fix, one batch: state it once in
-  `NbePerIrrel.v`, below both files, after `uels_creg`, and rename the
-  uses; no headline statement changes.
-
 - C4's `NbeBeta.v` and `NbeSbComp.v` state one lemma twice: `cat_le`
   and `env_le_cat`, an environment read at a larger fuel is above
   itself. Sixteen files use the first, `NbeKanSb.v` and `NbeSbClo.v`

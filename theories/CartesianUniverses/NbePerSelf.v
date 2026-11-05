@@ -66,10 +66,6 @@ Qed.
 Lemma per_diag R c c' : per R -> R c c' -> R c c /\ R c' c'.
 Proof. intros (Sy & Tr) H; split; [exact (Tr _ _ _ H (Sy _ _ H)) | exact (Tr _ _ _ (Sy _ _ H) H)]. Qed.
 
-Lemma rel_creg j A rho delta A' rho' delta' R c c' :
-  teq j A rho delta A' rho' delta' R -> R c c' -> creg c /\ creg c'.
-Proof. intros D; exact (teq_creg j (uels j) (fun i _ => uels_creg j i) _ _ _ _ _ _ _ D c c'). Qed.
-
 (** A closure equal to itself at [j], by its derivation from itself,
     as [tself_l] reads it. *)
 Lemma tself_of j A rho delta A' rho' delta' R :
@@ -106,7 +102,7 @@ Proof.
   intros G (R0 & K); inversion K; subst; dismiss G.
   exists RA; split; [assumption |]; intros xi sigma a a' Ha.
   match goal with HA : forall xi sigma, teq_ _ _ A _ _ _ _ _ (RA xi sigma) |- _ =>
-    destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (HA xi sigma) Ha) as (Ca & Ca') end.
+    destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (HA xi sigma) Ha) as (Ca & Ca') end.
   tof.
 Qed.
 
@@ -123,11 +119,11 @@ Proof.
   split; [exists RA0 | exists RA]; (split; [assumption |]).
   - intros a a' Ha.
     match goal with HA : teq_ _ _ A _ _ _ _ _ RA0 |- _ =>
-      destruct (rel_creg _ _ _ _ _ _ _ _ _ _ HA Ha) as (Ca & Ca') end.
+      destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ HA Ha) as (Ca & Ca') end.
     tof.
   - intros xi sigma a a' Ha.
     match goal with HA : forall xi sigma, teq_ _ _ A _ _ _ _ _ (RA xi sigma) |- _ =>
-      destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (HA xi sigma) Ha) as (Ca & Ca') end.
+      destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (HA xi sigma) Ha) as (Ca & Ca') end.
     tof.
 Qed.
 

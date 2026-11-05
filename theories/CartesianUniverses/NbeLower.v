@@ -79,7 +79,7 @@ Proof.
   destruct (tself_l _ _ _ _ _ _ _ _ GF GY D) as (R0 & K).
   exists R0; unfold teq in K; inversion K; subst; dismiss GF.
   apply (teq_pi _ _ _ _ _ _ _ _ _ _ RA RB); [intros xi sigma; apply HA; [reg | apply H5] | | assumption].
-  intros xi sigma a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (H5 xi sigma) Ha) as (Ca & Ca').
+  intros xi sigma a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (H5 xi sigma) Ha) as (Ca & Ca').
   apply HB; [exact Ca | reg | apply H9, Ha].
 Qed.
 
@@ -95,9 +95,9 @@ Proof.
   exists R0; unfold teq in K; inversion K; subst; dismiss GF.
   apply (teq_sigma _ _ _ _ _ _ _ _ _ _ RA0 RB0 RA RB);
     [apply HA0; [reg | exact H3] | | intros xi sigma; apply HA; [reg | apply H5] | | assumption | assumption].
-  - intros a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ H3 Ha) as (Ca & Ca').
+  - intros a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ H3 Ha) as (Ca & Ca').
     apply HB0; [exact Ca | reg | apply H4, Ha].
-  - intros xi sigma a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (H5 xi sigma) Ha) as (Ca & Ca').
+  - intros xi sigma a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (H5 xi sigma) Ha) as (Ca & Ca').
     apply HB; [exact Ca | reg | apply H8, Ha].
 Qed.
 

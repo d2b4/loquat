@@ -255,6 +255,12 @@ Proof.
   apply (uels_lt _ _ Hj) in H; destruct H as ((Hc & Hc' & _) & _); split; assumption.
 Qed.
 
+(** The relation of a derivation of [teq] at any level holds of regular
+    computations only. *)
+Lemma teq_creg_lvl l A rho delta A' rho' delta' R c c' :
+  teq l A rho delta A' rho' delta' R -> R c c' -> creg c /\ creg c'.
+Proof. intros D; exact (teq_creg l (uels l) (fun j _ => uels_creg l j) _ _ _ _ _ _ _ D c c'). Qed.
+
 (** The relation of a derivation of [teq] at any level is determined
     by its left closure. *)
 Corollary teq_irrel_lvl l l' A rho delta A' rho' delta' A'' rho'' delta'' R R' :

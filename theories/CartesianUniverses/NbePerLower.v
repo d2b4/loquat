@@ -57,7 +57,7 @@ Proof.
       destruct K as [K | K]; [left; destruct (tself_pi _ _ _ _ _ G K) as (RA0 & HA & _)
                              | right; destruct (tself_pi _ _ _ _ _ G' K) as (RA0 & HA & _)];
         exists (RA0 xi sigma); apply HA.
-    + intros xi sigma a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (H xi sigma) Ha) as (Ca & Ca').
+    + intros xi sigma a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (H xi sigma) Ha) as (Ca & Ca').
       apply H2; [exact Ha | reg | reg |]; destruct K as [K | K]; [left | right].
       * destruct (tself_pi _ _ _ _ _ G K) as (RA0 & HA & HB); apply (HB xi sigma a a).
         apply (rel_l _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs xi sigma) (H xi sigma) (HA xi sigma)).
@@ -76,7 +76,7 @@ Proof.
       destruct K as [K | K]; [left; destruct (tself_sigma _ _ _ _ _ G K) as ((RA1 & HA & _) & _)
                              | right; destruct (tself_sigma _ _ _ _ _ G' K) as ((RA1 & HA & _) & _)];
         exists RA1; exact HA.
-    + intros a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ H Ha) as (Ca & Ca').
+    + intros a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ H Ha) as (Ca & Ca').
       apply H1; [exact Ha | reg | reg |]; destruct K as [K | K]; [left | right].
       * destruct (tself_sigma _ _ _ _ _ G K) as ((RA1 & HA & HB) & _); apply (HB a a).
         apply (rel_l _ _ _ _ _ _ _ _ _ _ _ _ _ G G H HA); exact (proj1 (per_diag _ _ _ P0 Ha)).
@@ -86,7 +86,7 @@ Proof.
       destruct K as [K | K]; [left; destruct (tself_sigma _ _ _ _ _ G K) as (_ & (RA1 & HA & _))
                              | right; destruct (tself_sigma _ _ _ _ _ G' K) as (_ & (RA1 & HA & _))];
         exists (RA1 xi sigma); apply HA.
-    + intros xi sigma a a' Ha; destruct (rel_creg _ _ _ _ _ _ _ _ _ _ (H2 xi sigma) Ha) as (Ca & Ca').
+    + intros xi sigma a a' Ha; destruct (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ (H2 xi sigma) Ha) as (Ca & Ca').
       apply H5; [exact Ha | reg | reg |]; destruct K as [K | K]; [left | right].
       * destruct (tself_sigma _ _ _ _ _ G K) as (_ & (RA1 & HA & HB)); apply (HB xi sigma a a).
         apply (rel_l _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs xi sigma) (H2 xi sigma) (HA xi sigma)).
