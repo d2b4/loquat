@@ -10,7 +10,10 @@
     the cofibration at every substitution of dimensions. The universes
     are valid with each other, as bool is, since they have no
     components. A decoding is valid with any type it equals at every
-    substitution of dimensions, and a type with a decoding as its right
+    substitution of dimensions, when its term is of a universe at every
+    substitution of dimensions (part (n3d8g7c5b3b2), so that the Kan
+    predicate at it comes from the relation at the universe,
+    NbeKanLineEl.v), and a type with a decoding as its right
     head when its own components are valid with themselves: the Kan
     predicate at a decoding comes from the codes it reads, not from
     syntactic components (decision of 2026-11-01 on the clauses of
@@ -47,12 +50,14 @@ Import ListNotations.
 
 (** [ckv φ Γ A A']: [A] and [A'] are equal types in [Γ] under [φ] at
     every substitution of dimensions, and so are their components, the
-    right side read by its head under [φ]; against a decoding, the
-    components of the left side are valid with themselves. *)
+    right side read by its head under [φ]; a decoding's term is of a
+    universe; against a decoding, the components of the left side are
+    valid with themselves. *)
 Fixpoint ckv (phi : list cof) (Gamma : list ty) (A A' : ty) {struct A} : Prop :=
   csv phi Gamma A A' /\
   match A, ty_head_at phi A' with
-  | TEl _, _ => True
+  | TEl t, _ => exists j, forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma)
+      (tm_dsubst zeta t) (TU j)
   | TBool, TBool => True
   | TS1, TS1 => True
   | TU _, TU _ => True
@@ -80,10 +85,13 @@ Fixpoint ckv (phi : list cof) (Gamma : list ty) (A A' : ty) {struct A} : Prop :=
   | _, _ => False
   end.
 
-(** A decoding is valid with a type it equals; [bool] with a decoding
+(** A decoding of a term of a universe at every substitution of
+    dimensions is valid with a type it equals; [bool] with a decoding
     it equals. *)
-Example ckv_el phi Gamma t A' : csv phi Gamma (TEl t) A' -> ckv phi Gamma (TEl t) A'.
-Proof. intros H; exact (conj H I). Qed.
+Example ckv_el phi Gamma t j A' : csv phi Gamma (TEl t) A' ->
+  (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta t) (TU j)) ->
+  ckv phi Gamma (TEl t) A'.
+Proof. intros H Ht; exact (conj H (ex_intro _ j Ht)). Qed.
 
 Example ckv_bool_el phi Gamma t : csv phi Gamma TBool (TEl t) -> ckv phi Gamma TBool (TEl t).
 Proof. intros H; exact (conj H I). Qed.
@@ -105,7 +113,7 @@ Lemma ckv_head_r A : forall phi Gamma A' A'', ckv phi Gamma A A' ->
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros phi Gamma A' A'' (H & K) Eh HA; (split; [exact (csv_trans _ _ _ _ _ H HA) |]);
-    cbn [ckv] in K |- *; try exact I; try (rewrite <- Eh; exact K).
+    cbn [ckv] in K |- *; try exact I; try exact K; try (rewrite <- Eh; exact K).
   destruct (decide phi a); [exact (IHT _ _ _ _ K Eh HA) | rewrite <- Eh; exact K].
 Qed.
 
@@ -128,7 +136,7 @@ Lemma ckv_l A : forall phi Gamma A', ckv phi Gamma A A' -> ckv phi Gamma A A.
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros phi Gamma A' (H & K); (split; [exact (csv_wf_l _ _ _ _ H) |]);
-    cbn [ckv ty_head_at] in K |- *; [| | | | | exact I | exact I | exact I].
+    cbn [ckv ty_head_at] in K |- *; [| | | | | exact I | exact I | exact K].
   1: exact I.
   1, 2: destruct (ty_head_at phi A'); try contradiction;
     destruct K as (KA & KB); split; first [exact (IHA _ _ _ KA) | exact (IHB _ _ _ KB)].
@@ -164,7 +172,9 @@ Lemma ckv_le A : forall psi phi Gamma A', cof_le psi phi -> ckv phi Gamma A A' -
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros psi phi Gamma A' Hle (H & K); (split; [exact (csv_le _ _ _ _ _ Hle H) |]);
-    cbn [ckv] in K |- *; [| | | | | | | exact I].
+    cbn [ckv] in K |- *; [| | | | | | |
+    destruct K as (j & Ht); exists j; intros zeta;
+    exact (csem_tm_le _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hle) (Ht zeta))].
   1-4, 6, 7: rewrite <- (ty_head_at_le _ _ A' Hle);
     destruct (ty_head_at phi A'); cbn [ty_head_at]; try contradiction; try exact I.
   1-4: destruct K as (KA & KB); split; [exact (IHA _ _ _ _ Hle KA) | exact (IHB _ _ _ _ Hle KB)].

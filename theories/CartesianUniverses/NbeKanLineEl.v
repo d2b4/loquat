@@ -10,7 +10,10 @@
     the decoding ([teq_decode_urel]), so lowering moves the right
     side's equality from the line's level to [j] ([ckan_at_lower], by
     NbePerLower.v's [teq_lower]; the decision of 2026-11-05 on the
-    levels of the decodings' case).
+    levels of the decodings' case). The validity of a decoding asks
+    its term of a universe at every substitution of dimensions
+    ([ckv], NbeKanValid.v; part (n3d8g7c5b3b2)), so a decoding valid
+    with a type is Kan along every valid line ([ckan_line_ckv_el]).
 
     Source: Written here, for C4's relations; C3 (CartesianCircle) has
     no universes. The generic point is moved to the clause's stage as
@@ -20,14 +23,14 @@
     Dependencies: CartesianUniverses.NbeKanCode,
     CartesianUniverses.NbePerLower, CartesianUniverses.NbeSemEl,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbeGlueCodes,
-    CartesianInterval.Stages, Stdlib.
+    CartesianUniverses.NbeKanValid, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanCode NbePerLower.
-From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes.
+From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes NbeKanValid.
 Import ListNotations.
 
 (** * Lowering the level of the predicate *)
@@ -84,4 +87,15 @@ Proof.
   apply (ckan_at_el _ j _ _ _ _ _ G G' S); intros sigma x.
   exists (ceval (tm_subst tau' t) (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
   exact (H _ _ _ _ _ (Hp sigma x) (cereg_shift _ _ G) (cereg_shift _ _ G') (Hs sigma x)).
+Qed.
+
+(** A decoding valid with a type is Kan along every valid line, where
+    the clause glues along the stages at every level: the validity of
+    a decoding asks its term of a universe ([ckv], NbeKanValid.v). *)
+Corollary ckan_line_ckv_el phi Gamma l t A' : (forall j, ukan_stages (teq j)) ->
+  ckv phi Gamma (TEl t) A' -> ckan_line phi Gamma l (TEl t) A'.
+Proof.
+  intros S (_ & j & Ht); apply (ckan_line_el _ _ _ j); [apply S |].
+  pose proof (Ht dvar) as H; rewrite map_csubst_id, ContextLaws.dctx_id, SyntaxLaws.tm_dsubst_id in H.
+  exact H.
 Qed.

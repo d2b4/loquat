@@ -56,7 +56,9 @@ Lemma ckv_subst B : forall phi Gamma sigma Delta B', csem_subst_dc phi Gamma sig
 Proof.
   induction B as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros phi Gamma sigma Delta B' S (H & K); (split; [exact (csem_ty_subst_dc _ _ _ _ _ _ S H) |]);
-    cbn [ckv ty_subst] in K |- *; try exact I; rewrite ty_head_at_subst.
+    cbn [ckv ty_subst] in K |- *; try exact I.
+  8: destruct K as (j & Ht); exists j; exact (csem_tm_subst_dc _ _ _ _ _ _ (TU j) S Ht).
+  all: rewrite ty_head_at_subst.
   1-4, 6, 7: destruct (ty_head_at phi B'); cbn [ty_subst]; try contradiction; try exact I;
     try (assert (HA := IHA _ _ _ _ _ S (proj1 K)); split; [exact HA |];
       refine (IHB _ _ _ (A :: Delta) _ _ (proj2 K));

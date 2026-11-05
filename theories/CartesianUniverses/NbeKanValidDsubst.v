@@ -68,7 +68,10 @@ Lemma ckv_dsubst A : forall zeta phi Gamma A', ckv phi Gamma A A' ->
 Proof.
   induction A as [| A IHA B IHB | A IHA B IHB | A IHA a0 a1 | a T IHT f B IHB | | j | t];
     intros zeta phi Gamma A' (H & K); (split; [exact (csv_dsubst _ _ _ _ _ H) |]);
-    cbn [ckv] in K |- *; try exact I; rewrite ty_head_at_dsubst.
+    cbn [ckv] in K |- *; try exact I.
+  8: destruct K as (j & Ht); exists j; intros z; rewrite dctx_comp, tm_dsubst_comp, map_map,
+    (map_ext _ _ (Syntax.csubst_comp z zeta)); apply Ht.
+  all: rewrite ty_head_at_dsubst.
   1-4, 6, 7: destruct (ty_head_at phi A'); cbn [ty_dsubst ty_head_at]; try contradiction; try exact I;
     try (destruct K as (KA & KB); split; [apply IHA, KA | apply (IHB _ _ (A :: Gamma)), KB]);
     rewrite cshift_ctx_dsubst, dshift_ctx_dsubst; apply IHA, K.

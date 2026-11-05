@@ -208,7 +208,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanCode.v` | written | C4's `ckan_rel` (`NbeKanRel.v`) and `cuniv_all` (`NbeKanLineUniv.v`); C3 has no universes |
 | `CartesianUniverses/NbePerSelf.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose inversions it follows; C3 has no levels |
 | `CartesianUniverses/NbePerLower.v` | written | C4's `teq_irrel` (`NbePerIrrel.v`), whose induction it follows; C3 has no levels |
-| `CartesianUniverses/NbeKanLineEl.v` | written | C4's `cuniv_all_ukan` (`NbeKanCode.v`), whose move of the generic point it follows, and `teq_lower` (`NbePerLower.v`); C3 has no universes |
+| `CartesianUniverses/NbeKanLineEl.v` | written | C4's `cuniv_all_ukan` (`NbeKanCode.v`), whose move of the generic point it follows, and `teq_lower` (`NbePerLower.v`); C3 has no universes; `ckan_line_ckv_el`, the case from `ckv`'s clause at decodings, added by Norm part (n3d8g7c5b3b2) |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |
@@ -268,7 +268,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanIcomContr.v` | written | C3's `NbeKanIcomContr.v` (CartesianCircle), with the function type's equality at the pairs reached from C4's `cteq_fun_reached` (`NbeEquivContr.v`), for C4's `kreach_cper_eval`, and the equivalences' functions read by `cper_sigma_fst` |
 | `CartesianUniverses/NbeKanIcomKan.v` | written | C3's `NbeKanIcomKan.v` (CartesianCircle), with C4's `fiber_ok` (`NbeKanFiber.v`) asking the fiber's parts at renamings after later stages, given by `kreach_cper_eval` (`NbeReach.v`) from the stage where the cofibration holds at `r'`, and the equivalences' functions read by `cper_sigma_fst` |
 | `CartesianUniverses/NbeHeadAt.v` | written | C3's `NbeKanValid.v` (CartesianCircle), its sections on the head under hypotheses and on equality at every substitution of dimensions, split from C4's `NbeKanValid.v` by subject |
-| `CartesianUniverses/NbeKanValid.v` | written | C3's `NbeKanValid.v` (CartesianCircle), with clauses at the universes and at decodings, new, and `ckv_el_r`, new (decision of 2026-11-01 on the clauses at `TEl`); the head and `csv` in `NbeHeadAt.v` |
+| `CartesianUniverses/NbeKanValid.v` | written | C3's `NbeKanValid.v` (CartesianCircle), with clauses at the universes and at decodings, new, and `ckv_el_r`, new (decision of 2026-11-01 on the clauses at `TEl`); since Norm part (n3d8g7c5b3b2) the clause at a decoding asks its term of a universe at every substitution of dimensions; the head and `csv` in `NbeHeadAt.v` |
 | `CartesianUniverses/NbeKanValidDsubst.v` | written | C3's `NbeKanValidDsubst.v` (CartesianCircle), with the cases of C4's `ckv` at the universes and at decodings, a Glue type against a decoding put on its cofibration by the substitution read by `ckv_el_r` |
 | `CartesianUniverses/NbeCsemSubst.v` | written | C3's `NbeValidSubst.v` (CartesianCircle), its sections on semantic substitutions, with C4's semantic judgments at a level, split from C4's `NbeValidSubst.v` by subject |
 | `CartesianUniverses/NbeValidSubst.v` | written | C3's `NbeValidSubst.v` (CartesianCircle), with the cases of C4's `ckv` at the universes and at decodings; semantic substitutions in `NbeCsemSubst.v` |
