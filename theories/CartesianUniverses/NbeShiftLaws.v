@@ -97,6 +97,12 @@ Proof.
   destruct (c m sigma'); try contradiction; simpl in Q; subst; try reflexivity; tauto.
 Qed.
 
+Lemma cread_seq c sigma sigma' : creg c -> seq sigma sigma' -> cread c sigma -> cread c sigma'.
+Proof.
+  intros C S [(B & b & Hb) | (x & Hx)]; [left | right; exists x; exact (ccne_seq _ _ _ _ C S Hx)].
+  destruct (ccode_stage_seq _ _ _ _ _ C S Hb) as (b' & Hb' & _); exists B, b'; exact Hb'.
+Qed.
+
 Lemma ceenv_code_seq c sigma sigma' : creg c -> seq sigma sigma' ->
   ceenv (ccode_env c sigma) (ccode_env c sigma').
 Proof. intros (_ & H) S k m s; apply rrel_req, rd_cenv_rrel; [apply H, S | apply seq_refl]. Qed.

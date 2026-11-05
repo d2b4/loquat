@@ -157,8 +157,7 @@ Proof.
         destruct (Hs sigma) as [N Q], (I sigma) as [I1 I2]; split; intros X;
         first [apply N, I1, X | apply Q, I2, X].
     + intros sigma B1 e1 K s; destruct (ccode_liftb_l b t rho delta Gr _ _ _ K) as (A1 & d1 & _ & K1 & _).
-      destruct (H4 _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccode_liftb_r b t rho delta Gr _ _ _ K2) as (e2 & K3 & _); exists (liftb b A2), e2; exact K3.
+      exact (cread_liftb b t rho delta Gr _ (H4 _ _ _ K1 s)).
     + intros sigma s B1 e1 B2 e2 K K'.
       destruct (ccode_liftb_l b t rho delta Gr _ _ _ K) as (A1 & d1 & -> & K1 & S1).
       destruct (ccode_liftb_l b t rho delta Gr _ _ _ K') as (A2 & d2 & -> & K2 & S2).
@@ -166,22 +165,35 @@ Proof.
         [reg | reg | reg | reg | apply cenv_cof_liftb, Gr | apply seq_sym, S2
         | apply cenv_cof_shift, cenv_cof_liftb, Gr | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
     + intros sigma B1 e1 K s; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & _ & K1 & _).
-      destruct (H7 _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccode_liftb_r b' t' rho' delta' Gr' _ _ _ K2) as (e2 & K3 & _); exists (liftb b' A2), e2; exact K3.
+      exact (cread_liftb b' t' rho' delta' Gr' _ (H7 _ _ _ K1 s)).
     + intros sigma s B1 e1 B2 e2 K K'.
       destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & -> & K1 & S1).
       destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K') as (A2 & d2 & -> & K2 & S2).
       apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ (H9 _ _ _ _ _ _ K1 K2 ltac:(reg) ltac:(reg) b' b'));
         [reg | reg | reg | reg | apply cenv_cof_liftb, Gr' | apply seq_sym, S2
         | apply cenv_cof_shift, cenv_cof_liftb, Gr' | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
-    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b t rho delta Gr _ _ _ K) as (A1 & d1 & _ & K1 & _).
-      destruct (H4 _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccode_liftb_r b t rho delta Gr _ _ _ K2) as (e2 & K3 & _).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Kx K3).
-    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & _ & K1 & _).
-      destruct (H7 _ _ _ K1 s) as (A2 & d2 & K2).
-      destruct (ccode_liftb_r b' t' rho' delta' Gr' _ _ _ K2) as (e2 & K3 & _).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr')) Kx K3).
+    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b t rho delta Gr _ _ _ K) as (A1 & d1 & -> & K1 & S1).
+      assert (Kx' : exists e, ccne (ceval t rho delta) (dcomp s sigma) e).
+      { apply (proj1 (ccne_liftb_iff b t rho delta Gr _
+          ltac:(destruct (H0 (dcomp s sigma)) as [(e & _ & Ke & _) | (A3 & d3 & _ & _ & Ke & _)];
+                [left; exists e; exact Ke | right; exists A3, d3; exact Ke]))).
+        exists x; exact Kx. }
+      destruct Kx' as (x' & Kx').
+      pose proof (H11 _ _ _ _ _ K1 Kx' ltac:(reg) ltac:(reg) b b) as K2; rewrite liftb_el in K2.
+      apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ K2);
+        [reg | reg | reg | reg | apply cenv_cof_refl | apply seq_refl
+        | apply cenv_cof_shift, cenv_cof_liftb, Gr | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
+    + intros sigma s B1 e1 x K Kx; destruct (ccode_liftb_l b' t' rho' delta' Gr' _ _ _ K) as (A1 & d1 & -> & K1 & S1).
+      assert (Kx' : exists e, ccne (ceval t' rho' delta') (dcomp s sigma) e).
+      { apply (proj1 (ccne_liftb_iff b' t' rho' delta' Gr' _
+          ltac:(destruct (H0 (dcomp s sigma)) as [(_ & e & _ & Ke & _) | (_ & _ & A3 & d3 & _ & Ke)];
+                [left; exists e; exact Ke | right; exists A3, d3; exact Ke]))).
+        exists x; exact Kx. }
+      destruct Kx' as (x' & Kx').
+      pose proof (H13 _ _ _ _ _ K1 Kx' ltac:(reg) ltac:(reg) b' b') as K2; rewrite liftb_el in K2.
+      apply (teq_cmv _ _ _ _ _ _ _ _ _ _ _ _ K2);
+        [reg | reg | reg | reg | apply cenv_cof_refl | apply seq_refl
+        | apply cenv_cof_shift, cenv_cof_liftb, Gr' | apply dcomp_seq; [apply seq_refl | apply seq_sym, S1]].
 Qed.
 
 Corollary teq_lift_l l A rho delta A' rho' delta' R :

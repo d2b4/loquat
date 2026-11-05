@@ -118,8 +118,7 @@ Proof.
         intros sigma; destruct (Hs sigma) as [Hn Hcd];
         split; intros X; first [apply Hn, (N sigma), X | apply Hcd, (C sigma), X].
     + intros sigma A1 d1 Hc s0; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _).
-      destruct (H4 _ _ _ Hc2 s0) as (A3 & d3 & Hc3); destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
-      exists A3, d4; exact Hc4.
+      exact (cread_cle _ _ _ Et (H4 _ _ _ Hc2 s0)).
     + intros sigma s0 A2 d2 A3 d3 Hc2 Hc3.
       destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4), (ccode_cle _ _ _ _ _ Ft Hc3) as (d5 & Hc5 & S5).
       apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
@@ -130,9 +129,21 @@ Proof.
                   (cenv_cof_code _ _ _ (conj Et Ft)) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
         [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
         | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
-    + intros sigma s0 A1 d1 y Hc Hy; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _).
-      destruct (H4 _ _ _ Hc2 s0) as (A3 & d3 & Hc3); destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
-      destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ GE)) Hy Hc4).
+    + intros sigma s0 A1 d1 y Hc Hy; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & S2).
+      assert (CS : ccof (ceval s (cenv_shift (dcomp s0 sigma) E) (dcomp (dcomp s0 sigma) dE))
+                     (ceval t (cenv_shift (dcomp s0 sigma) rho) (dcomp (dcomp s0 sigma) delta))).
+      { eapply ccof_trans; [apply ccof_comp_eq, comp_eq_sym, comp_eq_shift_eval, GE |].
+        eapply ccof_trans; [apply ccof_shift; split; [exact Ft | exact Et] |].
+        apply ccof_comp_eq, comp_eq_shift_eval, Gr. }
+      pose proof (H11 _ _ _ _ _ Hc2 (ccne_cle _ _ _ _ Ft Hy) t eq_refl (cereg_shift _ _ Gr)
+                    (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr))) s _ _ (cereg_shift _ _ GE) CS) as K.
+      apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
+               (proj1 (teq_cof l U U_creg U_ext U_cof _ _ _ _ _ _ _ K (cereg_shift _ _ GE)
+                         (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) _ _
+                  (cereg_shift _ _ GE) (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ GE)))
+                  (cenv_cof_refl _) (cenv_cof_shift _ _ _ (cenv_cof_code _ _ _ (conj Et Ft)))));
+        [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl
+        | apply dcomp_seq; [apply seq_refl | apply seq_sym, S2]].
 Qed.
 
 End ElCof.

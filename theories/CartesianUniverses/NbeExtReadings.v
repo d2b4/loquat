@@ -48,6 +48,12 @@ Proof.
   exists delta'; split; [exists m, rho'; exact Hd | exact Hs].
 Qed.
 
+Lemma cread_ext c d sigma : comp_eq c d -> cread c sigma -> cread d sigma.
+Proof.
+  intros E [(B & b & Hb) | (x & Hx)]; [left | right; exists x; exact (ccne_ext _ _ _ _ E Hx)].
+  destruct (ccode_ext _ _ _ _ _ E Hb) as (b' & Hb' & _); exists B, b'; exact Hb'.
+Qed.
+
 Lemma ccodes_ext c d : comp_eq c d -> ccodes c -> ccodes d.
 Proof.
   intros E [(A & e & H) H']; split.

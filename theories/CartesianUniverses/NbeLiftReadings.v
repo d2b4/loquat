@@ -157,6 +157,12 @@ Proof.
   intros K; apply (ccne_ccode _ _ _ _ _ (creg_mono _ (creg_eval _ _ _ G)) K).
 Qed.
 
+Lemma cread_liftb sigma : cread c sigma -> cread cb sigma.
+Proof.
+  intros [(B & e & K) | (x & K)]; [left | right; exists (tlift b x); apply ccne_liftb, K].
+  destruct (ccode_liftb_r _ _ _ K) as (e' & K' & _); exists (liftb b B), e'; exact K'.
+Qed.
+
 Lemma ccodes_liftb : ccodes c -> ccodes cb.
 Proof.
   intros [(A & d & K) H]; split.

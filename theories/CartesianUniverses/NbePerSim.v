@@ -53,6 +53,12 @@ Lemma dcode_r b c d sigma A delta : dsim b c d -> ccode c sigma A delta ->
   exists A' delta', ccode d sigma A' delta'.
 Proof. intros H; apply (dcode (negb b)), dsim_flip, H. Qed.
 
+Lemma dcread b c d sigma : dsim b c d -> cread d sigma -> cread c sigma.
+Proof.
+  intros E [(B & e' & Hb) | (x & Hx)];
+    [left; exact (dcode _ _ _ _ _ _ E Hb) | right; exists x; apply (dccne _ _ _ _ _ E), Hx].
+Qed.
+
 Lemma dccodes b c d : dsim b c d -> ccodes d -> ccodes c.
 Proof.
   intros E [(A & e & H) H']; split; [exact (dcode _ _ _ _ _ _ E H) |].
@@ -389,7 +395,7 @@ Proof.
           intros sigma; destruct (Hs sigma) as [Hn Hcd];
           split; intros X; first [apply Hn, (N sigma), X | apply Hcd, (C sigma), X].
       * intros sigma A1 d1 Hc s; destruct (dcode_r _ _ _ _ _ _ Ex Hc) as (A2 & d2 & Hc2).
-        destruct (H4 _ _ _ Hc2 s) as (A3 & d3 & Hc3); exact (dcode _ _ _ _ _ _ Ex Hc3).
+        exact (dcread _ _ _ _ Ex (H4 _ _ _ Hc2 s)).
       * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
         destruct (dcode_r _ _ _ _ _ _ Ex Hc2) as (A4 & d4 & Hc4), (dcode_r _ _ _ _ _ _ Ex Hc3) as (A5 & d5 & Hc5).
         apply (proj1 (H6 _ _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr))
@@ -397,7 +403,7 @@ Proof.
         -- apply dclo_code; [reg | reg | exact Ex | exact Hc3 | exact Hc5].
         -- apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc2 | exact Hc4].
       * intros sigma A1 d1 Hc s; destruct (dcode_r _ _ _ _ _ _ Ex' Hc) as (A2 & d2 & Hc2).
-        destruct (H7 _ _ _ Hc2 s) as (A3 & d3 & Hc3); exact (dcode _ _ _ _ _ _ Ex' Hc3).
+        exact (dcread _ _ _ _ Ex' (H7 _ _ _ Hc2 s)).
       * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
         destruct (dcode_r _ _ _ _ _ _ Ex' Hc2) as (A4 & d4 & Hc4), (dcode_r _ _ _ _ _ _ Ex' Hc3) as (A5 & d5 & Hc5).
         apply (proj1 (H9 _ _ _ _ _ _ Hc4 Hc5 (cereg_code _ _ (creg_eval _ _ _ Gr'))
@@ -405,11 +411,15 @@ Proof.
         -- apply dclo_code; [reg | reg | exact Ex' | exact Hc3 | exact Hc5].
         -- apply dclo_shift, dclo_code; [reg | reg | exact Ex' | exact Hc2 | exact Hc4].
       * intros sigma s A1 d1 y Hc Hy; destruct (dcode_r _ _ _ _ _ _ Ex Hc) as (A2 & d2 & Hc2).
-        destruct (H4 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (dcode _ _ _ _ _ _ Ex Hc3) as (A4 & d4 & Hc4).
-        destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G)) Hy Hc4).
+        apply (proj1 (H11 _ _ _ _ _ Hc2 (proj1 (dccne _ _ _ _ _ Ex) Hy) (cereg_shift _ _ Gr)
+                        (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)))) b); [reg | reg | |].
+        -- apply dclo_shift, HX.
+        -- apply dclo_shift, dclo_code; [reg | reg | exact Ex | exact Hc | exact Hc2].
       * intros sigma s A1 d1 y Hc Hy; destruct (dcode_r _ _ _ _ _ _ Ex' Hc) as (A2 & d2 & Hc2).
-        destruct (H7 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (dcode _ _ _ _ _ _ Ex' Hc3) as (A4 & d4 & Hc4).
-        destruct (ccne_ccode _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ G')) Hy Hc4).
+        apply (proj1 (H13 _ _ _ _ _ Hc2 (proj1 (dccne _ _ _ _ _ Ex') Hy) (cereg_shift _ _ Gr')
+                        (cereg_shift _ _ (cereg_code _ _ (creg_eval _ _ _ Gr')))) b); [reg | reg | |].
+        -- apply dclo_shift, HX'.
+        -- apply dclo_shift, dclo_code; [reg | reg | exact Ex' | exact Hc | exact Hc2].
     + apply (csimx_releq _ _ H3); intros b c c' d d' (Cc & Cc' & Hs) Ed Ed' Rd Rd'.
       split; [exact Rd | split; [exact Rd' |]]; intros sigma; destruct (Hs sigma) as [Hn Hcd]; split.
       * intros X; destruct (Hn X) as (x & F & F'); exists x.

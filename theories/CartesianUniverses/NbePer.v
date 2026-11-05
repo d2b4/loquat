@@ -149,15 +149,24 @@ Definition ccode (c : comp) (sigma : stage) (A : ty) (delta : stage) : Prop :=
 (** [c] reads at the stage [σ], at some fuel, the neutral code [e]. *)
 Definition ccne (c : comp) (sigma : stage) (e : tm) : Prop := exists m, c m sigma = RNf e.
 
+(** [c] reads at the stage [σ] a code or a neutral code. *)
+Definition cread (c : comp) (sigma : stage) : Prop :=
+  (exists A1 delta1, ccode c sigma A1 delta1) \/ (exists e, ccne c sigma e).
+
 (** [c] reads a code at the identity stage, and a code or a neutral
     code at every stage. *)
 Definition ccodes (c : comp) : Prop :=
-  (exists A1 delta1, ccode c dvar A1 delta1) /\
-  forall sigma, (exists A1 delta1, ccode c sigma A1 delta1) \/ (exists e, ccne c sigma e).
+  (exists A1 delta1, ccode c dvar A1 delta1) /\ forall sigma, cread c sigma.
 
 (** A computation that reads a code at every stage meets [ccodes]. *)
 Lemma ccodes_all c : (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ccodes c.
 Proof. intros H; split; [apply H | intros sigma; left; apply H]. Qed.
+
+(** Codes that persist as codes are read as codes or neutral codes. *)
+Lemma cread_persist c :
+  (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, exists A2 delta2, ccode c (dcomp s sigma) A2 delta2) ->
+  forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, cread c (dcomp s sigma).
+Proof. intros P sigma A1 d1 K s; left; exact (P _ _ _ K s). Qed.
 
 (** Reflection of the neutral [e] at a type closure, fuel by fuel. *)
 Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
@@ -424,13 +433,13 @@ Inductive teq_ (l : nat) (U : nat -> crel)
       ((exists A1 delta1, ccode (ceval t rho delta) sigma A1 delta1) ->
          Rs sigma (comp_shift sigma c) (comp_shift sigma c'))) ->
     (forall sigma A1 delta1, ccode (ceval t rho delta) sigma A1 delta1 -> forall s,
-       exists A2 delta2, ccode (ceval t rho delta) (dcomp s sigma) A2 delta2) ->
+       cread (ceval t rho delta) (dcomp s sigma)) ->
     (forall sigma s A1 delta1 A2 delta2, ccode (ceval t rho delta) sigma A1 delta1 ->
        ccode (ceval t rho delta) (dcomp s sigma) A2 delta2 ->
        teq_ l U A2 (ccode_env (ceval t rho delta) (dcomp s sigma)) delta2
          A1 (cenv_shift s (ccode_env (ceval t rho delta) sigma)) (dcomp s delta1) (Rq sigma s)) ->
     (forall sigma A1 delta1, ccode (ceval t' rho' delta') sigma A1 delta1 -> forall s,
-       exists A2 delta2, ccode (ceval t' rho' delta') (dcomp s sigma) A2 delta2) ->
+       cread (ceval t' rho' delta') (dcomp s sigma)) ->
     (forall sigma s A1 delta1 A2 delta2, ccode (ceval t' rho' delta') sigma A1 delta1 ->
        ccode (ceval t' rho' delta') (dcomp s sigma) A2 delta2 ->
        teq_ l U A2 (ccode_env (ceval t' rho' delta') (dcomp s sigma)) delta2

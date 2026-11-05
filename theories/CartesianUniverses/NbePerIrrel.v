@@ -40,13 +40,6 @@ Proof.
   pose proof (Hc m' (max m m') (Nat.le_max_r _ _) sigma) as H2.
   rewrite E in H1; rewrite E' in H2; cbn in H1; rewrite H1 in H2; exact H2.
 Qed.
-(** A computation that reads a code at every stage reads no neutral
-    code, so a decoding of it meets the last premise of [teq_el_l]
-    and [teq_el_r] at once. *)
-Lemma ccode_all_ne c sigma e : cmono c ->
-  (forall sigma, exists A1 delta1, ccode c sigma A1 delta1) -> ~ ccne c sigma e.
-Proof. intros M H He; destruct (H sigma) as (A1 & d1 & Hc); exact (ccne_ccode _ _ _ _ _ M He Hc). Qed.
-
 
 (** The environment of a monotone computation's codes is monotone. *)
 Lemma cenv_mono_code c sigma : cmono c -> cenv_mono (ccode_env c sigma).

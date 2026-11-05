@@ -320,8 +320,7 @@ Proof.
           intros sigma; destruct (Hs sigma) as [Hn Hcd];
           split; intros X; first [apply Hn, (N sigma), X | apply Hcd, (C sigma), X].
       * intros sigma A1 d1 Hc s; destruct (ccode_cle _ _ _ _ _ Ft Hc) as (d2 & Hc2 & _).
-        destruct (H4 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (ccode_cle _ _ _ _ _ Et Hc3) as (d4 & Hc4 & _).
-        exists A3, d4; exact Hc4.
+        exact (cread_cle _ _ _ Et (H4 _ _ _ Hc2 s)).
       * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
         destruct (ccode_cle _ _ _ _ _ Ft Hc2) as (d4 & Hc4 & S4), (ccode_cle _ _ _ _ _ Ft Hc3) as (d5 & Hc5 & S5).
         apply (teq_mv _ _ _ _ _ _ _ _ _ _ _
@@ -332,8 +331,7 @@ Proof.
           [reg | reg | reg | reg | apply ceenv_refl | apply seq_sym, S5 | apply ceenv_refl
           | apply dcomp_seq; [apply seq_refl | apply seq_sym, S4]].
       * intros sigma A1 d1 Hc s; destruct (ccode_cle _ _ _ _ _ Ft' Hc) as (d2 & Hc2 & _).
-        destruct (H7 _ _ _ Hc2 s) as (A3 & d3 & Hc3); destruct (ccode_cle _ _ _ _ _ Et' Hc3) as (d4 & Hc4 & _).
-        exists A3, d4; exact Hc4.
+        exact (cread_cle _ _ _ Et' (H7 _ _ _ Hc2 s)).
       * intros sigma s A2 d2 A3 d3 Hc2 Hc3.
         destruct (ccode_cle _ _ _ _ _ Ft' Hc2) as (d4 & Hc4 & S4), (ccode_cle _ _ _ _ _ Ft' Hc3) as (d5 & Hc5 & S5).
         apply (teq_mv _ _ _ _ _ _ _ _ _ _ _

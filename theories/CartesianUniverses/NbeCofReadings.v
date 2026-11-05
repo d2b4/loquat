@@ -169,6 +169,12 @@ Proof. intros []; split; apply cenv_le_cne; assumption. Qed.
 Lemma cenv_le_code c d sigma : cle c d -> cenv_le (ccode_env c sigma) (ccode_env d sigma).
 Proof. intros H m; destruct (H m) as (m' & Hm); exists m'; intros k s; apply rd_cenv_rle, Hm. Qed.
 
+Lemma cread_cle c d sigma : cle c d -> cread c sigma -> cread d sigma.
+Proof.
+  intros H [(B & b & Hb) | (x & Hx)]; [left | right; exists x; exact (ccne_cle _ _ _ _ H Hx)].
+  destruct (ccode_cle _ _ _ _ _ H Hb) as (b' & Hb' & _); exists B, b'; exact Hb'.
+Qed.
+
 Lemma ccodes_cle c d : cle c d -> ccodes c -> ccodes d.
 Proof.
   intros H [(A & e & Hc) Hs]; split.

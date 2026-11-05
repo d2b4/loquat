@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4a2b1c2)
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
+  the persistence of codes in `teq_ne` and `unat` together, as planned;
+  or two, `teq_ne`'s first. Chosen two: (n3d8g7c4a2b1c2a) `teq_ne`'s,
+  with the laws of `teq_` using (n3d8g7c4a2b1b)'s premise;
+  (n3d8g7c4a2b1c2b) `unat`'s. Why: tried as one batch, the laws of
+  `teq_` went through, but `unat`'s last clause, no longer vacuous,
+  needs a new lemma moving a decoding between computations glued stage
+  by stage (for `NbeUnatStages.v`'s `unat_glue`) and a new relation of
+  natural decodings in `NbeDecode.v`; the first half is consistent
+  alone, since `unat` still gives codes at every later stage where the
+  decodings build `teq_ne` and `teq_el_l` from it. Reversing it costs
+  nothing but merging two parts' plans; it stops being cheap once
+  (n3d8g7c4a2b1c2b) lands. Decided under the reversible-decision rule;
+  the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4a2b1c)
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
   the persistence of codes in `teq_el_l`, `teq_el_r`, `teq_ne` and

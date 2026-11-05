@@ -55,6 +55,7 @@ Local Notation teq_nat_shift := (teq_nat_shift l U U_creg U_per U_ext).
 Local Notation teq_ne_shift := (teq_ne_shift l U U_creg U_per U_ext).
 Local Notation ne_nat_shift := (ne_nat_shift l U U_creg U_ext).
 Local Notation el_of_ne := (el_of_ne l U U_creg U_ext).
+Local Notation el_ne_of_ne := (el_ne_of_ne l U U_creg U_ext).
 
 (** * The law *)
 
@@ -410,8 +411,8 @@ Proof.
     pose proof (creg_eval t _ _ (cereg_shift tau _ Gr) : creg (ceval t (cenv_shift tau rho) (dcomp tau delta))) as Cs.
     pose proof (creg_eval t' _ _ (cereg_shift tau _ Gr') : creg (ceval t' (cenv_shift tau rho') (dcomp tau delta')))
       as Cs'.
-    destruct (ne_nat_shift _ _ _ tau _ Gr H4 H5) as (P1 & N1).
-    destruct (ne_nat_shift _ _ _ tau _ Gr' H7 H8) as (P1' & N1').
+    destruct (ne_nat_shift _ _ _ tau _ Gr H4 H5 H10) as (P1 & N1 & Q1).
+    destruct (ne_nat_shift _ _ _ tau _ Gr' H7 H8 H12) as (P1' & N1' & Q1').
     destruct (H0 (dcomp dvar tau)) as [(e & e' & He & He' & E) | (A2 & d2 & A2' & d2' & Hc2 & Hc2')].
     + (* Neutral at [τ]: neutral codes. *)
       exists (fun c c' => creg c /\ creg c' /\ forall sigma,
@@ -422,11 +423,7 @@ Proof.
       split.
       * apply (teq_ne _ _ _ _ _ _ _ _ (fun sigma => Rs (dcomp sigma tau)) _ (fun sigma s => Rq (dcomp sigma tau) s)
                  (fun sigma s => Rq' (dcomp sigma tau) s));
-          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1' | |].
-        4, 5: intros sigma s B1 b1 x Hb Hx; destruct (P1 _ _ _ Hb s) as (B2 & b2 & Hb2) +
-                                      destruct (P1' _ _ _ Hb s) as (B2 & b2 & Hb2);
-          first [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cs) Hx Hb2)
-                | destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cs') Hx Hb2)].
+          [| | | apply releq_refl | exact P1 | exact N1 | exact P1' | exact N1' | exact Q1 | exact Q1'].
         -- exists e, e'; split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr)), He |].
            split; [apply (proj2 (ccne_shift _ _ _ _ _ _ Gr')), He' | exact E].
         -- intros sigma; destruct (H0 (dcomp sigma tau)) as [(f & f' & Hf & Hf' & Ef) | (B1 & b1 & B1' & b1' & Hb & Hb')].
@@ -457,8 +454,8 @@ Proof.
       destruct (el_of_ne _ _ _ _ Cs' Hd' P1' N1') as (X' & NX').
       pose proof (H1 _ _ _ _ _ Hc2 Hc2') as K.
       exists (Rs (dcomp dvar tau)); split.
-      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact (ccodes_all _ X) | | exact NX |];
-          [| intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ Cs) X Hx)].
+      * apply (teq_el_l _ _ _ _ _ _ _ _ (fun sigma => Rq (dcomp dvar tau) sigma)); [exact X | | exact NX |];
+          [| exact (el_ne_of_ne _ _ _ (fun sigma s => Rq (dcomp sigma tau) s) (cereg_shift _ _ Gr) Q1)].
         intros B b Hb; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs) Hd Hb) as [<- Sb].
         assert (K2 : teq_ l U A2 (ccode_env (ceval t (cenv_shift tau rho) (dcomp tau delta)) dvar) b
                        A2' (ccode_env (ceval t' (cenv_shift tau rho') (dcomp tau delta')) dvar) e2'
@@ -466,8 +463,8 @@ Proof.
           by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K); [reg | reg | reg | reg | apply ceenv_code_shift, Gr
                 | eapply seq_trans; [exact S2 | exact Sb] | apply ceenv_code_shift, Gr' | exact S2']).
         apply (teq_el_r_any l U _ _ _ _ _ _ _ K2 (cereg_mono _ (cereg_code _ _ Cs)) _ _ _
-                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ (ccodes_all _ X')); [| exact NX' |];
-          [| intros ? ? ? x _ Hx; destruct (ccode_all_ne _ _ _ (creg_mono _ Cs') X' Hx)].
+                 (fun sigma => Rq' (dcomp dvar tau) sigma) _ X'); [| exact NX' |];
+          [| exact (el_ne_of_ne _ _ _ (fun sigma s => Rq' (dcomp sigma tau) s) (cereg_shift _ _ Gr') Q1')].
         intros B' b' Hb'; destruct (ccode_unique _ _ _ _ _ _ (creg_mono _ Cs') Hd' Hb') as [<- Sb'].
         apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ K2);
           [reg | reg | reg | reg | apply ceenv_refl | apply seq_refl | apply ceenv_refl | exact Sb'].
