@@ -767,3 +767,46 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Thirty-nine declarations of D2-W that nothing in `theories/` or
+  `audit/` uses and that are no headline theorems, all kept from
+  LogRel-Coq, thirty-seven of them unused in D2's copies too:
+  `Algorithmic/ConvInvariantsElim.v`'s `neuConvRed_prem0`;
+  `AutoSubst/Extra.v`'s notations `comp` and `idterm`;
+  `GenericDeterminism.v`'s `isWfFun_isFun`;
+  `LogicalRelation/Definition/Prelude.v`'s `RedRel`;
+  `LogicalRelation/Definition/Universe.v`'s `level_unique'`;
+  `Syntax/NormalForms.v`'s `isNat_zero`, `isNat_succ`, `isNat_ne`,
+  `isId_refl`, `isId_ne` and `isNat_uniq`;
+  `Syntax/NormalFormsCanonical.v`'s `not_can_whne` and `not_whne_can`;
+  `Syntax/UntypedReduction.v`'s `red_whne`;
+  `Syntax/UntypedReductionLemmas.v`'s `eta_expand_beta`,
+  `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`;
+  `Syntax/Weakening.v`'s `wk_up_ren`; `Syntax/WeakeningSimpl.v`'s
+  `isPair_ren_wl`; `TypingProperties/Boundary.v`'s `conv_ctx_refl_l`;
+  `TypingProperties/ConvCtx.v`'s `conv_well_subst`;
+  `TypingProperties/NeutralConv.v`'s `conv_neu_refl`;
+  `TypingProperties/SubjectReduction.v`'s `subject_reduction_raw`
+  (used by D2's `TypingProperties/Consistency.v`) and
+  `subject_reduction_raw_ty`; `TypingProperties/TypeInjectivity.v`'s
+  `conv_univ_r`, `red_compl_prod_l` and `red_compl_sig_l`;
+  `TypingProperties/WhClassification.v`'s `fun_isFun`, `sig_isPair`,
+  `nat_isNat`, `empty_isEmpty` (used by D2's `Consistency.v`),
+  `id_isId`, `neutral_isNeutral` and `isType_ty`;
+  `Validity/Introductions/IdElim.v`'s `subst_subst_twice`; and
+  `Validity/Introductions/Sigma.v`'s `substSΣ` and `sigTmEq`. The
+  review of D2 (26fdb40) found none, so its search missed them.
+  `TypeInjectivity.v`'s `conv_id_r`, unused in D2-W, stays: D2's
+  `WhClassification.v` uses it, and the two `TypeInjectivity.v` are
+  an identical pair of `scripts/duplicate-exceptions.txt`. The
+  generated `AutoSubst/AstExt.v`'s unused `up_ren_ren_term_term` stays
+  with the rest of Autosubst's output. Fixing it removes dead code from
+  both rows, and from the deduplication's path, since every lemma left
+  is one more to make generic; nothing builds on them. Fix, one batch:
+  delete them from D2-W, and from D2 all but the two that D2's
+  `Consistency.v` uses; delete `neuConvRed_prem0`, `wk_up_ren` and
+  `isPair_ren_wl` also from the copies in D1, D3 and D5 that
+  `scripts/duplicate-exceptions.txt` pairs with D2's and D2-W's
+  (`Algorithmic/ConvInvariantsElim.v`, `Syntax/Weakening.v`,
+  `Syntax/WeakeningSimpl.v`), where they are unused too; say so in each
+  file's ledger note.
