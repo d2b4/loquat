@@ -134,7 +134,7 @@ Qed.
     decodings moved by [teq_ext]. *)
 Lemma unat_cext c d : creg c -> creg d -> comp_eq c d -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd E (P & N & Q); split; [| split].
+  intros Cc Cd E (P & N & Q & Hh); split; [| split; [| split; [| exact (cheads_ext _ _ (comp_eq_sym _ _ E) Hh)]]].
   - intros sigma A1 d1 K s.
     destruct (ccode_ext _ _ _ _ _ (comp_eq_sym _ _ E) K) as (d2 & K2 & _).
     exact (cread_ext _ _ _ E (P _ _ _ K2 s)).

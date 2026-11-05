@@ -76,6 +76,13 @@ Proof.
   - rewrite H; eexists; reflexivity.
 Qed.
 
+Lemma cheads_ren xi c : cheads (cren xi c) <-> cheads c.
+Proof.
+  split; intros H sigma A1 d1 Hc.
+  - exact (H sigma _ _ (proj2 (ccode_ren _ _ _ _ _) Hc)).
+  - exact (H sigma _ _ (proj1 (ccode_ren _ _ _ _ _) Hc)).
+Qed.
+
 Lemma ceenv_code_ren xi c sigma :
   ceenv (ccode_env (cren xi c) sigma) (cenv_ren xi (ccode_env c sigma)).
 Proof. intros k m s; cbv [ccode_env cenv_ren cren vren]; destruct (c m sigma); apply req_refl. Qed.
@@ -211,7 +218,7 @@ Qed.
     renaming. *)
 Lemma unat_ren l xi c : creg c -> unat (teq l) c -> unat (teq l) (cren xi c).
 Proof.
-  intros C (P & N & Q); split; [| split].
+  intros C (P & N & Q & Hh); split; [| split; [| split; [| exact (proj2 (cheads_ren _ _) Hh)]]].
   - intros sigma A1 d1 K s; destruct (P _ _ _ (proj1 (ccode_ren _ _ _ _ _) K) s) as [(A2 & d2 & K2) | (e & He)];
       [left; exists A2, d2; apply ccode_ren, K2 | right; exists (tm_ren xi e); apply ccne_ren, He].
   - intros xi' sigma s A1 d1 A2 d2 K1 K2.

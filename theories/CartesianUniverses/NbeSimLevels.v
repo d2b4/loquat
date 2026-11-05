@@ -75,7 +75,7 @@ Qed.
 
 Lemma unat_sim b c d : creg c -> creg d -> dsim b d c -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd Ed (P & N & Q); split; [| split].
+  intros Cc Cd Ed (P & N & Q & Hh); split; [| split; [| split; [| exact (cheads_dsim _ _ _ Ed Hh)]]].
   - intros sigma B1 e1 K s; destruct (dcode_r _ _ _ _ _ _ Ed K) as (A1 & d1 & H1).
     exact (dcread _ _ _ _ Ed (P _ _ _ H1 s)).
   - intros xi sigma s B1 e1 B2 e2 K1 K2.

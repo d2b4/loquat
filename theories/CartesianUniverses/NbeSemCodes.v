@@ -41,6 +41,24 @@ Proof.
   unfold ceval; rewrite H; reflexivity.
 Qed.
 
+(** Such a decoding is at its head: [t] is the code of a type former
+    other than a Glue type, or a Glue code whose cofibration holds at
+    no stage. *)
+Lemma ccon_chead t A d : ccon t A -> chead A d.
+Proof.
+  intros H; pose proof (f_equal (fun v => v dvar) (H 0 (fun _ => vbot) d)) as E.
+  destruct t; try (match type of H with ccon (cglue ?c _ _ _) _ =>
+    cbn [eval] in E; cbv beta zeta in E; destruct (Decision.decide [] (csubst (dcomp dvar d) c)) eqn:Eb;
+    unfold vbot, vcode in E; [discriminate E | injection E as <-; cbn [chead];
+     rewrite <- (Stages.csubst_seq _ _ _ (dcomp_id_l d)); exact Eb] end).
+  all: cbn in E; unfold vcode, vbot, rloop in E; try discriminate E; try (injection E as <-; exact I).
+  all: try (match type of E with context [match ?T with _ => _ end] => destruct T end; cbn in E).
+  all: repeat match type of E with context [if ?b then _ else _] => destruct b end; try discriminate E.
+Qed.
+
+Lemma ccon_cheads t A rho delta : ccon t A -> cheads (ceval t rho delta).
+Proof. intros H sigma A1 d1 K; rewrite (ccon_ccode _ _ _ _ _ _ _ H K); exact (ccon_chead _ _ _ H). Qed.
+
 Lemma ccon_ne t A rho delta sigma e : ccon t A -> ~ ccne (ceval t rho delta) sigma e.
 Proof. intros H (m & E); destruct m; [discriminate |]; unfold ceval in E; rewrite H in E; discriminate. Qed.
 
@@ -52,7 +70,7 @@ Section Con.
 
   Lemma unat_ccon t rho delta : ccon t A -> unat (teq j) (ceval t rho delta).
   Proof.
-    intros H; split; [| split].
+    intros H; split; [| split; [| split; [| exact (ccon_cheads _ _ _ _ H)]]].
     - intros sigma A1 d1 _ s; left; exact (ccon_read _ _ _ _ _ H).
     - intros xi sigma s A1 d1 A2 d2 K1 K2.
       rewrite (ccon_ccode _ _ _ _ _ _ _ H K1), (ccon_ccode _ _ _ _ _ _ _ H K2).

@@ -214,6 +214,9 @@ Lemma dclo_code b c d sigma A delta A' delta' :
   dclo b A (ccode_env c sigma) delta A' (ccode_env d sigma) delta'.
 Proof. destruct b; intros; [apply cclo_sim_code | apply (cclo_sim_code d c)]; assumption. Qed.
 
+Lemma cheads_dsim b c d : dsim b c d -> cheads d -> cheads c.
+Proof. destruct b; [apply cheads_sim | apply cheads_sim_r]. Qed.
+
 (** The neutral reading of the other side, with similar closures. *)
 Lemma dclo_cne b c d sigma m A rho delta e :
   creg c -> creg d -> dsim b c d -> c m sigma = RNe A rho delta e ->

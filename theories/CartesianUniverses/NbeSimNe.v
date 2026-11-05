@@ -72,6 +72,20 @@ Proof.
   exists A, delta, xi, tau; split; [exists m, rho; exact E' | split; assumption].
 Qed.
 
+(** Every code at its head, along similar computations
+    (NbePer.v's [cheads]). *)
+Lemma cheads_sim c d : csim c d -> cheads d -> cheads c.
+Proof.
+  intros Q H sigma A1 d1 Hc; destruct (ccode_sim _ _ _ _ _ Q Hc) as (A2 & d2 & xi & tau & Hd & -> & S).
+  exact (proj2 (chead_sim _ _ _ _ _ S) (H _ _ _ Hd)).
+Qed.
+
+Lemma cheads_sim_r c d : csim c d -> cheads c -> cheads d.
+Proof.
+  intros Q H sigma A2 d2 Hd; destruct (ccode_sim_r _ _ _ _ _ Q Hd) as (A1 & d1 & xi & tau & Hc & EA & S).
+  apply (proj1 (chead_sim xi tau _ _ _ S)); rewrite <- EA; exact (H _ _ _ Hc).
+Qed.
+
 (** A neutral reading of a regular computation and the similar reading
     of a similar regular computation give similar closures, with the
     neutrals' environments. *)

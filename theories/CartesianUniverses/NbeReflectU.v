@@ -249,11 +249,16 @@ Proof.
       destruct Ax as [(L1 & L2) | (e & N & _)];
         [right; exists x; split; [exact (proj1 U1) | split; [exact (proj1 Kx) | split; assumption]]
         | left; exists e; exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)]. }
-  apply (unat_glue j c d Rc Rd Nd); intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
-  destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _).
-  exists x; split; [exact (proj1 U1) | split; [exact U1 |]].
-  destruct Ax as [Q | (e & N & Nx)]; [left; exact Q | right; exists e].
-  split; [exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N) | exact (cneu_univ _ _ _ _ _ _ (proj1 (proj1 U1)) Nx)].
+  apply (unat_glue j c d Rc Rd Nd).
+  - intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
+    destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (U1 & _).
+    exists x; split; [exact (proj1 U1) | split; [exact U1 |]].
+    destruct Ax as [Q | (e & N & Nx)]; [left; exact Q | right; exists e].
+    split; [exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N) | exact (cneu_univ _ _ _ _ _ _ (proj1 (proj1 U1)) Nx)].
+  - apply (cheads_glue _ Rc); intros sigma; destruct (H sigma) as (x & R' & D & Hx & Ax).
+    destruct (teq_univ_urel _ _ _ _ _ _ _ _ D Hx) as (_ & _ & (_ & _ & _ & Hh) & _).
+    exists x; split; [exact Hh |].
+    destruct Ax as [Q | (e & N & _)]; [left; exact Q | right; exists e; exact (cneu_univ _ _ _ _ _ _ (proj1 Rc) N)].
 Qed.
 
 Lemma cdef_univ j R : j < l -> releq R (U j) -> cdef_at R.

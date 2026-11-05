@@ -159,6 +159,14 @@ Proof.
   exists delta'; split; [exists m', rho'; exact Hd | exact Hs].
 Qed.
 
+(** Every code at its head, along cofinal computations
+    (NbePer.v's [cheads]). *)
+Lemma cheads_cle c d : cle c d -> cheads d -> cheads c.
+Proof.
+  intros Q H sigma A1 d1 Hc; destruct (ccode_cle _ _ _ _ _ Q Hc) as (d2 & Hd & S).
+  exact (chead_seq _ _ _ (seq_sym _ _ S) (H _ _ _ Hd)).
+Qed.
+
 Lemma cenv_le_cne c d sigma : cle c d -> cenv_le (cne_env c sigma) (cne_env d sigma).
 Proof. intros H m; destruct (H m) as (m' & Hm); exists m'; intros k s; apply rd_env_rle, Hm. Qed.
 

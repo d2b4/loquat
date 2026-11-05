@@ -41,7 +41,7 @@ Lemma unat_shift_at j c sigma : creg c -> unat (teq j) (comp_shift sigma c) ->
      exists R, teq j (TEl (var 0)) (fun _ => cren xi (comp_shift (dcomp s sigma) c)) dvar
        A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s d1) R).
 Proof.
-  intros C (_ & N & Q) A1 d1 K1; split.
+  intros C (_ & N & Q & _) A1 d1 K1; split.
   - intros xi s A2 d2 K2.
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
     destruct (ccode_stage_seq _ _ _ _ _ C
@@ -78,7 +78,10 @@ Lemma unat_stages j c : creg c ->
   (forall sigma A delta, ccode c sigma A delta -> unat (teq j) (comp_shift sigma c)) ->
   unat (teq j) c.
 Proof.
-  intros C H; split; [| split].
+  intros C H; split; [| split; [| split]].
+  4:{ intros sigma A1 d1 K; destruct (H _ _ _ K) as (_ & _ & _ & Hh).
+      destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & S).
+      apply (chead_seq _ d2); [first [exact S | exact (seq_sym _ _ S)] | exact (Hh dvar A1 d2 K2)]. }
   - intros sigma A1 d1 K s; destruct (H _ _ _ K) as (P & _).
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & _).
     exact (cread_seq _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) (P dvar A1 d2 K2 s)).
@@ -161,6 +164,20 @@ Proof.
     right; exists A0, a1, B0, b1, R'; split; [exact Kc | split; [exact Kd | exact D]].
 Qed.
 
+(** A computation that at each stage reads a neutral code, or agrees
+    cofinally with one whose codes are at their heads read at the
+    identity stage, has its codes at their heads. *)
+Lemma cheads_glue c : creg c ->
+  (forall sigma, exists x, cheads x /\
+     (rcof (fun m => c m sigma) (fun m => x m dvar) \/ exists e, ccne c sigma e)) ->
+  cheads c.
+Proof.
+  intros Cc H sigma A1 d1 K; destruct (H sigma) as (x & Hx & [Q | (e & He)]);
+    [| destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cc) He K)].
+  destruct (ccode_rcof _ _ _ _ _ _ Q K) as (d2 & K2 & S).
+  exact (chead_seq _ _ _ (seq_sym _ _ S) (Hx _ _ _ K2)).
+Qed.
+
 (** A computation that agrees at each stage [σ] with one related at a
     universe to the shift of [d] by [σ], where [d] has natural codes,
     has natural codes: a code it reads at [σ] is one [d] reads there,
@@ -170,9 +187,9 @@ Qed.
 Lemma unat_glue j c d : creg c -> creg d -> unat (teq j) d ->
   (forall sigma, exists x, creg x /\ univ_rel (teq j) x (comp_shift sigma d) /\
      (rcof (fun m => c m sigma) (fun m => x m dvar) \/ exists e, ccne c sigma e /\ ccne x dvar e)) ->
-  unat (teq j) c.
+  cheads c -> unat (teq j) c.
 Proof.
-  intros Cc Cd (Pd & Nd & Qd) H; pose proof (glue_univ j c d Cc Cd H) as Ucd.
+  intros Cc Cd (Pd & Nd & Qd & _) H Hh; pose proof (glue_univ j c d Cc Cd H) as Ucd.
   (* A code [c] reads is one [d] reads, where they agree cofinally. *)
   assert (Fw : forall sigma A delta, ccode c sigma A delta ->
             (exists x, creg x /\ univ_rel (teq j) x (comp_shift sigma d) /\
@@ -193,7 +210,7 @@ Proof.
       [destruct (ccne_ccode _ _ _ _ _ (creg_mono _ (creg_shift sigma _ Cd)) He K1) |].
     destruct Q as [Q | (e & _ & He)]; [| destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Cx) He Hx)].
     destruct (ccode_rcof _ _ _ _ _ _ (rcof_sym _ _ Q) Hx) as (a1 & Kc & _); exists A0, a1; exact Kc. }
-  split; [| split].
+  split; [| split; [| split; [| exact Hh]]].
   - intros sigma A1 d1 K s; destruct (Fw _ _ _ K) as (_ & B & f & Kd).
     exact (univ_cread_r _ _ _ _ Ucd (Pd _ _ _ Kd s)).
   - intros xi sigma s A1 d1 A2 d2 K1 K2.

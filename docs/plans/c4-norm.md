@@ -55,11 +55,9 @@ fragment, which has no Kan composition and no Glue types.
         `ucl_glue`), one part remains:
         - (n3d8h2b) against the other right sides, Glue types whose
           cofibrations hold and decodings, the latter reading at each
-          stage codes at their heads (`NbeCanon.v`'s `cheads`), so Glue
+          stage codes at their heads (`NbePer.v`'s `cheads`), so Glue
           types off their cofibrations (decision of 2026-11-05 on the
           route of (n3d8h2b)). Split:
-          - (n3d8h2b2) `urel` asks `cheads` of its computations, with
-            its producers and laws;
           - (n3d8h2b3) `teq_el_l` and `teq_el_r` ask `cheads` of their
             code lines, with the laws and producers of `teq_`;
           - (n3d8h2b4) the predicate: the right side's head along the
@@ -134,10 +132,6 @@ fragment, which has no Kan composition and no Glue types.
   clause at a Glue code through `teq_glue_l`'s inversion, as
   `csem_ty_glue_face` uses it.
 
-- From the decision of 2026-11-05 on the route of (n3d8h2b): untested
-  is that reflection at a universe reads, at the later stages where a
-  neutral code reads a code, that code at its head, as (n3d8h2b2) asks
-  of `urel`'s computations.
 - From (n3d8g7c4b2): `NbeKanUFun.v` takes as a hypothesis the Kan
   predicate at the lines of the tube's decodings, at level `j`. But
   `ckan_at` at `TU j` quantifies over tubes that are any terms whose

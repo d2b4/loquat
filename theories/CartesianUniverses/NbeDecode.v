@@ -93,7 +93,7 @@ Lemma unat_el j c : creg c -> unat (teq j) c ->
   forall t E dE, cereg E -> ccof (ceval t E dE) (comp_shift (dcomp s sigma) c) ->
   teq j (TEl t) E dE A1 (cenv_shift s (ccode_env c sigma)) (dcomp s delta1) (cnat_rel j c sigma s).
 Proof.
-  intros C (_ & _ & Q) sigma s A1 d1 e K Ke t E dE GE F.
+  intros C (_ & _ & Q & _) sigma s A1 d1 e K Ke t E dE GE F.
   destruct (Q (fun n => n) sigma s A1 d1 e K Ke) as (R & D).
   assert (G0 : cereg (fun _ : nat => cren (fun n => n) (comp_shift (dcomp s sigma) c)))
     by exact (fun _ => creg_ren _ _ (creg_shift _ _ C)).
@@ -224,12 +224,14 @@ Proof. intros G G' (H & _ & N & N' & _); exact (teq_decode _ _ _ _ _ _ _ G G' H 
     [bool], so its codes persist and are natural. *)
 Example unat_cbool j l rho delta : unat (teq j) (ceval (cbool l) rho delta).
 Proof.
-  split; [| split].
+  split; [| split; [| split]].
   - intros sigma A1 d1 _ s; left; exists TBool, (dcomp (dcomp s sigma) delta), 1; eexists; reflexivity.
   - intros xi sigma s A1 d1 A2 d2 (n & r & E) (n' & r' & E').
     destruct n, n'; cbn in E, E'; try discriminate.
     injection E as <- _; injection E' as <- _; exists bool_rel; apply teq_bool_any.
   - intros xi sigma s A1 d1 e _ (n & E); destruct n; discriminate.
+  - intros sigma A1 d1 (n & r & E); destruct n; cbn in E; [discriminate |].
+    injection E as <- _; exact I.
 Qed.
 
 (** Two computations that read only the neutral code [e], at every
@@ -245,7 +247,7 @@ Proof.
     by (intros c C Ec sigma A1 d1;
         apply (ccne_ccode _ _ e _ _ (creg_mono _ C)); exists 1; apply Ec).
   assert (U : forall c, creg c -> (forall m sigma, c (S m) sigma = RNf e) -> unat (teq j) c)
-    by (intros c C Ec; split; [| split]; intros * K; destruct (N c C Ec _ _ _ K)).
+    by (intros c C Ec; split; [| split; [| split]]; [intros * K .. | intros sigma A1 d1 K]; destruct (N c C Ec _ _ _ K)).
   apply teq_decode; [exact G | exact G' | | apply U, E; apply creg_eval, G | apply U, E'; apply creg_eval, G'].
   split; [apply creg_eval, G | split; [apply creg_eval, G' |]]; intros xi sigma.
   left; exists e; split; exists 1; [apply E | apply E'].

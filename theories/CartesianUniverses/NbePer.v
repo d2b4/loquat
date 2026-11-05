@@ -56,7 +56,9 @@
       shifts of their decodings, where a neutral code by [TEl]
       ([unat]), as [teq_el_l] and [teq_ne] ask of the codes
       a decoded term reads (the decision of 2026-11-01 on the split of
-      (n3d8e)), and the Kan clause of each side at the decodings of the
+      (n3d8e)), and at their heads ([cheads]: decoding neither to a
+      decoding nor to a Glue type whose cofibration holds; the decision
+      of 2026-11-05 on the route of (n3d8h2b)), and the Kan clause of each side at the decodings of the
       codes it reads, stage by stage ([ukel], NbeKanClause.v), which
       reflection and gluing at a universe give with no condition (the
       decisions of 2026-11-05 on how gluing at a universe gets the
@@ -91,12 +93,14 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
     CartesianUniverses.StageLaws, CartesianUniverses.NbeKanClause,
-    CartesianUniverses.Equivalences, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.Equivalences, CartesianInterval.Decision,
+    CartesianInterval.Stages, CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianInterval Require Stages StageDecisions.
 From Loquat.CartesianUniverses Require Export StageLaws Computations NbePerS1 NbeKanClause.
 From Loquat.CartesianUniverses Require Import Equivalences.
 Import ListNotations.
@@ -173,6 +177,27 @@ Definition chead (A : ty) (delta : stage) : Prop :=
 Definition cheads (c : comp) : Prop :=
   forall sigma A1 delta1, ccode c sigma A1 delta1 -> chead A1 delta1.
 
+(** At pointwise equal stages. *)
+Lemma chead_seq A d d' : seq d d' -> chead A d -> chead A d'.
+Proof. intros S; destruct A; cbn [chead]; try tauto; rewrite (Stages.csubst_seq _ _ _ S); tauto. Qed.
+
+(** Renamed and substituted, at a stage composed with the
+    substitution. *)
+Lemma chead_sim xi tau A d d' : seq (dcomp d tau) d' ->
+  chead (ty_ren xi (ty_dsubst tau A)) d <-> chead A d'.
+Proof.
+  intros S; destruct A; cbn [ty_dsubst ty_ren chead]; try tauto.
+  rewrite (StageDecisions.decide_sim _ _ _ _ S); tauto.
+Qed.
+
+(** Lifted. *)
+Lemma chead_lift A d : chead (ty_lift A) d <-> chead A d.
+Proof. destruct A; cbn [ty_lift chead]; tauto. Qed.
+
+(** Shifted. *)
+Lemma cheads_shift tau c : cheads c -> cheads (comp_shift tau c).
+Proof. intros H sigma A1 d1 Hc; exact (H (dcomp sigma tau) A1 d1 Hc). Qed.
+
 (** Reflection of the neutral [e] at a type closure, fuel by fuel. *)
 Definition creflect (A : ty) (rho : cenv) (delta : stage) (e : tm) : comp :=
   fun m => vreflect m A (cat rho m) delta e.
@@ -219,7 +244,9 @@ Definition urb_rel (j : nat) : crel := fun c c' => forall xi sigma, exists t,
     [s ∘ σ]; where a code, its decoding there is equal, under every
     renaming, to the shift by [s] of the decoding at [σ]; where a
     neutral code, [TEl (var 0)] under the environment holding only
-    [c], renamed and shifted to [s ∘ σ], is equal to that shift. *)
+    [c], renamed and shifted to [s ∘ σ], is equal to that shift; and
+    every code [c] reads is at its head ([cheads]; the decision of
+    2026-11-05 on the route of C4's Norm part (n3d8h2b)). *)
 Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop) (c : comp) : Prop :=
   (forall sigma A1 delta1, ccode c sigma A1 delta1 -> forall s, cread c (dcomp s sigma)) /\
   (forall xi sigma s A1 delta1 A2 delta2, ccode c sigma A1 delta1 ->
@@ -228,7 +255,8 @@ Definition unat (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
        A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R) /\
   (forall xi sigma s A1 delta1 e, ccode c sigma A1 delta1 -> ccne c (dcomp s sigma) e ->
      exists R, E (TEl (var 0)) (fun _ => cren xi (comp_shift (dcomp s sigma) c)) dvar
-       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R).
+       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s delta1) R) /\
+  cheads c.
 
 (** The relation at the universe [TU j]: codes related by [univ_rel]
     that read back alike at [j], each of whose codes persist and are

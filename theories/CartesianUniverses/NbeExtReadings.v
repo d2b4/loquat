@@ -48,6 +48,14 @@ Proof.
   exists delta'; split; [exists m, rho'; exact Hd | exact Hs].
 Qed.
 
+(** Every code at its head, along equal computations (NbePer.v's
+    [cheads]). *)
+Lemma cheads_ext c d : comp_eq c d -> cheads d -> cheads c.
+Proof.
+  intros Q H sigma A1 d1 Hc; destruct (ccode_ext _ _ _ _ _ Q Hc) as (d2 & Hd & S).
+  exact (chead_seq _ _ _ (seq_sym _ _ S) (H _ _ _ Hd)).
+Qed.
+
 Lemma cread_ext c d sigma : comp_eq c d -> cread c sigma -> cread d sigma.
 Proof.
   intros E [(B & b & Hb) | (x & Hx)]; [left | right; exists x; exact (ccne_ext _ _ _ _ E Hx)].

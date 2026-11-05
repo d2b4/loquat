@@ -59,7 +59,7 @@ Qed.
     their decodings moved by [teq_cof] and [teq_mv]. *)
 Lemma unat_cof c d : creg c -> creg d -> ccof c d -> unat (teq l) c -> unat (teq l) d.
 Proof.
-  intros Cc Cd Ec (P & N & Q); split; [| split].
+  intros Cc Cd Ec (P & N & Q & Hh); split; [| split; [| split; [| exact (cheads_cle _ _ (proj2 Ec) Hh)]]].
   - intros sigma B1 e1 K s; destruct (ccode_cle _ _ _ _ _ (proj2 Ec) K) as (f1 & H1 & _).
     exact (cread_cle _ _ _ (proj1 Ec) (P _ _ _ H1 s)).
   - intros xi sigma s B1 e1 B2 e2 K1 K2.

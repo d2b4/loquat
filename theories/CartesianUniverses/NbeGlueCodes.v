@@ -111,7 +111,12 @@ Qed.
 Theorem unat_cglue : unat (teq l) X.
 Proof.
   pose proof creg_cglue as CX.
-  split; [| split].
+  split; [| split; [| split]].
+  4:{ intros sigma A1 d1 K; destruct (decide [] (csubst (dcomp sigma delta) c)) eqn:Dsg.
+      - destruct (ccode_stage_seq _ _ _ _ _ CX (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & S).
+        apply (chead_seq _ d2); [first [exact S | exact (seq_sym _ _ S)] |].
+        exact (proj2 (proj2 (proj2 (proj1 (proj2 (proj2 (urel_cglue_on _ Dsg)))))) dvar A1 d2 K2).
+      - destruct (ccode_cglue_off_eq c t f b rho delta _ _ _ Dsg K) as (-> & ->); exact Dsg. }
   - intros sigma A1 d1 K s.
     destruct (decide [] (csubst (dcomp (dcomp s sigma) delta) c)) eqn:Ds.
     + destruct (univ_at_shift _ _ _ _ (fun n => n) CX CX (proj1 (urel_cglue_on _ Ds)))

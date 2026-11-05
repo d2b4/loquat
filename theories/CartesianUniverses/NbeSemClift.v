@@ -97,7 +97,9 @@ Qed.
 Lemma unat_clift l t rho delta : cereg rho -> unat (teq l) (ceval t rho delta) ->
   unat (teq (S l)) (ceval (clift t) rho delta).
 Proof.
-  intros G (P & N & Q); split; [| split].
+  intros G (P & N & Q & Hh); split; [| split; [| split]].
+  4:{ intros sigma A1 d1 K; destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & S0).
+      apply chead_lift, (chead_seq _ d); [first [exact S0 | exact (seq_sym _ _ S0)] | exact (Hh _ _ _ K0)]. }
   - intros sigma A1 d1 K s.
     destruct (ccode_lift_l t rho delta G _ _ _ K) as (A & d & -> & K0 & _).
     destruct (P _ _ _ K0 s) as [(A2 & d2 & K2) | (e & He)]; [left | right; exists (clift e); exact (ccne_lift t rho delta G _ _ He)].

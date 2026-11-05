@@ -150,7 +150,7 @@ Qed.
     composite stages, which persist and are natural there. *)
 Lemma unat_shift l tau c : creg c -> unat (teq l) c -> unat (teq l) (comp_shift tau c).
 Proof.
-  intros C (P & N & Q); split; [| split].
+  intros C (P & N & Q & Hh); split; [| split; [| split; [| exact (cheads_shift _ _ Hh)]]].
   - intros sigma A1 d1 K s; exact (cread_seq _ _ _ C (seq_sym _ _ (dcomp_assoc s sigma tau)) (P _ _ _ K s)).
   - intros xi sigma s A1 d1 A2 d2 K1 K2.
     destruct (ccode_stage_seq _ _ _ _ _ C (dcomp_assoc s sigma tau) K2) as (d3 & K3 & S).
