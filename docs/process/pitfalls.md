@@ -539,6 +539,11 @@ repository also goes into its standards.
   definition, so `rewrite` with an equation stated at `ρ` finds no
   subterm; `fold ρ` first.
 
+- 2026-11-05, in C4's Norm part (n3d8h3c4b). `destruct a, b` on readings
+  names the constructors' arguments `s`, `t`, `r`; a later `intros s`
+  fails with "s is already used", and inside `first [...]` that shows
+  only as "No applicable tactic". Use `intros ?` after such a `destruct`.
+
 ## Exports and shadowing
 
 - 2026-11-04, in C4's `NbeUnatStages.v`. A plan that uses a lemma in a
@@ -796,6 +801,11 @@ repository also goes into its standards.
   the call report completion at once while the job goes on; run
   `make verify` directly in the background call, so its notification means
   it ended.
+
+- 2026-11-05. A Bash tool command that ends in `( ... ) &` reports
+  completed at once, while the subshell goes on; the task's notification
+  says nothing of the inner command. Run `make verify` as the command
+  itself, with the tool's `run_in_background`, and read its log.
 
 ## C1c's evaluation model
 

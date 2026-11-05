@@ -56,20 +56,19 @@ fragment, which has no Kan composition and no Glue types.
         - (n3d8h3c) the clause at Π and Σ codes, whose family's instance
           on an arbitrary right side comes from a law of evaluation under
           a substitution (decision of 2026-11-05 on that instance). Split:
-          - (n3d8h3c4) `teq_` moves along the two directions together, after
-            `NbePerSim.v`: by induction on `teq_`, along `NbeSbComp.v`'s `csb`
-            and `cclo_sb`. Its use: with `ρ' k := ceval (sg k) E D`,
+          - (n3d8h3c4) `teq_` moves along the two directions together, by
+            `NbePerSb.v`'s `teq_sb`, along `NbeSbComp.v`'s `csb` and
+            `cclo_sb`, whose hypothesis at the universes is left. Its use: with
+            `ρ' k := ceval (sg k) E D`,
             `ceval t[sg] E D m` is below `ceval t ρ' D m` by `eval_sub` at the
             grade `m`, and `ceval t ρ' D m` is below `ceval t[sg] E D (2m+1)`
             by `eval_sup` at the grade `m`, with `env_sup` from `rsup_of_rle`
-            and the fuel's monotonicity. Split:
-            - (n3d8h3c4c) one induction on `teq_` over the laws of a relation
-              of computations and closures, moved from `NbePerSim.v`, of which
-              `teq_sim` and the law along `csb` are instances;
-            - (n3d8h3c4d) the universes, after `NbeSimLevels.v`: `urb` from the
-              readback clauses of `eval_sub` and `eval_sup`, and `cclo_sb` as a
-              constructor of `clsame`, with `ckan_at_abs_same`'s case after
-              `NbeKanSim.v`, since `ty_abs` ignores a substitution of terms;
+            and the fuel's monotonicity. Left, as (n3d8h3c4d): the universes,
+            after `NbeSimLevels.v`, over its laws as `NbePerMove.v` is: `urb`
+            from the readback clauses of `eval_sub` and `eval_sup`, and
+            `cclo_sb` as a constructor of `clsame`, with `ckan_at_abs_same`'s
+            case after `NbeKanSim.v`, since `ty_abs` ignores a substitution of
+            terms;
           - (n3d8h3c5) `ckan_at_pi` and `ckan_at_sigma` without their family
             instances, from (n3d8h3c4);
           - (n3d8h3c6) the predicate at a Π or Σ type of decodings of codes

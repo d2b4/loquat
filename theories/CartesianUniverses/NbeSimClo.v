@@ -112,6 +112,9 @@ Definition ty_same_head (A A' : ty) : Prop :=
   | _, _ => False
   end.
 
+Lemma ty_same_head_sym A A' : ty_same_head A A' -> ty_same_head A' A.
+Proof. destruct A, A'; simpl; auto. Qed.
+
 Lemma cclo_sim_head A rho delta A' rho' delta' :
   cclo_sim A rho delta A' rho' delta' -> ty_same_head A A'.
 Proof. intros H; destruct (H 0) as (z & tau & -> & _); destruct A'; simpl; reflexivity. Qed.

@@ -84,9 +84,6 @@ Lemma dclo_ren b A rho delta A' rho' delta' xi :
   dclo b A (cenv_ren xi rho) delta A' (cenv_ren xi rho') delta'.
 Proof. destruct b; apply cclo_sim_ren. Qed.
 
-Lemma ty_same_head_sym A A' : ty_same_head A A' -> ty_same_head A' A.
-Proof. destruct A, A'; simpl; auto. Qed.
-
 Lemma dclo_head b A rho delta A' rho' delta' :
   dclo b A rho delta A' rho' delta' -> ty_same_head A A'.
 Proof.

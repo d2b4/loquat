@@ -327,3 +327,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSbClo.v` | written | C4's `NbeSimClo.v`, at closures related up to a substitution of terms |
 | `CartesianUniverses/NbeSbRead.v` | written | C4's `NbeSimNe.v` and `NbeSimS1.v`'s part at `bool`, along `csb`, one proof serving a code's closure and a neutral's |
 | `CartesianUniverses/NbeSbS1.v` | written | C4's `NbeSimS1.v`'s part at the circle, along `csb` |
+| `CartesianUniverses/NbePerMove.v` | written | moved from C4's `NbePerSim.v`, over the laws of a relation as hypotheses |
+| `CartesianUniverses/NbePerSb.v` | written | C4's `NbeSimDir.v` and `NbePerSim.v`, along `csb` and `cclo_sb` |
