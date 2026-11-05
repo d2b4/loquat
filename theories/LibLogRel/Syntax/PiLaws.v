@@ -118,4 +118,8 @@ Lemma subst_prod (A B : term) (σ : nat -> term) :
   (Prod A B)[σ] = Prod A[σ] B[up_subst_fun σ].
 Proof. now rewrite Prod_subst, up_subst_fun_subst. Qed.
 
+Lemma subst_lam (A t : term) (σ : nat -> term) :
+  (Lam A t)[σ] = Lam A[σ] t[up_subst_fun σ].
+Proof. now rewrite Lam_subst, up_subst_fun_subst. Qed.
+
 End PiLaws.

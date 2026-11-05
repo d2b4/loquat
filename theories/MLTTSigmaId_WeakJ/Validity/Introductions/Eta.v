@@ -4,7 +4,9 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Lambda.v at commit 9ca549d, from
-    redtm_app_helper to the end.
+    redtm_app_helper to the end, with the equations eq_subst_3 and
+    eq_upren stated at the terms of this system, as they are used here;
+    LibLogRel.ValidityIntroLambda states them generic over the terms.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
@@ -38,6 +40,14 @@ From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Lambda.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.
+
+Lemma eq_subst_3 t a ρ σ : t[up_term_term σ][a .: ρ >> tRel] = t[up_term_term σ⟨ρ⟩][a..].
+Proof.
+  bsimpl ; now substify.
+Qed.
+
+Lemma eq_upren t σ ρ : t[up_term_term σ]⟨upRen_term_term ρ⟩ = t[up_term_term σ⟨ρ⟩].
+Proof. asimpl; unfold Ren1_subst; asimpl; substify; now asimpl. Qed.
 
 Section LambdaEta.
 Context `{GenericTypingProperties}.

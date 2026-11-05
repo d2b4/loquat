@@ -462,6 +462,24 @@ repository also goes into its standards.
   epose proof (h := scheme motives _ _ _ _)`, prove the premises, then
   `destruct h; split; assumption`, and `cbv beta` the premises first,
   since `intros` does not introduce under the motive's β-redex.
+- 2026-11-04, in `LibLogRel/ValidityIntroLambda.v`. A substitution
+  renamed by a well-formed weakening, `σ⟨ρ⟩ n`, is `Ren1_subst` inside
+  `Ren1_well_wk`, and `ren1` reduces only on a constructor (`!_`), so
+  neither `cbn` nor `rewrite ren_as_subst` reaches the term `σ n`
+  under it; rewrite first with a lemma `(σ⟨ρ⟩ : nat -> term) n = ((σ
+  n)⟨ρ⟩ : term)` proved by `reflexivity` (the casts fix the instance,
+  which resolution cannot find without them).
+- 2026-11-04, in `LibLogRel/ValidityIntroLambda.v`. In a goal `[R | Δ
+  ||- t ≅ u : A]` whose `R` is an `eq_rect_r` of a reducibility by an
+  equation of `A`, `rewrite !up_single_subst` rewrote one side and
+  left the other, and `now` then failed; move the goal to an `R'` without the cast first, `eapply
+  (irrLREq R'); [now rewrite eq|]`, then rewrite the terms.
+- 2026-11-04, in `LibLogRel/ValidityIntroLambda.v`. A generic term
+  former of `PiRedTm` and `isLRFun` (`Lam`) is not determined by their
+  other arguments; write `PiRedTm (Lam := Lam)` in a statement, or
+  elaboration fails on an unresolved `?Lam`. Injectivity of a generic
+  former is `Prod_inj` of `TermFormerLaws`, where the rows used an
+  injection pattern `[= e3 e4]`.
 
 ## Exports and shadowing
 
