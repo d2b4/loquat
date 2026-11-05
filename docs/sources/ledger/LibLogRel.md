@@ -114,6 +114,11 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelNeutral.v` | adapted | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, from `reflect_Nat` to the end [82] |
 | `LibLogRel/LogRelInstKripke.v` | adapted | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, with `instKripke` of `theories/LogicalRelation/Definition/Helper.v` [83] |
 | `LibLogRel/LogRelNormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d` [84] |
+| `LibLogRel/LogRelIntroUniverse.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` [85] |
+| `LibLogRel/LogRelIntroPoly.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` [85] |
+| `LibLogRel/LogRelIntroPi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d` [85] |
+| `LibLogRel/LogRelIntroApplication.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d` [85] |
+| `LibLogRel/LogRelIntroSimpleArr.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d` [85] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -201,3 +206,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 82. `LibLogRel/LogRelNeutralLemmas.v` and `LibLogRel/LogRelNeutral.v`: moved from the copies of `LogicalRelation/NeutralLemmas.v` and `LogicalRelation/Neutral.v` in D2 and D2-W on 2026-11-04, generic over the terms; the positivity of ℕ and of identity types comes from two fields added to `WhTypeLaws` (`LogRelWhRedTy.v`) for the move; `reflect_Sig`, `reflect_Id` and `reflectLR`, headline theorems, are restated in the rows
 83. `LibLogRel/LogRelInstKripke.v`: moved from the copies of `LogicalRelation/InstKripke.v` and of `instKripke` in `LogicalRelation/Definition/Helper.v` in D2 and D2-W on 2026-11-04, generic over the terms, the substitutions written with Autosubst's `ids` in place of the rows' `tRel`; `instKripkeSubstTm`, a headline theorem, is restated in the rows
 84. `LibLogRel/LogRelNormalRed.v`: moved from the copies of `LogicalRelation/NormalRed.v` in D2 and D2-W on 2026-11-04, generic over the terms; `redSubst` injects equations of types by the laws of `TermFormerLaws.v` and proves a type former in weak-head normal form by the `isType` laws of `LogRelWhRedTy.v`, where the rows' tactic used `injection` and their `gen_typing`; `normRedΣ` and `normRedId`, headline theorems, are restated in the rows
+85. `LibLogRel/LogRelIntroUniverse.v`, `LogRelIntroPoly.v`, `LogRelIntroPi.v`, `LogRelIntroApplication.v` and `LogRelIntroSimpleArr.v`: moved from the copies of `LogicalRelation/Introductions/Universe.v`, `Poly.v`, `Pi.v`, `Application.v` and `SimpleArr.v` in D2 and D2-W on 2026-11-04, generic over the terms, the typing of the universe and of Π types and the well-formedness of contexts proved by the fields `wft_U`, `wft_prod`, `convty_prod` and `wfc_wft`, where the rows used their `gen_typing` hints, and the simple arrow written as `Prod A B⟨↑⟩`; `appcongTerm`, a headline theorem, is restated in the rows

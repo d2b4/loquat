@@ -84,11 +84,11 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v` | adapted | `MLTTSigmaId/LogicalRelation/Reduction.v`, unchanged but for its imports [42] |
 | `MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v` | adapted | `MLTTSigmaId/LogicalRelation/NormalRed.v`, unchanged but for its imports; since 2026-11-04 the definitions are in `LibLogRel/LogRelNormalRed.v`, which this file re-exports, restating `normRedΣ` and `normRedId` |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Properties.v` | adapted | `MLTTSigmaId/LogicalRelation/Properties.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Universe.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Poly.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Poly.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Pi.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Pi.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Application.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SimpleArr.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v`, unchanged but for its imports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Universe.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroUniverse.v`, which this file re-exports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Poly.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Poly.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroPoly.v`, which this file re-exports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Pi.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Pi.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroPi.v`, which this file re-exports |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Application.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroApplication.v`, which this file re-exports, restating `appcongTerm` |
+| `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/SimpleArr.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/SimpleArr.v`, unchanged but for its imports; since 2026-11-04 the lemmas are in `LibLogRel/LogRelIntroSimpleArr.v`, which this file re-exports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Nat.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Sigma.v` | adapted | `MLTTSigmaId/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |

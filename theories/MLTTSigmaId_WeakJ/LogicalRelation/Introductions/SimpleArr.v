@@ -3,61 +3,14 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Introductions/SimpleArr.v at commit 9ca549d.
+    theories/LogicalRelation/Introductions/SimpleArr.v at commit 9ca549d. The
+    lemmas are generic over the terms and come from
+    LibLogRel.LogRelIntroSimpleArr, which this file re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
-    MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Poly, .Pi, .Application.
+    Dependencies: LibLogRel.LogRelIntroSimpleArr.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Poly Pi Application.
-
-Set Universe Polymorphism.
-Set Printing Primitive Projection Parameters.
-
-Section SimpleArrow.
-  Context `{GenericTypingProperties}.
-
-  Lemma shiftPolyRed {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> PolyRed Γ l A A' B⟨↑⟩ B'⟨↑⟩.
-  Proof.
-    intros; escape; unshelve econstructor.
-    - intros; now eapply wkLR.
-    - intros; rewrite 2!shift_subst_scons; now eapply wkLR.
-  Qed.
-
-  Lemma ArrRedTy0 {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-Π<l> arr A B ≅ arr A' B'].
-  Proof.
-    intros RA RB.
-    eapply LRPiPoly0, shiftPolyRed; tea; escape; gtyping.
-  Qed.
-
-  Lemma ArrRedTy {Γ l A A' B B'} : [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-<l> arr A B ≅ arr A' B'].
-  Proof. intros; eapply LRPi'; now eapply ArrRedTy0. Qed.
-
-  Lemma polyRedArrExt {Γ l A A' B B' C C'} : PolyRed Γ l A A' B B' -> PolyRed Γ l A A' C C' -> PolyRed Γ l A A' (arr B C) (arr B' C').
-  Proof.
-    intros [RA RB] [RA' RC]; unshelve econstructor; tea.
-    now unshelve (intros; rewrite 2!subst_arr; eapply ArrRedTy; [eapply RB|eapply RC]; tea; now eapply irrLR).
-  Qed.
-
-  Lemma simple_appcongTerm {Γ t t' u u' F F' G G' l}
-    {RF : [Γ ||-<l> F ≅ F']}
-    (RG : [Γ ||-<l> G ≅ G'])
-    (RΠ : [Γ ||-<l> arr F G ≅ arr F' G'])
-    (Rtt' : [Γ ||-<l> t ≅ t' : _ | RΠ])
-    (Ruu' : [Γ ||-<l> u ≅ u' : F | RF ]) :
-      [Γ ||-<l> tApp t u ≅ tApp t' u' : G | RG].
-  Proof.
-    unshelve (eapply irrLREq, appcongTerm; tea);
-    erewrite !shift_subst1; tea; reflexivity.
-  Qed.
-
-End SimpleArrow.
+From Loquat.LibLogRel Require Export LogRelIntroSimpleArr.
