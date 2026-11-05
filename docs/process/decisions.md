@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4a2b1c2b)
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
+  `unat`'s persistence with every use, as planned; or two, the lemma
+  moving a decoding between computations first. Chosen two:
+  (n3d8g7c4a2b1c2b1) a decoding moved along computations related at the
+  universe (`NbeElUniv.v`'s `teq_el_univ`); (n3d8g7c4a2b1c2b2) `unat`'s
+  persistence with its uses. Why: the lemma stands alone, by the
+  induction of `teq_el_cof`, and states the move for computations
+  related at the universe, which the computations `unat_glue` glues
+  stage by stage should be, by `glue_teq` (`NbeUnatStages.v`) where
+  they read codes, in place of the gluing itself, so it serves
+  `NbeDecode.v` as well; the rest needs the new relation of natural
+  decodings, which the lemma does not touch. Reversing it costs nothing
+  but merging two parts' plans. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4a2b1c2)
   ([c4-norm.md](../plans/c4-norm.md)). Options: one batch weakening
   the persistence of codes in `teq_ne` and `unat` together, as planned;
