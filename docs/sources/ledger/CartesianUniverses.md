@@ -251,6 +251,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanCof.v` | written | C4's `NbeKanExt.v`, with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanSim.v` | written | C4's `NbeKanCof.v`, with the moves of `teq_sim_lvl` (`NbeSimLevels.v`) at the identity renaming; C3 has no universes |
 | `CartesianUniverses/NbeKanSame.v` | written | by induction on `clsame`, from the moves of C4's `NbeKanCof.v` and `NbeKanSim.v`; C3 has no universes |
+| `CartesianUniverses/NbeKanStages.v` | written | from C4's `NbeCofReadings.v`'s `ucl_cof`, the clause read at the identity stage; C3 has no universes |
 | `CartesianUniverses/NbeKanGlue.v` | written | C3's `NbeKanGlue.v`, with C4's PER laws and gluing (`cper_glue`, `NbeCperStat.v`), without C3's line at the identity |
 | `CartesianUniverses/NbeComEl.v` | written | C4's `rcof_branch` (`NbeSplit.v`) and `ccof_com_glue_on` (`NbeKan.v`), at the branches of composition at `TEl` (`Evaluation.v`); C3 has no universes |
 | `CartesianUniverses/ReadingOrder.v` | written | C4's order on readings (`FuelOrder.v`'s `rle` and `vle`), by cases; split from `NbeComEl.v`; C3 has no universes |

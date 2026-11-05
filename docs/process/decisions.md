@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the order of C4's Norm parts (n3d8h1c) and (n3d8h1d2)
+  ([c4-norm.md](../plans/c4-norm.md)). Options: (a) the plan's order,
+  switching `urel` from `ukan` to `ukel` first and then proving that
+  the clause glues along the stages at `teq j`; (b) the gluing first,
+  stated of `ukel` (`NbeKanStages.v`), since in that form it does not
+  read `urel`. Chosen (b): it tests the claim of the decision of
+  2026-11-05 on how gluing at a universe gets the clause, that no
+  induction across stages is needed, before the switch builds on it,
+  and leaves (n3d8h1c) the switch and its consumers. It holds for
+  every family of derivations, so the switch may ask `ukel` of each
+  side without `ukan_stages`'s condition. Reversing costs moving one
+  file's lemma after the switch; it stays cheap. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how to state the Kan clause stage by stage, C4's Norm
   part (n3d8h1b) ([c4-norm.md](../plans/c4-norm.md)). The clause at a
   stage where a computation reads a code is the Kan predicate along
