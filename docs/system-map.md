@@ -768,3 +768,31 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- C4's `NbePerLift.v` and `NbePerSelf.v` (`CartesianUniverses/`) state
+  one lemma twice: `teq_creg_lvl` and `rel_creg`, a derivation's
+  relation holds of regular computations, each `NbePerIrrel.v`'s
+  `teq_creg` at `uels`. `NbeAbsCong.v` uses the first; `NbeLower.v` and
+  `NbePerLower.v` use the second. Fixing it leaves one name for the
+  law. Nothing else builds on either. Fix, one batch: state it once in
+  `NbePerIrrel.v`, below both files, after `uels_creg`, and rename the
+  uses; no headline statement changes.
+
+- C4's `NbeBeta.v` and `NbeSbComp.v` state one lemma twice: `cat_le`
+  and `env_le_cat`, an environment read at a larger fuel is above
+  itself. Sixteen files use the first, `NbeKanSb.v` and `NbeSbClo.v`
+  the second. Fixing it leaves one name for the law. Nothing else
+  builds on either. Fix, one batch: delete `env_le_cat` from
+  `NbeSbComp.v`, move `cat_le` to `NbeRegular.v`, below both, and rename the
+  uses; no headline statement changes.
+
+- C4 states four lemmas that nothing uses and no open part of
+  `docs/plans/c4-norm.md` needs: `NbeSbClo.v`'s `cclo_sb_reg`,
+  `NbeSbComp.v`'s `csb_app`, `SubstOrderSup.v`'s `rsup_le_l` (26 lines),
+  added for the parts on substitutions of terms, which are finished,
+  and `SubstOrder.v`'s `tm_ren_as_subst`, kept from C3's file, whose use
+  in that file C4's does not have. Fixing it removes about forty lines
+  of dead code. Nothing builds on them. Fix, one batch: delete the
+  four; no other statement changes. C4's other unused declarations are
+  not part of this finding: `NbeValidDeep.v`'s and `NbeFundMotive.v`'s
+  `cv_` laws, `ckv_dc_line`, `ckanv_sigma`, `csem_kan_csigma` and
+  `csem_lift_U`, `csem_lift_s1` wait for the fundamental lemma (n3d8h7).
