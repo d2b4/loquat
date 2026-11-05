@@ -199,6 +199,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanU.v` | written | C4's `NbeKanBool.v`; C3 has no universes |
 | `CartesianUniverses/NbeSplitFun.v` | written | C4's `NbeSplit.v` |
 | `CartesianUniverses/NbeKanUFun.v` | written | C4's `NbeSplit.v` and `NbeKanU.v`; C3 has no universes |
+| `CartesianUniverses/NbeKanUHyps.v` | written | C4's `ceenv_ren_shift` (`NbeNeApp.v`) and `comp_eq_eval_kripke` (`NbeSubst.v`); C3 has no universes |
 | `CartesianUniverses/NbeKanFill.v` | written | C3's `NbeKanFill.v` |
 | `CartesianUniverses/NbeKanSigmaLaws.v` | written | C3's `NbeKanSigmaLaws.v` |
 | `CartesianUniverses/NbeKanSigma.v` | written | C3's `NbeKanSigma.v` |

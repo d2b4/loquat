@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-04: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the split of C4's Norm part (n3d8g7c4b3b), two `com_u`
+  codes related at `TU j` by `urel_cglue`
+  ([c4-norm.md](../plans/c4-norm.md)). Options: one part, or two:
+  (n3d8g7c4b3b1) the hypotheses of `ckan_at` at `TU j` as one bundle
+  stable under renamings and stages, with the Kan predicate at the
+  lines of the tube's decodings asked at every renaming and stage, and
+  (n3d8g7c4b2)'s function at each; (n3d8g7c4b3b2) the congruence.
+  Chosen two. Why: `urel_cglue` asks the Glue types equal at every
+  renaming and stage, so (n3d8g7c4b2)'s clause is needed there, with
+  its hypotheses moved; the Kan predicate cannot be moved along a
+  renaming (`ckan_at_ext` moves it along equal closures only), so the
+  bundle asks it at every renaming, and `NbeKanUFun.v`'s hypothesis
+  now also asks the arguments regular, as `ckan_at_ext` needs. Reversing
+  costs only the order of the parts. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-04: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the split of C4's Norm part (n3d8g7c4b3), the congruence
   clause of the Kan predicate at the universes and the predicate at
   `TU j` with its right sides ([c4-norm.md](../plans/c4-norm.md)).

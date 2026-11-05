@@ -60,7 +60,7 @@ Hypothesis Ht : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
 Hypothesis Htb : forall sigma, Semantics.sat (dcomp sigma delta) a ->
   cper (TU j) (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
     (ctube t rho delta sigma (dsubst (dcomp sigma delta) r)) (comp_shift sigma (ceval b rho delta)).
-Hypothesis K : forall sigma x x', Semantics.sat (dcomp sigma delta) a ->
+Hypothesis K : forall sigma x x', creg x -> creg x' -> Semantics.sat (dcomp sigma delta) a ->
   ckan_at j (TEl (tm_ren S t)) (TEl (tm_ren S t')) (ccons x (cenv_shift sigma rho))
     (ccons x' (cenv_shift sigma rho')) (dcomp sigma delta).
 
@@ -146,7 +146,7 @@ Proof.
     apply (proj2 (cteq_ty_ren_l _ (TEl t) S _ _ _ _ _ (cereg_shift _ _ Gc) (cereg_shift _ _ Gc'))).
     apply (proj2 (cteq_ty_ren_r _ (TEl t) _ _ (TEl t') S _ _ (cereg_shift _ _ Gs) (cereg_shift _ _ Gc'))).
     exact (cteq_line_later s sigma y Hs). }
-  destruct (K s xs xs' Hs r' r1' r r1 cbot cbot abort abort (var 0) (var 0) (Ers _ _ Er') (Ers _ _ Er)
+  destruct (K s xs xs' Rx Rx' Hs r' r1' r r1 cbot cbot abort abort (var 0) (var 0) (Ers _ _ Er') (Ers _ _ Er)
               (fun _ => iff_refl _) HL Hv ltac:(intros ? ? F; discriminate F) ltac:(intros ? F; discriminate F))
     as (K1 & _ & K3).
   split.
