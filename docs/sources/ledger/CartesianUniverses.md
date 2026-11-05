@@ -185,6 +185,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemUnglue.v` | written | C3's `NbeSemUnglue.v` |
 | `CartesianUniverses/NbeSemGlue.v` | written | C3's `NbeSemGlue.v` |
 | `CartesianUniverses/NbeSemCodesGlue.v` | written | C4's `NbeSemCodesPi.v`, `NbeSemCodesPath.v`, `NbeSemElCodes.v` and `NbeSemLiftCodes.v`, at the Glue types of `NbeSemGlueTy.v`; C3 has no universes |
+| `CartesianUniverses/NbeGlueReadings.v` | written | C4's Evaluation.v at codes of Glue types, NbeSemElCodes.v's `cenv_cof_ccon` and NbeSemLiftCon.v's `ccof_clift_ccon`; C3 has no universes |
+| `CartesianUniverses/NbeGlueCodes.v` | written | C4's `urel` and `unat` (`NbePer.v`), following `univ_ccon_lvl` and `unat_ccon_lvl` (`NbeSemCodesPi.v`) and `unat_shift_at` (`NbeUnatStages.v`); C3 has no universes |
 | `CartesianUniverses/NbeComStage.v` | written | C3's `NbeComStage.v` |
 | `CartesianUniverses/NbeComRead.v` | written | C3's `NbeComRead.v` |
 | `CartesianUniverses/NbeComBool.v` | written | C3's `NbeComBool.v` |

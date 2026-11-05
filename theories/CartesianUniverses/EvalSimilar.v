@@ -167,7 +167,8 @@ Proof.
     + exact (vsim_code xi tau (TPi (TEl a) (TEl b)) _ _ _ _ Hr Hd sigma).
     + exact (vsim_code xi tau (TSigma (TEl a) (TEl b)) _ _ _ _ Hr Hd sigma).
     + exact (vsim_code xi tau (TPath (TEl a) a0 a1) _ _ _ _ Hr Hd sigma).
-    + exact (vsim_code xi tau (TGlue c (TEl t) f (TEl b)) _ _ _ _ Hr Hd sigma).
+    + rewrite (csubst_sim _ _ _ c Hsd); destruct (decide _ _);
+        [apply (Hev _ xi tau _ _ _ _ Hr Hd) | exact (vsim_code xi tau (TGlue c (TEl t) f (TEl b)) _ _ _ _ Hr Hd sigma)].
     + apply rsim_lift, (Hev _ xi tau _ _ _ _ Hr Hd).
   - intros ca ca' c xi tau rho rho' d d' r r' a T T' w w' Hca Hr Hd HT Hw;
       destruct ca as [e | A rho1 delta1 e | t rho1 delta1 | a1 a2 | g | b | q q' c1 t1 u1

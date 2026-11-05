@@ -8,6 +8,8 @@
     where a code turns neutral: the glued computation is related at
     the universe to the one it is glued to ([glue_univ]), so
     [TEl (var 0)] moves between them by NbeElUniv.v's [teq_el_univ].
+    Part (n3d8g7c4a2b2) states the clauses after one stage apart
+    ([unat_shift_at]), for NbeGlueCodes.v.
 
     Source: Written here. C3 (CartesianCircle) has no universes; the
     statements follow the hypotheses of C4's [crefl_at] and
@@ -27,18 +29,20 @@ From Loquat.CartesianUniverses Require Export NbePerShift.
 
 (** * Natural codes from every shift *)
 
-(** A computation whose shift at each stage where it reads a code has
-    natural codes has natural codes: the codes at [σ] and [s ∘ σ] are
-    those of the shift by [σ] at the identity stage and at [s]. *)
-Lemma unat_stages j c : creg c ->
-  (forall sigma A delta, ccode c sigma A delta -> unat (teq j) (comp_shift sigma c)) ->
-  unat (teq j) c.
+(** The codes [c] reads after a stage [σ] where it reads a code, where
+    its shift by [σ] has natural codes: those of the shift at the
+    identity stage and at [s]. *)
+Lemma unat_shift_at j c sigma : creg c -> unat (teq j) (comp_shift sigma c) ->
+  forall A1 d1, ccode c sigma A1 d1 ->
+  (forall xi s A2 d2, ccode c (dcomp s sigma) A2 d2 ->
+     exists R, teq j A2 (cenv_ren xi (ccode_env c (dcomp s sigma))) d2
+       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s d1) R) /\
+  (forall xi s e, ccne c (dcomp s sigma) e ->
+     exists R, teq j (TEl (var 0)) (fun _ => cren xi (comp_shift (dcomp s sigma) c)) dvar
+       A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s d1) R).
 Proof.
-  intros C H; split; [| split].
-  - intros sigma A1 d1 K s; destruct (H _ _ _ K) as (P & _).
-    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & _).
-    exact (cread_seq _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) (P dvar A1 d2 K2 s)).
-  - intros xi sigma s A1 d1 A2 d2 K1 K2; destruct (H _ _ _ K1) as (_ & N & _).
+  intros C (_ & N & Q) A1 d1 K1; split.
+  - intros xi s A2 d2 K2.
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
     destruct (ccode_stage_seq _ _ _ _ _ C
                 (seq_sym _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))) K2) as (e2 & H2 & S2).
@@ -51,7 +55,7 @@ Proof.
              (seq_sym _ _ S2)
              (ceenv_ren _ _ _ (ceenv_shift s _ _ (ceenv_code_seq c _ _ C (dcomp_id_l sigma))))
              (dcomp_seq _ _ _ _ (seq_refl s) (seq_sym _ _ S1))).
-  - intros xi sigma s A1 d1 y K1 Ky; destruct (H _ _ _ K1) as (_ & _ & Q).
+  - intros xi s y Ky.
     destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K1) as (e1 & H1 & S1).
     assert (Ky2 : ccne (comp_shift sigma c) (dcomp s dvar) y)
       by exact (ccne_seq _ _ _ _ C (seq_sym _ _ (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma))) Ky).
@@ -65,6 +69,21 @@ Proof.
              (seq_refl _)
              (ceenv_ren _ _ _ (ceenv_shift s _ _ (ceenv_code_seq c _ _ C (dcomp_id_l sigma))))
              (dcomp_seq _ _ _ _ (seq_refl s) (seq_sym _ _ S1))).
+Qed.
+
+(** A computation whose shift at each stage where it reads a code has
+    natural codes has natural codes: the codes at [σ] and [s ∘ σ] are
+    those of the shift by [σ] at the identity stage and at [s]. *)
+Lemma unat_stages j c : creg c ->
+  (forall sigma A delta, ccode c sigma A delta -> unat (teq j) (comp_shift sigma c)) ->
+  unat (teq j) c.
+Proof.
+  intros C H; split; [| split].
+  - intros sigma A1 d1 K s; destruct (H _ _ _ K) as (P & _).
+    destruct (ccode_stage_seq _ _ _ _ _ C (seq_sym _ _ (dcomp_id_l sigma)) K) as (d2 & K2 & _).
+    exact (cread_seq _ _ _ C (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) (P dvar A1 d2 K2 s)).
+  - intros xi sigma s A1 d1 A2 d2 K1 K2; exact (proj1 (unat_shift_at j c sigma C (H _ _ _ K1) A1 d1 K1) xi s A2 d2 K2).
+  - intros xi sigma s A1 d1 y K1 Ky; exact (proj2 (unat_shift_at j c sigma C (H _ _ _ K1) A1 d1 K1) xi s y Ky).
 Qed.
 
 (** * Natural codes across gluing *)

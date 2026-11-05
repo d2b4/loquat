@@ -130,7 +130,7 @@ Proof.
     + apply vrel_code; assumption.
     + apply vrel_code; assumption.
     + apply vrel_code; assumption.
-    + apply vrel_code; assumption.
+    + rewrite (csubst_ext _ _ c Hsd); destruct (decide _ _); [apply Hev; assumption | apply vrel_code; assumption].
     + apply rrel_lift, Hev; assumption.
   - intros ca ca' c rho rho' d d' r r' a T T' w w' Hca Hr Hd HT Hw;
       destruct ca; destruct ca'; simpl in Hca; try contradiction; try discriminate;

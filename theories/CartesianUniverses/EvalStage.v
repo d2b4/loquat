@@ -125,7 +125,8 @@ Proof.
   - repeat split; [exact Hd | exact Hc].
   - repeat split; [exact Hd | exact Hc].
   - repeat split; [exact Hd | exact Hc].
-  - repeat split; [exact Hd | exact Hc].
+  - rewrite (csubst_ext _ _ c Hd); destruct (decide _ _);
+      [exact (IH t rho delta tau Hr sigma sigma' Hs) | repeat split; [exact Hd | exact Hc]].
   - apply rrel_lift; exact (IH a rho delta tau Hr sigma sigma' Hs).
 Qed.
 

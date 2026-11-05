@@ -170,7 +170,8 @@ Proof.
     + apply req_code; [apply env_req_venv, Hr | exact Hsd].
     + apply req_code; [apply env_req_venv, Hr | exact Hsd].
     + apply req_code; [apply env_req_venv, Hr | exact Hsd].
-    + apply req_code; [apply env_req_venv, Hr | exact Hsd].
+    + rewrite (csubst_ext _ _ c Hsd); destruct (decide _ _);
+        [apply (Hev _ xi _ _ _ _ Hr Hd) | apply req_code; [apply env_req_venv, Hr | exact Hsd]].
     + apply req_ren_lift, (Hev _ xi _ _ _ _ Hr Hd).
   - intros xi ca ca' c rho rho' d d' r r' a T T' w w' Hca Hr Hd HT Hw;
       destruct ca as [e | | | | | | | A rho0 d0 |]; simpl in Hca |- *; try (req_same Hca).

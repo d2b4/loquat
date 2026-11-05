@@ -11,7 +11,10 @@
     stay. Departures for the universes:
     - A code evaluates to the closure of its decoding (Domain.v), and
       the lift of a code to the code's value with its parts lifted
-      (Domain.v's [rlift]), or [clift] of a neutral.
+      (Domain.v's [rlift]), or [clift] of a neutral. A code of a Glue
+      type evaluates, at the stages where its cofibration holds, as
+      its part, as a Glue term does ([E_cglue_face]), so that it may
+      read a code at one stage and a neutral code at a later one.
       Reflection, readback and readback of types at [TEl c] read [c]
       and go on at its decoding, or treat [TEl c] as a neutral type,
       at which elements are neutral, where [c] reads as a neutral code.
@@ -181,7 +184,11 @@ Fixpoint eval (n : nat) (t : tm) (rho : nat -> val) (delta : stage) {struct n} :
       | cpi a b => vcode (TPi (TEl a) (TEl b)) rho delta
       | csigma a b => vcode (TSigma (TEl a) (TEl b)) rho delta
       | cpath a a0 a1 => vcode (TPath (TEl a) a0 a1) rho delta
-      | cglue c t f b => vcode (TGlue c (TEl t) f (TEl b)) rho delta
+      | cglue c t f b =>
+          let w := eval n t rho delta in
+          fun sigma =>
+            if decide [] (csubst (dcomp sigma delta) c) then w sigma
+            else vcode (TGlue c (TEl t) f (TEl b)) rho delta sigma
       | clift a => let w := eval n a rho delta in fun sigma => rlift (w sigma)
       end
   end
