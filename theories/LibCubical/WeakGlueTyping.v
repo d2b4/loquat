@@ -111,6 +111,7 @@ Hypotheses
     tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B ->
     has_ty phi Gamma (glue a t u) (TGlue a T f B))
   (T_unglue : forall phi Gamma a T f B g,
+    wf_ty phi Gamma (TGlue a T f B) ->
     has_ty (a :: phi) Gamma f (equiv T B) -> has_ty phi Gamma g (TGlue a T f B) ->
     has_ty phi Gamma (unglue a f g) B)
   (T_split : forall phi Gamma A a t b u,
@@ -211,7 +212,7 @@ Proof.
   pose proof (E_papp1 _ _ _ _ _ _ Hs) as Es1; rewrite ty_dsubst1_shift in Es1.
   pose proof (E_papp0 _ _ _ _ _ _ Hs) as Es0; rewrite ty_dsubst1_shift in Es0.
   assert (Hu : has_ty (c :: phi) Gamma (unglue a f g) B)
-    by (apply (T_unglue _ _ _ T); [eapply has_ty_incl; [exact Hf | inc] | exact Hg]).
+    by (apply (T_unglue _ _ _ T); [eapply wf_ty_incl; [exact HG | inc] | eapply has_ty_incl; [exact Hf | inc] | exact Hg]).
   pose proof (wf_ty_dshift _ _ _ HB) as HB'.
   set (P := papp (tm_dshift (snd h)) (dvar 0)); set (U := tm_dshift (unglue a f g)).
   assert (Ht : has_ty (cshift (cor a c) :: cshift_ctx phi) (dshift_ctx Gamma)

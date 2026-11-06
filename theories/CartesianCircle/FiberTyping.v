@@ -88,7 +88,7 @@ Local Notation gen x := (x dim cof dvar d0 d1 ceq cshift cshift_ctx entails cof_
   tm_dsubst1_shift ty_dsubst1_fill papp_shift_end ty_subst1_pi_shift
   contr_path_ty hfiber_path_ty equiv_contr_ty
   T_app T_pair T_fst T_snd (fun phi Gamma A t a0 a1 _ => T_plam phi Gamma A t a0 a1)
-  T_papp T_unglue T_conv TE_glue_face
+  T_papp (fun phi Gamma a T f B g _ => T_unglue phi Gamma a T f B g) T_conv TE_glue_face
   E_sym E_trans E_conv E_fst E_snd E_fst_beta E_snd_beta E_papp E_papp0
   E_papp1 E_com_tube E_unglue_face
   wf_ty_wf_ctx (fun phi Gamma A H => proj1 (proj2 judg_dsubst) phi Gamma A H dshift)

@@ -136,6 +136,7 @@ Hypotheses
   (T_papp : forall phi Gamma A a0 a1 t r,
     has_ty phi Gamma t (TPath A a0 a1) -> has_ty phi Gamma (papp t r) (ty_dsubst1 r A))
   (T_unglue : forall phi Gamma a T f B g,
+    wf_ty phi Gamma (TGlue a T f B) ->
     has_ty (a :: phi) Gamma f (equiv T B) -> has_ty phi Gamma g (TGlue a T f B) ->
     has_ty phi Gamma (unglue a f g) B)
   (T_conv : forall phi Gamma t A B, has_ty phi Gamma t A -> ty_eq phi Gamma A B -> has_ty phi Gamma t B)
@@ -293,7 +294,7 @@ Proof.
   split; [exact (T_conv _ _ _ _ _ Hg (TE_glue_face _ _ _ _ _ _ HG Ha)) |].
   apply T_plam.
   - exact (wf_ty_dshift _ _ _ HB).
-  - exact (has_ty_dshift _ _ _ _ (T_unglue _ _ _ _ _ _ _ Hf Hg)).
+  - exact (has_ty_dshift _ _ _ _ (T_unglue _ _ _ _ _ _ _ HG Hf Hg)).
   - rewrite tm_dsubst1_shift, ty_dsubst1_shift; exact (E_unglue_face _ _ _ _ _ _ _ Hg Ha).
   - rewrite tm_dsubst1_shift, ty_dsubst1_shift; exact Ev.
 Qed.

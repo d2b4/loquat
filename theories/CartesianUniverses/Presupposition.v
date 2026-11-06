@@ -90,7 +90,7 @@ Proof.
   - (* T_glue *)
     intros phi Gamma a T f B t u Hw _ _ _ _ _ _ _; exact Hw.
   - (* T_unglue *)
-    intros phi Gamma a T f B g _ _ _ HG; exact (proj1 (wf_glue_inv _ _ _ _ _ _ HG)).
+    intros phi Gamma a T f B g HG _ _ _ _ _; exact (proj1 (wf_glue_inv _ _ _ _ _ _ HG)).
   - (* T_base *)
     intros phi Gamma HG _; now apply W_s1.
   - (* T_loop *)
@@ -318,8 +318,11 @@ Proof.
   - (* E_unglue *)
     intros phi Gamma a a' T f f' B g g' Hg HG Ha Ha' Hff (_ & Hf1 & Hf2) _ (_ & _ & Hg2).
     destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & _).
-    repeat split; [exact HB | exact (T_unglue _ _ _ _ _ _ _ Hf1 Hg) |].
-    apply (T_unglue _ _ _ T); [exact (Lhas _ _ _ _ Hf2 _ (cof_le_swap _ _ _ Ha')) |].
+    repeat split; [exact HB | exact (T_unglue _ _ _ _ _ _ _ HG Hf1 Hg) |].
+    assert (Hf2' : has_ty (a' :: phi) Gamma f' (equiv T B))
+      by exact (Lhas _ _ _ _ Hf2 _ (cof_le_swap _ _ _ Ha')).
+    apply (T_unglue _ _ _ T); [| exact Hf2' |].
+    { apply W_glue; [exact HB | exact (Lwf _ _ _ HT _ (cof_le_swap _ _ _ Ha')) | exact Hf2']. }
     apply T_conv with (TGlue a T f B); [exact Hg2 |].
     apply TE_glue;
       [exact HG | exact Ha | exact Ha' | now apply TE_refl | exact Hff | now apply TE_refl].
@@ -426,14 +429,14 @@ Proof.
   - (* E_unglue_face *)
     intros phi Gamma a T f B g Hg HG Ha.
     destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & _ & Hf).
-    repeat split; [exact HB | exact (T_unglue _ _ _ _ _ _ _ Hf Hg) |].
+    repeat split; [exact HB | exact (T_unglue _ _ _ _ _ _ _ HG Hf Hg) |].
     apply (has_ty_equiv_app _ _ T); [exact (has_ty_cof_cut _ _ _ _ _ Ha Hf) |].
     exact (T_conv _ _ _ _ _ Hg (TE_glue_face _ _ _ _ _ _ HG Ha)).
   - (* E_unglue_beta *)
     intros phi Gamma a T f B t u Hw _ Hu _ Ht _ Htu _.
     destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (HB & _ & Hf).
     repeat split; [exact HB | | exact Hu].
-    exact (T_unglue _ _ _ _ _ _ _ Hf (T_glue _ _ _ _ _ _ _ _ Hw Hu Ht Htu)).
+    exact (T_unglue _ _ _ _ _ _ _ Hw Hf (T_glue _ _ _ _ _ _ _ _ Hw Hu Ht Htu)).
   - (* E_glue_eta *)
     intros phi Gamma a T f B g Hg HG.
     destruct (wf_glue_inv _ _ _ _ _ _ HG) as (_ & HT & Hf).
@@ -441,7 +444,7 @@ Proof.
       by exact (Lhas _ _ _ _ Hg _ (cof_le_tl _ _)).
     assert (Haa : entails (a :: phi) a) by (apply E_hyp; now left).
     repeat split; [exact HG | exact Hg |].
-    apply T_glue; [exact HG | exact (T_unglue _ _ _ _ _ _ _ Hf Hg) | |].
+    apply T_glue; [exact HG | exact (T_unglue _ _ _ _ _ _ _ HG Hf Hg) | |].
     + apply (T_conv _ _ _ _ _ Hga), TE_glue_face; [| exact Haa].
       exact (Lwf _ _ _ HG _ (cof_le_tl _ _)).
     + apply E_sym; exact (E_unglue_face _ _ _ _ _ _ _ Hga Haa).

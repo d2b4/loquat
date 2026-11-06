@@ -120,7 +120,7 @@ Proof.
     + exact (cv_ty_dsubst1 _ _ _ _ HA).
   - (* T_glue *)
     intros phi Gamma a T f B t u _ KG _ Hu _ Ht _ Htu; exact (cfund_glue _ _ _ _ _ _ _ _ KG Hu Ht Htu).
-  - (* T_unglue *) intros phi Gamma a T f B g _ Hf _ Hg; exact (cfund_unglue _ _ _ _ _ _ _ Hf Hg).
+  - (* T_unglue *) intros phi Gamma a T f B g _ _ _ Hf _ Hg; exact (cfund_unglue _ _ _ _ _ _ _ Hf Hg).
   - (* T_base *) intros phi Gamma _ HG; exact (cfund_base _ _ HG).
   - (* T_loop *) intros phi Gamma r _ HG; exact (cfund_loop _ _ _ HG).
   - (* T_s1ind *)

@@ -43,9 +43,9 @@ Proof.
   - now apply (T_fst _ _ _ B).
   - now apply T_snd with A.
   - match goal with Hw : wf_ty _ _ (TGlue ?a ?T ?f ?B) |- _ =>
-      apply (T_unglue _ _ a T f B); [inversion Hw; assumption | now apply T_glue] end.
-  - eapply T_unglue; eassumption.
-  - eapply T_unglue; eassumption.
+      apply (T_unglue _ _ a T f B); [exact Hw | inversion Hw; assumption | now apply T_glue] end.
+  - eapply T_unglue; [| eassumption | eassumption]; eapply has_ty_wf_ty; eassumption.
+  - eapply T_unglue; [| eassumption | eassumption]; eapply has_ty_wf_ty; eassumption.
   - now apply T_s1ind.
   - now apply T_clift, T_cU.
   - now apply T_clift, T_cbool.

@@ -45,7 +45,7 @@ Local Notation gen x := (x dim cof ceq cor call cshift csubst1 cshift_ctx entail
   (fun _ _ _ _ _ _ _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ _ _ => eq_refl)
   Entailment.E_hyp E_all_elim E_transport dim_conv_sym cof_le_tl cof_le_cons_r
   cof_le_incl entails_le entails_all_shift (fun r => ty_dsubst_equiv _) tm_dsubst1_split
-  T_conv T_unglue T_split TE_sym TE_glue_face Typing.E_refl E_sym E_trans E_conv
+  T_conv (fun phi Gamma a T f B g _ => T_unglue phi Gamma a T f B g) T_split TE_sym TE_glue_face Typing.E_refl E_sym E_trans E_conv
   E_unglue E_split_l E_split_r E_com_tube E_com_refl
   wf_ty_dsubst1 has_ty_dsubst1 (proj1 (proj2 judg_cof_le)) wf_ty_incl has_ty_incl
   tm_eq_incl tm_eq_or ty_eq_dim tm_eq_dim tm_eq_dim_cof wf_glue_inv has_ty_kan

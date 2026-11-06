@@ -204,7 +204,7 @@ Proof.
     cbn [ty_subst tm_subst] in *; eapply E_glue; [exact Hw' | apply E_hyp; now left
       | apply E_hyp; now left | apply IHt; eauto with fsubst | now apply IHu | exact Htu'].
   - (* T_unglue *)
-    intros phi Gamma a T f B g Hf IHf Hg IHg tau tau' Delta Hs HD.
+    intros phi Gamma a T f B g _ _ Hf IHf Hg IHg tau tau' Delta Hs HD.
     pose proof (has_ty_subst _ _ _ _ tau Delta Hg (subst_eq_ok _ _ _ _ _ Hs) HD) as Hg'.
     pose proof (IHf _ _ _ (subst_eq_cof _ a _ _ _ _ Hs) (wf_ctx_cof_weaken _ _ _ HD)) as Hff.
     rewrite ty_subst_equiv in Hff.

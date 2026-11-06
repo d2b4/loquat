@@ -61,7 +61,7 @@ Local Notation gen x := (x dim cof dvar d0 d1 cor cshift cshift_ctx entails cof_
   (fun _ _ _ _ _ _ _ _ => eq_refl)
   Entailment.E_hyp Entailment.E_or_l cof_le_tl cof_le_cons_r ty_dsubst1_shift
   tm_dsubst1_shift papp_shift_end tm_dsubst1_split hfiber_path_ty
-  T_fst T_snd T_papp T_glue T_unglue T_split E_sym E_trans E_papp0 E_papp1
+  T_fst T_snd T_papp T_glue (fun phi Gamma a T f B g _ => T_unglue phi Gamma a T f B g) T_split E_sym E_trans E_papp0 E_papp1
   E_split_l E_split_r E_com_tube
   (fun phi Gamma A H => proj1 (proj2 judg_dsubst) phi Gamma A H dshift)
   has_ty_dshift has_ty_dsubst1 has_ty_cof_weaken

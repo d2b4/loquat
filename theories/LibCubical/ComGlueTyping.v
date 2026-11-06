@@ -117,6 +117,7 @@ Hypotheses
   (T_conv : forall phi Gamma t A B,
     has_ty phi Gamma t A -> ty_eq phi Gamma A B -> has_ty phi Gamma t B)
   (T_unglue : forall phi Gamma a T f B g,
+    wf_ty phi Gamma (TGlue a T f B) ->
     has_ty (a :: phi) Gamma f (equiv T B) -> has_ty phi Gamma g (TGlue a T f B) ->
     has_ty phi Gamma (unglue a f g) B)
   (T_split : forall phi Gamma A a t b u,
@@ -256,8 +257,8 @@ Proof.
   assert (HkB : kan_ok phi Gamma B r r' c (unglue a f t)
     (unglue (csubst1 r a) (tm_dsubst1 r f) b)).
   { rewrite kan_ok_def.
-    split; [exact HB |]; split; [apply (T_unglue _ _ _ T); [eapply has_ty_incl; [exact Hf | inc] | exact Ht] |
-      split; [exact (T_unglue _ _ _ _ _ _ _ Hfr Hb) |]].
+    split; [exact HB |]; split; [apply (T_unglue _ _ _ T); [eapply wf_ty_incl; [exact HL | inc] | eapply has_ty_incl; [exact Hf | inc] | exact Ht] |
+      split; [exact (T_unglue _ _ _ _ _ _ _ HGr Hfr Hb) |]].
     rewrite tm_dsubst1_unglue.
     pose proof (has_ty_dsubst1_cons _ _ _ _ _ r Ht) as Htr; rewrite ty_dsubst1_glue in Htr.
     eapply E_unglue; [exact Htr | apply E_hyp; now left | apply E_hyp; now left |
@@ -287,7 +288,7 @@ Proof.
     eapply has_ty_incl; [exact Ht | inc]. }
   assert (Eu : tm_eq (d :: phi) Gamma (unglue a' f' g) b' B').
   { apply (tm_eq_or _ _ c (ceq r r')); [apply E_hyp; now left | eapply wf_ty_incl; [exact HB' | inc] |
-      apply (T_unglue _ _ _ T'); [eapply has_ty_incl; [exact Hf' | inc] | exact Hg] |
+      apply (T_unglue _ _ _ T'); [eapply wf_ty_incl; [exact HG' | inc] | eapply has_ty_incl; [exact Hf' | inc] | exact Hg] |
       eapply has_ty_incl; [exact Hb' | inc] | |].
     - apply (E_trans _ _ _ (unglue a' f' (tm_dsubst1 r' t))).
       + eapply E_unglue; [eapply has_ty_incl; [exact Hg | inc] | apply E_hyp; now left |

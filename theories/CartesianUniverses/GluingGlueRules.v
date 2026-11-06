@@ -55,7 +55,7 @@ Proof.
   destruct (wf_glue_inv _ _ _ _ _ _ HT) as (WB & _).
   destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ WB) Hg) as (k' & C).
   pose proof (cper_l_ccof _ _ _ _ _ _ Gr (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) (creg_eval _ _ _ Gr))
-    (ccof_eval_unglue _ _ _ _ _ Gr) (genv_tm_cper _ _ _ _ _ _ _ _ (T_unglue _ _ _ _ _ _ _ Tf Tg) Hg)) as Pc.
+    (ccof_eval_unglue _ _ _ _ _ Gr) (genv_tm_cper _ _ _ _ _ _ _ _ (T_unglue _ _ _ _ _ _ _ HT Tf Tg) Hg)) as Pc.
   eexists; eexists; cbn [tm_dsubst tm_subst]; exact (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pc G).
 Qed.
 

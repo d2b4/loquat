@@ -31,7 +31,8 @@
     - [T_lam] takes its family's well-formedness and [T_plam] its line's,
       which [Presupposition.v] shows admissible, since gluing's rules at
       these introductions must name the type: a term's semantic judgment
-      does not give its type's.
+      does not give its type's. So does [T_unglue] the Glue type's
+      formation, as it names the type's cofibration and equivalence.
     - A code of a Glue type takes a code [t] of [U l] and an
       equivalence from [El t] to the decoding of its base, under its
       cofibration, and decodes to the Glue type; its lift lifts [t] and
@@ -135,6 +136,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     tm_eq (a :: phi) Gamma (app (equiv_fun f) t) u B ->
     has_ty phi Gamma (glue a t u) (TGlue a T f B)
 | T_unglue phi Gamma a T f B g :
+    wf_ty phi Gamma (TGlue a T f B) ->
     has_ty (a :: phi) Gamma f (equiv T B) ->
     has_ty phi Gamma g (TGlue a T f B) -> has_ty phi Gamma (unglue a f g) B
 | T_base phi Gamma : wf_ctx phi Gamma -> has_ty phi Gamma tbase TS1
