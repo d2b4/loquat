@@ -767,3 +767,31 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `GluingContrExtend.v`'s `Eq_line` and the `H` of `contr_tube_inst`, and the `Eq` in `GluingPathConst.v`,
+  restate `ContextLaws.v`'s `ty_dsubst_dscons_dshift` and `tm_dsubst_dscons_dshift`. Copies of both files
+  rewriting with those compile with the same imports. Fixing it gains one statement of the law, and three
+  proofs fewer. Builds on it: `GluingIcomFiberAt.v` reads these files' statements, which stay. Fix, one batch:
+  rewrite with the library's two and delete the three.
+- `GluingIcomTubeAt.v`'s and `GluingIcomFiberPoint.v`'s `ty_at` and `tm_at` are one law, that a term at
+  `dscons (dsubst s r0) s` is its instance at `r0` at the stage `s`, and `Ha1` in `GluingIcomFiberAt.v` proves
+  the same of a cofibration inline. A scratch file stating the three as lemmas over `GluingIcomTubeAt.v`
+  compiles; the readers were not recompiled against them. Fixing it gains one statement; (n4e5e) and (n4e5f), not yet
+  written, work at the same stages. Fix, one batch: state `ty_dsubst_at`, `tm_dsubst_at` and `csubst_at`
+  in `GluingIcomTubeAt.v`, or lower, and read the three files from them.
+- `gl_contr_extend` in `GluingContrExtend.v` and `gl_wglue_hcom` in `GluingWglueHcom.v` end alike: apply the
+  Kan predicate and its tie to the premises, drop the constant line by `ty_dsubst1_shift`, and move the
+  value by `cteq_const_line` and `gl_one_model`, eight lines each. A scratch lemma `gl_const_end` compiles
+  and proves the shape of `gl_wglue_hcom`'s conclusion in one line; neither theorem was recompiled against it.
+  Fixing it gains one statement of a composition at a constant line. Builds on it: `GluingIcomFiberAt.v` reads
+  `gl_contr_extend`'s statement, which stays. Fix, one batch:
+  state it in `GluingContrExtend.v`, read both from it, and rebuild.
+- `GluingWglueHcom.v`'s hypothesis `Hb` follows from `Gb` by `gl_typed`, which a copy without it shows,
+  compiling. Fixing it gains one premise fewer at (n4e5d2) and (n4e5e), which have not been written. Fix, one
+  batch: drop it.
+- Three `Example`s take the name of a lemma in another file of C4: `gl_papp_id` (`GluingPartsElim.v`, lemma in
+  `GluingContrParts.v`), `csub_per_var` (`NbeSubstWk.v`, lemma in `NbeSemJudg.v`) and `teq_bool_rel`
+  (`NbePerIrrel.v`, lemma in `NbeReflectBool.v`), so which a file sees depends on its imports, and
+  `GluingWglueHcom.v` qualifies `GluingContrParts.gl_papp_id` for it (`pitfalls.md`). Fixing it removes the
+  trap, and that pitfall's entry. Fix, one batch: rename the three `Example`s, none of which is read, with
+  a `_example` or a type's suffix, drop the qualifier, and remove the entry.
