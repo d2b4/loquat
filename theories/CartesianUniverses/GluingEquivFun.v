@@ -117,7 +117,7 @@ Proof.
     exact (seq_trans _ _ _ (dcomp_id_l _) (dcomp_id_l _)). }
   assert (Hc3 : cper T R3 D3 c c)
     by exact (cper_eenv _ _ _ _ _ _ _ Gr G3 (ceenv_sym _ _ Er) (seq_sym _ _ Sd) Hc).
-  pose proof (Hg1 dvar (fun n => n) Gamma) as H11.
+  pose proof (proj2 Hg1 dvar (fun n => n) Gamma) as H11.
   rewrite dctx_id in H11; destruct (H11 (ren_ok_id _) Wd) as [H12 _].
   rewrite ty_ren_id, ty_dsubst_id in H12.
   pose proof (glu_tyof _ _ _ _ _ _ _ (HA' _ dvar) G3 _ _ H12) as Ty11.

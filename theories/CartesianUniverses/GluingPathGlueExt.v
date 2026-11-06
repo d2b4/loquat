@@ -103,9 +103,11 @@ Section Family.
       assert (Ev : forall s, comp_eq (ceval f (cenv_shift s rho) (dcomp s delta))
                                      (ceval f (cenv_shift s rho') (dcomp s delta')))
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
-      assert (Mv : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' <->
-        gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun s => proj1 (SB s)) ST _ _ _ _ _ _).
+      assert (Mv : forall Gamma a' T' f' B', gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' <->
+        gglue_parts a T f B rho' delta' PB' PT' EF' Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun s => proj1 (SB s)) ST _ _ _ _ _ _ _).
+        2: { intros s _ G1 X w; split; [exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (Sd s)) |].
+             exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (Sd s))). }
         intros s Hs Gamma1 T1 w; split; intros H.
         - apply (SF s Hs).
           exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H).

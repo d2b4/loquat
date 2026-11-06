@@ -147,7 +147,7 @@ Proof.
     split; [exact (conj Rc (conj Tu Ht)) |].
     exists T1, T2; split; [exact EqT | split; [exact Hf | split; [exact Gd | split]]].
     + assert (Hxi0 : ren_ok (fun n => n) (dctx dvar Gamma) Gamma) by (rewrite dctx_id; apply ren_ok_id).
-      pose proof (proj1 (Hf dvar _ _ Hxi0 Wc)) as Pa; rewrite ty_ren_id, ty_dsubst_id in Pa.
+      pose proof (proj1 (proj2 Hf dvar _ _ Hxi0 Wc)) as Pa; rewrite ty_ren_id, ty_dsubst_id in Pa.
       refine (proj1 (RA _ dvar) _ _ _ (fst e) _ Pa (no_fst _ _ _ _ _ _ _ He1 Na Nb Nq) (gsigma_guard _ _ _ _ Gr Rc Gd) _).
       refine (rcof_trans _ _ _ (rcof_cfst_ne _ B _ _ _ _ Gr Rc Hq) _).
       apply rcof_req; intros m; apply req_reflect; [| exact (seq_sym _ _ (dcomp_id_l _))].
@@ -160,7 +160,7 @@ Proof.
         (ren_ok_up _ _ _ _ Hxi) (C_cons _ _ _ Wd (nfty_of_wf _ _ _ Na'))) as Nb'.
       pose proof (nbety_ren _ _ _ _ _ Hxi (proj2 (ty_eq_wf_ty _ _ _ _ EqT)) Nq) as Nq'; cbn [ty_ren] in Nq'.
       assert (Hxi0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
-      pose proof (proj2 (Hf dvar xi Delta Hxi0 Wd) (fst (tm_ren xi u)) x Hx) as HP.
+      pose proof (proj2 (proj2 Hf dvar xi Delta Hxi0 Wd) (fst (tm_ren xi u)) x Hx) as HP.
       rewrite !ty_dsubst_id in HP; specialize (HP Hb).
       exact (proj1 (RB xi dvar x Hx) _ _ _ (snd (tm_ren xi e)) _ HP (no_snd _ _ _ _ _ _ _ He' Na' Nb' Nq')
         (proj2 (cper_sigma_ren A B rho delta c xi Gr Hc) x Hx Ex) (rcof_csnd_ne A B _ _ _ _ xi x Gr Rc Rx Ex Hq)).

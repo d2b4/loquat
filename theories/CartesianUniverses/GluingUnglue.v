@@ -86,7 +86,7 @@ Lemma gglue_parts_faces l a T f B rho delta PB PT PF EF : cereg rho ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      glu l (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
   forall Gamma a' T' f' B', greify l a T f B rho delta ->
-  gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+  gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   forall e t, In e (faces (csubst delta a)) ->
     crb (equiv T B) (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)
       (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t ->
@@ -132,7 +132,7 @@ Theorem gl_unglue l a T f B rho delta PB EB PT ET PF EF Gamma X a' T' f' B' u c 
        (ceval f (cenv_shift s rho) (dcomp s delta))) ->
   cper (TGlue a T f B) rho delta c c ->
   ty_eq [] Gamma X (TGlue a' T' f' B') ->
-  gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+  gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   gl l (TGlue a T f B) rho delta Gamma X u c ->
   gl l B rho delta Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
 Proof.
@@ -153,7 +153,7 @@ Proof.
     pose proof (gl_glue_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc H1 H2 EX Hs Hu) as Hgt.
     pose proof (gglue_parts_equiv _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ sigma Pa Hs) as Hff.
     rewrite ty_dsubst_equiv in Hff.
-    pose proof (gty_dsubst _ sigma _ _ _ _ _ Gr (gglue_parts_gty _ _ _ _ _ _ _ _ _ _ HB _ _ _ _ _ Pa)) as Hb'.
+    pose proof (gty_dsubst _ sigma _ _ _ _ _ Gr (gglue_parts_gty _ _ _ _ _ _ _ _ _ _ _ HB _ _ _ _ _ Pa)) as Hb'.
     pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ Gs Hs) (cper_shift _ _ _ _ _ sigma Gr Hc)) as Hcs.
     pose proof (Hcf _ Hs) as HFc.
     pose proof (creg_eval f _ (dcomp sigma delta) Gs) as Rf.

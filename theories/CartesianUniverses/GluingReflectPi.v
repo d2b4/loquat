@@ -97,7 +97,7 @@ Proof.
       by exact (proj2 (RA xi dvar) l _ _ _ _ _ (gout_self _ _ _ _ _ _ _ _ _ _ _ Gr Rx HA Hb)
         (gl_of_gout _ _ _ _ _ _ _ _ _ _ _ _ Gr HA Hb) Hx Ct).
     assert (Hxi0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
-    pose proof (proj2 (Hf dvar xi Delta Hxi0 Wd) b x Hx) as HP.
+    pose proof (proj2 (proj2 Hf dvar xi Delta Hxi0 Wd) b x Hx) as HP.
     rewrite !ty_dsubst_id in HP; specialize (HP Hb).
     refine (proj1 (RB xi dvar x Hx) _ _ _ (app (tm_ren xi e) t) _ HP
       (no_app _ _ _ _ _ _ _ _ _ He' Na' Nb' Nq' Nt) (cper_pi_ap_id _ _ _ _ _ _ _ Gr Hc Hx) _).

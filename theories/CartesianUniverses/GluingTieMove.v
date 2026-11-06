@@ -1,8 +1,8 @@
 (** What moving C4's relation of a term to a computation ([gtie], GluingTie.v)
     along the agreement of the gluing family ([glu_agree], GluingAgreeFamily.v)
     asks. A clause holding [gtie] reads a type that the relation at a closure
-    must decide: [gty_rel] relates that type to the closure at every later stage
-    and renaming. [gtie] then moves to a computation related to the first at
+    must decide: [gty_rel] (GluingTie.v) relates that type to the closure at
+    every later stage and renaming. [gtie] then moves to a computation related to the first at
     every later stage and renaming; a derivation that holds its type at every
     renaming, as [teq_pi]'s and [teq_sigma]'s parts do, gives that relation from
     the relation at the identity ([cteq_fam], [cper_every_fam]). A Glue type's
@@ -31,14 +31,7 @@ From Loquat.CartesianUniverses Require Import GluingAgreeParts Equivalences NbeC
   NbeRenLaws NbeSigmaRel NbeSubstWk Renaming.
 Import ListNotations.
 
-(** * A type related to a closure *)
-
-(** [T], read in the environment of each later context, is equal to the closure
-    at that stage and renaming. *)
-Definition gty_rel (Gamma : list ty) (T : ty) (A : ty) (rho : cenv) (delta : stage) : Prop :=
-  forall tau xi Delta, ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta ->
-    exists l, cteq l (ty_ren xi (ty_dsubst tau T)) (cenv_id Delta) dvar
-      A (cenv_ren xi (cenv_shift tau rho)) (dcomp tau delta).
+(** * Closures and computations at every later stage and renaming *)
 
 (** Two closures equal at every later stage and renaming. *)
 Definition cteq_fam (l : nat) (A : ty) (rho : cenv) (delta : stage) (A' : ty) (rho' : cenv) (delta' : stage) : Prop :=
@@ -49,35 +42,6 @@ Definition cteq_fam (l : nat) (A : ty) (rho : cenv) (delta : stage) (A' : ty) (r
 Definition cper_every (A : ty) (rho : cenv) (delta : stage) (c c' : comp) : Prop :=
   forall tau xi, cper A (cenv_ren xi (cenv_shift tau rho)) (dcomp tau delta)
     (cren xi (comp_shift tau c)) (cren xi (comp_shift tau c')).
-
-(** A later stage and renaming of a later stage and renaming. *)
-Lemma ceenv_ren_later xi tau xi0 tau0 rho : cereg rho ->
-  ceenv (cenv_ren (fun n => xi (xi0 n)) (cenv_shift (dcomp tau tau0) rho))
-    (cenv_ren xi (cenv_shift tau (cenv_ren xi0 (cenv_shift tau0 rho)))).
-Proof.
-  intros Gr k.
-  refine (comp_eq_trans _ _ _ (comp_eq_sym _ _ (ceenv_ren_comp xi xi0 _ k)) _).
-  exact (ceenv_ren _ _ _ (ceenv_ren_shift xi0 tau tau0 rho Gr) k).
-Qed.
-
-(** At a later stage and renaming. *)
-Lemma gty_rel_later tau0 xi0 Gamma Delta0 T A rho delta : cereg rho -> ren_ok xi0 (dctx tau0 Gamma) Delta0 ->
-  gty_rel Gamma T A rho delta ->
-  gty_rel Delta0 (ty_ren xi0 (ty_dsubst tau0 T)) A (cenv_ren xi0 (cenv_shift tau0 rho)) (dcomp tau0 delta).
-Proof.
-  intros Gr H0 H tau xi Delta Hxi HD.
-  pose proof (ren_ok_dsubst tau _ _ _ H0) as H1; rewrite dctx_comp in H1.
-  destruct (H (dcomp tau tau0) (fun k => xi (xi0 k)) Delta (ren_ok_comp _ _ _ _ _ H1 Hxi) HD) as (l & C).
-  exists l.
-  rewrite ty_dsubst_ren, ty_ren_comp, ty_dsubst_comp.
-  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE _ GE _ (ceenv_refl _) (seq_refl _) (ceenv_ren_later xi tau xi0 tau0 rho Gr)
-    (dcomp_assoc _ _ _) C).
-  - exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
-  - exact (cereg_ren _ _ (cereg_shift _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)))).
-Qed.
-
-(** * Closures equal at every later stage and renaming *)
 
 Lemma cteq_fam_later l A rho delta A' rho' delta' xi0 tau0 : cereg rho -> cereg rho' ->
   cteq_fam l A rho delta A' rho' delta' ->
@@ -128,6 +92,14 @@ Proof.
   refine (cteq_trans _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun n => n)) (cereg_ren _ _ (cereg_shift _ _ Gr))
     (cereg_ren _ _ (cereg_shift _ _ Gr')) (cteq_cumu _ _ _ _ _ _ _ _ _ C) (cteq_cumu _ _ _ _ _ _ _ _ _ (F xi tau)));
     apply Nat.le_max_l || apply Nat.le_max_r.
+Qed.
+
+Lemma gty_rel_agree l Gamma T A rho delta A' rho' delta' : cereg rho -> cereg rho' ->
+  cteq_fam l A rho delta A' rho' delta' -> gty_rel Gamma T A rho delta <-> gty_rel Gamma T A' rho' delta'.
+Proof.
+  intros Gr Gr' F; split.
+  - exact (gty_rel_move _ _ _ _ _ _ _ _ _ Gr Gr' F).
+  - exact (gty_rel_move _ _ _ _ _ _ _ _ _ Gr' Gr (cteq_fam_sym _ _ _ _ _ _ _ Gr Gr' F)).
 Qed.
 
 (** [gtie] moves to a computation related at every later stage and renaming. *)

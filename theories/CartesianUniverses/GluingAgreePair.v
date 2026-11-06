@@ -43,6 +43,7 @@ Section Pairs.
   Hypothesis CR : forall xi s x, RA xi s x x <-> cper A' (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x.
   Hypothesis SA : forall xi s, gagree (RA xi s) (PA xi s) (EA xi s) (PA' xi s) (EA' xi s).
   Hypothesis SB : forall xi s x, RA xi s x x -> gty_same (PB xi s x) (PB' xi s x).
+  Hypothesis SG : forall Gamma T, gty_rel Gamma T A rho delta <-> gty_rel Gamma T A' rho' delta'.
 
   Lemma gout_agree xi sigma Delta T b x : RA xi sigma x x ->
     (gout EA xi sigma Delta T b x <-> gout EA' xi sigma Delta T b x).
@@ -69,7 +70,8 @@ Section Pairs.
   Lemma gfam_agree Gamma T1 T2 :
     gfam A rho delta PA EA PB Gamma T1 T2 <-> gfam A' rho' delta' PA' EA' PB' Gamma T1 T2.
   Proof.
-    split; intros H sigma xi Delta Hxi HD; destruct (H sigma xi Delta Hxi HD) as [H1 H2]; split.
+    split; intros [Ht H]; (split; [apply SG; exact Ht |]); intros sigma xi Delta Hxi HD;
+      destruct (H sigma xi Delta Hxi HD) as [H1 H2]; split.
     - exact (proj1 (proj1 (SA _ _) _ _) H1).
     - intros b x Hx Hb; assert (Rx : RA xi sigma x x) by (apply CR, Hx).
       exact (proj1 (SB _ _ _ Rx _ _)
@@ -178,10 +180,13 @@ Section Moves.
 
   Let SQ xi s x (H : RA xi s x x) : gty_same (PB xi s x) (PB' xi s x) := SP xi s x (proj2 H).
 
+  Let SG Gamma T : gty_rel Gamma T A rho delta <-> gty_rel Gamma T A rho' delta' :=
+    conj (gty_rel_eenv _ _ _ _ _ _ _ Gr Gr' Er Ed) (gty_rel_eenv _ _ _ _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed)).
+
   Lemma gpair_move K C Gamma T :
     gpair_ty K A rho delta PA EA PB C Gamma T <-> gpair_ty K A rho' delta' PA' EA' PB' C Gamma T.
   Proof.
-    exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ _ _ _
+    exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ SG _ _ _
              (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed) _ _).
   Qed.
 
@@ -193,7 +198,7 @@ Section Moves.
     intros SF.
     enough (I : creg c -> (gpi_tm A B rho delta PA EA PB EB Gamma T u c <-> gpi_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c))
       by (split; intros H; [exact (proj1 (I (proj1 (proj1 H))) H) | exact (proj2 (I (proj1 (proj1 H))) H)]).
-    intros Rc; refine (gpi_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ _ _ _ _ _ _ _
+    intros Rc; refine (gpi_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ SG _ _ _ _ _ _ _
                          (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed) Rc Rc _).
     intros xi x [_ Hx] Delta X t; apply SF, Hx.
   Qed.
@@ -206,7 +211,7 @@ Section Moves.
     intros SF.
     assert (St : gty_same (tyof (TSigma A B) rho delta) (tyof (TSigma A B) rho' delta'))
       by exact (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed).
-    assert (Gf := fun Gamma T1 T2 => gfam_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ Gamma T1 T2).
+    assert (Gf := fun Gamma T1 T2 => gfam_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ SG Gamma T1 T2).
     assert (Go := fun xi Delta T b x H => gout_agree _ _ _ _ _ _ _ RA Gr CL SR xi dvar Delta T b x (proj2 (CL xi dvar x) H)).
     split; intros (Hb0 & T1 & T2 & E1 & Hf & Hx & H1 & H2).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ St (proj1 Hb0) Hb0) |]; exists T1, T2.

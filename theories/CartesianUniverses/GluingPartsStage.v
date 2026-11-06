@@ -113,7 +113,7 @@ Section Stage.
     gfam A rho delta PA EA PB Gamma T1 T2 ->
     gfam A (cenv_shift tau rho) (dcomp tau delta) PA' EA' PB' (dctx tau Gamma) (ty_dsubst tau T1) (ty_dsubst tau T2).
   Proof.
-    intros Hf s xi Delta Hxi Wd.
+    intros [Ht Hf]; split; [exact (gty_rel_dsubst _ _ _ _ _ _ Gr Ht) |]; intros s xi Delta Hxi Wd.
     rewrite dctx_comp in Hxi; rewrite !ty_dsubst_comp.
     destruct (Hf (dcomp s tau) xi Delta Hxi Wd) as [H1 H2]; split.
     - exact (proj1 (proj1 (gstage_dom xi _ s (seq_refl _)) _ _) H1).
@@ -144,8 +144,8 @@ Section Unique.
   Proof.
     intros Hxi Wd.
     exact (tyof_unique _ _ _ _ _ _ _ _ (Rs _ _) (ceenv_refl _) (seq_refl _)
-      (glu_tyof _ _ _ _ _ _ _ (HA _ _) (Rs _ _) _ _ (proj1 (Hf _ _ _ Hxi Wd)))
-      (glu_tyof _ _ _ _ _ _ _ (HA _ _) (Rs _ _) _ _ (proj1 (Hg _ _ _ Hxi Wd)))).
+      (glu_tyof _ _ _ _ _ _ _ (HA _ _) (Rs _ _) _ _ (proj1 (proj2 Hf _ _ _ Hxi Wd)))
+      (glu_tyof _ _ _ _ _ _ _ (HA _ _) (Rs _ _) _ _ (proj1 (proj2 Hg _ _ _ Hxi Wd)))).
   Qed.
 
   (** An argument glued at one's first part is glued at the other's. *)
@@ -171,8 +171,8 @@ Section Unique.
     intros Hxi Wd Hx Hb.
     pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (Rs xi s)) as R.
     exact (tyof_unique _ _ _ _ _ _ _ _ R (ceenv_refl _) (seq_refl _)
-      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (Hf _ _ _ Hxi Wd) b x Hx (gout_dom_conv _ _ _ _ _ Hxi Wd Hb)))
-      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (Hg _ _ _ Hxi Wd) b x Hx Hb))).
+      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hf _ _ _ Hxi Wd) b x Hx (gout_dom_conv _ _ _ _ _ Hxi Wd Hb)))
+      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hg _ _ _ Hxi Wd) b x Hx Hb))).
   Qed.
 End Unique.
 

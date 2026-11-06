@@ -137,17 +137,19 @@ Section Family.
         glu_renames xi (PF s) (EF s) (PF2 s) (EF2 s)).
       { intros s Hs; destruct (IHF s Hs (Gs s) xi) as (P1 & E1 & D1 & L1); exact (glu_renames_tot l G _ _ _ _ _ _ _ _ D1 L1). }
       assert (Mv : forall Gamma Delta a' T' f' B', ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
-        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
-        gglue_parts a f (cenv_ren xi rho) delta PB2 PT2 EF2 Delta a' (ty_ren xi T') (tm_ren xi f') (ty_ren xi B')).
+        gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
+        gglue_parts a T f B (cenv_ren xi rho) delta PB2 PT2 EF2 Delta a' (ty_ren xi T') (tm_ren xi f') (ty_ren xi B')).
       { intros Gamma Delta a' T' f' B' Hxi HD (Ha1 & Ha2 & H1 & H2); split; [exact Ha1 | split; [exact Ha2 | split]].
         { intros s; rewrite ty_dsubst_ren.
           exact (proj1 (LB s _ _ (ren_ok_dsubst _ _ _ _ Hxi) (wf_ctx_dsubst _ _ HD)) _ (H1 s)). }
-        intros s Hs; destruct (H2 s Hs) as [H3 H4].
+        intros s Hs; destruct (H2 s Hs) as (H3 & H4 & H5).
         assert (Hx := ren_ok_dsubst s _ _ _ Hxi); assert (HDs := wf_ctx_dsubst s _ HD).
-        rewrite <- ty_ren_equiv, !ty_dsubst_ren, tm_dsubst_ren; split.
+        rewrite <- ty_ren_fun, <- ty_ren_equiv; change (fst (tm_ren xi f')) with (tm_ren xi (fst f'));
+          rewrite !ty_dsubst_ren, !tm_dsubst_ren; split; [| split].
         - exact (proj1 (LT s Hs _ _ Hx HDs) _ H3).
         - exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (FF s Hs) (Gsx s) (creg_eval _ _ _ (Gsx s))
-            (comp_eq_ren_eval _ _ _ _) (proj2 (LF s Hs _ _ Hx HDs) _ _ _ H4)). }
+            (comp_eq_ren_eval _ _ _ _) (proj2 (LF s Hs _ _ Hx HDs) _ _ _ H4)).
+        - exact (gfun_tie_ren _ _ _ _ _ _ _ _ _ _ (Gs s) Hx H5). }
       exists (gglue_ty a T f B (cenv_ren xi rho) delta PB2 PT2 EF2).
       exists (gglue_tm a T f B (cenv_ren xi rho) delta PB2 EB2 PT2 EF2).
       split; [exact (glu_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hoff DB FT FF (gty_same_refl _) (gtm_same_refl _)) |].

@@ -62,7 +62,7 @@ Proof.
   intros Gr RA Px Wc Hf tau.
   pose proof (wf_ctx_dsubst tau _ Wc) as Wt.
   assert (Hxi : ren_ok S (dctx tau Gamma) (dctx tau (T1 :: Gamma))) by exact (ren_ok_shift _ _).
-  destruct (Hf tau S _ Hxi Wt) as [H1 _].
+  destruct (proj2 Hf tau S _ Hxi Wt) as [H1 _].
   assert (G1 : cereg (cenv_ren S (cenv_shift dvar rho))) by exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
   assert (G2 : cereg (cenv_ren S (cenv_shift tau rho))) by exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
   assert (Ee : ceenv (cenv_shift tau (cenv_ren S (cenv_shift dvar rho))) (cenv_ren S (cenv_shift tau rho)))

@@ -56,7 +56,7 @@ Lemma gfam_ren xi A rho delta PA EA PB Gamma Delta T1 T2 : cereg rho -> ren_ok x
   gfam A (cenv_ren xi rho) delta (fun z => PA (fun n => z (xi n))) (fun z => EA (fun n => z (xi n)))
     (fun z => PB (fun n => z (xi n))) Delta (ty_ren xi T1) (ty_ren (up_ren xi) T2).
 Proof.
-  intros Gr Hxi H s z Theta Hz HT.
+  intros Gr Hxi [Ht H]; split; [exact (gty_rel_ren _ _ _ _ _ _ _ Gr Hxi Ht) |]; intros s z Theta Hz HT.
   destruct (H s (fun n => z (xi n)) Theta (ren_ok_comp _ _ _ _ _ (ren_ok_dsubst s _ _ _ Hxi) Hz) HT) as [H1 H2].
   rewrite ty_dsubst_ren, ty_ren_comp; split; [exact H1 |].
   intros b x Hx Hb.

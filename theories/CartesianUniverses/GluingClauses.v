@@ -8,14 +8,15 @@
     (n4b) of C4's Norm (docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1, CartesianUniverses.NbeCtx,
+    Dependencies: CartesianUniverses.GluingS1, CartesianUniverses.GluingTie,
+    CartesianUniverses.NbeCtx,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export GluingS1.
+From Loquat.CartesianUniverses Require Export GluingS1 GluingTie.
 From Loquat.CartesianUniverses Require Import NbeCtx.
 Import ListNotations.
 
@@ -57,10 +58,13 @@ Definition gout (EA : (nat -> nat) -> stage -> gterm) (xi : nat -> nat) (sigma :
     at each argument, at every renaming and stage: a neutral's readback
     reads them under a binder at every stage, where the clause's own
     existential at that stage names other parts, which no inversion of
-    type equality relates to these. *)
+    type equality relates to these. The domain is related to the closure in
+    the completeness model ([gty_rel]), which gluing does not say through
+    normal forms and which decides the relation of an argument to its term. *)
 Definition gfam (A : ty) (rho : cenv) (delta : stage) (PA : (nat -> nat) -> stage -> gtype)
     (EA : (nat -> nat) -> stage -> gterm) (PB : (nat -> nat) -> stage -> comp -> gtype)
     (Gamma : list ty) (T1 T2 : ty) : Prop :=
+  gty_rel Gamma T1 A rho delta /\
   forall sigma xi Delta, ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
   PA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) /\
   forall b x, cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) x x ->
@@ -120,25 +124,29 @@ Definition gpath_tm A a0 a1 rho delta PA EA : gterm :=
 
 (** A Glue type's parts, off its cofibration: the cofibration, that of the
     closure; its [B] at every stage; and at each stage where its
-    cofibration holds, its [T] and its equivalence. *)
-Definition gglue_parts a f rho delta (PB : stage -> gtype) (PT : stage -> gtype) (EF : stage -> gterm)
+    cofibration holds, its [T], its equivalence and its function, the last
+    related to the closure's in the completeness model, which [unglue]'s
+    relation crosses through ([gfun_tie]). *)
+Definition gglue_parts a T f B rho delta (PB : stage -> gtype) (PT : stage -> gtype) (EF : stage -> gterm)
     (Gamma : list ty) (a' : cof) (T' : ty) (f' : tm) (B' : ty) : Prop :=
   entails [a'] (csubst delta a) /\ entails [csubst delta a] a' /\
   (forall sigma, PB sigma (dctx sigma Gamma) (ty_dsubst sigma B')) /\
   forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
     PT sigma (dctx sigma Gamma) (ty_dsubst sigma T') /\
     EF sigma (dctx sigma Gamma) (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f')
-      (ceval f (cenv_shift sigma rho) (dcomp sigma delta)).
+      (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) /\
+    gfun_tie T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
+      (ty_dsubst sigma (TPi T' (ty_ren S B'))) (tm_dsubst sigma (fst f')).
 
 Definition gglue_ty a T f B rho delta PB PT EF : gtype :=
   fun Gamma X => tyof (TGlue a T f B) rho delta Gamma X /\
     exists a' T' f' B', ty_eq [] Gamma X (TGlue a' T' f' B') /\
-      gglue_parts a f rho delta PB PT EF Gamma a' T' f' B'.
+      gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B'.
 
 Definition gglue_tm a T f B rho delta PB (EB : stage -> gterm) PT EF : gterm :=
   fun Gamma X u c => gbase (TGlue a T f B) rho delta Gamma X u c /\
     exists a' T' f' B', ty_eq [] Gamma X (TGlue a' T' f' B') /\
-      gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' /\
+      gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' /\
       EB dvar Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
 
 (** A code is related to its readback, and its decoding is glued, at a

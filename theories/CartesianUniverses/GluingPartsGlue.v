@@ -106,7 +106,7 @@ Lemma gglue_parts_nf l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> 
        (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t ->
      nf_of (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) (equiv T' B')) (tm_dsubst (face_mgu e) f') t) ->
   tyof (TGlue a T f B) rho delta Gamma (TGlue a' T' f' B') ->
-  gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+  gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   exists S' s X, crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X) /\
     nfglue_of Gamma a' T' f' B' (faces (csubst delta a)) S' s X /\
     nbety Gamma (TGlue a' T' f' B') (TGlue (ccanon (csubst delta a)) S' s X).

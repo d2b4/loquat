@@ -110,11 +110,11 @@ Lemma gfam_parts l G A B rho delta PA EA PB EB Gamma T1 T2 sigma :
 Proof.
   intros Gr Wc HA HB Px Hv Hf.
   assert (Rr := fun xi s => cereg_ren xi _ (cereg_shift s _ Gr)).
-  destruct (Hf sigma (fun n => n) _ (ren_ok_id _) Wc) as [H1 _]; rewrite ty_ren_id in H1.
+  destruct (proj2 Hf sigma (fun n => n) _ (ren_ok_id _) Wc) as [H1 _]; rewrite ty_ren_id in H1.
   destruct (glu_tyof _ _ _ _ _ _ _ (HA _ _) (Rr _ _) _ _ H1) as (NA & RA & Na & _).
   assert (Wc' : wf_ctx [] (ty_dsubst sigma T1 :: dctx sigma Gamma))
     by exact (C_cons _ _ _ Wc (nfty_of_wf _ _ _ Na)).
-  destruct (Hf sigma S _ (ren_ok_shift _ _) Wc') as [_ H2].
+  destruct (proj2 Hf sigma S _ (ren_ok_shift _ _) Wc') as [_ H2].
   specialize (H2 (var 0) _ Px Hv); rewrite ty_subst1_var0_shift in H2.
   pose proof (proj1 (cper_reg _ _ _ _ _ Px)) as Rx.
   destruct (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Px) (cereg_ccons _ _ Rx (Rr _ _)) _ _ H2) as (NB & RB & Nb & _).

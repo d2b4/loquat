@@ -40,14 +40,11 @@ fragment, which has no Kan composition and no Glue types.
     type's reading, split:
     - (n4d2) the clauses read `gtie` (`GluingTie.v`), by the decision of
       2026-11-05 on what a Glue type's parts hold, split:
-      - (n4d2c) the clauses: `gfam` holds `gty_rel` of its domain; `gfam`,
-        `gpi_tm` and `gsigma_tm` ask `gtie` of their arguments;
-        `gglue_parts` holds, at each stage where its cofibration holds,
-        `gty_rel` of the function type and `gtie` of the function; `greif`,
-        `gl_unglue` and `gl_equiv_app` take `gtie` of the term, and
-        reification passes it down by `GluingTieLaws.v` and, at a Glue
-        type's `unglue`, by `GluingTieGlue.v`'s `gtie_unglue`; the agreement
-        moves them by `GluingTieMove.v`;
+      - (n4d2c3) `greif`, `gl_unglue` and `gl_equiv_app` take `gtie` of the
+        term, and reification passes it down by `GluingTieLaws.v` and, at a
+        Glue type's `unglue`, by `GluingTieGlue.v`'s `gtie_unglue`;
+      - (n4d2c4) `gfam`, `gpi_tm` and `gsigma_tm` ask `gtie` of their
+        arguments, moved by `GluingTieMove.v`'s `gtie_part_move`;
     - (n4d3) glued substitutions and the semantic judgments, after C3's
       `GluingEnv.v` and `GluingSemantic.v`, a glued substitution holding
       `csub_per` from the context's environment to the closure's at every

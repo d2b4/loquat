@@ -67,12 +67,12 @@ Section Parts.
 
   (** The base at every stage. *)
   Lemma gglue_parts_gty Gamma a' T' f' B' :
-    gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' -> gty l B rho delta Gamma B'.
+    gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' -> gty l B rho delta Gamma B'.
   Proof. intros (_ & _ & H & _) s; exists (PB s), (EB s); split; [exact (HB s) | exact (H s)]. Qed.
 
   (** The equivalence at every stage where the cofibration holds. *)
   Lemma gglue_parts_equiv Gamma a' T' f' B' tau :
-    gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+    gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
     decide [] (csubst (dcomp tau delta) a) = true ->
     gl l (equiv T B) (cenv_shift tau rho) (dcomp tau delta) (dctx tau Gamma)
       (ty_dsubst tau (equiv T' B')) (tm_dsubst tau f') (ceval f (cenv_shift tau rho) (dcomp tau delta)).
@@ -80,7 +80,7 @@ Section Parts.
     intros (_ & _ & _ & H) Hon s.
     assert (Hs : decide [] (csubst (dcomp (dcomp s tau) delta) a) = true)
       by exact (decide_comp_on _ _ _ _ (decide_later _ _ s Hon)).
-    destruct (H _ Hs) as [_ He].
+    destruct (H _ Hs) as (_ & He & _).
     exists (PF (dcomp s tau)), (EF (dcomp s tau)).
     pose proof (glu_ext _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) (HF _ Hs)) as D.
     split; [exact D |].
@@ -101,8 +101,8 @@ Section Parts.
     glu l (equiv T B) (cenv_shift s (cenv_shift tau rho)) (dcomp s (dcomp tau delta)) (PF1 s) (EF1 s).
 
   Lemma gglue_parts_dsubst Gamma a' T' f' B' :
-    gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
-    gglue_parts a f (cenv_shift tau rho) (dcomp tau delta) PB1 PT1 EF1 (dctx tau Gamma) (csubst tau a')
+    gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
+    gglue_parts a T f B (cenv_shift tau rho) (dcomp tau delta) PB1 PT1 EF1 (dctx tau Gamma) (csubst tau a')
       (ty_dsubst tau T') (tm_dsubst tau f') (ty_dsubst tau B').
   Proof.
     intros (H1 & H2 & H3 & H4); split; [| split; [| split]].
@@ -114,7 +114,7 @@ Section Parts.
     - intros s Hon.
       assert (Hs : decide [] (csubst (dcomp (dcomp s tau) delta) a) = true)
         by exact (decide_comp_on _ _ _ _ Hon).
-      destruct (H4 _ Hs) as [Ht Hf]; split.
+      destruct (H4 _ Hs) as (Ht & Hf & Hg); split; [| split].
       + rewrite dctx_comp, ty_dsubst_comp.
         pose proof (glu_ext _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) (HT _ Hs)) as D.
         exact (proj1 (proj1 (glu_irrel _ _ _ _ _ _ _ _ D (HT1 s Hon) (Rs' tau s)) _ _) Ht).
@@ -123,6 +123,9 @@ Section Parts.
         refine (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D (HF1 s Hon) (Rs' tau s)) _ _ _ _) _).
         refine (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D (Rs' tau s) (creg_eval _ _ _ (Rs' tau s)) _ Hf).
         exact (comp_eq_eval _ _ _ _ _ (Er tau s) (Sd tau s)).
+      + rewrite <- ty_dsubst_fun, dctx_comp, ty_dsubst_comp.
+        change (fst (tm_dsubst tau f')) with (tm_dsubst tau (fst f')); rewrite tm_dsubst_comp.
+        exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) Hg).
   Qed.
 End Parts.
 

@@ -56,6 +56,7 @@ also goes into its standards.
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 
+- `destruct (teq_sigma_rel ...) as (RA0 & _ & DA & _ & H)`, "This variable is used in hypothesis H": `_` clears a relation that later conjuncts mention. Name it. (2026-11-05)
 - `t1; t2; [a | b]`, "Incorrect number of goals" or "expected 4 tactics": the selector counts every goal of the whole chain, not those of `t2` on one goal. Parenthesize, `t1; (t2; [a | b])`, or close the goals with `first [...]`. (2026-11-05)
 - `..` twice in a list of goal selectors: not allowed. Repeat the tactic for each further range. (2026-10-23)
 - `repeat split`, then `assumption` fails with "No such assumption": it goes through `cereg` down to `cmono`, through a fixpoint such as `csub_per Gamma ...` once the context is a cons, and through a transparent `forall .. <->` such as `gty_same`. Split explicitly, or give the term (`conj Hs (conj G (conj G E))`). (2026-11-05)

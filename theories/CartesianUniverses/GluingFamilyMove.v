@@ -118,10 +118,12 @@ Section Family.
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
       assert (Lf := fun s Hs => proj1 (glu_laws l G Gext _ _ _ _ _ (HF s Hs) (Gs s))).
       assert (LB := proj1 (glu_laws l G Gext _ _ _ _ _ (HB dvar) (Gs dvar))).
-      assert (Mv : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' <->
-        gglue_parts a f rho' delta' PB PT EF Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun _ => gty_same_refl _)
-          (fun _ _ => gty_same_refl _) _ _ _ _ _ _).
+      assert (Mv : forall Gamma a' T' f' B', gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' <->
+        gglue_parts a T f B rho' delta' PB PT EF Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun _ => gty_same_refl _)
+          (fun _ _ => gty_same_refl _) _ _ _ _ _ _ _).
+        2: { intros s _ G1 X w; split; [exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (dcomp_seq _ _ _ _ (seq_refl _) Ed)) |].
+             exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (dcomp_seq _ _ _ _ (seq_refl _) Ed))). }
         intros s Hs G1 T1 w; split; intros H.
         - exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H).
         - exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
