@@ -81,9 +81,37 @@ Qed.
 
 (** * The codes *)
 
+(** A computation reading one code at the identity stage, whose decoding is a
+    glued type there, given that it reads back to a normal form of its term. The
+    code's decoding is glued at the universe's level, by the universe's relation
+    at it, and agrees with the glued type there. *)
+Lemma gcode_univ_at l k c A rho delta Delta u : cereg rho ->
+  gbase (TU l) rho delta Delta (TU l) u c -> cper (TU l) rho delta c c ->
+  ccode c dvar A (dcomp dvar delta) ->
+  (forall A1 d1, ccode c dvar A1 d1 -> A1 = A /\ d1 = dcomp dvar delta) ->
+  cenv_cof (ccode_env c dvar) (cenv_shift dvar rho) ->
+  gty k A rho delta Delta (TEl u) ->
+  (forall m n, readback m (TU l) (cat rho m) delta (c m) = Some n -> nf_of Delta (TU l) u n) ->
+  guniv_tm (gels (S l)) l rho delta Delta (TU l) u c.
+Proof.
+  intros Gr Hb Pc K Hq Hcof Iu Hn; pose proof (proj1 Hb) as Rc.
+  split; [exact Hb | split; [exact Hn | split]].
+  - intros A' d' Hk; destruct (Hq _ _ Hk) as (-> & ->).
+    apply gels_lt; [lia |].
+    pose proof (proj1 (cper_univ_iff _ _ _ _ _) Pc) as Hu.
+    destruct (urel_code_at _ _ _ _ _ _ Gr (ex_intro _ _ (ex_intro _ _ K)) Hq Hcof Hu) as (A1 & d1 & R & K1 & D).
+    destruct (Hq _ _ K1) as (-> & ->).
+    assert (Ge : cereg (ccode_env c dvar)) by exact (cereg_code _ _ Rc).
+    destruct (glu_of_teq _ _ _ _ _ _ _ _ D Ge Gr) as (P & E & D0).
+    destruct (gty_at _ _ _ _ _ _ Gr Iu) as (P1 & E1 & D1 & Hp).
+    exists P, E; split; [exact D0 |].
+    exact (proj2 (proj1 (glu_agree (max l k) _ _ _ _ _ _ _ _ _ _ _ (teq_cumu_max_l _ k _ _ _ _ _ _ _ D) Ge Gr
+      (glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l k) D0) (glu_cumu k _ _ _ _ _ _ (Nat.le_max_r l k) D1)) _ _) Hp).
+  - intros e He; destruct (ccne_ccode _ _ _ _ _ (creg_mono _ Rc) He K).
+Qed.
+
 (** A code whose decoding is a glued type, given that it reads back to a normal
-    form of its instance. The code's decoding is glued at the universe's level,
-    by the universe's relation at it, and agrees with the glued type there. *)
+    form of its instance. *)
 Lemma gsem_code phi Gamma t A l :
   ccon t A -> has_ty phi Gamma t (TU l) -> gsem_ty phi Gamma A -> ty_eq phi Gamma A (TEl t) ->
   (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> forall m n,
@@ -97,21 +125,12 @@ Proof.
   pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ Ht) as Ti; cbn [ty_dsubst ty_subst] in Ti.
   eexists; eexists; split; [apply glu_univ; [lia | apply gty_same_refl | apply gtm_same_refl] |].
   cbn [ty_dsubst ty_subst].
-  split; [exact (conj (creg_eval _ _ _ Gr) (conj Ti (tyof_U_self _ _ _ _ HD))) | split; [| split]].
-  - exact (Hn _ _ _ _ Hg).
-  - intros A' d' Hk; destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc Hk) as (-> & ->).
-    apply gels_lt; [lia |].
-    pose proof (proj1 (cper_univ_iff _ _ _ _ _) (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)) as Hu.
-    destruct (urel_ccon_code _ _ _ _ _ _ _ _ _ Gr Gr Hc Hc Hu) as (A1 & d1 & R & K & D).
-    destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc K) as (-> & ->).
-    assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr)).
-    destruct (glu_of_teq _ _ _ _ _ _ _ _ D Ge Gr) as (P & E & D0).
-    pose proof (genv_ty_eq _ _ _ _ _ _ Hg _ _ Ee) as Ei; cbn [ty_dsubst ty_subst] in Ei.
-    destruct (gty_at _ _ _ _ _ _ Gr (gty_conv _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) Ei)) as (P1 & E1 & D1 & Hp).
-    exists P, E; split; [exact D0 |].
-    exact (proj2 (proj1 (glu_agree (max l k) _ _ _ _ _ _ _ _ _ _ _ (teq_cumu_max_l _ k _ _ _ _ _ _ _ D) Ge Gr
-      (glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l k) D0) (glu_cumu k _ _ _ _ _ _ (Nat.le_max_r l k) D1)) _ _) Hp).
-  - intros e He; destruct (ccon_ne _ _ _ _ _ _ Hc He).
+  pose proof (genv_ty_eq _ _ _ _ _ _ Hg _ _ Ee) as Ei; cbn [ty_dsubst ty_subst] in Ei.
+  destruct (ccon_read _ _ rho delta dvar Hc) as (A1 & d1 & K).
+  destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc K) as (-> & ->).
+  exact (gcode_univ_at _ k _ _ _ _ _ _ Gr (conj (creg_eval _ _ _ Gr) (conj Ti (tyof_U_self _ _ _ _ HD)))
+    (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg) K (fun A1 d1 => ccon_ccode_eq _ _ _ _ _ _ _ Hc)
+    (cenv_cof_ccon _ _ _ _ _ Gr Hc) (gty_conv _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) Ei) (Hn _ _ _ _ Hg)).
 Qed.
 
 (** A term glued at a universe reads back there, as a normal form of it. *)
