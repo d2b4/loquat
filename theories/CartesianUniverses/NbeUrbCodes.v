@@ -27,6 +27,15 @@ Lemma readback_univ_any n j rho delta rho' delta' v :
   readback n (TU j) rho delta v = readback n (TU j) rho' delta' v.
 Proof. destruct n; reflexivity. Qed.
 
+(** A code's readback at any fuel, environment and stage, at a
+    universe, is its reading there. *)
+Lemma urb_read_eq m j rho delta c n u : cmono c ->
+  readback m (TU j) rho delta (c m) = Some n -> urb j c u -> n = u.
+Proof.
+  intros M H U; refine (urb_unique _ _ _ _ M _ U).
+  exists m; rewrite (readback_univ_any m j (fun _ => vbot) dvar rho delta); exact H.
+Qed.
+
 (** The environment of a family under [ρ], extended by the fresh
     variable reflected at the domain [A]: the environment at which the
     readback of a code of [Π] or [Σ] reads its family's code. *)

@@ -104,9 +104,7 @@ Proof.
   pose proof (urb_eq _ _ _ _ (proj1 (creg_eval b _ (dcomp dvar delta) G1)) (comp_eq_eval _ _ _ _ _ Es (seq_sym _ _ Qd)) Ub) as Ub1.
   assert (U1 : urb l (ceval (cglue c t f b) rho delta) (cglue (ccanon (csubst delta c)) S' s tb)).
   { rewrite <- E0; apply urb_cglue_off; [exact Gr | rewrite E0; exact Hd | rewrite E0; exact HS | rewrite E0; exact Hq | exact Ub1]. }
-  assert (Hu : urb l (ceval (cglue c t f b) rho delta) n).
-  { exists m; rewrite (readback_univ_any m l (fun _ => vbot) dvar (cat rho m) delta); exact Hn. }
-  rewrite (urb_unique _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hu U1).
+  rewrite (urb_read_eq _ _ _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hn U1).
   pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ (T_cglue _ _ _ _ _ _ _ Hb Ht Hf)) as Ti.
   cbn [ty_dsubst ty_subst tm_dsubst tm_subst] in Ti |- *.
   destruct (ccanon_entails _ _ (Entailment.entails_head _ _) (Entailment.entails_head _ _) Hd) as [H1 H2].

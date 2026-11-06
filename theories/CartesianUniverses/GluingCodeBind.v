@@ -94,9 +94,7 @@ Section Binder.
     intros Ha Hb Ga Gb Ht Delta tau rho delta Hg m n Hn; pose proof Hg as (_ & _ & _ & Gr & _).
     destruct (gcode_bind_parts _ _ _ _ _ _ _ _ _ Ha Hb Ga Gb Hg) as (ta & tb & Ua & Ub & Na & Nb).
     pose proof (urb_bind_of K code code eval_code rb_code l a b rho delta ta tb Gr Ua Ub) as U.
-    assert (Hu : urb l (ceval (code a b) rho delta) n).
-    { exists m; rewrite (readback_univ_any m l (fun _ => vbot) dvar (cat rho m) delta); exact Hn. }
-    rewrite (urb_unique _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hu U).
+    rewrite (urb_read_eq _ _ _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hn U).
     pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ Ht) as Ti; cbn [ty_dsubst ty_subst] in Ti.
     rewrite code_inst in Ti |- *.
     exact (nf_code _ _ _ _ _ _ _ (Typing.E_refl _ _ _ _ Ti) Na Nb).
