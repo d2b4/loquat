@@ -28,12 +28,8 @@ Import ListNotations.
 Lemma gl_one_along l m A rho delta P E Gamma T u c c' : cereg rho -> cper A rho delta c c' ->
   glu l A rho delta P E -> gl_one m A rho delta Gamma T u c -> E Gamma T u c'.
 Proof.
-  intros Gr (k & R & Dt & Hr) D (P' & E' & D' & He).
-  set (L := Nat.max (Nat.max l m) k).
-  assert (Dt' := teq_cumu _ L _ _ _ _ _ _ _ ltac:(unfold L; apply Nat.le_max_r) Dt).
-  assert (D1 := glu_cumu _ L _ _ _ _ _ ltac:(unfold L; etransitivity; [apply Nat.le_max_l | apply Nat.le_max_l]) D).
-  assert (D2 := glu_cumu _ L _ _ _ _ _ ltac:(unfold L; etransitivity; [apply Nat.le_max_r | apply Nat.le_max_l]) D').
-  exact (proj1 (proj2 (glu_agree _ _ _ _ _ _ _ _ _ _ _ _ Dt' Gr Gr D2 D1) _ _ _ _ _ Hr) He).
+  intros Gr Pc D (P' & E' & D' & He); pose proof Pc as (k & R & Dt & _).
+  exact (glu_along _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr (ex_intro _ R Dt) Pc D' D He).
 Qed.
 
 (** * A composition's boundary and its tube at the line's stages *)

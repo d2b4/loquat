@@ -467,6 +467,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingComBool.v` | written | here, following C3's `GluingComBool.v`: composition at `bool` in its clause's relation, stage by stage |
 | `CartesianUniverses/GluingKan.v` | written | here, following C3's `GluingComAtLine.v` and the model's `ckan_rel`: the Kan predicate of gluing at one closure, with its cases at `bool` and the circle |
 | `CartesianUniverses/GluingKanEl.v` | written | here, following C4's `NbeComElNe.v`: the Kan predicate of gluing along a trivial direction, where the cofibration holds, and at a decoding of a neutral code |
+| `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
 | `CartesianUniverses/GluingCodeBind.v` | written | here, following C4's `NbeSemCodesPi.v` and C4-SNe's `CompCodes.v`: the semantic rules of the codes of Π and Σ |
 | `CartesianUniverses/GluingCodePath.v` | written | here, following C4's `NbeSemCodesPath.v` and C4-SNe's `CompCodes.v`: the semantic rule of the code of a path type |

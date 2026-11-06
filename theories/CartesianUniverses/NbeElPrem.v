@@ -90,19 +90,27 @@ Lemma seq_cons_id sigma x : seq (dscons x (dcomp sigma dvar)) (dscons x sigma).
 Proof. intros [| i]; [reflexivity | exact (dcomp_id_r sigma i)]. Qed.
 
 (** The line premise at the abstraction. *)
-Lemma el_abs_line sigma x : cteq l X (cenv_shift sigma Ecl) (dscons x (dcomp sigma dvar))
-  (ty_dsubst (dup d) A') (cenv_shift sigma E0') (dscons x (dcomp sigma dvar)).
+Lemma el_abs_line_at sigma x : cteq l X (cenv_shift sigma Ecl) (dscons x (dcomp sigma dvar))
+  A' (cenv_shift sigma E0') (dcomp (dscons x (dcomp sigma dvar)) (dup d)).
 Proof.
   destruct (el_line sigma x) as (R & Dt); destruct el_line0 as (R0 & D0).
   destruct (teq_el_abs c E (dup d) A1 delta1 (ceval b E0 d) (cvtube (ceval t E (dup d))) el_GE el_Rb el_RT Hc
               l _ _ _ _ sigma x _ _ _ _ (cereg_shift _ _ G') D0 Dt) as (R' & DX).
   assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
   assert (GS' : cereg (cenv_shift sigma E0')) by (apply cereg_shift, G').
-  pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GS GS' GS GS' (ceenv_refl _)
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GS GS' GS GS' (ceenv_refl _)
     (seq_sym _ _ (seq_cons_id sigma x)) (ceenv_refl _)
     (seq_sym _ _ (seq_sim_cons x _ _ d (seq_trans _ _ _ (dcomp_assoc _ _ _)
        (dcomp_seq _ _ _ _ (seq_refl _) (dcomp_id_l _)))))
-    (ex_intro _ R' DX)) as (R2 & D2).
+    (ex_intro _ R' DX)).
+Qed.
+
+Lemma el_abs_line sigma x : cteq l X (cenv_shift sigma Ecl) (dscons x (dcomp sigma dvar))
+  (ty_dsubst (dup d) A') (cenv_shift sigma E0') (dscons x (dcomp sigma dvar)).
+Proof.
+  assert (GS : cereg (cenv_shift sigma Ecl)) by (apply cereg_shift, el_GEcl).
+  assert (GS' : cereg (cenv_shift sigma E0')) by (apply cereg_shift, G').
+  destruct (el_abs_line_at sigma x) as (R2 & D2).
   exists R2; exact (teq_dsubst_r _ _ _ _ _ _ _ _ _ GS GS' D2).
 Qed.
 

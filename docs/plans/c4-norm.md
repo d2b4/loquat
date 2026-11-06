@@ -37,8 +37,6 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e3b) a decoding whose code line reads a code, through its abstraction,
-      as `vcom_el` evaluates it, after `NbeElPrem.v`;
     - (n4e4) Π, Σ and path lines, after C3's `GluingComAtPi.v`,
       `GluingComAtSigma.v` and `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
