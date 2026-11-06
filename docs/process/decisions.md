@@ -19,6 +19,35 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how gluing supplies a type's reading, C4's Norm part (n4d)
+  ([c4-norm.md](../plans/c4-norm.md)), found planning it. `tyof` asks that
+  a type read in its context's environment as its closure does (`nbety`).
+  A glued substitution relating its terms to the closure's environment in
+  the completeness model (`csub_per`) gives that, but extending it under a
+  binder by a term `b` glued to `x` needs `b` under that environment related
+  to `x`, and gluing relates them only through normal forms, which do not
+  say that a family reads alike at the two. Options: (a) `gbase` holds the
+  relation, so that reflection proves it of each neutral, by an induction
+  on `ne_of` through every elimination; (b) the clauses ask it of their
+  arguments as a premise (`gtie`), and reification takes it of the term and
+  passes it down its eliminations, while reflection needs none: at a
+  syntactic term the model's fundamental lemma supplies it, and at the bound
+  variable a relation of the domain to the closure, which `gfam` holds at
+  every stage and renaming; (c) as (b), with that relation in `tyof`, which
+  would move along a derivation only given a closure of the model under
+  renaming, which the collection does not have. `teq_pi` quantifies over
+  renamings, so `gfam` moves without that closure. Chosen (b): no induction
+  on `ne_of`, and it asks nothing of the neutrals. Tested so far only by its
+  laws (`GluingTie.v`, `GluingTieLaws.v`) at application, the projections,
+  path application and the variable. Untested: the clauses' change, part
+  (n4d2), and a Glue type's `unglue`, whose relation crosses to the closure
+  through the equivalence's and `cper_unglue_rel`. Reversing costs those two
+  files until (n4d2) lands; it stops being cheap once (n4d3)'s semantic rules
+  read the clauses. Decided under the reversible-decision rule; the owner may
+  overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the Σ clause in C4's gluing
   ([c4-norm.md](../plans/c4-norm.md), (n4c5c)). `gsigma_tm` asks the
   second projection glued at the family at the first projection, which

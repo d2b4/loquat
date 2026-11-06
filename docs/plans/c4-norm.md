@@ -34,7 +34,23 @@ fragment, which has no Kan composition and no Glue types.
   Split, each part may split further:
   - (n4d) the semantic rules of the type formers and the codes, after
     C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
-    `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;
+    `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`,
+    by the decision of 2026-11-05 in
+    [decisions.md](../process/decisions.md) on how gluing supplies a
+    type's reading, split:
+    - (n4d2) the clauses read `gtie` (`GluingTie.v`): `gfam` holds its
+      domain related to the closure in the model, at every stage and
+      renaming; `gfam`, `gpi_tm` and `gsigma_tm` ask `gtie` of their
+      arguments; `gglue_parts` holds it of the equivalence; `greif`,
+      `gl_unglue` and `gl_equiv_app` take it of the term, and reification
+      passes it down by `GluingTieLaws.v`, at a Glue type's `unglue` through
+      `NbeKanGlueUng.v`'s `cper_unglue_rel` (untested);
+    - (n4d3) glued substitutions and the semantic judgments, after C3's
+      `GluingEnv.v` and `GluingSemantic.v`, a glued substitution holding
+      `csub_per` from the context's environment to the closure's at every
+      stage and renaming; with variables, booleans and conversion;
+    - (n4d4) Π and Σ; (n4d5) paths; (n4d6) Glue types; (n4d7) `if` and the
+      circle; (n4d8) the universes and the codes.
   - (n4e) composition, after C3's `GluingCom*.v`;
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
@@ -47,14 +63,10 @@ fragment, which has no Kan composition and no Glue types.
   given a reading in each clause reading a type's parts (decision of
   2026-11-05 revising the relation's form), and `Gluing.v`'s clauses
   hold such a reading in `tyof` at every stage. What is left to show is
-  that gluing supplies it. Expected route, untested: a glued environment
-  also holds that the substitution, under the environment of the
-  context, is related in the completeness model to the closure's
-  environment (`csub_per`), as C1b's `glue_env` holds `nbe_env`, so that
-  the fundamental lemma of that model reads `T` and the closure alike.
-  Reflection and reification (`GluingReflect.v`) read the clauses as
-  stated and take `tyof` from them, so they do not test this; the
-  fundamental lemma of (n4f) is the first that must supply it.
+  that gluing supplies it, by (n4d)'s route, of which `GluingTie.v` and
+  `GluingTieLaws.v` are in. Reflection and reification (`GluingReflect.v`)
+  read the clauses as stated and take `tyof` from them, so they do not
+  test this; (n4d3) is the first that must supply it.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since

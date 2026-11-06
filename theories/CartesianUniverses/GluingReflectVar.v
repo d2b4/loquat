@@ -13,6 +13,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingReflectEl,
     CartesianUniverses.GluingLevels, CartesianUniverses.GluingParts,
+    CartesianUniverses.GluingTieLaws,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLeft,
     CartesianUniverses.NbePerExt, CartesianUniverses.NbeSemDsubst,
@@ -23,7 +24,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export GluingReflectEl GluingLevels GluingParts.
+From Loquat.CartesianUniverses Require Export GluingReflectEl GluingLevels GluingParts GluingTieLaws.
 From Loquat.CartesianUniverses Require Import ContextLaws NbeCperStat NbeKanElLeft NbeNeApp NbePerExt NbePerLeft
   NbeSemDsubst NbeSubst NbeSubstWk Presupposition ReadingLaws.
 Import ListNotations.
@@ -36,9 +37,6 @@ Proof.
   intros Gr He (R & D); apply (cper_iff _ _ _ _ _ _ _ _ _ _ Gr Gr D).
   exact (creflect_rel_lvl _ _ _ _ _ _ _ _ _ Gr Gr He D).
 Qed.
-
-Lemma nterm_var k : nterm (var k).
-Proof. split; [intros [He | He]; discriminate | intros [He | (r & He)]; discriminate]. Qed.
 
 Lemma cvar0_pi A B rho delta c : cereg rho -> cper (TPi A B) rho delta c c ->
   cper A (cenv_ren S (cenv_shift dvar rho)) (dcomp dvar delta)
