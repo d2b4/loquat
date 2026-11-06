@@ -29,7 +29,7 @@ Import ListNotations.
 Theorem nbe_complete Gamma t u A : tm_eq [] Gamma t u A ->
   exists v, (exists n, norm n Gamma A t = Some v) /\ (exists n, norm n Gamma A u = Some v).
 Proof.
-  intros H; exact (csem_complete _ _ _ _ (csem_of_tm_eq _ _ _ _ H)).
+  intros H; exact (csem_complete _ _ _ _ (csem_tm_eq_of _ _ _ _ _ H)).
 Qed.
 
 Corollary nbe_norm Gamma t A : has_ty [] Gamma t A -> exists v n, norm n Gamma A t = Some v.
@@ -43,7 +43,7 @@ Qed.
 Theorem nbe_complete_ty Gamma A B : ty_eq [] Gamma A B ->
   exists T, (exists n, normty n Gamma A = Some T) /\ (exists n, normty n Gamma B = Some T).
 Proof.
-  intros H; exact (csem_complete_ty _ _ _ (csem_of_ty_eq _ _ _ H)).
+  intros H; exact (csem_complete_ty _ _ _ (csem_ty_eq_of _ _ _ _ H)).
 Qed.
 
 Corollary nbe_norm_ty Gamma A : wf_ty [] Gamma A -> exists T n, normty n Gamma A = Some T.

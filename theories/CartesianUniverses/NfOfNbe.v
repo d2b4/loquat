@@ -84,7 +84,7 @@ Proof.
     by exact (cereg_cenv_ctx (A :: Gamma) xi 0).
   assert (Rc' : creg (creflect A' rho' dvar (var (xi 0))))
     by exact (cereg_cenv_ctx (A' :: Gamma') xi 0).
-  destruct (csem_of_ty_eq _ _ _ H) as (_ & l & Hl).
+  destruct (csem_ty_eq_of _ _ _ _ H) as (_ & l & Hl).
   assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
   assert (Ec : csub_per Gamma dvar var rho var rho')
     by exact (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) E).

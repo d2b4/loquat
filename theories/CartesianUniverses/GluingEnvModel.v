@@ -1,8 +1,8 @@
-(** The judgments of C4 at an instance and in the completeness model, and a
-    term of C4's gluing family (Gluing.v) glued along the model, toward the
-    glued substitutions of GluingEnv.v. A judgment holds at a stage satisfying
-    its cofibration hypotheses; it holds in the model, by the fundamental lemma;
-    and a term glued at a closure is glued at any closure equal to it there.
+(** The judgments of C4 at an instance, and a term of C4's gluing family
+    (Gluing.v) glued along the completeness model, toward the glued
+    substitutions of GluingEnv.v. A judgment holds at a stage satisfying its
+    cofibration hypotheses, and a term glued at a closure is glued at any closure
+    equal to it in the model.
     Part (n4d3) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingEnv.v (CartesianCircle).
@@ -54,26 +54,7 @@ Proof.
     (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) _ (Instances.sat_le _ _ Hs)).
 Qed.
 
-(** * The model and a term glued along it *)
-
-(** A valid context, by the model's fundamental lemma. *)
-Lemma csem_ctx_of phi Gamma : wf_ctx phi Gamma -> csem_ctx phi Gamma.
-Proof.
-  intros H; pose proof (cvctx_csem _ _ (proj1 cfundamental _ _ H) dvar) as P.
-  rewrite dctx_id in P; erewrite map_ext, map_id in P; [exact P | apply csubst_id].
-Qed.
-
-Lemma csem_ty_eq_of phi Gamma A B : ty_eq phi Gamma A B -> csem_ty_eq phi Gamma A B.
-Proof.
-  intros H; pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ H) dvar) as P.
-  rewrite dctx_id, !ty_dsubst_id in P; erewrite map_ext, map_id in P; [exact P | apply csubst_id].
-Qed.
-
-Lemma csem_tm_eq_of phi Gamma t u A : tm_eq phi Gamma t u A -> csem_tm_eq phi Gamma t u A.
-Proof.
-  intros H; pose proof (proj1 (proj2 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ _ H) dvar) as P.
-  rewrite dctx_id, !tm_dsubst_id, ty_dsubst_id in P; erewrite map_ext, map_id in P; [exact P | apply csubst_id].
-Qed.
+(** * A term glued along the model *)
 
 (** A term glued at a closure is glued at any closure equal to it in the model,
     the model giving that closure's derivation. *)

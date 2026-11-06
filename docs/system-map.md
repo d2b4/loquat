@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's model read at a judgment is stated twice: `csem_of_ty_eq` and
-  `csem_of_tm_eq` in `CartesianUniverses/NbeFundamentalEnv.v` are
-  `csem_ty_eq_of` and `csem_tm_eq_of` of `GluingEnvModel.v` at no cofibration
-  hypotheses, by the same step of the fundamental lemma. Fixing it gains one
-  statement of the step, which the semantic rules of (n4d4) will read.
-  Builds on it: `NbeCompleteness.v`, `NfOfNbe.v` and `GluingEnv.v`. Fix, one
-  batch: state the general two and `csem_ctx_of` in `NbeFundamentalEnv.v`, and
-  read them at `[]` in the places that read the special two.
 - `CartesianUniverses/GluingAgreeFamily.v` is over the line guideline and
   splits by subject: 287 lines, grown from 277 by the last three changes to the
   clauses, nearly all one proof, whose longest case is Σ's at 59 lines. Fixing

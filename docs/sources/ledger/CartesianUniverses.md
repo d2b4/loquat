@@ -445,6 +445,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
 | `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |
-| `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance and in the model, and a term glued along the model |
+| `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingSemantic.v` | written | here, following C3's `GluingSemantic.v`: the semantic judgments, with variables, booleans and conversion |
