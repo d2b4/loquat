@@ -471,6 +471,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingKanFill.v` | written | here, following C3's `GluingComAtCoe.v` and `GluingComAtFill.v`: the coercion and the filler in gluing, from the Kan predicates at the line and the filler's line |
 | `CartesianUniverses/GluingKanStage.v` | written | here, after `ckan_prem_shift`: a composition's premises in gluing at a later stage, and a composition, coercion and filler related at every stage |
 | `CartesianUniverses/GluingKanPiLine.v` | written | here, following C3's `GluingComAtPi.v`: a Π line's generic parts, and for an argument the coercion, the filler at each point and the family at the filler |
+| `CartesianUniverses/GluingKanPiApp.v` | written | here, following C3's `GluingComAtPi.v`: a function glued at Π applied to a glued and tied argument, and an evaluated application against its reading as `capp` |
+| `CartesianUniverses/GluingKanPiFam.v` | written | here, following C3's `GluingComAtPi.v`: the premises of the composition in the family at an argument's filler, under `com_pi`'s `λ` |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
 | `CartesianUniverses/GluingCodeBind.v` | written | here, following C4's `NbeSemCodesPi.v` and C4-SNe's `CompCodes.v`: the semantic rules of the codes of Π and Σ |

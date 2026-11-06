@@ -38,8 +38,10 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4c2) Π lines: the premises of the composition in the family and the case, after
-        C3's `GluingComAtPi.v`, reading `GluingKanPiLine.v`;
+      - (n4e4c2b) Π lines: the case, after C3's `GluingComAtPi.v`, reading `GluingKanPiLine.v`
+        and `GluingKanPiFam.v`: the composition at the end is `com_pi`'s `λ`, each application
+        by `com_pi_app` the composition `gpi_fam_prem` has the premises of, and its tie by
+        `gkan_tie` at the family;
       - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`;
       - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
