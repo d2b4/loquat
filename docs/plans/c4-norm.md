@@ -37,13 +37,17 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e3) decodings: a neutral code by reflection at `no_com_el`, a code
-      through its abstraction, as `vcom_el` evaluates them;
+    - (n4e3b) a decoding whose code line reads a code, through its abstraction,
+      as `vcom_el` evaluates it, after `NbeElPrem.v`;
     - (n4e4) Π, Σ and path lines, after C3's `GluingComAtPi.v`,
       `GluingComAtSigma.v` and `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
-    - (n4e7) the induction, and the rule `T_com`;
+    - (n4e7) the induction, and the rule `T_com`. `GluingKan.v`'s `gcom_prem` asks
+      the model's relations of a composition's parts and of the composition, which
+      `NbeSemCom.v`'s `csem_com_prem` and `csem_com_at` give at the rule's line; at a
+      part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
+      untested until (n4e4);
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's

@@ -2,7 +2,8 @@
     A ρ δ] says that a composition in the line [A], evaluated under [ρ] and
     [δ], is related at the line's target to a composition of the instance's
     dimensions and cofibration, given the instance's line glued at each stage
-    of the closure, its tube where its cofibration holds and its base. Each is
+    of the closure, its tube where its cofibration holds and its base, and their
+    relations in the completeness model ([gcom_prem]). Each is
     read at one stage ([gty_one], [gl_one]), as GluingComBase.v reads them. Its
     cases at [bool] and the circle, where the instance's line need only equal
     the type. Part (n4e2) of C4's Norm (docs/plans/c4-norm.md).
@@ -35,18 +36,38 @@ Definition gl_one (l : nat) (A : ty) (rho : cenv) (delta : stage) (Gamma : list 
 
 (** * The predicate *)
 
-(** The base is related at every stage of its closure, since a composition's
-    reading reads it at each. The tube is related where the cofibration holds, at
-    the stages [ctube] reads it. *)
+(** What a composition's relation reads. The base is related at every stage of
+    its closure, since a composition's reading reads it at each. The tube is
+    related where the cofibration holds, at the stages [ctube] reads it. Each has
+    its tie to its evaluation in the model ([gtie]), since reification reads it.
+    In the model, the premises of the Kan predicate ([ckan_prem]), which relate
+    the composition's parts, and what it gives: the composition related to
+    itself, to its tube where the cofibration holds, and to its base along a
+    trivial direction, as the semantic rule of [com] has them (NbeSemCom.v). *)
+Record gcom_prem (l : nat) (A : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
+    (r r' : dim) (a : cof) (t b T B : tm) : Prop := {
+  gp_line : forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (dctx sigma Delta) (ty_dsubst (dscons x sigma) A');
+  gp_kan : kan_ok [] Delta A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b;
+  gp_tube : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+    gl_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta)) (dctx sigma Delta)
+      (ty_dsubst (dscons x sigma) A') (tm_dsubst (dscons x sigma) t) (ctube T rho delta sigma x);
+  gp_tube_tie : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+    gtie (dctx sigma Delta) (ty_dsubst (dscons x sigma) A') (tm_dsubst (dscons x sigma) t)
+      (ctube T rho delta sigma x);
+  gp_base : gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta);
+  gp_base_tie : gtie Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta);
+  gp_model : ckan_prem l A A rho rho delta r r r' r' a a T T B B;
+  gp_com : cper A rho (dscons (dsubst delta r') delta) (ceval (com A r r' a T B) rho delta)
+    (ceval (com A r r' a T B) rho delta);
+  gp_com_tube : Semantics.sat delta a -> cper A rho (dscons (dsubst delta r') delta)
+    (ceval (com A r r' a T B) rho delta) (ceval T rho (dscons (dsubst delta r') delta));
+  gp_com_base : dsubst delta r = dsubst delta r' -> cper A rho (dscons (dsubst delta r') delta)
+    (ceval (com A r r' a T B) rho delta) (ceval B rho delta)
+}.
+
 Definition gkan (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
-  forall Delta A' r r' a t b T B,
-  (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
-  kan_ok [] Delta A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b ->
-  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     gl_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta)) (dctx sigma Delta)
-       (ty_dsubst (dscons x sigma) A') (tm_dsubst (dscons x sigma) t) (ctube T rho delta sigma x)) ->
-  gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta) ->
+  forall Delta A' r r' a t b T B, gcom_prem l A rho delta Delta A' r r' a t b T B ->
   gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (com A r r' a T B) rho delta).
@@ -111,7 +132,7 @@ Qed.
 
 Theorem gkan_bool l rho delta : cereg rho -> gkan l TBool rho delta.
 Proof.
-  intros G Delta A' r r' a t b T B HL HK Ht Hb.
+  intros G Delta A' r r' a t b T B [HL HK Ht _ Hb _ _ _ _ _].
   pose proof HK as (_ & _ & Hb0 & _).
   pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
   pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
@@ -148,7 +169,7 @@ Qed.
 
 Theorem gkan_s1 l rho delta : cereg rho -> gkan l TS1 rho delta.
 Proof.
-  intros G Delta A' r r' a t b T B HL HK Ht Hb.
+  intros G Delta A' r r' a t b T B [HL HK Ht _ Hb _ _ _ _ _].
   pose proof HK as (_ & _ & Hb0 & _).
   pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
   pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
@@ -170,29 +191,8 @@ Qed.
 
 (** * Examples *)
 
-(** [true] between equal dimensions, under the empty tube, at the line [bool]. *)
-Example gkan_true l rho : cereg rho ->
-  gl_one l TBool rho (dscons d0 dvar) [] TBool (com TBool d0 d0 cbot abort ttrue)
-    (ceval (com TBool d0 d0 cbot abort ttrue) rho dvar).
+(** Compositions at [bool] are related under an environment out of fuel. *)
+Example gkan_bool_bot l : gkan l TBool (fun _ _ _ => RBot) dvar.
 Proof.
-  intros G.
-  assert (Hc : entails [cbot] cbot) by (apply Entailment.E_hyp; now left).
-  assert (HT : has_ty [] [] ttrue TBool) by (apply T_true, C_nil).
-  assert (HK : kan_ok [] [] TBool d0 d0 cbot abort ttrue).
-  { split; [apply W_bool, (C_nil _) |]; split; [| split].
-    - apply T_abort; [exact Hc | apply W_bool, (C_nil _)].
-    - exact HT.
-    - apply E_sym, E_absurd; [exact Hc | apply T_true, (C_nil _)]. }
-  refine (gkan_bool l rho dvar G [] TBool d0 d0 cbot abort ttrue abort ttrue _ HK _ _).
-  - intros sigma x; eexists; eexists; split;
-      [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
-    exists TBool; split; [exists 1; reflexivity | split; [apply nt_bool, C_nil | exists 1; reflexivity]].
-  - intros sigma x Hs; cbn in Hs; first [discriminate | inversion Hs].
-  - intros sigma; eexists; eexists; split;
-      [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
-    split.
-    + split; [apply creg_shift, creg_eval, G | split; [exact HT |]].
-      exists TBool; split; [exists 1; reflexivity | split; [apply nt_bool, C_nil | exists 1; reflexivity]].
-    + intros [| m]; (split; [exact I | intros u Hu; cbn in Hu; try discriminate]).
-      injection Hu as <-; exact (nf_true _ _ (Typing.E_refl _ _ _ _ HT)).
+  apply gkan_bool; intros k; split; [intros m m' _ s; apply rle_refl | intros m s s' _; reflexivity].
 Qed.
