@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **`GluingExt.v` is over the line guideline and splits by subject** (review of
-  section 7, 2026-11-05). It has 322 lines, against 250: helpers, then `glu_laws`,
-  one induction whose cases at Π and Σ (70 lines), paths (37) and Glue types (54)
-  each read only their own premises. Fixing it gains files of one subject, and the
-  induction reads as `GluingFamilyRen.v`'s does. Nothing above `GluingExt.v` reads
-  its cases, so waiting costs only the file's length. Fix, one batch: make those
-  cases lemmas in their own file, as `GluingPairRen.v` does for renaming, with
-  `glu_laws` keeping its statement.
