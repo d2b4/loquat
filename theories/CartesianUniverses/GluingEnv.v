@@ -108,18 +108,26 @@ Proof.
   exact (cper_l_ccof _ _ _ _ _ _ Gr (Gr n) C (cper_r_ccof _ _ _ _ _ _ Gr (Gr n) C P)).
 Qed.
 
-(** A family at an argument's evaluation is the instance at the argument, by the
-    model alone. *)
+(** A family at a computation related to an argument's evaluation is the
+    instance at the argument, by the model alone. *)
+Lemma genv_family_cper phi Gamma Delta tau rho delta A B u x : wf_ty phi (A :: Gamma) B ->
+  genv phi Gamma Delta tau rho delta -> cper A rho delta x (ceval u rho delta) ->
+  exists l, cteq l B (ccons x rho) delta (ty_subst1 u B) rho delta.
+Proof.
+  intros HB (Hs & _ & _ & Gr & Hp & _) Hx.
+  destruct (csem_motive _ _ _ _ _ (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ HB))) as (l & H).
+  rewrite <- (ty_subst_id A) in Hx.
+  pose proof (H _ _ _ _ _ _ _ Hs Gr Gr Hp Hx) as C.
+  assert (Eu : ty_subst (up var) B = B).
+  { rewrite <- (ty_subst_id B) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
+  exists l; rewrite Eu in C; exact C.
+Qed.
+
 Lemma genv_family_at phi Gamma Delta tau rho delta A B u : wf_ty phi (A :: Gamma) B -> has_ty phi Gamma u A ->
   genv phi Gamma Delta tau rho delta ->
   exists l, cteq l B (ccons (ceval u rho delta) rho) delta (ty_subst1 u B) rho delta.
 Proof.
-  intros HB Hu (Hs & _ & _ & Gr & Hp & _).
-  destruct (csem_family_at _ _ _ _ _ _ _ _ _ _ (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ HB))
-    (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Hu)) Hs Gr Gr Hp) as (l & C).
-  assert (Eu : ty_subst (up var) B = B).
-  { rewrite <- (ty_subst_id B) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
-  exists l; rewrite tm_subst_id, ty_subst_id, Eu in C; exact C.
+  intros HB Hu Hg; exact (genv_family_cper _ _ _ _ _ _ _ _ _ _ HB Hg (genv_tm_cper _ _ _ _ _ _ _ _ Hu Hg)).
 Qed.
 
 (** ** What the relations give *)

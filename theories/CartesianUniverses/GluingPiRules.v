@@ -101,6 +101,46 @@ Proof.
   exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G1 GE (cteq_sym _ _ _ _ _ _ _ GE G1 C')) P).
 Qed.
 
+(** What a term glued at a Π or Σ type gives through the model: its closure's
+    parts, at any level above a given one, and the type's parts in them. *)
+Lemma gbind_parts (K : ty -> ty -> ty) phi Gamma Delta tau rho delta A B l m X u c :
+  (forall k P E, glu k (K A B) rho delta P E -> exists PA EA PB EB,
+     (forall xi s, glu k A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
+     (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+        glu k B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
+     forall T v d, E Delta T v d -> exists T1 T2, gfam A rho delta PA EA PB Delta T1 T2) ->
+  wf_ty phi Gamma (K A B) -> genv phi Gamma Delta tau rho delta -> creg c ->
+  gl l (K A B) rho delta Delta X u c ->
+  exists L PA EA PB EB T1 T2, l <= L /\ m <= L /\
+    (forall xi s, glu L A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
+    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+       glu L B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
+    gfam A rho delta PA EA PB Delta T1 T2.
+Proof.
+  intros KI HT Hg Rc Gt; pose proof Hg as (_ & _ & _ & Gr & _).
+  destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ HT) Hg) as (k & (R & D)).
+  destruct (glu_of_teq _ _ _ _ _ _ _ _ D Gr Gr) as (P0 & E0 & D0).
+  destruct (KI _ _ _ D0) as (PA & EA & PB & EB & DA & DB & SE).
+  destruct (SE _ _ _ (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rc D0 Gt)) as (T1 & T2 & Hf).
+  exists (max k (max l m)), PA, EA, PB, EB, T1, T2.
+  split; [etransitivity; [apply Nat.le_max_l | apply Nat.le_max_r] |].
+  split; [etransitivity; [apply Nat.le_max_r | apply Nat.le_max_r] |].
+  split; [intros xi s; exact (glu_cumu k _ _ _ _ _ _ (Nat.le_max_l _ _) (DA xi s)) |].
+  split; [intros xi s x Hx; exact (glu_cumu k _ _ _ _ _ _ (Nat.le_max_l _ _) (DB xi s x Hx)) | exact Hf].
+Qed.
+
+(** A Π type's clause, for [gbind_parts]. *)
+Lemma gpi_clause A B rho delta Delta k P E : glu k (TPi A B) rho delta P E -> exists PA EA PB EB,
+  (forall xi s, glu k A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
+  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+     glu k B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
+  forall T v d, E Delta T v d -> exists T1 T2, gfam A rho delta PA EA PB Delta T1 T2.
+Proof.
+  intros D; destruct (glu_pi_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _ & SE).
+  exists PA, EA, PB, EB; split; [exact DA | split; [exact DB |]].
+  intros T v d He; destruct (proj1 (SE _ _ _ _) He) as (_ & T1 & T2 & _ & Hf & _); exists T1, T2; exact Hf.
+Qed.
+
 Theorem gsem_T_app phi Gamma A B t u : has_ty phi Gamma t (TPi A B) -> has_ty phi Gamma u A ->
   gsem_tm phi Gamma t (TPi A B) -> gsem_tm phi Gamma u A ->
   gsem_tm phi Gamma (app t u) (ty_subst1 u B).
@@ -114,16 +154,8 @@ Proof.
   pose proof (creg_eval u _ delta Gr) as Rx.
   pose proof (creg_eval t _ delta Gr) as Rt.
   (* The parts that the function's clause names. *)
-  destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ HT) Hg) as (k & (R & D)).
-  destruct (glu_of_teq _ _ _ _ _ _ _ _ D Gr Gr) as (P0 & E0 & D0).
-  destruct (glu_pi_inv _ _ _ _ _ _ _ _ D0) as (PA & EA & PB & EB & DA & DB & _ & SE).
-  destruct (proj1 (SE _ _ _ _) (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rt D0 Gt)) as (_ & T1 & T2 & _ & Hf & _).
-  pose (L := max k (max l1 l2)).
-  assert (L0 : k <= L) by (unfold L; apply Nat.le_max_l).
-  assert (L1 : l1 <= L) by (unfold L; etransitivity; [apply Nat.le_max_l | apply Nat.le_max_r]).
-  assert (L2 : l2 <= L) by (unfold L; etransitivity; [apply Nat.le_max_r | apply Nat.le_max_r]).
-  pose proof (fun xi s => glu_cumu k _ _ _ _ _ _ L0 (DA xi s)) as TA'.
-  pose proof (fun xi s x Hx => glu_cumu k _ _ _ _ _ _ L0 (DB xi s x Hx)) as TB'.
+  destruct (gbind_parts TPi _ _ _ _ _ _ A B l1 l2 _ _ _ (fun k P E => gpi_clause A B rho delta Delta k P E) HT Hg Rt Gt)
+    as (L & PA & EA & PB & EB & T1 & T2 & L1 & L2 & TA' & TB' & Hf).
   (* The argument, at the clause's domain. *)
   pose proof (ceenv_ren_id_shift _ Gr) as Ei.
   pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as G1.
