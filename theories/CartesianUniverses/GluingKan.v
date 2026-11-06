@@ -67,6 +67,12 @@ Record gcom_prem (l : nat) (A : ty) (rho : cenv) (delta : stage) (Delta : list t
     (ceval (com A r r' a T B) rho delta) (ceval B rho delta)
 }.
 
+(** The line, at each later stage and point, related to itself. *)
+Lemma gp_self l A rho delta Delta A' r r' a t b T B : gcom_prem l A rho delta Delta A' r r' a t b T B ->
+  forall sigma x, cteq l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    A (cenv_shift sigma rho) (dscons x (dcomp sigma delta)).
+Proof. intros H; exact (proj1 (proj2 (proj2 (proj2 (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H))))). Qed.
+
 Definition gkan (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
   forall Delta A' r r' a t b T B, gcom_prem l A rho delta Delta A' r r' a t b T B ->
   gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')

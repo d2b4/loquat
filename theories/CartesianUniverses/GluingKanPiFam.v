@@ -70,7 +70,7 @@ Local Notation C := (coe AS r' r (var 0)).
 Local Notation Tq := (ty_subst1 Fl (ty_ren (up_ren xi) L2)).
 Local Notation Fx s x := (ceval Fv (Es s) (Dp s x)).
 
-Let self := pl_self l A1 B1 rho delta Delta A' r r' a t b T B H.
+Let self := gp_self l (TPi A1 B1) rho delta Delta A' r r' a t b T B H.
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let GE s := pl_GE A1 rho delta r' G xi e He s.
 Let GX s := pl_GX rho G xi s.

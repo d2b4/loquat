@@ -769,11 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- `GluingKanFill.v`'s `fill_self` and `GluingKanPiLine.v`'s `pl_self` say the same of a
-  `gcom_prem`, one at `A` and one at `TPi A1 B1`, with one proof, four projections into
-  `gp_model`. Fixing it gains a name in place of the projections; the cases of (n4e4d) to (n4e5)
-  would each need it. Builds on it: `GluingKanFill.v`, `GluingKanPiLine.v` and
-  `GluingKanPiFam.v`. Fix, one batch: state it once as `gp_self` in `GluingKan.v`, delete both.
 - `GluingKanPiLine.v`, 358 lines, and `GluingKanPiFam.v`, 334, are over the guideline and each
   splits by subject: the first into the coercion and the filler at the line's generic point, and
   the filler at each point with the family at it (from "The filler at a point of the line"); the

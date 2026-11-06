@@ -46,10 +46,6 @@ Proof.
   exists L1, L2, PA, EA, PB, EB; split; [exact DA | split; [exact DB | split; [exact Q | exact Hf]]].
 Qed.
 
-Lemma pl_self sigma x : cteq l (TPi A1 B1) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-  (TPi A1 B1) (cenv_shift sigma rho) (dscons x (dcomp sigma delta)).
-Proof. exact (proj1 (proj2 (proj2 (proj2 (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H)))) sigma x). Qed.
-
 Section Body.
 Variables (L1 L2 : ty) (PA : (nat -> nat) -> stage -> gtype) (EA : (nat -> nat) -> stage -> gterm)
   (PB : (nat -> nat) -> stage -> comp -> gtype) (EB : (nat -> nat) -> stage -> comp -> gterm).
@@ -100,7 +96,7 @@ Proof.
 Qed.
 
 Lemma pl_line_self s x : cteq l A1 (cenv_shift s Ex) (dscons x (dcomp s D0)) A1 (cenv_shift s Ex) (dscons x (dcomp s D0)).
-Proof. exact (cteq_pi_line_dom l A1 B1 A1 B1 rho rho delta G G pl_self xi dvar s x). Qed.
+Proof. exact (cteq_pi_line_dom l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar s x). Qed.
 
 Lemma pl_line_ren s x : cteq l A1 (cenv_shift s Ex) (dscons x (dcomp s D0)) AS (cenv_shift s Ee) (dscons x (dcomp s D0)).
 Proof. exact (proj2 (cteq_ty_ren_r _ _ _ _ _ S _ _ (pl_GX s) (pl_GE s)) (pl_line_self s x)). Qed.
@@ -262,7 +258,7 @@ Proof.
 Qed.
 
 Lemma pl_fill_self s x : cper AS (Es s) (Dp s x) (ceval Fv (Es s) (Dp s x)) (ceval Fv (Es s) (Dp s x)).
-Proof. exact (proj1 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G pl_self r' r' xi dvar e e eq_refl He pl_Kf s x)). Qed.
+Proof. exact (proj1 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) r' r' xi dvar e e eq_refl He pl_Kf s x)). Qed.
 
 (** The filler's value, at the point, is its value at the generic point shifted. *)
 Lemma pl_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval Fv E0 (dup D0))) (ceval Fv (Es s) (Dp s x)).
@@ -335,7 +331,7 @@ Proof.
   (* The family's closure, against the instance's. *)
   assert (Ge1 : cereg (ccons (ceval Fv (Es s) (Dp s x)) (Cl s x))) by (apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Px)) | exact (pl_GC s x)]).
   assert (Ge2 : cereg (ccons (ceval Fv (Es s) (Dp s x)) (cenv_shift s Ex))) by (apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Px)) | exact (pl_GX s)]).
-  pose proof (cteq_pi_inst _ _ _ _ _ G pl_self xi dvar e Fv s x pl_Re (pl_fill_self s x)) as C; cbv zeta in C.
+  pose proof (cteq_pi_inst _ _ _ _ _ G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar e Fv s x pl_Re (pl_fill_self s x)) as C; cbv zeta in C.
   assert (C2 : cteq l B1 (ccons (ceval Fv (Es s) (Dp s x)) (Cl s x)) (dcomp (dscons x s) Dg) BF (Es s) (Dp s x)).
   { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Ge2 (pl_GE s) Ge1 (pl_GE s) _ (seq_sym _ _ (pl_seq s x)) (ceenv_refl _) (seq_refl _)
       (cteq_sym _ _ _ _ _ _ _ (pl_GE s) Ge2 C)).

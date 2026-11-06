@@ -114,10 +114,6 @@ Proof.
   exact (fill_kan_prem l A A r r a a T T B B rho rho delta G G eq_refl E3 E4 E5 E6 E7 dshift (dvar 0)).
 Qed.
 
-Lemma fill_self sigma x : cteq l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-  A (cenv_shift sigma rho) (dscons x (dcomp sigma delta)).
-Proof. exact (proj1 (proj2 (proj2 (proj2 (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H)))) sigma x). Qed.
-
 (** The original line and the filler's, in the model. *)
 Lemma fill_cteq sigma x : cteq l A (cenv_shift (dcomp sigma dshift) rho) (dscons x (dcomp (dcomp sigma dshift) delta))
   A0 (cenv_shift sigma E0) (dscons x (dcomp sigma D0)).
@@ -126,7 +122,7 @@ Proof.
   assert (G2 : cereg (cenv_shift sigma E0)) by (apply cereg_shift, cereg_shift, G).
   apply (cteq_dsubst_r _ _ _ _ _ _ _ _ Gc G2).
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gc Gc Gc G2 (ceenv_refl _) (seq_refl _)
-    (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (fill_gstage sigma x) (fill_self _ x)).
+    (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (fill_gstage sigma x) (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x)).
 Qed.
 
 (** A computation that reads a term at the original closure, against the filler's. *)
@@ -192,7 +188,7 @@ Proof.
         (dscons (dshift_dim (dsubst delta r)) D0)).
     { apply (cteq_dsubst_r _ _ _ _ _ _ _ _ GE GE).
       refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE GE GE GE (ceenv_refl _) _ (ceenv_refl _) _
-        (fill_self dshift (dshift_dim (dsubst delta r))));
+        (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H dshift (dshift_dim (dsubst delta r))));
         intros [| i]; reflexivity. }
     assert (Pc : cper A0 E0 (dscons (dshift_dim (dsubst delta r)) D0)
         (comp_shift dshift (ceval B rho delta)) (ceval (tm_dshift B) E0 D0)).
