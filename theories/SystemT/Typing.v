@@ -6,7 +6,6 @@
     eager dynamics), with de Bruijn contexts.
 
     System: SystemT. Layer: specification.
-    Dependencies: SystemT.Syntax, Stdlib.
 
     License: MIT. *)
 

@@ -21,8 +21,6 @@
       the family makes equal to the old one.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenStability,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

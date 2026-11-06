@@ -17,11 +17,6 @@
     them.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenIntro,
-    CartesianPiSigma.OpenIf, CartesianPiSigma.OpenKanPi,
-    CartesianPiSigma.Injectivity,
-    CartesianPiSigma.KanTyping, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

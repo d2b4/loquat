@@ -8,10 +8,6 @@
     Σ types and identity types are removed.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Induction, .Inversion,
-    .Irrelevance, .Escape, .Weakening, .Neutral, .Transitivity,
-    .Reduction, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

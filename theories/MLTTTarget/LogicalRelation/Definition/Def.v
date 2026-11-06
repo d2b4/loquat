@@ -25,19 +25,6 @@
     with the cases of unit, booleans and sums written here.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Prelude,
-    MLTTTarget.LogicalRelation.Definition.Universe,
-    MLTTTarget.LogicalRelation.Definition.Neutral,
-    MLTTTarget.LogicalRelation.Definition.Pi,
-    MLTTTarget.LogicalRelation.Definition.Sig,
-    MLTTTarget.LogicalRelation.Definition.Nat,
-    MLTTTarget.LogicalRelation.Definition.Empty,
-    MLTTTarget.LogicalRelation.Definition.Id,
-    MLTTTarget.LogicalRelation.Definition.Unit,
-    MLTTTarget.LogicalRelation.Definition.Bool,
-    MLTTTarget.LogicalRelation.Definition.Sum,
-    LibLogRel.NotationsLogRel, Stdlib.
 
     License: MIT. *)
 

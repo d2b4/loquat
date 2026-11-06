@@ -9,11 +9,6 @@
     la Coq, CPP 2024), as adapted in MLTTUniverses.GenericTyping.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.Examples, MLTTUniverses.ExamplesUniverses,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
     License: MIT. *)
 

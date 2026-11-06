@@ -13,9 +13,6 @@
     [Decidability.v] and [ConvDecisionClosed.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.TypeDeciders, and the checkers of MLTT,
-    MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses, MLTTUnivalence and
-    MLTTTarget.
 
     License: MIT. *)
 

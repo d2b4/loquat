@@ -16,8 +16,6 @@
     the functions at once. The search is Stdlib's [ConstructiveEpsilon].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.FuelOrder, CartesianGlue.Evaluation,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

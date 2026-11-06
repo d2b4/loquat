@@ -11,8 +11,6 @@
     24(2-3), 2014, Fig. 1, p. 391, whose rules split the context).
 
     System: Session. Layer: algorithms.
-    Dependencies: Session.Syntax, Session.Typing, Session.Renaming,
-    Session.Safety, Stdlib.
 
     License: MIT. *)
 

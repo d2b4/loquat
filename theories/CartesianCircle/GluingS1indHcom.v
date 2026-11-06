@@ -15,10 +15,6 @@
     2101.11479v2, Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1indHcomCase,
-    CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indEnv,
-    CartesianCircle.Functionality, CartesianCircle.S1indReadings,
-    Stdlib.
 
     License: MIT. *)
 

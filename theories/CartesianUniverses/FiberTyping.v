@@ -20,9 +20,6 @@
     takes.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.FillTyping, CartesianUniverses.EquivTyping,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.Functionality,
-    LibCubical.FiberTyping, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

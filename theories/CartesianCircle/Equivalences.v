@@ -11,7 +11,6 @@
     C2's [Equivalences.v] (CartesianGlue), restated over C3's terms.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.Syntax.
 
     License: MIT. *)
 

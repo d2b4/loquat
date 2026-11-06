@@ -16,13 +16,6 @@
     as a relation"), are not restated; only these laws are.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.SyntaxLaws,
-    CartesianCircle.TypingInversion, CartesianCircle.CofStability,
-    CartesianCircle.Restriction, CartesianCircle.Injectivity,
-    CartesianCircle.Presupposition, CartesianCircle.Functionality,
-    CartesianInterval.Faces, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Instances, CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 

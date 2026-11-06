@@ -9,10 +9,6 @@
     FundTmEqIdElimRefl).
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.Validity.Validity, .Structural,
-    MLTTUniverses.Validity.Introductions.Sigma, .SigmaPair, .SigmaEta,
-    .Id, .IdElim, MLTTUniverses.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

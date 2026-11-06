@@ -13,7 +13,6 @@
     identical, to the expected one.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGlue, Stdlib.
 
     License: MIT. *)
 

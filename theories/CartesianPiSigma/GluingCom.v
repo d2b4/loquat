@@ -20,8 +20,6 @@
     Agda development). The paper has no Kan operation.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingComPi, CartesianPiSigma.Model,
-    Stdlib.
 
     License: MIT. *)
 

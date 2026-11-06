@@ -15,7 +15,6 @@
     instance ([inst_fill_family]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelCom, CartesianGlue.Induction, Stdlib.
 
     License: MIT. *)
 

@@ -13,9 +13,6 @@
     (NbeKan.v's [ckan_at_glue_r]), where C1c's is [bool] by its head.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKan, CartesianCircle.NbeNeIf,
-    CartesianCircle.NbeReify, CartesianInterval.Semantics,
-    CartesianInterval.Decision, CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

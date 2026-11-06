@@ -5,7 +5,7 @@ Before a commit to `main`:
 - `make verify` exits 0: toolchain pins, full build, standards script,
   assumption audit.
 - Each new or changed `.v` file's header credits the work it follows
-  or adapts, names its system and dependencies, and matches its ledger
+  or adapts, names its system, and matches its ledger
   row, in its system's file under `docs/sources/ledger/`.
 - Each new or changed `.v` file imports exactly what it needs and
   nothing else: each import names a module whose declarations,

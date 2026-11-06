@@ -20,11 +20,6 @@
     leaves to its Agda development). The paper has no Kan operation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingValid, CartesianCircle.GluingComBool,
-    CartesianCircle.ComPathTyping, CartesianCircle.TypingInversion,
-    CartesianCircle.GluingPaths, CartesianCircle.GluingCof,
-    CartesianCircle.CofStability, CartesianCircle.ContextLaws,
-    CartesianCircle.Presupposition, Stdlib.
 
     License: MIT. *)
 

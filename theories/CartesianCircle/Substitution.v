@@ -12,7 +12,6 @@
     rules of Glue, with the rules of the circle.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Renaming, Stdlib.
 
     License: MIT. *)
 

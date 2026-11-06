@@ -22,10 +22,6 @@
       typing, as premises, where C1b's take [split_coh].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianGlue.NbeSplit,
-    CartesianGlue.NbeSemPathLam, CartesianGlue.NbeSemForm,
-    CartesianGlue.NbeSemPi, Stdlib.
 
     License: MIT. *)
 

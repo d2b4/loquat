@@ -11,18 +11,6 @@
     these instances.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Escape,
-    MLTT.Fundamental.Definitions, MLTT.Fundamental.Fundamental,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.BundledInstances,
-    MLTT.Algorithmic.IntermediateInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

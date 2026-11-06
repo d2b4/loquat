@@ -12,8 +12,6 @@
     laws ask the environment equal or regular too.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePer, CartesianGlue_Plain.EvalStage,
-    Stdlib.
 
     License: MIT. *)
 

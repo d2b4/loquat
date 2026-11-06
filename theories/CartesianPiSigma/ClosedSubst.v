@@ -19,10 +19,6 @@
     motive of [if] (C1b's Fundamental.v).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedKanPi,
-    CartesianPiSigma.OpenInstances, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.Functionality,
-    Stdlib.
 
     License: MIT. *)
 

@@ -20,15 +20,6 @@
     version, §2.9 (Π types, pp. 445–446, their Kan operation p. 446).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtCoe,
-    CartesianCircle.GluingPiSigma, CartesianCircle.GluingTypeParts,
-    CartesianCircle.GluingRenaming, CartesianCircle.GluingSubstOrder,
-    CartesianCircle.SubstOrderLaws, CartesianCircle.GluingTypes,
-    CartesianCircle.ComPiSigmaSteps, CartesianCircle.FillTyping,
-    CartesianCircle.KanTyping, CartesianCircle.Functionality,
-    CartesianCircle.Induction, CartesianCircle.EvalStage,
-    CartesianCircle.EvalStageExt, CartesianCircle.EvalSimilar,
-    CartesianCircle.EvalRen, CartesianCircle.Presupposition, Stdlib.
 
     License: MIT. *)
 

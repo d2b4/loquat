@@ -12,8 +12,6 @@
     syntactic line is carried beside its normal one.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Reflection,
-    CartesianUniverses_SNe.NormLaws, Stdlib.
 
     License: MIT. *)
 

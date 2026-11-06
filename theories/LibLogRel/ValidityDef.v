@@ -14,10 +14,6 @@
     as in LibLogRel.LogRelDef.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.NotationsLogRel,
-    LibLogRel.LogRelPrelude, LibLogRel.LogRelUniverse,
-    LibLogRel.LogRelDef, LibLogRel.AutoSubst.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

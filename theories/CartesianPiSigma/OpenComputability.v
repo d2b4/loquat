@@ -32,8 +32,6 @@
       predicate ([ocompn_fuel]).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.NormalForms,
-    CartesianPiSigma.Injectivity, Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List Arith Lia.

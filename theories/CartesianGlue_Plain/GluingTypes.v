@@ -29,11 +29,6 @@
     reads both.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingRenaming,
-    CartesianGlue_Plain.Stability, CartesianGlue_Plain.EvalStage,
-    CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
-    CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

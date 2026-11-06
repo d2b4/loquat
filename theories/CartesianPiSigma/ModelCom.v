@@ -17,8 +17,6 @@
     part.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelPer, CartesianPiSigma.ModelReducts,
-    Stdlib.
 
     License: MIT. *)
 

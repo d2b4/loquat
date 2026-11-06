@@ -20,7 +20,6 @@
     model ask for a fuel at each stage, of a computation.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Fuel, CartesianGlue.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

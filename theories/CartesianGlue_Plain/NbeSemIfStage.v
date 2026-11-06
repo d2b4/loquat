@@ -17,8 +17,6 @@
     (NbeNeIf.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSemMotive, CartesianInterval.Instances,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

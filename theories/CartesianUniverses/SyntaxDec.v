@@ -7,8 +7,6 @@
     with the universes and their codes.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.Syntax, CartesianInterval.SyntaxDec,
-    Stdlib.
 
     License: MIT. *)
 

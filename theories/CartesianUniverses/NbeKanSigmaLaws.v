@@ -22,10 +22,6 @@
     ([kan_comp_sigma]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeSemSigma, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSigmaRel,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

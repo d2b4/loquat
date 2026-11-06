@@ -8,9 +8,6 @@
     induction on the context's validity and on the variable's position.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.Validity.Validity.
 
     License: MIT. *)
 

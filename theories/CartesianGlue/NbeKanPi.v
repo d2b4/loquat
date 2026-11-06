@@ -19,8 +19,6 @@
     1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanPiBody,
-    CartesianInterval.Semantics.
 
     License: MIT. *)
 

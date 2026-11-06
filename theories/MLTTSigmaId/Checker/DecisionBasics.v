@@ -10,12 +10,6 @@
     of theories/Checkers/Termination.v.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeepNormDefinition,
-    MLTTSigmaId.TypingProperties.DeepNormProperties,
-    MLTTSigmaId.Algorithmic.DeepNormalisation.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

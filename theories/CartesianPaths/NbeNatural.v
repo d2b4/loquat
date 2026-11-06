@@ -13,8 +13,6 @@
     condition, since its [if] is not dependent.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeRules, CartesianPaths.EvalTmSubst,
-    CartesianPaths.Fundamental, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -20,13 +20,6 @@
     ([Contractible] and [contr_extend_partial], pp. 442–443).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanWglue,
-    CartesianUniverses.NbeSemSigmaRel, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemPi, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.ComGlue,
-    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 

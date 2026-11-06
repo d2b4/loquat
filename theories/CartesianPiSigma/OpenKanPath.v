@@ -12,8 +12,6 @@
     and this row's syntax, judgments and computability.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenKan, CartesianInterval.Decision,
-    CartesianInterval.KanPathSubst, LibCubical.OpenKanPath, Stdlib.
 
     License: MIT. *)
 

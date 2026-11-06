@@ -10,8 +10,6 @@
     `STLC/Canonicity.v`.
 
     System: Cost. Layer: semantic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, Cost.Bound,
-    Cost.Determinism, Cost.Normalization, Stdlib.
 
     License: MIT. *)
 

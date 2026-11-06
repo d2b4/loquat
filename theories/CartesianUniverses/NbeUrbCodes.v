@@ -11,8 +11,6 @@
     [crbty_pi_of], at [readback_code] in place of [readback_ty].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCodes, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeSubst, Stdlib.
 
     License: MIT. *)
 

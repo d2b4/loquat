@@ -9,7 +9,6 @@
     NbeS1indRule.v and NbeS1indSides.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indSides, CartesianInterval.Instances.
 
     License: MIT. *)
 

@@ -22,16 +22,6 @@
     level, here structurally rather than by well-founded recursion.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Prelude,
-    MLTTUniverses.LogicalRelation.Definition.Universe,
-    MLTTUniverses.LogicalRelation.Definition.Neutral,
-    MLTTUniverses.LogicalRelation.Definition.Pi,
-    MLTTUniverses.LogicalRelation.Definition.Sig,
-    MLTTUniverses.LogicalRelation.Definition.Nat,
-    MLTTUniverses.LogicalRelation.Definition.Empty,
-    MLTTUniverses.LogicalRelation.Definition.Id,
-    LibLogRel.NotationsLogRel, Stdlib.
 
     License: MIT. *)
 

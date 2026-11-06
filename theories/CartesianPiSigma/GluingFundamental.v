@@ -22,14 +22,6 @@
     the paper leaves to its Agda development).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSubst, CartesianPiSigma.GluingValid,
-    CartesianPiSigma.GluingPiSigma, CartesianPiSigma.GluingPaths,
-    CartesianPiSigma.GluingIf, CartesianPiSigma.GluingCof,
-    CartesianPiSigma.GluingCom, CartesianPiSigma.KanTyping,
-    CartesianPiSigma.Induction, CartesianPiSigma.Presupposition,
-    CartesianPiSigma.SubstInstances, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -21,10 +21,6 @@
     of its Unifiers.v.
 
     System: CartesianGlue_Plain. Layer: semantic metatheory.
-    Dependencies: CartesianGlue_Plain.Soundness,
-    CartesianGlue_Plain.NbeCompleteness, CartesianGlue_Plain.GluingEnv,
-    CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

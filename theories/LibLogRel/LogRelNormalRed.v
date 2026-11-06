@@ -14,31 +14,6 @@
     weak-head normal form by LibLogRel.LogRelWhRedTy's isType laws.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties, the
-    property classes of LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypeProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties
-    and LibLogRel.SigIdRedTermProperties,
-    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
-    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
-    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
-    .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
-    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
-    LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
-    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion,
-    LibLogRel.LogRelFold, LibLogRel.LogRelIrrelevanceSigId,
-    LibLogRel.LogRelIrrelevance, LibLogRel.LogRelSymmetry,
-    LibLogRel.LogRelTransitivityLemmas,
-    LibLogRel.LogRelTransitivityLemmasSigId,
-    LibLogRel.LogRelTransitivity,
-    LibLogRel.LogRelTransitivityConsequences, LibLogRel.PackedPER,
-    LibLogRel.TermFormerLaws, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.AutoSubst, Equations,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

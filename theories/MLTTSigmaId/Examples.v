@@ -8,8 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId.DeclarativeTyping.
 
     System: MLTTSigmaId. Layer: specification.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

@@ -16,10 +16,6 @@
     closure's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamentalEnv,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeGlueCodes,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.Renaming, Stdlib.
 
     License: MIT. *)
 

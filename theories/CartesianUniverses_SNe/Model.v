@@ -32,8 +32,6 @@
       itself.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.EvalSubst,
-    CartesianUniverses_SNe.RenameReadings, CartesianUniverses_SNe.NormalForms, Stdlib.
 
     License: MIT. *)
 

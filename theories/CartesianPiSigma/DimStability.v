@@ -12,7 +12,6 @@
     [DimStability.v] with the rules of Π and Σ.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Induction, Stdlib.
 
     License: MIT. *)
 

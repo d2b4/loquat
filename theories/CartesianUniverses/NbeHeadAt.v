@@ -18,8 +18,6 @@
     at judgment level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemGlueTy,
-    CartesianUniverses.ContextLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

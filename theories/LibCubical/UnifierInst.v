@@ -18,7 +18,6 @@
     image under [θ].
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

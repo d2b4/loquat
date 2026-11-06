@@ -7,7 +7,6 @@
     is needed.
 
     System: STLC. Layer: syntax.
-    Dependencies: STLC.Syntax.
 
     License: MIT. *)
 

@@ -12,23 +12,6 @@
     tIdElimComp are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.TypingProperties.Normalisation,
-    MLTTSigmaId_WeakJ.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeepNormDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeepNormProperties,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvProperties,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariants,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsElim,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsTerm,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsSigId,
-    MLTTSigmaId_WeakJ.Checker.DecisionBasics, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

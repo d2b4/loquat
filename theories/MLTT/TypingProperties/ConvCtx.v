@@ -8,16 +8,6 @@
     sections ConvCtx and TypingStronger, without idElimMotiveCtxConv.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences,
-    MLTT.TypingProperties.Stability, MLTT.TypingProperties.Boundary,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

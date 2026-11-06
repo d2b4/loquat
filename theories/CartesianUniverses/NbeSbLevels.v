@@ -10,9 +10,6 @@
     [readback_sim].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerSb, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.Fuel, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

@@ -10,8 +10,6 @@
     Model.v's header lists.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Model, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

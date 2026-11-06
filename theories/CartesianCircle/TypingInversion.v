@@ -22,8 +22,6 @@
     binder typed by conversion, as CtxConv.v does.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.DimConv, CartesianCircle.KanTyping,
-    CartesianInterval.Unify, CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

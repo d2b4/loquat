@@ -9,7 +9,6 @@
     result's context.
 
     System: Linear. Layer: syntactic metatheory.
-    Dependencies: Linear.Syntax, Linear.Typing, Linear.Contexts, Stdlib.
 
     License: MIT. *)
 

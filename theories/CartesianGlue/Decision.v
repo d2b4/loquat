@@ -28,14 +28,6 @@
     not compared by their normal forms (TypeDecision.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingFundamental,
-    CartesianGlue.GluingReflection, CartesianGlue.NbeCompleteness,
-    CartesianGlue.NfOfUnique, CartesianGlue.SyntaxDec,
-    CartesianGlue.FaceDecision, CartesianGlue.TypeDecision,
-    CartesianGlue.Fuel, CartesianGlue.EvalStageExt,
-    CartesianGlue.Presupposition, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
-    CartesianGlue.NormalForms, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

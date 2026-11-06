@@ -14,8 +14,6 @@
     Restriction.v, at each instance by Injectivity.v's [path_eq_inv].
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Restriction, CartesianCircle.Injectivity,
-    Stdlib.
 
     License: MIT. *)
 

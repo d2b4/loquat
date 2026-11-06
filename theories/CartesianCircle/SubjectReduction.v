@@ -15,7 +15,6 @@
     [unglue], whose rules off its cofibration ask that it fails.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Reduction, Stdlib.
 
     License: MIT. *)
 

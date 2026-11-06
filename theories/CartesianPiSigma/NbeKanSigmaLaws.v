@@ -8,8 +8,6 @@
     OpenKanSigma.v ([kan_comp_sigma]).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanFill, CartesianPiSigma.NbeSemSigma,
-    CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -25,11 +25,6 @@
     NbeSemJudg.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanValidDsubst, CartesianGlue.NbeSemForm,
-    CartesianGlue.ComGlueLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

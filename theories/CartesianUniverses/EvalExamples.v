@@ -9,8 +9,6 @@
     and the lift of a code with a neutral part.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Evaluation,
-    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 

@@ -13,13 +13,6 @@
     readback at a neutral's domain (docs/process/decisions.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeReflectS1,
-    CartesianUniverses.NbeRbS1, CartesianUniverses.NbeReflectU,
-    CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeRbEl,
-    CartesianUniverses.NbeReflectUnfold, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbeRbPi,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

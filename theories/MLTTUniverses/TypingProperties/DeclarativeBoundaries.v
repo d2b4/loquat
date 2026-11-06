@@ -9,9 +9,6 @@
     redtydecl_el, for decodings, is written here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances, MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.DeclarativeProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

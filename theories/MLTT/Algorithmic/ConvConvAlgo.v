@@ -8,21 +8,6 @@
     corollary algo_conv_conv.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences,
-    MLTT.TypingProperties.Boundary, MLTT.TypingProperties.ConvCtx,
-    MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.SubjectReduction,
-    MLTT.TypingProperties.WhClassification,
-    MLTT.TypingProperties.NeutralConv,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.BundledConv,
-    MLTT.Algorithmic.ConvProperties, MLTT.Algorithmic.ConvConv, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -8,8 +8,6 @@
     Source: Written here, for the family of Gluing.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingExt, CartesianUniverses.NbeRegular,
-    Stdlib.
 
     License: MIT. *)
 

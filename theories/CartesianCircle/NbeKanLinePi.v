@@ -17,10 +17,6 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLine, CartesianCircle.NbeKanPi,
-    CartesianCircle.NbeSemMotive, CartesianCircle.NbeSemPath,
-    CartesianCircle.SubstLaws,
-    CartesianInterval.Stages, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

@@ -11,7 +11,6 @@
     2026-10-20.
 
     System: Graded. Layer: specification.
-    Dependencies: LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

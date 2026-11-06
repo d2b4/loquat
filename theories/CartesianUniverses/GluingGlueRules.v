@@ -15,9 +15,6 @@
     by the model ([gl_model]), where C3's reads the term's value at one fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingGlueForm,
-    CartesianUniverses.GluingReflectPath, CartesianUniverses.GluingUnglue,
-    CartesianUniverses.NbeGlueEval, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

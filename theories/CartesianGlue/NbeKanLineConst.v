@@ -19,11 +19,6 @@
     (CartesianPiSigma, [ckan_line_dup]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineGlueOff, CartesianGlue.NbeKanFill,
-    CartesianGlue.NbeSemPath, CartesianGlue.NbeRegular,
-    CartesianGlue.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.Instances,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

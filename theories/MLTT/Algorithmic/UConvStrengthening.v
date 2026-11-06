@@ -10,7 +10,6 @@
     UConvStr, without the Σ and identity cases.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.UntypedConversion.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

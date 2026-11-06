@@ -11,10 +11,6 @@
     consequence of irrelevance, symmetry and transitivity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.TransitivityCases, .Irrelevance,
-    .Symmetry, .Transitivity.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
       universe.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.EvalSubst,
-    CartesianPaths.TypedReadings, Stdlib.
 
     License: MIT. *)
 

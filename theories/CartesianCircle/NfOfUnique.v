@@ -24,11 +24,6 @@
     with the circle's cases.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NfOfInv, CartesianCircle.NfOfCtx,
-    CartesianCircle.SysFaces, CartesianCircle.EquivTyping,
-    CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianInterval.FaceSystems,
-    Stdlib.
 
     License: MIT. *)
 

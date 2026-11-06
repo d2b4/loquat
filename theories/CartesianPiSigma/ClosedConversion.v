@@ -17,9 +17,6 @@
     type to be computable.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedTypes,
-    CartesianPiSigma.Presupposition, CartesianPiSigma.Functionality,
-    CartesianPiSigma.ContextLaws, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

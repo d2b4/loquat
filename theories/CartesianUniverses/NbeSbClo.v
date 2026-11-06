@@ -9,10 +9,6 @@
     on each side, as NbeSbComp.v says.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSbComp, CartesianUniverses.NbePerExt,
-    CartesianUniverses.Fuel, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.SubstLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

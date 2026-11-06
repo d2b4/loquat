@@ -30,8 +30,6 @@
       typing of its left side as premise.
 
     System: CartesianPaths. Layer: specification.
-    Dependencies: CartesianPaths.SyntaxDimLaws,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

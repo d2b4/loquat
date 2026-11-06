@@ -18,11 +18,6 @@
     the proof of well_subst_ext from the substitution laws.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.JudgmentNotations,
-    LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.AutoSubst.SubstNotations, LibLogRel.Syntax.ContextAccess,
-    LibLogRel.Syntax.SubstitutionLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

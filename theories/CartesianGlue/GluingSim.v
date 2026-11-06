@@ -19,8 +19,6 @@
     ([rglued_skel]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.EvalSimilar,
-    CartesianGlue.ContextLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

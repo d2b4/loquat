@@ -6,7 +6,6 @@
     whose side conditions these are, over C4's terms.
 
     System: CartesianUniverses. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

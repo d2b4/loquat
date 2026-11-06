@@ -9,10 +9,6 @@
     here for this system's empty type.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
-    MLTT.LogicalRelation.Definition.Ne,
-    LibLogRel.LogRelEmpty, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

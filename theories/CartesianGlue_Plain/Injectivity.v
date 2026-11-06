@@ -17,8 +17,6 @@
     type of its argument, where C2's have equal equivalences.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Presupposition,
-    CartesianGlue_Plain.Stability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

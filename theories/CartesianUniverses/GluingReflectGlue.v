@@ -16,11 +16,6 @@
     since a computation's readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTieGlue,
-    CartesianUniverses.GluingReflectPath,
-    CartesianUniverses.GluingUnglue, CartesianUniverses.NbeKanElLeft,
-    CartesianUniverses.NbeNeUnglue, CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

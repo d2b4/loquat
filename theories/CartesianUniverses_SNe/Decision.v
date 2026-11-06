@@ -9,8 +9,6 @@
     (decidability of equality), p. 12.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Soundness,
-    CartesianUniverses.SyntaxDec, Stdlib.
 
     License: MIT. *)
 

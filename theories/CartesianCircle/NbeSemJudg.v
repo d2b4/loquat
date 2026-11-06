@@ -26,11 +26,6 @@
       each side reads back to the common normal form.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability,
-    CartesianCircle.NbeReifyTy,
-    CartesianCircle.NbeSubst, CartesianCircle.SubstLaws, CartesianCircle.EvalStageExt,
-    Stdlib.
 
     License: MIT. *)
 

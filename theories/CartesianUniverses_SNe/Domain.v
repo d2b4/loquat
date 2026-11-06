@@ -23,8 +23,6 @@
       binder of a term variable, as in C1b-SNe.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianInterval.Stages,
-    CartesianUniverses_SNe.Examples, Stdlib.
 
     License: MIT. *)
 

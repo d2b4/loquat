@@ -13,10 +13,6 @@
     the circle's head, which reading leaves.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Injectivity, CartesianCircle.Primes,
-    CartesianCircle.NormalForms,
-    CartesianCircle.CofStability, CartesianCircle.Restriction,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

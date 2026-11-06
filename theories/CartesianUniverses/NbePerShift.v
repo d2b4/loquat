@@ -26,10 +26,6 @@
     of 2026-10-31 on [teq_ne]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftNat,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

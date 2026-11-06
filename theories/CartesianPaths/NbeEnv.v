@@ -9,7 +9,6 @@
     source.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeNatural, CartesianPaths.EvalSubst.
 
     License: MIT. *)
 

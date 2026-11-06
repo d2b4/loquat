@@ -20,27 +20,6 @@
     the congruences of the eliminators of booleans and sums added.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.Substitution,
-    MLTTTarget.TypingProperties.Stability,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.TypeUniqueness,
-    MLTTTarget.TypingProperties.SubjectReductionSteps,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.Algorithmic.ConvProperties,
-    MLTTTarget.Algorithmic.ConvWeakening,
-    MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Algorithmic.ConvSymmetry,
-    MLTTTarget.Algorithmic.ConvTransitivity,
-    MLTTTarget.Algorithmic.IntermediateData,
-    MLTTTarget.Algorithmic.IntermediateNeuStructural.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

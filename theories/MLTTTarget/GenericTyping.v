@@ -15,8 +15,6 @@
     in the other MLTTTarget.Generic files.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
-    LibLogRel.WellTypedForms, MLTTTarget.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

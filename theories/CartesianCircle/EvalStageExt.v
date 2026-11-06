@@ -11,9 +11,6 @@
     functions at once, as Fuel.v's monotonicity.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.StageLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.Equivalences, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

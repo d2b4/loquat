@@ -15,10 +15,6 @@
     same fuel.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Similarity, CartesianPiSigma.Induction,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.ContextLaws,
-    CartesianInterval.Faces, LibRen.Renamings, CartesianPiSigma.Evaluation,
-    Stdlib.
 
     License: MIT. *)
 

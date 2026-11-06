@@ -11,8 +11,6 @@
     types, and the uniqueness of types it gives, are STLC's.
 
     System: STLC_NbE. Layer: algorithms.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Checker, STLC_NbE.Conversion,
-    STLC_NbE.Normal, STLC_NbE.Semantics, STLC_NbE.Normalization, Stdlib.
 
     License: MIT. *)
 

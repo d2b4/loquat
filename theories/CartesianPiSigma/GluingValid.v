@@ -22,8 +22,6 @@
     and substitutions of dimensions.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSim, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SubstInstances, Stdlib.
 
     License: MIT. *)
 

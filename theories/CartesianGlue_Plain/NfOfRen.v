@@ -14,9 +14,6 @@
     the fragment.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NfOf, CartesianInterval.Faces,
-    CartesianInterval.Decision, CartesianInterval.Semantics,
-    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 

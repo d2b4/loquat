@@ -10,19 +10,6 @@
     decision itself, without the partial-function monad.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Normalisation,
-    MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.DeepNormDefinition,
-    MLTT.TypingProperties.DeepNormProperties,
-    MLTT.Algorithmic.ConvSoundness, MLTT.Algorithmic.ConvProperties,
-    MLTT.Algorithmic.ConvInvariants, MLTT.Algorithmic.ConvInvariantsElim,
-    MLTT.Algorithmic.ConvInvariantsTerm, MLTT.Checker.DecisionBasics,
-    Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -7,8 +7,6 @@
     as in `SystemT/Substitution.v`.
 
     System: SystemF. Layer: syntactic metatheory.
-    Dependencies: SystemF.Syntax, SystemF.TypeSigma, SystemF.Typing,
-    Stdlib.
 
     License: MIT. *)
 

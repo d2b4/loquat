@@ -74,8 +74,7 @@ List a module's statements instead of reading it, as in any batch.
 - Names or a split into files that break the standards, or a file over
   the line guideline that splits by subject.
 - An import that a file does not need, where removing it spares the
-  file modules it loads by no other route; the fix takes the import out
-  and updates the header's `Dependencies:`.
+  file modules it loads by no other route; the fix takes the import out.
 - A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.

@@ -33,7 +33,6 @@
       only types, and both are introductions.
 
     System: CartesianPaths. Layer: specification.
-    Dependencies: CartesianPaths.Examples, Stdlib.
 
     License: MIT. *)
 

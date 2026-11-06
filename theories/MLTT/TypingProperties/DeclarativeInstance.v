@@ -10,15 +10,6 @@
     conversion are proved as in WeakDeclarativeInstance.v.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.NeutralConv,
-    MLTT.TypingProperties.NeutralConvPER, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

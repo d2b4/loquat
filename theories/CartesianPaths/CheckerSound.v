@@ -11,8 +11,6 @@
     typed only under [0 = 1] by Inversion.v's [has_ty_absurd].
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Checker, CartesianPaths.Normalization,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

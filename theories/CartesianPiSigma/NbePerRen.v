@@ -11,8 +11,6 @@
     the laws of EvalRen.v in place of those of EvalStage.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePerShift, CartesianPiSigma.EvalRen,
-    Stdlib.
 
     License: MIT. *)
 

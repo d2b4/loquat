@@ -22,7 +22,6 @@
     inversions of [in_ctx] replaced by one induction.
 
     System: LibCubical. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

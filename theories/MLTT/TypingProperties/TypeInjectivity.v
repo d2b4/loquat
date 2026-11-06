@@ -9,12 +9,6 @@
     identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

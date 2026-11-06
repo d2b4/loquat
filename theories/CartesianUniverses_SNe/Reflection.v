@@ -17,7 +17,6 @@
     Theory, LICS 2021, arXiv 2101.11479v2).
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.ReflectionLines, Stdlib.
 
     License: MIT. *)
 

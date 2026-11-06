@@ -7,9 +7,6 @@
     restated in GluingTie.v, NfOfNbe.v, NbeDistinct.v and NbeCompleteness.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamental,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.Typing,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

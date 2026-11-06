@@ -15,8 +15,6 @@
     in the other MLTTSigmaId_WeakJ.Generic files.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
-    LibLogRel.WellTypedForms, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

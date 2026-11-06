@@ -11,7 +11,6 @@
     principles are in MLTT.AlgorithmicInstances.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -13,9 +13,6 @@
     [check_correct].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.Decider, LibGrades.Grades, and the checkers of
-    STLC, SystemT, STLC_Intrinsic, STLC_Scoped, STLC_NbE, SystemF,
-    Linear, Graded, Fuzz, NumFuzz, Cost, AARA and Session.
 
     License: MIT. *)
 

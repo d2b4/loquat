@@ -19,8 +19,6 @@
       the hypotheses, where the readings of the types decide them.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeEnv, CartesianPaths.NbeTypeNatural,
-    CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

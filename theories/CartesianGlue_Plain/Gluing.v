@@ -22,10 +22,6 @@
     of a Glue type are its subterms.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NfOfRen,
-    CartesianGlue_Plain.Injectivity, CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.ReadingLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

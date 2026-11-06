@@ -14,7 +14,6 @@
     [unglue]s of two Glue closures interchange (NbePer.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1Laws.
 
     License: MIT. *)
 

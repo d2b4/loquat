@@ -11,8 +11,6 @@
     part (n4e).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic, CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeSemS1, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

@@ -21,18 +21,6 @@
     which C4's [ckan_line_pi] and [ic_kan_line] ask.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLineEq,
-    CartesianUniverses.NbeKanLineAll, CartesianUniverses.NbeKanLinePi,
-    CartesianUniverses.NbeKanLineGlueAll,
-    CartesianUniverses.NbeKanLineGlueOff, CartesianUniverses.NbeKanLineGlue,
-    CartesianUniverses.NbeKanLineUniv, CartesianUniverses.NbeKanGlueOn,
-    CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeSemJudg,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.Equivalences, CartesianUniverses.ComGlueLaws,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

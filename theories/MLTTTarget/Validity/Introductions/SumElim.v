@@ -11,12 +11,6 @@
     share.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.LogicalRelation.Introductions.Sum, .SumElim,
-    MLTTTarget.Validity.Validity, .Properties, .Structural,
-    .Substitution, .Expansion, MLTTTarget.Validity.Introductions.Sum.
 
     License: MIT. *)
 

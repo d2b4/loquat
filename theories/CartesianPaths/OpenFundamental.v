@@ -13,8 +13,6 @@
     enter only through the closure of the predicates under them.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.OpenIf, CartesianPaths.OpenKan,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -9,9 +9,6 @@
     how gluing supplies a type's reading.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingGlueAt,
-    CartesianUniverses.GluingReflect, CartesianUniverses.GluingTeq,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

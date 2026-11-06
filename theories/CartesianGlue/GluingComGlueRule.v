@@ -17,9 +17,6 @@
     fundamental theorem, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingComGlue, CartesianGlue.ComGlueTyping,
-    CartesianInterval.Entailment, CartesianInterval.InstanceLaws,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

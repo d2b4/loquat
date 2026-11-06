@@ -8,10 +8,6 @@
     removed from the stacks of eliminators, as it does not compute.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId_WeakJ.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTTSigmaId_WeakJ.Syntax.Context, MLTTSigmaId_WeakJ.Syntax.NormalForms,
-    Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

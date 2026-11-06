@@ -12,7 +12,6 @@
     motives carry [p : isEquiv (λz. z)] and [x : bool → bool]).
 
     System: CartesianGlue_Plain. Layer: specification.
-    Dependencies: CartesianGlue_Plain.Stability, Stdlib.
 
     License: MIT. *)
 

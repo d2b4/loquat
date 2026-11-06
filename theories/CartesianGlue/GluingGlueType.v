@@ -21,10 +21,6 @@
     theory, JFP 33, 2023, §7.4 (Definition 7.5, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingGlue, CartesianGlue.GluingPiSigma,
-    CartesianGlue.Injectivity, CartesianGlue.EvalStageExt,
-    CartesianInterval.Entailment,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

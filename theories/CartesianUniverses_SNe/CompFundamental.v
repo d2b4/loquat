@@ -15,7 +15,6 @@
     statement at a type also holds of the lines of its path types.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.CompEnv, Stdlib.
 
     License: MIT. *)
 

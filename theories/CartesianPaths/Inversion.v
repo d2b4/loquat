@@ -14,8 +14,6 @@
     rebuilt at a type known to be well formed.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Normalization, CartesianPaths.CtxConv,
-    CartesianPaths.Injectivity, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

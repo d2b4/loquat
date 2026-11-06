@@ -22,12 +22,6 @@
     term parts, the left's renamed.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Similarity, CartesianUniverses.Induction,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.ComU,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.RenLaws,
-    CartesianUniverses.Evaluation, CartesianInterval.Faces,
-    CartesianInterval.Decision, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

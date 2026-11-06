@@ -72,8 +72,6 @@
       a subterm of the Glue type.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Computations, CartesianGlue.StageLaws,
-    CartesianGlue.Equivalences, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

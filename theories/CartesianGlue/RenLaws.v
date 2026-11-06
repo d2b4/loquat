@@ -14,9 +14,6 @@
     renaming is by induction on the type.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.ReadingLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

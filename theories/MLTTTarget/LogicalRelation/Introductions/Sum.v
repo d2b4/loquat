@@ -9,11 +9,6 @@
     relations are reducible equality at the summands.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape, .Symmetry, .Transitivity,
-    .Reduction, .Neutral, .Conversion, .Irrelevance, .Inversion,
-    MLTTTarget.LogicalRelation.Introductions.Universe.
 
     License: MIT. *)
 

@@ -15,11 +15,6 @@
     Theory, LICS 2021, arXiv 2101.11479v2, whose glued types are Kan.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAt,
-    CartesianCircle.GluingSubstOrder, CartesianCircle.GluingSim,
-    CartesianCircle.EvalStage, CartesianCircle.EvalStageExt,
-    CartesianCircle.ContextLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.Presupposition, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

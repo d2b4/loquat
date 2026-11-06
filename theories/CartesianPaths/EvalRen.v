@@ -6,8 +6,6 @@
     commute with renaming of values.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.EvalSubst, CartesianPaths.RenLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

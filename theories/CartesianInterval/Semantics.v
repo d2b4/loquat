@@ -16,8 +16,6 @@
     is moved from C3's NbeKanS1Read.v.
 
     System: CartesianInterval. Layer: semantic metatheory.
-    Dependencies: CartesianInterval.Stability, CartesianInterval.Stages,
-    Stdlib.
 
     License: MIT. *)
 

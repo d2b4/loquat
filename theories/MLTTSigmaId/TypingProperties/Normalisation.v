@@ -10,16 +10,6 @@
     NormalisationLogRel, exported here instead of local.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions,
-    MLTTSigmaId.Fundamental.Fundamental,
-    MLTTSigmaId.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.NormalisationInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

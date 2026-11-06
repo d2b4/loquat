@@ -13,8 +13,6 @@
     (pp. 437–439), read at substitutions of constants.
 
     System: CartesianInterval. Layer: semantic metatheory.
-    Dependencies: CartesianInterval.Semantics, CartesianInterval.Unify,
-    Stdlib.
 
     License: MIT. *)
 

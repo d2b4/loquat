@@ -13,12 +13,6 @@
     C1b's NbeComEq.v, whose [vcom_cof] it restates for C1c's evaluation.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeComBool, CartesianPiSigma.NbeSemJudg,
-    CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemMotive,
-    CartesianPiSigma.NbePlam, CartesianPiSigma.EvalSimilar,
-    CartesianPiSigma.EvalStageExt, CartesianPiSigma.SubstLaws,
-    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

@@ -7,8 +7,6 @@
     valuations of C1a's [Valuations.v].
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.ModelLaws, CartesianPaths.Induction,
-    CartesianInterval.Valuations, Stdlib.
 
     License: MIT. *)
 

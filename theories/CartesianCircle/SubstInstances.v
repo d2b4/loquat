@@ -15,7 +15,6 @@
     (Explicit Substitutions, JFP 1991).
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.SubstLaws, CartesianInterval.Stages.
 
     License: MIT. *)
 

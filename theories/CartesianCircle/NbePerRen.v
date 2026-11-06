@@ -16,8 +16,6 @@
     EvalStage.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerShift, CartesianCircle.EvalRen,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

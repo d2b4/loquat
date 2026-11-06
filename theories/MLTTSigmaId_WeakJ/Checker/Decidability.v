@@ -12,17 +12,6 @@
     decisions are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.TypingProperties.Substitution,
-    MLTTSigmaId_WeakJ.TypingProperties.TypeConstructors,
-    MLTTSigmaId_WeakJ.Algorithmic.Soundness,
-    MLTTSigmaId_WeakJ.Algorithmic.TypingCompleteness,
-    MLTTSigmaId_WeakJ.Checker.DecisionBasics,
-    MLTTSigmaId_WeakJ.Checker.TypingDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

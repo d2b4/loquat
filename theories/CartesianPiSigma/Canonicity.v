@@ -16,8 +16,6 @@
     dimension variables of the term.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedFundamental,
-    CartesianPiSigma.DimStability, Stdlib.
 
     License: MIT. *)
 

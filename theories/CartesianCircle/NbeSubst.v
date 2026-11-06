@@ -21,9 +21,6 @@
     without evaluation of substituted terms (backlog, 2026-10-21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSim, CartesianCircle.NbeCofinal,
-    CartesianCircle.NbeCtx, CartesianCircle.NbePerRen,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 

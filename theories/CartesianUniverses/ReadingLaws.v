@@ -14,7 +14,6 @@
     the fuel, and readback of codes is extensional too.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.ReadingReq.
 
     License: MIT. *)
 

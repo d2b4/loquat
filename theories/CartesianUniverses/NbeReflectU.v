@@ -23,11 +23,6 @@
     the relation at a universe is C4's [urel] (NbePer.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeUnatStages,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbePerTrans, CartesianUniverses.NbePerLevels, CartesianUniverses.NbeKanStages, Stdlib.
 
     License: MIT. *)
 

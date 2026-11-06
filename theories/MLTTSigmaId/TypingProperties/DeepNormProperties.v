@@ -9,8 +9,6 @@
     and identity cases.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

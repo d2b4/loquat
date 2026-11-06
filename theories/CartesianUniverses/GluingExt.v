@@ -17,7 +17,6 @@
     equality of computations, which read at every fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPathGlueExt, CartesianUniverses.NbeCtx.
 
     License: MIT. *)
 

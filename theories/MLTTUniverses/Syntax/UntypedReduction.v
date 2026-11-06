@@ -8,12 +8,6 @@
     reductions of decoding and lifts are written here.
 
     System: MLTTUniverses. Layer: specification.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTUniverses.Notations,
-    MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
-    MLTTUniverses.Syntax.NormalFormsCanonical,
-    MLTTUniverses.Syntax.Weakening, MLTTUniverses.Syntax.WeakeningSimpl,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

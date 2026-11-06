@@ -17,29 +17,6 @@
     whole, as one induction.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.SubstitutionBasics,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.SubstitutionConv,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.TypeConstructors,
-    MLTTUniverses.TypingProperties.SubjectReduction,
-    MLTTUniverses.TypingProperties.Stability,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.TypingProperties.TypeUniqueness,
-    MLTTUniverses.Algorithmic.ConvProperties,
-    MLTTUniverses.Algorithmic.ConvSoundness,
-    MLTTUniverses.Algorithmic.ConvConvBasics,
-    MLTTUniverses.Algorithmic.ConvConv,
-    MLTTUniverses.Algorithmic.ConvSymmetry,
-    MLTTUniverses.Algorithmic.NeuElimFacts,
-    MLTTUniverses.Algorithmic.ConvTransitivityBasics.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

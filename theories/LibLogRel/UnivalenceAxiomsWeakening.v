@@ -12,9 +12,6 @@
     (LibLogRel.TermFormers).
 
     System: LibLogRel. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.SigIdTypingProperties, LibLogRel.AutoSubst,
-    LibLogRel.Syntax, LibLogRel.UnivalenceAxioms, Stdlib.
 
     License: MIT. *)
 

@@ -16,7 +16,6 @@
     [teq_shift_lvl].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeStatTeq.
 
     License: MIT. *)
 

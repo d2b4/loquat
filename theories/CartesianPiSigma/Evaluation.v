@@ -23,8 +23,6 @@
       binder of type [A] it reflects the bound variable at [A].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Domain, CartesianPiSigma.Typing,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

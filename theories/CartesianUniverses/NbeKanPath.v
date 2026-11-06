@@ -27,14 +27,6 @@
     (p. 26).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanPathLaws,
-    CartesianUniverses.KanTyping, CartesianUniverses.NbePlam,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeBeta, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.NbePathEnds, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemDsubst,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

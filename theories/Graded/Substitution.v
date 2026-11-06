@@ -6,7 +6,6 @@
     substitution), as in `SystemT/Substitution.v`.
 
     System: Graded. Layer: syntactic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing, Stdlib.
 
     License: MIT. *)
 

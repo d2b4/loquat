@@ -20,9 +20,6 @@
     neutral ([unlift_ren]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.RenLaws, CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

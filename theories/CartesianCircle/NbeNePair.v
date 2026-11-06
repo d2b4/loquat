@@ -18,7 +18,6 @@
     identical, to the expected one.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlue, Stdlib.
 
     License: MIT. *)
 

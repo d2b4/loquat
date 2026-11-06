@@ -11,7 +11,6 @@
     LibLogRel.ValidityDef, which this file re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.ValidityDef.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

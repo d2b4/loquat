@@ -16,9 +16,6 @@
     renaming and the stage (NbeSigmaRen.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaRen, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbePerSym, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeRenLaws.
 
     License: MIT. *)
 

@@ -11,7 +11,6 @@
     441; C1c's [Substitution.v], with the rules of Glue.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Renaming, Stdlib.
 
     License: MIT. *)
 

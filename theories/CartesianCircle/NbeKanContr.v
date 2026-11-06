@@ -14,8 +14,6 @@
     the completeness model of NbePer.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanFiber, CartesianCircle.ComGlueLaws,
-    CartesianCircle.NbeSemPath, Stdlib.
 
     License: MIT. *)
 

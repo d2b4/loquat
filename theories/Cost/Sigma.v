@@ -8,7 +8,6 @@
     functional extensionality axiom is needed, as in `Fuzz/Sigma.v`.
 
     System: Cost. Layer: syntax.
-    Dependencies: Cost.Syntax.
 
     License: MIT. *)
 

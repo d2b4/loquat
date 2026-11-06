@@ -13,23 +13,6 @@
     for J are those of MLTTUniverses.Algorithmic.TypingSoundness.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.SubstitutionConv,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.Stability,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.Algorithmic.ConvSoundness,
-    MLTTUniverses.Algorithmic.TypingSoundness,
-    MLTTUniverses.Algorithmic.DeepNormalisation,
-    MLTTUniverses.Checker.DeepNormType,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.ConvDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

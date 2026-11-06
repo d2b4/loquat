@@ -15,9 +15,6 @@
     [kmov_equiv]. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeLower, CartesianUniverses.NbeAbsEquiv,
-    CartesianUniverses.NbePerSelf, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbePerTrans, CartesianUniverses.Equivalences.
 
     License: MIT. *)
 

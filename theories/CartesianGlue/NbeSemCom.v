@@ -25,14 +25,6 @@
     published version, §2.7 (pp. 442, 444).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineAll, CartesianGlue.NbeSemComPrem,
-    CartesianGlue.NbeSemPath, CartesianGlue.NbeSemMotive,
-    CartesianGlue.ContextLaws, CartesianGlue.SubstLaws,
-    CartesianGlue.EvalSimilar, CartesianGlue.NbeKanValidDsubst,
-    CartesianGlue.NbeKanLineEq, CartesianGlue.NbeSemEquiv,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

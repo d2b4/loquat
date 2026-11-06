@@ -7,8 +7,6 @@
     are substituted under its binder, at [dup] of the substitution.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.EvalLaws, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

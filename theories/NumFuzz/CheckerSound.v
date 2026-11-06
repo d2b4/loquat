@@ -9,9 +9,6 @@
     of NumFuzz.Checker.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Bounds,
-    NumFuzz.ScaledBounds, NumFuzz.Annotated, NumFuzz.BoundedTypes,
-    NumFuzz.BoundVectors, NumFuzz.Checker, Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

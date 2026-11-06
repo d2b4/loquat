@@ -13,8 +13,6 @@
     cofinality (NbeSubstWk.v's [cper_ccof]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCodes,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbePerLift, Stdlib.
 
     License: MIT. *)
 

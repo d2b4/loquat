@@ -7,10 +7,6 @@
     into the files this one exports.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
-    MLTT.GenericTypingBundle, MLTT.GenericTypingRenToWk,
-    MLTT.GenericConsequences, MLTT.GenericDerived,
-    MLTT.GenericDerivedComp, MLTT.GenericDeterminism.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -13,8 +13,6 @@
     needs none of these.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerIrrel, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

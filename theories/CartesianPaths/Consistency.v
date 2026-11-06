@@ -17,7 +17,6 @@
     distinct booleans; canonicity is not proved here.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.ModelFacts, Stdlib.
 
     License: MIT. *)
 

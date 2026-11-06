@@ -29,15 +29,6 @@
     no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanRel,
-    CartesianUniverses.NbeKanLineUniv, CartesianUniverses.NbePerLower,
-    CartesianUniverses.NbeSemEl, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeGlueCodes, CartesianUniverses.NbeKanValid,
-    CartesianUniverses.NbeKanSelf, CartesianUniverses.NbeKanElNe,
-    CartesianUniverses.NbeComEl, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeKanUHyps,
-    CartesianUniverses.NbeKanFiber, CartesianUniverses.NbeSimLevels,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

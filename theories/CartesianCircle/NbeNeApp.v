@@ -16,7 +16,6 @@
     the cofinal order.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlueSigma, Stdlib.
 
     License: MIT. *)
 

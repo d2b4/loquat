@@ -14,7 +14,6 @@
     rules C2 shares with C1c.
 
     System: CartesianGlue. Layer: specification.
-    Dependencies: CartesianGlue.Typing, Stdlib.
 
     License: MIT. *)
 

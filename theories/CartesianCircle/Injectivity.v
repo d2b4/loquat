@@ -25,8 +25,6 @@
     (CartesianInterval's [entails_nil_or]).
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.EquivTyping,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -12,7 +12,6 @@
     (CartesianPaths, ReadingLaws.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Evaluation.
 
     License: MIT. *)
 

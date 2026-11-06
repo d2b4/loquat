@@ -14,7 +14,6 @@
     Renaming.v and Checker.v and C1b-SNe's copies of them.
 
     System: CartesianPaths. Layer: syntax.
-    Dependencies: CartesianPaths.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

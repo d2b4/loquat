@@ -8,7 +8,6 @@
     is needed, as in `SystemT/Sigma.v`.
 
     System: Linear. Layer: syntax.
-    Dependencies: Linear.Syntax.
 
     License: MIT. *)
 

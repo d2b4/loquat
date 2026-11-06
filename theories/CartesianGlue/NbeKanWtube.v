@@ -12,9 +12,6 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanWglue, CartesianGlue.NbeLineStage,
-    CartesianGlue.NbeSplit, CartesianGlue.NbeSubst,
-    CartesianGlue.NbePerShiftGlue, CartesianGlue.ComGlue, Stdlib.
 
     License: MIT. *)
 

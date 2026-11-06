@@ -11,14 +11,6 @@
     consWkEq and singleSubst_subst_eq' are left out.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Induction,
-    MLTT.Validity.Irrelevance, MLTT.Validity.IrrelevancePER,
-    MLTT.Validity.Properties, MLTT.Validity.Escape,
-    MLTT.Validity.Introductions.Poly, MLTT.Validity.Introductions.Pi,
-    MLTT.Validity.Introductions.Application,
-    MLTT.Validity.Introductions.Var, MLTT.Validity.ValidityTactics.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

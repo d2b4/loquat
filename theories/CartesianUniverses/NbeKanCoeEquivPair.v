@@ -22,10 +22,6 @@
     the clauses at Σ. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCoeEquivSnd,
-    CartesianInterval.InstanceLaws, CartesianUniverses.NbeEquivLower,
-    CartesianUniverses.NbeSemIdFiber, CartesianUniverses.NbeSplit,
-    CartesianUniverses.NbeNeApp, Stdlib.
 
     License: MIT. *)
 

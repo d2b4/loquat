@@ -13,9 +13,6 @@
     environments are values of terms rather than readings.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.SubstOrder, CartesianCircle.EvalRen,
-    CartesianCircle.EvalStage, CartesianCircle.ReadingLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

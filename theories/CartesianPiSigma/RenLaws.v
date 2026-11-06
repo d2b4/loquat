@@ -12,8 +12,6 @@
     Split from C1c's EvalRen.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.ReadingLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianInterval.Faces, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

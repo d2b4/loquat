@@ -23,7 +23,6 @@
     [if]'s, and the circle, [base] and [loop] are plain.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Syntax, CartesianCircle.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

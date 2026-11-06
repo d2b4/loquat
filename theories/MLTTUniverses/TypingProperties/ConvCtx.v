@@ -15,15 +15,6 @@
     LogRel-Coq reads it off its boundary lemmas.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.Stability, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,9 +12,6 @@
     fuel, for all the functions at once, as Fuel.v's monotonicity.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.StageLaws, CartesianGlue.Equivalences,
-    CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

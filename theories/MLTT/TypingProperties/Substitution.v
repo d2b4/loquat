@@ -13,15 +13,6 @@
     here instead of local.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    MLTT.Validity.Irrelevance, MLTT.Validity.Induction,
-    MLTT.Fundamental.Definitions, MLTT.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

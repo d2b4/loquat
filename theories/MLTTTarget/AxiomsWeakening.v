@@ -10,9 +10,6 @@
     system's terms and judgments, proved by it.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.GenericTypingProperties, MLTTTarget.Axioms,
-    LibLogRel.UnivalenceAxiomsWeakening.
 
     License: MIT. *)
 

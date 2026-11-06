@@ -23,15 +23,6 @@
     giving their premises.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indGlue, CartesianCircle.NbeS1indStuck,
-    CartesianCircle.NbeS1indStuckSrc, CartesianCircle.NbeS1indSelfTube,
-    CartesianCircle.S1indReadings, CartesianCircle.NbeS1indStuckInst,
-    CartesianCircle.NbeS1indMove, CartesianCircle.NbeFillS1,
-    CartesianCircle.NbeS1Agree, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeSemPathLam, CartesianCircle.NbeSemVar,
-    CartesianCircle.NbeSemEquiv,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Instances, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

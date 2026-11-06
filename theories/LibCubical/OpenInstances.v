@@ -21,7 +21,6 @@
     Remark 4.2 (5) (p. 17).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -24,8 +24,6 @@
       (Evaluation.v); eliminations propagate it.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Syntax, CartesianInterval.Faces,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -6,9 +6,6 @@
     theories/Syntax/All.v at commit 9ca549d.
 
     System: MLTT. Layer: syntax.
-    Dependencies: MLTT.AutoSubst.Extra, LibLogRel.Utils, LibLogRel.Tactics,
-    MLTT.Notations, LibLogRel.Syntax.BasicAst, and every file in
-    MLTT.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

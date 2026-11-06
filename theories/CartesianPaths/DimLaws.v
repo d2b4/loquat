@@ -10,7 +10,6 @@
     published version, §2.3 (substitution of dimensions, p. 436).
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Computability, Stdlib.
 
     License: MIT. *)
 

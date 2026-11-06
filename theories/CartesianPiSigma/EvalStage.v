@@ -13,8 +13,6 @@
     suffices.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.EvalStageExt, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

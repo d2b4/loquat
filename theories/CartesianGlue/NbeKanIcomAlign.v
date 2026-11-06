@@ -13,11 +13,6 @@
     Glue types, p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomPrem,
-    CartesianGlue.NbeKanGlueOn, CartesianGlue.NbeGlueGlue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.NbeKanFill,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

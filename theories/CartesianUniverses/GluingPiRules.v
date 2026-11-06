@@ -15,15 +15,6 @@
     of β are a cofinal equivalence ([ccof]), where C3 counts them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingBindAt,
-    CartesianUniverses.GluingPartsElim, CartesianUniverses.GluingPartsStage,
-    CartesianUniverses.GluingReflectPath, CartesianUniverses.GluingTeq,
-    CartesianUniverses.NbeBeta, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeGlueCodes, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.Functionality,
-    CartesianUniverses.Inversion, CartesianUniverses.Presupposition,
-    CartesianUniverses.SubstLaws, CartesianUniverses.Substitution, Stdlib.
 
     License: MIT. *)
 

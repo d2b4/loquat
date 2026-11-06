@@ -12,11 +12,6 @@
     C4-SNe (CartesianUniverses_SNe) has no lifts.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOf, CartesianUniverses.NfOfUnique,
-    CartesianUniverses.NfOfCtx, CartesianUniverses.NfOfInv,
-    CartesianUniverses.NbeDistinct, CartesianUniverses.EquivTyping,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.DimStability,
-    CartesianUniverses.Presupposition, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

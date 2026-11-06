@@ -11,11 +11,6 @@
     for its imports, which give D5's terms and judgments.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.Validity.Validity, .Structural,
-    MLTTTarget.Validity.Introductions.Universe, .Var, .Pi, .Lambda,
-    .Nat, .Empty, .Sigma, .SigmaPair, .Id, .IdElim, .Decoding,
-    MLTTTarget.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

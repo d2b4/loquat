@@ -18,8 +18,6 @@
     model ask for a fuel at each stage, of a computation.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Fuel, CartesianPiSigma.ReadingLaws,
-    Stdlib.
 
     License: MIT. *)
 

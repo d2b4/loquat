@@ -12,12 +12,6 @@
     (NbeKanIcomPrem.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingComBase,
-    CartesianUniverses.GluingBoolParts, CartesianUniverses.GluingReifyS1,
-    CartesianUniverses.NbeKanS1Read, CartesianUniverses.Presupposition,
-    CartesianUniverses.SysFaces, CartesianInterval.Faces,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -7,8 +7,6 @@
     does.
 
     System: STLC_Scoped. Layer: syntactic metatheory.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing,
-    STLC_Scoped.Safety, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

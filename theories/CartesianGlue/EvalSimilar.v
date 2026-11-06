@@ -17,11 +17,6 @@
     same fuel.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Similarity, CartesianGlue.Induction,
-    CartesianGlue.ComGlueLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ContextLaws, CartesianGlue.Evaluation,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

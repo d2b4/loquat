@@ -11,7 +11,6 @@
     from LogRel-Coq.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: none.
 
     License: MIT. *)
 

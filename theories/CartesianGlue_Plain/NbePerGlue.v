@@ -9,8 +9,6 @@
     (NbePer.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeClaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

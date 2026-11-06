@@ -14,9 +14,6 @@
     read here from closures equal at a level.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeS1ind, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.Fuel,
-    CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

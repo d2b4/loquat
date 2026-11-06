@@ -51,8 +51,6 @@
     [KanEquations.v] and [ComGlue.v].
 
     System: CartesianUniverses. Layer: specification.
-    Dependencies: CartesianUniverses.KanEquations,
-    CartesianUniverses.ComU, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

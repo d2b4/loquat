@@ -17,10 +17,6 @@
       domain at the closure renamed by the identity ([crbty_ext]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerShift,
-    CartesianUniverses.NbePerSym, CartesianUniverses.NbePerTransitivity,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbeShiftLaws, CartesianUniverses.Fuel,
-    Stdlib.
 
     License: MIT. *)
 

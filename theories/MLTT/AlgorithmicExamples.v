@@ -8,8 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTT.AlgorithmicJudgments.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances.
 
     License: MIT. *)
 

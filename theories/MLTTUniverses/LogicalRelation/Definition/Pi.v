@@ -14,8 +14,6 @@
     theories/Core/Semantic/PER/Definitions.v at commit 2643df3.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

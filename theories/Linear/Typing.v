@@ -11,7 +11,6 @@
     111, 1993).
 
     System: Linear. Layer: specification.
-    Dependencies: Linear.Syntax, Stdlib.
 
     License: MIT. *)
 

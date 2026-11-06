@@ -11,8 +11,6 @@
     thesis, LMU München, §3.2 (p. 21).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.FuelOrder, CartesianInterval.Faces,
-    CartesianGlue_Plain.Evaluation, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

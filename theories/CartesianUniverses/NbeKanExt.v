@@ -10,10 +10,6 @@
     which was written for C2's completeness model (NbeKan.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubst, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

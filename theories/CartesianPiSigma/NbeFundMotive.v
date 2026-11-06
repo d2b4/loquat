@@ -17,10 +17,6 @@
     (fundamental), p. 29, published version.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeValid, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.Induction, CartesianPiSigma.DimStability,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

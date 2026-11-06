@@ -13,7 +13,6 @@
     term relation as an argument, taken up to equivalence.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT. *)
 

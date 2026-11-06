@@ -17,8 +17,6 @@
     their faces; here the faces are a system's.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Representatives,
-    CartesianGlue.Presupposition, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

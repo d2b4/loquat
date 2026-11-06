@@ -17,7 +17,6 @@
     through completeness and idempotence.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.CompFundamental, Stdlib.
 
     License: MIT. *)
 

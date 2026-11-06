@@ -18,12 +18,6 @@
       order ([ccof_eval_papp]).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
-    CartesianPiSigma.NbeSemJudg, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.NbeSemPi,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.EvalStage, Stdlib.
 
     License: MIT. *)
 

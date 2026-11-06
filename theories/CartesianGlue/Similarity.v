@@ -24,10 +24,6 @@
     the type.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.FuelOrder, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ContextLaws, CartesianGlue.RenLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

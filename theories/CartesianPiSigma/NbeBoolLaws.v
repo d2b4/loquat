@@ -11,7 +11,6 @@
     states regularity.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeRegular.
 
     License: MIT. *)
 

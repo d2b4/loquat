@@ -18,8 +18,6 @@
     normalisation made implicit arguments.
 
     System: LibLogRel. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.JudgmentNotations,
-    LibLogRel.NormalisationDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

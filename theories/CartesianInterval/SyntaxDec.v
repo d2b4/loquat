@@ -6,7 +6,6 @@
     Source: Written here; moved from C1b's SyntaxDec.v (CartesianPaths).
 
     System: CartesianInterval. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

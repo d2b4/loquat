@@ -13,8 +13,6 @@
     decidable. The procedure is written here.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Unify, CartesianInterval.NormalEquiv,
-    Stdlib.
 
     License: MIT. *)
 

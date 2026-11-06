@@ -8,8 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTT.DeclarativeTyping.
 
     System: MLTT. Layer: specification.
-    Dependencies: MLTT.Syntax.All, MLTT.DeclarativeTyping,
-    MLTT.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

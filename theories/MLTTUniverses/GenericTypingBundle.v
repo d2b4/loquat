@@ -14,10 +14,6 @@
     LibLogRel.SigIdRedTermProperties.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.GenericTyping, MLTTUniverses.GenericTypingProperties,
-    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.SigIdConvNeuProperties,
-    LibLogRel.SigIdRedTermProperties, MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -29,8 +29,6 @@
       the relation at the universes to respect renamings.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaGlueSnd, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbePerCof, CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 

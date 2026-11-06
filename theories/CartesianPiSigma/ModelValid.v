@@ -10,8 +10,6 @@
     and the satisfaction of cofibrations.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelComAll, CartesianPiSigma.ModelClosing,
-    CartesianPiSigma.ContextLaws, Stdlib.
 
     License: MIT. *)
 

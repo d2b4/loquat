@@ -15,8 +15,6 @@
       the equations for [com] and for systems read those parts.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelSplitRules, CartesianPiSigma.Induction,
-    Stdlib.
 
     License: MIT. *)
 

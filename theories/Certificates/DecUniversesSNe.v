@@ -9,8 +9,6 @@
     [CheckerDecision.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.PropDeciders,
-    CartesianUniverses_SNe.CheckerDecision.
 
     License: MIT. *)
 

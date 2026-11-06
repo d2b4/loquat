@@ -3,7 +3,6 @@
     Source: Written here.
 
     System: audit. Layer: audit.
-    Dependencies: every system's headline files.
 
     License: MIT. *)
 

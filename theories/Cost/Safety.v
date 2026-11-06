@@ -14,7 +14,6 @@
     2008, author's version, §3 and §9.3).
 
     System: Cost. Layer: syntactic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Substitution, Stdlib.
 
     License: MIT. *)
 

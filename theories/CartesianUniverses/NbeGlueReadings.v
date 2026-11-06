@@ -16,9 +16,6 @@
     [cenv_cof_ccon] and NbeSemLiftCon.v's [ccof_clift_ccon].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.StageDecisions,
-    CartesianUniverses.NbeSemElCodes, CartesianUniverses.NbeUnatStages,
-    CartesianUniverses.NbeLiftReadings, Stdlib.
 
     License: MIT. *)
 

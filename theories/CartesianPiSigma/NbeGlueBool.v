@@ -11,7 +11,6 @@
     that stage on for [true] and [false].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGlue, Stdlib.
 
     License: MIT. *)
 

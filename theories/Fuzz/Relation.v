@@ -8,8 +8,6 @@
     core has none, so the relation is defined by recursion on types.
 
     System: Fuzz. Layer: semantic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
-    Fuzz.Sensitivity, Fuzz.Substitution, Fuzz.Metric, Stdlib.
 
     License: MIT. *)
 

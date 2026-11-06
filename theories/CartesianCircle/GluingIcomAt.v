@@ -18,9 +18,6 @@
     Science 31, 2021, published version, §2.11 (p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingIcomFiberAt,
-    CartesianCircle.ComGlueTyping, CartesianCircle.FiberTyping,
-    CartesianCircle.GluingComAtCoe, Stdlib.
 
     License: MIT. *)
 

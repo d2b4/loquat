@@ -13,7 +13,6 @@
     (Explicit Substitutions, JFP 1991).
 
     System: CartesianPaths. Layer: syntax.
-    Dependencies: CartesianPaths.SyntaxLaws.
 
     License: MIT. *)
 

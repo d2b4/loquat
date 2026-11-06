@@ -8,15 +8,6 @@
     restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Universe,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
-    MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
-    LibLogRel.ValidityIntroVar.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

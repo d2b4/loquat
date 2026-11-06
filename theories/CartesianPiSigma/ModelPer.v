@@ -12,7 +12,6 @@
     on the derivation of a type is induction on its size.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Model, Stdlib.
 
     License: MIT. *)
 

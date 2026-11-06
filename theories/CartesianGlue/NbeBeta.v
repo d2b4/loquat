@@ -17,8 +17,6 @@
     (EvalStage.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeNeIf, CartesianGlue.EvalStage,
-    Stdlib.
 
     License: MIT. *)
 

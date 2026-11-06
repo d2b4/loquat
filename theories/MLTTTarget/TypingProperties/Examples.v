@@ -10,13 +10,6 @@
     la Coq, CPP 2024), as adapted in MLTTTarget.GenericTyping.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.Examples, MLTTTarget.ExamplesUniverses,
-    MLTTTarget.ExamplesUnitBoolSum,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.TypingProperties.Substitution, Stdlib.
 
     License: MIT. *)
 

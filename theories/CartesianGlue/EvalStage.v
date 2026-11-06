@@ -14,8 +14,6 @@
     suffices.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.EvalStageExt, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

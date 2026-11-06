@@ -18,8 +18,6 @@
     headline theorem of each system, stays in each system's file.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.LogRelNe.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -27,8 +27,6 @@
     (Semantics.v), which this file qualifies.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Faces,
-    CartesianInterval.Stages, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

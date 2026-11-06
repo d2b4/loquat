@@ -11,8 +11,6 @@
     hold under inconsistent cofibrations make the exception.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.DimStability,
-    CartesianPaths.Restriction, Stdlib.
 
     License: MIT. *)
 

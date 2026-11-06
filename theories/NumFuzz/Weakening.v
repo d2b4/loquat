@@ -9,8 +9,6 @@
     at an index of `LibGrades/VectorsAt.v` as in `Graded/UsageSubst.v`.
 
     System: NumFuzz. Layer: syntactic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, Fuzz.Grade,
-    Fuzz.Sensitivity, LibGrades.Grades, LibGrades.VectorsAt, Stdlib.
 
     License: MIT. *)
 

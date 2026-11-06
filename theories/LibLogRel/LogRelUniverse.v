@@ -19,10 +19,6 @@
     each system's file.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

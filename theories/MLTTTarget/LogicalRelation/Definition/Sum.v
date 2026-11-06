@@ -11,8 +11,6 @@
     of the type rather than in each of its weakenings.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

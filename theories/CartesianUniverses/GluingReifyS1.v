@@ -16,12 +16,6 @@
     and the composition's cofibration is one the reading's is equivalent to.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1,
-    CartesianUniverses.ContextLaws, CartesianUniverses.NbeSbS1,
-    CartesianUniverses.Presupposition, CartesianUniverses.NfOfInv,
-    CartesianInterval.Faces, CartesianInterval.Normal,
-    CartesianInterval.InstanceLaws, CartesianInterval.Stability,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

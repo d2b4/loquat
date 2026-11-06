@@ -27,9 +27,6 @@
     semantic equality is in NbeSemComplete.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -18,8 +18,6 @@
     hypotheses, and its environments need only be regular.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingReifyTy, CartesianGlue.OpenSubst,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

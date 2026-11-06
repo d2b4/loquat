@@ -11,8 +11,6 @@
     through conversion, to the fundamental lemma.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeSemantic, CartesianPaths.NbeComNatural,
-    CartesianPaths.NbeComEq, CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

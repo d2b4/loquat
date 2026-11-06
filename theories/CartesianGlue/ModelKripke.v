@@ -14,7 +14,6 @@
     argument must stay related under that shift.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelPer.
 
     License: MIT. *)
 

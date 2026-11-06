@@ -15,7 +15,6 @@
     and the rules of tIdElimComp are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: specification.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

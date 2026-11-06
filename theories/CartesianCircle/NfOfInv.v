@@ -12,7 +12,6 @@
     with the circle's normal forms.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NfOf, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

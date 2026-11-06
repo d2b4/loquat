@@ -13,11 +13,6 @@
     reads it, as the completeness model's premises have it (NbeKanIcomPrem.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1Per, CartesianUniverses.KanTyping,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.NbeKanS1Read,
-    CartesianUniverses.NbeSbS1, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

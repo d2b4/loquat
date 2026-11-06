@@ -11,10 +11,6 @@
     [rbsys_nfsys] it restates, over the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeRbPi,
-    CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 

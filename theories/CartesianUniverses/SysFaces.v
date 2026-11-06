@@ -14,9 +14,6 @@
     judgments, the laws of systems read from SysLaws.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SysLaws,
-    CartesianUniverses.Presupposition, CartesianUniverses.DimConv,
-    CartesianUniverses.CtxConv, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

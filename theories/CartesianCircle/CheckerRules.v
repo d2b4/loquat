@@ -18,11 +18,6 @@
     hypotheses.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.CheckerCases,
-    CartesianCircle.PathInversion, CartesianCircle.TypingInversion,
-    CartesianCircle.CofStability, CartesianCircle.Renaming,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

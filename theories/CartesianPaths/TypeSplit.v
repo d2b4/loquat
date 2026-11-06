@@ -13,8 +13,6 @@
     inconsistent, and the other is taken.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Inversion, CartesianPaths.Normalization,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -13,17 +13,6 @@
     from [inhabited] typing, are written here.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.Normalisation,
-    MLTTUniverses.TypingProperties.NormalisationType,
-    MLTTUniverses.TypingProperties.DeepNormDefinition,
-    MLTTUniverses.TypingProperties.DeepNormProperties,
-    MLTTUniverses.Algorithmic.DeepNormalisation.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

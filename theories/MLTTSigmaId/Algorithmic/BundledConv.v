@@ -10,17 +10,6 @@
     BundledConv.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.ConvInvariants,
-    MLTTSigmaId.Algorithmic.ConvInvariantsElim,
-    MLTTSigmaId.Algorithmic.ConvInvariantsTerm,
-    MLTTSigmaId.Algorithmic.ConvInvariantsSigId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

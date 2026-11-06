@@ -9,7 +9,6 @@
     of that file is removed.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: LibLogRel.Utils.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

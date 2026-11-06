@@ -16,7 +16,6 @@
     "sensitivity [r] is at most [s]" in Fuzz.
 
     System: LibGrades. Layer: specification.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

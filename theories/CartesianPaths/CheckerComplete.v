@@ -14,8 +14,6 @@
     any.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.CheckerSound, CartesianPaths.Normalization,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

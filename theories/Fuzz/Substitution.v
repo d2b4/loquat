@@ -6,7 +6,6 @@
     substitution), as in `Graded/Substitution.v`.
 
     System: Fuzz. Layer: syntactic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing, Stdlib.
 
     License: MIT. *)
 

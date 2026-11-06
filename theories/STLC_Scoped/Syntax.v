@@ -15,7 +15,6 @@
     ill-scoped term cannot be written.
 
     System: STLC_Scoped. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

@@ -20,8 +20,6 @@
     conversion by [glued_conv], where C1c's equal types have one shape.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingEnv, CartesianGlue.EvalStage,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

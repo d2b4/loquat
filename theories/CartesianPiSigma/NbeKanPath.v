@@ -14,12 +14,6 @@
     (p. 26).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanPathLaws, CartesianPiSigma.KanTyping,
-    CartesianPiSigma.NbePlam, CartesianPiSigma.NbeSplit,
-    CartesianPiSigma.NbeSemPi, CartesianPiSigma.NbeBeta,
-    CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

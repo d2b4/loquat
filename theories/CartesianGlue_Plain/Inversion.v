@@ -14,7 +14,6 @@
     Computer Science 31, 2021, published version, §2.11 (pp. 447–449).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Functionality, Stdlib.
 
     License: MIT. *)
 

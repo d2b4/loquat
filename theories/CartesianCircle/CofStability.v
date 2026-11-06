@@ -13,7 +13,6 @@
     the circle.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Induction, Stdlib.
 
     License: MIT. *)
 

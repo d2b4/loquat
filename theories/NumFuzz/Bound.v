@@ -14,10 +14,6 @@
     `Fuzz/Bound.v` gives its sensitivity corollary.
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Sigma, NumFuzz.Typing,
-    NumFuzz.Reducibility, NumFuzz.Relation, NumFuzz.RelatedTerms,
-    NumFuzz.Fundamental, Fuzz.Grade, Fuzz.Metric, LibGrades.Grades,
-    Stdlib.
 
     License: MIT. *)
 

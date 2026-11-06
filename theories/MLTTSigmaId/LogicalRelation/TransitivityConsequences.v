@@ -8,11 +8,6 @@
     perLRTy to the end.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, .Escape, .Irrelevance,
-    .Symmetry, .Inversion, .TransitivityLemmas, .Transitivity,
-    LibLogRel.LogRelTransitivityConsequences, Stdlib.
 
     The lemmas are generic over the terms and come from
     LibLogRel.LogRelTransitivityConsequences, which this file re-exports;

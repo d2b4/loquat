@@ -23,12 +23,6 @@
     side syntactically.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemFill, CartesianCircle.NbeSemS1indCong,
-    CartesianCircle.CircleTyping, CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeKanLineEq,
-    CartesianCircle.Induction, CartesianCircle.ContextLaws,
-    CartesianCircle.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

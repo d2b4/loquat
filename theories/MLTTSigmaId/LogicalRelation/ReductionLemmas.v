@@ -8,10 +8,6 @@
     MLTTSigmaId.LogicalRelation.Reduction.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
-    .Inversion, .Escape, .Irrelevance, .Transitivity,
-    .TransitivityConsequences, LibLogRel.LogRelReductionLemmas.
 
     The lemmas are generic over the terms and come from
     LibLogRel.LogRelReductionLemmas, which this file re-exports;

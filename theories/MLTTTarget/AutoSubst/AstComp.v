@@ -10,9 +10,6 @@
     written here, in the form Autosubst 2 gives the others.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTTTarget.AutoSubst.Ast, MLTTTarget.AutoSubst.AstSubst,
-    MLTTTarget.AutoSubst.AstExt, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

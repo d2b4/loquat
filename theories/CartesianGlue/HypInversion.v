@@ -21,10 +21,6 @@
     hypotheses only.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Primes, CartesianGlue.Inversion,
-    CartesianGlue.Injectivity, CartesianGlue.TypingInversion,
-    CartesianGlue.Renaming, CartesianGlue.Presupposition, CartesianGlue.Whd,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -18,8 +18,6 @@
     law under renamings), so it holds of renamings by composing them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftCodes, CartesianUniverses.EvalRen,
-    CartesianUniverses.RenLaws, Stdlib.
 
     License: MIT. *)
 

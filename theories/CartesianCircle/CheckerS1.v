@@ -13,9 +13,6 @@
     Fig. 11, p. 21.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.CheckerCases,
-    CartesianCircle.CircleTyping, CartesianCircle.DimStability,
-    Stdlib.
 
     License: MIT. *)
 

@@ -27,8 +27,6 @@
       its cofibration holds.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Syntax, CartesianInterval.FacesCanon,
-    CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

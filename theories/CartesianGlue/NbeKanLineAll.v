@@ -15,9 +15,6 @@
     (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineGlueAll, CartesianGlue.NbeKanLinePi,
-    CartesianGlue.NormalForms, CartesianGlue.NbeSemForm,
-    CartesianGlue.NbeKanValidDsubst, Stdlib.
 
     License: MIT. *)
 

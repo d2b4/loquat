@@ -6,8 +6,6 @@
     `STLC/Determinism.v`.
 
     System: SystemT. Layer: syntactic metatheory.
-    Dependencies: SystemT.Syntax, SystemT.Typing, SystemT.Safety,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

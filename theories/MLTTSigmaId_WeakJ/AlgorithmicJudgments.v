@@ -14,8 +14,6 @@
     induction principles are in MLTTSigmaId_WeakJ.AlgorithmicInstances.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

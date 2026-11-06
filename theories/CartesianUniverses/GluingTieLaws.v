@@ -9,13 +9,6 @@
     variable follows [cenv_per_ren] (NfOfNbe.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTie,
-    CartesianUniverses.EvalRen, CartesianUniverses.NfOfNbe,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.Presupposition, CartesianUniverses.SubstOrder,
-    Stdlib.
 
     License: MIT. *)
 

@@ -29,16 +29,6 @@
     p. 448).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanFiber,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.NbeGlueEval,
-    CartesianUniverses.NbeSemSigmaRel, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSemS1indNe,
-    CartesianUniverses.NbeKanBool, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeBeta,
-    CartesianUniverses.FiberTyping, CartesianUniverses.NbeSimClo,
-    CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

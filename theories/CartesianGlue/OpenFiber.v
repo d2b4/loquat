@@ -25,12 +25,6 @@
     judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenIntro, CartesianGlue.OpenKanPi,
-    CartesianGlue.OpenGlueRules, CartesianGlue.FiberTyping,
-    CartesianGlue.ComGlueLaws, CartesianGlue.Injectivity,
-    CartesianGlue.Functionality,
-    CartesianInterval.Decision, LibCubical.OpenFiber, LibCubical.OpenContr,
-    Stdlib.
 
     License: MIT. *)
 

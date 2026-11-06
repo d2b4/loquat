@@ -15,10 +15,6 @@
     unifiers Restriction.v builds.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Restriction, CartesianGlue.CofStability,
-    CartesianInterval.Unify, CartesianInterval.Unifiers, CartesianInterval.Pointed,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

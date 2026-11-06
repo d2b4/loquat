@@ -13,8 +13,6 @@
     (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAbsMove, CartesianUniverses.NbeSlotCof,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 

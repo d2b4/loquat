@@ -11,14 +11,6 @@
     do with uconv; LogRel-Coq has no tag for it.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.UntypedConversion, MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.TypingSoundness, MLTT.Algorithmic.UConvSoundness.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

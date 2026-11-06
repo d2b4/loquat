@@ -16,20 +16,6 @@
     the injections and the code of sums.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.SubstitutionConv,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.TypeConstructors,
-    MLTTTarget.TypingProperties.SubjectReductionSteps,
-    MLTTTarget.TypingProperties.Stability,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.Algorithmic.ConvSoundness.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

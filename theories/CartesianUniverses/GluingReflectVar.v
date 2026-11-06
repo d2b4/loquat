@@ -11,15 +11,6 @@
     hold.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectEl,
-    CartesianUniverses.GluingLevels, CartesianUniverses.GluingParts,
-    CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.Presupposition, CartesianUniverses.ReadingLaws,
-    CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

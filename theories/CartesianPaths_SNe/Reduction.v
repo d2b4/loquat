@@ -19,7 +19,6 @@
       only types, and both are introductions.
 
     System: CartesianPaths_SNe. Layer: specification.
-    Dependencies: CartesianPaths_SNe.Typing, Stdlib.
 
     License: MIT. *)
 

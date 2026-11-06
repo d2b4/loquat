@@ -11,9 +11,6 @@
     the context and type, so each statement asks only for a level.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.Validity.Validity, .Structural, .Introductions.Universe,
-    Stdlib.
 
     License: MIT. *)
 

@@ -18,9 +18,6 @@
     published version, §2.11 (pp. 448–449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComGlueAt,
-    CartesianCircle.Presupposition, CartesianCircle.DimStability,
-    CartesianCircle.CofStability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

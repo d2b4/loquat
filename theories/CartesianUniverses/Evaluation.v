@@ -46,9 +46,6 @@
       the decoding at the target, where the code line may read a code.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Domain, CartesianUniverses.Abstraction,
-    CartesianUniverses.Typing,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

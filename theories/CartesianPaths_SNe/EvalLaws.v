@@ -9,8 +9,6 @@
     readings (C1b's StageLaws.v).
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Evaluation,
-    CartesianPaths.StageLaws.
 
     License: MIT. *)
 

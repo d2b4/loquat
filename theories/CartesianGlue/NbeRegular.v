@@ -20,8 +20,6 @@
     are compared along [comp_eq], which renaming respects only up to [req].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePer, CartesianGlue.EvalStageExt,
-    CartesianGlue.Fuel, Stdlib.
 
     License: MIT. *)
 

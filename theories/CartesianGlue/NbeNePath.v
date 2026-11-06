@@ -19,7 +19,6 @@
     type's endpoint.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGluePi, Stdlib.
 
     License: MIT. *)
 

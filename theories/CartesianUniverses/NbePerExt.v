@@ -17,9 +17,6 @@
     through the family's derivation moved to the second pair.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeExtReadings, CartesianUniverses.NbePerIrrel,
-    CartesianUniverses.Fuel, CartesianUniverses.EvalStageExt,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

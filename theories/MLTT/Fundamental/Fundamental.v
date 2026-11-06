@@ -9,13 +9,6 @@
     Fundamental to the end, without the cases of Σ and identity types.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    MLTT.Validity.Irrelevance, MLTT.Validity.IrrelevancePER,
-    MLTT.Validity.Escape, MLTT.Fundamental.Definitions,
-    MLTT.Fundamental.Cases, MLTT.Fundamental.CasesConv.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

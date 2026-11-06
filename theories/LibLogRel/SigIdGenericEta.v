@@ -19,18 +19,6 @@
     LibLogRel.Syntax.PiLaws.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties,
-    LibLogRel.AutoSubst, LibLogRel.Syntax,
-    the property classes of LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.SigIdTypeProperties, LibLogRel.SigIdTypingProperties,
-    LibLogRel.SigIdConvTermProperties, LibLogRel.SigIdConvNeuProperties
-    and LibLogRel.SigIdRedTermProperties, and
-    LibLogRel.SigIdGenericConsequences, LibLogRel.SigIdGenericDerived
-    and LibLogRel.SigIdGenericComp.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -6,7 +6,6 @@
     (CartesianPiSigma), whose side conditions these are, over C2's terms.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Injectivity, Stdlib.
 
     License: MIT. *)
 

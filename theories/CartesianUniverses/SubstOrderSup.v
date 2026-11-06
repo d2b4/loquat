@@ -18,11 +18,6 @@
     and the successor reads a variable under the identity substitution.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SubstOrderLaws, CartesianUniverses.EvalRen,
-    CartesianUniverses.EvalStage, CartesianUniverses.ReadingLaws,
-    CartesianUniverses.Fuel, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

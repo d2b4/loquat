@@ -17,10 +17,6 @@
     ConvImplies and TypingImplies, without the Σ and identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PropertiesDefinition,
-    MLTT.Syntax.All, MLTT.GenericTyping,
-    MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

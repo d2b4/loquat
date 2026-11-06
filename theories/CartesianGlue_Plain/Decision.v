@@ -21,10 +21,6 @@
     C2's SyntaxDec.v, both about what C2-Plain shares with C2.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Soundness,
-    CartesianGlue_Plain.NbeCompleteness,
-    CartesianGlue_Plain.NfOfUnique, CartesianGlue_Plain.Fuel,
-    CartesianGlue.Fuel, CartesianGlue.SyntaxDec, Stdlib.
 
     License: MIT. *)
 

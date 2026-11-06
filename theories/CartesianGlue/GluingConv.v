@@ -18,11 +18,6 @@
     types ([glue_eq], Injectivity.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Gluing, CartesianGlue.Injectivity,
-    CartesianGlue.Presupposition, CartesianGlue.Functionality,
-    CartesianGlue.Renaming, CartesianGlue.DimStability,
-    CartesianGlue.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

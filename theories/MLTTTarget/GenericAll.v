@@ -7,11 +7,6 @@
     into the files this one exports.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.GenericTyping, MLTTTarget.GenericTypingProperties,
-    MLTTTarget.GenericTypingBundle, MLTTTarget.GenericTypingRenToWk,
-    MLTTTarget.GenericConsequences, LibLogRel.SigIdGenericDerived,
-    LibLogRel.SigIdGenericComp, LibLogRel.SigIdGenericEta,
-    MLTTTarget.GenericDeterminism.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

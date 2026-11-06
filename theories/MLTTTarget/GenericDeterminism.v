@@ -11,10 +11,6 @@
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericDeterminism, MLTTTarget.GenericTyping,
-    MLTTTarget.GenericTypingProperties, MLTTTarget.GenericTypingBundle,
-    MLTTTarget.GenericConsequences, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericTypingRenToWk, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

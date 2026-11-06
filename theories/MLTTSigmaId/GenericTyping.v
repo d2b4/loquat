@@ -15,8 +15,6 @@
     in the other MLTTSigmaId.Generic files.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
-    LibLogRel.WellTypedForms, MLTTSigmaId.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

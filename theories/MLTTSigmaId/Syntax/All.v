@@ -6,9 +6,6 @@
     theories/Syntax/All.v at commit 9ca549d.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: MLTTSigmaId.AutoSubst.Extra, LibLogRel.Utils,
-    LibLogRel.Tactics, MLTTSigmaId.Notations, LibLogRel.Syntax.BasicAst, and
-    every file in MLTTSigmaId.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

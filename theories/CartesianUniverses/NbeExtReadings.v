@@ -18,8 +18,6 @@
     decision of 2026-10-31 on the technique of (n3d5b)).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRegular, CartesianUniverses.ReadingLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

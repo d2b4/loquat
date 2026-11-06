@@ -16,14 +16,6 @@
     tEl tZero does not.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.LogicalRelation.Normalising,
-    MLTTUniverses.Validity.Validity, MLTTUniverses.Validity.Escape,
-    MLTTUniverses.Fundamental.Definitions,
-    MLTTUniverses.Fundamental.Fundamental.
 
     License: MIT. *)
 

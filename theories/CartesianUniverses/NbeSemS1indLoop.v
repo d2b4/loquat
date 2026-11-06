@@ -23,11 +23,6 @@
     C3's NbeNePath.v, is restated here.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Stages,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbePlam, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeSimClo, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.Fuel, CartesianUniverses.ComLaws, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -6,8 +6,6 @@
     Source: Written here, following C1b's SyntaxDec.v (CartesianPaths).
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.Syntax, CartesianInterval.SyntaxDec,
-    Stdlib.
 
     License: MIT. *)
 

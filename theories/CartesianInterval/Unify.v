@@ -11,7 +11,6 @@
     published version, §2.4.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 

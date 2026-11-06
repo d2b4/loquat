@@ -17,11 +17,6 @@
     Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indVarRule, CartesianCircle.NbeS1indBeta,
-    CartesianCircle.NbeSemPathLam, CartesianCircle.NbeSemS1,
-    CartesianCircle.NbeSemPi, CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeSemEquiv, CartesianCircle.SubstLaws,
-    CartesianInterval.Entailment.
 
     License: MIT. *)
 

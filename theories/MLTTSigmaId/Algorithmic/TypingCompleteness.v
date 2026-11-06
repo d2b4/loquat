@@ -11,18 +11,6 @@
     theories/Algorithmic/AlgorithmicTypingProperties.v, adapted.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.IntermediateInstance,
-    MLTTSigmaId.Algorithmic.ConvCompleteness,
-    MLTTSigmaId.Algorithmic.TypingWeakening,
-    MLTTSigmaId.Algorithmic.AlgorithmicInstance.
 
     License: MIT; type_uniqueness adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,8 +12,6 @@
     induction principles are in MLTTSigmaId.AlgorithmicInstances.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

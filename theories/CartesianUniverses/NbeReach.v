@@ -22,9 +22,6 @@
     ([Contractible], p. 442).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanContr,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeShiftLaws, CartesianInterval.Stages.
 
     License: MIT. *)
 

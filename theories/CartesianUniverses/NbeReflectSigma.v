@@ -14,9 +14,6 @@
     such conjunct (decision of 2026-11-01 on what [cagree] asks).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaSndAt, CartesianUniverses.NbeRbSigma,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerCof, CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 

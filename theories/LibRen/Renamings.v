@@ -16,7 +16,6 @@
     2026-10-21.
 
     System: LibRen. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

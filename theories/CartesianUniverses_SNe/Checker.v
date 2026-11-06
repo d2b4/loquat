@@ -19,9 +19,6 @@
       codes [cbool 0] and [cpath], as [Typing.v] has them.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Decision,
-    CartesianUniverses.SyntaxDec, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

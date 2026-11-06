@@ -27,7 +27,6 @@
     case Si-C (pp. 25–26).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

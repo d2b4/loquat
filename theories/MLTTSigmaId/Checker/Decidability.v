@@ -12,17 +12,6 @@
     decisions are written here.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.Algorithmic.Soundness,
-    MLTTSigmaId.Algorithmic.TypingCompleteness,
-    MLTTSigmaId.Checker.DecisionBasics,
-    MLTTSigmaId.Checker.TypingDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

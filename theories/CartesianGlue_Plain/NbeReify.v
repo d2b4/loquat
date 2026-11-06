@@ -19,9 +19,6 @@
     induction on the type.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeGlueBool,
-    CartesianGlue_Plain.NbeGlueGlueRefl, CartesianGlue_Plain.EvalSimilar,
-    Stdlib.
 
     License: MIT. *)
 

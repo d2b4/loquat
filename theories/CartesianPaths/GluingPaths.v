@@ -15,9 +15,6 @@
     variable of terms, after any weakening.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingSemantic, CartesianPaths.Gluing,
-    CartesianPaths.GluingReflection, CartesianPaths.OpenFundamental,
-    CartesianPaths.EvalStage, Stdlib.
 
     License: MIT. *)
 

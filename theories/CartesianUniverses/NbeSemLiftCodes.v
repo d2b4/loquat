@@ -18,9 +18,6 @@
     never typed, so no context is converted along [TE_El_lift].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemLiftCon,
-    CartesianUniverses.NbeSemCodesPi, CartesianUniverses.NbeSemCodesPath,
-    CartesianUniverses.NbeSemClift, Stdlib.
 
     License: MIT. *)
 

@@ -13,7 +13,6 @@
     substitution is needed, since reduction only renames channels.
 
     System: Session. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

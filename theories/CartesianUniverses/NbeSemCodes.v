@@ -12,7 +12,6 @@
     decoding is [teq_el_l] (NbePer.v) at that type.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemEl, Stdlib.
 
     License: MIT. *)
 

@@ -19,8 +19,6 @@
       use for other things.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianInterval.Stages, CartesianPaths.Syntax,
-    Stdlib.
 
     License: MIT. *)
 

@@ -7,8 +7,6 @@
     Information and Computation 115(1), 1994).
 
     System: Graded. Layer: syntactic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,
-    Graded.Substitution, Stdlib.
 
     License: MIT. *)
 

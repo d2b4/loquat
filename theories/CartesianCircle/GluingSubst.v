@@ -24,12 +24,6 @@
     through the glued judgments.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSim, CartesianCircle.GluingValid,
-    CartesianCircle.CofStability, CartesianCircle.ContextLaws,
-    CartesianCircle.SubstInstances, CartesianCircle.Substitution,
-    CartesianCircle.Functionality, CartesianCircle.Renaming,
-    CartesianCircle.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

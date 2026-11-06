@@ -15,7 +15,6 @@
     here at path types.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNePath, Stdlib.
 
     License: MIT. *)
 

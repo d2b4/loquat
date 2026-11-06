@@ -14,9 +14,6 @@
     to, so [cper_split] needs no equality of the closure with itself.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianUniverses.NbeNeIf, CartesianUniverses.NbeBeta,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

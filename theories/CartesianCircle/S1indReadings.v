@@ -13,7 +13,6 @@
     C3's Evaluation.v ([vs1ind]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Evaluation, CartesianCircle.Typing.
 
     License: MIT. *)
 

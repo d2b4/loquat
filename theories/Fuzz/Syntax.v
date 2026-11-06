@@ -11,7 +11,6 @@
     operations as in `Graded/Syntax.v`.
 
     System: Fuzz. Layer: syntax.
-    Dependencies: Fuzz.Grade, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -18,9 +18,6 @@
     syntax, judgments and computability.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenSubst,
-    CartesianPiSigma.CofStability, CartesianPiSigma.Injectivity,
-    CartesianPiSigma.KanTyping, LibCubical.OpenInstances, Stdlib.
 
     License: MIT. *)
 

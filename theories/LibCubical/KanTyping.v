@@ -23,7 +23,6 @@
     it with the typing of its left side only.
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

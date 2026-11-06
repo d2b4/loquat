@@ -19,10 +19,6 @@
     NbeS1indVar.v and NbeSimClo.v's [csim_eval].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indRule, CartesianCircle.NbeSimClo,
-    CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbeKanS1Read, CartesianCircle.Similarity,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

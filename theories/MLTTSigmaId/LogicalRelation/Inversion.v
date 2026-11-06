@@ -17,9 +17,6 @@
     invLRId, also come from LibLogRel.LogRelInversion.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
-    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

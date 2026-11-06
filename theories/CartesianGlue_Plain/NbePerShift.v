@@ -11,10 +11,6 @@
     functions does, at the composite stage.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerExt,
-    CartesianGlue_Plain.EvalStage, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

@@ -25,7 +25,6 @@
     the typing rules state directly that types agree under [0 = 1].
 
     System: CartesianPaths. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

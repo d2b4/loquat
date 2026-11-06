@@ -31,8 +31,6 @@
     The other departures of C2's rules are kept.
 
     System: CartesianGlue_Plain. Layer: specification.
-    Dependencies: CartesianGlue.ContextLaws, CartesianInterval.Entailment,
-    Stdlib.
 
     License: MIT. *)
 

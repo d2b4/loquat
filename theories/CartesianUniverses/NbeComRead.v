@@ -19,11 +19,6 @@
     some fuel on.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComStage,
-    CartesianUniverses.NbeNeIf, CartesianUniverses.NbeBeta,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
-    Stdlib.
 
     License: MIT. *)
 

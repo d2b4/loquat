@@ -16,8 +16,6 @@
     not from smaller types.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanGlueOn, CartesianCircle.NbeKanSigma,
-    CartesianCircle.NbeKanPath, CartesianCircle.FiberTyping, Stdlib.
 
     License: MIT. *)
 

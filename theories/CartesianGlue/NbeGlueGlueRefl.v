@@ -17,10 +17,6 @@
     [unglue] at the base.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeNeUnglue, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

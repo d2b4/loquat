@@ -30,11 +30,6 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanPath, CartesianGlue.NbeKanSigma,
-    CartesianGlue.NbeSemPath,
-    CartesianGlue.SubstLaws, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -12,9 +12,6 @@
     a later one; gluing asks agreement at each stage only.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianPiSigma.NbeReify,
-    CartesianPiSigma.NbeNeIf, Stdlib.
 
     License: MIT. *)
 

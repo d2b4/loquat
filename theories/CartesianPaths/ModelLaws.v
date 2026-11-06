@@ -8,8 +8,6 @@
     Substitutions, JFP 1991) read in the model.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Model, CartesianPaths.SyntaxLaws,
-    Stdlib.
 
     License: MIT. *)
 

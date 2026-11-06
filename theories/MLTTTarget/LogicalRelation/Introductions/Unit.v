@@ -8,10 +8,6 @@
     unit type of MLTTTarget.LogicalRelation.Definition.Unit.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape, .Reduction, .Inversion,
-    MLTTTarget.LogicalRelation.Introductions.Universe.
 
     License: MIT. *)
 

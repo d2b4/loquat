@@ -16,9 +16,6 @@
     C1a's and this row's syntax, judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenStability,
-    CartesianCircle.Restriction, CartesianCircle.GlueTyping,
-    CartesianInterval.Instances, LibCubical.OpenGlue, Stdlib.
 
     License: MIT. *)
 

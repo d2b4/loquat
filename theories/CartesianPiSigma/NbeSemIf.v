@@ -10,8 +10,6 @@
     (NbeNeIf.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemIfStage,
-    CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 

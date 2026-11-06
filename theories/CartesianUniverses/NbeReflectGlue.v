@@ -22,12 +22,6 @@
       relates them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeUnglue,
-    CartesianUniverses.NbeReflectPi, CartesianUniverses.NbePerCof,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeShiftCodes, CartesianInterval.FacesCanon,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

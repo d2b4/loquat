@@ -12,11 +12,6 @@
     SubstOrder.v cites it, notes the extensional equality.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSbLevels, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeKanPiLaws, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.Fuel,
-    CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

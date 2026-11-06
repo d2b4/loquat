@@ -10,7 +10,6 @@
     MLTTSigmaId and MLTTSigmaId_WeakJ the same day.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

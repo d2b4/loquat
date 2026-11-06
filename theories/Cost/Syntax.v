@@ -13,7 +13,6 @@
     Bruijn indices and the σ-calculus operations as in `STLC/Syntax.v`.
 
     System: Cost. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

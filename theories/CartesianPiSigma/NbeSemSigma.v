@@ -17,8 +17,6 @@
       readings at [Σ] holds of it vacuously.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemPi, CartesianPiSigma.SubstLaws,
-    Stdlib.
 
     License: MIT. *)
 

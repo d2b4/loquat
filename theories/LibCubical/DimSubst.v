@@ -22,7 +22,6 @@
     equations given as arguments.
 
     System: LibCubical. Layer: syntax.
-    Dependencies: none.
 
     License: MIT. *)
 

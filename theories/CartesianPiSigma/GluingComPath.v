@@ -19,11 +19,6 @@
     for the induction on the size of the line.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingValid, CartesianPiSigma.GluingComBool,
-    CartesianPiSigma.ComPathTyping, CartesianPiSigma.TypingInversion,
-    CartesianPiSigma.GluingPaths, CartesianPiSigma.GluingCof,
-    CartesianPiSigma.CofStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.Presupposition, Stdlib.
 
     License: MIT. *)
 

@@ -15,8 +15,6 @@
     in the other MLTTUniverses.Generic files.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
-    LibLogRel.WellTypedForms, MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

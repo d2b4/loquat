@@ -15,13 +15,6 @@
     model, since a family is asked only at arguments of the model.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingEquivFun,
-    CartesianUniverses.GluingGlueStage, CartesianUniverses.GluingPartsGlue,
-    CartesianUniverses.NbeGlueEval, CartesianUniverses.NbeKanCof,
-    CartesianUniverses.NfOfUnique,
-    CartesianUniverses.Presupposition, CartesianInterval.Decision,
-    CartesianInterval.Faces, CartesianInterval.FacesCanon,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

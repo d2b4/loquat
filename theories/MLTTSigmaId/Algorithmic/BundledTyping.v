@@ -9,21 +9,6 @@
     BundledTyping.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Stability,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.ConvCtx,
-    MLTTSigmaId.TypingProperties.TypeInjectivity,
-    MLTTSigmaId.TypingProperties.SubjectReduction,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

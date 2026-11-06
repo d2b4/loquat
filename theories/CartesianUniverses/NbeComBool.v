@@ -18,10 +18,6 @@
     faces (NbeComStage.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComRead,
-    CartesianUniverses.NbeCtx, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbePerSym, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

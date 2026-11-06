@@ -14,10 +14,6 @@
     2101.11479v2, Fig. 2 (p. 4) and Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1indHcom,
-    CartesianCircle.GluingPaths, CartesianCircle.GluingS1Rules,
-    CartesianCircle.CircleTyping, CartesianCircle.EvalStageExt,
-    Stdlib.
 
     License: MIT. *)
 

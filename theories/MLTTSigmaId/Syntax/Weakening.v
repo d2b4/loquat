@@ -16,14 +16,6 @@
     MLTTSigmaId.Syntax.WeakeningLemmas.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId.Notations, MLTTSigmaId.AutoSubst.Extra,
-    LibLogRel.Syntax.BasicAst, MLTTSigmaId.Syntax.Context,
-    MLTTSigmaId.Syntax.NormalForms,
-    MLTTSigmaId.Syntax.NormalFormsCanonical,
-    MLTTSigmaId.Syntax.NormalFormsRen, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

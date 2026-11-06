@@ -24,8 +24,6 @@
     so that any two values of a type are related at infinity.
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Reducibility,
-    Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

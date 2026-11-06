@@ -15,8 +15,6 @@
     [HFiber].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReach, CartesianGlue.NbeFiberEq,
-    CartesianGlue.Equivalences, Stdlib.
 
     License: MIT. *)
 

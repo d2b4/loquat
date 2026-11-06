@@ -14,8 +14,6 @@
     and this row's syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenKan, CartesianInterval.Decision,
-    CartesianInterval.KanPathSubst, LibCubical.OpenKanPath, Stdlib.
 
     License: MIT. *)
 

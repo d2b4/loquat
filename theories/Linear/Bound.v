@@ -11,8 +11,6 @@
     Linear Logic, TCS 50, 1987).
 
     System: Linear. Layer: semantic metatheory.
-    Dependencies: Linear.Syntax, Linear.Sigma, Linear.Typing,
-    Linear.Contexts, Linear.Substitution, Linear.Safety, Stdlib.
 
     License: MIT. *)
 

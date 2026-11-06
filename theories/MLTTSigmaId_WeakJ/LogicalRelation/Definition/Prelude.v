@@ -16,10 +16,6 @@
     system's instance of WhTypeLaws, given here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTm,
-    LibLogRel.WhRenLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

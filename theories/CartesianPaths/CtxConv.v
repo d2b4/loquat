@@ -16,9 +16,6 @@
     this row's judgments.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.DimLaws, CartesianPaths.DimConv,
-    CartesianPaths.Substitution, CartesianPaths.CofStability,
-    CartesianInterval.Unify, LibCubical.UnifierInst, Stdlib.
 
     License: MIT. *)
 

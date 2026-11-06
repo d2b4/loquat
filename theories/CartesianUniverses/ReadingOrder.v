@@ -10,7 +10,6 @@
     subject is composition at a decoding. C3 has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.FuelOrder.
 
     License: MIT. *)
 

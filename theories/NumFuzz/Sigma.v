@@ -8,7 +8,6 @@
     is needed, as in `Fuzz/Sigma.v`.
 
     System: NumFuzz. Layer: syntax.
-    Dependencies: NumFuzz.Syntax.
 
     License: MIT. *)
 

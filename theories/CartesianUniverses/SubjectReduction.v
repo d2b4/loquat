@@ -16,8 +16,6 @@
     are values, so a lift of a code reduces only by its head rule.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Reduction,
-    CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

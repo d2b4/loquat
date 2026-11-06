@@ -12,9 +12,6 @@
     judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTerms, CartesianGlue.OpenKanGlue,
-    CartesianGlue.KanTyping, LibCubical.OpenTermsPiSigma,
-    LibCubical.OpenTermsPathCom, Stdlib.
 
     License: MIT. *)
 

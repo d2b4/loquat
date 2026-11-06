@@ -28,10 +28,6 @@
     universe-free model.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.StageLaws,
-    CartesianUniverses.Computations, CartesianUniverses.Similarity,
-    CartesianUniverses.SubstOrderSup,
-    CartesianUniverses.Abstraction, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -30,7 +30,6 @@
     (OpenConversion.v) need that computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.NormalForms, Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List Arith Lia.

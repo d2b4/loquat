@@ -23,10 +23,6 @@
     is needed there.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Representatives, CartesianGlue.Inversion,
-    CartesianGlue.TypingInversion, CartesianGlue.Functionality,
-    CartesianInterval.Entailment, CartesianInterval.Normal,
-    CartesianInterval.Stability, CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 

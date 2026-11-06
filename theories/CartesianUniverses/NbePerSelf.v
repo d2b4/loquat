@@ -13,11 +13,6 @@
     off its head are dismissed alike. C3's model has no levels.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerIrrel,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbePerExt, CartesianUniverses.Equivalences,
-    CartesianInterval.Decision,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

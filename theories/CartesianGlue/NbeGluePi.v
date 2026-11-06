@@ -17,7 +17,6 @@
     [cper] at [Π], Kripke in renamings, is taken at the successor.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeNeApp, Stdlib.
 
     License: MIT. *)
 

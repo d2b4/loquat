@@ -13,9 +13,6 @@
     which give D5's judgments.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

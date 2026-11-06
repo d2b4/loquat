@@ -15,9 +15,6 @@
     for C3's [crnf_comp_eq].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect,
-    CartesianUniverses.NbeCofS1, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeS1Laws, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -11,8 +11,6 @@
     la Coq, CPP 2024), as adapted in MLTTTarget.DeclarativeTyping.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

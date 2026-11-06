@@ -11,7 +11,6 @@
     their rules. The elimination of ∀ is written here.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

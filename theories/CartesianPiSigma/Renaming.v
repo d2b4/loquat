@@ -11,8 +11,6 @@
     of Π and Σ, whose binders take a variable of any type.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.CofStability,
-    CartesianPiSigma.DimStability, Stdlib.
 
     License: MIT. *)
 

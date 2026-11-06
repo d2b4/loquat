@@ -11,9 +11,6 @@
     substitutions of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010).
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Reducibility,
-    NumFuzz.Normalization, NumFuzz.Relation, Fuzz.Grade, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

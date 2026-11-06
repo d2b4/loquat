@@ -9,8 +9,6 @@
     (CartesianGlue), for the fragment's rules.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Checker, CartesianGlue_Plain.Typing,
-    CartesianGlue_Plain.Presupposition, Stdlib.
 
     License: MIT. *)
 

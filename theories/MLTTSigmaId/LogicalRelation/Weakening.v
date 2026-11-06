@@ -14,12 +14,6 @@
     theorem, is stated here for this system's logical relation.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
-    .Escape, .Irrelevance, .Symmetry, .Transitivity,
-    .TransitivityConsequences,
-    MLTTSigmaId.LogicalRelation.WeakeningLemmas,
-    LibLogRel.LogRelWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

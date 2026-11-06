@@ -19,7 +19,6 @@
     dimensions, at each of its instances ([core_pi]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelPerFaces, Stdlib.
 
     License: MIT. *)
 

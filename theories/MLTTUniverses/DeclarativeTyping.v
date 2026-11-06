@@ -22,7 +22,6 @@
     replace it are written here.
 
     System: MLTTUniverses. Layer: specification.
-    Dependencies: MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

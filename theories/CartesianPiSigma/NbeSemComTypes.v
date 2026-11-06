@@ -15,8 +15,6 @@
     types these are, read in the completeness model (NbeSemJudg.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemCom, CartesianPiSigma.Induction,
-    Stdlib.
 
     License: MIT. *)
 

@@ -15,8 +15,6 @@
     multiplication need not commute.
 
     System: Graded. Layer: semantic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,
-    Graded.Usage, Graded.UsageSubst, Graded.Safety, Stdlib.
 
     License: MIT. *)
 

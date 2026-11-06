@@ -17,10 +17,6 @@
     [nflift] of the code's readback at [l] (LiftReadback.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemElLift,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.LiftReadback,
-    CartesianUniverses.NbeElCof, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 

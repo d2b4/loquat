@@ -11,18 +11,6 @@
     The cases of J and tIdElimComp are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledInstances,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariants,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsElim,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsTerm,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvInvariantsSigId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

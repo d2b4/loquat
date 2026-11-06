@@ -12,12 +12,6 @@
     in Prop.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Symmetry,
-    MLTTUniverses.LogicalRelation.Transitivity,
-    MLTTUniverses.LogicalRelation.WeakeningCases,
-    MLTTUniverses.LogicalRelation.WeakeningParam, Stdlib.
 
     License: MIT. *)
 

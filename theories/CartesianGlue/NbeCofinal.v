@@ -21,7 +21,6 @@
     relates computations only up to this order.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeCofinalGlue.
 
     License: MIT. *)
 

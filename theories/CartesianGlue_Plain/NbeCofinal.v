@@ -11,8 +11,6 @@
     from its parts, as C2's [unglue] where the cofibration holds.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerExt, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

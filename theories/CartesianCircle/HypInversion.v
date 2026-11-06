@@ -22,10 +22,6 @@
     hypotheses only.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Primes, CartesianCircle.Inversion,
-    CartesianCircle.Injectivity, CartesianCircle.TypingInversion,
-    CartesianCircle.Renaming, CartesianCircle.Presupposition, CartesianCircle.Whd,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

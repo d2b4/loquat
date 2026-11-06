@@ -15,9 +15,6 @@
     (pp. 47–48). Split from NbeReify.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReifyTyCases,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -13,9 +13,6 @@
     Theorem 6.8 (completeness), p. 29, published version.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamentalEnv, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.Typing,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

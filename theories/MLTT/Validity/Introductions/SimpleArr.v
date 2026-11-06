@@ -6,14 +6,6 @@
     theories/Validity/Introductions/SimpleArr.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Induction,
-    MLTT.Validity.Irrelevance, MLTT.Validity.IrrelevancePER,
-    MLTT.Validity.Properties, MLTT.Validity.Escape,
-    MLTT.Validity.Introductions.Pi,
-    MLTT.Validity.Introductions.Application,
-    MLTT.Validity.Introductions.Lambda, MLTT.Validity.Introductions.Var.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

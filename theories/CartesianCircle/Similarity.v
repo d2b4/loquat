@@ -26,10 +26,6 @@
     the type.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.FuelOrder, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianCircle.RenLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -15,9 +15,6 @@
     Theorem 4.19 (1), filling (p. 23).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanBool, CartesianGlue.NbeSemPath,
-    CartesianGlue.SubstLaws, CartesianGlue.ContextLaws,
-    CartesianInterval.Semantics, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

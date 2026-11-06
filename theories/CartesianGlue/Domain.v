@@ -34,8 +34,6 @@
       (Evaluation.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Syntax, CartesianInterval.FacesCanon,
-    CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

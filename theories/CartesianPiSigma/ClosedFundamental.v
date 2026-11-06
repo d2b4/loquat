@@ -21,10 +21,6 @@
     variables of terms.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedIntro,
-    CartesianPiSigma.OpenInstances, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.KanTyping,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

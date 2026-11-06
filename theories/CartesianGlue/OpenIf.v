@@ -13,7 +13,6 @@
     own (ReflectionTypes.v's [nf_shape_le]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenSubst, Stdlib.
 
     License: MIT. *)
 

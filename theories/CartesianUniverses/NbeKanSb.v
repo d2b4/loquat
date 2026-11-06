@@ -11,9 +11,6 @@
     [eval_sup] ask that of an environment.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSbLevels, CartesianUniverses.NbeKanMove,
-    CartesianUniverses.Abstraction, CartesianUniverses.NbeComEl,
-    CartesianUniverses.SubstLaws, CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

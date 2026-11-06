@@ -16,11 +16,6 @@
     (NbeKanWtube.v) and weak glue (NbeKanWeak.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanContr,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSimClo, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

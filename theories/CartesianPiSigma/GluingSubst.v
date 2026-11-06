@@ -18,11 +18,6 @@
     substitutions are glued environments.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSim, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SubstInstances, CartesianPiSigma.Substitution,
-    CartesianPiSigma.Functionality, CartesianPiSigma.Renaming,
-    CartesianPiSigma.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -21,11 +21,6 @@
     equivalences, p. 443), read in the completeness model of NbeSemJudg.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeSemForm, CartesianCircle.NbeSemPath, CartesianCircle.NbeSemPi,
-    CartesianCircle.NbeSemVar, CartesianCircle.NbeSubst, CartesianCircle.ComGlueLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.SubstLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.Equivalences, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -10,8 +10,6 @@
     closure, where C3's shapes ignore weakening.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingEquivFun,
-    CartesianUniverses.GluingTeq, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

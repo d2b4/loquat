@@ -13,10 +13,6 @@
     Stability.v's [entails_subst] read through Decision.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerExt, CartesianCircle.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

@@ -12,18 +12,6 @@
     in theories/TypingProperties/SubstConsequences.v.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.SubstitutionBasics,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Irrelevance,
-    MLTTUniverses.LogicalRelation.Conversion,
-    MLTTUniverses.Validity.Validity, MLTTUniverses.Validity.Escape,
-    MLTTUniverses.Fundamental.Definitions,
-    MLTTUniverses.Fundamental.Fundamental, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,12 +10,6 @@
     do in Lambda.v, rather than the parts of their type.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Reduction, .Conversion,
-    MLTTUniverses.LogicalRelation.Introductions.Sigma, .SigmaPair,
-    MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, MLTTUniverses.Validity.Introductions.Pi, .Sigma.
 
     License: MIT. *)
 

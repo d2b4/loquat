@@ -20,9 +20,6 @@
     the paper's assumption.
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Reducibility,
-    NumFuzz.Relation, NumFuzz.RelatedTerms,
-    Fuzz.Grade, Fuzz.Metric, Stdlib.
 
     License: MIT. *)
 

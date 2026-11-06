@@ -7,8 +7,6 @@
     `STLC/Canonicity.v`.
 
     System: SystemT. Layer: semantic metatheory.
-    Dependencies: SystemT.Syntax, SystemT.Typing, SystemT.Safety,
-    SystemT.Determinism, SystemT.Normalization, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

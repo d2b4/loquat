@@ -9,8 +9,6 @@
     readings, which equal readings share.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.DomainLaws,
-    CartesianUniverses_SNe.Evaluation.
 
     License: MIT. *)
 

@@ -27,8 +27,6 @@
       and the fragment has none.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.Computability,
-    CartesianInterval.Decision, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

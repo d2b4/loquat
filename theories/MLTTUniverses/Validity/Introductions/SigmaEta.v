@@ -9,11 +9,6 @@
     is assumed.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Symmetry, .Transitivity, .Conversion,
-    MLTTUniverses.LogicalRelation.Introductions.SigmaEta,
-    MLTTUniverses.Validity.Validity.
 
     License: MIT. *)
 

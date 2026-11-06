@@ -10,9 +10,6 @@
     is moved; C2's files have no circle.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanS1Read,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

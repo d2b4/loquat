@@ -24,14 +24,6 @@
     docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFillS1, CartesianUniverses.NbeKanLineEq,
-    CartesianUniverses.NbeKanLine, CartesianUniverses.NbeHeadAt,
-    CartesianUniverses.NbeSemEquiv, CartesianUniverses.NbeSemJudg,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeCsemSubst,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSbS1,
-    CartesianUniverses.NbeRegular, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

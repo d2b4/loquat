@@ -17,13 +17,6 @@
     come from the relations by C4's [cper_crb] (NbeCperStat.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComEl, CartesianUniverses.NbeComStage,
-    CartesianUniverses.Fuel, CartesianUniverses.FuelOrder,
-    CartesianUniverses.NbeKanIcomPrem, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeElPrem,
-    CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

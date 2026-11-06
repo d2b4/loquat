@@ -11,17 +11,6 @@
     lines and stays whole, as one subject.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.ConvCtx,
-    MLTTSigmaId.TypingProperties.TypeInjectivity,
-    MLTTSigmaId.TypingProperties.NeutralConvPER,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.WhClassification.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

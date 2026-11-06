@@ -20,13 +20,6 @@
     [HFiber] and equivalences, p. 443), read in the gluing relation.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSubst, CartesianGlue.GluingPiSigma,
-    CartesianGlue.GluingPaths, CartesianGlue.GluingValid,
-    CartesianGlue.Equivalences, CartesianGlue.EquivTyping,
-    CartesianGlue.Injectivity, CartesianGlue.Presupposition,
-    CartesianGlue.SubstInstances, CartesianGlue.SubstLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.ContextLaws,
-    CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

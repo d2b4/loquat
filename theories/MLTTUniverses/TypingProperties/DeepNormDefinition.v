@@ -13,7 +13,6 @@
     universes, decodings, codes and lifts are written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

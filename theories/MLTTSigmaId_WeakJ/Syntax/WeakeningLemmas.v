@@ -16,17 +16,6 @@
     here, and wk_arr and wk_comp, which nothing used, are deleted.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.WellWeakeningLemmas,
-    LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.SigIdLaws, LibLogRel.Utils,
-    LibLogRel.Tactics, MLTTSigmaId_WeakJ.Notations,
-    MLTTSigmaId_WeakJ.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTTSigmaId_WeakJ.Syntax.Context,
-    MLTTSigmaId_WeakJ.Syntax.NormalForms,
-    MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical,
-    MLTTSigmaId_WeakJ.Syntax.NormalFormsRen,
-    MLTTSigmaId_WeakJ.Syntax.Weakening,
-    MLTTSigmaId_WeakJ.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

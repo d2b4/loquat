@@ -22,10 +22,6 @@
     no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIsEquivFun,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.NbeSemIdEquiv,
-    CartesianUniverses.NbeIsEquivEq, CartesianUniverses.NbeNeApp,
-    Stdlib.
 
     License: MIT. *)
 

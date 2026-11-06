@@ -17,9 +17,6 @@
       Consistency.v already uses.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.EvalStage, CartesianPaths.TypedReadings,
-    CartesianPaths.Fundamental, CartesianPaths.Induction,
-    CartesianInterval.Syntax, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

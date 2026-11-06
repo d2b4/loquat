@@ -20,11 +20,6 @@
     model of NbePer.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeEquivContr, CartesianCircle.NbeKanIcomB,
-    CartesianCircle.NbeKanIcomW, CartesianCircle.NbeKanExt,
-    CartesianCircle.NbeLineStage, CartesianCircle.ComGlueLaws,
-    CartesianCircle.Equivalences, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

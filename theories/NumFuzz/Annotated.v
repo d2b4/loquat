@@ -15,8 +15,6 @@
     NumFuzz.Typing.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, Fuzz.Grade,
-    LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

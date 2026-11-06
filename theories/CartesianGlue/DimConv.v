@@ -19,8 +19,6 @@
     only its left side, so the context is not substituted.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Induction,
-    CartesianInterval.Unifiers, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

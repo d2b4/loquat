@@ -21,12 +21,6 @@
     written here.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties,
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties,
-    MLTTTarget.GenericTyping,
-    MLTTTarget.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

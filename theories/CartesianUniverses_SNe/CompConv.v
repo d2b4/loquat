@@ -12,8 +12,6 @@
     CartesianPaths_SNe's [fundamental] (C1b-SNe, Normalization.v).
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.CompCodes,
-    CartesianUniverses_SNe.Completeness, Stdlib.
 
     License: MIT. *)
 

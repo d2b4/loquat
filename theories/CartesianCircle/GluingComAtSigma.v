@@ -19,12 +19,6 @@
     (Σ types and their Kan operation, p. 445).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtFill,
-    CartesianCircle.GluingComAtPath, CartesianCircle.GluingPiSigma,
-    CartesianCircle.GluingTypeParts, CartesianCircle.ComPiSigmaTyping,
-    CartesianCircle.FillTyping, CartesianCircle.Functionality,
-    CartesianCircle.Injectivity, CartesianCircle.Induction,
-    CartesianCircle.EvalStageExt, Stdlib.
 
     License: MIT. *)
 

@@ -10,18 +10,6 @@
     in the instances from the logical relation, are written here.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences,
-    MLTT.TypingProperties.Boundary, MLTT.TypingProperties.ConvCtx,
-    MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

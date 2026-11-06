@@ -7,12 +7,6 @@
     The cases for Σ types and identity types are removed.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericTyping,
-    MLTT.GenericTypingProperties, MLTT.GenericTypingBundle,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

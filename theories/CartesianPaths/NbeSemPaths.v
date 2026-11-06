@@ -12,8 +12,6 @@
     at a time.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeSemantic, CartesianPaths.NbeCom,
-    CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

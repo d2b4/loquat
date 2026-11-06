@@ -8,13 +8,6 @@
     reductions are removed, as J does not compute.
 
     System: MLTTSigmaId_WeakJ. Layer: specification.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId_WeakJ.Notations, MLTTSigmaId_WeakJ.AutoSubst.Extra,
-    LibLogRel.Syntax.BasicAst, MLTTSigmaId_WeakJ.Syntax.Context,
-    MLTTSigmaId_WeakJ.Syntax.NormalForms,
-    MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical,
-    MLTTSigmaId_WeakJ.Syntax.Weakening,
-    MLTTSigmaId_WeakJ.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

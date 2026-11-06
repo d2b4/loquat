@@ -10,9 +10,6 @@
     habilitation thesis, LMU München, §4.4 (p. 46).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerGlue,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

@@ -19,9 +19,6 @@
     both cases share (part (n3d8g7c4a2b1c2b2)).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftNat, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbeElCof,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 

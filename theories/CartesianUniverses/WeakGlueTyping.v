@@ -16,9 +16,6 @@
     taken at this row's judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.FiberTyping,
-    CartesianInterval.Stability, CartesianInterval.Entailment,
-    LibCubical.WeakGlueTyping, Stdlib.
 
     License: MIT. *)
 

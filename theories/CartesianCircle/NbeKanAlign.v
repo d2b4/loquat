@@ -15,14 +15,6 @@
     Glue types, p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanAlignTube, CartesianCircle.NbeKanIcom,
-    CartesianCircle.NbeKanIcomTube, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeLineStage, CartesianCircle.NbeLineInstance,
-    CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbeSemUnglue, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeKanSigmaLaws, CartesianCircle.ComGlue,
-    CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

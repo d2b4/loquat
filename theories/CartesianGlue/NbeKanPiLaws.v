@@ -18,9 +18,6 @@
     Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanSigmaLaws, CartesianGlue.NbeBeta,
-    CartesianGlue.Typing, CartesianGlue.SubstLaws,
-    CartesianGlue.EvalSimilar, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

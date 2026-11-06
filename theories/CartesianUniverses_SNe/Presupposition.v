@@ -11,7 +11,6 @@
     (C4) for the fragment.
 
     System: CartesianUniverses_SNe. Layer: metatheory.
-    Dependencies: CartesianUniverses_SNe.Stability, Stdlib.
 
     License: MIT. *)
 

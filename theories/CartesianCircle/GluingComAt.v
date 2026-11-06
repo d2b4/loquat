@@ -21,10 +21,6 @@
     glued types are Kan.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1Rules,
-    CartesianCircle.GluingComBool, CartesianCircle.KanTyping,
-    CartesianCircle.EvalStageExt, CartesianInterval.Decision,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

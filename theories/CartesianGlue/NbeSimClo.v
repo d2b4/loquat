@@ -17,10 +17,6 @@
     may differ from fuel to fuel (backlog, 2026-10-21).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeBoolLaws, CartesianGlue.EvalSimilar,
-    CartesianInterval.Decision, CartesianInterval.Stages,
-    LibRen.Renamings, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

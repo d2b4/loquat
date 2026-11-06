@@ -13,12 +13,6 @@
     judgments.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape, .Symmetry, .Transitivity,
-    .Reduction, .Neutral, .Conversion,
-    MLTTTarget.LogicalRelation.Introductions.Universe, .Pi, .Sigma,
-    Stdlib.
 
     License: MIT. *)
 

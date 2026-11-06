@@ -20,7 +20,6 @@
       normal type, as in C4.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Examples, Stdlib.
 
     License: MIT. *)
 

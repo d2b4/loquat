@@ -14,15 +14,6 @@
     unchanged but for its imports.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.ConvCompleteness,
-    MLTTTarget.Checker.DeepNormType,
-    MLTTTarget.Checker.DecisionBasics,
-    MLTTTarget.Checker.ConvDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

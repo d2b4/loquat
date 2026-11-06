@@ -11,7 +11,6 @@
     ReadingLaws.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Evaluation.
 
     License: MIT. *)
 

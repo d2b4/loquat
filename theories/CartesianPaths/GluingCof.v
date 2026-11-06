@@ -15,8 +15,6 @@
     NbeSemCof.v. The paper has no cofibrations.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingSemantic, CartesianPaths.Gluing,
-    CartesianPaths.NbeFundamental, CartesianPaths.KanSystems, Stdlib.
 
     License: MIT. *)
 

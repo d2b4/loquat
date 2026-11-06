@@ -21,13 +21,6 @@
     paper has no Kan operation.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingComPath,
-    CartesianGlue.ComPiSigmaTyping, CartesianGlue.Induction,
-    CartesianGlue.GluingPiSigma, CartesianGlue.GluingTypes,
-    CartesianGlue.Injectivity,
-    CartesianGlue.Functionality, CartesianGlue.DimStability,
-    CartesianGlue.CofStability, CartesianGlue.ContextLaws,
-    CartesianGlue.Presupposition, Stdlib.
 
     License: MIT. *)
 

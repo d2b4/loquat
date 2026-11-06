@@ -14,7 +14,6 @@
     than from computability predicates.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Soundness.
 
     License: MIT. *)
 

@@ -10,11 +10,6 @@
     of theories/Checkers/Termination.v.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeepNormDefinition,
-    MLTT.TypingProperties.DeepNormProperties,
-    MLTT.Algorithmic.DeepNormalisation.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -21,8 +21,6 @@
     cofibration ([faces_iff], [faces_agree]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlue, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

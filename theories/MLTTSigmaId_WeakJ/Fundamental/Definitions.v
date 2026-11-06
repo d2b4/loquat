@@ -7,9 +7,6 @@
     theories/Fundamental.v at commit 9ca549d, its section Definitions.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.Validity.Validity.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

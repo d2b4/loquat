@@ -9,7 +9,6 @@
     NbeNeIf.v and GluingIf.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Evaluation.
 
     License: MIT. *)
 

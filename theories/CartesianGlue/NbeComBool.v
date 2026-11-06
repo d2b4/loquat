@@ -13,9 +13,6 @@
     tube on the faces (NbeComStage.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeComRead, CartesianGlue.NbeCtx,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

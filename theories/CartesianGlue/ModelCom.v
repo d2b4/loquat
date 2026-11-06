@@ -21,8 +21,6 @@
     induction that ends in every line are left to a later part.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelKripke, CartesianGlue.ModelReducts,
-    CartesianGlue.ContextLaws, Stdlib.
 
     License: MIT. *)
 

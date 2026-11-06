@@ -21,14 +21,6 @@
     and not a normal system chosen by computability.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Gluing, CartesianPaths.GluingReflection,
-    CartesianPaths.KanTyping, CartesianPaths.VcomNatural,
-    CartesianPaths.Restriction, CartesianPaths.CtxConv,
-    CartesianPaths.DimConv, CartesianPaths.ComFaces,
-    CartesianInterval.Faces, CartesianInterval.NormalEquiv,
-    CartesianInterval.Semantics, CartesianInterval.Stability,
-    CartesianInterval.Decision, CartesianInterval.Unify,
-    CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 

@@ -10,17 +10,6 @@
     its section NeuConvProperties up to conv_neu_neu_inj.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Stability,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.ConvCtx,
-    MLTTSigmaId.TypingProperties.TypeInjectivity, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

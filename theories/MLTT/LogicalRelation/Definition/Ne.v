@@ -9,9 +9,6 @@
     record neRedTy is named here for this system's universe.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
-    LibLogRel.LogRelNe, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

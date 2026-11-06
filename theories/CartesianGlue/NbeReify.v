@@ -12,8 +12,6 @@
     by induction on the type.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlueBool, CartesianGlue.NbeGluePath,
-    CartesianGlue.NbeGlueGlueRefl.
 
     License: MIT. *)
 

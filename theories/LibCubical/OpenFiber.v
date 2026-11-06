@@ -25,7 +25,6 @@
     §3 (Cases Si-C and Pa-C, pp. 7–8).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

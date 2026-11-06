@@ -15,7 +15,6 @@
     whether a computation is ever defined is not decidable.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeNePair, Stdlib.
 
     License: MIT. *)
 

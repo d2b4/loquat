@@ -10,7 +10,6 @@
     readings (C1b's ReadingLaws.v).
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.EvalLaws.
 
     License: MIT. *)
 

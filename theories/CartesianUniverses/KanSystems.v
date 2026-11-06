@@ -17,9 +17,6 @@
     judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Inversion,
-    CartesianUniverses.CofStability,
-    LibCubical.KanSystems, Stdlib.
 
     License: MIT. *)
 

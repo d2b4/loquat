@@ -16,12 +16,6 @@
     similar computations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePer,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.NbeRegular,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws,
-    CartesianInterval.Decision, CartesianInterval.Stages,
-    LibRen.Renamings, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

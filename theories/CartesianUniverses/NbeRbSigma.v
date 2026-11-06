@@ -17,9 +17,6 @@
       as NbeRbPi.v's [crbty_pi_of] does.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNePair, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

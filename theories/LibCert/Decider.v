@@ -12,7 +12,6 @@
     procedure by [reflect] in the Stdlib's [Bool].
 
     System: LibCert. Layer: algorithms.
-    Dependencies: none.
 
     License: MIT. *)
 

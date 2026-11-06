@@ -8,7 +8,6 @@
     115(1), 1994).
 
     System: STLC. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.
 
     License: MIT. *)
 

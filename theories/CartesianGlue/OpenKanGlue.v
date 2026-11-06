@@ -17,9 +17,6 @@
     judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenWeakGlue, CartesianGlue.Induction,
-    CartesianInterval.Stability, CartesianInterval.KanGlueSubst,
-    LibCubical.OpenKanGlue, Stdlib.
 
     License: MIT. *)
 

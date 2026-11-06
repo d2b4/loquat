@@ -18,8 +18,6 @@
     binder typed by conversion, as CtxConv.v does.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.DimConv, CartesianPiSigma.KanTyping,
-    CartesianInterval.Unify, CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

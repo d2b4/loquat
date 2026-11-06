@@ -9,7 +9,6 @@
     insertion relation is that of `Linear/Contexts.v`.
 
     System: AARA. Layer: syntactic metatheory.
-    Dependencies: AARA.Syntax, AARA.Typing, Stdlib.
 
     License: MIT. *)
 

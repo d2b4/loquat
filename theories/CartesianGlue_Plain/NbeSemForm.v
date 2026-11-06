@@ -15,9 +15,6 @@
     disjunction, and none satisfies [0 = 1] (C1a's InstanceLaws.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSemJudg, CartesianGlue.SubstLaws,
-    CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List.

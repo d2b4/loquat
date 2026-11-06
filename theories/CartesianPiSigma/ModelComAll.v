@@ -10,8 +10,6 @@
     from ModelCom.v, with no statement changed.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelComPi, CartesianPiSigma.ModelComSigma,
-    CartesianPiSigma.ModelComPath, Stdlib.
 
     License: MIT. *)
 

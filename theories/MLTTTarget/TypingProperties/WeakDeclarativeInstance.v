@@ -8,12 +8,6 @@
     of unit, booleans and sums, are written here.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.GenericTypingProperties, MLTTTarget.GenericTypingBundle,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

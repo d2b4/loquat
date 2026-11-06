@@ -17,14 +17,6 @@
     faces by CartesianInterval's [faces_agree].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComElNe, CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeKanIcomPrem, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeElPrem,
-    CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

@@ -18,9 +18,6 @@
     Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), for [ind_S1].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSubst, CartesianCircle.NbeReifyTy, CartesianCircle.Fuel,
-    CartesianCircle.EvalSimilar, CartesianCircle.EvalStageExt,
-    CartesianCircle.StageLaws, CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 

@@ -18,10 +18,6 @@
     the renamed clause at the identity.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.EvalStage,
-    CartesianPiSigma.ReadingLaws, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.DimStability, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.Functionality, CartesianPiSigma.Presupposition, Stdlib.
 
     License: MIT. *)
 

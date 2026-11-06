@@ -18,10 +18,6 @@
     typing of the equivalence, are premises here.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianGlue.NbeSemUnglue,
-    CartesianGlue.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

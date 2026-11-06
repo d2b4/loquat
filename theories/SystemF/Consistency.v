@@ -11,9 +11,6 @@
     Proofs and Types, 1989, chapter 14.
 
     System: SystemF. Layer: semantic metatheory.
-    Dependencies: SystemF.Syntax, SystemF.Typing, SystemF.Substitution,
-    SystemF.LogicalRelation, SystemF.Normalization, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

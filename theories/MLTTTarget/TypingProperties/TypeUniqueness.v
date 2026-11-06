@@ -14,14 +14,6 @@
     with the case of the code of sums.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.TypingProperties.Substitution,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.TypeConstructors,
-    MLTTTarget.TypingProperties.ConvCtx.
 
     License: MIT; written here. *)
 

@@ -16,8 +16,6 @@
     monotonicity is by induction on the type.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Domain, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

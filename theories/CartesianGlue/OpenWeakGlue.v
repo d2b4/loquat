@@ -15,10 +15,6 @@
     taken at C1a's and this row's syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenFiber, CartesianGlue.ComGlueTyping,
-    CartesianGlue.ComGlueLaws, CartesianInterval.Stability,
-    CartesianInterval.Decision, LibCubical.OpenWeakGlue,
-    LibCubical.OpenIcomGlue, Stdlib.
 
     License: MIT. *)
 

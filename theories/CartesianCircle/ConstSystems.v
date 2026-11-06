@@ -6,7 +6,6 @@
     whose side conditions these are, over C3's terms.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Injectivity, Stdlib.
 
     License: MIT. *)
 

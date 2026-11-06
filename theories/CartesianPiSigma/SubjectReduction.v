@@ -13,7 +13,6 @@
     the rule for its right branch asks that the left one fails.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Reduction, Stdlib.
 
     License: MIT. *)
 

@@ -11,15 +11,6 @@
     Source: Written here, for the axioms of MLTTUnivalence.Axioms.
 
     System: MLTTUnivalence. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.SubjectReduction,
-    MLTTUniverses.TypingProperties.Normalisation,
-    MLTTUnivalence.Axioms, MLTTUnivalence.AxiomsTyping,
-    MLTTUnivalence.Weakening, MLTTUnivalence.Examples.
 
     License: MIT. *)
 

@@ -18,11 +18,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemIdFiber,
-    CartesianUniverses.NbeSemSplit, CartesianUniverses.NbeSemPathLam,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemSigma,
-    CartesianUniverses.NbeSemForm, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

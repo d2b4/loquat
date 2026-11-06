@@ -13,10 +13,6 @@
     the proof is one induction on it, as Fuel.v's.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.RenLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.Equivalences,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

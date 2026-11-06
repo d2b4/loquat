@@ -10,9 +10,6 @@
     as destructors, are written here.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context,
-    MLTTTarget.Syntax.NormalForms, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

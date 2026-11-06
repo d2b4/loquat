@@ -18,8 +18,6 @@
     typing, are LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.CofStability, CartesianCircle.Injectivity,
-    LibCubical.GlueTyping, Stdlib.
 
     License: MIT. *)
 

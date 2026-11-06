@@ -14,7 +14,6 @@
     that stage on for [true] and [false].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlue, Stdlib.
 
     License: MIT. *)
 

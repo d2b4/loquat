@@ -9,7 +9,6 @@
     stand for any type.
 
     System: SystemF. Layer: specification.
-    Dependencies: SystemF.Syntax, Stdlib.
 
     License: MIT. *)
 

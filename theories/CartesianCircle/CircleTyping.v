@@ -15,9 +15,6 @@
     and the composition at [r'] ([Induction.v]'s [fill_dsubst1]).
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.FillTyping,
-    CartesianCircle.TypingInversion, CartesianCircle.Functionality,
-    CartesianCircle.Injectivity, Stdlib.
 
     License: MIT. *)
 

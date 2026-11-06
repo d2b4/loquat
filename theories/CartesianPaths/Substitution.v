@@ -11,7 +11,6 @@
     version, §2.6, p. 441.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Renaming, Stdlib.
 
     License: MIT. *)
 

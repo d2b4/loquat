@@ -22,7 +22,6 @@
     relates computations only up to this order.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeCofinalGlue, CartesianCircle.NbeS1Order.
 
     License: MIT. *)
 

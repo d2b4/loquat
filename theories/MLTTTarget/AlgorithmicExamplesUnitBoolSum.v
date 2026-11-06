@@ -8,8 +8,6 @@
     MLTTTarget.AlgorithmicExamples, D3's examples of its universes.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.AlgorithmicJudgments, MLTTTarget.AlgorithmicInstances.
 
     License: MIT. *)
 

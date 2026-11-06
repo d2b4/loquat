@@ -33,9 +33,6 @@
     Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeValidDeep, CartesianUniverses.NbeKanLineEq,
-    CartesianUniverses.DimStability, CartesianUniverses.NbeKanUGlueOff,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

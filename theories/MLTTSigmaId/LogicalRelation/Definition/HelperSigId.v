@@ -15,10 +15,6 @@
     MLTTSigmaId.LogicalRelation.Definition.Helper.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.LogicalRelation.Definition.Prelude, .Ne, .Universe,
-    .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def, .Helper,
-    LibLogRel.LogRelHelperId, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -13,8 +13,6 @@
     asimpl, which is defined for each system's terms.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

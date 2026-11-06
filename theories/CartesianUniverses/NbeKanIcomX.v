@@ -19,15 +19,6 @@
     ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomW,
-    CartesianUniverses.NbeKanWglue, CartesianUniverses.NbeSemUnglue,
-    CartesianUniverses.NbeKanSigmaLaws, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeLineInstance, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.ComGlue, CartesianUniverses.NbePlam,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

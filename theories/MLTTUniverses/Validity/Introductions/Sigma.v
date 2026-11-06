@@ -10,12 +10,6 @@
     validΣcod are not needed.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Introductions.Universe, .Sigma,
-    .Codes, MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, MLTTUniverses.Validity.Introductions.Pi.
 
     License: MIT. *)
 

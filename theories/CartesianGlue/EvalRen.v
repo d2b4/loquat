@@ -14,10 +14,6 @@
     the proof is one induction on it, as Fuel.v's.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.RenLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.Equivalences,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

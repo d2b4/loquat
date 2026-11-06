@@ -9,9 +9,6 @@
     la Coq, CPP 2024), as adapted in MLTTUniverses.AlgorithmicJudgments.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances.
 
     License: MIT. *)
 

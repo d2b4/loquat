@@ -23,15 +23,6 @@
     Glue types.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic,
-    CartesianCircle.GluingRenaming, CartesianCircle.GluingTypeParts,
-    CartesianCircle.EvalStageExt, CartesianCircle.ComGlueLaws,
-    CartesianCircle.GlueTyping, CartesianCircle.Equivalences,
-    CartesianCircle.Presupposition, CartesianCircle.GluingCof,
-    CartesianCircle.EquivTyping, CartesianCircle.IdentityFibers,
-    CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

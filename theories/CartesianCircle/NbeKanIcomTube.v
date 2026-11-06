@@ -14,9 +14,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomB, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeGlueEval, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

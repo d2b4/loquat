@@ -10,8 +10,6 @@
     statement changed.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelCom, CartesianPiSigma.Induction,
-    Stdlib.
 
     License: MIT. *)
 

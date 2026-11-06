@@ -26,11 +26,6 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLineConst, CartesianUniverses.NbeKanIcomKan,
-    CartesianUniverses.NbeKanLineGlue, CartesianUniverses.NbeReach, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeLineStage, CartesianUniverses.ContextLaws, CartesianUniverses.NbeKanValidDsubst,
-    CartesianInterval.Decision, CartesianInterval.Entailment, CartesianInterval.InstanceLaws,
-    CartesianInterval.Instances, CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

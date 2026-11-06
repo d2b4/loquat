@@ -14,8 +14,6 @@
     laws of the Glue forms are in [ComGlueLaws.v].
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Typing, CartesianGlue.SubstLaws,
-    CartesianGlue.ContextLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

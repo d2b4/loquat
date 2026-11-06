@@ -10,9 +10,6 @@
     [face_unifier_shift], is CartesianInterval's (Unifiers.v).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Restriction, CartesianPaths.CofStability,
-    CartesianPaths.Evaluation, CartesianInterval.NormalEquiv,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

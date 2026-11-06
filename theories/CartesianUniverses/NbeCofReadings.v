@@ -19,8 +19,6 @@
     have, have laws of their own.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeExtReadings, CartesianUniverses.Fuel,
-    CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

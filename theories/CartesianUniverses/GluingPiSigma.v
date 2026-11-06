@@ -6,8 +6,6 @@
     Departures: levels stand where C3 has shapes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingBindAt, CartesianUniverses.Inversion,
-    Stdlib.
 
     License: MIT. *)
 

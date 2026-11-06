@@ -20,13 +20,6 @@
     readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Gluing, CartesianUniverses.GluingAgree,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.GluingReifyS1,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbeRbEl, CartesianUniverses.NbeReflectBool,
-    CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeUnglueCross,
-    CartesianUniverses.NfOfInv, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

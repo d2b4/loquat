@@ -19,14 +19,6 @@
     LibLogRel.Syntax.ElimSuccLaws's class at elimSuccHypTy.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.BaseFormerLaws,
-    LibLogRel.Syntax.ElimSuccLaws, LibLogRel.Syntax.ElimLaws,
-    LibLogRel.Syntax.SubstLemmas,
-    MLTTSigmaId.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst,
-    LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

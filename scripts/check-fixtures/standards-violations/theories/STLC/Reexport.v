@@ -3,7 +3,6 @@
     Source: Written here.
 
     System: STLC. Layer: specification.
-    Dependencies: LibSteps.Steps.
 
     License: MIT. *)
 

@@ -9,8 +9,6 @@
     115(1), 1994), as `STLC/Safety.v` does.
 
     System: STLC_Scoped. Layer: syntactic metatheory.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing,
-    STLC_Scoped.Substitution.
 
     License: MIT. *)
 

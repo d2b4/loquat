@@ -18,9 +18,6 @@
     as the owner decided on 2026-10-21.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Bounds,
-    NumFuzz.ScaledBounds, NumFuzz.Annotated, NumFuzz.BoundedTypes,
-    NumFuzz.BoundVectors, Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

@@ -14,8 +14,6 @@
     (docs/experiments/consistency-from-dec.md).
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.NbeCompleteness, CartesianCircle.Typing,
-    Stdlib.
 
     License: MIT. *)
 

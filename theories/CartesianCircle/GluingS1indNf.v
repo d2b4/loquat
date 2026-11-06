@@ -19,10 +19,6 @@
     dimension as here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingIf, CartesianCircle.EvalStageExt,
-    CartesianCircle.Functionality,
-    CartesianCircle.S1indReadings,
-    CartesianCircle.NfOfInv, Stdlib.
 
     License: MIT. *)
 

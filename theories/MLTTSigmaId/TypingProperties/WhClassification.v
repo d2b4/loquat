@@ -12,14 +12,6 @@
     and isType_ty, which nothing used, are left out.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.ConvCtx,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.TypeInjectivity.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

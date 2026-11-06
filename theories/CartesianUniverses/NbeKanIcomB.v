@@ -19,9 +19,6 @@
     published version, §2.11 ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeLineInstance, CartesianUniverses.NbeGlueEval,
-    Stdlib.
 
     License: MIT. *)
 

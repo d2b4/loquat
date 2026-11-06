@@ -11,14 +11,6 @@
     C4-SNe (CartesianUniverses_SNe) no lifts.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingUniv,
-    CartesianUniverses.GluingAgreeFamily, CartesianUniverses.GluingConv,
-    CartesianUniverses.GluingLevels, CartesianUniverses.GluingTeq,
-    CartesianUniverses.NbeLiftReadings, CartesianUniverses.NbePerLift,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.NbeDecode,
-    CartesianUniverses.NbeGlueCodes,
-    CartesianUniverses.NbeSemClift, CartesianUniverses.NbeUrbCodes,
-    CartesianUniverses.NfOfLift, Stdlib.
 
     License: MIT. *)
 

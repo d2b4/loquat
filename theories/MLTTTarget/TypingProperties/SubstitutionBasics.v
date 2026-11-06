@@ -13,11 +13,6 @@
     unchanged but for its imports, which give D5's terms and judgments.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

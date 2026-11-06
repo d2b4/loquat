@@ -12,9 +12,6 @@
     reads [unglue] through its own closure.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingMove, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeCtx, CartesianUniverses.NbeReflect,
-    CartesianUniverses.NbeRegular, Stdlib.
 
     License: MIT. *)
 

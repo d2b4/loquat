@@ -10,8 +10,6 @@
     published version, §2.6, p. 441.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.CofStability, CartesianPaths.DimStability,
-    Stdlib.
 
     License: MIT. *)
 

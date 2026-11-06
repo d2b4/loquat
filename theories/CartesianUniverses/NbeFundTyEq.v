@@ -13,11 +13,6 @@
     hypotheses are those of C4's levels.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundMotive, CartesianUniverses.NbeKanLineCong,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.NbeSemGlueTy,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.ContextLaws,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

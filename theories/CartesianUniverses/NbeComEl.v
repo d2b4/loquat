@@ -20,10 +20,6 @@
     ReadingOrder.v's readings above and below a code or a normal form.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeSplit, CartesianUniverses.Fuel,
-    CartesianUniverses.ReadingOrder, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

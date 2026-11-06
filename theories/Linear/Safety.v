@@ -10,8 +10,6 @@
     Computation 115(1), 1994).
 
     System: Linear. Layer: syntactic metatheory.
-    Dependencies: Linear.Syntax, Linear.Sigma, Linear.Typing,
-    Linear.Contexts, Linear.Substitution, Stdlib.
 
     License: MIT. *)
 

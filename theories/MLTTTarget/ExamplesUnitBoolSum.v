@@ -7,8 +7,6 @@
     Source: Written here, following the rules of MLTTTarget.DeclarativeTyping.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

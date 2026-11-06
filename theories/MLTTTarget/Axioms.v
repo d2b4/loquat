@@ -15,8 +15,6 @@
     LibLogRel.Syntax.PiLaws, given with D5's terms.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, LibLogRel.TermFormers,
-    LibLogRel.Syntax.FormerLaws, LibLogRel.UnivalenceAxioms, Stdlib.
 
     License: MIT. *)
 

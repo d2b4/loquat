@@ -6,8 +6,6 @@
     Source: Written here.
 
     System: MLTTSigmaId_WeakJ_to_MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.Weakening,
-    MLTTSigmaId_WeakJ.Syntax.WeakeningLemmas, MLTTSigmaId.Syntax.All.
 
     License: MIT. *)
 

@@ -21,7 +21,6 @@
     equations given as arguments.
 
     System: LibCubical. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

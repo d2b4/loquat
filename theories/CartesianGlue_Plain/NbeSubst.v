@@ -22,9 +22,6 @@
     substitution, without evaluation of substituted terms.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSim, CartesianGlue_Plain.NbeCtx,
-    CartesianGlue_Plain.NbePerRen, CartesianGlue_Plain.NbeReify,
-    CartesianGlue.SubstLaws, CartesianGlue.ContextLaws, Stdlib.
 
     License: MIT. *)
 

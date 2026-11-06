@@ -17,9 +17,6 @@
     judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.DimConv,
-    CartesianCircle.Substitution, CartesianCircle.CofStability,
-    CartesianInterval.Unify, LibCubical.UnifierInst, Stdlib.
 
     License: MIT. *)
 

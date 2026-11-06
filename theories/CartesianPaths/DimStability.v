@@ -11,7 +11,6 @@
     Science 31, 2021, published version, §2.3, p. 436.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Induction, Stdlib.
 
     License: MIT. *)
 

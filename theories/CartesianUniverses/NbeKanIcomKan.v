@@ -23,12 +23,6 @@
     equivalences, p. 443).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomContr,
-    CartesianUniverses.NbeKanAlign, CartesianUniverses.NbeKanFiber,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeKanExt,
-    CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.ComGlueLaws, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws.
 
     License: MIT. *)
 

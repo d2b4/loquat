@@ -8,8 +8,6 @@
     proofs are C3's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerS1, CartesianInterval.Semantics,
-    Stdlib.
 
     License: MIT. *)
 

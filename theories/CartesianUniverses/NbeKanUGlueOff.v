@@ -19,15 +19,6 @@
     the move to the abstraction; C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanGlueAny,
-    CartesianUniverses.NbeKanSame, CartesianUniverses.NbeKanRel,
-    CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeGlueReadings,
-    CartesianUniverses.NbeKanUEquiv, CartesianUniverses.NbeKanUReduce,
-    CartesianUniverses.NbeKanUCong, CartesianUniverses.NbeKanCoeEquivPair,
-    CartesianUniverses.NbeKanCof, CartesianUniverses.NbeComEl,
-    CartesianUniverses.NbeKanU, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeKanLeftSubst, CartesianUniverses.ComU,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

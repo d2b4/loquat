@@ -12,11 +12,6 @@
     LibLogRel.LogRelWhRedTmHelper, which Helper.v re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude,
-    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Ne, LibLogRel.LogRelId,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,7 +12,6 @@
     universes.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Renaming, Stdlib.
 
     License: MIT. *)
 

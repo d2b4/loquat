@@ -3,7 +3,6 @@
     Source: Written here.
 
     System: Audit. Layer: specification.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

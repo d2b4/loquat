@@ -11,8 +11,6 @@
     docs/process/decisions.md on a Glue type's equivalence under reification.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbeCperStat, CartesianUniverses.NfOfRen,
-    CartesianUniverses.EvalRen, CartesianUniverses.NbeRenLaws, Stdlib.
 
     License: MIT. *)
 

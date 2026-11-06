@@ -24,13 +24,6 @@
     here.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment,
-    CartesianUniverses.NbeGlueEval, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.NbeBeta, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeNeUnglue, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

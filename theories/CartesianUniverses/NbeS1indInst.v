@@ -17,11 +17,6 @@
     (part (n3d8d4b4c) of C4's Norm, docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeS1indRule,
-    CartesianUniverses.NbeS1indSub, CartesianUniverses.NbeKanS1Read,
-    CartesianUniverses.NbeKanLineCong, CartesianUniverses.NbeSemEquiv,
-    CartesianUniverses.NbeSbS1, CartesianInterval.Instances,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

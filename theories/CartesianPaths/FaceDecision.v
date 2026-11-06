@@ -14,11 +14,6 @@
     and unifiers Restriction.v and NormalTrees.v build.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Decision, CartesianPaths.NormalTrees,
-    CartesianPaths.Fundamental, CartesianPaths.Examples,
-    CartesianInterval.Unify,
-    CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

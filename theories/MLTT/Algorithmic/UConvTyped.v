@@ -10,21 +10,6 @@
     closed corollaries are written here.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.UntypedConversion, MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.WhClassification,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.Boundary,
-    MLTT.TypingProperties.SubjectReduction,
-    MLTT.TypingProperties.NeutralConvPER,
-    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvInvariants,
-    MLTT.Algorithmic.ConvInvariantsElim,
-    MLTT.Algorithmic.ConvInvariantsTerm, MLTT.Algorithmic.ConvSoundness,
-    MLTT.Algorithmic.ConvProperties, MLTT.Algorithmic.UConvInvariants,
-    MLTT.Algorithmic.UConvInvariantsRed.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

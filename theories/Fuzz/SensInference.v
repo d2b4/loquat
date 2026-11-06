@@ -12,8 +12,6 @@
     more sensitive, so the inferred vector is the least one.
 
     System: Fuzz. Layer: algorithms.
-    Dependencies: LibGrades.Grades, Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
-    Fuzz.Sensitivity, Fuzz.Metric, Stdlib.
 
     License: MIT. *)
 

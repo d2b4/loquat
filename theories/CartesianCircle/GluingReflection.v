@@ -29,12 +29,6 @@
     equality; the clauses at Glue types, which C1c lacks.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingReflectionLaws,
-    CartesianCircle.GluingReifyS1, CartesianCircle.NfOfRen,
-    CartesianCircle.SysFaces, CartesianCircle.EvalStage,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.FaceSystems,
-    Stdlib.
 
     License: MIT. *)
 

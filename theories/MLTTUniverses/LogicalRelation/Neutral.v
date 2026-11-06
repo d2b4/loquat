@@ -11,10 +11,6 @@
     (NeutralCases.v).
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.NeutralCases,
-    MLTTUniverses.LogicalRelation.NeutralParam.
 
     License: MIT. *)
 

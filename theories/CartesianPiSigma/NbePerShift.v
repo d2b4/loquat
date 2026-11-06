@@ -13,7 +13,6 @@
     extensionality of NbePerExt.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePerExt, CartesianPiSigma.EvalStage.
 
     License: MIT. *)
 

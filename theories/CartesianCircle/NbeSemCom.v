@@ -25,14 +25,6 @@
     2021, published version, §2.7 (pp. 442, 444).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLineAll, CartesianCircle.NbeSemComPrem,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeSemMotive,
-    CartesianCircle.ContextLaws, CartesianCircle.SubstLaws,
-    CartesianCircle.EvalSimilar, CartesianCircle.NbeKanValidDsubst,
-    CartesianCircle.NbeKanLineEq, CartesianCircle.NbeSemEquiv,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

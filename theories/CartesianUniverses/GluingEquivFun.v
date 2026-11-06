@@ -12,10 +12,6 @@
     is along equal readings; here the model relates the computations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreeFamily,
-    CartesianUniverses.GluingPartsElim, CartesianUniverses.NbeFiberEq,
-    CartesianUniverses.NbeGlueCodes, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeUnglueCross, Stdlib.
 
     License: MIT. *)
 

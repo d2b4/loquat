@@ -10,12 +10,6 @@
     Source: Written here, after NbeStat.v; no external source.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Equivalences, CartesianUniverses.NbeStat, CartesianUniverses.NbeGluePath,
-    CartesianUniverses.NbeNePath, CartesianUniverses.NbeReflectGlue,
-    CartesianUniverses.NbeGlueGlue, CartesianUniverses.NbeReflectNe,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerCof,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

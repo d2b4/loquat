@@ -8,8 +8,6 @@
     changes no boolean into another term.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.VcomLaws, CartesianPaths.SyntaxLaws,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

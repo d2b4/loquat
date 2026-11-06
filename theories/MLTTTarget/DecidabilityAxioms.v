@@ -14,17 +14,6 @@
     procedure as an argument (decisions.md, 2026-11-04).
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.TypingProperties.TypeConstructors,
-    MLTTTarget.Checker.DecisionBasics,
-    MLTTTarget.Checker.CheckDecision,
-    MLTTTarget.Checker.ConvDecisionClosed,
-    MLTTTarget.Checker.Decidability,
-    MLTTTarget.Axioms, MLTTTarget.AxiomsTyping,
-    MLTTTarget.ExamplesAxioms.
 
     License: MIT. *)
 

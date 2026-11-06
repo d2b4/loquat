@@ -12,7 +12,6 @@
     renaming of readings it uses, [rren], is in RenameReadings.v.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.RenameReadings, Stdlib.
 
     License: MIT. *)
 

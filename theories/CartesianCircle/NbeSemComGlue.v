@@ -21,13 +21,6 @@
     in the completeness model (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemCom, CartesianCircle.NbeKanGlue,
-    CartesianCircle.NbeKanLineGlueAll, CartesianCircle.NbeKanLineGlueOff,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSemEquiv,
-    CartesianCircle.ContextLaws, CartesianCircle.ComGlueLaws,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     [TE_split].
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.DimConv, CartesianPaths.CofStability,
-    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
-    CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

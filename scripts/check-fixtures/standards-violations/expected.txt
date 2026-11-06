@@ -5,33 +5,27 @@ standards: theories/STLC/Axioms.v declares an axiom or parameter
 standards: theories/STLC/BadLicense.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/Defined.v has a Defined. with no comment after it on its line
 standards: theories/STLC/DefinedTwice.v has a Defined. with no comment after it on its line
-standards: theories/STLC/Deps.v imports from Equations, which its header's Dependencies: does not name
-standards: theories/STLC/Deps.v imports STLC.Imports, which its header's Dependencies: does not name
 standards: theories/STLC/Empty.v does not start with a (** ... *) docstring
 standards: theories/STLC/Empty.v header has no 'Source:' field
 standards: theories/STLC/Empty.v header has no 'System:' field
-standards: theories/STLC/Empty.v header has no 'Dependencies:' field
 standards: theories/STLC/Empty.v header has no 'License:' line naming one of: MIT|Apache-2\.0
-standards: warning: theories/STLC/Long.v has 261 lines (guideline 250; split by subject, never compress)
+standards: warning: theories/STLC/Long.v has 260 lines (guideline 250; split by subject, never compress)
 standards: theories/STLC/Long.v uses Admitted without a 'TODO: stuck' marker
 standards: theories/STLC/NoDoc.v does not start with a (** ... *) docstring
 standards: theories/STLC/NoDoc.v header has no 'Source:' field
 standards: theories/STLC/NoDoc.v header has no 'System:' field
-standards: theories/STLC/NoDoc.v header has no 'Dependencies:' field
 standards: theories/STLC/NoDoc.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/NoFields.v header has no 'Source:' field
 standards: theories/STLC/NoFields.v header has no 'System:' field
-standards: theories/STLC/NoFields.v header has no 'Dependencies:' field
 standards: theories/STLC/NoFields.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/Tab.v contains a tab
 standards: theories/STLC/Trailing.v has trailing whitespace
 standards: theories/STLC/Unclosed.v header has no 'Source:' field
 standards: theories/STLC/Unclosed.v header has no 'System:' field
-standards: theories/STLC/Unclosed.v header has no 'Dependencies:' field
 standards: theories/STLC/Unclosed.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/Imports.v (system STLC) imports from Loquat.SystemF
 standards: theories/STLC/Imports.v (system STLC) imports from Loquat.Fuzz
-standards: theories/STLC/Imports.v (system STLC) imports from Loquat.theories/STLC/Imports.v:14:(* From Loquat.*)
+standards: theories/STLC/Imports.v (system STLC) imports from Loquat.theories/STLC/Imports.v:13:(* From Loquat.*)
 standards: theories/STLC/notes.txt (system STLC) imports from Loquat.Cost
 standards: theories/STLC/Sub/Deep.v (system STLC) imports from Loquat.Session
 standards: theories/Unlisted has no row in SYSTEM_IMPORTS

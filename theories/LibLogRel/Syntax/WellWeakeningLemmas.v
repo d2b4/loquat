@@ -15,10 +15,6 @@
     simplification use the laws instead.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.ContextAccess, LibLogRel.Syntax.WellWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

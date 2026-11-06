@@ -20,11 +20,6 @@
     follows.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKan, CartesianUniverses.NbeCofS1,
-    CartesianUniverses.NbeS1Agree, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeBeta,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

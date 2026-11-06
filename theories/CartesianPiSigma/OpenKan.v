@@ -19,8 +19,6 @@
     entailment rather than by equality of dimension terms.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.NormalSystems,
-    CartesianPiSigma.ComPathTyping, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

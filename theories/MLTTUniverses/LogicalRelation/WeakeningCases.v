@@ -11,8 +11,6 @@
     relations in place of reducibility packs.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def, Stdlib.
 
     License: MIT. *)
 

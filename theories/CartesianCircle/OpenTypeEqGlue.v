@@ -15,8 +15,6 @@
     computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenTypeEq, CartesianInterval.InstanceLaws,
-    LibCubical.OpenTypeEqPath, LibCubical.OpenTypeEqGlue, Stdlib.
 
     License: MIT. *)
 

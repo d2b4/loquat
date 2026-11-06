@@ -17,16 +17,6 @@
     published version.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFundTyEq, CartesianCircle.NbeFundGlue,
-    CartesianCircle.NbeFundS1,
-    CartesianCircle.NbeSemVar, CartesianCircle.NbeSemIf, CartesianCircle.NbeSemPi,
-    CartesianCircle.NbeSemSigma, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSemPathLam, CartesianCircle.NbeSemSplit,
-    CartesianCircle.NbeSemCom, CartesianCircle.NbeSemComTypes,
-    CartesianCircle.NbeSemComBool, CartesianCircle.NbeSemForm, CartesianCircle.NbeKanLineCong,
-    CartesianCircle.Induction, CartesianCircle.ContextLaws,
-    CartesianCircle.DimStability, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

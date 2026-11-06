@@ -25,12 +25,6 @@ Source: Written here, following C2's NbeValidSubst.v (CartesianGlue),
     Coq, CPP 2024), read in the completeness model of NbeSemJudg.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemForm,
-    CartesianCircle.NbeSemMotive, CartesianCircle.ComGlueLaws,
-    CartesianCircle.ContextLaws,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

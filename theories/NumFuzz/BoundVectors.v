@@ -9,8 +9,6 @@
     decision of 2026-10-21, as NumFuzz.Bounds.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Typing, NumFuzz.Bounds, NumFuzz.ScaledBounds,
-    Fuzz.Grade, LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

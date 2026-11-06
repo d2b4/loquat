@@ -9,7 +9,6 @@
     `Graded/UsageSubst.v`, for NumFuzz's substitution lemma.
 
     System: LibGrades. Layer: syntactic metatheory.
-    Dependencies: LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

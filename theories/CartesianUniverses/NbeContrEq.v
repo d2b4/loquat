@@ -22,10 +22,6 @@
     published version, §2.7 ([Contractible], p. 442).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReach,
-    CartesianUniverses.NbeFiberEq, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.Equivalences.
 
     License: MIT. *)
 

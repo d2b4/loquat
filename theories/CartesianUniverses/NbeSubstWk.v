@@ -17,10 +17,6 @@
     and stages are not restated.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSubst, CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeSimDir,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

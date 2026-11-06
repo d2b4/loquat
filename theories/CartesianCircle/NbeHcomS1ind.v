@@ -18,8 +18,6 @@
     the tube and base it composes, as C3's NbeS1Order.v orders them.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNeS1ind, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeS1Order, CartesianCircle.Induction, Stdlib.
 
     License: MIT. *)
 

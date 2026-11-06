@@ -17,8 +17,6 @@
     - C3's [crb_unique] is NbeAgree.v's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect, CartesianUniverses.NbePerExt,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

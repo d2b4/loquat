@@ -8,16 +8,6 @@
     restated here and proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
-    MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Universe,
-    MLTTSigmaId_WeakJ.Validity.Validity,
-    MLTTSigmaId_WeakJ.Validity.Induction,
-    MLTTSigmaId_WeakJ.Validity.Irrelevance,
-    MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
-    MLTTSigmaId_WeakJ.Validity.Properties,
-    MLTTSigmaId_WeakJ.Validity.Escape, LibLogRel.ValidityIntroVar.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

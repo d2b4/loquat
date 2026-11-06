@@ -9,8 +9,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId_WeakJ.AlgorithmicJudgments.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.AlgorithmicJudgments, MLTTSigmaId_WeakJ.AlgorithmicInstances.
 
     License: MIT. *)
 

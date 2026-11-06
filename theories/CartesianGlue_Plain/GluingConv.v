@@ -15,8 +15,6 @@
     shapes, as the relation is defined by recursion on the type.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Gluing,
-    CartesianGlue_Plain.Stability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

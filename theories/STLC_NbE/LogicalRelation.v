@@ -12,9 +12,6 @@
     reflection and reification preserve it, by induction on types.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
-    STLC.Substitution, STLC_NbE.Sigma, STLC_NbE.Conversion,
-    STLC_NbE.ConvStability, STLC_NbE.Normal, STLC_NbE.Semantics, Stdlib.
 
     License: MIT. *)
 

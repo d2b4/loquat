@@ -40,8 +40,6 @@
       equal, first projections.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeCtx, CartesianCircle.NbePerRen,
-    CartesianCircle.NbeCofinal, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

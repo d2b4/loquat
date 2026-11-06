@@ -24,13 +24,6 @@
     p. 450), so its congruence is that of Glue types.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerShift, CartesianInterval.Faces, CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.FacesCanon,
-    CartesianUniverses.ComU, CartesianUniverses.NbeKanUHyps, CartesianUniverses.NbeKanU,
-    CartesianUniverses.NbeGlueStages, CartesianUniverses.NbeGlueCodes,
-    CartesianUniverses.NbeSemCodesGlue, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeDecode, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeSemCodesPi, Stdlib.
 
     License: MIT. *)
 

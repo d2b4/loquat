@@ -21,12 +21,6 @@
     The clause at the circle departs from C2's as GluingS1.v says.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1, CartesianCircle.NfOf,
-    CartesianCircle.NormalForms, CartesianCircle.Fuel,
-    CartesianCircle.Injectivity,
-    CartesianCircle.Presupposition, CartesianCircle.Renaming,
-    CartesianCircle.DimStability, CartesianCircle.ContextLaws,
-    CartesianCircle.StageLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

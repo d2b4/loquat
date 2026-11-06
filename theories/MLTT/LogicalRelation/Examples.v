@@ -7,9 +7,6 @@
     la Coq, CPP 2024), as adapted in MLTT.LogicalRelation.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll, MLTT.DeclarativeTyping,
-    MLTT.DeclarativeInstances, MLTT.LogicalRelation,
-    MLTT.TypingProperties.WeakDeclarativeInstance.
 
     License: MIT. *)
 

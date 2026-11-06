@@ -8,12 +8,6 @@
     GluingAgreeFamily.v by the fix of a finding of a review of section 7.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreeParts,
-    CartesianUniverses.GluingInversion, CartesianUniverses.GluingTeq,
-    CartesianUniverses.GluingTieMove, CartesianUniverses.NbePerIrrel,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeSubstWk,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

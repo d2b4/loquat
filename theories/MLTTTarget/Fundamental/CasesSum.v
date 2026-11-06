@@ -10,10 +10,6 @@
     .CodesUnitBoolSum.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.Validity.Validity, .Structural,
-    MLTTTarget.Validity.Introductions.Universe, .Sum, .SumElim,
-    .CodesUnitBoolSum, MLTTTarget.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

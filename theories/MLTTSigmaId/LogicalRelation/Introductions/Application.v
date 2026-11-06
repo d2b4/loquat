@@ -11,9 +11,6 @@
     refolding step instead of with the Smpl plugin.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
-    LibLogRel.LogRelIntroApplication.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

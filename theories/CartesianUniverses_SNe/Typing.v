@@ -29,7 +29,6 @@
       it needs no Glue types.
 
     System: CartesianUniverses_SNe. Layer: specification.
-    Dependencies: CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

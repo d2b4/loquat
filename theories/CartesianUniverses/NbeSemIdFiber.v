@@ -26,15 +26,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCom,
-    CartesianUniverses.NbeSemEquiv, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeSemSigma, CartesianUniverses.NbeSemEl,
-    CartesianUniverses.NbeKanLineEl, CartesianUniverses.NbeKanLineEq,
-    CartesianUniverses.NbeKanLineGlueAll,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.IdentityTyping,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -19,8 +19,6 @@
       or application but a path type.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Decision, CartesianPaths.SyntaxDec,
-    CartesianPaths.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     Domain.v's [vunglue] takes back to the base.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemGlueTy,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

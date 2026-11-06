@@ -14,7 +14,6 @@
     induction carries a change of the relations at the universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePer, Stdlib.
 
     License: MIT. *)
 

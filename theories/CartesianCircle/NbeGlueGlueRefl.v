@@ -19,10 +19,6 @@
     base.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNeUnglue, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

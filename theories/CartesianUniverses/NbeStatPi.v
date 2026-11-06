@@ -9,10 +9,6 @@
     Source: Written here, after NbeStat.v; no external source.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeStat, CartesianUniverses.NbeReflectPi,
-    CartesianUniverses.NbeReflectSigma, CartesianUniverses.NbeSigmaGlue,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerCof, Stdlib.
 
     License: MIT. *)
 

@@ -24,8 +24,6 @@
       with the other values renamed.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NormalForms, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

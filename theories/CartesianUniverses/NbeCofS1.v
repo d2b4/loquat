@@ -8,7 +8,6 @@
     whose order laws and [cs1_cle] are restated here for C4's [s1per].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCofReadings, Stdlib.
 
     License: MIT. *)
 

@@ -8,9 +8,6 @@
     et al.), as in `STLC/Normalization.v`.
 
     System: STLC_Intrinsic. Layer: semantic metatheory.
-    Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Sigma,
-    STLC_Intrinsic.Safety, STLC_Intrinsic.Determinism, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

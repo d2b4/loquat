@@ -10,7 +10,6 @@
     [unat] the relation at a universe asks (NbePer.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemJudg, CartesianUniverses.NbeDecode, Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     same equation up to orientation (Faces.v's [face_mgu_unique]).
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Faces, CartesianInterval.Stages,
-    Stdlib.
 
     License: MIT. *)
 

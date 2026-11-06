@@ -10,18 +10,6 @@
     corollaries are written here.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction, MLTT.UntypedConversion,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.WhClassification, MLTT.TypingProperties.ConvCtx,
-    MLTT.TypingProperties.NeutralConv,
-    MLTT.TypingProperties.NeutralConvPER,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.ConvInvariants, MLTT.Algorithmic.ConvInvariantsElim,
-    MLTT.Algorithmic.ConvInvariantsTerm, MLTT.Algorithmic.UConvInvariants.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -15,11 +15,6 @@
     (NbeElCof.v) ([cglue_off_on]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.StageDecisions,
-    CartesianUniverses.NbeGlueReadings, CartesianUniverses.NbeUnatStages,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbePerUnfold, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeElCof, CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 

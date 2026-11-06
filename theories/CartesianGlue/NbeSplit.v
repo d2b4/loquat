@@ -15,9 +15,6 @@
     agreement at each stage only.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianGlue.NbeReifyTy,
-    CartesianGlue.NbeNeIf, Stdlib.
 
     License: MIT. *)
 

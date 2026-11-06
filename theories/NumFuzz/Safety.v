@@ -13,9 +13,6 @@
     termination theorem (Theorem 3.5, p. 10).
 
     System: NumFuzz. Layer: syntactic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Weakening,
-    NumFuzz.Substitution, NumFuzz.Inversion, Fuzz.Grade,
-    Fuzz.Sensitivity, LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

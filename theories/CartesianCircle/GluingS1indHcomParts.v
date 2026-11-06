@@ -17,10 +17,6 @@
     Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1indEnv,
-    CartesianCircle.GluingS1indNf, CartesianCircle.Functionality,
-    CartesianCircle.EvalStageExt,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

@@ -22,8 +22,6 @@
     binder typed by conversion, as CtxConv.v does.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.DimConv, CartesianUniverses.KanTyping,
-    CartesianInterval.Unify, CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

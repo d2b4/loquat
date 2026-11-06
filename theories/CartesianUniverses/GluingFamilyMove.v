@@ -7,13 +7,6 @@
     clauses.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingExt, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeExtReadings, CartesianUniverses.ReadingLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.DimStability,
-    CartesianUniverses.NfOf, CartesianUniverses.NbePer, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSubstWk,
-    CartesianInterval.Decision, CartesianInterval.Stages,
-    CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

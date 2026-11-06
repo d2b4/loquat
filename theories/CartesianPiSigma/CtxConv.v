@@ -17,9 +17,6 @@
     judgments.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.DimConv,
-    CartesianPiSigma.Substitution, CartesianPiSigma.CofStability,
-    CartesianInterval.Unify, LibCubical.UnifierInst, Stdlib.
 
     License: MIT. *)
 

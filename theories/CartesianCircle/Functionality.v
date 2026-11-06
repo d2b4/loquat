@@ -16,7 +16,6 @@
     left side.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Substitution, Stdlib.
 
     License: MIT. *)
 

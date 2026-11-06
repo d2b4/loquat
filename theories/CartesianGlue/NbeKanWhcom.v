@@ -14,9 +14,6 @@
     Science 31, 2021, published version, §2.11 ([wglue], p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanWtube, CartesianGlue.NbeLineStage,
-    CartesianGlue.NbeSubst, CartesianGlue.NbePerShiftGlue,
-    CartesianGlue.NbeNeUnglue, CartesianGlue.ComGlue, Stdlib.
 
     License: MIT. *)
 

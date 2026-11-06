@@ -21,11 +21,6 @@
     they were for plain terms (Plain.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Typing, CartesianGlue.Restriction, CartesianGlue.CtxConv,
-    CartesianGlue.DimConv, CartesianGlue.Presupposition,
-    CartesianGlue.EquivTyping, CartesianGlue.CofStability,
-    CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

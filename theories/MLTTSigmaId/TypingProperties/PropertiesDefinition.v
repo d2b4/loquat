@@ -17,11 +17,6 @@
     ConvImplies and TypingImplies.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PropertiesDefinition,
-    MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericTyping,
-    MLTTSigmaId.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

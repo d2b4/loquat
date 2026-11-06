@@ -18,11 +18,6 @@
     cofibrations every two well-formed types are equal.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Presupposition,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.TypingInversion,
-    CartesianPiSigma.KanTyping, CartesianPiSigma.Renaming,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SubstLaws,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

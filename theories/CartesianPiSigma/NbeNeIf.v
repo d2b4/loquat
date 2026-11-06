@@ -15,7 +15,6 @@
     branches with one fuel less than itself.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeReify, CartesianPiSigma.IfReadings, Stdlib.
 
     License: MIT. *)
 

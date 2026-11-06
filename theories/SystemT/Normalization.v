@@ -10,9 +10,6 @@
     is an induction on the numeral.
 
     System: SystemT. Layer: semantic metatheory.
-    Dependencies: SystemT.Syntax, SystemT.Sigma, SystemT.Typing,
-    SystemT.Substitution, SystemT.Safety, SystemT.Determinism,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

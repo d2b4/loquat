@@ -17,11 +17,6 @@
     C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIsEquiv,
-    CartesianUniverses.NbeKanU, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeRegular,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.IdentityEquiv,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

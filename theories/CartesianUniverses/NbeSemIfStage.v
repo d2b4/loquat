@@ -20,8 +20,6 @@
     shifted stage are NbeSemDsubst.v's [csem_shift].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeNeIfStuck,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeShiftLaws, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

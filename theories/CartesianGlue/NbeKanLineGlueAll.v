@@ -20,11 +20,6 @@
     (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineConst, CartesianGlue.NbeKanIcomKan,
-    CartesianGlue.NbeReach, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeLineStage, CartesianGlue.ContextLaws,
-    CartesianGlue.NbeKanValidDsubst, CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Instances, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

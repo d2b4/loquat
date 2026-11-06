@@ -17,9 +17,6 @@
     similarity by induction on the type, as an equivalence.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.Equivalences,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

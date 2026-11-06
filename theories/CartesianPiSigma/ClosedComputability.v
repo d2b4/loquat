@@ -23,8 +23,6 @@
     variables; and forced equality is judgmental equality.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Consistency,
-    CartesianPiSigma.Injectivity, Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List Arith Lia.

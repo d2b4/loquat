@@ -13,9 +13,6 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanWglue, CartesianCircle.NbeLineStage,
-    CartesianCircle.NbeSplit, CartesianCircle.NbeSubst,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.ComGlue, Stdlib.
 
     License: MIT. *)
 

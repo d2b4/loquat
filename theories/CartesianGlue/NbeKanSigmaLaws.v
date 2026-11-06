@@ -10,8 +10,6 @@
     ([kan_comp_sigma]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanFill, CartesianGlue.NbeSemSigma,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

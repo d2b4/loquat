@@ -8,8 +8,6 @@
     `Fuzz/SensInference.v`.
 
     System: Fuzz. Layer: algorithms.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
-    Fuzz.Sensitivity, Fuzz.SensInference, Stdlib.
 
     License: MIT. *)
 

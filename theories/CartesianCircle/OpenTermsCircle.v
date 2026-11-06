@@ -10,8 +10,6 @@
     (p. 21), for the computability of [base] and [loop].
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenTermsGlue, CartesianCircle.OpenS1ind,
-    Stdlib.
 
     License: MIT. *)
 

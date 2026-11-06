@@ -19,8 +19,6 @@
     case on the hypotheses.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFundamental, CartesianCircle.Typing,
-    CartesianCircle.ContextLaws, CartesianCircle.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

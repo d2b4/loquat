@@ -15,8 +15,6 @@
     closed under substitution.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeNeIf, CartesianGlue_Plain.NbeSemForm,
-    CartesianInterval.Instances, CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

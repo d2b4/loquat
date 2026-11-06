@@ -18,10 +18,6 @@
     faces.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeReflectBool,
-    CartesianUniverses.NbeNeIf, CartesianUniverses.EvalStage,
-    CartesianUniverses.EvalStageExt, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

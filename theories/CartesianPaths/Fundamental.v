@@ -23,11 +23,6 @@
       of the predicates under them (Computability.v).
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.KanComputability,
-    CartesianPaths.Functionality, CartesianPaths.CofStability,
-    CartesianPaths.DimLaws,
-    CartesianInterval.Instances, CartesianInterval.Stability,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

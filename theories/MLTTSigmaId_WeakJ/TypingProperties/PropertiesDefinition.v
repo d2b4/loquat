@@ -19,11 +19,6 @@
     tIdElimComp in ne_view is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericTyping,
-    MLTTSigmaId_WeakJ.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

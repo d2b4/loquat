@@ -8,7 +8,6 @@
     CPP 2019).
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -11,9 +11,6 @@
     are taken at a derivation, read here from closures equal at a level.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeIf, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.Fuel,
-    CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

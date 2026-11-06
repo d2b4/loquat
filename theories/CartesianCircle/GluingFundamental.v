@@ -22,15 +22,6 @@
     33, 2023, §7.5 (Theorem 7.4, the fundamental theorem, p. 36).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSubst, CartesianCircle.GluingCom,
-    CartesianCircle.GluingEquiv, CartesianCircle.GluingGlueType, CartesianCircle.GluingPiSigma,
-    CartesianCircle.GluingPaths, CartesianCircle.GluingIf,
-    CartesianCircle.GluingCof,
-    CartesianCircle.KanTyping, CartesianCircle.Induction,
-    CartesianCircle.ComGlueLaws, CartesianCircle.SubstInstances,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.GluingS1Rules, CartesianCircle.GluingS1ind,
-    CartesianCircle.CircleTyping, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

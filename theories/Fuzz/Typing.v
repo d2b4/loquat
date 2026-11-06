@@ -9,7 +9,6 @@
     Types and Programming Languages, 2002, chapter 9.
 
     System: Fuzz. Layer: specification.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Stdlib.
 
     License: MIT. *)
 

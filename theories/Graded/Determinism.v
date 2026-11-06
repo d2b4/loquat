@@ -7,8 +7,6 @@
     `SystemT/Determinism.v`.
 
     System: Graded. Layer: syntactic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,
-    Graded.Safety, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

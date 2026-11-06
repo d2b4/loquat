@@ -9,12 +9,6 @@
     UnivEq and instKripkeFam, for D3's Tarski codes.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Symmetry, .Transitivity,
-    .Reduction, .Neutral, .Conversion,
-    MLTTUniverses.LogicalRelation.Introductions.Universe, .Pi, .Sigma,
-    Stdlib.
 
     License: MIT. *)
 

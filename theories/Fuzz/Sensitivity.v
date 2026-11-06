@@ -11,7 +11,6 @@
     (Abel, Danielsson and Eriksson, ICFP 2023).
 
     System: Fuzz. Layer: specification.
-    Dependencies: LibGrades.Grades, Fuzz.Grade, Fuzz.Syntax, Stdlib.
 
     License: MIT. *)
 

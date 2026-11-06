@@ -10,14 +10,6 @@
     the Σ and identity cases.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    MLTT.Validity.Escape, MLTT.Fundamental.Definitions,
-    MLTT.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

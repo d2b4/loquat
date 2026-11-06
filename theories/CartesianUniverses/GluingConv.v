@@ -11,9 +11,6 @@
     its cases, over the family of Gluing.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingLevels, CartesianUniverses.GluingConvParts,
-    CartesianUniverses.NbeCompleteness, CartesianUniverses.Presupposition,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

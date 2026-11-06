@@ -14,12 +14,6 @@
     the circle ([gs1_ren]) is new.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingConv, CartesianCircle.NfOfRen,
-    CartesianCircle.EvalRen, CartesianCircle.Renaming,
-    CartesianCircle.DimStability, CartesianCircle.ContextLaws,
-    CartesianCircle.Presupposition, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ReadingLaws, CartesianCircle.RenLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -14,7 +14,6 @@
     [unglue], whose rules off its cofibration ask that it fails.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Reduction, Stdlib.
 
     License: MIT. *)
 

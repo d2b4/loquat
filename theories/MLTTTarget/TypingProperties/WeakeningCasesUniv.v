@@ -11,9 +11,6 @@
     as adapted in MLTTTarget.TypingProperties.WeakeningCases.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.WeakeningCases, Stdlib.
 
     License: MIT. *)
 

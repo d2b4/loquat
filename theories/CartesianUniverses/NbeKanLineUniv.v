@@ -15,9 +15,6 @@
     none.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLine,
-    CartesianUniverses.NbeKanLineGlue, CartesianUniverses.NbeKanS1,
-    CartesianUniverses.NbeKanUniv, Stdlib.
 
     License: MIT. *)
 

@@ -12,12 +12,6 @@
     MLTTTarget.Axioms.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.Axioms, MLTTTarget.AxiomsTyping,
-    MLTTTarget.AxiomsWeakening, Stdlib.
 
     License: MIT. *)
 

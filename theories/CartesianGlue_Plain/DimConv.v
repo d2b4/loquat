@@ -16,8 +16,6 @@
     as Functionality.v's [open_eq] does for substitutions of terms.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Typing, CartesianInterval.Unifiers,
-    CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

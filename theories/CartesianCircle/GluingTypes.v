@@ -38,11 +38,6 @@
     type, not in the shape.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingRenaming, CartesianCircle.StageLaws,
-    CartesianCircle.EvalStage, CartesianCircle.ReadingLaws,
-    CartesianCircle.DimStability, CartesianCircle.ContextLaws,
-    CartesianCircle.Presupposition, CartesianInterval.Stages,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

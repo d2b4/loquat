@@ -20,8 +20,6 @@
     fundamental theorem, p. 36).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComGlueValid,
-    CartesianCircle.GluingS1Rules, CartesianCircle.NormalForms, Stdlib.
 
     License: MIT. *)
 

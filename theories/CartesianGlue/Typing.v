@@ -56,9 +56,6 @@
     right side, [com_glue], in [ComGlue.v].
 
     System: CartesianGlue. Layer: specification.
-    Dependencies: CartesianGlue.Syntax, CartesianGlue.Equivalences,
-    CartesianGlue.ComGlue, CartesianInterval.Entailment,
-    Stdlib.
 
     License: MIT. *)
 

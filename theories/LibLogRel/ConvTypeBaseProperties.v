@@ -20,9 +20,6 @@
     and the universe made an implicit argument.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.WellWeakening,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

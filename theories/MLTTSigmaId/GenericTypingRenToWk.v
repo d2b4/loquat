@@ -9,7 +9,6 @@
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.RenToWk, MLTTSigmaId.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

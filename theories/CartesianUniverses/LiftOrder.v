@@ -13,8 +13,6 @@
     of (n3d8e6b2c) evaluate the same terms.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.FuelOrder, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -11,7 +11,6 @@
     on contexts.
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.SubstLaws, LibCubical.Contexts, Stdlib.
 
     License: MIT. *)
 

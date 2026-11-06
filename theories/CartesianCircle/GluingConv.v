@@ -16,11 +16,6 @@
     case at the circle ([gs1_tm_eq]) is new.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Gluing, CartesianCircle.Injectivity,
-    CartesianCircle.Presupposition, CartesianCircle.Functionality,
-    CartesianCircle.Renaming, CartesianCircle.DimStability,
-    CartesianCircle.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

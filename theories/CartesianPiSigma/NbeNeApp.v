@@ -13,7 +13,6 @@
     the cofinal order.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGlueSigma, Stdlib.
 
     License: MIT. *)
 

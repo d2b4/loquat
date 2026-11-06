@@ -8,10 +8,6 @@
     shape of the cases (FundTmEqPiCong for its Russell universe).
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.Validity.Validity, .Structural,
-    MLTTUniverses.Validity.Introductions.Universe, .Pi, .Sigma, .Id,
-    .LiftCodes, MLTTUniverses.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

@@ -21,11 +21,6 @@
     version, §2.11 (p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeValidForm, CartesianGlue.NbeValidSubst,
-    CartesianGlue.NbeKanValidDsubst, CartesianGlue.NbeSemEquiv,
-    CartesianGlue.ContextLaws, CartesianGlue.ComGlueLaws,
-    CartesianGlue.SyntaxLaws, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

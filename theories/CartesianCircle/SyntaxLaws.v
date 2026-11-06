@@ -17,8 +17,6 @@
     induction hypothesis of [l] in [s1ind], the fourth of its case.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 

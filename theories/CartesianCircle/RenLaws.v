@@ -12,9 +12,6 @@
     Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.ReadingLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

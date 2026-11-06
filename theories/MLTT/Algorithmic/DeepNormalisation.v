@@ -10,17 +10,6 @@
     corollaries are written here.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeepNormDefinition,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.BundledInstances,
-    MLTT.Algorithmic.IntermediateInstance,
-    MLTT.Algorithmic.ConvCompleteness.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

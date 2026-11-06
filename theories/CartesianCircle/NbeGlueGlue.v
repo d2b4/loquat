@@ -22,8 +22,6 @@
     canonical form of a cofibration ([faces_iff], [faces_agree]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlue, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

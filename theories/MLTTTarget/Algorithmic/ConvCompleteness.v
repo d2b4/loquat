@@ -14,15 +14,6 @@
     The file is D3's MLTTUniverses.Algorithmic.ConvCompleteness.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.Validity.Validity, MLTTTarget.Validity.Escape,
-    MLTTTarget.Fundamental.Definitions,
-    MLTTTarget.Fundamental.Fundamental,
-    MLTTTarget.Algorithmic.IntermediateData,
-    MLTTTarget.Algorithmic.IntermediateInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -13,10 +13,6 @@
     from the statements at its premises.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePathEnds, CartesianUniverses.NbeReflectPath,
-    CartesianUniverses.Fuel,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeRbPi, Stdlib.
 
     License: MIT. *)
 

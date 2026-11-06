@@ -19,7 +19,6 @@
     dimensions, [p] is turned around by composition.
 
     System: CartesianCircle. Layer: specification.
-    Dependencies: CartesianCircle.Examples, Stdlib.
 
     License: MIT. *)
 

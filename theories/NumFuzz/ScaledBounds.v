@@ -10,7 +10,6 @@
     decision of 2026-10-21, as NumFuzz.Bounds.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Bounds, Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

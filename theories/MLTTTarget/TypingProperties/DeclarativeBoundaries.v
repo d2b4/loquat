@@ -9,9 +9,6 @@
     redtydecl_el, for decodings, is written here.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances, MLTTTarget.DeclarativeInduction,
-    MLTTTarget.TypingProperties.DeclarativeProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

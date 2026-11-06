@@ -20,12 +20,6 @@
     through GlueTyping.v.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.TypingInversion,
-    CartesianGlue.ComPiSigmaTyping, CartesianGlue.ComPathTyping,
-    CartesianGlue.ComGlueTyping, CartesianGlue.PathInversion,
-    CartesianGlue.GlueTyping, CartesianGlue.Injectivity,
-    CartesianGlue.Functionality,
-    CartesianGlue.EquivTyping, CartesianGlue.Examples, Stdlib.
 
     License: MIT. *)
 

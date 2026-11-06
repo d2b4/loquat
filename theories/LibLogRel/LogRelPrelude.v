@@ -17,8 +17,6 @@
     in place of RedRel.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.NotationsLogRel,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -15,8 +15,6 @@
     a branch whose hypotheses hold too.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeModel, CartesianPaths.Fundamental,
-    CartesianInterval.Decision, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

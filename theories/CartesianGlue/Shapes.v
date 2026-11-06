@@ -11,7 +11,6 @@
     and substitution of terms do not.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Injectivity, Stdlib.
 
     License: MIT. *)
 

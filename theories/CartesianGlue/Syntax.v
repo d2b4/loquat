@@ -39,7 +39,6 @@
     batch that wrote this file). None of the three binds a variable.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -18,11 +18,6 @@
     values more, so under the substitution lifted four times.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.SubstOrderLaws, CartesianCircle.EvalStageExt,
-    CartesianCircle.Induction, CartesianCircle.ComGlueLaws,
-    CartesianCircle.S1indReadings, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.Fuel,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

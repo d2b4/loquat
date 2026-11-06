@@ -24,15 +24,7 @@ guideline on 2026-10-18; until then the script failed on a longer file.
    optionally `Layer:`, the stage where the file sits: `syntax`,
    `specification`, `syntactic metatheory`, `semantic metatheory` or
    `algorithms`.
-4. `Dependencies:` the project files and libraries it imports. For a
-   file under `theories/`, `scripts/check_standards.py` checks that each
-   module of a `From Loquat.<prefix> Require` sentence is named: by its
-   full name without `Loquat.`, by `.<Name>` after a full name (that
-   name with its last component replaced), or by a directory holding
-   it, written as its name or as "every file in <directory>". Any other
-   library (`Stdlib`, `Equations`, `Ltac2`) is named by its first
-   component. A range ("A to B") names only its ends.
-5. `License:` per [licensing.md](licensing.md).
+4. `License:` per [licensing.md](licensing.md).
 
 Example:
 
@@ -43,7 +35,6 @@ Example:
     Languages, 2002, theorems 9.3.5 and 9.3.9.
 
     System: STLC. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.
 
     License: MIT. *)
 ```

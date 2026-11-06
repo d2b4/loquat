@@ -15,10 +15,6 @@
     laws at these terms.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.Syntax.Lifts,
-    MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context, Stdlib,
-    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

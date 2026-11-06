@@ -8,8 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId_WeakJ.DeclarativeTyping.
 
     System: MLTTSigmaId_WeakJ. Layer: specification.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

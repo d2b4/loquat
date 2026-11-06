@@ -61,7 +61,6 @@
       [E_unglue_beta] does (Typing.v).
 
     System: CartesianCircle. Layer: specification.
-    Dependencies: CartesianCircle.Examples, Stdlib.
 
     License: MIT. *)
 

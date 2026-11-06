@@ -22,10 +22,6 @@
     (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElCof, CartesianUniverses.NbePerTrans,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerLift,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

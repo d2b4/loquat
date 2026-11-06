@@ -15,9 +15,6 @@
     syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenSubst, CartesianGlue.CofStability,
-    CartesianGlue.Injectivity, CartesianGlue.KanTyping,
-    LibCubical.OpenInstances, Stdlib.
 
     License: MIT. *)
 

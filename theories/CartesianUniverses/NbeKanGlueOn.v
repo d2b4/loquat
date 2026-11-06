@@ -28,10 +28,6 @@
     along the line to [com] at its [T] by [E_com_glue_face].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKan,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.NbePerUnfold,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

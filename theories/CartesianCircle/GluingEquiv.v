@@ -21,13 +21,6 @@
     [HFiber] and equivalences, p. 443), read in the gluing relation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSubst, CartesianCircle.GluingPiSigma,
-    CartesianCircle.GluingPaths, CartesianCircle.GluingValid,
-    CartesianCircle.Equivalences, CartesianCircle.EquivTyping,
-    CartesianCircle.Injectivity, CartesianCircle.Presupposition,
-    CartesianCircle.SubstInstances, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.ContextLaws,
-    CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

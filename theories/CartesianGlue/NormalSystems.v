@@ -16,9 +16,6 @@
     Unifiers.v), and brought back under the equation by CtxConv.v.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Reflection, CartesianGlue.CtxConv,
-    CartesianInterval.Unify, CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

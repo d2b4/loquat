@@ -19,11 +19,6 @@
     environments.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemCodesPi,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbeSubst, Stdlib.
 
     License: MIT. *)
 

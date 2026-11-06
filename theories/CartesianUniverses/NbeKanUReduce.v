@@ -20,11 +20,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.InstanceLaws, CartesianUniverses.ComU,
-    CartesianUniverses.NbeKanU, CartesianUniverses.NbeKanUCong,
-    CartesianUniverses.NbeKanLineEl, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeGlueReadings, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeSemEl, Stdlib.
 
     License: MIT. *)
 

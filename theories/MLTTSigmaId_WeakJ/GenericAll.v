@@ -7,12 +7,6 @@
     into the files this one exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.GenericTypingProperties,
-    MLTTSigmaId_WeakJ.GenericTypingBundle, MLTTSigmaId_WeakJ.GenericTypingRenToWk,
-    LibLogRel.GenericProperties, LibLogRel.SigIdGenericConsequences,
-    LibLogRel.SigIdGenericDerived,
-    LibLogRel.SigIdGenericComp, LibLogRel.SigIdGenericEta,
-    MLTTSigmaId_WeakJ.GenericDeterminism.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -18,8 +18,6 @@
     simplification use the laws instead.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.Syntax.SubstitutionLaws.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -21,10 +21,6 @@
     extensionality of NbePerExt.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbeS1Order, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

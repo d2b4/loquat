@@ -11,7 +11,6 @@
     programming (§7) is not attempted.
 
     System: AARA. Layer: algorithms.
-    Dependencies: AARA.Syntax, AARA.Typing, AARA.Sharing, Stdlib.
 
     License: MIT. *)
 

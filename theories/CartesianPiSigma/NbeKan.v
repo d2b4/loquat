@@ -17,10 +17,6 @@
     equations read off NbeComRead.v's readings of one composition.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemComPrem,
-    CartesianPiSigma.Typing, CartesianPiSigma.NbeNeIf,
-    CartesianPiSigma.NbeReify, CartesianInterval.Semantics,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

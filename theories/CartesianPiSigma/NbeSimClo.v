@@ -14,8 +14,6 @@
     may differ from fuel to fuel (backlog, 2026-10-21).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeBoolLaws, CartesianPiSigma.EvalSimilar,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     consider.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerLaws,
-    CartesianCircle.NbeRegular, Stdlib.
 
     License: MIT. *)
 

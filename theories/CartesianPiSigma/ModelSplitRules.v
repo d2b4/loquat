@@ -10,7 +10,6 @@
     cases on it, where Huber restricts along the faces of the cover.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelKanRules, Stdlib.
 
     License: MIT. *)
 

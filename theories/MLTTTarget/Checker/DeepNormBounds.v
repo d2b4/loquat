@@ -13,10 +13,6 @@
     and a case of [close_bd] for premises stated up to conversion.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.TypingProperties.DeepNormDefinition,
-    MLTTTarget.TypingProperties.DeepNormProperties,
-    MLTTTarget.TypingProperties.NormalisationType, Stdlib.
 
     License: MIT; written here. *)
 

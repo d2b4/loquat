@@ -9,10 +9,6 @@
     isSum_ren, are written here.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context,
-    MLTTTarget.Syntax.NormalForms, MLTTTarget.Syntax.NormalFormsCanonical,
-    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

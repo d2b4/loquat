@@ -16,8 +16,6 @@
     at this row's judgments.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.ReflectionTypes,
-    CartesianCircle.Functionality, LibCubical.OpenSubst, Stdlib.
 
     License: MIT. *)
 

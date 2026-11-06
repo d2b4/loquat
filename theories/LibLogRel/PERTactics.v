@@ -8,8 +8,6 @@
     in LibLogRel.PERTacticsUF.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: LibLogRel.Utils, LibLogRel.PERTacticsUF, Stdlib, Ltac2
-    (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

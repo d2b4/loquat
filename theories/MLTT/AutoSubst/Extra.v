@@ -13,11 +13,6 @@
     since 2026-10-19, named here for these terms.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.SubstLemmas,
-    MLTT.AutoSubst.AstNotations, LibLogRel.Syntax.BasicAst, LibLogRel.Utils,
-    LibLogRel.Tactics, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

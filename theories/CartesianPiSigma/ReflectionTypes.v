@@ -12,7 +12,6 @@
     the shape is carried through the induction instead.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Reflection, Stdlib.
 
     License: MIT. *)
 

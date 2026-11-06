@@ -14,9 +14,6 @@
     taken at this row's judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.FiberTyping,
-    CartesianInterval.Stability, CartesianInterval.Entailment,
-    LibCubical.WeakGlueTyping, Stdlib.
 
     License: MIT. *)
 

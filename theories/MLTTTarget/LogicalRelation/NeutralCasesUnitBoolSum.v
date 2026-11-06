@@ -8,10 +8,6 @@
     and sums as identity types.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Reduction,
-    MLTTTarget.LogicalRelation.NeutralCases.
 
     License: MIT. *)
 

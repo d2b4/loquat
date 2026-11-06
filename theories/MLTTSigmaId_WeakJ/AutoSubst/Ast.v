@@ -11,8 +11,6 @@
     in the same form.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.Syntax.BasicAst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

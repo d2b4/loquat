@@ -10,9 +10,6 @@
     and identity types are removed, and so is the module wrapper.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTT.AutoSubst.Ast, MLTT.AutoSubst.AstExt, MLTT.AutoSubst.AstComp,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

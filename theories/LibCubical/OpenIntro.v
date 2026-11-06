@@ -21,7 +21,6 @@
     Case Si-C (p. 7) and Case Pa-C (p. 8).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

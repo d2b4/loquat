@@ -22,12 +22,6 @@
     has no Kan operation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComSigma,
-    CartesianCircle.ComPiSigmaTyping, CartesianCircle.Induction,
-    CartesianCircle.GluingPiSigma, CartesianCircle.GluingCof,
-    CartesianCircle.Injectivity, CartesianCircle.DimStability,
-    CartesianCircle.ContextLaws, CartesianCircle.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

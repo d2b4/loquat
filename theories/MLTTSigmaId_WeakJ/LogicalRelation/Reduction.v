@@ -9,11 +9,6 @@
     MLTTSigmaId_WeakJ.LogicalRelation.ReductionLemmas.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Induction, .Inversion, .Escape,
-    .Irrelevance, .Transitivity, .TransitivityConsequences,
-    .ReductionLemmas, LibLogRel.LogRelReduction.
 
     The lemmas are generic over the terms and come from
     LibLogRel.LogRelReduction, which this file re-exports; redTmFwd',

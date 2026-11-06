@@ -11,9 +11,6 @@
     states it, for one variable at a de Bruijn index.
 
     System: NumFuzz. Layer: syntactic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Sigma, NumFuzz.Typing,
-    NumFuzz.Weakening, Fuzz.Grade, Fuzz.Sensitivity, LibGrades.Grades,
-    LibGrades.VectorsAt, Stdlib.
 
     License: MIT. *)
 

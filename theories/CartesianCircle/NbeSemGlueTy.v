@@ -24,10 +24,6 @@
       of the parts (NbeSemEquiv.v's [csv_equiv]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianCircle.NbeUnglueCross,
-    CartesianCircle.NbeSemMotive, CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

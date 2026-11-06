@@ -11,9 +11,6 @@
     convty_prod, where the rows used their gen_typing hints.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.LogRelInstKripke, .LogRelIntroPoly, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

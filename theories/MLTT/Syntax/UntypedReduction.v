@@ -9,10 +9,6 @@
     MLTT.Syntax.UntypedReductionLemmas.
 
     System: MLTT. Layer: specification.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.Notations,
-    MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context,
-    MLTT.Syntax.NormalForms, MLTT.Syntax.Weakening,
-    MLTT.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

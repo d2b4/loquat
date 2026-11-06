@@ -8,9 +8,6 @@
     et al.), as `STLC/Normalization.v` does.
 
     System: STLC_Scoped. Layer: semantic metatheory.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Sigma,
-    STLC_Scoped.Typing, STLC_Scoped.Substitution, STLC_Scoped.Safety,
-    STLC_Scoped.Determinism, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

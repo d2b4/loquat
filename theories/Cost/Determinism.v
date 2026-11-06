@@ -8,8 +8,6 @@
     Norm, as in `Fuzz/Determinism.v`.
 
     System: Cost. Layer: syntactic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

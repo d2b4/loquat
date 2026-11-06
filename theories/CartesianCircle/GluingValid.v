@@ -32,9 +32,6 @@
     C1c's is not closed under stronger cofibrations.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSim, CartesianCircle.ContextLaws,
-    CartesianCircle.SubstInstances, CartesianCircle.CofStability,
-    CartesianCircle.ComGlueLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

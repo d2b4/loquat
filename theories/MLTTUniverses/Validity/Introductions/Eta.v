@@ -8,11 +8,6 @@
     Eta.v) under each pair of related substitutions.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Transitivity,
-    MLTTUniverses.LogicalRelation.Introductions.Eta,
-    MLTTUniverses.Validity.Validity, .Properties.
 
     License: MIT. *)
 

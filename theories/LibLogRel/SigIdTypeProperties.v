@@ -17,7 +17,6 @@
     (LibLogRel.TermFormers).
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

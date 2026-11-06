@@ -12,11 +12,6 @@
     Source: Written here, following C3's NbeFundS1.v (CartesianCircle).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundMotive, CartesianUniverses.NbeSemS1indComRule,
-    CartesianUniverses.NbeSemS1, CartesianUniverses.NbeSemS1ind,
-    CartesianUniverses.NbeKanLineCong, CartesianUniverses.NbeKanValidDsubst,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianInterval.Stability, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

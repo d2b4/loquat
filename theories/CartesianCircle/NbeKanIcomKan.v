@@ -18,11 +18,6 @@
     equivalences, p. 443), read in the completeness model of NbePer.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomContr, CartesianCircle.NbeKanAlign,
-    CartesianCircle.NbeKanFiber, CartesianCircle.NbeKanExt,
-    CartesianCircle.NbeLineStage, CartesianCircle.ComGlueLaws,
-    CartesianCircle.Equivalences, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

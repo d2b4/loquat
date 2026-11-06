@@ -17,10 +17,6 @@
     and at any other term, which it refutes.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.CheckerCases,
-    CartesianGlue_Plain.CheckerGlue, CartesianGlue_Plain.GlueInversion,
-    CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision, CartesianInterval.Pointed, Stdlib.
 
     License: MIT. *)
 

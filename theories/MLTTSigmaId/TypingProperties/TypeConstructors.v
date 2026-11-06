@@ -9,16 +9,6 @@
     TypeConstructorsInjLogRel, exported here instead of local.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions,
-    MLTTSigmaId.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -9,17 +9,6 @@
     implications under the hypotheses that this file discharges.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.UntypedConversion, MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.TypingProperties.Normalisation,
-    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvCompleteness,
-    MLTT.Algorithmic.UConvSoundness, MLTT.Algorithmic.UConvCompleteness,
-    MLTT.Algorithmic.UConvTyped.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

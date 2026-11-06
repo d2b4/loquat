@@ -14,8 +14,6 @@
     ([kcore]), as the domain of a Π type asks.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelExpand, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

@@ -19,11 +19,6 @@
     NbeS1indInst.v and NbeS1indStuck.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indStuck, CartesianCircle.NbeS1indInst,
-    CartesianCircle.NbeHcomS1ind, CartesianCircle.NbeSubst,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeKanValid,
-    CartesianCircle.NbeKanLineEq, CartesianInterval.Instances,
-    CartesianInterval.Semantics.
 
     License: MIT. *)
 

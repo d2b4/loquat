@@ -9,9 +9,6 @@
     the corresponding cases of the proof of typing_wk.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericConsequences,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

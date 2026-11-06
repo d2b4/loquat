@@ -11,13 +11,6 @@
     of a universe is written here, for the decodings and codes of D3.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.Algorithmic.TypingWeakening,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.TypingDecisionBasics, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

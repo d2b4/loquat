@@ -15,7 +15,6 @@
     (MLTTUniverses' [DeclarativeTyping.v]).
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Typing, Stdlib.
 
     License: MIT. *)
 

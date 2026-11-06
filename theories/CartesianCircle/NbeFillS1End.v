@@ -13,10 +13,6 @@
     stages, as the composition's coherence does it (NbeKanS1Coh.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFillS1, CartesianCircle.NbeKanS1,
-    CartesianCircle.NbeS1Agree, CartesianCircle.NbeS1Order,
-    CartesianCircle.NbeKanFill, CartesianCircle.Induction,
-    CartesianInterval.Semantics, CartesianInterval.StageCases.
 
     License: MIT. *)
 

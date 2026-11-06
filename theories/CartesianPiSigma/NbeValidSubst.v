@@ -16,9 +16,6 @@
     does, read in the completeness model of NbeSemJudg.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanLineAll, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

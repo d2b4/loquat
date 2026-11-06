@@ -16,11 +16,6 @@
     under the hypotheses.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.CheckerCases,
-    CartesianGlue.PathInversion, CartesianGlue.TypingInversion,
-    CartesianGlue.CofStability, CartesianGlue.Renaming,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

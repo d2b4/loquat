@@ -22,10 +22,6 @@
     (NormalForms.v).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Normalization, CartesianGlue.CtxConv,
-    CartesianGlue.KanSystems, CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

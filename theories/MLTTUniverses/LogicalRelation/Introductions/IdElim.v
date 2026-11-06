@@ -7,11 +7,6 @@
     idElimPropCongRed and idElimCongRed.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Symmetry, .Transitivity,
-    .Reduction, .Neutral, .Conversion, .Inversion,
-    MLTTUniverses.LogicalRelation.Introductions.Id.
 
     License: MIT. *)
 

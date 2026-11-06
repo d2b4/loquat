@@ -14,11 +14,6 @@
     Science 31, 2021, published version, §2.11 ([wglue], p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanWhcom, CartesianCircle.NbeLineStage,
-    CartesianCircle.NbeSplit, CartesianCircle.NbeSemSigma,
-    CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.ComGlue,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

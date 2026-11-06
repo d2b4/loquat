@@ -17,11 +17,6 @@
     1607.04156v2, §3, rule Gl-E (p. 7), through [glue_inv_prime].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.CheckerTypes, CartesianGlue.GlueTyping,
-    CartesianGlue.EquivTyping, CartesianGlue.CofStability,
-    CartesianGlue.Renaming, CartesianGlue.TypeDecision,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

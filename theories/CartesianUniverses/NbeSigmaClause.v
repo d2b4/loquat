@@ -18,10 +18,6 @@
       asked to respect cofinality.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaRel, CartesianUniverses.NbeReflectPi,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerShift,
-    CartesianUniverses.NbePerSym, CartesianUniverses.NbePerCof,
-    CartesianUniverses.NbeExtReadings.
 
     License: MIT. *)
 

@@ -7,7 +7,6 @@
     is needed, as in `Graded/Sigma.v`.
 
     System: Fuzz. Layer: syntax.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax.
 
     License: MIT. *)
 

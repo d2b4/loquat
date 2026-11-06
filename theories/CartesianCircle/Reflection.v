@@ -14,7 +14,6 @@
     their [lift] embeds neutrals).
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenConversion, Stdlib.
 
     License: MIT. *)
 

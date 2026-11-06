@@ -11,8 +11,6 @@
     Session.Typing states them.
 
     System: Session. Layer: syntactic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Session.Contexts,
-    Session.Renaming, Session.Safety, Session.Progress, Stdlib.
 
     License: MIT. *)
 

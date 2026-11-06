@@ -32,9 +32,6 @@
       neutral ([vs1ind]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOf, CartesianUniverses.Fuel,
-    CartesianUniverses.NbePerS1, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.Presupposition, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

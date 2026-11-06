@@ -12,8 +12,6 @@
     of values that need not be closed.
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Sigma, NumFuzz.Typing,
-    NumFuzz.Safety, NumFuzz.Reducibility, Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

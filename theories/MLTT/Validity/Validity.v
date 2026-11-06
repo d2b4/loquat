@@ -9,9 +9,6 @@
     Inductions, which is in MLTT.Validity.Induction.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

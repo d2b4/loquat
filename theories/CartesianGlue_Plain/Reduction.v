@@ -26,8 +26,6 @@
       [T_unglue] does.
 
     System: CartesianGlue_Plain. Layer: specification.
-    Dependencies: CartesianGlue_Plain.Examples, CartesianInterval.Semantics,
-    Stdlib.
 
     License: MIT. *)
 

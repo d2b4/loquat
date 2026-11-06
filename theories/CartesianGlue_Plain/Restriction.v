@@ -12,9 +12,6 @@
     term's type is valid (Presupposition.v).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.SysFaces, CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.Presupposition, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

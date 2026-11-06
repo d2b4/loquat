@@ -23,11 +23,6 @@
     2023, §7.5 (Theorem 7.4, the fundamental theorem, p. 36).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingFiber, CartesianCircle.ComGlueTyping,
-    CartesianCircle.GluingGlue, CartesianCircle.GluingCof,
-    CartesianCircle.GluingSim, CartesianCircle.DimStability,
-    CartesianCircle.ComGlueLaws, CartesianInterval.Stability,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

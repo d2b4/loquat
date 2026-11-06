@@ -11,7 +11,6 @@
     which two steps are taken: no two rules apply to one source.
 
     System: CartesianPaths_SNe. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths_SNe.Reduction.
 
     License: MIT. *)
 

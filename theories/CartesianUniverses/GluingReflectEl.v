@@ -10,14 +10,6 @@
     unfolding moves the readback by the model's readback and [crb_unique].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectBase,
-    CartesianUniverses.GluingAgree, CartesianUniverses.GluingAgreeFamily,
-    CartesianUniverses.GluingLevels, CartesianUniverses.GluingTeq,
-    CartesianUniverses.GluingUnglue, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbePerUnfold, CartesianUniverses.NbeRbEl,
-    CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.NfOfInv,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

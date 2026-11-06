@@ -15,8 +15,6 @@
     it.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenGlue, CartesianCircle.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

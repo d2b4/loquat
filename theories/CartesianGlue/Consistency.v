@@ -13,8 +13,6 @@
     (docs/experiments/consistency-from-dec.md).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.NbeCompleteness, CartesianGlue.Typing,
-    Stdlib.
 
     License: MIT. *)
 

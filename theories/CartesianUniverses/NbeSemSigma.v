@@ -24,8 +24,6 @@
       readings at [Σ] holds of it vacuously, as in C3.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemSigmaRel,
-    CartesianUniverses.NbeSigmaRel, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

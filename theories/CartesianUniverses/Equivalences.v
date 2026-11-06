@@ -11,7 +11,6 @@
     C3's [Equivalences.v] (CartesianCircle), restated over C4's terms.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.Syntax.
 
     License: MIT. *)
 

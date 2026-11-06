@@ -13,9 +13,6 @@
     tIdElimComp in AlgoConvDet are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

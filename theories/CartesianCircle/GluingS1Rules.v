@@ -20,9 +20,6 @@
     normal forms of the tube is read.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComBool, CartesianCircle.GluingConv,
-    CartesianCircle.OpenInstances, CartesianInterval.Faces,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

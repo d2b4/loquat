@@ -20,8 +20,6 @@
       readings at [Σ] holds of it vacuously.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemPi, CartesianCircle.SubstLaws,
-    Stdlib.
 
     License: MIT. *)
 

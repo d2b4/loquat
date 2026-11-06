@@ -20,9 +20,6 @@
     stages equal pointwise give equal terms ([ty_dsubst_ext]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.FuelOrder, CartesianCircle.Evaluation,
-    CartesianCircle.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

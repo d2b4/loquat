@@ -11,20 +11,6 @@
     these instances.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions,
-    MLTTSigmaId.Fundamental.Fundamental,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.IntermediateInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

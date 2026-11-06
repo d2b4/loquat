@@ -21,7 +21,6 @@
     type cannot (Syntax.v).
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.IdentityEquiv.
 
     License: MIT. *)
 

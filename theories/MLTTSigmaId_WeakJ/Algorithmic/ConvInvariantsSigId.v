@@ -14,16 +14,6 @@
     whole, as one subject.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInduction,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.SubstConsequences,
-    MLTTSigmaId_WeakJ.TypingProperties.Boundary,
-    MLTTSigmaId_WeakJ.TypingProperties.ConvCtx,
-    MLTTSigmaId_WeakJ.TypingProperties.TypeInjectivity,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

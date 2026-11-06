@@ -18,9 +18,6 @@
     clause at Σ meets at the stage alone, is stated here.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerLaws, CartesianUniverses.EvalStage,
-    CartesianUniverses.EvalStageExt, CartesianUniverses.ReadingLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -22,9 +22,6 @@
     31, 2021, published version, §2.12, p. 450).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.ComU, CartesianUniverses.NbeKanU,
-    CartesianUniverses.NbeKanUCong, CartesianUniverses.NbeKanGlueOn,
-    CartesianUniverses.NbeSemEl, CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 

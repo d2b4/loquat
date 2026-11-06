@@ -15,7 +15,6 @@
     left side.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Substitution, Stdlib.
 
     License: MIT. *)
 

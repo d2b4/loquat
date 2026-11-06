@@ -11,15 +11,6 @@
     directly.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Inversion,
-    MLTTUniverses.Validity.Validity, MLTTUniverses.Validity.Escape,
-    MLTTUniverses.Fundamental.Definitions,
-    MLTTUniverses.Fundamental.Fundamental.
 
     License: MIT. *)
 

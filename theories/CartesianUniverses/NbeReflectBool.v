@@ -21,9 +21,6 @@
       code [t] reads ([crb_el]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofReadings,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

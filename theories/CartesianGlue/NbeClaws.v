@@ -13,7 +13,6 @@
     [unglue]s of two Glue closures interchange (NbePer.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePer.
 
     License: MIT. *)
 

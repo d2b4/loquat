@@ -11,13 +11,6 @@
     glued substitution has no such form, so these read its environment directly.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPathParts,
-    CartesianUniverses.ContextLaws, CartesianUniverses.CtxConv,
-    CartesianUniverses.NbeKanFiber,
-    CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.Presupposition,
-    CartesianUniverses.Renaming, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

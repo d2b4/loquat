@@ -35,8 +35,6 @@
       the relation at [Σ] relates to the second projection of [x].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAgree, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbePerIrrel, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -12,7 +12,6 @@
     direction is an induction on [s1per], as in C3.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSimNe.
 
     License: MIT. *)
 

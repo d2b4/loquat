@@ -12,9 +12,6 @@
     [teq_], read here by inversion of [teq_sigma].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNePair, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbePerShift, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 

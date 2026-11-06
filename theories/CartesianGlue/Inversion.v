@@ -15,10 +15,6 @@
     stated the last two before they moved here.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Presupposition,
-    CartesianGlue.Injectivity, CartesianGlue.KanTyping,
-    CartesianGlue.TypingInversion, CartesianGlue.Renaming,
-    CartesianGlue.ContextLaws, CartesianGlue.DimStability, Stdlib.
 
     License: MIT. *)
 

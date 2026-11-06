@@ -9,9 +9,6 @@
     has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanSim, CartesianUniverses.NbeKanSb,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeComEl,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

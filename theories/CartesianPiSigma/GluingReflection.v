@@ -18,12 +18,6 @@
     reads back its argument at the fuel of the application.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingTypes, CartesianPiSigma.EvalStageExt,
-    CartesianPiSigma.Reflection, CartesianPiSigma.Presupposition,
-    CartesianPiSigma.Functionality, CartesianPiSigma.Renaming,
-    CartesianPiSigma.DimStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.ReadingLaws, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

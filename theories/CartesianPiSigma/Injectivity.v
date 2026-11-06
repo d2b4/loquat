@@ -19,9 +19,6 @@
     (Presupposition.v).
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Substitution,
-    CartesianPiSigma.DimStability, CartesianPiSigma.CofStability,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

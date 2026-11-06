@@ -15,7 +15,6 @@
     the syntax at each stage.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.CompConv, Stdlib.
 
     License: MIT. *)
 

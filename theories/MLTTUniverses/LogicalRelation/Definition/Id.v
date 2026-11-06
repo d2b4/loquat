@@ -12,8 +12,6 @@
     endpoints and the fact that it is a partial equivalence.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

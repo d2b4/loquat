@@ -14,8 +14,6 @@
     renamings through its semantic judgments.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanPiLaws,
-    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 

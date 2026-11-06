@@ -11,10 +11,6 @@
     Source: Written here, for C2's Glue types, which C1c has not.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Injectivity, CartesianGlue.Primes,
-    CartesianGlue.NormalForms,
-    CartesianGlue.CofStability, CartesianGlue.Restriction,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

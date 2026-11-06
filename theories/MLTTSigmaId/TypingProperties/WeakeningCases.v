@@ -9,10 +9,6 @@
     the corresponding cases of the proof of typing_wk.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, LibLogRel.GenericProperties,
-    LibLogRel.SigIdGenericConsequences,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,8 +10,6 @@
     9.3.4, which `STLC/Canonicity.v` derives from evaluation instead.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Conversion,
-    STLC_NbE.Normal, STLC_NbE.Normalization, Stdlib.
 
     License: MIT. *)
 

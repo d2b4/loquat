@@ -37,8 +37,6 @@
       equal, first projections.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeCtx, CartesianGlue.NbePerRen,
-    CartesianGlue.NbeCofinal, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

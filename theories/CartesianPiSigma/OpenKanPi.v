@@ -18,8 +18,6 @@
     judgments and computability.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenKanPath, CartesianPiSigma.OpenKanSigma,
-    CartesianInterval.Semantics, LibCubical.OpenKanPi, Stdlib.
 
     License: MIT. *)
 

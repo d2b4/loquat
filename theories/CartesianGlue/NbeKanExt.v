@@ -7,10 +7,6 @@
     Source: Written here, for C2's completeness model (NbeKan.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomPrem, CartesianGlue.NbePerExt,
-    CartesianGlue.NbeSubst, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

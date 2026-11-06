@@ -15,10 +15,6 @@
     completeness from NbeCompleteness.v.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingFundamental,
-    CartesianPaths.NbeCompleteness, CartesianPaths.SyntaxDec,
-    CartesianPaths.Gluing, CartesianPaths.GluingReflection,
-    CartesianPaths.Examples, CartesianPaths.Normalization, Stdlib.
 
     License: MIT. *)
 

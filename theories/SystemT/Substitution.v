@@ -6,7 +6,6 @@
     doi:10.1145/3706056).
 
     System: SystemT. Layer: syntactic metatheory.
-    Dependencies: SystemT.Syntax, SystemT.Typing, Stdlib.
 
     License: MIT. *)
 

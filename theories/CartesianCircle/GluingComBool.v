@@ -30,11 +30,6 @@
     [E_com], and C1c's ComFaces.v is not needed.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic, CartesianCircle.EvalStage,
-    CartesianCircle.GluingPaths, CartesianCircle.OpenInstances,
-    CartesianCircle.SysFaces, CartesianCircle.NfOfUnique,
-    CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

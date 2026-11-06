@@ -9,7 +9,6 @@
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.RenToWk, MLTTUniverses.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

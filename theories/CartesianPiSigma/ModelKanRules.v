@@ -14,8 +14,6 @@
       coercion of the argument from [r'] to itself.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelPathRules, CartesianPiSigma.Induction,
-    Stdlib.
 
     License: MIT. *)
 

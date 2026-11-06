@@ -19,9 +19,6 @@
     stage.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

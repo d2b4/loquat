@@ -13,7 +13,6 @@
     let-normal form, and the de Bruijn operations of `Linear/Syntax.v`.
 
     System: AARA. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

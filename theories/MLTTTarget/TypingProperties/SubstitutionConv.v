@@ -15,18 +15,6 @@
     but for its imports, which give D5's terms and judgments.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.TypingProperties.SubstitutionBasics,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.LogicalRelation.Irrelevance,
-    MLTTTarget.LogicalRelation.Conversion,
-    MLTTTarget.Validity.Validity, MLTTTarget.Validity.Escape,
-    MLTTTarget.Fundamental.Definitions,
-    MLTTTarget.Fundamental.Fundamental, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

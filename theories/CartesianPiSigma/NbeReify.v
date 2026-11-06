@@ -15,8 +15,6 @@
     readback at its component.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGlueBool, CartesianPiSigma.NbeGluePath,
-    Stdlib.
 
     License: MIT. *)
 

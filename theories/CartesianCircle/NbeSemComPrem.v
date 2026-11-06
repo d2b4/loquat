@@ -16,12 +16,6 @@
     NbeComEq.v, whose [vcom_cof] it restates for C1c's evaluation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeComBool, CartesianCircle.NbeSemJudg,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbePlam, CartesianCircle.EvalSimilar,
-    CartesianCircle.EvalStageExt, CartesianCircle.SubstLaws,
-    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

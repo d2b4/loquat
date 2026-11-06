@@ -9,9 +9,6 @@
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericConsequences,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.WeakeningCases, Stdlib.
 
     License: MIT. *)
 

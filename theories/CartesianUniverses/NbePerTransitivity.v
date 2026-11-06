@@ -23,8 +23,6 @@
     composed or inverted, which McTT's relation does not have.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerTrans, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

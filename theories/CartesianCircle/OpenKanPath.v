@@ -12,8 +12,6 @@
     and this row's syntax, judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenKan, CartesianInterval.Decision,
-    CartesianInterval.KanPathSubst, LibCubical.OpenKanPath, Stdlib.
 
     License: MIT. *)
 

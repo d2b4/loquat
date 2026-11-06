@@ -9,22 +9,6 @@
     case.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.SubstConsequences,
-    MLTTSigmaId_WeakJ.TypingProperties.Boundary,
-    MLTTSigmaId_WeakJ.TypingProperties.TypeInjectivity,
-    MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction,
-    MLTTSigmaId_WeakJ.TypingProperties.WhClassification,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledInstances,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledTyping,
-    MLTTSigmaId_WeakJ.Algorithmic.TypingSoundness.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

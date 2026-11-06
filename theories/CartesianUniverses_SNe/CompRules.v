@@ -16,7 +16,6 @@
     and the fundamental lemma weakens the types of the context.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.CompPaths, Stdlib.
 
     License: MIT. *)
 

@@ -10,8 +10,6 @@
     theories/Syntax/Context.v at commit 9ca549d, its type of contexts.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.ContextAccess, LibLogRel.Utils,
-    MLTTUniverses.AutoSubst.Extra, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

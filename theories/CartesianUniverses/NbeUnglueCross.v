@@ -29,11 +29,6 @@
       C3's cofinality.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianUniverses.NbeSemSigmaRel,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.Equivalences,
-    CartesianUniverses.NbeNeUnglue, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSubstWk, Stdlib.
 
     License: MIT. *)
 

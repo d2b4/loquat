@@ -11,8 +11,6 @@
     the level follows [uels_laws] (NbePerLaws.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerCof, CartesianUniverses.NbePerLaws,
-    Stdlib.
 
     License: MIT. *)
 

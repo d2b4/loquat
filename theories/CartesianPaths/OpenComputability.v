@@ -28,8 +28,6 @@
     hypotheses is reached through its instances that satisfy them.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.NormalForms, CartesianPaths.DimLaws,
-    CartesianPaths.Renaming, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

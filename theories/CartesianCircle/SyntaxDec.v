@@ -7,8 +7,6 @@
     with the circle, [base], [loop] and [s1ind].
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.Syntax, CartesianInterval.SyntaxDec,
-    Stdlib.
 
     License: MIT. *)
 

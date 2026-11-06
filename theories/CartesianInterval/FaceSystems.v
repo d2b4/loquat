@@ -11,9 +11,6 @@
     and C2, C2-Plain and C3 import it.
 
     System: CartesianInterval. Layer: syntactic metatheory.
-    Dependencies: CartesianInterval.Faces, CartesianInterval.Unify,
-    CartesianInterval.Instances, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

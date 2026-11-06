@@ -16,9 +16,6 @@
     ([cper_path_of_line]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemPath, CartesianCircle.NbeSemPi,
-    CartesianCircle.SyntaxLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.EvalStage, Stdlib.
 
     License: MIT. *)
 

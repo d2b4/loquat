@@ -21,14 +21,6 @@
     [cper_split]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanAlign, CartesianCircle.NbeKanExt,
-    CartesianCircle.NbeKanIcomTube, CartesianCircle.NbeKanIcomAlign,
-    CartesianCircle.NbeSplit, CartesianCircle.NbeLineInstance,
-    CartesianCircle.NbeLineStage, CartesianCircle.NbeSubst,
-    CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbeSemUnglue, CartesianCircle.ComGlue,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

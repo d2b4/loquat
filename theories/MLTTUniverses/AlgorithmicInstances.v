@@ -12,9 +12,6 @@
     MLTTSigmaId.AlgorithmicInstances over D3's judgments.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -22,9 +22,6 @@
     dependent type theory, JFP 33, 2023, §7.4 (Definition 7.5, p. 36).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingGlue, CartesianCircle.EvalStageExt,
-    CartesianInterval.Entailment,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -17,15 +17,6 @@
     decodings of neutral codes so until this part; C3 has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanRightRead, CartesianUniverses.NbeKanElLeft,
-    CartesianUniverses.NbeKanGlue,
-    CartesianUniverses.NbeComEl, CartesianUniverses.NbeElPrem,
-    CartesianUniverses.NbeKanSelf, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeKanBool, CartesianInterval.Decision,
-    CartesianInterval.StageDecisions, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

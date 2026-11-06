@@ -8,9 +8,6 @@
     2101.11479v2, Fig. 10 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbeNeS1ind, CartesianCircle.NbeSemS1, CartesianCircle.SubstLaws,
-    Stdlib.
 
     License: MIT. *)
 

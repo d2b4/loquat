@@ -29,10 +29,6 @@
       [unglue]s from the equality of the two Glue types, a premise.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeGlueEval,
-    CartesianGlue_Plain.Typing, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

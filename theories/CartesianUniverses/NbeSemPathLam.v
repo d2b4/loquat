@@ -16,10 +16,6 @@
     its right instance.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianUniverses.NbePlam, CartesianUniverses.NbePathEnds,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.SubstLaws,
-    CartesianUniverses.NbeSimClo, Stdlib.
 
     License: MIT. *)
 

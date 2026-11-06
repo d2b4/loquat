@@ -7,11 +7,6 @@
     OpenKanPath.v ([kan_comp_path]).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKan, CartesianPiSigma.KanTyping,
-    CartesianPiSigma.NbePlam, CartesianPiSigma.NbeSplit,
-    CartesianPiSigma.NbeSemPi, CartesianPiSigma.NbeBeta,
-    CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

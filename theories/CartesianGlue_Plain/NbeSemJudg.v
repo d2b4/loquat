@@ -25,11 +25,6 @@
       each side reads back to the common normal form.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSubst, CartesianGlue_Plain.EvalStage,
-    CartesianGlue_Plain.NbeReifyTy,
-    CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Stability,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

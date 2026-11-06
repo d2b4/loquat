@@ -14,8 +14,6 @@
     at the type of equivalences under its cofibration.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.CheckerCases, CartesianCircle.EquivTyping,
-    CartesianCircle.TypeDecision, Stdlib.
 
     License: MIT. *)
 

@@ -8,8 +8,6 @@
     source.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeCom, CartesianPaths.VcomNatural,
-    CartesianPaths.Fundamental, CartesianInterval.Decision.
 
     License: MIT. *)
 

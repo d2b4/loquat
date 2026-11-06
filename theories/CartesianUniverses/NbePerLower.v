@@ -20,9 +20,6 @@
     closure equal to itself.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerSelf,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.NbePerExt,
-    CartesianInterval.Decision, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

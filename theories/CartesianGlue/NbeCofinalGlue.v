@@ -13,8 +13,6 @@
     NbeSim.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePerExt, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

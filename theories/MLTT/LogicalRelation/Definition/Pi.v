@@ -10,9 +10,6 @@
     here for this system's Π, λ and application.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation.Definition.Prelude,
-    MLTT.LogicalRelation.Definition.Poly, LibLogRel.LogRelPi, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

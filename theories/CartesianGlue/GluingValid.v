@@ -32,9 +32,6 @@
     since C1c's is not closed under stronger cofibrations.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSim, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstInstances, CartesianGlue.CofStability,
-    CartesianGlue.ComGlueLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -11,11 +11,6 @@
     for decoding are new with D3's universes.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.Validity.Validity, .Structural,
-    MLTTUniverses.Validity.Introductions.Universe, .Pi, .Lambda, .Eta,
-    .Nat, .Empty, .Sigma, .Id, .Decoding,
-    MLTTUniverses.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

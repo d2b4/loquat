@@ -15,10 +15,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomFib, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSimClo, CartesianCircle.NbeKanSigmaLaws,
-    CartesianCircle.NbeGlueGlue, CartesianCircle.NbeSubst,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

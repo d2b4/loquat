@@ -15,8 +15,6 @@
     hypotheses.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Checker, CartesianCircle.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

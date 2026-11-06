@@ -15,8 +15,6 @@
     consider.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePerLaws,
-    CartesianGlue.NbeRegular, Stdlib.
 
     License: MIT. *)
 

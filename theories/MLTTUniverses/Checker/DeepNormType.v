@@ -18,15 +18,6 @@
     9ca549d.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.DeepNormDefinition,
-    MLTTUniverses.TypingProperties.DeepNormProperties,
-    MLTTUniverses.TypingProperties.NormalisationType,
-    MLTTUniverses.Checker.DeepNormBounds,
-    MLTTUniverses.Algorithmic.ConvConvBasics,
-    MLTTUniverses.Algorithmic.DeepNormalisation, Stdlib.
 
     License: MIT; written here. *)
 

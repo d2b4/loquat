@@ -13,8 +13,6 @@
     consider.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePerLaws,
-    CartesianPiSigma.NbeRegular, Stdlib.
 
     License: MIT. *)
 

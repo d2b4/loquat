@@ -12,15 +12,6 @@
     intermediate tag ai alone, whose conversion is algorithmic.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.Validity.Validity, MLTTUniverses.Validity.Escape,
-    MLTTUniverses.Fundamental.Definitions,
-    MLTTUniverses.Fundamental.Fundamental,
-    MLTTUniverses.Algorithmic.IntermediateData,
-    MLTTUniverses.Algorithmic.IntermediateInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

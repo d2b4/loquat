@@ -14,9 +14,6 @@
     NbeKanS1Coh.v's gluing, so no induction on [cs1] is needed here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanS1Coh,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

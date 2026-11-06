@@ -17,13 +17,6 @@
     C3's credits them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanValidEquiv,
-    CartesianUniverses.NbeSemEquiv, CartesianUniverses.NbeSemGlueTy,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeSemEl, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.ContextLaws,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

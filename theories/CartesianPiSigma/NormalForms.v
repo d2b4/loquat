@@ -25,8 +25,6 @@
     the form does not record.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Model, CartesianInterval.Normal,
-    Stdlib.
 
     License: MIT. *)
 

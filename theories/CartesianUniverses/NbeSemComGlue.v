@@ -19,16 +19,6 @@
     docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCom,
-    CartesianUniverses.NbeKanGlue, CartesianUniverses.NbeKanLineGlueAll,
-    CartesianUniverses.NbeKanLineGlueOff,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.NbeKanValid,
-    CartesianUniverses.NbeFundMotive, CartesianUniverses.NbeSemMotive,
-    CartesianUniverses.NbeLineInstance, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemEquiv,
-    CartesianUniverses.ContextLaws, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

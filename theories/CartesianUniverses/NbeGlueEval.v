@@ -19,13 +19,6 @@
     cofinality; and C3's [ccof_comp_eq] is NbeAgree.v's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianUniverses.NbeSemGlueTy, CartesianUniverses.Fuel,
-    CartesianUniverses.NbeBeta, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeAgree, CartesianUniverses.NbeNeUnglue,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeSubstWk, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

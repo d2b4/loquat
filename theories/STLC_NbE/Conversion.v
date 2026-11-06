@@ -10,7 +10,6 @@
     booleans.
 
     System: STLC_NbE. Layer: specification.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.
 
     License: MIT. *)
 

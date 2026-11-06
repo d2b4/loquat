@@ -23,12 +23,6 @@
     are premises here.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment,
-    CartesianUniverses.NbeSemUnglue, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeSubstWk, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

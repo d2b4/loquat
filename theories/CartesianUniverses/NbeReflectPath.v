@@ -13,10 +13,6 @@
     stage and dimension.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNePath, CartesianUniverses.NbeRbPath,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerShift, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeRbPi.
 
     License: MIT. *)
 

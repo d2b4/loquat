@@ -19,11 +19,6 @@
     at the universe, URedTmEqWhRedRel, is in LibLogRel.LogRelWhRedTm.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude, .Ne,
-    .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def,
-    LibLogRel.LogRelHelper, LibLogRel.LogRelWhRedTyHelper,
-    LibLogRel.LogRelWhRedTmHelper, LibLogRel.TermFormerLaws, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -6,15 +6,6 @@
     theories/Validity/Introductions/Pi.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.LogicalRelation.Introductions.Poly,
-    MLTT.LogicalRelation.Introductions.Pi, MLTT.Validity.Validity,
-    MLTT.Validity.Induction, MLTT.Validity.Irrelevance,
-    MLTT.Validity.IrrelevancePER, MLTT.Validity.Properties,
-    MLTT.Validity.Escape, MLTT.Validity.Introductions.Universe,
-    MLTT.Validity.Introductions.Poly, MLTT.Validity.ValidityTactics,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -11,8 +11,6 @@
     so both laws are proved here by induction on the type.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerLaws,
-    CartesianGlue_Plain.NbeRegular, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

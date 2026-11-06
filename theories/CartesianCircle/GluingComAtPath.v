@@ -17,12 +17,6 @@
     their Kan operation, pp. 446–447).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtLine,
-    CartesianCircle.GluingConv, CartesianCircle.GluingPaths,
-    CartesianCircle.GluingTypeParts, CartesianCircle.KanTyping,
-    CartesianCircle.ComPathTyping, CartesianCircle.TypingInversion,
-    CartesianCircle.CofStability, CartesianCircle.ContextLaws,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -8,9 +8,6 @@
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

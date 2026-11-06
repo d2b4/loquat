@@ -20,8 +20,6 @@
     theorem takes them from the equality, by Presupposition.v.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenGlue, CartesianGlue.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

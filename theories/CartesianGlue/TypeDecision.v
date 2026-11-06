@@ -25,15 +25,6 @@
     (l6) of that plan (decisions.md).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.FaceDecision,
-    CartesianGlue.Equivalences, CartesianGlue.Inversion,
-    CartesianGlue.NormalForms, CartesianGlue.TypingInversion,
-    CartesianGlue.Renaming, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstLaws,
-    CartesianGlue.CofStability, CartesianGlue.DimStability,
-    CartesianGlue.Restriction, CartesianGlue.Whd, CartesianInterval.Unify,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

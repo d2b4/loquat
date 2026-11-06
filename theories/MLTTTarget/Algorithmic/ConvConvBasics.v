@@ -18,18 +18,6 @@
     positive types of booleans and sums.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.TypeConstructors,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.TypingProperties.NormalisationDefinition,
-    MLTTTarget.TypingProperties.Normalisation,
-    MLTTTarget.TypingProperties.NormalisationType,
-    MLTTTarget.Algorithmic.ConvSoundness.
 
     License: MIT; written here. *)
 

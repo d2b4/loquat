@@ -20,8 +20,6 @@
     (Unifiers.v).
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Induction, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

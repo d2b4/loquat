@@ -14,7 +14,6 @@
     arguments.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: none.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

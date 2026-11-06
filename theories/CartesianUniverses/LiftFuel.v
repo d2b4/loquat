@@ -19,9 +19,6 @@
     (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Fuel, CartesianUniverses.LiftOrder,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

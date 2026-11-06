@@ -13,8 +13,6 @@
     C1c; it restates C2's [Decision.v] and [CheckerDecision.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.PropDeciders, CartesianGlue.CheckerDecision,
-    CartesianGlue.Decision.
 
     License: MIT. *)
 

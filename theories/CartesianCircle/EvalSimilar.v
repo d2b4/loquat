@@ -22,11 +22,6 @@
     same fuel.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Similarity, CartesianCircle.Induction,
-    CartesianCircle.ComGlueLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianCircle.RenLaws, CartesianCircle.Evaluation,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

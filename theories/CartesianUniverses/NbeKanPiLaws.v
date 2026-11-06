@@ -29,11 +29,6 @@
     Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanSigmaLaws,
-    CartesianUniverses.NbeSemPi, CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.KanEquations, CartesianUniverses.NbeNeApp,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

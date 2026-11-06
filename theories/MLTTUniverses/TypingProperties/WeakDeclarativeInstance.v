@@ -8,12 +8,6 @@
     here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.GenericTypingProperties, MLTTUniverses.GenericTypingBundle,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

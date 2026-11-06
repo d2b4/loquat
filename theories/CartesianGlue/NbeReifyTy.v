@@ -12,9 +12,6 @@
     thesis, LMU München, §4.5 (pp. 47–48). Split from NbeReify.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReifyTyCases,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

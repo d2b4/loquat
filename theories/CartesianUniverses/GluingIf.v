@@ -14,15 +14,6 @@
     ([gsem_ty_subst1]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingBoolParts, CartesianUniverses.GluingBranch,
-    CartesianUniverses.GluingReflect, CartesianUniverses.GluingReflectEl,
-    CartesianUniverses.GluingReflectPath,
-    CartesianUniverses.NbeNeIfStuck, CartesianUniverses.Functionality,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.ContextLaws,
-    CartesianUniverses.Presupposition, CartesianUniverses.Inversion, Stdlib.
 
     License: MIT. *)
 

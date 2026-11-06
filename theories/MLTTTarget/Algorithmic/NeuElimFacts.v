@@ -14,21 +14,6 @@
     MLTTUniverses.Algorithmic.NeuElimFacts, with the eliminator of sums.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.SubstitutionConv,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.TypeConstructors,
-    MLTTTarget.TypingProperties.Stability,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.TypingProperties.TypeUniqueness,
-    MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.ConvConvBasics.
 
     License: MIT; written here. *)
 

@@ -25,7 +25,6 @@
     p. 448), which state them with no typing lemmas.
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

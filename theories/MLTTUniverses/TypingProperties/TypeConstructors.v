@@ -16,16 +16,6 @@
     TypeInjectivityConsequences.v.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Irrelevance,
-    MLTTUniverses.LogicalRelation.InstKripke,
-    MLTTUniverses.Validity.Validity, MLTTUniverses.Validity.Escape,
-    MLTTUniverses.Fundamental.Definitions,
-    MLTTUniverses.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -9,11 +9,6 @@
     liftSubst', substS, substSTm), for D3's validity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Irrelevance, .Conversion,
-    .Neutral, MLTTUniverses.Validity.Validity, .Properties, .Escape,
-    .Structural.
 
     License: MIT. *)
 

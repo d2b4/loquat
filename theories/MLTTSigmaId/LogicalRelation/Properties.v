@@ -9,13 +9,6 @@
     split files.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, .Inversion, .Escape,
-    .IrrelevanceSigId, .Irrelevance, .SymmetryLemmas, .Symmetry,
-    .TransitivityLemmas, .TransitivityLemmasSigId, .Transitivity,
-    .TransitivityConsequences, .WeakeningLemmas, .Weakening,
-    .NeutralLemmas, .Neutral, .ReductionLemmas, .Reduction, .InstKripke,
-    .NormalRed, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

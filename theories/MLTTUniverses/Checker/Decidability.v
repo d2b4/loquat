@@ -13,15 +13,6 @@
     completeness of the checker.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.Algorithmic.TypingCompleteness,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.TypingDecisionBasics,
-    MLTTUniverses.Checker.CheckDecision,
-    MLTTUniverses.Checker.TypingDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

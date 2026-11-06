@@ -20,14 +20,6 @@
     NbeS1indCom.v and NbeFillS1End.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indCom, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeFillS1End, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbeS1Order, CartesianCircle.NbeS1Laws,
-    CartesianCircle.NbeKanFill, CartesianCircle.NbeLineInstance,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeSemEquiv,
-    CartesianCircle.NbeValidSubst, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.DimConv,
-    CartesianUniverses.Substitution, CartesianUniverses.CofStability,
-    CartesianInterval.Unify, LibCubical.UnifierInst, Stdlib.
 
     License: MIT. *)
 

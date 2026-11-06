@@ -18,8 +18,6 @@
     NbeFundMotive.v), so its proof needs no case on the hypotheses.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeFundamental, CartesianGlue.Typing,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

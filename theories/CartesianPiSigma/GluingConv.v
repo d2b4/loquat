@@ -15,11 +15,6 @@
     (Presupposition.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Gluing, CartesianPiSigma.Presupposition,
-    CartesianPiSigma.Functionality, CartesianPiSigma.Renaming,
-    CartesianPiSigma.DimStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianInterval.Semantics,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

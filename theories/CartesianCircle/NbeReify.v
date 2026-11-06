@@ -13,8 +13,6 @@
     proofs show reflection and reification by induction on the type.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlueBool, CartesianCircle.NbeGlueS1,
-    CartesianCircle.NbeGluePath, CartesianCircle.NbeGlueGlueRefl.
 
     License: MIT. *)
 

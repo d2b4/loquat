@@ -9,8 +9,6 @@
     for the fragment's readings.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.ReadingLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Decision.
 
     License: MIT. *)
 

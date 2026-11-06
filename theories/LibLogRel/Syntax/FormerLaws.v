@@ -10,8 +10,6 @@
     generated renaming and substitution compute through these formers.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations.
 
     License: MIT. *)
 

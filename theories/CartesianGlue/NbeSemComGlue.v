@@ -20,13 +20,6 @@
     (p. 449), read in the completeness model (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemCom, CartesianGlue.NbeKanGlue,
-    CartesianGlue.NbeKanLineGlueAll, CartesianGlue.NbeKanLineGlueOff,
-    CartesianGlue.NbeKanValidDsubst, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeSemEquiv,
-    CartesianGlue.ContextLaws, CartesianGlue.ComGlueLaws,
-    CartesianGlue.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

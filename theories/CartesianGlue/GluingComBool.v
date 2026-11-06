@@ -26,11 +26,6 @@
     [E_com], and C1c's ComFaces.v is not needed.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.EvalStage,
-    CartesianGlue.GluingPaths, CartesianGlue.OpenInstances,
-    CartesianGlue.SysFaces, CartesianGlue.GluingIf,
-    CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

@@ -16,15 +16,6 @@
     the fields of unit, booleans, sums and their codes added.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Algorithmic.IntermediateData,
-    MLTTTarget.Algorithmic.IntermediateNeuStructural.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -16,11 +16,6 @@
     condition on skeletons.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingEnv,
-    CartesianGlue_Plain.GluingConv, CartesianGlue_Plain.EvalStage,
-    CartesianGlue_Plain.Stability, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

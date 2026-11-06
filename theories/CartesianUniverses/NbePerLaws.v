@@ -23,8 +23,6 @@
     universe moves a derivation along them by extensionality.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerExt, CartesianUniverses.NbePerTransitivity,
-    Stdlib.
 
     License: MIT. *)
 

@@ -53,8 +53,6 @@
       [E_unglue_beta] does (Typing.v).
 
     System: CartesianGlue. Layer: specification.
-    Dependencies: CartesianGlue.Examples, CartesianInterval.Semantics,
-    Stdlib.
 
     License: MIT. *)
 

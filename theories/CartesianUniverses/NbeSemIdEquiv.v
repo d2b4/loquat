@@ -21,11 +21,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemIdSquare,
-    CartesianUniverses.NbeSemPathLam, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemSigma, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeSemEl, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

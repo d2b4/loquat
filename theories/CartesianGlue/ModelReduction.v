@@ -21,8 +21,6 @@
       at the Glue type, without the type.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Examples, CartesianInterval.Valuations,
-    Stdlib.
 
     License: MIT. *)
 

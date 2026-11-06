@@ -16,7 +16,6 @@
     (Σ types and their Kan operation, p. 445).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtLine, Stdlib.
 
     License: MIT. *)
 

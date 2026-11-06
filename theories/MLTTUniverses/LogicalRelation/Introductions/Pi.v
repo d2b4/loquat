@@ -9,11 +9,6 @@
     codSubst and appcongTerm, ArrRedTy.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.TransitivityCases, .Escape,
-    .Irrelevance, .Symmetry, .Transitivity, .Weakening, .Reduction,
-    .Neutral, .Inversion, .Conversion, .InstKripke.
 
     License: MIT. *)
 

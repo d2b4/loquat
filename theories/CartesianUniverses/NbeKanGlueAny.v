@@ -21,13 +21,6 @@
     Glue types; C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanGlueEl,
-    CartesianUniverses.NbeKanGlueOn, CartesianUniverses.NbeKanElNe,
-    CartesianUniverses.NbeCanon, CartesianUniverses.NbeGlueReadings,
-    CartesianUniverses.NbeElPrem, CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeKanLineEl, CartesianUniverses.NbeSemDsubst,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

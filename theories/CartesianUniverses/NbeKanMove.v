@@ -8,7 +8,6 @@
     Source: Written here; the proof is moved from C4's NbeKanSim.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCof, Stdlib.
 
     License: MIT. *)
 

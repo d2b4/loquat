@@ -22,8 +22,6 @@
       of each are equal to the type's endpoints.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelReduction,
-    CartesianPiSigma.SubstLaws, CartesianInterval.Valuations, Stdlib.
 
     License: MIT. *)
 

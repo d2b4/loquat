@@ -16,7 +16,6 @@
     neutral [if]s are read.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemIfStage, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

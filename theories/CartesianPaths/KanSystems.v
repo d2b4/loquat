@@ -17,8 +17,6 @@
     judgments.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Injectivity,
-    LibCubical.KanSystems, Stdlib.
 
     License: MIT. *)
 

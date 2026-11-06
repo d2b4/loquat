@@ -16,9 +16,6 @@
     faces.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeBoolLaws, CartesianCircle.NbeNeIf,
-    CartesianCircle.EvalStage, CartesianCircle.EvalStageExt,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

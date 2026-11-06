@@ -15,10 +15,6 @@
     rules of composition.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFundMotive, CartesianCircle.NbeSemCom,
-    CartesianCircle.Induction, CartesianCircle.ContextLaws,
-    CartesianCircle.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

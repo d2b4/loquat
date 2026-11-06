@@ -17,8 +17,6 @@
     cover the cases of the universes and the codes unchanged.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 

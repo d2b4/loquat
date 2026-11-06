@@ -8,8 +8,6 @@
     Computation 115(1), 1994).
 
     System: SystemF. Layer: syntactic metatheory.
-    Dependencies: SystemF.Syntax, SystemF.Typing, SystemF.Substitution,
-    Stdlib.
 
     License: MIT. *)
 

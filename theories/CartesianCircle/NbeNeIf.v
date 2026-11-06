@@ -19,7 +19,6 @@
     evaluates its scrutinee and branches with one fuel less than itself.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReifyTy, CartesianCircle.IfReadings, Stdlib.
 
     License: MIT. *)
 

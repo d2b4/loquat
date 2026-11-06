@@ -10,14 +10,6 @@
     subst_sig is dropped for the one of MLTTSigmaId_WeakJ.AutoSubst.Extra.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
-    MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Universe, .Poly,
-    .Sigma, .SigmaPair, MLTTSigmaId_WeakJ.Validity.Validity, .Induction,
-    .Irrelevance, .IrrelevancePER, .Properties, .Escape,
-    .ValidityTactics, MLTTSigmaId_WeakJ.Validity.Introductions.Universe,
-    .Poly, .Sigma, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,12 +10,6 @@
     MLTTTarget.LogicalRelation.Introductions.Bool.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.LogicalRelation.Introductions.Universe, .Bool,
-    MLTTTarget.Validity.Validity, .Properties, .Structural,
-    .Substitution, .Expansion.
 
     License: MIT. *)
 

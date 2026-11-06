@@ -13,7 +13,6 @@
     reflected neutrals are.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSimClo, Stdlib.
 
     License: MIT. *)
 

@@ -12,7 +12,6 @@
     so that it also bounds the cost of a prefix of a diverging run.
 
     System: AARA. Layer: semantic metatheory.
-    Dependencies: AARA.Syntax, AARA.Typing, AARA.Safety, Stdlib.
 
     License: MIT. *)
 

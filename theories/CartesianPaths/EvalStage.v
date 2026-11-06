@@ -8,7 +8,6 @@
     naturality and substitution laws of EvalLaws.v and EvalSubst.v.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.EvalTmSubst, Stdlib.
 
     License: MIT. *)
 

@@ -18,8 +18,6 @@
     NbeKanFiber.v's [hfiber_fam] relates a fiber's family to itself.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanFiber, CartesianGlue.SyntaxLaws,
-    CartesianGlue.NbeBeta, CartesianGlue.Equivalences, Stdlib.
 
     License: MIT. *)
 

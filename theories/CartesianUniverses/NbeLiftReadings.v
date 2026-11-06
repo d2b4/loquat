@@ -11,8 +11,6 @@
     cofinal order (NbeCofReadings.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerIrrel, CartesianUniverses.NbeCofReadings,
-    Stdlib.
 
     License: MIT. *)
 

@@ -25,15 +25,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanRightStages, CartesianUniverses.NbeKanElLeft,
-    CartesianUniverses.NbeKanSelf, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeElPrem,
-    CartesianUniverses.NbeElPoints, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeKanEl, CartesianUniverses.NbeKanIcomX,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

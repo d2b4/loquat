@@ -14,8 +14,6 @@
     [if] is related to its branch by gluing (NbeNeIf.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianPiSigma.NbeSemMotive,
-    CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 

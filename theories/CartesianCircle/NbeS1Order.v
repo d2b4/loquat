@@ -15,7 +15,6 @@
     each law is an induction on [cs1].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerExt.
 
     License: MIT. *)
 

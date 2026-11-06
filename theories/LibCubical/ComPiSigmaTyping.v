@@ -27,7 +27,6 @@
     the codomain at [a].
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

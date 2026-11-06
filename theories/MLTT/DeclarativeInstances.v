@@ -9,7 +9,6 @@
     rather than added with Smpl.
 
     System: MLTT. Layer: specification.
-    Dependencies: MLTT.Syntax.All, MLTT.DeclarativeTyping, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

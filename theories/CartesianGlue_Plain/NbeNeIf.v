@@ -18,8 +18,6 @@
     branches with one fuel less than itself.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeReify, CartesianGlue_Plain.NbeReifyTy,
-    Stdlib.
 
     License: MIT. *)
 

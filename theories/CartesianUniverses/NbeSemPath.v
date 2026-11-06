@@ -16,12 +16,6 @@
     type's two sides are related by its derivation ([cteq_path_end]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianInterval.InstanceLaws,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbePathEnds,
-    CartesianUniverses.NbeNePath, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeBeta, CartesianUniverses.SubstLaws,
-    CartesianUniverses.NbePerLeft, Stdlib.
 
     License: MIT. *)
 

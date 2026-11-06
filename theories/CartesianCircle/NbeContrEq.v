@@ -16,8 +16,6 @@
     [HFiber].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReach, CartesianCircle.NbeFiberEq,
-    CartesianCircle.Equivalences, Stdlib.
 
     License: MIT. *)
 

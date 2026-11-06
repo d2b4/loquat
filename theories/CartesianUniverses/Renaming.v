@@ -11,8 +11,6 @@
     (CartesianCircle), with the rules of the universes.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.CofStability,
-    CartesianUniverses.DimStability, Stdlib.
 
     License: MIT. *)
 

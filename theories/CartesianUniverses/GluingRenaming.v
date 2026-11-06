@@ -9,10 +9,6 @@
     [nbety_ren] (NfOfNbe.v) and [nf_of_ren] (NfOfRen.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Gluing, CartesianUniverses.NfOfNbe,
-    CartesianUniverses.NfOfRen, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.EvalRen, CartesianUniverses.RenLaws, CartesianUniverses.Renaming,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

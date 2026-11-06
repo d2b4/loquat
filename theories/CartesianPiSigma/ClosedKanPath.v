@@ -16,8 +16,6 @@
     cases.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedKan,
-    CartesianPiSigma.ComPathTyping, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

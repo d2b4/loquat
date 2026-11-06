@@ -14,8 +14,6 @@
     closures hold too, which [req] compares only at one stage.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.RenLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

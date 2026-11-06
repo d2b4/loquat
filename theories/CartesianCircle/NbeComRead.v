@@ -17,10 +17,6 @@
     only from some fuel on.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeComStage, CartesianCircle.NbeNeIf,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
-    Stdlib.
 
     License: MIT. *)
 

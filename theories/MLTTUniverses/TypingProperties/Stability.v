@@ -18,15 +18,6 @@
     class of properties as a parameter.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.SubstitutionBasics,
-    MLTTUniverses.TypingProperties.Substitution, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

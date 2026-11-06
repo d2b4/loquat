@@ -33,11 +33,6 @@
     (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLine,
-    CartesianUniverses.NbeKanGlueOn, CartesianUniverses.NbeKanValid,
-    CartesianUniverses.NbeSubstWk, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

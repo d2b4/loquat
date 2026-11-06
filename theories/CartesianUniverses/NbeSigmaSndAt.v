@@ -16,8 +16,6 @@
     recorded on 2026-11-01.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaClause, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 

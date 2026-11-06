@@ -14,8 +14,6 @@
     (CartesianUniverses), which stated them alike.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Faces, CartesianInterval.Stages,
-    CartesianInterval.Semantics, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

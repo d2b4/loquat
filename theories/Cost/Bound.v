@@ -9,7 +9,6 @@
     evaluation takes.
 
     System: Cost. Layer: semantic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Safety, Stdlib.
 
     License: MIT. *)
 

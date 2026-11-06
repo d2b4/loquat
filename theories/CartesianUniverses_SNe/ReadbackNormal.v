@@ -14,8 +14,6 @@
     at each of them and the fuel enough (Fuel.v).
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Model, CartesianUniverses_SNe.Fuel,
-    Stdlib.
 
     License: MIT. *)
 

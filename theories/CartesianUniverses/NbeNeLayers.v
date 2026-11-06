@@ -18,14 +18,6 @@
     no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeSimNe,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeElPrem, CartesianUniverses.NbeComEl,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeKanBool,
-    CartesianUniverses.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.StageDecisions,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

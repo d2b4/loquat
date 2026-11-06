@@ -15,9 +15,6 @@
     agreement at each stage only.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianCircle.NbeReifyTy,
-    CartesianCircle.NbeNeIf, Stdlib.
 
     License: MIT. *)
 

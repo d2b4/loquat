@@ -18,9 +18,6 @@
     instances (Restriction.v, Huber's Remark 4.18).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedConversion,
-    CartesianPiSigma.Restriction, CartesianPiSigma.KanTyping,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

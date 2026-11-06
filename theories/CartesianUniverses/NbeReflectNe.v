@@ -19,9 +19,6 @@
     [teq_stages_of]), and reflection at the code's decoding applies.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRbEl, CartesianUniverses.NbeReflectUnfold,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeReflectU,
-    CartesianUniverses.NbePerShift, CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 

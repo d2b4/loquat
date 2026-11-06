@@ -23,7 +23,6 @@
     in the paper: it is the comma of a formula context.
 
     System: CartesianInterval. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

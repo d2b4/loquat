@@ -16,7 +16,6 @@
     judgments.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, Stdlib.
 
     License: MIT. *)
 

@@ -18,8 +18,6 @@
     C1a's and this row's syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenKan,
-    CartesianGlue.ComPiSigmaSteps, LibCubical.OpenKanSigma, Stdlib.
 
     License: MIT. *)
 

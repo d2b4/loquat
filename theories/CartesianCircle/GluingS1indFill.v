@@ -22,10 +22,6 @@
     Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingS1indNf, CartesianCircle.GluingComAt,
-    CartesianCircle.FillTyping, CartesianCircle.KanTyping,
-    CartesianCircle.TypingInversion, CartesianCircle.EvalStageExt,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

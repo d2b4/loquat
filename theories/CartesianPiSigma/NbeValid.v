@@ -16,10 +16,6 @@
     Typing.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeValidSubst, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.NbeSemPath, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianInterval.Entailment,
-    CartesianInterval.InstanceLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

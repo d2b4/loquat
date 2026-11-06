@@ -25,11 +25,6 @@
     2101.11479v2, Fig. 2, p. 4); [ckan_at_glue_r] reduces it to [T].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemComPrem, CartesianCircle.Typing,
-    CartesianCircle.NbeNeIf, CartesianCircle.NbePerShiftGlue,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

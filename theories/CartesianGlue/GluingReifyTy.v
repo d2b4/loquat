@@ -20,12 +20,6 @@
     an equality of types.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingReflection,
-    CartesianGlue.EvalStageExt, CartesianGlue.SubstLaws,
-    CartesianGlue.ContextLaws, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.FaceSystems,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

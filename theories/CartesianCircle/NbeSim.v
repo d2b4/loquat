@@ -18,7 +18,6 @@
     an equivalence, since similarity of readings is not symmetric.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSimGlue, CartesianCircle.NbeSimS1.
 
     License: MIT. *)
 

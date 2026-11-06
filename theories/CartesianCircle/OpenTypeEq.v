@@ -25,9 +25,6 @@
     computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenInstances,
-    CartesianCircle.OpenConversion, CartesianCircle.Presupposition,
-    CartesianCircle.Injectivity, LibCubical.OpenTypeEq, Stdlib.
 
     License: MIT. *)
 

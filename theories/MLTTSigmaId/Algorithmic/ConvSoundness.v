@@ -9,15 +9,6 @@
     terms, algo_conv_sound_tm, is written here.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.NeutralConv,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.BundledConv.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

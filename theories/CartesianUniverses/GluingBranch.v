@@ -9,10 +9,6 @@
     rule of [if] and its GluingS1indNf.v's [s1ind] share.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic, CartesianUniverses.GluingReflect,
-    CartesianUniverses.GluingParts, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

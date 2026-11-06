@@ -10,9 +10,6 @@
     holds its relations as indices.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectGlue,
-    CartesianUniverses.GluingReflectPi, CartesianUniverses.GluingReflectSigma,
-    CartesianUniverses.NbeAgree, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 

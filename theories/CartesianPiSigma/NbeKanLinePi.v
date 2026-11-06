@@ -14,10 +14,6 @@
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanLine, CartesianPiSigma.NbeKanPi,
-    CartesianPiSigma.NbeSemMotive, CartesianPiSigma.NbeSemPath,
-    CartesianPiSigma.SubstLaws,
-    CartesianInterval.Stages, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

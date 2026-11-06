@@ -19,7 +19,6 @@
     with the cases of unit, booleans, sums and their codes added.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

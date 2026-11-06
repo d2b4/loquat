@@ -12,8 +12,6 @@
     MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

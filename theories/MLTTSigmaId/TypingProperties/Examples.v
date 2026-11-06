@@ -8,11 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId.GenericTyping.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericTyping,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.Examples,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
     License: MIT. *)
 

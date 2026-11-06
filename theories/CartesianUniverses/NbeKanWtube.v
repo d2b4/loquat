@@ -19,9 +19,6 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeLineStage,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeSemS1indNe,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.ComGlue, Stdlib.
 
     License: MIT. *)
 

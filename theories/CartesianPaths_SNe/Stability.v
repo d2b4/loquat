@@ -10,7 +10,6 @@
     judgments.
 
     System: CartesianPaths_SNe. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths_SNe.Typing, Stdlib.
 
     License: MIT. *)
 

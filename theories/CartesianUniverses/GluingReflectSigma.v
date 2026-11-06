@@ -12,17 +12,6 @@
     [crb_unique]), not inverted, since a computation's readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.GluingReflectVar,
-    CartesianUniverses.ContextLaws, CartesianUniverses.GluingAgreeParts,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.GluingPartsElim,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeGlueCodes,
-    CartesianUniverses.NbeKanElLeft, CartesianUniverses.NbeNeApp, CartesianUniverses.NbeNePair,
-    CartesianUniverses.NbeRbPi, CartesianUniverses.NbeRbSigma,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemSigmaRel,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NfOfRen,
-    CartesianUniverses.Presupposition, CartesianUniverses.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

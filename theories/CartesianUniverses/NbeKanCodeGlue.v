@@ -11,11 +11,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCodeLift,
-    CartesianUniverses.NbeKanUGlueOff, CartesianUniverses.NbeSemCodesGlue,
-    CartesianUniverses.NbeKanLineEl, CartesianUniverses.NbeGlueReadings,
-    CartesianUniverses.NbeReach, CartesianUniverses.NbeNeApp,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

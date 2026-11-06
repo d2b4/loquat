@@ -12,8 +12,6 @@
     of any type to C2's binder of [bool] in [if].
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Typing, CartesianInterval.Stability,
-    Stdlib.
 
     License: MIT. *)
 

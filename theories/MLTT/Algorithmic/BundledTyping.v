@@ -8,19 +8,6 @@
     BundledTyping, without the Σ and identity cases.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction, MLTT.AlgorithmicJudgments,
-    MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences,
-    MLTT.TypingProperties.Stability, MLTT.TypingProperties.Boundary,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.SubjectReduction,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.Algorithmic.BundledInstances, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

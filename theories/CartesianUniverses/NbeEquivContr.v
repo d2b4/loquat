@@ -28,10 +28,6 @@
     equivalences, p. 443).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeContrEq,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.Equivalences.
 
     License: MIT. *)
 

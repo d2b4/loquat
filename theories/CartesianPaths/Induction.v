@@ -11,8 +11,6 @@
     the Kan equation of path types is the paper's in §2.10, p. 447.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Typing, CartesianPaths.SubstLaws,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

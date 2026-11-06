@@ -19,12 +19,6 @@
     NbeSemS1.v's [cper_s1_nf].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Stages,
-    CartesianUniverses.NbeSemS1indStage, CartesianUniverses.NbeNeS1indStuck,
-    CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbePlam, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.StageLaws,
-    CartesianUniverses.ComLaws, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

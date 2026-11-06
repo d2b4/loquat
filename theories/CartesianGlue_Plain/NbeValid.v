@@ -25,9 +25,6 @@
     la Coq, CPP 2024), closed under substitution.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSemGlue, CartesianGlue_Plain.Typing,
-    CartesianGlue.SubstLaws, CartesianInterval.Instances,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -15,10 +15,6 @@
     LibLogRel.SigIdRedTermProperties.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.GenericTyping, MLTTTarget.GenericTypingProperties,
-    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.SigIdConvNeuProperties,
-    LibLogRel.SigIdRedTermProperties, MLTTTarget.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

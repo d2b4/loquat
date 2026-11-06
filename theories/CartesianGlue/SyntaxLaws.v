@@ -16,8 +16,6 @@
     Glue unchanged.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 

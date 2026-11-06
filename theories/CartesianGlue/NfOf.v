@@ -31,8 +31,6 @@
     normal forms (Fig. 7, p. 9), as the systems here write a [glue]'s.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Inversion, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

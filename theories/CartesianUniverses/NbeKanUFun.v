@@ -20,14 +20,6 @@
     tube and the base. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeDecode,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.ComU, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeKanFiber, CartesianUniverses.NbeFiberEq,
-    CartesianUniverses.NbeSplitFun, CartesianUniverses.NbeKanU, Stdlib.
 
     License: MIT. *)
 

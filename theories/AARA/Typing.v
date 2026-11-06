@@ -16,7 +16,6 @@
     returns resources other than through potential.
 
     System: AARA. Layer: specification.
-    Dependencies: AARA.Syntax, Stdlib.
 
     License: MIT. *)
 

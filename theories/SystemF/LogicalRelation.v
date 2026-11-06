@@ -11,8 +11,6 @@
     candidates then need no closure conditions.
 
     System: SystemF. Layer: semantic metatheory.
-    Dependencies: SystemF.Syntax, SystemF.TypeSigma, SystemF.Typing,
-    Stdlib.
 
     License: MIT. *)
 

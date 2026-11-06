@@ -21,9 +21,6 @@
     CPP 2024), read in the completeness model of NbeSemJudg.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemGlueTy,
-    CartesianUniverses.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

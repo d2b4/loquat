@@ -10,12 +10,6 @@
     Source: Written here, for the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.GluingAgree,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.NbeRbEl,
-    CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRbSigma, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NfOfUnique, Stdlib.
 
     License: MIT. *)
 

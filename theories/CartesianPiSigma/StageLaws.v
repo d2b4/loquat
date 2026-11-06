@@ -12,8 +12,6 @@
     closures hold too, which [req] compares only at one stage.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.RenLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

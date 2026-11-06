@@ -20,8 +20,6 @@
       readings at [Σ] holds of it vacuously.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemPi, CartesianGlue.SubstLaws,
-    Stdlib.
 
     License: MIT. *)
 

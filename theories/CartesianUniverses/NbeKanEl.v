@@ -21,12 +21,6 @@
     has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElPrem, CartesianUniverses.NbeKan,
-    CartesianUniverses.NbeKanIcomPrem, CartesianUniverses.NbeComEl,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.NbeKanSelf, CartesianUniverses.ContextLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

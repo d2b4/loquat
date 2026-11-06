@@ -18,10 +18,6 @@
     type need not be a path type.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.TypingInversion,
-    CartesianPiSigma.ComPiSigmaTyping, CartesianPiSigma.ComPathTyping,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.Functionality,
-    CartesianPiSigma.CtxConv, Stdlib.
 
     License: MIT. *)
 

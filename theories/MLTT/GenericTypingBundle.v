@@ -13,10 +13,6 @@
     projections and J are removed.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
-    MLTT.Syntax.All, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

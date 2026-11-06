@@ -10,10 +10,6 @@
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.WeakeningCases.
 
     License: MIT. *)
 

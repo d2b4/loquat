@@ -26,8 +26,6 @@
     OpenTypeEqGlue.v.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenTermsCircle,
-    CartesianCircle.Injectivity, Stdlib.
 
     License: MIT. *)
 

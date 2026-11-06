@@ -15,9 +15,6 @@
     at computation types by TT-lifting instead.
 
     System: Cost. Layer: semantic metatheory.
-    Dependencies: Cost.Syntax, Cost.Sigma, Cost.Typing,
-    Cost.Substitution, Cost.Safety, Cost.Determinism, Cost.Bound,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

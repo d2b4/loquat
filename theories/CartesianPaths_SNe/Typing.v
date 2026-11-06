@@ -19,7 +19,6 @@
       equal only when they are the same term.
 
     System: CartesianPaths_SNe. Layer: specification.
-    Dependencies: CartesianPaths.SyntaxDimLaws, Stdlib.
 
     License: MIT. *)
 

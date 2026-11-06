@@ -17,9 +17,6 @@
     (GluingReflection.v's [rglue_reflect_eq]).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingSemantic, CartesianPaths.Gluing,
-    CartesianPaths.GluingReflection, CartesianPaths.NbeFundamental,
-    CartesianPaths.Functionality, Stdlib.
 
     License: MIT. *)
 

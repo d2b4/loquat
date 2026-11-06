@@ -16,8 +16,6 @@
     does not.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReify, CartesianCircle.NbeSubst,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

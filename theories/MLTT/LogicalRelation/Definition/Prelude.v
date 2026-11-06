@@ -11,8 +11,6 @@
     theories/LogicalRelation/Definition/Prelude.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.LogRelPrelude, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -14,9 +14,6 @@
     before Remark 4.18), for the faces.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeBoolLaws, CartesianPiSigma.NbeNeIf,
-    CartesianPiSigma.EvalStage, CartesianPiSigma.EvalStageExt,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     guideline, as NbePerLawsGlue.v is from NbePerLaws.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSimNe, CartesianCircle.Equivalences,
-    CartesianCircle.ComGlueLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

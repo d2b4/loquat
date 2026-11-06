@@ -15,18 +15,6 @@
     [Type]-valued declarative facts directly.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.TypeConstructors,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.Normalisation,
-    MLTTUniverses.TypingProperties.NormalisationType,
-    MLTTUniverses.Algorithmic.ConvSoundness.
 
     License: MIT; written here. *)
 

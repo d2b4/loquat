@@ -8,8 +8,6 @@
     NatRedTy, NatRedTmEq and NatPropEq, here in Prop.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

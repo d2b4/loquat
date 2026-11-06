@@ -10,7 +10,6 @@
     under a cubical universe" (docs/system-map.md, "Experiments").
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Fuel, Stdlib.
 
     License: MIT. *)
 

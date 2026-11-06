@@ -15,8 +15,6 @@
     not from smaller types.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanGlueOn, CartesianGlue.NbeKanSigma,
-    CartesianGlue.NbeKanPath, CartesianGlue.FiberTyping, Stdlib.
 
     License: MIT. *)
 

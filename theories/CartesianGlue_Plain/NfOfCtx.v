@@ -16,8 +16,6 @@
     (Substitution.v) at the identity substitution of variables.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NfOfRen,
-    CartesianGlue_Plain.Substitution, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

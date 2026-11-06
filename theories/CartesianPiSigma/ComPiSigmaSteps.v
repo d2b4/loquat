@@ -12,8 +12,6 @@
     p. 446), by their β rules.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.ComPiSigmaTyping,
-    CartesianPiSigma.Injectivity, Stdlib.
 
     License: MIT. *)
 

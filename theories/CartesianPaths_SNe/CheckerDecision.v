@@ -9,7 +9,6 @@
     term's type is well formed.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.CheckerComplete, Stdlib.
 
     License: MIT. *)
 

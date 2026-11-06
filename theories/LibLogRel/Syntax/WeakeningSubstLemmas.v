@@ -19,11 +19,6 @@
     shift_one_eq.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Syntax.SubstLemmas, LibLogRel.Syntax.WellWeakening,
-    LibLogRel.Syntax.WellWeakeningLemmas.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

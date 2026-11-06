@@ -8,8 +8,6 @@
     12) and the canonical-forms lemma (lemma 9.3.4).
 
     System: STLC. Layer: semantic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety,
-    STLC.Determinism, STLC.Normalization, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

@@ -25,13 +25,6 @@
     CircleTyping.v.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.TypingInversion,
-    CartesianCircle.ComPiSigmaTyping, CartesianCircle.ComPathTyping,
-    CartesianCircle.ComGlueTyping, CartesianCircle.PathInversion,
-    CartesianCircle.GlueTyping, CartesianCircle.CircleTyping,
-    CartesianCircle.Injectivity,
-    CartesianCircle.Functionality,
-    CartesianCircle.EquivTyping, CartesianCircle.Examples, Stdlib.
 
     License: MIT. *)
 

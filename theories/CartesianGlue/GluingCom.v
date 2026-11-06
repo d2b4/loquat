@@ -19,8 +19,6 @@
     fundamental theorem, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingComGlueValid, CartesianGlue.NormalForms,
-    Stdlib.
 
     License: MIT. *)
 

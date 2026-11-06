@@ -16,10 +16,6 @@
     by the laws of LibLogRel.Syntax.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelNeutral, LibLogRel.LogRelWeakening,
-    .ValidityDef, .ValidityInduction, .ValidityIrrelevance,
-    .ValidityIrrelevancePER, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

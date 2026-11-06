@@ -11,9 +11,6 @@
     derive [U 0 : U 1] and not only to define the relation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Introductions.Codes, Stdlib.
 
     License: MIT. *)
 

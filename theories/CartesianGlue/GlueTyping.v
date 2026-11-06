@@ -17,8 +17,6 @@
     typing, are LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.CofStability, CartesianGlue.Injectivity,
-    LibCubical.GlueTyping, Stdlib.
 
     License: MIT. *)
 

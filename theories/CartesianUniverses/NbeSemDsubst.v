@@ -16,11 +16,6 @@
     through the Kripke law at the identity renaming ([csem_shift]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianUniverses.NbeSemForm, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

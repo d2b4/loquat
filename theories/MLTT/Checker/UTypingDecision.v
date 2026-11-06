@@ -12,15 +12,6 @@
     carried across by the translations between the two typings.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors, MLTT.TypingProperties.Boundary,
-    MLTT.Algorithmic.TypingCompleteness, MLTT.Algorithmic.UTyping,
-    MLTT.Algorithmic.UTypingTyped, MLTT.Checker.DecisionBasics,
-    MLTT.Checker.TypingDecision, MLTT.Checker.Decidability.
 
     License: MIT. *)
 

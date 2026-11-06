@@ -25,11 +25,6 @@
     ([csub_per_line_wk]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFillS1, CartesianCircle.NbeKanLineEq,
-    CartesianCircle.NbeKanLine, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeValidSubst, CartesianCircle.NbeSemEquiv,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

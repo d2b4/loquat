@@ -21,8 +21,6 @@
       values whose equality the model would give.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingTypes, CartesianPiSigma.OpenSubst,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

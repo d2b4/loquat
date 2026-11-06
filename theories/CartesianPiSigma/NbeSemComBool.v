@@ -13,12 +13,6 @@
     carries them from [T_com].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemComPrem,
-    CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemMotive,
-    CartesianPiSigma.SubstLaws, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
-    Stdlib.
 
     License: MIT. *)
 

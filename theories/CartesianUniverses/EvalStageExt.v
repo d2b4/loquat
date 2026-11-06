@@ -17,9 +17,6 @@
     [readback_code].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.StageLaws, CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

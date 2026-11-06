@@ -18,24 +18,6 @@
     MLTTTarget.TypingProperties.Normalisation and NormalisationType.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.Stability,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.TypingProperties.Normalisation,
-    MLTTTarget.TypingProperties.NormalisationType,
-    MLTTTarget.Algorithmic.ConvProperties,
-    MLTTTarget.Algorithmic.ConvWeakening,
-    MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Algorithmic.ConvSymmetry,
-    MLTTTarget.Algorithmic.ConvTransitivity,
-    MLTTTarget.Algorithmic.IntermediateData.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

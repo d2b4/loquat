@@ -22,13 +22,6 @@
     composition in a universe through ComUTyping.v.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.TypingInversion,
-    CartesianUniverses.ComPiSigmaTyping, CartesianUniverses.ComPathTyping,
-    CartesianUniverses.ComGlueTyping, CartesianUniverses.GlueTyping,
-    CartesianUniverses.CircleTyping, CartesianUniverses.ComUTyping,
-    CartesianUniverses.CodeInversion, CartesianUniverses.Inversion,
-    CartesianUniverses.Functionality, CartesianUniverses.EquivTyping,
-    CartesianUniverses.CtxConv, Stdlib.
 
     License: MIT. *)
 

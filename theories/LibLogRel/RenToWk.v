@@ -12,11 +12,6 @@
     upRen_term_term and ren_term made arguments.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening,
-    LibLogRel.Syntax.WellWeakeningLemmas,
-    LibLogRel.Syntax.WeakeningSubstLemmas, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,7 +12,6 @@
     which two steps are taken: no two rules apply to one source.
 
     System: CartesianUniverses_SNe. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses_SNe.Reduction.
 
     License: MIT. *)
 

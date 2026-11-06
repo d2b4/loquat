@@ -12,13 +12,6 @@
     judgments.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.TypingInversion, CartesianUniverses.CofStability,
-    CartesianUniverses.Inversion, CartesianUniverses.Presupposition,
-    CartesianUniverses.Functionality, CartesianInterval.Faces,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.FaceSystems,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

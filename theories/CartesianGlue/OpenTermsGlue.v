@@ -13,9 +13,6 @@
     at C1a's and this row's syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTermsPiSigma, CartesianGlue.IdentityEquiv,
-    CartesianInterval.Stability,
-    LibCubical.OpenTermsGlue, Stdlib.
 
     License: MIT. *)
 

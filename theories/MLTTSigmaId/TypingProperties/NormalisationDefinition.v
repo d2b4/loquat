@@ -9,8 +9,6 @@
     DeepNormDefinition.v.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.NormalisationDefinition,
-    MLTTSigmaId.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

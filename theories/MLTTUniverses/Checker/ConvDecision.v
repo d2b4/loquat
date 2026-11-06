@@ -15,19 +15,6 @@
     The file is over 250 lines and stays whole, as one induction.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.NormalisationType,
-    MLTTUniverses.TypingProperties.DeepNormDefinition,
-    MLTTUniverses.TypingProperties.DeepNormProperties,
-    MLTTUniverses.Algorithmic.ConvProperties,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.ConvInvariants,
-    MLTTUniverses.Checker.ConvInvariantsNeu,
-    MLTTUniverses.Checker.ConvInvariantsTerm, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

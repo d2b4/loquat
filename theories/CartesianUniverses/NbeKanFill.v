@@ -21,12 +21,6 @@
     4.19 (1), filling (p. 23).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanBool,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianInterval.Semantics,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

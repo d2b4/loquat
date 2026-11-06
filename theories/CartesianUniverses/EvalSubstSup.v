@@ -17,13 +17,6 @@
     from [n + S g].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SubstOrderSup,
-    CartesianUniverses.EvalSubstOrder, CartesianUniverses.Abstraction,
-    CartesianUniverses.Induction, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.ComLaws, CartesianUniverses.ComU,
-    CartesianUniverses.SubstLaws, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.Fuel, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

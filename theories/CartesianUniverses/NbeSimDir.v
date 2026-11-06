@@ -14,9 +14,6 @@
     lets one induction serve both, since similarity is not symmetric.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSimS1, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences,
-    CartesianUniverses.ComGlueLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

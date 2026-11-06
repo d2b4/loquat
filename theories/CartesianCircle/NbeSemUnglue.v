@@ -19,10 +19,6 @@
     premises here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianCircle.NbeGlueEval,
-    CartesianCircle.ComGlueLaws, CartesianCircle.NbeSemSigma, Stdlib.
 
     License: MIT. *)
 

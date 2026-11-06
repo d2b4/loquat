@@ -21,7 +21,6 @@
     here; the third is the row's [fill_dsubst1], an argument here.
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

@@ -22,7 +22,6 @@
     induction.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenComputability, Stdlib.
 
     License: MIT. *)
 

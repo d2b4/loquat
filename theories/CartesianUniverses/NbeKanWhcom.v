@@ -20,9 +20,6 @@
     Science 31, 2021, published version, §2.11 ([wglue], p. 448).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanWtube,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.ComGlue, Stdlib.
 
     License: MIT. *)
 

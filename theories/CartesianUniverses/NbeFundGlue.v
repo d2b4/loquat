@@ -10,10 +10,6 @@
     Source: Written here, following C3's NbeFundGlue.v (CartesianCircle).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundMotive, CartesianUniverses.NbeSemGlue,
-    CartesianUniverses.NbeSemUnglue, CartesianUniverses.NbeSemComGlue,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -8,9 +8,6 @@
     Departures: levels stand where C3 has shapes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPiParts,
-    CartesianUniverses.GluingReflectSigma, CartesianUniverses.GluingTeq,
-    CartesianUniverses.NbeRbSigma, Stdlib.
 
     License: MIT. *)
 

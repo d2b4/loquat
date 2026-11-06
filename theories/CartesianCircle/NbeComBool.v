@@ -14,9 +14,6 @@
     tube on the faces (NbeComStage.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeComRead, CartesianCircle.NbeCtx,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

@@ -10,12 +10,6 @@
     second part.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTUniverses.Notations,
-    MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
-    MLTTUniverses.Syntax.NormalFormsCanonical,
-    MLTTUniverses.Syntax.NormalFormsRen, MLTTUniverses.Syntax.Weakening,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

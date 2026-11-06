@@ -21,9 +21,6 @@
     without evaluation of substituted terms (backlog, 2026-10-21).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSim, CartesianGlue.NbeCofinal,
-    CartesianGlue.NbeCtx, CartesianGlue.NbePerRen,
-    CartesianGlue.SubstLaws, CartesianGlue.ContextLaws, Stdlib.
 
     License: MIT. *)
 

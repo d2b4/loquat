@@ -18,7 +18,6 @@
     every typing derivation has such a copy.
 
     System: STLC_NbE. Layer: semantic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC_NbE.Normal, Stdlib.
 
     License: MIT. *)
 

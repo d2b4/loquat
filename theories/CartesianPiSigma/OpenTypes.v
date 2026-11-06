@@ -18,7 +18,6 @@
     needs (OpenConversion.v).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenComputability, Stdlib.
 
     License: MIT. *)
 

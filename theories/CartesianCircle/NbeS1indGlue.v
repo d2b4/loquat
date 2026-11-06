@@ -17,9 +17,6 @@
     arXiv 2101.11479v2, Fig. 11, p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeHcomS1ind, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeSimS1, CartesianCircle.NbePerExt,
-    CartesianInterval.Valuations, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

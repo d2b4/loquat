@@ -19,8 +19,6 @@
     C1a's and this row's syntax, judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenKan,
-    CartesianCircle.ComPiSigmaSteps, LibCubical.OpenKanSigma, Stdlib.
 
     License: MIT. *)
 

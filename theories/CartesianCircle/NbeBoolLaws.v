@@ -13,7 +13,6 @@
     lifted to the computations of Computations.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeRegular.
 
     License: MIT. *)
 

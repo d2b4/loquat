@@ -9,10 +9,6 @@
     MLTTUniverses.Checker.DeepNormType.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.TypingProperties.DeepNormDefinition,
-    MLTTUniverses.TypingProperties.DeepNormProperties,
-    MLTTUniverses.TypingProperties.NormalisationType, Stdlib.
 
     License: MIT; written here. *)
 

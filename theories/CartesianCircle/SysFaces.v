@@ -16,8 +16,6 @@
     the laws of systems read from SysLaws.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.SysLaws,
-    CartesianCircle.Presupposition, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

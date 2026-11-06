@@ -10,8 +10,6 @@
     fuel, for all the functions at once, as Fuel.v's monotonicity.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.StageLaws, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

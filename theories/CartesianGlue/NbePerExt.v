@@ -16,8 +16,6 @@
     relations goes through extensionality, derived from NbeSim.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSim, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ContextLaws.
 
     License: MIT. *)
 

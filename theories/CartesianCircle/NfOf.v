@@ -32,8 +32,6 @@
     (p. 21), whose [fhcom] is the stuck composition here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Inversion, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

@@ -13,20 +13,6 @@
     itself, without the partial-function monad.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.TypingProperties.Normalisation,
-    MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.Stability, MLTT.Algorithmic.TypingSoundness,
-    MLTT.Algorithmic.TypingWeakening, MLTT.Checker.DecisionBasics,
-    MLTT.Checker.ConvDecisionClosed, MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences, MLTT.TypingProperties.Boundary,
-    Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

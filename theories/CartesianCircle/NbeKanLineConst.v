@@ -20,11 +20,6 @@
     NbeKanLine.v (CartesianPiSigma, [ckan_line_dup]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLineGlueOff, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeRegular,
-    CartesianCircle.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.Instances,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

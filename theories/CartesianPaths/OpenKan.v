@@ -21,10 +21,6 @@
       composition.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.NormalSystems,
-    CartesianPaths.ComPathTyping, CartesianPaths.KanComputability,
-    CartesianPaths.SyntaxDec, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -8,8 +8,6 @@
     recursive case, so that the two relations need not be mutual.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

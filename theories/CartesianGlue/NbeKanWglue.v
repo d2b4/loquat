@@ -17,15 +17,6 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanFiber, CartesianGlue.NbeSemGlue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.NbePerGlue,
-    CartesianGlue.NbeSplit, CartesianGlue.NbeSemSigma,
-    CartesianGlue.NbeSemPath, CartesianGlue.NbeSubst,
-    CartesianGlue.NbeGlueEval, CartesianGlue.NbeGlue,
-    CartesianGlue.NbeCtx, CartesianGlue.ComGlue,
-    CartesianGlue.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     partial type.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenFundamental,
-    CartesianGlue.Restriction, Stdlib.
 
     License: MIT. *)
 

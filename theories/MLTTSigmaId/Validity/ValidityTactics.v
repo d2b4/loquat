@@ -11,9 +11,6 @@
     resolves are local there, and declared here.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, LibLogRel.ValidityTactics.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

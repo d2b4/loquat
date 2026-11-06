@@ -19,8 +19,6 @@
     LibLogRel.Syntax.PiLaws, given with D3's terms.
 
     System: MLTTUnivalence. Layer: specification.
-    Dependencies: MLTTUniverses.Syntax.All, LibLogRel.TermFormers,
-    LibLogRel.Syntax.FormerLaws, LibLogRel.UnivalenceAxioms, Stdlib.
 
     License: MIT. *)
 

@@ -9,16 +9,6 @@
     Departure: a type's clause holds its reading, which C3's relation does not.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPiParts,
-    CartesianUniverses.ContextLaws, CartesianUniverses.CtxConv,
-    CartesianUniverses.Functionality, CartesianUniverses.GluingInversion,
-    CartesianUniverses.GluingParts, CartesianUniverses.GluingReflect,
-    CartesianUniverses.GluingTeq, CartesianUniverses.GluingTotal,
-    CartesianUniverses.Inversion, CartesianUniverses.NbeCsemSubst,
-    CartesianUniverses.NbePathEnds, CartesianUniverses.NbeRbPath,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.Substitution, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

@@ -10,9 +10,6 @@
     MLTT.TypingProperties.WeakDeclarativeInstance.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericConsequences,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -11,12 +11,6 @@
     applications given at every pair of reducibly equal arguments.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Irrelevance, .Symmetry,
-    .Transitivity, .Weakening, .Reduction, .Neutral, .Inversion,
-    .Conversion, MLTTUniverses.LogicalRelation.Introductions.Pi,
-    .Lambda.
 
     License: MIT. *)
 

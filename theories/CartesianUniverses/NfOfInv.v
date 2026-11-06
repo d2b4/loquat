@@ -11,8 +11,6 @@
     with the cases of NfOf.v that C3 lacks.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOf,
-    CartesianUniverses.Presupposition, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

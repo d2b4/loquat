@@ -9,9 +9,6 @@
     written here.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context,
-    MLTTUniverses.Syntax.NormalForms, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

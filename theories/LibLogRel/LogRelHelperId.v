@@ -17,11 +17,6 @@
     instance resolution.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelUniverse, LibLogRel.LogRelId, LibLogRel.LogRelDef,
-    LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

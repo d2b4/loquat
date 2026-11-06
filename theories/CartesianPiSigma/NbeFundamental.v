@@ -14,15 +14,6 @@
     Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeFundMotive, CartesianPiSigma.NbeSemVar,
-    CartesianPiSigma.NbeSemIf, CartesianPiSigma.NbeSemPi,
-    CartesianPiSigma.NbeSemSigma, CartesianPiSigma.NbeSemPath,
-    CartesianPiSigma.NbeSemPathLam, CartesianPiSigma.NbeSemSplit,
-    CartesianPiSigma.NbeSemCom, CartesianPiSigma.NbeSemComTypes,
-    CartesianPiSigma.NbeSemComBool, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.Induction, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.DimStability,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -18,7 +18,6 @@
     counterpart, as the fragment has no paths.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Inversion, Stdlib.
 
     License: MIT. *)
 

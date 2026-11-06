@@ -17,8 +17,6 @@
     induction.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.RenLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

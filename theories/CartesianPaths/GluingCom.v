@@ -18,10 +18,6 @@
     [com_path_tube_ocomp]. The paper has no Kan operation.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingComBool, CartesianPaths.Gluing,
-    CartesianPaths.GluingReflection, CartesianPaths.ComPathTyping,
-    CartesianPaths.VcomTyping, CartesianInterval.Decision,
-    CartesianPaths.KanTyping, Stdlib.
 
     License: MIT. *)
 

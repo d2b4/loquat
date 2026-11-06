@@ -8,8 +8,6 @@
     Faces.v).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Evaluation, CartesianPaths.StageLaws,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

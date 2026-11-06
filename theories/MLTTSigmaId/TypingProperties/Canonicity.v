@@ -11,17 +11,6 @@
     Type Theory, POPL 2018.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Inversion,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions,
-    MLTTSigmaId.Fundamental.Fundamental,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Consistency.
 
     License: MIT. *)
 

@@ -19,12 +19,6 @@
     (p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingWglueAt,
-    CartesianCircle.GluingIcomTubeAt, CartesianCircle.GluingComAtSigma,
-    CartesianCircle.GluingComAtCoe, CartesianCircle.GluingPaths,
-    CartesianCircle.ComGlueTyping, CartesianCircle.FiberTyping,
-    CartesianCircle.ComGlueLaws, CartesianInterval.Stability,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

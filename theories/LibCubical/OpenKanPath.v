@@ -20,7 +20,6 @@
     Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

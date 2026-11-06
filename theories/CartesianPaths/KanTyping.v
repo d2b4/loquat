@@ -13,8 +13,6 @@
     judgments.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.KanSystems, CartesianInterval.Unify,
-    CartesianInterval.Stages, LibCubical.KanTyping, Stdlib.
 
     License: MIT. *)
 

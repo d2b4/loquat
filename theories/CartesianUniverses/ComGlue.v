@@ -19,7 +19,6 @@
     the cofibration and the equivalence that its [unglue] carries.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.Equivalences.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     the codes unchanged.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.SyntaxLaws, CartesianInterval.Stages,
-    LibCubical.TermSubst.
 
     License: MIT. *)
 

@@ -8,9 +8,6 @@
     embValidTyOne; the rest is in MLTT.Validity.Escape.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, .Induction, .Irrelevance, .IrrelevancePER.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

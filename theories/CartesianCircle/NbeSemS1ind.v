@@ -21,9 +21,6 @@
     branch there and at [loop(i)] its branch at [loop] applied at [i].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNeS1ind, CartesianCircle.NbeSemJudg,
-    CartesianCircle.NbeSemS1indLoop, CartesianCircle.NbeSemS1, CartesianCircle.NbeSemPi,
-    CartesianCircle.NbePlam, CartesianCircle.SubstLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

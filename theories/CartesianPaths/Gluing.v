@@ -31,8 +31,6 @@
     relation tracks.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Reflection, CartesianPaths.Injectivity,
-    CartesianPaths.StageLaws, Stdlib.
 
     License: MIT. *)
 

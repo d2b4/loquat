@@ -8,7 +8,6 @@
     (semantic judgments, p. 28), for C1b-SNe's rules (Typing.v).
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Model.
 
     License: MIT. *)
 

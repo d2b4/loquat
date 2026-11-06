@@ -21,12 +21,6 @@
     33, 2023, §7.5 (Theorem 7.4, the fundamental theorem, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingComGlueRule, CartesianGlue.GluingPiSigma,
-    CartesianGlue.ComGlueTyping, CartesianGlue.Injectivity,
-    CartesianGlue.NormalForms, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.DimStability, CartesianInterval.Stability,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

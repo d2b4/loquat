@@ -15,8 +15,6 @@
     the level follows [uels_cof] (NbeCofLevels.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerSim, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

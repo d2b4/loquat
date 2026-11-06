@@ -69,9 +69,6 @@
     right side, [com_glue], in [ComGlue.v].
 
     System: CartesianCircle. Layer: specification.
-    Dependencies: CartesianCircle.Syntax, CartesianCircle.Equivalences,
-    CartesianCircle.ComGlue, CartesianInterval.Entailment,
-    Stdlib.
 
     License: MIT. *)
 

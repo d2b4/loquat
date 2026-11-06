@@ -16,12 +16,6 @@
     take [com_coh]; the fundamental lemma carries them from [T_com].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemComPrem,
-    CartesianCircle.NbeSemPath, CartesianCircle.NbeSemMotive,
-    CartesianCircle.SubstLaws, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
-    Stdlib.
 
     License: MIT. *)
 

@@ -14,9 +14,6 @@
     [teq_shift], symmetry and transitivity ([teq_stages_of]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect, CartesianUniverses.NbePerShift,
-    CartesianUniverses.NbePerSym, CartesianUniverses.NbePerTransitivity,
-    CartesianUniverses.NbePerTrans, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

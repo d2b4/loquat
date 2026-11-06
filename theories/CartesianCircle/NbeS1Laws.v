@@ -10,8 +10,6 @@
     [cnf_unique].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePer, CartesianInterval.Semantics,
-    Stdlib.
 
     License: MIT. *)
 

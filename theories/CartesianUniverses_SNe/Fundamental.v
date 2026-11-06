@@ -9,7 +9,6 @@
     their decoding.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.ModelRules.
 
     License: MIT. *)
 

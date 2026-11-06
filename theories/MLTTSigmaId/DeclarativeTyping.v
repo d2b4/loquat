@@ -16,7 +16,6 @@
     MLTTSigmaId.DeclarativeInduction.
 
     System: MLTTSigmaId. Layer: specification.
-    Dependencies: MLTTSigmaId.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

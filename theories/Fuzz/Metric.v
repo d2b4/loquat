@@ -10,7 +10,6 @@
     2010), with rationals in place of reals.
 
     System: Fuzz. Layer: semantic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Sensitivity, LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

@@ -20,9 +20,6 @@
     back under the equation by CtxConv.v.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Reflection, CartesianCircle.CtxConv,
-    CartesianInterval.Unify, CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

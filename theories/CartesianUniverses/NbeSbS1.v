@@ -9,8 +9,6 @@
     coherence and of [s1per] are restated for [csb].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSbRead, CartesianUniverses.NbeCofS1,
-    Stdlib.
 
     License: MIT. *)
 

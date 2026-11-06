@@ -23,8 +23,6 @@
       for its variable, the fragment's [E_unglue_face].
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Domain, CartesianGlue_Plain.Typing,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

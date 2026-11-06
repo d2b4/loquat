@@ -13,8 +13,6 @@
     computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTypeEq, CartesianInterval.InstanceLaws,
-    LibCubical.OpenTypeEqPath, LibCubical.OpenTypeEqGlue, Stdlib.
 
     License: MIT. *)
 

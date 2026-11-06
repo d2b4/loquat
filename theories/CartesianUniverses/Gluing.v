@@ -40,8 +40,6 @@
     Part (n4b) of C4's Norm (docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingClauses,
-    CartesianUniverses.NbeCtx, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

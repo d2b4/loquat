@@ -22,14 +22,6 @@
     written with the fields it uses.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.GenericProperties, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.WellWeakening, and
-    the property classes of LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
-    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.SigIdTypingProperties and LibLogRel.SigIdRedTermProperties.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

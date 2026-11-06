@@ -20,18 +20,6 @@
     asks.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.Substitution,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.SubjectReductionSteps,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Algorithmic.ConvCompleteness.
 
     License: MIT. *)
 

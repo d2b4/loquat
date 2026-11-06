@@ -8,7 +8,6 @@
     its endpoints.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelRules, Stdlib.
 
     License: MIT. *)
 

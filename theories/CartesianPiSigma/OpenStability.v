@@ -13,7 +13,6 @@
     on the size of the type.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenTypes, Stdlib.
 
     License: MIT. *)
 

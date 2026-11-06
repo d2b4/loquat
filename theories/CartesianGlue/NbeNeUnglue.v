@@ -15,11 +15,6 @@
     neutral [unglue].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlueGlue, CartesianGlue.NbeNePath,
-    CartesianGlue.NbePerShiftGlue, CartesianGlue.NbePerGlue,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

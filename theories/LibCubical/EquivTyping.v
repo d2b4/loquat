@@ -18,7 +18,6 @@
     version, §2.7 (pp. 442–443).
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -14,9 +14,6 @@
     each side reads back at a fuel of its own.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeFundamental, CartesianPiSigma.Typing,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

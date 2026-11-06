@@ -13,8 +13,6 @@
     the completeness model of NbePer.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanFiber, CartesianGlue.ComGlueLaws,
-    CartesianGlue.NbeSemPath, Stdlib.
 
     License: MIT. *)
 

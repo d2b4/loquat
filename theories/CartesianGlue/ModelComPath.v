@@ -16,7 +16,6 @@
     endpoint ([tube_on_a], [tube_on_0], [tube_on_1]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelCom, CartesianGlue.KanTyping, Stdlib.
 
     License: MIT. *)
 

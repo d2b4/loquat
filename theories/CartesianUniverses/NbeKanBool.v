@@ -25,11 +25,6 @@
     readings of one composition.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKan, CartesianUniverses.NbeNeIf,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeShiftLaws,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

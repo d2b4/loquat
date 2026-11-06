@@ -20,7 +20,6 @@
     hypotheses.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRenLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

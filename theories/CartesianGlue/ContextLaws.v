@@ -12,7 +12,6 @@
     on contexts.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.SubstLaws, LibCubical.Contexts, Stdlib.
 
     License: MIT. *)
 

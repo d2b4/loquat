@@ -7,10 +7,6 @@
     is removed.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.Notations,
-    MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context,
-    MLTT.Syntax.NormalForms, MLTT.Syntax.NormalFormsRen,
-    MLTT.Syntax.Weakening, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,8 +10,6 @@
     p. 20, by Lemma 4.13).
 
     System: NumFuzz. Layer: syntactic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, Fuzz.Grade,
-    Fuzz.Sensitivity, LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

@@ -20,10 +20,6 @@ Source: Written here, following C2's NbeKanValidDsubst.v
     (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanValid, CartesianCircle.ComGlueLaws,
-    CartesianCircle.ContextLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

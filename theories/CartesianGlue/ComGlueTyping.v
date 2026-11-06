@@ -17,10 +17,6 @@
     judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.WeakGlueTyping,
-    CartesianGlue.TypingInversion, CartesianGlue.ComGlueLaws,
-    CartesianInterval.Stability, CartesianInterval.NormalEquiv,
-    CartesianInterval.Entailment, LibCubical.ComGlueTyping, Stdlib.
 
     License: MIT. *)
 

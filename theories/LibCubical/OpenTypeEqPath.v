@@ -21,7 +21,6 @@
     computability of [A] (Remark 4.2 (5), p. 17), as [ofund_tm] does.
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

@@ -14,9 +14,6 @@
     environment of the code to the code's own by cofinality.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCodes, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeShiftNat, Stdlib.
 
     License: MIT. *)
 

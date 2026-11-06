@@ -20,10 +20,6 @@
     closure under equality.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.EvalStage,
-    CartesianGlue.ReadingLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.DimStability, CartesianGlue.SubstLaws,
-    CartesianGlue.Functionality, CartesianGlue.Presupposition, Stdlib.
 
     License: MIT. *)
 

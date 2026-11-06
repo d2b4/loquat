@@ -21,8 +21,6 @@
     closures holding terms under a substitution.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.EvalSimilar, CartesianUniverses.Fuel,
-    CartesianUniverses.SubstLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

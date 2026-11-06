@@ -15,8 +15,6 @@
     reads a term at every stage.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeFundamental, CartesianPaths.Normalization,
-    CartesianPaths.Reflection, CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

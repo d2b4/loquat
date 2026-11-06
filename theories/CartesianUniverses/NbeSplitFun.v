@@ -12,12 +12,6 @@
     projection in place of the split.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeCofReadings, CartesianUniverses.NbeSemSigmaRel,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.IdentityEquiv,
-    CartesianUniverses.NbeSplit, Stdlib.
 
     License: MIT. *)
 

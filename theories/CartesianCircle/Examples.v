@@ -10,7 +10,6 @@
     with C2.
 
     System: CartesianCircle. Layer: specification.
-    Dependencies: CartesianCircle.Typing, Stdlib.
 
     License: MIT. *)
 

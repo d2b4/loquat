@@ -27,8 +27,6 @@
       neutral ([vs1ind]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NfOf, CartesianCircle.Fuel,
-    CartesianCircle.Presupposition, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

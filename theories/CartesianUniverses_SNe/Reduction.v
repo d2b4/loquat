@@ -20,7 +20,6 @@
       by a step, as in C4 (CartesianUniverses.Reduction).
 
     System: CartesianUniverses_SNe. Layer: specification.
-    Dependencies: CartesianUniverses_SNe.Examples, Stdlib.
 
     License: MIT. *)
 

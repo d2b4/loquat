@@ -9,11 +9,6 @@
     ([kan_comp_path]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanBool, CartesianGlue.KanTyping,
-    CartesianGlue.NbePlam, CartesianGlue.NbeSplit,
-    CartesianGlue.NbeSemPi, CartesianGlue.NbeBeta,
-    CartesianGlue.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

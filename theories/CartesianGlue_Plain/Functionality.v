@@ -15,7 +15,6 @@
     formation, a premise of [T_unglue] here (Typing.v).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Substitution, Stdlib.
 
     License: MIT. *)
 

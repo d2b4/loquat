@@ -15,8 +15,6 @@
     the functions at once. The search is Stdlib's [ConstructiveEpsilon].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.FuelOrder,
-    CartesianPiSigma.Evaluation, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

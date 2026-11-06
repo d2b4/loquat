@@ -21,7 +21,6 @@
     type's endpoint.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGluePi, Stdlib.
 
     License: MIT. *)
 

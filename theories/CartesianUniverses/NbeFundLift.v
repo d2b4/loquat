@@ -11,13 +11,6 @@
     model (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundCodes, CartesianUniverses.NbeKanCon,
-    CartesianUniverses.NbeKanCodePi, CartesianUniverses.NbeKanCodePath,
-    CartesianUniverses.NbeKanCodeGlue, CartesianUniverses.NbeKanCodeLift,
-    CartesianUniverses.NbeSemCodesGlue, CartesianUniverses.NbeSemLiftCon,
-    CartesianUniverses.NbeSemLiftCodes, CartesianUniverses.DimStability,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -9,10 +9,6 @@
     (NbeKan.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomPrem,
-    CartesianCircle.NbePerExt, CartesianCircle.NbeSubst,
-    CartesianInterval.Stages, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

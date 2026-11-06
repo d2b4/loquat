@@ -12,7 +12,6 @@
     Substitutions, JFP 1991).
 
     System: STLC_Intrinsic. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

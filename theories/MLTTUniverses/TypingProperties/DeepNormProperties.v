@@ -11,8 +11,6 @@
     checker does not use it.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -9,8 +9,6 @@
     Source: Written here, extending NbeNatural.v; no source.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeNatural, CartesianPaths.EvalTmSubst,
-    CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

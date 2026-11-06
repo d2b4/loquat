@@ -14,8 +14,6 @@
     of values (EvalRen.v).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.EvalRen, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

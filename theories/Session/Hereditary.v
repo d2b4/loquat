@@ -9,8 +9,6 @@
     p. 404) proved in Session.Normalization.
 
     System: Session. Layer: semantic metatheory.
-    Dependencies: LibSteps.Steps, Session.Syntax, Session.Typing,
-    Session.Safety, Session.Progress, Session.RenamingSteps, Stdlib.
 
     License: MIT. *)
 

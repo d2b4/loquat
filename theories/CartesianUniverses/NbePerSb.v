@@ -9,8 +9,6 @@
     Source: Written here, following C4's NbeSimDir.v and NbePerSim.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerMove, CartesianUniverses.NbeSbS1,
-    CartesianUniverses.Equivalences, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

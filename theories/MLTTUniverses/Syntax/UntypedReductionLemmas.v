@@ -9,13 +9,6 @@
     redalg_lift, are written here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTTUniverses.Notations,
-    MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
-    MLTTUniverses.Syntax.NormalFormsCanonical,
-    MLTTUniverses.Syntax.NormalFormsRen,
-    MLTTUniverses.Syntax.Weakening, MLTTUniverses.Syntax.WeakeningSimpl,
-    MLTTUniverses.Syntax.UntypedReduction, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

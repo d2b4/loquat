@@ -17,8 +17,6 @@
     1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanPiBody,
-    CartesianInterval.Semantics.
 
     License: MIT. *)
 

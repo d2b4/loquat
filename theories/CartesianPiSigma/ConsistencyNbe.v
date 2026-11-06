@@ -10,8 +10,6 @@
     Source: Written here, for the experiment.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeCompleteness,
-    CartesianPiSigma.Typing, Stdlib.
 
     License: MIT. *)
 

@@ -39,8 +39,6 @@
       presupposes both, of the contexts and types of its judgments.
 
     System: CartesianPiSigma. Layer: specification.
-    Dependencies: CartesianPiSigma.Syntax, CartesianInterval.Entailment,
-    Stdlib.
 
     License: MIT. *)
 

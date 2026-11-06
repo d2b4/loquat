@@ -20,9 +20,6 @@
     typing, are LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.CofStability,
-    CartesianUniverses.IdentitySquare, CartesianUniverses.Inversion,
-    LibCubical.GlueTyping, Stdlib.
 
     License: MIT. *)
 

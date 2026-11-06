@@ -20,13 +20,6 @@
     completeness of normalization guarantees to exist.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingFundamental,
-    CartesianPiSigma.NbeCompleteness, CartesianPiSigma.SyntaxDec,
-    CartesianPiSigma.GluingReflection, CartesianPiSigma.Fuel,
-    CartesianPiSigma.EvalStageExt, CartesianPiSigma.Presupposition,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.NormalForms,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

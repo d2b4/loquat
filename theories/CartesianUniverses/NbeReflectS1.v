@@ -17,9 +17,6 @@
     closure and a relation equivalent to [s1_rel].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbeCofS1, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeS1Laws, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -17,8 +17,6 @@
     LibCubical.EquivTyping's, taken at this row's judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Substitution, LibCubical.EquivTyping,
-    Stdlib.
 
     License: MIT. *)
 

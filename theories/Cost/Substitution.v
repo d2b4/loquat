@@ -5,7 +5,6 @@
     substitution), as in `STLC/Substitution.v`.
 
     System: Cost. Layer: syntactic metatheory.
-    Dependencies: Cost.Syntax, Cost.Typing, Stdlib.
 
     License: MIT. *)
 

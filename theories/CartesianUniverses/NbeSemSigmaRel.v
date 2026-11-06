@@ -19,8 +19,6 @@
     environment, from [teq_cof_lvl].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemPi, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.Fuel, CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

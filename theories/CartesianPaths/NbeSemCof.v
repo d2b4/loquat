@@ -14,8 +14,6 @@
     to the fundamental lemma.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeSemantic, CartesianPaths.NbeComEq,
-    CartesianPaths.Fundamental, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

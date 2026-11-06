@@ -8,10 +8,6 @@
     isCode_ren, are written here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTUniverses.AutoSubst.Extra, MLTTUniverses.Syntax.Context,
-    MLTTUniverses.Syntax.NormalForms,
-    MLTTUniverses.Syntax.NormalFormsCanonical, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

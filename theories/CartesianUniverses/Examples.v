@@ -16,7 +16,6 @@
     of the rules C4 shares with C3.
 
     System: CartesianUniverses. Layer: specification.
-    Dependencies: CartesianUniverses.Typing, Stdlib.
 
     License: MIT. *)
 

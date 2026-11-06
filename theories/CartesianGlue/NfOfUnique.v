@@ -22,11 +22,6 @@
     unifiers; here they are related at the instances.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NfOfInv, CartesianGlue.NfOfCtx,
-    CartesianGlue.SysFaces, CartesianGlue.Uniqueness,
-    CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianInterval.FaceSystems,
-    Stdlib.
 
     License: MIT. *)
 

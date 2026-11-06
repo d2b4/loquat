@@ -5,8 +5,6 @@
     chapters Smallstep and Norm (Pierce et al.).
 
     System: STLC. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Safety, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

@@ -22,10 +22,6 @@
     at a shifted stage are NbeSemDsubst.v's [csem_shift].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Entailment, CartesianUniverses.NbeSplit,
-    CartesianUniverses.NbeShiftLaws, Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     read in the completeness model of NbePer.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanContr, CartesianGlue.NbePerRen,
-    CartesianGlue.NbePerShiftGlue, CartesianInterval.Stages.
 
     License: MIT. *)
 

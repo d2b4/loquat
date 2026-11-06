@@ -10,8 +10,6 @@
     NbeComEq.v.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.VcomTyping, CartesianPaths.NbeRules,
-    CartesianPaths.Fundamental, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

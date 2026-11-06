@@ -24,12 +24,6 @@
     through the glued judgments.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSim, CartesianGlue.GluingValid,
-    CartesianGlue.CofStability, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstInstances, CartesianGlue.Substitution,
-    CartesianGlue.Functionality, CartesianGlue.Renaming,
-    CartesianGlue.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

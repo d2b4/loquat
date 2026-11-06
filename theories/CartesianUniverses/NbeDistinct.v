@@ -14,10 +14,6 @@
     [ty_eq_bool_U] and [ty_eq_path_U], at all of C4's type formers.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamentalEnv,
-    CartesianUniverses.NbeCanon, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.Typing, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

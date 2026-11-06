@@ -10,7 +10,6 @@
     Terms Using Generalized Inductive Types, CSL 1999).
 
     System: STLC_Intrinsic. Layer: algorithms.
-    Dependencies: STLC_Intrinsic.Syntax, Stdlib.
 
     License: MIT. *)
 

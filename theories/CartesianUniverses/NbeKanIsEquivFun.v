@@ -22,8 +22,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIsEquivLine,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.ComU, Stdlib.
 
     License: MIT. *)
 

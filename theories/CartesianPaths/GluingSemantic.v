@@ -24,9 +24,6 @@
       under no cofibration hypotheses.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Gluing, CartesianPaths.GluingReflection,
-    CartesianPaths.GluingRenaming, CartesianPaths.OpenSubst,
-    CartesianPaths.NbeSemPaths, CartesianPaths.NbeSemIf, Stdlib.
 
     License: MIT. *)
 

@@ -14,13 +14,6 @@
     LogRel-Coq.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Introductions.Universe, .Nat,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, .Expansion, MLTTUniverses.Validity.Introductions.Pi.
 
     License: MIT. *)
 

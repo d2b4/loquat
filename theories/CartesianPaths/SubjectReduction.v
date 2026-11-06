@@ -12,7 +12,6 @@
     the rule for its right branch asks that the left one fails.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Reduction, Stdlib.
 
     License: MIT. *)
 

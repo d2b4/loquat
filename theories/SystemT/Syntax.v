@@ -13,7 +13,6 @@
     injection carries the type of the other summand.
 
     System: SystemT. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -17,10 +17,6 @@
     Injectivity.v's [whd] reads, whose laws are proved here.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.FaceDecision, CartesianGlue_Plain.Injectivity,
-    CartesianGlue_Plain.Inversion, CartesianGlue_Plain.Substitution,
-    CartesianGlue_Plain.SysFaces, CartesianGlue_Plain.Stability, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

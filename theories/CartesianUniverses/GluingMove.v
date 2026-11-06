@@ -8,8 +8,6 @@
     Source: Written here, for the clauses of Gluing.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingInversion,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeGlueCodes.
 
     License: MIT. *)
 

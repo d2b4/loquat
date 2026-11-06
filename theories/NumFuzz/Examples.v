@@ -8,8 +8,6 @@
     p. 10, with the rounding step of Definition 4.16, p. 21.
 
     System: NumFuzz. Layer: specification.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, Fuzz.Grade,
-    LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

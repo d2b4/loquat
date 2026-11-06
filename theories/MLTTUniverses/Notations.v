@@ -11,7 +11,6 @@
     logical relation and validity are left out until those are adapted.
 
     System: MLTTUniverses. Layer: specification.
-    Dependencies: LibLogRel.JudgmentNotations, MLTTUniverses.AutoSubst.Ast.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

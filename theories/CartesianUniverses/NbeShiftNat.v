@@ -11,8 +11,6 @@
     (the decision of 2026-10-31 on the clauses at [TEl]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeShiftCodes, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

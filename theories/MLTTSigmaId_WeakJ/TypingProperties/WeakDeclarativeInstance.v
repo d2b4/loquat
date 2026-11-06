@@ -8,12 +8,6 @@
     and the instance TypingIdElimCompDeclProperties, written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericTyping,
-    MLTTSigmaId_WeakJ.GenericTypingProperties, MLTTSigmaId_WeakJ.GenericTypingBundle,
-    MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId_WeakJ.DeclarativeInduction,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

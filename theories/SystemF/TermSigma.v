@@ -9,7 +9,6 @@
     `SystemF/TypeSigma.v`.
 
     System: SystemF. Layer: syntax.
-    Dependencies: SystemF.Syntax, SystemF.TypeSigma.
 
     License: MIT. *)
 

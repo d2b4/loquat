@@ -20,8 +20,6 @@
     WfTypeUnivProperties.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.WellWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

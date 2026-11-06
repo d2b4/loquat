@@ -14,7 +14,6 @@
     memory).
 
     System: Cost. Layer: specification.
-    Dependencies: Cost.Syntax, Stdlib.
 
     License: MIT. *)
 

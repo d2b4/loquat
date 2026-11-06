@@ -32,9 +32,6 @@
       indices, so a stage [I] is left implicit.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Injectivity,
-    CartesianPaths.Consistency, CartesianPaths.Examples,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

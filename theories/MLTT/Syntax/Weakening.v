@@ -17,12 +17,6 @@
     MLTT.Syntax.WeakeningLemmas.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Utils, LibLogRel.Tactics,
-    MLTT.Notations, MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTT.Syntax.Context, MLTT.Syntax.NormalForms,
-    MLTT.Syntax.NormalFormsRen, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

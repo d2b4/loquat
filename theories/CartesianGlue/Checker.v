@@ -21,9 +21,6 @@
     determined by the type read under the hypotheses (CheckerGlue.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.CheckerRules, CartesianGlue.CheckerIntro,
-    CartesianGlue.CheckerGlue, CartesianGlue.Primes,
-    CartesianInterval.Decision, CartesianInterval.Pointed, Stdlib.
 
     License: MIT. *)
 

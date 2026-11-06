@@ -26,10 +26,6 @@
     (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanValid,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

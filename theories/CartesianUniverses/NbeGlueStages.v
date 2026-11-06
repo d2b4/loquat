@@ -13,9 +13,6 @@
     becoming hypotheses at every stage.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianUniverses.NbeUnglueCross,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 

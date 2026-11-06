@@ -18,9 +18,6 @@
     uses.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReify, CartesianGlue.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

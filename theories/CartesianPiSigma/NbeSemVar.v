@@ -11,7 +11,6 @@
     substitution (SubstLaws.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemForm, CartesianPiSigma.SubstLaws.
 
     License: MIT. *)
 

@@ -11,18 +11,6 @@
     theories/Algorithmic/AlgorithmicTypingProperties.v, adapted.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.BundledInstances,
-    MLTT.Algorithmic.IntermediateInstance,
-    MLTT.Algorithmic.ConvCompleteness,
-    MLTT.Algorithmic.TypingWeakening,
-    MLTT.Algorithmic.AlgorithmicInstance.
 
     License: MIT; type_uniqueness adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

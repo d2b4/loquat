@@ -9,8 +9,6 @@
     MLTT.Syntax.NormalFormsRen.
 
     System: MLTT. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.AutoSubst.Extra,
-    LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

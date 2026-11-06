@@ -12,7 +12,6 @@
     whether a computation is ever defined is not decidable.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeNePair, Stdlib.
 
     License: MIT. *)
 

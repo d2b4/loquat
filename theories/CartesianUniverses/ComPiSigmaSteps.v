@@ -15,8 +15,6 @@
     rules.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.ComPiSigmaTyping,
-    CartesianUniverses.Inversion, Stdlib.
 
     License: MIT. *)
 

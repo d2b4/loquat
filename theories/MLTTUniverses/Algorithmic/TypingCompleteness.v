@@ -16,18 +16,6 @@
     constructors.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.SubjectReduction,
-    MLTTUniverses.Algorithmic.ConvConvBasics,
-    MLTTUniverses.Algorithmic.ConvCompleteness.
 
     License: MIT. *)
 

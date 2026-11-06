@@ -16,7 +16,6 @@
     whether a computation is ever defined is not decidable.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNePair, Stdlib.
 
     License: MIT. *)
 

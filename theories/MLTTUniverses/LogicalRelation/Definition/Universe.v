@@ -23,8 +23,6 @@
     written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Prelude, Stdlib.
 
     License: MIT. *)
 

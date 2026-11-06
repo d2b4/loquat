@@ -16,7 +16,6 @@
     its left side.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Substitution, Stdlib.
 
     License: MIT. *)
 

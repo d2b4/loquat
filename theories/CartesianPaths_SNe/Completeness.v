@@ -11,7 +11,6 @@
     relates two environments.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.ModelRules, CartesianPaths_SNe.WellShaped.
 
     License: MIT. *)
 

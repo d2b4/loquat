@@ -13,7 +13,6 @@
     that the model gives without soundness.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Fundamental.
 
     License: MIT. *)
 

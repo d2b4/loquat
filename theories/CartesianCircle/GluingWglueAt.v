@@ -18,12 +18,6 @@
     31, 2021, published version, §2.11 (p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingPartialAt,
-    CartesianCircle.GluingComAtSigma, CartesianCircle.GluingComAtPath,
-    CartesianCircle.GluingComAtCoe, CartesianCircle.WeakGlueTyping,
-    CartesianCircle.FiberTyping, CartesianCircle.ComGlueLaws,
-    CartesianCircle.EvalStageExt, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

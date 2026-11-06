@@ -16,13 +16,6 @@
     MLTTTarget.Syntax.WeakeningLemmas.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTTarget.Notations, MLTTTarget.AutoSubst.Extra,
-    MLTTTarget.Syntax.Context, MLTTTarget.Syntax.NormalForms,
-    MLTTTarget.Syntax.NormalFormsCanonical,
-    MLTTTarget.Syntax.NormalFormsRen, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

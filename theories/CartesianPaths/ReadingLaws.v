@@ -9,7 +9,6 @@
     this file.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Domain, Stdlib.
 
     License: MIT. *)
 

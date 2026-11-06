@@ -9,9 +9,6 @@
     shapes ignore weakening.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingEnv,
-    CartesianUniverses.CtxConv, CartesianUniverses.Functionality,
-    CartesianUniverses.NbeCsemSubst, Stdlib.
 
     License: MIT. *)
 

@@ -21,7 +21,6 @@
     the grades of the monad, so the meet is an intersection of patterns.
 
     System: Cost. Layer: algorithms.
-    Dependencies: Cost.Syntax, Cost.Typing, Cost.Patterns, Stdlib.
 
     License: MIT. *)
 

@@ -11,8 +11,6 @@
     Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 7 (p. 9).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeClaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

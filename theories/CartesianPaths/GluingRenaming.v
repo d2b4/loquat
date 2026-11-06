@@ -16,9 +16,6 @@
     and of readings (RenLaws.v).
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Gluing, CartesianPaths.GluingReflection,
-    CartesianPaths.Renaming, CartesianPaths.CtxConv,
-    CartesianPaths.RenLaws, Stdlib.
 
     License: MIT. *)
 

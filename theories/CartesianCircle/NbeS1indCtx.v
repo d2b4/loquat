@@ -21,11 +21,6 @@
     (p. 4).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indVar, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbeSemS1, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSemVar, CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemEquiv,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 

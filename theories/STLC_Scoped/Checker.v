@@ -10,7 +10,6 @@
     2000).
 
     System: STLC_Scoped. Layer: algorithms.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing, Stdlib.
 
     License: MIT. *)
 

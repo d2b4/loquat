@@ -16,9 +16,6 @@
     docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeHcomS1ind, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeSimS1,
-    CartesianInterval.Valuations, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

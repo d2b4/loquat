@@ -7,11 +7,6 @@
     9ca549d: mkParamRedTy for Σ, fstRed and sndRed.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.TransitivityCases, .Escape,
-    .Irrelevance, .Symmetry, .Transitivity, .Reduction, .Inversion, .Conversion,
-    .InstKripke.
 
     License: MIT. *)
 

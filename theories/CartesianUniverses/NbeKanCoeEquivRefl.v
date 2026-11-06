@@ -23,10 +23,6 @@
     [cper_coe_equiv_pair]. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCoeEquivPair,
-    CartesianInterval.InstanceLaws, CartesianUniverses.NbeSemIdEquiv,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeKanExt,
-    CartesianUniverses.NbeIsEquivEq, Stdlib.
 
     License: MIT. *)
 

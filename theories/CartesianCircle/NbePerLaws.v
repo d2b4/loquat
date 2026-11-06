@@ -15,7 +15,6 @@
     (NbeClaws.v); the case of Glue types is NbePerLawsGlue.v's.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerLawsGlue.
 
     License: MIT. *)
 

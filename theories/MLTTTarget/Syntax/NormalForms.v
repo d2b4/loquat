@@ -12,10 +12,6 @@
     LibLogRel.Syntax.Lifts its formers and laws at these terms.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.Syntax.Lifts,
-    MLTTTarget.AutoSubst.Extra, MLTTTarget.Syntax.Context, Stdlib,
-    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

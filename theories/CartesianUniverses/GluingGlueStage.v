@@ -7,11 +7,6 @@
     Source: Written here, for the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingLevels,
-    CartesianUniverses.NbeShiftLaws, CartesianInterval.Decision,
-    CartesianInterval.Entailment, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

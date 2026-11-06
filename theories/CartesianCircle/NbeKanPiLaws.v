@@ -19,9 +19,6 @@
     Theorem 4.19 (1), case Pi-C (p. 25).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanSigmaLaws, CartesianCircle.NbeBeta,
-    CartesianCircle.Typing, CartesianCircle.SubstLaws,
-    CartesianCircle.EvalSimilar, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

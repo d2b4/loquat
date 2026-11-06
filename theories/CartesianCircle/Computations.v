@@ -23,7 +23,6 @@
     computation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Fuel, CartesianCircle.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

@@ -7,8 +7,6 @@
     Information and Computation 115(1), 1994), as in `Graded/Safety.v`.
 
     System: Fuzz. Layer: syntactic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing,
-    Fuzz.Substitution, Stdlib.
 
     License: MIT. *)
 

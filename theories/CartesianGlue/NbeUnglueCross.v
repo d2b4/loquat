@@ -15,8 +15,6 @@
     does not.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReify, CartesianGlue.NbeSubst,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

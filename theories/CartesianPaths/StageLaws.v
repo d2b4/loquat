@@ -8,7 +8,6 @@
     CartesianInterval's Stages.v. C1b-SNe uses this file.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

@@ -11,12 +11,6 @@
     for the relation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Irrelevance, .Symmetry,
-    .Transitivity, .TransitivityParam, .Weakening, .Reduction,
-    .Inversion, .Conversion,
-    MLTTUniverses.LogicalRelation.Introductions.Sigma, .SigmaPair.
 
     License: MIT. *)
 

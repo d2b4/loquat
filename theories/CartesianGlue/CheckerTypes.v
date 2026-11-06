@@ -12,8 +12,6 @@
     at the type of equivalences under its cofibration.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.CheckerCases, CartesianGlue.EquivTyping,
-    CartesianGlue.TypeDecision, Stdlib.
 
     License: MIT. *)
 

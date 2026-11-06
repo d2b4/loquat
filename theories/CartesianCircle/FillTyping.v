@@ -18,7 +18,6 @@
     judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.KanTyping, LibCubical.FillTyping, Stdlib.
 
     License: MIT. *)
 

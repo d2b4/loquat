@@ -19,12 +19,6 @@
     from [T_com].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemComPrem,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

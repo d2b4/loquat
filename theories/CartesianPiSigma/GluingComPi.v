@@ -18,12 +18,6 @@
     NbeKanPi.v. The paper has no Kan operation.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingComSigma,
-    CartesianPiSigma.ComPiSigmaTyping, CartesianPiSigma.Induction,
-    CartesianPiSigma.GluingPiSigma, CartesianPiSigma.GluingCof,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.DimStability,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

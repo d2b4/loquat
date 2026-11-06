@@ -12,7 +12,6 @@
     variables.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NfOf, CartesianCircle.Renaming, Stdlib.
 
     License: MIT. *)
 

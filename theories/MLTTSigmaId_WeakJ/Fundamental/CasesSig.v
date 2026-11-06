@@ -8,17 +8,6 @@
     from FundTySig to FundTmEqSndBeta.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
-    MLTTSigmaId_WeakJ.Validity.Validity,
-    MLTTSigmaId_WeakJ.Validity.Irrelevance,
-    MLTTSigmaId_WeakJ.Validity.IrrelevancePER,
-    MLTTSigmaId_WeakJ.Validity.Properties,
-    MLTTSigmaId_WeakJ.Validity.Escape,
-    MLTTSigmaId_WeakJ.Validity.ValidityTactics, LibLogRel.HoistLetIn,
-    MLTTSigmaId_WeakJ.Validity.Introductions.Universe, .Sigma,
-    .SigmaPair, MLTTSigmaId_WeakJ.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

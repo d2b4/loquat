@@ -12,9 +12,6 @@
     library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
-    MLTTSigmaId_WeakJ.Validity.Validity, LibLogRel.ValidityIrrelevance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -16,9 +16,6 @@
     judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Injectivity,
-    CartesianGlue.CofStability,
-    LibCubical.KanSystems, Stdlib.
 
     License: MIT. *)
 

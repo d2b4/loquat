@@ -14,11 +14,6 @@
     the lower levels by well-founded induction on the level.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Irrelevance,
-    MLTTUniverses.LogicalRelation.SymmetryCases, Stdlib.
 
     License: MIT. *)
 

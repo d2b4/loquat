@@ -27,7 +27,6 @@
     Types have no systems and no [abort], as in C1b.
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

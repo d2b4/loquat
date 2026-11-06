@@ -13,8 +13,6 @@
     LibLogRel.Syntax.ElimSuccLaws's.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations.
 
     License: MIT. *)
 

@@ -26,11 +26,6 @@
     MLTTUniverses and MLTTTarget for the same reason.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.TypingBaseProperties,
-    LibLogRel.AutoSubst, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

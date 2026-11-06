@@ -27,7 +27,6 @@
     Pi-C (p. 25).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

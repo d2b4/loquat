@@ -15,8 +15,6 @@
     judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Reflection, CartesianInterval.Decision,
-    LibCubical.OpenGlueRules, Stdlib.
 
     License: MIT. *)
 

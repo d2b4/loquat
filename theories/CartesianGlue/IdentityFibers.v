@@ -18,7 +18,6 @@
     dimensions, [p] is turned around by composition.
 
     System: CartesianGlue. Layer: specification.
-    Dependencies: CartesianGlue.Examples, Stdlib.
 
     License: MIT. *)
 

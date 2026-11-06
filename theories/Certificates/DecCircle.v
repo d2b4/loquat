@@ -13,8 +13,6 @@
     [CheckerDecision.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.PropDeciders, CartesianCircle.CheckerDecision,
-    CartesianCircle.Decision.
 
     License: MIT. *)
 

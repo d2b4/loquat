@@ -13,33 +13,6 @@
     theorem, is restated in the rows.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.TermFormerLaws,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.GenericProperties, the property classes of
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties
-    and LibLogRel.SigIdRedTermProperties,
-    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
-    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
-    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
-    .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
-    LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
-    LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
-    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion,
-    LibLogRel.LogRelFold, LibLogRel.LogRelIrrelevanceSigId,
-    LibLogRel.LogRelIrrelevance, LibLogRel.LogRelSymmetryLemmas,
-    LibLogRel.LogRelSymmetry, LibLogRel.LogRelTransitivityLemmas,
-    LibLogRel.LogRelTransitivityLemmasSigId,
-    LibLogRel.LogRelTransitivity, LibLogRel.PackedPER,
-    LibLogRel.LogRelTransitivityConsequences, LibLogRel.ValidityDef,
-    LibLogRel.ValidityInduction, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.WellWeakening,
-    LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.AutoSubst,
-    Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -16,7 +16,6 @@
     LogRel-Coq's [Decidability.v] as D1 restates them.
 
     System: LibCert. Layer: algorithms.
-    Dependencies: LibCert.Decider.
 
     License: MIT. *)
 

@@ -11,10 +11,6 @@
     lifts are written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Introductions.Universe, .Lift,
-    MLTTUniverses.Validity.Validity, .Properties.
 
     License: MIT. *)
 

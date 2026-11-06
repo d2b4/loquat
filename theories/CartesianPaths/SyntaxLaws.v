@@ -15,8 +15,6 @@
     Substitutions, JFP 1991).
 
     System: CartesianPaths. Layer: syntax.
-    Dependencies: CartesianPaths.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 

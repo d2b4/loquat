@@ -13,7 +13,6 @@
     equality of types.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Computability, Stdlib.
 
     License: MIT. *)
 

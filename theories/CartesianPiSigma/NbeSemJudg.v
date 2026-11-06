@@ -23,11 +23,6 @@
       each side reads back to the common normal form.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Stability,
-    CartesianPiSigma.NbeReify,
-    CartesianPiSigma.NbeSubst, CartesianPiSigma.SubstLaws, CartesianPiSigma.EvalStageExt,
-    Stdlib.
 
     License: MIT. *)
 

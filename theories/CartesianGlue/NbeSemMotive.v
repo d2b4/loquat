@@ -16,8 +16,6 @@
     substitution.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianGlue.NbeNeIf,
-    CartesianGlue.NbeSemForm, CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -7,9 +7,6 @@
     types and identity types are removed.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.AutoSubst.Extra,
-    LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context, MLTT.Syntax.NormalForms,
-    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

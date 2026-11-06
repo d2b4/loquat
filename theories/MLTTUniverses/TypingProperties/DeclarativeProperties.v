@@ -13,11 +13,6 @@
     MLTTUniverses.TypingProperties.WeakeningCasesUniv.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericConsequences, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances, MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.WeakeningCases,
-    MLTTUniverses.TypingProperties.WeakeningCasesUniv, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

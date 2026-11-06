@@ -15,7 +15,6 @@
     moves of NbeAbsKripke.v. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAbsKripke, CartesianUniverses.Equivalences.
 
     License: MIT. *)
 

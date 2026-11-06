@@ -12,7 +12,6 @@
     importing it, so that Ltac2 does not become its proof mode.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: Ltac2 (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

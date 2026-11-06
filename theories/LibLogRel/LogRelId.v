@@ -18,9 +18,6 @@
     reducibility relation written out in place of RedRel.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelNe, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

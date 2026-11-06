@@ -19,10 +19,6 @@
     row's judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.WeakGlueTyping,
-    CartesianUniverses.TypingInversion, CartesianUniverses.ComGlueLaws,
-    CartesianInterval.Stability, CartesianInterval.NormalEquiv,
-    CartesianInterval.Entailment, LibCubical.ComGlueTyping, Stdlib.
 
     License: MIT. *)
 

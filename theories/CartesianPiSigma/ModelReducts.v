@@ -11,8 +11,6 @@
     (p. 446) and §2.10 (p. 447), which C1c's [Typing.v] defines.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelReduction,
-    CartesianPiSigma.Induction, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

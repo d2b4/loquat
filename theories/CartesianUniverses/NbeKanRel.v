@@ -15,8 +15,6 @@
     has no counterpart.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKan,
-    CartesianUniverses.NbeLineInstance, Stdlib.
 
     License: MIT. *)
 

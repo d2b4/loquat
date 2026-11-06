@@ -14,9 +14,6 @@
     endpoints added to the tube on the faces [x = 0] and [x = 1].
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeModel, CartesianInterval.Decision,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

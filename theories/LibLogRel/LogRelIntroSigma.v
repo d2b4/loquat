@@ -13,12 +13,6 @@
     hints; sndRed, a headline theorem, is restated in the rows.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.LogRelInstKripke, .LogRelNormalRed,
-    .LogRelReductionLemmas, .LogRelReduction, .LogRelWeakening,
-    .LogRelIntroUniverse, .LogRelIntroPoly, .WellTypedForms, Equations,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

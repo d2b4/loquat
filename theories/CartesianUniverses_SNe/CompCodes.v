@@ -9,7 +9,6 @@
     "Experiments"). C1b-SNe has no universe.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.CompRules, Stdlib.
 
     License: MIT. *)
 

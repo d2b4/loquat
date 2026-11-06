@@ -18,10 +18,6 @@
     Computer Science 31, 2021, published version, §2.11 (pp. 448–449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingGluePartAt,
-    CartesianCircle.GluingComAtFill, CartesianCircle.ComGlueTyping,
-    CartesianCircle.Induction, CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

@@ -17,9 +17,6 @@
     (fundamental), p. 29, published version.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeFundMotive, CartesianGlue_Plain.NbeSemIf,
-    CartesianGlue_Plain.NbeSemSplit, CartesianGlue_Plain.Typing,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

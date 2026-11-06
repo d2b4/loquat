@@ -10,9 +10,6 @@
     LibLogRel.RedTermBaseProperties's, which MLTT.GenericAll exports.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Induction, .Inversion,
-    .Escape, .Irrelevance, .Transitivity, .TransitivityConsequences.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

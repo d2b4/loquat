@@ -13,13 +13,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomW, CartesianGlue.NbeKanWglue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.NbeKanSigmaLaws,
-    CartesianGlue.NbeSimClo, CartesianGlue.NbeSubst,
-    CartesianGlue.SyntaxLaws, CartesianGlue.ComGlue,
-    CartesianGlue.NbePlam, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

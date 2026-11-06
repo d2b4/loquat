@@ -9,8 +9,6 @@
     step is a value.
 
     System: Linear. Layer: semantic metatheory.
-    Dependencies: Linear.Syntax, Linear.Typing, Linear.Safety,
-    Linear.Bound, Stdlib.
 
     License: MIT. *)
 

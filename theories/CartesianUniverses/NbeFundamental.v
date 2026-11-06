@@ -19,17 +19,6 @@
     published version.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundTyEq, CartesianUniverses.NbeFundGlue,
-    CartesianUniverses.NbeFundS1, CartesianUniverses.NbeFundEl, CartesianUniverses.NbeFundLift,
-    CartesianUniverses.NbeSemIf, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeSemSigma, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemPathLam, CartesianUniverses.NbeSemSplit,
-    CartesianUniverses.NbeSemCom, CartesianUniverses.NbeSemComTypes,
-    CartesianUniverses.NbeSemComBool, CartesianUniverses.NbeSemForm, CartesianUniverses.NbeKanLineCong,
-    CartesianUniverses.Induction, CartesianUniverses.ContextLaws,
-    CartesianUniverses.DimStability, CartesianUniverses.NbeKanUGlueOff,
-    CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

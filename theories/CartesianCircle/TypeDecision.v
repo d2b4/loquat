@@ -26,15 +26,6 @@
     (l6) of C2's plan (decisions.md).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.FaceDecision,
-    CartesianCircle.Equivalences, CartesianCircle.Inversion,
-    CartesianCircle.NormalForms, CartesianCircle.TypingInversion,
-    CartesianCircle.Renaming, CartesianCircle.ContextLaws,
-    CartesianCircle.SubstLaws, CartesianCircle.CofStability,
-    CartesianCircle.DimStability, CartesianCircle.Restriction,
-    CartesianCircle.Whd, CartesianInterval.Unify,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

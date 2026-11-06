@@ -14,17 +14,6 @@
     Source: Written here, for the axioms of MLTTUnivalence.Axioms.
 
     System: MLTTUnivalence. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.TypingProperties.TypeConstructors,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.CheckDecision,
-    MLTTUniverses.Checker.ConvDecisionClosed,
-    MLTTUniverses.Checker.Decidability,
-    MLTTUnivalence.Axioms, MLTTUnivalence.AxiomsTyping,
-    MLTTUnivalence.Examples.
 
     License: MIT. *)
 

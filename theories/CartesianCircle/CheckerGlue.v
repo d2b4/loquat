@@ -19,11 +19,6 @@
     1607.04156v2, §3, rule Gl-E (p. 7), through [glue_inv_prime].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.CheckerTypes, CartesianCircle.GlueTyping,
-    CartesianCircle.EquivTyping, CartesianCircle.CofStability,
-    CartesianCircle.Renaming, CartesianCircle.TypeDecision,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

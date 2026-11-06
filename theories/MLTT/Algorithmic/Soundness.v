@@ -9,16 +9,6 @@
     theorems take those instances as arguments.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.AlgorithmicExamples,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvSoundness,
-    MLTT.Algorithmic.TypingSoundness.
 
     License: MIT. *)
 

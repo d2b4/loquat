@@ -13,7 +13,6 @@
     universes.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Induction, Stdlib.
 
     License: MIT. *)
 

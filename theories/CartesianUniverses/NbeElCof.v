@@ -17,7 +17,6 @@
     C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerCof, Stdlib.
 
     License: MIT. *)
 

@@ -8,7 +8,6 @@
     it suffices.
 
     System: CartesianPaths_SNe. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths_SNe.NormalForms, Stdlib.
 
     License: MIT. *)
 

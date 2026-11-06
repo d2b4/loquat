@@ -16,9 +16,6 @@
     (part (n3d8d4b4c) of C4's Norm, docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSubst, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.EvalStageExt, CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

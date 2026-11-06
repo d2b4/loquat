@@ -8,19 +8,6 @@
     identity cases.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.SubstConsequences,
-    MLTT.TypingProperties.Stability, MLTT.TypingProperties.Boundary,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.SubjectReduction,
-    MLTT.TypingProperties.NeutralConv,
-    MLTT.TypingProperties.NeutralConvPER,
-    MLTT.TypingProperties.DeclarativeInstance, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

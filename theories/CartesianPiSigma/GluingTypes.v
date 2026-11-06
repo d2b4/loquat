@@ -21,11 +21,6 @@
     clauses at Π and Σ are Kripke over renamings, as the relation's.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingRenaming, CartesianPiSigma.StageLaws,
-    CartesianPiSigma.EvalStage, CartesianPiSigma.ReadingLaws, CartesianPiSigma.Renaming,
-    CartesianPiSigma.DimStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.Presupposition, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

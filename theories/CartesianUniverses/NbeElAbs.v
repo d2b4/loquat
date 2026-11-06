@@ -18,9 +18,6 @@
     (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElPoints, CartesianUniverses.NbeComEl,
-    CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSimLevels, Stdlib.
 
     License: MIT. *)
 

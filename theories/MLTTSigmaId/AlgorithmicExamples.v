@@ -8,8 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId.AlgorithmicJudgments.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances.
 
     License: MIT. *)
 

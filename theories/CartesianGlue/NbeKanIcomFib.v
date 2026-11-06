@@ -16,13 +16,6 @@
     p. 448).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomTube, CartesianGlue.NbeKanWglue,
-    CartesianGlue.NbePlam, CartesianGlue.NbeSemSigma,
-    CartesianGlue.NbeKanSigmaLaws, CartesianGlue.NbeKanFill,
-    CartesianGlue.NbeBeta, CartesianGlue.NbeSemUnglue,
-    CartesianGlue.NbeNeUnglue, CartesianGlue.NbeGlueEval,
-    CartesianGlue.NbeSubst, CartesianGlue.ComGlue, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

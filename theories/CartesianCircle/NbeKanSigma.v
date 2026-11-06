@@ -20,8 +20,6 @@
     1607.04156v2, Theorem 4.19 (1), case Si-C (pp. 25–26).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanSigmaLaws,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

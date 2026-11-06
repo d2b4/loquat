@@ -20,7 +20,6 @@
     named corollaries rather than the projections of [fuel_mono].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Fuel, CartesianUniverses.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

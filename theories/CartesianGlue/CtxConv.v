@@ -16,9 +16,6 @@
     judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.DimConv,
-    CartesianGlue.Substitution, CartesianGlue.CofStability,
-    CartesianInterval.Unify, LibCubical.UnifierInst, Stdlib.
 
     License: MIT. *)
 

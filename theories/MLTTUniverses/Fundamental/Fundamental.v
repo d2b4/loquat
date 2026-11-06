@@ -10,11 +10,6 @@
     and .CasesConvCodes.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.Fundamental.Definitions, .CasesTyping, .CasesConv,
-    .CasesConvSigId, .CasesConvCodes.
 
     License: MIT. *)
 

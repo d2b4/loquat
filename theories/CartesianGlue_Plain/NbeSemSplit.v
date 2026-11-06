@@ -20,10 +20,6 @@
       typing, as premises.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSplit, CartesianGlue_Plain.NbeSemForm,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

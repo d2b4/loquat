@@ -9,8 +9,6 @@
     [req] being the order in both directions.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Fuel,
-    CartesianUniverses.ContextLaws.
 
     License: MIT. *)
 

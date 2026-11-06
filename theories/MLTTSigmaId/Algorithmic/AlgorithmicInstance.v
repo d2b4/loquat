@@ -9,26 +9,6 @@
     RedTermAlgProperties, with the Σ and identity cases.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.TypeInjectivity,
-    MLTTSigmaId.TypingProperties.SubjectReduction,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.ConvSoundness,
-    MLTTSigmaId.Algorithmic.TypingSoundness,
-    MLTTSigmaId.Algorithmic.ConvWeakening,
-    MLTTSigmaId.Algorithmic.ConvNeuInstance,
-    MLTTSigmaId.Algorithmic.TypingWeakening,
-    MLTTSigmaId.Algorithmic.TypingShapes,
-    MLTTSigmaId.Algorithmic.AlgorithmicTyping.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

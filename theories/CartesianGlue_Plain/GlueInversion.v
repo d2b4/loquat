@@ -18,10 +18,6 @@
     [glue] and [unglue] are proved here.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Injectivity,
-    CartesianGlue_Plain.Inversion, CartesianGlue_Plain.Restriction,
-    CartesianGlue_Plain.Substitution, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

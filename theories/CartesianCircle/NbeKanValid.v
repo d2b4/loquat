@@ -27,9 +27,6 @@ Source: Written here, following C2's NbeKanValid.v (CartesianGlue),
     NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemGlueTy, CartesianCircle.ContextLaws,
-    CartesianCircle.Equivalences, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

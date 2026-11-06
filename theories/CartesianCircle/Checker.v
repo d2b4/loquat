@@ -26,10 +26,6 @@
     cubical type theory, arXiv 2101.11479v2, Fig. 11, p. 21.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.CheckerRules, CartesianCircle.CheckerIntro,
-    CartesianCircle.CheckerGlue, CartesianCircle.CheckerS1,
-    CartesianCircle.Primes,
-    CartesianInterval.Decision, CartesianInterval.Pointed, Stdlib.
 
     License: MIT. *)
 

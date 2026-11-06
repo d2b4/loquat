@@ -18,11 +18,6 @@
     may differ from fuel to fuel (backlog, 2026-10-21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeBoolLaws,
-    CartesianCircle.EvalSimilar, CartesianInterval.Decision,
-    CartesianInterval.Stages, LibRen.Renamings,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

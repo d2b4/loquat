@@ -16,14 +16,6 @@
     elimSuccHypTy_subst, a lemma on the rows' definition, stays there.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.LogRelInstKripke, .LogRelNormalRed,
-    .LogRelReductionLemmas, .LogRelReduction, .LogRelWeakening,
-    .LogRelNeutralLemmas, .LogRelNeutral, .LogRelIntroUniverse,
-    .LogRelIntroPoly, .LogRelIntroPi, .LogRelIntroApplication,
-    .LogRelIntroSimpleArr, LibLogRel.Syntax.ElimSuccLaws,
-    LibLogRel.Syntax.Syntax.SubstLemmas, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

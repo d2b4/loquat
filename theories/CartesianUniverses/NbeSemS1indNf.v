@@ -16,9 +16,6 @@
     (part (n3d8d4b4c) of C4's Norm, docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemS1indLoop,
-    CartesianUniverses.NbeS1indCtx, CartesianUniverses.NbeSemEquiv,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

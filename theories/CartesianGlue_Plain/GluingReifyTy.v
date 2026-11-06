@@ -19,13 +19,6 @@
     variable.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingReflection,
-    CartesianGlue_Plain.EvalSimilar, CartesianGlue_Plain.EvalStage,
-    CartesianGlue_Plain.Stability, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.FacesCanon,
-    CartesianInterval.StageDecisions, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

@@ -14,8 +14,6 @@
     and bases they hold too, which [req] compares only at one stage.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.RenLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -18,10 +18,6 @@
     related by the clauses of [cs1] (NbePerS1.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeHcomS1ind, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeKanS1, CartesianCircle.NbeS1Agree,
-    CartesianCircle.NbeS1Order, CartesianCircle.NbeSemPath,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

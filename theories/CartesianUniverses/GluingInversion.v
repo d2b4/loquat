@@ -5,8 +5,6 @@
     Source: Written here, for the clauses of Gluing.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Gluing,
-    CartesianUniverses.NbeSemDsubst, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -10,9 +10,6 @@
     theories/Syntax/Context.v at commit 9ca549d, its type of contexts.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.ContextAccess, LibLogRel.Utils,
-    LibLogRel.Syntax.BasicAst, MLTTSigmaId_WeakJ.AutoSubst.Extra,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

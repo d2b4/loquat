@@ -18,7 +18,6 @@
     and a neutral form is made at each stage.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenConversion, Stdlib.
 
     License: MIT. *)
 

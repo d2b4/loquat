@@ -10,8 +10,6 @@
     below [⌈ t ⌉].
 
     System: Graded. Layer: algorithms.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,
-    Graded.Usage, Stdlib.
 
     License: MIT. *)
 

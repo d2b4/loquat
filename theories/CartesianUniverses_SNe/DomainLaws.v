@@ -9,7 +9,6 @@
     laws are by induction on the fuel.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Domain, Stdlib.
 
     License: MIT. *)
 

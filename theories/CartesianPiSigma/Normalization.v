@@ -15,8 +15,6 @@
     those; uniqueness of normal forms is not proved.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenFundamental,
-    CartesianPiSigma.CtxConv, Stdlib.
 
     License: MIT. *)
 

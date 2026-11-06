@@ -11,7 +11,6 @@
     evaluation is the monotonicity of Fuel.v at one fuel.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.ReadingReq.
 
     License: MIT. *)
 

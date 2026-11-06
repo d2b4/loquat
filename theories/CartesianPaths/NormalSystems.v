@@ -15,9 +15,6 @@
     Unify.v), and brought back under the equation by CtxConv.v.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Reflection, CartesianPaths.CtxConv,
-    CartesianPaths.Restriction, CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

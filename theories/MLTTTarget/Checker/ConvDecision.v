@@ -18,18 +18,6 @@
     of unit, by η, booleans, sums and their codes.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances, MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.NormalisationType,
-    MLTTTarget.TypingProperties.DeepNormDefinition,
-    MLTTTarget.TypingProperties.DeepNormProperties,
-    MLTTTarget.Algorithmic.ConvProperties,
-    MLTTTarget.Checker.DecisionBasics, MLTTTarget.Checker.ConvInvariants,
-    MLTTTarget.Checker.ConvInvariantsNeu,
-    MLTTTarget.Checker.ConvInvariantsTerm,
-    MLTTTarget.Checker.ConvInvariantsNeuBoolSum, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

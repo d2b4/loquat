@@ -16,9 +16,6 @@
     published version, §2.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtPi,
-    CartesianCircle.GluingComAtPath, CartesianCircle.GluingComAtSigma,
-    CartesianCircle.GluingComAtGlue, CartesianCircle.NormalForms, Stdlib.
 
     License: MIT. *)
 

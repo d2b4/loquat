@@ -16,9 +16,6 @@
     Unifiers.v), and brought back under the equation by CtxConv.v.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Reflection, CartesianPiSigma.CtxConv,
-    CartesianInterval.Unify, CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

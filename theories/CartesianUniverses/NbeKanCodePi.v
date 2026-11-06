@@ -14,18 +14,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanSigmaAny,
-    CartesianUniverses.NbeSlotCof, CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeAbsMove,
-    CartesianUniverses.NbeReach, CartesianUniverses.NbeKanSame,
-    CartesianUniverses.NbeKanRel, CartesianUniverses.NbeKanCof,
-    CartesianUniverses.NbeKanU, CartesianUniverses.NbeKanBool,
-    CartesianUniverses.NbeKanLeftSubst, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeCtx, CartesianUniverses.NbeSemCodes,
-    CartesianUniverses.NbeSemElCodes, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeSemDsubst,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

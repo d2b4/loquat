@@ -7,7 +7,6 @@
     is needed, as in `STLC/Sigma.v`.
 
     System: SystemT. Layer: syntax.
-    Dependencies: SystemT.Syntax.
 
     License: MIT. *)
 

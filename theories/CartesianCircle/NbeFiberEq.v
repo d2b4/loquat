@@ -19,8 +19,6 @@
     fiber's family to itself.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanFiber, CartesianCircle.SyntaxLaws,
-    CartesianCircle.NbeBeta, CartesianCircle.Equivalences, Stdlib.
 
     License: MIT. *)
 

@@ -22,8 +22,6 @@
     closures equal to the expected one.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeCtx, CartesianGlue_Plain.NbePerRen,
-    CartesianGlue_Plain.NbeCofinal, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

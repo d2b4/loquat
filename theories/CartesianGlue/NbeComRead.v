@@ -16,10 +16,6 @@
     only from some fuel on.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeComStage, CartesianGlue.NbeNeIf,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageCases,
-    Stdlib.
 
     License: MIT. *)
 

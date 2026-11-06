@@ -9,15 +9,6 @@
     identity types are in MLTTSigmaId.Fundamental.CasesSig and .CasesId.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties,
-    MLTTSigmaId.Validity.ValidityTactics,
-    MLTTSigmaId.Validity.Introductions.Nat, .Empty,
-    MLTTSigmaId.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -8,10 +8,6 @@
     generated substitution computes through these formers.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Syntax.PiLaws.
 
     License: MIT. *)
 

@@ -18,8 +18,6 @@
       type's line, in NbePathEnds.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerExt,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

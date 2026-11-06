@@ -15,7 +15,6 @@
     [cper] at [Π], Kripke in renamings, is taken at the successor.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeNeApp, Stdlib.
 
     License: MIT. *)
 

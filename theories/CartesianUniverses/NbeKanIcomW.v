@@ -22,11 +22,6 @@
     ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomFib,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.EvalSimilar, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

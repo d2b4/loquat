@@ -18,8 +18,6 @@
     constant [if] is related to its branch by gluing (NbeNeIf.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianCircle.NbeSemMotive,
-    CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

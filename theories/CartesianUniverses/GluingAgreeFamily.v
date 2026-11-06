@@ -13,17 +13,6 @@
     reads [unglue] through its own closure.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreeGlue,
-    CartesianUniverses.GluingAgreeParts, CartesianUniverses.GluingAgreeSigma,
-    CartesianUniverses.GluingInversion,
-    CartesianUniverses.GluingTeq, CartesianUniverses.GluingTieMove,
-    CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeKanBool, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbePer, CartesianUniverses.NbePerIrrel,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeS1Laws,
-    CartesianUniverses.NbeSubstWk, CartesianInterval.Decision,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -32,8 +32,6 @@
       [if] on a neutral does.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Domain, CartesianCircle.Typing,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

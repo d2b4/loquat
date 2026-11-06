@@ -16,8 +16,6 @@
     (§2.11, p. 448), which C2's [ComGlue.v] defines.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelExpand, CartesianGlue.Induction,
-    Stdlib.
 
     License: MIT. *)
 

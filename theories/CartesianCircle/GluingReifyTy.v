@@ -17,12 +17,6 @@
     related to itself ([nt_s1]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingReflection,
-    CartesianCircle.EvalStageExt, CartesianCircle.SubstLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.FaceSystems,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

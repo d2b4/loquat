@@ -14,8 +14,6 @@
     logic, which validates every rule; this argument is written here.
 
     System: Session. Layer: semantic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Session.Contexts,
-    Session.Renaming, Session.Safety, Stdlib.
 
     License: MIT. *)
 

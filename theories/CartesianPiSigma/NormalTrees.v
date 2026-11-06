@@ -18,10 +18,6 @@
     Decision.v, and their unifiers those of its Unifiers.v.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Normalization,
-    CartesianPiSigma.CtxConv, CartesianPiSigma.KanSystems,
-    CartesianInterval.Unify, CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

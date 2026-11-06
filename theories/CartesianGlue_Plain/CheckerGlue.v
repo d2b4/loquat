@@ -17,12 +17,6 @@
     compared each in the context extended by its argument's type.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.CheckerCases,
-    CartesianGlue_Plain.GlueInversion, CartesianGlue_Plain.FaceDecision,
-    CartesianGlue_Plain.Injectivity, CartesianGlue_Plain.Inversion,
-    CartesianGlue_Plain.Substitution, CartesianGlue_Plain.SysFaces,
-    CartesianGlue_Plain.Stability, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -34,12 +34,6 @@
     2101.11479v2, Fig. 2, p. 4).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemComPrem,
-    CartesianUniverses.Typing, CartesianUniverses.NbeNeIf,
-    CartesianUniverses.NbeBeta, CartesianUniverses.NbePerUnfold,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

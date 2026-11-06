@@ -8,11 +8,6 @@
     with the cases of NfOf.v that C3 lacks.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOfNbe, CartesianUniverses.Typing,
-    CartesianUniverses.Substitution, CartesianUniverses.ContextLaws,
-    CartesianUniverses.DimStability, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.Presupposition,
-    CartesianUniverses.TypingInversion, Stdlib.
 
     License: MIT. *)
 

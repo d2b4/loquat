@@ -19,12 +19,6 @@
     where the directions agree.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKanLineAll, CartesianPiSigma.NbeSemComPrem,
-    CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemMotive,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

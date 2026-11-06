@@ -10,14 +10,6 @@
     NormalisationLogRel, exported here instead of local.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Escape,
-    MLTT.Fundamental.Definitions, MLTT.Fundamental.Fundamental,
-    MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.NormalisationInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

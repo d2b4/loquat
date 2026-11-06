@@ -30,9 +30,6 @@
     (Decision.v).
 
     System: CartesianInterval. Layer: syntactic metatheory.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.NormalEquiv, CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

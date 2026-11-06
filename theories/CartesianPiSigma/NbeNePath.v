@@ -17,7 +17,6 @@
     type's endpoint.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeGluePi, Stdlib.
 
     License: MIT. *)
 

@@ -11,12 +11,6 @@
     MLTTUnivalence.Axioms.
 
     System: MLTTUnivalence. Layer: specification.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.WeakDeclarativeInstance,
-    MLTTUnivalence.Axioms, MLTTUnivalence.AxiomsTyping,
-    MLTTUnivalence.Weakening, Stdlib.
 
     License: MIT. *)
 

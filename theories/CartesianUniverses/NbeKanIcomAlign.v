@@ -16,10 +16,6 @@
     composition at Glue types, p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.NbeKanFill,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

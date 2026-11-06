@@ -18,8 +18,6 @@
     published version.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeValid, CartesianGlue_Plain.Typing,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

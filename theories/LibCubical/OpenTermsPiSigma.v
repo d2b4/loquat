@@ -21,7 +21,6 @@
     (Soundness, p. 17).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

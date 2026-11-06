@@ -8,8 +8,6 @@
     (EvalRen.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerShift, CartesianGlue_Plain.EvalRen,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

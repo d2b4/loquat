@@ -55,9 +55,6 @@
     [is_bool], so that its [ty_size] stays out of scope.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelReduction, CartesianGlue.SubstLaws,
-    CartesianGlue.NormalForms, CartesianInterval.Valuations, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

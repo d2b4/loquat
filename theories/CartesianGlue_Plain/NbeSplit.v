@@ -13,8 +13,6 @@
     first at a later one; gluing asks agreement at each stage only.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeReify, CartesianGlue_Plain.NbeNeIf,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -6,10 +6,6 @@
     Source: Written here, for the clause of GluingS1.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1, CartesianUniverses.NbeS1Laws,
-    CartesianUniverses.NbeSbS1,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

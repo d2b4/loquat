@@ -11,8 +11,6 @@
     Autosubst 2 gives the others.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTTUniverses.AutoSubst.Ast, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

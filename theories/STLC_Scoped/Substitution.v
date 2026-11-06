@@ -7,7 +7,6 @@
     (Sozeau et al., JACM 2025, doi:10.1145/3706056).
 
     System: STLC_Scoped. Layer: syntactic metatheory.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing.
 
     License: MIT. *)
 

@@ -5,7 +5,6 @@
     theories/Syntax/BasicAst.v at commit 9ca549d.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

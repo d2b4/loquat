@@ -7,9 +7,6 @@
     [gs1_tm_eq], over the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Gluing, CartesianUniverses.NbeCompleteness,
-    CartesianUniverses.NfOfInv, CartesianUniverses.NfOfNbe,
-    CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

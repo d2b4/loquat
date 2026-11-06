@@ -8,9 +8,6 @@
     affect reduction, so they play no part in the relation.
 
     System: Fuzz. Layer: semantic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Sigma, Fuzz.Typing,
-    Fuzz.Substitution, Fuzz.Safety, Fuzz.Determinism, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

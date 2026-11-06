@@ -23,12 +23,6 @@
     (MLTTUnivalence, MLTTTarget).
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericProperties,
-    LibLogRel.AutoSubst, LibLogRel.Syntax, and the property classes of
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.SigIdTypeProperties, LibLogRel.SigIdTypingProperties and
-    LibLogRel.SigIdConvNeuProperties.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

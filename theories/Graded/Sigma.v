@@ -8,7 +8,6 @@
     is needed, as in `SystemT/Sigma.v`.
 
     System: Graded. Layer: syntax.
-    Dependencies: Graded.Semiring, Graded.Syntax.
 
     License: MIT. *)
 

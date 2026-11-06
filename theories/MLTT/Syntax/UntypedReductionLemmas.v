@@ -8,10 +8,6 @@
     projections and J are removed.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, MLTT.Notations,
-    MLTT.AutoSubst.Extra, LibLogRel.Syntax.BasicAst, MLTT.Syntax.Context,
-    MLTT.Syntax.NormalForms, MLTT.Syntax.Weakening,
-    MLTT.Syntax.WeakeningSimpl, MLTT.Syntax.UntypedReduction, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

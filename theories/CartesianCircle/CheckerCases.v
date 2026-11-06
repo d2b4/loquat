@@ -27,10 +27,6 @@
     type where its cofibration holds.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Inversion, CartesianCircle.Decision,
-    CartesianCircle.HypInversion, CartesianCircle.TypingInversion,
-    CartesianCircle.TypeDecision, CartesianCircle.Whd,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

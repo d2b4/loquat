@@ -16,9 +16,6 @@
       the derivation's premises at the ends ([teq_path_end]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNePath, CartesianUniverses.Fuel,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeRbPi, Stdlib.
 
     License: MIT. *)
 

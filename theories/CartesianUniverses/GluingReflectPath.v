@@ -14,16 +14,6 @@
     by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.GluingReflectVar,
-    CartesianUniverses.ContextLaws, CartesianUniverses.GluingAgreeFamily,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.GluingPartsElim,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
-    CartesianUniverses.NbeNePath, CartesianUniverses.NbePathEnds,
-    CartesianUniverses.NbeRbPath, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSubst, CartesianUniverses.Presupposition,
-    CartesianUniverses.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

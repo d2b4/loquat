@@ -13,8 +13,6 @@
     resolution.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.AutoSubst.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

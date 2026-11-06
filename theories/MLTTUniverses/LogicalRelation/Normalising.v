@@ -15,9 +15,6 @@
     normalising term to normalise, and [tEl tZero] does not.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.TypingProperties.NormalisationDefinition, Stdlib.
 
     License: MIT. *)
 

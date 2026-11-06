@@ -11,8 +11,6 @@
     than by the proof that they are related.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Pi, Stdlib.
 
     License: MIT. *)
 

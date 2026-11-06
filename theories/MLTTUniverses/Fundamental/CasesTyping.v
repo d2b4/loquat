@@ -8,11 +8,6 @@
     The cases for codes, decoding and lifts are new with D3's universes.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.Validity.Validity, .Structural,
-    MLTTUniverses.Validity.Introductions.Universe, .Var, .Pi, .Lambda,
-    .Nat, .Empty, .Sigma, .SigmaPair, .Id, .IdElim, .Decoding,
-    MLTTUniverses.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

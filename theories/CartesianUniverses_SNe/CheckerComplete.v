@@ -12,7 +12,6 @@
     the normal form of path types (NormLaws.v).
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.CheckerSound, Stdlib.
 
     License: MIT. *)
 

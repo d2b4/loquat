@@ -14,7 +14,6 @@
     are reified.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenSubst, Stdlib.
 
     License: MIT. *)
 

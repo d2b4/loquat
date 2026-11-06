@@ -11,11 +11,6 @@
     given this system's formation of universes and decoding of codes.
 
     System: MLTTUnivalence. Layer: specification.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.GenericTypingProperties, MLTTUniverses.GenericTypingBundle,
-    MLTTUniverses.GenericConsequences, LibLogRel.SigIdGenericDerived,
-    MLTTUnivalence.Axioms,
-    LibLogRel.UnivalenceAxiomsTyping.
 
     License: MIT. *)
 

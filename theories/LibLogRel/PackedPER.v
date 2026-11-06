@@ -7,7 +7,6 @@
     theories/Utils.v at commit 9ca549d, its last part.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

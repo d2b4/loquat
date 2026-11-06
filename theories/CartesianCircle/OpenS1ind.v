@@ -20,8 +20,6 @@
     filling of an [fhcom].
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenKanGlue, CartesianCircle.CircleTyping,
-    CartesianCircle.Presupposition, Stdlib.
 
     License: MIT. *)
 

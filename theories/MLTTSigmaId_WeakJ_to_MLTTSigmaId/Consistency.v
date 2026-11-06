@@ -4,11 +4,6 @@
     Source: Written here.
 
     System: MLTTSigmaId_WeakJ_to_MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.DeclarativeTyping, MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId.TypingProperties.Consistency,
-    MLTTSigmaId_WeakJ_to_MLTTSigmaId.Syntax,
-    MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.
 
     License: MIT. *)
 

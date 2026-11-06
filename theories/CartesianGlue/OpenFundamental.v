@@ -23,8 +23,6 @@
     OpenTypeEq.v and OpenTypeEqGlue.v.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTermsGlue, CartesianGlue.Injectivity,
-    Stdlib.
 
     License: MIT. *)
 

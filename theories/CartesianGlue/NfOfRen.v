@@ -13,9 +13,6 @@
     (Renaming.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NfOf, CartesianGlue.Renaming,
-    CartesianGlue.ComGlueLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

@@ -19,12 +19,6 @@
     one, for the environment of a reflected neutral.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SubstOrderLaws, CartesianUniverses.EvalStageExt,
-    CartesianUniverses.Abstraction, CartesianUniverses.Induction,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.ComLaws,
-    CartesianUniverses.ComU, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.Fuel,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

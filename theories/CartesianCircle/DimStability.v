@@ -13,7 +13,6 @@
     with the rules of the circle.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

@@ -13,11 +13,6 @@
     rather than from lambda_cong.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Irrelevance, .Symmetry,
-    .Transitivity, .Weakening, .Reduction, .Neutral, .Inversion,
-    .Conversion, MLTTUniverses.LogicalRelation.Introductions.Pi.
 
     License: MIT. *)
 

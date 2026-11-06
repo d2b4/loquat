@@ -22,13 +22,6 @@
     stage ([cper_univ_move]), so the clauses move freely between them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianUniverses.ComU,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeSemEl, CartesianUniverses.NbeSplit,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeCtx, CartesianUniverses.NbeKan,
-    CartesianUniverses.NbeGlueReadings, Stdlib.
 
     License: MIT. *)
 

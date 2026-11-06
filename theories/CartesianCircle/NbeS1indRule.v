@@ -18,12 +18,6 @@
     stage.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemS1indNf, CartesianCircle.NbeS1Order,
-    CartesianCircle.NbeKanS1Read, CartesianCircle.NbeKanValid,
-    CartesianCircle.NbeKanLineEq, CartesianCircle.NbeReify,
-    CartesianCircle.NbeSemEquiv, CartesianCircle.NbeSimClo,
-    CartesianCircle.NbeSimS1, CartesianInterval.Instances,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

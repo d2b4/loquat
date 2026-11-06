@@ -11,8 +11,6 @@
     of Glue.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.CofStability,
-    CartesianGlue.DimStability, Stdlib.
 
     License: MIT. *)
 

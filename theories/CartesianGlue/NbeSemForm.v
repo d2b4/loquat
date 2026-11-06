@@ -22,8 +22,6 @@
     none satisfies [0 = 1] (C1a's InstanceLaws.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianGlue.NbeSemJudg, Stdlib.
 
     License: MIT. *)
 

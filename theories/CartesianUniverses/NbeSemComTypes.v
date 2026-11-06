@@ -22,8 +22,6 @@
     path types these are, read in the completeness model (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemCom, CartesianUniverses.NbeKan,
-    CartesianUniverses.ComLaws, CartesianUniverses.ComU, Stdlib.
 
     License: MIT. *)
 

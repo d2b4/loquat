@@ -22,8 +22,6 @@
       argument related to itself ([teq_pi_self]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRbPi, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbePerShift, CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 

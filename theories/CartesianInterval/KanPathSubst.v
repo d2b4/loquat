@@ -13,7 +13,6 @@
     published version, §2.10 (p. 447).
 
     System: CartesianInterval. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax.
 
     License: MIT. *)
 

@@ -12,8 +12,6 @@
     unchanged but for its imports, which give D5's terms.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.NormalisationDefinition,
-    MLTTTarget.Syntax.All.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

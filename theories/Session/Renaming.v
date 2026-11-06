@@ -12,7 +12,6 @@
     (Fig. 1, p. 391).
 
     System: Session. Layer: syntactic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Stdlib.
 
     License: MIT. *)
 

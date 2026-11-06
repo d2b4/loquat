@@ -11,14 +11,6 @@
     MLTTUniverses.TypingProperties.TypeConstructors.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.TypeConstructors,
-    MLTTUniverses.TypingProperties.ConvCtx.
 
     License: MIT; written here. *)
 

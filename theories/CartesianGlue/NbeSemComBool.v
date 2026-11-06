@@ -15,11 +15,6 @@
     take [com_coh]; the fundamental lemma carries them from [T_com].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemComPrem, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeSemMotive, CartesianGlue.SubstLaws,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

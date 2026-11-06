@@ -18,8 +18,6 @@
       judgment (NbeSemMotive.v), and [Π]'s validity does not give it.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeBeta, CartesianGlue.NbeSemMotive,
-    CartesianGlue.NbeSemVar, CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

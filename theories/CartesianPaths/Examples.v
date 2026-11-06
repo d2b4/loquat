@@ -9,7 +9,6 @@
     published version, §§2.4–2.13, whose rules [Typing.v] states.
 
     System: CartesianPaths. Layer: specification.
-    Dependencies: CartesianPaths.Typing, Stdlib.
 
     License: MIT. *)
 

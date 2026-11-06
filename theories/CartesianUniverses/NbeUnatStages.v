@@ -16,10 +16,6 @@
     [cglue_at] at a universe (NbeReflect.v, NbeReflectU.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerShift, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeAgree, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeElUniv,
-    CartesianInterval.Stages.
 
     License: MIT. *)
 

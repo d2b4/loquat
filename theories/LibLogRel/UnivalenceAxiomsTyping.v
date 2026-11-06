@@ -17,13 +17,6 @@
     written out.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericProperties,
-    LibLogRel.AutoSubst, LibLogRel.Syntax, the property classes of
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.SigIdTypeProperties, LibLogRel.SigIdTypingProperties and
-    LibLogRel.SigIdConvNeuProperties, LibLogRel.SigIdGenericDerived and
-    LibLogRel.UnivalenceAxioms.
 
     License: MIT. *)
 

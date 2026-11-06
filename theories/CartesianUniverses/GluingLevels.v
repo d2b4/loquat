@@ -7,10 +7,6 @@
     with the laws of GluingExt.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingFamilyMove, CartesianUniverses.NbeRegular,
-    CartesianUniverses.ReadingLaws, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.DimStability, CartesianUniverses.NbeCtx,
-    CartesianInterval.Stages, CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

@@ -18,7 +18,6 @@
     one fuel less than itself.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeReifyTy, CartesianGlue.IfReadings, Stdlib.
 
     License: MIT. *)
 

@@ -8,11 +8,6 @@
     after LogRel-Coq at commit 9ca549d, natElimZeroValid).
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.Validity.Validity, .Properties, .Structural,
-    .Expansion, MLTTTarget.Validity.Introductions.Universe, .Unit,
-    .Bool, .Sum.
 
     License: MIT. *)
 

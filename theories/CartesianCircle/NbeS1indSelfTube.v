@@ -18,13 +18,6 @@
     NbeS1indSelfOn.v and NbeS1indInst.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indSelfOn, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeKanLineCong, CartesianCircle.NbeKanValidDsubst,
-    CartesianCircle.NbeSimS1, CartesianCircle.NbeS1Laws, CartesianCircle.NbeS1Order,
-    CartesianCircle.NbeSubst, CartesianCircle.NbePerShiftGlue, CartesianCircle.NbePerShift,
-    CartesianCircle.NbePerExt, CartesianCircle.NbeFillS1, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeCtx, CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Semantics, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

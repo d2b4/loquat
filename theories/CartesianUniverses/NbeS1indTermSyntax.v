@@ -11,9 +11,6 @@
     (part (n3d8d4b4e) of C4's Norm, docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.KanEquations,
-    CartesianUniverses.NbeS1indLine, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws.
 
     License: MIT. *)
 

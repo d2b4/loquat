@@ -16,9 +16,6 @@
     composition at [r'] ([ComLaws.v]'s [fill_dsubst1]).
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.FillTyping,
-    CartesianUniverses.TypingInversion, CartesianUniverses.Functionality,
-    CartesianUniverses.Inversion, Stdlib.
 
     License: MIT. *)
 

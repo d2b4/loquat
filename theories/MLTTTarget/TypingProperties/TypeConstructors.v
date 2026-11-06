@@ -19,16 +19,6 @@
     with the cases of unit, booleans and sums added.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.LogicalRelation.Irrelevance,
-    MLTTTarget.LogicalRelation.InstKripke,
-    MLTTTarget.Validity.Validity, MLTTTarget.Validity.Escape,
-    MLTTTarget.Fundamental.Definitions,
-    MLTTTarget.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

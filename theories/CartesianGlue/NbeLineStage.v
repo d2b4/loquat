@@ -13,11 +13,6 @@
     and weak glue (NbeKanWeak.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanContr, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeSemSigma, CartesianGlue.NbeSubst,
-    CartesianGlue.NbePerShiftGlue, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

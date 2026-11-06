@@ -10,8 +10,6 @@
     takes no step ([whnf_glue]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelUnfold, CartesianGlue.NormalForms,
-    Stdlib.
 
     License: MIT. *)
 

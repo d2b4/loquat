@@ -21,17 +21,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomTube,
-    CartesianUniverses.NbePlam, CartesianUniverses.NbeSemSigma,
-    CartesianUniverses.NbeSemSigmaRel, CartesianUniverses.NbeKanSigmaLaws,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeKanFiber,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeNeUnglue, CartesianUniverses.NbeGlueEval,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.ComGlue,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

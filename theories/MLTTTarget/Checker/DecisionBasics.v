@@ -16,17 +16,6 @@
     of the refutation tactic: the unit type is not a positive type.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.NormalisationDefinition,
-    MLTTTarget.TypingProperties.Normalisation,
-    MLTTTarget.TypingProperties.NormalisationType,
-    MLTTTarget.TypingProperties.DeepNormDefinition,
-    MLTTTarget.TypingProperties.DeepNormProperties,
-    MLTTTarget.Algorithmic.DeepNormalisation.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

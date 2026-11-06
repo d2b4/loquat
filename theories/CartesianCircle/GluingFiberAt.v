@@ -21,11 +21,6 @@
     (p. 443) and §2.11 ([glue_to_fiber], p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtUnglue,
-    CartesianCircle.GluingComAtSigma, CartesianCircle.GluingComAtPath,
-    CartesianCircle.GluingComAtCoe, CartesianCircle.FiberTyping,
-    CartesianCircle.ComGlueLaws, CartesianCircle.GluingReflectionLaws,
-    Stdlib.
 
     License: MIT. *)
 

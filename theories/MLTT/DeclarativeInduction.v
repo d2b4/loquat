@@ -8,8 +8,6 @@
     types and identity types are removed.
 
     System: MLTT. Layer: specification.
-    Dependencies: MLTT.Syntax.All, MLTT.DeclarativeTyping,
-    MLTT.DeclarativeInstances, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

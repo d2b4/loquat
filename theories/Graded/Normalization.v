@@ -9,9 +9,6 @@
     reduction, so they play no part in the relation.
 
     System: Graded. Layer: semantic metatheory.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Sigma,
-    Graded.Typing, Graded.Substitution, Graded.Safety,
-    Graded.Determinism, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

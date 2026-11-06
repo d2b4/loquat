@@ -10,7 +10,6 @@
     (Glue types and their Kan operation, pp. 447–449).
 
     System: CartesianGlue. Layer: specification.
-    Dependencies: CartesianGlue.IdentityFibers, Stdlib.
 
     License: MIT. *)
 

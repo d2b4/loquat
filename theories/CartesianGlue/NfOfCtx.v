@@ -11,7 +11,6 @@
     (Substitution.v) at the identity substitution of variables.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NfOf, CartesianGlue.Renaming, Stdlib.
 
     License: MIT. *)
 

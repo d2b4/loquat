@@ -8,25 +8,6 @@
     corollary algo_conv_conv.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.TypingProperties.ConvCtx,
-    MLTTSigmaId.TypingProperties.TypeInjectivity,
-    MLTTSigmaId.TypingProperties.SubjectReduction,
-    MLTTSigmaId.TypingProperties.WhClassification,
-    MLTTSigmaId.TypingProperties.NeutralConv,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.Algorithmic.BundledInstances,
-    MLTTSigmaId.Algorithmic.BundledConv,
-    MLTTSigmaId.Algorithmic.ConvProperties, MLTTSigmaId.Algorithmic.ConvConv,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

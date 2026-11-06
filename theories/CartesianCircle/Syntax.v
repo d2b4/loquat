@@ -50,7 +50,6 @@
     (Fig. 10, p. 21); it needs no constructor of its own here.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

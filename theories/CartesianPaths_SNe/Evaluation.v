@@ -29,8 +29,6 @@
       [abort], which no normal form contains.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.NormalForms (which exports
-    CartesianPaths.Domain), Stdlib.
 
     License: MIT. *)
 

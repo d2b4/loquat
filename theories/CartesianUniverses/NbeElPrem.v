@@ -20,12 +20,6 @@
     (NbeComEl.v); C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElAbs, CartesianUniverses.NbeComEl,
-    CartesianUniverses.NbeAbsSlots, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeKanIcomPrem, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeSlotCof,
-    CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

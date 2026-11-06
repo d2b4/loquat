@@ -13,7 +13,6 @@
     2026-10-22, the plan for C4's Norm).
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.EquivTyping, Stdlib.
 
     License: MIT. *)
 

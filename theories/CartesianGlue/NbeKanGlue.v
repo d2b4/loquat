@@ -19,15 +19,6 @@
     [cper_split]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanAlign, CartesianGlue.NbeKanExt,
-    CartesianGlue.NbeKanIcomTube, CartesianGlue.NbeKanIcomAlign,
-    CartesianGlue.NbeSplit, CartesianGlue.NbeLineInstance,
-    CartesianGlue.NbeLineStage, CartesianGlue.NbeSubst,
-    CartesianGlue.NbePerShift, CartesianGlue.NbePerShiftGlue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.ModelComPath,
-    CartesianGlue.ComGlue, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

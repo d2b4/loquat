@@ -14,9 +14,6 @@
     (NbePerS1.v) and [crnf_ext] (NbeExtReadings.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Entailment,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianUniverses.NbeSemForm, CartesianUniverses.NbeExtReadings, Stdlib.
 
     License: MIT. *)
 

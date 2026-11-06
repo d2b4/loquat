@@ -6,8 +6,6 @@
     Source: Written here.
 
     System: audit. Layer: audit.
-    Dependencies: the headline files of the algorithms of the systems
-    in section 6 of the system map.
 
     License: MIT. *)
 

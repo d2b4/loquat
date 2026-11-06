@@ -28,7 +28,6 @@
     The universes are cumulative only through [clift], as D3's.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianInterval.Syntax, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

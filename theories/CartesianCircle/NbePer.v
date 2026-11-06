@@ -76,9 +76,6 @@
     every stage.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerS1, CartesianCircle.Computations,
-    CartesianCircle.StageLaws, CartesianCircle.Equivalences,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

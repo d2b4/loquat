@@ -22,10 +22,6 @@
     relation.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCperStat, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbeReflect, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.Fuel,
-    CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

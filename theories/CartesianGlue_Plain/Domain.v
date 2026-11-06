@@ -12,8 +12,6 @@
     type off its cofibration, or the reading of no fuel.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue.Syntax, CartesianInterval.FacesCanon,
-    CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

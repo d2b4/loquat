@@ -9,7 +9,6 @@
     state weakening and substitution at a de Bruijn index.
 
     System: Linear. Layer: syntactic metatheory.
-    Dependencies: Linear.Syntax, Linear.Typing, Stdlib.
 
     License: MIT. *)
 

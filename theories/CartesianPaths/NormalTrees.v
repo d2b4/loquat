@@ -17,10 +17,6 @@
     the systems are those of NormalSystems.v, nested.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Normalization, CartesianPaths.CtxConv,
-    CartesianPaths.Restriction, CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

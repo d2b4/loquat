@@ -16,10 +16,6 @@
     infers its type by gluing its sides' types.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.CheckerCases,
-    CartesianPiSigma.TypingInversion, CartesianPiSigma.CofStability,
-    CartesianPiSigma.Renaming, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

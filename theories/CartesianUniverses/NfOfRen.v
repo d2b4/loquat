@@ -14,9 +14,6 @@
     clauses' readings.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOfNbe,
-    CartesianUniverses.Renaming, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

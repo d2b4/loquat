@@ -19,8 +19,6 @@
       points 0 and 1 (C1b's [Model.v] reads [com] in [bool] alike).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.Examples, CartesianInterval.Valuations,
-    Stdlib.
 
     License: MIT. *)
 

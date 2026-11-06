@@ -17,8 +17,6 @@
     taken.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSubst, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

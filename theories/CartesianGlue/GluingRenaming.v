@@ -17,13 +17,6 @@
     cofibration, a formula over dimensions, is left alone by renaming.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingConv,
-    CartesianGlue.Representatives, CartesianGlue.NfOfRen,
-    CartesianGlue.EvalRen,
-    CartesianGlue.Renaming, CartesianGlue.DimStability,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ReadingLaws, CartesianGlue.RenLaws,
-    CartesianGlue.Presupposition, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

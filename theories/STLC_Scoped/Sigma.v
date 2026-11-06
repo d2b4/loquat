@@ -8,7 +8,6 @@
     extensionality axiom is needed.
 
     System: STLC_Scoped. Layer: syntax.
-    Dependencies: STLC_Scoped.Syntax.
 
     License: MIT. *)
 

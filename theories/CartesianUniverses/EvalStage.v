@@ -14,8 +14,6 @@
     [eval_vrel] suffices.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.EvalStageExt, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -8,10 +8,6 @@
     [stm_cpath] is such a rule.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingUniv, CartesianUniverses.GluingPathRules,
-    CartesianUniverses.ContextLaws, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeSemCodesPath, CartesianUniverses.NbeShiftLaws, Stdlib.
 
     License: MIT. *)
 

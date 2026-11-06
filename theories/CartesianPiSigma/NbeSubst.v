@@ -19,9 +19,6 @@
     (backlog, 2026-10-21).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSim, CartesianPiSigma.NbeCofinal,
-    CartesianPiSigma.NbeCtx, CartesianPiSigma.NbePerRen,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.ContextLaws, Stdlib.
 
     License: MIT. *)
 

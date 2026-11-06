@@ -10,7 +10,6 @@
     Cartesian cubical type theory, MSCS 31, 2021, §2.3 and §2.6.
 
     System: CartesianUniverses_SNe. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses_SNe.Typing, Stdlib.
 
     License: MIT. *)
 

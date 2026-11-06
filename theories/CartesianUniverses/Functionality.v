@@ -16,7 +16,6 @@
     left side.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Substitution, Stdlib.
 
     License: MIT. *)
 

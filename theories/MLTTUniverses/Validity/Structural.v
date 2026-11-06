@@ -13,11 +13,6 @@
     (validSnoc) at commit 9ca549d, for D3's validity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Symmetry, .Transitivity,
-    .Cumulativity, .Irrelevance, .Conversion,
-    MLTTUniverses.Validity.Validity, .Properties.
 
     License: MIT. *)
 

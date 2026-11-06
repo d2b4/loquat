@@ -23,10 +23,6 @@
     type's shape records its cofibration (NormalForms.v).
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Normalization, CartesianCircle.CtxConv,
-    CartesianCircle.KanSystems, CartesianInterval.Unify,
-    CartesianInterval.Decision, CartesianInterval.NormalEquiv,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

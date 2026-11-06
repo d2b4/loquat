@@ -11,7 +11,6 @@
     [Examples.v] has examples of the rules C1c shares with C1b.
 
     System: CartesianPiSigma. Layer: specification.
-    Dependencies: CartesianPiSigma.Typing, Stdlib.
 
     License: MIT. *)
 

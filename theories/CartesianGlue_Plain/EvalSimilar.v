@@ -17,10 +17,6 @@
     München, §3.5 (p. 26, footnote 8).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.EvalStage, CartesianGlue_Plain.StageLaws,
-    CartesianGlue.SyntaxLaws, CartesianGlue.ContextLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, LibRen.Renamings,
-    Stdlib.
 
     License: MIT. *)
 

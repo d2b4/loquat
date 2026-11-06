@@ -11,7 +11,6 @@
     rule [E_all_fresh] is used.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 

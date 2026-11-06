@@ -15,21 +15,6 @@
     universes, decodings, codes and lifts are written here.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.SubstitutionConv,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.SubjectReduction,
-    MLTTUniverses.TypingProperties.Stability,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.TypingProperties.TypeUniqueness,
-    MLTTUniverses.Algorithmic.ConvSoundness.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

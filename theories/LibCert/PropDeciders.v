@@ -16,7 +16,6 @@
     docs/process/backlog.md), after LibCert's [TypeDeciders.v].
 
     System: LibCert. Layer: algorithms.
-    Dependencies: LibCert.TypeDeciders.
 
     License: MIT. *)
 

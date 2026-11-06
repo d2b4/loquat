@@ -7,8 +7,6 @@
     `Graded/Determinism.v`.
 
     System: Fuzz. Layer: syntactic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Typing, Fuzz.Safety,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

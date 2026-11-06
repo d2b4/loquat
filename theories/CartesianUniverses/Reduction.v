@@ -27,7 +27,6 @@
     the type it decodes to, so no rule reduces [com] at [TEl a].
 
     System: CartesianUniverses. Layer: specification.
-    Dependencies: CartesianUniverses.Examples, Stdlib.
 
     License: MIT. *)
 

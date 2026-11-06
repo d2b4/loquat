@@ -14,7 +14,6 @@
     alike, for the cubical rows.
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

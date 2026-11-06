@@ -17,9 +17,6 @@
     endpoints change shape by [rglued_skel].
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.ReadingLaws,
-    CartesianGlue.ContextLaws, CartesianGlue.DimStability,
-    CartesianGlue.SubstLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

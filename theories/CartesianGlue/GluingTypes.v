@@ -31,11 +31,6 @@
     cofibration in the syntactic type, not in the shape.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingRenaming, CartesianGlue.StageLaws,
-    CartesianGlue.EvalStage, CartesianGlue.ReadingLaws,
-    CartesianGlue.DimStability, CartesianGlue.ContextLaws,
-    CartesianGlue.Presupposition, CartesianInterval.Stages,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

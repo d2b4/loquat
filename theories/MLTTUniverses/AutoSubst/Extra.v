@@ -19,13 +19,6 @@
     arr_ren1, which nothing used, is deleted.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.SubstitutionLaws, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.SigIdLaws, LibLogRel.Syntax.FormerLaws,
-    LibLogRel.Syntax.SubstLemmas,
-    MLTTUniverses.AutoSubst.AstNotations,
-    LibLogRel.Utils, LibLogRel.Tactics, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -7,9 +7,6 @@
     theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: MLTT.GenericTyping, MLTT.GenericTypingProperties,
-    MLTT.GenericTypingBundle, MLTT.GenericConsequences, MLTT.GenericDerived,
-    MLTT.Syntax.All, MLTT.GenericTypingRenToWk, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

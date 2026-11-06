@@ -19,15 +19,6 @@
     readbacks off the premises; C3 has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComElNeAgree,
-    CartesianUniverses.NbeElPrem, CartesianUniverses.NbeElAbs,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeKanIcomPrem, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeKanBool, CartesianUniverses.ContextLaws,
-    CartesianInterval.Faces, CartesianInterval.StageCases,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -13,10 +13,6 @@
     [creflect_rel_lvl] at the lifted family.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeLiftReadings, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.Equivalences,
-    CartesianUniverses.LiftFuel, Stdlib.
 
     License: MIT. *)
 

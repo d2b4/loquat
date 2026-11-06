@@ -23,12 +23,6 @@
     smaller types.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanGlueOn,
-    CartesianUniverses.NbeKanSigma, CartesianUniverses.NbeKanPath,
-    CartesianUniverses.FiberTyping, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSimLevels, CartesianUniverses.NbeSemS1indNe,
-    CartesianUniverses.NbeBeta, Stdlib.
 
     License: MIT. *)
 

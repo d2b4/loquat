@@ -11,17 +11,6 @@
     checking rule.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.TypingProperties.Boundary, MLTT.Algorithmic.BundledInstances,
-    MLTT.Algorithmic.BundledTyping, MLTT.Algorithmic.ConvSoundness,
-    MLTT.Algorithmic.UConvSoundness, MLTT.Algorithmic.UConvCompleteness,
-    MLTT.Algorithmic.UConvClosed, MLTT.Algorithmic.UTyping.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

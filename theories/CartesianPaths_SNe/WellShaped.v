@@ -11,8 +11,6 @@
     presupposition needs no inversion of typing.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.NormalForms, CartesianPaths_SNe.Inversion,
-    Stdlib.
 
     License: MIT. *)
 

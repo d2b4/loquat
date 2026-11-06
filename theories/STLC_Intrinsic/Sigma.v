@@ -8,7 +8,6 @@
     is needed, as in `STLC/Sigma.v`.
 
     System: STLC_Intrinsic. Layer: syntax.
-    Dependencies: STLC_Intrinsic.Syntax, Stdlib.
 
     License: MIT. *)
 

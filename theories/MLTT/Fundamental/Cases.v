@@ -8,13 +8,6 @@
     from FundConNil to FundTmEqFunEta.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Irrelevance,
-    MLTT.Validity.IrrelevancePER, MLTT.Validity.Properties,
-    MLTT.Validity.ValidityTactics, MLTT.Validity.Introductions.Universe,
-    .Pi, .Lambda, .Eta, .Var, .Application,
-    MLTT.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,19 +12,6 @@
     what a Glue type's parts hold for it.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianUniverses.GluingGlueStage, CartesianUniverses.Inversion,
-    CartesianUniverses.NbeKanGlueUng, CartesianUniverses.NbeKanLeftSubst,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemSigmaRel, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.NbeSimLevels, CartesianUniverses.NbeSubst, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbePerLeft,
-    CartesianUniverses.Presupposition, CartesianUniverses.ReadingLaws,
-    CartesianUniverses.NbeGlueEval, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NbeUnglueCross,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

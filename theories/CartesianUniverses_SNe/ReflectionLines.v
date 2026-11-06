@@ -10,8 +10,6 @@
     under a cubical universe" (docs/system-map.md, "Experiments").
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.ComputabilityLaws,
-    CartesianUniverses_SNe.Model, Stdlib.
 
     License: MIT. *)
 

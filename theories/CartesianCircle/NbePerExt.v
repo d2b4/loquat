@@ -18,8 +18,6 @@
     relations goes through extensionality, derived from NbeSim.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSim, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws.
 
     License: MIT. *)
 

@@ -19,11 +19,6 @@
     tIdElimComp is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties,
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, LibLogRel.SigIdTypeProperties,
-    LibLogRel.SigIdConvTermProperties, LibLogRel.SigIdTypingProperties,
-    MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,9 +10,6 @@
     tIdElimComp are neutral whatever their arguments, as written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId_WeakJ.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTTSigmaId_WeakJ.Syntax.Context, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

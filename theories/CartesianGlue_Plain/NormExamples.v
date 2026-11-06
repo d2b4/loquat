@@ -12,8 +12,6 @@
     part (d6).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Examples,
-    CartesianGlue_Plain.Evaluation, CartesianGlue.Evaluation, CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 

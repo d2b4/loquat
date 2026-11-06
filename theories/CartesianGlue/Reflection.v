@@ -19,7 +19,6 @@
     gives (OpenGlue.v's [ocomp_equiv_app]).
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenConversion, Stdlib.
 
     License: MIT. *)
 

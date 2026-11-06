@@ -13,8 +13,6 @@
     the proof is one induction on it, as Fuel.v's.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.RenLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianInterval.Faces, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

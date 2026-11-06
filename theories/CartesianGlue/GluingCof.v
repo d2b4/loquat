@@ -16,8 +16,6 @@
     (GluingConv.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.CofStability,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

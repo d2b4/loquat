@@ -16,13 +16,6 @@
     MLTTUniverses.Syntax.WeakeningLemmas.
 
     System: MLTTUniverses. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTUniverses.Notations, MLTTUniverses.AutoSubst.Extra,
-    MLTTUniverses.Syntax.Context, MLTTUniverses.Syntax.NormalForms,
-    MLTTUniverses.Syntax.NormalFormsCanonical,
-    MLTTUniverses.Syntax.NormalFormsRen, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

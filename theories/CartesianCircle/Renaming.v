@@ -11,8 +11,6 @@
     C1c's with the rules of Glue, with the rules of the circle.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.CofStability,
-    CartesianCircle.DimStability, Stdlib.
 
     License: MIT. *)
 

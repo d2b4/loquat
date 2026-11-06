@@ -21,10 +21,6 @@
     docs/plans/c3-plainness.md).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingTypeParts, CartesianCircle.NfOf,
-    CartesianCircle.EvalStage, CartesianCircle.Presupposition,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

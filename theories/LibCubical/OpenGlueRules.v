@@ -21,7 +21,6 @@
     (pp. 21–22).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

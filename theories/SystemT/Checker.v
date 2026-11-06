@@ -8,7 +8,6 @@
     Inference, TOPLAS 22(1), 2000). As in `STLC/Checker.v`.
 
     System: SystemT. Layer: algorithms.
-    Dependencies: SystemT.Syntax, SystemT.Typing, Stdlib.
 
     License: MIT. *)
 

@@ -13,7 +13,6 @@
     substitution (SubstLaws.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemForm, CartesianCircle.SubstLaws.
 
     License: MIT. *)
 

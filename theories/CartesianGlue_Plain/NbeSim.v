@@ -18,9 +18,6 @@
     München, §3.5 (p. 26, footnote 8).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerExt, CartesianGlue_Plain.NbeCofinal,
-    CartesianGlue_Plain.EvalSimilar, CartesianGlue.ContextLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

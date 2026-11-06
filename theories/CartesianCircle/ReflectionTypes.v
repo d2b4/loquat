@@ -10,7 +10,6 @@
     and its shape is related only to itself.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Reflection, Stdlib.
 
     License: MIT. *)
 

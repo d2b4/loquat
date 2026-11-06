@@ -12,12 +12,6 @@
     validity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Irrelevance, .Reduction,
-    MLTTUniverses.LogicalRelation.Introductions.Id, .IdElim,
-    MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, MLTTUniverses.Validity.Introductions.Id.
 
     License: MIT. *)
 

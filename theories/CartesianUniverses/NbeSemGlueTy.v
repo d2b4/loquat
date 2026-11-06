@@ -27,14 +27,6 @@
       type be well formed.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.Entailment,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbeGlueStages, CartesianUniverses.NbeEquivLower,
-    CartesianUniverses.NbePerSelf, CartesianUniverses.NbePerLevels,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

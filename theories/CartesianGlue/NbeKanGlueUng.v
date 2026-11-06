@@ -15,10 +15,6 @@
     version, §2.11 ([icom], p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanWeak, CartesianGlue.NbePerGlue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.NbeNeUnglue,
-    CartesianGlue.NbeSubst, CartesianGlue.NbeKanSigmaLaws,
-    CartesianGlue.ComGlue, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

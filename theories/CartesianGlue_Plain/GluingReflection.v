@@ -25,12 +25,6 @@
     on a shape.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingTypes,
-    CartesianGlue_Plain.EvalStage, CartesianGlue_Plain.Stability,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.FacesCanon,
-    CartesianInterval.StageDecisions, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

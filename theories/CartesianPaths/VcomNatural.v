@@ -11,9 +11,6 @@
     no source.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.VcomTyping, CartesianPaths.NbeTypeNatural,
-    CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

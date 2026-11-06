@@ -23,12 +23,6 @@
       order ([ccof_eval_papp]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
-    CartesianCircle.NbeSemJudg, CartesianCircle.NbeSemForm,
-    CartesianCircle.NbeSemPi,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.EvalStage, Stdlib.
 
     License: MIT. *)
 

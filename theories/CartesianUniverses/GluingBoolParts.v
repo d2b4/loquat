@@ -13,13 +13,6 @@
     evaluation of [if] reads.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic,
-    CartesianUniverses.GluingBranch,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeDistinct,
-    CartesianUniverses.NbeFundamentalEnv, CartesianUniverses.NfOfInv,
-    CartesianUniverses.NfOfUnique, CartesianUniverses.Presupposition,
-    CartesianUniverses.ContextLaws, CartesianInterval.Decision,
-    CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

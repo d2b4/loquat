@@ -15,10 +15,6 @@
     the glued substitution's own, not one composed with a later stage.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.ReadingLaws,
-    CartesianPiSigma.StageLaws, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.DimStability, CartesianPiSigma.SubstLaws,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

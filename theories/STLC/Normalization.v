@@ -7,9 +7,6 @@
     et al.).
 
     System: STLC. Layer: semantic metatheory.
-    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
-    STLC.Substitution, STLC.Safety, STLC.Determinism, LibSteps.Steps,
-    Stdlib.
 
     License: MIT. *)
 

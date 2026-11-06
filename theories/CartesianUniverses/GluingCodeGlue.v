@@ -9,18 +9,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingUniv, CartesianUniverses.GluingGlueRules,
-    CartesianUniverses.CofStability, CartesianUniverses.ContextLaws,
-    CartesianUniverses.GluingConv, CartesianUniverses.GluingEnvExtend,
-    CartesianUniverses.GluingEnvModel, CartesianUniverses.GluingLevels,
-    CartesianUniverses.GluingPartsGlue,
-    CartesianUniverses.NbeGlueReadings, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeSemCodesGlue, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeUrbCodes, CartesianUniverses.Presupposition,
-    CartesianInterval.Decision, CartesianInterval.Entailment,
-    CartesianInterval.Faces, CartesianInterval.FacesCanon,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

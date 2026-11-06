@@ -17,7 +17,6 @@
     Moved from ClosedComputability.v, which held both subjects.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedComputability, Stdlib.
 
     License: MIT. *)
 

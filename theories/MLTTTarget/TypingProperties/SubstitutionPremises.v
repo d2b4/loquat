@@ -14,12 +14,6 @@
     commit 9ca549d.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.DeclarativeProperties,
-    MLTTTarget.TypingProperties.DeclarativeBoundaries,
-    MLTTTarget.TypingProperties.WeakDeclarativeInstance,
-    MLTTTarget.TypingProperties.SubstitutionBasics, Stdlib.
 
     License: MIT; elimSuccHypTy_subst adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

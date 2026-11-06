@@ -15,10 +15,6 @@
     [s1line_kan_at] it restates for a filler of terms.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indLine, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeKanS1, CartesianCircle.NbeSemPath,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws.
 
     License: MIT. *)
 

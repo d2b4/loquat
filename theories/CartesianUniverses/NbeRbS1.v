@@ -17,9 +17,6 @@
     head.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.NbeCofS1, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

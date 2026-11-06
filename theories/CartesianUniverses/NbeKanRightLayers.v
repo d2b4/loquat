@@ -17,12 +17,6 @@
     sides swapped; C3 has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeElPrem, CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeKan, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeComEl, CartesianUniverses.NbeSimNe,
-    CartesianUniverses.NbeExtReadings, CartesianUniverses.NbeRegular,
-    CartesianInterval.Decision, CartesianInterval.StageDecisions,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

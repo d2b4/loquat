@@ -13,7 +13,6 @@
     lemmas state at any type.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.IdentitySquare, Stdlib.
 
     License: MIT. *)
 

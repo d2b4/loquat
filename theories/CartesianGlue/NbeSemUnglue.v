@@ -18,10 +18,6 @@
     premises here.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianGlue.NbeGlueEval,
-    CartesianGlue.ComGlueLaws, CartesianGlue.NbeSemSigma, Stdlib.
 
     License: MIT. *)
 

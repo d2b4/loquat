@@ -7,8 +7,6 @@
     and the open terms of an equivalence.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.StageLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

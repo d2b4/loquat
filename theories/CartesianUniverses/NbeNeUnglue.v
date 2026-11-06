@@ -19,10 +19,6 @@
       ([teq_glue_off_inv]); C3 inverts its [cteq] instead.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRbGlue, CartesianUniverses.Fuel,
-    CartesianUniverses.NbeShiftCodes, CartesianInterval.FacesCanon,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

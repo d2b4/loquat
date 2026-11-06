@@ -12,7 +12,6 @@
     C2's [ComGlueLaws.v] (CartesianGlue), over C3's terms.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.Induction.
 
     License: MIT. *)
 

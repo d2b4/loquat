@@ -18,8 +18,6 @@
     (CartesianPiSigma), unchanged. [E_com_glue] is in NbeSemComGlue.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemCom, CartesianCircle.Induction,
-    Stdlib.
 
     License: MIT. *)
 

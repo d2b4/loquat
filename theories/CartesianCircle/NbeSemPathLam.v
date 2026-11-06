@@ -18,9 +18,6 @@
       follow from the path's own (NbePlam.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePlam, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSemForm, CartesianCircle.NbeSemPi,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 

@@ -12,8 +12,6 @@
     in the stage and is cofinal with it (NbeNeIf.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemIfStage,
-    CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -11,7 +11,6 @@
     with C1a's [Valuations.v] for the valuations.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.SubstLaws, CartesianInterval.Valuations.
 
     License: MIT. *)
 

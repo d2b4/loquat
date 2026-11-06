@@ -16,11 +16,6 @@
     Fig. 7 (p. 9), write the neutral [unglue].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlueGlue,
-    CartesianCircle.NbeNePath, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbePerGlue, CartesianInterval.Decision,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

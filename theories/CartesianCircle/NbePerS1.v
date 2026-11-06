@@ -34,7 +34,6 @@
       be related to [s1ind_com] by induction on [cs1].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Computations, CartesianInterval.Semantics.
 
     License: MIT. *)
 

@@ -17,15 +17,6 @@
     the cases of unit, booleans and sums.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Escape,
-    MLTTTarget.LogicalRelation.Irrelevance,
-    MLTTTarget.LogicalRelation.Symmetry,
-    MLTTTarget.LogicalRelation.TransitivityCases,
-    MLTTTarget.LogicalRelation.TransitivityCasesUnitBoolSum,
-    MLTTTarget.LogicalRelation.TransitivityParam,
-    MLTTTarget.LogicalRelation.TransitivityParts, Stdlib.
 
     License: MIT. *)
 

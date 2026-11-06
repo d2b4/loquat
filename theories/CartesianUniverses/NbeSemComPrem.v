@@ -24,14 +24,6 @@
     [vcom_cof] it restates for C1c's evaluation.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeComBool,
-    CartesianUniverses.NbeSemJudg, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.NbePlam,
-    CartesianUniverses.EvalSimilar, CartesianUniverses.EvalStageExt,
-    CartesianUniverses.SubstLaws, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

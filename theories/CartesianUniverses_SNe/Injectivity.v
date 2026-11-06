@@ -14,8 +14,6 @@
     logical relation; here it comes from normalization by evaluation.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Soundness,
-    CartesianUniverses_SNe.NormDecode, CartesianUniverses_SNe.NormLaws.
 
     License: MIT. *)
 

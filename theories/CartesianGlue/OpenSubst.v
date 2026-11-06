@@ -16,8 +16,6 @@
     at this row's judgments.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ReflectionTypes,
-    CartesianGlue.Functionality, LibCubical.OpenSubst, Stdlib.
 
     License: MIT. *)
 

@@ -15,7 +15,6 @@
     context; it needs weakening, and substitution for the shift.
 
     System: CartesianInterval. Layer: syntactic metatheory.
-    Dependencies: CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

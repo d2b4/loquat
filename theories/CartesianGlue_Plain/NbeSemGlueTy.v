@@ -27,11 +27,6 @@
       left Glue type be well formed, as in C2.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeUnglueCross,
-    CartesianGlue_Plain.NbeSemForm, CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

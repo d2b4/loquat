@@ -10,7 +10,6 @@
     as NormalForms.v says.
 
     System: CartesianUniverses. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

@@ -13,10 +13,6 @@
     re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation.Definition.Prelude,
-    MLTTSigmaId.LogicalRelation.Definition.Ne,
-    LibLogRel.LogRelNat, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

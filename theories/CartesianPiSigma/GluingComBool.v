@@ -22,15 +22,6 @@
     partial, so the stuck [com] and its system may be out of fuel.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.ComFaces,
-    CartesianPiSigma.KanTyping, CartesianPiSigma.EvalStage,
-    CartesianPiSigma.CofStability, CartesianPiSigma.CtxConv,
-    CartesianPiSigma.GluingPaths, CartesianPiSigma.DimConv,
-    CartesianPiSigma.OpenInstances, CartesianInterval.Stability,
-    CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.Unifiers,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

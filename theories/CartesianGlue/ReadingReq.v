@@ -11,7 +11,6 @@
     [RBot] only with itself.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Fuel, CartesianGlue.ContextLaws.
 
     License: MIT. *)
 

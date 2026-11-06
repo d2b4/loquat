@@ -18,9 +18,6 @@
     the cases of unit, booleans and sums added.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.TypingProperties.NormalisationDefinition, Stdlib.
 
     License: MIT. *)
 

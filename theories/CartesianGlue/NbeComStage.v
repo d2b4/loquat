@@ -15,9 +15,6 @@
     faces.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeBoolLaws, CartesianGlue.NbeNeIf,
-    CartesianGlue.EvalStage, CartesianGlue.EvalStageExt,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

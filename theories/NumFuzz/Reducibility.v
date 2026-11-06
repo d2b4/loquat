@@ -13,8 +13,6 @@
     computation reduces to a return and no index is needed.
 
     System: NumFuzz. Layer: semantic metatheory.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Sigma, NumFuzz.Typing,
-    NumFuzz.Safety, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

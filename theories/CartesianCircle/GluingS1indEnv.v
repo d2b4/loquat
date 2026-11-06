@@ -18,11 +18,6 @@
     2021, arXiv 2101.11479v2, Figs. 10 and 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtAll,
-    CartesianCircle.GluingS1indNf, CartesianCircle.GluingS1indFill,
-    CartesianCircle.GluingEnv, CartesianCircle.GluingSemantic,
-    CartesianCircle.SubstOrder,
-    CartesianCircle.SyntaxLaws, CartesianCircle.EvalStageExt, Stdlib.
 
     License: MIT. *)
 

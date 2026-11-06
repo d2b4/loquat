@@ -19,9 +19,6 @@
     syntax C2-Plain shares with C2, are taken from C2's Uniqueness.v.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NfOfInv, CartesianGlue_Plain.NfOfCtx,
-    CartesianGlue_Plain.SysFaces, CartesianGlue_Plain.Injectivity,
-    CartesianGlue.Uniqueness, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

@@ -11,8 +11,6 @@
     and the equivalence of the two domains' relations.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def, Stdlib.
 
     License: MIT. *)
 

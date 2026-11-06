@@ -12,9 +12,6 @@
     (NbeComStage.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeComRead, CartesianPiSigma.NbeCtx,
-    CartesianInterval.Faces, CartesianInterval.Semantics,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

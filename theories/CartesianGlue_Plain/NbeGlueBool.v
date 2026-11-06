@@ -13,7 +13,6 @@
     stage, and from that stage on for [true] and [false].
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeGlue, Stdlib.
 
     License: MIT. *)
 

@@ -11,8 +11,6 @@
     author's version, §5, Theorem 5.6, p. 12).
 
     System: Session. Layer: syntactic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Session.Contexts,
-    Session.Renaming, Stdlib.
 
     License: MIT. *)
 

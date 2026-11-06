@@ -18,12 +18,6 @@
     33, 2023, §7.5 (Theorem 7.5, soundness, p. 36).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingFundamental,
-    CartesianGlue_Plain.NbeCompleteness, CartesianGlue_Plain.EvalStage,
-    CartesianGlue_Plain.Inversion, CartesianGlue_Plain.Presupposition,
-    CartesianGlue_Plain.Examples, CartesianGlue_Plain.NormExamples,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

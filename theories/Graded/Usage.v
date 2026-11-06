@@ -12,7 +12,6 @@
     2019).
 
     System: Graded. Layer: specification.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing, Stdlib.
 
     License: MIT. *)
 

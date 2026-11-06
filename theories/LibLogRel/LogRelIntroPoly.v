@@ -10,9 +10,6 @@
     in MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.LogRelInstKripke, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

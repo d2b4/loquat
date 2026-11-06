@@ -8,11 +8,6 @@
     [stm_cpath] is such a rule for a code with parts.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingUniv, CartesianUniverses.GluingPiSigma,
-    CartesianUniverses.GluingReflect, CartesianUniverses.GluingReflectVar,
-    CartesianUniverses.GluingPartsStage, CartesianUniverses.GluingTieLaws,
-    CartesianUniverses.NbeSemCodesPi, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeUrbCodes, Stdlib.
 
     License: MIT. *)
 

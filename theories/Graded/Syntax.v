@@ -11,7 +11,6 @@
     and Lévy (Explicit Substitutions, JFP 1991).
 
     System: Graded. Layer: syntax.
-    Dependencies: Graded.Semiring, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

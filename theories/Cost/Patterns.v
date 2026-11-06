@@ -9,7 +9,6 @@
     chapter 16 (cited from memory).
 
     System: Cost. Layer: algorithms.
-    Dependencies: Cost.Syntax, Stdlib.
 
     License: MIT. *)
 

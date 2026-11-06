@@ -19,8 +19,6 @@
     path from [true] to [false].
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Typing, CartesianInterval.Valuations,
-    Stdlib.
 
     License: MIT. *)
 

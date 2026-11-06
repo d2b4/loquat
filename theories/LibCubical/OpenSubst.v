@@ -22,7 +22,6 @@
     the definition of [Γ ⊨ J] before Theorem 4.3 (pp. 16–17).
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

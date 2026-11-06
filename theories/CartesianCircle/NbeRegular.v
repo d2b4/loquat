@@ -22,8 +22,6 @@
     are compared along [comp_eq], which renaming respects only up to [req].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePer, CartesianCircle.EvalStageExt,
-    CartesianCircle.Fuel, Stdlib.
 
     License: MIT. *)
 

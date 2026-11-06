@@ -14,8 +14,6 @@
     (Explicit Substitutions, JFP 1991).
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.SyntaxLaws, CartesianInterval.Stages,
-    LibCubical.TermSubst.
 
     License: MIT. *)
 

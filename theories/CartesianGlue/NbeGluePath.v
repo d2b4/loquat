@@ -13,7 +13,6 @@
     here at path types.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeNePath, Stdlib.
 
     License: MIT. *)
 

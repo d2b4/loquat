@@ -14,8 +14,6 @@
     unchanged but for its imports.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.TypingProperties.DeepNormDefinition.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

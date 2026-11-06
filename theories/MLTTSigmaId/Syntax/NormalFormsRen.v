@@ -9,10 +9,6 @@
     last part.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTTSigmaId.Syntax.Context, MLTTSigmaId.Syntax.NormalForms,
-    MLTTSigmaId.Syntax.NormalFormsCanonical, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -11,15 +11,6 @@
     Type Theory, POPL 2018.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.LogicalRelation.Inversion, MLTT.Validity.Validity,
-    MLTT.Validity.Escape, MLTT.Fundamental.Definitions,
-    MLTT.Fundamental.Fundamental,
-    MLTT.TypingProperties.DeclarativeBoundaries,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.Consistency.
 
     License: MIT. *)
 

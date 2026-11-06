@@ -8,13 +8,6 @@
     commit 9ca549d, natElimZeroValid).
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Introductions.Universe, .Codes,
-    MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, .Expansion, MLTTUniverses.Validity.Introductions.Nat,
-    .Empty, .Pi, .Sigma, .Id, MLTTUniverses.Validity.Introductions.Universe.
 
     License: MIT. *)
 

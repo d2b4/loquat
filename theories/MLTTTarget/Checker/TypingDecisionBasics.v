@@ -17,23 +17,6 @@
     those of MLTTTarget.Algorithmic.TypingSoundness.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.NormalisationDefinition,
-    MLTTTarget.TypingProperties.Substitution,
-    MLTTTarget.TypingProperties.SubstitutionConv,
-    MLTTTarget.TypingProperties.Boundary,
-    MLTTTarget.TypingProperties.Stability,
-    MLTTTarget.TypingProperties.ConvCtx,
-    MLTTTarget.Algorithmic.ConvSoundness,
-    MLTTTarget.Algorithmic.TypingSoundness,
-    MLTTTarget.Algorithmic.DeepNormalisation,
-    MLTTTarget.Checker.DeepNormType,
-    MLTTTarget.Checker.DecisionBasics,
-    MLTTTarget.Checker.ConvDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

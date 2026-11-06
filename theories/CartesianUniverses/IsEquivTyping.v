@@ -13,8 +13,6 @@
     [Functionality.v], for the function and the code.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.IdentityTyping,
-    CartesianUniverses.Functionality, Stdlib.
 
     License: MIT. *)
 

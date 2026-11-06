@@ -8,9 +8,6 @@
     `STLC/Canonicity.v`.
 
     System: STLC_Intrinsic. Layer: semantic metatheory.
-    Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Safety,
-    STLC_Intrinsic.Determinism, STLC_Intrinsic.Normalization,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

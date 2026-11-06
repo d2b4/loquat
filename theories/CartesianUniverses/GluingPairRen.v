@@ -7,14 +7,6 @@
     GluingTypesRen.v (CartesianCircle).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingClausesRen,
-    CartesianUniverses.GluingTotal, CartesianUniverses.GluingFamilyMove,
-    CartesianUniverses.GluingMove, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeCtx, CartesianUniverses.Renaming,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

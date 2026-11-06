@@ -17,8 +17,6 @@
     [reflect_stabilized].
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.OpenComputability,
-    CartesianInterval.Decision, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

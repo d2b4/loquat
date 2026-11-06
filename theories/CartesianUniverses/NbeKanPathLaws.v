@@ -19,13 +19,6 @@
     ([kan_comp_path]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanBool,
-    CartesianUniverses.KanTyping, CartesianUniverses.NbePlam,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeBeta, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.NbePathEnds, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeSimClo, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

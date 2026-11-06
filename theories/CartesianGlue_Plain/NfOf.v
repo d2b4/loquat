@@ -25,8 +25,6 @@
     partial normal forms (Fig. 7, p. 9), as the systems here write them.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Presupposition,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

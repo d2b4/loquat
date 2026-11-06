@@ -16,8 +16,6 @@
     are compared along [comp_eq], which renaming respects only up to [req].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePer, CartesianPiSigma.EvalStageExt,
-    CartesianPiSigma.Fuel, Stdlib.
 
     License: MIT. *)
 

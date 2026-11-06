@@ -11,8 +11,6 @@
     library), so no axiom is used.
 
     System: STLC_Intrinsic. Layer: syntactic metatheory.
-    Dependencies: STLC_Intrinsic.Syntax, STLC_Intrinsic.Safety,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

@@ -8,15 +8,6 @@
     from FundTyId to FundTmEqIdElimRefl.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties,
-    MLTTSigmaId.Validity.ValidityTactics, LibLogRel.HoistLetIn,
-    MLTTSigmaId.Validity.Introductions.Universe, .Id, .IdElim,
-    MLTTSigmaId.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

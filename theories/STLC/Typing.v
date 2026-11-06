@@ -5,7 +5,6 @@
     Languages, 2002, figures 3-1, 8-1 and 9-1, with de Bruijn contexts.
 
     System: STLC. Layer: specification.
-    Dependencies: STLC.Syntax, Stdlib.
 
     License: MIT. *)
 

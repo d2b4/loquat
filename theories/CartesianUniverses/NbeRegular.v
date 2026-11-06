@@ -20,8 +20,6 @@
     does not have, has the laws of that of a neutral reading.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePer, CartesianUniverses.EvalStageExt,
-    CartesianUniverses.ReadingLaws, CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

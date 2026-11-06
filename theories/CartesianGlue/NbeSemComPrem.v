@@ -15,12 +15,6 @@
     NbeComEq.v, whose [vcom_cof] it restates for C1c's evaluation.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeComBool, CartesianGlue.NbeSemJudg,
-    CartesianGlue.NbeSemPath, CartesianGlue.NbeSemMotive,
-    CartesianGlue.NbePlam, CartesianGlue.EvalSimilar,
-    CartesianGlue.EvalStageExt, CartesianGlue.SubstLaws,
-    CartesianInterval.FacesCanon, CartesianInterval.Semantics,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

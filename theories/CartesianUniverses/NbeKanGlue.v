@@ -24,16 +24,6 @@
     by gluing.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanAlign,
-    CartesianUniverses.NbeKanExt, CartesianUniverses.NbeKanIcomTube,
-    CartesianUniverses.NbeKanIcomAlign, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeLineInstance,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeKanFill,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeUnglueCross, CartesianUniverses.ComGlue,
-    CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

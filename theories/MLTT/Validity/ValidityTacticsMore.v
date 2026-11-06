@@ -8,12 +8,6 @@
     module Examples.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER,
-    LibLogRel.PERTacticsUF, LibLogRel.PERTactics, MLTT.Syntax.All,
-    MLTT.GenericAll, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity, .Induction,
-    .Irrelevance, .IrrelevancePER, .Properties, .Escape,
-    .ValidityTactics, Stdlib, Ltac2 (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

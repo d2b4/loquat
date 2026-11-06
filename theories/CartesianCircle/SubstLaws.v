@@ -17,8 +17,6 @@
     [s1ind].
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.SyntaxLaws, CartesianInterval.Stages,
-    LibCubical.TermSubst.
 
     License: MIT. *)
 

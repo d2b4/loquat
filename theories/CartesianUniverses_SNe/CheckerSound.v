@@ -9,8 +9,6 @@
     (Soundness.v).
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Checker,
-    CartesianUniverses_SNe.Presupposition, Stdlib.
 
     License: MIT. *)
 

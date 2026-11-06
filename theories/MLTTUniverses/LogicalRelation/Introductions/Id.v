@@ -7,11 +7,6 @@
     IdRed, IdCongRedU and reflCongRed0.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Symmetry, .Transitivity,
-    .Reduction, .Conversion, .Irrelevance, .Inversion,
-    MLTTUniverses.LogicalRelation.Introductions.Universe.
 
     License: MIT. *)
 

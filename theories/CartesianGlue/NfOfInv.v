@@ -12,7 +12,6 @@
     way.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NfOf, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

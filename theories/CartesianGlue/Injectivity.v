@@ -23,8 +23,6 @@
     (CartesianInterval's [entails_nil_or]).
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.EquivTyping,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

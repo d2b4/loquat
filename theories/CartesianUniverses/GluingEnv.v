@@ -17,13 +17,6 @@
     is asked only at arguments of the model.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingEnvModel,
-    CartesianUniverses.GluingFamilyRen,
-    CartesianUniverses.GluingTieLaws, CartesianUniverses.NbeElPrem,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.SubstOrder,
-    CartesianInterval.Instances,
-    Stdlib.
 
     License: MIT. *)
 

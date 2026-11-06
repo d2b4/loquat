@@ -13,14 +13,6 @@
     a choice of derivations, which C3's relation has no need of.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPairRen,
-    CartesianUniverses.GluingLevels, CartesianUniverses.GluingFamilyMove,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeCtx,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.Renaming,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.DimStability, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

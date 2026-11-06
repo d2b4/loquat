@@ -14,8 +14,6 @@
     hypotheses.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Checker, CartesianGlue.Presupposition,
-    Stdlib.
 
     License: MIT. *)
 

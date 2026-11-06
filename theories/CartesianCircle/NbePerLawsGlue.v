@@ -15,9 +15,6 @@
     the equivalences agree as equality does (NbePerGlue.v's [ceqv]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerGlue,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

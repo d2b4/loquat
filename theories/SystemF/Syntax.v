@@ -14,7 +14,6 @@
     1991).
 
     System: SystemF. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

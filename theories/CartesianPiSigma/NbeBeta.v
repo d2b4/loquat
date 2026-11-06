@@ -14,8 +14,6 @@
     (EvalStage.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeNeIf, CartesianPiSigma.EvalStage,
-    Stdlib.
 
     License: MIT. *)
 

@@ -17,10 +17,6 @@
     unchanged but for C4's names.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeNeS1ind, CartesianUniverses.NbePerS1,
-    CartesianUniverses.NbeCofS1, CartesianUniverses.NbeSbS1,
-    CartesianUniverses.ComLaws, CartesianUniverses.NbeBeta,
-    CartesianUniverses.FuelOrder, CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

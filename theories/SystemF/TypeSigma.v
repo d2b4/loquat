@@ -7,7 +7,6 @@
     is needed, as in `SystemT/Sigma.v`.
 
     System: SystemF. Layer: syntax.
-    Dependencies: SystemF.Syntax.
 
     License: MIT. *)
 

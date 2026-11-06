@@ -18,11 +18,6 @@
     (p. 26).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanPathLaws, CartesianGlue.KanTyping,
-    CartesianGlue.NbePlam, CartesianGlue.NbeSplit,
-    CartesianGlue.NbeSemPi, CartesianGlue.NbeBeta,
-    CartesianGlue.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

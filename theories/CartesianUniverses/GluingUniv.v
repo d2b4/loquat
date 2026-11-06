@@ -13,13 +13,6 @@
     C4's readback of a code is by [readback_code] at the universe's level.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic,
-    CartesianUniverses.GluingAgreeFamily, CartesianUniverses.GluingConv,
-    CartesianUniverses.GluingConvParts, CartesianUniverses.GluingInversion,
-    CartesianUniverses.GluingPiParts, CartesianUniverses.GluingS1Rules,
-    CartesianUniverses.GluingTeq, CartesianUniverses.NbeRbEl,
-    CartesianUniverses.NbeSemCodes, CartesianUniverses.NbeSemCodesPi,
-    CartesianUniverses.NbeSemElCodes, Stdlib.
 
     License: MIT. *)
 

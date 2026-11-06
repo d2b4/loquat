@@ -21,8 +21,6 @@
     rather than by equality of dimension terms.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.NormalSystems,
-    CartesianGlue.ComPathTyping, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -12,8 +12,6 @@
     in the stage and is cofinal with it (NbeNeIf.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemIfStage,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

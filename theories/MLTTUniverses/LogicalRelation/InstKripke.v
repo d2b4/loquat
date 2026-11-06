@@ -9,9 +9,6 @@
     instKripke and instKripkeFam.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Neutral, .Conversion.
 
     License: MIT. *)
 

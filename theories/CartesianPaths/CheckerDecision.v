@@ -11,8 +11,6 @@
     formed: C1b has no lemma that a typed term's type is well formed.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.CheckerComplete,
-    CartesianPaths.Normalization, Stdlib.
 
     License: MIT. *)
 

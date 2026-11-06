@@ -20,10 +20,6 @@
     here.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

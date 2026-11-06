@@ -20,14 +20,6 @@
     Glue types.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic,
-    CartesianGlue.GluingRenaming, CartesianGlue.GluingTypeParts,
-    CartesianGlue.EvalStageExt, CartesianGlue.ComGlueLaws,
-    CartesianGlue.GlueTyping, CartesianGlue.Equivalences,
-    CartesianGlue.Presupposition, CartesianGlue.GluingCof,
-    CartesianGlue.Examples, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

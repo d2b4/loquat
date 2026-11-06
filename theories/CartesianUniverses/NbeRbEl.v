@@ -16,8 +16,6 @@
     [teq_el_r] and [teq_ne] of NbePer.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

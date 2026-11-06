@@ -10,8 +10,6 @@
     LogRel-Coq's terms.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped.
 
     License: MIT. *)
 

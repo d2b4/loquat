@@ -10,8 +10,6 @@
     la Coq, CPP 2024), as adapted in MLTTUniverses.DeclarativeTyping.
 
     System: MLTTUniverses. Layer: specification.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances, Stdlib.
 
     License: MIT. *)
 

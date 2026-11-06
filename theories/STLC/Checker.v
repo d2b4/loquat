@@ -9,7 +9,6 @@
     Inference, TOPLAS 22(1), 2000).
 
     System: STLC. Layer: algorithms.
-    Dependencies: STLC.Syntax, STLC.Typing, Stdlib.
 
     License: MIT. *)
 

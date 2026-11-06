@@ -9,8 +9,6 @@
     lifts and of the eliminators of booleans and sums is written here.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.DeclarativeTyping,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

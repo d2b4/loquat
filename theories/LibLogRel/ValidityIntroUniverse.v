@@ -10,11 +10,6 @@
     formers found by instance resolution.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel's syntax, judgment classes and logical
-    relation up to LibLogRel.LogRelNeutral, LibLogRel.LogRelWeakening,
-    LibLogRel.LogRelReductionLemmas, .LogRelIntroUniverse, .ValidityDef,
-    .ValidityInduction, .ValidityIrrelevance, .ValidityIrrelevancePER,
-    .ValidityProperties, .ValidityEscape, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -7,7 +7,6 @@
     whose size and shapes this file extends with the circle.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Injectivity, Stdlib.
 
     License: MIT. *)
 

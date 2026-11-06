@@ -13,8 +13,6 @@
     substitution of terms (Substitution.v).
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Reflection, CartesianPaths.CtxConv,
-    CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

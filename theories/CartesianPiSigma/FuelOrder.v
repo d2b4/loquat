@@ -12,8 +12,6 @@
     also carries extensionality, as C1b's [req] does.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Domain, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

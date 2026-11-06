@@ -26,7 +26,6 @@
     as Domain.v's [rreflect] embeds it.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.Gluing, Stdlib.
 
     License: MIT. *)
 

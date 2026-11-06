@@ -17,10 +17,6 @@
     unchanged but for its imports, which give D5's terms and reduction.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.NormalisationDefinition,
-    MLTTTarget.TypingProperties.Normalisation.
 
     License: MIT; written here. *)
 

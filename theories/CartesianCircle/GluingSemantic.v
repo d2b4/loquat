@@ -22,8 +22,6 @@
     conversion by [glued_conv], where C1c's equal types have one shape.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingEnv, CartesianCircle.EvalStage,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

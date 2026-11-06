@@ -15,8 +15,6 @@
     stage, so the derivations at codes are moved there by [teq_ext].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCofS1, CartesianUniverses.NbeShiftCodes,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

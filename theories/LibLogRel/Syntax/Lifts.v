@@ -10,9 +10,6 @@
     MLTTUniverses and MLTTTarget, made generic over the terms.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.WellWeakening.
 
     License: MIT. *)
 

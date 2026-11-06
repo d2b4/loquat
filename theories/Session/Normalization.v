@@ -19,8 +19,6 @@
     predicate is Session.Hereditary.
 
     System: Session. Layer: semantic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Session.Safety,
-    Session.Progress, Session.RenamingSteps, Session.Hereditary, Stdlib.
 
     License: MIT. *)
 

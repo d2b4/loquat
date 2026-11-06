@@ -7,12 +7,6 @@
     the unused equation eq_subst_1.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.LogicalRelation.Introductions.Poly, MLTT.Validity.Validity,
-    MLTT.Validity.Induction, MLTT.Validity.Irrelevance,
-    MLTT.Validity.IrrelevancePER, MLTT.Validity.Properties,
-    MLTT.Validity.Escape, MLTT.Validity.Introductions.Universe, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

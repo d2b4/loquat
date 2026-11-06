@@ -14,8 +14,6 @@
     the equation.
 
     System: CartesianInterval. Layer: syntax.
-    Dependencies: CartesianInterval.Stability,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

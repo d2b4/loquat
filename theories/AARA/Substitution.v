@@ -11,7 +11,6 @@
     at an index as in `Linear/Substitution.v`.
 
     System: AARA. Layer: syntactic metatheory.
-    Dependencies: AARA.Syntax, AARA.Typing, AARA.Contexts, Stdlib.
 
     License: MIT. *)
 

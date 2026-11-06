@@ -13,9 +13,6 @@
     thesis, LMU München, §4.4 (p. 46), through C2's and C1c's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCofReadings, CartesianUniverses.EvalStage,
-    CartesianUniverses.Fuel, CartesianUniverses.FuelOrder,
-    CartesianUniverses.StageLaws, Stdlib.
 
     License: MIT. *)
 

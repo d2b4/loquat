@@ -19,7 +19,6 @@
     the cofibration and the equivalence that its [unglue] carries.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.Equivalences.
 
     License: MIT. *)
 

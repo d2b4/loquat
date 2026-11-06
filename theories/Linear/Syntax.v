@@ -13,7 +13,6 @@
     1991).
 
     System: Linear. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -19,10 +19,6 @@
     typing of the equivalence, are premises here.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianCircle.NbeSemUnglue,
-    CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

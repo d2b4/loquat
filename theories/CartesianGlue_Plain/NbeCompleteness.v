@@ -17,8 +17,6 @@
     Theorem 6.8 (completeness), p. 29, published version.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeFundamental, CartesianGlue_Plain.Typing,
-    Stdlib.
 
     License: MIT. *)
 

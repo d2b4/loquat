@@ -21,7 +21,6 @@
     family is related at one level at every argument.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerLaws, Stdlib.
 
     License: MIT. *)
 

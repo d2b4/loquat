@@ -10,9 +10,6 @@
     system's terms and judgments, proved by it.
 
     System: MLTTUnivalence. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericTyping,
-    MLTTUniverses.GenericTypingProperties, MLTTUnivalence.Axioms,
-    LibLogRel.UnivalenceAxiomsWeakening.
 
     License: MIT. *)
 

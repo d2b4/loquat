@@ -14,7 +14,6 @@
     of the inductive [class].
 
     System: LibLogRel. Layer: specification.
-    Dependencies: none.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

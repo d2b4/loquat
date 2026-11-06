@@ -17,7 +17,6 @@
     variables.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Normal, Stdlib.
 
     License: MIT. *)
 

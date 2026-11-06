@@ -24,17 +24,6 @@
     ([ccof_clift_cglue]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeStatTeq,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.FacesCanon,
-    CartesianUniverses.NbeSemLiftCodes,
-    CartesianUniverses.NbeSemCodesPath, CartesianUniverses.NbeSemGlueTy,
-    CartesianUniverses.NbeGlueCodes, CartesianUniverses.NbeReflectU,
-    CartesianUniverses.NbeElCof, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerUnfold,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSemClift,
-    CartesianUniverses.Equivalences, Stdlib.
 
     License: MIT. *)
 

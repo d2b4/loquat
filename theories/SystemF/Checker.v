@@ -8,7 +8,6 @@
     `STLC/Checker.v`.
 
     System: SystemF. Layer: algorithms.
-    Dependencies: SystemF.Syntax, SystemF.Typing, Stdlib.
 
     License: MIT. *)
 

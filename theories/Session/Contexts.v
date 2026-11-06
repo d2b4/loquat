@@ -7,7 +7,6 @@
     `Linear/Contexts.v` for contexts that are total functions.
 
     System: Session. Layer: syntactic metatheory.
-    Dependencies: Session.Syntax, Session.Typing, Stdlib.
 
     License: MIT. *)
 

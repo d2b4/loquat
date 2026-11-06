@@ -21,11 +21,6 @@
     Fig. 11 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indCtx, CartesianCircle.NbeFillS1,
-    CartesianCircle.NbePerShift, CartesianCircle.NbePerShiftGlue,
-    CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

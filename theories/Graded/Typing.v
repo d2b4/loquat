@@ -10,7 +10,6 @@
     Languages, 2002, chapter 9.
 
     System: Graded. Layer: specification.
-    Dependencies: Graded.Semiring, Graded.Syntax, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     term's judgment names no instance type, where C3's shapes read the syntax.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingEnvExtend,
-    CartesianUniverses.CtxConv, CartesianUniverses.GluingParts,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

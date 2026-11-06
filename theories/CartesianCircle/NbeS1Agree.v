@@ -12,7 +12,6 @@
     from NbeGlueS1.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlue, CartesianInterval.Semantics.
 
     License: MIT. *)
 

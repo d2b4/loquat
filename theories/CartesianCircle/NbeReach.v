@@ -17,8 +17,6 @@
     read in the completeness model of NbePer.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanContr, CartesianCircle.NbePerRen,
-    CartesianCircle.NbePerShiftGlue, CartesianInterval.Stages.
 
     License: MIT. *)
 

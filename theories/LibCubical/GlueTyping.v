@@ -19,7 +19,6 @@
     version, §2.11 (pp. 447–449).
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

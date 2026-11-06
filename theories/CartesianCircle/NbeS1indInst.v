@@ -17,12 +17,6 @@
     NbeS1indRule.v and NbeS1indSub.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indRule, CartesianCircle.NbeS1indSub,
-    CartesianCircle.NbeFillS1, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeKanLineCong,
-    CartesianCircle.NbeSemEquiv, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

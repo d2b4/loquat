@@ -15,7 +15,6 @@
     declarative system.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: Fuzz.Grade, Fuzz.SensInference, Stdlib.
 
     License: MIT. *)
 

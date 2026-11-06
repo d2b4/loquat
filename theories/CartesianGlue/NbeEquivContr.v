@@ -18,9 +18,6 @@
     NbePer.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeContrEq, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ContextLaws, CartesianGlue.NbeGlueEval,
-    CartesianGlue.Equivalences, Stdlib.
 
     License: MIT. *)
 

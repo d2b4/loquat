@@ -10,12 +10,6 @@
     congruence rule for abstractions allows.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Reduction,
-    MLTTUniverses.LogicalRelation.Introductions.Lambda,
-    MLTTUniverses.Validity.Validity, .Properties, .Structural,
-    .Substitution, MLTTUniverses.Validity.Introductions.Pi.
 
     License: MIT. *)
 

@@ -7,7 +7,6 @@
     (C1b-SNe).
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.CheckerComplete, Stdlib.
 
     License: MIT. *)
 

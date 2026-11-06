@@ -11,8 +11,6 @@
     Coq functions and no function extensionality is assumed.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Domain, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

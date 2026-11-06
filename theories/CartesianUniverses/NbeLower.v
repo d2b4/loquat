@@ -13,9 +13,6 @@
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeAbsKripke, CartesianUniverses.NbePerLower,
-    CartesianUniverses.NbePerSelf, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeGlueCodes.
 
     License: MIT. *)
 

@@ -8,9 +8,6 @@
     the end.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.PackedPER, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, .Induction, .Irrelevance, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

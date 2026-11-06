@@ -11,8 +11,6 @@
     with its parts in weak-head normal form.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def.
 
     License: MIT. *)
 

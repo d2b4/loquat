@@ -9,9 +9,6 @@
     the corresponding cases of the proof of typing_wk.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericConsequences,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

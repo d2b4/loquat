@@ -19,8 +19,6 @@
       judgment (NbeSemMotive.v), and [Π]'s validity does not give it.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeBeta, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbeSemVar, CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -17,8 +17,6 @@
     unchanged. [E_com_glue] is in NbeSemComGlue.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemCom, CartesianGlue.Induction,
-    Stdlib.
 
     License: MIT. *)
 

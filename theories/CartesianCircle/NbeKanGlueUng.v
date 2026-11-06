@@ -16,10 +16,6 @@
     version, §2.11 ([icom], p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanWeak, CartesianCircle.NbePerGlue,
-    CartesianCircle.NbeSemUnglue, CartesianCircle.NbeNeUnglue,
-    CartesianCircle.NbeSubst, CartesianCircle.NbeKanSigmaLaws,
-    CartesianCircle.ComGlue, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

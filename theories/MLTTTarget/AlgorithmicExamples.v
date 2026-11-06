@@ -13,9 +13,6 @@
     MLTTTarget.AlgorithmicExamplesUnitBoolSum.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances.
 
     License: MIT. *)
 

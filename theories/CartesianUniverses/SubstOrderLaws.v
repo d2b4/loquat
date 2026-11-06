@@ -14,9 +14,6 @@
     do in C4's EvalSimilar.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.SubstOrder, CartesianUniverses.EvalRen,
-    CartesianUniverses.EvalStage, CartesianUniverses.ReadingLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

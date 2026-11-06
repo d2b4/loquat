@@ -8,7 +8,6 @@
     extensionality axiom is needed.
 
     System: STLC_NbE. Layer: syntax.
-    Dependencies: STLC.Syntax, STLC.Sigma.
 
     License: MIT. *)
 

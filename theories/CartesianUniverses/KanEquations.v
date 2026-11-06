@@ -15,7 +15,6 @@
     whose definitions these are, over C4's terms.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.Syntax.
 
     License: MIT. *)
 

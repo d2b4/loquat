@@ -14,8 +14,6 @@
       depends only on its environment's readings at later stages.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeSemantic, CartesianPaths.EvalRen,
-    CartesianPaths.Fundamental, Stdlib.
 
     License: MIT. *)
 

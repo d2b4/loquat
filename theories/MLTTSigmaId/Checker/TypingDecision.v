@@ -14,23 +14,6 @@
     pairs, projections, identity types, refl and J are LogRel-Coq's.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.TypingProperties.Normalisation,
-    MLTTSigmaId.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Stability,
-    MLTTSigmaId.TypingProperties.Boundary,
-    MLTTSigmaId.Algorithmic.TypingSoundness,
-    MLTTSigmaId.Algorithmic.TypingWeakening,
-    MLTTSigmaId.Checker.DecisionBasics,
-    MLTTSigmaId.Checker.ConvDecisionClosed, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

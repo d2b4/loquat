@@ -15,10 +15,6 @@
     [chbase_ext]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanS1Read,
-    CartesianUniverses.NbeReflectS1, CartesianUniverses.NbeExtReadings,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

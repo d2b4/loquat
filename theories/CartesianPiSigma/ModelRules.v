@@ -9,7 +9,6 @@
     booleans), with C1c's rules of [Typing.v].
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ModelValid, Stdlib.
 
     License: MIT. *)
 

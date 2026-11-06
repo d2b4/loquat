@@ -14,9 +14,6 @@
     inconsistent.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.TypeSplit, CartesianPaths.FaceDecision,
-    CartesianPaths.Normalization, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

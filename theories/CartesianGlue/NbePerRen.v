@@ -14,8 +14,6 @@
     EvalStage.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePerShift, CartesianGlue.EvalRen,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

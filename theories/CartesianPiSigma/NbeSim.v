@@ -14,7 +14,6 @@
     an equivalence, since similarity of readings is not symmetric.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSimClo.
 
     License: MIT. *)
 

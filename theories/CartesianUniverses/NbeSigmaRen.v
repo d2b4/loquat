@@ -16,9 +16,6 @@
     conjunct of [teq_sigma].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSigmaSndAt, CartesianUniverses.NbePerExt,
-    CartesianUniverses.NbePerShift, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerRen, CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 

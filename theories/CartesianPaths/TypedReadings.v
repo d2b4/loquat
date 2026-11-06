@@ -13,7 +13,6 @@
     readings are equal at every stage. C1b-SNe uses this file.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.ReadingLaws.
 
     License: MIT. *)
 

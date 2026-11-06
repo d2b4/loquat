@@ -8,7 +8,6 @@
     decoding.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.EvalLaws.
 
     License: MIT. *)
 

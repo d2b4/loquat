@@ -38,11 +38,6 @@
       stages.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NfOf, CartesianGlue.NormalForms,
-    CartesianGlue.Fuel, CartesianGlue.Injectivity,
-    CartesianGlue.Presupposition, CartesianGlue.Renaming,
-    CartesianGlue.DimStability, CartesianGlue.ContextLaws,
-    CartesianGlue.StageLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

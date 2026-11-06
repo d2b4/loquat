@@ -28,14 +28,6 @@
     development).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSubst, CartesianGlue.GluingCom,
-    CartesianGlue.GluingEquiv, CartesianGlue.GluingGlueType, CartesianGlue.GluingPiSigma,
-    CartesianGlue.GluingPaths, CartesianGlue.GluingIf,
-    CartesianGlue.GluingCof,
-    CartesianGlue.KanTyping, CartesianGlue.Induction,
-    CartesianGlue.ComGlueLaws, CartesianGlue.SubstInstances,
-    CartesianGlue.SubstLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

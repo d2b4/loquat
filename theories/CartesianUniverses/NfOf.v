@@ -35,9 +35,6 @@
     through C3's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Inversion,
-    CartesianUniverses.Evaluation, CartesianUniverses.Presupposition,
-    CartesianUniverses.ContextLaws, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

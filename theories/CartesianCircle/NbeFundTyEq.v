@@ -16,11 +16,6 @@
     (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeFundMotive, CartesianCircle.NbeKanLineCong,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemGlueTy,
-    CartesianCircle.NbeSemPath, CartesianCircle.ContextLaws,
-    CartesianCircle.ComGlueLaws, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

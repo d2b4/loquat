@@ -7,9 +7,6 @@
     theories/Syntax/All.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: MLTTTarget.AutoSubst.Extra, LibLogRel.Utils,
-    LibLogRel.Tactics, MLTTTarget.Notations, LibLogRel.Syntax.Lifts, and
-    every file in MLTTTarget.Syntax.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

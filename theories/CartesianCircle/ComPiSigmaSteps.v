@@ -15,8 +15,6 @@
     rules.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.ComPiSigmaTyping,
-    CartesianCircle.Injectivity, Stdlib.
 
     License: MIT. *)
 

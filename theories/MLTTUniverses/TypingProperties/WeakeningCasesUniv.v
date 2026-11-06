@@ -11,9 +11,6 @@
     as adapted in MLTTUniverses.TypingProperties.WeakeningCases.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.WeakeningCases, Stdlib.
 
     License: MIT. *)
 

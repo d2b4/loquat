@@ -6,10 +6,6 @@
     Source: Written here, for the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreePair,
-    CartesianUniverses.GluingExt, CartesianUniverses.GluingLevels,
-    CartesianUniverses.GluingS1Per, CartesianUniverses.NbePerRen,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

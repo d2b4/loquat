@@ -25,9 +25,6 @@
       ([crb_venv]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.Fuel, CartesianUniverses.Equivalences, CartesianInterval.FacesCanon, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

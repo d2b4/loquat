@@ -34,9 +34,6 @@
     whose cofibration is entailed is equal to its [T].
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Shapes,
-    CartesianGlue.ConstSystems, CartesianGlue.Injectivity, CartesianInterval.Normal,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -13,8 +13,6 @@
     defined by induction on the length of the context.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePerLaws,
-    CartesianGlue_Plain.NbeRegular, Stdlib.
 
     License: MIT. *)
 

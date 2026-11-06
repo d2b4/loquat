@@ -29,7 +29,6 @@
     agrees with the cube model ([Decision.v]).
 
     System: CartesianInterval. Layer: specification.
-    Dependencies: CartesianInterval.Syntax, Stdlib.
 
     License: MIT. *)
 

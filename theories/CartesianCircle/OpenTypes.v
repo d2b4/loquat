@@ -12,7 +12,6 @@
     2101.11479v2, Fig. 10, p. 21), so its clause asks nothing more.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenComputability, Stdlib.
 
     License: MIT. *)
 

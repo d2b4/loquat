@@ -44,7 +44,6 @@
       its only types, and all are introductions.
 
     System: CartesianPiSigma. Layer: specification.
-    Dependencies: CartesianPiSigma.Examples, Stdlib.
 
     License: MIT. *)
 

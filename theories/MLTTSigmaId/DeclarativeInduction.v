@@ -7,8 +7,6 @@
     part after the instances.
 
     System: MLTTSigmaId. Layer: specification.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

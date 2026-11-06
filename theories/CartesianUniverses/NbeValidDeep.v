@@ -20,11 +20,6 @@
     published version, §2.11 (p. 448), as C3's credits them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeValidForm, CartesianUniverses.NbeValidSubst,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.NbeCsemSubst,
-    CartesianUniverses.ContextLaws,
-    CartesianUniverses.ComGlueLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Entailment, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

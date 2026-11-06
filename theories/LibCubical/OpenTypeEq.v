@@ -22,7 +22,6 @@
     rather than inverting the row's membership of contexts.
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

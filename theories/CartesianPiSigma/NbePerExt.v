@@ -14,8 +14,6 @@
     relations goes through extensionality, derived from C1c's NbeSim.v.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSim, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.ContextLaws.
 
     License: MIT. *)
 

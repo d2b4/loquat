@@ -22,9 +22,6 @@
     however its parts compare, as the paper's [fhcom] is.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.NormalSystems,
-    CartesianCircle.ComPathTyping, CartesianCircle.Presupposition,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

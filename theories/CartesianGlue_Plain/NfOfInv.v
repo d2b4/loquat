@@ -13,8 +13,6 @@
     the fragment.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NfOf, CartesianInterval.Faces,
-    Stdlib.
 
     License: MIT. *)
 

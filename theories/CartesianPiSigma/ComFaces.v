@@ -11,10 +11,6 @@
     (Unifiers.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Restriction, CartesianPiSigma.CtxConv,
-    CartesianPiSigma.CofStability, CartesianPiSigma.Domain,
-    CartesianInterval.Semantics, CartesianInterval.Stability,
-    CartesianInterval.NormalEquiv, CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

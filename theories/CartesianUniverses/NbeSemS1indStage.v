@@ -13,10 +13,6 @@
     [csem_shift].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeNeS1ind,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

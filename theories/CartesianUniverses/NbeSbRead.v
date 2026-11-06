@@ -11,8 +11,6 @@
     neutral's ([cclo_sb_read]), where NbeSimNe.v has two.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSbClo, CartesianUniverses.Fuel,
-    CartesianInterval.StageDecisions, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

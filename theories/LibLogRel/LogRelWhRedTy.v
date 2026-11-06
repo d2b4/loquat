@@ -18,13 +18,6 @@
     it uses.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.SigIdConvTermProperties, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelUniverse, LibLogRel.LogRelNe, LibLogRel.LogRelNat,
-    LibLogRel.LogRelEmpty, LibLogRel.Syntax.RenamingLaws,
-    LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

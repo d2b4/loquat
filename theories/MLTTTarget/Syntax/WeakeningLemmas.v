@@ -17,14 +17,6 @@
     here, and wk_arr and wk_comp, which nothing used, are deleted.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.Syntax.WellWeakeningLemmas,
-    LibLogRel.Syntax.WeakeningSubstLemmas, LibLogRel.Syntax.PiLaws,
-    LibLogRel.Syntax.SigIdLaws, LibLogRel.Utils,
-    LibLogRel.Tactics, MLTTTarget.Notations, MLTTTarget.AutoSubst.Extra,
-    MLTTTarget.Syntax.Context, MLTTTarget.Syntax.NormalForms,
-    MLTTTarget.Syntax.NormalFormsCanonical,
-    MLTTTarget.Syntax.NormalFormsRen, MLTTTarget.Syntax.Weakening,
-    MLTTTarget.Syntax.WeakeningSimpl, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

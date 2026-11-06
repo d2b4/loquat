@@ -13,10 +13,6 @@
     [fund_T_com]. The paper has no Kan operation.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingSemantic, CartesianPaths.Gluing,
-    CartesianPaths.GluingReflection, CartesianPaths.GluingCom,
-    CartesianPaths.KanTyping, CartesianPaths.OpenFundamental,
-    CartesianPaths.NbeEnv, CartesianPaths.EvalLaws, Stdlib.
 
     License: MIT. *)
 

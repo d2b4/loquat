@@ -11,7 +11,6 @@
     normal form is neutral only at the boolean type.
 
     System: STLC_NbE. Layer: syntax.
-    Dependencies: STLC.Syntax, STLC.Typing, STLC.Substitution, Stdlib.
 
     License: MIT. *)
 

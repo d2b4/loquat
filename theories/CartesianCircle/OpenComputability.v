@@ -20,8 +20,6 @@
     asking only for normal forms would not give.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.NormalForms, CartesianCircle.KanTyping,
-    Stdlib.
 
     License: MIT. *)
 From Stdlib Require Import List Arith Lia.

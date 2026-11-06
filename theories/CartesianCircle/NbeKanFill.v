@@ -16,9 +16,6 @@
     Theorem 4.19 (1), filling (p. 23).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanBool, CartesianCircle.NbeSemPath,
-    CartesianCircle.SubstLaws, CartesianCircle.ContextLaws,
-    CartesianInterval.Semantics, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

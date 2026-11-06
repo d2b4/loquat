@@ -13,9 +13,6 @@
     line has its endpoints ([cper_path_of_line]).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeSemPath, CartesianPiSigma.NbeSemPi,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.EvalStage, Stdlib.
 
     License: MIT. *)
 

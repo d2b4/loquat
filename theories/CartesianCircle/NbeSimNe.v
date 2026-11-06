@@ -11,7 +11,6 @@
     guideline.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSimClo, Stdlib.
 
     License: MIT. *)
 

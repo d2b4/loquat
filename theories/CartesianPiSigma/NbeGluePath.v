@@ -11,7 +11,6 @@
     here at path types.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeNePath, Stdlib.
 
     License: MIT. *)
 

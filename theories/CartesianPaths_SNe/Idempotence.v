@@ -17,7 +17,6 @@
       function computes.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Completeness, Stdlib.
 
     License: MIT. *)
 

@@ -8,10 +8,6 @@
     for D3's validity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape, .Reduction,
-    MLTTUniverses.Validity.Validity, .Structural.
 
     License: MIT. *)
 

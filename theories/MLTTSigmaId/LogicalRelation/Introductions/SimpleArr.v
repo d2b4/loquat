@@ -8,7 +8,6 @@
     LibLogRel.LogRelIntroSimpleArr, which this file re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.LogRelIntroSimpleArr.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

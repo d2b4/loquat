@@ -14,9 +14,6 @@
     which stated it identically.
 
     System: CartesianInterval. Layer: syntactic metatheory.
-    Dependencies: CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

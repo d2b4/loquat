@@ -15,7 +15,6 @@
     Cartesian cubical type theory, MSCS 31, 2021, §2.10 and §2.12.
 
     System: CartesianUniverses_SNe. Layer: specification.
-    Dependencies: CartesianUniverses_SNe.Presupposition, Stdlib.
 
     License: MIT. *)
 

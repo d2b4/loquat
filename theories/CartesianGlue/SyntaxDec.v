@@ -7,8 +7,6 @@
     (CartesianPiSigma), with Glue types and their terms.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.Syntax, CartesianInterval.SyntaxDec,
-    Stdlib.
 
     License: MIT. *)
 

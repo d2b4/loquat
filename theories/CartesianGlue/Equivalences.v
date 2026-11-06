@@ -10,7 +10,6 @@
     2101.11479v2, Fig. 2 (p. 4), whose [isContr] and [Equiv] these are.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.Syntax.
 
     License: MIT. *)
 

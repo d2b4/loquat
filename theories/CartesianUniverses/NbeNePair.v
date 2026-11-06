@@ -22,8 +22,6 @@
       ([cneu_snd]), as an argument is in NbeNeApp.v's [cneu_pi_app].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect, CartesianUniverses.Fuel,
-    Stdlib.
 
     License: MIT. *)
 

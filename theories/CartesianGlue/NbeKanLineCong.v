@@ -20,14 +20,6 @@
     model of NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanLineEq,
-    CartesianGlue.NbeKanLineGlueAll, CartesianGlue.NbeKanLineGlueOff,
-    CartesianGlue.NbeKanLineGlue, CartesianGlue.NbeKanGlueOn,
-    CartesianGlue.NbeSemJudg, CartesianGlue.ComGlueLaws,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.Equivalences, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    CartesianInterval.Stability, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

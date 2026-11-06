@@ -18,15 +18,6 @@
     published version, §2.11 ([wglue], p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanFiber,
-    CartesianCircle.NbeSemGlue, CartesianCircle.NbeSemUnglue,
-    CartesianCircle.NbePerGlue, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeSemSigma, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSubst, CartesianCircle.NbeGlueEval,
-    CartesianCircle.NbeGlue, CartesianCircle.NbeCtx,
-    CartesianCircle.ComGlue, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

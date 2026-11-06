@@ -17,9 +17,6 @@
     closure.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtFill,
-    CartesianCircle.GluingSubstOrder, CartesianCircle.SubstOrderLaws,
-    CartesianCircle.GluingTypes, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

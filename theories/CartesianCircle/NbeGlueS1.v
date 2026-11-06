@@ -22,8 +22,6 @@
     laws of [cs1] and of agreement it glues by are NbeS1Agree.v's.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1Agree, CartesianCircle.NbeS1Laws,
-    CartesianInterval.FacesCanon, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

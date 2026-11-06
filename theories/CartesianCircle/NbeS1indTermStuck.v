@@ -22,12 +22,6 @@
     premise for the [s1ind] of a variable.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indTermCom, CartesianCircle.NbeS1indTermSyntax,
-    CartesianCircle.NbeS1indComEnd, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeFillS1, CartesianCircle.NbeS1indInst,
-    CartesianCircle.S1indReadings, CartesianCircle.NbeSimS1,
-    CartesianCircle.NbeSubst, CartesianInterval.Instances,
-    CartesianInterval.Semantics, CartesianInterval.StageDecisions.
 
     License: MIT. *)
 

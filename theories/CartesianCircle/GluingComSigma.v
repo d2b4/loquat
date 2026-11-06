@@ -22,13 +22,6 @@
     NbeKanSigma.v. The paper has no Kan operation.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComPath,
-    CartesianCircle.ComPiSigmaTyping, CartesianCircle.Induction,
-    CartesianCircle.GluingPiSigma, CartesianCircle.GluingTypes,
-    CartesianCircle.Injectivity,
-    CartesianCircle.Functionality, CartesianCircle.DimStability,
-    CartesianCircle.CofStability, CartesianCircle.ContextLaws,
-    CartesianCircle.Presupposition, Stdlib.
 
     License: MIT. *)
 

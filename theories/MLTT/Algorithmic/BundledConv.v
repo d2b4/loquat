@@ -9,14 +9,6 @@
     BundledConv, without the Σ and identity cases.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.AlgorithmicJudgments, MLTT.AlgorithmicInstances,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.DeclarativeInstance,
-    MLTT.Algorithmic.BundledInstances, MLTT.Algorithmic.ConvInvariants,
-    MLTT.Algorithmic.ConvInvariantsElim,
-    MLTT.Algorithmic.ConvInvariantsTerm.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

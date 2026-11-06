@@ -6,22 +6,6 @@
     theories/Validity/Introductions/Nat.v at commit 9ca549d.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Universe,
-    MLTTSigmaId.LogicalRelation.Introductions.SimpleArr,
-    MLTTSigmaId.LogicalRelation.Introductions.Application,
-    MLTTSigmaId.LogicalRelation.Introductions.Nat,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
-    MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Validity.Introductions.Universe,
-    MLTTSigmaId.Validity.Introductions.Pi,
-    MLTTSigmaId.Validity.Introductions.SimpleArr,
-    MLTTSigmaId.Validity.Introductions.Var,
-    MLTTSigmaId.Validity.Introductions.Application.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

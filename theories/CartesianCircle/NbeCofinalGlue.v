@@ -14,8 +14,6 @@
     NbeSim.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbePerExt, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

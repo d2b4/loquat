@@ -18,8 +18,6 @@
     not similar, to the substituted readings.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic,
-    CartesianPiSigma.EvalSimilar, CartesianPiSigma.ContextLaws, Stdlib.
 
     License: MIT. *)
 

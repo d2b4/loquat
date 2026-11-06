@@ -18,9 +18,6 @@
     (EvalSubstOrder.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.EvalSubstOrder, CartesianCircle.GluingTypes,
-    CartesianCircle.EvalStageExt, CartesianCircle.Fuel, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

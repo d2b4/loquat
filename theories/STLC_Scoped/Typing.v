@@ -8,7 +8,6 @@
     with contexts as functions on the scope.
 
     System: STLC_Scoped. Layer: specification.
-    Dependencies: STLC_Scoped.Syntax, Stdlib.
 
     License: MIT. *)
 

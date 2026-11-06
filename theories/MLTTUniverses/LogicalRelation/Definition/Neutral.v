@@ -11,8 +11,6 @@
     neutral conversion at one universe would not compose.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    Stdlib.
 
     License: MIT. *)
 

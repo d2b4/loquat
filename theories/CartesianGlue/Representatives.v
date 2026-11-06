@@ -30,13 +30,6 @@
     p. 9), which C2's syntax of types, without systems, cannot.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.SyntaxLaws, CartesianGlue.TypingInversion,
-    CartesianGlue.CofStability, CartesianGlue.Restriction,
-    CartesianGlue.CtxConv, CartesianGlue.DimConv,
-    CartesianGlue.Presupposition, CartesianInterval.Faces,
-    CartesianInterval.Unifiers, CartesianInterval.Instances,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 

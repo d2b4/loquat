@@ -13,8 +13,6 @@
     composition it restates at the circle; C2's files have no circle.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKan, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

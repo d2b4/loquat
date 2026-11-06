@@ -20,8 +20,6 @@
     (NbePerUnfold.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerUnfold, CartesianUniverses.NbeS1Laws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

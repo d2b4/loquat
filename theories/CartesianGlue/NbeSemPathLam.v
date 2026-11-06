@@ -18,9 +18,6 @@
       follow from the path's own (NbePlam.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePlam, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeSemForm, CartesianGlue.NbeSemPi,
-    CartesianGlue.SubstLaws, CartesianGlue.ContextLaws, Stdlib.
 
     License: MIT. *)
 

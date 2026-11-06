@@ -11,11 +11,6 @@
     given this system's formation of universes and decoding of codes.
 
     System: MLTTTarget. Layer: specification.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericTyping,
-    MLTTTarget.GenericTypingProperties, MLTTTarget.GenericTypingBundle,
-    MLTTTarget.GenericConsequences, LibLogRel.SigIdGenericDerived,
-    MLTTTarget.Axioms,
-    LibLogRel.UnivalenceAxiomsTyping.
 
     License: MIT. *)
 

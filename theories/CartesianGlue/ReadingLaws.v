@@ -13,7 +13,6 @@
     monotonicity of Fuel.v at one fuel.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.ReadingReq.
 
     License: MIT. *)
 

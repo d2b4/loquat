@@ -13,8 +13,6 @@
     Restriction.v, at each instance by Injectivity.v's [path_eq_inv].
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Restriction, CartesianGlue.Injectivity,
-    Stdlib.
 
     License: MIT. *)
 

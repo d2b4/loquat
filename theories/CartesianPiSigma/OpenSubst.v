@@ -18,9 +18,6 @@
     at this row's judgments.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ReflectionTypes,
-    CartesianPiSigma.Functionality, CartesianPiSigma.CofStability,
-    CartesianInterval.Instances, LibCubical.OpenSubst, Stdlib.
 
     License: MIT. *)
 

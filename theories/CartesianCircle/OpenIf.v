@@ -15,7 +15,6 @@
     the motive's own (ReflectionTypes.v's [nf_shape_le]).
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenSubst, Stdlib.
 
     License: MIT. *)
 

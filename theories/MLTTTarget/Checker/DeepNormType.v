@@ -22,15 +22,6 @@
     form of the unit type is a deep normal form by η.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.TypingProperties.NormalisationDefinition,
-    MLTTTarget.TypingProperties.DeepNormDefinition,
-    MLTTTarget.TypingProperties.DeepNormProperties,
-    MLTTTarget.TypingProperties.NormalisationType,
-    MLTTTarget.Checker.DeepNormBounds,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Algorithmic.DeepNormalisation, Stdlib.
 
     License: MIT; written here. *)
 

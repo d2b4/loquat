@@ -11,7 +11,6 @@
     conversions.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.CheckerSound, Stdlib.
 
     License: MIT. *)
 

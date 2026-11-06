@@ -13,12 +13,6 @@
     model.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.GluingSemantic, CartesianPaths.GluingPaths,
-    CartesianPaths.GluingIf, CartesianPaths.GluingSemCom,
-    CartesianPaths.GluingCof, CartesianPaths.KanTyping,
-    CartesianPaths.Induction, CartesianPaths.Gluing,
-    CartesianPaths.GluingReflection, CartesianPaths.NbeCompleteness,
-    CartesianPaths.Normalization, Stdlib.
 
     License: MIT. *)
 

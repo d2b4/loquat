@@ -16,7 +16,6 @@
     leaves them.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Reflection, Stdlib.
 
     License: MIT. *)
 

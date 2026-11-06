@@ -15,8 +15,6 @@
     equation (Normal.v).
 
     System: CartesianInterval. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.EqnSort,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

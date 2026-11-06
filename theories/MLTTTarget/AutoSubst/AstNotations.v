@@ -11,11 +11,6 @@
     file is its last part. The module wrapper is removed.
 
     System: MLTTTarget. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTTTarget.AutoSubst.Ast, MLTTTarget.AutoSubst.AstSubst,
-    MLTTTarget.AutoSubst.AstExt, MLTTTarget.AutoSubst.AstComp,
-    MLTTTarget.AutoSubst.AstCompSubst, MLTTTarget.AutoSubst.AstLaws,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

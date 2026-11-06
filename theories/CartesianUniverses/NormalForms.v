@@ -33,9 +33,6 @@
     than the code's type.
 
     System: CartesianUniverses. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses.Shapes,
-    CartesianUniverses.ConstSystems, CartesianUniverses.Presupposition,
-    CartesianInterval.Normal, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

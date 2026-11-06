@@ -9,10 +9,6 @@
     MLTTTarget.Validity.Introductions.Unit, .Bool and .CodesUnitBoolSum.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.Validity.Validity, .Structural,
-    MLTTTarget.Validity.Introductions.Universe, .Unit, .Bool,
-    .CodesUnitBoolSum, MLTTTarget.Fundamental.Definitions, Stdlib.
 
     License: MIT. *)
 

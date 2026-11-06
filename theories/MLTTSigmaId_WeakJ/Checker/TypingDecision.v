@@ -15,23 +15,6 @@
     the case of tIdElimComp, which D2-W adds, is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances, MLTTSigmaId_WeakJ.DeclarativeInduction,
-    MLTTSigmaId_WeakJ.AlgorithmicJudgments, MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.TypingProperties.Substitution,
-    MLTTSigmaId_WeakJ.TypingProperties.TypeConstructors,
-    MLTTSigmaId_WeakJ.TypingProperties.Normalisation,
-    MLTTSigmaId_WeakJ.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.SubstConsequences,
-    MLTTSigmaId_WeakJ.TypingProperties.Stability,
-    MLTTSigmaId_WeakJ.TypingProperties.Boundary,
-    MLTTSigmaId_WeakJ.Algorithmic.TypingSoundness,
-    MLTTSigmaId_WeakJ.Algorithmic.TypingWeakening,
-    MLTTSigmaId_WeakJ.Checker.DecisionBasics,
-    MLTTSigmaId_WeakJ.Checker.ConvDecisionClosed, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

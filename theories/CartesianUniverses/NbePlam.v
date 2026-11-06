@@ -15,11 +15,6 @@
     [cper_path_of_line] asks.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbePathEnds, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeBeta, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.EvalStage, CartesianUniverses.StageLaws,
-    CartesianUniverses.Fuel, CartesianUniverses.NbeSimClo, Stdlib.
 
     License: MIT. *)
 

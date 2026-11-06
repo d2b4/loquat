@@ -13,12 +13,6 @@
     theirs.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingConv, CartesianPiSigma.EvalRen,
-    CartesianPiSigma.Renaming, CartesianPiSigma.DimStability,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.ReadingLaws, CartesianPiSigma.RenLaws,
-    CartesianPiSigma.Presupposition,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

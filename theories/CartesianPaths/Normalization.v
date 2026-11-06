@@ -18,7 +18,6 @@
       not proved.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.OpenFundamental, Stdlib.
 
     License: MIT. *)
 

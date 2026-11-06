@@ -26,15 +26,6 @@
     [glue] by the faces of their cofibration.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingFundamental,
-    CartesianCircle.GluingReflection, CartesianCircle.GluingReifyTy,
-    CartesianCircle.NbeCompleteness,
-    CartesianCircle.NfOfUnique, CartesianCircle.SyntaxDec,
-    CartesianCircle.FaceDecision, CartesianCircle.TypeDecision,
-    CartesianCircle.Fuel, CartesianCircle.EvalStageExt,
-    CartesianCircle.Presupposition, CartesianCircle.ContextLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.SubstLaws,
-    CartesianCircle.NormalForms, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

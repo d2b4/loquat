@@ -8,7 +8,6 @@
     potential.
 
     System: AARA. Layer: algorithms.
-    Dependencies: AARA.Syntax, AARA.Typing, Stdlib.
 
     License: MIT. *)
 

@@ -15,7 +15,6 @@
     [fill_com_ksty], filling with any tubes.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.ModelCom, CartesianGlue.Induction, Stdlib.
 
     License: MIT. *)
 

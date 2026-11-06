@@ -19,10 +19,6 @@
       typing, as premises, where C1b's take [split_coh].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianPiSigma.NbeSplit,
-    CartesianPiSigma.NbeSemPathLam, CartesianPiSigma.NbeSemForm,
-    CartesianPiSigma.NbeSemPi, Stdlib.
 
     License: MIT. *)
 

@@ -15,13 +15,6 @@
     what a Glue type's parts hold for it.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingTie,
-    CartesianUniverses.GluingAgreeParts, CartesianUniverses.Equivalences,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSigmaRel,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.Renaming, Stdlib.
 
     License: MIT. *)
 

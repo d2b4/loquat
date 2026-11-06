@@ -23,12 +23,6 @@
     and LibLogRel.Syntax.Lifts.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: LibLogRel.TermFormers, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.AutoSubst.SubstNotations,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
-    LibLogRel.Syntax.ContextAccess, LibLogRel.Syntax.Lifts,
-    LibLogRel.Syntax.PiLaws, LibLogRel.Syntax.SigIdLaws,
-    LibLogRel.Syntax.FormerLaws, LibLogRel.Syntax.WellWeakeningLemmas.
 
     License: MIT. *)
 

@@ -21,12 +21,6 @@
     giving the family's readback.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemElCodes,
-    CartesianUniverses.NbeUrbCodes, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbePerLeft,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeCofReadings,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSubst, Stdlib.
 
     License: MIT. *)
 

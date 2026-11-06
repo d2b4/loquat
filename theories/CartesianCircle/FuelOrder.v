@@ -15,8 +15,6 @@
     extensionality is assumed. C2's departures stay.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Domain, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

@@ -21,13 +21,6 @@
     of NfOfInv.v, whose heads of neutral normal forms it uses.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingSemantic,
-    CartesianGlue_Plain.GluingReflection,
-    CartesianGlue_Plain.GluingReifyTy, CartesianGlue_Plain.EvalStage,
-    CartesianGlue_Plain.Functionality, CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.NbeNeIf, CartesianGlue_Plain.NfOfInv,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.SubstLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

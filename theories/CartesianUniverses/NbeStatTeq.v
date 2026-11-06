@@ -11,12 +11,6 @@
     CartesianCircle); no external source.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeStatPi, CartesianUniverses.NbeStatGlue,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
-    CartesianUniverses.NbePerExt, CartesianUniverses.NbePerCof,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCofLevels,
-    CartesianUniverses.NbeRenLaws, Stdlib.
 
     License: MIT. *)
 

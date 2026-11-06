@@ -17,6 +17,16 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-06: owner decision (relayed by another session working for the
+  owner, whose proposal the owner answered "Yes and strip the lines in one
+  commit"): file headers no longer carry a `Dependencies:` field. It
+  repeated the imports directly below it and had drifted: the relay measured,
+  at c3861f1a, 1,398 header entries naming a module the file does not
+  import, in 845 files, and 1,594 imported modules missing from their
+  headers, in 87 files. The requirement goes from `file-layout.md`, its
+  checks from `check_standards.py`, and the step from the import policy in
+  `reviewing.md`. `System:`, `Layer:` and prose saying that a file re-exports
+  a module stay.
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the induction of C4's composition in gluing, part (n4e) of

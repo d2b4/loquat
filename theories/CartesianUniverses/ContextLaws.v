@@ -12,7 +12,6 @@
     the part on contexts, over C4's types.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.SubstLaws, LibCubical.Contexts, Stdlib.
 
     License: MIT. *)
 

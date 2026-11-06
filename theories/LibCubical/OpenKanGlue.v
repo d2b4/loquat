@@ -26,7 +26,6 @@
     Type Theory, arXiv 1607.04156v2, §3.
 
     System: LibCubical. Layer: semantic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

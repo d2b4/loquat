@@ -19,8 +19,6 @@
     only its left side, so the context is not substituted.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Induction,
-    CartesianInterval.Unifiers, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

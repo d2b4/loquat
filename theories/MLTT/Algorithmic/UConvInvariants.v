@@ -10,16 +10,6 @@
     termination and without the Σ and identity cases.
 
     System: MLTT. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.Stability, MLTT.TypingProperties.Boundary,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.TypeInjectivity,
-    MLTT.TypingProperties.NeutralConv,
-    MLTT.TypingProperties.NeutralConvPER,
-    MLTT.TypingProperties.DeclarativeInstance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

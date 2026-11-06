@@ -128,16 +128,12 @@ class Checker:
                 break
         else:
             header = []
-        for field in ("Source", "System", "Dependencies"):
+        for field in ("Source", "System"):
             if not any(re.search(rf"(^|[ \t\n\r\f\v.]){field}:", h) for h in header):
                 self.report(f"{f} header has no '{field}:' field")
         if not any(re.match(rf" *License: ({LICENSE_ALLOWED})", h) for h in header):
             self.report(f"{f} header has no 'License:' line naming one of: "
                         f"{LICENSE_ALLOWED}")
-
-        # The header names every module the file imports (file-layout.md).
-        if f.startswith("theories/") and any("Dependencies:" in h for h in header):
-            self.check_dependencies(f, lines, header)
 
         # Apache-2.0 files name an existing notice and say what changed
         # (licensing.md).
@@ -189,55 +185,6 @@ class Checker:
                 continue
             body.append(line)
         return "".join(l + "\n" for l in body)
-
-    # Dependencies (file-layout.md): each module of a "From <prefix>
-    # Require" sentence of a file under theories/ is named in its header's
-    # Dependencies: paragraph, which runs to a blank line or the next
-    # field. For Loquat.<prefix>, the module is named by its full name
-    # <prefix>.<module>; by ".<last>" after a full name, which stands for
-    # that name with its last component replaced; or by a directory
-    # containing it, given as a name or as "every file in <directory>".
-    # Any other prefix, such as Stdlib, Equations or Ltac2, is named by
-    # its first component.
-    def check_dependencies(self, f, lines, header):
-        text = []
-        for h in header:
-            if text:
-                if re.fullmatch(rf"{SP}*", h) or re.match(r" *[A-Z][a-z]+:", h):
-                    break
-                text.append(h)
-            elif "Dependencies:" in h:
-                text.append(h.split("Dependencies:", 1)[1])
-        text = " ".join(text).split("*)")[0]
-        names, prev = set(), None
-        for m in re.finditer(r"(?<![A-Za-z0-9_.])\.?[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*", text):
-            n = m.group(0)
-            if n.startswith("."):
-                if prev is None:
-                    continue
-                n = prev.rsplit(".", 1)[0] + n
-            n = n.removeprefix("Loquat.")
-            names.add(n)
-            if "." in n:
-                prev = n
-        dirs = [n for n in names
-                if os.path.isdir(self.path(os.path.join("theories", *n.split("."))))]
-        after = "\n".join(lines[len(header):])
-        for m in re.finditer(rf"(?m)^{SP}*From{SP}+([A-Za-z0-9_.]+){SP}+Require"
-                             rf"{SP}+((Import|Export){SP}+)?([^.]*(\.[A-Za-z0-9_][^.]*)*)\.",
-                             after):
-            prefix = m.group(1)
-            if not prefix.startswith("Loquat."):
-                top = prefix.split(".")[0]
-                if top not in names:
-                    self.report(f"{f} imports from {top}, which its header's "
-                                "Dependencies: does not name")
-                continue
-            for mod in m.group(4).split():
-                full = prefix.removeprefix("Loquat.") + "." + mod
-                if full not in names and not any(full.startswith(d + ".") for d in dirs):
-                    self.report(f"{f} imports {full}, which its header's "
-                                "Dependencies: does not name")
 
     # Import table (systems-and-layers.md): a directory imports only
     # itself and the directories its row lists. A library (prefix Lib)

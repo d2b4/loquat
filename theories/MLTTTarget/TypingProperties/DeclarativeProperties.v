@@ -14,12 +14,6 @@
     booleans and sums in MLTTTarget.TypingProperties.WeakeningCasesSum.
 
     System: MLTTTarget. Layer: syntactic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericConsequences,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.TypingProperties.WeakeningCases,
-    MLTTTarget.TypingProperties.WeakeningCasesUniv,
-    MLTTTarget.TypingProperties.WeakeningCasesSum, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

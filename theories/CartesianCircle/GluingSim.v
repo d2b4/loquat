@@ -21,8 +21,6 @@
     ([rglued_skel]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic, CartesianCircle.EvalSimilar,
-    CartesianCircle.ContextLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

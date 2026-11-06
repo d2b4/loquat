@@ -13,9 +13,6 @@
     law is NbeRbPi.v's [creflect_rel] at the levels' relations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCtx, CartesianUniverses.NbeStatTeq,
-    CartesianUniverses.NbeRbPi, CartesianUniverses.NbePerLevels,
-    CartesianUniverses.NbeShiftLaws.
 
     License: MIT. *)
 

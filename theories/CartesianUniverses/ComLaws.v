@@ -15,10 +15,6 @@
     Glue forms are in [ComGlueLaws.v].
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.KanEquations,
-    CartesianUniverses.ComGlue, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianInterval.Stability,
-    Stdlib.
 
     License: MIT. *)
 

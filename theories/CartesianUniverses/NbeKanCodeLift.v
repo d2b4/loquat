@@ -19,12 +19,6 @@
     NbeElPrem.v's [el_tube_cof]; C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCodePath,
-    CartesianUniverses.NbeKanLineEl, CartesianUniverses.NbeSemClift,
-    CartesianUniverses.NbeKanSame, CartesianUniverses.NbeAbsSlots,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSlotCof, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeElPrem, Stdlib.
 
     License: MIT. *)
 

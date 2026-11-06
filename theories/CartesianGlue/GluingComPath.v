@@ -19,11 +19,6 @@
     development). The paper has no Kan operation.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingValid, CartesianGlue.GluingComBool,
-    CartesianGlue.ComPathTyping, CartesianGlue.TypingInversion,
-    CartesianGlue.GluingPaths, CartesianGlue.GluingCof,
-    CartesianGlue.CofStability, CartesianGlue.ContextLaws,
-    CartesianGlue.Presupposition, Stdlib.
 
     License: MIT. *)
 

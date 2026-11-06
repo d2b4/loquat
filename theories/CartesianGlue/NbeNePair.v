@@ -16,7 +16,6 @@
     identical, to the expected one.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeGlue, Stdlib.
 
     License: MIT. *)
 

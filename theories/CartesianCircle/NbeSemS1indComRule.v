@@ -21,16 +21,6 @@
     variable by [cper_s1ind_hcom] in the same way.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemS1indRhs, CartesianCircle.NbeS1indGlue,
-    CartesianCircle.NbeS1indTermStuck, CartesianCircle.NbeSemMotive,
-    CartesianCircle.NbePerShiftGlue, CartesianCircle.NbeKanS1Read,
-    CartesianCircle.NbeSimS1, CartesianCircle.NbeGlue, CartesianCircle.NbeCtx,
-    CartesianCircle.NbeSemPathLam, CartesianCircle.SubstLaws,
-    CartesianCircle.Induction, CartesianCircle.ContextLaws,
-    CartesianCircle.DimStability, CartesianInterval.Stability,
-    CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Semantics,
-    CartesianInterval.SyntaxDec, CartesianInterval.Valuations, Stdlib.
 
     License: MIT. *)
 

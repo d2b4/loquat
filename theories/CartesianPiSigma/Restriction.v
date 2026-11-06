@@ -17,9 +17,6 @@
     systems, through [E_split_eta] and [E_split], and for types [TE_split].
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.DimConv, CartesianPiSigma.KanSystems,
-    CartesianInterval.NormalEquiv, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

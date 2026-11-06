@@ -11,13 +11,6 @@
     its line at any stage.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingWeaken,
-    CartesianUniverses.GluingPathRules, CartesianUniverses.GluingPiRules,
-    CartesianUniverses.GluingPiSigma,
-    CartesianUniverses.ContextLaws, CartesianUniverses.EquivTyping,
-    CartesianUniverses.Equivalences, CartesianUniverses.IdentityTyping,
-    CartesianUniverses.Inversion, CartesianUniverses.Renaming,
-    CartesianUniverses.SubstLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

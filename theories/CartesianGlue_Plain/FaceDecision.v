@@ -19,13 +19,6 @@
     is valid (Presupposition.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Decision, CartesianGlue_Plain.GluingEnv,
-    CartesianGlue_Plain.Restriction, CartesianGlue_Plain.CtxConv,
-    CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.Inversion, CartesianGlue_Plain.Presupposition,
-    CartesianGlue_Plain.DimConv, CartesianInterval.Unify,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

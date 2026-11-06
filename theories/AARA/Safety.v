@@ -14,8 +14,6 @@
     induction on a big-step evaluation.
 
     System: AARA. Layer: syntactic metatheory.
-    Dependencies: AARA.Syntax, AARA.Typing, AARA.Contexts,
-    AARA.Substitution, Stdlib.
 
     License: MIT. *)
 

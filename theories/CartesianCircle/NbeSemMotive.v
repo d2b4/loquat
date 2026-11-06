@@ -16,8 +16,6 @@
     substitution.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianCircle.NbeNeIf,
-    CartesianCircle.NbeSemForm, CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

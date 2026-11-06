@@ -16,10 +16,6 @@
     decodings, is written here.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericProperties,
-    LibLogRel.SigIdGenericConsequences, MLTTUniverses.GenericTyping,
-    MLTTUniverses.GenericTypingProperties,
-    MLTTUniverses.GenericTypingBundle, MLTTUniverses.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

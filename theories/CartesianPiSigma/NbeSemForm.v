@@ -19,8 +19,6 @@
     disjunction, and none satisfies [0 = 1] (C1a's InstanceLaws.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianPiSigma.NbeSemJudg, Stdlib.
 
     License: MIT. *)
 

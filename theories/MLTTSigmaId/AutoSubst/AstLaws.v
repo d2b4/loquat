@@ -9,10 +9,6 @@
     file is its sixth part. The module wrapper is removed.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTTSigmaId.AutoSubst.Ast, MLTTSigmaId.AutoSubst.AstSubst,
-    MLTTSigmaId.AutoSubst.AstExt, MLTTSigmaId.AutoSubst.AstComp,
-    MLTTSigmaId.AutoSubst.AstCompSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

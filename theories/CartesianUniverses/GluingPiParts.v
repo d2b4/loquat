@@ -13,9 +13,6 @@
     derivations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic,
-    CartesianUniverses.GluingReflect, CartesianUniverses.NbeRbSigma,
-    CartesianUniverses.NbeSemComplete, Stdlib.
 
     License: MIT. *)
 

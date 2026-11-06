@@ -20,11 +20,6 @@
     (p. 26).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanPathLaws, CartesianCircle.KanTyping,
-    CartesianCircle.NbePlam, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeSemPi, CartesianCircle.NbeBeta,
-    CartesianCircle.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

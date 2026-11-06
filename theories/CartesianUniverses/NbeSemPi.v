@@ -18,12 +18,6 @@
     C4's [cper_ccof] and [cper_ext], for one environment.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeSemMotive,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.Similarity, CartesianUniverses.SubstLaws,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

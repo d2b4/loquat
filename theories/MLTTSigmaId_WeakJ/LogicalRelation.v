@@ -5,9 +5,6 @@
     theories/LogicalRelation.v at commit 9ca549d.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude, .Ne,
-    .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def, .Helper,
-    .HelperSigId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

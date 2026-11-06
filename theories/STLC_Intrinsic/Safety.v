@@ -8,7 +8,6 @@
     construction as in Altenkirch and Reus (CSL 1999).
 
     System: STLC_Intrinsic. Layer: syntactic metatheory.
-    Dependencies: STLC_Intrinsic.Syntax, Stdlib.
 
     License: MIT. *)
 

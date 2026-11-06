@@ -17,8 +17,6 @@
     forms of the experiment "Soundness of (a′) on C2-Plain".
 
     System: CartesianGlue_Plain. Layer: semantic metatheory.
-    Dependencies: CartesianGlue_Plain.NbeCompleteness, CartesianGlue_Plain.Soundness,
-    CartesianGlue_Plain.NfOfInv, CartesianGlue_Plain.Injectivity, Stdlib.
 
     License: MIT. *)
 

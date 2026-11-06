@@ -9,9 +9,6 @@
     renaming lemmas in MLTTSigmaId.Syntax.NormalFormsRen.
 
     System: MLTTSigmaId. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    MLTTSigmaId.AutoSubst.Extra, LibLogRel.Syntax.BasicAst,
-    MLTTSigmaId.Syntax.Context, Stdlib, Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

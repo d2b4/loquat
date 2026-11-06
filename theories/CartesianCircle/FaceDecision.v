@@ -21,12 +21,6 @@
     (Plain.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Typing, CartesianCircle.Restriction,
-    CartesianCircle.CtxConv, CartesianCircle.DimConv,
-    CartesianCircle.Presupposition, CartesianCircle.EquivTyping,
-    CartesianCircle.CofStability,
-    CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.Decision, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -19,14 +19,6 @@
     and stays whole, as one induction.
 
     System: MLTTTarget. Layer: algorithms.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.Algorithmic.ConvConvBasics,
-    MLTTTarget.Checker.DecisionBasics,
-    MLTTTarget.Checker.TypingDecisionBasics,
-    MLTTTarget.Checker.CheckDecision, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

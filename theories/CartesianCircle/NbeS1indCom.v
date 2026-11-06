@@ -20,11 +20,6 @@
     NbeS1indLine.v, NbeS1indVar.v and NbeS1indComTy.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indComTy, CartesianCircle.S1indReadings,
-    CartesianCircle.NbeCofinalGlue, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeLineInstance,
-    CartesianCircle.NbeSemPath, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

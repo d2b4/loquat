@@ -19,11 +19,6 @@
     given by terms, and whose [s1v_com_src] it uses.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indTermInst, CartesianCircle.NbeS1indTermLine,
-    CartesianCircle.NbeS1indComTy, CartesianCircle.NbeS1indCom,
-    CartesianCircle.S1indReadings, CartesianCircle.NbeFillS1,
-    CartesianCircle.NbeKanFill, CartesianCircle.NbeSemPath,
-    CartesianInterval.Instances, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

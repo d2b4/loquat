@@ -31,11 +31,6 @@
       application can shift it, as [vapp] does.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NormalForms, CartesianPiSigma.Injectivity,
-    CartesianPiSigma.Fuel, CartesianPiSigma.Renaming,
-    CartesianPiSigma.DimStability, CartesianPiSigma.ContextLaws,
-    CartesianPiSigma.SyntaxLaws, CartesianPiSigma.ReadingLaws,
-    CartesianPiSigma.StageLaws, Stdlib.
 
     License: MIT. *)
 

@@ -15,11 +15,6 @@
     theory, JFP 33, 2023, §7.4 (glued substitutions, p. 35).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingTypes,
-    CartesianGlue_Plain.Functionality, CartesianGlue_Plain.Stability,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.SubstLaws, CartesianInterval.Instances,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

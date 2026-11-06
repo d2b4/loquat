@@ -22,10 +22,6 @@
       typing, as premises, where C1b's take [split_coh].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.Decision, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeSemPathLam, CartesianCircle.NbeSemForm,
-    CartesianCircle.NbeSemPi, Stdlib.
 
     License: MIT. *)
 

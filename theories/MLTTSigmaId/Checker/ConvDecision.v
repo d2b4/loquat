@@ -10,23 +10,6 @@
     decision itself, without the partial-function monad.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.AlgorithmicJudgments,
-    MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Normalisation,
-    MLTTSigmaId.TypingProperties.NormalisationDefinition,
-    MLTTSigmaId.TypingProperties.DeepNormDefinition,
-    MLTTSigmaId.TypingProperties.DeepNormProperties,
-    MLTTSigmaId.Algorithmic.ConvSoundness,
-    MLTTSigmaId.Algorithmic.ConvProperties,
-    MLTTSigmaId.Algorithmic.ConvInvariants,
-    MLTTSigmaId.Algorithmic.ConvInvariantsElim,
-    MLTTSigmaId.Algorithmic.ConvInvariantsTerm,
-    MLTTSigmaId.Algorithmic.ConvInvariantsSigId,
-    MLTTSigmaId.Checker.DecisionBasics, Stdlib.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

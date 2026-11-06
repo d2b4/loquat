@@ -7,7 +7,6 @@
     induction on the fuel of Checker.v.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Checker, Stdlib.
 
     License: MIT. *)
 

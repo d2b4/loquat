@@ -17,7 +17,6 @@
     an equivalence, since similarity of readings is not symmetric.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSimGlue.
 
     License: MIT. *)
 

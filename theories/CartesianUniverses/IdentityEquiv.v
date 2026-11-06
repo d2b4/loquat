@@ -16,7 +16,6 @@
     [b], and [q i] is [q' i 0], as in C3's file.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.ComGlueLaws.
 
     License: MIT. *)
 

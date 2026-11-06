@@ -12,9 +12,6 @@
     no universes, and needs no such move.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanExt, CartesianUniverses.NbeKanRel,
-    CartesianUniverses.NbeCofLevels, CartesianUniverses.NbeComEl,
-    CartesianUniverses.Abstraction, Stdlib.
 
     License: MIT. *)
 

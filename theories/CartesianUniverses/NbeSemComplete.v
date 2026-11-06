@@ -17,9 +17,6 @@
     [crb_every] there.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeSemJudg,
-    CartesianUniverses.NbeStatTeq, CartesianUniverses.Fuel,
-    CartesianUniverses.EvalStageExt, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

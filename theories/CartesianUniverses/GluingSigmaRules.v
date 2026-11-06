@@ -13,11 +13,6 @@
     ([ccof]), where C3 counts them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPiRules,
-    CartesianUniverses.GluingPartsElim, CartesianUniverses.GluingReflectPath,
-    CartesianUniverses.GluingReflectSigma, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.NbeSemSigmaRel, CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 

@@ -16,10 +16,6 @@
     whose faces and unifiers Restriction.v builds.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Restriction, CartesianCircle.CofStability,
-    CartesianInterval.Unify, CartesianInterval.Unifiers, CartesianInterval.Pointed,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

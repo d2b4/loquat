@@ -13,13 +13,6 @@
     with the cases of unit, booleans and sums.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.LogicalRelation.Definition.Def,
-    MLTTTarget.LogicalRelation.Symmetry,
-    MLTTTarget.LogicalRelation.Transitivity,
-    MLTTTarget.LogicalRelation.WeakeningCases,
-    MLTTTarget.LogicalRelation.WeakeningParam,
-    MLTTTarget.LogicalRelation.WeakeningCasesUnitBoolSum, Stdlib.
 
     License: MIT. *)
 

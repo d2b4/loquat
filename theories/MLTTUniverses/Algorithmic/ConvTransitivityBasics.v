@@ -12,23 +12,6 @@
     9ca549d, reads these facts off D2's bundled invariants.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.DeclarativeInduction,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.SubstitutionConv,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.TypeConstructors,
-    MLTTUniverses.TypingProperties.Stability,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.TypingProperties.TypeUniqueness,
-    MLTTUniverses.Algorithmic.ConvSoundness,
-    MLTTUniverses.Algorithmic.ConvConvBasics,
-    MLTTUniverses.Algorithmic.ConvConv,
-    MLTTUniverses.Algorithmic.ConvSymmetry.
 
     License: MIT; written here. *)
 

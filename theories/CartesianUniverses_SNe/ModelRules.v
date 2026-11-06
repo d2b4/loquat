@@ -12,7 +12,6 @@
     (ReadbackNormal.v).
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.ReadbackNormal, Stdlib.
 
     License: MIT. *)
 

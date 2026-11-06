@@ -12,7 +12,6 @@
     Languages, 2005, chapter 1, and the checker of `STLC/Checker.v`.
 
     System: Linear. Layer: algorithms.
-    Dependencies: Linear.Syntax, Linear.Typing, Linear.Contexts, Stdlib.
 
     License: MIT. *)
 

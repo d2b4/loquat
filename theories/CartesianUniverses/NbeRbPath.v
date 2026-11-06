@@ -17,8 +17,6 @@
       premise of [teq_path] that relates them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeReflect, CartesianUniverses.Fuel,
-    Stdlib.
 
     License: MIT. *)
 

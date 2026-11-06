@@ -37,8 +37,6 @@
       with one fuel less than the path (NbeCofinal.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Computations, CartesianPiSigma.StageLaws,
-    Stdlib.
 
     License: MIT. *)
 

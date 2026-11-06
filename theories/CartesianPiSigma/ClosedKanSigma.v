@@ -15,8 +15,6 @@
     (1), filling (p. 23) and case Si-C (pp. 25–26).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedKan,
-    CartesianPiSigma.ComPiSigmaSteps, Stdlib.
 
     License: MIT. *)
 

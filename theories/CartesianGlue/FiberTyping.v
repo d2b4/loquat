@@ -18,9 +18,6 @@
     takes.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.FillTyping, CartesianGlue.EquivTyping,
-    CartesianGlue.ComGlueLaws, CartesianGlue.Functionality,
-    LibCubical.FiberTyping, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

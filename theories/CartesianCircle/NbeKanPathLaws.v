@@ -10,11 +10,6 @@
     ([kan_comp_path]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanBool, CartesianCircle.KanTyping,
-    CartesianCircle.NbePlam, CartesianCircle.NbeSplit,
-    CartesianCircle.NbeSemPi, CartesianCircle.NbeBeta,
-    CartesianCircle.EvalSimilar, CartesianInterval.Semantics,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

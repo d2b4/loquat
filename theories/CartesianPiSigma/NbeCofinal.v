@@ -17,7 +17,6 @@
     relates computations only up to this order.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePerExt, Stdlib.
 
     License: MIT. *)
 

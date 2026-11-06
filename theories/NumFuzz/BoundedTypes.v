@@ -10,8 +10,6 @@
     decided by Fuzz.Checker's decider.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Bounds, Fuzz.Grade,
-    Fuzz.Checker, Stdlib.
 
     License: MIT. *)
 

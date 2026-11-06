@@ -10,13 +10,6 @@
     reads the path's glued value at the fresh dimension.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1indParts, CartesianUniverses.GluingParts,
-    CartesianUniverses.GluingPathParts, CartesianUniverses.GluingReflect,
-    CartesianUniverses.GluingWeaken, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbePlam,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

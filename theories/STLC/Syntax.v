@@ -9,7 +9,6 @@
     Substitutions, JFP 1991).
 
     System: STLC. Layer: syntax.
-    Dependencies: LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

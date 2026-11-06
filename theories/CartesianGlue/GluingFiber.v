@@ -23,10 +23,6 @@
     fundamental theorem, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingComPi, CartesianGlue.FiberTyping,
-    CartesianGlue.WeakGlueTyping, CartesianGlue.TypingInversion,
-    CartesianGlue.GluingPiSigma, CartesianGlue.GluingPaths,
-    CartesianGlue.GluingGlue, CartesianGlue.GluingCof, Stdlib.
 
     License: MIT. *)
 

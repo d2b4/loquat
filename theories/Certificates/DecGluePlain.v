@@ -12,8 +12,6 @@
     it restates C2-Plain's [FaceDecision.v] and [CheckerDecision.v].
 
     System: Certificates. Layer: algorithms.
-    Dependencies: LibCert.PropDeciders, CartesianGlue_Plain.CheckerDecision,
-    CartesianGlue_Plain.FaceDecision.
 
     License: MIT. *)
 

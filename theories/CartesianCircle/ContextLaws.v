@@ -12,7 +12,6 @@
     contexts.
 
     System: CartesianCircle. Layer: syntax.
-    Dependencies: CartesianCircle.SubstLaws, LibCubical.Contexts, Stdlib.
 
     License: MIT. *)
 

@@ -19,8 +19,6 @@
     only its left side, so the context is not substituted.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Induction,
-    CartesianInterval.Unifiers, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

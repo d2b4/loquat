@@ -16,7 +16,6 @@
     that stage on for [true] and [false].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeGlue, Stdlib.
 
     License: MIT. *)
 

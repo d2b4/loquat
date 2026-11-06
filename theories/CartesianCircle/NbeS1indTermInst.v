@@ -18,11 +18,6 @@
     branches given by terms.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeSemS1indCong, CartesianCircle.NbeS1indSub,
-    CartesianCircle.NbeKanLineCong, CartesianCircle.NbeKanValidDsubst,
-    CartesianCircle.NbeSemEquiv, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeValidSubst, CartesianCircle.ContextLaws,
-    CartesianInterval.Instances, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

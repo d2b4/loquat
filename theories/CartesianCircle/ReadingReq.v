@@ -9,7 +9,6 @@
     [req] being the order in both directions.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.Fuel, CartesianCircle.ContextLaws.
 
     License: MIT. *)
 

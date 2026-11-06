@@ -15,8 +15,6 @@
     gluing model.
 
     System: CartesianPaths_SNe. Layer: algorithms.
-    Dependencies: CartesianPaths_SNe.Idempotence,
-    CartesianPaths_SNe.Normalization, CartesianPaths.SyntaxDec, Stdlib.
 
     License: MIT. *)
 

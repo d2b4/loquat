@@ -13,8 +13,6 @@
     with the circle's cases.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NfOf, CartesianCircle.Renaming,
-    CartesianCircle.ContextLaws, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     ([cper_path_of_line]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemPath, CartesianGlue.NbeSemPi,
-    CartesianGlue.SyntaxLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.EvalStage, Stdlib.
 
     License: MIT. *)
 

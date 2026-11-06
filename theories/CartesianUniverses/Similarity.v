@@ -18,10 +18,6 @@
     induction, as StageLaws.v's join EvalStageExt.v's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.FuelOrder, CartesianUniverses.SyntaxLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.RenLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

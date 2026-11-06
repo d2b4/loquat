@@ -16,9 +16,6 @@
     normal form of its motive, unlike OpenIf.v.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedSubst,
-    CartesianPiSigma.Injectivity, CartesianPiSigma.Functionality,
-    Stdlib.
 
     License: MIT. *)
 

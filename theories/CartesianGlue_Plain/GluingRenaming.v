@@ -12,10 +12,6 @@
     33, 2023, §7.2.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingConv,
-    CartesianGlue_Plain.EvalRen, CartesianGlue_Plain.Stability,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

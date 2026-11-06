@@ -16,9 +16,6 @@
     C1a's and this row's syntax, judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTypeEqGlue, CartesianGlue.OpenIf,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    LibCubical.OpenTerms, LibCubical.OpenTermsBool, Stdlib.
 
     License: MIT. *)
 

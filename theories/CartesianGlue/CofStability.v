@@ -12,7 +12,6 @@
     the rules of Glue.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Induction, Stdlib.
 
     License: MIT. *)
 

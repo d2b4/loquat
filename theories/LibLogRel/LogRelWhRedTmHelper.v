@@ -21,14 +21,6 @@
     WhTermLaws.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.GenericDeterminism, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelNe, LibLogRel.LogRelPoly, LibLogRel.LogRelPi,
-    LibLogRel.LogRelNat, LibLogRel.LogRelSig, LibLogRel.LogRelId,
-    LibLogRel.LogRelHelper, LibLogRel.LogRelHelperId,
-    LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

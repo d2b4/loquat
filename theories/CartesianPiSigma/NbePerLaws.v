@@ -11,7 +11,6 @@
     join the induction, as C1c's [cper] at [Σ] refers to [cteq].
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePer.
 
     License: MIT. *)
 

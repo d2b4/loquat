@@ -14,13 +14,6 @@
     The file is D3's MLTTUniverses.Algorithmic.DeepNormalisation.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTTarget.Syntax.All,
-    MLTTTarget.GenericAll, MLTTTarget.DeclarativeTyping,
-    MLTTTarget.DeclarativeInstances,
-    MLTTTarget.AlgorithmicJudgments,
-    MLTTTarget.AlgorithmicInstances,
-    MLTTTarget.TypingProperties.DeepNormDefinition,
-    MLTTTarget.Algorithmic.ConvCompleteness.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

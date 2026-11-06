@@ -15,7 +15,6 @@
     on [com].
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.OpenSubst, Stdlib.
 
     License: MIT. *)
 

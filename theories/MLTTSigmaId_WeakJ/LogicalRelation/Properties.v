@@ -9,13 +9,6 @@
     split files.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Induction, .Inversion, .Escape,
-    .IrrelevanceSigId, .Irrelevance, .SymmetryLemmas, .Symmetry,
-    .TransitivityLemmas, .TransitivityLemmasSigId, .Transitivity,
-    .TransitivityConsequences, .WeakeningLemmas, .Weakening,
-    .NeutralLemmas, .Neutral, .ReductionLemmas, .Reduction, .InstKripke,
-    .NormalRed, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

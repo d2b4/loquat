@@ -10,8 +10,6 @@
     that rearrange them, are in `LibGrades/VectorsAt.v`.
 
     System: Graded. Layer: semantic metatheory.
-    Dependencies: LibGrades.VectorsAt, Graded.Semiring, Graded.Syntax,
-    Graded.Usage, Stdlib.
 
     License: MIT. *)
 

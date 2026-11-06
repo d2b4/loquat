@@ -17,8 +17,6 @@
     (GluingConv.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic, CartesianCircle.CofStability,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

@@ -37,9 +37,6 @@
     level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeHeadAt,
-    CartesianUniverses.ContextLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

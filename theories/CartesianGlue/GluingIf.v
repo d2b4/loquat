@@ -21,11 +21,6 @@
     related to.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingSemantic, CartesianGlue.GluingReflection,
-    CartesianGlue.GluingReifyTy, CartesianGlue.EvalStageExt,
-    CartesianGlue.IfReadings, CartesianGlue.Functionality,
-    CartesianGlue.Injectivity, CartesianGlue.NfOfInv,
-    Stdlib.
 
     License: MIT. *)
 

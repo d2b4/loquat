@@ -14,10 +14,6 @@
     fuel on (NbePer.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeComStage,
-    CartesianPiSigma.NbeNeIf, CartesianInterval.Faces,
-    CartesianInterval.Semantics, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

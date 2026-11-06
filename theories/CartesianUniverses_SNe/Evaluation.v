@@ -21,7 +21,6 @@
       the neutral type [RTNe abort].
 
     System: CartesianUniverses_SNe. Layer: algorithms.
-    Dependencies: CartesianUniverses_SNe.Domain, Stdlib.
 
     License: MIT. *)
 

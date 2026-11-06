@@ -11,7 +11,6 @@
     types, pp. 448–449); the laws of [com_pi] in C1c's [Induction.v].
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.Induction.
 
     License: MIT. *)
 

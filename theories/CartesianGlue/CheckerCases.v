@@ -25,10 +25,6 @@
     type where its cofibration holds.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Inversion, CartesianGlue.Decision,
-    CartesianGlue.HypInversion, CartesianGlue.TypingInversion,
-    CartesianGlue.TypeDecision, CartesianGlue.Whd,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

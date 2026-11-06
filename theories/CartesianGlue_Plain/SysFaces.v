@@ -18,10 +18,6 @@
     keeps as systems in a normal Glue type.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.CtxConv,
-    CartesianGlue_Plain.Stability, CartesianGlue_Plain.Inversion,
-    CartesianGlue_Plain.Presupposition, CartesianInterval.FaceSystems,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

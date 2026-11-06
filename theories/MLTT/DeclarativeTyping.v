@@ -10,7 +10,6 @@
     in MLTT.DeclarativeInstances and MLTT.DeclarativeInduction.
 
     System: MLTT. Layer: specification.
-    Dependencies: MLTT.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

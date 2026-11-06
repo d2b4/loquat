@@ -25,8 +25,6 @@
       be stable under the unifier of its equation.
 
     System: CartesianPaths. Layer: semantic metatheory.
-    Dependencies: CartesianPaths.Computability, CartesianPaths.Domain,
-    CartesianInterval.Normal, Stdlib.
 
     License: MIT. *)
 

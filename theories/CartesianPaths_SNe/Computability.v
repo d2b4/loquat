@@ -23,7 +23,6 @@
       path type needs its endpoints computable.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.Inversion, Stdlib.
 
     License: MIT. *)
 

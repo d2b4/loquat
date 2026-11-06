@@ -13,11 +13,6 @@
     rows derive, and wfCtxOfsubstS taking the judgments alone.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
-    LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.LogRelPrelude, LibLogRel.LogRelUniverse,
-    LibLogRel.LogRelDef, LibLogRel.ValidityDef, LibLogRel.AutoSubst,
-    Equations.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

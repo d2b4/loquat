@@ -15,7 +15,6 @@
     STLC_Intrinsic and SystemT stated until 2026-10-20.
 
     System: LibSteps. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

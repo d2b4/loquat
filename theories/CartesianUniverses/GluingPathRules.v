@@ -10,14 +10,6 @@
     term's judgment names no instance type.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPathParts,
-    CartesianUniverses.ContextLaws, CartesianUniverses.GluingInversion,
-    CartesianUniverses.GluingPartsElim, CartesianUniverses.GluingReflectPath,
-    CartesianUniverses.GluingTeq, CartesianUniverses.Inversion,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeLineInstance,
-    CartesianUniverses.NbePlam, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.Presupposition,
-    CartesianUniverses.SubstLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

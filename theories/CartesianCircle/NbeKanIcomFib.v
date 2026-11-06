@@ -17,13 +17,6 @@
     p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanIcomTube, CartesianCircle.NbeKanWglue,
-    CartesianCircle.NbePlam, CartesianCircle.NbeSemSigma,
-    CartesianCircle.NbeKanSigmaLaws, CartesianCircle.NbeKanFill,
-    CartesianCircle.NbeBeta, CartesianCircle.NbeSemUnglue,
-    CartesianCircle.NbeNeUnglue, CartesianCircle.NbeGlueEval,
-    CartesianCircle.NbeSubst, CartesianCircle.ComGlue, CartesianCircle.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

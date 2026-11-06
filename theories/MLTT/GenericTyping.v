@@ -16,8 +16,6 @@
     MLTT.Generic files.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.GenericJudgments, LibLogRel.TermFormers,
-    LibLogRel.WellTypedForms, MLTT.Syntax.All, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

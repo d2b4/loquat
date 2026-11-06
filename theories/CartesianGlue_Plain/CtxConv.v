@@ -11,10 +11,6 @@
     its type with its image (DimConv.v).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.DimConv,
-    CartesianGlue_Plain.Substitution, CartesianGlue_Plain.Stability,
-    CartesianGlue_Plain.Inversion, CartesianGlue.ContextLaws,
-    CartesianGlue.SubstLaws, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

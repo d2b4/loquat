@@ -18,11 +18,6 @@
     published version, §2.11 ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanGlueUng,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

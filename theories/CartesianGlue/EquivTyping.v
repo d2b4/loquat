@@ -17,8 +17,6 @@
     LibCubical.EquivTyping's, taken at this row's judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.Substitution, LibCubical.EquivTyping,
-    Stdlib.
 
     License: MIT. *)
 

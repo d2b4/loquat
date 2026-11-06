@@ -38,7 +38,6 @@
     syntax of types, without systems, cannot.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Syntax, CartesianGlue.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

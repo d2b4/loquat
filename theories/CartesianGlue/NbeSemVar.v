@@ -14,7 +14,6 @@
     substitution (SubstLaws.v).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSemForm, CartesianGlue.SubstLaws.
 
     License: MIT. *)
 

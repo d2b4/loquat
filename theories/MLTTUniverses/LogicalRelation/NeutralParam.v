@@ -12,13 +12,6 @@
     symmetry and transitivity of the relation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    MLTTUniverses.LogicalRelation.Escape,
-    MLTTUniverses.LogicalRelation.Symmetry,
-    MLTTUniverses.LogicalRelation.Transitivity,
-    MLTTUniverses.LogicalRelation.Reduction,
-    MLTTUniverses.LogicalRelation.NeutralCases, Stdlib.
 
     License: MIT. *)
 

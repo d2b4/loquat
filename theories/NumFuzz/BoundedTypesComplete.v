@@ -9,8 +9,6 @@
     decision of 2026-10-21, as NumFuzz.BoundedTypes.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Bounds, NumFuzz.BoundedTypes,
-    Fuzz.Grade, Fuzz.Checker, Stdlib.
 
     License: MIT. *)
 

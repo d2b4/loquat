@@ -9,13 +9,6 @@
     MLTTSigmaId.Validity.Introductions.IdElim.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Universe, .Id,
-    MLTTSigmaId.Validity.Validity, .Induction, .Irrelevance,
-    .IrrelevancePER, .Properties, .Escape, .ValidityTactics,
-    MLTTSigmaId.Validity.Introductions.Universe, .Poly, .Var, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

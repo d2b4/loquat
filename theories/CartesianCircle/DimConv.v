@@ -20,8 +20,6 @@
     only its left side, so the context is not substituted.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Induction,
-    CartesianInterval.Unifiers, CartesianInterval.Unify, Stdlib.
 
     License: MIT. *)
 

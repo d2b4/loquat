@@ -12,27 +12,6 @@
     the case of tIdElimComp are written here.
 
     System: MLTTSigmaId_WeakJ. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.DeclarativeTyping,
-    MLTTSigmaId_WeakJ.DeclarativeInstances,
-    MLTTSigmaId_WeakJ.AlgorithmicJudgments,
-    MLTTSigmaId_WeakJ.AlgorithmicInstances,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeProperties,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeBoundaries,
-    MLTTSigmaId_WeakJ.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId_WeakJ.TypingProperties.SubstConsequences,
-    MLTTSigmaId_WeakJ.TypingProperties.Boundary,
-    MLTTSigmaId_WeakJ.TypingProperties.ConvCtx,
-    MLTTSigmaId_WeakJ.TypingProperties.TypeInjectivity,
-    MLTTSigmaId_WeakJ.TypingProperties.SubjectReduction,
-    MLTTSigmaId_WeakJ.TypingProperties.WhClassification,
-    MLTTSigmaId_WeakJ.TypingProperties.NeutralConv,
-    MLTTSigmaId_WeakJ.TypingProperties.NeutralConvPER,
-    MLTTSigmaId_WeakJ.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledInstances,
-    MLTTSigmaId_WeakJ.Algorithmic.BundledConv,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvSoundness,
-    MLTTSigmaId_WeakJ.Algorithmic.ConvProperties, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

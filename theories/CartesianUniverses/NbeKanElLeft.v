@@ -28,12 +28,6 @@
     has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanEl, CartesianUniverses.NbeKanSelf,
-    CartesianUniverses.NbeKan, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeComEl, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeKanExt, CartesianInterval.Decision,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

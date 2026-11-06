@@ -12,8 +12,6 @@
     the judgments of NbeSemJudg.v are closed under substitution.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianPiSigma.NbeNeIf,
-    CartesianPiSigma.NbeSemForm, CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 

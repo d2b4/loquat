@@ -11,11 +11,6 @@
     file is its last part. The module wrapper is removed.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
-    Dependencies: LibLogRel.AutoSubst.core, LibLogRel.AutoSubst.unscoped,
-    MLTTSigmaId_WeakJ.AutoSubst.Ast, MLTTSigmaId_WeakJ.AutoSubst.AstSubst,
-    MLTTSigmaId_WeakJ.AutoSubst.AstExt, MLTTSigmaId_WeakJ.AutoSubst.AstComp,
-    MLTTSigmaId_WeakJ.AutoSubst.AstCompSubst, MLTTSigmaId_WeakJ.AutoSubst.AstLaws,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

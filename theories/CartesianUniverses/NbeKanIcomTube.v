@@ -20,11 +20,6 @@
     ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanIcomB,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeGlueEval,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeCperStat,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

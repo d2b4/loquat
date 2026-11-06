@@ -22,9 +22,6 @@
     ([cper_teq]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKan, CartesianUniverses.NbeKanIcomPrem,
-    CartesianUniverses.NbeKanFill, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeCperStat, Stdlib.
 
     License: MIT. *)
 

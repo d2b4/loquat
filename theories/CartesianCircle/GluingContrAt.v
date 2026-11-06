@@ -24,12 +24,6 @@
     published version, §2.7 (p. 442), and its [HFiber] (§2.7, p. 443).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingFiberAt,
-    CartesianCircle.GluingComAtSigma, CartesianCircle.GluingComAtPath,
-    CartesianCircle.GluingComAtCoe, CartesianCircle.GluingComAtPi,
-    CartesianCircle.GluingTypesRen, CartesianCircle.EvalRen,
-    CartesianCircle.EvalStage, CartesianCircle.FiberTyping,
-    CartesianCircle.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

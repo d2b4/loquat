@@ -14,7 +14,6 @@
     decides typing for the fragment where no such head occurs.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.CheckerRules, Stdlib.
 
     License: MIT. *)
 

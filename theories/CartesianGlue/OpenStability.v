@@ -12,7 +12,6 @@
     size of the type.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.OpenTypes, Stdlib.
 
     License: MIT. *)
 

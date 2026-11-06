@@ -15,8 +15,6 @@
     not needed.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.CofStability,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

@@ -10,7 +10,6 @@
     guideline.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeSimClo, Stdlib.
 
     License: MIT. *)
 

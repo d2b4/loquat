@@ -12,7 +12,6 @@
     lifted to the computations of Computations.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeRegular.
 
     License: MIT. *)
 

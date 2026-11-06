@@ -10,13 +10,6 @@
     subst_sig is dropped for the one of MLTTSigmaId.AutoSubst.Extra.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Universe, .Poly, .Sigma,
-    .SigmaPair, MLTTSigmaId.Validity.Validity, .Induction, .Irrelevance,
-    .IrrelevancePER, .Properties, .Escape, .ValidityTactics,
-    MLTTSigmaId.Validity.Introductions.Universe, .Poly, .Sigma, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

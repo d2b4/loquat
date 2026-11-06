@@ -13,16 +13,6 @@
     NbeSemComplete.v's [cenv_per_env] across two contexts.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOf,
-    CartesianUniverses.NbeCompleteness,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeSemJudg,
-    CartesianUniverses.NbeStatTeq, CartesianUniverses.NbeSubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeCtx,
-    CartesianUniverses.Typing, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.Evaluation,
-    CartesianUniverses.Fuel, CartesianUniverses.DimStability,
-    CartesianUniverses.NbeSimLevels, CartesianUniverses.EvalRen,
-    CartesianUniverses.ReadingLaws, Stdlib.
 
     License: MIT. *)
 

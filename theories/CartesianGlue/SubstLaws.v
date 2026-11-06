@@ -15,8 +15,6 @@
     proofs cover the cases of Glue unchanged.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.SyntaxLaws, CartesianInterval.Stages,
-    LibCubical.TermSubst.
 
     License: MIT. *)
 

@@ -16,26 +16,6 @@
     read off declarative conversion by boundaries.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTUniverses.Syntax.All,
-    MLTTUniverses.GenericAll, MLTTUniverses.DeclarativeTyping,
-    MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.TypingProperties.DeclarativeProperties,
-    MLTTUniverses.TypingProperties.DeclarativeBoundaries,
-    MLTTUniverses.TypingProperties.Substitution,
-    MLTTUniverses.TypingProperties.Stability,
-    MLTTUniverses.TypingProperties.Boundary,
-    MLTTUniverses.TypingProperties.TypeUniqueness,
-    MLTTUniverses.TypingProperties.SubjectReduction,
-    MLTTUniverses.TypingProperties.ConvCtx,
-    MLTTUniverses.Algorithmic.ConvProperties,
-    MLTTUniverses.Algorithmic.ConvWeakening,
-    MLTTUniverses.Algorithmic.ConvSoundness,
-    MLTTUniverses.Algorithmic.ConvConvBasics,
-    MLTTUniverses.Algorithmic.ConvSymmetry,
-    MLTTUniverses.Algorithmic.ConvTransitivity,
-    MLTTUniverses.Algorithmic.IntermediateData.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

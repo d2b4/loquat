@@ -14,8 +14,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomPrem,
-    CartesianGlue.NbeLineInstance, CartesianGlue.NbeGlueEval, Stdlib.
 
     License: MIT. *)
 

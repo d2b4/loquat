@@ -15,8 +15,6 @@
     JFP 1991).
 
     System: CartesianPiSigma. Layer: syntax.
-    Dependencies: CartesianPiSigma.Syntax, LibRen.Renamings,
-    CartesianInterval.Stages, LibCubical.DimSubst, Stdlib.
 
     License: MIT. *)
 

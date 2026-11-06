@@ -16,9 +16,6 @@
     along [csim].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indRule, CartesianCircle.NbeS1Order,
-    CartesianCircle.NbeKanS1Read, CartesianCircle.NbeSimS1, CartesianCircle.NbeSimClo,
-    CartesianCircle.NbeS1Laws.
 
     License: MIT. *)
 

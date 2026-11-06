@@ -8,9 +8,6 @@
     `STLC/Canonicity.v` does.
 
     System: STLC_Scoped. Layer: semantic metatheory.
-    Dependencies: STLC_Scoped.Syntax, STLC_Scoped.Typing,
-    STLC_Scoped.Safety, STLC_Scoped.Determinism,
-    STLC_Scoped.Normalization, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

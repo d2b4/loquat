@@ -23,10 +23,6 @@
       of the parts (NbeSemEquiv.v's [csv_equiv]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianGlue.NbeUnglueCross,
-    CartesianGlue.NbeSemMotive, CartesianGlue.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

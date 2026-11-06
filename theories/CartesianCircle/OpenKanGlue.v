@@ -20,9 +20,6 @@
     this row's syntax, judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenWeakGlue, CartesianCircle.Induction,
-    CartesianInterval.Stability, CartesianInterval.KanGlueSubst,
-    LibCubical.OpenKanGlue, Stdlib.
 
     License: MIT. *)
 

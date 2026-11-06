@@ -21,12 +21,6 @@
       order ([ccof_eval_papp]).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Entailment,
-    CartesianGlue.NbeSemJudg, CartesianGlue.NbeSemForm,
-    CartesianGlue.NbeSemPi,
-    CartesianGlue.SubstLaws, CartesianGlue.ContextLaws,
-    CartesianGlue.EvalStage, Stdlib.
 
     License: MIT. *)
 

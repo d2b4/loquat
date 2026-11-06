@@ -15,12 +15,6 @@
     not by NbE's model.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingSemantic, CartesianPiSigma.GluingReflection,
-    CartesianPiSigma.EvalStage, CartesianPiSigma.IfReadings,
-    CartesianPiSigma.ReadingLaws, CartesianPiSigma.Renaming,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.DimStability,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.Functionality,
-    CartesianPiSigma.Presupposition, Stdlib.
 
     License: MIT. *)
 

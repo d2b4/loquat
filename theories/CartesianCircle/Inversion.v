@@ -15,10 +15,6 @@
     stated there.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.Presupposition,
-    CartesianCircle.Injectivity, CartesianCircle.KanTyping,
-    CartesianCircle.TypingInversion, CartesianCircle.Renaming,
-    CartesianCircle.ContextLaws, CartesianCircle.DimStability, Stdlib.
 
     License: MIT. *)
 

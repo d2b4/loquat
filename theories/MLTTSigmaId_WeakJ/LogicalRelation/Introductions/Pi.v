@@ -8,7 +8,6 @@
     LibLogRel.LogRelIntroPi, which this file re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.LogRelIntroPi.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

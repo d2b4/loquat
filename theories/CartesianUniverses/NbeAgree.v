@@ -15,8 +15,6 @@
     ([ccode_shape], [rcof_code_self]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCofReadings, CartesianUniverses.ReadingLaws,
-    CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

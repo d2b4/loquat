@@ -22,11 +22,6 @@
     version, §2.11 (p. 448).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeValidForm, CartesianCircle.NbeValidSubst,
-    CartesianCircle.NbeKanValidDsubst, CartesianCircle.NbeSemEquiv,
-    CartesianCircle.ContextLaws, CartesianCircle.ComGlueLaws,
-    CartesianCircle.SyntaxLaws, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

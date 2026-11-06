@@ -20,9 +20,6 @@
     judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.FillTyping, CartesianGlue.Injectivity,
-    CartesianGlue.Functionality, LibCubical.ComPiSigmaTyping,
-    Stdlib.
 
     License: MIT. *)
 

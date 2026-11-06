@@ -30,10 +30,6 @@
     related as in C3's NbeS1indLine.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indLine, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeValidSubst, CartesianCircle.SubstLaws,
-    CartesianCircle.ContextLaws, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

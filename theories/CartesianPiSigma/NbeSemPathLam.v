@@ -15,9 +15,6 @@
       follow from the path's own (NbePlam.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbePlam, CartesianPiSigma.NbeSemPath,
-    CartesianPiSigma.NbeSemForm, CartesianPiSigma.NbeSemPi,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.ContextLaws, Stdlib.
 
     License: MIT. *)
 

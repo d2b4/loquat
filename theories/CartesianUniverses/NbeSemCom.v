@@ -31,15 +31,6 @@
     published version, §2.7 (pp. 442, 444).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLineAll,
-    CartesianUniverses.NbeSemComPrem, CartesianUniverses.NbeSemPath,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.ContextLaws,
-    CartesianUniverses.SubstLaws, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.NbeKanValidDsubst, CartesianUniverses.NbeKanLineEq,
-    CartesianUniverses.NbeSemEquiv, CartesianUniverses.NbeSimClo,
-    CartesianInterval.Semantics, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

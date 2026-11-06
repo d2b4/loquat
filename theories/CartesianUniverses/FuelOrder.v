@@ -17,8 +17,6 @@
     (Evaluation.v), so their monotonicity, C3's here, joins Fuel.v's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Domain, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

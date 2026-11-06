@@ -22,12 +22,6 @@
     p. 448).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanWhcom,
-    CartesianUniverses.NbeSplit, CartesianUniverses.NbeSemSigmaRel,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.ComGlue,
-    CartesianInterval.InstanceLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

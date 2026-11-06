@@ -11,8 +11,6 @@
     moved out of C3's NbeS1indTermCom.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeS1indLine, CartesianCircle.SubstLaws,
-    CartesianCircle.SyntaxLaws.
 
     License: MIT. *)
 

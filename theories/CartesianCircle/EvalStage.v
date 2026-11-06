@@ -13,8 +13,6 @@
     EvalStageExt.v's [eval_vrel] suffices.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.EvalStageExt, CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

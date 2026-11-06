@@ -15,12 +15,6 @@
     substitution and variables reached by instance resolution.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelPoly, LibLogRel.LogRelUniverse, LibLogRel.LogRelPi,
-    LibLogRel.LogRelSig, LibLogRel.LogRelDef, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

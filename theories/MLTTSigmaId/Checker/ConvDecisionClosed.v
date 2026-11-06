@@ -9,17 +9,6 @@
     for type checking.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.Algorithmic.Soundness,
-    MLTTSigmaId.Algorithmic.ConvCompleteness,
-    MLTTSigmaId.Algorithmic.DeepNormalisation,
-    MLTTSigmaId.Checker.DecisionBasics,
-    MLTTSigmaId.Checker.ConvDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

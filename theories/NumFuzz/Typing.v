@@ -30,8 +30,6 @@
     NumFuzz.Examples.
 
     System: NumFuzz. Layer: specification.
-    Dependencies: NumFuzz.Syntax, Fuzz.Grade, Fuzz.Sensitivity,
-    LibGrades.Grades, Stdlib.
 
     License: MIT. *)
 

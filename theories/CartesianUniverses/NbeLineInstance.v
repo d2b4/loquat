@@ -16,10 +16,6 @@
     Science 31, 2021, published version, §2.11 ([icom], p. 449).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeLineStage,
-    CartesianUniverses.NbeGlueEval, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeKanFill,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

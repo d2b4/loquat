@@ -26,9 +26,6 @@
     ([env_le_env]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.FuelOrder,
-    CartesianUniverses.Evaluation, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

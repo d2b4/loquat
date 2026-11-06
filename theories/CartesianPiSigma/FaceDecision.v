@@ -18,12 +18,6 @@
     there are no boolean tests of conversion without typings.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Decision, CartesianPiSigma.Restriction,
-    CartesianPiSigma.OpenSubst, CartesianPiSigma.CtxConv,
-    CartesianPiSigma.Presupposition, CartesianPiSigma.CofStability,
-    CartesianInterval.Unify, CartesianInterval.Unifiers,
-    CartesianInterval.Decision,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

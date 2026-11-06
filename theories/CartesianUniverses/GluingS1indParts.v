@@ -10,17 +10,6 @@
     shapes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1Rules, CartesianUniverses.GluingBranch,
-    CartesianUniverses.GluingBoolParts, CartesianUniverses.GluingPathParts,
-    CartesianUniverses.GluingReflect, CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeNeS1ind, CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeDistinct,
-    CartesianUniverses.NbeFundamentalEnv,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
-    CartesianUniverses.DimStability, CartesianUniverses.ContextLaws,
-    CartesianUniverses.NfOfUnique, CartesianUniverses.NfOfInv,
-    CartesianUniverses.Presupposition, CartesianUniverses.SubstOrder,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

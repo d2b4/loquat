@@ -21,10 +21,6 @@
     closure under equality.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic, CartesianCircle.EvalStage,
-    CartesianCircle.ReadingLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.DimStability, CartesianCircle.SubstLaws,
-    CartesianCircle.Functionality, CartesianCircle.Presupposition, Stdlib.
 
     License: MIT. *)
 

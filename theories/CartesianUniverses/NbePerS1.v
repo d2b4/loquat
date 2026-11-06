@@ -14,7 +14,6 @@
     C4's code of the circle (Syntax.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Computations, CartesianInterval.Semantics.
 
     License: MIT. *)
 

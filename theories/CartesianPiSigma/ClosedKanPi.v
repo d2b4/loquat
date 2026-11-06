@@ -18,8 +18,6 @@
     Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.ClosedKanPath,
-    CartesianPiSigma.ClosedKanSigma, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -6,7 +6,6 @@
     doi:10.1145/3706056).
 
     System: STLC. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Typing, Stdlib.
 
     License: MIT. *)
 

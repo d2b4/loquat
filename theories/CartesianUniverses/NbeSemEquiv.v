@@ -25,13 +25,6 @@
     model of NbeSemJudg.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanValidDsubst,
-    CartesianUniverses.NbeValidSubst, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSemPi,
-    CartesianUniverses.NbeSubst, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.SubstLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.Equivalences,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

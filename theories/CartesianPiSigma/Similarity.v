@@ -19,9 +19,6 @@
     to itself, so that readback of similar values is equal.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.FuelOrder, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.ContextLaws, CartesianPiSigma.RenLaws,
-    CartesianInterval.Faces, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

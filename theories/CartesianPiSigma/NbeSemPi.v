@@ -16,8 +16,6 @@
       judgment (NbeSemMotive.v), and [Π]'s validity does not give it.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeBeta, CartesianPiSigma.NbeSemMotive,
-    CartesianPiSigma.NbeSemVar, CartesianPiSigma.SubstLaws, Stdlib.
 
     License: MIT. *)
 

@@ -7,8 +7,6 @@
     C4's [ComLaws.v] and [ComGlueLaws.v].
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Typing,
-    CartesianUniverses.ComGlueLaws.
 
     License: MIT. *)
 

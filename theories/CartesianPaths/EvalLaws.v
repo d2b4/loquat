@@ -12,8 +12,6 @@
     [if], read at its own environment.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.VcomLaws, CartesianPaths.SyntaxLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

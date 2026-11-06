@@ -21,9 +21,6 @@
     a [λ]) is accepted, since every two types are equal there.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Inversion,
-    CartesianPiSigma.FaceDecision, CartesianPiSigma.TypingInversion,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

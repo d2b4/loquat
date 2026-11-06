@@ -31,8 +31,6 @@
       no code has, the lift keeps.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Syntax, CartesianInterval.FacesCanon,
-    CartesianInterval.Stages, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

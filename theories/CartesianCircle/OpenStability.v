@@ -10,7 +10,6 @@
     forms, as [bool]'s, are closed under renaming.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenTypes, Stdlib.
 
     License: MIT. *)
 

@@ -22,11 +22,6 @@
     (Theorem 7.4, the fundamental theorem, p. 36).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingFiber, CartesianGlue.ComGlueTyping,
-    CartesianGlue.GluingGlue, CartesianGlue.GluingCof,
-    CartesianGlue.GluingSim, CartesianGlue.DimStability,
-    CartesianGlue.ComGlueLaws, CartesianInterval.Stability,
-    CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

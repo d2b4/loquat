@@ -19,12 +19,6 @@
     NbeSemJudg.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemEquiv,
-    CartesianUniverses.NbeSemIdFiber, CartesianUniverses.NbeSemForm,
-    CartesianUniverses.NbeSubst, CartesianUniverses.ComGlueLaws,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws,
-    CartesianUniverses.Equivalences, CartesianUniverses.IdentityEquiv,
-    Stdlib.
 
     License: MIT. *)
 

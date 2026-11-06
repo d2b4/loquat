@@ -20,10 +20,6 @@
     level and right sides).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanS1Coh,
-    CartesianUniverses.NbeSemS1, CartesianUniverses.NbeExtReadings,
-    CartesianInterval.Semantics, CartesianInterval.Decision,
-    CartesianInterval.StageCases, Stdlib.
 
     License: MIT. *)
 

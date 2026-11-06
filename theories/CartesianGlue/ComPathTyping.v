@@ -16,8 +16,6 @@
     judgments.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.KanTyping, CartesianInterval.Unify,
-    CartesianInterval.Stages, LibCubical.ComPathTyping, Stdlib.
 
     License: MIT. *)
 

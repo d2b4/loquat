@@ -9,7 +9,6 @@
     semiring hold.
 
     System: Fuzz. Layer: specification.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

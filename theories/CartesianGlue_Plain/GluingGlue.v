@@ -21,10 +21,6 @@
     own glued judgments give at the extended substitution.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingSemantic,
-    CartesianGlue_Plain.GluingReflection, CartesianGlue_Plain.EvalStage,
-    CartesianGlue.SyntaxLaws, CartesianGlue.SubstLaws,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

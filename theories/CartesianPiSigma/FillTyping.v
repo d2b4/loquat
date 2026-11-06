@@ -15,7 +15,6 @@
     judgments.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.KanTyping, LibCubical.FillTyping, Stdlib.
 
     License: MIT. *)
 

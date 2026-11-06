@@ -10,9 +10,6 @@
     candidates.
 
     System: SystemF. Layer: semantic metatheory.
-    Dependencies: SystemF.Syntax, SystemF.TypeSigma, SystemF.TermSigma,
-    SystemF.Typing, SystemF.Substitution, SystemF.LogicalRelation,
-    LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

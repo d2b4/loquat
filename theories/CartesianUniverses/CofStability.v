@@ -12,7 +12,6 @@
     (CartesianCircle), with the rules of the universes.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Induction, Stdlib.
 
     License: MIT. *)
 

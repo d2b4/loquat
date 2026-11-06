@@ -19,8 +19,6 @@
     whose types give those derivations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCtx, CartesianUniverses.NbePerShift,
-    CartesianUniverses.NbePerRen, CartesianUniverses.NbeShiftLaws, Stdlib.
 
     License: MIT. *)
 

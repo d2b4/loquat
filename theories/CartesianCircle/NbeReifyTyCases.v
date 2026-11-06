@@ -19,9 +19,6 @@
     whose reflection and reification at every type it uses.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReify, CartesianCircle.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.FacesCanon,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -16,8 +16,6 @@
     that the similar computations read.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerMove, CartesianUniverses.NbeSimDir,
-    Stdlib.
 
     License: MIT. *)
 

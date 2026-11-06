@@ -16,9 +16,6 @@
     C3's here, joins EvalRen.v's induction.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.ReadingLaws, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Faces, CartesianInterval.Decision,
-    LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -3,7 +3,6 @@
     Source: Written here.
 
     System: LibSteps. Layer: specification.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

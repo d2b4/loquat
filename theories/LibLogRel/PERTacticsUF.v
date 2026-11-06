@@ -8,7 +8,6 @@
     is in LibLogRel.PERTactics.
 
     System: LibLogRel. Layer: specification.
-    Dependencies: LibLogRel.Utils, Stdlib, Ltac2 (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

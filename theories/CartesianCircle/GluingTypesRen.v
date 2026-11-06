@@ -14,10 +14,6 @@
     which reads the equivalence back rather than relating open terms.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingTypes, CartesianCircle.EvalRen,
-    CartesianCircle.NfOfRen, CartesianCircle.ReadingLaws,
-    CartesianCircle.ComGlueLaws, CartesianCircle.Renaming,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

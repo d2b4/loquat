@@ -25,9 +25,6 @@
       that their relations at those closures are partial equivalences.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Computations,
-    CartesianGlue_Plain.StageLaws, CartesianGlue_Plain.Typing,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

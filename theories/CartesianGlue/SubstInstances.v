@@ -15,7 +15,6 @@
     (Explicit Substitutions, JFP 1991).
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.SubstLaws, CartesianInterval.Stages.
 
     License: MIT. *)
 

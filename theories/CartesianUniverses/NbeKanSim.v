@@ -12,10 +12,6 @@
     (CartesianCircle) has no universes, and needs no such move.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanCof, CartesianUniverses.NbeKanMove,
-    CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.NbeComEl, CartesianUniverses.Abstraction,
-    CartesianUniverses.SyntaxLaws, CartesianUniverses.ContextLaws, Stdlib.
 
     License: MIT. *)
 

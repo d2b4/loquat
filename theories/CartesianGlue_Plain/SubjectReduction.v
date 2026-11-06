@@ -17,8 +17,6 @@
     (Presupposition.v), since [T_unglue] asks it.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Reduction,
-    CartesianGlue_Plain.Presupposition, Stdlib.
 
     License: MIT. *)
 

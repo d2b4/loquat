@@ -18,7 +18,6 @@
       variables.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.Decision, Stdlib.
 
     License: MIT. *)
 

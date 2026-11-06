@@ -10,8 +10,6 @@
     equivalence.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Fuel, CartesianGlue.SyntaxLaws,
-    CartesianGlue.ContextLaws.
 
     License: MIT. *)
 

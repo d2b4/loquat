@@ -10,9 +10,6 @@
     typing derivation and inversion of the sensitivity judgment.
 
     System: Fuzz. Layer: semantic metatheory.
-    Dependencies: Fuzz.Grade, Fuzz.Syntax, Fuzz.Sigma, Fuzz.Typing,
-    Fuzz.Sensitivity, Fuzz.Substitution, Fuzz.Determinism, Fuzz.Metric,
-    Fuzz.Relation, LibGrades.Grades, LibSteps.Steps, Stdlib.
 
     License: MIT. *)
 

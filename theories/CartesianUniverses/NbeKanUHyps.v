@@ -17,12 +17,6 @@
     [ceenv_ren_shift] and NbeSubst.v's [comp_eq_eval_kripke].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.StageDecisions, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbePerRen,
-    CartesianUniverses.NbeSubst, CartesianUniverses.NbeSubstWk,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeSemEl,
-    CartesianUniverses.NbeKanExt, CartesianUniverses.ComU, CartesianUniverses.NbeKanUFun, Stdlib.
 
     License: MIT. *)
 

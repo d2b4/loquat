@@ -7,8 +7,6 @@
     to Type Soundness, Information and Computation 115(1), 1994).
 
     System: SystemT. Layer: syntactic metatheory.
-    Dependencies: SystemT.Syntax, SystemT.Typing, SystemT.Substitution,
-    Stdlib.
 
     License: MIT. *)
 

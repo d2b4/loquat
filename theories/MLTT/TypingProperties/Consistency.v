@@ -9,17 +9,6 @@
     instances from the logical relation, is written here.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
-    MLTT.DeclarativeInduction,
-    MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition,
-    MLTT.TypingProperties.NormalisationDefinition,
-    MLTT.TypingProperties.ConvCtx, MLTT.TypingProperties.SubjectReduction,
-    MLTT.TypingProperties.WhClassification,
-    MLTT.TypingProperties.Substitution,
-    MLTT.TypingProperties.TypeConstructors,
-    MLTT.TypingProperties.Normalisation.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

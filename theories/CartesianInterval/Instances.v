@@ -20,7 +20,6 @@
     (scripts/duplicate-exceptions.txt).
 
     System: CartesianInterval. Layer: syntactic metatheory.
-    Dependencies: CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -21,8 +21,6 @@
     binder typed by conversion, as CtxConv.v does.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.DimConv, CartesianGlue.KanTyping,
-    CartesianInterval.Unify, CartesianInterval.NormalEquiv, Stdlib.
 
     License: MIT. *)
 

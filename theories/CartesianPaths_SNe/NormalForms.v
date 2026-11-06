@@ -22,7 +22,6 @@
       branches.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianPaths_SNe.Stability, CartesianPaths.Domain.
 
     License: MIT. *)
 

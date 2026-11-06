@@ -13,11 +13,6 @@
     cases of unit, booleans, sums and their codes added.
 
     System: MLTTTarget. Layer: semantic metatheory.
-    Dependencies: MLTTTarget.Syntax.All, MLTTTarget.GenericAll,
-    MLTTTarget.DeclarativeTyping, MLTTTarget.DeclarativeInstances,
-    MLTTTarget.DeclarativeInduction,
-    MLTTTarget.Fundamental.Definitions, .CasesTyping, .CasesConv,
-    .CasesConvSigId, .CasesConvCodes, .CasesUnitBool, .CasesSum.
 
     License: MIT. *)
 

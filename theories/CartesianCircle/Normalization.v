@@ -18,8 +18,6 @@
     partial type.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.OpenFundamental,
-    CartesianCircle.Restriction, Stdlib.
 
     License: MIT. *)
 

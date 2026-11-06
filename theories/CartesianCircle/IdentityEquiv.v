@@ -11,7 +11,6 @@
     [IdentityEquiv.v] (CartesianGlue).
 
     System: CartesianCircle. Layer: specification.
-    Dependencies: CartesianCircle.IdentityFibers, Stdlib.
 
     License: MIT. *)
 

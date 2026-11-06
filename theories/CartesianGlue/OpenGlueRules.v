@@ -13,8 +13,6 @@
     judgments and computability.
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Reflection, CartesianInterval.Decision,
-    LibCubical.OpenGlueRules, Stdlib.
 
     License: MIT. *)
 

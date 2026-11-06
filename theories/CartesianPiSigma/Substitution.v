@@ -12,7 +12,6 @@
     binders take a variable of any type.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Renaming, Stdlib.
 
     License: MIT. *)
 

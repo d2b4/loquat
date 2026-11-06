@@ -27,9 +27,6 @@
       where it is used.
 
     System: CartesianCircle. Layer: semantic metatheory.
-    Dependencies: CartesianCircle.Shapes,
-    CartesianCircle.ConstSystems, CartesianCircle.Injectivity, CartesianInterval.Normal,
-    CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

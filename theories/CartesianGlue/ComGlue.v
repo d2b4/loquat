@@ -18,7 +18,6 @@
     the cofibration and the equivalence that its [unglue] carries.
 
     System: CartesianGlue. Layer: syntax.
-    Dependencies: CartesianGlue.Equivalences.
 
     License: MIT. *)
 

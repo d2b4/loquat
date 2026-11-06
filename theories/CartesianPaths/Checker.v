@@ -18,8 +18,6 @@
     equals every other.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.SplitCheck, CartesianInterval.Decision,
-    Stdlib.
 
     License: MIT. *)
 

@@ -19,9 +19,6 @@
     takes.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.FillTyping, CartesianCircle.EquivTyping,
-    CartesianCircle.ComGlueLaws, CartesianCircle.Functionality,
-    LibCubical.FiberTyping, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

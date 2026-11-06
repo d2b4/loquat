@@ -22,15 +22,6 @@
     the completeness model of NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanLineEq,
-    CartesianCircle.NbeKanLineGlueAll,
-    CartesianCircle.NbeKanLineGlueOff, CartesianCircle.NbeKanLineGlue,
-    CartesianCircle.NbeKanGlueOn, CartesianCircle.NbeSemJudg,
-    CartesianCircle.ComGlueLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.SyntaxLaws, CartesianCircle.Equivalences,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, CartesianInterval.Stability,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

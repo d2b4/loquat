@@ -7,8 +7,6 @@
     of `Sigma.v`.
 
     System: STLC_NbE. Layer: syntactic metatheory.
-    Dependencies: STLC.Syntax, STLC.Sigma, STLC.Typing,
-    STLC.Substitution, STLC_NbE.Sigma, STLC_NbE.Conversion, Stdlib.
 
     License: MIT. *)
 

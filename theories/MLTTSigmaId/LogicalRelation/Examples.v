@@ -8,9 +8,6 @@
     la Coq, CPP 2024), as adapted in MLTTSigmaId.LogicalRelation.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.TypingProperties.WeakDeclarativeInstance.
 
     License: MIT. *)
 

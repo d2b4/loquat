@@ -15,9 +15,6 @@
     with [e'] under [r = r'] as required".
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.IsEquivTyping,
-    CartesianUniverses.TypingInversion, CartesianUniverses.FillTyping,
-    CartesianInterval.Entailment, Stdlib.
 
     License: MIT. *)
 

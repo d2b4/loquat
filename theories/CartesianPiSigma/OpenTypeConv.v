@@ -13,9 +13,6 @@
     for types are unary.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
-    Dependencies: CartesianPiSigma.OpenConversion,
-    CartesianPiSigma.Presupposition, CartesianPiSigma.Injectivity,
-    CartesianPiSigma.Functionality, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -15,9 +15,6 @@
     MLTTSigmaId_WeakJ, with the terms made a parameter.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.WellWeakening,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -14,8 +14,6 @@
     rules.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.ComPiSigmaTyping,
-    CartesianGlue.Injectivity, Stdlib.
 
     License: MIT. *)
 

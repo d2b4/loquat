@@ -19,8 +19,6 @@
     (EvalStage.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeNeIf, CartesianCircle.EvalStage,
-    Stdlib.
 
     License: MIT. *)
 

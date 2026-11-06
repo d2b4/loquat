@@ -14,10 +14,6 @@
     MLTTSigmaId.TypingProperties.Normalisation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.TypingProperties.NormalisationDefinition,
-    MLTTUniverses.TypingProperties.Normalisation.
 
     License: MIT; written here. *)
 

@@ -30,8 +30,6 @@
     Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeValidDeep, CartesianCircle.NbeKanLineEq,
-    CartesianCircle.DimStability, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

@@ -20,8 +20,6 @@
       departures.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.GluingEnv, CartesianPiSigma.EvalStage,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

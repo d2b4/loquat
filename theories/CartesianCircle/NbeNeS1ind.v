@@ -15,8 +15,6 @@
     is read back applied at a fresh dimension, as [vs1ind] reads it.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeReifyTy, CartesianCircle.S1indReadings,
-    Stdlib.
 
     License: MIT. *)
 

@@ -20,10 +20,6 @@
     [crnf_ext] (NbeExtReadings.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeCperStat, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbeReflect, CartesianUniverses.NbeBeta,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.Fuel, CartesianUniverses.FuelOrder, Stdlib.
 
     License: MIT. *)
 

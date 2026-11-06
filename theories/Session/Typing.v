@@ -16,7 +16,6 @@
     splitting is that of `Linear/Typing.v`, pointwise on functions.
 
     System: Session. Layer: specification.
-    Dependencies: Session.Syntax, Stdlib.
 
     License: MIT. *)
 

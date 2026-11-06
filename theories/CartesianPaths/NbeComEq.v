@@ -8,9 +8,6 @@
     the same stages under either.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeCom, CartesianPaths.NbeNatural,
-    CartesianPaths.Fundamental, CartesianInterval.Decision,
-    CartesianInterval.FacesCanon, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 

@@ -27,8 +27,6 @@
     Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeValidDeep, CartesianGlue.NbeKanLineEq,
-    CartesianGlue.DimStability, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

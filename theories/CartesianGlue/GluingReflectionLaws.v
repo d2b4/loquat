@@ -11,8 +11,6 @@
     the term itself, where here reflection needs a neutral normal form.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingTypeParts, CartesianGlue.NfOf,
-    CartesianInterval.Faces, Stdlib.
 
     License: MIT. *)
 

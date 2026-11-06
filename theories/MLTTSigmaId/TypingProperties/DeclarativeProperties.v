@@ -11,11 +11,6 @@
     and MLTTSigmaId.TypingProperties.WeakDeclarativeInstance.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
-    Dependencies: MLTTSigmaId.Syntax.All, LibLogRel.GenericProperties,
-    LibLogRel.SigIdGenericConsequences,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.WeakeningCases, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -10,8 +10,6 @@
     (NbePerLift.v's [teq_lift]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeSemEl, CartesianUniverses.NbePerLift,
-    Stdlib.
 
     License: MIT. *)
 

@@ -22,7 +22,6 @@
     fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerLevels, Stdlib.
 
     License: MIT. *)
 

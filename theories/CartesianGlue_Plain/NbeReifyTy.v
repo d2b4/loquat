@@ -23,8 +23,6 @@
     closure reads back by its own readback.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeReify, CartesianGlue_Plain.Typing,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

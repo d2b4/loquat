@@ -15,11 +15,6 @@
     does for [unglue].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingContrAt,
-    CartesianCircle.GluingComAtPath, CartesianCircle.GluingComAtCoe,
-    CartesianCircle.GluingReflectionLaws,
-    CartesianCircle.GluingTypeParts, CartesianCircle.EvalStageExt,
-    Stdlib.
 
     License: MIT. *)
 

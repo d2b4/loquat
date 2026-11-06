@@ -13,7 +13,6 @@
     concrete terms.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.TermFormers.
 
     License: MIT. *)
 

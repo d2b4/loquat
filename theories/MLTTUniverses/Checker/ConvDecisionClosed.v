@@ -11,15 +11,6 @@
     completeness in the same way for type checking.
 
     System: MLTTUniverses. Layer: algorithms.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.DeclarativeTyping, MLTTUniverses.DeclarativeInstances,
-    MLTTUniverses.AlgorithmicJudgments,
-    MLTTUniverses.AlgorithmicInstances,
-    MLTTUniverses.Algorithmic.ConvSoundness,
-    MLTTUniverses.Algorithmic.ConvCompleteness,
-    MLTTUniverses.Checker.DeepNormType,
-    MLTTUniverses.Checker.DecisionBasics,
-    MLTTUniverses.Checker.ConvDecision.
 
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

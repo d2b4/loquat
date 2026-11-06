@@ -25,7 +25,6 @@
     through the unfoldings, with NbePerUnfold.v's lemmas.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerSym, Stdlib.
 
     License: MIT. *)
 

@@ -8,7 +8,6 @@
     CPP 2019).
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -12,8 +12,6 @@
     dimensions they equate, and [base] at an endpoint.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Entailment,
-    CartesianInterval.Decision, CartesianInterval.InstanceLaws, CartesianCircle.NbeSemForm, Stdlib.
 
     License: MIT. *)
 

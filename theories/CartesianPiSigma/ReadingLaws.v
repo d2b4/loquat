@@ -14,8 +14,6 @@
     monotonicity of Fuel.v at one fuel.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Fuel, CartesianPiSigma.SyntaxLaws,
-    CartesianPiSigma.ContextLaws.
 
     License: MIT. *)
 

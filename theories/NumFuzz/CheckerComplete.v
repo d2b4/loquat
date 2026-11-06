@@ -11,10 +11,6 @@
     typing.
 
     System: NumFuzz. Layer: algorithms.
-    Dependencies: NumFuzz.Syntax, NumFuzz.Typing, NumFuzz.Bounds,
-    NumFuzz.ScaledBounds, NumFuzz.Annotated, NumFuzz.BoundedTypes,
-    NumFuzz.BoundedTypesComplete, NumFuzz.BoundVectors,
-    NumFuzz.Checker, NumFuzz.CheckerSound, Fuzz.Grade, Stdlib.
 
     License: MIT. *)
 

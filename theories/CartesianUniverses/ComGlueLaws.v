@@ -12,7 +12,6 @@
     C3's [ComGlueLaws.v] (CartesianCircle), over C4's terms.
 
     System: CartesianUniverses. Layer: syntax.
-    Dependencies: CartesianUniverses.ComLaws.
 
     License: MIT. *)
 

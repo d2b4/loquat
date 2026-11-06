@@ -21,10 +21,6 @@
     systems, through [E_split_eta] and [E_split], and for types [TE_split].
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.DimConv, CartesianGlue.KanSystems,
-    CartesianGlue.CtxConv, CartesianInterval.NormalEquiv,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

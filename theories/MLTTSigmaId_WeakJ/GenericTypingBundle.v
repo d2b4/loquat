@@ -22,11 +22,6 @@
     the bundle for the typing of tIdElimComp.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.GenericTyping, MLTTSigmaId_WeakJ.GenericTypingProperties,
-    MLTTSigmaId_WeakJ.Syntax.All, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.SigIdConvNeuProperties, LibLogRel.SigIdRedTermProperties,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -26,8 +26,6 @@
     the readings it is defined on.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.EvalSimilar, CartesianCircle.Fuel,
-    CartesianCircle.SubstLaws, CartesianCircle.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 

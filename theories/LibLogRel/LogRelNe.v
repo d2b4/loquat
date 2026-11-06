@@ -16,10 +16,6 @@
     mention no term constructor.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.AutoSubst,
-    LibLogRel.Syntax.RenamingLaws, LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvNeuBaseProperties.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

@@ -45,8 +45,6 @@
       stands for it, so readback is sound only up to it.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.Domain, CartesianGlue.Typing,
-    CartesianInterval.FacesCanon, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

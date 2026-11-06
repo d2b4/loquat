@@ -24,10 +24,6 @@
       Glue type, where C2 rebuilds it from the equivalence.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbeSemUnglue,
-    CartesianGlue_Plain.Typing, CartesianInterval.Decision,
-    CartesianInterval.Instances, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

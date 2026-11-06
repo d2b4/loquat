@@ -14,8 +14,6 @@
     comparison is finite.
 
     System: Graded. Layer: algorithms.
-    Dependencies: Graded.Semiring, Graded.Syntax, Graded.Typing,
-    Graded.Usage, Graded.UsageInference, Stdlib.
 
     License: MIT. *)
 

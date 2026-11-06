@@ -20,9 +20,6 @@
     version, §2.11 (pp. 448–449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtLine,
-    CartesianCircle.GluingReflectionLaws, CartesianCircle.ContextLaws,
-    CartesianCircle.EvalStageExt, Stdlib.
 
     License: MIT. *)
 

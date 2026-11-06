@@ -15,7 +15,6 @@
     of any type to [if]'s binder of [bool], as in Stability.v.
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue_Plain.Stability, Stdlib.
 
     License: MIT. *)
 

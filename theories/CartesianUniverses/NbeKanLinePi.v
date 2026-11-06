@@ -19,12 +19,6 @@
     completeness model at judgment level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeKanLine,
-    CartesianUniverses.NbeKanPi, CartesianUniverses.NbeSemMotive,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeShiftLaws,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeNeApp,
-    CartesianUniverses.NbeSemPath, CartesianUniverses.SubstLaws, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

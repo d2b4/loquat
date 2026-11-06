@@ -13,14 +13,6 @@
     which C1c lacks.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.GluingTypes, CartesianGlue.StageLaws,
-    CartesianGlue.EvalStage, CartesianGlue.ReadingLaws,
-    CartesianGlue.Renaming, CartesianGlue.DimStability,
-    CartesianGlue.ContextLaws, CartesianGlue.SyntaxLaws,
-    CartesianGlue.SubstLaws, CartesianInterval.Stages,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

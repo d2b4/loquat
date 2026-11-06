@@ -14,14 +14,6 @@
     Glue types, p. 449).
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanAlignTube, CartesianGlue.NbeKanIcom,
-    CartesianGlue.NbeKanIcomTube, CartesianGlue.NbeSplit,
-    CartesianGlue.NbeLineStage, CartesianGlue.NbeLineInstance,
-    CartesianGlue.NbeSubst, CartesianGlue.NbePerShiftGlue,
-    CartesianGlue.NbeSemUnglue, CartesianGlue.NbeKanFill,
-    CartesianGlue.NbeKanSigmaLaws, CartesianGlue.ComGlue,
-    CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

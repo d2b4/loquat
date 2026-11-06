@@ -11,11 +11,6 @@
     2643df3 (MIT), for the family's form.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingFamilyRen,
-    CartesianUniverses.GluingLevels, CartesianUniverses.NbePer,
-    CartesianUniverses.NbeCtx, CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeSubst,
-    CartesianInterval.Decision, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

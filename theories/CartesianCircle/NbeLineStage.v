@@ -14,11 +14,6 @@
     and weak glue (NbeKanWeak.v).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanContr, CartesianCircle.NbeSemPath,
-    CartesianCircle.NbeSemSigma, CartesianCircle.NbeSubst,
-    CartesianCircle.NbePerShiftGlue, CartesianInterval.InstanceLaws,
-    CartesianInterval.StageDecisions,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

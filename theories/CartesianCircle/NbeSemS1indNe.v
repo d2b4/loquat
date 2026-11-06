@@ -13,9 +13,6 @@
     Fig. 10 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianCircle.NbeSemS1indStage,
-    CartesianCircle.S1indReadings, CartesianCircle.NbeSemS1, CartesianCircle.NbePlam,
-    CartesianCircle.NbeKanFiber, CartesianCircle.Induction, CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

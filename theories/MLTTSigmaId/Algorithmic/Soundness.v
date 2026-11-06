@@ -9,16 +9,6 @@
     theorems take those instances as arguments.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.AlgorithmicJudgments, MLTTSigmaId.AlgorithmicInstances,
-    MLTTSigmaId.AlgorithmicExamples,
-    MLTTSigmaId.TypingProperties.PropertiesDefinition,
-    MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.Substitution,
-    MLTTSigmaId.TypingProperties.TypeConstructors,
-    MLTTSigmaId.Algorithmic.BundledInstances, MLTTSigmaId.Algorithmic.ConvSoundness,
-    MLTTSigmaId.Algorithmic.TypingSoundness.
 
     License: MIT. *)
 

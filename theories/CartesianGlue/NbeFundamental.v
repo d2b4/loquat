@@ -15,15 +15,6 @@
     Theorem 6.7 (fundamental), p. 29, published version.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeFundTyEq, CartesianGlue.NbeFundGlue,
-    CartesianGlue.NbeSemVar, CartesianGlue.NbeSemIf, CartesianGlue.NbeSemPi,
-    CartesianGlue.NbeSemSigma, CartesianGlue.NbeSemPath,
-    CartesianGlue.NbeSemPathLam, CartesianGlue.NbeSemSplit,
-    CartesianGlue.NbeSemCom, CartesianGlue.NbeSemComTypes,
-    CartesianGlue.NbeSemComBool, CartesianGlue.NbeSemForm, CartesianGlue.NbeKanLineCong,
-    CartesianGlue.Induction, CartesianGlue.ContextLaws,
-    CartesianGlue.DimStability, CartesianInterval.Entailment,
-    CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

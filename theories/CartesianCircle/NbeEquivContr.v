@@ -18,9 +18,6 @@
     NbePer.v.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeContrEq, CartesianCircle.SyntaxLaws,
-    CartesianCircle.ContextLaws, CartesianCircle.NbeGlueEval,
-    CartesianCircle.Equivalences, Stdlib.
 
     License: MIT. *)
 

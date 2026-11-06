@@ -11,9 +11,6 @@
     them need.
 
     System: CartesianPaths. Layer: algorithms.
-    Dependencies: CartesianPaths.NbeSemCof, CartesianPaths.NbeSemPaths,
-    CartesianPaths.NbeSemIf, CartesianPaths.NbeSemCom,
-    CartesianPaths.Induction, Stdlib.
 
     License: MIT. *)
 

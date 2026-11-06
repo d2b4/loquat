@@ -39,7 +39,6 @@
       one stage could read as another type at a later one.
 
     System: CartesianUniverses_SNe. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses_SNe.Fuel, Stdlib.
 
     License: MIT. *)
 

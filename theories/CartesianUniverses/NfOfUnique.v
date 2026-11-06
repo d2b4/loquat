@@ -18,15 +18,6 @@
     type equality, and the cases of NfOf.v that C3 lacks.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NfOfInv, CartesianUniverses.NfOfCtx,
-    CartesianUniverses.SysFaces, CartesianUniverses.EquivTyping,
-    CartesianUniverses.NbeDistinct, CartesianUniverses.Typing,
-    CartesianUniverses.Presupposition,
-    CartesianUniverses.TypingInversion, CartesianUniverses.KanTyping,
-    CartesianUniverses.CofStability, CartesianUniverses.SysLaws,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianInterval.Faces, CartesianInterval.Instances,
-    CartesianInterval.Entailment, CartesianInterval.FaceSystems, Stdlib.
 
     License: MIT. *)
 

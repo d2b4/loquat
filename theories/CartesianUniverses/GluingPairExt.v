@@ -9,7 +9,6 @@
     the same relations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreePair, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 

@@ -18,10 +18,6 @@
     judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.WeakGlueTyping,
-    CartesianCircle.TypingInversion, CartesianCircle.ComGlueLaws,
-    CartesianInterval.Stability, CartesianInterval.NormalEquiv,
-    CartesianInterval.Entailment, LibCubical.ComGlueTyping, Stdlib.
 
     License: MIT. *)
 

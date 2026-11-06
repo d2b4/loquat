@@ -11,8 +11,6 @@
     ([kan_comp_sigma]).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.NbeKanFill, CartesianCircle.NbeSemSigma,
-    CartesianCircle.SubstLaws, Stdlib.
 
     License: MIT. *)
 

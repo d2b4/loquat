@@ -15,8 +15,6 @@
     is well formed (Presupposition.v).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.Checker,
-    CartesianPiSigma.Presupposition, Stdlib.
 
     License: MIT. *)
 

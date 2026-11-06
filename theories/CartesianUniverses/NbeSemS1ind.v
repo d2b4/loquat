@@ -25,12 +25,6 @@
     its judgment before the stages (NbeSemMotive.v's [csem_ty_lvl]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianInterval.Stages,
-    CartesianUniverses.NbeSemS1indLoop, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeSemPi, CartesianUniverses.NbePlam,
-    CartesianUniverses.NbeNeApp, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.EvalSimilar,
-    CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 

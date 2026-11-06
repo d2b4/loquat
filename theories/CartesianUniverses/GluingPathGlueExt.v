@@ -6,9 +6,6 @@
     NbePerIrrel.v ([teq_irrel]), for the family's own clauses.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgreeGlue,
-    CartesianUniverses.GluingPairExt, CartesianUniverses.NbeCtx,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

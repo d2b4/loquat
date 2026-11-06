@@ -19,9 +19,6 @@
     hypotheses, and its environments need only be regular.
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingReflection,
-    CartesianCircle.OpenSubst,
-    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

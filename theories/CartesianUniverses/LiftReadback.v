@@ -15,9 +15,6 @@
     no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.LiftFuel, CartesianUniverses.Equivalences,
-    CartesianInterval.Faces,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

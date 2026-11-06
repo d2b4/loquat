@@ -16,9 +16,6 @@
     it ([creflect_rel_lvl]). The contexts' rules are in NbeSemJudg.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Entailment, CartesianInterval.Instances,
-    CartesianInterval.InstanceLaws, CartesianUniverses.NbeSemJudg,
-    CartesianUniverses.NbePerLeft, CartesianUniverses.NbePerLevels, Stdlib.
 
     License: MIT. *)
 

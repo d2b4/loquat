@@ -12,9 +12,6 @@
     Theorem 4.19 (1), filling (p. 23).
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeKan, CartesianPiSigma.NbeSemPath,
-    CartesianPiSigma.SubstLaws, CartesianPiSigma.ContextLaws,
-    CartesianInterval.Semantics, CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

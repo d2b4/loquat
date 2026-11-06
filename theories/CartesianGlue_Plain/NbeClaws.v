@@ -10,7 +10,6 @@
     simultaneously with its definition.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.NbePer.
 
     License: MIT. *)
 

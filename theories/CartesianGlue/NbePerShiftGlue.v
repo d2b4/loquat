@@ -12,10 +12,6 @@
     Stability.v's [entails_subst] read through Decision.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbePerExt, CartesianGlue.EvalStage,
-    CartesianInterval.Decision, CartesianInterval.Stability,
-    CartesianInterval.InstanceLaws, CartesianInterval.StageDecisions,
-    Stdlib.
 
     License: MIT. *)
 

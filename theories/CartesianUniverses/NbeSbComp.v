@@ -17,8 +17,6 @@
     since the applications at those fuels are moved up by monotonicity.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.EvalSubstSup, CartesianUniverses.NbeSimClo,
-    CartesianUniverses.NbePerExt, CartesianUniverses.Fuel, Stdlib.
 
     License: MIT. *)
 

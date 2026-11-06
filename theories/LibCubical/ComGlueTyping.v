@@ -24,7 +24,6 @@
     are equal. Where [∀z.α] holds, the line is [T] all along.
 
     System: LibCubical. Layer: syntactic metatheory.
-    Dependencies: Stdlib.
 
     License: MIT. *)
 

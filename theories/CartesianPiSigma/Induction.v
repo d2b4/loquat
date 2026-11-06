@@ -13,8 +13,6 @@
     that of path types, as in C1b's [Induction.v], in §2.10, p. 447.
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
-    Dependencies: CartesianPiSigma.Typing, CartesianPiSigma.SubstLaws,
-    CartesianPiSigma.ContextLaws, CartesianInterval.Stability, Stdlib.
 
     License: MIT. *)
 

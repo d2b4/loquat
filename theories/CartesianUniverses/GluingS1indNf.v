@@ -14,17 +14,6 @@
     [cper_s1ind_base]), which the relation's move along closures asks.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1indBranch, CartesianUniverses.GluingParts,
-    CartesianUniverses.GluingPathParts, CartesianUniverses.GluingReflect,
-    CartesianUniverses.GluingReflectPath, CartesianUniverses.GluingWeaken,
-    CartesianUniverses.GluingEquivFun, CartesianUniverses.NbeSemS1,
-    CartesianUniverses.NbeSemS1indLoop,
-    CartesianUniverses.NbeFundamentalEnv, CartesianUniverses.NbePlam,
-    CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
-    CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
-    CartesianUniverses.Functionality, CartesianUniverses.Presupposition,
-    CartesianUniverses.SubstOrder, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 

@@ -15,10 +15,6 @@
     AutoSubst's simplification use the laws instead.
 
     System: LibLogRel. Layer: syntax.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.AutoSubst.core,
-    LibLogRel.AutoSubst.unscoped, LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.RenamingSections, LibLogRel.Syntax.RenamingLaws,
-    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)

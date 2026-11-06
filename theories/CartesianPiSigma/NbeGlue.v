@@ -32,8 +32,6 @@
       equal, first projections.
 
     System: CartesianPiSigma. Layer: algorithms.
-    Dependencies: CartesianPiSigma.NbeCtx, CartesianPiSigma.NbePerRen,
-    CartesianPiSigma.NbeCofinal, Stdlib.
 
     License: MIT. *)
 

@@ -22,10 +22,6 @@
     systems, through [E_split_eta] and [E_split], and for types [TE_split].
 
     System: CartesianCircle. Layer: syntactic metatheory.
-    Dependencies: CartesianCircle.DimConv, CartesianCircle.KanSystems,
-    CartesianCircle.CtxConv, CartesianInterval.NormalEquiv,
-    CartesianInterval.Unifiers, CartesianInterval.Decision,
-    CartesianInterval.Stability, CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 

@@ -16,9 +16,6 @@
     itself only, as D3's relation is homogeneous in contexts.
 
     System: MLTTUniverses. Layer: semantic metatheory.
-    Dependencies: MLTTUniverses.Syntax.All, MLTTUniverses.GenericAll,
-    MLTTUniverses.LogicalRelation.Definition.Def,
-    LibLogRel.NotationsLogRel.
 
     License: MIT. *)
 

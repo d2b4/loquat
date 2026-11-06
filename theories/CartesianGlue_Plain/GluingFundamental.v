@@ -21,9 +21,6 @@
     and Kan composition.
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.GluingIf,
-    CartesianGlue_Plain.GluingGlue, CartesianGlue.SyntaxLaws,
-    CartesianGlue.SubstLaws, Stdlib.
 
     License: MIT. *)
 

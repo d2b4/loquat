@@ -19,8 +19,6 @@
     argument ([capply]).
 
     System: CartesianGlue_Plain. Layer: algorithms.
-    Dependencies: CartesianGlue_Plain.Fuel, CartesianGlue_Plain.ReadingLaws,
-    CartesianGlue_Plain.Typing, Stdlib.
 
     License: MIT. *)
 

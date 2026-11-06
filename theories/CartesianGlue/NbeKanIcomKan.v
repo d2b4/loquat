@@ -17,11 +17,6 @@
     equivalences, p. 443), read in the completeness model of NbePer.v.
 
     System: CartesianGlue. Layer: algorithms.
-    Dependencies: CartesianGlue.NbeKanIcomContr, CartesianGlue.NbeKanAlign,
-    CartesianGlue.NbeKanFiber, CartesianGlue.NbeKanExt,
-    CartesianGlue.NbeLineStage, CartesianGlue.ComGlueLaws,
-    CartesianGlue.Equivalences, CartesianInterval.Stages,
-    CartesianInterval.InstanceLaws, Stdlib.
 
     License: MIT. *)
 

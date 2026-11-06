@@ -16,7 +16,6 @@
     equality types only its left side.
 
     System: CartesianPaths. Layer: syntactic metatheory.
-    Dependencies: CartesianPaths.Substitution, Stdlib.
 
     License: MIT. *)
 

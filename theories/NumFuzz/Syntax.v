@@ -22,7 +22,6 @@
     (Explicit Substitutions, JFP 1991), as in `Fuzz/Syntax.v`.
 
     System: NumFuzz. Layer: syntax.
-    Dependencies: Fuzz.Grade, LibRen.Renamings, Stdlib.
 
     License: MIT. *)
 

@@ -93,10 +93,6 @@
       (n3d8g7c4b2)).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbePerS1, CartesianUniverses.Computations,
-    CartesianUniverses.StageLaws, CartesianUniverses.NbeKanClause,
-    CartesianUniverses.Equivalences, CartesianInterval.Decision,
-    CartesianInterval.Stages, CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 

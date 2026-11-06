@@ -19,8 +19,6 @@
     (p. 449).
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingComAtPath,
-    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 

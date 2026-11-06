@@ -16,11 +16,6 @@
     equals the term by GluingComBool.v's [nf_of_canon].
 
     System: CartesianCircle. Layer: algorithms.
-    Dependencies: CartesianCircle.GluingSemantic,
-    CartesianCircle.GluingReflection, CartesianCircle.GluingReifyTy,
-    CartesianCircle.EvalStageExt, CartesianCircle.IfReadings,
-    CartesianCircle.Functionality, CartesianCircle.Injectivity,
-    CartesianCircle.NfOfInv, CartesianCircle.GluingComBool, Stdlib.
 
     License: MIT. *)
 

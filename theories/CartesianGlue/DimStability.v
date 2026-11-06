@@ -12,7 +12,6 @@
     [DimStability.v] with the rules of Glue.
 
     System: CartesianGlue. Layer: syntactic metatheory.
-    Dependencies: CartesianGlue.ComGlueLaws, Stdlib.
 
     License: MIT. *)
 

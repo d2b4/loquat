@@ -7,10 +7,6 @@
     la Coq, CPP 2024), as adapted in MLTT.GenericTyping.
 
     System: MLTT. Layer: syntactic metatheory.
-    Dependencies: MLTT.Syntax.All, MLTT.GenericTyping,
-    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances, MLTT.Examples,
-    MLTT.TypingProperties.DeclarativeProperties,
-    MLTT.TypingProperties.WeakDeclarativeInstance, Stdlib.
 
     License: MIT. *)
 

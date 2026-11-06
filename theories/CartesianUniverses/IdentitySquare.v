@@ -14,7 +14,6 @@
     type, where C3's lemmas compute their types.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.EquivTyping, Stdlib.
 
     License: MIT. *)
 
