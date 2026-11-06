@@ -42,14 +42,6 @@ Proof.
   exact (glu_move l (gels l) (fun k _ => gels_ext l k) _ _ _ _ _ D Gr _ _ Gr' Er Ed).
 Qed.
 
-(** A term's relation does not see the computation up to equality. *)
-Theorem glu_tm_ext l A rho delta P E Gamma T u c c' :
-  glu l A rho delta P E -> cereg rho -> creg c' -> comp_eq c c' ->
-  E Gamma T u c -> E Gamma T u c'.
-Proof.
-  intros D Gr; exact (proj1 (glu_laws l (gels l) (fun k _ => gels_ext l k) _ _ _ _ _ D Gr) _ _ _ _ _).
-Qed.
-
 (** Two derivations at the same closure give the same relations. *)
 Theorem glu_irrel l A rho delta P E P' E' :
   glu l A rho delta P E -> glu l A rho delta P' E' -> cereg rho ->
@@ -70,7 +62,7 @@ Proof.
   assert (D' := glu_ext _ _ _ _ _ _ _ _ (cereg_shift sigma _ Gr) (cereg_shift sigma _ Gr')
     (ceenv_shift _ _ _ Er) (dcomp_seq _ _ _ _ (seq_refl _) Ed) D).
   split; [exact D' |].
-  exact (glu_tm_ext _ _ _ _ _ _ _ _ _ _ _ D' (cereg_shift sigma _ Gr') (creg_shift _ _ Gc)
+  exact (glu_tm_eq _ (gels _) (fun k _ => gels_ext _ k) _ _ _ _ _ _ _ _ _ _ D' (cereg_shift sigma _ Gr') (creg_shift _ _ Gc)
     (comp_eq_shift _ _ _ Ec) He).
 Qed.
 
@@ -95,7 +87,7 @@ Proof.
   assert (D' := glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) (cereg_shift sigma _ (cereg_shift tau _ Gr))
     (ceenv_sym _ _ (ceenv_shift_comp sigma tau _ Gr)) (dcomp_assoc _ _ _) D).
   split; [exact D' |].
-  exact (glu_tm_ext _ _ _ _ _ _ _ _ _ _ _ D' (cereg_shift sigma _ (cereg_shift tau _ Gr))
+  exact (glu_tm_eq _ (gels _) (fun k _ => gels_ext _ k) _ _ _ _ _ _ _ _ _ _ D' (cereg_shift sigma _ (cereg_shift tau _ Gr))
     (creg_shift _ _ (creg_shift _ _ Gc)) (comp_eq_sym _ _ (comp_eq_shift_comp _ _ _ Gc)) He).
 Qed.
 

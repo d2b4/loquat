@@ -64,11 +64,6 @@ Section Family.
       intros (P0 & E0 & D0 & H).
       exact (proj2 (proj2 (proj2 (glu_laws l G Gext _ _ _ _ _ D Gr) _ _ _ _ Gr (ceenv_refl _) (seq_refl _) D0) _ _ _ _) H).
   Qed.
-
-  (** A term's relation along an equality of computations, at any [G]. *)
-  Lemma glu_tm_eq A rho delta P E Gamma T u c c' : glu_ l G A rho delta P E -> cereg rho ->
-    creg c' -> comp_eq c c' -> E Gamma T u c -> E Gamma T u c'.
-  Proof. intros D Gr; exact (proj1 (glu_laws l G Gext _ _ _ _ _ D Gr) _ _ _ _ _). Qed.
 End Family.
 
 (** * Examples *)

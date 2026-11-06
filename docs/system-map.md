@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **`GluingLevels.v`'s `glu_tm_ext` is `GluingTotal.v`'s `glu_tm_eq` at one `G`**
-  (review of section 7, 2026-11-05). Both read the first half of `glu_laws`, and
-  `glu_tm_ext` only fixes `G` to `gels l`. Fixing it gains one statement, before
-  (n4c) reads it. Fix, one batch: move `glu_tm_eq` to `GluingExt.v` beside
-  `glu_laws`, and have `GluingLevels.v`'s `gl_ext` read it in place of `glu_tm_ext`,
-  which no audit file lists; headline statements unchanged.
-
 - **`GluingExt.v` is over the line guideline and splits by subject** (review of
   section 7, 2026-11-05). It has 322 lines, against 250: helpers, then `glu_laws`,
   one induction whose cases at Π and Σ (70 lines), paths (37) and Glue types (54)

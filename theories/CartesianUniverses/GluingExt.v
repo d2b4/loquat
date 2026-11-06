@@ -319,4 +319,9 @@ Section Family.
           -- exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb).
           -- exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb).
   Qed.
+
+  (** A term's relation along an equality of computations, at any [G]. *)
+  Lemma glu_tm_eq A rho delta P E Gamma T u c c' : glu_ l G A rho delta P E -> cereg rho ->
+    creg c' -> comp_eq c c' -> E Gamma T u c -> E Gamma T u c'.
+  Proof. intros D Gr; exact (proj1 (glu_laws _ _ _ _ _ D Gr) _ _ _ _ _). Qed.
 End Family.
