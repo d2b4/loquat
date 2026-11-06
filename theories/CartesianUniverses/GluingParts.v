@@ -140,7 +140,7 @@ Section Identity.
     (cvar0 A (cenv_shift dvar rho) (dcomp dvar delta)).
   Hypothesis Hf : gfam A rho delta PA EA PB Gamma T1 T2.
 
-  Let Parts : exists NA NB, crbty A rho delta NA /\
+  Lemma gfam_parts_id : exists NA NB, crbty A rho delta NA /\
     crbty B (ccons (creflect A (cenv_ren S (cenv_shift dvar rho)) (dcomp dvar delta) (var 0))
                (cenv_ren S (cenv_shift dvar rho))) (dcomp dvar delta) NB /\
     nfty_of Gamma T1 NA /\ nfty_of (T1 :: Gamma) T2 NB.
@@ -156,7 +156,7 @@ Section Identity.
     exists NA NB, crbty (TPi A B) rho delta (TPi NA NB) /\ nfty_of Gamma T1 NA /\
       nfty_of (T1 :: Gamma) T2 NB /\ nbety Gamma (TPi T1 T2) (TPi NA NB).
   Proof.
-    intros Ht; destruct Parts as (NA & NB & RA & RB & Na & Nb); exists NA, NB.
+    intros Ht; destruct gfam_parts_id as (NA & NB & RA & RB & Na & Nb); exists NA, NB.
     pose proof (crbty_pi_of _ _ _ _ _ _ Gr RA RB) as R.
     exact (conj R (conj Na (conj Nb (proj2 (tyof_read _ _ _ _ _ _ Gr Ht R))))).
   Qed.
@@ -165,7 +165,7 @@ Section Identity.
     exists NA NB, crbty (TSigma A B) rho delta (TSigma NA NB) /\ nfty_of Gamma T1 NA /\
       nfty_of (T1 :: Gamma) T2 NB /\ nbety Gamma (TSigma T1 T2) (TSigma NA NB).
   Proof.
-    intros Ht; destruct Parts as (NA & NB & RA & RB & Na & Nb); exists NA, NB.
+    intros Ht; destruct gfam_parts_id as (NA & NB & RA & RB & Na & Nb); exists NA, NB.
     pose proof (crbty_sigma_of _ _ _ _ _ _ Gr RA RB) as R.
     exact (conj R (conj Na (conj Nb (proj2 (tyof_read _ _ _ _ _ _ Gr Ht R))))).
   Qed.

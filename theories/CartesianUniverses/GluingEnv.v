@@ -79,12 +79,18 @@ Qed.
 (** What a glued substitution's environment gives by the model's fundamental
     lemma: equal types are equal closures, and a variable's computation is
     related to itself. *)
+Lemma genv_cteq_lvl phi Gamma A B : ty_eq phi Gamma A B ->
+  exists l, forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> cteq l A rho delta B rho delta.
+Proof.
+  intros H; destruct (csem_ty_eq_of _ _ _ _ H) as (_ & l & Hl); exists l.
+  intros Delta tau rho delta (Hs & _ & _ & Gr & Hp & _).
+  pose proof (Hl _ _ _ _ _ Hs Gr Gr Hp) as C; rewrite !ty_subst_id in C; exact C.
+Qed.
+
 Lemma genv_cteq phi Gamma Delta tau rho delta A B : ty_eq phi Gamma A B -> genv phi Gamma Delta tau rho delta ->
   exists l, cteq l A rho delta B rho delta.
 Proof.
-  intros H (Hs & _ & _ & Gr & Hp & _).
-  destruct (csem_ty_eq_of _ _ _ _ H) as (_ & l & Hl).
-  pose proof (Hl _ _ _ _ _ Hs Gr Gr Hp) as C; rewrite !ty_subst_id in C; exists l; exact C.
+  intros H Hg; destruct (genv_cteq_lvl _ _ _ _ H) as (l & Hl); exists l; exact (Hl _ _ _ _ Hg).
 Qed.
 
 Lemma genv_tm_cper phi Gamma Delta tau rho delta t A : has_ty phi Gamma t A -> genv phi Gamma Delta tau rho delta ->
