@@ -14,14 +14,14 @@
     [ty_eq_bool_U] and [ty_eq_path_U], at all of C4's type formers.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamental,
+    Dependencies: CartesianUniverses.NbeFundamentalEnv,
     CartesianUniverses.NbeSemComplete, CartesianUniverses.Typing,
     CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export NbeFundamental.
+From Loquat.CartesianUniverses Require Export NbeFundamentalEnv.
 From Loquat.CartesianUniverses Require Import NbeSemComplete Typing ContextLaws SyntaxLaws.
 Import ListNotations.
 
@@ -54,13 +54,8 @@ Qed.
 Theorem ty_eq_former Gamma A B n m : ty_eq [] Gamma A B ->
   former_head A = Some n -> former_head B = Some m -> n = m.
 Proof.
-  intros H Ha Hb.
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (HG & l & Hl).
-  assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
-  assert (Gr : cereg (cenv_ctx Gamma (fun k => k))) by apply cereg_cenv_ctx.
-  destruct (Hl _ _ _ _ _ Hsat Gr Gr (csub_per_env _ (csem_ctx_csctx _ _ _ HG Hsat))) as (R & D).
-  rewrite !ty_subst_id in D; exact (teq_former _ _ _ _ _ _ _ _ D _ _ Ha Hb).
+  intros H Ha Hb; destruct (cteq_at_env _ _ _ H) as (l & R & D).
+  exact (teq_former _ _ _ _ _ _ _ _ D _ _ Ha Hb).
 Qed.
 
 Corollary ty_eq_U_level Gamma l j : ty_eq [] Gamma (TU l) (TU j) -> l = j.

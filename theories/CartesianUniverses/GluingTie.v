@@ -16,7 +16,7 @@
     closure's.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamental,
+    Dependencies: CartesianUniverses.NbeFundamentalEnv,
     CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeGlueCodes,
     CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemPath,
     CartesianUniverses.Renaming, Stdlib.
@@ -24,36 +24,11 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import NbeFundamental NbeSemComplete NbeGlueCodes NbeRenLaws NbeSemPath Renaming.
+From Loquat.CartesianUniverses Require Export NbeFundamentalEnv.
+From Loquat.CartesianUniverses Require Import NbeSemComplete NbeGlueCodes NbeRenLaws NbeSemPath Renaming.
 Import ListNotations.
 
-(** The environment of a context, each variable itself. *)
-Notation cenv_id Gamma := (cenv_ctx Gamma (fun k => k)).
-
 (** * The model at a context's environment *)
-
-Lemma csem_at_env Gamma t u A : tm_eq [] Gamma t u A ->
-  cper A (cenv_id Gamma) dvar (ceval t (cenv_id Gamma) dvar) (ceval u (cenv_id Gamma) dvar).
-Proof.
-  intros H.
-  pose proof (proj1 (proj2 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !tm_dsubst_id, ty_dsubst_id in Hs.
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
-  pose proof (csub_per_env _ (csem_ctx_csctx _ _ _ (proj1 (proj1 Hs)) (Instances.sat_nil dvar))) as E.
-  pose proof (proj2 Hs _ _ _ _ _ (Instances.sat_nil dvar) Gr Gr E) as P.
-  rewrite ty_subst_id, !tm_subst_id in P; exact P.
-Qed.
-
-Lemma cteq_at_env Gamma A B : ty_eq [] Gamma A B ->
-  exists l, cteq l A (cenv_id Gamma) dvar B (cenv_id Gamma) dvar.
-Proof.
-  intros H.
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (HG & l & Hl).
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
-  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) Gr Gr (csub_per_env _ (csem_ctx_csctx _ _ _ HG (Instances.sat_nil dvar)))) as D.
-  rewrite !ty_subst_id in D; exists l; exact D.
-Qed.
 
 (** The relation at a context's environment moves along an equality of types. *)
 Lemma cper_at_env_conv Gamma A B c c' : ty_eq [] Gamma A B ->
@@ -125,20 +100,6 @@ Proof.
 Qed.
 
 (** * The eliminations at a context's environment *)
-
-Lemma csem_of_wf Gamma A : wf_ty [] Gamma A -> csem_wf_ty [] Gamma A.
-Proof.
-  intros H.
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ (TE_refl _ _ _ H)) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; exact Hs.
-Qed.
-
-Lemma csem_of_has Gamma t A : has_ty [] Gamma t A -> csem_has_ty [] Gamma t A.
-Proof.
-  intros H.
-  pose proof (proj1 (proj2 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ _ (Typing.E_refl _ _ _ _ H)) dvar) as Hs.
-  rewrite dctx_id, !tm_dsubst_id, ty_dsubst_id in Hs; exact Hs.
-Qed.
 
 (** A family under the argument's reading is its instance at the argument. *)
 Lemma cper_env_family Gamma T1 T2 b c c' : wf_ty [] (T1 :: Gamma) T2 -> has_ty [] Gamma b T1 ->

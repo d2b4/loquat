@@ -84,8 +84,7 @@ Proof.
     by exact (cereg_cenv_ctx (A :: Gamma) xi 0).
   assert (Rc' : creg (creflect A' rho' dvar (var (xi 0))))
     by exact (cereg_cenv_ctx (A' :: Gamma') xi 0).
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (_ & l & Hl).
+  destruct (csem_of_ty_eq _ _ _ H) as (_ & l & Hl).
   assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
   assert (Ec : csub_per Gamma dvar var rho var rho')
     by exact (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) E).
@@ -112,8 +111,7 @@ Proof.
   set (rho := cenv_ctx Gamma (fun k => k)); set (rho' := cenv_ctx Gamma' (fun k => k)).
   assert (Gr : cereg rho) by apply cereg_cenv_ctx.
   assert (Gr' : cereg rho') by apply cereg_cenv_ctx.
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ (TE_refl _ _ _ HA)) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (_ & l & Hl).
+  destruct (csem_of_wf _ _ HA) as (_ & l & Hl).
   assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
   assert (Ec : csub_per Gamma dvar var rho var rho')
     by exact (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) (cenv_per_same _ _ HS _)).
@@ -160,8 +158,7 @@ Proof.
   assert (Gw : cereg (fun k => rD (w k))) by (intros k; apply GD).
   assert (Rc : creg (creflect A rho dvar (var (xi 0)))) by exact (cereg_cenv_ctx (A :: Gamma) xi 0).
   assert (Rc' : creg (creflect B0 (fun k => rD (w k)) dvar (var (xi 0)))) by (rewrite <- Ec; apply GD).
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ (TE_refl _ _ _ HA)) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (_ & l & Hl).
+  destruct (csem_of_wf _ _ HA) as (_ & l & Hl).
   assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
   assert (Ec0 : csub_per Gamma dvar var rho var (fun k => rD (xi (S k))))
     by exact (csub_per_cenv _ _ _ _ Gr Gx (fun k => k) E).
@@ -207,8 +204,7 @@ Proof.
   assert (Gr : cereg rho) by apply cereg_cenv_ctx.
   assert (GD : cereg rD) by apply cereg_cenv_ctx.
   assert (Gx : cereg (fun k => rD (xi k))) by (intros k; apply GD).
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ (TE_refl _ _ _ HA)) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; destruct Hs as (_ & l & Hl).
+  destruct (csem_of_wf _ _ HA) as (_ & l & Hl).
   assert (Hsat : Instances.sat dvar []) by apply Instances.sat_nil.
   assert (Ec : csub_per Gamma dvar var rho var (fun k => rD (xi k)))
     by exact (csub_per_cenv _ _ _ _ Gr Gx (fun k => k) (cenv_per_ren _ _ (wf_ty_wf_ctx _ _ _ HA) _ Hxi)).

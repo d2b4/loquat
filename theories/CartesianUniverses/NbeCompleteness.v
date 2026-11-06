@@ -13,14 +13,14 @@
     Theorem 6.8 (completeness), p. 29, published version.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeFundamental, CartesianUniverses.NbeSemComplete,
+    Dependencies: CartesianUniverses.NbeFundamentalEnv, CartesianUniverses.NbeSemComplete,
     CartesianUniverses.Typing,
     CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export NbeFundamental.
+From Loquat.CartesianUniverses Require Export NbeFundamentalEnv.
 From Loquat.CartesianUniverses Require Import NbeSemComplete Typing ContextLaws SyntaxLaws.
 Import ListNotations.
 
@@ -29,9 +29,7 @@ Import ListNotations.
 Theorem nbe_complete Gamma t u A : tm_eq [] Gamma t u A ->
   exists v, (exists n, norm n Gamma A t = Some v) /\ (exists n, norm n Gamma A u = Some v).
 Proof.
-  intros H; apply csem_complete.
-  pose proof (proj1 (proj2 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !tm_dsubst_id, ty_dsubst_id in Hs; exact Hs.
+  intros H; exact (csem_complete _ _ _ _ (csem_of_tm_eq _ _ _ _ H)).
 Qed.
 
 Corollary nbe_norm Gamma t A : has_ty [] Gamma t A -> exists v n, norm n Gamma A t = Some v.
@@ -45,9 +43,7 @@ Qed.
 Theorem nbe_complete_ty Gamma A B : ty_eq [] Gamma A B ->
   exists T, (exists n, normty n Gamma A = Some T) /\ (exists n, normty n Gamma B = Some T).
 Proof.
-  intros H; apply csem_complete_ty.
-  pose proof (proj1 (proj1 (proj2 (proj2 (proj2 cfundamental))) _ _ _ _ H) dvar) as Hs.
-  rewrite dctx_id, !ty_dsubst_id in Hs; exact Hs.
+  intros H; exact (csem_complete_ty _ _ _ (csem_of_ty_eq _ _ _ H)).
 Qed.
 
 Corollary nbe_norm_ty Gamma A : wf_ty [] Gamma A -> exists T n, normty n Gamma A = Some T.
