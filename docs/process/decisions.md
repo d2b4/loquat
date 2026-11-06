@@ -19,6 +19,24 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the glued substitutions and semantic judgments of C4's Norm
+  part (n4d3) ([c4-norm.md](../plans/c4-norm.md)). What a substitution holds:
+  (a) `csub_per` from the context's environment to the closure's at every
+  stage and renaming, as the plan said; (b) `gtie` of each variable's term.
+  Chosen (b): `gtie` already quantifies over stages and renamings and moves by
+  its laws, and `csub_per_of_tie` gives (a) from it. Levels, whose place C3's
+  shapes hold: (c) one level for both judgments, before the substitution; (d)
+  one level for a type, since `glu_pi` asks one level of its family, and for a
+  term a level at each substitution, since a variable's entry has its own.
+  Chosen (d), a derivation at another level being got from the model by
+  `gl_model` and `glu_of_teq`. A weakened type's closure is not its closure,
+  which C3's shapes ignore; `gl_model` crosses by the model's `cteq_ty_ren_l`.
+  Untested: (n4d4)'s rules read (b) and (d). Reversing costs `GluingEnv.v` and
+  `GluingSemantic.v`; it stops being cheap once (n4d4) builds on them. Decided
+  under the reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on a Glue type's equivalence under reification, C4's Norm part
   (n4d2c3) ([c4-norm.md](../plans/c4-norm.md)), found planning it. A normal
   Glue type keeps the equivalence's normal form at its faces. That came from

@@ -38,10 +38,6 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d3) glued substitutions and the semantic judgments, after C3's
-      `GluingEnv.v` and `GluingSemantic.v`, a glued substitution holding
-      `csub_per` from the context's environment to the closure's at every
-      stage and renaming; with variables, booleans and conversion;
     - (n4d4) Π and Σ; (n4d5) paths; (n4d6) Glue types, whose rule supplies
       the normal form of the equivalence that `gglue_parts` holds
       (`GluingEquivNf.v`), by reification with `gtie` of the syntactic function
@@ -59,10 +55,9 @@ fragment, which has no Kan composition and no Glue types.
   given a reading in each clause reading a type's parts (decision of
   2026-11-05 revising the relation's form), and `Gluing.v`'s clauses
   hold such a reading in `tyof` at every stage. What is left to show is
-  that gluing supplies it, by (n4d)'s route, of which `GluingTie.v` and
-  `GluingTieLaws.v` are in. Reflection and reification (`GluingReflect.v`)
-  read the clauses as stated and take `tyof` from them, so they do not
-  test this; (n4d3) is the first that must supply it.
+  that gluing supplies it, by (n4d)'s route. `GluingEnv.v`'s `genv_ty_rel`
+  relates an instance of a type to its closure, which gives `nbety`; (n4d4)
+  is the first that must supply `tyof` of a type former from it.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since
