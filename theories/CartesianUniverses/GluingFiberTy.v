@@ -44,6 +44,20 @@ Proof.
     (csim_capp _ _ _ _ (csim_ren_cons F a E D) (csim_refl _)) H).
 Qed.
 
+(** * A function type's relation at its domain *)
+
+Lemma gty_rel_fun_dom Gamma T B Tc Bc E D : cereg E ->
+  gty_rel Gamma (TPi T (ty_ren S B)) (TPi Tc (ty_ren S Bc)) E D -> gty_rel Gamma T Tc E D.
+Proof.
+  intros Gr Rf tau xi Delta Hxi HD; destruct (Rf tau xi Delta Hxi HD) as (k & C); exists k.
+  rewrite ty_fun_later in C.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
+  pose proof (cereg_ren xi _ (cereg_shift tau _ Gr)) as Gx.
+  pose proof (proj1 (cteq_fun_at _ _ _ _ _ _ _ _ _ GE Gx C (fun n => n) dvar)) as C1.
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ GE)) (cereg_ren _ _ (cereg_shift _ _ Gx)) GE Gx
+    (ceenv_ren_id_shift _ GE) (dcomp_id_l _) (ceenv_ren_id_shift _ Gx) (dcomp_id_l _) C1).
+Qed.
+
 (** * The fiber's family *)
 
 Lemma gfiber_path l Tc Bc F V E D Delta T1 B1 f1 v1 b x P Q : cereg E -> wf_ctx [] Delta ->
@@ -105,13 +119,7 @@ Proof.
   destruct (wf_sigma_inv _ _ _ _ WF) as (WT & WP).
   pose proof (wf_ty_wf_ctx _ _ _ WP) as Wc.
   refine (gsigma_of _ _ _ _ _ _ _ _ _ _ Gr WF Wc Rel _ _ _ D).
-  - intros tau xi Delta Hxi HD; destruct (Rf tau xi Delta Hxi HD) as (k & C); exists k.
-    rewrite ty_fun_later in C.
-    pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
-    pose proof (cereg_ren xi _ (cereg_shift tau _ Gr)) as Gx.
-    pose proof (proj1 (cteq_fun_at _ _ _ _ _ _ _ _ _ GE Gx C (fun n => n) dvar)) as C1.
-    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ GE)) (cereg_ren _ _ (cereg_shift _ _ Gx)) GE Gx
-      (ceenv_ren_id_shift _ GE) (dcomp_id_l _) (ceenv_ren_id_shift _ Gx) (dcomp_id_l _) C1).
+  - exact (gty_rel_fun_dom _ _ _ _ _ _ _ Gr Rf).
   - intros sigma xi Delta Hxi HD; exact (gty_at _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)) (gty_later _ _ _ _ _ _ _ _ _ Gr Hxi HD GT)).
   - intros sigma xi Delta Hxi HD b x Hx Gb Yb.
     set (T1 := ty_ren xi (ty_dsubst sigma T)) in *; set (B1 := ty_ren xi (ty_dsubst sigma B)).

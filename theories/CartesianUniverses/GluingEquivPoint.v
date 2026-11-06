@@ -15,7 +15,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingFiberTy GluingContrParts.
-From Loquat.CartesianUniverses Require Import GluingTeq GluingTieGlue Presupposition NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingTeq GluingTieGlue Presupposition.
 Import ListNotations.
 
 (** * What the section reads *)
@@ -103,16 +103,7 @@ Proof. exact (cteq_of_form _ _ _ _ Gr HB E1 E1' D1). Qed.
 Let Yfun : gfun_tie Tc Fc Bc E0 D0 Gamma (TPi T (ty_ren S B)) (fst f) :=
   gequiv_tie_fun _ _ _ _ _ _ _ _ _ Gr (has_ty_wf_ty _ _ _ _ Te) (gep_tie _ _ _ _ _ _ _ _ _ _ _ _ H).
 
-Let RelT : gty_rel Gamma T Tc E0 D0.
-Proof.
-  intros tau xi Delta Hxi HD; destruct (proj1 Yfun tau xi Delta Hxi HD) as (k & C); exists k.
-  rewrite ty_fun_later in C.
-  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
-  pose proof (cereg_ren xi _ (cereg_shift tau _ Gr)) as Gx.
-  pose proof (proj1 (cteq_fun_at _ _ _ _ _ _ _ _ _ GE Gx C (fun n => n) dvar)) as C1.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ GE)) (cereg_ren _ _ (cereg_shift _ _ Gx)) GE Gx
-    (ceenv_ren_id_shift _ GE) (dcomp_id_l _) (ceenv_ren_id_shift _ Gx) (dcomp_id_l _) C1).
-Qed.
+Let RelT : gty_rel Gamma T Tc E0 D0 := gty_rel_fun_dom _ _ _ _ _ _ _ Gr (proj1 Yfun).
 
 (** * The function type *)
 

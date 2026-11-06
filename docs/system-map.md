@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingEquivPoint.v`'s `Let RelT` restates the first bullet of `gfiber_of` in `GluingFiberTy.v`: the
-  domain's `gty_rel` read off the function type's through `ty_fun_later`, `cteq_fun_at` at the identity
-  renaming and `dvar`, then `cteq_eenv`, the same six lines. Copies of both files with a lemma
-  `gty_rel_fun_dom`, both read from it, compile with the same imports. Fixing it gains one statement of
-  a function type's relation at its domain. Builds on it: `GluingEquivContr.v`, and (n4e5c4c) to
-  (n4e5c5), not yet written. Fix, one batch: state the lemma in `GluingFiberTy.v`, read `gfiber_of` and
-  `RelT` from it, and rebuild.
 - `GluingContrExtend.v`'s `Gcs` and `Ycs` and the `Gv` and `Yv` of `gep_stage` in `GluingEquivPoint.v`
   are the one move of a glued term and of a tie to a later dimension stage at an evaluation:
   `gl_dsubst` or `gtie_dsubst`, then `gl_ext` or `gtie_ext` along `comp_eq_shift_eval`. A copy of
