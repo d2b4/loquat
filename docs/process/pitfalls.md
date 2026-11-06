@@ -202,6 +202,11 @@ also goes into its standards.
 - C3's `csub_per_shift` is not in C4: `csem_shift` also asks the context valid and the hypotheses satisfied, which `proj1 (proj1 H)` reads off any `csem_tm_eq` premise; `com_tube_rel` and `com_adj_rel` take the context's validity. C4's `csub_per_kripke` asks `csctx` at the later stage, so a call at `dcomp dvar ...` needs `csctx_seq` with `dcomp_id_l`. (2026-11-05)
 - C4's `cper_path_line` gives a path's lines only at later stages; `cper_path_at` gives them at the stage itself. (2026-11-01)
 - C3's terms pass between `cper TS1 _ dvar` and `cper TS1 _ (dscons _ dvar)` by conversion, since its relation at the circle ignores its stage; C4's goes through `cper_s1_iff` both ways. (2026-11-05)
+- `exact` of a rule at `unglue`: "cannot unify ... cunglue a rho delta ... and
+  ceval (unglue a f g) rho delta". The evaluation is one fuel behind the
+  computation the model names, so they agree only up to `ccof`: move along
+  `ccof_eval_unglue` with `cper_l_ccof` or `cper_r_ccof` and `gl_model`
+  (2026-11-06).
 
 ## C3's completeness model at the circle
 

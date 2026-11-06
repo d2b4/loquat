@@ -38,12 +38,20 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d6d) `glue` and `unglue`; (n4d7) `if` and the circle; (n4d8) the
-      universes and the codes.
+    - (n4d6p) `T_unglue` takes the Glue type's formation as a premise,
+      which `Presupposition.v` shows admissible, by the decision of
+      2026-11-06 on `unglue` in [decisions.md](../process/decisions.md);
+      `LibCubical`'s `ComGlueTyping.v`, `FiberTyping.v` and `WeakGlueTyping.v`
+      take it so, supplying the premise, and C2's and C3's instances pass a
+      wrapper that drops it; `OpenGlue.v` and `OpenGlueRules.v`, which C4 does
+      not instantiate, stay.
+    - (n4d7) `if` and the circle; (n4d8) the universes and the codes.
   - (n4e) composition, after C3's `GluingCom*.v`;
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
-    `Soundness.v`, and normal trees, after C2's `NormalTrees.v`.
+    `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its
+    motive at `wf_ty` holds, at a Glue type, its parts' judgments too, which
+    `gsem_T_glue` and `gsem_T_unglue` read.
 
 ## Open
 

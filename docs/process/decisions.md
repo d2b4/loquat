@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the entry below that chose option (d), on `unglue`.
+  That entry has an eliminator read the parts its argument's clause names,
+  which serves `app`, `fst`, `snd` and `papp`, whose terms name no part of
+  their type. `unglue a f g` names its cofibration and equivalence, and
+  no inversion of type equality relates them to the clause's: its
+  instance is not the `unglue a' f' g` that the clause glues. Options: (a)
+  `gsem_T_unglue` and `gsem_T_glue` take the judgments of `B`, `T` and `f`
+  and state the clause at the instance's own parts (`gglue_at_parts`),
+  with `T_unglue` taking the Glue type's formation as `T_glue` does and as
+  C2-Plain's does (decision of 2026-11-01), and the fundamental lemma's
+  motive at `wf_ty` holding a Glue type's parts' judgments, `W_glue` being
+  the only rule at a Glue type; (b) a clause asking `unglue` at every
+  naming of the type as a Glue type, which reflection cannot supply for a
+  neutral, whose reification needs `f'` glued; (c) a hereditary motive on
+  `has_ty`, rejected in the entry below for the same reason as there.
+  Chosen: (a). `GluingGlueRules.v` proves both rules so; the rule's change
+  is part (n4d6p) of `docs/plans/c4-norm.md`. The rules' judgments stay the
+  same relation, so no headline changes in content. Untested: the motive,
+  until (n4f). Reversing costs the premise's uses and restating the two
+  rules; it stops being cheap once (n4f) reads the premise. Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the entry below on where C4's gluing gets the
   family of an eliminator. Building that entry's option (a) showed its
   cost: `Presupposition.v` imports the Kan typing files, which apply
