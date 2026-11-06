@@ -32,9 +32,9 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4c) closure under equal types and reflection, after C4-SNe's
+  - (n4c) reflection and reification, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
-    C3's `GluingConv.v` and `GluingReflection.v`;
+    C3's `GluingReflection.v`;
   - (n4d) the semantic rules of the type formers and the codes, after
     C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
     `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;
