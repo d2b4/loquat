@@ -767,13 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-- `GluingKanPiLine.v`, 358 lines, and `GluingKanPiFam.v`, 334, are over the guideline and each
-  splits by subject: the first into the coercion and the filler at the line's generic point, and
-  the filler at each point with the family at it (from "The filler at a point of the line"); the
-  second into the family at an argument, up to `pf_model`, and the tube, base and Kan condition of
-  the composition in it. Fixing it gains files of one subject before (n4e4c2b) reads them. Builds
-  on it: `GluingKanPiFam.v` on the first, and the case of (n4e4c2b), not yet written, on both.
-  Fix, one batch: move the declarations unchanged, repeating the sections' variables and
-  notations, with a header and a ledger row for each new file.

@@ -1,10 +1,9 @@
 (** A Π line in C4's gluing family: the parts of its generic instance
     ([gpi_line_parts]), glued at every point of the line under every renaming, and
     for an argument glued at the line's target, the premises of its coercion
-    ([pl_coe_prem]), the coercion ([pl_coe_gl], [pl_coe_tie]), the filler at each
-    point ([pl_fill_gl_at], [pl_fill_tie_at]) and the family at the filler
-    ([pl_fam]), the line of the composition under [com_pi]'s [λ]. Part (n4e4c1) of
-    C4's Norm (docs/plans/c4-norm.md).
+    ([pl_coe_prem]), the coercion ([pl_coe_gl], [pl_coe_tie]) and its filler at the
+    generic point ([pl_fill_gl], [pl_fill_tie]). The filler at each point is in
+    GluingKanPiPoint.v. Part (n4e4c1) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtPi.v (CartesianCircle), whose
     [glued_pi_fam_at] and the coercion and filler in [glued_com_at_pi] these are.
@@ -19,7 +18,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanStage.
-From Loquat.CartesianUniverses Require Import NbeSemComplete NbeElPrem NbeKanGlueEl NbeKanInst Presupposition NbeKanExt
+From Loquat.CartesianUniverses Require Import NbeSemComplete NbeElPrem NbeKanGlueEl Presupposition NbeKanExt
   NbeNeApp.
 Import ListNotations.
 
@@ -241,114 +240,5 @@ Proof.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 
-(** * The filler at a point of the line *)
-
-Local Notation Es s := (cenv_shift s Ee).
-Local Notation Dp s x := (dscons x (dcomp s D0)).
-Local Notation Cl s x := (cenv_ren xi (cenv_shift (dscons x s) Eg)).
-
-Lemma pl_GC s x : cereg (Cl s x).
-Proof. apply cereg_ren, cereg_shift, cereg_shift, G. Qed.
-
-Lemma pl_Kf s y0 : ckan_at l FL FL (Es s) (Es s) (Dp s y0).
-Proof.
-  assert (Gs : cereg (cenv_shift (dscons y0 s) E0)) by (apply cereg_shift, pl_GE0).
-  pose proof (proj1 (gen_point D0 Ee s y0 pl_Ge)) as Eg0.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs (pl_GE _) (pl_GE _) Eg0 Eg0 (dcomp_dup_r_seq _ _) (KF (dscons y0 s))).
-Qed.
-
-Lemma pl_fill_self s x : cper AS (Es s) (Dp s x) (ceval Fv (Es s) (Dp s x)) (ceval Fv (Es s) (Dp s x)).
-Proof. exact (proj1 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) r' r' xi dvar e e eq_refl He pl_Kf s x)). Qed.
-
-(** The filler's value, at the point, is its value at the generic point shifted. *)
-Lemma pl_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval Fv E0 (dup D0))) (ceval Fv (Es s) (Dp s x)).
-Proof.
-  refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ pl_GE0) (comp_eq_eval _ _ _ _ _ _ (dcomp_dup_r_seq _ _))).
-  exact (proj1 (gen_point D0 Ee s x pl_Ge)).
-Qed.
-
-(** The closure that the domain's clause names at the point, as [ty_ren S A1]'s. *)
-Lemma pl_line_cl s x : cteq l AS (Es s) (Dp s x) A1 (Cl s x) (dcomp (dscons x s) Dg).
-Proof.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (pl_GE s) (pl_GX s) (pl_GE s) (pl_GC s x) (ceenv_refl _) (seq_refl _)
-    (ceenv_sym _ _ (pl_env s x)) (seq_sym _ _ (pl_seq s x))
-    (cteq_sym _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x))).
-Qed.
-
-(** The filler's line at the point, as the domain's closure. *)
-Lemma pl_fl_cl s x : cteq l FL (cenv_shift (dscons x s) E0) (dcomp (dscons x s) (dscons (dvar 0) (dup D0)))
-  A1 (Cl s x) (dcomp (dscons x s) Dg).
-Proof.
-  assert (Gs : cereg (cenv_shift (dscons x s) E0)) by (apply cereg_shift, pl_GE0).
-  pose proof (fill_cteq l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0) pl_Ge (pl_coe_prem pl_KA) (dscons x s) x) as C.
-  assert (GL : cereg (cenv_shift (dcomp (dscons x s) dshift) Ee)) by (apply cereg_shift, pl_Ge).
-  refine (cteq_trans _ _ _ _ _ _ _ _ _ _ Gs (pl_GE s) (pl_GC s x) _ (pl_line_cl s x)).
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs GL Gs (pl_GE s) (ceenv_refl _) _ (ceenv_shift_seq _ _ _ pl_Ge _) _
-    (cteq_sym _ _ _ _ _ _ _ GL Gs C)).
-  - intros [| i]; reflexivity.
-  - intros i; reflexivity.
-  - intros [| i]; reflexivity.
-Qed.
-
-(** The filler, at the point, glued in the domain's clause. *)
-Theorem pl_fill_gl_at s x : gl l A1 (Cl s x) (dcomp (dscons x s) Dg) (dctx s Delta')
-  (ty_ren xi (ty_dsubst (dscons x s) L1)) (tm_dsubst (dscons x s) Fl) (ceval Fv (Es s) (Dp s x)).
-Proof.
-  pose proof (gl_dsubst l (dscons x s) _ _ _ _ _ _ _ pl_GE0 (creg_eval _ _ _ pl_GE0) pl_fill_gl) as Gm.
-  rewrite dctx_dscons_dshift, (ty_dsubst_ren L1) in Gm.
-  assert (Gs : cereg (cenv_shift (dscons x s) E0)) by (apply cereg_shift, pl_GE0).
-  assert (Pc : cper A1 (Cl s x) (dcomp (dscons x s) Dg) (comp_shift (dscons x s) (ceval Fv E0 (dup D0)))
-      (ceval Fv (Es s) (Dp s x))).
-  { pose proof (proj1 (cper_ty_ren _ _ _ _ _ _ (pl_GE s)) (pl_fill_self s x)) as P.
-    apply (cper_eenv _ _ _ _ _ _ _ (pl_GX s) (pl_GC s x) (ceenv_sym _ _ (pl_env s x)) (seq_sym _ _ (pl_seq s x))) in P.
-    exact (cper_l_eq _ _ _ _ _ _ (pl_GC s x) (creg_shift _ _ (creg_eval _ _ _ pl_GE0)) (comp_eq_sym _ _ (pl_fill_eq s x)) P). }
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gs (pl_GC s x) (pl_fl_cl s x) Pc Gm) as Hg.
-  rewrite Nat.max_id in Hg; exact Hg.
-Qed.
-
-Theorem pl_fill_tie_at s x : gtie (dctx s Delta') (ty_ren xi (ty_dsubst (dscons x s) L1)) (tm_dsubst (dscons x s) Fl)
-  (ceval Fv (Es s) (Dp s x)).
-Proof.
-  pose proof (gtie_dsubst (dscons x s) _ _ _ _ (creg_eval _ _ _ pl_GE0) pl_fill_tie) as Ht.
-  rewrite dctx_dscons_dshift, ty_dsubst_ren in Ht.
-  exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (pl_GE s)) (pl_fill_eq s x) Ht).
-Qed.
-
-Lemma pl_fill_per s x : cper A1 (Cl s x) (dcomp (dscons x s) Dg) (ceval Fv (Es s) (Dp s x)) (ceval Fv (Es s) (Dp s x)).
-Proof.
-  pose proof (proj1 (cper_ty_ren _ _ _ _ _ _ (pl_GE s)) (pl_fill_self s x)) as P.
-  exact (cper_eenv _ _ _ _ _ _ _ (pl_GX s) (pl_GC s x) (ceenv_sym _ _ (pl_env s x)) (seq_sym _ _ (pl_seq s x)) P).
-Qed.
-
-(** The family at the filler, as the line of the composition under [com_pi]'s [λ]. *)
-Theorem pl_fam s x : gty_one l BF (Es s) (Dp s x) (dctx s Delta')
-  (ty_dsubst (dscons x s) (ty_subst1 Fl (ty_ren (up_ren xi) L2))).
-Proof.
-  pose proof (pl_fill_per s x) as Px.
-  pose proof (proj2 (proj2 Hf _ xi _ (pl_ren s x) (pl_wf s)) _ _ Px
-    (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) DA (pl_fill_gl_at s x)) (pl_fill_tie_at s x)) as Hp.
-  rewrite ty_dsubst_subst1, ty_dsubst_ren.
-  (* The family's closure, against the instance's. *)
-  assert (Ge1 : cereg (ccons (ceval Fv (Es s) (Dp s x)) (Cl s x))) by (apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Px)) | exact (pl_GC s x)]).
-  assert (Ge2 : cereg (ccons (ceval Fv (Es s) (Dp s x)) (cenv_shift s Ex))) by (apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Px)) | exact (pl_GX s)]).
-  pose proof (cteq_pi_inst _ _ _ _ _ G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar e Fv s x pl_Re (pl_fill_self s x)) as C; cbv zeta in C.
-  assert (C2 : cteq l B1 (ccons (ceval Fv (Es s) (Dp s x)) (Cl s x)) (dcomp (dscons x s) Dg) BF (Es s) (Dp s x)).
-  { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Ge2 (pl_GE s) Ge1 (pl_GE s) _ (seq_sym _ _ (pl_seq s x)) (ceenv_refl _) (seq_refl _)
-      (cteq_sym _ _ _ _ _ _ _ (pl_GE s) Ge2 C)).
-    apply ceenv_ccons; [apply comp_eq_refl | exact (ceenv_sym _ _ (pl_env s x))]. }
-  refine (gty_one_model _ _ _ _ _ _ _ _ _ Ge1 (pl_GE s) C2 (ex_intro _ _ (ex_intro _ _ (conj (DB xi _ _ Px) Hp)))).
-Qed.
-
 End Body.
 End Line.
-
-(** * Examples *)
-
-(** A line of functions on booleans has parts at its generic instance. *)
-Example gpi_line_parts_bool l rho delta Delta A' r r' a t b T B : cereg rho ->
-  gcom_prem l (TPi TBool TBool) rho delta Delta A' r r' a t b T B ->
-  exists L1 L2, ty_eq [] (dshift_ctx Delta) A' (TPi L1 L2).
-Proof.
-  intros G H; destruct (gpi_line_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (L1 & L2 & _ & _ & _ & _ & _ & _ & Q & _).
-  exists L1, L2; exact Q.
-Qed.
