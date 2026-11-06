@@ -9,13 +9,14 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingLevels,
     CartesianUniverses.NbeShiftLaws, CartesianInterval.Decision,
-    CartesianInterval.Entailment, CartesianInterval.Semantics,
+    CartesianInterval.Entailment, CartesianInterval.FacesCanon,
+    CartesianInterval.Semantics,
     CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Entailment Semantics StageDecisions.
+From Loquat.CartesianInterval Require Import Decision Entailment FacesCanon Semantics StageDecisions.
 From Loquat.CartesianUniverses Require Export GluingLevels.
 From Loquat.CartesianUniverses Require Import NbeShiftLaws.
 Import ListNotations.
@@ -26,6 +27,17 @@ Lemma entails1_csubst tau x y : entails [x] y -> entails [csubst tau x] (csubst 
 Proof.
   intros E; apply entails_complete; intros s Hs; apply sat_csubst.
   apply (entails_sound _ _ E); intros c [<- | []]; apply sat_csubst, Hs; left; reflexivity.
+Qed.
+
+(** A cofibration entailing and entailed by the closure's holds at each
+    stage where the closure's does. *)
+Lemma entails_at_stage a a' delta s : entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
+  decide [] (csubst (dcomp s delta) a) = true -> entails [] (csubst s a').
+Proof.
+  intros H1 H2 Hs.
+  pose proof (entails1_csubst s _ _ H1) as E1; pose proof (entails1_csubst s _ _ H2) as E2.
+  rewrite csubst_comp in E1, E2.
+  apply decide_sound; rewrite (decide_agree _ _ E1 E2); exact Hs.
 Qed.
 
 Lemma decide_later a delta s : decide [] (csubst delta a) = true -> decide [] (csubst (dcomp s delta) a) = true.

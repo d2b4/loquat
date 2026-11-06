@@ -98,6 +98,24 @@ Proof.
   exact (Hr _ _ _ _ _ Hs (gglue_parts_equiv _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ _ Hp Hs) Hc).
 Qed.
 
+(** A term glued at a Glue type is glued at its [T], at a stage where the
+    cofibration holds, whichever parts name the type. *)
+Lemma gl_glue_part l a T f B rho delta Gamma X a' T' f' B' u c s : cereg rho -> creg c ->
+  entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
+  ty_eq [] Gamma X (TGlue a' T' f' B') -> decide [] (csubst (dcomp s delta) a) = true ->
+  gl l (TGlue a T f B) rho delta Gamma X u c ->
+  gl l T (cenv_shift s rho) (dcomp s delta) (dctx s Gamma) (ty_dsubst s T') (tm_dsubst s u) (comp_shift s c).
+Proof.
+  intros Gr Rc H1 H2 EX Hs Hu.
+  pose proof (gl_dsubst _ s _ _ _ _ _ _ _ Gr Rc Hu) as Hus.
+  pose proof (ty_eq_dsubst s _ _ _ EX) as EXs; cbn [ty_dsubst] in EXs.
+  pose proof (T_conv _ _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hus) EXs) as uG.
+  pose proof (entails_at_stage _ _ _ _ H1 H2 Hs) as Ea.
+  pose proof (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Hs Hus) as Hga.
+  pose proof (TE_trans _ _ _ _ _ EXs (TE_glue_face _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ uG) Ea)) as EqT.
+  exact (gl_conv _ _ _ _ _ _ _ _ _ _ (cereg_shift s _ Gr) Hga EqT (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hga))).
+Qed.
+
 (** * [unglue] *)
 
 (** [unglue] of a term glued at a Glue type, at the parts one stage's clause
@@ -129,15 +147,10 @@ Proof.
   - (* Where the cofibration holds, through the equivalence's function. *)
     apply (gl_at _ _ _ _ _ _ _ _ _ Gr (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc)); cbn [tm_dsubst].
     pose proof Pa as (H1 & H2 & _ & _).
-    assert (Ea : entails [] (csubst sigma a')).
-    { pose proof (entails1_csubst sigma _ _ H1) as E1; pose proof (entails1_csubst sigma _ _ H2) as E2.
-      rewrite csubst_comp in E1, E2.
-      apply decide_sound; rewrite (decide_agree _ _ E1 E2); exact Hs. }
+    pose proof (entails_at_stage _ _ _ _ H1 H2 Hs) as Ea.
     pose proof (has_ty_wf_ty _ _ _ _ uG) as Wg.
     pose proof (has_ty_wf_ctx _ _ _ _ uG) as Wd.
-    pose proof (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Hs Hus) as Hga.
-    pose proof (TE_trans _ _ _ _ _ EXs (TE_glue_face _ _ _ _ _ _ Wg Ea)) as EqT.
-    pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gs Hga EqT (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hga))) as Hgt.
+    pose proof (gl_glue_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc H1 H2 EX Hs Hu) as Hgt.
     pose proof (gglue_parts_equiv _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ sigma Pa Hs) as Hff.
     rewrite ty_dsubst_equiv in Hff.
     pose proof (gty_dsubst _ sigma _ _ _ _ _ Gr (gglue_parts_gty _ _ _ _ _ _ _ _ _ _ HB _ _ _ _ _ Pa)) as Hb'.

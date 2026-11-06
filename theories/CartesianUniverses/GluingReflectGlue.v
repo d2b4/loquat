@@ -78,27 +78,6 @@ Qed.
 
 (** * At a stage where the cofibration holds *)
 
-(** A term glued at a Glue type is glued at its [T], at a stage where the
-    cofibration holds, whichever parts name the type. *)
-Lemma gl_glue_part l a T f B rho delta Gamma X a' T' f' B' u c s : cereg rho -> creg c ->
-  entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
-  ty_eq [] Gamma X (TGlue a' T' f' B') -> decide [] (csubst (dcomp s delta) a) = true ->
-  gl l (TGlue a T f B) rho delta Gamma X u c ->
-  gl l T (cenv_shift s rho) (dcomp s delta) (dctx s Gamma) (ty_dsubst s T') (tm_dsubst s u) (comp_shift s c).
-Proof.
-  intros Gr Rc H1 H2 EX Hs Hu.
-  pose proof (gl_dsubst _ s _ _ _ _ _ _ _ Gr Rc Hu) as Hus.
-  pose proof (ty_eq_dsubst s _ _ _ EX) as EXs; cbn [ty_dsubst] in EXs.
-  pose proof (T_conv _ _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hus) EXs) as uG.
-  assert (Ea : entails [] (csubst s a')).
-  { pose proof (entails1_csubst s _ _ H1) as E1; pose proof (entails1_csubst s _ _ H2) as E2.
-    rewrite csubst_comp in E1, E2.
-    apply decide_sound; rewrite (decide_agree _ _ E1 E2); exact Hs. }
-  pose proof (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Hs Hus) as Hga.
-  pose proof (TE_trans _ _ _ _ _ EXs (TE_glue_face _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ uG) Ea)) as EqT.
-  exact (gl_conv _ _ _ _ _ _ _ _ _ _ (cereg_shift s _ Gr) Hga EqT (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hga))).
-Qed.
-
 (** * The case at a Glue type *)
 
 Lemma grr_glue l a T f B rho delta PB EB PT ET PF EF : cereg rho -> decide [] (csubst delta a) = false ->
