@@ -49,8 +49,7 @@ fragment, which has no Kan composition and no Glue types.
       - (n4e5c) the fiber, after C3's `GluingIcomFiberAt.v`:
         - (n4e5c5) the extension of the fiber where the cofibration holds at the target, after
           C3's `rglued_icom_fiber_at`;
-      - (n4e5d) `icom_glue`'s tube at the target and `wglue`, after C3's `GluingIcomTubeAt.v`
-        and `GluingWglueAt.v`;
+      - (n4e5d) `wglue`, after C3's `GluingWglueAt.v`;
       - (n4e5e) `icom_glue` glued to its value, after C3's `GluingIcomAt.v`;
       - (n4e5f) `com_glue`'s tube and the case, after C3's `GluingComGlueAt.v`;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
