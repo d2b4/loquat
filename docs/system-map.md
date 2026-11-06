@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingIcomTubeAt.v`'s and `GluingIcomFiberPoint.v`'s `ty_at` and `tm_at` are one law, that a term at
-  `dscons (dsubst s r0) s` is its instance at `r0` at the stage `s`, and `Ha1` in `GluingIcomFiberAt.v` proves
-  the same of a cofibration inline. A scratch file stating the three as lemmas over `GluingIcomTubeAt.v`
-  compiles; the readers were not recompiled against them. Fixing it gains one statement; (n4e5e) and (n4e5f), not yet
-  written, work at the same stages. Fix, one batch: state `ty_dsubst_at`, `tm_dsubst_at` and `csubst_at`
-  in `GluingIcomTubeAt.v`, or lower, and read the three files from them.
 - `gl_contr_extend` in `GluingContrExtend.v` and `gl_wglue_hcom` in `GluingWglueHcom.v` end alike: apply the
   Kan predicate and its tie to the premises, drop the constant line by `ty_dsubst1_shift`, and move the
   value by `cteq_const_line` and `gl_one_model`, eight lines each. A scratch lemma `gl_const_end` compiles

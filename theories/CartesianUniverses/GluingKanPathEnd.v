@@ -207,7 +207,7 @@ Proof.
   pose proof (gtie_dsubst (dscons x (Sq s)) _ _ _ _ (creg_eval _ _ _ GE) (gt_end_tie0 bb)) as P.
   rewrite (gx_ctx Delta s x) in P.
   assert (Ety : ty_dsubst (dscons x (Sq s)) (ty_dsubst1 (dend bb) L) = Ts s x).
-  { rewrite gx_ty, Hb; unfold ty_dsubst1; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; [destruct bb; reflexivity | reflexivity]. }
+  { rewrite gx_ty, Hb; apply ty_dsubst_at; destruct bb; reflexivity. }
   rewrite Ety in P.
   refine (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (GX s)) (gt_eval s x _) (gtie_ins1 _ _ _ _ _ _ _ _ (GS _) _)).
   refine (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (GS _)) _ P).

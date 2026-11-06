@@ -80,21 +80,11 @@ Proof.
   rewrite csubst_comp; exact (sat_entails_nil _ _ Hs).
 Qed.
 
-Let ty_at s x r0 X : x = dsubst s r0 -> ty_dsubst s (ty_dsubst1 r0 X) = ty_dsubst (dscons x s) X.
-Proof.
-  intros ->; unfold ty_dsubst1; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity.
-Qed.
-
-Let tm_at s x r0 u : x = dsubst s r0 -> tm_dsubst s (tm_dsubst1 r0 u) = tm_dsubst (dscons x s) u.
-Proof.
-  intros ->; unfold tm_dsubst1; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros [| i]; reflexivity.
-Qed.
-
 (** The line's instance at the target, related to the closure. *)
 Lemma gty_rel_target s :
   gty_rel (dctx s Delta) (ty_dsubst s (ty_dsubst1 r2 A')) Ac (Es s) (Dt s).
 Proof.
-  rewrite (ty_at s _ r2 A' eq_refl).
+  rewrite (ty_dsubst_at s _ r2 A' eq_refl).
   pose proof (gty_rel_dsubst (dscons (dsubst s r2) s) _ _ _ _ _ (cereg_shift dshift _ G) (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as H1.
   rewrite dctx_dscons_dshift in H1.
   refine (gty_rel_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (GS s) (gu_env rho G s _) _ H1).
@@ -122,14 +112,14 @@ Proof.
   pose proof (dsubst_dcomp s delta r') as Ex.
   pose proof (ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Hh) as Hs0.
   pose proof Hh as ((_ & _ & _ & M4 & _ & M6 & _) & _).
-  rewrite (ty_at s _ r2 A' Ex) in Tg, Rl |- *.
+  rewrite (ty_dsubst_at s _ r2 A' Ex) in Tg, Rl |- *.
   pose proof (TE_refl _ _ _ (has_ty_wf_ty _ _ _ _ Tg)) as Qz.
   destruct Hs as [Ha | Hr].
   - (* the tube *)
     assert (Ea0 : entails [] (csubst (Ds s) a)) by exact (sat_entails_nil _ _ Ha).
     assert (Ea : entails [] (csubst s (csubst delta a))) by (rewrite csubst_comp; exact Ea0).
     assert (Et : tm_eq [] (dctx s Delta) (tm_dsubst s gi) (tm_dsubst (dscons (dsubst (Ds s) r') s) t) (ty_dsubst (dscons (dsubst (Ds s) r') s) A')).
-    { rewrite <- (tm_at s _ r2 t Ex); exact (E_split_l _ _ _ _ _ _ _ Tg Ea). }
+    { rewrite <- (tm_dsubst_at s _ r2 t Ex); exact (E_split_l _ _ _ _ _ _ _ Tg Ea). }
     apply (finish s _ _ (ctube T rho delta s (dsubst (Ds s) r'))); [| | exact Rl |].
     + exact (gl_one_conv _ _ _ _ _ _ _ _ _ _ (GS s) (gp_tube _ _ _ _ _ _ _ _ _ _ _ _ _ H s _ Ha) Qz (E_sym _ _ _ _ _ Et)).
     + exact (gtie_conv _ _ _ _ _ _ Qz (E_sym _ _ _ _ _ Et) (gp_tube_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H s _ Ha)).
@@ -144,14 +134,14 @@ Proof.
       by exact (E_split_r _ _ _ _ _ _ _ Tg Eb).
     apply (finish s _ _ (ceval B (Es s) (Ds s))); [| | exact Rl |].
     + destruct (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H s) as (P & E & D & He).
-      rewrite (ty_at s _ r1 A' Ex1) in He.
+      rewrite (ty_dsubst_at s _ r1 A' Ex1) in He.
       pose proof (ex_intro _ P (ex_intro _ E (conj D He)) :
         gl_one l Ac (Es s) (dcomp s (dscons r1 delta)) (dctx s Delta) (ty_dsubst (dscons (dsubst (Ds s) r') s) A') (tm_dsubst s b)
           (comp_shift s (ceval B rho delta))) as Gb.
       refine (gl_one_conv _ _ _ _ _ _ _ _ _ _ (GS s) (gl_one_ext _ _ _ _ _ _ _ _ _ _ _ (GS s) (GS s) (fun _ => comp_eq_refl _) _ (creg_eval _ _ _ (GS s)) (comp_eq_shift_eval _ _ _ _ G) Gb) Qz (E_sym _ _ _ _ _ Et)).
       intros [| i]; [exact (eq_sym Ex1) | reflexivity].
     + pose proof (gtie_eval_stage _ _ _ _ _ _ s G (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as Y.
-      rewrite (ty_at s _ r1 A' Ex1) in Y.
+      rewrite (ty_dsubst_at s _ r1 A' Ex1) in Y.
       exact (gtie_conv _ _ _ _ _ _ Qz (E_sym _ _ _ _ _ Et) Y).
     + refine (cper_sym _ _ _ _ _ (GS s) (proj1 (cper_ty1 _ _ _ _ _ _ (GS s)) (ict_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (GS s) Hs0 Hr))).
 Qed.

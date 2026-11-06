@@ -4,7 +4,7 @@
     relates a composition ([gcom_gl]) and a filler ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
     argument and family. The tie of a composition to its evaluation, as a
     predicate at the closure ([gkan_tie]), which gives a coercion's and a filler's
-    ([gcoe_tie], [gfill_tie]). Parts (n4e4b) and (n4e4c1) of C4's Norm
+    ([gcoe_tie], [gfill_tie]). An instance at the stage extended by its value ([ty_dsubst_at], [tm_dsubst_at], [csubst_at]). Parts (n4e4b) and (n4e4c1) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, after NbeKanIcomPrem.v's [ckan_prem_shift], which moves
@@ -21,6 +21,17 @@ From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
 From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX.
 Import ListNotations.
+
+(** * An instance read at the stage that extends a stage by its value *)
+
+Lemma ty_dsubst_at s x r X : x = dsubst s r -> ty_dsubst s (ty_dsubst1 r X) = ty_dsubst (dscons x s) X.
+Proof. intros ->; unfold ty_dsubst1; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. Qed.
+
+Lemma tm_dsubst_at s x r u : x = dsubst s r -> tm_dsubst s (tm_dsubst1 r u) = tm_dsubst (dscons x s) u.
+Proof. intros ->; unfold tm_dsubst1; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros [| i]; reflexivity. Qed.
+
+Lemma csubst_at s x r a : x = dsubst s r -> csubst s (csubst1 r a) = csubst (dscons x s) a.
+Proof. intros ->; unfold csubst1; rewrite csubst_comp; apply csubst_ext; intros [| i]; reflexivity. Qed.
 
 (** * One stage along equal closures *)
 

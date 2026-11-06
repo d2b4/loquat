@@ -108,12 +108,6 @@ Let Ed : seq (dcomp s0 Dg) Z := gu_seq delta s _.
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 Let Eq0 : x = dsubst s r2 := dsubst_dcomp s delta r'.
 
-Let ty_at X : ty_dsubst s0 X = ty_dsubst s (ty_dsubst1 r2 X).
-Proof. rewrite Eq0; unfold ty_dsubst1; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. Qed.
-
-Let tm_at u : tm_dsubst s0 u = tm_dsubst s (tm_dsubst1 r2 u).
-Proof. rewrite Eq0; unfold tm_dsubst1; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros [| i]; reflexivity. Qed.
-
 Let ctx_at : dctx s0 Gg = dctx s Delta := dctx_dscons_dshift _ _ _.
 
 Let CT : cteq l T0 E Z T0 E Z.
@@ -146,14 +140,14 @@ Let Eeq X Y : equiv (ty_dsubst1 r' X) (ty_dsubst1 r' Y) = ty_dsubst1 r' (equiv X
 Proof. unfold ty_dsubst1; rewrite ty_dsubst_equiv; reflexivity. Qed.
 
 Let Ei : ty_dsubst s0 (equiv T' B') = equiv (ty_dsubst s (ty_dsubst1 r2 T')) (ty_dsubst s (ty_dsubst1 r2 B')).
-Proof. rewrite ty_dsubst_equiv, !ty_at; reflexivity. Qed.
+Proof. rewrite ty_dsubst_equiv, <- !(ty_dsubst_at s _ r2 _ Eq0); reflexivity. Qed.
 
 Let parts_on : gequiv_tie T0 f0 B0 E Z (dctx s Delta)
   (equiv (ty_dsubst s (ty_dsubst1 r2 T')) (ty_dsubst s (ty_dsubst1 r2 B'))) (tm_dsubst s (tm_dsubst1 r2 f')).
 Proof.
   pose proof Pa as (_ & _ & _ & P4).
   destruct (P4 _ HonG) as (_ & _ & Yt & _).
-  rewrite Ei, ctx_at, tm_at in Yt.
+  rewrite Ei, ctx_at, <- (tm_dsubst_at s _ r2 _ Eq0) in Yt.
   exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ GZ GE Er Ed Yt).
 Qed.
 
@@ -190,13 +184,13 @@ Proof.
   - rewrite Eeq; exact (cteq_ty1 _ _ _ _ _ _ _ GE GE CE).
   - rewrite Eeq; exact (proj2 (cper_ty1 _ _ _ _ _ _ GE) (cper_l_tm1 _ _ _ _ _ _ _ _ GE GE (creg_eval _ _ _ GE) PF1)).
   - apply (gty_point_ty1 _ _ _ _ _ _ _ GE CT).
-    rewrite <- ty_at, <- ctx_at.
+    rewrite (ty_dsubst_at s _ r2 _ Eq0), <- ctx_at.
     exact (gty_ext _ _ _ _ _ _ _ _ GZ GE Er Ed GTz).
   - apply (gty_point_ty1 _ _ _ _ _ _ _ GE CB).
-    rewrite <- ty_at, <- ctx_at.
+    rewrite (ty_dsubst_at s _ r2 _ Eq0), <- ctx_at.
     exact (gty_ext _ _ _ _ _ _ _ _ GZ GE Er Ed (gty_dsubst _ s0 _ _ _ _ _ GEg (gglue_parts_gty l c0 T0 f0 B0 Eg Dg PB EB PT EF DB _ _ _ _ _ Pa))).
   - rewrite Eeq; apply (gl_point_ty1 _ _ _ _ _ _ _ _ _ _ GE CE PF1).
-    rewrite <- Ei, <- ctx_at, <- tm_at.
+    rewrite <- Ei, <- ctx_at, (tm_dsubst_at s _ r2 _ Eq0).
     exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ GZ GE Er Ed (creg_eval _ _ _ GE) (comp_eq_eval _ _ _ _ _ Er Ed)
       (gglue_parts_equiv l c0 T0 f0 B0 Eg Dg PB PT PF EF GEg DF _ _ _ _ _ s0 Pa HonG)).
   - split.

@@ -163,8 +163,8 @@ Proof.
   split.
   - pose proof (gl_dsubst l (Sq dvar) _ _ _ _ _ _ _ G RB (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as Gu.
     rewrite (gx_ctx0 Delta dvar) in Gu.
-    assert (Ety : ty_dsubst (Sq dvar) (ty_dsubst1 (dsubst delta r) A') = ty_dsubst (dscons Q (Sq dvar)) A').
-    { unfold ty_dsubst1; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; [exact EQ | reflexivity]. }
+    assert (Ety : ty_dsubst (Sq dvar) (ty_dsubst1 (dsubst delta r) A') = ty_dsubst (dscons Q (Sq dvar)) A')
+      by exact (ty_dsubst_at _ _ _ _ (eq_sym EQ)).
     rewrite Ety in Gu.
     assert (Gu1 : gl l (TPath A1 a0 a1) (Es (Sq dvar)) (Dp (Sq dvar) Q) (Gs dvar) (ty_dsubst (dscons Q (Sq dvar)) A')
         (tm_dsubst (Sq dvar) b) (comp_shift (Sq dvar) (ceval B rho delta))).

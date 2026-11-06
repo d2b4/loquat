@@ -108,8 +108,7 @@ Proof.
   assert (Hg : decide [] (csubst (dcomp (dscons (dsubst (Ds s) r') s) Dg) c0) = true)
     by exact (eq_trans (gu_on _ _ _ _) (eq_trans (eq_sym (decide_csubst1 _ _ _)) Hon)).
   pose proof (entails_at_stage _ _ _ _ P1 P2 Hg) as E.
-  replace (csubst s ai) with (csubst (dscons (dsubst (Ds s) r') s) a'); [exact E |].
-  unfold csubst1; rewrite csubst_comp; apply csubst_ext; intros [| i]; [exact (dsubst_dcomp s delta r') | reflexivity].
+  rewrite (csubst_at s _ _ a' (dsubst_dcomp s delta r')); exact E.
 Qed.
 
 (** The tube, typed at the Glue type at the target where its cofibration holds. *)
