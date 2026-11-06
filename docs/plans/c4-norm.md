@@ -46,7 +46,9 @@ fragment, which has no Kan composition and no Glue types.
       Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`; off it, the line's parts are
       `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
       `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
-      - (n4e5d) `wglue`, after C3's `GluingWglueAt.v`;
+      - (n4e5d2) `wglue` at the Glue closure, after C3's `GluingWglueAt.v`, `glued_wglue_eval`: from
+        `GluingWglueHcom.v`'s `gl_wglue_hcom`, the fiber's first component where the cofibration holds,
+        and off it `gglue_tm` at the parts of the clause, as `gsem_T_glue` builds it;
       - (n4e5e) `icom_glue` glued to its value, after C3's `GluingIcomAt.v`; it reads
         `GluingIcomFiberAt.v`'s `gl_icom_fiber_at`, whose hypotheses at the fiber's constant line
         (`ckan_at`, `gfiber_parts_kan` and `gkan_tie` at `ty_dshift`) are still to be supplied;

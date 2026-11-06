@@ -125,6 +125,21 @@ Proof.
     (Hpu s _ Ha Hc)).
 Qed.
 
+(** Where [α] holds, the tube is related to the fiber's path. *)
+Lemma wglue_tube_path_l x : Semantics.sat D a ->
+  cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
+    (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D)).
+Proof.
+  intros Ha.
+  assert (PP : cper (ty_dshift B) E (dscons x D) (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D))
+                 (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D))).
+  { apply cper_shift_dvar; [exact G | apply creg_eval, G | apply creg_eval, G |].
+    exact (wt_pp_refl dvar x (sat_later dvar _ _ Ha)). }
+  unfold wglue_tube; apply cper_split; [exact G | exact G | exact PP | |].
+  - intros s Hs; exact (wt_pp_refl s x (proj1 (entails_shift_stage s x D a) Hs)).
+  - intros s Hs; exfalso; exact (Hs (proj2 (entails_shift_stage s x D a) (sat_later s _ _ Ha))).
+Qed.
+
 (** Where [β] holds, each tube is related to the [unglue]. *)
 Lemma wglue_tube_ung_l x : Semantics.sat D c ->
   cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
@@ -176,11 +191,8 @@ Proof.
     assert (PP : cper (ty_dshift B) E (dscons x D) P P).
     { apply cper_shift_dvar; [exact G | apply creg_eval, G | apply creg_eval, G |].
       exact (wt_pp_refl dvar x (sat_later dvar _ _ Ha)). }
-    apply (Two P); unfold wglue_tube;
-      (apply cper_split; [first [exact G | exact G'] | first [exact G | exact G'] |
-        exact PP | |]).
-    + intros s Hs; exact (wt_pp_refl s x (proj1 (entails_shift_stage s x D a) Hs)).
-    + intros s Hs; exfalso; exact (Hs (proj2 (entails_shift_stage s x D a) (sat_later s _ _ Ha))).
+    apply (Two P); [exact (wglue_tube_path_l x Ha) | unfold wglue_tube;
+      apply cper_split; [exact G | exact G' | exact PP | |]].
     + intros s Hs; exact (wt_qp s x (proj2 (Ea s) (proj1 (entails_shift_stage s x D a') Hs))).
     + intros s Hs; exfalso.
       exact (Hs (proj2 (entails_shift_stage s x D a') (proj1 (Ea s) (sat_later s _ _ Ha)))).
