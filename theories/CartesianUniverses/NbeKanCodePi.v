@@ -94,7 +94,7 @@ Proof.
     + refine (seq_trans _ _ _ (dcomp_id_l _) (seq_trans _ _ _ Q (dcomp_seq _ _ _ _ Qs (seq_refl _)))).
     + refine (slots_cof_seq _ _ _ _ _ _ _ _ _ _ (slots_cof_kripke _ _ _ _ _ _ xi dvar (cereg_shift _ _ G1) GR1 S)).
       * intros k; refine (comp_eq_trans _ _ _ _ (ceenv_ren_shift xi s s0 _ G1 k)).
-        exact (ceenv_ren _ _ _ (ceenv_shift_id _ (cereg_shift _ _ G1)) k).
+        exact (ceenv_ren _ _ _ (ceenv_shift_dvar _ (cereg_shift _ _ G1)) k).
       * exact (seq_trans _ _ _ (dcomp_id_l _) Qs).
   - destruct (IH (dcomp s s0) x) as (R1 & D2 & K2 & Q & S).
     destruct (kreach_reg _ _ _ _ _ _ GE GE K) as (G1 & _).
@@ -114,7 +114,7 @@ Proof.
   assert (Qd : seq (dscons x (dcomp dvar D1)) (dscons x D1)) by (apply dscons_seq, dcomp_id_l).
   exists R1, D2; split; [exact K2 | split].
   - exact (seq_trans _ _ _ Q (dcomp_seq _ _ _ _ Qd (seq_refl _))).
-  - exact (slots_cof_seq _ _ _ _ _ _ _ _ (ceenv_shift_id _ G1) Qd S).
+  - exact (slots_cof_seq _ _ _ _ _ _ _ _ (ceenv_shift_dvar _ G1) Qd S).
 Qed.
 
 (** A slot computing cofinally with a part related at [TU l] is
@@ -171,7 +171,7 @@ Proof.
   assert (Hs2 : clsame X R D A2 r2 d2).
   { refine (clsame_trans _ _ _ X (cenv_shift dvar R) (dcomp dvar D) _ _ _ _
       (clsame_trans _ _ _ X (ccode_env (ceval t R D) dvar) (dcomp dvar D) _ _ _ _ Hs)).
-    - apply clsame_eq; [exact G | apply cereg_shift, G | exact (ceenv_sym _ _ (ceenv_shift_id _ G)) |].
+    - apply clsame_eq; [exact G | apply cereg_shift, G | exact (ceenv_sym _ _ (ceenv_shift_dvar _ G)) |].
       exact (seq_sym _ _ (dcomp_id_l D)).
     - apply clsame_cof; [apply cereg_shift, G | apply cereg_code, creg_eval, G | | apply seq_refl].
       exact (cenv_cof_sym _ _ (cenv_cof_ccon _ _ _ _ _ G H)). }

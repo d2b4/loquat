@@ -138,11 +138,6 @@ Proof.
   eapply rle_trans; [exact L | exact (creg_rle c m' _ _ Rc (seq_sym _ _ (dcomp_id_l sigma)))].
 Qed.
 
-Lemma comp_eq_shift_id sigma c : creg c -> comp_eq (comp_shift dvar (comp_shift sigma c)) (comp_shift sigma c).
-Proof.
-  intros R; exact (comp_eq_trans _ _ _ (comp_eq_shift_comp _ _ _ R) (comp_eq_shift_seq _ _ _ R (dcomp_id_l sigma))).
-Qed.
-
 Section Univ.
 
 Variables (l : nat) (U : nat -> crel).
@@ -192,8 +187,8 @@ Proof.
     - destruct (teq_univ_urel _ _ _ _ _ _ _ _ D HR') as ((_ & _ & Hu) & Hb & _).
       split; [exact (ucase_seq _ _ _ _ _ _ _ _ Rc Rc' (dcomp_id_l sigma) (dcomp_id_l sigma) (Hu xi dvar)) |].
       destruct (Hb xi dvar) as (t & Ht & Ht'); exists t; split.
-      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc) (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rc)) Ht).
-      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc') (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rc')) Ht'). }
+      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc) (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ (creg_shift _ _ Rc))) Ht).
+      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rc') (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ (creg_shift _ _ Rc'))) Ht'). }
   (* The shifts of [c] and [c'] at a stage where they read codes are
      related, so their codes are natural. *)
   assert (N : forall d, creg d -> (forall sigma, (exists e, cneu l U (TU j) (cenv_shift sigma rho)
@@ -237,7 +232,7 @@ Proof.
       exact (ucase_cof _ _ _ _ _ _ _ _ Rc Rx Rd Q (Hu xi dvar)).
     - destruct (Hb xi dvar) as (t & Ht & Ht'); exists t; split.
       + exact (urb_cof _ _ _ _ _ _ _ Rc Rx (proj2 Q) Ht).
-      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift_id _ _ Rd)) Ht'). }
+      + exact (urb_eq _ _ _ _ (cmono_at _ _ _ Rd) (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ (creg_shift _ _ Rd))) Ht'). }
   split; [split; [exact Rc | split; [exact Rd |]] | split; [| split; [| split; [exact Nd |]]]];
     [intros xi sigma; apply (P xi sigma) .. | |].
   2:{ (* [c] reads at each stage a neutral code, or agrees with a

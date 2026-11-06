@@ -272,13 +272,13 @@ Proof.
   assert (Cb' : cper A Ex (dcomp sigma (dscons (dsubst delta r) delta))
     (ceval C (ccons e Ex) D0) (ceval C' (ccons e' Ex') D0)).
   { refine (cper_ext _ _ _ _ _ _ _ Gx _ _ (creg_eval _ _ _ Ge) (creg_eval _ _ _ Ge')
-      (cper_eenv _ _ _ _ _ _ _ Gd Gx (ceenv_shift_id _ Gx) Q Cb)).
-    - apply comp_eq_eval; [apply ceenv_shift_id, Ge | apply dcomp_id_l].
-    - apply comp_eq_eval; [apply ceenv_shift_id, Ge' | apply dcomp_id_l]. }
+      (cper_eenv _ _ _ _ _ _ _ Gd Gx (ceenv_shift_dvar _ Gx) Q Cb)).
+    - apply comp_eq_eval; [apply ceenv_shift_dvar, Ge | apply dcomp_id_l].
+    - apply comp_eq_eval; [apply ceenv_shift_dvar, Ge' | apply dcomp_id_l]. }
   pose proof (cper_pi_ap _ _ _ _ _ _ xi sigma _ _ G Hb Cb') as P.
   apply (cper_eenv _ _ _ _ (dscons q (dcomp dvar D0)) _ _ (cereg_ccons _ _ (creg_eval _ _ _ Ge) Gx) Gl) in P;
-    [| apply ceenv_ccons; [| apply ceenv_sym, ceenv_shift_id, Gx];
-       apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_id, Ge | apply seq_sym, dcomp_id_l]
+    [| apply ceenv_ccons; [| apply ceenv_sym, ceenv_shift_dvar, Gx];
+       apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_dvar, Ge | apply seq_sym, dcomp_id_l]
      | exact (seq_sym _ _ Q)].
   refine (cper_ext _ _ _ _ _ _ _ Gl _ _ _ _ P).
   - apply comp_eq_app; [apply comp_eq_eval_kripke, G | apply comp_eq_refl].
@@ -442,7 +442,7 @@ Proof.
   assert (Q : seq (dscons y (dcomp dvar D0)) (dcomp sigma (dscons (dsubst delta r') delta)))
     by (intros [| n]; [apply dsubst_dcomp | exact (dcomp_id_l D0 n)]).
   assert (He1 : cper A (cenv_shift dvar Ex) (dscons y (dcomp dvar D0)) e e').
-  { exact (cper_eenv _ _ _ _ _ _ _ Gx Gd (ceenv_sym _ _ (ceenv_shift_id _ Gx)) (seq_sym _ _ Q) He). }
+  { exact (cper_eenv _ _ _ _ _ _ _ Gx Gd (ceenv_sym _ _ (ceenv_shift_dvar _ Gx)) (seq_sym _ _ Q) He). }
   assert (Ey : dsubst (dcomp dvar D0) r' = y) by (unfold y; rewrite dsubst_dcomp, dsubst_id; reflexivity).
   pose proof (proj2 (FK dvar y) Ey) as F2; cbv zeta in F2.
   apply (proj1 (cper_ty_ren _ _ _ _ _ _ G1)) in F2.
@@ -454,7 +454,7 @@ Proof.
     (cteq_pi_line_fam l A B A' B' rho rho' delta G G' HL xi sigma dvar y) He1 F2) as S.
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GF (cereg_ccons _ _ Re Gd) S)) in P.
   exact (cper_eenv _ _ _ _ _ _ _ (cereg_ccons _ _ Re Gd) Ge
-    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_shift_id _ Gx)) Q P).
+    (ceenv_ccons _ _ _ _ (comp_eq_refl _) (ceenv_shift_dvar _ Gx)) Q P).
 Qed.
 
 (** The bodies of the two sides' [com_pi] at related arguments are

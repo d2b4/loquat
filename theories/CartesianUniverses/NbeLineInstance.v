@@ -37,12 +37,12 @@ Lemma cteq_line_dvar l A A' rho rho' delta x : cereg rho -> cereg rho' ->
   cteq l A rho (dscons x delta) A' rho' (dscons x delta).
 Proof.
   intros G G'; exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') G G'
-    (ceenv_shift_id _ G) (seq_dvar_cons _ _) (ceenv_shift_id _ G') (seq_dvar_cons _ _)).
+    (ceenv_shift_dvar _ G) (seq_dvar_cons _ _) (ceenv_shift_dvar _ G') (seq_dvar_cons _ _)).
 Qed.
 
 Lemma comp_eq_line_dvar t rho delta x : cereg rho ->
   comp_eq (ceval t (cenv_shift dvar rho) (dscons x (dcomp dvar delta))) (ceval t rho (dscons x delta)).
-Proof. intros G; apply comp_eq_eval; [apply ceenv_shift_id, G | apply seq_dvar_cons]. Qed.
+Proof. intros G; apply comp_eq_eval; [apply ceenv_shift_dvar, G | apply seq_dvar_cons]. Qed.
 
 Lemma cper_line_dvar X t t' rho rho' delta x : cereg rho -> cereg rho' ->
   cper X (cenv_shift dvar rho) (dscons x (dcomp dvar delta))
@@ -51,7 +51,7 @@ Lemma cper_line_dvar X t t' rho rho' delta x : cereg rho -> cereg rho' ->
   cper X rho (dscons x delta) (ceval t rho (dscons x delta)) (ceval t' rho' (dscons x delta)).
 Proof.
   intros G G' P.
-  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_id _ G) (seq_dvar_cons _ _)) in P.
+  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) (seq_dvar_cons _ _)) in P.
   exact (cper_ext _ _ _ _ _ _ _ G (comp_eq_line_dvar _ _ _ _ G) (comp_eq_line_dvar _ _ _ _ G')
     (creg_eval _ _ _ G) (creg_eval _ _ _ G') P).
 Qed.

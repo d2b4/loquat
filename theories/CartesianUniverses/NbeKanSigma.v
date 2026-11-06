@@ -280,7 +280,7 @@ Proof.
   assert (G1 : cereg (cenv_shift dvar rho)) by cregs.
   assert (G1' : cereg (cenv_shift dvar rho')) by cregs.
   pose proof (cteq_refl _ _ _ _ _ _ _ G1 G1' (HL dvar y)) as S.
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G G (ceenv_shift_id _ G) _ (ceenv_shift_id _ G) _ S);
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G G (ceenv_shift_dvar _ G) _ (ceenv_shift_dvar _ G) _ S);
     apply dscons_seq, dcomp_id_l.
 Qed.
 
@@ -300,7 +300,7 @@ Proof.
   assert (G1 : cereg (cenv_shift dvar rho)) by cregs.
   pose proof (proj1 (cper_at_id _ _ _ _ _ _ G) sigma_fill_target_id) as P.
   refine (cper_l_eq _ _ _ _ _ _ G1 (creg_eval _ _ _ G1) _ P).
-  apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_id, G | apply seq_sym, dscons_seq, dcomp_id_l].
+  apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_dvar, G | apply seq_sym, dscons_seq, dcomp_id_l].
 Qed.
 
 (** A relation in the line of the second components at the target is
@@ -429,10 +429,10 @@ Proof.
     { pose proof (Ht dvar y (sat_mono _ dvar _ Ha)) as T; unfold ctube in T.
       assert (G1 : cereg (cenv_shift dvar rho)) by cregs.
       assert (Q : seq (dscons y (dcomp dvar delta)) D') by apply dscons_seq, dcomp_id_l.
-      apply (cper_eenv _ _ _ _ _ _ _ G1 G (ceenv_shift_id _ G) Q) in T.
+      apply (cper_eenv _ _ _ _ _ _ _ G1 G (ceenv_shift_dvar _ G) Q) in T.
       refine (cper_ext _ _ _ _ _ _ _ G _ _ (creg_eval _ _ _ G) Rd T).
-      - apply comp_eq_eval; [apply ceenv_shift_id, G | exact Q].
-      - apply comp_eq_eval; [apply ceenv_shift_id, G' | exact Q]. }
+      - apply comp_eq_eval; [apply ceenv_shift_dvar, G | exact Q].
+      - apply comp_eq_eval; [apply ceenv_shift_dvar, G' | exact Q]. }
     destruct (sigma_clauses_r _ _ T) as (Nd & Sd).
     apply (cper_sigma_intro l); [exact G | exact sigma_self | exact sigma_creg | exact Rd
       | apply sigma_ne_pair | exact Nd | exact sigma_snd_l | exact Sd | |].
@@ -507,7 +507,7 @@ Proof.
     assert (GE : cereg E) by apply cereg_ren, GS.
     apply cteq_subst1_inst; [exact GE |].
     assert (S0 : cteq l (TSigma A B) rho (dscons x delta) (TSigma A B) rho (dscons x delta)).
-    { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS _) (GS _) G G (ceenv_shift_id _ G) _ (ceenv_shift_id _ G) _
+    { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS _) (GS _) G G (ceenv_shift_dvar _ G) _ (ceenv_shift_dvar _ G) _
         (HS dvar x)); apply dscons_seq, dcomp_id_l. }
     exact (proj2 (cteq_sigma_fam _ _ _ _ _ xi sigma _ _ G S0) Hu).
 Qed.

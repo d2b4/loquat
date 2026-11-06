@@ -42,9 +42,9 @@ Proof.
   intros G G' (_ & _ & _ & HA & _).
   refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') G G' _ _ _ _
     (HA dvar x)).
-  - exact (ceenv_shift_id _ G).
+  - exact (ceenv_shift_dvar _ G).
   - apply dscons_seq, dcomp_id_l.
-  - exact (ceenv_shift_id _ G').
+  - exact (ceenv_shift_dvar _ G').
   - apply dscons_seq, dcomp_id_l.
 Qed.
 
@@ -119,10 +119,10 @@ Proof.
   intros G G' (_ & _ & _ & _ & _ & Ht & _) Ha.
   assert (S0 : seq (dscons (dsubst delta r') (dcomp dvar delta)) (dscons (dsubst delta r') delta))
     by (apply dscons_seq, dcomp_id_l).
-  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_id _ G) S0 _ _
+  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) S0 _ _
     (creg_eval _ _ _ G) (creg_eval _ _ _ G') (Ht dvar (dsubst delta r') _)).
-  - apply comp_eq_eval; [exact (ceenv_shift_id _ G) | exact S0].
-  - apply comp_eq_eval; [exact (ceenv_shift_id _ G') | exact S0].
+  - apply comp_eq_eval; [exact (ceenv_shift_dvar _ G) | exact S0].
+  - apply comp_eq_eval; [exact (ceenv_shift_dvar _ G') | exact S0].
   - apply (Semantics.sat_ext _ _ _ (seq_sym _ _ (dcomp_id_l delta))), Ha.
 Qed.
 

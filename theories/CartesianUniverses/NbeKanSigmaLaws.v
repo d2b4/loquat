@@ -147,8 +147,8 @@ Proof.
   intros G0; assert (Q : seq (dscons x delta0) (dscons x (dcomp dvar delta0)))
     by (apply seq_sym, dscons_seq, dcomp_id_l).
   assert (G1 : cereg (cenv_shift dvar rho0)) by cregs.
-  split; [apply (cper_eenv _ _ _ _ _ _ _ G0 G1 (ceenv_sym _ _ (ceenv_shift_id _ G0)) Q)
-         | apply (cper_eenv _ _ _ _ _ _ _ G1 G0 (ceenv_shift_id _ G0) (seq_sym _ _ Q))].
+  split; [apply (cper_eenv _ _ _ _ _ _ _ G0 G1 (ceenv_sym _ _ (ceenv_shift_dvar _ G0)) Q)
+         | apply (cper_eenv _ _ _ _ _ _ _ G1 G0 (ceenv_shift_dvar _ G0) (seq_sym _ _ Q))].
 Qed.
 
 Lemma cper_at_id_cons X rho0 e x delta0 c c' : cereg rho0 -> creg e ->
@@ -158,7 +158,7 @@ Proof.
   intros G0 Re; assert (Q : seq (dscons x delta0) (dscons x (dcomp dvar delta0)))
     by (apply seq_sym, dscons_seq, dcomp_id_l).
   assert (E : ceenv (ccons e rho0) (ccons e (cenv_shift dvar rho0)))
-    by (apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_sym, ceenv_shift_id, G0]).
+    by (apply ceenv_ccons; [apply comp_eq_refl | apply ceenv_sym, ceenv_shift_dvar, G0]).
   assert (G1 : cereg (ccons e rho0)) by (apply cereg_ccons; [exact Re | exact G0]).
   assert (G2 : cereg (ccons e (cenv_shift dvar rho0))) by (apply cereg_ccons; [exact Re | cregs]).
   split; [apply (cper_eenv _ _ _ _ _ _ _ G1 G2 E Q)

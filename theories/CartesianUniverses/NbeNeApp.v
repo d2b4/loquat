@@ -54,12 +54,6 @@ Qed.
 
 (** * Shifting an application and its argument *)
 
-Lemma comp_eq_shift_dvar c : creg c -> comp_eq (comp_shift dvar c) c.
-Proof. intros (_ & H) m s; apply rrel_req, H, dcomp_id_r. Qed.
-
-Lemma ceenv_shift_dvar rho : cereg rho -> ceenv (cenv_shift dvar rho) rho.
-Proof. intros G k; apply comp_eq_shift_dvar, G. Qed.
-
 Lemma ceenv_ren_shift xi tau sigma rho : cereg rho ->
   ceenv (cenv_ren xi (cenv_shift (dcomp tau sigma) rho))
     (cenv_shift tau (cenv_ren xi (cenv_shift sigma rho))).

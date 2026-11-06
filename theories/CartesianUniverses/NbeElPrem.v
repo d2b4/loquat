@@ -151,9 +151,9 @@ Proof.
   destruct P as (_ & _ & _ & _ & PB & _).
   assert (G0 : cereg (cenv_shift dvar E0)) by (apply cereg_shift, G).
   pose proof (proj2 (el_abs_cper_iff dvar _ _ _) (cper_eenv _ _ _ _ _ _ _ G G0
-    (ceenv_sym _ _ (ceenv_shift_id _ G)) (seq_sym _ _ (seq_dvar_cons _ d)) PB)) as H.
+    (ceenv_sym _ _ (ceenv_shift_dvar _ G)) (seq_sym _ _ (seq_dvar_cons _ d)) PB)) as H.
   rewrite dsubst_id.
-  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ el_GEcl) el_GEcl (ceenv_shift_id _ el_GEcl) (seq_dvar_cons _ _)) in H.
+  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ el_GEcl) el_GEcl (ceenv_shift_dvar _ el_GEcl) (seq_dvar_cons _ _)) in H.
   apply (cper_r_sim _ _ _ _ _ _ el_GEcl (creg_eval _ _ _ G') (csim_dsubst _ _)).
   exact (cper_l_ccof _ _ _ _ _ _ el_GEcl (creg_eval _ _ _ el_GEcl) (ccof_sym _ _ (ccof_var 0 Ecl dvar el_GEcl)) H).
 Qed.

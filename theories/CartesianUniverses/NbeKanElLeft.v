@@ -107,16 +107,16 @@ Proof.
   assert (M : forall u v u' v', comp_eq u u' -> comp_eq v v' -> creg u' -> creg v' ->
     cper (TEl c) (cenv_shift dvar rho) (dscons (dsubst delta r') (dcomp dvar delta)) u v ->
     cper (TEl c) rho (dscons (dsubst delta r') delta) u' v')
-    by (intros u v u' v' Eu Ev Ru Rv; exact (cper_move _ _ _ _ _ _ _ _ _ Gd G (ceenv_shift_id _ G)
+    by (intros u v u' v' Eu Ev Ru Rv; exact (cper_move _ _ _ _ _ _ _ _ _ Gd G (ceenv_shift_dvar _ G)
           (dscons_seq _ _ _ Q) Eu Ev Ru Rv)).
   assert (ER : comp_eq (ceval R (cenv_shift dvar rho') (dcomp dvar delta)) (ceval R rho' delta))
-    by exact (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ G') Q).
+    by exact (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') Q).
   assert (RR : creg (ceval R rho' delta)) by (apply creg_eval, G').
   unfold ckan_rr; split; [| split].
   - exact (M _ _ _ _ ER ER RR RR K1).
-  - intros Ha; refine (M _ _ _ _ ER (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ G') (dscons_seq _ _ _ Q)) RR
+  - intros Ha; refine (M _ _ _ _ ER (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') (dscons_seq _ _ _ Q)) RR
       (creg_eval _ _ _ G') (K2 (proj1 (Semantics.sat_ext _ _ _ (seq_sym _ _ Q)) Ha))).
-  - intros Hr; refine (M _ _ _ _ ER (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ G') Q) RR
+  - intros Hr; refine (M _ _ _ _ ER (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') Q) RR
       (creg_eval _ _ _ G') (K3 _)); rewrite !(dsubst_seq _ _ _ Q); exact Hr.
 Qed.
 

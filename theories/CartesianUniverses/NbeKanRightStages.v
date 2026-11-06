@@ -151,7 +151,7 @@ Proof.
   assert (Gs : cereg (cenv_shift sigma rho)) by (apply cereg_shift, G).
   assert (Gs' : cereg (cenv_shift sigma rho')) by (apply cereg_shift, G').
   assert (GS : cereg (cenv_shift dvar (cenv_shift sigma rho))) by (apply cereg_shift, Gs).
-  assert (ES : ceenv (cenv_shift dvar (cenv_shift sigma rho)) (cenv_shift sigma rho)) by exact (ceenv_shift_id _ Gs).
+  assert (ES : ceenv (cenv_shift dvar (cenv_shift sigma rho)) (cenv_shift sigma rho)) by exact (ceenv_shift_dvar _ Gs).
   pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as PS; fold d in PS.
   assert (Q : seq (dcomp dvar d) d) by apply dcomp_id_l.
   assert (Hr0 : dim_eqb (dsubst (dcomp dvar d) r) (dsubst (dcomp dvar d) r') = false)

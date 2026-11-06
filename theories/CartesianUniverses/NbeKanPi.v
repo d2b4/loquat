@@ -102,8 +102,8 @@ Lemma pi_cteq_y : cteq l (TPi A B) rho (dscons y delta) (TPi A' B') rho' (dscons
 Proof.
   assert (G1 : cereg (cenv_shift dvar rho)) by reg.
   assert (G1' : cereg (cenv_shift dvar rho')) by reg.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1' G G' (ceenv_shift_id _ G) (dscons_seq _ _ _ (dcomp_id_l _))
-    (ceenv_shift_id _ G') (dscons_seq _ _ _ (dcomp_id_l _)) (HL dvar y)).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1' G G' (ceenv_shift_dvar _ G) (dscons_seq _ _ _ (dcomp_id_l _))
+    (ceenv_shift_dvar _ G') (dscons_seq _ _ _ (dcomp_id_l _)) (HL dvar y)).
 Qed.
 
 Lemma pi_fam xi sigma W W' : cper A (Ex xi sigma) (dcomp sigma (dscons y delta)) W W' ->
@@ -166,7 +166,7 @@ Proof.
   apply (cper_r_ccof _ _ _ _ _ e') in P; [| exact Gd | exact Re' | exact (ccof_var 0 _ D0 Ge')].
   assert (Q : seq (dscons y0 (dcomp dvar D0)) (dcomp sigma (dscons y delta)))
     by (intros [| n]; [apply dsubst_dcomp | exact (dcomp_id_l D0 n)]).
-  exact (cper_ext _ _ _ _ _ _ _ Gx EX (comp_eq_refl _) RX' Re' (cper_eenv _ _ _ _ _ _ _ Gd Gx (ceenv_shift_id _ Gx) Q P)).
+  exact (cper_ext _ _ _ _ _ _ _ Gx EX (comp_eq_refl _) RX' Re' (cper_eenv _ _ _ _ _ _ _ Gd Gx (ceenv_shift_dvar _ Gx) Q P)).
 Qed.
 
 (** ** The three conclusions at an argument *)
@@ -219,16 +219,16 @@ Proof.
   (* the tube at the target, related to itself at Π *)
   pose proof (Ht dvar y (sat_mono _ dvar _ Ha)) as T; unfold ctube in T.
   assert (Q : seq (dscons y (dcomp dvar delta)) (dscons y delta)) by apply dscons_seq, dcomp_id_l.
-  apply (cper_eenv _ _ _ _ _ _ _ G1 G (ceenv_shift_id _ G) Q) in T.
+  apply (cper_eenv _ _ _ _ _ _ _ G1 G (ceenv_shift_dvar _ G) Q) in T.
   apply (cper_ext _ _ _ _ _ (ceval t rho (dscons y delta)) (ceval t' rho' (dscons y delta)) G) in T;
-    [| apply comp_eq_eval; [apply ceenv_shift_id, G | exact Q]
-     | apply comp_eq_eval; [apply ceenv_shift_id, G' | exact Q] | apply creg_eval, G | apply creg_eval, G'].
+    [| apply comp_eq_eval; [apply ceenv_shift_dvar, G | exact Q]
+     | apply comp_eq_eval; [apply ceenv_shift_dvar, G' | exact Q] | apply creg_eval, G | apply creg_eval, G'].
   pose proof (cper_refl_r _ _ _ _ _ G T) as T'.
   (* the other side's filler at the target is its argument *)
   assert (RF : creg (ceval F' (ccons e' (Ex' xi sigma)) (dscons y0 D0))) by apply creg_eval, Ge'.
   pose proof (pi_at_target xi sigma e e' _ (ceval F' (ccons e' (Ex' xi sigma)) (dscons y0 D0)) He
     (pi_fill_r_target xi sigma e e' He)
-    (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ Ge') (dscons_seq _ _ _ (dcomp_id_l _))) RF) as R1.
+    (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ Ge') (dscons_seq _ _ _ (dcomp_id_l _))) RF) as R1.
   pose proof (pi_fam_move _ _ _ _ _ _ _ He R1 (cper_pi_ap _ _ _ _ _ _ xi sigma _ _ G T' R1)) as P2.
   assert (Qs : seq (dcomp sigma (dscons y delta)) (dscons y0 D0))
     by (intros [| n]; [symmetry; apply dsubst_dcomp | reflexivity]).
@@ -274,7 +274,7 @@ Proof.
     (pi_fill_r_target xi sigma e e' He)) as N.
   assert (RC : creg (ceval C' (ccons e' (Ex' xi sigma)) D0)) by apply creg_eval, Ge'.
   pose proof (pi_at_target xi sigma e e' _ (ceval C' (ccons e' (Ex' xi sigma)) D0) He N
-    (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ Ge') (dcomp_id_l _)) RC) as R1.
+    (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ Ge') (dcomp_id_l _)) RC) as R1.
   pose proof (pi_fam_move _ _ _ _ _ _ _ He R1 (cper_pi_ap _ _ _ _ _ _ xi sigma _ _ G T' R1)) as P2.
   apply (cper_l_eq _ _ _ _ (capp (ceval b' (Ex' xi sigma) D0) (ceval C' (ccons e' (Ex' xi sigma)) D0)))
     in P2; [| exact Ge | apply creg_app; [apply creg_eval, Gx' | exact RC]

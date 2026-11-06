@@ -767,15 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **C4 states the shift along the identity stage twice** (review of section 7, 2026-11-05).
-  `NbeKanBool.v`'s `ceenv_shift_id` and `NbeNeApp.v`'s `ceenv_shift_dvar` have one statement,
-  `cereg rho -> ceenv (cenv_shift dvar rho) rho`, and each has callers (99 tokens of the first
-  and 48 of the second across C4's files); `NbeReflectU.v`'s `comp_eq_shift_id` is
-  `NbeNeApp.v`'s `comp_eq_shift_dvar` at a shifted computation, with a proof of its own. Fixing
-  it gains one name for one law, which a Search for it now returns twice, before (n4c5) to (n4f)
-  add callers; every batch of the gluing files that picks one of the names adds to what the
-  fix renames. Fix, one batch: keep `ceenv_shift_dvar` in `NbeNeApp.v`, the lower file, rename
-  the other's callers and add the import where a file lacks it, and delete `comp_eq_shift_id`
-  for `comp_eq_shift_dvar` and `creg_shift`. C3 states `ceenv_shift_id` once, so no sibling
-  needs the fix. Headline statements unchanged.

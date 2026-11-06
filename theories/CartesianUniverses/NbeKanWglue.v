@@ -57,7 +57,7 @@ Lemma cper_shift_dvar A rho delta c c' : cereg rho -> creg c -> creg c' ->
   cper A rho delta c c'.
 Proof.
   intros G Rc Rc' P.
-  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_id _ G) (dcomp_id_l delta)) in P.
+  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) (dcomp_id_l delta)) in P.
   exact (cper_ext _ _ _ _ _ _ _ G (comp_eq_shift_dvar _ Rc) (comp_eq_shift_dvar _ Rc') Rc Rc' P).
 Qed.
 
@@ -208,7 +208,7 @@ Proof.
   - intros r; specialize (L dvar r).
     assert (Q : seq (dscons r (dcomp dvar D)) (dscons r D))
       by (intros [|n]; [reflexivity | apply (dcomp_id_l D n)]).
-    apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ GY) GY (ceenv_shift_id _ GY) Q) in L.
+    apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ GY) GY (ceenv_shift_dvar _ GY) Q) in L.
     apply (cper_ext _ _ _ _ _ _ _ GY (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ RP))
              (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ RP')) (creg_papp _ _ RP) (creg_papp _ _ RP')) in L.
     exact (Sp _ _ _ L).

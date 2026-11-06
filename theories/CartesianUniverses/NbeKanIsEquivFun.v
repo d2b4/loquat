@@ -82,8 +82,8 @@ Lemma cteq_coe_line_at y : cteq j (TEl u) E (dscons y D) (TEl u') E' (dscons y D
 Proof.
   assert (G1 : cereg (cenv_shift dvar E)) by reg.
   assert (G1' : cereg (cenv_shift dvar E')) by reg.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1' G G' (ceenv_shift_id _ G) (dscons_seq _ _ _ (dcomp_id_l _))
-    (ceenv_shift_id _ G') (dscons_seq _ _ _ (dcomp_id_l _)) (cteq_coe_line dvar y)).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1' G G' (ceenv_shift_dvar _ G) (dscons_seq _ _ _ (dcomp_id_l _))
+    (ceenv_shift_dvar _ G') (dscons_seq _ _ _ (dcomp_id_l _)) (cteq_coe_line dvar y)).
 Qed.
 
 (** Coercions along the line's decodings of arguments related at the

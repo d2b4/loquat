@@ -187,7 +187,7 @@ Proof.
   pose proof (cereg_shift dvar _ Gw) as G0.
   assert (Sd : seq (dcomp dvar (dcomp w delta)) (dcomp w delta)) by exact (dcomp_id_l _).
   assert (EQ : ty_eq [] (dctx w Gamma) (ty_dsubst (dscons r' dvar) T1) (ty_dsubst (dscons r' w) S1)).
-  { refine (TE_sym _ _ _ _ (tyof_unique _ _ _ _ _ _ _ _ Gw (ceenv_shift_id _ Gw) _
+  { refine (TE_sym _ _ _ _ (tyof_unique _ _ _ _ _ _ _ _ Gw (ceenv_shift_dvar _ Gw) _
       (glu_tyof _ _ _ _ _ _ _ (HA w r') Gw _ _ Ps)
       (glu_tyof _ _ _ _ _ _ _ (HA' dvar r') G0 _ _ Po))).
     intros [| n]; [reflexivity | exact (Sd n)]. }
@@ -197,7 +197,7 @@ Proof.
   assert (D2 : glu l A (cenv_shift t (cenv_shift sigma rho)) (dcomp t (dscons r (dcomp sigma delta)))
       (PA' dvar r') (EA' dvar r')).
   { refine (glu_ext _ _ _ _ _ _ _ _ G0 R2 _ _ (HA' dvar r')).
-    - exact (ceenv_trans _ _ _ (ceenv_shift_id _ Gw) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ Gr))).
+    - exact (ceenv_trans _ _ _ (ceenv_shift_dvar _ Gw) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ Gr))).
     - intros [| n]; [reflexivity |].
       exact (seq_trans _ _ _ Sd (dcomp_assoc _ _ _) n). }
   exists (PA' dvar r'), (EA' dvar r'); split; [exact D2 |].

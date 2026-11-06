@@ -117,9 +117,9 @@ Proof.
   pose proof (icw_b _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift dvar _ G)
     (cereg_shift dvar _ G') (ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ dvar G G' H)
     (K dvar)) as P.
-  refine (cper_eenv _ _ _ _ _ _ _ (cereg_shift dvar _ G) G (ceenv_shift_id _ G) (dcomp_id_l _) _).
+  refine (cper_eenv _ _ _ _ _ _ _ (cereg_shift dvar _ G) G (ceenv_shift_dvar _ G) (dcomp_id_l _) _).
   refine (cper_ext _ _ _ _ _ _ _ (cereg_shift dvar _ G) _ _ (creg_eval _ _ _ G) (creg_eval _ _ _ G') P);
-    apply comp_eq_eval; first [apply ceenv_shift_id; assumption | apply dcomp_id_l].
+    apply comp_eq_eval; first [apply ceenv_shift_dvar; assumption | apply dcomp_id_l].
 Qed.
 
 (** The paper's [icom]: weak glue of the fiber's extension at the

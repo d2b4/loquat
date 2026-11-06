@@ -103,6 +103,12 @@ Proof. intros H Hd m; apply eval_ext; [intros k; exact (H k m) | exact Hd]. Qed.
 
 (** * Regularity *)
 
+Lemma comp_eq_shift_dvar c : creg c -> comp_eq (comp_shift dvar c) c.
+Proof. intros (_ & H) m s; apply rrel_req, H, dcomp_id_r. Qed.
+
+Lemma ceenv_shift_dvar rho : cereg rho -> ceenv (cenv_shift dvar rho) rho.
+Proof. intros G k; apply comp_eq_shift_dvar, G. Qed.
+
 Lemma creg_shift tau c : creg c -> creg (comp_shift tau c).
 Proof.
   intros (M & H); split; [apply cmono_shift, M |].

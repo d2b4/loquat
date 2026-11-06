@@ -182,7 +182,7 @@ Proof.
   assert (HA0 : nlay u n A (cenv_shift s0 R) s0).
   { apply (nlay_cof _ _ _ _ _ HA GR); [apply cereg_shift, GR | | exact (seq_sym _ _ S0)].
     assert (E : ceenv R (cenv_shift s0 R)).
-    { exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ GR S0) (ceenv_shift_id _ GR))). }
+    { exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ GR S0) (ceenv_shift_dvar _ GR))). }
     exact (cenv_cof_eenv _ _ E). }
   assert (GX : cereg (cenv_shift dshift (abs_env b T (ty_parts [] A) R)))
     by exact (cereg_shift _ _ (cereg_abs_env _ _ _ _ Rb RT GR)).

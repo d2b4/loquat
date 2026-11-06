@@ -201,7 +201,7 @@ Proof.
     by (intros s; apply InstanceLaws.decide_csubst).
   pose proof (fun s Hs => cper_hfiber_parts _ _ _ _ _ _ _ _ (GS s) (Hh s (Da s Hs))) as Parts.
   pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS _) (GS' _) G G'
-    (ceenv_shift_id _ G) (dcomp_id_l _) (ceenv_shift_id _ G') (dcomp_id_l _) (HB dvar)) as HB0.
+    (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G') (dcomp_id_l _) (HB dvar)) as HB0.
   apply (cper_glue_at l); [exact G | exact G' | exact HG | exact (cteq_refl _ _ _ _ _ _ _ G G' HB0) |
     | | | | ].
   - intros s; apply Bool.eq_true_iff_eq; rewrite !InstanceLaws.decide_csubst; apply Ea.

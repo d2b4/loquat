@@ -132,7 +132,7 @@ Proof.
   - pose proof (Pb dvar) as P0; rewrite ty_dsubst_id, dctx_id in P0.
     pose proof (cereg_shift dvar _ Gr) as G0.
     refine (proj1 (tyof_read _ _ _ _ _ _ G0 (glu_tyof _ _ _ _ _ _ _ (HB dvar) G0 _ _ P0) _)).
-    refine (crbty_ext _ _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_id _ Gr)) (seq_sym _ _ (dcomp_id_l _)) _).
+    refine (crbty_ext _ _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) (seq_sym _ _ (dcomp_id_l _)) _).
     exists (S m); exact (readback_ty_le _ _ _ _ _ _ _ _ (le_S _ _ (le_n _)) (env_le_refl _) (seq_refl _) E3).
 Qed.
 

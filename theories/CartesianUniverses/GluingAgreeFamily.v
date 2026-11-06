@@ -151,7 +151,7 @@ Section Family.
       assert (Gs := fun s => cereg_shift s _ Gr); assert (Gs' := fun s => cereg_shift s _ Gr').
       assert (SA : forall s r, gagree (RA s r) (PA s r) (EA s r) (PA' s r) (EA' s r))
         by (intros s r; exact (IHA s r (HA s r) (Gs s) (Gs' s) _ _ _ _ (DA s r) (DA' s r))).
-      assert (Em := ceenv_sym _ _ (ceenv_shift_id _ Gr)); assert (Em' := ceenv_sym _ _ (ceenv_shift_id _ Gr')).
+      assert (Em := ceenv_sym _ _ (ceenv_shift_dvar _ Gr)); assert (Em' := ceenv_sym _ _ (ceenv_shift_dvar _ Gr')).
       assert (R0 : RA dvar d0 (ceval a0 rho delta) (ceval a0' rho' delta')) by
         exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Gs _) (Gs' _) Em (seq_sym _ _ (seq_dvar_cons _ _)) H0).
       assert (R1 : RA dvar d1 (ceval a1 rho delta) (ceval a1' rho' delta')) by
@@ -190,7 +190,7 @@ Section Family.
         refine (gglue_tm_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hdec SP ST SF _ _ _ _ _ St Rc Rc' _).
         intros Delta Y t; refine (proj2 (SB dvar) _ _ _ _ _ _).
         exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HB0 (HB _) Gr Gr' (Gs _) (Gs' _)
-          (ceenv_sym _ _ (ceenv_shift_id _ Gr)) (seq_sym _ _ (dcomp_id_l _)) (H1 _ _ Rc Rc' Hu Hc)).
+          (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) (seq_sym _ _ (dcomp_id_l _)) (H1 _ _ Rc Rc' Hu Hc)).
     (* a Glue type on its cofibration, on the left *)
     - destruct (glu_glue_inv _ _ _ _ _ _ _ _ _ _ D1) as [[_ D3] | [Hoff _]]; [| congruence].
       exact (IHT HT Gr Gr' _ _ _ _ D3 D2).

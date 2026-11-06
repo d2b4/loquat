@@ -227,6 +227,6 @@ Proof.
   destruct (cper_reg _ _ _ _ _ P) as (Rc & _).
   refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G) _ _ (comp_eq_refl _)
     (comp_eq_shift_seq _ _ _ RD (fun n => eq_refl)) Rc (creg_shift _ _ RD) P).
-  - eapply ceenv_trans; [apply ceenv_sym, ceenv_shift_comp, G | apply ceenv_shift, ceenv_shift_id, G].
+  - eapply ceenv_trans; [apply ceenv_sym, ceenv_shift_comp, G | apply ceenv_shift, ceenv_shift_dvar, G].
   - intros n; reflexivity.
 Qed.

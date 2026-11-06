@@ -122,7 +122,7 @@ Proof.
   intros K; destruct (line_reach _ _ _ K) as (Hs1 & Ht1).
   destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1'); split.
   - exact (InstanceLaws.sat_seq _ _ _ (dscons_seq _ _ _ (dcomp_id_l D1)) (Hs1 dvar x)).
-  - refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_shift_id _ G1) (ceenv_shift_id _ G1')
+  - refine (csub_per_ext _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_shift_dvar _ G1) (ceenv_shift_dvar _ G1')
       (dscons_seq _ _ _ (dcomp_id_l D1)) (Ht1 dvar x)); try assumption; apply cereg_shift; assumption.
 Qed.
 

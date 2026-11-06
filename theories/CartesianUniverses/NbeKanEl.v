@@ -79,10 +79,10 @@ Proof.
     (csim_com_dsubst A' r1 r1' a' t' b' (cenv_shift sigma rho') (dcomp sigma delta))) in C1.
   apply (cper_r_eq _ _ _ _ _ _ GX (creg_shift _ _ (creg_eval _ _ _ G'))
     (comp_eq_sym _ _ (comp_eq_shift_eval sigma R rho' delta G'))) in C1.
-  apply (cper_eenv _ _ _ _ _ _ _ GX (cereg_shift _ _ GX) (ceenv_sym _ _ (ceenv_shift_id _ GX))
+  apply (cper_eenv _ _ _ _ _ _ _ GX (cereg_shift _ _ GX) (ceenv_sym _ _ (ceenv_shift_dvar _ GX))
     (seq_sym _ _ (seq_dvar_cons _ _))) in C1.
   apply (el_abs_cper_iff _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS Hc) in C1.
-  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gs) Gs (ceenv_shift_id _ Gs) _ _ (comp_eq_refl _) _
+  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gs) Gs (ceenv_shift_dvar _ Gs) _ _ (comp_eq_refl _) _
     (creg_shift _ _ (creg_eval _ _ _ G')) C1).
   - intros [| i]; unfold D1, dcomp, dscons; cbn; rewrite dsubst_id; [apply dsubst_dcomp | reflexivity].
   - apply comp_eq_eval; [| apply seq_refl].
@@ -118,10 +118,10 @@ Proof.
   assert (T : forall u v, cper (ty_abs [] 2 (ty_dsubst delta1 A1)) (el_env c t b (cenv_shift sigma rho) d A1 delta1)
     (dscons (dsubst d r') dvar) u v -> cper (TEl c) (cenv_shift sigma rho) (dscons (dsubst d r') d) u v).
   { intros u v H.
-    apply (cper_eenv _ _ _ _ _ _ _ GX (cereg_shift _ _ GX) (ceenv_sym _ _ (ceenv_shift_id _ GX))
+    apply (cper_eenv _ _ _ _ _ _ _ GX (cereg_shift _ _ GX) (ceenv_sym _ _ (ceenv_shift_dvar _ GX))
       (seq_sym _ _ (seq_dvar_cons _ _))) in H.
     apply (el_abs_cper_iff _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Gs' PS Hc) in H.
-    exact (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ Gs) Gs (ceenv_shift_id _ Gs) (dscons_seq _ _ _ (dcomp_id_l _)) H). }
+    exact (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ Gs) Gs (ceenv_shift_dvar _ Gs) (dscons_seq _ _ _ (dcomp_id_l _)) H). }
   apply (cper_csim_r _ _ _ _ _ _ _ GX (creg_eval _ _ _ GX) (creg_eval _ _ _ Gs') (csim_refl _)
     (csim_com_dsubst A' r1 r1' a' t' b' (cenv_shift sigma rho') d)) in C1.
   apply T in C1.

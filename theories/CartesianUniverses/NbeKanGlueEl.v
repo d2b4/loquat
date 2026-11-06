@@ -66,8 +66,8 @@ Proof.
   intros G G' K; induction K as [| xi s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD) |
     s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD)].
   - exists (fun n => n), dvar; split; [| split].
-    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_id _ G))).
-    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_id _ G'))).
+    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G))).
+    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G'))).
     + exact (seq_sym _ _ (dcomp_id_l D)).
   - exists (fun n => xi (xi0 n)), (dcomp s s0); split; [| split].
     + exact (ceenv_trans _ _ _ (ceenv_kripke xi s _ _ H1) (ceenv_kripke2 xi0 s0 xi s E G)).
@@ -183,8 +183,8 @@ Proof.
     cteq l Y (cenv_ren xi (cenv_shift s rho)) (dscons y (dcomp s delta))
       Y' (cenv_ren xi (cenv_shift s rho')) (dscons y (dcomp s delta))).
   { intros Y Y' C.
-    refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_ren xi _ _ (ceenv_trans _ _ _ (ceenv_shift_id _ Gt) Q))
-      (seq_trans _ _ _ (dcomp_id_l _) S) (ceenv_ren xi _ _ (ceenv_trans _ _ _ (ceenv_shift_id _ Gt') Q'))
+    refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (ceenv_ren xi _ _ (ceenv_trans _ _ _ (ceenv_shift_dvar _ Gt) Q))
+      (seq_trans _ _ _ (dcomp_id_l _) S) (ceenv_ren xi _ _ (ceenv_trans _ _ _ (ceenv_shift_dvar _ Gt') Q'))
       (seq_trans _ _ _ (dcomp_id_l _) S') C);
       apply cereg_ren, cereg_shift; try assumption; apply cereg_shift; assumption. }
   split; apply M; [exact (PT xi dvar) | exact (PB xi dvar)].
@@ -321,8 +321,8 @@ Proof.
     + exact (seq_trans _ _ _ (dcomp_id_r _) (dscons_seq _ _ _ (HD2 _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (HD2 _ _))); exact (sat_call_at _ _ _ _ Ha).
   - intros r r1 r' r1' c c' t t' b b' H.
-    exact (ic_at R0 D0 _ _ _ dvar _ _ _ _ _ _ _ _ _ _ G G' (ceenv_sym _ _ (ceenv_shift_id _ G))
-      (ceenv_sym _ _ (ceenv_shift_id _ G')) (seq_sym _ _ (dcomp_id_l delta)) H).
+    exact (ic_at R0 D0 _ _ _ dvar _ _ _ _ _ _ _ _ _ _ G G' (ceenv_sym _ _ (ceenv_shift_dvar _ G))
+      (ceenv_sym _ _ (ceenv_shift_dvar _ G')) (seq_sym _ _ (dcomp_id_l delta)) H).
   - intros s _ r r1 r' r1' c c' t t' b b' H.
     exact (ic_at R0 D0 _ _ _ s _ _ _ _ _ _ _ _ _ _ (GS _ _ G) (GS _ _ G') (ceenv_refl _) (ceenv_refl _) (seq_refl _) H).
 Qed.

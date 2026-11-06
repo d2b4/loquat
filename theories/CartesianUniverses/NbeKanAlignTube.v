@@ -119,11 +119,11 @@ Proof.
     cper X (cenv_shift dvar (cenv_shift S rho)) (dscons y (dcomp dvar (dcomp S delta))) w w' ->
     cper X (cenv_shift S rho) (dscons y (dcomp S delta)) w w')
     by (intros X w w'; apply (cper_eenv _ _ _ _ _ _ _ G2 (GS _ G)
-          (ceenv_shift_id _ (GS _ G)) (seq_dvar_cons _ _))).
+          (ceenv_shift_dvar _ (GS _ G)) (seq_dvar_cons _ _))).
   assert (L : forall E e, cereg E ->
     comp_eq (ceval e (cenv_shift dvar (cenv_shift S E)) (dscons y (dcomp dvar (dcomp S delta))))
       (ctube e E delta S y))
-    by (intros E e GE; apply comp_eq_eval; [apply ceenv_shift_id, GS, GE | apply seq_dvar_cons]).
+    by (intros E e GE; apply comp_eq_eval; [apply ceenv_shift_dvar, GS, GE | apply seq_dvar_cons]).
   assert (R : forall E e, cereg E -> creg (ctube e E delta S y)) by (intros; apply creg_eval, GS; assumption).
   pose proof (proj2 (decide_csubst _ _) (sat_call_point _ _ y Ha)) as D.
   split; [| split]; [| intros Hc | intros Hr]; apply (proj2 (cper_glue_on _ _ _ _ _ _ _ _ (GS _ G) D)), Mv;
@@ -133,7 +133,7 @@ Proof.
   - refine (cper_r_eq _ _ _ _ _ _ G2 (creg_shift _ _ (creg_eval _ _ _ G')) _ (F3 _));
       [| rewrite <- Hr, !dsubst_dcomp, dsubst_id; reflexivity].
     eapply comp_eq_trans; [apply comp_eq_shift_eval, GS, G' |].
-    eapply comp_eq_trans; [apply comp_eq_eval; [apply ceenv_shift_id, GS, G' | apply dcomp_id_l] |].
+    eapply comp_eq_trans; [apply comp_eq_eval; [apply ceenv_shift_dvar, GS, G' | apply dcomp_id_l] |].
     apply comp_eq_sym, comp_eq_shift_eval, G'.
 Qed.
 

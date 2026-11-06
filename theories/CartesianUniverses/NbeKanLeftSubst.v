@@ -123,12 +123,12 @@ Proof.
   - apply creg_shift, creg_eval, G0.
   - apply creg_shift, creg_eval, G0.
   - exact (cteq_refl _ _ _ _ _ _ _ G0 (cereg_shift _ _ G') L).
-  - exact (ceenv_shift_id _ G0).
+  - exact (ceenv_shift_dvar _ G0).
   - refine (seq_trans _ _ _ (seq_el d dvar _) _).
     rewrite (el_dim d dvar r), (dsubst_seq _ _ r (dcomp_id_l d)); apply dscons_seq, dcomp_id_l.
   - refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ G) _).
     refine (comp_eq_sym _ _ (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ G0) _)).
-    apply comp_eq_eval; [exact (ceenv_shift_id _ G0) | exact (seq_trans _ _ _ (dcomp_id_l _) (seq_refl _))].
+    apply comp_eq_eval; [exact (ceenv_shift_dvar _ G0) | exact (seq_trans _ _ _ (dcomp_id_l _) (seq_refl _))].
   - apply csim_shift, csim_dsubst.
   - exact (cper_trans _ _ _ _ _ _ G0 H (cper_sym _ _ _ _ _ G0 H)).
   - exact Hb.
@@ -175,7 +175,7 @@ Proof.
   apply (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
     (cereg_shift _ _ GE) (cereg_shift _ _ GE') (He1 rho G) Hd (He1 rho' G') Hd) in L.
   (* the substituted tube *)
-  assert (EE : ceenv Es E) by exact (ceenv_shift _ _ _ (ceenv_shift_id _ G0)).
+  assert (EE : ceenv Es E) by exact (ceenv_shift _ _ _ (ceenv_shift_dvar _ G0)).
   assert (SS : seq (dcomp (dup (dcomp dvar dvar)) (dup d)) (dup d))
     by exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ seq_dup_dvar (seq_refl _)) (dcomp_id_l _)).
   apply (crb_dsubst_l l c (cenv_shift k E) (dcomp k (dup d)) (dup d) _ _ (comp_shift k (ceval t E (dup d)))

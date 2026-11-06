@@ -74,9 +74,9 @@ Section Moved.
     intros Gr GY G2 D DS Hx xi.
     assert (Rr := cereg_ren xi _ (cereg_shift dvar _ Gr)); assert (Rr2 := cereg_ren xi _ (cereg_shift dvar _ G2)).
     assert (Er : ceenv (cenv_ren xi (cenv_shift dvar rho)) (cenv_ren xi rho))
-      by exact (ceenv_ren _ _ _ (ceenv_shift_id _ Gr)).
+      by exact (ceenv_ren _ _ _ (ceenv_shift_dvar _ Gr)).
     assert (Er2 : ceenv (cenv_ren xi (cenv_shift dvar rho2)) (cenv_ren xi rho2))
-      by exact (ceenv_ren _ _ _ (ceenv_shift_id _ G2)).
+      by exact (ceenv_ren _ _ _ (ceenv_shift_dvar _ G2)).
     destruct (cteq_eenv l _ _ _ _ _ _ _ _ _ _ Rr Rr2 (cereg_ren _ _ Gr) (cereg_ren _ _ G2) Er (dcomp_id_l _) Er2 (dcomp_id_l _)
                 (ex_intro _ _ (DS xi))) as (R3 & D3).
     pose proof (teq_ren_lvl l _ _ _ _ _ _ _ D Gr GY xi _ _ _ _ D3 (cereg_ren _ _ G2) _ _ Hx) as H3.

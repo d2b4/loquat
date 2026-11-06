@@ -191,13 +191,13 @@ Proof.
       assert (He1 : ccne (ceval (tm_dsubst (dup D) c) (cenv_shift dshift (cenv_shift dvar (cenv_shift dvar rho)))
                      (dup (dcomp dvar dvar))) dvar e).
       { apply (ccne_ext (ceval (tm_dsubst (dup D) c) (cenv_shift dshift (cenv_shift dvar rho)) (dup dvar))).
-        - apply comp_eq_eval; [exact (ceenv_shift _ _ _ (ceenv_sym _ _ (ceenv_shift_id _ GS))) |].
+        - apply comp_eq_eval; [exact (ceenv_shift _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ GS))) |].
           exact (dup_seq _ _ (seq_sym _ _ (dcomp_id_l _))).
         - exact (proj2 (ccne_el_dsubst c (cenv_shift dvar rho) D e GS) He). }
       assert (HL1 : nlay (unlift e) n X (cenv_shift dshift (cenv_shift dvar Ecl1)) (dup (dcomp dvar dvar))).
       { pose proof (nlay_el_abs (unlift e) n A1 cl delta1 _ _ Rcl Rb RT (Hc A1 delta1 Hc1)) as H1.
         exact (nlay_cof _ _ _ _ _ H1 (cereg_shift _ _ GEcl) _ _ (cereg_shift _ _ (cereg_shift _ _ GEcl))
-          (cenv_cof_eenv _ _ (ceenv_shift _ _ _ (ceenv_sym _ _ (ceenv_shift_id _ GEcl))))
+          (cenv_cof_eenv _ _ (ceenv_shift _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ GEcl))))
           (dup_seq _ _ (seq_sym _ _ (dcomp_id_l _)))). }
       assert (HR1 : lrb (tm_dsubst (dup D) c) (cenv_shift dvar rho) dvar (dsubst D r) (csubst D a)
                       (tm_dsubst (dup D) t) (tm_dsubst D b) xb f Ts).
@@ -211,7 +211,7 @@ Proof.
       rewrite !(el_dim D dvar), !(dsubst_seq _ _ _ (dcomp_id_l D)) in RC; unfold D in RC; rewrite faces_subst in RC.
       exists C, rC, dC; split; [exact GC | split].
       * refine (cteq_trans _ _ _ _ _ _ _ _ _ _ GS (cereg_shift _ _ GS) GC _ LC).
-        apply cteq_subst_l; [exact GS | apply cereg_shift, GS | | exact (ceenv_shift_id _ GS) |].
+        apply cteq_subst_l; [exact GS | apply cereg_shift, GS | | exact (ceenv_shift_dvar _ GS) |].
         -- exact (cteq_refl _ _ _ _ _ _ _ GS GS' (rd_line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P)).
         -- unfold D; refine (seq_trans _ _ _ (seq_el _ dvar _) _).
            rewrite (el_dim (dcomp dvar delta) dvar r'), (dsubst_seq _ _ r' (dcomp_id_l (dcomp dvar delta))).

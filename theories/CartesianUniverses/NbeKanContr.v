@@ -80,7 +80,7 @@ Proof.
   - intros r; specialize (L dvar r).
     assert (Q : seq (dscons r (dcomp dvar D)) (dscons r D))
       by (intros [|n]; [reflexivity | apply (dcomp_id_l D n)]).
-    apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G3) G3 (ceenv_shift_id _ G3) Q) in L.
+    apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G3) G3 (ceenv_shift_dvar _ G3) Q) in L.
     apply (cper_ext _ _ _ _ _ _ _ G3 (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ RP))
              (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ RP')) (creg_papp _ _ RP) (creg_papp _ _ RP')) in L.
     exact (Sp _ _ _ L).
@@ -150,9 +150,9 @@ Lemma cper_eval_dvar X t t' rho rho' delta : cereg rho -> cereg rho' ->
   cper X rho delta (ceval t rho delta) (ceval t' rho' delta).
 Proof.
   intros G G' P.
-  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_id _ G) (dcomp_id_l delta)) in P.
+  apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) (dcomp_id_l delta)) in P.
   refine (cper_ext _ _ _ _ _ _ _ G _ _ (creg_eval _ _ _ G) (creg_eval _ _ _ G') P);
-    apply comp_eq_eval; first [apply ceenv_shift_id; assumption | apply dcomp_id_l].
+    apply comp_eq_eval; first [apply ceenv_shift_dvar; assumption | apply dcomp_id_l].
 Qed.
 
 (** Lines shifted past a fresh dimension are equal where the lines

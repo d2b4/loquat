@@ -62,7 +62,7 @@ Proof.
     by (rewrite (decide_seq cf _ _ (dcomp_id_l delta)); exact Ed).
   destruct (ccode_cglue_off_eq _ _ _ _ _ _ _ _ _ Ed0 Hc) as (-> & ->).
   apply (clsame_trans _ _ _ A (cenv_shift dvar rho) (dcomp dvar delta)).
-  - apply clsame_eq; [exact G | apply cereg_shift, G | exact (ceenv_sym _ _ (ceenv_shift_id _ G)) |].
+  - apply clsame_eq; [exact G | apply cereg_shift, G | exact (ceenv_sym _ _ (ceenv_shift_dvar _ G)) |].
     exact (seq_sym _ _ (dcomp_id_l delta)).
   - apply clsame_cof; [apply cereg_shift, G | apply cereg_code, creg_eval, G | | apply seq_refl].
     exact (cenv_cof_sym _ _ (cenv_cof_cglue_off _ _ _ _ _ _ G _ Ed0)).

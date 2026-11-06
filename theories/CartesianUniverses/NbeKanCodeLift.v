@@ -107,10 +107,10 @@ Proof.
   assert (GS0 : cereg (cenv_shift dvar E0)) by (apply cereg_shift, G0).
   assert (GS1 : cereg (cenv_shift dvar E1)) by (apply cereg_shift, G1).
   split; intros H.
-  - apply (cper_eenv _ _ _ _ _ _ _ GS1 G1 (ceenv_shift_id _ G1) (seq_dvar_cons _ _)), cper_abs_lift.
-    exact (cper_eenv _ _ _ _ _ _ _ G0 GS0 (ceenv_sym _ _ (ceenv_shift_id _ G0)) (seq_sym _ _ (seq_dvar_cons _ _)) H).
-  - apply (cper_eenv _ _ _ _ _ _ _ GS0 G0 (ceenv_shift_id _ G0) (seq_dvar_cons _ _)), cper_abs_lift.
-    exact (cper_eenv _ _ _ _ _ _ _ G1 GS1 (ceenv_sym _ _ (ceenv_shift_id _ G1)) (seq_sym _ _ (seq_dvar_cons _ _)) H).
+  - apply (cper_eenv _ _ _ _ _ _ _ GS1 G1 (ceenv_shift_dvar _ G1) (seq_dvar_cons _ _)), cper_abs_lift.
+    exact (cper_eenv _ _ _ _ _ _ _ G0 GS0 (ceenv_sym _ _ (ceenv_shift_dvar _ G0)) (seq_sym _ _ (seq_dvar_cons _ _)) H).
+  - apply (cper_eenv _ _ _ _ _ _ _ GS0 G0 (ceenv_shift_dvar _ G0) (seq_dvar_cons _ _)), cper_abs_lift.
+    exact (cper_eenv _ _ _ _ _ _ _ G1 GS1 (ceenv_sym _ _ (ceenv_shift_dvar _ G1)) (seq_sym _ _ (seq_dvar_cons _ _)) H).
 Qed.
 
 End Envs.

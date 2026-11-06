@@ -50,10 +50,6 @@ Proof.
     assumption.
 Qed.
 
-(** C3's [ceenv_shift_id] (C3's NbePerShiftGlue.v). *)
-Lemma ceenv_shift_id rho : cereg rho -> ceenv (cenv_shift dvar rho) rho.
-Proof. intros H k m s; apply rrel_req, (proj2 (H k)), dcomp_id_r. Qed.
-
 (** A term at an instance of its line reads, at a stage, what its tube
     reads there. *)
 Lemma cnf_tube t rho delta sigma x y : cereg rho ->
@@ -115,8 +111,8 @@ Proof.
   { assert (Q : seq (dscons x (dcomp dvar delta)) (dscons x delta))
       by (intros [| n]; [reflexivity | apply (dcomp_id_l delta n)]).
     exact (bool_rel_ext _ _ _ _ (Ht dvar x (HaS dvar))
-      (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ G) Q)
-      (comp_eq_eval _ _ _ _ _ (ceenv_shift_id _ G') Q)
+      (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G) Q)
+      (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') Q)
       (creg_eval _ _ _ G) (creg_eval _ _ _ G')). }
   apply (bool_rel_move (ceval t rho (dscons x delta)));
     [apply creg_eval, G | exact (com_rnfs _ _ _ _ _ _ _ G Sb St) | | exact P].
