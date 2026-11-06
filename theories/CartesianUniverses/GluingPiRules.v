@@ -21,7 +21,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingBindAt.
 From Loquat.CartesianUniverses Require Import GluingPartsElim GluingPartsStage GluingReflectPath GluingTeq
-  NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRbPi NbeRenLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
+  NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRenLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
 Import ListNotations.
 
 (** * Abstraction *)

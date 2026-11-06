@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingKanPiFam.v` is over the guideline at 261 lines, and opens with `cteq_pi_parts`, a law of the
-  model that says nothing of gluing, whose Σ sibling `cteq_sigma_parts` is in `NbeKanSigmaLaws.v`. It
-  sits there since it reads `ceenv_ren_id_shift`, `NbeRbPi.v`'s, a law of environments no
-  more about Π; a copy of `NbeKanPiLaws.v` with both after `cteq_pi_fam` compiles. Fixing it gains
-  the file its place under the guideline and the Π law its sibling's place. Builds on it: `NbeRbPi.v`
-  and the twelve other files that read `ceenv_ren_id_shift`, and `GluingKanPiFam.v`. Fix, one batch: move
-  `ceenv_ren_id_shift` to `NbeShiftLaws.v` after `ceenv_ren_id`, and `cteq_pi_parts` to
-  `NbeKanPiLaws.v` after `cteq_pi_fam`.
 - `GluingTie.v` is over the guideline at 258 lines and holds two subjects: the relation of a term to
   a computation, `gtie`, and that of a type to a closure, `gty_rel`, with `gfun_tie`, which reads both.
   Nothing of `gtie`'s laws reads `gty_rel`. Fixing it gains two files a reader can take in at once.

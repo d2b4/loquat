@@ -14,8 +14,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export GluingAgreeParts.
-From Loquat.CartesianUniverses Require Import GluingInversion GluingTieMove NbePerIrrel NbePerLaws NbeRbPi
-  NbeRegular NbeSubstWk.
+From Loquat.CartesianUniverses Require Import GluingInversion GluingTieMove NbePerIrrel NbePerLaws NbeRegular NbeSubstWk.
 Import ListNotations.
 
 Lemma gsigma_family_agree l A B rho delta A' B' rho' delta' RA0 RB0 RA RB R P0 E0 P0' E0' :

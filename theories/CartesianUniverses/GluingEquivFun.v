@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export GluingAgreeFamily GluingPartsElim.
-From Loquat.CartesianUniverses Require Import NbeFiberEq NbeRbPi NbeUnglueCross NbeGlueCodes.
+From Loquat.CartesianUniverses Require Import NbeFiberEq NbeUnglueCross NbeGlueCodes.
 Import ListNotations.
 
 (** * Along the model *)

@@ -18,7 +18,7 @@
     Departures: the line's types are equal at a level [l] (NbeKan.v);
     C4's [cteq] is a derivation where C3's is a proposition by recursion
     on the type, so the parts of equal Π types are read by inversion
-    ([cteq_pi_fam]) and the relation at Π through NbeSemPi.v's
+    ([cteq_pi_fam], [cteq_pi_parts]) and the relation at Π through NbeSemPi.v's
     [cper_pi_iff] ([cper_pi_ap]); [cteq_ty_ren] is read from
     NbeSimLevels.v's [teq_sim_lvl], as NbeSubstWk.v's [cper_ty_ren];
     and C4's [cper_ext] moves only the computations, so a move of the
@@ -159,6 +159,23 @@ Proof.
   split; [exists (RA xi sigma); exact (HA xi sigma) |].
   intros a a' P; exists (RB xi sigma a a'); apply HB.
   exact (proj1 (cper_iff _ _ _ _ _ _ _ _ a a' GE GE1 (HA xi sigma)) P).
+Qed.
+
+(** Equal Π types have families equal at related computations. *)
+Lemma cteq_pi_parts l A B rho0 delta0 A1 B1 rho1 delta1 : cereg rho0 -> cereg rho1 ->
+  cteq l (TPi A B) rho0 delta0 (TPi A1 B1) rho1 delta1 ->
+  forall a a', cper A rho0 delta0 a a' -> cteq l B (ccons a rho0) delta0 B1 (ccons a' rho1) delta1.
+Proof.
+  intros G0 G1 C a a' Ha.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ G0)) as G2.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ G1)) as G3.
+  destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+  assert (Hb : cper A (cenv_ren (fun n => n) (cenv_shift dvar rho0)) (dcomp dvar delta0) a a').
+  { refine (cper_eenv _ _ _ _ _ _ _ G0 G2 (ceenv_sym _ _ (ceenv_ren_id_shift _ G0)) (seq_sym _ _ (dcomp_id_l _)) Ha). }
+  pose proof (proj2 (cteq_pi_fam l A B rho0 delta0 A1 B1 rho1 delta1 (fun n => n) dvar G0 G1 C) a a' Hb) as C2.
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ra G2) (cereg_ccons _ _ Ra' G3) (cereg_ccons _ _ Ra G0) (cereg_ccons _ _ Ra' G1)
+    _ (dcomp_id_l _) _ (dcomp_id_l _) C2);
+    apply ceenv_ccons; [apply comp_eq_refl | exact (ceenv_ren_id_shift _ G0) | apply comp_eq_refl | exact (ceenv_ren_id_shift _ G1)].
 Qed.
 
 (** Computations related at a Π type apply, under every renaming and

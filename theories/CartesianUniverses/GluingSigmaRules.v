@@ -19,7 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingPiRules.
 From Loquat.CartesianUniverses Require Import GluingPartsElim GluingReflectPath GluingReflectSigma
-  NbeRbPi NbeRenLaws NbeSemComplete NbeSemSigmaRel Presupposition.
+  NbeRenLaws NbeSemComplete NbeSemSigmaRel Presupposition.
 Import ListNotations.
 
 (** * Projections *)

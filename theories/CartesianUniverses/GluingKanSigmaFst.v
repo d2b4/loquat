@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanAt.
-From Loquat.CartesianUniverses Require Import NbeRbPi Presupposition.
+From Loquat.CartesianUniverses Require Import Presupposition.
 Import ListNotations.
 
 (** * A first projection at a closure *)

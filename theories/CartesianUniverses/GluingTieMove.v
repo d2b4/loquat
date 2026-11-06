@@ -20,8 +20,7 @@
 
 From Stdlib Require Import List Arith.
 From Loquat.CartesianUniverses Require Export GluingTie.
-From Loquat.CartesianUniverses Require Import GluingAgreeParts Equivalences NbeCperStat NbeCtx NbeSemDsubst NbeSemComplete NbeNeApp NbeRbPi
-  NbeRenLaws NbeSigmaRel NbeSubstWk Renaming.
+From Loquat.CartesianUniverses Require Import GluingAgreeParts Equivalences NbeCperStat NbeCtx NbeSemDsubst NbeSemComplete NbeNeApp NbeRenLaws NbeSigmaRel NbeSubstWk Renaming.
 Import ListNotations.
 
 (** * Closures and computations at every later stage and renaming *)

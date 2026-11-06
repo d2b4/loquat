@@ -108,9 +108,6 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma ceenv_ren_id_shift rho : cereg rho -> ceenv (cenv_ren (fun n => n) (cenv_shift dvar rho)) rho.
-Proof. intros G k; eapply comp_eq_trans; [apply ceenv_ren_id | apply comp_eq_shift_dvar, G]. Qed.
-
 Section Pi.
 
 Variables (l : nat) (U : nat -> crel).

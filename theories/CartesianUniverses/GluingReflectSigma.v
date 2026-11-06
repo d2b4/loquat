@@ -18,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingReflectVar.
 From Loquat.CartesianUniverses Require Import GluingTieLaws ContextLaws GluingAgreeParts GluingConvParts GluingPartsElim NbeCperStat
-  NbeGlueCodes NbeKanElLeft NbeNeApp NbeNePair NbeRbPi NbeRbSigma NbeRenLaws NbeSemSigmaRel NbeShiftLaws NbeSubst NbeSubstWk NfOfRen
+  NbeGlueCodes NbeKanElLeft NbeNeApp NbeNePair NbeRbSigma NbeRenLaws NbeSemSigmaRel NbeShiftLaws NbeSubst NbeSubstWk NfOfRen
   Presupposition ReadingLaws.
 Import ListNotations.
 

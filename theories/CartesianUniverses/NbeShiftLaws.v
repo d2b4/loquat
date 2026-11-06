@@ -75,6 +75,9 @@ Proof. intros [| k]; apply comp_eq_refl. Qed.
 Lemma ceenv_ren_id rho : ceenv (cenv_ren (fun n => n) rho) rho.
 Proof. intros k m sigma; apply rd_ren_id. Qed.
 
+Lemma ceenv_ren_id_shift rho : cereg rho -> ceenv (cenv_ren (fun n => n) (cenv_shift dvar rho)) rho.
+Proof. intros G k; eapply comp_eq_trans; [apply ceenv_ren_id | apply comp_eq_shift_dvar, G]. Qed.
+
 Lemma ceenv_trans r1 r2 r3 : ceenv r1 r2 -> ceenv r2 r3 -> ceenv r1 r3.
 Proof. intros E E' k; exact (comp_eq_trans _ _ _ (E k) (E' k)). Qed.
 
