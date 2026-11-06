@@ -38,12 +38,6 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`, reading `GluingKanSigmaFst.v`, `GluingKanSigmaFill.v` and `GluingKanSigmaSnd.v`. Split,
-        each part may split further:
-        - (n4e4d3) the case, at `com_sigma`'s pair: the clause's first projection from
-          `gsig_fst_prem`, and its second at each renaming by `glu_ren_lvl`, moved to the
-          family at the projection by `HFr` and `sigma_snd_ren`, since `gsigma_tm` asks it at
-          every renaming where `gkan` gives the identity;
       - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
