@@ -767,3 +767,27 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `gtie_ext` (`CartesianUniverses/GluingTie.v`, along pointwise equal
+  computations) is a special case of `gtie_ccof` (`GluingSigmaRules.v`, along
+  cofinal ones), through `ccof_comp_eq`. Fixing it gains one proof, beside the
+  relation it is about, which the rules of (n4d5) to (n4d8) can read without
+  importing the rules of Σ. Builds on it: `GluingTie.v`'s and
+  `GluingPartsElim.v`'s uses of `gtie_ext`. Fix, one batch: move `gtie_ccof` to
+  `GluingTie.v`, and prove `gtie_ext` from it.
+- C4's step from a term's computation, renamed, to its evaluation at the
+  renamed environment is written out twice, as the assertion `Ee` of `gsem_T_lam`
+  (`CartesianUniverses/GluingPiRules.v`) and of `gsem_T_pair`
+  (`GluingSigmaRules.v`), though `comp_eq_eval_kripke` holds it at any stage but
+  for the shift at `dvar`. Fixing it gains one statement, which `T_plam`'s rule
+  in (n4d5) would otherwise write a third time. Builds on it: those two proofs.
+  Fix, one batch: a lemma at the identity stage in `GluingPiParts.v`, read by
+  both.
+- C4's inversion of a clause at Π and at Σ is written twice over: `gpi_clause`
+  (`CartesianUniverses/GluingPiRules.v`) and `gsigma_clause`
+  (`GluingSigmaRules.v`) conclude what the `K_inv` arguments of `gpi_at` and
+  `gsigma_at` (`GluingPiParts.v`) prove, the two conjuncts on the parts, by the
+  same inversion. Fixing it gains one statement of what a type former's
+  derivation holds, and puts the two clause lemmas together. Builds on it:
+  `gbind_parts` and its readers. Fix, one batch: move both clause lemmas to
+  `GluingPiParts.v`, and have `gpi_at` and `gsigma_at` read them.
