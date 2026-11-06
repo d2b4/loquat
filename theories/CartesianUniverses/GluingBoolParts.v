@@ -40,14 +40,17 @@ Proof.
   destruct Hc as [-> | ->]; [apply nf_true | apply nf_false]; apply E_refl; constructor; exact HG.
 Qed.
 
-Lemma ty_eq_glue_bool Gamma c T f B : ~ entails [] c -> ~ ty_eq [] Gamma (TGlue c T f B) TBool.
+(** A Glue type off its cofibration is neither [bool] nor the circle. *)
+Lemma ty_eq_glue_base Gamma c T f B X : X = TBool \/ X = TS1 -> ~ entails [] c ->
+  ~ ty_eq [] Gamma (TGlue c T f B) X.
 Proof.
-  intros Hc H; destruct (cteq_at_env _ _ _ H) as (l & R & D).
+  intros HX Hc H; destruct (cteq_at_env _ _ _ H) as (l & R & D).
   assert (Hd : decide [] (csubst dvar c) = false).
   { rewrite csubst_id. destruct (decide [] c) eqn:E; [| reflexivity].
     exfalso; exact (Hc (decide_sound _ _ E)). }
-  destruct (teq_glue_off_chead _ _ _ _ _ _ _ _ _ _ _ _ Hd (I : chead TBool dvar) D) as (a1 & T1 & f1 & B1 & E & _).
-  discriminate E.
+  assert (Hh : chead X dvar) by (destruct HX as [-> | ->]; exact I).
+  destruct (teq_glue_off_chead _ _ _ _ _ _ _ _ _ _ _ _ Hd Hh D) as (a1 & T1 & f1 & B1 & E & _).
+  destruct HX as [-> | ->]; discriminate E.
 Qed.
 
 (** A normal form at [bool] other than a constant is neutral. *)
@@ -63,7 +66,7 @@ Proof.
     try (exfalso; discriminate (ty_eq_former _ _ _ _ _ EA eq_refl eq_refl)).
   all: try (exact (no_conv _ _ _ _ _ _ Hr E EA)).
   all: try match goal with He : nfglue_of _ _ _ _ _ _ _ _ _ |- _ =>
-    inversion He; subst; exfalso; eapply ty_eq_glue_bool; eauto end.
+    inversion He; subst; exfalso; eapply (ty_eq_glue_base _ _ _ _ _ TBool (or_introl eq_refl)); eauto end.
 Qed.
 
 (** A closed normal form, glued at [bool]. *)

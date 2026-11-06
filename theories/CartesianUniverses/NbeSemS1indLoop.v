@@ -179,6 +179,41 @@ Proof.
     apply creg_shift, creg_eval; assumption.
 Qed.
 
+(** Where the scrutinee reads [loop] at [j] from the stage [σ] on, a branch
+    at [loop] applied at [j] and shifted is that branch applied at [j]'s image. *)
+Lemma s1ind_loop_later sigma j w : creg w ->
+  (forall s, crnf (comp_shift s (comp_shift sigma X)) (s1nf (s j))) ->
+  cper A (cenv_shift sigma rho) (dcomp sigma delta) (cpapp (comp_shift sigma w) (dvar j))
+    (cpapp (comp_shift sigma W) (dvar j)) ->
+  forall s k, s j = dvar k ->
+  cper A (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))
+    (cpapp (comp_shift (dcomp s sigma) w) (dvar k))
+    (comp_shift s (cpapp (comp_shift sigma W) (dvar j))).
+Proof.
+  intros Rw _ Pw s k Ej.
+  destruct (s1ind_prem_at _ _ _ _ Hx _ _ _ _ _ Hs G G' E sigma) as (_ & G1 & _).
+  refine (cper_l_eq _ _ _ _ _ _ (cereg_shift _ _ G1) (creg_papp _ _ (creg_shift _ _ Rw))
+    (comp_eq_sym _ _ (comp_eq_papp_shift _ _ _ _ _ Rw _)) (cper_shift _ _ _ _ _ s G1 Pw)).
+  cbn; exact Ej.
+Qed.
+
+(** So there the [s1ind] on the left is related to its branch at [loop] applied
+    at [j]. *)
+Lemma s1ind_stage_loop_l sigma j :
+  (forall s, crnf (comp_shift s (comp_shift sigma X)) (s1nf (s j))) ->
+  cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c)
+    (cpapp (comp_shift sigma W) (dvar j)).
+Proof.
+  intros Hc.
+  destruct (s1ind_prem_at _ _ _ _ Hx _ _ _ _ _ Hs G G' E sigma) as (_ & G1 & _).
+  pose proof (s1ind_loop_line sigma j Hc) as P.
+  pose proof (cper_refl _ _ _ _ _ G1 P) as HD.
+  exact (cper_s1ind_shift_loop _ _ _ (ty_subst (up tau) C) (tm_subst tau b)
+    (tm_subst (dlift tau) l) (tm_subst tau x) _ _ _ j _ G1 G HD Hc
+    (s1ind_loop_later sigma j _ (creg_eval _ _ _ G) Hc HD)
+    (fun s Hj => proj1 (s1ind_loop_base sigma j s Hc Hj))).
+Qed.
+
 (** Where both scrutinees read [loop] at [j] from the stage [σ] on,
     the [s1ind]s are related there: each is glued to the left branch at
     [loop] applied at [j]. *)
@@ -191,23 +226,10 @@ Proof.
   destruct (s1ind_prem_at _ _ _ _ Hx _ _ _ _ _ Hs G G' E sigma) as (_ & G1 & _).
   pose proof (s1ind_loop_line sigma j Hc) as P.
   pose proof (cper_refl _ _ _ _ _ G1 P) as HD.
-  assert (Hv : forall w, creg w ->
-    cper A (cenv_shift sigma rho) (dcomp sigma delta) (cpapp (comp_shift sigma w) (dvar j))
-      (cpapp (comp_shift sigma W) (dvar j)) ->
-    forall s k, s j = dvar k ->
-    cper A (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))
-      (cpapp (comp_shift (dcomp s sigma) w) (dvar k))
-      (comp_shift s (cpapp (comp_shift sigma W) (dvar j)))).
-  { intros w Rw Pw s k Ej.
-    refine (cper_l_eq _ _ _ _ _ _ (cereg_shift _ _ G1) (creg_papp _ _ (creg_shift _ _ Rw))
-      (comp_eq_sym _ _ (comp_eq_papp_shift _ _ _ _ _ Rw _)) (cper_shift _ _ _ _ _ s G1 Pw)).
-    cbn; exact Ej. }
-  pose proof (cper_s1ind_shift_loop _ _ _ (ty_subst (up tau) C) (tm_subst tau b)
-    (tm_subst (dlift tau) l) (tm_subst tau x) _ _ _ j _ G1 G HD Hc
-    (Hv _ (creg_eval _ _ _ G) HD) (fun s Hj => proj1 (s1ind_loop_base sigma j s Hc Hj))) as L.
+  pose proof (s1ind_stage_loop_l sigma j Hc) as L.
   pose proof (cper_s1ind_shift_loop _ _ _ (ty_subst (up tau') C') (tm_subst tau' b')
     (tm_subst (dlift tau') l') (tm_subst tau' x') _ _ _ j _ G1 G' HD Hc'
-    (Hv _ (creg_eval _ _ _ G') (cper_sym _ _ _ _ _ G1 P))
+    (s1ind_loop_later sigma j _ (creg_eval _ _ _ G') Hc (cper_sym _ _ _ _ _ G1 P))
     (fun s Hj => proj2 (s1ind_loop_base sigma j s Hc Hj))) as R.
   exact (cper_trans _ _ _ _ _ _ G1 L (cper_sym _ _ _ _ _ G1 R)).
 Qed.

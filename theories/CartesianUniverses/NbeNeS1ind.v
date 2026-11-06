@@ -233,7 +233,32 @@ Qed.
 
 (** So at that stage [s1ind] reads, up to the fuel, the neutral
     [s1ind] reflected at the motive under the scrutinee shifted to the
-    stage, a closure equal to [(A, ρ', δ')] at the level [l]. *)
+    stage. *)
+Lemma rcof_s1ind_ne C b w x rho delta sigma e TC tb tl : cereg rho -> ~ s1sel e ->
+  crnf (comp_shift sigma (ceval x rho delta)) e ->
+  crbty C (ccons (fun _ => vvar0) (cenv_ren S (cenv_shift sigma rho))) (dcomp sigma delta) TC ->
+  crb C (ccons (fun _ => vbase) (cenv_shift sigma rho)) (dcomp sigma delta)
+    (comp_shift sigma (ceval b rho delta)) tb ->
+  crb C (ccons (fun _ => vloop0) (cenv_shift dshift (cenv_shift sigma rho)))
+    (dcomp dshift (dcomp sigma delta)) (cloop (comp_shift sigma (ceval (plam w) rho delta))) tl ->
+  rcof (fun m => ceval (s1ind C b w x) rho delta m sigma)
+    (fun m => reflect m C (cat (ccons (comp_shift sigma (ceval x rho delta)) (cenv_shift sigma rho)) m)
+       (dcomp sigma delta) (s1ind TC tb tl e)).
+Proof.
+  intros G He Hx H0 H1 H2.
+  destruct (ceval_s1ind_ne _ _ _ _ _ _ _ _ _ _ _ G He Hx H0 H1 H2) as (m0 & E).
+  pose proof (cereg_mono _ G) as Mr.
+  split; intros m; exists (S (S (Nat.max m m0))).
+  - eapply rle_trans; [apply (cmono_eval _ _ _ Mr m (S (S (Nat.max m m0)))); lia |].
+    rewrite E by lia; apply reflect_le; [lia | | apply seq_refl].
+    intros [| j] s; [| apply rle_refl]; apply eval_le; [lia | apply env_le_refl].
+  - rewrite E by lia; apply reflect_le; [lia | | apply seq_refl].
+    intros [| j] s; [apply eval_le; [lia | apply cat_le; [exact G | lia]] |].
+    apply Mr; lia.
+Qed.
+
+(** And it is neutral there, at a closure equal to [(A, ρ', δ')] at the
+    level [l]. *)
 Lemma cneu_s1ind l A rho' delta' C b w x rho delta sigma e TC tb tl : cereg rho -> ~ s1sel e ->
   crnf (comp_shift sigma (ceval x rho delta)) e ->
   crbty C (ccons (fun _ => vvar0) (cenv_ren S (cenv_shift sigma rho))) (dcomp sigma delta) TC ->
@@ -246,16 +271,7 @@ Lemma cneu_s1ind l A rho' delta' C b w x rho delta sigma e TC tb tl : cereg rho 
   cneu l (uels l) A rho' delta' (ceval (s1ind C b w x) rho delta) sigma (s1ind TC tb tl e).
 Proof.
   intros G He Hx H0 H1 H2 (R1 & T).
-  destruct (ceval_s1ind_ne _ _ _ _ _ _ _ _ _ _ _ G He Hx H0 H1 H2) as (m0 & E).
-  pose proof (cereg_mono _ G) as Mr.
   exists C, (ccons (comp_shift sigma (ceval x rho delta)) (cenv_shift sigma rho)), (dcomp sigma delta), R1.
   split; [apply cereg_ccons; [apply creg_shift, creg_eval, G | apply cereg_shift, G] |].
-  split; [exact T |].
-  split; intros m; exists (S (S (Nat.max m m0))).
-  - eapply rle_trans; [apply (cmono_eval _ _ _ Mr m (S (S (Nat.max m m0)))); lia |].
-    rewrite E by lia; apply reflect_le; [lia | | apply seq_refl].
-    intros [| j] s; [| apply rle_refl]; apply eval_le; [lia | apply env_le_refl].
-  - rewrite E by lia; apply reflect_le; [lia | | apply seq_refl].
-    intros [| j] s; [apply eval_le; [lia | apply cat_le; [exact G | lia]] |].
-    apply Mr; lia.
+  exact (conj T (rcof_s1ind_ne _ _ _ _ _ _ _ _ _ _ _ G He Hx H0 H1 H2)).
 Qed.

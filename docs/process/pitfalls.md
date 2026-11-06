@@ -58,6 +58,8 @@ also goes into its standards.
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 
+- `Attempt to save an incomplete proof` after a `try (... lemma ...)` case split: `try` also swallows `The variable ... was not found`, so a lemma whose module is not imported fails silently and leaves every goal it should close; step to the goals and run the tactic without `try` to see the error, then import the module (2026-11-06).
+- `destruct (H dvar) as [...]` on an inductive relation at `comp_shift dvar X`, `The term "Hh" has type "chcom c ..." while it is expected to have type "chcom c' ..."`: `destruct` generalizes the indices and loses their link to `X`; use `pose proof (H dvar) as Hp; inversion Hp as [...]; subst` (2026-11-06).
 - `destruct (teq_sigma_rel ...) as (RA0 & _ & DA & _ & H)`, "This variable is used in hypothesis H": `_` clears a relation that later conjuncts mention. Name it. (2026-11-05)
 - `t1; t2; [a | b]`, "Incorrect number of goals" or "expected 4 tactics": the selector counts every goal of the whole chain, not those of `t2` on one goal. Parenthesize, `t1; (t2; [a | b])`, or close the goals with `first [...]`. (2026-11-05)
 - `..` twice in a list of goal selectors: not allowed. Repeat the tactic for each further range. (2026-10-23)

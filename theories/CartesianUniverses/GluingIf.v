@@ -14,7 +14,7 @@
     ([gsem_ty_subst1]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingBoolParts,
+    Dependencies: CartesianUniverses.GluingBoolParts, CartesianUniverses.GluingBranch,
     CartesianUniverses.GluingReflect, CartesianUniverses.GluingReflectEl,
     CartesianUniverses.GluingReflectPath,
     CartesianUniverses.NbeNeIfStuck, CartesianUniverses.Functionality,
@@ -27,7 +27,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingBoolParts.
+From Loquat.CartesianUniverses Require Export GluingBoolParts GluingBranch.
 From Loquat.CartesianUniverses Require Import ContextLaws Functionality GluingParts GluingReflect
   GluingReflectEl GluingReflectPath Inversion NbeNeIfStuck NbeSemDsubst NbeShiftLaws NbeSubst NbeSubstWk
   Presupposition SyntaxLaws.
@@ -57,19 +57,10 @@ Section If.
   Let Rb : creg b := creg_eval u _ delta Gr.
   Let Pb : cper TBool rho delta b b := genv_tm_cper _ _ _ _ _ _ _ _ Tu Hg.
 
-  (** The motive's instance under its binder. *)
-  Lemma gif_motive_eq : ty_subst (scons (var 0) (fun n => tm_ren S (tm_dsubst dvar (tau n))))
-    (ty_dsubst (dcomp dvar delta) C) = C0.
-  Proof.
-    assert (E : ty_dsubst (dcomp dvar delta) C = ty_dsubst delta C).
-    { transitivity (ty_dsubst dvar (ty_dsubst delta C)); [rewrite ty_dsubst_comp; reflexivity | apply ty_dsubst_id]. }
-    rewrite E; apply ty_subst_ext; intros [| n]; [reflexivity |]; cbn; rewrite tm_dsubst_id; reflexivity.
-  Qed.
-
   Lemma gif_wf : wf_ty [] (TBool :: Delta) C0.
   Proof.
     pose proof (genv_wf_ty _ _ _ _ _ _ (genv_motive _ _ _ _ _ _ Hg) _ HC) as H.
-    rewrite gif_motive_eq in H; exact H.
+    rewrite ty_motive_eq in H; exact H.
   Qed.
 
   (** The scrutinee is related to what it reads. *)
@@ -139,33 +130,12 @@ Section If.
     assert (Tt : has_ty phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply T_true | apply T_false]; exact HG).
     assert (It : gsem_tm phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply gsem_T_true | apply gsem_T_false]).
     assert (Et : tm_subst tau (tm_dsubst delta t) = t) by (destruct Ht as [-> | ->]; reflexivity).
-    pose proof (gsem_ty_subst1 _ _ _ _ _ (W_bool _ _ HG) HC Tt (gsem_W_bool _ _) IC It) as IT.
-    destruct (gsem_tm_inst _ _ _ _ IT Iv _ _ _ _ Hg) as (l & Gv).
     pose proof (cper_rnf t rho delta Gr) as Hxx.
     destruct (cper_reg _ _ _ _ _ Hxx) as (Rx & _).
-    pose proof (cereg_ccons _ _ Rx Gr) as Gx.
     assert (Hx : cper TBool rho delta (fun _ _ => RNf t) (ceval t rho delta)).
     { apply cper_bool_const; [exact Ht | exact Gr | exact Rx | intros m s; right; exists t; reflexivity |].
       intros s; exists 0; intros m _; reflexivity. }
-    destruct (genv_family_cper _ _ _ _ _ _ _ _ _ _ HC Hg Hx) as (k & C1).
-    pose proof (cteq_sym _ _ _ _ _ _ _ Gx Gr C1) as C2.
-    pose proof (creg_eval v _ delta Gr) as Rv.
-    pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gx C2) (genv_tm_cper _ _ _ _ _ _ _ _ Tv Hg)) as Pv.
-    pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gx C2 Pv Gv) as G.
-    (* At the closure shifted to the identity stage. *)
-    pose proof (cereg_shift dvar _ Gr) as Gs.
-    pose proof (cereg_ccons _ _ Rx Gs) as Gx'.
-    pose proof (ceenv_ccons _ _ _ _ (comp_eq_refl (fun _ _ => RNf t)) (ceenv_sym _ _ (ceenv_shift_dvar _ Gr))) as Ee.
-    pose proof (seq_sym _ _ (dcomp_id_l delta)) as Sd.
-    pose proof (comp_eq_sym _ _ (comp_eq_shift_dvar _ Rv)) as Ev.
-    pose proof (creg_shift dvar _ Rv) as Rv'.
-    pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gx Gx' Ee Sd Rv' Ev G) as G'.
-    pose proof (cper_ext _ _ _ _ _ _ _ Gx' Ev Ev Rv' Rv' (cper_eenv _ _ _ _ _ _ _ Gx Gx' Ee Sd Pv)) as Pv'.
-    destruct (cper_crb_self _ _ _ _ Gx' Pv') as (n & Hn).
-    exists n; split; [exact Hn |].
-    pose proof (gtie_ext _ _ _ _ _ Rv' Ev (genv_tm_tie _ _ _ _ _ _ _ _ Tv Hg)) as Hy.
-    pose proof (gl_reify _ _ _ _ _ _ _ _ _ Gx' G' Hy Pv' Hn) as Nn.
-    rewrite ty_inst_subst1, Et in Nn; exact Nn.
+    exact (gl_branch_const _ _ _ _ _ _ _ _ _ _ (W_bool _ _ HG) HC Tt Tv (gsem_W_bool _ _) IC It Iv Hg Et Hx).
   Qed.
 
   (** A neutral scrutinee: the [if] of the readbacks, reflected. *)
@@ -180,7 +150,7 @@ Section If.
     destruct IC as (lC & ICl).
     (* The motive's normal type. *)
     pose proof (ICl _ _ _ _ (genv_motive _ _ _ _ _ _ Hg)) as Hm.
-    rewrite gif_motive_eq in Hm.
+    rewrite ty_motive_eq in Hm.
     pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ (cper_rnf (var 0) _ delta Gr)))
       (cereg_ren S _ (cereg_shift dvar _ Gr))) as Gm.
     destruct (gty_at _ _ _ _ _ _ Gm Hm) as (Pm & Em & Dm & Hpm).
