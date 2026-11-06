@@ -107,11 +107,12 @@ or "below", it means the backlog of its date, which
   component; (c) hold `gtie` of the whole equivalence, the option the entry
   below rejected. Chosen (a): it replaces `greify`, and `grr_glue` no longer
   asks reification at the equivalence. Tested: every move of `gglue_parts`, and
-  reflection and reification at a Glue type reading it. Untested: part (n4d6)
-  must supply it, by reification at the equivalence with `gtie` of the
-  syntactic function from the fundamental lemma. Reversing costs
+  reflection and reification at a Glue type reading it. Tested on 2026-11-06 by
+  `gsem_W_glue` (`GluingGlueForm.v`), which supplies it by reification at the
+  equivalence, with `gtie` of the term from its typing (`genv_tm_tie`), so the
+  fundamental lemma is not needed for it. Reversing costs
   `GluingEquivNf.v` and the conjunct in the moves of `gglue_parts`, and puts
-  `greify` back; it stops being cheap once (n4d6) reads it. Decided under the
+  `greify` back; it stopped being cheap once (n4d6c) read it. Decided under the
   reversible-decision rule; the owner may overturn it.
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of

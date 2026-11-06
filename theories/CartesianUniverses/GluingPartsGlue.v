@@ -94,26 +94,25 @@ Qed.
 
 (** A Glue type's parts, off its cofibration, are related to the parts
     the closure reads, given reification at its equivalence. *)
-Lemma gglue_parts_nf l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> gterm)
-    (PT : stage -> gtype) (ET : stage -> gterm) EF Gamma a' T' f' B' :
+Lemma gglue_parts_read l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> gterm)
+    (PT : stage -> gtype) (ET : stage -> gterm) EF Gamma a' T' f' B' N :
   cereg rho -> decide [] (csubst delta a) = false ->
   (forall s, glu_ l G B (cenv_shift s rho) (dcomp s delta) (PB s) (EB s)) ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      glu_ l G T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
-  tyof (TGlue a T f B) rho delta Gamma (TGlue a' T' f' B') ->
+  wf_ty [] Gamma (TGlue a' T' f' B') ->
+  crbty (TGlue a T f B) rho delta N ->
   gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
-  exists S' s X, crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X) /\
-    nfglue_of Gamma a' T' f' B' (faces (csubst delta a)) S' s X /\
-    nbety Gamma (TGlue a' T' f' B') (TGlue (ccanon (csubst delta a)) S' s X).
+  exists S' s X, N = TGlue (ccanon (csubst delta a)) S' s X /\
+    nfglue_of Gamma a' T' f' B' (faces (csubst delta a)) S' s X.
 Proof.
-  intros Gr Hoff HB HT (N & Hr & Hn & Hb) (Ha1 & Ha2 & Pb & Pt).
+  intros Gr Hoff HB HT Hw Hr (Ha1 & Ha2 & Pb & Pt).
   assert (Hc : forall e, In e (faces (csubst delta a)) -> decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
     by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
-  assert (Hr0 := Hr).
   destruct (crbty_glue_inv _ _ _ _ _ _ _ Hoff Hr) as (m & S' & s & X & -> & E1 & E2 & E3).
-  exists S', s, X; split; [exact Hr0 | split; [| exact Hb]].
+  exists S', s, X; split; [reflexivity |].
   destruct (ccanon_entails _ _ Ha1 Ha2 Hoff) as [H1 H2].
-  apply ng_parts; [exact (nfty_of_wf _ _ _ Hn) | | exact H1 | exact H2 | | |].
+  apply ng_parts; [exact Hw | | exact H1 | exact H2 | | |].
   - intros H; pose proof (decide_agree _ _ Ha1 Ha2) as Ag.
     rewrite (decide_complete _ _ H), Hoff in Ag; discriminate.
   - refine (rbsys_ty_nftysys _ _ _ _ _ (faces_proper _) _ E1).
@@ -130,6 +129,24 @@ Proof.
     refine (proj1 (tyof_read _ _ _ _ _ _ G0 (glu_tyof _ _ _ _ _ _ _ (HB dvar) G0 _ _ P0) _)).
     refine (crbty_ext _ _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) (seq_sym _ _ (dcomp_id_l _)) _).
     exists (S m); exact (readback_ty_le _ _ _ _ _ _ _ _ (le_S _ _ (le_n _)) (env_le_refl _) (seq_refl _) E3).
+Qed.
+
+Lemma gglue_parts_nf l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> gterm)
+    (PT : stage -> gtype) (ET : stage -> gterm) EF Gamma a' T' f' B' :
+  cereg rho -> decide [] (csubst delta a) = false ->
+  (forall s, glu_ l G B (cenv_shift s rho) (dcomp s delta) (PB s) (EB s)) ->
+  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
+     glu_ l G T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
+  tyof (TGlue a T f B) rho delta Gamma (TGlue a' T' f' B') ->
+  gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
+  exists S' s X, crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X) /\
+    nfglue_of Gamma a' T' f' B' (faces (csubst delta a)) S' s X /\
+    nbety Gamma (TGlue a' T' f' B') (TGlue (ccanon (csubst delta a)) S' s X).
+Proof.
+  intros Gr Hoff HB HT (N & Hr & Hn & Hb) Hp.
+  destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff HB HT (nfty_of_wf _ _ _ Hn) Hr Hp)
+    as (S' & s & X & -> & Ng).
+  exists S', s, X; exact (conj Hr (conj Ng Hb)).
 Qed.
 
 (** * Examples *)

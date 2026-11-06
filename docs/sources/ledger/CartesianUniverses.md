@@ -455,6 +455,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingPathRules.v` | written | here, following C3's `GluingPaths.v`: the semantic rules of path types |
 | `CartesianUniverses/GluingWeaken.v` | written | here, after `NbeSemEquiv.v`'s weakening lemmas: the semantic judgments weakened by a variable and by a dimension |
 | `CartesianUniverses/GluingEquivTy.v` | written | here, following `NbeSemEquiv.v`'s order: the type judgment at contractible types, fibers and equivalences |
+| `CartesianUniverses/GluingGlueForm.v` | written | here, following C3's `GluingGlue.v`: the semantic formation rule of Glue types |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |

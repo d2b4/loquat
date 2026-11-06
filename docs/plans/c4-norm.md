@@ -38,10 +38,7 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d6c) Glue's formation, whose rule supplies
-      the normal form of the equivalence that `gglue_parts` holds
-      (`GluingEquivNf.v`), by reification with `gtie` of the syntactic function
-      from the fundamental lemma; (n4d6d) `glue` and `unglue`; (n4d7) `if` and the circle; (n4d8) the
+    - (n4d6d) `glue` and `unglue`; (n4d7) `if` and the circle; (n4d8) the
       universes and the codes.
   - (n4e) composition, after C3's `GluingCom*.v`;
   - (n4f) the fundamental lemma and soundness, after C3's
@@ -57,8 +54,8 @@ fragment, which has no Kan composition and no Glue types.
   hold such a reading in `tyof` at every stage. What is left to show is
   that gluing supplies it, by (n4d)'s route. `GluingEnv.v`'s `genv_ty_rel`
   relates an instance of a type to its closure, which gives `nbety`
-  (`GluingPiParts.v`'s `gty_rel_nbety`), and Π, Σ and paths supply `tyof` so;
-  the rest of (n4d) has yet to, at Glue types and the codes.
+  (`GluingPiParts.v`'s `gty_rel_nbety`), and Π, Σ, paths and Glue types supply
+  `tyof` so; the rest of (n4d) has yet to, at the codes.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since
