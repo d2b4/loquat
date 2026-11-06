@@ -767,3 +767,29 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `NbeElPrem.v` states `ceenv_shift_seq`, a one-line law of environments that says nothing of a
+  decoding's premises and follows `NbeRegular.v`'s `comp_eq_shift_seq`. Eleven files import
+  `NbeElPrem.v` for that law alone: `NbeNeLayers.v`, which so loads 58 modules by no other route,
+  and `NbeComElNe.v`, 6; copies of both with the law restated and the import removed compile. The
+  others (`NbeComElNeAgree.v`, `NbeKanGlueEl.v`, `GluingPartsStage.v`, `GluingKanBound.v`,
+  `GluingKanStage.v`, `GluingKanFill.v`, `GluingKanPiLine.v`, `GluingKanPiPoint.v`,
+  `GluingKanSigmaFill.v`) load the module anyway, but name it for no reader. Fixing it gains the two
+  lighter loads and an import less in each. Builds on it: those files, and (n4e4e2) and (n4e5), not
+  yet written. Fix, one batch: move the law to `NbeRegular.v` after `comp_eq_shift_seq`, drop the
+  import from the eleven, and rebuild, giving a file above any import it had only through them.
+- `GluingKanPiFam.v` is over the guideline at 261 lines, and opens with `cteq_pi_parts`, a law of the
+  model that says nothing of gluing, whose Σ sibling `cteq_sigma_parts` is in `NbeKanSigmaLaws.v`. It
+  sits there since it reads `ceenv_ren_id_shift`, `NbeRbPi.v`'s, a law of environments no
+  more about Π; a copy of `NbeKanPiLaws.v` with both after `cteq_pi_fam` compiles. Fixing it gains
+  the file its place under the guideline and the Π law its sibling's place. Builds on it: `NbeRbPi.v`
+  and the twelve other files that read `ceenv_ren_id_shift`, and `GluingKanPiFam.v`. Fix, one batch: move
+  `ceenv_ren_id_shift` to `NbeShiftLaws.v` after `ceenv_ren_id`, and `cteq_pi_parts` to
+  `NbeKanPiLaws.v` after `cteq_pi_fam`.
+- `GluingTie.v` is over the guideline at 258 lines and holds two subjects: the relation of a term to
+  a computation, `gtie`, and that of a type to a closure, `gty_rel`, with `gfun_tie`, which reads both.
+  Nothing of `gtie`'s laws reads `gty_rel`. Fixing it gains two files a reader can take in at once.
+  Builds on it: `GluingClauses.v`, `GluingTieLaws.v` and `GluingTieMove.v`, which export it, and all
+  that read them. Fix, one batch: move the sections "A type related to a closure" and "A Glue type's
+  function" but for the `gtie` laws among them to a new `GluingTyRel.v` that exports `GluingTie.v`,
+  with its ledger row, and have those three import what each reads.
