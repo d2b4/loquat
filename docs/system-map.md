@@ -769,15 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- `GluingKanStage.v`'s `later_cons`, `later_ty` and `later_tm` restate `dcomp_dup_r_seq`
-  (`CartesianInterval/Stages.v`), `ty_dsubst_dup_dscons` (`LibCubical/Contexts.v`) and `tube_tm`
-  (`GluingComBase.v`), each of which proves its statement by conversion; `GluingKanFill.v`'s
-  `fill_gty`, `fill_gtm` and `fill_gty1` are the same three and `later_ty1` at `dshift`; and its
-  `sat_cbot` restates `Semantics.sat_cbot_any`. Fixing it gains one statement of each, and the
-  files of (n4e4d) and (n4e4e), which read these stages, a name to look for. Builds on it:
-  `GluingKanFill.v`, `GluingKanStage.v` and `GluingKanPiLine.v`, at about twenty sites. Fix, one
-  batch: delete the restatements and use the originals, with `later_ty1` moved ahead of
-  `GluingKanFill.v` as the one general form.
 - `GluingKanFill.v`'s `fill_self` and `GluingKanPiLine.v`'s `pl_self` say the same of a
   `gcom_prem`, one at `A` and one at `TPi A1 B1`, with one proof, four projections into
   `gp_model`. Fixing it gains a name in place of the projections; the cases of (n4e4d) to (n4e5)

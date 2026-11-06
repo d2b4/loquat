@@ -59,9 +59,6 @@ Qed.
 
 (** * The coercion *)
 
-Lemma sat_cbot delta : ~ Semantics.sat delta cbot.
-Proof. intros F; discriminate F. Qed.
-
 Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
   (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
@@ -76,9 +73,9 @@ Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
 Proof.
   intros HL HT Hw Hu Hb Hbt Pb K.
   refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _ K).
-  1, 2: intros sigma x F; exfalso; exact (sat_cbot _ F).
+  1, 2: intros sigma x F; exfalso; exact (Semantics.sat_cbot_any _ F).
   split; [reflexivity | split; [reflexivity | split; [reflexivity | split; [exact HT | split; [exact Pb | split]]]]];
-    intros sigma; [intros x |]; intros F; exfalso; exact (sat_cbot _ F).
+    intros sigma; [intros x |]; intros F; exfalso; exact (Semantics.sat_cbot_any _ F).
 Qed.
 
 Theorem gcoe_at l A rho delta Delta A' r r' u U :
@@ -101,12 +98,6 @@ Local Notation A0 := (ty_dsubst Z A).
 
 Lemma fill_gctx sigma : dctx sigma (dshift_ctx Delta) = dctx (dcomp sigma dshift) Delta.
 Proof. rewrite <- (dctx_dshift Delta), dctx_comp; reflexivity. Qed.
-
-Lemma fill_gty x sigma C : ty_dsubst (dscons x sigma) (ty_dsubst Z C) = ty_dsubst (dscons x (dcomp sigma dshift)) C.
-Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. Qed.
-
-Lemma fill_gtm x sigma u : tm_dsubst (dscons x sigma) (tm_dsubst Z u) = tm_dsubst (dscons x (dcomp sigma dshift)) u.
-Proof. rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros [| i]; reflexivity. Qed.
 
 Lemma fill_gstage sigma x :
   seq (dscons x (dcomp (dcomp sigma dshift) delta)) (dcomp (dscons x (dcomp sigma D0)) Z).
@@ -168,9 +159,6 @@ Proof. unfold dshift_dim; rewrite !dsubst_comp; apply dsubst_ext; intros; reflex
 Lemma fill_cof : csubst D0 (cshift a) = cshift (csubst delta a).
 Proof. unfold cshift; rewrite !csubst_comp; apply csubst_ext; intros; reflexivity. Qed.
 
-Lemma fill_gty1 q C : ty_dsubst dshift (ty_dsubst1 q C) = ty_dsubst1 (dshift_dim q) (ty_dsubst Z C).
-Proof. unfold ty_dsubst1; rewrite !ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. Qed.
-
 Lemma fill_sat sigma : Semantics.sat (dcomp sigma D0) (cshift a) -> Semantics.sat (dcomp (dcomp sigma dshift) delta) a.
 Proof. exact (proj1 (InstanceLaws.sat_line_stage sigma dshift (dvar 0) delta a)). Qed.
 
@@ -187,19 +175,19 @@ Proof.
   assert (G1 : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
   pose proof (creg_eval B _ delta G) as RB.
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PM K).
-  - intros sigma x; rewrite fill_gctx, fill_gty.
+  - intros sigma x; rewrite fill_gctx, ty_dsubst_dup_dscons.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (G1 _) (GS _) (fill_cteq _ _) (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x)).
   - rewrite fill_dims, fill_cof; exact (kan_ok_fill _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
-  - intros sigma x Hs; rewrite fill_gctx, fill_gty, fill_gtm.
+  - intros sigma x Hs; rewrite fill_gctx, ty_dsubst_dup_dscons, tube_tm.
     refine (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ (G1 _) (GS _) (fill_cteq sigma x) _
       (gp_tube _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x (fill_sat _ Hs))).
     exact (fill_cper _ _ _ _ _ _ _ _ (GS _) (GS _) (fill_tube_eq sigma x) (creg_eval _ _ _ (G1 _)) (Pt sigma x Hs)).
-  - intros sigma x Hs; rewrite fill_gctx, fill_gty, fill_gtm.
+  - intros sigma x Hs; rewrite fill_gctx, ty_dsubst_dup_dscons, tube_tm.
     exact (fill_tie _ _ _ _ _ _ _ _ (GS _) (fill_tube_eq sigma x)
       (gp_tube_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x (fill_sat _ Hs))).
   - rewrite fill_dims in Pb |- *.
     pose proof (gl_dsubst l dshift _ _ _ _ _ _ _ G RB (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as G0.
-    rewrite dctx_dshift, fill_gty1 in G0.
+    rewrite dctx_dshift, ty_dsubst_dsubst1 in G0.
     assert (Cl : cteq l A E0 (dcomp dshift (dscons (dsubst delta r) delta)) A0 E0
         (dscons (dshift_dim (dsubst delta r)) D0)).
     { apply (cteq_dsubst_r _ _ _ _ _ _ _ _ GE GE).
@@ -214,7 +202,7 @@ Proof.
     rewrite Nat.max_id in Gm; exact Gm.
   - rewrite fill_dims.
     pose proof (gtie_dsubst dshift _ _ _ _ RB (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as G0.
-    rewrite dctx_dshift, fill_gty1 in G0.
+    rewrite dctx_dshift, ty_dsubst_dsubst1 in G0.
     exact (fill_tie _ _ _ dshift B _ E0 D0 GE (comp_eq_shift_eval _ _ _ _ G) G0).
 Qed.
 

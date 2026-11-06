@@ -258,7 +258,7 @@ Lemma pl_Kf s y0 : ckan_at l FL FL (Es s) (Es s) (Dp s y0).
 Proof.
   assert (Gs : cereg (cenv_shift (dscons y0 s) E0)) by (apply cereg_shift, pl_GE0).
   pose proof (proj1 (gen_point D0 Ee s y0 pl_Ge)) as Eg0.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs (pl_GE _) (pl_GE _) Eg0 Eg0 (later_cons _ _ _) (KF (dscons y0 s))).
+  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs (pl_GE _) (pl_GE _) Eg0 Eg0 (dcomp_dup_r_seq _ _) (KF (dscons y0 s))).
 Qed.
 
 Lemma pl_fill_self s x : cper AS (Es s) (Dp s x) (ceval Fv (Es s) (Dp s x)) (ceval Fv (Es s) (Dp s x)).
@@ -267,7 +267,7 @@ Proof. exact (proj1 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G pl_self r' r' 
 (** The filler's value, at the point, is its value at the generic point shifted. *)
 Lemma pl_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval Fv E0 (dup D0))) (ceval Fv (Es s) (Dp s x)).
 Proof.
-  refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ pl_GE0) (comp_eq_eval _ _ _ _ _ _ (later_cons _ _ _))).
+  refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ pl_GE0) (comp_eq_eval _ _ _ _ _ _ (dcomp_dup_r_seq _ _))).
   exact (proj1 (gen_point D0 Ee s x pl_Ge)).
 Qed.
 

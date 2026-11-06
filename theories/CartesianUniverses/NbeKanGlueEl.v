@@ -81,9 +81,6 @@ Proof. intros GF H; exact (ceenv_trans _ _ _ (ceenv_shift sigma _ _ H) (ceenv_sh
 Lemma stage_later D D0 s sigma : seq D (dcomp s D0) -> seq (dcomp sigma D) (dcomp (dcomp sigma s) D0).
 Proof. intros H; exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl sigma) H) (seq_sym _ _ (dcomp_assoc _ _ _))). Qed.
 
-Lemma seq_point_dup x sigma y D : seq (dcomp (dscons x (dcomp sigma (dscons y D))) (dup dshift)) (dscons x (dcomp sigma D)).
-Proof. intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn; reflexivity. Qed.
-
 Lemma seq_point_sh1 x sigma D r :
   seq (dcomp (dscons x (dcomp sigma D)) (fun n => dsubst dshift (dscons r dvar n))) (dscons (dsubst (dcomp sigma D) r) (dcomp sigma D)).
 Proof. intros [| n]; unfold dcomp; cbn; rewrite <- ?dsubst_dcomp; reflexivity. Qed.
@@ -235,7 +232,7 @@ Proof.
   apply (ic_kan_widened _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE' H).
   - intros s1 Ha sigma y; apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma (dcomp s1 s))), x; split; [exact (HE3 _ _ _) | split].
-    + exact (seq_trans _ _ _ (seq_point_dup _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
+    + exact (seq_trans _ _ _ (seq_dcomp_dup_dshift _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (seq_trans _ _ _ (stage_later _ _ _ (dcomp sigma' sigma) (HD1 s1))
         (dcomp_seq _ _ _ _ (dcomp_assoc _ _ _) (seq_refl _))))).
       exact (sat_call_at _ _ _ _ Ha).
@@ -301,7 +298,7 @@ Proof.
       (comp_eq_eval _ _ _ _ _ Q' S') P).
   - intros s Ha sigma y; apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma s)), x; split; [exact (HE3 _ _ _) | split].
-    + exact (seq_trans _ _ _ (seq_point_dup _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
+    + exact (seq_trans _ _ _ (seq_dcomp_dup_dshift _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (seq_trans _ _ _
         (stage_later _ _ _ (dcomp sigma' sigma) (seq_refl (dcomp s delta)))
         (dcomp_seq _ _ _ _ (dcomp_assoc _ _ _) (seq_refl _))))).
