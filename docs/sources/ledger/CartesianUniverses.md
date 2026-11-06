@@ -462,7 +462,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingBoolParts.v` | written | here, following C3's `GluingIf.v` and `GluingComBool.v`: normal forms at `bool`, and a glued substitution under the motive's binder |
 | `CartesianUniverses/GluingIf.v` | written | here, following C3's `GluingIf.v`: the semantic rule of `if` |
 | `CartesianUniverses/GluingS1Rules.v` | written | here, following C3's `GluingS1Rules.v`: the circle's formation, `base` and `loop` in the semantic judgments |
-| `CartesianUniverses/GluingBranch.v` | written | here, following C3's `GluingIf.v`: a branch of an eliminator at a closed scrutinee, its readback and normal form, shared by `if` and `s1ind` |
+| `CartesianUniverses/GluingBranch.v` | written | here, following C3's `GluingIf.v`: a branch of an eliminator at a closed scrutinee, its readback and normal form, and a glued substitution under the motive's binder, shared by `if` and `s1ind` |
 | `CartesianUniverses/GluingS1indParts.v` | written | here, following C3's `GluingS1indNf.v`: normal forms at the circle, a selected normal form at later stages, the motive's binder and its line |
 | `CartesianUniverses/GluingS1indBranch.v` | written | here, following C3's `GluingS1indNf.v` and C4's `NbeSemS1indNe.v`: the branch at `loop` at the fresh dimension |
 | `CartesianUniverses/GluingS1indNf.v` | written | here, following C3's `GluingS1indNf.v` and C4's `GluingIf.v`: `s1ind` under a glued substitution, at a scrutinee reading a normal form |

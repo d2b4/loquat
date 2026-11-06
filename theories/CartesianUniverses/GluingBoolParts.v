@@ -13,7 +13,8 @@
     evaluation of [if] reads.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingSemantic, CartesianUniverses.NbeCanon,
+    Dependencies: CartesianUniverses.GluingSemantic,
+    CartesianUniverses.GluingBranch, CartesianUniverses.NbeCanon,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeDistinct,
     CartesianUniverses.NbeFundamentalEnv, CartesianUniverses.NfOfInv,
     CartesianUniverses.NfOfUnique, CartesianUniverses.Presupposition,
@@ -25,7 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingSemantic.
-From Loquat.CartesianUniverses Require Import ContextLaws NbeCanon NbeCperStat NbeDistinct
+From Loquat.CartesianUniverses Require Import ContextLaws GluingBranch NbeCanon NbeCperStat NbeDistinct
   NbeFundamentalEnv NfOfInv NfOfUnique Presupposition.
 Import ListNotations.
 
@@ -89,19 +90,11 @@ Lemma genv_motive phi Gamma Delta tau rho delta : genv phi Gamma Delta tau rho d
   genv phi (TBool :: Gamma) (TBool :: Delta) (scons (var 0) (fun n => tm_ren S (tm_dsubst dvar (tau n))))
     (ccons (fun _ => vvar0) (cenv_ren S (cenv_shift dvar rho))) (dcomp dvar delta).
 Proof.
-  intros Hg; pose proof Hg as (_ & HG & HD & Gr & _).
-  assert (Wc : wf_ctx [] (TBool :: Delta)) by exact (C_cons _ _ _ HD (W_bool _ _ HD)).
-  assert (Hxi : ren_ok S (dctx dvar Delta) (TBool :: Delta)) by (rewrite dctx_id; exact (ren_ok_shift _ _)).
-  pose proof (genv_later dvar S _ _ _ _ _ _ _ Hg Hxi Wc) as Hg1.
-  pose proof (cereg_ren S _ (cereg_shift dvar _ Gr)) as G1.
-  assert (Hv : in_ctx (TBool :: Delta) 0 TBool) by exact (in_here _ _).
-  apply (genv_cons _ _ _ _ _ _ _ _ _ 0 Hg1 (W_bool _ _ HG) (cper_rnf (var 0) _ _ G1)).
-  - refine (gtie_ccof _ _ _ _ _ (proj1 (cper_reg _ _ _ _ _ (cper_rnf (var 0) _ delta G1))) _
-      (gtie_var _ _ _ TBool _ (dcomp dvar delta) G1 Hv _)).
-    + split; intros m; exists 1; intros s; [destruct m; cbn; reflexivity || exact I | cbn; reflexivity].
-    + intros tau' xi D _ _; exists 0, bool_rel; apply teq_bool_any.
-  - apply (gl_nf_closed _ _ _ _ _ G1 Wc (fun _ => eq_refl)); intros s; apply nf_ne, no_var.
-    exact (T_var _ _ _ _ (wf_ctx_dsubst s _ Wc) (in_ctx_dsubst s _ _ _ Hv)).
+  apply genv_motive_at; [reflexivity | reflexivity | exact W_bool | exact (fun r d Gr => cper_rnf (var 0) r d Gr) | |
+    intros G r d tau' xi D _ _; exists 0, bool_rel; apply teq_bool_any |].
+  - split; intros m; exists 1; intros s; [destruct m; cbn; reflexivity || exact I | cbn; reflexivity].
+  - intros l r d D Gr Wc; apply (gl_nf_closed _ _ _ _ _ Gr Wc (fun _ => eq_refl)); intros s; apply nf_ne, no_var.
+    exact (T_var _ _ _ _ (wf_ctx_dsubst s _ Wc) (in_ctx_dsubst s _ _ _ (in_here _ _))).
 Qed.
 
 (** * Examples *)

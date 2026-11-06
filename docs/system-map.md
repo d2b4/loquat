@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `genv_motive` (`GluingBoolParts.v`) and `genv_motive_s1` (`GluingS1indParts.v`)
-  are one proof at two base types, differing in the type's formation, the model's
-  relation at the variable and the variable's gluing. Fixing it gains one statement of
-  a glued substitution under a motive's binder. Builds on it: `GluingIf.v` and
-  `GluingS1indNf.v`. Fix, one batch: state it over a type `A` closed under
-  substitution, taking those three as hypotheses, in `GluingBranch.v`, with the two as
-  its instances.
 - C4's `gif_const` (`GluingIf.v`) and `gs1ind_base` (`GluingS1indNf.v`) repeat one
   chain: the family's closures at the constant and at the scrutinee made equal by
   `genv_family_lvl`, the branch's instance by `gsem_ty_subst1`, and `gl_model` across

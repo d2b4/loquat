@@ -1,8 +1,9 @@
 (** A branch of an eliminator at a scrutinee that reads a closed normal form, in
     C4's semantic judgments (GluingSemantic.v): at the closure a neutral eliminator
     reads it in, the motive under the constant, its readback, and the normal form
-    it is related to, which the neutral [if] and [s1ind] read. Moved here from
-    GluingIf.v in part (n4d7b2) of C4's Norm (docs/plans/c4-norm.md).
+    it is related to, which the neutral [if] and [s1ind] read, and a glued
+    substitution under the motive's binder. Moved here from GluingIf.v in part
+    (n4d7b2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingIf.v (CartesianCircle), for what its
     rule of [if] and its GluingS1indNf.v's [s1ind] share.
@@ -28,6 +29,33 @@ Proof.
   assert (E : ty_dsubst (dcomp dvar delta) C = ty_dsubst delta C).
   { transitivity (ty_dsubst dvar (ty_dsubst delta C)); [rewrite ty_dsubst_comp; reflexivity | apply ty_dsubst_id]. }
   rewrite E; apply ty_subst_ext; intros [| n]; [reflexivity |]; cbn; rewrite tm_dsubst_id; reflexivity.
+Qed.
+
+(** Under the binder of a motive over a base type [A], which substitution leaves
+    alone: given its formation, the model's relation at the variable, the variable's
+    reflection and its gluing. *)
+Lemma genv_motive_at phi Gamma Delta tau rho delta A :
+  ty_ren S A = A -> (forall tau' delta', ty_subst tau' (ty_dsubst delta' A) = A) ->
+  (forall phi' G, wf_ctx phi' G -> wf_ty phi' G A) ->
+  (forall rho' delta', cereg rho' -> cper A rho' delta' (fun _ => vvar0) (fun _ => vvar0)) ->
+  (forall rho' delta', ccof (creflect A rho' delta' (var 0)) (fun _ => vvar0)) ->
+  (forall G rho' delta', gty_rel (A :: G) A A rho' delta') ->
+  (forall l rho' delta' D, cereg rho' -> wf_ctx [] (A :: D) ->
+    gl l A rho' delta' (A :: D) A (var 0) (fun _ => vvar0)) ->
+  genv phi Gamma Delta tau rho delta ->
+  genv phi (A :: Gamma) (A :: Delta) (scons (var 0) (fun n => tm_ren S (tm_dsubst dvar (tau n))))
+    (ccons (fun _ => vvar0) (cenv_ren S (cenv_shift dvar rho))) (dcomp dvar delta).
+Proof.
+  intros ER EA WA RA CA TA GA Hg; pose proof Hg as (_ & HG & HD & Gr & _).
+  assert (Wc : wf_ctx [] (A :: Delta)) by exact (C_cons _ _ _ HD (WA _ _ HD)).
+  assert (Hxi : ren_ok S (dctx dvar Delta) (A :: Delta)) by (rewrite dctx_id; exact (ren_ok_shift _ _)).
+  pose proof (genv_later dvar S _ _ _ _ _ _ _ Hg Hxi Wc) as Hg1.
+  pose proof (cereg_ren S _ (cereg_shift dvar _ Gr)) as G1.
+  pose proof (in_here Delta A) as Hv; rewrite ER in Hv.
+  apply (genv_cons _ _ _ _ _ _ _ _ _ 0 Hg1 (WA _ _ HG) (RA _ _ G1)); rewrite EA.
+  - exact (gtie_ccof _ _ _ _ _ (proj1 (cper_reg _ _ _ _ _ (RA _ (dcomp dvar delta) G1))) (CA _ _)
+      (gtie_var _ _ _ A _ (dcomp dvar delta) G1 Hv (TA _ _ _))).
+  - exact (GA _ _ _ _ G1 Wc).
 Qed.
 
 (** * A branch at a closed normal form *)

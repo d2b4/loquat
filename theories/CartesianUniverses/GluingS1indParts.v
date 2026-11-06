@@ -115,18 +115,9 @@ Lemma genv_motive_s1 phi Gamma Delta tau rho delta : genv phi Gamma Delta tau rh
   genv phi (TS1 :: Gamma) (TS1 :: Delta) (scons (var 0) (fun n => tm_ren S (tm_dsubst dvar (tau n))))
     (ccons (fun _ => vvar0) (cenv_ren S (cenv_shift dvar rho))) (dcomp dvar delta).
 Proof.
-  intros Hg; pose proof Hg as (_ & HG & HD & Gr & _).
-  assert (Wc : wf_ctx [] (TS1 :: Delta)) by exact (C_cons _ _ _ HD (W_s1 _ _ HD)).
-  assert (Hxi : ren_ok S (dctx dvar Delta) (TS1 :: Delta)) by (rewrite dctx_id; exact (ren_ok_shift _ _)).
-  pose proof (genv_later dvar S _ _ _ _ _ _ _ Hg Hxi Wc) as Hg1.
-  pose proof (cereg_ren S _ (cereg_shift dvar _ Gr)) as G1.
-  assert (Hv : in_ctx (TS1 :: Delta) 0 TS1) by exact (in_here _ _).
-  apply (genv_cons _ _ _ _ _ _ _ _ _ 0 Hg1 (W_s1 _ _ HG) (cper_vvar0 _ _ G1)).
-  - refine (gtie_ccof _ _ _ _ _ (proj1 (cper_reg _ _ _ _ _ (cper_vvar0 _ delta G1))) _
-      (gtie_var _ _ _ TS1 _ (dcomp dvar delta) G1 Hv _)).
-    + split; intros m; exists 1; intros s; [destruct m; cbn; reflexivity || exact I | cbn; reflexivity].
-    + intros tau' xi D _ _; exists 0, s1_rel; apply teq_s1, releq_refl.
-  - exact (gl_var0_s1 _ _ _ _ G1 Wc).
+  apply genv_motive_at; [reflexivity | reflexivity | exact W_s1 | exact cper_vvar0 | |
+    intros G r d tau' xi D _ _; exists 0, s1_rel; apply teq_s1, releq_refl | exact gl_var0_s1].
+  split; intros m; exists 1; intros s; [destruct m; cbn; reflexivity || exact I | cbn; reflexivity].
 Qed.
 
 (** * The motive at the line of the branch at [loop] *)
