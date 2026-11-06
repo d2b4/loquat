@@ -563,6 +563,9 @@ repository also goes into its standards.
   equality found". `rewrite (rbsys_ext _ f)` likewise rewrites the first
   instance twice. Give the pattern under its binder:
   `destruct (rbsys (fun e => readback _ _ _ _ _) _) eqn:E2`.
+- 2026-11-05: `t1; t2; split; [a | b]` dispatches `[a | b]` over every goal of the
+  whole chain, so it fails with "expected 4 tactics" when `t1` leaves two goals; write
+  `t1; t2; (split; [a | b])`. A goal selector is not the cause.
 
 ## Exports and shadowing
 

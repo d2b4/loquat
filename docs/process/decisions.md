@@ -19,6 +19,36 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the form chosen earlier today for the gluing
+  relation of C4's Norm part (n4) ([c4-norm.md](../plans/c4-norm.md)): it
+  keeps option (ii)'s recursion on a level and indexing by the type's
+  reading, and overturns "states each equation at the normal type".
+  Found when planning (n4b): since (n4a2) (variant (a′)) a normal Glue
+  type's `T` is a chain of Glue types with the placeholder `abort`,
+  which is not well typed, and C4's syntax has no system of types to
+  write it with, so no equation at such a normal type can hold, and any
+  neutral with such a motive has none either. Options: (a) normal forms
+  as C3's relation to terms (`NfOf.v`), whose uniqueness reads C3's
+  inversion of type equality, which C4 lacks before soundness, with each
+  clause that reads a type's parts also holding that the type reads as
+  the normal type those parts are related to, so that completeness
+  (`nbe_complete_ty`) gives two equal types one normal type and the
+  induction hypothesis equal parts; (b) (n4) for plain terms first, as
+  C2 did, whose plainness substitution through `TEl (var 0)` does not
+  preserve, so motives would have no `TEl`; (c) a type-level system in
+  C4's syntax, so that normal forms are typed, a change to the Spec
+  reopening every present file; (d) quoting normal types to codes, for
+  which a neutral's level is not available. Option (a) chosen, tested by
+  building it: `NfOfUnique.v`'s `nf_of_unique_all` is closed, with no
+  inversion of type equality. Not tested: that gluing can supply each
+  clause's reading, which (n4b)'s clauses are next to show. Reversing it
+  costs only `NfOf.v`, `NfOfCtx.v`, `NfOfInv.v`, `NfOfNbe.v` and
+  `NfOfUnique.v`; it stops being cheap once (n4c)'s reflection builds on
+  it. Decided under the reversible-decision rule; the owner may overturn
+  it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C4's readback writes a Glue code off its cofibration
   (part (n4a2) of [c4-norm.md](../plans/c4-norm.md)). Options: (a) as
   C3 writes a Glue type, its part a chain of Glue codes over `cbool l`

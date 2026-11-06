@@ -352,6 +352,13 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeFundamental.v` | written | C3's `NbeFundamental.v`, `cfundamental`, with the rules of the universes and the codes |
 | `CartesianUniverses/NbeCompleteness.v` | written | C3's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
 | `CartesianUniverses/NbeDistinct.v` | written | C4-SNe's `Completeness.v`, its distinct type formers, at all of C4's |
+| `CartesianUniverses/SysLaws.v` | adapted | C3's `SysLaws.v` (CartesianCircle), for C4's judgments |
+| `CartesianUniverses/SysFaces.v` | adapted | C3's `SysFaces.v` (CartesianCircle), for C4's judgments |
+| `CartesianUniverses/NfOf.v` | written | C3's `NfOf.v`, with normal codes after C4-SNe's `Computability.v` and neutrals at decodings; clauses reading a type's parts hold its reading, which C3's do not |
+| `CartesianUniverses/NfOfNbe.v` | written | new here: equal types read alike, by completeness, and a type reads alike in contexts of equal types, after `NbeSemComplete.v`'s `cenv_per_env` |
+| `CartesianUniverses/NfOfCtx.v` | written | C3's `NfOfCtx.v`, with the readings transported by `NfOfNbe.v` |
+| `CartesianUniverses/NfOfInv.v` | written | C3's `NfOfInv.v`, with the cases of C4's `NfOf.v` |
+| `CartesianUniverses/NfOfUnique.v` | written | C3's `NfOfUnique.v`, with the readings in place of its inversions of type equality and the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |

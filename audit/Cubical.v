@@ -1285,6 +1285,17 @@ Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_bool_U.
 Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_pi_sigma.
 Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_path_s1.
 
+From Loquat.CartesianUniverses Require NfOfNbe NfOfCtx NfOfInv NfOfUnique.
+
+Print Assumptions Loquat.CartesianUniverses.NfOf.nf_of_typed_all.
+Print Assumptions Loquat.CartesianUniverses.NfOfNbe.nbety_unique.
+Print Assumptions Loquat.CartesianUniverses.NfOfNbe.nbety_ctx.
+Print Assumptions Loquat.CartesianUniverses.NfOfInv.ne_of_inv.
+Print Assumptions Loquat.CartesianUniverses.NfOfInv.nf_of_inv.
+Print Assumptions Loquat.CartesianUniverses.NfOfInv.nfty_of_inv.
+Print Assumptions Loquat.CartesianUniverses.NfOfCtx.nf_of_ctx_all.
+Print Assumptions Loquat.CartesianUniverses.NfOfUnique.nf_of_unique_all.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

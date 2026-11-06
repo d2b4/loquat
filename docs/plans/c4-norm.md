@@ -21,16 +21,23 @@ fragment, which has no Kan composition and no Glue types.
 ## Parts left
 
 - (n4) Gluing for soundness, which gives normalization: a term judged
-  under no cofibration hypotheses equals the readback of its value, a
-  normal form of `NormalForms.v`, and under hypotheses a normal tree,
-  as C2's `NormalTrees.v`. By the decision of 2026-11-05 on its form, a
-  relation by levels, indexed by the type's reading, its equations at
-  the normal type, as C4-SNe's `Computability.v`. Split, each part may
-  split further:
-  - (n4b) the relation: its clauses, extensionality in the readings,
-    and closure under substitutions of dimensions and renamings, after
-    C4-SNe's `Computability.v` and C3's `Gluing.v`, `GluingS1.v` and
-    `NfOf.v`;
+  under no cofibration hypotheses is related to the readback of its
+  value, a normal form of `NormalForms.v` (`NfOf.v`), and under
+  hypotheses to a normal tree, as C2's `NormalTrees.v`; terms related to
+  one normal form are equal (`NfOfUnique.v`). By the decisions of
+  2026-11-05 on its form, a relation by levels, indexed by the type's
+  reading, as C4-SNe's `Computability.v`, with C3's relation to normal
+  forms for its equations, since a normal Glue type is not well typed.
+  Split, each part may split further:
+  - (n4b) the relation: `NfOfRen.v` (after C3's), with a reading's
+    renaming by `EvalRen.v`; its clauses, extensionality in the
+    readings, and closure under substitutions of dimensions and
+    renamings, after C4-SNe's `Computability.v` and C3's `Gluing.v`,
+    `GluingS1.v`. Its likely form: at Π, Σ and path readings, free of
+    syntactic types, `∀ξ b x, rel A b x → rel B (app u[ξ] b) (vapp ...)`,
+    with a type related to the reading (`nfty_of`) in its clause, so
+    that eliminations and reification are direct and the uniqueness of
+    `NfOfUnique.v` is read only at introductions;
   - (n4c) closure under equal types and reflection, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingConv.v` and `GluingReflection.v`;
@@ -45,9 +52,10 @@ fragment, which has no Kan composition and no Glue types.
 ## Open
 
 - Untested, from the decision of 2026-10-22: that gluing needs no
-  inversion of type equality at `TEl`. The experiment did not show
-  whether codes of Glue types, whose decodings compute only at their
-  faces, keep injectivity free of an argument over codes.
+  inversion of type equality at `TEl`. `nf_of_unique_all` needs none,
+  given a reading in each clause reading a type's parts (decision of
+  2026-11-05 revising the relation's form); what (n4b)'s clauses have
+  yet to show is that gluing supplies those readings.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since

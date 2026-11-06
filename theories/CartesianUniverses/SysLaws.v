@@ -1,0 +1,86 @@
+(** Laws that the uniqueness of C4's normal forms as a relation
+    (NfOfUnique.v) and equality from the instances at a system's faces
+    (SysFaces.v) read: what a system's entries need of the cofibrations
+    they are written with and of the unifiers of their faces, and that
+    a [glue]'s part and a stuck composition's tube have it
+    ([sys_ok_glue], [sys_ok_tube]); a variable has one type in a
+    context, the disjunction of a list of equations determines the
+    list, and instances of equal families at equal terms are equal.
+    Part (n4b) of C4's Norm (docs/plans/c4-norm.md).
+
+    Source: Adapted from C3's SysLaws.v (CartesianCircle), for C4's
+    judgments.
+
+    System: CartesianUniverses. Layer: algorithms.
+    Dependencies: CartesianUniverses.SyntaxLaws,
+    CartesianUniverses.TypingInversion, CartesianUniverses.CofStability,
+    CartesianUniverses.Inversion, CartesianUniverses.Presupposition,
+    CartesianUniverses.Functionality, CartesianInterval.Faces,
+    CartesianInterval.Unifiers, CartesianInterval.Decision,
+    CartesianInterval.Stability, CartesianInterval.FaceSystems,
+    CartesianInterval.Instances, Stdlib.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Faces Unifiers Decision Stability FaceSystems.
+From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianUniverses Require Import SyntaxLaws TypingInversion CofStability
+  Inversion Presupposition Functionality.
+Import ListNotations.
+
+(** * The unifiers of systems *)
+
+(** What a system's entries need of [k] and [u]: at a proper equation,
+    [u e] is a unifier entailed by [e] written by [k], at which that
+    cofibration holds; and [e] written by [k] entails the disjunction
+    of a list it is in, written by [k]. *)
+Definition sys_ok (k : cof -> cof) (u : eqn -> nat -> dim) : Prop :=
+  (forall e, proper e = true ->
+     Unify.entails_unifier [k (eqc e)] (u e) /\ Instances.sat (u e) [k (eqc e)]) /\
+  (forall e es, In e es -> entails [k (eqc e)] (k (disj es))).
+
+Lemma sys_ok_glue : sys_ok (fun c => c) face_mgu.
+Proof.
+  split; [| exact eqc_disj]; intros e He.
+  exact (conj (face_mgu_unifier e He) (face_mgu_inst e He)).
+Qed.
+
+Lemma sys_ok_tube : sys_ok cshift (fun e => dup (face_mgu e)).
+Proof.
+  split.
+  - intros e He; split.
+    + intros k; apply entails_complete; intros sigma Hs.
+      specialize (Hs _ (or_introl eq_refl)); apply sat_csubst in Hs.
+      destruct k as [|k]; cbn; [reflexivity |].
+      rewrite dsubst_comp; exact (eq_sym (face_mgu_factor e _ He Hs k)).
+    + exact (Instances.sat_up _ _ (face_mgu_inst e He)).
+  - intros e es He; exact (entails_shift _ _ (eqc_disj e es He)).
+Qed.
+
+(** * Contexts, lists of equations and families *)
+
+Lemma in_ctx_fun Gamma n A B : in_ctx Gamma n A -> in_ctx Gamma n B -> A = B.
+Proof.
+  intros H; revert B; induction H as [| Gamma n A C H IH]; intros B' H'; inversion H'; subst;
+    [reflexivity |]; now rewrite (IH _ ltac:(eassumption)).
+Qed.
+
+Lemma disj_inj es es' : disj es = disj es' -> es = es'.
+Proof.
+  revert es'; induction es as [| [r s] es IH]; intros [| [r' s'] es'] H; cbn in H;
+    try discriminate; [reflexivity |].
+  injection H as -> -> H; now rewrite (IH _ H).
+Qed.
+
+(** An equality of instances of two equal families at equal terms. *)
+Lemma ty_eq_subst1_both phi Gamma A B B' u u' :
+  ty_eq phi (A :: Gamma) B B' -> tm_eq phi Gamma u u' A ->
+  ty_eq phi Gamma (ty_subst1 u B) (ty_subst1 u' B').
+Proof.
+  intros EB Eu; pose proof (tm_eq_has_ty _ _ _ _ _ Eu) as [Hu Hu'].
+  pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG.
+  apply (TE_trans _ _ _ (ty_subst1 u' B)).
+  - exact (ty_eq_subst1_arg _ _ _ _ _ _ HG (proj1 (ty_eq_wf_ty _ _ _ _ EB)) Hu Eu).
+  - exact (ty_eq_subst1 _ _ _ _ _ _ HG EB Hu').
+Qed.
