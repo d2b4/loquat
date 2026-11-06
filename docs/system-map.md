@@ -767,3 +767,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `gl_self` (`CartesianUniverses/GluingReflectPath.v`) is `gl_self_lvl`
+  (`GluingPiRules.v`) at one level. Fixing it gains one statement, which the
+  rules of (n4d4c) to (n4d8) will read. Builds on it: the four files that read
+  `gl_self`. Fix, one batch: state `gl_self` at two levels and remove
+  `gl_self_lvl`.
+- C4's step that moves an argument to the domain a function's clause names is
+  written twice: in `gl_equiv_app` (`CartesianUniverses/GluingEquivFun.v`) and
+  in `gsem_T_app` (`GluingPiRules.v`), by `tyof_unique`, `gl_conv`, `gl_ext`,
+  `gout_of_gl` and `gl_pi_app`. Fixing it gains a shorter proof at each, and one
+  place for the reading of a function at a type its argument does not name.
+  Builds on it: `gl_equiv_app`'s readers. Fix, one batch: a lemma beside
+  `gl_pi_app` taking the argument glued at any type and related at the clause's
+  domain, read by both.
+- `CartesianUniverses/GluingEnv.v` is over the line guideline and splits by
+  subject: 265 lines. Its last two sections, extending a glued substitution and
+  judgments at a glued substitution, are not about what the relations give.
+  Fixing it gains a file that the rules' further needs do not lengthen. Builds on
+  it: `GluingSemantic.v` and the files after it, through `Export`. Fix, one
+  batch: move those sections to a new file, which exports `GluingEnv.v`, and
+  have `GluingSemantic.v` export that.
