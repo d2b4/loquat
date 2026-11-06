@@ -767,3 +767,36 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `ty_subst (up var) X = X` is proved inline at four sites:
+  `CartesianUniverses/GluingEnv.v` (`genv_family_lvl`), `GluingTieLaws.v`,
+  `GluingS1indParts.v` (`genv_family_both`) and `GluingS1indNf.v`
+  (`gs1ind_read_loop`). Fixing it gains one statement of a fact every reading of the
+  model at the identity substitution needs, as the codes in (n4d8) and composition in
+  (n4e) will. Builds on it: those four proofs. Fix, one batch: state it beside
+  `ty_subst_id_dvar` in `SubstOrder.v`, or in a module all four import, with
+  `tm_subst (dlift var) t = t`, which `gs1ind_read_loop` also proves inline, and read
+  them at the four sites.
+- C4's `genv_motive` (`GluingBoolParts.v`) and `genv_motive_s1` (`GluingS1indParts.v`)
+  are one proof at two base types, differing in the type's formation, the model's
+  relation at the variable and the variable's gluing. Fixing it gains one statement of
+  a glued substitution under a motive's binder. Builds on it: `GluingIf.v` and
+  `GluingS1indNf.v`. Fix, one batch: state it over a type `A` closed under
+  substitution, taking those three as hypotheses, in `GluingBranch.v`, with the two as
+  its instances.
+- C4's `gif_const` (`GluingIf.v`) and `gs1ind_base` (`GluingS1indNf.v`) repeat one
+  chain: the family's closures at the constant and at the scrutinee made equal by
+  `genv_family_lvl`, the branch's instance by `gsem_ty_subst1`, and `gl_model` across
+  them. Fixing it gains one statement of a branch glued at the scrutinee's motive, and
+  brings `GluingS1indNf.v`, at 259 lines, under the guideline. Builds on it: those
+  two. Fix, one batch: state the
+  chain in `GluingBranch.v` as a lemma from the scrutinee's relation to the constant
+  and the eliminator's relation to the branch, and read it in the two.
+- C4's `CartesianUniverses/NbeNeS1ind.v` has 277 lines, over the guideline, by two
+  subjects: the readings at `base` and `loop`, and those at a normal form that selects
+  no branch, as `NbeNeIf.v` and `NbeNeIfStuck.v` split them for `if`. Fixing it gains
+  a file a reader can take in at once. Builds on it: its importers `NbeHcomS1ind.v`,
+  `NbeSemS1ind.v`, `NbeSemS1indStage.v`, `NbeSemS1indLoop.v` and `GluingS1indParts.v`,
+  and `NbeSemS1indNe.v`, `GluingS1indBranch.v` and `GluingS1indNf.v`, which read the
+  neutral lemmas. Fix, one batch: move
+  `cloop`, `ceval_s1ind_ne`, `rcof_s1ind_ne` and `cneu_s1ind` to `NbeNeS1indStuck.v`.

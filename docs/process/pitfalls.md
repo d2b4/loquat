@@ -177,7 +177,7 @@ also goes into its standards.
 ## C2's completeness model and open computability
 
 - `cper_r_sim` and `cper_l_sim` take the similarity from the new computation to the old, and move a relation only onto the renamed side: similarity has no converse (`csim_eval` makes a renamed term's evaluation similar to the term's, never back), and they are not cofinal, since closures and reflected neutrals hold renamed terms. Use `cper_csim_iff`, which goes both ways. (2026-10-23)
-- Relations moved between a stage and its later stages are in `NbeLineStage.v` (`cper_dshift_later`, `cper_unshift`, `cper_l_wpath0`, `comp_eq_eval2`) and `NbeKanWhcom.v` (`wt_hyps_shift`). (2026-10-22)
+- `cper_dshift_later`, `cper_unshift`, `cper_l_wpath0`, `comp_eq_eval2` (`NbeLineStage.v`) and `wt_hyps_shift` (`NbeKanWhcom.v`) already move a relation between a stage and its later stages: search for them before restating one. (2026-10-22)
 
 ## C4-SNe's evaluation
 
