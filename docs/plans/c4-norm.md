@@ -25,14 +25,18 @@ fragment, which has no Kan composition and no Glue types.
   value, a normal form of `NormalForms.v` (`NfOf.v`), and under
   hypotheses to a normal tree, as C2's `NormalTrees.v`; terms related to
   one normal form are equal (`NfOfUnique.v`). By the decisions of
-  2026-11-05 on its form, a relation by levels, indexed by the type's
-  reading, as C4-SNe's `Computability.v`, with C3's relation to normal
-  forms for its equations, since a normal Glue type is not well typed.
+  2026-11-05 on its form, a relation indexed by the type's reading, as
+  C4-SNe's `Computability.v`, with C3's relation to normal forms for its
+  equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4b) the relation's closure under renamings, after C3's
-    `GluingRenaming.v`, with `tyof` by `nbety_ren` and `nf_of_ren`, the
-    circle's clause by `gs1`'s renaming, and a Π clause's own Kripke
-    quantification;
+  - (n4b) the relation as an inductive family, replacing the step-indexed
+    one of `Gluing.v`, `GluingExt.v` and `GluingRenaming.v`, which cannot
+    carry reflection (decision of 2026-11-05, on reversing its form):
+    `glu_`, indexed by a closure and the relations of terms and types it
+    defines, as `teq_` and McTT's `glu_univ_elem_core` are, with
+    irrelevance of the indices and existence from `teq_`'s derivations;
+    then its extensionality, substitution of dimensions and renaming, for
+    which `gs1_ren`, `gnf_ren` and `tyof_ren` stand;
   - (n4c) closure under equal types and reflection, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingConv.v` and `GluingReflection.v`;

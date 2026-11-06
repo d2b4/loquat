@@ -1285,7 +1285,7 @@ Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_bool_U.
 Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_pi_sigma.
 Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_path_s1.
 
-From Loquat.CartesianUniverses Require NfOfNbe NfOfCtx NfOfInv NfOfUnique NfOfRen Gluing GluingExt.
+From Loquat.CartesianUniverses Require NfOfNbe NfOfCtx NfOfInv NfOfUnique NfOfRen Gluing GluingExt GluingRenaming.
 
 Print Assumptions Loquat.CartesianUniverses.NfOf.nf_of_typed_all.
 Print Assumptions Loquat.CartesianUniverses.NfOfNbe.nbety_unique.
@@ -1305,6 +1305,7 @@ Print Assumptions Loquat.CartesianUniverses.Gluing.gty_mono.
 Print Assumptions Loquat.CartesianUniverses.GluingExt.gl_ext_all.
 Print Assumptions Loquat.CartesianUniverses.GluingExt.gl_dsubst.
 Print Assumptions Loquat.CartesianUniverses.GluingExt.gty_dsubst.
+Print Assumptions Loquat.CartesianUniverses.GluingRenaming.gl_ren_all.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

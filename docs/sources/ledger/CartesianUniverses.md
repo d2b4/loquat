@@ -399,3 +399,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemS1indRhs.v` | written | C3's `NbeSemS1indRhs.v`, the right side of the rule typed, along a trivial direction and on the cofibration |
 | `CartesianUniverses/NbeSemS1indComRule.v` | written | C3's `NbeSemS1indComRule.v`, `csem_s1ind_com_rule` and `cv_s1ind_com_rule`, by `cper_s1ind_hcom` |
 | `CartesianUniverses/NbeSemComGlue.v` | written | C3's `NbeSemComGlue.v`, `csem_com_glue`, at the largest level of the line and its parts |
+| `CartesianUniverses/GluingRenaming.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`, closure of C4's gluing relation under renamings |

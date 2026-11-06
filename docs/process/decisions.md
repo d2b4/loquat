@@ -19,6 +19,44 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), reversing point (1) of the decision below on C4's Norm part
+  (n4b3) ([c4-norm.md](../plans/c4-norm.md)): how a level reads lower
+  ones. Reading the clauses for reflection, which that decision left
+  untested, shows the step-indexed form cannot carry it. At the closure
+  `TPi (TPi TBool TBool) TBool` at level 1, the Π clause asks, at level
+  0, that for any `x` glued to `b` at `TPi TBool TBool` the computation
+  `capp (creflect ...) x` be glued to `app u b` at `TBool`. Level 0
+  asks nothing of `x` at a Π closure, while its clause at `TBool` asks
+  that the reading, which holds `x`'s readback, be a normal form of
+  `app u b`. So `x` may read as anything, and reflection is false there.
+  This is an argument on the definitions, not a mechanized refutation.
+  Options to repair the form: (i) make level 0 trivial, as C4-SNe's is:
+  the same failure one level up, with the domain two levels deep; (ii)
+  ask reflection only of levels above a closure's depth: at
+  `TPi (TU 0) (TEl (var 0))` the family's code may be arbitrarily deep,
+  so no level serves; (iii) bound the fuel a clause reads by the level:
+  a computation's value at fuel `m` is not below its value at a lower
+  fuel, which is what stepping down a level would read, so reification
+  loses the reading it has; (iv) option (b) of that decision, an
+  inductive family indexed by the closure and the relations it defines,
+  as `teq_` and McTT's `glu_univ_elem_core` are, whose induction reaches
+  every level and argument and which needs an irrelevance lemma. Chosen
+  (iv); (i) to (iii) are from reading the definitions, not from attempts
+  in Rocq. Point (2), relations over computations, stands. Also read off
+  the clauses, for (n4c), and untested: closure under term equality
+  needs the type glued as well as the term, since a clause holds a
+  type's parts only in `gtp_at`; the parts of a Glue type must hold
+  their `nfglue_of`, since `unglue` names the cofibration and equivalence
+  and `nf_of_unique_all` is what relates two choices of them; and a
+  syntactic `TPi A B` needs its own `A` and `B` glued, by recursion on
+  the type in the fundamental lemma's motive, as C3's `GluingValid.v` is,
+  since `gtp_at`'s parts are existential and no injectivity is at hand.
+  Reversing costs the family's files, part (n4b); it stops being cheap
+  once (n4c)'s reflection builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on two points of the gluing relation's form, C4's Norm part
   (n4b3) ([c4-norm.md](../plans/c4-norm.md)), written after the earlier
   decisions of today chose recursion on a level. (1) How a level reads
