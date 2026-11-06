@@ -772,7 +772,7 @@ techniques.
   `docs/process/reviewing.md`: in the 24 files sampled, those not trimmed on 2026-11-06, 53
   imports can go, one at a time, in 20 files. `LogicalRelation/Weakening.v`,
   `WeakeningLemmas.v`, `TransitivityConsequences.v`, `Reduction.v` and `ReductionLemmas.v`
-  lose five or six each, and `Stdlib.CRelationClasses` goes from 13 of them. D2 has the same
+  lose five or six each, and `Stdlib.CRelationClasses` goes from 12 of them. D2 has the same
   files. Fixing it gains shorter import lists, and each such file stops loading modules it
   loads by no other route. Builds on it: nothing but the files above them, which a rebuild
   checks. Fix, one batch: remove each import from those 24 files and their twins in D2,

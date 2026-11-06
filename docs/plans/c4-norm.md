@@ -34,7 +34,9 @@ fragment, which has no Kan composition and no Glue types.
   Split, each part may split further:
   - (n4e) composition, after C3's `GluingComAt*.v`, by induction on the
     line's derivation in `glu_`, since a code's decoding has no bound in the
-    line's size. Split, each part may split further:
+    line's size (decision of 2026-11-06 in
+    [decisions.md](../process/decisions.md), which gives the motive). Split,
+    each part may split further:
     - (n4e2) the Kan predicate at one closure, its premises read at stages as
       `GluingComBase.v` reads them, with its cases at `bool` and the circle;
     - (n4e3) decodings: a neutral code by reflection at `no_com_el`, a code

@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the induction of C4's composition in gluing, part (n4e) of
+  `docs/plans/c4-norm.md`. C3's `glued_com_at_all` goes by the size of the
+  line, which fails at `TEl` of a code: its decoding has any size. Options:
+  (a) a lexicographic measure on level and size, which fails since
+  `glu_el` holds the decoding at the same level; (b) a Kan clause in
+  `guniv_tm` at the decodings of a code's reading, as the completeness
+  model's `ukel`, which reopens the code rules of (n4d8a) to (n4d8e), each
+  then proving Kan; (c) induction on the line's derivation in `glu_`, whose
+  `glu_el` and `glu_glue_on` hold the decoding's and the `T`'s derivations
+  as subderivations. Chosen: (c). Its motive cannot be about the derivation's
+  own type, since `com_pi` composes in `B[F]` under `rho`, not in `B` under
+  `F` consed to `rho`, and evaluation reads the syntactic line: it quantifies
+  over syntactic lines related to the derivation's closure in the model
+  (`cteq`, or `clsame` if inverting `cteq` at a part costs more), and concludes
+  at the identity stage, each later stage taking the line's derivation at
+  that stage. `gl_model` and `glu_agree` move the result along the model.
+  Untested: the inversions at Π and at a decoding, until (n4e3) and (n4e4).
+  Reversing costs what is built from (n4e2) on, since (n4e1) depends on no
+  induction; it stops being cheap once (n4e4) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-06: owner request (relayed by another session working for the
   owner): "I want to gradually approach perfection through review. [...]
   clean up the worst offenders now and then make it a policy to check
