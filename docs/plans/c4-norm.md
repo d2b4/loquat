@@ -35,15 +35,19 @@ fragment, which has no Kan composition and no Glue types.
   - (n4c) reflection and reification, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingReflection.v`, split:
-    - (n4c5) reflection and reification proved together by induction on a
-      derivation: reflection of `e` to a `c` in `cper A ρ δ` whose reading
-      at the identity stage is cofinal with `reflect` at the closure, and
-      reification from `gl` to `nf_of` at `readback`, with a case at each
-      type former as its own lemma given the laws at its parts. Reification
-      takes its computation in the model too (`cper A ρ δ c c`): a family is
-      asked only at arguments of the model, and `gl_unglue` asks it, and asks
-      reification at the equivalence as `greify`, which the induction's
-      hypothesis at `glu_glue`'s derivations supplies;
+    - (n4c5) reflection and reification (`grefl` and `greif`,
+      `GluingReflectBase.v`) proved together by induction on a derivation,
+      with a case at each type former as its own lemma given the laws at its
+      parts, split:
+      - (n4c5b) the case at Π: the variable reflected at the domain, as
+        `gfam_parts` asks, `no_app`, and `nf_lam` by the readback of the
+        family at the variable, by `crb_unique` from the model's;
+      - (n4c5c) the cases at Σ and paths: `no_fst`, `no_snd`, `nf_pair`,
+        `no_papp` with the endpoints from `gpath_parts`, and `nf_plam`;
+      - (n4c5d) the case at a Glue type off its cofibration, `gl_unglue`
+        asking reification at the equivalence as `greify`, which the
+        induction's hypothesis at `glu_glue`'s derivations supplies; and the
+        induction.
   - (n4d) the semantic rules of the type formers and the codes, after
     C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
     `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;
