@@ -1,7 +1,7 @@
 (** An equivalence and a point in C4's gluing family (Gluing.v): given an equivalence glued and tied to
-    its closure's, and a point glued and tied ([gequiv_point]), the function type and the fiber over the
-    point are glued as types ([gty_fun_point], [gty_fiber_point]), with the model's equalities and
-    relations that a composition in the fiber reads. Part (n4e5c4b) of C4's Norm
+    its closure's, and a point glued and tied ([gequiv_point]), the fiber over the point is glued as a
+    type ([gty_fiber_point]), with the model's equalities and relations that a composition in the fiber
+    reads. Part (n4e5c4b) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle), [glued_ty_hfiber], and
@@ -191,14 +191,6 @@ End Point.
 
 (** * At every stage *)
 
-Theorem gty_fun_point l T B f v Tc Bc Fc Vc E0 D0 Gamma : cereg E0 -> gequiv_point l T B f v Tc Bc Fc Vc E0 D0 Gamma ->
-  gty l (TPi Tc (ty_ren S Bc)) E0 D0 Gamma (TPi T (ty_ren S B)).
-Proof.
-  intros G H sigma.
-  destruct (gfun_point _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) (gep_stage _ _ _ _ _ _ _ _ _ _ _ _ sigma G H)) as (P & Q & D & Hp).
-  exists P, Q; split; [exact D | rewrite ty_dsubst_fun; exact Hp].
-Qed.
-
 Theorem gty_fiber_point l T B f v Tc Bc Fc Vc E0 D0 Gamma : cereg E0 -> gequiv_point l T B f v Tc Bc Fc Vc E0 D0 Gamma ->
   gty l (hfiber Tc Bc (equiv_fun Fc) Vc) E0 D0 Gamma (hfiber T B (equiv_fun f) v).
 Proof.
@@ -206,11 +198,3 @@ Proof.
   destruct (gfiber_point _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift sigma _ G) (gep_stage _ _ _ _ _ _ _ _ _ _ _ _ sigma G H)) as (P & Q & D & Hp).
   exists P, Q; split; [exact D | rewrite ty_dsubst_hfiber; exact Hp].
 Qed.
-
-(** * Examples *)
-
-(** At the booleans, the function type of an equivalence is glued as a type. *)
-Example gty_fun_point_bool l T B f v Fc Vc E0 D0 Gamma : cereg E0 ->
-  gequiv_point l T B f v TBool TBool Fc Vc E0 D0 Gamma ->
-  gty l (TPi TBool (ty_ren S TBool)) E0 D0 Gamma (TPi T (ty_ren S B)).
-Proof. exact (fun G H => gty_fun_point _ _ _ _ _ _ _ _ _ _ _ _ G H). Qed.

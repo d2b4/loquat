@@ -767,9 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `gty_fun_point` (`GluingEquivPoint.v`) is read only by its `Example`, `gty_fun_point_bool`: the fiber's
-  and the contraction's types are glued without it, and nothing in the plan's parts (n4e5c4c) to
-  (n4e5d) names the function type at the point. A copy without the two compiles with the same imports.
-  Fixing it gains a file holding only what is read. Builds on it: nothing. Fix, one batch: delete the
-  theorem and its example, remove it from the file's header, and rebuild.
