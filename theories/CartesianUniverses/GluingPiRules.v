@@ -127,21 +127,11 @@ Proof.
   (* The argument, at the clause's domain. *)
   pose proof (ceenv_ren_id_shift _ Gr) as Ei.
   pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as G1.
-  pose proof (proj1 (proj2 Hf dvar (fun n => n) Delta ltac:(rewrite dctx_id; apply ren_ok_id) HD)) as H1.
-  rewrite ty_ren_id, ty_dsubst_id in H1.
-  pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr Ei (dcomp_id_l _) (gl_tyof _ _ _ _ _ _ _ _ Gr Gu)
-    (glu_tyof _ _ _ _ _ _ _ (DA _ dvar) G1 _ _ H1)) as EY.
-  pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gr (gl_cumu _ _ _ _ _ _ _ _ _ L2 Gu) EY
-    (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gu))) as Gu0.
-  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G1 (ceenv_sym _ _ Ei) (seq_sym _ _ (dcomp_id_l _)) Rx (comp_eq_refl _) Gu0) as Gu1.
   pose proof (genv_tm_cper _ _ _ _ _ _ _ _ Tu Hg) as Px.
-  assert (Hout : gout EA (fun n => n) dvar Delta (ty_ren (fun n => n) T1) (tm_subst tau (tm_dsubst delta u)) (ceval u rho delta))
-    by (rewrite ty_ren_id; exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ Gr TA' Gu1)).
-  assert (Hy1 : gtie Delta (ty_ren (fun n => n) T1) (tm_subst tau (tm_dsubst delta u)) (ceval u rho delta)).
-  { rewrite ty_ren_id; exact (gtie_rel _ _ _ _ _ _ _ _ Gr (genv_ty_rel _ _ _ _ _ _ _ WA Hg) (proj1 Hf) (genv_tm_tie _ _ _ _ _ _ _ _ Tu Hg)). }
-  pose proof (gl_pi_app _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rt TA' TB' Hf (gl_cumu _ _ _ _ _ _ _ _ _ L1 Gt) _ _ (ren_ok_id _) HD _ _
-    (cper_eenv _ _ _ _ _ _ _ Gr G1 (ceenv_sym _ _ Ei) (seq_sym _ _ (dcomp_id_l _)) Px) Hout Hy1) as G0.
-  rewrite tm_ren_id, ty_ren_up_id in G0.
+  assert (Hy1 : gtie Delta T1 (tm_subst tau (tm_dsubst delta u)) (ceval u rho delta))
+    by exact (gtie_rel _ _ _ _ _ _ _ _ Gr (genv_ty_rel _ _ _ _ _ _ _ WA Hg) (proj1 Hf) (genv_tm_tie _ _ _ _ _ _ _ _ Tu Hg)).
+  pose proof (gl_pi_app_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr Rt HD Ei (dcomp_id_l _) TA' TB' Hf
+    (gl_cumu _ _ _ _ _ _ _ _ _ L1 Gt) Px (gl_cumu _ _ _ _ _ _ _ _ _ L2 Gu) (fun _ => Hy1)) as G0.
   (* Along the model, to the instance's closure. *)
   pose proof (cereg_ccons _ _ Rx Gr) as Gc.
   pose proof (cereg_ccons _ _ Rx G1) as Gc1.

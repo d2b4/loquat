@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's step that moves an argument to the domain a function's clause names is
-  written twice: in `gl_equiv_app` (`CartesianUniverses/GluingEquivFun.v`) and
-  in `gsem_T_app` (`GluingPiRules.v`), by `tyof_unique`, `gl_conv`, `gl_ext`,
-  `gout_of_gl` and `gl_pi_app`. Fixing it gains a shorter proof at each, and one
-  place for the reading of a function at a type its argument does not name.
-  Builds on it: `gl_equiv_app`'s readers. Fix, one batch: a lemma beside
-  `gl_pi_app` taking the argument glued at any type and related at the clause's
-  domain, read by both.
 - `CartesianUniverses/GluingEnv.v` is over the line guideline and splits by
   subject: 265 lines. Its last two sections, extending a glued substitution and
   judgments at a glued substitution, are not about what the relations give.

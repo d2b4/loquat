@@ -66,6 +66,43 @@ Proof.
     (glu_tyof _ _ _ _ _ _ _ D (cereg_shift _ _ Gr) _ _ He)).
 Qed.
 
+(** * A function at an argument glued at any type *)
+
+(** A function glued at a Π type with parts [T1] and [T2], applied to an
+    argument glued at any type [Y] and related to [T1] once [Y] is known equal
+    to it. The argument's closure may sit at any environment and stage equal in
+    the model to the identity stage's. [gl_pi_app] asks the argument at the
+    clause's domain, at that stage. *)
+Lemma gl_pi_app_id l A B rho delta PA EA PB EB Gamma T T1 T2 rho' delta' Y f F u c :
+  cereg rho -> cereg rho' -> creg F -> wf_ctx [] Gamma ->
+  ceenv (cenv_ren (fun n => n) (cenv_shift dvar rho)) rho' -> seq (dcomp dvar delta) delta' ->
+  (forall xi s, glu l A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) ->
+  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+     glu l B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) ->
+  gfam A rho delta PA EA PB Gamma T1 T2 ->
+  gl l (TPi A B) rho delta Gamma T f F ->
+  cper A rho' delta' c c ->
+  gl l A rho' delta' Gamma Y u c ->
+  (ty_eq [] Gamma Y T1 -> gtie Gamma T1 u c) ->
+  gl l B (ccons c (cenv_ren (fun n => n) (cenv_shift dvar rho))) (dcomp dvar delta) Gamma
+    (ty_subst1 u T2) (app f u) (capp (cren (fun n => n) F) c).
+Proof.
+  intros Gr Gr' RF Wd Er Sd HA HB Hf H Hc Hu Hy.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as G1.
+  pose proof (proj1 (proj2 Hf dvar (fun n => n) Gamma ltac:(rewrite dctx_id; apply ren_ok_id) Wd)) as H1.
+  rewrite ty_ren_id, ty_dsubst_id in H1.
+  pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr' Er Sd (gl_tyof _ _ _ _ _ _ _ _ Gr' Hu)
+    (glu_tyof _ _ _ _ _ _ _ (HA _ dvar) G1 _ _ H1)) as EY.
+  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr' G1 (ceenv_sym _ _ Er) (seq_sym _ _ Sd) (proj1 (cper_reg _ _ _ _ _ Hc)) (comp_eq_refl _)
+    (gl_conv _ _ _ _ _ _ _ _ _ _ Gr' Hu EY (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hu)))) as Hu1.
+  assert (Hout : gout EA (fun n => n) dvar Gamma (ty_ren (fun n => n) T1) u c)
+    by (rewrite ty_ren_id; exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ Gr HA Hu1)).
+  assert (Hy1 : gtie Gamma (ty_ren (fun n => n) T1) u c) by (rewrite ty_ren_id; exact (Hy EY)).
+  pose proof (gl_pi_app _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr RF HA HB Hf H _ _ (ren_ok_id _) Wd u c
+    (cper_eenv _ _ _ _ _ _ _ Gr' G1 (ceenv_sym _ _ Er) (seq_sym _ _ Sd) Hc) Hout Hy1) as G0.
+  rewrite tm_ren_id, ty_ren_up_id in G0; exact G0.
+Qed.
+
 (** * The function of an equivalence *)
 
 (** The function of an equivalence glued at [equiv T B], applied to a term
@@ -116,20 +153,8 @@ Proof.
   assert (Sd : seq D3 delta).
   { refine (seq_trans _ _ _ (dcomp_id_l _) _); refine (seq_trans _ _ _ (dcomp_id_l _) _).
     exact (seq_trans _ _ _ (dcomp_id_l _) (dcomp_id_l _)). }
-  assert (Hc3 : cper T R3 D3 c c)
-    by exact (cper_eenv _ _ _ _ _ _ _ Gr G3 (ceenv_sym _ _ Er) (seq_sym _ _ Sd) Hc).
-  pose proof (proj2 Hg1 dvar (fun n => n) Gamma) as H11.
-  rewrite dctx_id in H11; destruct (H11 (ren_ok_id _) Wd) as [H12 _].
-  rewrite ty_ren_id, ty_dsubst_id in H12.
-  pose proof (glu_tyof _ _ _ _ _ _ _ (HA' _ dvar) G3 _ _ H12) as Ty11.
-  pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr Er Sd (gl_tyof _ _ _ _ _ _ _ _ Gr Hu) Ty11) as Eq1.
-  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G3 (ceenv_sym _ _ Er) (seq_sym _ _ Sd) Rc (comp_eq_refl _)
-    (gl_conv _ _ _ _ _ _ _ _ _ _ Gr Hu Eq1 (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hu)))) as Hu3.
-  assert (Hout : gout EA' (fun n => n) dvar Gamma (ty_ren (fun n => n) T11) u c).
-  { rewrite ty_ren_id; exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ G2 HA' Hu3). }
-  assert (Hy1 : gtie Gamma (ty_ren (fun n => n) T11) u c) by (rewrite ty_ren_id; exact (gtie_ty _ _ _ _ _ Eq1 Hy)).
-  pose proof (gl_pi_app _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G2 RF1 HA' HB1 Hg1 H2 _ _ (ren_ok_id _) Wd u c Hc3 Hout Hy1) as H3.
-  rewrite tm_ren_id in H3.
+  pose proof (gl_pi_app_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G2 Gr RF1 Wd Er Sd HA' HB1 Hg1 H2 Hc Hu
+    (fun Eq => gtie_ty _ _ _ _ _ Eq Hy)) as H3.
   (* Along the model to [B]. *)
   assert (HA0 := cper_equiv_app _ _ _ _ _ _ _ _ Gr HF Hc).
   assert (Rca : creg (capp (cfst F) c)) by exact (creg_app _ _ RF1 Rc).
