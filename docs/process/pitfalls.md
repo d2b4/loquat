@@ -955,6 +955,10 @@ repository also goes into its standards.
 
 ## C3's and C4's evaluation
 
+- 2026-11-05, in C4's GluingPartsStage.v. `dcomp t dvar` converts to `t`, by η, so a law
+  stated at `dcomp sigma2 sigma` applies at `sigma := dvar` with no rewriting
+  (`ceenv_stage_dvar` from `ceenv_kripke_shift`). `dcomp dvar t` does not convert to `t`: it
+  needs `dcomp_id_l`.
 - 2026-11-05, in C4's GluingFamilyRen.v and GluingTotal.v. An inductive family with its
   relations as indices has no choice of derivations: where a clause holds
   a family of derivations with no renaming quantifier of its own (paths,
