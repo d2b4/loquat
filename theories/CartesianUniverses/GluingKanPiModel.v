@@ -13,7 +13,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingKanPiPoint GluingKanPiApp.
+From Loquat.CartesianUniverses Require Export GluingKanPiPoint GluingKanPiApp GluingKanAt.
 From Loquat.CartesianUniverses Require Import NbeKanPiBody NbeKanInst Presupposition.
 Import ListNotations.
 
@@ -97,15 +97,7 @@ Proof.
 Qed.
 
 Lemma pf_gty s x : gty l BF (Es s) (Dp s x) (dctx s Delta') (ty_dsubst (dscons x s) Tq).
-Proof.
-  intros tau.
-  pose proof (Fam (dcomp tau s) (dsubst tau x)) as Hp.
-  assert (Ty : ty_dsubst tau (ty_dsubst (dscons x s) Tq) = ty_dsubst (dscons (dsubst tau x) (dcomp tau s)) Tq).
-  { rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. }
-  rewrite dctx_comp, Ty.
-  refine (gty_one_ext _ _ _ _ _ _ _ _ (GE _) (cereg_shift _ _ (GE s)) (ceenv_sym _ _ (ceenv_shift_comp tau s _ (pl_Ge A1 rho delta r' G xi e He))) _ Hp).
-  intros [| i]; [reflexivity | exact (dcomp_assoc tau s D0 i)].
-Qed.
+Proof. exact (gty_of_stages _ _ _ _ _ _ (pl_Ge A1 rho delta r' G xi e He) Fam s x). Qed.
 
 (** A function at a point of the line, applied to the filler, in the family at the filler. *)
 Lemma pf_gl s x f F W c' : creg F ->

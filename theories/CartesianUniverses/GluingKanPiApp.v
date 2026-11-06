@@ -79,16 +79,6 @@ Proof.
   intros m s; apply (proj1 (proj2 (proj2 (proj2 (eval_sim m))))); [apply eval_ren_sim | apply vsim_refl].
 Qed.
 
-Lemma gl_one_of_gl l Y rho0 delta0 Gamma Z u c : cereg rho0 -> creg c ->
-  gl l Y rho0 delta0 Gamma Z u c -> gl_one l Y rho0 delta0 Gamma Z u c.
-Proof.
-  intros G0 Rc Hg; destruct (Hg dvar) as (P & E & D & Hp).
-  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hp.
-  pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ G0) G0 (ceenv_shift_dvar _ G0) (dcomp_id_l _) D) as D1.
-  exists P, E; split; [exact D1 |].
-  exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 G0 Rc (comp_eq_shift_dvar _ Rc) Hp).
-Qed.
-
 (** * Examples *)
 
 Example gl_fun_app_bool l B1 rho delta Gamma Tf f F xi Delta Y u c : cereg rho -> creg F ->

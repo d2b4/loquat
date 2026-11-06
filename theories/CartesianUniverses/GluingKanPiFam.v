@@ -6,7 +6,7 @@
     Source: Written here, following C3's GluingComAtPi.v (CartesianCircle), whose
     [glued_pi_tube_at], [glued_pi_base_at] and the premises in [glued_com_at_pi] these
     are. Departures: the function's tube is glued at every later stage from the premise
-    at each stage ([pf_fun_tube]), an application's computation is related to the
+    at each stage ([gp_tube_gl], GluingKanAt.v), an application's computation is related to the
     evaluated application by [cper] rather than read at each fuel ([pf_app_cper]), and
     each has its tie to its computation ([pf_tie], [pf_app_tie]), by the decision of
     2026-11-06 in docs/process/decisions.md.
@@ -103,30 +103,6 @@ Qed.
 Lemma pf_sat s : Semantics.sat (dcomp s D0) a -> Semantics.sat (dcomp s delta) a.
 Proof. exact (proj1 (Semantics.sat_ext _ _ a (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_id_l delta)))). Qed.
 
-Lemma pf_fun_tube s x : Semantics.sat (dcomp s delta) a ->
-  gl l (TPi A1 B1) (cenv_shift s rho) (dscons x (dcomp s delta)) (dctx s Delta) (ty_dsubst (dscons x s) A')
-    (tm_dsubst (dscons x s) t) (ctube T rho delta s x).
-Proof.
-  intros Ha tau.
-  assert (Sk : Semantics.sat (dcomp (dcomp tau s) delta) a)
-    by exact (proj2 (Semantics.sat_ext _ _ a (dcomp_assoc tau s delta)) (Semantics.sat_mono _ _ _ Ha)).
-  destruct (gp_tube _ _ _ _ _ _ _ _ _ _ _ _ _ H (dcomp tau s) (dsubst tau x) Sk) as (P & E & D & Hp).
-  assert (Ty : ty_dsubst tau (ty_dsubst (dscons x s) A') = ty_dsubst (dscons (dsubst tau x) (dcomp tau s)) A').
-  { rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [| i]; reflexivity. }
-  assert (Tt : tm_dsubst tau (tm_dsubst (dscons x s) t) = tm_dsubst (dscons (dsubst tau x) (dcomp tau s)) t).
-  { rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros [| i]; reflexivity. }
-  rewrite dctx_comp, Ty, Tt.
-  pose proof (cereg_shift (dcomp tau s) _ G) as G1.
-  pose proof (cereg_shift tau _ (cereg_shift s _ G)) as G2.
-  assert (Sq : seq (dscons (dsubst tau x) (dcomp (dcomp tau s) delta)) (dcomp tau (dscons x (dcomp s delta))))
-    by (intros [| i]; [reflexivity | exact (dcomp_assoc tau s delta i)]).
-  pose proof (glu_ext _ _ _ _ _ _ _ _ G1 G2 (ceenv_sym _ _ (ceenv_shift_comp tau s _ G)) Sq D) as D1.
-  exists P, E; split; [exact D1 |].
-  refine (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 G2 _ _ Hp).
-  - apply creg_shift, creg_eval, cereg_shift, G.
-  - exact (comp_eq_sym _ _ (comp_eq_ctube_shift T rho delta s x tau G)).
-Qed.
-
 Lemma pf_tube_gl s x : Semantics.sat (dcomp s D0) a ->
   gl l BF (Es s) (Dp s x) (dctx s Delta') (ty_dsubst (dscons x s) Tq)
     (tm_dsubst (dscons x s) (app (tm_ren xi t) Fl)) (ctube Tm Ee D0 s x).
@@ -134,7 +110,7 @@ Proof.
   intros Ha; cbn [tm_dsubst]; rewrite tm_dsubst_ren.
   assert (RF : creg (ctube T rho delta s x)) by (apply creg_eval, cereg_shift, G).
   destruct (cper_reg _ _ _ _ _ (Fp s x)) as (RX & _).
-  refine (Gg s x _ _ _ _ RF (pf_fun_tube s x (pf_sat s Ha)) (Fp s x) (Ft s x) _).
+  refine (Gg s x _ _ _ _ RF (gp_tube_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H s x (pf_sat s Ha)) (Fp s x) (Ft s x) _).
   refine (pf_app_cper _ _ _ T Fv (Es s) (Dp s x) _ _ _ (GE s) (GE s) (creg_ren _ _ RF) RX (pf_kripke T s x) (comp_eq_refl _) _).
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & HL & _ & Ht & _).
   exact (pi_tube l A1 B1 A1 B1 r' r' a T T rho rho delta G G eq_refl self Ht xi dvar e e He Kf HF s x Ha).
@@ -152,15 +128,6 @@ Proof.
 Qed.
 
 (** ** The base *)
-
-Lemma pf_fun_base : gl l (TPi A1 B1) (cenv_shift dvar rho) (dscons q (dcomp dvar delta)) (dctx dvar Delta)
-  (ty_dsubst (dscons q dvar) A') b (ceval B rho delta).
-Proof.
-  rewrite dctx_id.
-  refine (gl_ext _ _ _ _ _ _ _ _ _ _ _ G (cereg_shift _ _ G) (ceenv_sym _ _ (ceenv_shift_dvar _ G)) _ (creg_eval _ _ _ G)
-    (comp_eq_refl _) (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
-  intros [| i]; [reflexivity | exact (seq_sym _ _ (dcomp_id_l delta) i)].
-Qed.
 
 Let Ge := pl_Ge A1 rho delta r' G xi e He.
 Let Rc : creg (ceval C Ee D0) := creg_eval _ _ _ Ge.
@@ -199,7 +166,7 @@ Qed.
 Lemma pf_base_gl : gl l BF Ee (dscons q D0) Delta' (ty_dsubst1 q Tq)
   (app (tm_ren xi b) (coe (ty_ren xi L1) y q b0)) (ceval Bm Ee D0).
 Proof.
-  pose proof (Gg dvar q b _ _ _ (creg_eval _ _ _ G) pf_fun_base pf_coe_per pf_coe_tie pf_base_per) as R.
+  pose proof (Gg dvar q b _ _ _ (creg_eval _ _ _ G) (gp_base_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H) pf_coe_per pf_coe_tie pf_base_per) as R.
   rewrite dctx_id, tm_dsubst1_fill in R.
   exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ (GE dvar) Ge (ceenv_shift_dvar _ Ge) (seq_sym _ _ pf_base_seq) (creg_eval _ _ _ Ge) (comp_eq_refl _) R).
 Qed.
