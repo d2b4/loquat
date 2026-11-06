@@ -90,7 +90,8 @@ Section Family.
         gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 ->
         gpath_parts a0 a1 (cenv_ren xi rho) delta PA2 EA2 Delta (ty_ren xi T1) (tm_ren xi t0) (tm_ren xi t1)).
       { intros Gamma Delta T1 t0 t1 Hxi HD (H1 & H2 & H3); split; [| split].
-        - intros r; unfold ty_dsubst1; rewrite ty_dsubst_ren; exact (proj1 (LA dvar r _ _ Hxi HD) _ (H1 r)).
+        - intros s r; rewrite ty_dsubst_ren.
+          exact (proj1 (LA s r _ _ (ren_ok_dsubst _ _ _ _ Hxi) (wf_ctx_dsubst _ _ HD)) _ (H1 s r)).
         - unfold ty_dsubst1 in *; rewrite ty_dsubst_ren.
           exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (FA dvar d0) (Gsx dvar) (creg_eval _ _ _ Gx)
             (comp_eq_ren_eval _ _ _ _) (proj2 (LA dvar d0 _ _ Hxi HD) _ _ _ H2)).
@@ -116,7 +117,12 @@ Section Family.
     (* a Glue type off its cofibration *)
     - assert (Gs := fun s => cereg_shift s _ Gr).
       assert (Gsx := fun s => cereg_shift s _ Gx).
-      destruct (IHB Gr xi) as (PB2 & EB2 & DB & LB).
+      set (PB2 s := gtot l G B (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
+      set (EB2 s := etot l G B (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
+      assert (DB : forall s, glu_ l G B (cenv_shift s (cenv_ren xi rho)) (dcomp s delta) (PB2 s) (EB2 s)).
+      { intros s; destruct (IHB s (Gs s) xi) as (P1 & E1 & D1 & _); exact (glu_total l G Gext _ _ _ _ _ D1 (Gsx s)). }
+      assert (LB : forall s, glu_renames xi (PB s) (EB s) (PB2 s) (EB2 s)).
+      { intros s; destruct (IHB s (Gs s) xi) as (P1 & E1 & D1 & L1); exact (glu_renames_tot l G _ _ _ _ _ _ _ _ D1 L1). }
       set (PT2 s := gtot l G T (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
       set (ET2 s := etot l G T (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
       set (PF2 s := gtot l G (equiv T B) (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
@@ -133,10 +139,12 @@ Section Family.
       assert (LF : forall s, decide [] (csubst (dcomp s delta) a) = true ->
         glu_renames xi (PF s) (EF s) (PF2 s) (EF2 s)).
       { intros s Hs; destruct (IHF s Hs (Gs s) xi) as (P1 & E1 & D1 & L1); exact (glu_renames_tot l G _ _ _ _ _ _ _ _ D1 L1). }
-      assert (Mv : forall Gamma Delta T' f' B', ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
-        gglue_parts a f rho delta PB PT EF Gamma T' f' B' ->
-        gglue_parts a f (cenv_ren xi rho) delta PB2 PT2 EF2 Delta (ty_ren xi T') (tm_ren xi f') (ty_ren xi B')).
-      { intros Gamma Delta T' f' B' Hxi HD (H1 & H2); split; [exact (proj1 (LB _ _ Hxi HD) _ H1) |].
+      assert (Mv : forall Gamma Delta a' T' f' B', ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
+        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+        gglue_parts a f (cenv_ren xi rho) delta PB2 PT2 EF2 Delta a' (ty_ren xi T') (tm_ren xi f') (ty_ren xi B')).
+      { intros Gamma Delta a' T' f' B' Hxi HD (Ha1 & Ha2 & H1 & H2); split; [exact Ha1 | split; [exact Ha2 | split]].
+        { intros s; rewrite ty_dsubst_ren.
+          exact (proj1 (LB s _ _ (ren_ok_dsubst _ _ _ _ Hxi) (wf_ctx_dsubst _ _ HD)) _ (H1 s)). }
         intros s Hs; destruct (H2 s Hs) as [H3 H4].
         assert (Hx := ren_ok_dsubst s _ _ _ Hxi); assert (HDs := wf_ctx_dsubst s _ HD).
         rewrite <- ty_ren_equiv, !ty_dsubst_ren, tm_dsubst_ren; split.
@@ -150,14 +158,14 @@ Section Family.
       + intros X H; apply HP in H; destruct H as (Ht & a' & T' & f' & B' & E1 & Hp).
         split; [exact (tyof_ren _ _ _ _ _ _ _ Hxi HD Ht) |].
         exists a', (ty_ren xi T'), (tm_ren xi f'), (ty_ren xi B'); split;
-          [exact (ty_eq_ren _ _ _ _ _ _ Hxi HD E1) | exact (Mv _ _ _ _ _ Hxi HD Hp)].
+          [exact (ty_eq_ren _ _ _ _ _ _ Hxi HD E1) | exact (Mv _ _ _ _ _ _ Hxi HD Hp)].
       + intros X u c H; apply HE in H; destruct H as (Hb & a' & T' & f' & B' & E1 & Hp & H).
         pose proof (proj1 Hb) as Rc.
         split; [exact (gbase_ren _ _ _ _ _ _ _ _ _ Hxi HD Hb) |].
         exists a', (ty_ren xi T'), (tm_ren xi f'), (ty_ren xi B'); split; [exact (ty_eq_ren _ _ _ _ _ _ Hxi HD E1) |].
-        split; [exact (Mv _ _ _ _ _ Hxi HD Hp) |].
-        exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ DB Gx (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gx) (creg_ren _ _ Rc))
-          (comp_eq_ren_unglue _ _ _ _ _ _) (proj2 (LB _ _ Hxi HD) _ _ _ H)).
+        split; [exact (Mv _ _ _ _ _ _ Hxi HD Hp) |].
+        exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (DB dvar) (Gsx dvar) (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gx) (creg_ren _ _ Rc))
+          (comp_eq_ren_unglue _ _ _ _ _ _) (proj2 (LB dvar _ _ Hxi HD) _ _ _ H)).
     (* a Glue type on its cofibration *)
     - destruct (IHT Gr xi) as (P1 & E1 & D1 & L1).
       exists P1, E1; split; [apply glu_glue_on; [exact Hon | exact D1] | exact L1].

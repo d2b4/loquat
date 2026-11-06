@@ -104,8 +104,11 @@ Proof.
       by (intros s r; exact (glu_total_of l _ Gx _ _ _ (cereg_shift _ _ Gr)
             (IHA s r (cereg_shift _ _ Gr) (cereg_shift _ _ Gr')))).
     do 2 eexists; refine (glu_path _ _ _ _ _ _ _ _ _ _ _ FA (gty_same_refl _) (gtm_same_refl _)).
-  - destruct (IHB0 Gr Gr') as (PB2 & EB2 & DB).
-    assert (Gs := fun s => cereg_shift s _ Gr); assert (Gs' := fun s => cereg_shift s _ Gr').
+  - assert (Gs := fun s => cereg_shift s _ Gr); assert (Gs' := fun s => cereg_shift s _ Gr').
+    assert (DB : forall s, glu_ l (gels l) B (cenv_shift s rho) (dcomp s delta)
+        (gtot l (gels l) B (cenv_shift s rho) (dcomp s delta))
+        (etot l (gels l) B (cenv_shift s rho) (dcomp s delta)))
+      by (intros s; exact (glu_total_of l _ Gx _ _ _ (Gs s) (IHB s (Gs s) (Gs' s)))).
     assert (FT : forall s, decide [] (csubst (dcomp s delta) a) = true ->
       glu_ l (gels l) T (cenv_shift s rho) (dcomp s delta)
         (gtot l (gels l) T (cenv_shift s rho) (dcomp s delta))

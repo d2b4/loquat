@@ -54,7 +54,7 @@ Section Inversion.
   Lemma glu_glue_inv a T f B rho delta P E : glu_ l G (TGlue a T f B) rho delta P E ->
     (decide [] (csubst delta a) = true /\ glu_ l G T rho delta P E) \/
     (decide [] (csubst delta a) = false /\ exists PB EB PT ET PF EF,
-      glu_ l G B rho delta PB EB /\
+      (forall sigma, glu_ l G B (cenv_shift sigma rho) (dcomp sigma delta) (PB sigma) (EB sigma)) /\
       (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
          glu_ l G T (cenv_shift sigma rho) (dcomp sigma delta) (PT sigma) (ET sigma)) /\
       (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->

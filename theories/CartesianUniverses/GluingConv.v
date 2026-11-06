@@ -127,7 +127,7 @@ Section Family.
       destruct (wf_glue_inv _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ Hu0)) as (_ & _ & Hf).
       assert (Eg := E_unglue _ _ _ _ _ _ _ _ _ _ Hu0 (Entailment.entails_head _ _) (Entailment.entails_head _ _)
         (Typing.E_refl _ _ _ _ Hf) Eu').
-      exact (proj2 (IHB Gr) _ _ _ _ _ _ H (tm_eq_ty_refl _ _ _ _ Eg) Eg).
+      exact (proj2 (IHB dvar (cereg_shift _ _ Gr)) _ _ _ _ _ _ H (tm_eq_ty_refl _ _ _ _ Eg) Eg).
     (* a neutral code *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; exact (tyof_conv _ _ _ _ _ _ H EX).
     - intros Gamma X X' u u' c H EX Eu; apply HE in H; apply HE; destruct H as [Hb Hg].

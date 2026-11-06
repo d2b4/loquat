@@ -64,13 +64,12 @@ Section Family.
             exact (IHB xi s x (cper_eenv _ _ _ _ _ _ _ (Rs' _ _) (Rs _ _) (ceenv_sym _ _ (Sr _ _)) (seq_sym _ _ (Sd _)) Hx)
               (cereg_ccons _ _ Rx (Rs _ _)) _ _ (cereg_ccons _ _ Rx (Rs' _ _))
               (ceenv_ccons _ _ _ _ (comp_eq_refl x) (Sr _ _)) (Sd _)));
-      assert (Bk := fun A xi x => cper_part _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi x);
-      assert (R1 := fun xi => gty_same_refl (PA xi dvar));
+      assert (R1 := fun xi s => gty_same_refl (PA xi s));
       assert (R2 := fun xi s => gtm_same_refl (EA xi s));
-      assert (R3 := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x) =>
-                      gty_same_refl (PB xi dvar x));
-      assert (R3' := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') x x) =>
-                      gty_same_refl (PB xi dvar x));
+      assert (R3 := fun xi s (x : comp) (_ : cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x) =>
+                      gty_same_refl (PB xi s x));
+      assert (R3' := fun xi s (x : comp) (_ : cper A (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x) =>
+                      gty_same_refl (PB xi s x));
       assert (R4 := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x) =>
                       gtm_same_refl (EB xi dvar x));
       assert (R4' := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') x x) =>
@@ -101,7 +100,7 @@ Section Family.
       assert (Mv : forall Gamma T1 t0 t1, gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 <->
         gpath_parts a0 a1 rho' delta' PA EA Gamma T1 t0 t1).
       { intros Gamma T1 t0 t1; split; apply gpath_parts_move;
-          first [ intros r; exact (gty_same_refl _)
+          first [ intros s r; exact (gty_same_refl _)
                 | intros G1 T w H; exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr') (Ev _) H)
                 | intros G1 T w H; exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr) (comp_eq_sym _ _ (Ev _)) H) ]. }
       refine (glu_path _ _ _ _ _ _ _ PA EA _ _ _ _ _).
@@ -125,15 +124,15 @@ Section Family.
                                      (ceval f (cenv_shift s rho') (dcomp s delta')))
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
       assert (Lf := fun s Hs => proj1 (glu_laws l G Gext _ _ _ _ _ (HF s Hs) (Gs s))).
-      assert (LB := proj1 (glu_laws l G Gext _ _ _ _ _ HB Gr)).
-      assert (Mv1 : forall Gamma T' f' B', gglue_parts a f rho delta PB PT EF Gamma T' f' B' ->
-        gglue_parts a f rho' delta' PB PT EF Gamma T' f' B').
-      { intros Gamma T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ (gty_same_refl _)).
+      assert (LB := proj1 (glu_laws l G Gext _ _ _ _ _ (HB dvar) (Gs dvar))).
+      assert (Mv1 : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+        gglue_parts a f rho' delta' PB PT EF Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ _ (fun _ => gty_same_refl _)).
         - intros s _; apply gty_same_refl.
         - intros s Hs G1 T1 w H; exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H). }
-      assert (Mv2 : forall Gamma T' f' B', gglue_parts a f rho' delta' PB PT EF Gamma T' f' B' ->
-        gglue_parts a f rho delta PB PT EF Gamma T' f' B').
-      { intros Gamma T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ (gty_same_refl _)).
+      assert (Mv2 : forall Gamma a' T' f' B', gglue_parts a f rho' delta' PB PT EF Gamma a' T' f' B' ->
+        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ (fun _ => gty_same_refl _)).
         - intros s _; apply gty_same_refl.
         - intros s Hs G1 T1 w H; rewrite <- Gu in Hs.
           exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
@@ -142,7 +141,7 @@ Section Family.
         by (intros c; exact (comp_eq_unglue _ _ _ _ _ _ _ _ _ Ed (comp_eq_eval _ _ _ _ _ Er Ed) (comp_eq_refl _))).
       refine (glu_glue _ _ _ _ _ _ _ _ PB EB PT ET PF EF _ _ _ _ _ _ _ _).
       + rewrite <- (csubst_ext _ _ a Ed); exact Hoff.
-      + exact (IHB Gr _ _ Gr' Er Ed).
+      + intros s; exact (IHB s (Gs s) _ _ (Gs' s) (Sv s) (Sd s)).
       + intros s Hs; rewrite <- Gu in Hs; exact (IHT s Hs (Gs s) _ _ (Gs' s) (Sv s) (Sd s)).
       + intros s Hs; rewrite <- Gu in Hs; exact (IHF s Hs (Gs s) _ _ (Gs' s) (Sv s) (Sd s)).
       + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma X; split;

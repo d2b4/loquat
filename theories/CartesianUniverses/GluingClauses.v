@@ -46,21 +46,26 @@ Definition gbase (A : ty) (rho : cenv) (delta : stage) (Gamma : list ty) (T : ty
 Definition gtype : Type := list ty -> ty -> Prop.
 Definition gterm : Type := list ty -> ty -> tm -> comp -> Prop.
 
-(** [x] is glued to [b] at the closure's renaming [ξ], at every stage. *)
-Definition gout (EA : (nat -> nat) -> stage -> gterm) (xi : nat -> nat) (Delta : list ty) (T : ty)
-    (b : tm) (x : comp) : Prop :=
-  forall tau, EA xi tau (dctx tau Delta) (ty_dsubst tau T) (tm_dsubst tau b) (comp_shift tau x).
+(** [x] is glued to [b] at the closure's renaming [ξ] and stage [σ], at
+    every later stage. *)
+Definition gout (EA : (nat -> nat) -> stage -> gterm) (xi : nat -> nat) (sigma : stage)
+    (Delta : list ty) (T : ty) (b : tm) (x : comp) : Prop :=
+  forall tau, EA xi (dcomp tau sigma) (dctx tau Delta) (ty_dsubst tau T) (tm_dsubst tau b)
+    (comp_shift tau x).
 
 (** A Π or Σ type's parts, glued to the closures of [A] and of the family
-    at each argument. *)
+    at each argument, at every renaming and stage: a neutral's readback
+    reads them under a binder at every stage, where the clause's own
+    existential at that stage names other parts, which no inversion of
+    type equality relates to these. *)
 Definition gfam (A : ty) (rho : cenv) (delta : stage) (PA : (nat -> nat) -> stage -> gtype)
     (EA : (nat -> nat) -> stage -> gterm) (PB : (nat -> nat) -> stage -> comp -> gtype)
     (Gamma : list ty) (T1 T2 : ty) : Prop :=
-  forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
-  PA xi dvar Delta (ty_ren xi T1) /\
-  forall b x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-    gout EA xi Delta (ty_ren xi T1) b x ->
-    PB xi dvar x Delta (ty_subst1 b (ty_ren (up_ren xi) T2)).
+  forall sigma xi Delta, ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
+  PA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) /\
+  forall b x, cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) x x ->
+    gout EA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) b x ->
+    PB xi sigma x Delta (ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst sigma T2))).
 
 Definition gpair_ty (K : ty -> ty -> ty) A rho delta PA EA PB (C : ty) : gtype :=
   fun Gamma T => tyof C rho delta Gamma T /\
@@ -71,7 +76,7 @@ Definition gpi_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> 
     exists T1 T2, ty_eq [] Gamma T (TPi T1 T2) /\ gfam A rho delta PA EA PB Gamma T1 T2 /\
     forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
     forall b x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-      gout EA xi Delta (ty_ren xi T1) b x ->
+      gout EA xi dvar Delta (ty_ren xi T1) b x ->
       EB xi dvar x Delta (ty_subst1 b (ty_ren (up_ren xi) T2)) (app (tm_ren xi u) b)
         (capp (cren xi c) x).
 
@@ -86,10 +91,11 @@ Definition gsigma_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp 
     EB (fun n => n) dvar (cfst c) Gamma (ty_subst1 (fst u) T2) (snd u) (csnd c).
 
 (** A path type's parts, [PA σ r] and [EA σ r] at the closure of its line
-    at [r] and the stage [σ]. *)
+    at [r] and the stage [σ]; the line at every stage, for its normal type
+    under a fresh dimension. *)
 Definition gpath_parts a0 a1 rho delta (PA : stage -> dim -> gtype) (EA : stage -> dim -> gterm)
     (Gamma : list ty) (T1 : ty) (t0 t1 : tm) : Prop :=
-  (forall r, PA dvar r Gamma (ty_dsubst1 r T1)) /\
+  (forall sigma r, PA sigma r (dctx sigma Gamma) (ty_dsubst (dscons r sigma) T1)) /\
   EA dvar d0 Gamma (ty_dsubst1 d0 T1) t0 (ceval a0 rho delta) /\
   EA dvar d1 Gamma (ty_dsubst1 d1 T1) t1 (ceval a1 rho delta).
 
@@ -102,11 +108,13 @@ Definition gpath_tm A a0 a1 rho delta PA EA : gterm :=
     exists T1 t0 t1, ty_eq [] Gamma T (TPath T1 t0 t1) /\ gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 /\
     forall r, EA dvar r Gamma (ty_dsubst1 r T1) (papp u r) (cpapp c r).
 
-(** A Glue type's parts, off its cofibration: its [B], and at each stage
-    where its cofibration holds, its [T] and its equivalence. *)
-Definition gglue_parts a f rho delta (PB : gtype) (PT : stage -> gtype) (EF : stage -> gterm)
-    (Gamma : list ty) (T' : ty) (f' : tm) (B' : ty) : Prop :=
-  PB Gamma B' /\
+(** A Glue type's parts, off its cofibration: the cofibration, that of the
+    closure; its [B] at every stage; and at each stage where its
+    cofibration holds, its [T] and its equivalence. *)
+Definition gglue_parts a f rho delta (PB : stage -> gtype) (PT : stage -> gtype) (EF : stage -> gterm)
+    (Gamma : list ty) (a' : cof) (T' : ty) (f' : tm) (B' : ty) : Prop :=
+  entails [a'] (csubst delta a) /\ entails [csubst delta a] a' /\
+  (forall sigma, PB sigma (dctx sigma Gamma) (ty_dsubst sigma B')) /\
   forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
     PT sigma (dctx sigma Gamma) (ty_dsubst sigma T') /\
     EF sigma (dctx sigma Gamma) (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f')
@@ -115,13 +123,13 @@ Definition gglue_parts a f rho delta (PB : gtype) (PT : stage -> gtype) (EF : st
 Definition gglue_ty a T f B rho delta PB PT EF : gtype :=
   fun Gamma X => tyof (TGlue a T f B) rho delta Gamma X /\
     exists a' T' f' B', ty_eq [] Gamma X (TGlue a' T' f' B') /\
-      gglue_parts a f rho delta PB PT EF Gamma T' f' B'.
+      gglue_parts a f rho delta PB PT EF Gamma a' T' f' B'.
 
-Definition gglue_tm a T f B rho delta PB (EB : gterm) PT EF : gterm :=
+Definition gglue_tm a T f B rho delta PB (EB : stage -> gterm) PT EF : gterm :=
   fun Gamma X u c => gbase (TGlue a T f B) rho delta Gamma X u c /\
     exists a' T' f' B', ty_eq [] Gamma X (TGlue a' T' f' B') /\
-      gglue_parts a f rho delta PB PT EF Gamma T' f' B' /\
-      EB Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
+      gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' /\
+      EB dvar Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
 
 (** A code is related to its readback, and its decoding is glued, at a
     level below, to [TEl] of it. *)

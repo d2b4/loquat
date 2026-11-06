@@ -30,6 +30,10 @@
       type's chain is not well typed: normal forms are by the relation of
       NfOf.v, by the decision of 2026-11-05 in docs/process/decisions.md.
     - A code's clause holds its decoding's glued type, at a lower level.
+    - Each type former's clause holds the type's parts at every later stage
+      too (GluingClauses.v): a stage's own existential names other parts,
+      which no inversion of type equality relates to these, by the decision
+      of 2026-11-05 in docs/process/decisions.md on the parts' stages.
     - [TEl t] is one stage's reading of [t], a code or a neutral code, and
       a Glue type's is one stage's reading of its cofibration: [teq_]'s
       clauses across stages are [gl]'s quantifier over stages here.
@@ -90,10 +94,10 @@ Inductive glu_ (l : nat) (G : nat -> ty -> cenv -> stage -> gtype)
     gty_same P (gpath_ty A a0 a1 rho delta PA EA) ->
     gtm_same E (gpath_tm A a0 a1 rho delta PA EA) ->
     glu_ l G (TPath A a0 a1) rho delta P E
-| glu_glue a T f B rho delta (PB : gtype) (EB : gterm) (PT : stage -> gtype) (ET : stage -> gterm)
+| glu_glue a T f B rho delta (PB : stage -> gtype) (EB : stage -> gterm) (PT : stage -> gtype) (ET : stage -> gterm)
     (PF : stage -> gtype) (EF : stage -> gterm) P E :
     decide [] (csubst delta a) = false ->
-    glu_ l G B rho delta PB EB ->
+    (forall sigma, glu_ l G B (cenv_shift sigma rho) (dcomp sigma delta) (PB sigma) (EB sigma)) ->
     (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
        glu_ l G T (cenv_shift sigma rho) (dcomp sigma delta) (PT sigma) (ET sigma)) ->
     (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->

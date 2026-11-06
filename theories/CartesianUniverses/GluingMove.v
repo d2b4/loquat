@@ -83,9 +83,9 @@ Section Move.
     exact (tyof_ext _ _ _ _ _ _ _ Er Ed Ht).
   Qed.
 
-  Lemma cper_part A xi x :
-    cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-    cper A (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') x x.
+  Lemma cper_part A xi s x :
+    cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+    cper A (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x.
   Proof.
     apply cper_eenv.
     - exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
@@ -103,26 +103,26 @@ Section Parts.
   Hypothesis Ed : seq delta delta'.
 
   (** A renamed part back at the first closure. *)
-  Let back A xi x := cper_part rho' rho delta' delta Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi x.
+  Let back A xi s x := cper_part rho' rho delta' delta Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi s x.
 
   Lemma gfam_move A PA EA PB PA' EA' PB' Gamma T1 T2 :
-    (forall xi, gty_same (PA xi dvar) (PA' xi dvar)) ->
+    (forall xi s, gty_same (PA xi s) (PA' xi s)) ->
     (forall xi tau, gtm_same (EA xi tau) (EA' xi tau)) ->
-    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-       gty_same (PB xi dvar x) (PB' xi dvar x)) ->
+    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+       gty_same (PB xi s x) (PB' xi s x)) ->
     gfam A rho delta PA EA PB Gamma T1 T2 -> gfam A rho' delta' PA' EA' PB' Gamma T1 T2.
   Proof.
-    intros SA SE SB H xi Delta Hxi HD; destruct (H xi Delta Hxi HD) as [H1 H2]; split.
-    - exact (proj1 (SA _ _ _) H1).
-    - intros b x Hx Hb; pose proof (back _ _ _ Hx) as Hx'.
-      apply (proj1 (SB _ _ Hx' _ _)), (H2 b x Hx'); intros tau; apply (proj2 (SE _ _ _ _ _ _)), Hb.
+    intros SA SE SB H s xi Delta Hxi HD; destruct (H s xi Delta Hxi HD) as [H1 H2]; split.
+    - exact (proj1 (SA _ _ _ _) H1).
+    - intros b x Hx Hb; pose proof (back _ _ _ _ Hx) as Hx'.
+      apply (proj1 (SB _ _ _ Hx' _ _)), (H2 b x Hx'); intros tau; apply (proj2 (SE _ _ _ _ _ _)), Hb.
   Qed.
 
   Lemma gpair_move K A C PA EA PB PA' EA' PB' Gamma T :
-    (forall xi, gty_same (PA xi dvar) (PA' xi dvar)) ->
+    (forall xi s, gty_same (PA xi s) (PA' xi s)) ->
     (forall xi tau, gtm_same (EA xi tau) (EA' xi tau)) ->
-    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-       gty_same (PB xi dvar x) (PB' xi dvar x)) ->
+    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+       gty_same (PB xi s x) (PB' xi s x)) ->
     gpair_ty K A rho delta PA EA PB C Gamma T -> gpair_ty K A rho' delta' PA' EA' PB' C Gamma T.
   Proof.
     intros SA SE SB (Ht & T1 & T2 & E1 & Hf); split; [exact (tyof_ext _ _ _ _ _ _ _ Er Ed Ht) |].
@@ -130,26 +130,26 @@ Section Parts.
   Qed.
 
   Lemma gpi_move A B PA EA PB EB PA' EA' PB' EB' Gamma T u c :
-    (forall xi, gty_same (PA xi dvar) (PA' xi dvar)) ->
+    (forall xi s, gty_same (PA xi s) (PA' xi s)) ->
     (forall xi tau, gtm_same (EA xi tau) (EA' xi tau)) ->
-    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-       gty_same (PB xi dvar x) (PB' xi dvar x)) ->
+    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+       gty_same (PB xi s x) (PB' xi s x)) ->
     (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
        gtm_same (EB xi dvar x) (EB' xi dvar x)) ->
     gpi_tm A B rho delta PA EA PB EB Gamma T u c -> gpi_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c.
   Proof.
     intros SA SE SB SF (Hb0 & T1 & T2 & E1 & Hf & H); split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb0) |].
     exists T1, T2; split; [exact E1 | split; [exact (gfam_move _ _ _ _ _ _ _ _ _ _ SA SE SB Hf) |]].
-    intros xi Delta Hxi HD b x Hx Hb; pose proof (back _ _ _ Hx) as Hx'.
+    intros xi Delta Hxi HD b x Hx Hb; pose proof (back _ _ _ _ Hx) as Hx'.
     apply (proj1 (SF _ _ Hx' _ _ _ _)), (H xi Delta Hxi HD b x Hx').
     intros tau; apply (proj2 (SE _ _ _ _ _ _)), Hb.
   Qed.
 
   Lemma gsigma_move A B PA EA PB EB PA' EA' PB' EB' Gamma T u c :
-    (forall xi, gty_same (PA xi dvar) (PA' xi dvar)) ->
+    (forall xi s, gty_same (PA xi s) (PA' xi s)) ->
     (forall xi tau, gtm_same (EA xi tau) (EA' xi tau)) ->
-    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-       gty_same (PB xi dvar x) (PB' xi dvar x)) ->
+    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+       gty_same (PB xi s x) (PB' xi s x)) ->
     (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
        gtm_same (EB xi dvar x) (EB' xi dvar x)) ->
     gsigma_tm A B rho delta PA EA PB EB Gamma T u c -> gsigma_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c.
@@ -157,7 +157,7 @@ Section Parts.
     intros SA SE SB SF (Hb0 & T1 & T2 & E1 & Hf & Hx & H1 & H2);
       split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb0) |].
     exists T1, T2; split; [exact E1 | split; [exact (gfam_move _ _ _ _ _ _ _ _ _ _ SA SE SB Hf) | split; [| split]]].
-    - intros xi; exact (cper_part _ _ _ _ Gr Gr' Er Ed _ _ _ (Hx xi)).
+    - intros xi; exact (cper_part _ _ _ _ Gr Gr' Er Ed _ _ _ _ (Hx xi)).
     - exact (proj1 (SE _ _ _ _ _ _) H1).
     - exact (proj1 (SF _ _ (gsigma_guard _ _ _ _ Gr (proj1 Hb0) Hx) _ _ _ _) H2).
   Qed.
@@ -173,26 +173,28 @@ Section Parts.
   Qed.
 
   Lemma gpath_parts_move a0 a1 PA EA PA' EA' Gamma T1 t0 t1 :
-    (forall r, gty_same (PA dvar r) (PA' dvar r)) ->
+    (forall s r, gty_same (PA s r) (PA' s r)) ->
     (forall Gamma T t, EA dvar d0 Gamma T t (ceval a0 rho delta) -> EA' dvar d0 Gamma T t (ceval a0 rho' delta')) ->
     (forall Gamma T t, EA dvar d1 Gamma T t (ceval a1 rho delta) -> EA' dvar d1 Gamma T t (ceval a1 rho' delta')) ->
     gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 -> gpath_parts a0 a1 rho' delta' PA' EA' Gamma T1 t0 t1.
   Proof.
     intros SA S0 S1 (HL & H0 & H1); split; [| split].
-    - intros r; exact (proj1 (SA r _ _) (HL r)).
+    - intros s r; exact (proj1 (SA s r _ _) (HL s r)).
     - exact (S0 _ _ _ H0).
     - exact (S1 _ _ _ H1).
   Qed.
 
-  Lemma gglue_parts_move a f PB PT EF PB' PT' EF' Gamma T' f' B' :
-    gty_same PB PB' ->
+  Lemma gglue_parts_move a f PB PT EF PB' PT' EF' Gamma a' T' f' B' :
+    (forall s, gty_same (PB s) (PB' s)) ->
     (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> gty_same (PT sigma) (PT' sigma)) ->
     (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> forall Gamma T u,
        EF sigma Gamma T u (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) ->
        EF' sigma Gamma T u (ceval f (cenv_shift sigma rho') (dcomp sigma delta'))) ->
-    gglue_parts a f rho delta PB PT EF Gamma T' f' B' -> gglue_parts a f rho' delta' PB' PT' EF' Gamma T' f' B'.
+    gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' -> gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B'.
   Proof.
-    intros SB ST SF [HB H]; split; [exact (proj1 (SB _ _) HB) |].
+    intros SB ST SF (Ha1 & Ha2 & HB & H).
+    red; rewrite <- (csubst_ext _ _ a Ed); split; [exact Ha1 | split; [exact Ha2 | split]].
+    { intros s; exact (proj1 (SB _ _ _) (HB s)). }
     intros sigma Hs.
     assert (Hs' : decide [] (csubst (dcomp sigma delta) a) = true)
       by (rewrite (csubst_ext _ _ a (dcomp_seq _ _ _ _ (seq_refl _) Ed)); exact Hs).

@@ -53,8 +53,8 @@ Section Family.
       assert (Mv : forall Gamma T1 t0 t1, gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 <->
         gpath_parts a0 a1 rho' delta' PA' EA' Gamma T1 t0 t1).
       { intros Gamma T1 t0 t1; split; apply gpath_parts_move;
-          first [ intros r; exact (proj1 (SA dvar r))
-                | intros r; exact (gty_same_sym _ _ (proj1 (SA dvar r)))
+          first [ intros s r; exact (proj1 (SA s r))
+                | intros s r; exact (gty_same_sym _ _ (proj1 (SA s r)))
                 | apply S0 | apply S1 ]. }
       split.
       + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; split;
@@ -68,7 +68,7 @@ Section Family.
 
   Lemma glu_glue_laws a T f B rho delta PB EB PT ET PF EF P E : cereg rho ->
     decide [] (csubst delta a) = false ->
-    (cereg rho -> glu_laws_at l G B rho delta PB EB) ->
+    (forall s, cereg (cenv_shift s rho) -> glu_laws_at l G B (cenv_shift s rho) (dcomp s delta) (PB s) (EB s)) ->
     (forall s, decide [] (csubst (dcomp s delta) a) = true -> cereg (cenv_shift s rho) ->
        glu_laws_at l G T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
     (forall s, decide [] (csubst (dcomp s delta) a) = true -> cereg (cenv_shift s rho) ->
@@ -82,18 +82,19 @@ Section Family.
       destruct H as ((Rc & Hu & Ht) & a' & T' & f' & B' & E1 & Hp & H).
       split; [split; [exact Rc' | split; assumption] |].
       exists a', T', f', B'; split; [exact E1 | split; [exact Hp |]].
-      refine (proj1 (IHB Gr) _ _ _ _ _ (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc') _ H).
+      refine (proj1 (IHB dvar (cereg_shift _ _ Gr)) _ _ _ _ _ (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc') _ H).
       exact (comp_eq_unglue _ _ _ _ _ _ _ _ _ (seq_refl _) (comp_eq_refl _) Ec).
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_glue_inv _ _ _ _ _ _ _ _ _ _ D') as [[Hon' _] | [_ (PB' & EB' & PT' & ET' & PF' & EF' & HB' & HT' & HF' & HP' & HE')]].
       { rewrite <- (csubst_ext _ _ a Ed) in Hon'; congruence. }
-      destruct (proj2 (IHB Gr) _ _ _ _ Gr' Er Ed HB') as [SB SE].
       assert (Sd : forall s, seq (dcomp s delta) (dcomp s delta'))
         by (intros; exact (dcomp_seq _ _ _ _ (seq_refl _) Ed)).
       assert (Gu : forall s, decide [] (csubst (dcomp s delta) a) = decide [] (csubst (dcomp s delta') a))
         by (intros s; rewrite (csubst_ext _ _ a (Sd s)); reflexivity).
       assert (Gs := fun s => cereg_shift s _ Gr); assert (Gs' := fun s => cereg_shift s _ Gr').
       assert (Sv := fun s => ceenv_shift s _ _ Er).
+      assert (SB : forall s, gty_same (PB s) (PB' s) /\ gtm_same (EB s) (EB' s))
+        by (intros s; exact (proj2 (IHB s (Gs s)) _ _ _ _ (Gs' s) (Sv s) (Sd s) (HB' s))).
       assert (ST : forall s (Hs : decide [] (csubst (dcomp s delta) a) = true), gty_same (PT s) (PT' s)).
       { intros s Hs; exact (proj1 (proj2 (IHT s Hs (Gs s)) _ _ _ _ (Gs' s) (Sv s) (Sd s)
           (HT' s ltac:(rewrite <- Gu; exact Hs)))). }
@@ -103,14 +104,14 @@ Section Family.
       assert (Ev : forall s, comp_eq (ceval f (cenv_shift s rho) (dcomp s delta))
                                      (ceval f (cenv_shift s rho') (dcomp s delta')))
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
-      assert (Mv1 : forall Gamma T' f' B', gglue_parts a f rho delta PB PT EF Gamma T' f' B' ->
-        gglue_parts a f rho' delta' PB' PT' EF' Gamma T' f' B').
-      { intros Gamma T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ SB ST).
+      assert (Mv1 : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+        gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ _ (fun s => proj1 (SB s)) ST).
         intros s Hs Gamma1 T1 w H; apply (SF s Hs).
         exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H). }
-      assert (Mv2 : forall Gamma T' f' B', gglue_parts a f rho' delta' PB' PT' EF' Gamma T' f' B' ->
-        gglue_parts a f rho delta PB PT EF Gamma T' f' B').
-      { intros Gamma T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ SB)).
+      assert (Mv2 : forall Gamma a' T' f' B', gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B' ->
+        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B').
+      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ (fun s => gty_same_sym _ _ (proj1 (SB s)))).
         - intros s Hs; rewrite <- Gu in Hs; exact (gty_same_sym _ _ (ST s Hs)).
         - intros s Hs Gamma1 T1 w H; rewrite <- Gu in Hs; apply (SF s Hs) in H.
           exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
@@ -125,11 +126,11 @@ Section Family.
           intros (Hb & a' & T' & f' & B' & E1 & Hp & H).
         * split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb) |].
           exists a', T', f', B'; split; [exact E1 | split; [apply Mv1; exact Hp |]].
-          apply SE; refine (proj1 (IHB Gr) _ _ _ _ _ _ (Eu c) H).
+          apply (proj2 (SB dvar)); refine (proj1 (IHB dvar (Gs dvar)) _ _ _ _ _ _ (Eu c) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr') (proj1 Hb)).
         * split; [exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb) |].
           exists a', T', f', B'; split; [exact E1 | split; [apply Mv2; exact Hp |]].
-          apply SE in H; refine (proj1 (IHB Gr) _ _ _ _ _ _ (comp_eq_sym _ _ (Eu c)) H).
+          apply (proj2 (SB dvar)) in H; refine (proj1 (IHB dvar (Gs dvar)) _ _ _ _ _ _ (comp_eq_sym _ _ (Eu c)) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) (proj1 Hb)).
   Qed.
 End Family.

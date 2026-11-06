@@ -18,6 +18,50 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the parts' stages in C4's gluing clauses
+  ([c4-norm.md](../plans/c4-norm.md), (n4c)), the question the plan left
+  for reflection to read. As they stood, a Π, Σ or path clause held the
+  type's parts at the identity stage alone, and a Glue clause its `B` at
+  one stage and no relation of its cofibration to the closure's. Reading
+  C3's cases against them: readback under a binder reads a part at every
+  later stage (`nf_plam`'s premise is the line under a fresh dimension);
+  `gl` at a later stage gives other parts by its own existential, and
+  nothing relates them to the first without inversion of type equality;
+  and `nf_glue` and `no_unglue` need the type's cofibration entailing the
+  closure's both ways. Options: (a) hold the parts at every later stage
+  in the clause, with the cofibration's entailments, and relate two
+  stages' parts by `nfty_of_unique`, since both read the closure; (b)
+  prove injectivity of type formers first, which needs normalization, the
+  result this part leads to; (c) restate the clauses by C3's shapes, which
+  the decision on the family's form reversed. Chosen (a). The fundamental
+  lemma supplies it, each part being valid at every stage and renaming,
+  and `teq_glue` already has `B` at every stage, so `glu_of_teq` is
+  unchanged but for that case. Untested until (n4c4) proves reflection
+  and reification on them. Reversing costs the clause laws of the
+  `Gluing*.v` files; it stops being cheap once (n4d) builds on them.
+  Decided under the reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how reflection at a path type reaches its endpoints in
+  C4's gluing ([c4-norm.md](../plans/c4-norm.md), (n4c)). A neutral path
+  at `d0` reads its type's endpoint at one fuel less, so it is related to
+  the endpoint's computation in the model without being pointwise equal
+  to it, and at a universe `glu_ext` cannot move a code's environment
+  across that. Options: (a) relations of two derivations at closures the
+  model relates agree on pairs it relates, after McTT's
+  `glu_univ_elem_per_elem` family; (b) the path clause asks its endpoint
+  at every computation related to it, which only moves the same theorem
+  to the fundamental lemma; (c) `E` closed under cofinal readings, which
+  needs the same induction over a new relation of environments. Chosen
+  (a), because `T_conv` in the fundamental lemma needs it anyway, moving a
+  glued term between the closures of two equal types. It is stated for
+  two given derivations, not as one relation at both closures: a Glue
+  clause reads `unglue` through its own closure, so the two relations
+  agree only on related computations. Untested until (n4c3) proves it.
+  Reversing costs that part alone until (n4c4) uses it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): Σ's clause in C4's gluing family asks the first
   projection in the completeness model at every renaming, not only at the
   identity (`gsigma_tm`). Renaming the family needs `cper` at the renamed

@@ -41,8 +41,8 @@ Section Family.
         [exact (Ty _ _ _ SP H3) | exact (Tm _ _ _ SE H4)].
     - refine (glu_path _ _ _ _ _ _ _ PA EA _ _ H _ _);
         [exact (Ty _ _ _ SP H1) | exact (Tm _ _ _ SE H2)].
-    - refine (glu_glue _ _ _ _ _ _ _ _ PB EB PT ET PF EF _ _ H D H0 H2 _ _);
-        [exact (Ty _ _ _ SP H4) | exact (Tm _ _ _ SE H5)].
+    - refine (glu_glue _ _ _ _ _ _ _ _ PB EB PT ET PF EF _ _ H H0 H2 H4 _ _);
+        [exact (Ty _ _ _ SP H6) | exact (Tm _ _ _ SE H7)].
     - apply glu_glue_on; [exact H | exact (IHD _ _ SP SE)].
     - apply (glu_el _ _ _ _ _ A1 delta1 _ _ H); exact (IHD _ _ SP SE).
     - apply (glu_ne _ _ _ _ _ e _ _ H); [exact (Ty _ _ _ SP H0) | exact (Tm _ _ _ SE H1)].
