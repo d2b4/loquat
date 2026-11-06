@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `gcode_bind_read` (`GluingCodeBind.v`), `gsem_T_cpath` (`GluingCodePath.v`) and
+  `gcode_glue_read` (`GluingCodeGlue.v`) repeat one step: a code's readback at fuel `m`, as
+  `gsem_code` hands it, becomes `urb` by `readback_univ_any`, and `urb_unique` at
+  `cmono_eval` equates it with the reading built from the parts. Fixing it gains one
+  statement for what `gsem_code`'s premise gives and two fewer lines at each site. Builds
+  on it: those three, and (n4d8e) of `docs/plans/c4-norm.md`, which would repeat it at a
+  lift. Fix, one batch: state `urb_read_eq` in `NbeUrbCodes.v` beside `readback_univ_any`,
+  from `cmono c`, `readback m (TU l) r d (c m) = Some n` and `urb l c u` to `n = u`, and
+  use it at the three sites.
+- C4's `gcode_bind_parts` (`GluingCodeBind.v`) and `gcode_glue_read` (`GluingCodeGlue.v`)
+  each move `gsem_univ_read`'s reading to the environment shifted by the identity stage,
+  which a code's readback holds, by `urb_eq`, `comp_eq_eval`, `ceenv_shift_dvar` and
+  `dcomp_id_l`. Fixing it gains one statement of the move. Builds on it: those two, and
+  (n4d8e). Fix, one batch: state `urb_shift_dvar` in `NbePerLaws.v` beside `urb_eq`, from
+  `cereg rho` and `urb l (ceval t rho delta) n` to `urb l (ceval t (cenv_shift dvar rho)
+  (dcomp dvar delta)) n`, and use it at both sites.
