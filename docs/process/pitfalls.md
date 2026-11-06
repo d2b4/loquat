@@ -571,6 +571,14 @@ repository also goes into its standards.
 
 ## Exports and shadowing
 
+- 2026-11-05, splitting C2's and C3's `NormalForms.v`. A re-export keeps a
+  moved declaration's short name but not its qualified one: files that wrote
+  `NormalForms.ty_size` to get past a shadowing name stop building, with
+  "reference not found", though every plain import still works. Before moving
+  declarations out of a file, list what is named through it:
+  `git grep -ohE '\bNormalForms\.[a-z_]+' -- theories audit scripts`, reading
+  past the `.v` mentions in comments; a filter that drops lines containing `.v`
+  drops every match, since each line starts with its path.
 - 2026-11-05, drafting C4's `NbeFundS1.v` from a scratch copy of the
   changed `NbeFundMotive.v`. A scratch module `Scratch.NbeFundMotive`
   imported before a repository file that itself exports the repository's

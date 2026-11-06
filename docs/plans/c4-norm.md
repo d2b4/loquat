@@ -24,9 +24,12 @@ fragment, which has no Kan composition and no Glue types.
   under no cofibration hypotheses is related to the readback of its
   value, a normal form of `NormalForms.v` (`NfOf.v`), and under
   hypotheses to a normal tree, as C2's `NormalTrees.v`; terms related to
-  one normal form are equal (`NfOfUnique.v`). By the decisions of
-  2026-11-05 on its form, a relation indexed by the type's reading, as
-  C4-SNe's `Computability.v`, with C3's relation to normal forms for its
+  one normal form are equal (`NfOfUnique.v`). Its form, by two
+  decisions of 2026-11-05 in [decisions.md](../process/decisions.md): an
+  inductive family over a type closure with the relations it defines as
+  indices (`Gluing.v`), after McTT's `glu_univ_elem_core` and the
+  completeness model's `teq_`, replacing a step-indexed form, which
+  cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
   - (n4b) the inductive family `glu_` of `Gluing.v` stands, with its laws,
