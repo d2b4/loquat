@@ -20,14 +20,14 @@
     shifted stage are NbeSemDsubst.v's [csem_shift].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeNeIf,
+    Dependencies: CartesianInterval.Instances, CartesianUniverses.NbeNeIfStuck,
     CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeShiftLaws, CartesianUniverses.SubstLaws, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianUniverses Require Export NbeNeIf NbeSemMotive.
+From Loquat.CartesianUniverses Require Export NbeNeIfStuck NbeSemMotive.
 From Loquat.CartesianUniverses Require Import NbeShiftLaws SubstLaws.
 Import ListNotations.
 

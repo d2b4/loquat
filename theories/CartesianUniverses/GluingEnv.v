@@ -122,18 +122,28 @@ Proof.
 Qed.
 
 (** A family at a computation related to an argument's evaluation is the
-    instance at the argument, by the model alone. *)
-Lemma genv_family_cper phi Gamma Delta tau rho delta A B u x : wf_ty phi (A :: Gamma) B ->
-  genv phi Gamma Delta tau rho delta -> cper A rho delta x (ceval u rho delta) ->
-  exists l, cteq l B (ccons x rho) delta (ty_subst1 u B) rho delta.
+    instance at the argument, by the model alone, at one level for every glued
+    substitution. *)
+Lemma genv_family_lvl phi Gamma A B : wf_ty phi (A :: Gamma) B ->
+  exists l, forall Delta tau rho delta u x, genv phi Gamma Delta tau rho delta ->
+    cper A rho delta x (ceval u rho delta) -> cteq l B (ccons x rho) delta (ty_subst1 u B) rho delta.
 Proof.
-  intros HB (Hs & _ & _ & Gr & Hp & _) Hx.
+  intros HB.
   destruct (csem_motive _ _ _ _ _ (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ HB))) as (l & H).
+  exists l; intros Delta tau rho delta u x (Hs & _ & _ & Gr & Hp & _) Hx.
   rewrite <- (ty_subst_id A) in Hx.
   pose proof (H _ _ _ _ _ _ _ Hs Gr Gr Hp Hx) as C.
   assert (Eu : ty_subst (up var) B = B).
   { rewrite <- (ty_subst_id B) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
-  exists l; rewrite Eu in C; exact C.
+  rewrite Eu in C; exact C.
+Qed.
+
+Lemma genv_family_cper phi Gamma Delta tau rho delta A B u x : wf_ty phi (A :: Gamma) B ->
+  genv phi Gamma Delta tau rho delta -> cper A rho delta x (ceval u rho delta) ->
+  exists l, cteq l B (ccons x rho) delta (ty_subst1 u B) rho delta.
+Proof.
+  intros HB Hg Hx; destruct (genv_family_lvl _ _ _ _ HB) as (l & H).
+  exists l; exact (H _ _ _ _ _ _ Hg Hx).
 Qed.
 
 Lemma genv_family_at phi Gamma Delta tau rho delta A B u : wf_ty phi (A :: Gamma) B -> has_ty phi Gamma u A ->

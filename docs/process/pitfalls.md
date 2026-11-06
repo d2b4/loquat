@@ -33,6 +33,7 @@ also goes into its standards.
 
 ## Rocq: `apply`, `refine` and unification
 
+- `intros m s` failing with "No product even after head-reduction" as the first step after `refine`, when the goal looks like a product: an unconstrained `_` of a type such as `stage` is shelved first, here the stage of `cper_rnf t _ _ G`, used only for its `creg`. Print the goals, and give the argument. (2026-11-06)
 - `apply L, H`, "Unable to unify": `L`'s premise is a definition unfolding to a `forall` (`seq`, `env_le`), and Rocq unifies `H`'s conclusion with its body. Write `apply L; exact H`. The same for `apply vrel_tube, eval_reg, Rr1` at a hypothesis from destructing `rrel` at `RCode`. (2026-11-05)
 - `apply H, P` where `H` concludes a conjunction (an iff and two laws): tries each conjunct and may take one whose conclusion unifies but whose premise is not `P`; the error names a later step. Write `apply (proj1 (H x)), P`. (2026-10-21)
 - `apply (L ...) in H` with an iff `L` whose two sides both unify with `H`'s type (`cper_swap`, `cper_dshift`): takes the wrong direction, so a later dimension "could not be inferred". Name the direction and the type: `apply (proj1 (cper_dshift (ty_ren S B) _ D r c c' G)) in H`. (2026-11-01)
@@ -145,6 +146,7 @@ also goes into its standards.
 
 ### Shell, scripts and scratch files
 
+- A Python edit script whose new text ends a line in `/\` and whose string is not raw: backslash-newline is a line continuation, so the conjunction becomes `/`, and the build reports "has type Prop while it is expected to have type nat". Use `r"""` for Rocq text. (2026-11-06)
 - A Bash call run in the background misreports `make verify`: ending in `( ... ) &`, it completes at once with no exit line in the log, the subshell going on or cut short; ending in `echo` or `tail`, it reports exit code 0 for a failed build, a task's status being its chain's last command. Run `make verify` as the command itself, with `run_in_background`, and read its status and log. (2026-11-06)
 - "Unknown interpretation for notation _ / _", or a `Prop` "expected to have type nat", after a scripted edit: `/\` at the end of a line, in an unquoted heredoc or a non-raw Python string, loses its backslash and newline. Use `<<'EOF'` or `r'''...'''`, and grep for a lone `/` before spaces. (2026-11-01)
 - `mkdir -p /tmp/d2 && ...` fails on a plain file another session left, silently skipping the chain. Use `mktemp -d`. (2026-11-05)
@@ -198,6 +200,7 @@ also goes into its standards.
 
 ### Restating C3 in C4
 
+- `gsem_tm_intro` takes one level for every stage, while `genv_family_cper` and `genv_family_at` give an `exists l` per substitution: at a rule whose type is a family's instance, take the level from `genv_family_lvl`, which fixes it first, and move a term's relation between closures at one stage by `glu_along`. (2026-11-06)
 - A C3 name may be in C4 with another statement, or another name. C3's `comp_eq_eval_shift` is C4's `comp_eq_shift_eval`, while C3's own of that name is not in C4, so copying it shadows C4's. C4's `ceenv_shift_ccons` is the other way round (`ceenv_sym _ _`). C3's `comp_eq_csim` and `req_rsim` have no counterpart: C4 moves along `comp_eq` by `s1per_ext`, `chcom_ext`, `s1parts_ext`. (2026-11-05)
 - C3's `cper_ext` also moves environment and stage; C4's only the computations, so a call passing `Ee` and `dcomp_assoc` becomes `cper_eenv` then `cper_ext`. The `cteq` argument of C3's `cper_sym`, `cper_trans`, `cper_refl` and gluing lemmas is gone; they take `cereg`. (2026-11-01)
 - C3's `csub_per_shift` is not in C4: `csem_shift` also asks the context valid and the hypotheses satisfied, which `proj1 (proj1 H)` reads off any `csem_tm_eq` premise; `com_tube_rel` and `com_adj_rel` take the context's validity. C4's `csub_per_kripke` asks `csctx` at the later stage, so a call at `dcomp dvar ...` needs `csctx_seq` with `dcomp_id_l`. (2026-11-05)

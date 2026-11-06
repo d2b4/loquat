@@ -160,6 +160,30 @@ Proof.
   exists l; exact (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) H).
 Qed.
 
+(** * The instance of a family *)
+
+Lemma ty_inst_subst1 tau delta t C :
+  ty_subst tau (ty_dsubst delta (ty_subst1 t C)) =
+  ty_subst1 (tm_subst tau (tm_dsubst delta t)) (ty_subst (up tau) (ty_dsubst delta C)).
+Proof. rewrite ty_dsubst_subst1, ty_subst_subst1; reflexivity. Qed.
+
+Theorem gsem_ty_subst1 phi Gamma A B u : wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B -> has_ty phi Gamma u A ->
+  gsem_ty phi Gamma A -> gsem_ty phi (A :: Gamma) B -> gsem_tm phi Gamma u A ->
+  gsem_ty phi Gamma (ty_subst1 u B).
+Proof.
+  intros WA WB Tu IA (lB & IB) Iu.
+  destruct (genv_family_lvl _ _ _ _ WB) as (k & Hk).
+  exists (max lB k); intros Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & _ & Gr & _).
+  pose proof (genv_tm_cper _ _ _ _ _ _ _ _ Tu Hg) as Px.
+  destruct (gsem_tm_inst _ _ _ _ IA Iu _ _ _ _ Hg) as (l & Gu).
+  pose proof (genv_cons _ _ _ _ _ _ _ _ _ _ Hg WA Px (genv_tm_tie _ _ _ _ _ _ _ _ Tu Hg) Gu) as Hg1.
+  pose proof (IB _ _ _ _ Hg1) as H.
+  pose proof (cereg_ccons _ _ (creg_eval u _ delta Gr) Gr) as Gc.
+  pose proof (gty_model _ _ _ _ _ _ _ _ _ _ Gc Gr (Hk _ _ _ _ u _ Hg Px) H) as H'.
+  rewrite ty_inst_subst1, ty_subst1_up; exact H'.
+Qed.
+
 (** * Examples *)
 
 (** [true] is glued at the empty context, under any regular environment. *)

@@ -19,7 +19,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List Arith.
+From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export GluingAgreeFamily GluingPartsElim.
 From Loquat.CartesianUniverses Require Import NbeFiberEq NbeRbPi NbeUnglueCross NbeGlueCodes.
 Import ListNotations.
@@ -42,6 +42,17 @@ Proof.
     (cereg_shift _ _ Gr) (cereg_shift _ _ Gr')
     (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1) (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l _ _) D2)) as [_ Ag].
   exact (proj1 (Ag _ _ _ _ _ (Tr _ _ (proj1 (cper_iff_r _ _ _ _ _ _ _ _ _ _ Gr Gr' D) Hc))) He).
+Qed.
+
+(** The same at one stage, between any derivations at the two closures. *)
+Lemma glu_along l l' k A rho delta A' rho' delta' P E P' E' Gamma T u c c' : cereg rho -> cereg rho' ->
+  cteq k A rho delta A' rho' delta' -> cper A' rho' delta' c c' ->
+  glu l A rho delta P E -> glu l' A' rho' delta' P' E' -> E Gamma T u c -> E' Gamma T u c'.
+Proof.
+  intros Gr Gr' (R & D) Hc D1 D2 He.
+  destruct (glu_agree (max k (max l l')) _ _ _ _ _ _ R P E P' E' (teq_cumu_max_l _ _ _ _ _ _ _ _ _ D) Gr Gr'
+    (glu_cumu l (max k (max l l')) _ _ _ _ _ ltac:(lia) D1) (glu_cumu l' (max k (max l l')) _ _ _ _ _ ltac:(lia) D2)) as [_ Ag].
+  exact (proj1 (Ag _ _ _ _ _ (proj1 (cper_iff_r _ _ _ _ _ _ _ _ _ _ Gr Gr' D) Hc)) He).
 Qed.
 
 (** * What [gl] and [gty] say at the identity stage *)

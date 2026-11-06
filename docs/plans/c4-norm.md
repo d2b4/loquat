@@ -38,7 +38,7 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d7) `if` and the circle; (n4d8) the universes and the codes.
+    - (n4d7b) the circle; (n4d8) the universes and the codes.
   - (n4e) composition, after C3's `GluingCom*.v`;
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and

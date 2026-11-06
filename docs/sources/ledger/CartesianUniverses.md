@@ -159,7 +159,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemPathLam.v` | written | C3's `NbeSemPathLam.v`, the rules of path abstraction, its congruence, path β and path η |
 | `CartesianUniverses/NbeSemS1.v` | written | C3's `NbeSemS1.v`, the rules of the circle's formation, `base` and `loop`, with `cper` at the circle read through `teq_s1` |
 | `CartesianUniverses/NbeCperStat.v` | written | C3's `NbeReify.v`, `NbePerShift.v` and `NbeSemMotive.v`, reflection, gluing, readback and shifts at `cper`, read from `teq_stat_levels`, and the relation at `bool` at constants |
-| `CartesianUniverses/NbeNeIf.v` | written | C3's `IfReadings.v` and `NbeNeIf.v`, the readings of `if` at a constant and at a neutral scrutinee |
+| `CartesianUniverses/NbeNeIf.v` | written | C3's `IfReadings.v` and `NbeNeIf.v`, the readings of `if` at a constant scrutinee |
+| `CartesianUniverses/NbeNeIfStuck.v` | written | C3's `NbeNeIf.v`, the readings of `if` at a neutral scrutinee, split from `NbeNeIf.v` |
 | `CartesianUniverses/NbeSemIfStage.v` | written | C3's `NbeSemIfStage.v`, the rule of `if` stage by stage, the motive at a named level |
 | `CartesianUniverses/NbeSemIf.v` | written | C3's `NbeSemIf.v`, congruence of `if` and its computation rules |
 | `CartesianUniverses/NbeSplit.v` | written | C3's `NbeSplit.v`, the readings of an evaluated split and gluing at a split |
@@ -458,6 +459,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingGlueAt.v` | written | here, following C3's `GluingGlue.v`: a glued substitution under a cofibration, and a Glue type's parts at one |
 | `CartesianUniverses/GluingGlueForm.v` | written | here, following C3's `GluingGlue.v`: the semantic formation rule of Glue types |
 | `CartesianUniverses/GluingGlueRules.v` | written | here, following C3's `GluingGlue.v`: the semantic rules of `glue` and `unglue` |
+| `CartesianUniverses/GluingBoolParts.v` | written | here, following C3's `GluingIf.v` and `GluingComBool.v`: normal forms at `bool`, and a glued substitution under the motive's binder |
+| `CartesianUniverses/GluingIf.v` | written | here, following C3's `GluingIf.v`: the semantic rule of `if` |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
