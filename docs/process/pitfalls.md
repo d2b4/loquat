@@ -55,6 +55,7 @@ also goes into its standards.
 - `eapply teq_path ...; apply releq_refl` for a helper stated with relation `(cper A rho delta)`: `cper` at a former is not convertible to the former's relation, and it leaves evars of type `comp`. State the helper as `cteq` and give its users `cteq_cper`. (2026-11-01)
 - `apply` with a combined scheme (`NatRedTmEq._NatRedEqInduction`) does not unify its product with a goal written with `×`, even given the motives. Use `unshelve epose proof (h := scheme motives _ _ _ _)`, prove the premises, then `destruct h; split; assumption`, and `cbv beta` the premises first, since `intros` does not introduce under the motive's β-redex. (2026-11-04)
 - `pose proof (proj1 P)` of a `csub_per` at `A :: Gamma`, or `proj1` of a `csem_ctx` at a cons: the tail's type is the unfolded fixpoint, and a later `apply L in H` fails to unify. State it: `assert (H : csub_per Gamma ...) by exact (proj1 P)`. (2026-11-05)
+- `pose proof (cereg_code _ _ (creg_eval t _ delta Gr))`, "Cannot infer this placeholder of type stage": the stage is only in the conclusion, so state it, `assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr))`. 2026-11-05.
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 
@@ -199,6 +200,7 @@ also goes into its standards.
 - The fuel order says a lifted code costs one step more than its code (`eval_clift`), so comparing a run with its lifted run needs fuel `2n` against `n` (`LiftFuel.v`), not `n + 1`. (2026-11-01)
 - `glued_fst_eval` does not unify with a hypothesis at `shape_of (equiv T B)`. Unfold `equiv` and `cbn [shape_of]` in a copy. Close shape equations by `f_equal` and `exact`. (2026-11-01)
 - `cper_csim` rewrites from the right of `csim`, `cper_csim_r` from the left: a term read past `cs1envp`'s four entries is on the left of `csim_eval`, so a C3 `cper_r_sim` may become either. (2026-11-05)
+- A `gl` at `TEl t` does not pass to the code's decoding at its own level: a code read at a later stage decodes to another type, related only by a derivation of the completeness model, whose level may be higher. `gl_el` returns a level, so `greif` takes `gl` at any level, and a case lifts its parts to the maximum with `glu_cumu` and `gl_cumu`. 2026-11-05.
 
 ### Restating C3 in C4
 

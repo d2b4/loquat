@@ -46,6 +46,29 @@ Lemma vpapp_ne_var n A a0 a1 rho delta e j :
   reflect n A rho (dscons (dvar j) delta) (papp e (dvar j)).
 Proof. reflexivity. Qed.
 
+(** A neutral path's line at a stage that sends [r] to a variable. *)
+Lemma rcof_cpapp_ne A1 b0 b1 rho1 delta1 e f tau r j : creg f -> cereg rho1 -> dsubst tau r = dvar j ->
+  rcof (fun m => f m tau) (fun m => RNe (TPath A1 b0 b1) (cat rho1 m) delta1 e) ->
+  rcof (fun m => cpapp f r m tau) (fun m => reflect m A1 (cat rho1 m) (dscons (dvar j) delta1) (papp e (dvar j))).
+Proof.
+  intros (Mf & _) G Ej (H1 & H2).
+  pose proof (cereg_mono _ G) as Mr.
+  unfold cpapp; rewrite Ej; split; intros m.
+  - destruct (H1 m) as (m' & Hl); exists (S (Nat.max m m')).
+    apply (rle_trans _ (vpapp (S (Nat.max m m'))
+      (RNe (TPath A1 b0 b1) (cat rho1 (S (Nat.max m m'))) delta1 e) (dvar j))).
+    + apply vpapp_le; [lia |].
+      eapply rle_trans; [exact Hl |]; apply rle_ne; [intros k; apply Mr; lia | apply seq_refl].
+    + rewrite vpapp_ne_var; apply reflect_le; [lia | intros k; apply Mr; lia | apply seq_refl].
+  - destruct (H2 m) as (m' & Hl).
+    assert (Hl' : rle (RNe (TPath A1 b0 b1) (cat rho1 m) delta1 e) (f (S (Nat.max m m')) tau))
+      by (eapply rle_trans; [exact Hl | apply Mf; lia]).
+    exists (S (Nat.max m m')).
+    destruct (rle_ne_inv _ _ _ _ _ Hl') as (rho2 & delta2 & E2 & Hd).
+    rewrite E2 in Hl' |- *; destruct Hl' as (_ & _ & _ & Hr); rewrite vpapp_ne_var.
+    apply reflect_le; [lia | exact Hr | apply dscons_seq, Hd].
+Qed.
+
 Section Path.
 
 Variables (l : nat) (U : nat -> crel).
@@ -89,23 +112,9 @@ Lemma cneu_papp A rho delta f tau r j A1 b0 b1 rho1 delta1 e R1 :
   teq_ l U A rho delta A1 rho1 (dscons (dvar j) delta1) R1 ->
   cneu l U A rho delta (cpapp f r) tau (papp e (dvar j)).
 Proof.
-  intros (Mf & _) G Ej (H1 & H2) T.
-  pose proof (cereg_mono _ G) as Mr.
+  intros Rf G Ej Hr T.
   exists A1, rho1, (dscons (dvar j) delta1), R1; split; [exact G | split; [exact T |]].
-  unfold cpapp; rewrite Ej; split; intros m.
-  - destruct (H1 m) as (m' & Hl); exists (S (Nat.max m m')).
-    apply (rle_trans _ (vpapp (S (Nat.max m m'))
-      (RNe (TPath A1 b0 b1) (cat rho1 (S (Nat.max m m'))) delta1 e) (dvar j))).
-    + apply vpapp_le; [lia |].
-      eapply rle_trans; [exact Hl |]; apply rle_ne; [intros k; apply Mr; lia | apply seq_refl].
-    + rewrite vpapp_ne_var; apply reflect_le; [lia | intros k; apply Mr; lia | apply seq_refl].
-  - destruct (H2 m) as (m' & Hl).
-    assert (Hl' : rle (RNe (TPath A1 b0 b1) (cat rho1 m) delta1 e) (f (S (Nat.max m m')) tau))
-      by (eapply rle_trans; [exact Hl | apply Mf; lia]).
-    exists (S (Nat.max m m')).
-    destruct (rle_ne_inv _ _ _ _ _ Hl') as (rho2 & delta2 & E2 & Hd).
-    rewrite E2 in Hl' |- *; destruct Hl' as (_ & _ & _ & Hr); rewrite vpapp_ne_var.
-    apply reflect_le; [lia | exact Hr | apply dscons_seq, Hd].
+  exact (rcof_cpapp_ne _ _ _ _ _ _ _ _ _ _ Rf G Ej Hr).
 Qed.
 
 (** A neutral path applied at a stage that sends [r] to a variable,

@@ -39,8 +39,6 @@ fragment, which has no Kan composition and no Glue types.
       `GluingReflectBase.v`) proved together by induction on a derivation,
       with a case at each type former as its own lemma given the laws at its
       parts, split:
-      - (n4c5c2) the case at paths: `no_papp` with the endpoints from
-        `gpath_parts`, and `nf_plam` (`crb_plam`);
       - (n4c5d) the case at a Glue type off its cofibration, `gl_unglue`
         asking reification at the equivalence as `greify`, which the
         induction's hypothesis at `glu_glue`'s derivations supplies; and the
