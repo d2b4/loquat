@@ -141,9 +141,3 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-06: `AGENTS.md` (`CLAUDE.md` links to it), "Rules that apply
-  everywhere", still says a new file's header names its "system,
-  dependencies and license", which the owner's decision of this date (in
-  [decisions.md](decisions.md)) ended. The session that stripped the field
-  left that file alone, since the relay did not name it; the owner edits it
-  or says to.

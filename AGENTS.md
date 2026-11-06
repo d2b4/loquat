@@ -58,7 +58,7 @@ work by others, and each file's header credits the work it follows.
   its system's file under `docs/sources/ledger/`; dune builds every `.v` file under
   `theories/`, so it needs no list entry. The header
   credits its source ("Written here, following …" or "Adapted from …")
-  and names its system, dependencies and license
+  and names its system and license
   (`docs/standards/file-layout.md`). A new source passes the license
   gate in `docs/standards/licensing.md` before its first file is
   written.
