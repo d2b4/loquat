@@ -1,0 +1,161 @@
+(** Tools for reading a fiber in C4's gluing family (Gluing.v): the application of a glued function
+    into a constant family ([gl_app_const]), the path type at a constant line ([gpath_const]), and
+    what a glued type, term and function become at a later stage ([gl_later], [gty_later],
+    [ty_fun_later]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
+
+    Source: Written here, following C3's GluingContrAt.v (CartesianCircle). Departure: the path type
+    is read through its relation to the closure, by GluingFormTy.v.
+
+    System: CartesianUniverses. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianUniverses Require Export GluingFormTy.
+From Loquat.CartesianUniverses Require Import GluingKanPiApp GluingPathParts GluingTeq NbeGlueCodes NbeRenLaws.
+Import ListNotations.
+
+(** * An application at a function into a constant family *)
+
+Lemma gl_app_const l Tc Bc E D Delta Tf f Fv b x T1 B1 : cereg E -> creg Fv -> wf_ctx [] Delta ->
+  (forall s, cteq l Bc (cenv_shift s E) (dcomp s D) Bc (cenv_shift s E) (dcomp s D)) ->
+  cper (TPi Tc (ty_ren S Bc)) E D Fv Fv -> cper Tc E D x x ->
+  gl l (TPi Tc (ty_ren S Bc)) E D Delta Tf f Fv -> gl l Tc E D Delta T1 b x -> gtie Delta T1 b x ->
+  gty l Bc E D Delta B1 -> gl l Bc E D Delta B1 (app f b) (capp Fv x).
+Proof.
+  intros Gr RF Wd HC PF Px Gf Gb Yb GB.
+  pose proof (cereg_shift dvar _ Gr) as Gs.
+  pose proof (cereg_ren (fun n => n) _ Gs) as G0.
+  pose proof (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)) as E0.
+  pose proof (seq_sym _ _ (dcomp_id_l D)) as Q0.
+  pose proof (proj1 (cper_reg _ _ _ _ _ Px)) as Rx.
+  destruct (gl_fun_app _ _ _ _ _ _ _ _ _ (fun n => n) Delta T1 b x Gr RF Gf (ren_ok_id _) Wd
+    (cper_eenv _ _ _ _ _ _ _ Gr G0 E0 Q0 Px)
+    (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G0 E0 Q0 Rx (comp_eq_refl _) Gb) Yb) as (T2 & H).
+  rewrite tm_ren_id in H.
+  pose proof (cereg_ccons _ _ Rx G0) as Gc.
+  assert (Hm : cteq l (ty_ren S Bc) (ccons x (cenv_ren (fun n => n) (cenv_shift dvar E))) (dcomp dvar D) Bc E D).
+  { apply (proj2 (cteq_ty_ren_l _ _ _ _ _ _ _ _ Gc Gr)).
+    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs Gs (fun n => G0 n) Gr (ceenv_sym _ _ (ceenv_ren_id _)) (seq_refl _)
+      (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (HC dvar)). }
+  assert (Hcp : cper Bc E D (capp (cren (fun n => n) Fv) x) (capp Fv x)).
+  { pose proof (cper_fun_app _ _ _ _ _ _ _ _ Gr PF Px) as HA.
+    refine (cper_ext _ _ _ _ _ _ _ Gr _ (comp_eq_refl _) _ (creg_app _ _ RF Rx) HA).
+    - exact (comp_eq_app _ _ _ _ (comp_eq_sym _ _ (comp_eq_ren_id _)) (comp_eq_refl _)).
+    - exact (creg_app _ _ (creg_ren _ _ RF) Rx). }
+  assert (HdB : forall s, exists P E0, glu l Bc (cenv_shift s E) (dcomp s D) P E0).
+  { intros s; destruct (HC s) as (R & Dt); exact (glu_of_teq _ _ _ _ _ _ _ _ Dt (cereg_shift _ _ Gr) (cereg_shift _ _ Gr)). }
+  pose proof (gl_along _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gr Hm Hcp HdB H) as H4.
+  pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr (ceenv_refl _) (seq_refl _) (gl_tyof _ _ _ _ _ _ _ _ Gr H4)
+    (gty_tyof _ _ _ _ _ _ Gr GB)) as Eq2.
+  exact (gl_conv _ _ _ _ _ _ _ _ _ _ Gr H4 Eq2 (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ H4))).
+Qed.
+
+(** * A path type at a constant line *)
+
+Lemma cteq_const_line l Bc E D L E2 r : cereg E -> cereg E2 ->
+  cteq l Bc E D L E2 D -> cteq l Bc E D (ty_dshift L) E2 (dscons r D).
+Proof.
+  intros G G2 C; apply (cteq_dsubst_r _ _ _ _ _ _ _ _ G G2).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G G2 G G2 (ceenv_refl _) (seq_refl _) (ceenv_refl _) (seq_sym _ _ (dshift_seq _ _)) C).
+Qed.
+
+Section Const.
+Variables (l : nat) (L : ty) (a0 a1 : tm) (E2 : cenv) (D : stage) (Bc : ty) (E : cenv) (Delta : list ty) (B1 : ty) (t0 t1 : tm) (c0 c1 : comp).
+Hypotheses (G2 : cereg E2) (G : cereg E)
+  (HC : forall s, cteq l Bc (cenv_shift s E) (dcomp s D) L (cenv_shift s E2) (dcomp s D))
+  (GB : gty l Bc E D Delta B1)
+  (G0 : gl l Bc E D Delta B1 t0 c0) (Y0 : gtie Delta B1 t0 (ceval a0 E2 D)) (P0 : cper L E2 D c0 (ceval a0 E2 D))
+  (G1 : gl l Bc E D Delta B1 t1 c1) (Y1 : gtie Delta B1 t1 (ceval a1 E2 D)) (P1 : cper L E2 D c1 (ceval a1 E2 D)).
+
+Let GS s : cereg (cenv_shift s E) := cereg_shift s _ G.
+Let GS2 s : cereg (cenv_shift s E2) := cereg_shift s _ G2.
+
+Lemma const_line s r : cteq l Bc (cenv_shift s E) (dcomp s D) (ty_dshift L) (cenv_shift s E2) (dscons r (dcomp s D)).
+Proof. exact (cteq_const_line _ _ _ _ _ _ _ (GS s) (GS2 s) (HC s)). Qed.
+
+Lemma const_at_end r t c a : gl l Bc E D Delta B1 t c -> cper L E2 D c (ceval a E2 D) ->
+  gl l (ty_dshift L) E2 (dscons r D) Delta (ty_dsubst1 r (ty_dshift B1)) t (ceval a E2 D).
+Proof.
+  intros H P; rewrite ty_dsubst1_shift.
+  pose proof (const_line dvar r) as C0.
+  pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS dvar) (GS2 dvar) G G2 (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G2)
+    (dscons_seq _ _ _ (dcomp_id_l _)) C0) as C1.
+  refine (gl_along _ _ _ _ _ _ _ _ _ _ _ _ _ G G2 C1 (proj2 (cper_dshift _ _ _ _ _ _ G2) P) _ H).
+  intros s; destruct (const_line s (dsubst s r)) as (R & Dt).
+  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Dt (GS s) (GS2 s)) as (P' & E' & D').
+  exists P', E'; refine (glu_ext _ _ _ _ _ _ _ _ (GS2 s) (GS2 s) (ceenv_refl _) _ D').
+  intros [| n]; reflexivity.
+Qed.
+
+Theorem gpath_const P Q :
+  wf_ty [] Delta (TPath (ty_dshift B1) t0 t1) ->
+  gty_rel Delta (TPath (ty_dshift B1) t0 t1) (TPath (ty_dshift L) a0 a1) E2 D ->
+  glu l (TPath (ty_dshift L) a0 a1) E2 D P Q -> P Delta (TPath (ty_dshift B1) t0 t1).
+Proof.
+  intros WF Rel Dg.
+  pose proof (wf_ty_wf_ctx _ _ _ WF) as Wd.
+  destruct (gty_rel_id _ _ _ _ _ G2 Wd Rel) as (k & C).
+  refine (gpath_of _ k _ _ _ _ _ _ _ _ _ G2 _ C (const_at_end _ _ _ _ G0 P0) _ (const_at_end _ _ _ _ G1 P1) _ _ _ WF Dg).
+  - intros s r.
+    assert (Eq : ty_dsubst (dscons r s) (ty_dshift B1) = ty_dsubst s B1)
+      by (unfold ty_dshift; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros i; exact (dshift_seq r s i)).
+    rewrite Eq.
+    refine (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (GS2 s) (const_line s r) _).
+    exact (gty_at _ _ _ _ _ _ (GS s) (gty_dsubst _ s _ _ _ _ _ G GB)).
+  - rewrite ty_dsubst1_shift; exact Y0.
+  - rewrite ty_dsubst1_shift; exact Y1.
+Qed.
+End Const.
+
+(** * What moves to later stages *)
+
+Lemma comp_eq_later t xi sigma E0 D0 : cereg E0 ->
+  comp_eq (cren xi (comp_shift sigma (ceval t E0 D0))) (ceval t (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0)).
+Proof. intros Gr; exact (comp_eq_trans _ _ _ (comp_eq_ren xi _ _ (comp_eq_shift_eval _ _ _ _ Gr)) (comp_eq_ren_eval _ _ _ _)). Qed.
+
+Lemma gl_later l A E0 D0 Gamma T u t sigma xi Delta : cereg E0 -> ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
+  gl l A E0 D0 Gamma T u (ceval t E0 D0) ->
+  gl l A (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0) Delta (ty_ren xi (ty_dsubst sigma T)) (tm_ren xi (tm_dsubst sigma u))
+    (ceval t (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0)).
+Proof.
+  intros Gr Hxi HD H.
+  pose proof (cereg_ren xi _ (cereg_shift sigma _ Gr)) as Gx.
+  pose proof (gl_ren _ xi _ _ _ _ _ _ _ _ (cereg_shift sigma _ Gr) Hxi HD (gl_dsubst _ sigma _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) H)) as H1.
+  exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gx Gx (ceenv_refl _) (seq_refl _) (creg_eval _ _ _ Gx) (comp_eq_later _ _ _ _ _ Gr) H1).
+Qed.
+
+Lemma gtie_later_eval Gamma T u t E0 D0 sigma xi Delta : cereg E0 -> ren_ok xi (dctx sigma Gamma) Delta ->
+  gtie Gamma T u (ceval t E0 D0) ->
+  gtie Delta (ty_ren xi (ty_dsubst sigma T)) (tm_ren xi (tm_dsubst sigma u))
+    (ceval t (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0)).
+Proof.
+  intros Gr Hxi H.
+  pose proof (cereg_ren xi _ (cereg_shift sigma _ Gr)) as Gx.
+  exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ Gx) (comp_eq_later _ _ _ _ _ Gr) (gtie_later _ _ _ _ _ _ _ Hxi (creg_eval _ _ _ Gr) H)).
+Qed.
+
+Lemma gty_later l A E0 D0 Gamma T sigma xi Delta : cereg E0 -> ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
+  gty l A E0 D0 Gamma T ->
+  gty l A (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0) Delta (ty_ren xi (ty_dsubst sigma T)).
+Proof.
+  intros Gr Hxi HD H.
+  exact (gty_ren _ xi _ _ _ _ _ _ (cereg_shift sigma _ Gr) Hxi HD (gty_dsubst _ sigma _ _ _ _ _ Gr H)).
+Qed.
+
+Lemma ty_fun_later xi sigma T B :
+  ty_ren xi (ty_dsubst sigma (TPi T (ty_ren S B))) = TPi (ty_ren xi (ty_dsubst sigma T)) (ty_ren S (ty_ren xi (ty_dsubst sigma B))).
+Proof. cbn [ty_dsubst ty_ren]; rewrite ty_dsubst_ren, ty_ren_up_shift; reflexivity. Qed.
+
+(** * Examples *)
+
+(** The path type at the constant line of the booleans. *)
+Example gpath_const_bool l a0 a1 E2 D E Delta B1 t0 t1 c0 c1 P Q : cereg E2 -> cereg E ->
+  (forall s, cteq l TBool (cenv_shift s E) (dcomp s D) TBool (cenv_shift s E2) (dcomp s D)) ->
+  gty l TBool E D Delta B1 ->
+  gl l TBool E D Delta B1 t0 c0 -> gtie Delta B1 t0 (ceval a0 E2 D) -> cper TBool E2 D c0 (ceval a0 E2 D) ->
+  gl l TBool E D Delta B1 t1 c1 -> gtie Delta B1 t1 (ceval a1 E2 D) -> cper TBool E2 D c1 (ceval a1 E2 D) ->
+  wf_ty [] Delta (TPath (ty_dshift B1) t0 t1) ->
+  gty_rel Delta (TPath (ty_dshift B1) t0 t1) (TPath (ty_dshift TBool) a0 a1) E2 D ->
+  glu l (TPath (ty_dshift TBool) a0 a1) E2 D P Q -> P Delta (TPath (ty_dshift B1) t0 t1).
+Proof. intros G2 G HC GB G0 Y0 P0 G1 Y1 P1 WF Rel Dg; exact (gpath_const l TBool a0 a1 E2 D TBool E Delta B1 t0 t1 c0 c1 G2 G HC GB G0 Y0 P0 G1 Y1 P1 P Q WF Rel Dg). Qed.
