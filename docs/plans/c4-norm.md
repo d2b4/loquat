@@ -37,12 +37,6 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4e) path lines, after C3's `GluingComAtPath.v`, the composition under
-        `com_path`'s `plam` at the line with the dimension swapped: the case, the base by
-        `gl_papp` and `gtie_papp_at`, the composition by `com_path_parts`, `E_com_path` and
-        `gcom_gl`, the parts' predicate at every stage to match `ckan_at_path`'s hypothesis.
-        `gpath_line_parts` gives the line's parts and `gpath_inner_prem` the premises;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
@@ -54,7 +48,11 @@ fragment, which has no Kan composition and no Glue types.
       the model's relations of a composition's parts and of the composition, which
       `NbeSemCom.v`'s `csem_com_prem` and `csem_com_at` give at the rule's line; at a
       part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
-      untested until (n4e4). `gp_rel` comes from the rule's `genv_line` and `genv_ty_rel`,
+      untested. The cases at Π, Σ and path lines take their parts' predicates as
+      `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
+      lifted line, at every later stage of the environment, so the induction has to
+      read a part at those stages.
+      `gp_rel` comes from the rule's `genv_line` and `genv_ty_rel`,
       `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
