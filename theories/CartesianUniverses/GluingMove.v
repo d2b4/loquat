@@ -8,14 +8,15 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingInversion,
-    CartesianUniverses.NbeSemDsubst, CartesianInterval.Decision, Stdlib.
+    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeGlueCodes,
+    CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingInversion.
-From Loquat.CartesianUniverses Require Import NbeSemDsubst.
+From Loquat.CartesianUniverses Require Import NbeSemDsubst NbeGlueCodes.
 Import ListNotations.
 
 (** * Readings *)
@@ -41,6 +42,17 @@ Lemma tyof_iff A rho rho' delta delta' Gamma T : ceenv rho rho' -> seq delta del
   tyof A rho delta Gamma T <-> tyof A rho' delta' Gamma T.
 Proof.
   intros Er Ed; split; apply tyof_ext; [exact Er | exact Ed | exact (ceenv_sym _ _ Er) | exact (seq_sym _ _ Ed)].
+Qed.
+
+(** Σ's clause asks the first projection at every renaming; the family at
+    it reads the identity's. *)
+Lemma gsigma_guard A rho delta c : cereg rho -> creg c ->
+  (forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi (cfst c)) (cren xi (cfst c))) ->
+  cper A (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta) (cfst c) (cfst c).
+Proof.
+  intros Gr Rc H.
+  exact (cper_ext _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)) (comp_eq_ren_id _) (comp_eq_ren_id _)
+    (creg_fst _ Rc) (creg_fst _ Rc) (H _)).
 Qed.
 
 (** * The clauses, between two closures *)
@@ -145,9 +157,9 @@ Section Parts.
     intros SA SE SB SF (Hb0 & T1 & T2 & E1 & Hf & Hx & H1 & H2);
       split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb0) |].
     exists T1, T2; split; [exact E1 | split; [exact (gfam_move _ _ _ _ _ _ _ _ _ _ SA SE SB Hf) | split; [| split]]].
-    - exact (cper_part _ _ _ _ Gr Gr' Er Ed _ _ _ Hx).
+    - intros xi; exact (cper_part _ _ _ _ Gr Gr' Er Ed _ _ _ (Hx xi)).
     - exact (proj1 (SE _ _ _ _ _ _) H1).
-    - exact (proj1 (SF _ _ Hx _ _ _ _) H2).
+    - exact (proj1 (SF _ _ (gsigma_guard _ _ _ _ Gr (proj1 Hb0) Hx) _ _ _ _) H2).
   Qed.
 
   Lemma guniv_move G j Gamma T u c :

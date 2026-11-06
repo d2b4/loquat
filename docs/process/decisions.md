@@ -18,6 +18,23 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): Σ's clause in C4's gluing family asks the first
+  projection in the completeness model at every renaming, not only at the
+  identity (`gsigma_tm`). Renaming the family needs `cper` at the renamed
+  closure, and `teq_` has no closure under renaming: `teq_ren` takes the
+  derivation at the renamed closure as given, and `teq_glue`'s premises
+  over arbitrary computations do not follow from the same premises at the
+  original closure, since not every computation is a renaming of one.
+  Options: this clause; or the same as a general renaming of `teq_`, which
+  looks false by induction for that reason (read off the definitions, not
+  attempted). Chosen since `teq_sigma` holds its `RA` at every renaming, so
+  reflection can supply the stronger clause; (n4c) and the fundamental
+  lemma are its test. Reversing costs `gsigma_tm`'s uses in `GluingMove.v`,
+  `GluingExt.v` and `GluingFamilyRen.v`, about 40 lines, until (n4c) and
+  (n4d) build on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the form of C4's gluing family `glu_`. The relation
   `gl` names the type, as C3's `rglued` does, and a clause holds a type's
   parts as an existential, so that no inversion of type equality is needed;

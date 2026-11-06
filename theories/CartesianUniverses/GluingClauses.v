@@ -75,10 +75,13 @@ Definition gpi_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> 
       EB xi dvar x Delta (ty_subst1 b (ty_ren (up_ren xi) T2)) (app (tm_ren xi u) b)
         (capp (cren xi c) x).
 
+(** The first projection is asked in the completeness model at every
+    renaming: that model has no closure under renaming of a closure's
+    derivation, so a renamed [c] could not supply it otherwise. *)
 Definition gsigma_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> gterm) : gterm :=
   fun Gamma T u c => gbase (TSigma A B) rho delta Gamma T u c /\
     exists T1 T2, ty_eq [] Gamma T (TSigma T1 T2) /\ gfam A rho delta PA EA PB Gamma T1 T2 /\
-    cper A (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta) (cfst c) (cfst c) /\
+    (forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi (cfst c)) (cren xi (cfst c))) /\
     EA (fun n => n) dvar Gamma T1 (fst u) (cfst c) /\
     EB (fun n => n) dvar (cfst c) Gamma (ty_subst1 (fst u) T2) (snd u) (csnd c).
 

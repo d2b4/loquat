@@ -33,13 +33,10 @@ fragment, which has no Kan composition and no Glue types.
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
   - (n4b) the inductive family `glu_` of `Gluing.v` stands, with its laws,
-    extensionality, substitution of dimensions and cumulativity
-    (`GluingExt.v`, `GluingFamilyMove.v`, `GluingLevels.v`). Open: closure of `gl` and `gty` under
-    renaming, by induction on a derivation with `gs1_ren`, `gnf_ren` and
-    `tyof_ren`, between the derivations at an environment and at its
-    renaming; and existence from `teq_`'s derivations, as total relations
-    `fun Gamma T => exists P E, glu_ ... /\ P Gamma T`, closed under the
-    family's `gty_same` and `gtm_same` by `glu_irrel`;
+    extensionality, substitution of dimensions, cumulativity and renaming
+    (`GluingExt.v`, `GluingFamilyMove.v`, `GluingLevels.v`,
+    `GluingFamilyRen.v`). Open: existence from `teq_`'s derivations, as the
+    total relations `gtot` and `etot` of `GluingTotal.v`;
   - (n4c) closure under equal types and reflection, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingConv.v` and `GluingReflection.v`;

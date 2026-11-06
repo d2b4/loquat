@@ -955,6 +955,13 @@ repository also goes into its standards.
 
 ## C3's and C4's evaluation
 
+- 2026-11-05, in C4's GluingFamilyRen.v and GluingTotal.v. An inductive family with its
+  relations as indices has no choice of derivations: where a clause holds
+  a family of derivations with no renaming quantifier of its own (paths,
+  Glue types), an induction hypothesis `exists P' E', ...` gives no function
+  of the stage. Give the parts as total relations, `gtot` and `etot`, by
+  `glu_total`. A `pose proof` of `glu_laws`'s `gtm_same` with holes for its
+  arguments fails to infer them; use `assert (S := ...)` and apply `S _ _ _ _`.
 - 2026-11-05, in C4's NbeKanCoeIsEquiv.v (`cper_univ_src`). In
   `refine (cper_l_eq _ _ _ _ _ _ G R (comp_eq_eval _ _ _ _ _ E _) _)`
   the stage of the hypothesis side is an evar until the last argument

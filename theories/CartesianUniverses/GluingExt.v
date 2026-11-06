@@ -161,15 +161,20 @@ Section Family.
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & T1 & T2 & E1 & Hf & Hx & H1 & H2).
       assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
-      pose proof (cper_ext _ _ _ _ _ _ _ Gi (comp_eq_fst _ _ Ec) (comp_eq_fst _ _ Ec)
-        (creg_fst _ Rc') (creg_fst _ Rc') Hx) as Hx'.
+      assert (Hy : forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta)
+                     (cren xi (cfst c')) (cren xi (cfst c'))).
+      { intros xi; assert (Fc := comp_eq_ren xi _ _ (comp_eq_fst _ _ Ec)).
+        exact (cper_ext _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)) Fc Fc
+          (creg_ren _ _ (creg_fst _ Rc')) (creg_ren _ _ (creg_fst _ Rc')) (Hx xi)). }
+      pose proof (gsigma_guard _ _ _ _ Gr Rc Hx) as Hx0.
+      pose proof (gsigma_guard _ _ _ _ Gr Rc' Hy) as Hx'.
       split; [split; [exact Rc' | split; assumption] |].
-      exists T1, T2; split; [exact E1 | split; [exact Hf | split; [exact Hx' | split]]].
+      exists T1, T2; split; [exact E1 | split; [exact Hf | split; [exact Hy | split]]].
       + exact (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_fst _ Rc') (comp_eq_fst _ _ Ec) H1).
-      + pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx')) as Rx'.
-        apply (proj1 (proj2 (proj2 (IHB _ _ _ Hx (cereg_ccons _ _ Rx Gi)) _ _ _ _ (cereg_ccons _ _ Rx' Gi)
+      + pose proof (proj1 (cper_reg _ _ _ _ _ Hx0)) as Rx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx')) as Rx'.
+        apply (proj1 (proj2 (proj2 (IHB _ _ _ Hx0 (cereg_ccons _ _ Rx Gi)) _ _ _ _ (cereg_ccons _ _ Rx' Gi)
           (ceenv_ccons _ _ _ _ (comp_eq_fst _ _ Ec) (ceenv_refl _)) (seq_refl _) (HB _ _ _ Hx')) _ _ _ _)).
-        exact (proj1 (IHB _ _ _ Hx (cereg_ccons _ _ Rx Gi)) _ _ _ _ _ (creg_snd _ Rc') (comp_eq_snd _ _ Ec) H2).
+        exact (proj1 (IHB _ _ _ Hx0 (cereg_ccons _ _ Rx Gi)) _ _ _ _ _ (creg_snd _ Rc') (comp_eq_snd _ _ Ec) H2).
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
       destruct (gpair_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s R => proj2 (IHA xi s R))
