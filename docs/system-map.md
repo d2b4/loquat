@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `GluingTie.v` is over the guideline at 258 lines and holds two subjects: the relation of a term to
-  a computation, `gtie`, and that of a type to a closure, `gty_rel`, with `gfun_tie`, which reads both.
-  Nothing of `gtie`'s laws reads `gty_rel`. Fixing it gains two files a reader can take in at once.
-  Builds on it: `GluingClauses.v`, `GluingTieLaws.v` and `GluingTieMove.v`, which export it, and all
-  that read them. Fix, one batch: move the sections "A type related to a closure" and "A Glue type's
-  function" but for the `gtie` laws among them to a new `GluingTyRel.v` that exports `GluingTie.v`,
-  with its ledger row, and have those three import what each reads.

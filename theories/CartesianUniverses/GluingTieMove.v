@@ -1,7 +1,7 @@
 (** What moving C4's relation of a term to a computation ([gtie], GluingTie.v)
     along the agreement of the gluing family ([glu_agree], GluingAgreeFamily.v)
     asks. A clause holding [gtie] reads a type that the relation at a closure
-    must decide: [gty_rel] (GluingTie.v) relates that type to the closure at
+    must decide: [gty_rel] (GluingTyRel.v) relates that type to the closure at
     every later stage and renaming. [gtie] then moves to a computation related to the first at
     every later stage and renaming; a derivation that holds its type at every
     renaming, as [teq_pi]'s and [teq_sigma]'s parts do, gives that relation from
@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianUniverses Require Export GluingTie.
+From Loquat.CartesianUniverses Require Export GluingTyRel.
 From Loquat.CartesianUniverses Require Import GluingAgreeParts Equivalences NbeCperStat NbeCtx NbeSemDsubst NbeSemComplete NbeNeApp NbeRenLaws NbeSigmaRel NbeSubstWk Renaming.
 Import ListNotations.
 

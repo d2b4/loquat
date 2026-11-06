@@ -13,7 +13,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export GluingTie.
+From Loquat.CartesianUniverses Require Export GluingTyRel.
 From Loquat.CartesianUniverses Require Import EvalRen NfOfNbe NbeNeApp NbePerLeft NbeRenLaws NbeSemComplete NbeSemPath NbeSimLevels Presupposition SubstOrder.
 Import ListNotations.
 

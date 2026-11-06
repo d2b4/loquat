@@ -13,7 +13,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export GluingEquivNf GluingS1 GluingTie.
+From Loquat.CartesianUniverses Require Export GluingEquivNf GluingS1 GluingTyRel.
 From Loquat.CartesianUniverses Require Import NbeCtx.
 Import ListNotations.
 
