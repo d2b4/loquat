@@ -767,3 +767,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D2-W's `LogicalRelation/` and `Validity/` import more than they need, by the check of
+  `docs/process/reviewing.md`: in the 24 files sampled, those not trimmed on 2026-11-06, 53
+  imports can go, one at a time, in 20 files. `LogicalRelation/Weakening.v`,
+  `WeakeningLemmas.v`, `TransitivityConsequences.v`, `Reduction.v` and `ReductionLemmas.v`
+  lose five or six each, and `Stdlib.CRelationClasses` goes from 13 of them. D2 has the same
+  files. Fixing it gains shorter import lists, and each such file stops loading modules it
+  loads by no other route. Builds on it: nothing but the files above them, which a rebuild
+  checks. Fix, one batch: remove each import from those 24 files and their twins in D2,
+  confirmed by compiling a copy without it, then rebuild, restoring where a file above fails,
+  and update `Dependencies:`. The other directories of D2-W, not sampled, wait for a later
+  review.
+- Two declarations that nothing uses: `conv_id_r` in D2-W's
+  `TypingProperties/TypeInjectivity.v`, which D2's `WhClassification.v` uses from D2's copy
+  and D2-W's does not, and `up_ren_ren_term_term` in `AutoSubst/AstExt.v` of D1, D2, D2-W, D3
+  and D5. Fixing it gains less to read, and it is one fewer lemma to restate. Builds on it:
+  nothing. Fix, one batch: delete both from every copy that nothing uses, keep D2's
+  `conv_id_r`, and update `scripts/duplicate-exceptions.txt` if a group's files stop matching.
