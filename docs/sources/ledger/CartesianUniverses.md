@@ -360,6 +360,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NfOfInv.v` | written | C3's `NfOfInv.v`, with the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NfOfUnique.v` | written | C3's `NfOfUnique.v`, with the readings in place of its inversions of type equality and the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NfOfRen.v` | written | C3's `NfOfRen.v`, with the cases of C4's `NfOf.v` and the clauses' readings renamed by `NfOfNbe.v` |
+| `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, with one more reading in its pattern |
+| `CartesianUniverses/Gluing.v` | written | C3's `Gluing.v` for the clauses and C4-SNe's `Computability.v` for the indexing by the type's reading; over computations and step-indexed, which neither is |
+| `CartesianUniverses/GluingExt.v` | written | new here: extensionality in the readings, and with it substitution of dimensions |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |

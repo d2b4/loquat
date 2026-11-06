@@ -19,6 +19,32 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on two points of the gluing relation's form, C4's Norm part
+  (n4b3) ([c4-norm.md](../plans/c4-norm.md)), written after the earlier
+  decisions of today chose recursion on a level. (1) How a level reads
+  lower ones. A Π clause is contravariant, so stepping down one level
+  at each clause, as C4-SNe's fragment without Π does, leaves the
+  relation not monotone, and the fundamental lemma needs monotonicity to
+  go under a binder. Options: (a) each clause quantifies over all lower
+  levels, as step-indexed relations do; (b) an inductive family indexed
+  by the relation it defines, as `teq_` is and as McTT's gluing is
+  (`glu_univ_elem_core`, `theories/Core/Soundness/LogicalRelation/Definitions.v`),
+  which needs an irrelevance lemma and no recursion on a level. Chosen (a): it keeps
+  the level of the earlier decision, monotonicity is immediate, and it
+  uses the shape of `uels` (`gbelow`). (2) What the relation is over.
+  Options: (a) a reading at one fuel, as C3's `rglued`; (b) computations
+  and environments at every fuel, as the completeness model. Chosen (b),
+  found while writing (a): `tyof` asks that a closure read, and at one
+  fuel it may not, when its environment is out of fuel at a variable it
+  decodes. Each clause is stated at one stage, under an outer quantifier
+  over stages, as C3's `glued` over `rglued`. Neither is yet tested by a
+  proof reading the clauses, which (n4c)'s reflection and reification
+  are next to do. Reversing costs `Gluing.v` and `GluingExt.v`; it stops
+  being cheap once (n4c)'s reflection builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the form chosen earlier today for the gluing
   relation of C4's Norm part (n4) ([c4-norm.md](../plans/c4-norm.md)): it
   keeps option (ii)'s recursion on a level and indexing by the type's

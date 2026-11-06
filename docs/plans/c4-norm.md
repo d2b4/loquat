@@ -29,14 +29,10 @@ fragment, which has no Kan composition and no Glue types.
   reading, as C4-SNe's `Computability.v`, with C3's relation to normal
   forms for its equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4b) the relation: its clauses, extensionality in the
-    readings, and closure under substitutions of dimensions and
-    renamings, after C4-SNe's `Computability.v` and C3's `Gluing.v`,
-    `GluingS1.v`. Its likely form: at Π, Σ and path readings, free of
-    syntactic types, `∀ξ b x, rel A b x → rel B (app u[ξ] b) (vapp ...)`,
-    with a type related to the reading (`nfty_of`) in its clause, so
-    that eliminations and reification are direct and the uniqueness of
-    `NfOfUnique.v` is read only at introductions;
+  - (n4b) the relation's closure under renamings, after C3's
+    `GluingRenaming.v`, with `tyof` by `nbety_ren` and `nf_of_ren`, the
+    circle's clause by `gs1`'s renaming, and a Π clause's own Kripke
+    quantification;
   - (n4c) closure under equal types and reflection, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingConv.v` and `GluingReflection.v`;
@@ -53,8 +49,15 @@ fragment, which has no Kan composition and no Glue types.
 - Untested, from the decision of 2026-10-22: that gluing needs no
   inversion of type equality at `TEl`. `nf_of_unique_all` needs none,
   given a reading in each clause reading a type's parts (decision of
-  2026-11-05 revising the relation's form); what (n4b)'s clauses have
-  yet to show is that gluing supplies those readings.
+  2026-11-05 revising the relation's form), and `Gluing.v`'s clauses
+  hold such a reading in `tyof` at every stage. What is left to show is
+  that gluing supplies it. Expected route, untested: a glued environment
+  also holds that the substitution, under the environment of the
+  context, is related in the completeness model to the closure's
+  environment (`csub_per`), as C1b's `glue_env` holds `nbe_env`, so that
+  the fundamental lemma of that model reads `T` and the closure alike.
+  (n4c)'s reflection and reification are the first to read the clauses
+  as stated.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since
