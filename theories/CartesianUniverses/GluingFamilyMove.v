@@ -11,6 +11,7 @@
     CartesianUniverses.NbeExtReadings, CartesianUniverses.ReadingLaws,
     CartesianUniverses.SyntaxLaws, CartesianUniverses.DimStability,
     CartesianUniverses.NfOf, CartesianUniverses.NbePer, CartesianUniverses.NbeCtx,
+    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeSubstWk,
     CartesianInterval.Decision, CartesianInterval.Stages,
     CartesianInterval.Syntax, Stdlib.
 
@@ -20,7 +21,7 @@ From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianInterval Require Import Decision Stages Syntax.
 From Loquat.CartesianUniverses Require Export GluingExt.
 From Loquat.CartesianUniverses Require Import NbeRegular NbeExtReadings ReadingLaws SyntaxLaws
-  DimStability NfOf NbePer NbeCtx.
+  DimStability NfOf NbePer NbeCtx NbeSemDsubst NbeSubstWk.
 Import ListNotations.
 
 (** * Moving a derivation *)
@@ -59,8 +60,8 @@ Section Family.
         by (intros xi s; exact (IHA xi s (Rs xi s) _ _ (Rs' xi s) (Sr xi s) (Sd s)));
       assert (FB : forall xi s x, cper A (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x ->
         glu_ l G B (ccons x (cenv_ren xi (cenv_shift s rho'))) (dcomp s delta') (PB xi s x) (EB xi s x))
-        by (intros xi s x Hx; pose proof (cper_creg _ _ _ _ Hx) as Rx;
-            exact (IHB xi s x (cper_env_ext _ _ _ _ _ _ (Rs' _ _) (Rs _ _) (ceenv_sym _ _ (Sr _ _)) (seq_sym _ _ (Sd _)) Hx)
+        by (intros xi s x Hx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx;
+            exact (IHB xi s x (cper_eenv _ _ _ _ _ _ _ (Rs' _ _) (Rs _ _) (ceenv_sym _ _ (Sr _ _)) (seq_sym _ _ (Sd _)) Hx)
               (cereg_ccons _ _ Rx (Rs _ _)) _ _ (cereg_ccons _ _ Rx (Rs' _ _))
               (ceenv_ccons _ _ _ _ (comp_eq_refl x) (Sr _ _)) (Sd _)));
       assert (Bk := fun A xi x => cper_part _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi x);

@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **`GluingMove.v` restates two laws of C4's completeness model** (review of
-  section 7, 2026-11-05). `cper_env_ext` is `NbeSemDsubst.v`'s `cper_eenv` at
-  `c = c'`, and `cper_creg` is the first half of `NbeSubstWk.v`'s `cper_reg`;
-  `GluingExt.v` and `GluingFamilyMove.v` read them. Fixing it gains one
-  statement of each, before (n4c) reads them too. Fix, one batch: delete the
-  two, read `cper_eenv` and `cper_reg` in their place, and have `GluingMove.v`
-  import those two files.
-
 - **Four C4 files over the line guideline split by subject** (review of
   section 7, 2026-11-05). `NormalForms.v` (371 lines; shapes, normal forms,
   their renaming, the side conditions of a neutral `com`), `ReadingLaws.v` (308;

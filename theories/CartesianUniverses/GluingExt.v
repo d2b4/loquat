@@ -18,7 +18,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingMove, CartesianUniverses.NbeRegular,
     CartesianUniverses.NbeExtReadings, CartesianUniverses.NbePerIrrel,
-    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeSubst,
+    CartesianUniverses.NbePerLaws, CartesianUniverses.NbeSubstWk,
     CartesianUniverses.ReadingLaws, CartesianUniverses.NfOf,
     CartesianUniverses.NbePer, CartesianUniverses.NbeCtx,
     CartesianInterval.Decision, CartesianInterval.Stages,
@@ -30,7 +30,7 @@ From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision Stages Syntax.
 From Loquat.CartesianUniverses Require Export GluingMove.
 From Loquat.CartesianUniverses Require Import NbeRegular NbeExtReadings NbePerIrrel NbePerLaws
-  NbeSubst ReadingLaws NfOf NbePer NbeCtx.
+  NbeSubstWk ReadingLaws NfOf NbePer NbeCtx.
 Import ListNotations.
 
 (** * The laws *)
@@ -71,7 +71,7 @@ Section Family.
     split.
     - intros xi s; exact (IHA xi s (cereg_ren _ _ (cereg_shift _ _ Gr)) _ _ _ _
         (cereg_ren _ _ (cereg_shift _ _ Gr')) (Sr xi s) (Sd s) (HA' xi s)).
-    - intros xi x Hx; pose proof (cper_creg _ _ _ _ Hx) as Rx.
+    - intros xi x Hx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx.
       exact (IHB xi x Hx (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr))) _ _ _ _
         (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr')))
         (ceenv_ccons _ _ _ _ (comp_eq_refl x) (Sr _ _)) (Sd _)
@@ -132,9 +132,9 @@ Section Family.
       split; [split; [exact Rc' | split; assumption] |].
       exists T1, T2; split; [exact E1 | split; [exact Hf |]].
       intros xi Delta Hxi HD b x Hx Hb.
-      refine (proj1 (IHB xi dvar x Hx (cereg_ccons _ _ (cper_creg _ _ _ _ Hx) (cereg_ren _ _ (cereg_shift _ _ Gr))))
+      refine (proj1 (IHB xi dvar x Hx (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (cereg_ren _ _ (cereg_shift _ _ Gr))))
                 _ _ _ _ _ _ _ (H xi Delta Hxi HD b x Hx Hb)).
-      + exact (creg_app _ _ (creg_ren _ _ Rc') (cper_creg _ _ _ _ Hx)).
+      + exact (creg_app _ _ (creg_ren _ _ Rc') (proj1 (cper_reg _ _ _ _ _ Hx))).
       + exact (comp_eq_app _ _ _ _ (comp_eq_ren _ _ _ Ec) (comp_eq_refl _)).
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_pi_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
@@ -166,7 +166,7 @@ Section Family.
       split; [split; [exact Rc' | split; assumption] |].
       exists T1, T2; split; [exact E1 | split; [exact Hf | split; [exact Hx' | split]]].
       + exact (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_fst _ Rc') (comp_eq_fst _ _ Ec) H1).
-      + pose proof (cper_creg _ _ _ _ Hx) as Rx; pose proof (cper_creg _ _ _ _ Hx') as Rx'.
+      + pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx')) as Rx'.
         apply (proj1 (proj2 (proj2 (IHB _ _ _ Hx (cereg_ccons _ _ Rx Gi)) _ _ _ _ (cereg_ccons _ _ Rx' Gi)
           (ceenv_ccons _ _ _ _ (comp_eq_fst _ _ Ec) (ceenv_refl _)) (seq_refl _) (HB _ _ _ Hx')) _ _ _ _)).
         exact (proj1 (IHB _ _ _ Hx (cereg_ccons _ _ Rx Gi)) _ _ _ _ _ (creg_snd _ Rc') (comp_eq_snd _ _ Ec) H2).

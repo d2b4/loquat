@@ -7,11 +7,10 @@
     Source: Written here, for the clauses of Gluing.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.Gluing, CartesianUniverses.NbeExtReadings,
-    CartesianUniverses.NbeRegular,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerLaws,
+    Dependencies: CartesianUniverses.Gluing,
     CartesianUniverses.ReadingLaws, CartesianUniverses.NfOf,
     CartesianUniverses.NbePer, CartesianUniverses.NbeCtx,
+    CartesianUniverses.NbeSemDsubst,
     CartesianInterval.Decision, CartesianInterval.Stages,
     CartesianInterval.Syntax, Stdlib.
 
@@ -20,8 +19,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision Stages Syntax.
 From Loquat.CartesianUniverses Require Export Gluing.
-From Loquat.CartesianUniverses Require Import NbeRegular NbeExtReadings NbePerIrrel NbePerLaws ReadingLaws NfOf
-  NbePer NbeCtx.
+From Loquat.CartesianUniverses Require Import ReadingLaws NfOf NbePer NbeCtx NbeSemDsubst.
 Import ListNotations.
 
 (** * Readings *)
@@ -48,16 +46,6 @@ Lemma tyof_iff A rho rho' delta delta' Gamma T : ceenv rho rho' -> seq delta del
 Proof.
   intros Er Ed; split; apply tyof_ext; [exact Er | exact Ed | exact (ceenv_sym _ _ Er) | exact (seq_sym _ _ Ed)].
 Qed.
-
-Lemma cper_env_ext A rho rho' delta delta' x : cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
-  cper A rho delta x x -> cper A rho' delta' x x.
-Proof.
-  intros Gr Gr' Er Ed (l & R & D & H); exists l, R; split; [| exact H].
-  exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D Gr Gr) _ _ _ _ Gr' Gr' Er Ed Er Ed).
-Qed.
-
-Lemma cper_creg A rho delta x : cper A rho delta x x -> creg x.
-Proof. intros (l & R & D & H); exact (proj1 (teq_creg_lvl _ _ _ _ _ _ _ _ _ _ D H)). Qed.
 
 (** * The clauses, between two closures *)
 
@@ -91,7 +79,7 @@ Section Move.
     cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
     cper A (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') x x.
   Proof.
-    apply cper_env_ext.
+    apply cper_eenv.
     - exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
     - exact (cereg_ren _ _ (cereg_shift _ _ Gr')).
     - exact (ceenv_ren _ _ _ (ceenv_shift _ _ _ Er)).
