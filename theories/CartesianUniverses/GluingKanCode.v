@@ -16,36 +16,10 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanEl.
-From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf GluingTeq.
+From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf.
 Import ListNotations.
-
-(** * Along the model *)
-
-(** A term at one closure, related in the model to a computation of another. *)
-Lemma gl_one_model l A rho delta A2 rho2 delta2 Gamma T u c c2 : cereg rho -> cereg rho2 ->
-  cteq l A rho delta A2 rho2 delta2 -> cper A2 rho2 delta2 c c2 ->
-  gl_one l A rho delta Gamma T u c -> gl_one l A2 rho2 delta2 Gamma T u c2.
-Proof.
-  intros Gr Gr2 Ct Pc (P & E & D & He).
-  pose proof Ct as (R & Dt).
-  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Dt Gr Gr2) as (P2 & E2 & F).
-  exists P2, E2; split; [exact F |].
-  exact (glu_along _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr2 Ct Pc D F He).
-Qed.
-
-Lemma gty_one_model l A rho delta A2 rho2 delta2 Gamma T : cereg rho -> cereg rho2 ->
-  cteq l A rho delta A2 rho2 delta2 ->
-  gty_one l A rho delta Gamma T -> gty_one l A2 rho2 delta2 Gamma T.
-Proof.
-  intros Gr Gr2 Ct (P & E & D & Hp).
-  pose proof Ct as (R & Dt).
-  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Dt Gr Gr2) as (P2 & E2 & F).
-  exists P2, E2; split; [exact F |].
-  exact (proj1 (proj1 (glu_agree _ _ _ _ _ _ _ _ _ _ _ _ Dt Gr Gr2 D F) _ _) Hp).
-Qed.
 
 (** * At the abstraction *)
 

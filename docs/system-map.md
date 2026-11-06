@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingKanEl.v` is 295 lines, over the guideline, and its section `Bound`, the boundary and tube of
-  any line (`gcom_refl`, `gcom_tube`, `gcom_line`), is on another subject than its section `ElNe`,
-  the neutral code. `gl_one_along` there and `gl_one_model` in `GluingKanCode.v` sit under one
-  heading in two files. Fixing it gains a file under the guideline, and one file for what (n4e4) to
-  (n4e6) read, apart from the neutral case. Builds on it: `GluingKanCode.v`, and those parts. Fix, one batch: move `Bound`, `gl_one_along`, `gl_one_model` and `gty_one_model` to a
-  new file below `GluingKanEl.v`, with a ledger row.
 - C4 imports modules it does not need, by the check of `docs/process/reviewing.md`, restricted to an
   `Import` of a module that no other import of the file reaches, so that removing it spares a load:
   of 224 such, 24 can go, one at a time, in 20 files: `EvalSimilar.v` (`Induction`),
