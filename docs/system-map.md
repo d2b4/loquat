@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4's `gty_rel_nbety` is applied to `genv_ty_rel` at all four of its uses, in
-  `GluingBindAt.v`, `GluingPathParts.v`, `GluingGlueForm.v` and `GluingUniv.v`, each
-  spelling out both lemmas' arguments to read a type's instance as its closure reads.
-  Fixing it gains one statement of that reading at a glued substitution. Builds on it: each
-  of those four, and the code parts (n4d8b) to (n4d8e), which each read a decoding so. Fix,
-  one batch: state `genv_nbety` in `GluingPiParts.v` beside `gty_rel_nbety`, from `wf_ty`,
-  `genv` and `crbty` to `nbety` of the instance, and use it at the four sites.

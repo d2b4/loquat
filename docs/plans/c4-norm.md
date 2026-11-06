@@ -63,7 +63,7 @@ fragment, which has no Kan composition and no Glue types.
   hold such a reading in `tyof` at every stage. What is left to show is
   that gluing supplies it, by (n4d)'s route. `GluingEnv.v`'s `genv_ty_rel`
   relates an instance of a type to its closure, which gives `nbety`
-  (`GluingPiParts.v`'s `gty_rel_nbety`), and Π, Σ, paths and Glue types supply
+  (`GluingPiParts.v`'s `genv_nbety`), and Π, Σ, paths and Glue types supply
   `tyof` so; the rest of (n4d) has yet to, at the codes.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),

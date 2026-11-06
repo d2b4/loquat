@@ -63,7 +63,7 @@ Theorem gsem_W_El phi Gamma a j : has_ty phi Gamma a (TU j) -> gsem_tm phi Gamma
   gsem_ty phi Gamma (TEl a).
 Proof.
   intros Ha H; apply (gsem_ty_intro _ _ _ j); intros Delta tau rho delta Hg.
-  pose proof Hg as (_ & _ & HD & Gr & _).
+  pose proof Hg as (_ & _ & _ & Gr & _).
   destruct (H _ _ _ _ Hg) as (l & T & Hl).
   pose proof (cread_cper_univ _ _ _ _ _ (genv_tm_cper _ _ _ _ _ _ _ _ Ha Hg)) as Hc.
   destruct (gl_univ _ _ _ _ _ _ _ _ Gr (creg_eval a _ delta Gr) Hl) as (Hj & _ & _ & Hk & Hn).
@@ -72,11 +72,10 @@ Proof.
   - destruct (proj1 (gels_lt _ _ Hj _ _ _ _ _) (Hk _ _ Hd)) as (P & E & D & Hp).
     exists P, E; split; [eapply glu_el; [exact Hd | exact D] | exact Hp].
   - pose proof (W_El _ _ _ _ Ha) as W.
-    pose proof (genv_ty_rel _ _ _ _ _ _ _ W Hg) as Rl.
     pose proof (crbty_ne_of _ _ _ _ Gr He) as Rd.
     do 2 eexists; split; [eapply glu_ne; [exact He | apply gty_same_refl | apply gtm_same_refl] |].
     exists (TEl (unlift e)); split; [exact Rd | split; [exact (Hn _ He) |]].
-    exact (gty_rel_nbety _ _ _ _ _ _ Gr HD Rl Rd).
+    exact (genv_nbety _ _ _ _ _ _ _ _ W Hg Rd).
 Qed.
 
 (** * The closed codes *)

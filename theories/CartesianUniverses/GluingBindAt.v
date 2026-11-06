@@ -78,7 +78,7 @@ Section Bind.
     assert (Hl' : lb <= l) by (unfold l; lia).
     assert (Hk' : k <= l) by (unfold l; lia).
     exists l; intros Delta tau rho delta Hg.
-    pose proof Hg as (_ & _ & HD & Gr & _).
+    pose proof Hg as (_ & _ & _ & Gr & _).
     pose proof (Hk _ _ _ _ Hg) as C; pose proof C as (R & D).
     destruct (glu_of_teq _ _ _ _ _ _ _ _ D Gr Gr) as (P0 & E0 & D0).
     destruct (K_inv _ _ _ _ _ D0) as (PA0 & EA0 & PB0 & EB0 & DA0 & DB0).
@@ -93,7 +93,7 @@ Section Bind.
     pose proof (K_rb _ _ _ _ Gr RA RB) as Rp.
     split; [exact TA | split; [exact TB | split; [exact Hf |]]].
     exists (K NA NB); split; [exact Rp | split; [exact (K_nt _ _ _ _ _ Na Nb) |]].
-    rewrite <- K_inst; exact (gty_rel_nbety _ _ _ _ _ _ Gr HD (genv_ty_rel _ _ _ _ _ _ _ HT Hg) Rp).
+    rewrite <- K_inst; exact (genv_nbety _ _ _ _ _ _ _ _ HT Hg Rp).
   Qed.
 End Bind.
 

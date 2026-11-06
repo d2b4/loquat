@@ -31,7 +31,7 @@ Proof.
   destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & WF & IF & l & Hl).
   destruct (Hl l (Nat.le_refl l)) as (Ib & It' & Ie').
   apply (gsem_ty_intro _ _ _ l); intros Delta tau rho delta Hg.
-  pose proof Hg as (_ & _ & HD & Gr & _).
+  pose proof Hg as (_ & _ & _ & Gr & _).
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX; cbn [ty_dsubst ty_subst] in HX |- *.
   destruct (decide [] (csubst delta a)) eqn:Hd.
   - (* On the cofibration, the type is its [T]. *)
@@ -49,7 +49,7 @@ Proof.
       destruct (cteq_crbty _ _ _ _ _ _ _ Gr Gr C) as (N & Rn & _).
       destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hd DB DT HX Rn Hp) as (S' & s & X & E & Ng).
       subst N; eexists; split; [exact Rn | split; [exact (nt_glue _ _ _ _ _ _ _ _ _ Ng) |]].
-      exact (gty_rel_nbety _ _ _ _ _ _ Gr HD (genv_ty_rel _ _ _ _ _ _ _ HT Hg) Rn).
+      exact (genv_nbety _ _ _ _ _ _ _ _ HT Hg Rn).
 Qed.
 
 (** * Examples *)

@@ -51,6 +51,15 @@ Proof.
   rewrite <- (crbty_unique _ _ _ _ _ Gs H2 HN'); exists m; exact H1.
 Qed.
 
+(** A type's instance at a glued substitution reads as its closure does. *)
+Lemma genv_nbety phi Gamma Delta tau rho delta A N : wf_ty phi Gamma A ->
+  genv phi Gamma Delta tau rho delta -> crbty A rho delta N ->
+  nbety Delta (ty_subst tau (ty_dsubst delta A)) N.
+Proof.
+  intros HA Hg HN; pose proof Hg as (_ & _ & HD & Gr & _).
+  exact (gty_rel_nbety _ _ _ _ _ _ Gr HD (genv_ty_rel _ _ _ _ _ _ _ HA Hg) HN).
+Qed.
+
 (** An instance of a family under a binder, at a later stage and renaming. *)
 Lemma ty_later_up sigma xi tau delta B b :
   ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst sigma (ty_subst (up tau) (ty_dsubst delta B)))) =

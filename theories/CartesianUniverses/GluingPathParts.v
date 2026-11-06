@@ -123,7 +123,7 @@ Proof.
   destruct (wf_path_inv _ _ _ _ _ HT) as (_ & T0 & T1).
   assert (Te : forall b, has_ty phi Gamma (tend b a0 a1) (ty_dsubst1 (dend b) A)) by (intros [|]; assumption).
   exists (max k la); intros Delta tau rho delta Hg.
-  pose proof Hg as (_ & _ & HD & Gr & _).
+  pose proof Hg as (_ & _ & _ & Gr & _).
   pose proof (Hk _ _ _ _ Hg) as C; pose proof C as (R & Dk).
   destruct (glu_of_teq _ _ _ _ _ _ _ _ Dk Gr Gr) as (P0 & E0 & D0).
   pose proof (gpath_total (max k la) _ _ _ _ _ _ _ _ Gr (Nat.le_max_l _ _) D0) as TA.
@@ -166,7 +166,7 @@ Proof.
   destruct (glu_tyof _ _ _ _ _ _ _ (TA _ _) (Gs _) _ _ Hf) as (NA & RA & Na & _).
   pose proof (crbty_path_of _ _ _ _ _ _ _ _ Gr RA C0 C1) as Rp.
   exists (TPath NA n0 n1); split; [exact Rp | split; [exact (nt_path _ _ _ _ _ _ _ Na N0 N1) |]].
-  exact (gty_rel_nbety _ _ _ _ _ _ Gr HD (genv_ty_rel _ _ _ _ _ _ _ HT Hg) Rp).
+  exact (genv_nbety _ _ _ _ _ _ _ _ HT Hg Rp).
 Qed.
 
 (** * Examples *)
