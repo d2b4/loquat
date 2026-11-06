@@ -51,6 +51,7 @@ also goes into its standards.
 - `pose proof (proj1 P)` of a `csub_per` at `A :: Gamma`, or `proj1` of a `csem_ctx` at a cons: the tail's type is the unfolded fixpoint, and a later `apply L in H` fails to unify. State it: `assert (H : csub_per Gamma ...) by exact (proj1 P)`. (2026-11-05)
 - `pose proof (cereg_code _ _ (creg_eval t _ delta Gr))`, "Cannot infer this placeholder of type stage", or `pose proof` of `glu_laws`'s `gtm_same` with holes: what fixes the hole is only in the conclusion, so state it, `assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr))`, or `assert (S := ...)` and apply `S _ _ _ _`. (2026-11-05)
 - `exact (E_lift_path _ _ _ _ _ _ Ha ...)` with `Ha : has_ty [] (dshift_ctx Gamma) a _`, "expected to have type has_ty (cshift_ctx ?phi) ...": `cshift_ctx` does not invert, so `[]` does not solve `?phi`. Give `phi` explicitly: `E_lift_path [] ...`. And `eq_refl` at `former_head ?X = Some ?n` fails until `X` is given. (2026-11-06)
+- `refine (L ... (proj2 (cteq_ty_ren_r ...) H) ...)`, with the iff's term in an argument, "has type ... while it is expected to have type `cteq l Bc E D Bc (fun k => ccons x E (?xi k)) ?delta'`": the renamed side is read against the argument's type before the renaming is known, and the type is unfolded. Assert the `cteq` with `ty_ren S Bc` written out, then `apply (proj2 (cteq_ty_ren_r ...)); exact H`. (2026-11-06)
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 

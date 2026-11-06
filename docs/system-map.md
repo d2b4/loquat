@@ -767,3 +767,33 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `GluingEquivPoint.v`'s `Let RelT` restates the first bullet of `gfiber_of` in `GluingFiberTy.v`: the
+  domain's `gty_rel` read off the function type's through `ty_fun_later`, `cteq_fun_at` at the identity
+  renaming and `dvar`, then `cteq_eenv`, the same six lines. Copies of both files with a lemma
+  `gty_rel_fun_dom`, both read from it, compile with the same imports. Fixing it gains one statement of
+  a function type's relation at its domain. Builds on it: `GluingEquivContr.v`, and (n4e5c4c) to
+  (n4e5c5), not yet written. Fix, one batch: state the lemma in `GluingFiberTy.v`, read `gfiber_of` and
+  `RelT` from it, and rebuild.
+- `GluingContrExtend.v`'s `Gcs` and `Ycs` and the `Gv` and `Yv` of `gep_stage` in `GluingEquivPoint.v`
+  are the one move of a glued term and of a tie to a later dimension stage at an evaluation:
+  `gl_dsubst` or `gtie_dsubst`, then `gl_ext` or `gtie_ext` along `comp_eq_shift_eval`. A copy of
+  `GluingPathConst.v` holding `gl_eval_stage` and `gtie_eval_stage` beside `gl_later` compiles, and so
+  do copies of the two files reading them, with the same imports. In the same way `Ek` in
+  `gty_rel_fiber` (`GluingFiberRel.v`) inlines `comp_eq_later` of `GluingPathConst.v`, which loads no
+  file of the fiber's: a copy importing it and reading `Ek` from it compiles. Fixing it gains one
+  statement of each move. Builds on it: the readers of `gequiv_point`, and (n4e5c4c) to (n4e5c5), not
+  yet written. Fix, one batch: state the two lemmas beside `gl_later`, read the three proofs from them
+  and from `comp_eq_later`, and rebuild.
+- `gl_contr_path` (`GluingContrParts.v`) and `gl_equiv_contr` (`GluingEquivContr.v`) open with the same
+  steps: weaken the point's type past the Σ's first component by `cteq_ty_ren_r`, `cper_ty_ren` and
+  `gl_model`, then `gl_snd_id` and `gl_app_id`. Copies of both reading one lemma `gl_snd_app`, the second
+  component of a glued Σ applied to a glued point, compile with the same imports. Fixing it gains one
+  statement of that application. Builds on it: `gl_contr_extend` through `gl_contr_path`, and (n4e5c5),
+  not yet written. Fix, one batch: state the lemma before `gl_contr_path`, read both from it, and
+  rebuild.
+- `gty_fun_point` (`GluingEquivPoint.v`) is read only by its `Example`, `gty_fun_point_bool`: the fiber's
+  and the contraction's types are glued without it, and nothing in the plan's parts (n4e5c4c) to
+  (n4e5d) names the function type at the point. A copy without the two compiles with the same imports.
+  Fixing it gains a file holding only what is read. Builds on it: nothing. Fix, one batch: delete the
+  theorem and its example, remove it from the file's header, and rebuild.
