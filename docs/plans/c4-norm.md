@@ -39,8 +39,8 @@ fragment, which has no Kan composition and no Glue types.
       `GluingReflectBase.v`) proved together by induction on a derivation,
       with a case at each type former as its own lemma given the laws at its
       parts, split:
-      - (n4c5c) the cases at Σ and paths: first the map's defect on the Σ
-        clause; `greif` also takes `gl`, as C3's reification takes `glued`,
+      - (n4c5c) the cases at Σ and paths: `greif` also takes `gl`, as C3's
+        reification takes `glued`,
         which `grr_pi` reads through `gl_pi_app` and a `gl` from `gout`, and
         Σ's through `gl_fst` and `gl_snd`; `no_fst`, `no_snd`, `nf_pair`
         (`crb_pair`, `crb_unique`), `no_papp` with the endpoints from

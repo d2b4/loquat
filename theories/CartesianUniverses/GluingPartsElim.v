@@ -7,7 +7,8 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingInversion,
-    CartesianUniverses.GluingPartsStage, CartesianUniverses.NbeKanBool,
+    CartesianUniverses.GluingPartsStage, CartesianUniverses.NbeGlueCodes,
+    CartesianUniverses.NbeKanBool,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbeRegular,
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.Presupposition, Stdlib.
 
@@ -15,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingInversion GluingPartsStage.
-From Loquat.CartesianUniverses Require Import NbeKanBool NbeNeApp NbeRegular NbeShiftLaws Presupposition.
+From Loquat.CartesianUniverses Require Import NbeGlueCodes NbeKanBool NbeNeApp NbeRegular NbeShiftLaws Presupposition.
 Import ListNotations.
 
 (** * A clause at other parts *)
@@ -151,6 +152,12 @@ Proof.
       (ceenv_sym _ _ (ceenv_stage_dvar _ t rho Gr)) (seq_sym _ _ (seq_stage_dvar t delta)) Rx (comp_eq_shift_fst _ _) Ft). }
   pose proof (gfam_cod_eq l A B _ _ PA' EA' PB' EB' _ T1 T2 _ _ Gt HA' HB' Hf Hg' dvar _ _ _ _ Hxi0 Wd Hx0 Hb0) as EQ.
   rewrite !ty_ren_up_id, !ty_dsubst_id in EQ.
+  (* the clause, read at the identity *)
+  pose proof (gout_dom_conv l A _ _ PA' EA' PB' _ T1 T2 _ _ Gt HA' Hf Hg' dvar _ _ _ _ Hxi0 Wd Hb0) as Hb1.
+  rewrite ty_dsubst_id in Hb1.
+  rewrite <- (tm_ren_id (tm_dsubst t u)) in Hb1.
+  pose proof (H2 _ _ (ren_ok_id _) Wd _ Hx0 (comp_eq_sym _ _ (comp_eq_ren_id _)) Hb1) as H2'.
+  rewrite tm_ren_id, ty_ren_up_id in H2'.
   pose proof (cereg_ccons _ _ Rx R0) as R1.
   pose proof (cereg_shift t _ (cereg_ccons _ _ (creg_fst _ Gc) (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)))) as R2.
   exists (PB' (fun n => n) dvar (cfst (comp_shift t c))), (EB' (fun n => n) dvar (cfst (comp_shift t c))).
@@ -162,9 +169,10 @@ Proof.
       (ceenv_sym _ _ (ceenv_shift_ccons _ _ _))). }
   split; [exact D2 |].
   rewrite ty_dsubst_subst1; cbn [tm_dsubst].
-  pose proof (glu_tm_ty _ _ _ _ _ _ _ _ _ _ _ (HB' _ dvar _ Hx0) R1 H2 EQ) as H3.
+  pose proof (glu_tm_ty _ _ _ _ _ _ _ _ _ _ _ (HB' _ dvar _ Hx0) R1 H2' EQ) as H3.
   exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D2 R2
-    (creg_shift _ _ (creg_snd _ Gc)) (comp_eq_sym _ _ (comp_eq_shift_snd _ _ Gc)) H3).
+    (creg_shift _ _ (creg_snd _ Gc))
+    (comp_eq_trans _ _ _ (comp_eq_ren_id _) (comp_eq_sym _ _ (comp_eq_shift_snd _ _ Gc))) H3).
 Qed.
 
 (** A term glued at a path type: its application at any dimension, at any

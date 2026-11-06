@@ -111,14 +111,11 @@ Section Family.
        glu_ l G B (ccons x (cenv_ren z (cenv_shift s rho))) (dcomp s delta) (PB z s x) (EB z s x)) ->
     (exists P' E', glu_ l G A (cenv_ren xi (cenv_ren (fun n => n) (cenv_shift dvar rho))) (dcomp dvar delta) P' E' /\
        glu_renames xi (PA (fun n => n) dvar) (EA (fun n => n) dvar) P' E') ->
-    (forall x, cper A (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
-       exists P' E', glu_ l G B (cenv_ren xi (ccons x (cenv_ren (fun n => n) (cenv_shift dvar rho)))) (dcomp dvar delta) P' E' /\
-         glu_renames xi (PB (fun n => n) dvar x) (EB (fun n => n) dvar x) P' E') ->
     gty_same P (gpair_ty TSigma A rho delta PA EA PB (TSigma A B)) ->
     gtm_same E (gsigma_tm A B rho delta PA EA PB EB) ->
     exists P' E', glu_ l G (TSigma A B) (cenv_ren xi rho) delta P' E' /\ glu_renames xi P E P' E'.
   Proof.
-    intros Gr HA HB IHA0 IHB0 HP HE; assert (Gx := cereg_ren xi _ Gr).
+    intros Gr HA HB IHA0 HP HE; assert (Gx := cereg_ren xi _ Gr).
       destruct (glu_pair_parts xi _ _ _ _ _ _ _ _ Gr HA HB) as [FA FB].
       exists (gpair_ty TSigma A (cenv_ren xi rho) delta (fun z => PA (fun n => z (xi n)))
         (fun z => EA (fun n => z (xi n))) (fun z => PB (fun n => z (xi n))) (TSigma A B)).
@@ -135,13 +132,7 @@ Section Family.
         assert (Rcx := creg_ren xi _ Rc).
         assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
         assert (Gv := cereg_ren xi _ (cereg_shift dvar _ Gr)).
-        pose proof (gsigma_guard _ _ _ _ Gr Rc Hx) as Hx0.
-        pose proof (proj1 (cper_reg _ _ _ _ _ Hx0)) as Rx0.
         assert (Fs := comp_eq_ren_fst xi c).
-        assert (Hy : cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta)
-                       (cfst (cren xi c)) (cfst (cren xi c))).
-        { exact (cper_ext _ _ _ _ _ _ _ Gv Fs Fs (creg_fst _ Rcx) (creg_fst _ Rcx) (Hx xi)). }
-        pose proof (proj1 (cper_reg _ _ _ _ _ Hy)) as Ry.
         split; [exact (gbase_ren _ _ _ _ _ _ _ _ _ Hxi HD Hb) |].
         exists (ty_ren xi T1), (ty_ren (up_ren xi) T2); split; [exact (ty_eq_ren _ _ _ _ _ _ Hxi HD E1) |].
         split; [exact (gfam_ren _ _ _ _ _ _ _ _ _ _ _ Gr Hxi Hf) | split; [| split]].
@@ -157,16 +148,18 @@ Section Family.
           assert (S1 := proj2 (proj2 (glu_laws l G Gext _ _ _ _ _ D1 (cereg_ren _ _ Gi)) _ _ _ _ Gv
             (ceenv_ren_comp _ _ _) (seq_refl _) (HA xi dvar))).
           exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HA xi dvar) Gv (creg_fst _ Rcx) Fs (proj1 (S1 _ _ _ _) H1')).
-        * destruct (IHB0 (cfst c) Hx0) as (P1 & E1' & D1 & L1).
-          pose proof (proj2 (L1 _ _ Hxi HD) _ _ _ H2) as H2'.
-          rewrite ty_ren_subst1 in H2'.
-          assert (Ec : ceenv (cenv_ren xi (ccons (cfst c) (cenv_ren (fun n => n) (cenv_shift dvar rho))))
-                         (ccons (cfst (cren xi c)) (cenv_ren xi (cenv_shift dvar rho)))).
-          { intros [| k]; [exact Fs |]; exact (comp_eq_ren_comp _ _ _). }
-          assert (S1 := proj2 (proj2 (glu_laws l G Gext _ _ _ _ _ D1 (cereg_ren _ _ (cereg_ccons _ _ Rx0 Gi)))
-            _ _ _ _ (cereg_ccons _ _ Ry Gv) Ec (seq_refl _) (HB xi dvar _ Hy))).
-          exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HB xi dvar _ Hy) (cereg_ccons _ _ Ry Gv) (creg_snd _ Rcx)
-            (comp_eq_ren_snd xi c) (proj1 (S1 _ _ _ _) H2')).
+        * intros z Theta Hz HT x Hx1 Ex Hb2.
+          pose proof (cper_part_ren _ _ _ _ _ _ _ Gr Hx1) as Hx'.
+          pose proof (proj1 (cper_reg _ _ _ _ _ Hx1)) as Rx.
+          rewrite ty_ren_comp, tm_ren_comp in Hb2.
+          assert (Ex' : comp_eq x (cren (fun n => z (xi n)) (cfst c))).
+          { exact (comp_eq_trans _ _ _ Ex (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_sym _ _ Fs)) (comp_eq_ren_comp _ _ _))). }
+          pose proof (H2 _ Theta (ren_ok_comp _ _ _ _ _ Hxi Hz) HT x Hx' Ex' Hb2) as H'.
+          rewrite tm_ren_comp, ty_ren_comp, (ty_ren_ext T2 _ (up_ren (fun n => z (xi n)))) by (intros [| n]; reflexivity).
+          exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HB _ dvar x Hx')
+            (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr)))
+            (creg_ren _ _ (creg_snd _ Rcx))
+            (comp_eq_trans _ _ _ (comp_eq_sym _ _ (comp_eq_ren_comp _ _ _)) (comp_eq_ren _ _ _ (comp_eq_ren_snd xi c))) H').
   Qed.
 End Family.
 

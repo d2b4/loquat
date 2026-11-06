@@ -83,7 +83,7 @@ Section Family.
            exact (guniv_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _)].
     (* Π, Σ, paths and a Glue type off its cofibration *)
     - exact (glu_pi_laws l G _ _ _ _ _ _ _ _ _ _ Gr IHA IHB HP HE).
-    - exact (glu_sigma_laws l G _ _ _ _ _ _ _ _ _ _ Gr IHA IHB HB HP HE).
+    - exact (glu_sigma_laws l G _ _ _ _ _ _ _ _ _ _ Gr IHA IHB HP HE).
     - exact (glu_path_laws l G _ _ _ _ _ _ _ _ _ Gr IHA HP HE).
     - exact (glu_glue_laws l G _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff IHB IHT IHF HP HE).
     (* a Glue type on its cofibration *)

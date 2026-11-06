@@ -102,13 +102,11 @@ Section Family.
     (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
        cereg (ccons x (cenv_ren xi (cenv_shift s rho))) ->
        glu_laws_at B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) ->
-    (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
-       glu_ l G B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) ->
     gty_same P (gpair_ty TSigma A rho delta PA EA PB (TSigma A B)) ->
     gtm_same E (gsigma_tm A B rho delta PA EA PB EB) ->
     glu_laws_at (TSigma A B) rho delta P E.
   Proof.
-    intros Gr IHA IHB HB HP HE; split.
+    intros Gr IHA IHB HP HE; split.
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & T1 & T2 & E1 & Hf & Hx & H1 & H2).
       assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
@@ -117,15 +115,14 @@ Section Family.
       { intros xi; assert (Fc := comp_eq_ren xi _ _ (comp_eq_fst _ _ Ec)).
         exact (cper_ext _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)) Fc Fc
           (creg_ren _ _ (creg_fst _ Rc')) (creg_ren _ _ (creg_fst _ Rc')) (Hx xi)). }
-      pose proof (gsigma_guard _ _ _ _ Gr Rc Hx) as Hx0.
-      pose proof (gsigma_guard _ _ _ _ Gr Rc' Hy) as Hx'.
       split; [split; [exact Rc' | split; assumption] |].
       exists T1, T2; split; [exact E1 | split; [exact Hf | split; [exact Hy | split]]].
       + exact (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_fst _ Rc') (comp_eq_fst _ _ Ec) H1).
-      + pose proof (proj1 (cper_reg _ _ _ _ _ Hx0)) as Rx; pose proof (proj1 (cper_reg _ _ _ _ _ Hx')) as Rx'.
-        apply (proj1 (proj2 (proj2 (IHB _ _ _ Hx0 (cereg_ccons _ _ Rx Gi)) _ _ _ _ (cereg_ccons _ _ Rx' Gi)
-          (ceenv_ccons _ _ _ _ (comp_eq_fst _ _ Ec) (ceenv_refl _)) (seq_refl _) (HB _ _ _ Hx')) _ _ _ _)).
-        exact (proj1 (IHB _ _ _ Hx0 (cereg_ccons _ _ Rx Gi)) _ _ _ _ _ (creg_snd _ Rc') (comp_eq_snd _ _ Ec) H2).
+      + intros xi Delta Hxi HD x Hz Ez Hb.
+        assert (Ez0 := comp_eq_trans _ _ _ Ez (comp_eq_sym _ _ (comp_eq_ren xi _ _ (comp_eq_fst _ _ Ec)))).
+        exact (proj1 (IHB _ _ _ Hz (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hz)) (cereg_ren _ _ (cereg_shift _ _ Gr))))
+          _ _ _ _ _ (creg_ren _ _ (creg_snd _ Rc')) (comp_eq_ren _ _ _ (comp_eq_snd _ _ Ec))
+          (H2 xi Delta Hxi HD x Hz Ez0 Hb)).
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
       destruct (gpair_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s R => proj2 (IHA xi s R))

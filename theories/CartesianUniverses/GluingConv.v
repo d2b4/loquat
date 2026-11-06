@@ -91,19 +91,25 @@ Section Family.
     - intros Gamma X X' u u' c H EX Eu; apply HE in H; apply HE.
       destruct H as (Hb & T1 & T2 & E1 & Hf & Hx & H1 & H2).
       assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
-      pose proof (gsigma_guard _ _ _ _ Gr (proj1 Hb) Hx) as Hx0.
       assert (Eu' := E_conv _ _ _ _ _ _ Eu E1).
       assert (Ef := E_fst _ _ _ _ _ _ Eu').
-      assert (Es := E_snd _ _ _ _ _ _ Eu').
-      pose proof (proj1 (tm_eq_has_ty _ _ _ _ _ Eu')) as Hu0.
-      destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hu0)) as [_ W2].
       split; [exact (gbase_conv _ _ _ _ _ _ _ _ _ Hb EX Eu) |].
       exists T1, T2; split; [exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EX) E1) |].
       split; [exact Hf | split; [exact Hx | split]].
       + exact (proj2 (IHA _ _ Gi) _ _ _ _ _ _ H1 (tm_eq_ty_refl _ _ _ _ Ef) Ef).
-      + exact (proj2 (IHB _ _ _ Hx0 (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx0)) Gi)) _ _ _ _ _ _ H2
-          (ty_eq_subst1_arg _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu0) W2
-             (proj1 (tm_eq_has_ty _ _ _ _ _ Ef)) Ef) Es).
+      + intros xi Delta Hxi HD x Hz Ez Hbx.
+        assert (Er := tm_eq_ren _ _ _ _ _ _ _ Hxi HD Eu'); cbn [ty_ren] in Er.
+        assert (Efr := E_fst _ _ _ _ _ _ Er).
+        assert (Esr := E_snd _ _ _ _ _ _ Er).
+        pose proof (proj1 (tm_eq_has_ty _ _ _ _ _ Er)) as Hu1.
+        destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hu1)) as [_ W2].
+        assert (Hb1 : gout EA xi dvar Delta (ty_ren xi T1) (fst (tm_ren xi u)) x).
+        { intros t; pose proof (tm_eq_dsubst t _ _ _ _ (E_sym _ _ _ _ _ Efr)) as Et.
+          exact (proj2 (IHA _ _ (cereg_ren _ _ (cereg_shift _ _ Gr))) _ _ _ _ _ _ (Hbx t)
+            (tm_eq_ty_refl _ _ _ _ Et) Et). }
+        exact (proj2 (IHB _ _ _ Hz (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hz)) (cereg_ren _ _ (cereg_shift _ _ Gr))))
+          _ _ _ _ _ _ (H2 xi Delta Hxi HD x Hz Ez Hb1)
+          (ty_eq_subst1_arg _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu1) W2 (proj1 (tm_eq_has_ty _ _ _ _ _ Efr)) Efr) Esr).
     (* paths *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; destruct H as (Ht & T1 & t0 & t1 & E1 & Hp).
       split; [exact (tyof_conv _ _ _ _ _ _ Ht EX) |].

@@ -129,6 +129,9 @@ Section Family.
       assert (Em : ceenv rho (cenv_ren (fun n => n) (cenv_shift dvar rho))) by exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)).
       assert (Em' : ceenv rho' (cenv_ren (fun n => n) (cenv_shift dvar rho'))) by exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr')).
       assert (Sd := seq_sym _ _ (dcomp_id_l delta)).
+      assert (Sd' := seq_sym _ _ (dcomp_id_l delta')).
+      assert (Em0 := ceenv_sym _ _ (ceenv_shift_dvar _ Gr)).
+      assert (Em0' := ceenv_sym _ _ (ceenv_shift_dvar _ Gr')).
       refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 _ _).
       + exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ St).
       + intros Gamma T u c c' Hc; apply HR in Hc; destruct Hc as (Rc & Rc' & Rf0 & Rs0 & _ & _).
@@ -136,15 +139,32 @@ Section Family.
         destruct (proj2 (teq_sym_lvl _ _ _ _ _ _ _ _ HA0 (cereg_mono _ Gr) (cereg_mono _ Gr'))) as [Sy Tr].
         assert (Rf : RA (fun n => n) dvar (cfst c) (cfst c')) by
           exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Rr _ _) (Rr' _ _) Em Sd Rf0).
-        assert (Rg := proj1 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rf))).
-        assert (Rg' := proj2 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rf))).
-        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ _ _ _ _ St Rc Rc' _ _ Rf _).
+        assert (Eshift : forall xi, ceenv (cenv_ren xi rho) (cenv_ren xi (cenv_shift dvar rho)))
+          by (intros xi; exact (ceenv_ren _ _ _ Em0)).
+        assert (Eshift' : forall xi, ceenv (cenv_ren xi rho') (cenv_ren xi (cenv_shift dvar rho')))
+          by (intros xi; exact (ceenv_ren _ _ _ Em0')).
+        assert (Rx : forall xi x y, creg x -> creg y -> comp_eq x (cren xi (cfst c)) -> comp_eq y (cren xi (cfst c')) ->
+          RA xi dvar x y).
+        { intros xi x y Rg Rg' Ex Ey.
+          refine (proj2 (teq_ext_lvl _ _ _ _ _ _ _ _ (HA xi dvar) (Rr _ _) (Rr' _ _)) _ _ _ _ _
+            (comp_eq_sym _ _ Ex) (comp_eq_sym _ _ Ey) Rg Rg').
+          exact (teq_rel_ren_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Rr _ _) (Rr' _ _) (Eshift _) Sd (Eshift' _) Sd' Rf0). }
+        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ _ _ _ _ St Rc Rc' _ _ _ Rf Rx _).
+        * intros xi s t x y Rxy.
+          apply (proj1 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _))).
+          exact (cper_later _ _ _ _ _ _ _ _ Gr (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rxy)).
         * exact (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr Gr' Gr' HA0 (fun xi => HA xi dvar) (Tr _ _ _ Rf0 (Sy _ _ Rf0))).
         * refine (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr' Gr Gr HA0' _ (Tr _ _ _ (Sy _ _ Rf0) Rf0)).
           intros xi; exact (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ (HA xi dvar) (cereg_mono _ (Rr xi dvar)) (cereg_mono _ (Rr' xi dvar)))).
-        * intros Delta X t; refine (proj2 (SB _ _ _ _ Rf) _ _ _ _ _ _).
-          refine (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HB0 _ _ Rf0) (HB _ _ _ _ Rf) (cereg_ccons _ _ Rg Gr) (cereg_ccons _ _ Rg' Gr')
-            (cereg_ccons _ _ Rg (Rr _ _)) (cereg_ccons _ _ Rg' (Rr' _ _)) (ceenv_ccons _ _ _ _ (comp_eq_refl _) Em) Sd Rs0).
+        * intros xi x y Rg Rg' Ex Ey Delta X t.
+          assert (Rxy := Rx _ _ _ Rg Rg' Ex Ey).
+          assert (Rf1 := proj1 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ Gr Gr' HA0) Rf0))).
+          assert (Rf2 := proj2 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ Gr Gr' HA0) Rf0))).
+          refine (proj2 (SB _ _ _ _ Rxy) _ _ _ _ _ _).
+          refine (teq_rel_ren_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HB0 _ _ Rf0) (HB _ _ _ _ Rxy) (cereg_ccons _ _ Rf1 Gr) (cereg_ccons _ _ Rf2 Gr')
+            (cereg_ccons _ _ Rg (Rr _ _)) (cereg_ccons _ _ Rg' (Rr' _ _)) _ Sd _ Sd' Rs0).
+          -- intros [| k]; [exact (comp_eq_sym _ _ Ex) | exact (Eshift xi k)].
+          -- intros [| k]; [exact (comp_eq_sym _ _ Ey) | exact (Eshift' xi k)].
     (* paths *)
     - destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D1) as (PA & EA & DA & HP1 & HE1).
       destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D2) as (PA' & EA' & DA' & HP2 & HE2).

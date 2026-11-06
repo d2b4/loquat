@@ -62,6 +62,21 @@ Section Moved.
     exact (cper_eenv _ _ _ _ _ _ _ G1 G2 Er Ed (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ G1 G1' D1) H)).
   Qed.
 
+  (** A derivation's relation, renamed, is that of a derivation at the
+      renamed closures. *)
+  Lemma teq_rel_ren_move X r1 d1 X' r1' d1' R1 xi r2 d2 r2' d2' R2 x y :
+    teq l X r1 d1 X' r1' d1' R1 -> teq l X r2 d2 X' r2' d2' R2 ->
+    cereg r1 -> cereg r1' -> cereg r2 -> cereg r2' ->
+    ceenv (cenv_ren xi r1) r2 -> seq d1 d2 -> ceenv (cenv_ren xi r1') r2' -> seq d1' d2' ->
+    R1 x y -> R2 (cren xi x) (cren xi y).
+  Proof.
+    intros D1 D2 G1 G1' G2 G2' Er Ed Er' Ed' H.
+    destruct (cteq_eenv l _ _ _ _ _ _ _ _ _ _ G2 G2' (cereg_ren _ _ G1) (cereg_ren _ _ G1') (ceenv_sym _ _ Er) (seq_sym _ _ Ed)
+                (ceenv_sym _ _ Er') (seq_sym _ _ Ed') (ex_intro _ _ D2)) as (R3 & D3).
+    exact (teq_rel_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ D3 D2 (cereg_ren _ _ G1) (cereg_ren _ _ G1') G2 G2' Er Ed
+      (teq_ren_lvl l _ _ _ _ _ _ _ D1 G1 G1' xi _ _ _ _ D3 (cereg_ren _ _ G1') _ _ H)).
+  Qed.
+
   (** A Σ type's guard: the first projection under every renaming, from
       the relation of the type's first part. *)
   Lemma cper_renamed A rho delta Y rhoY deltaY R A2 rho2 delta2 (R2 : (nat -> nat) -> crel) x :

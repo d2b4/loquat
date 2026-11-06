@@ -82,13 +82,23 @@ Definition gpi_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> 
 
 (** The first projection is asked in the completeness model at every
     renaming: that model has no closure under renaming of a closure's
-    derivation, so a renamed [c] could not supply it otherwise. *)
+    derivation, so a renamed [c] could not supply it otherwise. The
+    second is asked given the first glued at every later stage, at every
+    renaming, as [gout] at a renamed context does not rename back: a
+    neutral's first projection is known at the identity stage alone. Its
+    argument is any computation pointwise equal to the renamed first
+    projection, so that the family's index needs no move. *)
 Definition gsigma_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> gterm) : gterm :=
   fun Gamma T u c => gbase (TSigma A B) rho delta Gamma T u c /\
     exists T1 T2, ty_eq [] Gamma T (TSigma T1 T2) /\ gfam A rho delta PA EA PB Gamma T1 T2 /\
     (forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi (cfst c)) (cren xi (cfst c))) /\
     EA (fun n => n) dvar Gamma T1 (fst u) (cfst c) /\
-    EB (fun n => n) dvar (cfst c) Gamma (ty_subst1 (fst u) T2) (snd u) (csnd c).
+    forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
+    forall x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
+      comp_eq x (cren xi (cfst c)) ->
+      gout EA xi dvar Delta (ty_ren xi T1) (fst (tm_ren xi u)) x ->
+      EB xi dvar x Delta (ty_subst1 (fst (tm_ren xi u)) (ty_ren (up_ren xi) T2)) (snd (tm_ren xi u))
+        (cren xi (csnd c)).
 
 (** A path type's parts, [PA σ r] and [EA σ r] at the closure of its line
     at [r] and the stage [σ]; the line at every stage, for its normal type

@@ -73,9 +73,7 @@ Section Family.
     (* Π *)
     - exact (glu_pi_ren l G Gext xi _ _ _ _ _ _ _ _ _ _ Gr HA HB HP HE).
     (* Σ *)
-    - exact (glu_sigma_ren l G Gext xi _ _ _ _ _ _ _ _ _ _ Gr HA HB (IHA _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi)
-        (fun x Hx => IHB _ dvar x Hx (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx))
-           (cereg_ren _ _ (cereg_shift _ _ Gr))) xi) HP HE).
+    - exact (glu_sigma_ren l G Gext xi _ _ _ _ _ _ _ _ _ _ Gr HA HB (IHA _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) HP HE).
     (* paths *)
     - assert (Gs := fun s => cereg_shift s _ Gr).
       assert (Gsx := fun s => cereg_shift s _ Gx).
