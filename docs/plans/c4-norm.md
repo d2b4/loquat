@@ -38,7 +38,12 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d8) the universes and the codes.
+    - (n4d8b) the codes of Π and Σ, reading the normal code's parts from the
+      parts' glued judgments, under a binder at the family;
+    - (n4d8c) the code of a path type;
+    - (n4d8d) the code of a Glue type, with its systems of normal forms;
+    - (n4d8e) the lift of a code, whose readback at the level above reads a
+      code's parts at that level, unlike the part's own at its level.
   - (n4e) composition, after C3's `GluingCom*.v`, with the rule `T_com` at
     the line `TS1`; then (n4d7b3) `s1ind` at a stuck composition and the rule
     `T_s1ind`, after C3's `GluingS1ind*.v`, which reads composition at every
