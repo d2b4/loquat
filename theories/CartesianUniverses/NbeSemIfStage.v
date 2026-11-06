@@ -26,7 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export NbeNeIfStuck NbeSemMotive.
-From Loquat.CartesianUniverses Require Import NbeShiftLaws SubstLaws.
+From Loquat.CartesianUniverses Require Import NbeCperStat NbeShiftLaws SubstLaws.
 Import ListNotations.
 
 (** * The cases of the rule of [if] at one stage *)
@@ -81,7 +81,7 @@ Proof.
   pose proof (comp_eq_shift_eval sigma (tm_subst tau u) rho delta G) as Eb.
   split; [exact (cper_r_eq _ _ _ _ _ _ G1 (creg_eval _ _ _ G1) Eb H) |].
   apply (cmot_scons _ _ _ _ _ _ HCl _ _ _ _ _ _ _ Hs1 G1 G1 E1l).
-  exact (cper_ext _ _ _ _ _ _ _ G1 Eb Eb (creg_eval _ _ _ G1) (creg_eval _ _ _ G1) H).
+  exact (cper_shift_eval _ _ _ _ _ _ _ _ _ sigma G G G Hbb).
 Qed.
 
 (** The motive's instance at a constant read by the scrutinee from the

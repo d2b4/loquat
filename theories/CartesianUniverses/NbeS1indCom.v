@@ -26,8 +26,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export NbeS1indComTy.
-From Loquat.CartesianUniverses Require Import NbeKanFill NbeLineInstance NbeSubstWk NbeSemJudg NbeHeadAt NbeSbS1 NbeRegular NbeCofReadings
-  NbeCtx NbeSemS1 NbeShiftLaws NbeSemDsubst KanEquations SubstLaws SyntaxLaws.
+From Loquat.CartesianUniverses Require Import NbeLineInstance NbeSubstWk NbeSemJudg NbeHeadAt NbeSbS1 NbeRegular NbeCofReadings
+  NbeCtx NbeCperStat NbeSemS1 NbeSemDsubst KanEquations SubstLaws SyntaxLaws.
 
 Section Com.
 
@@ -152,11 +152,8 @@ Lemma s1v_com_base_at t :
     (ceval (V (var 0) d tau C) (cenv_shift t env) (dcomp t dvar))
     (ceval (V (var 0) d tau' C') (cenv_shift t env') (dcomp t dvar)).
 Proof.
-  assert (Et : cereg (cenv_shift t env)) by apply cereg_shift, E1.
-  assert (Et' : cereg (cenv_shift t env')) by apply cereg_shift, E1'.
-  pose proof (cper_shift _ _ _ _ _ t E1 s1v_com_base) as B.
-  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ E1) Et (ceenv_refl _) _
-    (comp_eq_shift_eval _ _ _ _ E1) (comp_eq_shift_eval _ _ _ _ E1') (creg_eval _ _ _ Et) (creg_eval _ _ _ Et') B).
+  refine (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ E1) (cereg_shift _ _ E1) (ceenv_refl _) _
+    (cper_shift_eval _ _ _ _ _ _ _ _ _ t E1 E1 E1' s1v_com_base)).
   intros [| n]; cbn; [rewrite dsubst_dcomp, !dsubst_id; reflexivity | reflexivity].
 Qed.
 

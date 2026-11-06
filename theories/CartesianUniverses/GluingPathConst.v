@@ -1,7 +1,7 @@
 (** Tools for reading a fiber in C4's gluing family (Gluing.v): the application of a glued function
     at its own stage ([gl_app_id]) and into a constant family ([gl_app_const]), the path type at a constant line ([gpath_const]), and
     what a glued type, term and function become at a later stage ([gl_eval_stage],
-    [gtie_eval_stage], [cper_eval_stage], [gl_later], [gty_later], [ty_fun_later]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
+    [gtie_eval_stage], [gl_later], [gty_later], [ty_fun_later]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle). Departure: the path type
     is read through its relation to the closure, by GluingFormTy.v.
@@ -137,16 +137,6 @@ Lemma gtie_eval_stage Gamma T u t E0 D0 s : cereg E0 ->
 Proof.
   intros Gr H.
   exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (cereg_shift s _ Gr)) (comp_eq_shift_eval _ _ _ _ Gr) (gtie_dsubst s _ _ _ _ (creg_eval _ _ _ Gr) H)).
-Qed.
-
-Lemma cper_eval_stage X t t' E0 D0 s : cereg E0 ->
-  cper X E0 D0 (ceval t E0 D0) (ceval t' E0 D0) ->
-  cper X (cenv_shift s E0) (dcomp s D0) (ceval t (cenv_shift s E0) (dcomp s D0)) (ceval t' (cenv_shift s E0) (dcomp s D0)).
-Proof.
-  intros G P.
-  pose proof (cereg_shift s _ G) as Gs.
-  exact (cper_ext _ _ _ _ _ _ _ Gs (comp_eq_shift_eval s t E0 D0 G) (comp_eq_shift_eval s t' E0 D0 G)
-    (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) (cper_shift _ _ _ _ _ s G P)).
 Qed.
 
 Lemma gl_later l A E0 D0 Gamma T u t sigma xi Delta : cereg E0 -> ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->

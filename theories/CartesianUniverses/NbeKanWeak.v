@@ -29,7 +29,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanWhcom.
 From Loquat.CartesianUniverses Require Import NbeSplit NbeSemSigmaRel NbeSemS1indNe NbeSemDsubst
-  NbeShiftLaws NbeCperStat NbeNeApp ComGlue.
+  NbeCperStat NbeNeApp ComGlue.
 Import ListNotations.
 
 (** * The [hcom] *)
@@ -156,11 +156,7 @@ Proof.
   assert (Hbs : cper B (cenv_shift s rho) (dcomp s delta)
                   (ceval b (cenv_shift s rho) (dcomp s delta))
                   (ceval b' (cenv_shift s rho') (dcomp s delta))).
-  { pose proof (cper_shift _ _ _ _ _ s G Hb) as P.
-    apply (cper_l_eq _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS s)) (comp_eq_shift_eval _ _ _ _ G))
-      in P.
-    exact (cper_r_eq _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS' s))
-      (comp_eq_shift_eval _ _ _ _ G') P). }
+  { exact (cper_shift_eval _ _ _ _ _ _ _ _ _ s G G G' Hb). }
   destruct (wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' _ _ _ (GS s) (GS' s)
     (wt_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' W) Ecs Hbs (K s)) as (_ & Q).
   apply (cper_r_eq _ _ _ _ (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b)

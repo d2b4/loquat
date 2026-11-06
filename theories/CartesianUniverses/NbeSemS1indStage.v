@@ -19,7 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export NbeNeS1ind NbeSemMotive.
-From Loquat.CartesianUniverses Require Import NbeSemS1 NbeShiftLaws NbeExtReadings SubstLaws.
+From Loquat.CartesianUniverses Require Import NbeCperStat NbeSemS1 NbeShiftLaws NbeExtReadings SubstLaws.
 Import ListNotations.
 
 (** [base] at every stage, from some fuel on. *)
@@ -77,7 +77,7 @@ Proof.
   pose proof (comp_eq_shift_eval sigma (tm_subst tau x) rho delta G) as Ex.
   split; [exact (cper_r_eq _ _ _ _ _ _ G1 (creg_eval _ _ _ G1) Ex H) |].
   apply (cmot_scons _ _ _ _ _ _ HCl _ _ _ _ _ _ _ Hs1 G1 G1 E1l).
-  exact (cper_ext _ _ _ _ _ _ _ G1 Ex Ex (creg_eval _ _ _ G1) (creg_eval _ _ _ G1) H).
+  exact (cper_shift_eval _ _ _ _ _ _ _ _ _ sigma G G G Hxx).
 Qed.
 
 (** The motive's instance at [base], read by the scrutinee from the

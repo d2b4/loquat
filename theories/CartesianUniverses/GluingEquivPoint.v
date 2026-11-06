@@ -40,14 +40,14 @@ Proof.
   intros G H.
   destruct H as [He Pe GT GB Gf [Rf Yf] Gw Yw Pw]; constructor.
   - exact (cteq_shift _ _ _ _ _ _ _ s G G He).
-  - exact (cper_eval_stage _ _ _ _ _ _ G Pe).
+  - exact (cper_shift_eval _ _ _ _ _ _ _ _ _ _ G G G Pe).
   - exact (gty_dsubst _ s _ _ _ _ _ G GT).
   - exact (gty_dsubst _ s _ _ _ _ _ G GB).
   - rewrite <- ty_dsubst_equiv; exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gf).
   - rewrite <- ty_dsubst_equiv; split; [exact (gty_rel_dsubst _ _ _ _ _ _ G Rf) | exact (gtie_eval_stage _ _ _ _ _ _ _ G Yf)].
   - exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gw).
   - exact (gtie_eval_stage _ _ _ _ _ _ _ G Yw).
-  - exact (cper_eval_stage _ _ _ _ _ _ G Pw).
+  - exact (cper_shift_eval _ _ _ _ _ _ _ _ _ _ G G G Pw).
 Qed.
 
 (** * The parts at every environment reached *)

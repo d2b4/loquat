@@ -74,7 +74,7 @@ Theorem cper_glue_to_fiber_at : cper (hfiber Tc Bc (equiv_fun Fc) Vc) E0 D0 (cev
 Proof.
   apply (cper_glue_to_fiber l); [exact Gr | exact Gr | exact Ha | exact Ha | exact Hfc |
     exact (gep_fun_per _ _ _ _ _ _ _ _ _ _ _ _ Gr H) | exact PU | | exact PE | exact PE].
-  intros sigma; exact (cper_eval_stage _ _ _ _ _ _ Gr (cper_refl _ _ _ _ _ Gr PE)).
+  intros sigma; exact (cper_shift_eval _ _ _ _ _ _ _ _ _ _ Gr Gr Gr (cper_refl _ _ _ _ _ Gr PE)).
 Qed.
 
 (** The path's instance at a dimension is the [unglue]. *)
@@ -194,9 +194,7 @@ Proof.
     GE Gx _ _ (cteq_refl _ _ _ _ _ _ _ GE Gx C) R3 (Rd _ _ _ Yu) _ _ (cper_sym _ _ _ _ _ GE R2)).
   - rewrite csubst_id; exact (decide_dsubst tau _ (decide_complete _ _ Ha1)).
   - rewrite csubst_id; exact (decide_later _ _ tau Ha).
-  - intros sigma; pose proof (cereg_shift sigma _ GE) as Gs.
-    exact (cper_ext _ _ _ _ _ _ _ Gs (comp_eq_shift_eval sigma _ _ _ GE) (comp_eq_shift_eval sigma _ _ _ Gx)
-      (creg_eval _ _ _ Gs) (creg_eval _ _ _ (cereg_shift sigma _ Gx)) (cper_shift _ _ _ _ _ sigma GE R1)).
+  - intros sigma; exact (cper_shift_eval _ _ _ _ _ _ _ _ _ sigma GE GE Gx R1).
   - exact (cper_trans _ _ _ _ _ _ GE R1 (cper_sym _ _ _ _ _ GE R2)).
 Qed.
 
@@ -222,9 +220,9 @@ Proof.
     (decide_sound _ _ (decide_dsubst sigma _ (decide_complete _ _ Ha1)))
     (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ Tu sigma)
     (gl_eval_stage _ _ _ _ _ _ _ _ sigma G Gu) (gtie_eval_stage _ _ _ _ _ _ sigma G Yu)
-    (cper_eval_stage _ _ _ _ _ sigma G PU)
+    (cper_shift_eval _ _ _ _ _ _ _ _ _ sigma G G G PU)
     (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ Ev sigma)
-    (cper_eval_stage _ _ _ _ _ sigma G PE)) as (P & Q & D & He).
+    (cper_shift_eval _ _ _ _ _ _ _ _ _ sigma G G G PE)) as (P & Q & D & He).
   exists P, Q; split; [exact D |].
   rewrite ty_dsubst_hfiber, tm_dsubst_glue_to_fiber.
   exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D Gs (creg_shift _ _ (creg_eval _ _ _ G))

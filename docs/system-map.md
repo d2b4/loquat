@@ -767,16 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Moving a relation between two evaluations to a later stage is written out at each use, as `cper_shift` followed by
-  `comp_eq_shift_eval` on each side: `NbeKanIcomPrem.v` (line 58), `NbeKanWeak.v` (159), `NbeReach.v` (103),
-  `NbeS1indCom.v` (157), `NbeS1indSelfSub.v` (98, 109), `NbeS1indTermCom.v` (143), `NbeSemIfStage.v` (80),
-  `NbeSemS1indStage.v` (76), and `GluingGlueToFiber.v`'s `gtie_glue_to_fiber`; `GluingPathConst.v`'s `cper_eval_stage`
-  states only the case of one environment. Those sites come from a search for the two names within five lines, so a
-  fix reads each before changing it. Fixing it gains one statement of the move, and shorter proofs at each site. Builds
-  on it: nothing yet but the sites and `cper_eval_stage`'s readers, `gep_stage` and `GluingGlueToFiber.v`. Copies of
-  `GluingGlueToFiber.v` and `NbeKanWeak.v` reading a lemma with this statement compile:
-  `cereg E -> cereg E1 -> cereg E2 -> cper X E D (ceval t E1 D1) (ceval t' E2 D2) -> cper X (cenv_shift s E) (dcomp s D)
-  (ceval t (cenv_shift s E1) (dcomp s D1)) (ceval t' (cenv_shift s E2) (dcomp s D2))`. Fix, one batch: state it in
-  `NbeCperStat.v` beside `cper_shift`, whose file has `comp_eq_shift_eval` in its imports; delete `cper_eval_stage`,
-  its readers reading the new lemma; and read it at each site above where the shape matches.

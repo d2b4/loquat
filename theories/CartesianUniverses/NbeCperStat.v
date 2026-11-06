@@ -6,7 +6,7 @@
     use them.
 
     Source: Written here, following C3's NbeReify.v ([crefl], [cglue],
-    [crb_rel] and [crbty_rel]), NbePerShift.v ([cper_shift]) and
+    [crb_rel] and [crbty_rel]), NbePerShift.v ([cper_shift], with [cper_shift_eval] beside it) and
     NbeSemMotive.v ([cper_bool_const], [cper_rnf]) (CartesianCircle).
     Departure: C3 states reflection, gluing and readback at [cper]
     directly; C4's are stated at a derivation of [teq] and its relation
@@ -20,7 +20,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export NbeSemDsubst.
-From Loquat.CartesianUniverses Require Import NbeStatTeq.
+From Loquat.CartesianUniverses Require Import NbeStatTeq NbeShiftLaws.
 
 (** * Shifts *)
 
@@ -32,6 +32,17 @@ Proof.
   intros G (l & R & D & H).
   destruct (teq_shift_lvl _ _ _ _ _ _ _ _ D G G sigma) as (R' & D' & T).
   exists l, R'; split; [exact D' | exact (T _ _ H)].
+Qed.
+
+(** Related evaluations shifted to a stage are related there, as the
+    evaluations at the shifted environments. *)
+Lemma cper_shift_eval X E D t E1 D1 t' E2 D2 s : cereg E -> cereg E1 -> cereg E2 ->
+  cper X E D (ceval t E1 D1) (ceval t' E2 D2) ->
+  cper X (cenv_shift s E) (dcomp s D) (ceval t (cenv_shift s E1) (dcomp s D1)) (ceval t' (cenv_shift s E2) (dcomp s D2)).
+Proof.
+  intros G G1 G2 P.
+  exact (cper_ext _ _ _ _ _ _ _ (cereg_shift s _ G) (comp_eq_shift_eval s t E1 D1 G1) (comp_eq_shift_eval s t' E2 D2 G2)
+    (creg_eval _ _ _ (cereg_shift s _ G1)) (creg_eval _ _ _ (cereg_shift s _ G2)) (cper_shift _ _ _ _ _ s G P)).
 Qed.
 
 (** * Reflection and gluing *)

@@ -27,7 +27,7 @@
 
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanContr.
-From Loquat.CartesianUniverses Require Import NbeSubst NbeCperStat NbeShiftLaws.
+From Loquat.CartesianUniverses Require Import NbeCperStat.
 
 (** [kreach E E' D E1 E1' D1]: the pair of environments [E1], [E1'] at
     [D1] is reached from [E], [E'] at [D] by renamings after later
@@ -100,8 +100,5 @@ Proof.
       (comp_eq_eval_kripke _ _ _ _ _ G1) (comp_eq_eval_kripke _ _ _ _ _ G1')
       (creg_eval _ _ _ (cereg_ren _ _ (cereg_shift _ _ G1))) (creg_eval _ _ _ GK) P).
   - destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
-    pose proof (cper_shift _ _ _ _ _ s G1 IH) as P.
-    exact (cper_ext _ _ _ _ _ _ _ (cereg_shift _ _ G1)
-      (comp_eq_shift_eval _ _ _ _ G1) (comp_eq_shift_eval _ _ _ _ G1')
-      (creg_eval _ _ _ (cereg_shift _ _ G1)) (creg_eval _ _ _ (cereg_shift _ _ G1')) P).
+    exact (cper_shift_eval _ _ _ _ _ _ _ _ _ s G1 G1 G1' IH).
 Qed.

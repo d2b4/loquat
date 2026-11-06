@@ -173,12 +173,8 @@ Proof.
     unfold tm_dshift.
     rewrite (cper_l_dsubst _ _ _ _ _ _ _ _ _ G1 G1 ltac:(apply creg_eval, G1') QS).
     rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' ltac:(apply creg_eval, G1) QS).
-    pose proof (cper_shift A rho _ _ _ sigma G Hb) as S.
-    refine (cper_move A _ _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) _ _ _
-      (creg_eval _ _ _ G1) (creg_eval _ _ _ G1') S).
-    + intros [| n]; [symmetry; apply dsubst_dcomp | reflexivity].
-    + apply comp_eq_shift_eval, G.
-    + apply comp_eq_shift_eval, G'.
+    refine (cper_eenv _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) _ (cper_shift_eval A _ _ _ _ _ _ _ _ sigma G G G' Hb)).
+    intros [| n]; [symmetry; apply dsubst_dcomp | reflexivity].
   - intros sigma2 z Hs; unfold D in Hs; rewrite InstanceLaws.sat_line_stage in Hs.
     assert (G2 : cereg (cenv_shift sigma2 (cenv_shift sigma rho))) by cregs.
     assert (G2' : cereg (cenv_shift sigma2 (cenv_shift sigma rho'))) by cregs.

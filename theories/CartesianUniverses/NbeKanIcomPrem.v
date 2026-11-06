@@ -24,7 +24,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlueUng.
-From Loquat.CartesianUniverses Require Import NbeSemDsubst NbeShiftLaws NbeCperStat Equivalences.
+From Loquat.CartesianUniverses Require Import NbeSemDsubst NbeCperStat Equivalences.
 Import ListNotations.
 
 (** * The premises of composition at every later stage *)
@@ -55,13 +55,8 @@ Proof.
       (GS _ _ G') (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (seq_later_cons _ _ _ _)
       (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) (seq_later_cons _ _ _ _) (HA (dcomp sigma s) x)). }
   split.
-  { pose proof (cper_shift _ _ _ _ _ s G Hb) as P.
-    apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G) (ceenv_refl _)
-      (seq_shift_cons _ _ _)) in P.
-    apply (cper_l_eq _ _ _ _ _ _ (cereg_shift _ _ G) (creg_eval _ _ _ (cereg_shift _ _ G))
-      (comp_eq_shift_eval _ _ _ _ G)) in P.
-    exact (cper_r_eq _ _ _ _ _ _ (cereg_shift _ _ G) (creg_eval _ _ _ (cereg_shift _ _ G'))
-      (comp_eq_shift_eval _ _ _ _ G') P). }
+  { exact (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G) (ceenv_refl _)
+      (seq_shift_cons _ _ _) (cper_shift_eval _ _ _ _ _ _ _ _ _ s G G G' Hb)). }
   split.
   { intros sigma x Hs; apply sat_later_iff in Hs; pose proof (Ht (dcomp sigma s) x Hs) as P.
     apply (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) (GS _ _ G)
