@@ -1,8 +1,7 @@
 (** A composition's premises in C4's gluing family at a later stage: [gcom_prem]
     (GluingKan.v) moves along a stage ([gcom_prem_later]), given the model's Kan
     predicate there, so that the Kan predicate of gluing at every later stage
-    relates a composition ([gcom_gl]), a coercion ([gcoe_gl]) and a filler
-    ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
+    relates a composition ([gcom_gl]) and a filler ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
     argument and family. The tie of a composition to its evaluation, as a
     predicate at the closure ([gkan_tie]), which gives a coercion's and a filler's
     ([gcoe_tie], [gfill_tie]). Parts (n4e4b) and (n4e4c1) of C4's Norm
@@ -105,15 +104,7 @@ Proof.
     (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G)) He).
 Qed.
 
-(** * The coercion and the filler at every stage *)
-
-Theorem gcoe_gl l A rho delta Delta A' r r' u U : cereg rho ->
-  (forall s, gkan l A (cenv_shift s rho) (dcomp s delta)) ->
-  (forall s, ckan_at l A A (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
-  gcom_prem l A rho delta Delta A' r r' cbot abort u abort U ->
-  gl l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
-    (coe A' (dsubst delta r) (dsubst delta r') u) (ceval (coe A r r' U) rho delta).
-Proof. exact (fun G K KM H => gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G K KM H). Qed.
+(** * The filler at every stage *)
 
 Theorem gfill_gl l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
@@ -192,13 +183,13 @@ Qed.
 
 (** * Examples *)
 
-(** A coercion along a line of booleans, at every stage. *)
-Example gcoe_gl_bool l rho delta Delta A' r r' u U : cereg rho ->
+(** A composition along a line of booleans, at every stage. *)
+Example gcom_gl_bool l rho delta Delta A' r r' a t b T B : cereg rho ->
   (forall s, ckan_at l TBool TBool (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
-  gcom_prem l TBool rho delta Delta A' r r' cbot abort u abort U ->
+  gcom_prem l TBool rho delta Delta A' r r' a t b T B ->
   gl l TBool rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
-    (coe A' (dsubst delta r) (dsubst delta r') u) (ceval (coe TBool r r' U) rho delta).
+    (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (com TBool r r' a T B) rho delta).
 Proof.
-  intros G; apply gcoe_gl; [exact G |].
+  intros G; apply gcom_gl; [exact G |].
   intros s; apply gkan_bool, cereg_shift, G.
 Qed.

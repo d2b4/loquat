@@ -1,12 +1,11 @@
 (** Coercion and filling in C4's gluing family: [gcom_prem] (GluingKan.v) at the
     empty tube of a coercion ([gcom_prem_coe]), and at the filler's line from
-    the composition's ([gcom_prem_fill]), so that the Kan predicate of gluing at
-    the line gives the coercion ([gcoe_at]), and at the filler's line the filler
-    ([gfill_at]). The cases of the predicate at Π and Σ read them. Part (n4e4a) of
-    C4's Norm (docs/plans/c4-norm.md).
+    the composition's ([gcom_prem_fill]), which the Kan predicate of gluing at the
+    line and at the filler's line read to give the coercion and the filler
+    (GluingKanStage.v). Part (n4e4a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtCoe.v and GluingComAtFill.v
-    (CartesianCircle), whose [glued_coe_at] and [glued_fill_at] these are, and
+    (CartesianCircle), whose [glued_coe_at] and [glued_fill_at] read these premises, and
     NbeKanFill.v's [fill_kan_prem] for the model's premises. Departure: the line of the
     filler is moved along the model ([gty_one_model], [gl_model]), since its
     closure's relation is read from no shape.
@@ -77,12 +76,6 @@ Proof.
   split; [reflexivity | split; [reflexivity | split; [reflexivity | split; [exact HT | split; [exact Pb | split]]]]];
     intros sigma; [intros x |]; intros F; exfalso; exact (Semantics.sat_cbot_any _ F).
 Qed.
-
-Theorem gcoe_at l A rho delta Delta A' r r' u U :
-  gkan l A rho delta -> gcom_prem l A rho delta Delta A' r r' cbot abort u abort U ->
-  gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
-    (coe A' (dsubst delta r) (dsubst delta r') u) (ceval (coe A r r' U) rho delta).
-Proof. intros K H; exact (K _ _ _ _ _ _ _ _ _ H). Qed.
 
 (** * The filler's line *)
 
@@ -202,23 +195,20 @@ Proof.
     exact (fill_tie _ _ _ dshift B _ E0 D0 GE (comp_eq_shift_eval _ _ _ _ G) G0).
 Qed.
 
-(** The filler of a composition, at the filler's line, from the Kan predicates there. *)
-Theorem gfill_at : gkan l A0 E0 D0 -> ckan_at l A0 A0 E0 E0 D0 ->
-  gl_one l A0 E0 (dscons (dvar 0) D0) (dshift_ctx Delta) A'
-    (fill A' (dsubst delta r) (csubst delta a) t b) (ceval (fill A r a T B) E0 D0).
-Proof.
-  intros K KM; pose proof (K _ _ _ _ _ _ _ _ _ (gcom_prem_fill KM)) as Hg.
-  rewrite fill_dims, fill_cof in Hg; cbn [dsubst dup dscons] in Hg.
-  rewrite ty_dsubst1_fill in Hg; exact Hg.
-Qed.
-
 End Fill.
 
 (** * Examples *)
 
-(** The coercion along a line of booleans. *)
-Example gcoe_at_bool l rho delta Delta A' r r' u U : cereg rho ->
-  gcom_prem l TBool rho delta Delta A' r r' cbot abort u abort U ->
-  gl_one l TBool rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
-    (coe A' (dsubst delta r) (dsubst delta r') u) (ceval (coe TBool r r' U) rho delta).
-Proof. intros G; exact (gcoe_at _ _ _ _ _ _ _ _ _ _ (gkan_bool _ _ _ G)). Qed.
+(** A coercion's premises along a line of booleans. *)
+Example gcom_prem_coe_bool l rho delta Delta A' r r' u U :
+  (forall sigma x, gty_one l TBool (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
+  (forall sigma x, cteq l TBool (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+     TBool (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) ->
+  wf_ty [] (dshift_ctx Delta) A' -> has_ty [] Delta u (ty_dsubst1 (dsubst delta r) A') ->
+  gl l TBool rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
+  gtie Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
+  cper TBool rho (dscons (dsubst delta r) delta) (ceval U rho delta) (ceval U rho delta) ->
+  ckan_at l TBool TBool rho rho delta ->
+  gcom_prem l TBool rho delta Delta A' r r' cbot abort u abort U.
+Proof. exact (gcom_prem_coe l TBool rho delta Delta A' r r' u U). Qed.

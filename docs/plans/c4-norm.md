@@ -40,7 +40,7 @@ fragment, which has no Kan composition and no Glue types.
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
       - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`, reading `GluingKanSigmaFst.v`. Split,
         each part may split further:
-        - (n4e4d2) the second components: the filler of the first by `gfill_at` and `gfill_tie`,
+        - (n4e4d2) the second components: the filler of the first by `gfill_gl` and `gfill_tie`,
           and the premises of the composition in the family at it, by `gl_snd`, whose line
           is `gfam` at the filler and whose model is `NbeKanSigma.v`'s `sigma_line_snd`,
           `sigma_base_snd`, `sigma_tube_snd` and `sigma_adj_snd`;

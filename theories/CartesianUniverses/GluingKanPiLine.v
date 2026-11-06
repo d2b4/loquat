@@ -1,7 +1,7 @@
 (** A Π line in C4's gluing family: the parts of its generic instance
     ([gpi_line_parts]), glued at every point of the line under every renaming, and
     for an argument glued at the line's target, the premises of its coercion
-    ([pl_coe_prem]), the coercion ([pl_coe_gl], [pl_coe_tie]) and its filler at the
+    ([pl_coe_prem]), the coercion's tie ([pl_coe_tie]) and its filler at the
     generic point ([pl_fill_gl], [pl_fill_tie]). The filler at each point is in
     GluingKanPiPoint.v. Part (n4e4c1) of C4's Norm (docs/plans/c4-norm.md).
 
@@ -172,8 +172,7 @@ Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
 (** The Kan predicates of the domain and of the filler's line. *)
-Hypotheses (GA : forall s, gkan l AS (cenv_shift s Ee) (dcomp s D0))
-  (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
+Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
   (TA : gkan_tie AS Ee D0)
   (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
   (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0)))
@@ -212,13 +211,6 @@ Proof.
   - apply dcomp_seq; [apply seq_refl |].
     intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
     rewrite dsubst_id; reflexivity.
-Qed.
-
-Theorem pl_coe_gl : gl l AS Ee (dscons (dsubst delta r) D0) Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
-  (coe (ty_ren xi L1) y (dsubst delta r) b0) (ceval (coe AS r' r (var 0)) Ee D0).
-Proof.
-  pose proof (gcoe_gl _ _ _ _ _ _ _ _ _ _ pl_Ge GA KAs (pl_coe_prem pl_KA)) as Hg.
-  rewrite !pl_dim in Hg; exact Hg.
 Qed.
 
 Theorem pl_coe_tie : gtie Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
