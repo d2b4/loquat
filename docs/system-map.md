@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's `gsem_W_glue` (`CartesianUniverses/GluingGlueForm.v`) and `gsem_T_glue`
+  (`GluingGlueRules.v`) build one clause off the cofibration by the same lines:
+  the base's stages by `gty_stage`, the parts by `gglue_at_parts`, and `glu_glue`
+  at the total relations of `gglue_on_ty` and `gglue_on_equiv`; `gsem_T_unglue`
+  repeats the first two. Fixing it gains one statement of a Glue type's clause at
+  a glued substitution, for the rule of a code of a Glue type in (n4d8) and for
+  composition in (n4e). Builds on it: those three proofs. Fix, one batch: state
+  the clause and the parts as a lemma of `GluingGlueAt.v`, and read it in the three.
+- C4's `genv_later sigma (fun n => n) _ _ _ _ _ _ _ Hg (ren_ok_id _)
+  (wf_ctx_dsubst sigma _ HD)`, a glued substitution at a later stage with no
+  renaming, is written out at four sites: twice in
+  `CartesianUniverses/GluingSemantic.v`, and in `GluingPathParts.v` and
+  `GluingGlueAt.v`. Fixing it gains one lemma, for the rules of (n4d7) and (n4d8)
+  and for (n4e) and (n4f), which stand at later stages too. Builds on it: those
+  four sites. Fix, one batch: add the lemma beside `genv_later`, and read it at
+  the four sites.

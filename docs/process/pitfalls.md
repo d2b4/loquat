@@ -167,7 +167,7 @@ also goes into its standards.
 ## C1c's evaluation model
 
 - `apply`/`rle` at `vshift τ v σ`: that is `v (dcomp σ τ)`, so an eliminator at `σ` reads its scrutinee at `dcomp dvar σ`, and `vshift σ v` reads at the identity stage as `v (dcomp dvar σ)`. They agree only pointwise (`dsubst_id`), and with no functional extensionality a reading at one is not one at the other. Compare by `rrel_req` on a regular computation; take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move context and term with `dctx_ext` and `tm_dsubst_ext`. (2026-10-31)
-- `Stability.entails_cshift_bot` goes from `phi` to its shift; the converse is `entails_unshift`. (2026-10-22)
+- `Stability.entails_cshift_bot` goes from `phi` to its shift, not back: the converse is `entails_unshift`. (2026-10-22)
 
 ## C2's completeness model and open computability
 
@@ -194,6 +194,7 @@ also goes into its standards.
 - `cper_csim` rewrites from the right of `csim`, `cper_csim_r` from the left: a term read past `cs1envp`'s four entries is on the left of `csim_eval`, so a C3 `cper_r_sim` may become either. (2026-11-05)
 - A `gl` at `TEl t` does not pass to the code's decoding at its own level: a code read at a later stage decodes to another type, related only by a derivation of the completeness model, whose level may be higher. `gl_el` returns a level, so `greif` takes `gl` at any level, and a case lifts its parts to the maximum with `glu_cumu` and `gl_cumu`. 2026-11-05.
 - `exact (proj1 (teq_sim_lvl ...) true ...)` with `cclo_sim_dsubst_r`: "has type cclo_sim (ty_dsubst ?zeta ...) ... while it is expected to have type dclo true ...". `dclo true X .. A ..` is `cclo_sim X .. A ..`, the new closure first; to move from `ty_dsubst zeta A` at `delta` to `A` at `dcomp delta zeta`, pass `false`. A relation moves from `csim c d` by `cper_csim_r`, and to it by `cper_l_sim` (2026-11-05).
+- `exact` of a rule at `unglue`: "cannot unify ... cunglue a rho delta ... and ceval (unglue a f g) rho delta". The evaluation is one fuel behind the computation the model names, so they agree only up to `ccof`: move along `ccof_eval_unglue` with `cper_l_ccof` or `cper_r_ccof` and `gl_model`. (2026-11-06)
 
 ### Restating C3 in C4
 
@@ -202,11 +203,6 @@ also goes into its standards.
 - C3's `csub_per_shift` is not in C4: `csem_shift` also asks the context valid and the hypotheses satisfied, which `proj1 (proj1 H)` reads off any `csem_tm_eq` premise; `com_tube_rel` and `com_adj_rel` take the context's validity. C4's `csub_per_kripke` asks `csctx` at the later stage, so a call at `dcomp dvar ...` needs `csctx_seq` with `dcomp_id_l`. (2026-11-05)
 - C4's `cper_path_line` gives a path's lines only at later stages; `cper_path_at` gives them at the stage itself. (2026-11-01)
 - C3's terms pass between `cper TS1 _ dvar` and `cper TS1 _ (dscons _ dvar)` by conversion, since its relation at the circle ignores its stage; C4's goes through `cper_s1_iff` both ways. (2026-11-05)
-- `exact` of a rule at `unglue`: "cannot unify ... cunglue a rho delta ... and
-  ceval (unglue a f g) rho delta". The evaluation is one fuel behind the
-  computation the model names, so they agree only up to `ccof`: move along
-  `ccof_eval_unglue` with `cper_l_ccof` or `cper_r_ccof` and `gl_model`
-  (2026-11-06).
 
 ## C3's completeness model at the circle
 
