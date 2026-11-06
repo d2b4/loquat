@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `GluingKanPiLine.v`'s `pl_coe_gl` has no reader, since `gkan_pi` reads a coercion's tie and its
+  relation in the model, not its gluing; its section's hypothesis `GA` serves only it, and
+  `GluingKanStage.v`'s `gcoe_gl` then has only its example. `GluingKanFill.v`'s `gcoe_at` has only
+  its example, and `gfill_at` no reader, `gfill_gl` being the form Π and Σ lines read. Fixing it
+  gains a hypothesis less at each use of the section and no case proving what nothing asks. Builds
+  on it: nothing but those examples; (n4e4d2) reads `gfill_gl` and `gfill_tie`. Fix, one batch:
+  delete the five, `GA` with them, and restate each example at `gcom_gl` or `gfill_gl`; grep (n4e4e)
+  and (n4e5)'s C3 sources first, and keep any that one reads, saying so here.
+- `GluingKanSigmaFst.v` exports `GluingKanPiLine.v` for `pl_env` and `pl_seq` alone, which say
+  nothing of Π: they relate the generic instance's closure and stage at a later stage to the
+  context's. So a Σ line's files load the modules of a Π line's coercion. Fixing it gains Σ and path
+  lines a lighter load and the two laws a name for what they say. Builds on it:
+  `GluingKanPiLine.v`, `GluingKanPiPoint.v` and `GluingKanSigmaFst.v`, and (n4e4d2) and (n4e4e), not
+  yet written. Fix, one batch: move both to `GluingKanAt.v`, unchanged but for a name that drops
+  `pl_`, and have `GluingKanSigmaFst.v` export `GluingKanAt.v` in place of `GluingKanPiLine.v`, with
+  whatever import of its own that then needs.
