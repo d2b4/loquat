@@ -6,14 +6,15 @@
     NbePerIrrel.v ([teq_irrel]), for the family's own clauses.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPairExt, CartesianUniverses.NbeCtx,
+    Dependencies: CartesianUniverses.GluingAgreeGlue,
+    CartesianUniverses.GluingPairExt, CartesianUniverses.NbeCtx,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export GluingPairExt.
+From Loquat.CartesianUniverses Require Export GluingAgreeGlue GluingPairExt.
 From Loquat.CartesianUniverses Require Import NbeCtx.
 Import ListNotations.
 
@@ -52,10 +53,8 @@ Section Family.
         exact (proj1 (IHA _ _ (Gs dvar)) _ _ _ _ _ (creg_eval _ _ _ Gr) (comp_eq_sym _ _ (Ev t)) H). }
       assert (Mv : forall Gamma T1 t0 t1, gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 <->
         gpath_parts a0 a1 rho' delta' PA' EA' Gamma T1 t0 t1).
-      { intros Gamma T1 t0 t1; split; apply gpath_parts_move;
-          first [ intros s r; exact (proj1 (SA s r))
-                | intros s r; exact (gty_same_sym _ _ (proj1 (SA s r)))
-                | apply S0 | apply S1 ]. }
+      { intros Gamma T1 t0 t1; apply gpath_parts_agree;
+          first [ intros s r; exact (proj1 (SA s r)) | intros G1 T w; split; [apply S0 | apply S1] ]. }
       split.
       + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; split;
           intros (Ht & T1 & t0 & t1 & E1 & Hp); (split; [apply (tyof_iff _ _ _ _ _ _ _ Er Ed); exact Ht |]);
@@ -104,32 +103,29 @@ Section Family.
       assert (Ev : forall s, comp_eq (ceval f (cenv_shift s rho) (dcomp s delta))
                                      (ceval f (cenv_shift s rho') (dcomp s delta')))
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
-      assert (Mv1 : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+      assert (Mv : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' <->
         gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ _ (fun s => proj1 (SB s)) ST).
-        intros s Hs Gamma1 T1 w H; apply (SF s Hs).
-        exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H). }
-      assert (Mv2 : forall Gamma a' T' f' B', gglue_parts a f rho' delta' PB' PT' EF' Gamma a' T' f' B' ->
-        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ (fun s => gty_same_sym _ _ (proj1 (SB s)))).
-        - intros s Hs; rewrite <- Gu in Hs; exact (gty_same_sym _ _ (ST s Hs)).
-        - intros s Hs Gamma1 T1 w H; rewrite <- Gu in Hs; apply (SF s Hs) in H.
+      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun s => proj1 (SB s)) ST _ _ _ _ _ _).
+        intros s Hs Gamma1 T1 w; split; intros H.
+        - apply (SF s Hs).
+          exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H).
+        - apply (SF s Hs) in H.
           exact (proj1 (IHF s Hs (Gs s)) _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
       split.
       + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma X; split;
           intros (Ht & a' & T' & f' & B' & E1 & Hp); (split; [apply (tyof_iff _ _ _ _ _ _ _ Er Ed); exact Ht |]);
-          exists a', T', f', B'; split; first [exact E1 | apply Mv1; exact Hp | apply Mv2; exact Hp].
+          exists a', T', f', B'; split; first [exact E1 | apply Mv; exact Hp].
       + assert (Eu : forall c, comp_eq (cunglue a rho delta (ceval f rho delta) c)
                                        (cunglue a rho' delta' (ceval f rho' delta') c))
           by (intros c; exact (comp_eq_unglue _ _ _ _ _ _ _ _ _ Ed (comp_eq_eval _ _ _ _ _ Er Ed) (comp_eq_refl _))).
         refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma X u c; split;
           intros (Hb & a' & T' & f' & B' & E1 & Hp & H).
         * split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb) |].
-          exists a', T', f', B'; split; [exact E1 | split; [apply Mv1; exact Hp |]].
+          exists a', T', f', B'; split; [exact E1 | split; [apply Mv; exact Hp |]].
           apply (proj2 (SB dvar)); refine (proj1 (IHB dvar (Gs dvar)) _ _ _ _ _ _ (Eu c) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr') (proj1 Hb)).
         * split; [exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb) |].
-          exists a', T', f', B'; split; [exact E1 | split; [apply Mv2; exact Hp |]].
+          exists a', T', f', B'; split; [exact E1 | split; [apply Mv; exact Hp |]].
           apply (proj2 (SB dvar)) in H; refine (proj1 (IHB dvar (Gs dvar)) _ _ _ _ _ _ (comp_eq_sym _ _ (Eu c)) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) (proj1 Hb)).
   Qed.

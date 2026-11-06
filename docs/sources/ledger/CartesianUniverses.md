@@ -366,7 +366,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, its clause by computations after the model's `s1per` in place of fuel by fuel |
 | `CartesianUniverses/Gluing.v` | written | McTT `glu_univ_elem_core` at `2643df3` for carrying the relations as indices of an inductive family, C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, which neither is |
 | `CartesianUniverses/GluingClauses.v` | written | C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, as `Gluing.v` |
-| `CartesianUniverses/GluingMove.v` | written | new here: the clauses of the family between closures at equal environments and stages |
+| `CartesianUniverses/GluingMove.v` | written | new here: the type's reading, base and universe clauses and arguments at parts, between closures at equal environments and stages |
 | `CartesianUniverses/GluingInversion.v` | written | new here: inversion of the family's derivations |
 | `CartesianUniverses/GluingExt.v` | written | C4's `NbePerExt.v` and `NbePerIrrel.v` for the laws of the family, proved together; McTT `glu_univ_elem_per_univ_typ_iff` at `2643df3` for related closures having the same relations |
 | `CartesianUniverses/GluingPairExt.v` | written | C4's `NbePerExt.v` and `NbePerIrrel.v`: the family's laws at Π and Σ closures; McTT `glu_univ_elem_per_univ_typ_iff` at `2643df3` for related closures having the same relations |
@@ -380,7 +380,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTeq.v` | written | McTT `glu_univ_elem_core` at `2643df3` for the family's form: a derivation of the family from one of the completeness model |
 | `CartesianUniverses/GluingS1Per.v` | written | C4's `NbePerS1.v` for the induction on `s1per`: the circle's clause of `GluingS1.v` holds along the model's relation at the circle |
 | `CartesianUniverses/GluingAgree.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `gagree`, related closures' types, and readings of related computations |
-| `CartesianUniverses/GluingAgreePair.v` | written | new here: the agreement at the clauses of Π and Σ types |
+| `CartesianUniverses/GluingAgreePair.v` | written | new here: the agreement at the clauses of Π and Σ types, and its instances at equal environments and stages |
 | `CartesianUniverses/GluingAgreeGlue.v` | written | new here: the agreement at the clauses of path and Glue types |
 | `CartesianUniverses/GluingAgreeParts.v` | written | new here: the universe's clause, relations at moved closures, a Π or Σ type's parts |
 | `CartesianUniverses/GluingAgreeFamily.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `glu_agree`, by induction on the model's derivation and on the level |

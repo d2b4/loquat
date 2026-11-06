@@ -1,6 +1,7 @@
 (** The agreement of C4's gluing family (GluingAgree.v) at the clauses of Π
-    and Σ types, from the agreement at their parts. Part (n4c3) of C4's
-    Norm (docs/plans/c4-norm.md).
+    and Σ types, from the agreement at their parts, and its instance at
+    pointwise equal environments and equal stages, which the laws
+    (GluingExt.v) read. Part (n4c3) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, for the clauses of GluingClauses.v.
 
@@ -36,13 +37,12 @@ Section Pairs.
   Variables (A A' : ty) (rho rho' : cenv) (delta delta' : stage)
     (PA PA' : (nat -> nat) -> stage -> gtype) (EA EA' : (nat -> nat) -> stage -> gterm)
     (PB PB' : (nat -> nat) -> stage -> comp -> gtype) (EB EB' : (nat -> nat) -> stage -> comp -> gterm)
-    (RA : (nat -> nat) -> stage -> crel) (RB : (nat -> nat) -> stage -> comp -> comp -> crel).
+    (RA : (nat -> nat) -> stage -> crel).
   Hypothesis Gr : cereg rho.
   Hypothesis CL : forall xi s x, RA xi s x x <-> cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x.
   Hypothesis CR : forall xi s x, RA xi s x x <-> cper A' (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x.
   Hypothesis SA : forall xi s, gagree (RA xi s) (PA xi s) (EA xi s) (PA' xi s) (EA' xi s).
-  Hypothesis SB : forall xi s a a', RA xi s a a' ->
-    gagree (RB xi s a a') (PB xi s a) (EB xi s a) (PB' xi s a') (EB' xi s a').
+  Hypothesis SB : forall xi s x, RA xi s x x -> gty_same (PB xi s x) (PB' xi s x).
 
   Lemma gout_agree xi sigma Delta T b x : RA xi sigma x x ->
     (gout EA xi sigma Delta T b x <-> gout EA' xi sigma Delta T b x).
@@ -61,11 +61,11 @@ Section Pairs.
     split; intros H sigma xi Delta Hxi HD; destruct (H sigma xi Delta Hxi HD) as [H1 H2]; split.
     - exact (proj1 (proj1 (SA _ _) _ _) H1).
     - intros b x Hx Hb; assert (Rx : RA xi sigma x x) by (apply CR, Hx).
-      exact (proj1 (proj1 (SB _ _ _ _ Rx) _ _)
+      exact (proj1 (SB _ _ _ Rx _ _)
                (H2 b x (proj1 (CL _ _ _) Rx) (proj2 (gout_agree _ _ _ _ _ _ Rx) Hb))).
     - exact (proj2 (proj1 (SA _ _) _ _) H1).
     - intros b x Hx Hb; assert (Rx : RA xi sigma x x) by (apply CL, Hx).
-      exact (proj2 (proj1 (SB _ _ _ _ Rx) _ _)
+      exact (proj2 (SB _ _ _ Rx _ _)
                (H2 b x (proj1 (CR _ _ _) Rx) (proj1 (gout_agree _ _ _ _ _ _ Rx) Hb))).
   Qed.
 
@@ -104,21 +104,97 @@ Section Pairs.
     (forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi (cfst c)) (cren xi (cfst c))) ->
     (forall xi, cper A' (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') (cren xi (cfst c')) (cren xi (cfst c'))) ->
     RA (fun n => n) dvar (cfst c) (cfst c') ->
-    RB (fun n => n) dvar (cfst c) (cfst c') (csnd c) (csnd c') ->
+    (forall Delta X t, EB (fun n => n) dvar (cfst c) Delta X t (csnd c) <->
+       EB' (fun n => n) dvar (cfst c') Delta X t (csnd c')) ->
     gsigma_tm A B rho delta PA EA PB EB Gamma T u c <-> gsigma_tm A' B' rho' delta' PA' EA' PB' EB' Gamma T u c'.
   Proof.
-    intros St Rc Rc' Gl Gl' Rf Rs; pose proof (proj2 (SB _ _ _ _ Rf)) as Sn; pose proof (proj2 (SA (fun n => n) dvar)) as Sf.
+    intros St Rc Rc' Gl Gl' Rf Sn; pose proof (proj2 (SA (fun n => n) dvar)) as Sf.
     split; intros (Hb0 & T1 & T2 & E1 & Hf & _ & H1 & H2).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ St Rc' Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj1 (gfam_agree _ _ _) Hf) | split; [exact Gl' | split]]].
       + exact (proj1 (Sf _ _ _ _ _ Rf) H1).
-      + exact (proj1 (Sn _ _ _ _ _ Rs) H2).
+      + exact (proj1 (Sn _ _ _) H2).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ St) Rc Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj2 (gfam_agree _ _ _) Hf) | split; [exact Gl | split]]].
       + exact (proj2 (Sf _ _ _ _ _ Rf) H1).
-      + exact (proj2 (Sn _ _ _ _ _ Rs) H2).
+      + exact (proj2 (Sn _ _ _) H2).
   Qed.
 End Pairs.
+
+(** * Moves
+
+    A closure's clauses along pointwise equal environments and equal
+    stages: the agreement at the relation of a computation to itself. *)
+
+Section Moves.
+  Variables (A : ty) (rho rho' : cenv) (delta delta' : stage)
+    (PA PA' : (nat -> nat) -> stage -> gtype) (EA EA' : (nat -> nat) -> stage -> gterm)
+    (PB PB' : (nat -> nat) -> stage -> comp -> gtype).
+  Hypothesis Gr : cereg rho.
+  Hypothesis Gr' : cereg rho'.
+  Hypothesis Er : ceenv rho rho'.
+  Hypothesis Ed : seq delta delta'.
+  Hypothesis SA : forall xi s, gty_same (PA xi s) (PA' xi s).
+  Hypothesis SE : forall xi s, gtm_same (EA xi s) (EA' xi s).
+  Hypothesis SP : forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+    gty_same (PB xi s x) (PB' xi s x).
+
+  Let RA xi s : crel := fun x y => x = y /\ cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x.
+
+  Let CL xi s x : RA xi s x x <-> cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x.
+  Proof. split; [intros [_ H]; exact H | intros H; exact (conj eq_refl H)]. Qed.
+
+  Let CR xi s x : RA xi s x x <-> cper A (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x.
+  Proof.
+    split; [intros [_ H]; exact (cper_part _ _ _ _ Gr Gr' Er Ed _ _ _ _ H) |].
+    intros H; exact (conj eq_refl (cper_part _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ H)).
+  Qed.
+
+  Let SR xi s : gagree (RA xi s) (PA xi s) (EA xi s) (PA' xi s) (EA' xi s).
+  Proof. split; [apply SA | intros Gamma T u c c' [<- _]; apply SE]. Qed.
+
+  Let SQ xi s x (H : RA xi s x x) : gty_same (PB xi s x) (PB' xi s x) := SP xi s x (proj2 H).
+
+  Lemma gpair_move K C Gamma T :
+    gpair_ty K A rho delta PA EA PB C Gamma T <-> gpair_ty K A rho' delta' PA' EA' PB' C Gamma T.
+  Proof.
+    exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ _ _ _
+             (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed) _ _).
+  Qed.
+
+  Lemma gpi_move B EB EB' Gamma T u c :
+    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
+       gtm_same (EB xi dvar x) (EB' xi dvar x)) ->
+    gpi_tm A B rho delta PA EA PB EB Gamma T u c <-> gpi_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c.
+  Proof.
+    intros SF.
+    enough (I : creg c -> (gpi_tm A B rho delta PA EA PB EB Gamma T u c <-> gpi_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c))
+      by (split; intros H; [exact (proj1 (I (proj1 (proj1 H))) H) | exact (proj2 (I (proj1 (proj1 H))) H)]).
+    intros Rc; refine (gpi_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ _ _ _ _ _ _ _
+                         (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed) Rc Rc _).
+    intros xi x [_ Hx] Delta X t; apply SF, Hx.
+  Qed.
+
+  Lemma gsigma_move B EB EB' Gamma T u c :
+    (forall xi x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
+       gtm_same (EB xi dvar x) (EB' xi dvar x)) ->
+    gsigma_tm A B rho delta PA EA PB EB Gamma T u c <-> gsigma_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c.
+  Proof.
+    intros SF.
+    enough (I : creg c ->
+      (forall xi, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi (cfst c)) (cren xi (cfst c))) ->
+      (gsigma_tm A B rho delta PA EA PB EB Gamma T u c <-> gsigma_tm A B rho' delta' PA' EA' PB' EB' Gamma T u c)).
+    { split; intros H; pose proof H as (Hb0 & _ & _ & _ & _ & Hx & _).
+      - exact (proj1 (I (proj1 Hb0) Hx) H).
+      - exact (proj2 (I (proj1 Hb0) (fun xi => proj2 (proj2 (CR _ _ _) (Hx xi)))) H). }
+    intros Rc Gl.
+    assert (Hx0 := gsigma_guard _ _ _ _ Gr Rc Gl).
+    refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SR SQ _ _ _ _ _ _ _
+              (fun _ _ => tyof_iff _ _ _ _ _ _ _ Er Ed) Rc Rc Gl _ (conj eq_refl Hx0) _).
+    - intros xi; exact (proj1 (CR _ _ _) (conj eq_refl (Gl xi))).
+    - intros Delta X t; apply SF, Hx0.
+  Qed.
+End Moves.
 
 (** * Examples *)
 

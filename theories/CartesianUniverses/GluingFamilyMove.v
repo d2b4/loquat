@@ -1,7 +1,7 @@
 (** C4's gluing family (Gluing.v) moves along pointwise equal
     environments and equal stages, keeping its relations: by induction on
-    a derivation, with the clauses of GluingMove.v and the laws of
-    GluingExt.v. Part (n4b) of C4's Norm (docs/plans/c4-norm.md).
+    a derivation, with the agreement at its clauses (GluingAgreePair.v,
+    GluingAgreeGlue.v) and the laws of GluingExt.v. Part (n4b) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbePerExt.v, for the family's
     clauses.
@@ -68,11 +68,7 @@ Section Family.
       assert (R2 := fun xi s => gtm_same_refl (EA xi s));
       assert (R3 := fun xi s (x : comp) (_ : cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x) =>
                       gty_same_refl (PB xi s x));
-      assert (R3' := fun xi s (x : comp) (_ : cper A (cenv_ren xi (cenv_shift s rho')) (dcomp s delta') x x) =>
-                      gty_same_refl (PB xi s x));
       assert (R4 := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x) =>
-                      gtm_same_refl (EB xi dvar x));
-      assert (R4' := fun xi (x : comp) (_ : cper A (cenv_ren xi (cenv_shift dvar rho')) (dcomp dvar delta') x x) =>
                       gtm_same_refl (EB xi dvar x)).
     - apply glu_univ; [exact Hj | |].
       + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma T; apply tyof_iff; assumption.
@@ -80,29 +76,26 @@ Section Family.
           [exact (guniv_move _ _ _ _ Er Ed _ _ _ _ _ _) |
            exact (guniv_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _)].
     - refine (glu_pi _ _ _ _ _ _ PA EA PB EB _ _ FA FB _ _).
-      + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma T; split.
-        * exact (gpair_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3).
-        * exact (gpair_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3').
-      + refine (gtm_same_by _ _ _ _ HE (gtm_same_refl _) _); intros Gamma T u c; split.
-        * exact (gpi_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3 R4).
-        * exact (gpi_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3' R4').
+      + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma T.
+        exact (gpair_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed R1 R2 R3 _ _ _ _).
+      + refine (gtm_same_by _ _ _ _ HE (gtm_same_refl _) _); intros Gamma T u c.
+        exact (gpi_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed R1 R2 R3 _ _ _ _ _ _ _ R4).
     - refine (glu_sigma _ _ _ _ _ _ PA EA PB EB _ _ FA FB _ _).
-      + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma T; split.
-        * exact (gpair_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3).
-        * exact (gpair_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3').
-      + refine (gtm_same_by _ _ _ _ HE (gtm_same_refl _) _); intros Gamma T u c; split.
-        * exact (gsigma_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3 R4).
-        * exact (gsigma_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ _ R1 R2 R3' R4').
+      + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma T.
+        exact (gpair_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed R1 R2 R3 _ _ _ _).
+      + refine (gtm_same_by _ _ _ _ HE (gtm_same_refl _) _); intros Gamma T u c.
+        exact (gsigma_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed R1 R2 R3 _ _ _ _ _ _ _ R4).
     - assert (Gs := fun s => cereg_shift s _ Gr).
       assert (Lw := fun s r => proj1 (glu_laws l G Gext _ _ _ _ _ (HA s r) (Gs s))).
       assert (Ev : forall t, comp_eq (ceval t rho delta) (ceval t rho' delta'))
         by (intros t; exact (comp_eq_eval _ _ _ _ _ Er Ed)).
       assert (Mv : forall Gamma T1 t0 t1, gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 <->
         gpath_parts a0 a1 rho' delta' PA EA Gamma T1 t0 t1).
-      { intros Gamma T1 t0 t1; split; apply gpath_parts_move;
+      { intros Gamma T1 t0 t1; apply gpath_parts_agree;
           first [ intros s r; exact (gty_same_refl _)
-                | intros G1 T w H; exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr') (Ev _) H)
-                | intros G1 T w H; exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr) (comp_eq_sym _ _ (Ev _)) H) ]. }
+                | intros G1 T w; split; intros H;
+                    [ exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr') (Ev _) H)
+                    | exact (Lw _ _ _ _ _ _ _ (creg_eval _ _ _ Gr) (comp_eq_sym _ _ (Ev _)) H) ] ]. }
       refine (glu_path _ _ _ _ _ _ _ PA EA _ _ _ _ _).
       + intros s r; exact (IHA s r (Gs s) _ _ (cereg_shift _ _ Gr') (ceenv_shift _ _ _ Er)
           (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Ed))).
@@ -125,17 +118,13 @@ Section Family.
         by (intros s; exact (comp_eq_eval _ _ _ _ _ (Sv s) (Sd s))).
       assert (Lf := fun s Hs => proj1 (glu_laws l G Gext _ _ _ _ _ (HF s Hs) (Gs s))).
       assert (LB := proj1 (glu_laws l G Gext _ _ _ _ _ (HB dvar) (Gs dvar))).
-      assert (Mv1 : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' ->
+      assert (Mv : forall Gamma a' T' f' B', gglue_parts a f rho delta PB PT EF Gamma a' T' f' B' <->
         gglue_parts a f rho' delta' PB PT EF Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ Ed _ _ _ _ _ _ _ _ _ _ _ _ _ (fun _ => gty_same_refl _)).
-        - intros s _; apply gty_same_refl.
-        - intros s Hs G1 T1 w H; exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H). }
-      assert (Mv2 : forall Gamma a' T' f' B', gglue_parts a f rho' delta' PB PT EF Gamma a' T' f' B' ->
-        gglue_parts a f rho delta PB PT EF Gamma a' T' f' B').
-      { intros Gamma a' T' f' B'; apply (gglue_parts_move _ _ _ _ (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ (fun _ => gty_same_refl _)).
-        - intros s _; apply gty_same_refl.
-        - intros s Hs G1 T1 w H; rewrite <- Gu in Hs.
-          exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
+      { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun _ => gty_same_refl _)
+          (fun _ _ => gty_same_refl _) _ _ _ _ _ _).
+        intros s Hs G1 T1 w; split; intros H.
+        - exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs' s)) (Ev s) H).
+        - exact (Lf s Hs _ _ _ _ _ (creg_eval _ _ _ (Gs s)) (comp_eq_sym _ _ (Ev s)) H). }
       assert (Eu : forall c, comp_eq (cunglue a rho delta (ceval f rho delta) c)
                                      (cunglue a rho' delta' (ceval f rho' delta') c))
         by (intros c; exact (comp_eq_unglue _ _ _ _ _ _ _ _ _ Ed (comp_eq_eval _ _ _ _ _ Er Ed) (comp_eq_refl _))).
@@ -146,15 +135,15 @@ Section Family.
       + intros s Hs; rewrite <- Gu in Hs; exact (IHF s Hs (Gs s) _ _ (Gs' s) (Sv s) (Sd s)).
       + refine (gty_same_by _ _ _ _ HP (gty_same_refl _) _); intros Gamma X; split;
           intros (Ht & a' & T' & f' & B' & E1 & Hp); (split; [apply (tyof_iff _ _ _ _ _ _ _ Er Ed); exact Ht |]);
-          exists a', T', f', B'; split; first [exact E1 | apply Mv1; exact Hp | apply Mv2; exact Hp].
+          exists a', T', f', B'; split; first [exact E1 | apply Mv; exact Hp].
       + refine (gtm_same_by _ _ _ _ HE (gtm_same_refl _) _); intros Gamma X u c; split;
           intros (Hb & a' & T' & f' & B' & E1 & Hp & H).
         * split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb) |].
-          exists a', T', f', B'; split; [exact E1 | split; [apply Mv1; exact Hp |]].
+          exists a', T', f', B'; split; [exact E1 | split; [apply Mv; exact Hp |]].
           refine (LB _ _ _ _ _ _ (Eu c) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr') (proj1 Hb)).
         * split; [exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb) |].
-          exists a', T', f', B'; split; [exact E1 | split; [apply Mv2; exact Hp |]].
+          exists a', T', f', B'; split; [exact E1 | split; [apply Mv; exact Hp |]].
           refine (LB _ _ _ _ _ _ (comp_eq_sym _ _ (Eu c)) H).
           exact (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) (proj1 Hb)).
     - apply glu_glue_on; [rewrite <- (csubst_ext _ _ a Ed); exact Hon | exact (IHT Gr _ _ Gr' Er Ed)].

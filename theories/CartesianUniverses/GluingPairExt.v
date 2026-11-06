@@ -9,11 +9,11 @@
     the same relations.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingMove, CartesianUniverses.NbeSubstWk.
+    Dependencies: CartesianUniverses.GluingAgreePair, CartesianUniverses.NbeSubstWk.
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require Export GluingMove.
+From Loquat.CartesianUniverses Require Export GluingAgreePair.
 From Loquat.CartesianUniverses Require Import NbeSubstWk.
 
 Section Family.
@@ -86,23 +86,14 @@ Section Family.
       destruct (glu_pi_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
       destruct (gpair_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s R => proj2 (IHA xi s R))
         (fun xi s x Hx R => proj2 (IHB xi s x Hx R)) HA' HB') as [SA SB].
-      assert (Bk := fun A xi s x => cper_part _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi s x).
       split.
-      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; split.
-        * exact (gpair_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ (fun xi s => proj1 (SA xi s))
-                   (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H))).
-        * exact (gpair_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _
-                   (fun xi s => gty_same_sym _ _ (proj1 (SA xi s)))
-                   (fun xi s => gtm_same_sym _ _ (proj2 (SA xi s)))
-                   (fun xi s x H => gty_same_sym _ _ (proj1 (SB xi s x (Bk _ _ _ _ H))))).
-      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c; split.
-        * exact (gpi_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fun xi s => proj1 (SA xi s))
-                   (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) (fun xi x H => proj2 (SB xi dvar x H))).
-        * exact (gpi_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ _
-                   (fun xi s => gty_same_sym _ _ (proj1 (SA xi s)))
-                   (fun xi s => gtm_same_sym _ _ (proj2 (SA xi s)))
-                   (fun xi s x H => gty_same_sym _ _ (proj1 (SB xi s x (Bk _ _ _ _ H))))
-                   (fun xi x H => gtm_same_sym _ _ (proj2 (SB xi dvar x (Bk _ _ _ _ H))))).
+      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T.
+        exact (gpair_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s => proj1 (SA xi s))
+                 (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) _ _ _ _).
+      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c.
+        exact (gpi_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s => proj1 (SA xi s))
+                 (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) _ _ _ _ _ _ _
+                 (fun xi x H => proj2 (SB xi dvar x H))).
   Qed.
 
   Lemma glu_sigma_laws A B rho delta PA EA PB EB P E : cereg rho ->
@@ -139,22 +130,13 @@ Section Family.
       destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
       destruct (gpair_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s R => proj2 (IHA xi s R))
         (fun xi s x Hx R => proj2 (IHB xi s x Hx R)) HA' HB') as [SA SB].
-      assert (Bk := fun A xi s x => cper_part _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) A xi s x).
       split.
-      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; split.
-        * exact (gpair_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ (fun xi s => proj1 (SA xi s))
-                   (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H))).
-        * exact (gpair_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _
-                   (fun xi s => gty_same_sym _ _ (proj1 (SA xi s)))
-                   (fun xi s => gtm_same_sym _ _ (proj2 (SA xi s)))
-                   (fun xi s x H => gty_same_sym _ _ (proj1 (SB xi s x (Bk _ _ _ _ H))))).
-      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c; split.
-        * exact (gsigma_move _ _ _ _ Gr Gr' Er Ed _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fun xi s => proj1 (SA xi s))
-                   (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) (fun xi x H => proj2 (SB xi dvar x H))).
-        * exact (gsigma_move _ _ _ _ Gr' Gr (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _ _ _ _ _ _ _ _ _
-                   (fun xi s => gty_same_sym _ _ (proj1 (SA xi s)))
-                   (fun xi s => gtm_same_sym _ _ (proj2 (SA xi s)))
-                   (fun xi s x H => gty_same_sym _ _ (proj1 (SB xi s x (Bk _ _ _ _ H))))
-                   (fun xi x H => gtm_same_sym _ _ (proj2 (SB xi dvar x (Bk _ _ _ _ H))))).
+      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T.
+        exact (gpair_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s => proj1 (SA xi s))
+                 (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) _ _ _ _).
+      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c.
+        exact (gsigma_move _ _ _ _ _ _ _ _ _ _ _ Gr Gr' Er Ed (fun xi s => proj1 (SA xi s))
+                 (fun xi s => proj2 (SA xi s)) (fun xi s x H => proj1 (SB xi s x H)) _ _ _ _ _ _ _
+                 (fun xi x H => proj2 (SB xi dvar x H))).
   Qed.
 End Family.

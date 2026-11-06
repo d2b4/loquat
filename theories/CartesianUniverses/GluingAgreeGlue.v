@@ -19,21 +19,21 @@ Import ListNotations.
 
 Section Paths.
   Variables (a0 a1 a0' a1' : tm) (rho rho' : cenv) (delta delta' : stage)
-    (PA PA' : stage -> dim -> gtype) (EA EA' : stage -> dim -> gterm) (RA : stage -> dim -> crel).
-  Hypothesis SA : forall s r, gagree (RA s r) (PA s r) (EA s r) (PA' s r) (EA' s r).
-  Hypothesis H0 : RA dvar d0 (ceval a0 rho delta) (ceval a0' rho' delta').
-  Hypothesis H1 : RA dvar d1 (ceval a1 rho delta) (ceval a1' rho' delta').
+    (PA PA' : stage -> dim -> gtype) (EA EA' : stage -> dim -> gterm).
+  Hypothesis SA : forall s r, gty_same (PA s r) (PA' s r).
+  Hypothesis H0 : forall Gamma T t, EA dvar d0 Gamma T t (ceval a0 rho delta) <-> EA' dvar d0 Gamma T t (ceval a0' rho' delta').
+  Hypothesis H1 : forall Gamma T t, EA dvar d1 Gamma T t (ceval a1 rho delta) <-> EA' dvar d1 Gamma T t (ceval a1' rho' delta').
 
   Lemma gpath_parts_agree Gamma T1 t0 t1 :
     gpath_parts a0 a1 rho delta PA EA Gamma T1 t0 t1 <-> gpath_parts a0' a1' rho' delta' PA' EA' Gamma T1 t0 t1.
   Proof.
     split; intros (HL & E0 & E1); split; [| split | | split].
-    - intros s r; exact (proj1 (proj1 (SA s r) _ _) (HL s r)).
-    - exact (proj1 (proj2 (SA _ _) _ _ _ _ _ H0) E0).
-    - exact (proj1 (proj2 (SA _ _) _ _ _ _ _ H1) E1).
-    - intros s r; exact (proj2 (proj1 (SA s r) _ _) (HL s r)).
-    - exact (proj2 (proj2 (SA _ _) _ _ _ _ _ H0) E0).
-    - exact (proj2 (proj2 (SA _ _) _ _ _ _ _ H1) E1).
+    - intros s r; exact (proj1 (SA s r _ _) (HL s r)).
+    - exact (proj1 (H0 _ _ _) E0).
+    - exact (proj1 (H1 _ _ _) E1).
+    - intros s r; exact (proj2 (SA s r _ _) (HL s r)).
+    - exact (proj2 (H0 _ _ _) E0).
+    - exact (proj2 (H1 _ _ _) E1).
   Qed.
 
   Lemma gpath_ty_agree A A' : gty_same (tyof (TPath A a0 a1) rho delta) (tyof (TPath A' a0' a1') rho' delta') ->

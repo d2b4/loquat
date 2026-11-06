@@ -767,18 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **`GluingMove.v`'s moves of a clause's parts are special cases of the agreement
-  lemmas** (review of section 7, 2026-11-05). `gfam_move`, `gpair_move`, `gpi_move`,
-  `gsigma_move`, `gpath_parts_move` and `gglue_parts_move` repeat the proofs of
-  `gfam_agree`, `gpair_agree`, `gpi_agree`, `gsigma_agree`, `gpath_parts_agree` and
-  `gglue_parts_agree` in one direction, at one closure at two environments. The agree
-  lemmas do not yet state them, as they ask `gagree` off the diagonal where `gfam_agree`
-  and the path and Glue parts read it only on the diagonal or at the endpoints.
-  Fixing it gains one statement for each clause, and perhaps 60 lines; until then a
-  change to a clause is made in both files, and (n4c4) to (n4f) may still change them.
-  `GluingFamilyMove.v`, `GluingPairExt.v` and `GluingPathGlueExt.v` read the moves. Fix,
-  one batch: state the agree lemmas' hypotheses as what their proofs read, move those
-  lemmas below `GluingMove.v`'s users, and prove the moves from them; `gsigma_move` stays
-  if `gsigma_agree`'s relation at the second projection does not specialize cheaply. Headline
-  statements unchanged.

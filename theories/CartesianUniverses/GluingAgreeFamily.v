@@ -100,9 +100,9 @@ Section Family.
       assert (SB := parts_agree l A A' B B' rho rho' delta delta' PB PB' EB EB' RA RB Gr Gr' HA DBl DBr
         (fun xi s a a' Ra G1 G2 => IHB xi s a a' Ra (HB xi s a a' Ra) G1 G2)).
       refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 _ _).
-      + exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA RB Gr CL CR SA SB _ _ _ St).
+      + exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ St).
       + intros Gamma T u c c' Hc; apply HR in Hc; destruct Hc as (Rc & Rc' & Hc).
-        refine (gpi_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA RB Gr CL CR SA SB _ _ _ _ _ _ _ St Rc Rc' _).
+        refine (gpi_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ _ _ _ _ St Rc Rc' _).
         intros xi x Rx Delta X t.
         assert (Rg := proj1 (cper_reg _ _ _ _ _ (proj1 (CL _ _ _) Rx))).
         refine (gagree_along l _ Gx _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (DBl _ _ _ Rx) (DBr _ _ _ Rx)
@@ -130,7 +130,7 @@ Section Family.
       assert (Em' : ceenv rho' (cenv_ren (fun n => n) (cenv_shift dvar rho'))) by exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr')).
       assert (Sd := seq_sym _ _ (dcomp_id_l delta)).
       refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 _ _).
-      + exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA RB Gr CL CR SA SB _ _ _ St).
+      + exact (gpair_agree _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ St).
       + intros Gamma T u c c' Hc; apply HR in Hc; destruct Hc as (Rc & Rc' & Rf0 & Rs0 & _ & _).
         pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ HA0 (cereg_mono _ Gr) (cereg_mono _ Gr'))) as HA0'.
         destruct (proj2 (teq_sym_lvl _ _ _ _ _ _ _ _ HA0 (cereg_mono _ Gr) (cereg_mono _ Gr'))) as [Sy Tr].
@@ -138,11 +138,12 @@ Section Family.
           exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Rr _ _) (Rr' _ _) Em Sd Rf0).
         assert (Rg := proj1 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rf))).
         assert (Rg' := proj2 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rf))).
-        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA RB Gr CL CR SA SB _ _ _ _ _ _ _ St Rc Rc' _ _ Rf _).
+        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) _ _ _ _ _ _ _ St Rc Rc' _ _ Rf _).
         * exact (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr Gr' Gr' HA0 (fun xi => HA xi dvar) (Tr _ _ _ Rf0 (Sy _ _ Rf0))).
         * refine (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr' Gr Gr HA0' _ (Tr _ _ _ (Sy _ _ Rf0) Rf0)).
           intros xi; exact (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ (HA xi dvar) (cereg_mono _ (Rr xi dvar)) (cereg_mono _ (Rr' xi dvar)))).
-        * refine (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HB0 _ _ Rf0) (HB _ _ _ _ Rf) (cereg_ccons _ _ Rg Gr) (cereg_ccons _ _ Rg' Gr')
+        * intros Delta X t; refine (proj2 (SB _ _ _ _ Rf) _ _ _ _ _ _).
+          refine (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HB0 _ _ Rf0) (HB _ _ _ _ Rf) (cereg_ccons _ _ Rg Gr) (cereg_ccons _ _ Rg' Gr')
             (cereg_ccons _ _ Rg (Rr _ _)) (cereg_ccons _ _ Rg' (Rr' _ _)) (ceenv_ccons _ _ _ _ (comp_eq_refl _) Em) Sd Rs0).
     (* paths *)
     - destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D1) as (PA & EA & DA & HP1 & HE1).
@@ -155,9 +156,12 @@ Section Family.
         exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Gs _) (Gs' _) Em (seq_sym _ _ (seq_dvar_cons _ _)) H0).
       assert (R1 : RA dvar d1 (ceval a1 rho delta) (ceval a1' rho' delta')) by
         exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA1 (HA _ _) Gr Gr' (Gs _) (Gs' _) Em (seq_sym _ _ (seq_dvar_cons _ _)) H1).
-      refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 (gpath_ty_agree _ _ _ _ _ _ _ _ _ _ _ _ _ SA R0 R1 _ _ St) _).
+      assert (SP := fun s r => proj1 (SA s r)).
+      assert (Sa0 := fun Gamma T t => proj2 (SA dvar d0) Gamma T t _ _ R0).
+      assert (Sa1 := fun Gamma T t => proj2 (SA dvar d1) Gamma T t _ _ R1).
+      refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 (gpath_ty_agree _ _ _ _ _ _ _ _ _ _ _ _ SP Sa0 Sa1 _ _ St) _).
       intros Gamma T u c c' Hc; apply HR in Hc; destruct Hc as (Rc & Rc' & Hc & _).
-      refine (gpath_tm_agree _ _ _ _ _ _ _ _ _ _ _ _ _ SA R0 R1 _ _ _ _ _ _ _ St Rc Rc' _).
+      refine (gpath_tm_agree _ _ _ _ _ _ _ _ _ _ _ _ SP Sa0 Sa1 _ _ _ _ _ _ _ St Rc Rc' _).
       intros r Delta X t.
       refine (gagree_along l _ Gx _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (DA dvar r) (DA' dvar r) (Gs _) (Gs' _) (SA _ _) (Hc _ _) _ _ _ _ _ _).
       + exact (creg_papp _ _ Rc).
