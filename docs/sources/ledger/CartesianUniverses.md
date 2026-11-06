@@ -451,4 +451,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingPiRules.v` | written | here, following C3's `GluingPiSigma.v`: the semantic rules of abstraction and application |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
+| `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
 | `CartesianUniverses/GluingSemantic.v` | written | here, following C3's `GluingSemantic.v`: the semantic judgments, with variables, booleans and conversion |

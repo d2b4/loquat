@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianUniverses/GluingEnv.v` is over the line guideline and splits by
-  subject: 265 lines. Its last two sections, extending a glued substitution and
-  judgments at a glued substitution, are not about what the relations give.
-  Fixing it gains a file that the rules' further needs do not lengthen. Builds on
-  it: `GluingSemantic.v` and the files after it, through `Export`. Fix, one
-  batch: move those sections to a new file, which exports `GluingEnv.v`, and
-  have `GluingSemantic.v` export that.
