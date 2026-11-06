@@ -461,6 +461,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingGlueRules.v` | written | here, following C3's `GluingGlue.v`: the semantic rules of `glue` and `unglue` |
 | `CartesianUniverses/GluingBoolParts.v` | written | here, following C3's `GluingIf.v` and `GluingComBool.v`: normal forms at `bool`, and a glued substitution under the motive's binder |
 | `CartesianUniverses/GluingIf.v` | written | here, following C3's `GluingIf.v`: the semantic rule of `if` |
+| `CartesianUniverses/GluingS1Rules.v` | written | here, following C3's `GluingS1Rules.v`: the circle's formation, `base` and `loop` in the semantic judgments |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
