@@ -203,9 +203,8 @@ Proof.
   refine (glu_agree_ l _ _ _ _ _ _ _ _ D D Gr Gr' _ _ _ _ D1 D2).
   intros j Hj A1 r1 d1 A2 r2 d2 R1 D3 G1 G2 Gamma T.
   rewrite (gels_lt l j Hj A1 r1 d1 Gamma T), (gels_lt l j Hj A2 r2 d2 Gamma T).
-  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D3 (cereg_mono _ G1) (cereg_mono _ G2))) as D3'.
   destruct (glu_of_teq j _ _ _ _ _ _ _ D3 G1 G2) as (P1 & E1 & F1).
-  destruct (glu_of_teq j _ _ _ _ _ _ _ D3' G2 G1) as (P2 & E2 & F2).
+  destruct (glu_of_teq_r j _ _ _ _ _ _ _ D3 G1 G2) as (P2 & E2 & F2).
   split; intros (P3 & E3 & F3 & H).
   - exists P2, E2; split; [exact F2 |].
     exact (proj1 (proj1 (IH j Hj _ _ _ _ _ _ _ _ _ _ _ D3 G1 G2 F3 F2) _ _) H).

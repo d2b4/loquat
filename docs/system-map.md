@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The right-hand gluing family of a relation is obtained in two steps, `teq_sym_lvl` and then
-  `glu_of_teq`, at six sites: `GluingKanCode.v` (`gl_one_model`, `gty_one_model`),
-  `GluingEnvModel.v` (`gl_model`, `gty_model`), `GluingAgreeFamily.v` and `GluingReflectEl.v`.
-  Fixing it gains one statement, and each site loses its symmetry step. Builds on it: the model
-  moves of (n4e4) to (n4e7). Fix, one batch: state it beside `glu_of_teq` in `GluingTeq.v`, and use
-  it at the six sites.
 - `kan_ok_conv` is stated and proved in C3's `GluingComAtGlue.v` and in C4's `GluingKan.v`, with one
   statement, and C4's proof inlines `ty_eq_dsubst1`, which C4 has. Fixing it gains one owner, in
   `LibCubical`, before (n4e5) adapts C3's `GluingComAtGlue.v` and reads it. Builds on it: C3's Glue

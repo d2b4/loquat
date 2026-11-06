@@ -126,6 +126,15 @@ Proof.
     do 2 eexists; apply (glu_ne _ _ _ _ _ e _ _ H1); [apply gty_same_refl | apply gtm_same_refl].
 Qed.
 
+(** And at its right-hand closure. *)
+Corollary glu_of_teq_r l A rho delta A' rho' delta' R :
+  teq l A rho delta A' rho' delta' R -> cereg rho -> cereg rho' ->
+  exists P E, glu l A' rho' delta' P E.
+Proof.
+  intros D G G'.
+  exact (glu_of_teq _ _ _ _ _ _ _ _ (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ G) (cereg_mono _ G'))) G' G).
+Qed.
+
 (** ... and at every stage. *)
 Corollary glu_of_teq_shift l A rho delta A' rho' delta' R tau :
   teq l A rho delta A' rho' delta' R -> cereg rho -> cereg rho' ->

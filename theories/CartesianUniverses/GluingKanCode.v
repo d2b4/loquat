@@ -31,8 +31,7 @@ Lemma gl_one_model l A rho delta A2 rho2 delta2 Gamma T u c c2 : cereg rho -> ce
 Proof.
   intros Gr Gr2 Ct Pc (P & E & D & He).
   pose proof Ct as (R & Dt).
-  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ Dt (cereg_mono _ Gr) (cereg_mono _ Gr2))) as D2.
-  destruct (glu_of_teq _ _ _ _ _ _ _ _ D2 Gr2 Gr) as (P2 & E2 & F).
+  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Dt Gr Gr2) as (P2 & E2 & F).
   exists P2, E2; split; [exact F |].
   exact (glu_along _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr2 Ct Pc D F He).
 Qed.
@@ -43,8 +42,7 @@ Lemma gty_one_model l A rho delta A2 rho2 delta2 Gamma T : cereg rho -> cereg rh
 Proof.
   intros Gr Gr2 Ct (P & E & D & Hp).
   pose proof Ct as (R & Dt).
-  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ Dt (cereg_mono _ Gr) (cereg_mono _ Gr2))) as D2.
-  destruct (glu_of_teq _ _ _ _ _ _ _ _ D2 Gr2 Gr) as (P2 & E2 & F).
+  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Dt Gr Gr2) as (P2 & E2 & F).
   exists P2, E2; split; [exact F |].
   exact (proj1 (proj1 (glu_agree _ _ _ _ _ _ _ _ _ _ _ _ Dt Gr Gr2 D F) _ _) Hp).
 Qed.

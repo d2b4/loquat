@@ -109,8 +109,7 @@ Proof.
   destruct (teq_shift_lvl _ _ _ _ _ _ _ _ D Gr Gr' s) as (Rs & Ds & Hs).
   pose proof (cereg_shift s _ Gr) as G1; pose proof (cereg_shift s _ Gr') as G2.
   destruct (H s) as (P & E & D1 & He).
-  destruct (glu_of_teq _ _ _ _ _ _ _ _ (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ Ds (cereg_mono _ G1) (cereg_mono _ G2))) G2 G1)
-    as (P' & E' & D2).
+  destruct (glu_of_teq_r _ _ _ _ _ _ _ _ Ds G1 G2) as (P' & E' & D2).
   exists P', E'; split; [exact D2 |].
   exact (proj1 (proj2 (glu_agree _ _ _ _ _ _ _ _ _ _ _ _ Ds G1 G2 D1 D2) _ _ _ _ _ (Hs _ _ Hc)) He).
 Qed.
