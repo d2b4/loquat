@@ -117,25 +117,6 @@ Proof.
     (proj2 (cper_teq _ _ _ _ _ _ _ _ _ GE (cereg_ren _ _ (cereg_shift _ _ Gr)) C) (Hc tau xi))).
 Qed.
 
-(** Along one relation in the model: the instance's relation to its closure gives the closure at
-    each renaming the tie reads, so no family over every renaming is asked, as [gtie_move] asks. *)
-Theorem gtie_along Gamma T A rho delta u c c' : cereg rho ->
-  gty_rel Gamma T A rho delta -> cper A rho delta c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
-Proof.
-  intros Gr Ht P H tau xi Delta Hxi HD.
-  pose proof (cereg_cenv_ctx Delta (fun n => n)) as GE.
-  pose proof (cereg_shift tau _ Gr) as Gs.
-  pose proof (cereg_ren xi _ Gs) as Gx.
-  destruct (Ht tau xi Delta Hxi HD) as (l & C).
-  refine (cper_trans _ _ _ _ _ _ GE (H tau xi Delta Hxi HD) (proj2 (cper_teq _ _ _ _ _ _ _ _ _ GE Gx C) _)).
-  destruct (cper_shift _ _ _ _ _ tau Gr P) as (k & R1 & D1 & H1).
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gx GE Gx (cteq_sym _ _ _ _ _ _ _ GE Gx C) C) as Cs.
-  destruct (cteq_cumu _ (max k l) _ _ _ _ _ _ (Nat.le_max_r k l) Cs) as (R2 & D2).
-  apply (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gx Gx D2)).
-  exact (teq_rel_ren_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (teq_cumu_max_l _ _ _ _ _ _ _ _ _ D1) D2 Gs Gs Gx Gx
-    (fun _ => comp_eq_refl _) (seq_refl _) (fun _ => comp_eq_refl _) (seq_refl _) H1).
-Qed.
-
 (** The two relations together, along closures equal at every later stage and
     renaming: what a clause holding them asks of [glu_agree]. *)
 Theorem gty_tie_agree l Gamma T A rho delta A' rho' delta' u c c' : cereg rho -> cereg rho' ->
