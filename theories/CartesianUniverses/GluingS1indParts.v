@@ -13,7 +13,7 @@
     Dependencies: CartesianUniverses.GluingS1Rules, CartesianUniverses.GluingBranch,
     CartesianUniverses.GluingBoolParts, CartesianUniverses.GluingPathParts,
     CartesianUniverses.GluingReflect, CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSemS1,
+    CartesianUniverses.NbeNeS1ind, CartesianUniverses.NbeSemS1indNe, CartesianUniverses.NbeSemS1,
     CartesianUniverses.NbeSemMotive, CartesianUniverses.NbeDistinct,
     CartesianUniverses.NbeFundamentalEnv,
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
