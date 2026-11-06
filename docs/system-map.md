@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4's `CartesianUniverses/NbeNeS1ind.v` has 277 lines, over the guideline, by two
-  subjects: the readings at `base` and `loop`, and those at a normal form that selects
-  no branch, as `NbeNeIf.v` and `NbeNeIfStuck.v` split them for `if`. Fixing it gains
-  a file a reader can take in at once. Builds on it: its importers `NbeHcomS1ind.v`,
-  `NbeSemS1ind.v`, `NbeSemS1indStage.v`, `NbeSemS1indLoop.v` and `GluingS1indParts.v`,
-  and `NbeSemS1indNe.v`, `GluingS1indBranch.v` and `GluingS1indNf.v`, which read the
-  neutral lemmas. Fix, one batch: move
-  `cloop`, `ceval_s1ind_ne`, `rcof_s1ind_ne` and `cneu_s1ind` to `NbeNeS1indStuck.v`.

@@ -20,7 +20,8 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianInterval.Instances, CartesianInterval.Stages,
-    CartesianUniverses.NbeSemS1indStage, CartesianUniverses.NbeSemS1,
+    CartesianUniverses.NbeSemS1indStage, CartesianUniverses.NbeNeS1indStuck,
+    CartesianUniverses.NbeSemS1,
     CartesianUniverses.NbePlam, CartesianUniverses.NbeSemDsubst,
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.StageLaws,
     CartesianUniverses.ComLaws, CartesianUniverses.SubstLaws, Stdlib.
@@ -29,7 +30,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Instances Stages.
-From Loquat.CartesianUniverses Require Export NbeSemS1indStage.
+From Loquat.CartesianUniverses Require Export NbeSemS1indStage NbeNeS1indStuck.
 From Loquat.CartesianUniverses Require Import NbeSemS1 NbePlam NbeSemDsubst NbeShiftLaws StageLaws ComLaws
   SubstLaws.
 Import ListNotations.
