@@ -361,8 +361,11 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NfOfUnique.v` | written | C3's `NfOfUnique.v`, with the readings in place of its inversions of type equality and the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NfOfRen.v` | written | C3's `NfOfRen.v`, with the cases of C4's `NfOf.v` and the clauses' readings renamed by `NfOfNbe.v` |
 | `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, with one more reading in its pattern |
-| `CartesianUniverses/Gluing.v` | written | C3's `Gluing.v` for the clauses and C4-SNe's `Computability.v` for the indexing by the type's reading; over computations and step-indexed, which neither is |
-| `CartesianUniverses/GluingExt.v` | written | new here: extensionality in the readings, and with it substitution of dimensions |
+| `CartesianUniverses/Gluing.v` | written | McTT `glu_univ_elem_core` at `2643df3` for carrying the relations as indices of an inductive family, C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, which neither is |
+| `CartesianUniverses/GluingMove.v` | written | new here: the clauses of the family between closures at equal environments and stages, and inversion of its derivations |
+| `CartesianUniverses/GluingExt.v` | written | C4's `NbePerExt.v` and `NbePerIrrel.v` for the laws of the family, proved together; McTT `glu_univ_elem_per_univ_typ_iff` at `2643df3` for related closures having the same relations |
+| `CartesianUniverses/GluingFamilyMove.v` | written | C4's `NbePerExt.v`: moving a derivation of the family along equal environments and stages |
+| `CartesianUniverses/GluingLevels.v` | written | C4's `NbePerExt.v` and `NbePerLevels.v`: extensionality, substitution of dimensions and cumulativity of the family |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |
@@ -399,4 +402,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemS1indRhs.v` | written | C3's `NbeSemS1indRhs.v`, the right side of the rule typed, along a trivial direction and on the cofibration |
 | `CartesianUniverses/NbeSemS1indComRule.v` | written | C3's `NbeSemS1indComRule.v`, `csem_s1ind_com_rule` and `cv_s1ind_com_rule`, by `cper_s1ind_hcom` |
 | `CartesianUniverses/NbeSemComGlue.v` | written | C3's `NbeSemComGlue.v`, `csem_com_glue`, at the largest level of the line and its parts |
-| `CartesianUniverses/GluingRenaming.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`, closure of C4's gluing relation under renamings |
+| `CartesianUniverses/GluingRenaming.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`, closure of the readings of C4's gluing family under renamings |

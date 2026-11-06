@@ -566,6 +566,8 @@ repository also goes into its standards.
 - 2026-11-05: `t1; t2; split; [a | b]` dispatches `[a | b]` over every goal of the
   whole chain, so it fails with "expected 4 tactics" when `t1` leaves two goals; write
   `t1; t2; (split; [a | b])`. A goal selector is not the cause.
+- 2026-11-05: `repeat split` goes through a transparent `forall .. <->` definition such as `gty_same`, and through `apply`-unfolded definitions, and destroys the goal; use nested `split; [assumption | ...]`.
+- 2026-11-05: `first [ intros r; apply lemma | ... ]` can take the first branch on the wrong goal when `apply` unfolds a `forall`-valued definition, leaving evar goals of types such as `list ty`; use `exact (lemma _)` in such branches.
 
 ## Exports and shadowing
 

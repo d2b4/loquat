@@ -29,14 +29,14 @@ fragment, which has no Kan composition and no Glue types.
   C4-SNe's `Computability.v`, with C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4b) the relation as an inductive family, replacing the step-indexed
-    one of `Gluing.v`, `GluingExt.v` and `GluingRenaming.v`, which cannot
-    carry reflection (decision of 2026-11-05, on reversing its form):
-    `glu_`, indexed by a closure and the relations of terms and types it
-    defines, as `teq_` and McTT's `glu_univ_elem_core` are, with
-    irrelevance of the indices and existence from `teq_`'s derivations;
-    then its extensionality, substitution of dimensions and renaming, for
-    which `gs1_ren`, `gnf_ren` and `tyof_ren` stand;
+  - (n4b) the inductive family `glu_` of `Gluing.v` stands, with its laws,
+    extensionality, substitution of dimensions and cumulativity
+    (`GluingExt.v`, `GluingFamilyMove.v`, `GluingLevels.v`). Open: closure of `gl` and `gty` under
+    renaming, by induction on a derivation with `gs1_ren`, `gnf_ren` and
+    `tyof_ren`, between the derivations at an environment and at its
+    renaming; and existence from `teq_`'s derivations, as total relations
+    `fun Gamma T => exists P E, glu_ ... /\ P Gamma T`, closed under the
+    family's `gty_same` and `gtm_same` by `glu_irrel`;
   - (n4c) closure under equal types and reflection, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingConv.v` and `GluingReflection.v`;

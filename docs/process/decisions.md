@@ -18,6 +18,21 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the form of C4's gluing family `glu_`. The relation
+  `gl` names the type, as C3's `rglued` does, and a clause holds a type's
+  parts as an existential, so that no inversion of type equality is needed;
+  `creg c` sits in `gbase`, since Glue's clause at a computation that is
+  not regular breaks equality of computations; `cper` guards the family's
+  members and is asked again in the clauses, Σ's asking it at the first
+  projection, rather than being held in `E`; and the laws of `GluingExt.v`
+  are proved together, since Σ's clause compares members at the first
+  projection, which asks extensionality and irrelevance of each other.
+  Reversing any of them costs `Gluing.v`, `GluingMove.v`, `GluingExt.v`,
+  `GluingFamilyMove.v` and `GluingLevels.v`, about 1000 lines, and whatever of (n4c) has been written
+  over them. Not yet tested against reflection, which is (n4c)'s test of
+  them. Waits on no one.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), reversing point (1) of the decision below on C4's Norm part
   (n4b3) ([c4-norm.md](../plans/c4-norm.md)): how a level reads lower
