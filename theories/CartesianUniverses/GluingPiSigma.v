@@ -1,18 +1,18 @@
 (** The semantic formation rules of C4's Π and Σ types (GluingSemantic.v), from
-    their parts at a glued substitution (GluingPiParts.v) and their clauses.
+    their parts at a glued substitution (GluingBindAt.v) and their clauses.
     Part (n4d4a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingPiSigma.v (CartesianCircle).
     Departures: levels stand where C3 has shapes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPiParts, CartesianUniverses.Inversion,
+    Dependencies: CartesianUniverses.GluingBindAt, CartesianUniverses.Inversion,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export GluingPiParts.
+From Loquat.CartesianUniverses Require Export GluingBindAt.
 Import ListNotations.
 
 (** * Formation *)

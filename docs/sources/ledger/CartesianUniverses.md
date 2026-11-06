@@ -446,7 +446,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
 | `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |
-| `CartesianUniverses/GluingPiParts.v` | written | here, following C3's `GluingPiSigma.v`: the parts of Π and Σ types at a glued substitution, at their total relations |
+| `CartesianUniverses/GluingPiParts.v` | written | here, following C3's `GluingPiSigma.v`: the readings of the parts of Π and Σ types at a glued substitution, at their total relations |
+| `CartesianUniverses/GluingBindAt.v` | written | here, following C3's `GluingPiSigma.v`: what Π and Σ share at a glued substitution, and their clauses |
 | `CartesianUniverses/GluingPiSigma.v` | written | here, following C3's `GluingPiSigma.v`: the semantic formation rules of Π and Σ |
 | `CartesianUniverses/GluingPiRules.v` | written | here, following C3's `GluingPiSigma.v`: the semantic rules of abstraction and application |
 | `CartesianUniverses/GluingSigmaRules.v` | written | here, following C3's `GluingPiSigma.v`: the semantic rules of pairs and projections |

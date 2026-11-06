@@ -15,7 +15,7 @@
     of β are a cofinal equivalence ([ccof]), where C3 counts them.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingPiParts,
+    Dependencies: CartesianUniverses.GluingBindAt,
     CartesianUniverses.GluingPartsElim, CartesianUniverses.GluingPartsStage,
     CartesianUniverses.GluingReflectPath, CartesianUniverses.GluingTeq,
     CartesianUniverses.NbeBeta, CartesianUniverses.NbeCofReadings,
@@ -28,7 +28,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingPiParts.
+From Loquat.CartesianUniverses Require Export GluingBindAt.
 From Loquat.CartesianUniverses Require Import GluingPartsElim GluingPartsStage GluingReflectPath GluingTeq
   NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRbPi NbeRenLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
 Import ListNotations.
