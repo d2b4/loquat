@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on a Glue type's equivalence under reification, C4's Norm part
+  (n4d2c3) ([c4-norm.md](../plans/c4-norm.md)), found planning it. A normal
+  Glue type keeps the equivalence's normal form at its faces. That came from
+  reification at `equiv T B`, which, once `greif` takes `gtie` of the term,
+  asks `gtie` of the whole equivalence, through its second component; the
+  entry below keeps only the function's in `gglue_parts`, since the whole does
+  not move along `glu_agree`. Options: (a) `gglue_parts` holds the normal form
+  itself, the closure's equivalence reading back to a normal form of the term
+  (`gequiv_nf`), which moves along related equivalences by `cper_crb` and under
+  renaming by the readback's own law; (b) reification at Σ asks `gtie` only of
+  the first projection, which does not pass under a binder of the second
+  component; (c) hold `gtie` of the whole equivalence, the option the entry
+  below rejected. Chosen (a): it replaces `greify`, and `grr_glue` no longer
+  asks reification at the equivalence. Tested: every move of `gglue_parts`, and
+  reflection and reification at a Glue type reading it. Untested: part (n4d6)
+  must supply it, by reification at the equivalence with `gtie` of the
+  syntactic function from the fundamental lemma. Reversing costs
+  `GluingEquivNf.v` and the conjunct in the moves of `gglue_parts`, and puts
+  `greify` back; it stops being cheap once (n4d6) reads it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on what a Glue type's parts hold for `gtie`, C4's Norm part
   (n4d2) ([c4-norm.md](../plans/c4-norm.md)). The entry below left a Glue
   type's `unglue` untested, through `cper_unglue_rel`, which relates the

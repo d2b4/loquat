@@ -2,26 +2,23 @@
     at a Glue type off its cofibration, given them at its parts. Reflection of
     a neutral: its [unglue] is the neutral [unglue] readback writes
     ([no_unglue]), reflected at the base, whose parts' normal forms read
-    reification at the equivalence ([gglue_parts_nf]). Reification: at the
+    the equivalence's, which the clause holds ([gglue_parts_nf]). Reification: at the
     faces of the cofibration the term is glued at [T], at the base its
     [unglue] is glued ([gl_unglue]), and the model's readback gives the [glue]
     ([nf_glue]). Part (n4c5d) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingReflection.v (CartesianCircle),
     whose cases at Glue types it restates over the clauses of GluingClauses.v.
-    Departures: the equivalence's reification and the model's relation at it
-    are read from the derivation at the Glue type; and the readback of a term
+    Departures: the equivalence's normal form is the clause's, and the
+    model's relation at it is read from the derivation at the Glue type; and
+    the readback of a term
     is read through the model's ([crb_glue_off], [crb_unique]), not inverted,
     since a computation's readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingReflectPath,
-    CartesianUniverses.GluingUnglue, CartesianUniverses.NbeCperStat,
-    CartesianUniverses.NbeKanElLeft, CartesianUniverses.NbeNeUnglue,
-    CartesianUniverses.NbePerUnfold, CartesianUniverses.NbeRbGlue,
-    CartesianUniverses.NbeSemDsubst, CartesianUniverses.NbeUnglueCross,
-    CartesianUniverses.Presupposition, CartesianUniverses.ReadingLaws,
-    CartesianInterval.Decision, CartesianInterval.Faces,
+    CartesianUniverses.GluingUnglue, CartesianUniverses.NbeKanElLeft,
+    CartesianUniverses.NbeNeUnglue, CartesianInterval.Decision, CartesianInterval.Faces,
     CartesianInterval.FacesCanon, CartesianInterval.StageDecisions, Stdlib.
 
     License: MIT. *)
@@ -29,8 +26,7 @@
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon StageDecisions.
 From Loquat.CartesianUniverses Require Export GluingReflectPath GluingUnglue.
-From Loquat.CartesianUniverses Require Import NbeCperStat NbeKanElLeft NbeNeUnglue NbePerUnfold NbeRbGlue NbeSemDsubst
-  NbeUnglueCross Presupposition ReadingLaws.
+From Loquat.CartesianUniverses Require Import NbeKanElLeft NbeNeUnglue.
 Import ListNotations.
 
 (** * The equivalence *)
@@ -60,24 +56,6 @@ Proof.
   exact (proj1 (cper_glue_off_iff _ _ _ _ _ _ _ _ _ _ Gr Hoff D) Hc).
 Qed.
 
-(** Reification at the equivalence, read from the case's hypotheses. *)
-Lemma greify_of_grr l a T f B rho delta PF EF : cereg rho ->
-  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
-     glu l (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
-  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
-     grr (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
-  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
-     cper (equiv T B) (cenv_shift s rho) (dcomp s delta) (ceval f (cenv_shift s rho) (dcomp s delta))
-       (ceval f (cenv_shift s rho) (dcomp s delta))) ->
-  greify l a T f B rho delta.
-Proof.
-  intros Gr HF RF Hcf s Delta Y w t Hs Hg Hc.
-  pose proof (cereg_shift s _ Gr) as Gs.
-  exact (proj2 (RF s Hs) l _ _ _ _ _ (gl_self _ _ _ _ _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) (HF s Hs) Hg) Hg (Hcf s Hs) Hc).
-Qed.
-
-(** * At a stage where the cofibration holds *)
-
 (** * The case at a Glue type *)
 
 Lemma grr_glue l a T f B rho delta PB EB PT ET PF EF : cereg rho -> decide [] (csubst delta a) = false ->
@@ -89,21 +67,16 @@ Lemma grr_glue l a T f B rho delta PB EB PT ET PF EF : cereg rho -> decide [] (c
   (forall s, grr B (cenv_shift s rho) (dcomp s delta) (PB s) (EB s)) ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      grr T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
-  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
-     grr (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
   grr (TGlue a T f B) rho delta (gglue_ty a T f B rho delta PB PT EF) (gglue_tm a T f B rho delta PB EB PT EF).
 Proof.
-  intros Gr Hoff HB HT HF RB RT RF.
+  intros Gr Hoff HB HT HF RB RT.
   assert (Gs := fun s => cereg_shift s _ Gr).
   assert (Ce := ceenv_sym _ _ (ceenv_shift_dvar _ Gr)).
   assert (Sd := seq_sym _ _ (dcomp_id_l delta)).
   split.
   - intros Gamma X u e c (Ht & a' & T' & f' & B' & EX & Pa) He Hc Hq.
     pose proof (proj1 (cper_reg _ _ _ _ _ Hc)) as Rc.
-    pose proof (fun s => cper_glue_equiv _ _ _ _ _ _ _ _ s Gr Hoff Hc) as Hcf.
-    pose proof (greify_of_grr l _ _ _ _ _ _ _ _ Gr HF RF Hcf) as Hr.
     destruct (gglue_parts_nf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff HB HT
-      (gglue_parts_faces _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ Hr Pa)
       (tyof_conv _ _ _ _ _ _ Ht EX) Pa) as (S' & s & X' & _ & Ng & Nb).
     destruct (ccanon_entails _ _ (proj1 Pa) (proj1 (proj2 Pa)) Hoff) as [H1 H2].
     split; [exact (conj Rc (conj (ne_of_typed _ _ _ _ He) Ht)) |].
@@ -123,7 +96,6 @@ Proof.
   - intros l' Gamma X u c t ((Rc & Tu & Ht) & a' & T' & f' & B' & EX & Pa & Hun) Gc Hc Hd.
     pose proof (fun s => cper_glue_equiv _ _ _ _ _ _ _ _ s Gr Hoff Hc) as Hcf.
     destruct (gglue_parts_nf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff HB HT
-      (gglue_parts_faces _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ (greify_of_grr l _ _ _ _ _ _ _ _ Gr HF RF Hcf) Pa)
       (tyof_conv _ _ _ _ _ _ Ht EX) Pa) as (S' & s0 & X' & _ & Ng & Nb).
     set (k := Nat.max l l').
     assert (HBk := fun s => glu_cumu l k _ _ _ _ _ (Nat.le_max_l l l') (HB s)).
@@ -131,8 +103,7 @@ Proof.
     assert (HFk := fun s Hs => glu_cumu l k _ _ _ _ _ (Nat.le_max_l l l') (HF s Hs)).
     pose proof (gl_cumu l' k _ _ _ _ _ _ _ (Nat.le_max_r l l') Gc) as Gk.
     destruct (cper_glue_off_parts _ _ _ _ _ _ _ _ Gr Hoff Hc) as (_ & _ & Cu & Ct).
-    pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr HBk HTk HFk
-      (greify_of_grr k _ _ _ _ _ _ _ _ Gr HFk RF Hcf) Hcf Hc EX Pa Gk) as Gu.
+    pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr HBk HTk HFk Hcf Hc EX Pa Gk) as Gu.
     destruct (cper_crb_self _ _ _ _ Gr Cu) as (b & Cb).
     pose proof (creg_unglue a rho delta _ _ (creg_eval f _ delta Gr) Rc) as Ru.
     pose proof (proj2 (RB dvar) k _ _ _ _ b Hun (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Ru (comp_eq_refl _) Gu)
@@ -154,7 +125,10 @@ Qed.
 
 (** * Examples *)
 
-(** A term of a Glue type whose cofibration holds nowhere has no parts at [T]:
-    no stage's decision holds, so [greify] asks nothing there. *)
-Example greify_bot l T f B rho delta : greify l (ceq d0 d1) T f B rho delta.
-Proof. intros s Delta Y w t Hs; cbn in Hs; discriminate. Qed.
+(** The parts of a Glue type whose cofibration holds nowhere ask nothing at
+    its faces: no stage's decision holds. *)
+Example gglue_parts_bot T f B rho delta PB PT EF Gamma a' T' f' B' :
+  entails [a'] (csubst delta (ceq d0 d1)) -> entails [csubst delta (ceq d0 d1)] a' ->
+  (forall sigma, PB sigma (dctx sigma Gamma) (ty_dsubst sigma B')) ->
+  gglue_parts (ceq d0 d1) T f B rho delta PB PT EF Gamma a' T' f' B'.
+Proof. intros H1 H2 Hb; refine (conj H1 (conj H2 (conj Hb _))); intros s Hs; cbn in Hs; discriminate. Qed.

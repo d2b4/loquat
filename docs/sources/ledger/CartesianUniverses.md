@@ -443,4 +443,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTie.v` | written | here, for the relation of a term under its context's environment to a computation |
 | `CartesianUniverses/GluingTieLaws.v` | written | here, the laws of `GluingTie.v`; its variable after `NfOfNbe.v`'s `cenv_per_ren` |
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
+| `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |

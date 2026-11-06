@@ -211,11 +211,15 @@ Section Family.
         gfun_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
         gfun_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u)
         by (intros s Hs Gamma X u; exact (gequiv_fun_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (HE s Hs) (Hf s Hs))).
+      assert (SN : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
+        gequiv_nf T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
+        gequiv_nf T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u)
+        by (intros s Hs Gamma X u; exact (gequiv_nf_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (HE s Hs) (Hf s Hs))).
       assert (SP := fun s => proj1 (SB s)).
       refine (gagree_by _ _ _ _ _ _ _ _ _ HP1 HE1 HP2 HE2 _ _).
-      + exact (gglue_ty_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hdec SP ST SF SG St).
+      + exact (gglue_ty_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hdec SP ST SF SG SN St).
       + intros Gamma X u c c' Hc; apply HR in Hc; destruct Hc as (Rc & Rc' & Hu & Hc).
-        refine (gglue_tm_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hdec SP ST SF SG _ _ _ _ _ St Rc Rc' _).
+        refine (gglue_tm_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hdec SP ST SF SG SN _ _ _ _ _ St Rc Rc' _).
         intros Delta Y t; refine (proj2 (SB dvar) _ _ _ _ _ _).
         exact (teq_rel_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ HB0 (HB _) Gr Gr' (Gs _) (Gs' _)
           (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) (seq_sym _ _ (dcomp_id_l _)) (H1 _ _ Rc Rc' Hu Hc)).

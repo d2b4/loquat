@@ -36,7 +36,7 @@ Proof.
   - exact (grr_same _ _ _ _ _ _ _ H1 H2 (grr_path l _ _ _ _ _ _ _ Gr H (fun s r => H0 s r (cereg_shift s _ Gr)))).
   - assert (Gs := fun s => cereg_shift s _ Gr).
     exact (grr_same _ _ _ _ _ _ _ H6 H7 (grr_glue l _ _ _ _ _ _ _ _ _ _ _ _ Gr H H0 H2 H4
-      (fun s => H1 s (Gs s)) (fun s Hs => H3 s Hs (Gs s)) (fun s Hs => H5 s Hs (Gs s)))).
+      (fun s => H1 s (Gs s)) (fun s Hs => H3 s Hs (Gs s)))).
   - exact (grr_glue_on _ _ _ _ _ _ _ _ Gr H (IHD Gr)).
   - exact (grr_el _ _ _ _ _ _ _ Gr H (IHD (cereg_code _ _ (creg_eval _ _ _ Gr)))).
   - exact (grr_same _ _ _ _ _ _ _ H0 H1 (grr_ne _ _ _ _ Gr H)).

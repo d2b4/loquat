@@ -2,8 +2,9 @@
     at the parts named at one stage is glued at the base, at every stage,
     as C3's [glued_unglue_at]. Each stage's clause names other parts, which
     no inversion of type equality relates to these. Off the cofibration,
-    both parts are related to the closure's reading, given reification at
-    its equivalence ([gglue_parts_nf]), so they are equal by the uniqueness
+    both parts are related to the closure's reading, through the normal form
+    the clause holds of its equivalence ([gglue_parts_nf]), so they are equal
+    by the uniqueness
     of NfOfUnique.v; where it holds, [unglue] is the equivalence's function
     (GluingEquivFun.v). Part (n4c4c) of C4's Norm (docs/plans/c4-norm.md).
 
@@ -17,7 +18,7 @@
     Dependencies: CartesianUniverses.GluingEquivFun,
     CartesianUniverses.GluingGlueStage, CartesianUniverses.GluingPartsGlue,
     CartesianUniverses.NbeGlueEval, CartesianUniverses.NbeKanCof,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.NfOfUnique,
+    CartesianUniverses.NfOfUnique,
     CartesianUniverses.Presupposition, CartesianInterval.Decision,
     CartesianInterval.Faces, CartesianInterval.FacesCanon,
     CartesianInterval.StageDecisions, Stdlib.
@@ -27,7 +28,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon StageDecisions.
 From Loquat.CartesianUniverses Require Export GluingEquivFun GluingGlueStage GluingPartsGlue.
-From Loquat.CartesianUniverses Require Import NbeGlueEval NbeKanCof NbeShiftCodes NfOfUnique Presupposition.
+From Loquat.CartesianUniverses Require Import NbeGlueEval NbeKanCof NfOfUnique Presupposition.
 Import ListNotations.
 
 (** * Reading a stage *)
@@ -55,47 +56,6 @@ Proof.
   exists P, E; split.
   - exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gs) Gs (ceenv_shift_dvar _ Gs) (dcomp_id_l _) D).
   - exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D (cereg_shift dvar _ Gs) Rs (comp_eq_shift_dvar _ Rs) He).
-Qed.
-
-(** * Reification at an equivalence *)
-
-(** What [unglue] asks of reification: at the equivalence, at every stage
-    where the cofibration holds. *)
-Definition greify (l : nat) (a : cof) (T : ty) (f : tm) (B : ty) (rho : cenv) (delta : stage) : Prop :=
-  forall s Delta Y w t, decide [] (csubst (dcomp s delta) a) = true ->
-    gl l (equiv T B) (cenv_shift s rho) (dcomp s delta) Delta Y w (ceval f (cenv_shift s rho) (dcomp s delta)) ->
-    crb (equiv T B) (cenv_shift s rho) (dcomp s delta) (ceval f (cenv_shift s rho) (dcomp s delta)) t ->
-    nf_of Delta Y w t.
-
-Lemma greify_stage l a T f B rho delta tau : cereg rho -> greify l a T f B rho delta ->
-  greify l a T f B (cenv_shift tau rho) (dcomp tau delta).
-Proof.
-  intros Gr Hr s Delta Y w t Hon Hg Hc.
-  pose proof (cereg_shift s _ (cereg_shift tau _ Gr)) as G1.
-  pose proof (cereg_shift (dcomp s tau) _ Gr) as G2.
-  pose proof (ceenv_shift_comp s tau rho Gr) as Er.
-  pose proof (seq_sym _ _ (dcomp_assoc s tau delta)) as Sd.
-  pose proof (comp_eq_eval f _ _ _ _ Er Sd) as Ef.
-  apply (Hr (dcomp s tau) Delta Y w t (decide_comp_on _ _ _ _ Hon)).
-  - exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ G1 G2 Er Sd (creg_eval _ _ _ G2) Ef Hg).
-  - exact (crb_move _ _ _ _ _ _ _ _ Er Sd Ef Hc).
-Qed.
-
-(** The equivalence read at the faces of the cofibration. *)
-Lemma gglue_parts_faces l a T f B rho delta PB PT PF EF : cereg rho ->
-  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
-     glu l (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
-  forall Gamma a' T' f' B', greify l a T f B rho delta ->
-  gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
-  forall e t, In e (faces (csubst delta a)) ->
-    crb (equiv T B) (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)
-      (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t ->
-    nf_of (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) (equiv T' B')) (tm_dsubst (face_mgu e) f') t.
-Proof.
-  intros Gr HF Gamma a' T' f' B' Hr Hp e t He Hc.
-  assert (Hs : decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
-    by exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He)).
-  exact (Hr _ _ _ _ _ Hs (gglue_parts_equiv _ _ _ _ _ _ _ _ _ _ _ Gr HF _ _ _ _ _ _ Hp Hs) Hc).
 Qed.
 
 (** A term glued at a Glue type is glued at its [T], at a stage where the
@@ -126,7 +86,6 @@ Theorem gl_unglue l a T f B rho delta PB EB PT ET PF EF Gamma X a' T' f' B' u c 
      glu l T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      glu l (equiv T B) (cenv_shift s rho) (dcomp s delta) (PF s) (EF s)) ->
-  greify l a T f B rho delta ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      cper (equiv T B) (cenv_shift s rho) (dcomp s delta) (ceval f (cenv_shift s rho) (dcomp s delta))
        (ceval f (cenv_shift s rho) (dcomp s delta))) ->
@@ -136,7 +95,7 @@ Theorem gl_unglue l a T f B rho delta PB EB PT ET PF EF Gamma X a' T' f' B' u c 
   gl l (TGlue a T f B) rho delta Gamma X u c ->
   gl l B rho delta Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
 Proof.
-  intros Gr HB HT HF Hr Hcf Hc EX Pa Hu sigma.
+  intros Gr HB HT HF Hcf Hc EX Pa Hu sigma.
   pose proof (proj1 (cper_reg _ _ _ _ _ Hc)) as Rc.
   pose proof (cereg_shift sigma _ Gr) as Gs.
   pose proof (creg_shift sigma _ Rc) as Rsc.
@@ -178,12 +137,9 @@ Proof.
       [rewrite Hon in Hs; discriminate |].
     apply HE1 in He; destruct He as (Hb & a2 & T2 & f2 & B2 & EX2 & Pa2 & Hun).
     pose proof (gglue_parts_dsubst _ _ _ _ _ _ _ _ _ _ _ _ _ Gr HB HT HF _ _ _ _ _ _ _ HB1 HT1 HF1 _ _ _ _ _ Pa) as Pa1.
-    pose proof (greify_stage _ _ _ _ _ _ _ sigma Gr Hr) as Hr'.
     destruct (gglue_parts_nf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Hs HB1 HT1
-      (gglue_parts_faces _ _ _ _ _ _ _ _ _ _ _ Gs HF1 _ _ _ _ _ Hr' Pa2)
       (tyof_conv _ _ _ _ _ _ (proj2 (proj2 Hb)) EX2) Pa2) as (S2 & s2 & X2 & Rd2 & Ng2 & _).
     destruct (gglue_parts_nf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gs Hs HB1 HT1
-      (gglue_parts_faces _ _ _ _ _ _ _ _ _ _ _ Gs HF1 _ _ _ _ _ Hr' Pa1)
       (tyof_conv _ _ _ _ _ _ (proj2 (proj2 Hb)) EXs) Pa1) as (S1 & s1 & X1 & Rd1 & Ng1 & _).
     pose proof (crbty_unique _ _ _ _ _ Gs Rd1 Rd2) as EN; injection EN as <- <- <-.
     destruct (proj1 (proj2 (proj2 (proj2 nf_of_unique_all))) _ _ _ _ _ _ _ _ _ Ng2 _ _ _ _ Ng1)

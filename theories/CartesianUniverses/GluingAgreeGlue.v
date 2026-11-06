@@ -90,6 +90,9 @@ Section Glue.
   Hypothesis SG : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
     gfun_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
     gfun_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u.
+  Hypothesis SN : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
+    gequiv_nf T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
+    gequiv_nf T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u.
 
   Lemma gglue_parts_agree Gamma a1 T1 f1 B1 :
     gglue_parts a T f B rho delta PB PT EF Gamma a1 T1 f1 B1 <-> gglue_parts a' T' f' B' rho' delta' PB' PT' EF' Gamma a1 T1 f1 B1.
@@ -102,13 +105,15 @@ Section Glue.
     - split; [exact (S1 Ha1) | split; [exact (S2 Ha2) | split]].
       + intros s; exact (proj1 (SB s _ _) (HB s)).
       + intros sigma Hs; assert (Hs' := eq_trans (Hdec sigma) Hs).
-        destruct (H sigma Hs') as (H1 & H2 & H3).
-        exact (conj (proj1 (ST _ Hs' _ _) H1) (conj (proj1 (SF _ Hs' _ _ _) H2) (proj1 (SG _ Hs' _ _ _) H3))).
+        destruct (H sigma Hs') as (H1 & H2 & H3 & H4).
+        exact (conj (proj1 (ST _ Hs' _ _) H1) (conj (proj1 (SF _ Hs' _ _ _) H2)
+          (conj (proj1 (SG _ Hs' _ _ _) H3) (proj1 (SN _ Hs' _ _ _) H4)))).
     - split; [exact (S3 Ha1) | split; [exact (S4 Ha2) | split]].
       + intros s; exact (proj2 (SB s _ _) (HB s)).
       + intros sigma Hs; assert (Hs' := eq_trans (Hsym sigma) Hs).
-        destruct (H sigma Hs') as (H1 & H2 & H3).
-        exact (conj (proj2 (ST _ Hs _ _) H1) (conj (proj2 (SF _ Hs _ _ _) H2) (proj2 (SG _ Hs _ _ _) H3))).
+        destruct (H sigma Hs') as (H1 & H2 & H3 & H4).
+        exact (conj (proj2 (ST _ Hs _ _) H1) (conj (proj2 (SF _ Hs _ _ _) H2)
+          (conj (proj2 (SG _ Hs _ _ _) H3) (proj2 (SN _ Hs _ _ _) H4)))).
   Qed.
 
   Lemma gglue_ty_agree : gty_same (tyof (TGlue a T f B) rho delta) (tyof (TGlue a' T' f' B') rho' delta') ->

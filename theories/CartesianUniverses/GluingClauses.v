@@ -8,7 +8,8 @@
     (n4b) of C4's Norm (docs/plans/c4-norm.md).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingS1, CartesianUniverses.GluingTie,
+    Dependencies: CartesianUniverses.GluingEquivNf,
+    CartesianUniverses.GluingS1, CartesianUniverses.GluingTie,
     CartesianUniverses.NbeCtx,
     CartesianInterval.Decision, Stdlib.
 
@@ -16,7 +17,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export GluingS1 GluingTie.
+From Loquat.CartesianUniverses Require Export GluingEquivNf GluingS1 GluingTie.
 From Loquat.CartesianUniverses Require Import NbeCtx.
 Import ListNotations.
 
@@ -126,7 +127,8 @@ Definition gpath_tm A a0 a1 rho delta PA EA : gterm :=
     closure; its [B] at every stage; and at each stage where its
     cofibration holds, its [T], its equivalence and its function, the last
     related to the closure's in the completeness model, which [unglue]'s
-    relation crosses through ([gfun_tie]). *)
+    relation crosses through ([gfun_tie]), and the equivalence's normal form
+    ([gequiv_nf]), which a normal Glue type keeps at its faces. *)
 Definition gglue_parts a T f B rho delta (PB : stage -> gtype) (PT : stage -> gtype) (EF : stage -> gterm)
     (Gamma : list ty) (a' : cof) (T' : ty) (f' : tm) (B' : ty) : Prop :=
   entails [a'] (csubst delta a) /\ entails [csubst delta a] a' /\
@@ -136,7 +138,9 @@ Definition gglue_parts a T f B rho delta (PB : stage -> gtype) (PT : stage -> gt
     EF sigma (dctx sigma Gamma) (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f')
       (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) /\
     gfun_tie T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
-      (ty_dsubst sigma (TPi T' (ty_ren S B'))) (tm_dsubst sigma (fst f')).
+      (ty_dsubst sigma (TPi T' (ty_ren S B'))) (tm_dsubst sigma (fst f')) /\
+    gequiv_nf T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
+      (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f').
 
 Definition gglue_ty a T f B rho delta PB PT EF : gtype :=
   fun Gamma X => tyof (TGlue a T f B) rho delta Gamma X /\

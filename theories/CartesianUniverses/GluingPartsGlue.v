@@ -12,7 +12,6 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingParts,
-    CartesianUniverses.NbeKanBool, CartesianUniverses.NbeRbGlue,
     CartesianUniverses.NbeRbPi,
     CartesianInterval.Decision, CartesianInterval.Faces,
     CartesianInterval.FacesCanon, Stdlib.
@@ -22,7 +21,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon.
 From Loquat.CartesianUniverses Require Export GluingParts.
-From Loquat.CartesianUniverses Require Import NbeKanBool NbeRbGlue NbeRbPi.
+From Loquat.CartesianUniverses Require Import NbeRbPi.
 Import ListNotations.
 
 (** * Systems *)
@@ -101,17 +100,13 @@ Lemma gglue_parts_nf l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> 
   (forall s, glu_ l G B (cenv_shift s rho) (dcomp s delta) (PB s) (EB s)) ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
      glu_ l G T (cenv_shift s rho) (dcomp s delta) (PT s) (ET s)) ->
-  (forall e t, In e (faces (csubst delta a)) ->
-     crb (equiv T B) (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)
-       (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t ->
-     nf_of (dctx (face_mgu e) Gamma) (ty_dsubst (face_mgu e) (equiv T' B')) (tm_dsubst (face_mgu e) f') t) ->
   tyof (TGlue a T f B) rho delta Gamma (TGlue a' T' f' B') ->
   gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   exists S' s X, crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X) /\
     nfglue_of Gamma a' T' f' B' (faces (csubst delta a)) S' s X /\
     nbety Gamma (TGlue a' T' f' B') (TGlue (ccanon (csubst delta a)) S' s X).
 Proof.
-  intros Gr Hoff HB HT Hf (N & Hr & Hn & Hb) (Ha1 & Ha2 & Pb & Pt).
+  intros Gr Hoff HB HT (N & Hr & Hn & Hb) (Ha1 & Ha2 & Pb & Pt).
   assert (Hc : forall e, In e (faces (csubst delta a)) -> decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
     by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
   assert (Hr0 := Hr).
@@ -128,7 +123,8 @@ Proof.
     exact (proj1 (tyof_read _ _ _ _ _ _ Gre (glu_tyof _ _ _ _ _ _ _ (HT _ (Hc _ He)) Gre _ _ Pe)
       (crbty_venv _ _ _ _ _ _ EY))).
   - refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ E2).
-    intros e t He Et; exact (Hf e t He (crb_venv_eval _ _ _ _ _ _ _ Et)).
+    intros e t He Et; destruct (Pt _ (Hc _ He)) as (_ & _ & _ & Pn).
+    exact (gequiv_nf_read _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Pn (crb_venv_eval _ _ _ _ _ _ _ Et)).
   - pose proof (Pb dvar) as P0; rewrite ty_dsubst_id, dctx_id in P0.
     pose proof (cereg_shift dvar _ Gr) as G0.
     refine (proj1 (tyof_read _ _ _ _ _ _ G0 (glu_tyof _ _ _ _ _ _ _ (HB dvar) G0 _ _ P0) _)).

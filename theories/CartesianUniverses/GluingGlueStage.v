@@ -114,7 +114,7 @@ Section Parts.
     - intros s Hon.
       assert (Hs : decide [] (csubst (dcomp (dcomp s tau) delta) a) = true)
         by exact (decide_comp_on _ _ _ _ Hon).
-      destruct (H4 _ Hs) as (Ht & Hf & Hg); split; [| split].
+      destruct (H4 _ Hs) as (Ht & Hf & Hg & Hn); split; [| split; [| split]].
       + rewrite dctx_comp, ty_dsubst_comp.
         pose proof (glu_ext _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) (HT _ Hs)) as D.
         exact (proj1 (proj1 (glu_irrel _ _ _ _ _ _ _ _ D (HT1 s Hon) (Rs' tau s)) _ _) Ht).
@@ -126,6 +126,8 @@ Section Parts.
       + rewrite <- ty_dsubst_fun, dctx_comp, ty_dsubst_comp.
         change (fst (tm_dsubst tau f')) with (tm_dsubst tau (fst f')); rewrite tm_dsubst_comp.
         exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) Hg).
+      + rewrite <- ty_dsubst_equiv, dctx_comp, ty_dsubst_comp, tm_dsubst_comp.
+        exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (Er tau s) (Sd tau s) Hn).
   Qed.
 End Parts.
 
