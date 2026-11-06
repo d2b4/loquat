@@ -21,17 +21,12 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssrbool CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
-From Loquat.MLTTSigmaId Require Import LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Universe Poly Sigma
-  SigmaPair.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Induction Irrelevance
-  IrrelevancePER Properties Escape.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Poly Sigma.
+From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import SigmaPair.
+From Loquat.MLTTSigmaId.Validity Require Import Validity Induction IrrelevancePER Properties Escape.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Import Sigma.
 From Loquat.MLTTSigmaId.Validity Require Import ValidityTactics.
 
 Set Universe Polymorphism.

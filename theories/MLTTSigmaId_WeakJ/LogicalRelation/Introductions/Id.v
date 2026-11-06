@@ -21,9 +21,8 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Universe.
 From Loquat.LibLogRel Require Export LogRelIntroId.
 
 Set Universe Polymorphism.

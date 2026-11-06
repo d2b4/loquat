@@ -26,9 +26,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
-  Inversion
-  TransitivityLemmas Transitivity.
+From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion.
 From Loquat.LibLogRel Require Export LogRelTransitivityConsequences.
 
 Set Universe Polymorphism.

@@ -15,8 +15,7 @@
     License: MIT. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances LogicalRelation.
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping LogicalRelation.
 From Loquat.MLTTSigmaId.TypingProperties Require Import WeakDeclarativeInstance.
 Import WeakDeclarativeTypingProperties.
 

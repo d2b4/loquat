@@ -25,8 +25,7 @@
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Inversion Escape Irrelevance
-  Transitivity TransitivityConsequences.
+From Loquat.MLTTSigmaId.LogicalRelation Require Import Escape TransitivityConsequences.
 From Loquat.MLTTSigmaId.LogicalRelation Require Export ReductionLemmas.
 From Loquat.LibLogRel Require Export LogRelReduction.
 

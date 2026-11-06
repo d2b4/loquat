@@ -198,7 +198,7 @@ Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.escapeValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.substSTm.
 
-From Loquat.MLTTSigmaId.Validity.Introductions Require Var Pi Eta SimpleArr Nat Empty
+From Loquat.MLTTSigmaId.Validity.Introductions Require Var Pi Lambda Eta SimpleArr Nat Empty
   SigmaPair IdElim.
 
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Var.varnValid.
@@ -1017,7 +1017,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Escape.substSTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Id.idElimCompCongRed.
 
-From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Var Pi Eta SimpleArr Nat Empty
+From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Var Pi Lambda Eta SimpleArr Nat Empty
   SigmaPair IdElim.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Var.varnValid.

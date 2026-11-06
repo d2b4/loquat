@@ -19,10 +19,8 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion IrrelevanceSigId.
+From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion.
 From Loquat.LibLogRel Require Export LogRelIrrelevance.
 
 Set Universe Polymorphism.

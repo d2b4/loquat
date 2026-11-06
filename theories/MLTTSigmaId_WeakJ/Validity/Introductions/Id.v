@@ -21,17 +21,12 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssrbool CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
-From Loquat.MLTTSigmaId_WeakJ Require Import LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Universe Id.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelevance
-  IrrelevancePER Properties Escape.
-From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe Poly Var.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import ValidityTactics.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Id.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelevance Properties.
+From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe Var.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.

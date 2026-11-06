@@ -20,10 +20,8 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
-From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Ne.
 From Loquat.LibLogRel Require Export LogRelId.
 
 Set Primitive Projections.
