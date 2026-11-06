@@ -161,10 +161,7 @@ Proof.
     pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx.
     pose proof (cereg_ccons _ _ Rx Gr') as Gc.
     (* The pair's computation, at the renaming. *)
-    assert (Ee : comp_eq (cren xi (ceval (pair u v) rho delta))
-        (ceval (pair u v) (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta))).
-    { refine (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_trans _ _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ (creg_eval _ _ _ Gr)))
-        (comp_eq_shift_eval _ _ _ _ Gr))) (comp_eq_ren_eval _ _ _ _)). }
+    pose proof (comp_eq_eval_ren (pair u v) xi _ delta Gr) as Ee.
     assert (Cf : ccof x (ceval u (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta))).
     { refine (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_trans _ _ _ Ex (comp_eq_trans _ _ _ (comp_eq_ren_fst _ _) (comp_eq_fst _ _ Ee))))
         (ccof_fst_pair _ _ _ _ Gr')). }

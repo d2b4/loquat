@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's step from a term's computation, renamed, to its evaluation at the
-  renamed environment is written out twice, as the assertion `Ee` of `gsem_T_lam`
-  (`CartesianUniverses/GluingPiRules.v`) and of `gsem_T_pair`
-  (`GluingSigmaRules.v`), though `comp_eq_eval_kripke` holds it at any stage but
-  for the shift at `dvar`. Fixing it gains one statement, which `T_plam`'s rule
-  in (n4d5) would otherwise write a third time. Builds on it: those two proofs.
-  Fix, one batch: a lemma at the identity stage in `GluingPiParts.v`, read by
-  both.
 - C4's inversion of a clause at Π and at Σ is written twice over: `gpi_clause`
   (`CartesianUniverses/GluingPiRules.v`) and `gsigma_clause`
   (`GluingSigmaRules.v`) conclude what the `K_inv` arguments of `gpi_at` and

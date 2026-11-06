@@ -33,6 +33,15 @@ Import ListNotations.
 
 (** * Readings and derivations *)
 
+(** A term's computation, renamed, is its evaluation at the renamed environment. *)
+Lemma comp_eq_eval_ren t xi rho delta : cereg rho ->
+  comp_eq (cren xi (ceval t rho delta)) (ceval t (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta)).
+Proof.
+  intros G.
+  exact (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ (creg_eval _ _ _ G))))
+    (comp_eq_eval_kripke _ _ _ _ _ G)).
+Qed.
+
 (** A type related to a closure reads as the closure does. *)
 Lemma gty_rel_nbety Gamma T C rho delta N : cereg rho -> wf_ctx [] Gamma ->
   gty_rel Gamma T C rho delta -> crbty C rho delta N -> nbety Gamma T N.

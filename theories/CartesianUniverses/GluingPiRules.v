@@ -66,8 +66,7 @@ Proof.
   pose proof (cereg_ren xi _ (cereg_shift dvar _ Gr)) as Gr'.
   pose proof (cereg_ccons _ _ Rx Gr') as Gc.
   assert (Rc' : creg (capp (cren xi (ceval (lam t) rho delta)) x)) by exact (creg_app _ _ (creg_ren _ _ (creg_eval _ _ _ Gr)) Rx).
-  assert (Ee : comp_eq (cren xi (ceval (lam t) rho delta)) (ceval (lam t) (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta))).
-  { refine (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_trans _ _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ (creg_eval _ _ _ Gr))) (comp_eq_shift_eval _ _ _ _ Gr))) (comp_eq_ren_eval _ _ _ _)). }
+  pose proof (comp_eq_eval_ren (lam t) xi _ delta Gr) as Ee.
   assert (Cc : ccof (ceval t (ccons x (cenv_ren xi (cenv_shift dvar rho))) (dcomp dvar delta)) (capp (cren xi (ceval (lam t) rho delta)) x)).
   { refine (ccof_trans _ _ _ (ccof_sym _ _ (ccof_app_lam _ _ _ _ Gr' Rx)) (ccof_comp_eq _ _ (comp_eq_app _ _ _ _ (comp_eq_sym _ _ Ee) (comp_eq_refl _)))). }
   pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gc C (cper_r_ccof _ _ _ _ _ _ Gc Rc' Cc Pt) Gt) as G.
