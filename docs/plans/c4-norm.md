@@ -32,17 +32,6 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4c) reflection and reification, after C4-SNe's
-    `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
-    C3's `GluingReflection.v`, split:
-    - (n4c5) reflection and reification (`grefl` and `greif`,
-      `GluingReflectBase.v`) proved together by induction on a derivation,
-      with a case at each type former as its own lemma given the laws at its
-      parts, split:
-      - (n4c5d) the case at a Glue type off its cofibration, `gl_unglue`
-        asking reification at the equivalence as `greify`, which the
-        induction's hypothesis at `glu_glue`'s derivations supplies; and the
-        induction.
   - (n4d) the semantic rules of the type formers and the codes, after
     C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
     `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;
@@ -63,8 +52,9 @@ fragment, which has no Kan composition and no Glue types.
   context, is related in the completeness model to the closure's
   environment (`csub_per`), as C1b's `glue_env` holds `nbe_env`, so that
   the fundamental lemma of that model reads `T` and the closure alike.
-  (n4c)'s reflection and reification are the first to read the clauses
-  as stated.
+  Reflection and reification (`GluingReflect.v`) read the clauses as
+  stated and take `tyof` from them, so they do not test this; the
+  fundamental lemma of (n4f) is the first that must supply it.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since
@@ -75,5 +65,5 @@ fragment, which has no Kan composition and no Glue types.
   `teq_glue` already holds a derivation at `equiv T B`; so (n4b)'s
   normal Glue types keep their parts as C3's `nt_glue` does (a chain at
   the faces of the cofibration and a system at `equiv T B`), normal Glue
-  codes keep them as systems, and (n4c) to (n4f) follow C3's (l3) to
-  (l4c).
+  codes keep them as systems, and what is left of (n4) follows C3's (l3)
+  to (l4c).

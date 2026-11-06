@@ -437,3 +437,5 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingReflectPi.v` | written | C3's `GluingReflection.v`, its cases at Π |
 | `CartesianUniverses/GluingReflectSigma.v` | written | C3's `GluingReflection.v`, its cases at Σ |
 | `CartesianUniverses/GluingReflectPath.v` | written | C3's `GluingReflection.v`, its cases at paths |
+| `CartesianUniverses/GluingReflectGlue.v` | written | C3's `GluingReflection.v`, its cases at Glue types |
+| `CartesianUniverses/GluingReflect.v` | written | C3's `GluingReflection.v`, its induction |
