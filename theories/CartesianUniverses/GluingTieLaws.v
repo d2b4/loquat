@@ -154,6 +154,18 @@ Proof.
   exact (comp_eq_sym _ _ (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_shift_papp _ _ _)) (comp_eq_ren_papp _ _ _))).
 Qed.
 
+(** At a later stage, as a clause reads a path's line. *)
+Lemma gtie_papp_at sigma r Gamma T T1 t0 t1 u c : ty_eq [] Gamma T (TPath T1 t0 t1) -> creg c -> gtie Gamma T u c ->
+  gtie (dctx sigma Gamma) (ty_dsubst (dscons r sigma) T1) (papp (tm_dsubst sigma u) r) (cpapp (comp_shift sigma c) r).
+Proof.
+  intros EX Rc Hu.
+  pose proof (ty_eq_dsubst sigma _ _ _ EX) as EXs; cbn [ty_dsubst] in EXs.
+  pose proof (gtie_papp _ _ _ _ _ _ _ r EXs (creg_shift _ _ Rc) (gtie_dsubst sigma _ _ _ _ Rc Hu)) as P.
+  unfold ty_dsubst1 in P; rewrite ty_dsubst_comp in P.
+  rewrite (ty_dsubst_ext T1 _ (dscons r sigma)) in P; [exact P |].
+  intros [| n]; [reflexivity |]; cbn; unfold dup; cbn; rewrite dsubst_comp; apply dsubst_id.
+Qed.
+
 (** * The variable *)
 
 Lemma nterm_var k : nterm (var k).
@@ -175,6 +187,45 @@ Proof.
   refine (cper_l_ccof _ _ _ _ _ _ Gw (creg_eval _ _ _ GD) (ccof_sym _ _ (ccof_var _ _ _ GD)) _).
   apply (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gw Gr D2)); rewrite Ec.
   exact (creflect_rel_lvl _ _ _ _ _ _ _ _ _ Gw Gr (nterm_var m) D2).
+Qed.
+
+Lemma comp_eq_shift_reflect s A rho delta e : cereg rho ->
+  comp_eq (comp_shift s (creflect A rho delta e)) (creflect A (cenv_shift s rho) (dcomp s delta) (tm_dsubst s e)).
+Proof.
+  intros G m sigma; unfold comp_shift, creflect, vreflect, vshift; cbn.
+  rewrite tm_dsubst_comp; apply req_reflect;
+    [intros k t; exact (ceenv_sym _ _ (ceenv_shift_comp sigma s rho G) k m t) | apply dcomp_assoc].
+Qed.
+
+Lemma comp_eq_ren_reflect xi A rho delta e :
+  comp_eq (cren xi (creflect A rho delta e)) (creflect A (cenv_ren xi rho) delta (tm_ren xi e)).
+Proof.
+  intros m s; unfold cren, creflect, vreflect, vren; cbn.
+  destruct (eval_rd_ren m) as (_ & _ & _ & _ & _ & _ & _ & H & _).
+  rewrite tm_dsubst_ren; apply H; [intros k s'; apply req_refl | apply seq_refl].
+Qed.
+
+(** A variable is related to its reflection at any closure its type is related
+    to, at every later stage and renaming. *)
+Lemma gtie_var Gamma m B A rho delta : cereg rho -> in_ctx Gamma m B -> gty_rel Gamma B A rho delta ->
+  gtie Gamma B (var m) (creflect A rho delta (var m)).
+Proof.
+  intros Gr Hm Ht tau xi Delta Hxi HD.
+  destruct (Ht tau xi Delta Hxi HD) as (l & R & D).
+  pose proof (cereg_ren xi _ (cereg_shift tau _ Gr)) as Gx.
+  pose proof (cper_env_var _ _ _ _ _ _ l R (Hxi _ _ (in_ctx_dsubst tau _ _ _ Hm)) Gx D) as P.
+  refine (cper_r_eq _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) _ _ P).
+  - exact (creg_ren _ _ (creg_shift _ _ (creg_reflect _ _ _ _ Gr))).
+  - refine (comp_eq_sym _ _ (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_shift_reflect _ _ _ _ _ Gr)) _)).
+    exact (comp_eq_ren_reflect _ _ _ _ _).
+Qed.
+
+(** The variable of a family's binder. *)
+Lemma gtie_var0 Gamma T A rho delta : cereg rho -> gty_rel Gamma T A rho delta ->
+  gtie (T :: Gamma) (ty_ren S T) (var 0) (creflect A (cenv_ren S rho) delta (var 0)).
+Proof.
+  intros Gr Ht.
+  exact (gtie_var _ _ _ _ _ _ (cereg_ren _ _ Gr) (in_here _ _) (gty_rel_ren _ _ _ _ _ _ _ Gr (ren_ok_shift _ _) Ht)).
 Qed.
 
 (** * Examples *)

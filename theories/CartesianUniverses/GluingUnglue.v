@@ -76,6 +76,19 @@ Proof.
   exact (gl_conv _ _ _ _ _ _ _ _ _ _ (cereg_shift s _ Gr) Hga EqT (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hga))).
 Qed.
 
+(** So is its relation to its computation. *)
+Lemma gtie_glue_part a delta Gamma X a' T' f' B' u c s : creg c ->
+  entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
+  ty_eq [] Gamma X (TGlue a' T' f' B') -> decide [] (csubst (dcomp s delta) a) = true ->
+  gtie Gamma X u c -> gtie (dctx s Gamma) (ty_dsubst s T') (tm_dsubst s u) (comp_shift s c).
+Proof.
+  intros Rc H1 H2 EX Hs Hy.
+  pose proof (ty_eq_dsubst s _ _ _ EX) as EXs; cbn [ty_dsubst] in EXs.
+  pose proof (entails_at_stage _ _ _ _ H1 H2 Hs) as Ea.
+  pose proof (TE_trans _ _ _ _ _ EXs (TE_glue_face _ _ _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ EXs)) Ea)) as EqT.
+  exact (gtie_ty _ _ _ _ _ EqT (gtie_dsubst s _ _ _ _ Rc Hy)).
+Qed.
+
 (** * [unglue] *)
 
 (** [unglue] of a term glued at a Glue type, at the parts one stage's clause
@@ -93,9 +106,10 @@ Theorem gl_unglue l a T f B rho delta PB EB PT ET PF EF Gamma X a' T' f' B' u c 
   ty_eq [] Gamma X (TGlue a' T' f' B') ->
   gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   gl l (TGlue a T f B) rho delta Gamma X u c ->
+  gtie Gamma X u c ->
   gl l B rho delta Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
 Proof.
-  intros Gr HB HT HF Hcf Hc EX Pa Hu sigma.
+  intros Gr HB HT HF Hcf Hc EX Pa Hu Hy sigma.
   pose proof (proj1 (cper_reg _ _ _ _ _ Hc)) as Rc.
   pose proof (cereg_shift sigma _ Gr) as Gs.
   pose proof (creg_shift sigma _ Rc) as Rsc.
@@ -120,7 +134,7 @@ Proof.
     { intros s; exists (PB (dcomp s sigma)), (EB (dcomp s sigma)).
       exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) (cereg_shift _ _ Gs)
         (ceenv_sym _ _ (ceenv_shift_comp s sigma rho Gr)) (dcomp_assoc _ _ _) (HB _)). }
-    pose proof (gl_equiv_app _ _ _ _ _ _ _ _ _ _ _ _ Gs Rf Rsc Wd HFc Hcs HdB Hff Hgt Hb') as Happ.
+    pose proof (gl_equiv_app _ _ _ _ _ _ _ _ _ _ _ _ Gs Rf Rsc Wd HFc Hcs HdB Hff Hgt (gtie_glue_part _ _ _ _ _ _ _ _ _ _ _ Rc H1 H2 EX Hs Hy) Hb') as Happ.
     pose proof (ccof_cung_shift_on a f rho delta c sigma Gr Rc Hs) as CC.
     pose proof (cper_equiv_app _ _ _ _ _ _ _ _ Gs HFc Hcs) as Hb0.
     pose proof (creg_app _ _ (creg_fst _ Rf) Rsc) as Ra.

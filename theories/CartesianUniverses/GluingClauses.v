@@ -61,7 +61,9 @@ Definition gout (EA : (nat -> nat) -> stage -> gterm) (xi : nat -> nat) (sigma :
     existential at that stage names other parts, which no inversion of
     type equality relates to these. The domain is related to the closure in
     the completeness model ([gty_rel]), which gluing does not say through
-    normal forms and which decides the relation of an argument to its term. *)
+    normal forms and which decides the relation of an argument to its term.
+    An argument is related to its computation in that model too ([gtie]), for
+    the reification of a neutral's argument, which reads it. *)
 Definition gfam (A : ty) (rho : cenv) (delta : stage) (PA : (nat -> nat) -> stage -> gtype)
     (EA : (nat -> nat) -> stage -> gterm) (PB : (nat -> nat) -> stage -> comp -> gtype)
     (Gamma : list ty) (T1 T2 : ty) : Prop :=
@@ -70,6 +72,7 @@ Definition gfam (A : ty) (rho : cenv) (delta : stage) (PA : (nat -> nat) -> stag
   PA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) /\
   forall b x, cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) x x ->
     gout EA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) b x ->
+    gtie Delta (ty_ren xi (ty_dsubst sigma T1)) b x ->
     PB xi sigma x Delta (ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst sigma T2))).
 
 Definition gpair_ty (K : ty -> ty -> ty) A rho delta PA EA PB (C : ty) : gtype :=
@@ -82,6 +85,7 @@ Definition gpi_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp -> 
     forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
     forall b x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
       gout EA xi dvar Delta (ty_ren xi T1) b x ->
+      gtie Delta (ty_ren xi T1) b x ->
       EB xi dvar x Delta (ty_subst1 b (ty_ren (up_ren xi) T2)) (app (tm_ren xi u) b)
         (capp (cren xi c) x).
 
@@ -102,6 +106,7 @@ Definition gsigma_tm A B rho delta PA EA PB (EB : (nat -> nat) -> stage -> comp 
     forall x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
       comp_eq x (cren xi (cfst c)) ->
       gout EA xi dvar Delta (ty_ren xi T1) (fst (tm_ren xi u)) x ->
+      gtie Delta (ty_ren xi T1) (fst (tm_ren xi u)) x ->
       EB xi dvar x Delta (ty_subst1 (fst (tm_ren xi u)) (ty_ren (up_ren xi) T2)) (snd (tm_ren xi u))
         (cren xi (csnd c)).
 

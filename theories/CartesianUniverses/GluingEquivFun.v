@@ -78,10 +78,11 @@ Lemma gl_equiv_app l T B rho delta Gamma T' B' f' u F c : cereg rho -> creg F ->
   (forall s, exists P E, glu l B (cenv_shift s rho) (dcomp s delta) P E) ->
   gl l (equiv T B) rho delta Gamma (equiv T' B') f' F ->
   gl l T rho delta Gamma T' u c ->
+  gtie Gamma T' u c ->
   gty l B rho delta Gamma B' ->
   gl l B rho delta Gamma B' (app (equiv_fun f') u) (capp (cfst F) c).
 Proof.
-  intros Gr RF Rc Wd HF Hc HdB Hf Hu HB'.
+  intros Gr RF Rc Wd HF Hc HdB Hf Hu Hy HB'.
   (* The first projection. *)
   pose proof (cereg_shift dvar _ Gr) as G0.
   assert (E0 := ceenv_shift_dvar _ Gr).
@@ -126,7 +127,8 @@ Proof.
     (gl_conv _ _ _ _ _ _ _ _ _ _ Gr Hu Eq1 (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hu)))) as Hu3.
   assert (Hout : gout EA' (fun n => n) dvar Gamma (ty_ren (fun n => n) T11) u c).
   { rewrite ty_ren_id; exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ G2 HA' Hu3). }
-  pose proof (gl_pi_app _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G2 RF1 HA' HB1 Hg1 H2 _ _ (ren_ok_id _) Wd u c Hc3 Hout) as H3.
+  assert (Hy1 : gtie Gamma (ty_ren (fun n => n) T11) u c) by (rewrite ty_ren_id; exact (gtie_ty _ _ _ _ _ Eq1 Hy)).
+  pose proof (gl_pi_app _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G2 RF1 HA' HB1 Hg1 H2 _ _ (ren_ok_id _) Wd u c Hc3 Hout Hy1) as H3.
   rewrite tm_ren_id in H3.
   (* Along the model to [B]. *)
   assert (HA0 := cper_equiv_app _ _ _ _ _ _ _ _ Gr HF Hc).

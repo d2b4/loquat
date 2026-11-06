@@ -99,6 +99,13 @@ Proof.
     (H tau xi Delta Hxi HD)).
 Qed.
 
+(** Along an equality of types alone. *)
+Lemma gtie_ty Gamma T T' u c : ty_eq [] Gamma T T' -> gtie Gamma T u c -> gtie Gamma T' u c.
+Proof.
+  intros EX H tau xi Delta Hxi HD.
+  exact (cper_at_env_conv _ _ _ _ _ (ty_eq_later _ _ _ _ _ _ Hxi HD EX) (H tau xi Delta Hxi HD)).
+Qed.
+
 (** * A type related to a closure *)
 
 (** [T], read in the environment of each later context, is equal to the closure
@@ -165,6 +172,15 @@ Proof.
     (ceenv_ren_id _) (seq_refl _) P).
 Qed.
 
+(** At a renaming of the identity stage, as a clause reads its parts. *)
+Lemma gty_rel_at xi Gamma Delta T A rho delta : cereg rho -> ren_ok xi Gamma Delta ->
+  gty_rel Gamma T A rho delta -> gty_rel Delta (ty_ren xi T) A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta).
+Proof.
+  intros Gr Hxi H.
+  assert (H0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
+  pose proof (gty_rel_later _ _ _ _ _ _ _ _ Gr H0 H) as P; rewrite ty_dsubst_id in P; exact P.
+Qed.
+
 (** * A Glue type's function *)
 
 (** The function type of an equivalence, at a later stage and renaming. *)
@@ -184,6 +200,14 @@ Proof.
   intros Rc E H tau xi Delta Hxi HD.
   exact (cper_r_eq _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) (creg_ren _ _ (creg_shift _ _ Rc))
     (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ E)) (H tau xi Delta Hxi HD)).
+Qed.
+
+Lemma gtie_dsubst tau Gamma T u c : creg c -> gtie Gamma T u c ->
+  gtie (dctx tau Gamma) (ty_dsubst tau T) (tm_dsubst tau u) (comp_shift tau c).
+Proof.
+  intros Rc H.
+  pose proof (gtie_later tau (fun n => n) _ _ _ _ _ (ren_ok_id _) Rc H) as P; rewrite ty_ren_id, tm_ren_id in P.
+  exact (gtie_ext _ _ _ _ _ (creg_shift _ _ Rc) (comp_eq_ren_id _) P).
 Qed.
 
 Lemma gtie_ren xi Gamma Delta T u c : creg c -> ren_ok xi Gamma Delta -> gtie Gamma T u c ->

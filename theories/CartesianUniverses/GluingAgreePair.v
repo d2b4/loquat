@@ -73,13 +73,13 @@ Section Pairs.
     split; intros [Ht H]; (split; [apply SG; exact Ht |]); intros sigma xi Delta Hxi HD;
       destruct (H sigma xi Delta Hxi HD) as [H1 H2]; split.
     - exact (proj1 (proj1 (SA _ _) _ _) H1).
-    - intros b x Hx Hb; assert (Rx : RA xi sigma x x) by (apply CR, Hx).
+    - intros b x Hx Hb Hy; assert (Rx : RA xi sigma x x) by (apply CR, Hx).
       exact (proj1 (SB _ _ _ Rx _ _)
-               (H2 b x (proj1 (CL _ _ _) Rx) (proj2 (gout_agree _ _ _ _ _ _ Rx) Hb))).
+               (H2 b x (proj1 (CL _ _ _) Rx) (proj2 (gout_agree _ _ _ _ _ _ Rx) Hb) Hy)).
     - exact (proj2 (proj1 (SA _ _) _ _) H1).
-    - intros b x Hx Hb; assert (Rx : RA xi sigma x x) by (apply CL, Hx).
+    - intros b x Hx Hb Hy; assert (Rx : RA xi sigma x x) by (apply CL, Hx).
       exact (proj2 (SB _ _ _ Rx _ _)
-               (H2 b x (proj1 (CR _ _ _) Rx) (proj1 (gout_agree _ _ _ _ _ _ Rx) Hb))).
+               (H2 b x (proj1 (CR _ _ _) Rx) (proj1 (gout_agree _ _ _ _ _ _ Rx) Hb) Hy)).
   Qed.
 
   Lemma gpair_agree K C C' : gty_same (tyof C rho delta) (tyof C' rho' delta') ->
@@ -100,13 +100,13 @@ Section Pairs.
     intros St Rc Rc' Hap; split; intros (Hb0 & T1 & T2 & E1 & Hf & H).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ St Rc' Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj1 (gfam_agree _ _ _) Hf) |]].
-      intros xi Delta Hxi HD b x Hx Hb; assert (Rx : RA xi dvar x x) by (apply CR, Hx).
-      apply (proj1 (Hap _ _ Rx _ _ _)), (H xi Delta Hxi HD b x (proj1 (CL _ _ _) Rx)).
+      intros xi Delta Hxi HD b x Hx Hb Hy; assert (Rx : RA xi dvar x x) by (apply CR, Hx).
+      apply (proj1 (Hap _ _ Rx _ _ _)), (H xi Delta Hxi HD b x (proj1 (CL _ _ _) Rx)); [| exact Hy].
       exact (proj2 (gout_agree _ _ _ _ _ _ Rx) Hb).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ St) Rc Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj2 (gfam_agree _ _ _) Hf) |]].
-      intros xi Delta Hxi HD b x Hx Hb; assert (Rx : RA xi dvar x x) by (apply CL, Hx).
-      apply (proj2 (Hap _ _ Rx _ _ _)), (H xi Delta Hxi HD b x (proj1 (CR _ _ _) Rx)).
+      intros xi Delta Hxi HD b x Hx Hb Hy; assert (Rx : RA xi dvar x x) by (apply CL, Hx).
+      apply (proj2 (Hap _ _ Rx _ _ _)), (H xi Delta Hxi HD b x (proj1 (CR _ _ _) Rx)); [| exact Hy].
       exact (proj1 (gout_agree _ _ _ _ _ _ Rx) Hb).
   Qed.
 
@@ -123,26 +123,31 @@ Section Pairs.
        RA xi dvar x y) ->
     (forall xi x y, creg x -> creg y -> comp_eq x (cren xi (cfst c)) -> comp_eq y (cren xi (cfst c')) ->
        forall Delta X t, EB xi dvar x Delta X t (cren xi (csnd c)) <-> EB' xi dvar y Delta X t (cren xi (csnd c'))) ->
+    (forall xi x y, creg x -> creg y -> comp_eq x (cren xi (cfst c)) -> comp_eq y (cren xi (cfst c')) ->
+       forall Delta X t, gty_rel Delta X A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) ->
+       gtie Delta X t x <-> gtie Delta X t y) ->
     gsigma_tm A B rho delta PA EA PB EB Gamma T u c <-> gsigma_tm A' B' rho' delta' PA' EA' PB' EB' Gamma T u c'.
   Proof.
-    intros St Rc Rc' RS Gl Gl' Rf Rx Sn; pose proof (proj2 (SA (fun n => n) dvar)) as Sf.
+    intros St Rc Rc' RS Gl Gl' Rf Rx Sn Tx; pose proof (proj2 (SA (fun n => n) dvar)) as Sf.
     split; intros (Hb0 & T1 & T2 & E1 & Hf & _ & H1 & H2).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ St Rc' Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj1 (gfam_agree _ _ _) Hf) | split; [exact Gl' | split]]].
       + exact (proj1 (Sf _ _ _ _ _ Rf) H1).
-      + intros xi Delta Hxi HD y Hy Ey Hb.
+      + intros xi Delta Hxi HD y Hy Ey Hb Ht.
         pose proof (proj1 (cper_reg _ _ _ _ _ (Gl xi))) as Rg; pose proof (proj1 (cper_reg _ _ _ _ _ Hy)) as Rg'.
         assert (Ex := comp_eq_refl (cren xi (cfst c))).
         apply (proj1 (Sn _ _ _ Rg Rg' Ex Ey _ _ _)), (H2 xi Delta Hxi HD _ (Gl xi) Ex).
-        exact (proj2 (gout_rel _ _ _ _ _ _ _ (fun tau => RS _ _ tau _ _ (Rx _ _ _ Rg Rg' Ex Ey))) Hb).
+        * exact (proj2 (gout_rel _ _ _ _ _ _ _ (fun tau => RS _ _ tau _ _ (Rx _ _ _ Rg Rg' Ex Ey))) Hb).
+        * exact (proj2 (Tx _ _ _ Rg Rg' Ex Ey _ _ _ (gty_rel_at _ _ _ _ _ _ _ Gr Hxi (proj1 Hf))) Ht).
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ St) Rc Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj2 (gfam_agree _ _ _) Hf) | split; [exact Gl | split]]].
       + exact (proj2 (Sf _ _ _ _ _ Rf) H1).
-      + intros xi Delta Hxi HD x Hx Ex Hb.
+      + intros xi Delta Hxi HD x Hx Ex Hb Ht.
         pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rg; pose proof (proj1 (cper_reg _ _ _ _ _ (Gl' xi))) as Rg'.
         assert (Ey := comp_eq_refl (cren xi (cfst c'))).
         apply (proj2 (Sn _ _ _ Rg Rg' Ex Ey _ _ _)), (H2 xi Delta Hxi HD _ (Gl' xi) Ey).
-        exact (proj1 (gout_rel _ _ _ _ _ _ _ (fun tau => RS _ _ tau _ _ (Rx _ _ _ Rg Rg' Ex Ey))) Hb).
+        * exact (proj1 (gout_rel _ _ _ _ _ _ _ (fun tau => RS _ _ tau _ _ (Rx _ _ _ Rg Rg' Ex Ey))) Hb).
+        * exact (proj1 (Tx _ _ _ Rg Rg' Ex Ey _ _ _ (gty_rel_at _ _ _ _ _ _ _ Gr Hxi (proj1 (proj2 (gfam_agree _ _ _) Hf)))) Ht).
   Qed.
 End Pairs.
 
@@ -218,15 +223,15 @@ Section Moves.
       split; [exact E1 | split; [exact (proj1 (Gf _ _ _) Hf) | split; [| split]]].
       + intros xi; exact (proj1 (CR _ _ _) (conj eq_refl (Hx xi))).
       + exact (proj1 (SE _ _ _ _ _ _) H1).
-      + intros xi Delta Hxi HD x Hy Ex Hb.
+      + intros xi Delta Hxi HD x Hy Ex Hb Ht.
         assert (Hy0 := proj2 (proj2 (CR _ _ _) Hy)).
-        apply (proj1 (SF _ _ Hy0 _ _ _ _)), (H2 xi Delta Hxi HD x Hy0 Ex), (proj2 (Go _ _ _ _ _ Hy0) Hb).
+        apply (proj1 (SF _ _ Hy0 _ _ _ _)), (H2 xi Delta Hxi HD x Hy0 Ex); [exact (proj2 (Go _ _ _ _ _ Hy0) Hb) | exact Ht].
     - split; [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ St) (proj1 Hb0) Hb0) |]; exists T1, T2.
       split; [exact E1 | split; [exact (proj2 (Gf _ _ _) Hf) | split; [| split]]].
       + intros xi; exact (proj2 (proj2 (CR _ _ _) (Hx xi))).
       + exact (proj2 (SE _ _ _ _ _ _) H1).
-      + intros xi Delta Hxi HD x Hy Ex Hb.
-        apply (proj2 (SF _ _ Hy _ _ _ _)), (H2 xi Delta Hxi HD x (proj1 (CR _ _ _) (conj eq_refl Hy)) Ex), (proj1 (Go _ _ _ _ _ Hy) Hb).
+      + intros xi Delta Hxi HD x Hy Ex Hb Ht.
+        apply (proj2 (SF _ _ Hy _ _ _ _)), (H2 xi Delta Hxi HD x (proj1 (CR _ _ _) (conj eq_refl Hy)) Ex); [exact (proj1 (Go _ _ _ _ _ Hy) Hb) | exact Ht].
   Qed.
 End Moves.
 

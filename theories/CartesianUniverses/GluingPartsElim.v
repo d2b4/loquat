@@ -31,15 +31,19 @@ Lemma gpi_tm_parts l A B rho delta PA EA PB EB Gamma T u c S1 S2 : cereg rho ->
   forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
   forall b x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
     gout EA xi dvar Delta (ty_ren xi S1) b x ->
+    gtie Delta (ty_ren xi S1) b x ->
     EB xi dvar x Delta (ty_subst1 b (ty_ren (up_ren xi) S2)) (app (tm_ren xi u) b) (capp (cren xi c) x).
 Proof.
-  intros Gr HA HB Hg (_ & T1 & T2 & _ & Hf & Hb) xi Delta Hxi Wd b x Hx Hbx.
+  intros Gr HA HB Hg (_ & T1 & T2 & _ & Hf & Hb) xi Delta Hxi Wd b x Hx Hbx Hty.
   assert (Hxi0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
   assert (Hbx0 : gout EA xi dvar Delta (ty_ren xi (ty_dsubst dvar S1)) b x) by (rewrite ty_dsubst_id; exact Hbx).
-  pose proof (gfam_cod_eq l A B rho delta PA EA PB EB Gamma T1 T2 S1 S2 Gr HA HB Hf Hg dvar xi Delta b x Hxi0 Wd Hx Hbx0) as EQ.
+  assert (Hty0 : gtie Delta (ty_ren xi (ty_dsubst dvar S1)) b x) by (rewrite ty_dsubst_id; exact Hty).
+  pose proof (gfam_cod_eq l A B rho delta PA EA PB EB Gamma T1 T2 S1 S2 Gr HA HB Hf Hg dvar xi Delta b x Hxi0 Wd Hx Hbx0 Hty0) as EQ.
   pose proof (gout_dom_conv l A rho delta PA EA PB Gamma T1 T2 S1 S2 Gr HA Hf Hg dvar xi Delta b x Hxi0 Wd Hbx0) as H0.
-  rewrite ty_dsubst_id in H0; rewrite !ty_dsubst_id in EQ.
-  pose proof (Hb xi Delta Hxi Wd b x Hx H0) as H.
+  pose proof (gfam_dom_eq l A rho delta PA EA PB Gamma T1 T2 S1 S2 Gr HA Hf Hg dvar xi Delta Hxi0 Wd) as ET.
+  pose proof (gtie_ty _ _ _ _ _ (TE_sym _ _ _ _ ET) Hty0) as Ht1.
+  rewrite ty_dsubst_id in H0, Ht1; rewrite !ty_dsubst_id in EQ.
+  pose proof (Hb xi Delta Hxi Wd b x Hx H0 Ht1) as H.
   pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (cereg_ren xi _ (cereg_shift dvar _ Gr))) as R.
   exact (glu_tm_ty _ _ _ _ _ _ _ _ _ _ _ (HB xi dvar x Hx) R H EQ).
 Qed.
@@ -57,10 +61,11 @@ Lemma gl_pi_app l A B rho delta PA EA PB EB Gamma T T1 T2 u c : cereg rho -> cre
   forall xi Delta, ren_ok xi Gamma Delta -> wf_ctx [] Delta ->
   forall b x, cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) x x ->
     gout EA xi dvar Delta (ty_ren xi T1) b x ->
+    gtie Delta (ty_ren xi T1) b x ->
     gl l B (ccons x (cenv_ren xi (cenv_shift dvar rho))) (dcomp dvar delta) Delta
       (ty_subst1 b (ty_ren (up_ren xi) T2)) (app (tm_ren xi u) b) (capp (cren xi c) x).
 Proof.
-  intros Gr Gc HA HB Hf H xi Delta Hxi Wd b x Hx Hbx t.
+  intros Gr Gc HA HB Hf H xi Delta Hxi Wd b x Hx Hbx Hty t.
   destruct (H t) as (P' & E' & D' & He).
   destruct (glu_pi_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & _ & HE).
   apply HE in He.
@@ -68,9 +73,10 @@ Proof.
   pose proof (gfam_dsubst l A B rho delta t PA EA PB EB PA' EA' PB' EB' Gr HA HB HA' HB' Gamma T1 T2 Hf) as Hf'.
   pose proof (cper_stage A xi t rho delta x Gr Hx) as Hx'.
   pose proof (gout_stage l A rho delta t PA EA PA' EA' Gr HA HA' xi Delta _ b x Rx Hbx) as Hb'.
-  rewrite ty_dsubst_ren in Hb'.
+  pose proof (gtie_dsubst t _ _ _ _ Rx Hty) as Ht'.
+  rewrite ty_dsubst_ren in Hb', Ht'.
   pose proof (gpi_tm_parts _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift t _ Gr) HA' HB' Hf' He xi _
-    (ren_ok_dsubst t _ _ _ Hxi) (wf_ctx_dsubst t _ Wd) _ _ Hx' Hb') as HE'.
+    (ren_ok_dsubst t _ _ _ Hxi) (wf_ctx_dsubst t _ Wd) _ _ Hx' Hb' Ht') as HE'.
   pose proof (cereg_ccons _ _ (creg_shift t _ Rx) (cereg_ren xi _ (cereg_shift dvar _ (cereg_shift t _ Gr)))) as R1.
   pose proof (cereg_shift t _ (cereg_ccons _ _ Rx (cereg_ren xi _ (cereg_shift dvar _ Gr)))) as R2.
   exists (PB' xi dvar (comp_shift t x)), (EB' xi dvar (comp_shift t x)).
@@ -125,10 +131,11 @@ Lemma gl_snd l A B rho delta PA EA PB EB Gamma T S1 S2 u c : cereg rho -> creg c
      glu l B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) ->
   gfam A rho delta PA EA PB Gamma S1 S2 ->
   gl l (TSigma A B) rho delta Gamma T u c ->
+  gtie Gamma S1 (fst u) (cfst c) ->
   gl l B (ccons (cfst c) (cenv_ren (fun n => n) (cenv_shift dvar rho))) (dcomp dvar delta) Gamma
     (ty_subst1 (fst u) S2) (snd u) (csnd c).
 Proof.
-  intros Gr Gc HA HB Hg H t.
+  intros Gr Gc HA HB Hg H Hty t.
   pose proof (gl_fst _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gc HA HB Hg H) as Fst.
   destruct (H t) as (P' & E' & D' & He).
   destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & _ & HE).
@@ -150,13 +157,18 @@ Proof.
     pose proof (gl_dsubst _ t _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift dvar _ Gr)) (creg_fst _ Gc) Fst) as Ft.
     refine (gl_ext _ _ _ _ _ _ _ _ _ _ _ (cereg_shift t _ (cereg_ren _ _ (cereg_shift dvar _ Gr))) R0
       (ceenv_sym _ _ (ceenv_stage_dvar _ t rho Gr)) (seq_sym _ _ (seq_stage_dvar t delta)) Rx (comp_eq_shift_fst _ _) Ft). }
-  pose proof (gfam_cod_eq l A B _ _ PA' EA' PB' EB' _ T1 T2 _ _ Gt HA' HB' Hf Hg' dvar _ _ _ _ Hxi0 Wd Hx0 Hb0) as EQ.
+  (* its relation to the term *)
+  assert (Ht0 : gtie (dctx t Gamma) (ty_ren (fun n => n) (ty_dsubst dvar (ty_dsubst t S1))) (fst (tm_dsubst t u)) (cfst (comp_shift t c))).
+  { rewrite ty_ren_id, ty_dsubst_id.
+    exact (gtie_ext _ _ _ _ _ Rx (comp_eq_shift_fst _ _) (gtie_dsubst t _ _ _ _ (creg_fst _ Gc) Hty)). }
+  pose proof (gfam_cod_eq l A B _ _ PA' EA' PB' EB' _ T1 T2 _ _ Gt HA' HB' Hf Hg' dvar _ _ _ _ Hxi0 Wd Hx0 Hb0 Ht0) as EQ.
   rewrite !ty_ren_up_id, !ty_dsubst_id in EQ.
   (* the clause, read at the identity *)
   pose proof (gout_dom_conv l A _ _ PA' EA' PB' _ T1 T2 _ _ Gt HA' Hf Hg' dvar _ _ _ _ Hxi0 Wd Hb0) as Hb1.
-  rewrite ty_dsubst_id in Hb1.
-  rewrite <- (tm_ren_id (tm_dsubst t u)) in Hb1.
-  pose proof (H2 _ _ (ren_ok_id _) Wd _ Hx0 (comp_eq_sym _ _ (comp_eq_ren_id _)) Hb1) as H2'.
+  pose proof (gtie_ty _ _ _ _ _ (TE_sym _ _ _ _ (gfam_dom_eq l A _ _ PA' EA' PB' _ T1 T2 _ _ Gt HA' Hf Hg' dvar _ _ Hxi0 Wd)) Ht0) as Ht1.
+  rewrite ty_dsubst_id in Hb1, Ht1.
+  rewrite <- (tm_ren_id (tm_dsubst t u)) in Hb1, Ht1.
+  pose proof (H2 _ _ (ren_ok_id _) Wd _ Hx0 (comp_eq_sym _ _ (comp_eq_ren_id _)) Hb1 Ht1) as H2'.
   rewrite tm_ren_id, ty_ren_up_id in H2'.
   pose proof (cereg_ccons _ _ Rx R0) as R1.
   pose proof (cereg_shift t _ (cereg_ccons _ _ (creg_fst _ Gc) (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)))) as R2.

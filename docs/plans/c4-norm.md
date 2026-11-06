@@ -38,16 +38,6 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d2) the clauses read `gtie` (`GluingTie.v`), by the decision of
-      2026-11-05 on what a Glue type's parts hold, split:
-      - (n4d2c3b) together, since each needs the other: `gfam`, `gpi_tm` and
-        `gsigma_tm` ask `gtie` of their arguments, moved by
-        `GluingTieMove.v`'s `gtie_part_move`, so that reflection has it for the
-        reification of an argument; and `greif`, `gl_unglue` and `gl_equiv_app`
-        take `gtie` of the term, and reification passes it down by
-        `GluingTieLaws.v` and, at a Glue type's `unglue`, by
-        `GluingTieGlue.v`'s `gtie_unglue`, supplying it of the bound variable
-        from `gfam`'s `gty_rel` and of a first projection by `gtie_fst`;
     - (n4d3) glued substitutions and the semantic judgments, after C3's
       `GluingEnv.v` and `GluingSemantic.v`, a glued substitution holding
       `csub_per` from the context's environment to the closure's at every

@@ -117,8 +117,8 @@ Section Stage.
     rewrite dctx_comp in Hxi; rewrite !ty_dsubst_comp.
     destruct (Hf (dcomp s tau) xi Delta Hxi Wd) as [H1 H2]; split.
     - exact (proj1 (proj1 (gstage_dom xi _ s (seq_refl _)) _ _) H1).
-    - intros b x Hx Hb.
-      refine (proj1 (proj1 (gstage_cod xi _ s x (seq_refl _) Hx) _ _) (H2 b x (gstage_cper _ _ _ _ (seq_refl _) Hx) _)).
+    - intros b x Hx Hb Hy.
+      refine (proj1 (proj1 (gstage_cod xi _ s x (seq_refl _) Hx) _ _) (H2 b x (gstage_cper _ _ _ _ (seq_refl _) Hx) _ Hy)).
       exact (gout_dsubst _ _ _ _ _ _ Hb).
   Qed.
 End Stage.
@@ -165,14 +165,15 @@ Section Unique.
   Lemma gfam_cod_eq s xi Delta b x : ren_ok xi (dctx s Gamma) Delta -> wf_ctx [] Delta ->
     cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
     gout EA xi s Delta (ty_ren xi (ty_dsubst s S1)) b x ->
+    gtie Delta (ty_ren xi (ty_dsubst s S1)) b x ->
     ty_eq [] Delta (ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst s T2)))
       (ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst s S2))).
   Proof.
-    intros Hxi Wd Hx Hb.
+    intros Hxi Wd Hx Hb Hy.
     pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (Rs xi s)) as R.
     exact (tyof_unique _ _ _ _ _ _ _ _ R (ceenv_refl _) (seq_refl _)
-      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hf _ _ _ Hxi Wd) b x Hx (gout_dom_conv _ _ _ _ _ Hxi Wd Hb)))
-      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hg _ _ _ Hxi Wd) b x Hx Hb))).
+      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hf _ _ _ Hxi Wd) b x Hx (gout_dom_conv _ _ _ _ _ Hxi Wd Hb) (gtie_ty _ _ _ _ _ (TE_sym _ _ _ _ (gfam_dom_eq _ _ _ Hxi Wd)) Hy)))
+      (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Hx) R _ _ (proj2 (proj2 Hg _ _ _ Hxi Wd) b x Hx Hb Hy))).
   Qed.
 End Unique.
 

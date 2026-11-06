@@ -10,7 +10,8 @@
     Source: Written here, for the clauses of GluingClauses.v.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingAgree,
+    Dependencies: CartesianUniverses.GluingTieLaws,
+    CartesianUniverses.GluingAgree,
     CartesianUniverses.GluingConvParts, CartesianUniverses.NbeRbEl,
     CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeRbPi,
     CartesianUniverses.NbeRbSigma, CartesianUniverses.NbeSubstWk,
@@ -20,7 +21,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingAgree GluingConvParts.
-From Loquat.CartesianUniverses Require Import NbeRbEl NbeRbGlue NbeRbPi NbeRbSigma NbeSubstWk NfOfUnique.
+From Loquat.CartesianUniverses Require Import GluingTieLaws NbeRbEl NbeRbGlue NbeRbPi NbeRbSigma NbeSubstWk NfOfUnique.
 Import ListNotations.
 
 (** * Types *)
@@ -115,7 +116,8 @@ Proof.
   assert (Wc' : wf_ctx [] (ty_dsubst sigma T1 :: dctx sigma Gamma))
     by exact (C_cons _ _ _ Wc (nfty_of_wf _ _ _ Na)).
   destruct (proj2 Hf sigma S _ (ren_ok_shift _ _) Wc') as [_ H2].
-  specialize (H2 (var 0) _ Px Hv); rewrite ty_subst1_var0_shift in H2.
+  specialize (H2 (var 0) _ Px Hv (gtie_var0 _ _ _ _ _ (cereg_shift sigma _ Gr) (gty_rel_dsubst sigma _ _ _ _ _ Gr (proj1 Hf))));
+    rewrite ty_subst1_var0_shift in H2.
   pose proof (proj1 (cper_reg _ _ _ _ _ Px)) as Rx.
   destruct (glu_tyof _ _ _ _ _ _ _ (HB _ _ _ Px) (cereg_ccons _ _ Rx (Rr _ _)) _ _ H2) as (NB & RB & Nb & _).
   exists NA, NB; split; [exact RA | split; [exact RB | split; assumption]].

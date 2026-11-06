@@ -14,7 +14,8 @@
     by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectVar,
+    Dependencies: CartesianUniverses.GluingTieLaws,
+    CartesianUniverses.GluingReflectVar,
     CartesianUniverses.ContextLaws, CartesianUniverses.GluingAgreeFamily,
     CartesianUniverses.GluingConvParts, CartesianUniverses.GluingPartsElim,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
@@ -28,7 +29,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingReflectVar.
-From Loquat.CartesianUniverses Require Import ContextLaws GluingAgreeFamily GluingConvParts GluingPartsElim NbeCperStat
+From Loquat.CartesianUniverses Require Import GluingTieLaws ContextLaws GluingAgreeFamily GluingConvParts GluingPartsElim NbeCperStat
   NbeKanElLeft NbeNePath NbePathEnds NbeRbPath NbeSemDsubst NbeSemPath NbeShiftLaws NbeSubst Presupposition ReadingLaws.
 Import ListNotations.
 
@@ -92,7 +93,7 @@ Proof.
         (rcof_trans _ _ _ Hq (rcof_reflect_path _ _ _ _ _ _ (cereg_mono _ Gr)))) _).
       apply rcof_req; intros m; apply req_reflect; [| exact (dscons_seq _ _ _ (seq_sym _ _ (dcomp_id_l delta)))].
       intros k s; exact (ceenv_sym _ _ (ceenv_shift_dvar _ Gr) k m s).
-  - intros l' Gamma T u c t0' ((Rc & Tu & Ht) & T1 & t0 & t1 & EqT & Hp & _) Gc Hc Hd.
+  - intros l' Gamma T u c t0' ((Rc & Tu & Ht) & T1 & t0 & t1 & EqT & Hp & _) Gc Hy Hc Hd.
     destruct (gpath_parts_nfty l _ A a0 a1 rho delta PA EA Gamma T1 t0 t1 Gr HA (tyof_conv _ _ _ _ _ _ Ht EqT) Hp)
       as (NA & n0 & n1 & _ & Na & Nq).
     assert (HAl := fun s r => glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') (HA s r)).
@@ -101,7 +102,7 @@ Proof.
     pose proof (cper_path_line _ _ _ _ _ c c dshift (dvar 0) Gr Hc) as Cp.
     pose proof (gl_self _ _ _ _ _ _ _ _ _ _ (Gs dshift) (proj1 (cper_reg _ _ _ _ _ Cp)) (HAl dshift (dvar 0)) Gp) as Ep.
     destruct (cper_crb_self _ _ _ _ (Gs dshift) Cp) as (t' & Ct).
-    pose proof (proj2 (RA dshift (dvar 0)) _ _ _ _ _ _ Ep Gp Cp Ct) as Nt.
+    pose proof (proj2 (RA dshift (dvar 0)) _ _ _ _ _ _ Ep Gp (gtie_papp_at dshift (dvar 0) _ _ _ _ _ _ _ EqT Rc Hy) Cp Ct) as Nt.
     assert (Et : ty_dsubst (dscons (dvar 0) dshift) T1 = T1).
     { transitivity (ty_dsubst dvar T1); [apply ty_dsubst_ext; intros [| i]; reflexivity | apply ty_dsubst_id]. }
     rewrite Et, dctx_dshift in Nt.

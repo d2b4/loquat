@@ -59,10 +59,10 @@ Proof.
   intros Gr Hxi [Ht H]; split; [exact (gty_rel_ren _ _ _ _ _ _ _ Gr Hxi Ht) |]; intros s z Theta Hz HT.
   destruct (H s (fun n => z (xi n)) Theta (ren_ok_comp _ _ _ _ _ (ren_ok_dsubst s _ _ _ Hxi) Hz) HT) as [H1 H2].
   rewrite ty_dsubst_ren, ty_ren_comp; split; [exact H1 |].
-  intros b x Hx Hb.
+  intros b x Hx Hb Hy.
   rewrite ty_dsubst_ren, ty_ren_comp, (ty_ren_ext (ty_dsubst s T2) _ (up_ren (fun n => z (xi n))))
     by (intros [| n]; reflexivity).
-  exact (H2 b x (cper_part_ren _ _ _ _ _ _ _ Gr Hx) Hb).
+  exact (H2 b x (cper_part_ren _ _ _ _ _ _ _ Gr Hx) Hb Hy).
 Qed.
 
 Section Universe.

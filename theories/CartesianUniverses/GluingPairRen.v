@@ -93,11 +93,11 @@ Section Family.
         split; [exact (gbase_ren _ _ _ _ _ _ _ _ _ Hxi HD Hb) |].
         exists (ty_ren xi T1), (ty_ren (up_ren xi) T2); split; [exact (ty_eq_ren _ _ _ _ _ _ Hxi HD E1) |].
         split; [exact (gfam_ren _ _ _ _ _ _ _ _ _ _ _ Gr Hxi Hf) |].
-        intros z Theta Hz HT b x Hx Hb2.
+        intros z Theta Hz HT b x Hx Hb2 Hy.
         pose proof (cper_part_ren _ _ _ _ _ _ _ Gr Hx) as Hx'.
         pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx.
-        rewrite ty_ren_comp in Hb2.
-        pose proof (H _ Theta (ren_ok_comp _ _ _ _ _ Hxi Hz) HT b x Hx' Hb2) as H'.
+        rewrite ty_ren_comp in Hb2, Hy.
+        pose proof (H _ Theta (ren_ok_comp _ _ _ _ _ Hxi Hz) HT b x Hx' Hb2 Hy) as H'.
         rewrite tm_ren_comp, ty_ren_comp, (ty_ren_ext T2 _ (up_ren (fun n => z (xi n)))) by (intros [| n]; reflexivity).
         exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HB _ dvar x Hx')
           (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr)))
@@ -148,13 +148,13 @@ Section Family.
           assert (S1 := proj2 (proj2 (glu_laws l G Gext _ _ _ _ _ D1 (cereg_ren _ _ Gi)) _ _ _ _ Gv
             (ceenv_ren_comp _ _ _) (seq_refl _) (HA xi dvar))).
           exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HA xi dvar) Gv (creg_fst _ Rcx) Fs (proj1 (S1 _ _ _ _) H1')).
-        * intros z Theta Hz HT x Hx1 Ex Hb2.
+        * intros z Theta Hz HT x Hx1 Ex Hb2 Hy.
           pose proof (cper_part_ren _ _ _ _ _ _ _ Gr Hx1) as Hx'.
           pose proof (proj1 (cper_reg _ _ _ _ _ Hx1)) as Rx.
-          rewrite ty_ren_comp, tm_ren_comp in Hb2.
+          rewrite ty_ren_comp, tm_ren_comp in Hb2, Hy.
           assert (Ex' : comp_eq x (cren (fun n => z (xi n)) (cfst c))).
           { exact (comp_eq_trans _ _ _ Ex (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_sym _ _ Fs)) (comp_eq_ren_comp _ _ _))). }
-          pose proof (H2 _ Theta (ren_ok_comp _ _ _ _ _ Hxi Hz) HT x Hx' Ex' Hb2) as H'.
+          pose proof (H2 _ Theta (ren_ok_comp _ _ _ _ _ Hxi Hz) HT x Hx' Ex' Hb2 Hy) as H'.
           rewrite tm_ren_comp, ty_ren_comp, (ty_ren_ext T2 _ (up_ren (fun n => z (xi n)))) by (intros [| n]; reflexivity).
           exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HB _ dvar x Hx')
             (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr)))

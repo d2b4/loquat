@@ -76,13 +76,13 @@ Section Family.
       destruct H as (Hb & T1 & T2 & E1 & Hf & H).
       split; [exact (gbase_conv _ _ _ _ _ _ _ _ _ Hb EX Eu) |].
       exists T1, T2; split; [exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EX) E1) | split; [exact Hf |]].
-      intros xi Delta Hxi HD b x Hx Hbx.
+      intros xi Delta Hxi HD b x Hx Hbx Hty.
       assert (Hb0 := Hbx dvar); rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in Hb0.
       assert (Eb := Typing.E_refl _ _ _ _ (glu_tm_typed _ _ _ _ _ _ _ (HA xi dvar) _ _ _ _ Hb0)).
       assert (Ea := E_app _ _ _ _ _ _ _ _
         (tm_eq_ren _ _ _ _ _ _ _ Hxi HD (E_conv _ _ _ _ _ _ Eu E1)) Eb).
       exact (proj2 (IHB xi dvar x Hx (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx))
-        (cereg_ren _ _ (cereg_shift _ _ Gr)))) _ _ _ _ _ _ (H xi Delta Hxi HD b x Hx Hbx)
+        (cereg_ren _ _ (cereg_shift _ _ Gr)))) _ _ _ _ _ _ (H xi Delta Hxi HD b x Hx Hbx Hty)
         (tm_eq_ty_refl _ _ _ _ Ea) Ea).
     (* Σ *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; destruct H as (Ht & T1 & T2 & E1 & Hf).
@@ -97,7 +97,7 @@ Section Family.
       exists T1, T2; split; [exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EX) E1) |].
       split; [exact Hf | split; [exact Hx | split]].
       + exact (proj2 (IHA _ _ Gi) _ _ _ _ _ _ H1 (tm_eq_ty_refl _ _ _ _ Ef) Ef).
-      + intros xi Delta Hxi HD x Hz Ez Hbx.
+      + intros xi Delta Hxi HD x Hz Ez Hbx Hty.
         assert (Er := tm_eq_ren _ _ _ _ _ _ _ Hxi HD Eu'); cbn [ty_ren] in Er.
         assert (Efr := E_fst _ _ _ _ _ _ Er).
         assert (Esr := E_snd _ _ _ _ _ _ Er).
@@ -108,7 +108,8 @@ Section Family.
           exact (proj2 (IHA _ _ (cereg_ren _ _ (cereg_shift _ _ Gr))) _ _ _ _ _ _ (Hbx t)
             (tm_eq_ty_refl _ _ _ _ Et) Et). }
         exact (proj2 (IHB _ _ _ Hz (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hz)) (cereg_ren _ _ (cereg_shift _ _ Gr))))
-          _ _ _ _ _ _ (H2 xi Delta Hxi HD x Hz Ez Hb1)
+          _ _ _ _ _ _ (H2 xi Delta Hxi HD x Hz Ez Hb1
+            (gtie_conv _ _ _ _ _ _ (tm_eq_ty_refl _ _ _ _ (E_sym _ _ _ _ _ Efr)) (E_sym _ _ _ _ _ Efr) Hty))
           (ty_eq_subst1_arg _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu1) W2 (proj1 (tm_eq_has_ty _ _ _ _ _ Efr)) Efr) Esr).
     (* paths *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; destruct H as (Ht & T1 & t0 & t1 & E1 & Hp).

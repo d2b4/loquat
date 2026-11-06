@@ -49,15 +49,15 @@ Corollary glu_reflect l A rho delta P E Gamma T u e c : glu l A rho delta P E ->
   rcof (fun m => c m dvar) (fun m => reflect m A (cat rho m) delta e) -> E Gamma T u c.
 Proof. intros D Gr; exact (proj1 (glu_grr _ _ _ _ _ _ D Gr) _ _ _ _ _). Qed.
 
-(** Reification: a term glued at every stage is related to the readback of
-    its computation. *)
+(** Reification: a term glued at every stage, and related to its computation in
+    the completeness model, is related to the readback of its computation. *)
 Corollary gl_reify l A rho delta Gamma T u c t : cereg rho -> gl l A rho delta Gamma T u c ->
-  cper A rho delta c c -> crb A rho delta c t -> nf_of Gamma T u t.
+  gtie Gamma T u c -> cper A rho delta c c -> crb A rho delta c t -> nf_of Gamma T u t.
 Proof.
-  intros Gr Gc Hc Hd; destruct (Gc dvar) as (P & E & D & _).
+  intros Gr Gc Hy Hc Hd; destruct (Gc dvar) as (P & E & D & _).
   pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D) as D0.
   exact (proj2 (glu_grr _ _ _ _ _ _ D0 Gr) l _ _ _ _ _
-    (gl_self _ _ _ _ _ _ _ _ _ _ Gr (proj1 (cper_reg _ _ _ _ _ Hc)) D0 Gc) Gc Hc Hd).
+    (gl_self _ _ _ _ _ _ _ _ _ _ Gr (proj1 (cper_reg _ _ _ _ _ Hc)) D0 Gc) Gc Hy Hc Hd).
 Qed.
 
 (** * Examples *)

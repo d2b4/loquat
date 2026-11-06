@@ -38,14 +38,6 @@ Import ListNotations.
 
 (** * The environment of a context at a later stage *)
 
-Lemma comp_eq_shift_reflect s A rho delta e : cereg rho ->
-  comp_eq (comp_shift s (creflect A rho delta e)) (creflect A (cenv_shift s rho) (dcomp s delta) (tm_dsubst s e)).
-Proof.
-  intros G m sigma; unfold comp_shift, creflect, vreflect, vshift; cbn.
-  rewrite tm_dsubst_comp; apply req_reflect;
-    [intros k t; exact (ceenv_sym _ _ (ceenv_shift_comp sigma s rho G) k m t) | apply dcomp_assoc].
-Qed.
-
 Theorem cenv_per_stage s Gamma : wf_ctx [] Gamma -> forall xi,
   cenv_per (dctx s Gamma) dvar (cenv_ctx (dctx s Gamma) xi) (cenv_shift s (cenv_ctx Gamma xi)).
 Proof.

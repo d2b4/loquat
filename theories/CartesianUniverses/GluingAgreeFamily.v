@@ -153,7 +153,7 @@ Section Family.
           refine (proj2 (teq_ext_lvl _ _ _ _ _ _ _ _ (HA xi dvar) (Rr _ _) (Rr' _ _)) _ _ _ _ _
             (comp_eq_sym _ _ Ex) (comp_eq_sym _ _ Ey) Rg Rg').
           exact (teq_rel_ren_move l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HA0 (HA _ _) Gr Gr' (Rr _ _) (Rr' _ _) (Eshift _) Sd (Eshift' _) Sd' Rf0). }
-        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) SG _ _ _ _ _ _ _ St Rc Rc' _ _ _ Rf Rx _).
+        refine (gsigma_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ RA Gr CL CR SA (fun xi s x Rx => proj1 (SB xi s x x Rx)) SG _ _ _ _ _ _ _ St Rc Rc' _ _ _ Rf Rx _ _).
         * intros xi s t x y Rxy.
           apply (proj1 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _))).
           exact (cper_later _ _ _ _ _ _ _ _ Gr (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rxy)).
@@ -169,6 +169,11 @@ Section Family.
             (cereg_ccons _ _ Rg (Rr _ _)) (cereg_ccons _ _ Rg' (Rr' _ _)) _ Sd _ Sd' Rs0).
           -- intros [| k]; [exact (comp_eq_sym _ _ Ex) | exact (Eshift xi k)].
           -- intros [| k]; [exact (comp_eq_sym _ _ Ey) | exact (Eshift' xi k)].
+        * intros xi x y Rg Rg' Ex Ey Delta X t Ht.
+          assert (Pxy := proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) (Rx _ _ _ Rg Rg' Ex Ey)).
+          split.
+          -- exact (gtie_part_move l _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' FA Pxy Ht).
+          -- exact (gtie_part_move l _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' FA (cper_sym _ _ _ _ _ (Rr _ _) Pxy) Ht).
     (* paths *)
     - destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D1) as (PA & EA & DA & HP1 & HE1).
       destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D2) as (PA' & EA' & DA' & HP2 & HE2).

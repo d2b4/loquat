@@ -12,7 +12,8 @@
     [crb_unique]), not inverted, since a computation's readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectVar,
+    Dependencies: CartesianUniverses.GluingTieLaws,
+    CartesianUniverses.GluingReflectVar,
     CartesianUniverses.ContextLaws, CartesianUniverses.GluingAgreeParts,
     CartesianUniverses.GluingConvParts, CartesianUniverses.GluingPartsElim,
     CartesianUniverses.NbeCperStat, CartesianUniverses.NbeGlueCodes,
@@ -27,7 +28,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingReflectVar.
-From Loquat.CartesianUniverses Require Import ContextLaws GluingAgreeParts GluingConvParts GluingPartsElim NbeCperStat
+From Loquat.CartesianUniverses Require Import GluingTieLaws ContextLaws GluingAgreeParts GluingConvParts GluingPartsElim NbeCperStat
   NbeGlueCodes NbeKanElLeft NbeNeApp NbeNePair NbeRbPi NbeRbSigma NbeRenLaws NbeSemSigmaRel NbeShiftLaws NbeSubst NbeSubstWk NfOfRen
   Presupposition ReadingLaws.
 Import ListNotations.
@@ -152,7 +153,7 @@ Proof.
       refine (rcof_trans _ _ _ (rcof_cfst_ne _ B _ _ _ _ Gr Rc Hq) _).
       apply rcof_req; intros m; apply req_reflect; [| exact (seq_sym _ _ (dcomp_id_l _))].
       intros k s; exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr) k m s).
-    + intros xi Delta Hxi Wd x Hx Ex Hb.
+    + intros xi Delta Hxi Wd x Hx Ex Hb Hy.
       pose proof (proj1 (cper_reg _ _ _ _ _ Hx)) as Rx.
       pose proof (proj1 nf_of_ren_all _ _ _ _ He1 xi Delta Hxi Wd) as He'; cbn [ty_ren] in He'.
       pose proof (proj1 (proj2 (proj2 nf_of_ren_all)) _ _ _ Na xi Delta Hxi Wd) as Na'.
@@ -161,17 +162,18 @@ Proof.
       pose proof (nbety_ren _ _ _ _ _ Hxi (proj2 (ty_eq_wf_ty _ _ _ _ EqT)) Nq) as Nq'; cbn [ty_ren] in Nq'.
       assert (Hxi0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
       pose proof (proj2 (proj2 Hf dvar xi Delta Hxi0 Wd) (fst (tm_ren xi u)) x Hx) as HP.
-      rewrite !ty_dsubst_id in HP; specialize (HP Hb).
+      rewrite !ty_dsubst_id in HP; specialize (HP Hb Hy).
       exact (proj1 (RB xi dvar x Hx) _ _ _ (snd (tm_ren xi e)) _ HP (no_snd _ _ _ _ _ _ _ He' Na' Nb' Nq')
         (proj2 (cper_sigma_ren A B rho delta c xi Gr Hc) x Hx Ex) (rcof_csnd_ne A B _ _ _ _ xi x Gr Rc Rx Ex Hq)).
-  - intros l' Gamma T u c t0 ((Rc & Tu & Ht) & T1 & T2 & EqT & Hf & Gd & H1 & H2) Gc Hc Hd.
+  - intros l' Gamma T u c t0 ((Rc & Tu & Ht) & T1 & T2 & EqT & Hf & Gd & H1 & H2) Gc Hy Hc Hd.
     pose proof (has_ty_wf_ctx _ _ _ _ Tu) as Wc.
     destruct (Parts Gamma T T1 T2 c Wc Hc Ht EqT Hf) as (NA & NB & Na & Nb & Nq).
     assert (HAl := fun xi s => glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') (HA xi s)).
     assert (HBl := fun xi s x H => glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') (HB xi s x H)).
     pose proof (gl_cumu l' _ _ _ _ _ _ _ _ (Nat.le_max_r l l') Gc) as Gc'.
     pose proof (gl_fst _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc HAl HBl Hf Gc') as F1.
-    pose proof (gl_snd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc HAl HBl Hf Gc') as F2.
+    pose proof (gtie_fst _ _ _ _ _ _ EqT Rc Hy) as Yf.
+    pose proof (gl_snd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc HAl HBl Hf Gc' Yf) as F2.
     pose proof (gsigma_guard _ _ _ _ Gr Rc Gd) as C1.
     pose proof (proj1 (cper_reg _ _ _ _ _ C1)) as Rf.
     assert (Gf := cereg_ccons _ _ Rf Gi).
@@ -180,14 +182,18 @@ Proof.
       exact (cper_ext _ _ _ _ _ _ _ Gf (comp_eq_ren_id _) (comp_eq_ren_id _) (creg_snd _ Rc) (creg_snd _ Rc) C). }
     destruct (cper_crb_self _ _ _ _ Gi C1) as (t1 & Ct1).
     destruct (cper_crb_self _ _ _ _ Gf C2) as (t2 & Ct2).
-    pose proof (proj2 (RA _ dvar) _ _ _ _ _ _ H1 F1 C1 Ct1) as N1.
+    pose proof (proj2 (RA _ dvar) _ _ _ _ _ _ H1 F1 Yf C1 Ct1) as N1.
     (* The clause's second projection, read at the identity. *)
     assert (Hv : gout EA (fun n => n) dvar Gamma (ty_ren (fun n => n) T1) (fst (tm_ren (fun n => n) u)) (cfst c)).
     { rewrite ty_ren_id, tm_ren_id; exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ Gr HAl F1). }
-    pose proof (H2 _ _ (ren_ok_id _) Wc _ C1 (comp_eq_sym _ _ (comp_eq_ren_id _)) Hv) as H2'.
+    assert (Yv : gtie Gamma (ty_ren (fun n => n) T1) (fst (tm_ren (fun n => n) u)) (cfst c))
+      by (rewrite ty_ren_id, tm_ren_id; exact Yf).
+    pose proof (H2 _ _ (ren_ok_id _) Wc _ C1 (comp_eq_sym _ _ (comp_eq_ren_id _)) Hv Yv) as H2'.
     rewrite tm_ren_id, ty_ren_up_id in H2'.
     pose proof (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ (HB _ dvar _ C1) Gf (creg_snd _ Rc) (comp_eq_ren_id _) H2') as E2.
-    pose proof (proj2 (RB _ dvar _ C1) _ _ _ _ _ _ E2 F2 C2 Ct2) as N2.
+    pose proof (gtie_snd _ _ _ _ _ _ (proj2 (wf_sigma_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ EqT))))
+      (T_fst _ _ _ _ _ (T_conv _ _ _ _ _ Tu EqT)) EqT Rc Hy) as Ys.
+    pose proof (proj2 (RB _ dvar _ C1) _ _ _ _ _ _ E2 F2 Ys C2 Ct2) as N2.
     assert (Cl : crb (TSigma A B) rho delta c (pair t1 t2)).
     { apply (crb_pair _ _ _ _ _ _ _ Gr Rc).
       - exact (crb_move _ _ _ _ _ _ _ _ (ceenv_ren_id_shift _ Gr) (dcomp_id_l _) (comp_eq_refl _) Ct1).

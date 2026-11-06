@@ -16,7 +16,8 @@
     since a computation's readings are by fuel.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.GluingReflectPath,
+    Dependencies: CartesianUniverses.GluingTieGlue,
+    CartesianUniverses.GluingReflectPath,
     CartesianUniverses.GluingUnglue, CartesianUniverses.NbeKanElLeft,
     CartesianUniverses.NbeNeUnglue, CartesianInterval.Decision, CartesianInterval.Faces,
     CartesianInterval.FacesCanon, CartesianInterval.StageDecisions, Stdlib.
@@ -26,7 +27,7 @@
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon StageDecisions.
 From Loquat.CartesianUniverses Require Export GluingReflectPath GluingUnglue.
-From Loquat.CartesianUniverses Require Import NbeKanElLeft NbeNeUnglue.
+From Loquat.CartesianUniverses Require Import GluingTieGlue NbeKanElLeft NbeNeUnglue.
 Import ListNotations.
 
 (** * The equivalence *)
@@ -93,7 +94,7 @@ Proof.
     + intros m m' Hm; apply reflect_le; [exact Hm | intros k; apply (cereg_mono _ Gr); lia | apply seq_refl].
     + refine (rcof_trans _ _ _ (rcof_unglue_reflect _ _ _ _ _ _ e (cereg_mono _ Gr) Hoff) _).
       apply rcof_req; intros m; apply req_reflect; [intros k s0; exact (Ce k m s0) | exact Sd].
-  - intros l' Gamma X u c t ((Rc & Tu & Ht) & a' & T' & f' & B' & EX & Pa & Hun) Gc Hc Hd.
+  - intros l' Gamma X u c t ((Rc & Tu & Ht) & a' & T' & f' & B' & EX & Pa & Hun) Gc Hy Hc Hd.
     pose proof (fun s => cper_glue_equiv _ _ _ _ _ _ _ _ s Gr Hoff Hc) as Hcf.
     destruct (gglue_parts_nf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff HB HT
       (tyof_conv _ _ _ _ _ _ Ht EX) Pa) as (S' & s0 & X' & _ & Ng & Nb).
@@ -103,10 +104,15 @@ Proof.
     assert (HFk := fun s Hs => glu_cumu l k _ _ _ _ _ (Nat.le_max_l l l') (HF s Hs)).
     pose proof (gl_cumu l' k _ _ _ _ _ _ _ (Nat.le_max_r l l') Gc) as Gk.
     destruct (cper_glue_off_parts _ _ _ _ _ _ _ _ Gr Hoff Hc) as (_ & _ & Cu & Ct).
-    pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr HBk HTk HFk Hcf Hc EX Pa Gk) as Gu.
+    pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr HBk HTk HFk Hcf Hc EX Pa Gk Hy) as Gu.
     destruct (cper_crb_self _ _ _ _ Gr Cu) as (b & Cb).
     pose proof (creg_unglue a rho delta _ _ (creg_eval f _ delta Gr) Rc) as Ru.
-    pose proof (proj2 (RB dvar) k _ _ _ _ b Hun (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Ru (comp_eq_refl _) Gu)
+    assert (Hg : forall s, decide [] (csubst (dcomp s delta) a) = true ->
+      gtie (dctx s Gamma) (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f'))
+        (cfst (ceval f (cenv_shift s rho) (dcomp s delta)))).
+    { intros s Hs; exact (proj2 (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Pa)) s Hs))))). }
+    pose proof (gtie_unglue _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc EX (proj1 Pa) (proj1 (proj2 Pa)) Hg Hy) as Yu.
+    pose proof (proj2 (RB dvar) k _ _ _ _ b Hun (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Ru (comp_eq_refl _) Gu) Yu
       (cper_eenv _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Cu) (crb_move _ _ _ _ _ _ _ _ Ce Sd (comp_eq_refl _) Cb)) as Nu.
     assert (Hfc : forall e, In e (faces (csubst delta a)) -> decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
       by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
@@ -120,7 +126,8 @@ Proof.
     intros e n He En.
     pose proof (gl_glue_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc (proj1 Pa) (proj1 (proj2 Pa)) EX (Hfc e He) Gk) as Ge.
     pose proof (gl_self _ _ _ _ _ _ _ _ _ _ (Gs _) (creg_shift _ _ Rc) (HTk _ (Hfc e He)) Ge) as Ee.
-    exact (proj2 (RT _ (Hfc e He)) k _ _ _ _ n Ee Ge (Ct _ (Hfc e He)) (ex_intro _ m En)).
+    exact (proj2 (RT _ (Hfc e He)) k _ _ _ _ n Ee Ge
+      (gtie_glue_part _ _ _ _ _ _ _ _ _ _ _ Rc (proj1 Pa) (proj1 (proj2 Pa)) EX (Hfc e He) Hy) (Ct _ (Hfc e He)) (ex_intro _ m En)).
 Qed.
 
 (** * Examples *)

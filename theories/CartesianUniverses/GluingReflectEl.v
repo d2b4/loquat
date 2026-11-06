@@ -66,7 +66,7 @@ Proof.
     intros m; destruct (Hd m) as [E | E]; rewrite E; (split; [exact I |]); intros t0 Ht; [discriminate |].
     injection Ht as <-.
     exact (nf_of_ty _ _ _ _ _ (nf_ne_el _ _ _ _ (ne_of_ty _ _ _ _ _ He (TE_sym _ _ _ _ Eq))) Eq).
-  - intros _ Gamma T u c t0 [_ Hg] _ Hc ([| m] & Hr); [discriminate |]; rewrite readback_el in Hr.
+  - intros _ Gamma T u c t0 [_ Hg] _ _ Hc ([| m] & Hr); [discriminate |]; rewrite readback_el in Hr.
     destruct (eval_ne_reads t rho delta e0 m Gr He0) as [E | E]; rewrite E in Hr; [discriminate |].
     exact (proj2 (Hg (S m)) t0 Hr).
 Qed.
@@ -88,13 +88,13 @@ Proof.
   - intros Gamma X u e c Hp He Hc Hq.
     refine (Hr _ _ _ e _ Hp He (proj1 (cper_glue_on _ _ _ _ _ _ _ _ Gr Ha) Hc) _).
     exact (rcof_trans _ _ _ Hq (rcof_reflect_glue_on _ _ _ _ _ _ e (cereg_mono _ Gr) Ha)).
-  - intros l Gamma X u c t He Gc Hc Hd.
+  - intros l Gamma X u c t He Gc Hy Hc Hd.
     pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ Gr Ha) Hc) as Hc'.
     pose proof (proj1 (proj1 (cper_reg _ _ _ _ _ Hc))) as Mc.
     destruct (cper_crb_self _ _ _ _ Gr Hc') as (t' & Ht).
     pose proof (crb_glue_on a T f B _ _ _ _ (cereg_mono _ Gr) Mc Ha Ht) as Ht'.
     rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht').
-    exact (Hb _ _ _ _ _ _ He (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Ha Gc) Hc' Ht).
+    exact (Hb _ _ _ _ _ _ He (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Ha Gc) Hy Hc' Ht).
 Qed.
 
 (** The relation at [TEl t], where [t] reads a code, is at the code's
@@ -144,13 +144,13 @@ Proof.
   - intros Gamma X u e c Hp He Hc Hq.
     refine (Hr _ _ _ e _ Hp He (cper_el_code _ _ _ _ _ _ _ Gr Hk Hc) _).
     exact (rcof_trans _ _ _ Hq (rcof_reflect_el _ _ _ _ _ e (cereg_mono _ Gr) Hk)).
-  - intros l Gamma X u c t0 He Gc Hc Hd.
+  - intros l Gamma X u c t0 He Gc Hy Hc Hd.
     destruct (gl_el _ _ _ _ _ _ _ _ _ _ Gr Hk Hc Gc) as (l' & Gc').
     pose proof (cper_el_code _ _ _ _ _ _ _ Gr Hk Hc) as Hc'.
     pose proof (proj1 (proj1 (cper_reg _ _ _ _ _ Hc))) as Mc.
     destruct (cper_crb_self _ _ _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)) Hc') as (t' & Ht).
     pose proof (crb_el _ _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hk Ht) as Ht'.
-    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht'); exact (Hb _ _ _ _ _ _ He Gc' Hc' Ht).
+    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht'); exact (Hb _ _ _ _ _ _ He Gc' Hy Hc' Ht).
 Qed.
 
 (** * Examples *)
