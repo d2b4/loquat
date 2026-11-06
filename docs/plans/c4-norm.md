@@ -29,8 +29,7 @@ fragment, which has no Kan composition and no Glue types.
   reading, as C4-SNe's `Computability.v`, with C3's relation to normal
   forms for its equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4b) the relation: `NfOfRen.v` (after C3's), with a reading's
-    renaming by `EvalRen.v`; its clauses, extensionality in the
+  - (n4b) the relation: its clauses, extensionality in the
     readings, and closure under substitutions of dimensions and
     renamings, after C4-SNe's `Computability.v` and C3's `Gluing.v`,
     `GluingS1.v`. Its likely form: at Π, Σ and path readings, free of
