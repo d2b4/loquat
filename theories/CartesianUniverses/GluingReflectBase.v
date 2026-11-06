@@ -44,9 +44,12 @@ Definition grefl (A : ty) (rho : cenv) (delta : stage) (P : gtype) (E : gterm) :
   forall Gamma T u e c, P Gamma T -> ne_of Gamma u e T -> cper A rho delta c c ->
     rcof (fun m => c m dvar) (fun m => reflect m A (cat rho m) delta e) -> E Gamma T u c.
 
-(** Reification at a closure and its relation on terms. *)
+(** Reification at a closure and its relation on terms, of a term glued at
+    every later stage, at any level: a second projection's type asks the
+    first projection glued at every later stage. *)
 Definition greif (A : ty) (rho : cenv) (delta : stage) (E : gterm) : Prop :=
-  forall Gamma T u c t, E Gamma T u c -> cper A rho delta c c -> crb A rho delta c t -> nf_of Gamma T u t.
+  forall l Gamma T u c t, E Gamma T u c -> gl l A rho delta Gamma T u c -> cper A rho delta c c ->
+    crb A rho delta c t -> nf_of Gamma T u t.
 
 Definition grr (A : ty) (rho : cenv) (delta : stage) (P : gtype) (E : gterm) : Prop :=
   grefl A rho delta P E /\ greif A rho delta E.
@@ -55,7 +58,7 @@ Lemma grr_same A rho delta P E Q F : gty_same P Q -> gtm_same E F -> grr A rho d
 Proof.
   intros HP HE [Hr Hb]; split.
   - intros Gamma T u e c Hp He Hc Hq; apply HE, (Hr _ _ _ e); [apply HP, Hp | exact He | exact Hc | exact Hq].
-  - intros Gamma T u c t He; apply Hb, HE, He.
+  - intros l Gamma T u c t He; apply (Hb l), HE, He.
 Qed.
 
 (** * Readings below a normal form *)
@@ -113,7 +116,7 @@ Proof.
     split; [exact (conj Rc (conj (ne_of_typed _ _ _ _ He) Hp)) |].
     intros m; destruct (Hd m) as [E | E]; rewrite E; (split; [exact I |]); intros t Ht; [discriminate |].
     injection Ht as <-; exact (nf_ne _ _ _ (ne_of_ty _ _ _ _ _ He (tyof_bool _ _ _ _ Hp))).
-  - intros Gamma T u c t [(_ & _ & Hp) Hg] _ ([| m] & Hr); [discriminate |]; cbn [readback] in Hr.
+  - intros _ Gamma T u c t [(_ & _ & Hp) Hg] _ _ ([| m] & Hr); [discriminate |]; cbn [readback] in Hr.
     exact (nf_of_ty _ _ _ _ _ (proj2 (Hg (S m)) t Hr) (TE_sym _ _ _ _ (tyof_bool _ _ _ _ Hp))).
 Qed.
 
@@ -129,7 +132,7 @@ Proof.
     destruct (rcof_nf_reads _ _ _ (proj1 Rc) Hg Hx Hq) as [_ Hn].
     split; [exact (conj Rc (conj (ne_of_typed _ _ _ _ He) Hp)) |].
     exact (gs1_nf _ _ _ _ Hn (gs1_head_ne _ _ _ _ He) (nf_ne_s1 _ _ _ (ne_of_ty _ _ _ _ _ He (tyof_s1 _ _ _ _ Hp)))).
-  - intros Gamma T u c t [(Rc & _ & Hp) Hg] _ (m & Hr).
+  - intros _ Gamma T u c t [(Rc & _ & Hp) Hg] _ _ (m & Hr).
     exact (nf_of_ty _ _ _ _ _ (gs1_reify _ _ _ _ _ _ _ _ Hg Rc Hr) (TE_sym _ _ _ _ (tyof_s1 _ _ _ _ Hp))).
 Qed.
 
@@ -151,7 +154,7 @@ Proof.
     + intros A' d' (m & r & E); destruct (Hd m) as [E' | E']; rewrite E' in E; discriminate.
     + intros e' (m & E); destruct (Hd m) as [E' | E']; rewrite E' in E; [discriminate |].
       injection E as <-; rewrite (unlift_ne _ Hh); exact (nt_el _ _ _ _ He').
-  - intros Gamma T u c t [(_ & _ & Hp) (Hr & _)] _ (m & Hb).
+  - intros _ Gamma T u c t [(_ & _ & Hp) (Hr & _)] _ _ (m & Hb).
     exact (nf_of_ty _ _ _ _ _ (Hr _ _ Hb) (TE_sym _ _ _ _ (tyof_univ _ _ _ _ _ Hp))).
 Qed.
 

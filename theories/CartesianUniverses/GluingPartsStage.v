@@ -198,6 +198,17 @@ Proof.
   - exact (cereg_ren xi _ (cereg_shift dvar _ (cereg_shift t _ Gr))).
 Qed.
 
+(** [gout] at a family's relation is [gl] at its closure. *)
+Lemma gl_of_gout l A rho delta PA EA xi s Delta T b x : cereg rho ->
+  (forall xi s, glu l A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) ->
+  gout EA xi s Delta T b x -> gl l A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) Delta T b x.
+Proof.
+  intros Gr HA H t; exists (PA xi (dcomp t s)), (EA xi (dcomp t s)); split; [| exact (H t)].
+  exact (glu_ext _ _ _ _ _ _ _ _ (cereg_ren xi _ (cereg_shift (dcomp t s) _ Gr))
+    (cereg_shift t _ (cereg_ren xi _ (cereg_shift s _ Gr))) (ceenv_ren_shift xi t s rho Gr) (dcomp_assoc _ _ _)
+    (HA xi (dcomp t s))).
+Qed.
+
 (** [gl] at a family's closure is [gout] at its relation. *)
 Lemma gout_of_gl l A rho delta PA EA xi s Delta T b x : cereg rho ->
   (forall xi s, glu l A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) ->

@@ -435,3 +435,4 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingReflectEl.v` | written | C3's `GluingReflection.v` at a Glue type on its cofibration; neutral and decoded codes after C4-SNe's `ComputabilityLaws.v` |
 | `CartesianUniverses/GluingReflectVar.v` | written | C3's `GluingReflection.v`, the variable glued at a domain |
 | `CartesianUniverses/GluingReflectPi.v` | written | C3's `GluingReflection.v`, its cases at Π |
+| `CartesianUniverses/GluingReflectSigma.v` | written | C3's `GluingReflection.v`, its cases at Σ |

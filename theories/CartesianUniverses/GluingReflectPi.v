@@ -16,7 +16,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingReflectVar,
     CartesianUniverses.ContextLaws, CartesianUniverses.GluingConvParts,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
+    CartesianUniverses.GluingPartsElim, CartesianUniverses.NbeCperStat, CartesianUniverses.NbeKanElLeft,
     CartesianUniverses.NbeKanPiLaws, CartesianUniverses.NbeNeApp,
     CartesianUniverses.NbeRbPi, CartesianUniverses.NbeReflectPi,
     CartesianUniverses.NbeShiftLaws,
@@ -26,9 +26,9 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingReflectVar.
-From Loquat.CartesianUniverses Require Import ContextLaws GluingConvParts NbeCperStat NbeKanElLeft NbeKanPiLaws NbeNeApp
+From Loquat.CartesianUniverses Require Import ContextLaws GluingConvParts GluingPartsElim NbeCperStat NbeKanElLeft NbeKanPiLaws NbeNeApp
   NbeRbPi NbeReflectPi NbeShiftLaws NbeSubst NbeSubstWk NfOfRen Presupposition ReadingLaws.
 Import ListNotations.
 
@@ -94,7 +94,8 @@ Proof.
     pose proof (nbety_ren _ _ _ _ _ Hxi (proj2 (ty_eq_wf_ty _ _ _ _ EqT)) Nq) as Nq'; cbn [ty_ren] in Nq'.
     destruct (cper_crb_self _ _ _ _ Gx Hx) as (t & Ct).
     assert (Nt : nf_of Delta (ty_ren xi T1) b t)
-      by exact (proj2 (RA xi dvar) _ _ _ _ _ (gout_self _ _ _ _ _ _ _ _ _ _ _ Gr Rx HA Hb) Hx Ct).
+      by exact (proj2 (RA xi dvar) l _ _ _ _ _ (gout_self _ _ _ _ _ _ _ _ _ _ _ Gr Rx HA Hb)
+        (gl_of_gout _ _ _ _ _ _ _ _ _ _ _ _ Gr HA Hb) Hx Ct).
     assert (Hxi0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
     pose proof (proj2 (Hf dvar xi Delta Hxi0 Wd) b x Hx) as HP.
     rewrite !ty_dsubst_id in HP; specialize (HP Hb).
@@ -110,7 +111,7 @@ Proof.
     apply rcof_req; intros m; apply req_reflect; [| exact (seq_sym _ _ (dcomp_id_l _))].
     intros k s.
     exact (ceenv_ccons _ _ _ _ (comp_eq_shift_dvar _ Rx) (ceenv_ren _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ Gr))) k m s).
-  - intros Gamma T u c t0 ((Rc & Tu & Ht) & T1 & T2 & EqT & Hf & Hb) Hc Hd.
+  - intros l' Gamma T u c t0 ((Rc & Tu & Ht) & T1 & T2 & EqT & Hf & Hb) Gc Hc Hd.
     destruct (Parts Gamma T T1 T2 c (has_ty_wf_ctx _ _ _ _ Tu) Hc Ht EqT Hf)
       as (W1 & Wc1 & Px & Hv & NA & NB & Na & Nb & Nq).
     pose proof (proj1 (cper_reg _ _ _ _ _ Px)) as Rx.
@@ -118,7 +119,12 @@ Proof.
     rewrite ty_subst1_var0_shift in Hs.
     pose proof (cper_pi_ap_id _ _ _ _ _ _ _ Gr Hc Px) as Pa.
     destruct (cper_crb_self _ _ _ _ (cereg_ccons _ _ Rx (cereg_ren _ _ (cereg_shift _ _ Gr))) Pa) as (t' & Ct).
-    pose proof (proj2 (RB S dvar _ Px) _ _ _ _ _ Hs Pa Ct) as Nt.
+    pose proof (gl_pi_app (max l l') _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc
+      (fun xi s => glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') (HA xi s))
+      (fun xi s x H => glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') (HB xi s x H)) Hf
+      (gl_cumu l' _ _ _ _ _ _ _ _ (Nat.le_max_r l l') Gc) S _ (ren_ok_shift _ _) Wc1 _ _ Px Hv) as Gs.
+    rewrite ty_subst1_var0_shift in Gs.
+    pose proof (proj2 (RB S dvar _ Px) _ _ _ _ _ _ Hs Gs Pa Ct) as Nt.
     assert (Cl : crb (TPi A B) rho delta c (lam t')).
     { apply (crb_lam _ _ _ _ _ _ Gr Rc).
       refine (crb_move _ _ _ _ _ _ _ _ (ceenv_refl _) (seq_refl _) _ Ct).

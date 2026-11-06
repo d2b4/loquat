@@ -11,7 +11,9 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingReflectBase,
-    CartesianUniverses.GluingAgree, CartesianUniverses.NbeCperStat,
+    CartesianUniverses.GluingAgree, CartesianUniverses.GluingAgreeFamily,
+    CartesianUniverses.GluingLevels, CartesianUniverses.GluingTeq,
+    CartesianUniverses.GluingUnglue, CartesianUniverses.NbeCperStat,
     CartesianUniverses.NbePerUnfold, CartesianUniverses.NbeRbEl,
     CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeSubstWk,
     CartesianUniverses.NbeUnglueCross, CartesianUniverses.NfOfInv,
@@ -22,7 +24,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingReflectBase.
-From Loquat.CartesianUniverses Require Import GluingAgree NbeCperStat NbePerUnfold NbeRbEl NbeReflectBool
+From Loquat.CartesianUniverses Require Import GluingAgree GluingAgreeFamily GluingLevels GluingTeq GluingUnglue NbeCperStat NbePerUnfold NbeRbEl NbeReflectBool
   NbeSubstWk NbeUnglueCross NfOfInv.
 Import ListNotations.
 
@@ -64,7 +66,7 @@ Proof.
     intros m; destruct (Hd m) as [E | E]; rewrite E; (split; [exact I |]); intros t0 Ht; [discriminate |].
     injection Ht as <-.
     exact (nf_of_ty _ _ _ _ _ (nf_ne_el _ _ _ _ (ne_of_ty _ _ _ _ _ He (TE_sym _ _ _ _ Eq))) Eq).
-  - intros Gamma T u c t0 [_ Hg] Hc ([| m] & Hr); [discriminate |]; rewrite readback_el in Hr.
+  - intros _ Gamma T u c t0 [_ Hg] _ Hc ([| m] & Hr); [discriminate |]; rewrite readback_el in Hr.
     destruct (eval_ne_reads t rho delta e0 m Gr He0) as [E | E]; rewrite E in Hr; [discriminate |].
     exact (proj2 (Hg (S m)) t0 Hr).
 Qed.
@@ -86,12 +88,13 @@ Proof.
   - intros Gamma X u e c Hp He Hc Hq.
     refine (Hr _ _ _ e _ Hp He (proj1 (cper_glue_on _ _ _ _ _ _ _ _ Gr Ha) Hc) _).
     exact (rcof_trans _ _ _ Hq (rcof_reflect_glue_on _ _ _ _ _ _ e (cereg_mono _ Gr) Ha)).
-  - intros Gamma X u c t He Hc Hd.
+  - intros l Gamma X u c t He Gc Hc Hd.
     pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ Gr Ha) Hc) as Hc'.
     pose proof (proj1 (proj1 (cper_reg _ _ _ _ _ Hc))) as Mc.
     destruct (cper_crb_self _ _ _ _ Gr Hc') as (t' & Ht).
     pose proof (crb_glue_on a T f B _ _ _ _ (cereg_mono _ Gr) Mc Ha Ht) as Ht'.
-    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht'); exact (Hb _ _ _ _ _ He Hc' Ht).
+    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht').
+    exact (Hb _ _ _ _ _ _ He (gl_glue_on _ _ _ _ _ _ _ _ _ _ _ Ha Gc) Hc' Ht).
 Qed.
 
 (** The relation at [TEl t], where [t] reads a code, is at the code's
@@ -104,6 +107,36 @@ Proof.
   exact (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)) Gr D') H).
 Qed.
 
+(** A term glued at one side of a derivation, and related to itself by it,
+    is glued at the other: at each stage the derivation, shifted, relates the
+    two sides' relations. *)
+Lemma gl_teq l X r d Y r' d' R Gamma T u c : cereg r -> cereg r' -> teq l X r d Y r' d' R -> R c c ->
+  gl l X r d Gamma T u c -> gl l Y r' d' Gamma T u c.
+Proof.
+  intros Gr Gr' D Hc H s.
+  destruct (teq_shift_lvl _ _ _ _ _ _ _ _ D Gr Gr' s) as (Rs & Ds & Hs).
+  pose proof (cereg_shift s _ Gr) as G1; pose proof (cereg_shift s _ Gr') as G2.
+  destruct (H s) as (P & E & D1 & He).
+  destruct (glu_of_teq _ _ _ _ _ _ _ _ (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ Ds (cereg_mono _ G1) (cereg_mono _ G2))) G2 G1)
+    as (P' & E' & D2).
+  exists P', E'; split; [exact D2 |].
+  exact (proj1 (proj2 (glu_agree _ _ _ _ _ _ _ _ _ _ _ _ Ds G1 G2 D1 D2) _ _ _ _ _ (Hs _ _ Hc)) He).
+Qed.
+
+(** A term glued at [TEl t] and in its relation is glued at the decoding of
+    the code [t] reads, at some level. *)
+Lemma gl_el l t rho delta A1 delta1 Gamma X u c : cereg rho -> ccode (ceval t rho delta) dvar A1 delta1 ->
+  cper (TEl t) rho delta c c -> gl l (TEl t) rho delta Gamma X u c ->
+  exists l', gl l' A1 (ccode_env (ceval t rho delta) dvar) delta1 Gamma X u c.
+Proof.
+  intros Gr Hk (k & R & D & Hc) H.
+  assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr)).
+  pose proof (teq_el_l_inv k (uels k) _ _ _ _ _ _ _ _ _ (cereg_mono _ Gr) Hk D) as D'.
+  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D' (cereg_mono _ Ge) (cereg_mono _ Gr))) as Ds.
+  exists (max k l); refine (gl_teq _ _ _ _ _ _ _ _ _ _ _ _ Gr Ge (teq_cumu_max_l _ l _ _ _ _ _ _ _ Ds) Hc _).
+  exact (gl_cumu l _ _ _ _ _ _ _ _ (Nat.le_max_r k l) H).
+Qed.
+
 Lemma grr_el t rho delta A1 delta1 P E : cereg rho -> ccode (ceval t rho delta) dvar A1 delta1 ->
   grr A1 (ccode_env (ceval t rho delta) dvar) delta1 P E -> grr (TEl t) rho delta P E.
 Proof.
@@ -111,12 +144,13 @@ Proof.
   - intros Gamma X u e c Hp He Hc Hq.
     refine (Hr _ _ _ e _ Hp He (cper_el_code _ _ _ _ _ _ _ Gr Hk Hc) _).
     exact (rcof_trans _ _ _ Hq (rcof_reflect_el _ _ _ _ _ e (cereg_mono _ Gr) Hk)).
-  - intros Gamma X u c t0 He Hc Hd.
+  - intros l Gamma X u c t0 He Gc Hc Hd.
+    destruct (gl_el _ _ _ _ _ _ _ _ _ _ Gr Hk Hc Gc) as (l' & Gc').
     pose proof (cper_el_code _ _ _ _ _ _ _ Gr Hk Hc) as Hc'.
     pose proof (proj1 (proj1 (cper_reg _ _ _ _ _ Hc))) as Mc.
     destruct (cper_crb_self _ _ _ _ (cereg_code _ _ (creg_eval _ _ _ Gr)) Hc') as (t' & Ht).
     pose proof (crb_el _ _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hk Ht) as Ht'.
-    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht'); exact (Hb _ _ _ _ _ He Hc' Ht).
+    rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) Mc Hd Ht'); exact (Hb _ _ _ _ _ _ He Gc' Hc' Ht).
 Qed.
 
 (** * Examples *)
