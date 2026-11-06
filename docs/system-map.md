@@ -768,11 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's inversion of a clause at Π and at Σ is written twice over: `gpi_clause`
-  (`CartesianUniverses/GluingPiRules.v`) and `gsigma_clause`
-  (`GluingSigmaRules.v`) conclude what the `K_inv` arguments of `gpi_at` and
-  `gsigma_at` (`GluingPiParts.v`) prove, the two conjuncts on the parts, by the
-  same inversion. Fixing it gains one statement of what a type former's
-  derivation holds, and puts the two clause lemmas together. Builds on it:
-  `gbind_parts` and its readers. Fix, one batch: move both clause lemmas to
-  `GluingPiParts.v`, and have `gpi_at` and `gsigma_at` read them.

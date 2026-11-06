@@ -208,12 +208,36 @@ Section Bind.
   Qed.
 End Bind.
 
+(** A Π type's clause, for [gbind_parts]. *)
+Lemma gpi_clause A B rho delta Delta k P E : glu k (TPi A B) rho delta P E -> exists PA EA PB EB,
+  (forall xi s, glu k A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
+  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+     glu k B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
+  forall T v d, E Delta T v d -> exists T1 T2, gfam A rho delta PA EA PB Delta T1 T2.
+Proof.
+  intros D; destruct (glu_pi_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _ & SE).
+  exists PA, EA, PB, EB; split; [exact DA | split; [exact DB |]].
+  intros T v d He; destruct (proj1 (SE _ _ _ _) He) as (_ & T1 & T2 & _ & Hf & _); exists T1, T2; exact Hf.
+Qed.
+
+(** A Σ type's clause, for [gbind_parts]. *)
+Lemma gsigma_clause A B rho delta Delta k P E : glu k (TSigma A B) rho delta P E -> exists PA EA PB EB,
+  (forall xi s, glu k A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
+  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+     glu k B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
+  forall T v d, E Delta T v d -> exists T1 T2, gfam A rho delta PA EA PB Delta T1 T2.
+Proof.
+  intros D; destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _ & SE).
+  exists PA, EA, PB, EB; split; [exact DA | split; [exact DB |]].
+  intros T v d He; destruct (proj1 (SE _ _ _ _) He) as (_ & T1 & T2 & _ & Hf & _); exists T1, T2; exact Hf.
+Qed.
+
 Lemma gpi_at phi Gamma A B : wf_ty phi Gamma (TPi A B) ->
   gsem_ty phi Gamma A -> gsem_ty phi (A :: Gamma) B -> exists l, gbind_at TPi phi Gamma A B l.
 Proof.
   intros HT; refine (gbind_at_intro TPi phi Gamma A B _ _ _ _ _ HT (proj1 (wf_pi_inv _ _ _ _ HT))).
   - reflexivity.
-  - intros l rho delta P E D; destruct (glu_pi_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _).
+  - intros l rho delta P E D; destruct (gpi_clause A B rho delta [] l P E D) as (PA & EA & PB & EB & DA & DB & _).
     exists PA, EA, PB, EB; exact (conj DA DB).
   - exact (cvar0_pi A B).
   - exact (crbty_pi_of A B).
@@ -225,7 +249,7 @@ Lemma gsigma_at phi Gamma A B : wf_ty phi Gamma (TSigma A B) ->
 Proof.
   intros HT; refine (gbind_at_intro TSigma phi Gamma A B _ _ _ _ _ HT (proj1 (wf_sigma_inv _ _ _ _ HT))).
   - reflexivity.
-  - intros l rho delta P E D; destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _).
+  - intros l rho delta P E D; destruct (gsigma_clause A B rho delta [] l P E D) as (PA & EA & PB & EB & DA & DB & _).
     exists PA, EA, PB, EB; exact (conj DA DB).
   - exact (cvar0_sigma A B).
   - exact (crbty_sigma_of A B).

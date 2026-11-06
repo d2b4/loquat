@@ -20,8 +20,7 @@
     CartesianUniverses.GluingReflectPath, CartesianUniverses.GluingTeq,
     CartesianUniverses.NbeBeta, CartesianUniverses.NbeCofReadings,
     CartesianUniverses.NbeGlueCodes, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeShiftLaws,
+    CartesianUniverses.NbeSemComplete, CartesianUniverses.NbeRenLaws,
     CartesianUniverses.NbeSubstWk, CartesianUniverses.Functionality,
     CartesianUniverses.Inversion, CartesianUniverses.Presupposition,
     CartesianUniverses.SubstLaws, CartesianUniverses.Substitution, Stdlib.
@@ -31,7 +30,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingPiParts.
 From Loquat.CartesianUniverses Require Import GluingPartsElim GluingPartsStage GluingReflectPath GluingTeq
-  NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRbPi NbeRegular NbeRenLaws NbeShiftLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
+  NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRbPi NbeRenLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
 Import ListNotations.
 
 (** * Abstraction *)
@@ -126,18 +125,6 @@ Proof.
   split; [etransitivity; [apply Nat.le_max_r | apply Nat.le_max_r] |].
   split; [intros xi s; exact (glu_cumu k _ _ _ _ _ _ (Nat.le_max_l _ _) (DA xi s)) |].
   split; [intros xi s x Hx; exact (glu_cumu k _ _ _ _ _ _ (Nat.le_max_l _ _) (DB xi s x Hx)) | exact Hf].
-Qed.
-
-(** A Π type's clause, for [gbind_parts]. *)
-Lemma gpi_clause A B rho delta Delta k P E : glu k (TPi A B) rho delta P E -> exists PA EA PB EB,
-  (forall xi s, glu k A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) /\
-  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
-     glu k B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) /\
-  forall T v d, E Delta T v d -> exists T1 T2, gfam A rho delta PA EA PB Delta T1 T2.
-Proof.
-  intros D; destruct (glu_pi_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & _ & SE).
-  exists PA, EA, PB, EB; split; [exact DA | split; [exact DB |]].
-  intros T v d He; destruct (proj1 (SE _ _ _ _) He) as (_ & T1 & T2 & _ & Hf & _); exists T1, T2; exact Hf.
 Qed.
 
 Theorem gsem_T_app phi Gamma A B t u : has_ty phi Gamma t (TPi A B) -> has_ty phi Gamma u A ->
