@@ -384,6 +384,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingAgreeGlue.v` | written | new here: the agreement at the clauses of path and Glue types |
 | `CartesianUniverses/GluingAgreeParts.v` | written | new here: the universe's clause, relations at moved closures, a Π or Σ type's parts |
 | `CartesianUniverses/GluingAgreeFamily.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `glu_agree`, by induction on the model's derivation and on the level |
+| `CartesianUniverses/GluingParts.v` | written | new here: the family's types as `tyof`, types reading one normal type equal, the normal types of a Π, Σ or path type's parts |
 | `CartesianUniverses/GluingConv.v` | written | C3's `GluingConv.v`: closure of the family under equal types and equal terms, by induction on a derivation in place of C3's shapes |
 | `CartesianUniverses/GluingConvParts.v` | written | C3's `GluingConv.v` for `gs1_tm_eq`; new here: the clauses' shared parts at equal types and terms, and that a glued term is typed |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |

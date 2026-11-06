@@ -35,10 +35,10 @@ fragment, which has no Kan composition and no Glue types.
   - (n4c) reflection and reification, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingReflection.v`, split:
-    - (n4c4) the parts of a clause: from `P`, by the family at a reflected
-      variable, the normal types of a Π, Σ, path or Glue type's parts, and
-      the same parts at two stages equal by `nfty_of_unique`, as lemmas
-      given reflection at the parts;
+    - (n4c4b) the parts of a clause left: the normal types of a Glue type's
+      parts, given reflection and reification at them, and the same parts at
+      two stages equal, by `tyof_unique` (`GluingParts.v`), which asks the
+      parts' contexts equal under a Π or Σ type's second part;
     - (n4c5) reflection and reification proved together by induction on a
       derivation: reflection of `e` to a `c` in `cper A ρ δ` whose reading
       at the identity stage is cofinal with `reflect` at the closure, and
