@@ -54,12 +54,9 @@ Qed.
 Lemma gl_univ l j rho delta Gamma T u c : cereg rho -> creg c -> gl l (TU j) rho delta Gamma T u c ->
   j < l /\ guniv_tm (gels l) j rho delta Gamma T u c.
 Proof.
-  intros Gr Rc H; destruct (H dvar) as (P & E & D & He).
-  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in He.
-  pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D) as D1.
-  pose proof (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 Gr Rc (comp_eq_shift_dvar _ Rc) He) as He'.
-  split; [inversion D1; subst; assumption |].
-  apply (proj2 (glu_univ_inv _ _ _ _ _ _ _ D1)); exact He'.
+  intros Gr Rc H; destruct (gl_id _ _ _ _ _ _ _ _ Gr Rc H) as (P & E & D & He).
+  split; [inversion D; subst; assumption |].
+  apply (proj2 (glu_univ_inv _ _ _ _ _ _ _ D)); exact He.
 Qed.
 
 Theorem gsem_W_El phi Gamma a j : has_ty phi Gamma a (TU j) -> gsem_tm phi Gamma a (TU j) ->

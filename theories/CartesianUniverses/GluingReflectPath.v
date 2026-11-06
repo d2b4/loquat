@@ -48,12 +48,10 @@ Lemma gl_self l l' A rho delta P E Gamma T u c : cereg rho -> creg c -> glu l A 
   gl l' A rho delta Gamma T u c -> E Gamma T u c.
 Proof.
   intros Gr Rc D H.
-  destruct (gl_cumu l' (max l l') _ _ _ _ _ _ _ (Nat.le_max_r l l') H dvar) as (P' & E' & D' & He).
-  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in He.
-  assert (D2 := glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D').
+  destruct (gl_id _ _ _ _ _ _ _ _ Gr Rc (gl_cumu l' (max l l') _ _ _ _ _ _ _ (Nat.le_max_r l l') H))
+    as (P' & E' & D2 & He).
   pose proof (glu_cumu l (max l l') _ _ _ _ _ (Nat.le_max_l l l') D) as D1.
-  exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 Gr Rc (comp_eq_shift_dvar _ Rc)
-    (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D2 D1 Gr) _ _ _ _) He)).
+  exact (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D2 D1 Gr) _ _ _ _) He).
 Qed.
 
 (** * The case at paths *)

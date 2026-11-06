@@ -43,21 +43,6 @@ Proof.
   rewrite (decide_later _ _ _ Hon) in Hoff; discriminate.
 Qed.
 
-(** One stage of [gl] at a restaged term. *)
-Lemma gl_at l A rho delta sigma Gamma T u c : cereg rho -> creg c ->
-  gl l A (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma) (ty_dsubst sigma T) (tm_dsubst sigma u)
-    (comp_shift sigma c) ->
-  exists P E, glu l A (cenv_shift sigma rho) (dcomp sigma delta) P E /\
-    E (dctx sigma Gamma) (ty_dsubst sigma T) (tm_dsubst sigma u) (comp_shift sigma c).
-Proof.
-  intros Gr Rc H; destruct (H dvar) as (P & E & D & He).
-  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in He.
-  pose proof (cereg_shift sigma _ Gr) as Gs; pose proof (creg_shift sigma _ Rc) as Rs.
-  exists P, E; split.
-  - exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gs) Gs (ceenv_shift_dvar _ Gs) (dcomp_id_l _) D).
-  - exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D (cereg_shift dvar _ Gs) Rs (comp_eq_shift_dvar _ Rs) He).
-Qed.
-
 (** A term glued at a Glue type is glued at its [T], at a stage where the
     cofibration holds, whichever parts name the type. *)
 Lemma gl_glue_part l a T f B rho delta Gamma X a' T' f' B' u c s : cereg rho -> creg c ->
@@ -118,7 +103,7 @@ Proof.
   pose proof (T_conv _ _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hus) EXs) as uG.
   destruct (decide [] (csubst (dcomp sigma delta) a)) eqn:Hs.
   - (* Where the cofibration holds, through the equivalence's function. *)
-    apply (gl_at _ _ _ _ _ _ _ _ _ Gr (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc)); cbn [tm_dsubst].
+    apply (gl_id _ _ _ _ _ _ _ _ (cereg_shift sigma _ Gr) (creg_shift sigma _ (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc))); cbn [tm_dsubst].
     pose proof Pa as (H1 & H2 & _ & _).
     pose proof (entails_at_stage _ _ _ _ H1 H2 Hs) as Ea.
     pose proof (has_ty_wf_ty _ _ _ _ uG) as Wg.

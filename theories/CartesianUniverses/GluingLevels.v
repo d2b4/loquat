@@ -71,6 +71,17 @@ Proof.
     (comp_eq_shift _ _ _ Ec) He).
 Qed.
 
+(** A term's [gl], at the identity stage. *)
+Lemma gl_id l A rho delta Gamma T u c : cereg rho -> creg c -> gl l A rho delta Gamma T u c ->
+  exists P E, glu l A rho delta P E /\ E Gamma T u c.
+Proof.
+  intros Gr Rc H; destruct (H dvar) as (P & E & D & He).
+  rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in He.
+  pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D) as D1.
+  exists P, E; split; [exact D1 |].
+  exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 Gr Rc (comp_eq_shift_dvar _ Rc) He).
+Qed.
+
 Theorem gty_ext l A rho rho' delta delta' Gamma T :
   cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
   gty l A rho delta Gamma T -> gty l A rho' delta' Gamma T.

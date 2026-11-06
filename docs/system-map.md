@@ -768,15 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `GluingUnglue.v`'s `gl_at`, `GluingUniv.v`'s `gl_univ` and `GluingReflectPath.v`'s
-  `gl_self` take a term's `gl` to its clause at the identity stage by one chain: `H dvar`,
-  the identity laws of `dctx`, `ty_dsubst` and `tm_dsubst`, `glu_ext` and `glu_tm_comp`.
-  `gty_at` (`GluingSemantic.v`) is the same step for a type. Fixing it gains one statement
-  for the step and a shorter proof at each site. Builds on it: `gl_at`'s one use in
-  `GluingUnglue.v`, and (n4d8b) to (n4d8e) of `docs/plans/c4-norm.md`, which read
-  `gl_univ` at each code's parts. Fix, one batch: state `gl_id` in `GluingLevels.v` beside
-  `gl_ext`, concluding `exists P E, glu l A rho delta P E /\ E Gamma T u c`; replace `gl_at`,
-  of which it is the statement at a shifted closure, and shorten `gl_univ` and `gl_self`.
 - C4's `gty_rel_nbety` is applied to `genv_ty_rel` at all four of its uses, in
   `GluingBindAt.v`, `GluingPathParts.v`, `GluingGlueForm.v` and `GluingUniv.v`, each
   spelling out both lemmas' arguments to read a type's instance as its closure reads.
