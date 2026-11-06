@@ -1,5 +1,6 @@
 (** A contraction's parts in C4's gluing family (Gluing.v): the projections and the path application
-    of glued terms at the term's own environment and stage ([gl_fst_id], [gl_snd_id], [gl_papp_id]);
+    of glued terms at the term's own environment and stage ([gl_fst_id], [gl_snd_id], [gl_papp_id]),
+    the second component of a glued Σ applied to a glued point ([gl_snd_app]);
     and from these, a glued contraction's centre ([gl_contr_fst]) and its path to a glued element
     ([gl_contr_path]), each at the instance by [tyof_unique], with the path's tie
     ([gtie_contr_path]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
@@ -84,6 +85,22 @@ Qed.
 
 (** * A contraction's parts, at the instance *)
 
+Lemma gl_snd_app l A X B1 E D Delta T u F Y x Xv : cereg E -> creg F -> wf_ctx [] Delta ->
+  cteq l X E D X E D -> cper X E D Xv Xv ->
+  gl l (TSigma A (TPi (ty_ren S X) B1)) E D Delta T u F -> gtie Delta T u F ->
+  gl l X E D Delta Y x Xv -> gtie Delta Y x Xv ->
+  exists T3, gl l B1 (ccons Xv (ccons (cfst F) E)) D Delta T3 (app (snd u) x) (capp (csnd F) Xv).
+Proof.
+  intros Gr RF Wd HX PX Gu Yu Gx Yx.
+  pose proof (cereg_ccons _ _ (creg_fst _ RF) Gr) as G1.
+  assert (HW : cteq l X E D (ty_ren S X) (ccons (cfst F) E) D).
+  { apply (proj2 (cteq_ty_ren_r _ _ _ _ _ _ _ _ Gr G1)); exact HX. }
+  pose proof (proj2 (cper_ty_ren X S _ _ _ _ G1) PX) as PX1.
+  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr G1 HW PX1 Gx) as Gx1; rewrite Nat.max_id in Gx1.
+  destruct (gl_snd_id _ _ _ _ _ _ _ _ _ Gr RF Gu Yu) as (T2 & H1).
+  exact (gl_app_id _ _ _ _ _ _ _ _ _ _ _ _ G1 (creg_snd _ RF) Wd PX1 H1 Gx1 Yx).
+Qed.
+
 Section Parts.
 Variables (l : nat) (Ac : ty) (E : cenv) (D : stage) (Delta : list ty) (A T : ty) (c : tm) (F : comp).
 Hypotheses (Gr : cereg E) (RF : creg F) (HA : forall s, cteq l Ac (cenv_shift s E) (dcomp s D) Ac (cenv_shift s E) (dcomp s D))
@@ -115,10 +132,7 @@ Proof.
   pose proof (cereg_ccons _ _ RX G1) as G2.
   assert (HW0 : cteq l Ac E D (ty_ren S Ac) (ccons (cfst F) E) D).
   { apply (proj2 (cteq_ty_ren_r _ _ _ _ _ _ _ _ Gr G1)); exact HA0. }
-  pose proof (proj2 (cper_ty_ren Ac S _ _ _ _ G1) PX) as PX1.
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr G1 HW0 PX1 Gx) as Gx1; rewrite Nat.max_id in Gx1.
-  destruct (gl_snd_id _ _ _ _ _ _ _ _ _ Gr RF Gc Yc) as (T2 & H1).
-  destruct (gl_app_id _ _ _ _ _ _ _ _ _ _ _ _ G1 (creg_snd _ RF) Wd PX1 H1 Gx1 Yx) as (T3 & H2).
+  destruct (gl_snd_app _ _ _ _ _ _ _ _ _ _ _ _ _ Gr RF Wd HA0 PX Gc Yc Gx Yx) as (T3 & H2).
   destruct (gl_papp_id _ _ _ _ _ _ _ _ _ _ r G2 (creg_app _ _ (creg_snd _ RF) RX) H2) as (T4 & H3).
   pose proof (proj1 (cper_contr_path _ _ _ _ _ _ _ Gr PF PX) r) as Pp.
   assert (Hm : cteq l (ty_dshift (ty_ren S (ty_ren S Ac))) (ccons Xv (ccons (cfst F) E)) (dscons r D) Ac E D).

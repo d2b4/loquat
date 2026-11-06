@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `gl_contr_path` (`GluingContrParts.v`) and `gl_equiv_contr` (`GluingEquivContr.v`) open with the same
-  steps: weaken the point's type past the Σ's first component by `cteq_ty_ren_r`, `cper_ty_ren` and
-  `gl_model`, then `gl_snd_id` and `gl_app_id`. Copies of both reading one lemma `gl_snd_app`, the second
-  component of a glued Σ applied to a glued point, compile with the same imports. Fixing it gains one
-  statement of that application. Builds on it: `gl_contr_extend` through `gl_contr_path`, and (n4e5c5),
-  not yet written. Fix, one batch: state the lemma before `gl_contr_path`, read both from it, and
-  rebuild.
 - `gty_fun_point` (`GluingEquivPoint.v`) is read only by its `Example`, `gty_fun_point_bool`: the fiber's
   and the contraction's types are glued without it, and nothing in the plan's parts (n4e5c4c) to
   (n4e5d) names the function type at the point. A copy without the two compiles with the same imports.

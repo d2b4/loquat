@@ -80,16 +80,10 @@ Theorem gl_equiv_contr : gl l (contractible (hfiber Tc Bc (equiv_fun Fc) Vc)) E0
   (contractible (hfiber T B (equiv_fun f) v)) (app (snd f) v) (ceval (app (snd Fc) Vc) E0 D0).
 Proof.
   pose proof (gep_v_per _ _ _ _ _ _ _ _ _ _ _ _ H) as PV.
-  pose proof (cereg_ccons _ _ (creg_fst _ RF) Gr) as G1.
-  pose proof (cereg_ccons _ _ RV G1) as G2.
-  destruct (gl_snd_id _ _ _ _ _ _ _ _ _ Gr RF (gep_f _ _ _ _ _ _ _ _ _ _ _ _ H) Yt) as (T2 & H1).
-  assert (HW : cteq l Bc E0 D0 (ty_ren S Bc) (ccons (cfst F) E0) D0).
-  { apply (proj2 (cteq_ty_ren_r _ _ _ _ _ _ _ _ Gr G1)).
-    exact (gep_reach_B _ _ _ _ _ _ _ _ _ _ _ _ Gr H _ _ _ (kreach_refl _ _ _)). }
-  pose proof (proj2 (cper_ty_ren Bc S _ _ _ _ G1) PV) as PV1.
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr G1 HW PV1 (gep_v _ _ _ _ _ _ _ _ _ _ _ _ H)) as Gv1; rewrite Nat.max_id in Gv1.
-  destruct (gl_app_id _ _ _ _ _ _ _ _ _ _ _ _ G1 (creg_snd _ RF) (has_ty_wf_ctx _ _ _ _ Te) PV1 H1 Gv1
-    (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H)) as (T3 & H2).
+  pose proof (cereg_ccons _ _ RV (cereg_ccons _ _ (creg_fst _ RF) Gr)) as G2.
+  destruct (gl_snd_app _ _ _ _ _ _ _ _ _ _ _ _ _ Gr RF (has_ty_wf_ctx _ _ _ _ Te)
+    (gep_reach_B _ _ _ _ _ _ _ _ _ _ _ _ Gr H _ _ _ (kreach_refl _ _ _)) PV (gep_f _ _ _ _ _ _ _ _ _ _ _ _ H) Yt
+    (gep_v _ _ _ _ _ _ _ _ _ _ _ _ H) (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H)) as (T3 & H2).
   pose proof (fun E1 D1 K => gep_reach_T _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K) as RT.
   pose proof (fun E1 D1 K => gep_reach_B _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K) as RB.
   pose proof (cteq_fam_contr _ _ _ _ _ _ _ Gr RT RB (gep_fun_per _ _ _ _ _ _ _ _ _ _ _ _ Gr H) PV) as HC.
