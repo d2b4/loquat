@@ -768,15 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **`GluingAgreeParts.v` holds the family's inversions at `bool`, the circle and the
-  universes, away from `GluingInversion.v`** (review of section 7, 2026-11-05).
-  `glu_bool_inv`, `glu_s1_inv` and `glu_univ_inv` are the base cases of the file whose
-  subject is inversion, and `GluingExt.v`'s three base cases invert by hand with
-  generated names. Fixing it gains one home for the inversions, before (n4c5) reads
-  them. Nothing else reads them yet, so waiting costs little. Fix, one batch: move the
-  three to `GluingInversion.v`, and have `GluingExt.v`'s base cases read them; headline
-  statements unchanged.
-
 - **`GluingMove.v`'s moves of a clause's parts are special cases of the agreement
   lemmas** (review of section 7, 2026-11-05). `gfam_move`, `gpair_move`, `gpi_move`,
   `gsigma_move`, `gpath_parts_move` and `gglue_parts_move` repeat the proofs of

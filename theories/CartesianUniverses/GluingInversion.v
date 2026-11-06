@@ -21,6 +21,20 @@ Import ListNotations.
 Section Inversion.
   Variables (l : nat) (G : nat -> ty -> cenv -> stage -> gtype).
 
+  Lemma glu_bool_inv rho delta P E : glu_ l G TBool rho delta P E ->
+    gty_same P (tyof TBool rho delta) /\
+    gtm_same E (fun Gamma T u c => gbase TBool rho delta Gamma T u c /\ gnf Gamma TBool u c).
+  Proof. inversion 1; subst; split; assumption. Qed.
+
+  Lemma glu_s1_inv rho delta P E : glu_ l G TS1 rho delta P E ->
+    gty_same P (tyof TS1 rho delta) /\
+    gtm_same E (fun Gamma T u c => gbase TS1 rho delta Gamma T u c /\ gs1 Gamma u c).
+  Proof. inversion 1; subst; split; assumption. Qed.
+
+  Lemma glu_univ_inv j rho delta P E : glu_ l G (TU j) rho delta P E ->
+    gty_same P (tyof (TU j) rho delta) /\ gtm_same E (guniv_tm G j rho delta).
+  Proof. inversion 1; subst; split; assumption. Qed.
+
   Lemma glu_pi_inv A B rho delta P E : glu_ l G (TPi A B) rho delta P E ->
     exists PA EA PB EB,
     (forall xi sigma, glu_ l G A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)

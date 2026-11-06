@@ -49,18 +49,18 @@ Section Family.
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & Hn); split; [split; [exact Rc' | split; assumption] |].
       exact (gnf_ext _ _ _ _ _ Ec Hn).
-    - intros rho' delta' P' E' Gr' Er Ed D'; inversion D'; subst; split.
-      + refine (gty_same_by _ _ _ _ HP H _); intros Gamma T; apply tyof_iff; assumption.
-      + refine (gtm_same_by _ _ _ _ HE H0 _); intros Gamma T u c; split; intros [Hb Hn]; (split; [| exact Hn]).
+    - intros rho' delta' P' E' Gr' Er Ed D'; destruct (glu_bool_inv _ _ _ _ _ _ D') as [HP' HE']; split.
+      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; apply tyof_iff; assumption.
+      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c; split; intros [Hb Hn]; (split; [| exact Hn]).
         * exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb).
         * exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb).
     (* the circle *)
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & Hn); split; [split; [exact Rc' | split; assumption] |].
       exact (gs1_ext _ _ _ Hn _ Ec).
-    - intros rho' delta' P' E' Gr' Er Ed D'; inversion D'; subst; split.
-      + refine (gty_same_by _ _ _ _ HP H _); intros Gamma T; apply tyof_iff; assumption.
-      + refine (gtm_same_by _ _ _ _ HE H0 _); intros Gamma T u c; split; intros [Hb Hn]; (split; [| exact Hn]).
+    - intros rho' delta' P' E' Gr' Er Ed D'; destruct (glu_s1_inv _ _ _ _ _ _ D') as [HP' HE']; split.
+      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; apply tyof_iff; assumption.
+      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c; split; intros [Hb Hn]; (split; [| exact Hn]).
         * exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb).
         * exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb).
     (* universes *)
@@ -76,9 +76,9 @@ Section Family.
         exact (Gext j Hj _ _ _ _ _ _ _ (cereg_code _ _ Rc) (cereg_code _ _ Rc') (ceenv_code _ _ _ Ec)
                  (seq_sym _ _ S) (H2 _ _ Hd)).
       + intros e He; exact (H3 e (ccne_ext _ _ _ _ (comp_eq_sym _ _ Ec) He)).
-    - intros rho' delta' P' E' Gr' Er Ed D'; inversion D'; subst; split.
-      + refine (gty_same_by _ _ _ _ HP H1 _); intros Gamma T; apply tyof_iff; assumption.
-      + refine (gtm_same_by _ _ _ _ HE H2 _); intros Gamma T u c; split;
+    - intros rho' delta' P' E' Gr' Er Ed D'; destruct (glu_univ_inv _ _ _ _ _ _ _ D') as [HP' HE']; split.
+      + refine (gty_same_by _ _ _ _ HP HP' _); intros Gamma T; apply tyof_iff; assumption.
+      + refine (gtm_same_by _ _ _ _ HE HE' _); intros Gamma T u c; split;
           [exact (guniv_move _ _ _ _ Er Ed _ _ _ _ _ _) |
            exact (guniv_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ _)].
     (* Π, Σ, paths and a Glue type off its cofibration *)
