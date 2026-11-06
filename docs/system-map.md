@@ -767,3 +767,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D2's directories outside `LogicalRelation/` and `Validity/` import more than they need, by the
+  check of `docs/process/reviewing.md`: in all 97 files of `Algorithmic/`, `AutoSubst/`,
+  `Checker/`, `Fundamental/`, `Syntax/`, `TypingProperties/` and the top level, 368 modules can
+  go, keeping the removals before each, in 91 files (147 in `Algorithmic/`, 81 in
+  `TypingProperties/`, 51 in `Syntax/`). `LibLogRel.Utils` goes from 63 files,
+  `DeclarativeInstances` from 29. D2-W has the same files. Fixing it gains shorter import lists,
+  and each such file stops loading modules it loads by no other route. Builds on it: nothing but
+  the files above them, which a rebuild checks. Fix, one batch: run the check over those files
+  and their twins in D2-W, then rebuild, restoring where a file above fails. D1, D3 and D5 are
+  not checked, and wait for their reviews.
+- Four re-export files of D2 that nothing imports: `LogicalRelation/Introductions/Pi.v`,
+  `Poly.v`, `SimpleArr.v` and `Universe.v`, each one `Require Export` of `LibLogRel`, orphaned
+  when the imports were trimmed on 2026-11-06; D2-W has the same four. Fixing it gains four fewer
+  files per system to read and list. Builds on them: nothing. Fix, one batch: delete all eight
+  and their ledger rows.
