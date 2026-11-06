@@ -38,11 +38,16 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4c) Π lines, after C3's `GluingComAtPi.v`;
+      - (n4e4c2) Π lines: the premises of the composition in the family and the case, after
+        C3's `GluingComAtPi.v`, reading `GluingKanPiLine.v`;
       - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`;
       - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
+    - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
+      tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
+      `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
+      parts that are decodings), at the instance's line, which `gty_rel` relates to the closure;
     - (n4e7) the induction, and the rule `T_com`. `GluingKan.v`'s `gcom_prem` asks
       the model's relations of a composition's parts and of the composition, which
       `NbeSemCom.v`'s `csem_com_prem` and `csem_com_at` give at the rule's line; at a

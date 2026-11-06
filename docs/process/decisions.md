@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on an argument's tie in composition at Π and Σ lines, C4's Norm part
+  (n4e4c) ([c4-norm.md](../plans/c4-norm.md)), found building it. `gfam` and
+  `gpi_tm` ask `gtie` of an argument, and the argument under `com_pi`'s `λ` is a
+  filler of the coercion, whose tie relates the composition at the instance's line
+  under the context's environment to the composition at the closure: the model's
+  Kan predicate across two lines, which neither `gkan` nor `gcom_prem` gives, and
+  which `ckan_line` gives only for two substitution instances of a type in one
+  context. Options: (a) `gkan` also concludes the tie, proved case by case, which
+  at Π reads the instance's line, of no known head; (b) a predicate `gkan_tie` at the
+  closure, read by the cases of `gkan` and proved apart, from the closure's Kan
+  predicate against any right side, as `ckan_at_el_any` and `ckan_at_con_any` already
+  are, by the induction of (n4e7); (c) restrict `gkan` to lines that are instances
+  of the closure, which fails at a decoding, whose abstraction is no such instance.
+  Chosen (b): it separates a question of the model from gluing's cases. `gkan_tie`
+  takes `gty_rel` of the line, since normal forms do not say it, and `gfam` holds it
+  of a domain. Untested: that the Kan predicate against any right side holds at every
+  former with parts that are not decodings, part (n4e8), generalising
+  `NbeKanPiAny.v`. Reversing costs the hypothesis `gkan_tie` in `GluingKanPiLine.v` and
+  what reads it; it stops being cheap once (n4e8) lands. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-06: owner decision (relayed by another session working for the
   owner, whose proposal the owner answered "Yes and strip the lines in one
   commit"): file headers no longer carry a `Dependencies:` field. It
