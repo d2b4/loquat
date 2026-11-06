@@ -15,12 +15,12 @@
     CartesianUniverses.NbeKanBool, CartesianUniverses.NbeRbGlue,
     CartesianUniverses.NbeRbPi,
     CartesianInterval.Decision, CartesianInterval.Faces,
-    CartesianInterval.FacesCanon, CartesianInterval.InstanceLaws, Stdlib.
+    CartesianInterval.FacesCanon, Stdlib.
 
     License: MIT. *)
 
-From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision Faces FacesCanon InstanceLaws.
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Decision Faces FacesCanon.
 From Loquat.CartesianUniverses Require Export GluingParts.
 From Loquat.CartesianUniverses Require Import NbeKanBool NbeRbGlue NbeRbPi.
 Import ListNotations.
@@ -55,14 +55,6 @@ Proof.
     apply IH; [intros e' H; apply Hp; now right | intros e' n' H; apply He; now right | reflexivity].
 Qed.
 
-(** A cofibration holds at the stage of each of its faces. *)
-Lemma decide_face a delta p : In p (faces (csubst delta a)) ->
-  decide [] (csubst (dcomp (face_mgu p) delta) a) = true.
-Proof.
-  intros Hp; unfold dcomp; rewrite <- csubst_comp.
-  exact (decide_complete _ _ (sat_entails_nil _ _ (face_mgu_sat_cof _ _ Hp))).
-Qed.
-
 (** * What a Glue type's closure reads as *)
 
 Lemma crbty_glue_inv a T f B rho delta N : decide [] (csubst delta a) = false ->
@@ -83,18 +75,18 @@ Proof.
 Qed.
 
 (** A reading at a face is a reading of the closure at its stage. *)
-Lemma crbty_venv T rho sigma delta m X : cereg rho ->
+Lemma crbty_venv T rho sigma delta m X :
   readback_ty m T (venv sigma (cat rho (S m))) delta = Some X -> crbty T (cenv_shift sigma rho) delta X.
 Proof.
-  intros _ H; exists (S m).
+  intros H; exists (S m).
   exact (readback_ty_le _ _ _ _ _ _ _ _ (le_S _ _ (le_n _)) (env_le_refl _) (seq_refl _) H).
 Qed.
 
-Lemma crb_venv_eval A f rho sigma delta m t : cereg rho ->
+Lemma crb_venv_eval A f rho sigma delta m t :
   readback m A (venv sigma (cat rho (S m))) delta (eval m f (venv sigma (cat rho (S m))) delta) = Some t ->
   crb A (cenv_shift sigma rho) delta (ceval f (cenv_shift sigma rho) delta) t.
 Proof.
-  intros _ H; exists (S m).
+  intros H; exists (S m).
   refine (readback_le m (S m) A _ _ delta delta _ _ t (le_S _ _ (le_n _)) (env_le_refl _) (seq_refl _) _ H).
   intros s'; apply eval_le; [exact (le_S _ _ (le_n _)) | apply env_le_refl].
 Qed.
@@ -120,6 +112,8 @@ Lemma gglue_parts_nf l G a T f B rho delta (PB : stage -> gtype) (EB : stage -> 
     nbety Gamma (TGlue a' T' f' B') (TGlue (ccanon (csubst delta a)) S' s X).
 Proof.
   intros Gr Hoff HB HT Hf (N & Hr & Hn & Hb) (Ha1 & Ha2 & Pb & Pt).
+  assert (Hc : forall e, In e (faces (csubst delta a)) -> decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
+    by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
   assert (Hr0 := Hr).
   destruct (crbty_glue_inv _ _ _ _ _ _ _ Hoff Hr) as (m & S' & s & X & -> & E1 & E2 & E3).
   exists S', s, X; split; [exact Hr0 | split; [| exact Hb]].
@@ -129,12 +123,12 @@ Proof.
     rewrite (decide_complete _ _ H), Hoff in Ag; discriminate.
   - refine (rbsys_ty_nftysys _ _ _ _ _ (faces_proper _) _ E1).
     intros e Y He EY.
-    destruct (Pt _ (decide_face _ _ _ He)) as [Pe _].
+    destruct (Pt _ (Hc _ He)) as [Pe _].
     pose proof (cereg_shift (face_mgu e) _ Gr) as Gre.
-    exact (proj1 (tyof_read _ _ _ _ _ _ Gre (glu_tyof _ _ _ _ _ _ _ (HT _ (decide_face _ _ _ He)) Gre _ _ Pe)
-      (crbty_venv _ _ _ _ _ _ Gr EY))).
+    exact (proj1 (tyof_read _ _ _ _ _ _ Gre (glu_tyof _ _ _ _ _ _ _ (HT _ (Hc _ He)) Gre _ _ Pe)
+      (crbty_venv _ _ _ _ _ _ EY))).
   - refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ E2).
-    intros e t He Et; exact (Hf e t He (crb_venv_eval _ _ _ _ _ _ _ Gr Et)).
+    intros e t He Et; exact (Hf e t He (crb_venv_eval _ _ _ _ _ _ _ Et)).
   - pose proof (Pb dvar) as P0; rewrite ty_dsubst_id, dctx_id in P0.
     pose proof (cereg_shift dvar _ Gr) as G0.
     refine (proj1 (tyof_read _ _ _ _ _ _ G0 (glu_tyof _ _ _ _ _ _ _ (HB dvar) G0 _ _ P0) _)).

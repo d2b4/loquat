@@ -386,6 +386,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingAgreeFamily.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `glu_agree`, by induction on the model's derivation and on the level |
 | `CartesianUniverses/GluingParts.v` | written | new here: the family's types as `tyof`, types reading one normal type equal, the normal types of a Π, Σ or path type's parts |
 | `CartesianUniverses/GluingPartsGlue.v` | written | new here: a Glue type's parts related to the normal parts its closure reads, with C3's `rbsys_ty_nftysys` and `rbsys_nfsys` restated |
+| `CartesianUniverses/GluingPartsElim.v` | written | new here: a term glued at a Π, Σ or path type glued at the parts named at one stage |
+| `CartesianUniverses/GluingPartsStage.v` | written | new here: a clause's parts restaged, and two parts at one closure equal |
 | `CartesianUniverses/GluingConv.v` | written | C3's `GluingConv.v`: closure of the family under equal types and equal terms, by induction on a derivation in place of C3's shapes |
 | `CartesianUniverses/GluingConvParts.v` | written | C3's `GluingConv.v` for `gs1_tm_eq`; new here: the clauses' shared parts at equal types and terms, and that a glued term is typed |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |

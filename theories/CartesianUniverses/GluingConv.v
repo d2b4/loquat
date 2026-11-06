@@ -164,6 +164,15 @@ Proof.
     (ty_eq_dsubst _ _ _ _ EX) (tm_eq_dsubst _ _ _ _ _ Eu)).
 Qed.
 
+(** A derivation's term relation along equal types. *)
+Lemma glu_tm_ty l A rho delta P E Gamma T T' u c : glu l A rho delta P E -> cereg rho ->
+  E Gamma T u c -> ty_eq [] Gamma T T' -> E Gamma T' u c.
+Proof.
+  intros D Gr H EX.
+  exact (proj2 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ _ _ _ H EX
+    (Typing.E_refl _ _ _ _ (glu_tm_typed _ _ _ _ _ _ _ D _ _ _ _ H))).
+Qed.
+
 (** * Examples *)
 
 (** [true], glued at [bool], is glued at the decoding of [bool]'s code. *)
