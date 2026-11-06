@@ -1,5 +1,5 @@
 (** Tools for reading a fiber in C4's gluing family (Gluing.v): the application of a glued function
-    into a constant family ([gl_app_const]), the path type at a constant line ([gpath_const]), and
+    at its own stage ([gl_app_id]) and into a constant family ([gl_app_const]), the path type at a constant line ([gpath_const]), and
     what a glued type, term and function become at a later stage ([gl_later], [gty_later],
     [ty_fun_later]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
 
@@ -15,7 +15,27 @@ From Loquat.CartesianUniverses Require Export GluingFormTy.
 From Loquat.CartesianUniverses Require Import GluingKanPiApp GluingPathParts GluingTeq NbeGlueCodes NbeRenLaws.
 Import ListNotations.
 
-(** * An application at a function into a constant family *)
+(** * An application at its own stage, and at a function into a constant family *)
+
+Lemma gl_app_id l A1 B1 E D Delta T f F Y u c : cereg E -> creg F -> wf_ctx [] Delta -> cper A1 E D c c ->
+  gl l (TPi A1 B1) E D Delta T f F -> gl l A1 E D Delta Y u c -> gtie Delta Y u c ->
+  exists T2, gl l B1 (ccons c E) D Delta T2 (app f u) (capp F c).
+Proof.
+  intros Gr RF Wd Pc Hf Hu Yu.
+  pose proof (cereg_shift dvar _ Gr) as Gs.
+  pose proof (cereg_ren (fun n => n) _ Gs) as G0.
+  pose proof (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)) as E0.
+  pose proof (seq_sym _ _ (dcomp_id_l D)) as Q0.
+  pose proof (proj1 (cper_reg _ _ _ _ _ Pc)) as Rc.
+  destruct (gl_fun_app _ _ _ _ _ _ _ _ _ (fun n => n) Delta Y u c Gr RF Hf (ren_ok_id _) Wd
+    (cper_eenv _ _ _ _ _ _ _ Gr G0 E0 Q0 Pc)
+    (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G0 E0 Q0 Rc (comp_eq_refl _) Hu) Yu) as (T2 & H).
+  rewrite tm_ren_id in H.
+  eexists.
+  refine (gl_ext _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Rc G0) (cereg_ccons _ _ Rc Gr) _ (dcomp_id_l _) (creg_app _ _ RF Rc) _ H).
+  - intros [| k]; [apply comp_eq_refl |]; exact (ceenv_ren_id_shift _ Gr k).
+  - exact (comp_eq_app _ _ _ _ (comp_eq_ren_id _) (comp_eq_refl _)).
+Qed.
 
 Lemma gl_app_const l Tc Bc E D Delta Tf f Fv b x T1 B1 : cereg E -> creg Fv -> wf_ctx [] Delta ->
   (forall s, cteq l Bc (cenv_shift s E) (dcomp s D) Bc (cenv_shift s E) (dcomp s D)) ->
@@ -24,28 +44,15 @@ Lemma gl_app_const l Tc Bc E D Delta Tf f Fv b x T1 B1 : cereg E -> creg Fv -> w
   gty l Bc E D Delta B1 -> gl l Bc E D Delta B1 (app f b) (capp Fv x).
 Proof.
   intros Gr RF Wd HC PF Px Gf Gb Yb GB.
-  pose proof (cereg_shift dvar _ Gr) as Gs.
-  pose proof (cereg_ren (fun n => n) _ Gs) as G0.
-  pose proof (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)) as E0.
-  pose proof (seq_sym _ _ (dcomp_id_l D)) as Q0.
-  pose proof (proj1 (cper_reg _ _ _ _ _ Px)) as Rx.
-  destruct (gl_fun_app _ _ _ _ _ _ _ _ _ (fun n => n) Delta T1 b x Gr RF Gf (ren_ok_id _) Wd
-    (cper_eenv _ _ _ _ _ _ _ Gr G0 E0 Q0 Px)
-    (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G0 E0 Q0 Rx (comp_eq_refl _) Gb) Yb) as (T2 & H).
-  rewrite tm_ren_id in H.
-  pose proof (cereg_ccons _ _ Rx G0) as Gc.
-  assert (Hm : cteq l (ty_ren S Bc) (ccons x (cenv_ren (fun n => n) (cenv_shift dvar E))) (dcomp dvar D) Bc E D).
+  destruct (gl_app_id _ _ _ _ _ _ _ _ _ _ _ _ Gr RF Wd Px Gf Gb Yb) as (T2 & H).
+  pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Px)) Gr) as Gc.
+  assert (Hm : cteq l (ty_ren S Bc) (ccons x E) D Bc E D).
   { apply (proj2 (cteq_ty_ren_l _ _ _ _ _ _ _ _ Gc Gr)).
-    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs Gs (fun n => G0 n) Gr (ceenv_sym _ _ (ceenv_ren_id _)) (seq_refl _)
-      (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (HC dvar)). }
-  assert (Hcp : cper Bc E D (capp (cren (fun n => n) Fv) x) (capp Fv x)).
-  { pose proof (cper_fun_app _ _ _ _ _ _ _ _ Gr PF Px) as HA.
-    refine (cper_ext _ _ _ _ _ _ _ Gr _ (comp_eq_refl _) _ (creg_app _ _ RF Rx) HA).
-    - exact (comp_eq_app _ _ _ _ (comp_eq_sym _ _ (comp_eq_ren_id _)) (comp_eq_refl _)).
-    - exact (creg_app _ _ (creg_ren _ _ RF) Rx). }
+    pose proof (cereg_shift dvar _ Gr) as Gs.
+    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs Gs Gr Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (HC dvar)). }
   assert (HdB : forall s, exists P E0, glu l Bc (cenv_shift s E) (dcomp s D) P E0).
   { intros s; destruct (HC s) as (R & Dt); exact (glu_of_teq _ _ _ _ _ _ _ _ Dt (cereg_shift _ _ Gr) (cereg_shift _ _ Gr)). }
-  pose proof (gl_along _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gr Hm Hcp HdB H) as H4.
+  pose proof (gl_along _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gr Hm (cper_fun_app _ _ _ _ _ _ _ _ Gr PF Px) HdB H) as H4.
   pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr (ceenv_refl _) (seq_refl _) (gl_tyof _ _ _ _ _ _ _ _ Gr H4)
     (gty_tyof _ _ _ _ _ _ Gr GB)) as Eq2.
   exact (gl_conv _ _ _ _ _ _ _ _ _ _ Gr H4 Eq2 (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ H4))).

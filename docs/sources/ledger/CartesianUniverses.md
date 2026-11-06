@@ -493,10 +493,10 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingKanGlueUnglue.v` | written | here, following C3's `GluingComAtUnglue.v`: the premises of the composition of a Glue line's `unglue`s |
 | `CartesianUniverses/GluingFormTy.v` | written | here, following C3's `GluingContrAt.v`: a path, Π or Σ type's instance read by the family through its relation to the closure |
 | `CartesianUniverses/GluingFiberRel.v` | written | here, following C3's `GluingContrAt.v`: a fiber and its contractibility related to their closures |
-| `CartesianUniverses/GluingPathConst.v` | written | here, following C3's `GluingContrAt.v`: application into a constant family, the path type at a constant line, and glued data at later stages |
+| `CartesianUniverses/GluingPathConst.v` | written | here, following C3's `GluingContrAt.v`: application at its own stage and into a constant family, the path type at a constant line, and glued data at later stages |
 | `CartesianUniverses/GluingFiberTy.v` | written | here, following C3's `GluingContrAt.v` (`glued_ty_hfiber`): a fiber's instance read by the family |
 | `CartesianUniverses/GluingContrTy.v` | written | here, following C3's `GluingContrAt.v`: a contractibility's instance read by the family |
-| `CartesianUniverses/GluingContrParts.v` | written | here, following C3's `GluingContrAt.v`: the eliminators of glued terms at their own stage, and a glued contraction's centre and path |
+| `CartesianUniverses/GluingContrParts.v` | written | here, following C3's `GluingContrAt.v`: the projections and path application of glued terms at their own stage, and a glued contraction's centre and path |
 | `CartesianUniverses/GluingContrExtend.v` | written | here, following C3's `GluingContrAt.v` (`glued_contr_extend_eval`): `contr_extend` glued as a composition's premises |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |

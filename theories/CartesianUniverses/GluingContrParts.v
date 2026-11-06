@@ -1,9 +1,8 @@
-(** A contraction's parts in C4's gluing family (Gluing.v): the projections, the application and the
-    path application of glued terms at the term's own environment and stage ([gl_fst_id],
-    [gl_snd_id], [gl_app_id], [gl_papp_id]); and from these, a glued contraction's centre
-    ([gl_contr_fst]) and its path to a glued element ([gl_contr_path]), each at the instance by
-    [tyof_unique], with the path's tie ([gtie_contr_path]). Part (n4e5c2) of C4's Norm
-    (docs/plans/c4-norm.md).
+(** A contraction's parts in C4's gluing family (Gluing.v): the projections and the path application
+    of glued terms at the term's own environment and stage ([gl_fst_id], [gl_snd_id], [gl_papp_id]);
+    and from these, a glued contraction's centre ([gl_contr_fst]) and its path to a glued element
+    ([gl_contr_path]), each at the instance by [tyof_unique], with the path's tie
+    ([gtie_contr_path]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle), whose
     [glued_contr_extend_eval] reads these parts from the contraction's type's shape. Departure:
@@ -15,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingContrTy.
-From Loquat.CartesianUniverses Require Import GluingKanPiApp Presupposition NbeGlueCodes.
+From Loquat.CartesianUniverses Require Import Presupposition.
 Import ListNotations.
 
 (** * The parts of a glued term, at the stage itself *)
@@ -61,26 +60,6 @@ Proof.
   - intros [| k]; [apply comp_eq_refl |].
     exact (ceenv_trans _ _ _ (ceenv_ren_id_shift _ G0) E0 k).
   - exact (seq_trans _ _ _ (dcomp_id_l _) (dcomp_id_l _)).
-Qed.
-
-Lemma gl_app_id l A1 B1 E D Delta T f F Y u c : cereg E -> creg F -> wf_ctx [] Delta -> cper A1 E D c c ->
-  gl l (TPi A1 B1) E D Delta T f F -> gl l A1 E D Delta Y u c -> gtie Delta Y u c ->
-  exists T2, gl l B1 (ccons c E) D Delta T2 (app f u) (capp F c).
-Proof.
-  intros Gr RF Wd Pc Hf Hu Yu.
-  pose proof (cereg_shift dvar _ Gr) as Gs.
-  pose proof (cereg_ren (fun n => n) _ Gs) as G0.
-  pose proof (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)) as E0.
-  pose proof (seq_sym _ _ (dcomp_id_l D)) as Q0.
-  pose proof (proj1 (cper_reg _ _ _ _ _ Pc)) as Rc.
-  destruct (gl_fun_app _ _ _ _ _ _ _ _ _ (fun n => n) Delta Y u c Gr RF Hf (ren_ok_id _) Wd
-    (cper_eenv _ _ _ _ _ _ _ Gr G0 E0 Q0 Pc)
-    (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G0 E0 Q0 Rc (comp_eq_refl _) Hu) Yu) as (T2 & H).
-  rewrite tm_ren_id in H.
-  eexists.
-  refine (gl_ext _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Rc G0) (cereg_ccons _ _ Rc Gr) _ (dcomp_id_l _) (creg_app _ _ RF Rc) _ H).
-  - intros [| k]; [apply comp_eq_refl |]; exact (ceenv_ren_id_shift _ Gr k).
-  - exact (comp_eq_app _ _ _ _ (comp_eq_ren_id _) (comp_eq_refl _)).
 Qed.
 
 Lemma gl_papp_id l L a0 a1 E D Delta T u F r : cereg E -> creg F ->
