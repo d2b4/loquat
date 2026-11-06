@@ -31,20 +31,21 @@ Proof.
 Qed.
 
 (** The clause at the circle, by induction on it. *)
-Lemma gs1_ren Delta u a : gs1 Delta u a -> forall xi Delta',
-  ren_ok xi Delta Delta' -> wf_ctx [] Delta' -> gs1 Delta' (tm_ren xi u) (rd_ren xi a).
+Lemma gs1_ren Delta u c : gs1 Delta u c -> forall xi Delta',
+  ren_ok xi Delta Delta' -> wf_ctx [] Delta' -> gs1 Delta' (tm_ren xi u) (cren xi c).
 Proof.
-  induction 1 as [Delta u Hu | Delta u t Ht Hu | Delta u r r' c t w t' b Hc Hu _ IHt _ IHw];
-    intros xi Delta' Hxi HD; cbn [rd_ren].
-  - exact (gs1_bot _ _ (has_ty_ren _ _ _ _ _ _ Hxi HD Hu)).
-  - exact (gs1_nf _ _ _ (gs1_head_ren xi _ Ht) (nf_of_ren _ _ _ _ _ _ Hxi HD Hu)).
-  - apply (gs1_hcom _ _ _ _ _ _ _ (tm_ren xi t') (tm_ren xi b) Hc
+  induction 1 as [Delta u c t Hc Ht Hu | Delta u c r r' a a0 t' b Hc Ha E1 E2 Hu _ IHt _ IHw];
+    intros xi Delta' Hxi HD.
+  - exact (gs1_nf _ _ _ _ (crnf_ren _ _ _ Hc) (gs1_head_ren xi _ Ht) (nf_of_ren _ _ _ _ _ _ Hxi HD Hu)).
+  - apply (gs1_hcom _ _ _ _ _ _ _ (tm_ren xi t') (tm_ren xi b) (chcom_ren _ _ _ _ _ Hc) Ha E1 E2
       (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Hu)).
     + intros sigma Hs; rewrite tm_dsubst_ren.
-      exact (IHt sigma Hs xi _ (ren_ok_dsubst sigma _ _ _ (ren_ok_dshift _ _ _ Hxi))
-        (wf_ctx_dsubst sigma _ (wf_ctx_dshift _ _ HD))).
+      refine (gs1_ext _ _ _ (IHt sigma Hs xi _ (ren_ok_dsubst sigma _ _ _ (ren_ok_dshift _ _ _ Hxi))
+        (wf_ctx_dsubst sigma _ (wf_ctx_dshift _ _ HD))) _ _).
+      exact (proj1 (comp_eq_tube_base_ren _ _ _)).
     + intros sigma; rewrite tm_dsubst_ren.
-      exact (IHw sigma xi _ (ren_ok_dsubst sigma _ _ _ Hxi) (wf_ctx_dsubst sigma _ HD)).
+      refine (gs1_ext _ _ _ (IHw sigma xi _ (ren_ok_dsubst sigma _ _ _ Hxi) (wf_ctx_dsubst sigma _ HD)) _ _).
+      exact (proj2 (comp_eq_tube_base_ren _ _ _)).
 Qed.
 
 Lemma rnormal_ren xi a : rnormal a -> rnormal (rd_ren xi a).

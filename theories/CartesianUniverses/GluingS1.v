@@ -1,13 +1,17 @@
 (** The clause at the circle of C4's gluing relation (Gluing.v), an
     inductive relation [gs1] between C4's terms, judged under no
-    cofibration hypotheses, and the readings of the circle (Domain.v):
-    a term is glued to the reading out of fuel, to a normal form other
-    than a composition that it is related to (NfOf.v), and to a stuck
-    composition [RHcom], whose cofibration does not hold, when it
-    equals a composition whose tube is glued to the reading's tube at
-    the stages where the cofibration holds, and whose base is glued to
-    the reading's base at every stage. It is closed under definedness.
-    Part (n4b) of C4's Norm (docs/plans/c4-norm.md).
+    cofibration hypotheses, and the computations of the circle
+    (Computations.v), after the completeness model's [s1per]
+    (NbePerS1.v): a term is glued to a computation that reads, from some
+    fuel on at the identity stage, a normal form other than a composition
+    that it is related to (NfOf.v), or a stuck composition, whose
+    cofibration does not hold, when it equals a composition whose tube is
+    glued to the computation's tube at the stages where the cofibration
+    holds, and whose base is glued to the computation's base at every
+    stage. It holds along [s1per]: GluingS1Per.v. Part (n4b) of C4's Norm
+    (docs/plans/c4-norm.md), by computations since part (n4c3), by the
+    decision of 2026-11-05 in docs/process/decisions.md on the circle's
+    clause.
 
     Source: Written here, following C3's GluingS1.v (CartesianCircle),
     and through it beside C2's clause at [bool] in its Gluing.v
@@ -29,13 +33,14 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NfOf, CartesianUniverses.Fuel,
+    CartesianUniverses.NbePerS1, CartesianUniverses.NbeExtReadings,
     CartesianUniverses.Presupposition, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export Fuel NfOf.
+From Loquat.CartesianUniverses Require Export Fuel NfOf NbePerS1 NbeExtReadings.
 From Loquat.CartesianUniverses Require Import Presupposition.
 Import ListNotations.
 
@@ -45,44 +50,43 @@ Import ListNotations.
     composition in the circle, which is read [RHcom]. *)
 Definition gs1_head (t : tm) : Prop := match t with com TS1 _ _ _ _ _ => False | _ => True end.
 
-(** [gs1 Δ u a]: [u] has type [TS1] in [Δ] and is glued to the
-    reading [a]. A tube is glued under the binder of the direction. *)
-Inductive gs1 : list ty -> tm -> rd -> Prop :=
-| gs1_bot Delta u : has_ty [] Delta u TS1 -> gs1 Delta u RBot
-| gs1_nf Delta u t : gs1_head t -> nf_of Delta TS1 u t -> gs1 Delta u (RNf t)
-| gs1_hcom Delta u r r' c t w t' b :
-    decide [] c = false -> tm_eq [] Delta u (com TS1 r r' c t' b) TS1 ->
-    (forall sigma, decide [] (csubst sigma (cshift c)) = true ->
-       gs1 (dctx sigma (dshift_ctx Delta)) (tm_dsubst sigma t') (t sigma)) ->
-    (forall sigma, gs1 (dctx sigma Delta) (tm_dsubst sigma b) (w sigma)) ->
-    gs1 Delta u (RHcom r r' c t w).
+(** [gs1 Δ u c]: [u] has type [TS1] in [Δ] and is glued to [c]. A tube is
+    glued under the binder of the direction. The composition's cofibration
+    [a0] is one the reading's [a] is equivalent to. *)
+Inductive gs1 : list ty -> tm -> comp -> Prop :=
+| gs1_nf Delta u c t : crnf c t -> gs1_head t -> nf_of Delta TS1 u t -> gs1 Delta u c
+| gs1_hcom Delta u c r r' a a0 t' b :
+    chcom c r r' a -> decide [] a = false -> entails [a] a0 -> entails [a0] a ->
+    tm_eq [] Delta u (com TS1 r r' a0 t' b) TS1 ->
+    (forall sigma, decide [] (csubst sigma (cshift a)) = true ->
+       gs1 (dctx sigma (dshift_ctx Delta)) (tm_dsubst sigma t') (comp_shift sigma (chtube c))) ->
+    (forall sigma, gs1 (dctx sigma Delta) (tm_dsubst sigma b) (comp_shift sigma (chbase c))) ->
+    gs1 Delta u c.
 
-Lemma gs1_typed Delta u a : gs1 Delta u a -> has_ty [] Delta u TS1.
+Lemma gs1_typed Delta u c : gs1 Delta u c -> has_ty [] Delta u TS1.
 Proof.
-  destruct 1 as [Delta u Hu | Delta u t _ Hu | Delta u r r' c t w t' b _ Hu _ _].
-  - exact Hu.
+  destruct 1 as [Delta u c t _ _ Hu | Delta u c r r' a a0 t' b _ _ _ _ Hu _ _].
   - exact (nf_of_typed _ _ _ _ Hu).
   - exact (proj1 (tm_eq_has_ty _ _ _ _ _ Hu)).
 Qed.
 
-(** * Definedness *)
+(** * Equal computations *)
 
-(** A reading less defined than one glued at the circle is glued. *)
-Lemma gs1_le Delta u b : gs1 Delta u b -> forall a, rle a b -> gs1 Delta u a.
+Lemma gs1_ext Delta u c : gs1 Delta u c -> forall c', comp_eq c c' -> gs1 Delta u c'.
 Proof.
-  induction 1 as [Delta u Hu | Delta u t Ht Hu | Delta u r r' c t w t' b' Hc Hu _ IHt _ IHw];
-    intros [t0 | | | | | | r0 r0' c0 t1 w0 | |] Hab; cbn in Hab; try easy;
-    try (apply gs1_bot; first [exact Hu | exact (nf_of_typed _ _ _ _ Hu)
-                              | exact (proj1 (tm_eq_has_ty _ _ _ _ _ Hu))]).
-  - injection Hab as <-; exact (gs1_nf _ _ _ Ht Hu).
-  - destruct Hab as (-> & -> & -> & Ht1 & Hw0).
-    apply (gs1_hcom _ _ _ _ _ _ _ t' b' Hc Hu).
-    + intros sigma Hs; exact (IHt sigma Hs _ (Ht1 sigma)).
-    + intros sigma; exact (IHw sigma _ (Hw0 sigma)).
+  induction 1 as [Delta u c t Hc Ht Hu | Delta u c r r' a a0 t' b Hc Ha E1 E2 Hu _ IHt _ IHw];
+    intros c' Ec.
+  - exact (gs1_nf _ _ _ _ (crnf_ext _ _ _ Ec Hc) Ht Hu).
+  - apply (gs1_hcom _ _ _ _ _ _ _ _ _ (chcom_ext _ _ _ _ _ Ec Hc) Ha E1 E2 Hu).
+    + intros sigma Hs; exact (IHt sigma Hs _ (comp_eq_shift _ _ _ (chtube_ext _ _ Ec))).
+    + intros sigma; exact (IHw sigma _ (comp_eq_shift _ _ _ (chbase_ext _ _ Ec))).
 Qed.
 
 (** * Examples *)
 
-(** [base] is glued to its reading, through itself. *)
-Example gs1_base : gs1 [] tbase (RNf tbase).
-Proof. apply gs1_nf; [exact I |]; apply nf_base, E_refl; now repeat constructor. Qed.
+(** [base] is glued to a computation that reads it, through itself. *)
+Example gs1_base : gs1 [] tbase (fun _ _ => RNf tbase).
+Proof.
+  apply (gs1_nf _ _ _ tbase); [exists 0; reflexivity | exact I |].
+  apply nf_base, E_refl; now repeat constructor.
+Qed.

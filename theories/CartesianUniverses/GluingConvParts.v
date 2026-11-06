@@ -47,13 +47,12 @@ Proof.
 Qed.
 
 (** A term judgmentally equal to one glued at the circle is glued. *)
-Lemma gs1_tm_eq Delta u u' a : gs1 Delta u a -> tm_eq [] Delta u u' TS1 -> gs1 Delta u' a.
+Lemma gs1_tm_eq Delta u u' c : gs1 Delta u c -> tm_eq [] Delta u u' TS1 -> gs1 Delta u' c.
 Proof.
-  destruct 1 as [Delta u Hu | Delta u t Hh Hu | Delta u r r' c t w t' b Hc Hu Ht Hw]; intros Huu.
-  - exact (gs1_bot _ _ (proj2 (tm_eq_has_ty _ _ _ _ _ Huu))).
+  destruct 1 as [Delta u c t Hc Hh Hu | Delta u c r r' a a0 t' b Hc Ha E1 E2 Hu Ht Hw]; intros Huu.
   - pose proof (has_ty_wf_ty _ _ _ _ (nf_of_typed _ _ _ _ Hu)) as HW.
-    exact (gs1_nf _ _ _ Hh (nf_conv _ _ _ _ _ _ Hu Huu (TE_refl _ _ _ HW))).
-  - exact (gs1_hcom _ _ _ _ _ _ _ _ _ Hc (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) Hu) Ht Hw).
+    exact (gs1_nf _ _ _ _ Hc Hh (nf_conv _ _ _ _ _ _ Hu Huu (TE_refl _ _ _ HW))).
+  - exact (gs1_hcom _ _ _ _ _ _ _ _ _ Hc Ha E1 E2 (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Huu) Hu) Ht Hw).
 Qed.
 
 (** A type read as a closed head equals that head. *)

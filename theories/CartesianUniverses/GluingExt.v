@@ -57,7 +57,7 @@ Section Family.
     (* the circle *)
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & Hn); split; [split; [exact Rc' | split; assumption] |].
-      intros m; exact (gs1_le _ _ _ (Hn m) _ (proj2 (Ec m dvar))).
+      exact (gs1_ext _ _ _ Hn _ Ec).
     - intros rho' delta' P' E' Gr' Er Ed D'; inversion D'; subst; split.
       + refine (gty_same_by _ _ _ _ HP H _); intros Gamma T; apply tyof_iff; assumption.
       + refine (gtm_same_by _ _ _ _ HE H0 _); intros Gamma T u c; split; intros [Hb Hn]; (split; [| exact Hn]).

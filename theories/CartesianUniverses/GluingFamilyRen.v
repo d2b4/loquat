@@ -63,8 +63,7 @@ Section Family.
       intros Gamma Delta Hxi HD; split.
       + intros T H; apply HP in H; exact (tyof_ren _ _ _ _ _ _ _ Hxi HD H).
       + intros T u c H; apply HE in H; destruct H as [Hb Hn].
-        split; [exact (gbase_ren _ _ _ _ _ _ _ _ _ Hxi HD Hb) |].
-        intros m; exact (gs1_ren _ _ _ (Hn m) _ _ Hxi HD).
+        exact (conj (gbase_ren _ _ _ _ _ _ _ _ _ Hxi HD Hb) (gs1_ren _ _ _ Hn _ _ Hxi HD)).
     (* universes *)
     - do 2 eexists; split; [apply glu_univ; [exact Hj | apply gty_same_refl | apply gtm_same_refl] |].
       intros Gamma Delta Hxi HD; split.

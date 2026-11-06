@@ -63,7 +63,7 @@ Inductive glu_ (l : nat) (G : nat -> ty -> cenv -> stage -> gtype)
 | glu_s1 rho delta P E :
     gty_same P (tyof TS1 rho delta) ->
     gtm_same E (fun Gamma T u c => gbase TS1 rho delta Gamma T u c /\
-      forall m, gs1 Gamma u (c m dvar)) ->
+      gs1 Gamma u c) ->
     glu_ l G TS1 rho delta P E
 | glu_univ j rho delta P E :
     j < l -> gty_same P (tyof (TU j) rho delta) -> gtm_same E (guniv_tm G j rho delta) ->

@@ -378,6 +378,12 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingPairRen.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`: the family's Π and Σ cases under renaming |
 | `CartesianUniverses/GluingFamilyRen.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`: closure of the family, `gl` and `gty` under renaming, with total relations for the parts of path and Glue types |
 | `CartesianUniverses/GluingTeq.v` | written | McTT `glu_univ_elem_core` at `2643df3` for the family's form: a derivation of the family from one of the completeness model |
+| `CartesianUniverses/GluingS1Per.v` | written | C4's `NbePerS1.v` for the induction on `s1per`: the circle's clause of `GluingS1.v` holds along the model's relation at the circle |
+| `CartesianUniverses/GluingAgree.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `gagree`, related closures' types, and readings of related computations |
+| `CartesianUniverses/GluingAgreePair.v` | written | new here: the agreement at the clauses of Π and Σ types |
+| `CartesianUniverses/GluingAgreeGlue.v` | written | new here: the agreement at the clauses of path and Glue types |
+| `CartesianUniverses/GluingAgreeParts.v` | written | new here: inversions at base types, the universe's clause, relations at moved closures, a Π or Σ type's parts |
+| `CartesianUniverses/GluingAgreeFamily.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `glu_agree`, by induction on the model's derivation and on the level |
 | `CartesianUniverses/GluingConv.v` | written | C3's `GluingConv.v`: closure of the family under equal types and equal terms, by induction on a derivation in place of C3's shapes |
 | `CartesianUniverses/GluingConvParts.v` | written | C3's `GluingConv.v` for `gs1_tm_eq`; new here: the clauses' shared parts at equal types and terms, and that a glued term is typed |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |

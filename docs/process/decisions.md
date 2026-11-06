@@ -19,6 +19,30 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the circle's clause in C4's gluing
+  ([c4-norm.md](../plans/c4-norm.md), (n4c3)). As it stood, `gs1` read a
+  stuck composition's tube and base fuel by fuel, each fuel with its own
+  terms, so it could not follow two computations `s1per` relates, which
+  agree only from some fuel on, and the agreement of two derivations'
+  relations failed at the circle. A clause closed under cofinal readings
+  at the identity stage alone fails too: `csnd` reads the first projection
+  at every stage. Options: (a) state `gs1` over computations, a normal
+  form read from some fuel on (`crnf`) or a stuck composition (`chcom`)
+  with its tube and base glued at their stages, after the model's
+  `s1per`, one term per computation; (b) keep the per-fuel clause and ask
+  the agreement only at pointwise equal computations, which leaves the
+  path endpoints of the decision below unmet; (c) add closure under
+  `s1per` as a clause, which makes reification read an arbitrary related
+  computation, and so restates (a) with an extra step. Chosen (a), since
+  `gs1_per` then goes by induction on `s1per` (`GluingS1Per.v`), and the
+  clause's other laws carried over to it. Untested
+  until (n4c5) reifies at the circle, where `gs1_nf` and `gs1_hcom` must
+  give `nf_of`. Reversing costs `GluingS1.v`, `GluingS1Per.v` and the
+  circle's cases in the `Gluing*.v` files; it stops being cheap once
+  (n4c5) builds on it. Decided under the reversible-decision rule; the
+  owner may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the parts' stages in C4's gluing clauses
   ([c4-norm.md](../plans/c4-norm.md), (n4c)), the question the plan left
   for reflection to read. As they stood, a Π, Σ or path clause held the
@@ -50,7 +74,8 @@ or "below", it means the backlog of its date, which
   to it, and at a universe `glu_ext` cannot move a code's environment
   across that. Options: (a) relations of two derivations at closures the
   model relates agree on pairs it relates, after McTT's
-  `glu_univ_elem_per_elem` family; (b) the path clause asks its endpoint
+  `glu_univ_elem_per_univ_typ_iff` (`Soundness/LogicalRelation/Lemmas.v`
+  at `2643df3`); (b) the path clause asks its endpoint
   at every computation related to it, which only moves the same theorem
   to the fundamental lemma; (c) `E` closed under cofinal readings, which
   needs the same induction over a new relation of environments. Chosen

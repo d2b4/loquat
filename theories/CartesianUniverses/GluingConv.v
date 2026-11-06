@@ -56,7 +56,7 @@ Section Family.
     - intros Gamma X X' u u' c H EX Eu; apply HE in H; apply HE; destruct H as [Hb Hn].
       split; [exact (gbase_conv _ _ _ _ _ _ _ _ _ Hb EX Eu) |].
       assert (Eu' := E_conv _ _ _ _ _ _ Eu (tyof_s1 _ _ _ _ (proj2 (proj2 Hb)))).
-      intros m; exact (gs1_tm_eq _ _ _ _ (Hn m) Eu').
+      exact (gs1_tm_eq _ _ _ _ Hn Eu').
     (* universes *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; exact (tyof_conv _ _ _ _ _ _ H EX).
     - intros Gamma X X' u u' c H EX Eu; apply HE in H; apply HE.
