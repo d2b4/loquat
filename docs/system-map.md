@@ -767,3 +767,12 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `NbeRegular.v` is over the guideline at 308 lines, and its section "The environments of neutral
+  readings and of codes" (`rd_env_rle` to `ceenv_code`, 74 lines) is a second subject from the
+  file's `comp_eq` and `creg`, which it reads and which nothing in the file reads back; its header
+  already names the two. A copy of that section as a module of its own, importing `NbeRegular.v`,
+  compiles. Fixing it gains a file under the guideline, each file of one subject.
+  Builds on it: the files that read those laws through `NbeRegular.v`, and (n4e5) and (n4e7), not
+  yet written. Fix, one batch: move the section and its examples to a new `NbeRegularRead.v` with a
+  header and a ledger row, give each file that reads its laws the import, and rebuild.
