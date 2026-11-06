@@ -13,15 +13,78 @@
     CartesianUniverses.EvalRen, CartesianUniverses.NfOfNbe,
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLeft,
     CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemComplete,
-    CartesianUniverses.NbeSimLevels, CartesianUniverses.Presupposition,
-    Stdlib.
+    CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSimLevels,
+    CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingTie.
-From Loquat.CartesianUniverses Require Import EvalRen NfOfNbe NbeNeApp NbePerLeft NbeRenLaws NbeSemComplete NbeSimLevels Presupposition.
+From Loquat.CartesianUniverses Require Import EvalRen NfOfNbe NbeNeApp NbePerLeft NbeRenLaws NbeSemComplete NbeSemPath NbeSimLevels Presupposition.
 Import ListNotations.
+
+(** * The eliminations at a context's environment *)
+
+(** A family under the argument's reading is its instance at the argument. *)
+Lemma cper_env_family Gamma T1 T2 b c c' : wf_ty [] (T1 :: Gamma) T2 -> has_ty [] Gamma b T1 ->
+  cper T2 (ccons (ceval b (cenv_id Gamma) dvar) (cenv_id Gamma)) dvar c c' ->
+  cper (ty_subst1 b T2) (cenv_id Gamma) dvar c c'.
+Proof.
+  intros HB Hb P.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  pose proof (csem_of_has _ _ _ Hb) as Sb.
+  pose proof (csub_per_env _ (csem_ctx_csctx _ _ _ (proj1 (proj1 Sb)) (Instances.sat_nil dvar))) as E.
+  destruct (csem_family_at _ _ _ _ _ _ _ _ _ _ (csem_of_wf _ _ HB) Sb (Instances.sat_nil dvar) Gr Gr E) as (l & D).
+  assert (Eu : ty_subst (up var) T2 = T2).
+  { transitivity (ty_subst var T2); [apply ty_subst_ext; intros [| k]; reflexivity | apply ty_subst_id]. }
+  rewrite tm_subst_id, ty_subst_id, Eu in D.
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ (creg_eval _ _ _ Gr) Gr) Gr D) P).
+Qed.
+
+Lemma cper_env_app Gamma T1 T2 u b c x : wf_ty [] (T1 :: Gamma) T2 -> has_ty [] Gamma b T1 ->
+  cper (TPi T1 T2) (cenv_id Gamma) dvar (ceval u (cenv_id Gamma) dvar) c ->
+  cper T1 (cenv_id Gamma) dvar (ceval b (cenv_id Gamma) dvar) x ->
+  cper (ty_subst1 b T2) (cenv_id Gamma) dvar (ceval (app u b) (cenv_id Gamma) dvar) (capp c x).
+Proof.
+  intros HB Hb Pf Pa.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  apply (cper_env_family _ _ _ _ _ _ HB Hb).
+  exact (cper_l_ccof _ _ _ _ _ _ (cereg_ccons _ _ (creg_eval _ _ _ Gr) Gr) (creg_eval _ _ _ Gr)
+    (ccof_sym _ _ (ccof_eval_app _ _ _ _ Gr)) (cper_pi_app _ _ _ _ _ _ _ _ Gr Pf Pa)).
+Qed.
+
+Lemma cper_env_fst Gamma T1 T2 u c : creg c ->
+  cper (TSigma T1 T2) (cenv_id Gamma) dvar (ceval u (cenv_id Gamma) dvar) c ->
+  cper T1 (cenv_id Gamma) dvar (ceval (fst u) (cenv_id Gamma) dvar) (cfst c).
+Proof.
+  intros Rc P.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  exact (cper_sigma_fst _ _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) (creg_fst _ Rc)
+    (ccof_sym _ _ (ccof_eval_fst _ _ _ Gr)) (ccof_refl _) P).
+Qed.
+
+Lemma cper_env_snd Gamma T1 T2 u c : creg c -> wf_ty [] (T1 :: Gamma) T2 -> has_ty [] Gamma (fst u) T1 ->
+  cper (TSigma T1 T2) (cenv_id Gamma) dvar (ceval u (cenv_id Gamma) dvar) c ->
+  cper (ty_subst1 (fst u) T2) (cenv_id Gamma) dvar (ceval (snd u) (cenv_id Gamma) dvar) (csnd c).
+Proof.
+  intros Rc HB Hf P.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  apply (cper_env_family _ _ _ _ _ _ HB Hf).
+  exact (cper_sigma_snd _ _ _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) (creg_snd _ Rc) (creg_eval _ _ _ Gr)
+    (ccof_sym _ _ (ccof_eval_fst _ _ _ Gr)) (ccof_sym _ _ (ccof_eval_snd _ _ _ Gr)) (ccof_refl _) P).
+Qed.
+
+Lemma cper_env_papp Gamma T1 t0 t1 u c r :
+  cper (TPath T1 t0 t1) (cenv_id Gamma) dvar (ceval u (cenv_id Gamma) dvar) c ->
+  cper (ty_dsubst1 r T1) (cenv_id Gamma) dvar (ceval (papp u r) (cenv_id Gamma) dvar) (cpapp c r).
+Proof.
+  intros P.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  apply (proj2 (cper_ty_dsubst_seq _ _ _ _ _ _ _ Gr (dcomp_id_l _))).
+  pose proof (cper_path_at _ _ _ _ _ _ _ r Gr P) as Q.
+  refine (cper_l_ccof _ _ _ _ _ _ (cereg_cenv_ctx Gamma (fun k => k)) (creg_eval _ _ _ Gr) _ Q).
+  pose proof (ccof_eval_papp u r (cenv_id Gamma) dvar Gr) as Ce; rewrite dsubst_id in Ce; exact (ccof_sym _ _ Ce).
+Qed.
 
 (** * Computations at a later stage and renaming *)
 

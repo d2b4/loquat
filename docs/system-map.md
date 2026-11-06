@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/GluingTie.v` is over the line guideline (283 lines)
-  and splits by subject: the relations `gtie`, `gty_rel` and `gfun_tie`,
-  which the clauses read, and the eliminations at a context's environment
-  (`cper_env_family` to `cper_env_papp`), which only `GluingTieLaws.v`
-  reads. Fixing it gains a file under the guideline, and the clauses stop
-  depending on the eliminations. Builds on it: `GluingClauses.v` and all
-  that read it, before (n4d2c3) reads these laws. Fix, one batch: move the
-  eliminations to `GluingTieLaws.v`, with the imports they need.
 - `cper_renamed` in `CartesianUniverses/GluingAgreeParts.v` is a special case
   of `GluingTieMove.v`'s `cper_every_fam`, at the identity stage, given a
   derivation at each renaming, and its two uses in `GluingAgreeFamily.v`'s
