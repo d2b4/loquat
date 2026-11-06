@@ -127,16 +127,3 @@ Proof.
     [apply cereg_abs_env; assumption | apply cereg_abs_env; assumption
     | apply cenv_cof_abs_env; assumption | apply cenv_cof_refl].
 Qed.
-
-(** The same, for the predicate over the derivations of [teq], as the
-    clause at the decodings states it. *)
-Corollary ckan_rel_abs_cof l A A' u v R R1 rho' : creg u -> creg v -> cereg R -> cereg R1 -> cereg rho' ->
-  cenv_cof R R1 ->
-  ckan_rel (teq l) (ty_abs [] 2 A) A' (abs_env u v (ty_parts [] A) R) rho' dvar ->
-  ckan_rel (teq l) (ty_abs [] 2 A) A' (abs_env u v (ty_parts [] A) R1) rho' dvar.
-Proof.
-  intros Ru Rv G G1 G' E K.
-  apply ckan_rel_iff; [apply cereg_abs_env; assumption | exact G' |].
-  apply (ckan_at_abs_cof _ _ _ _ _ R); try assumption.
-  apply (proj2 (ckan_rel_iff _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G) G')), K.
-Qed.

@@ -114,52 +114,6 @@ Qed.
 
 (** * Readback, definedness and type readback at a decoding *)
 
-(** At [teq_el_l] and [teq_el_r]: the laws at the decoding of the code
-    that [t] reads at the identity stage, on its side. *)
-Lemma crb_el_l t rho delta A' rho' delta' R : cereg rho ->
-  (forall c c', R c c' -> creg c /\ creg c') ->
-  (exists A1 delta1, ccode (ceval t rho delta) dvar A1 delta1) ->
-  (forall A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
-     crb_at A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta' R) ->
-  crb_at (TEl t) rho delta A' rho' delta' R.
-Proof.
-  intros Gr HR (A1 & delta1 & Hc) B c c' P.
-  destruct (B _ _ Hc _ _ P) as (u & Hu & Hu').
-  exists u; split; [exact (crb_el _ _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 (proj1 (HR _ _ P))) Hc Hu) | exact Hu'].
-Qed.
-
-Lemma crb_el_r A rho delta t' rho' delta' R : cereg rho' ->
-  (forall c c', R c c' -> creg c /\ creg c') ->
-  (exists A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1) ->
-  (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
-     crb_at A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1 R) ->
-  crb_at A rho delta (TEl t') rho' delta' R.
-Proof.
-  intros Gr HR (A1 & delta1 & Hc) B c c' P.
-  destruct (B _ _ Hc _ _ P) as (u & Hu & Hu').
-  exists u; split; [exact Hu | exact (crb_el _ _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 (proj2 (HR _ _ P))) Hc Hu')].
-Qed.
-
-Lemma crbty_el_l t rho delta A' rho' delta' : cereg rho ->
-  (exists A1 delta1, ccode (ceval t rho delta) dvar A1 delta1) ->
-  (forall A1 delta1, ccode (ceval t rho delta) dvar A1 delta1 ->
-     crbty_at A1 (ccode_env (ceval t rho delta) dvar) delta1 A' rho' delta') ->
-  crbty_at (TEl t) rho delta A' rho' delta'.
-Proof.
-  intros Gr (A1 & delta1 & Hc) B; destruct (B _ _ Hc) as (X & H & H').
-  exists X; split; [exact (crbty_el_of _ _ _ _ _ _ Gr Hc H) | exact H'].
-Qed.
-
-Lemma crbty_el_r A rho delta t' rho' delta' : cereg rho' ->
-  (exists A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1) ->
-  (forall A1 delta1, ccode (ceval t' rho' delta') dvar A1 delta1 ->
-     crbty_at A rho delta A1 (ccode_env (ceval t' rho' delta') dvar) delta1) ->
-  crbty_at A rho delta (TEl t') rho' delta'.
-Proof.
-  intros Gr (A1 & delta1 & Hc) B; destruct (B _ _ Hc) as (X & H & H').
-  exists X; split; [exact H | exact (crbty_el_of _ _ _ _ _ _ Gr Hc H')].
-Qed.
-
 (** * Readback, definedness and type readback at neutral codes *)
 
 (** At [teq_ne]: both codes read neutrals at the identity stage, with

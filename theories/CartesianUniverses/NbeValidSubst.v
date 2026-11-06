@@ -140,12 +140,3 @@ Proof.
   refine (proj2 (cper_teq _ _ _ _ _ _ _ _ _ G G (H _ _ _ _ _ Hs G G _)) E2).
   exact (csub_per_refl_l _ _ _ _ _ _ (csem_ctx_csctx _ _ _ HG Hs) G G' E1).
 Qed.
-
-Corollary ckv_ctx_conv phi Gamma A A' B B' :
-  (forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta A) (ty_dsubst zeta A')) ->
-  ckv phi (A :: Gamma) B B' -> ckv phi (A' :: Gamma) B B'.
-Proof.
-  intros HA K; rewrite <- (ty_subst_id B), <- (ty_subst_id B').
-  refine (ckv_subst _ _ _ _ _ _ _ K); intros zeta.
-  refine (csem_subst_sext _ _ _ _ _ _ (csem_subst_conv _ _ _ _ (HA zeta))); intros n; reflexivity.
-Qed.

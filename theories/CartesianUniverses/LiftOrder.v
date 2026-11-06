@@ -90,64 +90,6 @@ Proof. intros sigma; apply rlle_refl. Qed.
 Lemma env_lle_refl rho : env_lle rho rho.
 Proof. intros k; apply vlle_refl. Qed.
 
-(** The order composes with the fuel order on the right... *)
-Lemma rlle_rle_trans a b c : rlle a b -> rle b c -> rlle a c.
-Proof.
-  revert b c;
-    induction a as [t | A rho IH delta e | t rho IH delta | a1 IH1 a2 IH2 | f IH | a IH
-                   | r r' a t IHt u IHu | A rho IH delta |];
-    intros b c H1 H2; simpl in *; try exact I.
-  - subst; exact H2.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (HA & Hd & -> & H1), H2 as (<- & Hd' & -> & H2).
-    repeat split; [exact HA | intros i; rewrite Hd; apply Hd' | eauto].
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & Hd & H1), H2 as (-> & Hd' & H2).
-    repeat split; [intros i; rewrite Hd; apply Hd' | eauto].
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1, H2; split; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & -> & -> & Ht & Hu), H2 as (-> & -> & -> & Ht' & Hu').
-    repeat split; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & Hd & H1), H2 as (-> & Hd' & H2).
-    repeat split; [intros i; rewrite Hd; apply Hd' | eauto].
-Qed.
-
-(** ...and on the left. *)
-Lemma rle_rlle_trans a b c : rle a b -> rlle b c -> rlle a c.
-Proof.
-  revert b c;
-    induction a as [t | A rho IH delta e | t rho IH delta | a1 IH1 a2 IH2 | f IH | a IH
-                   | r r' a t IHt u IHu | A rho IH delta |];
-    intros b c H1 H2; simpl in *; try exact I.
-  - subst; exact H2.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (<- & Hd & -> & H1), H2 as (HA & Hd' & -> & H2).
-    repeat split; [exact HA | intros i; rewrite Hd; apply Hd' | eauto].
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & Hd & H1), H2 as (-> & Hd' & H2).
-    repeat split; [intros i; rewrite Hd; apply Hd' | eauto].
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1, H2; split; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & -> & -> & Ht & Hu), H2 as (-> & -> & -> & Ht' & Hu').
-    repeat split; eauto.
-  - destruct b; try contradiction; destruct c; simpl in H2; try contradiction.
-    destruct H1 as (-> & Hd & H1), H2 as (-> & Hd' & H2).
-    repeat split; [intros i; rewrite Hd; apply Hd' | eauto].
-Qed.
-
-Lemma vlle_vle_trans u v w : vlle u v -> vle v w -> vlle u w.
-Proof. intros H1 H2 sigma; exact (rlle_rle_trans _ _ _ (H1 sigma) (H2 sigma)). Qed.
-
-Lemma vle_vlle_trans u v w : vle u v -> vlle v w -> vlle u w.
-Proof. intros H1 H2 sigma; exact (rle_rlle_trans _ _ _ (H1 sigma) (H2 sigma)). Qed.
-
 (** * Stages and environments *)
 
 Lemma vlle_shift tau v v' : vlle v v' -> vlle (vshift tau v) (vshift tau v').
@@ -162,12 +104,6 @@ Proof. intros H k sigma; apply H. Qed.
 Lemma env_lle_econs v v' rho rho' :
   vlle v v' -> env_lle rho rho' -> env_lle (econs v rho) (econs v' rho').
 Proof. intros Hv H [|k]; simpl; auto. Qed.
-
-(** A neutral read alike, or at the lift of its type, under
-    environments and stages below each other. *)
-Lemma rlle_ne A rho rho' delta delta' e :
-  env_lle rho rho' -> seq delta delta' -> rlle (RNe A rho delta e) (RNe A rho' delta' e).
-Proof. intros H Hd; simpl; repeat split; [left; reflexivity | exact Hd | apply H]. Qed.
 
 Lemma rlle_ne_lift A rho rho' delta delta' e :
   env_lle rho rho' -> seq delta delta' -> rlle (RNe A rho delta e) (RNe (ty_lift A) rho' delta' e).

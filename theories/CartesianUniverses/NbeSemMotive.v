@@ -77,20 +77,6 @@ Proof.
   exact (csub_per_up_l _ _ _ _ _ _ _ _ _ G G' E Hx).
 Qed.
 
-(** The family under related computations consed to the
-    environments. *)
-Lemma csem_motive_up phi Gamma A C C' : csem_ty_eq phi (A :: Gamma) C C' ->
-  exists l, forall delta tau rho tau' rho' x x',
-    Instances.sat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
-    cper (ty_subst tau A) rho delta x x' ->
-    cteq l (ty_subst (up tau) C) (ccons x rho) delta (ty_subst (up tau') C') (ccons x' rho') delta.
-Proof.
-  intros (_ & l & HC); exists l; intros delta tau rho tau' rho' x x' Hs G G' E Hx.
-  destruct (cper_reg _ _ _ _ _ Hx) as (Rx & Rx').
-  apply HC; [exact Hs | apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
-  exact (csub_per_up _ _ _ _ _ _ A _ _ G G' E Hx).
-Qed.
-
 (** The family at terms related at its domain. *)
 Lemma csem_motive_scons phi Gamma A C C' : csem_ty_eq phi (A :: Gamma) C C' ->
   exists l, forall delta tau rho tau' rho' s s',

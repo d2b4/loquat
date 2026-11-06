@@ -185,17 +185,6 @@ Proof.
   exact (teq_glue_l_inv l U _ _ _ _ _ _ _ _ _ _ Ha D).
 Qed.
 
-(** A neutral reading at [TEl t], where [t] reads a code at the
-    identity stage, is one at the code's decoding. *)
-Lemma cneu_el t rho delta A1 delta1 c sigma e : cenv_mono rho ->
-  ccode (ceval t rho delta) dvar A1 delta1 ->
-  cneu (TEl t) rho delta c sigma e -> cneu A1 (ccode_env (ceval t rho delta) dvar) delta1 c sigma e.
-Proof.
-  intros Hr Hc (A2 & rho2 & delta2 & R2 & G & D & H).
-  exists A2, rho2, delta2, R2; split; [exact G | split; [| exact H]].
-  exact (teq_el_l_inv l U _ _ _ _ _ _ _ _ _ Hr Hc D).
-Qed.
-
 (** * The statements at a closure *)
 
 (** Reflection: computations that at each stage read the same neutral,

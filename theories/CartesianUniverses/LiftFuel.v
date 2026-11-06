@@ -605,22 +605,11 @@ Corollary eval_lle n m t rho rho' delta delta' : 2 * n <= m -> env_lle rho rho' 
   seq delta delta' -> vlle (eval n t rho delta) (eval m t rho' delta').
 Proof. intros Hl; apply (proj1 (lift_fuel_mono n m Hl)). Qed.
 
-Corollary vapp_lle n m f f' a a' : 2 * n <= m -> rlle f f' -> vlle a a' ->
-  rlle (vapp n f a) (vapp m f' a').
-Proof. intros Hl; destruct (lift_fuel_mono n m Hl) as (_ & _ & _ & H & _); apply H. Qed.
-
 Corollary reflect_lle n m A A' rho rho' delta delta' e : 2 * n <= m -> tlle A A' ->
   env_lle rho rho' -> seq delta delta' ->
   rlle (reflect n A rho delta e) (reflect m A' rho' delta' e).
 Proof.
   intros Hl; destruct (lift_fuel_mono n m Hl) as (_ & _ & _ & _ & _ & _ & _ & H & _); apply H.
-Qed.
-
-Corollary vreflect_lle n m A A' rho rho' delta e : 2 * n <= m -> tlle A A' ->
-  env_lle rho rho' -> vlle (vreflect n A rho delta e) (vreflect m A' rho' delta e).
-Proof.
-  intros Hl HA Hr sigma; apply reflect_lle;
-    [exact Hl | exact HA | apply env_lle_venv, Hr | apply seq_refl].
 Qed.
 
 Corollary readback_lle n m A A' rho rho' delta delta' v v' x : 2 * n <= m -> tlle A A' ->
@@ -629,22 +618,6 @@ Corollary readback_lle n m A A' rho rho' delta delta' v v' x : 2 * n <= m -> tll
 Proof.
   intros Hl; destruct (lift_fuel_mono n m Hl)
     as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H & _); apply H.
-Qed.
-
-Corollary readback_ty_lle n m A A' rho rho' delta delta' X : 2 * n <= m -> tlle A A' ->
-  env_lle rho rho' -> seq delta delta' ->
-  readback_ty n A rho delta = Some X -> readback_ty m A' rho' delta' = Some X.
-Proof.
-  intros Hl; destruct (lift_fuel_mono n m Hl)
-    as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H & _); apply H.
-Qed.
-
-Corollary readback_code_lle n m l A rho rho' delta delta' x : 2 * n <= m ->
-  env_lle rho rho' -> seq delta delta' ->
-  readback_code n l A rho delta = Some x -> readback_code m l A rho' delta' = Some x.
-Proof.
-  intros Hl; destruct (lift_fuel_mono n m Hl)
-    as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H); apply H.
 Qed.
 
 (** * Examples *)

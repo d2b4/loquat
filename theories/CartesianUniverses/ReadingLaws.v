@@ -158,17 +158,6 @@ Proof.
       [apply le_n | apply env_req_le', Hr | apply seq_sym, Hd | exact E2].
 Qed.
 
-Corollary readback_code_ext n l A rho rho' delta delta' :
-  env_req rho rho' -> seq delta delta' ->
-  readback_code n l A rho delta = readback_code n l A rho' delta'.
-Proof.
-  intros Hr Hd; destruct (readback_code n l A rho delta) as [x |] eqn:E1.
-  - symmetry; eapply readback_code_le; [apply le_n | apply env_req_le, Hr | exact Hd | exact E1].
-  - destruct (readback_code n l A rho' delta') as [y |] eqn:E2; [| reflexivity].
-    rewrite <- E1; eapply readback_code_le;
-      [apply le_n | apply env_req_le', Hr | apply seq_sym, Hd | exact E2].
-Qed.
-
 (** * Equal readings, by their parts *)
 
 Lemma env_req_refl rho : env_req rho rho.
@@ -245,9 +234,6 @@ Proof. intros []; split; apply vfst_le; auto. Qed.
 
 Lemma req_snd n a b x y : req a b -> vreq x y -> req (vsnd n a x) (vsnd n b y).
 Proof. intros [] Hx; split; apply vsnd_le; auto; intros s; apply Hx. Qed.
-
-Lemma req_unglue n a b : req a b -> req (vunglue n a) (vunglue n b).
-Proof. intros []; split; apply vunglue_le; auto. Qed.
 
 (** * Inversion of equal readings *)
 

@@ -767,28 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- **C4 states thirty-five declarations that nothing uses** (review of
-  section 7, 2026-11-05). Now that the fundamental lemma of the completeness
-  model has landed, these have no use in `CartesianUniverses/`, in the
-  files that import it, in `audit/`, or under the same name in C3's
-  gluing, normal-form and decision files, which (n4) and C4's Dec follow:
-  `EvalRen.v`'s `reflect_ren`, `vreflect_ren`, `unglue_ren` and
-  `readback_code_renv`; `Fuel.v`'s `vif_le` and `vs1ind_le`; `LiftFuel.v`'s
-  `vapp_lle`, `vreflect_lle`, `readback_ty_lle` and `readback_code_lle`;
-  `LiftOrder.v`'s `vlle_vle_trans`, `vle_vlle_trans` and `rlle_ne`;
-  `NbeAgree.v`'s `ccof_rcof`; `NbeKan.v`'s `ckan_at_glue_off`;
-  `NbeKanCof.v`'s `ckan_rel_abs_cof`; `NbeKanLineCong.v`'s `ckanv_s1`;
-  `NbeKanSigmaLaws.v`'s `csig_ne_com`; `NbeKanSim.v`'s `ckan_rel_abs_sim`;
-  `NbePerIrrel.v`'s `lhead_el`; `NbePerSim.v`'s `csimx_releq`; `NbeRbEl.v`'s
-  `crb_el_l`, `crb_el_r`, `crbty_el_l` and `crbty_el_r`; `NbeReflect.v`'s
-  `cneu_el`; `NbeS1indTermLine.v`'s `s1tline_kan`; `NbeSemCodesPath.v`'s
-  `eval_cpath`; `NbeSemForm.v`'s `csem_ty_ctx_conv`; `NbeSemMotive.v`'s
-  `csem_motive_up`; `NbeSimDir.v`'s `dsim_app`; `NbeValidSubst.v`'s
-  `ckv_ctx_conv`; `NormalForms.v`'s `code_shape_dsubst1`; `ReadingLaws.v`'s
-  `readback_code_ext` and `req_unglue`. Fixing it gains files that state
-  only what the system reads, before (n4) adds its files beside them.
-  Nothing builds on them; a part of (n4) that turns out to need one
-  restates it. Fix, one batch: delete them, keep any an `Example` or a
-  proof turns out to read when the build says so, and leave the eighteen
-  others C3's later files name, which (n4) is likely to read.

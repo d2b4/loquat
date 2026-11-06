@@ -36,10 +36,6 @@ Import ListNotations.
 
 (** * The readback of codes of paths *)
 
-Lemma eval_cpath n a a0 a1 rho delta :
-  eval (S n) (cpath a a0 a1) rho delta = vcode (TPath (TEl a) a0 a1) rho delta.
-Proof. reflexivity. Qed.
-
 Lemma rb_cpath n l A a0 a1 rho delta : readback_code (S n) l (TPath A a0 a1) rho delta =
   match readback_code n l A (venv dshift rho) (dscons (dvar 0) (dcomp dshift delta)),
         readback n A rho (dscons d0 delta) (eval n a0 rho delta),

@@ -519,16 +519,6 @@ Proof. intros Hl; destruct (fuel_mono n m Hl) as (_ & _ & _ & H & _); apply H. Q
 Corollary vpapp_le n m p p' r : n <= m -> rle p p' -> rle (vpapp n p r) (vpapp m p' r).
 Proof. intros Hl; destruct (fuel_mono n m Hl) as (_ & _ & _ & _ & H & _); apply H. Qed.
 
-Corollary vif_le n m C rho rho' delta delta' b b' w1 w1' w2 w2' : n <= m ->
-  env_le rho rho' -> seq delta delta' -> vle b b' -> vle w1 w1' -> vle w2 w2' ->
-  rle (vif n C rho delta b w1 w2) (vif m C rho' delta' b' w1' w2').
-Proof. intros Hl; destruct (fuel_mono n m Hl) as (_ & _ & _ & _ & _ & H & _); apply H. Qed.
-
-Corollary vs1ind_le n m C rho rho' delta delta' wb wb' wl wl' x x' : n <= m ->
-  env_le rho rho' -> seq delta delta' -> vle wb wb' -> vle wl wl' -> vle x x' ->
-  rle (vs1ind n C rho delta wb wl x) (vs1ind m C rho' delta' wb' wl' x').
-Proof. intros Hl; destruct (fuel_mono n m Hl) as (_ & _ & _ & _ & _ & _ & H & _); apply H. Qed.
-
 Corollary reflect_le n m A rho rho' delta delta' e : n <= m ->
   env_le rho rho' -> seq delta delta' ->
   rle (reflect n A rho delta e) (reflect m A rho' delta' e).
@@ -568,14 +558,6 @@ Corollary readback_ty_le n m A rho rho' delta delta' X :
 Proof.
   intros Hl; destruct (fuel_mono n m Hl)
     as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H & _); apply H.
-Qed.
-
-Corollary readback_code_le n m l A rho rho' delta delta' x :
-  n <= m -> env_le rho rho' -> seq delta delta' ->
-  readback_code n l A rho delta = Some x -> readback_code m l A rho' delta' = Some x.
-Proof.
-  intros Hl; destruct (fuel_mono n m Hl)
-    as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H); apply H.
 Qed.
 
 Corollary vreflect_le n m A rho rho' delta delta' e : n <= m ->

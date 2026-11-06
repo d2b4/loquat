@@ -89,8 +89,6 @@ Local Notation D := (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau) Cr)) r r'
 Local Notation D' := (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau') Cr')) r r' a') env' dvar).
 Local Notation D0 t := (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau) Cr)) r r' a) (cenv_shift t env)
   (dcomp t dvar)) (t in scope function_scope).
-Local Notation D0' t := (ceval (s1ind_comt (ty_dsubst d (ty_subst (up tau') Cr')) r r' a') (cenv_shift t env')
-  (dcomp t dvar)) (t in scope function_scope).
 Local Notation ey t := (dscons (dsubst (dcomp t dvar) r') (dcomp t dvar)) (t in scope function_scope).
 
 Hypotheses (P : c1sim c X) (P' : c1sim c' X').

@@ -97,13 +97,6 @@ Proof.
   apply Kl; [eapply s1line_sat; exact Hs | apply cereg_shift, E1 | apply cereg_shift, E1' | apply s1tline_sub].
 Qed.
 
-Theorem s1tline_kan l C C' : ckanv phi (TS1 :: Gamma) C C' ->
-  ckan_at l (L C tau F) (L C' tau' (fill TS1 r1 a' t u)) env env' dvar.
-Proof.
-  intros K; rewrite !s1line_eq.
-  apply (K zeta l); [exact E1 | exact E1' | eapply s1line_sat; exact Hs | apply s1tline_sub].
-Qed.
-
 Theorem s1tline_kan_at l C C' : ckanv phi (TS1 :: Gamma) C C' -> forall t0,
   ckan_at l (L C tau F) (L C' tau' (fill TS1 r1 a' t u)) (cenv_shift t0 env) (cenv_shift t0 env') (dcomp t0 dvar).
 Proof.

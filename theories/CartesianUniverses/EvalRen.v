@@ -523,21 +523,6 @@ Corollary eval_vren n t xi rho delta :
   vreq (vren xi (eval n t rho delta)) (eval n t (renv xi rho) delta).
 Proof. apply (proj1 (eval_rd_ren n)); [apply env_req_refl | apply seq_refl]. Qed.
 
-Corollary reflect_ren n A xi rho delta e :
-  req (rd_ren xi (reflect n A rho delta e)) (reflect n A (renv xi rho) delta (tm_ren xi e)).
-Proof.
-  destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & H & _);
-    apply H; [apply env_req_refl | apply seq_refl].
-Qed.
-
-Corollary vreflect_ren n A xi rho delta e :
-  vreq (vren xi (vreflect n A rho delta e)) (vreflect n A (renv xi rho) delta (tm_ren xi e)).
-Proof.
-  intros sigma; unfold vren, vreflect; rewrite tm_dsubst_ren.
-  destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & H & _);
-    apply H; [intros k s; apply req_refl | apply seq_refl].
-Qed.
-
 Corollary fst_ren n xi a : req (rd_ren xi (vfst n a)) (vfst n (rd_ren xi a)).
 Proof.
   destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & _ & H & _); apply H, req_refl.
@@ -547,11 +532,6 @@ Corollary snd_ren n xi a x : req (rd_ren xi (vsnd n a x)) (vsnd n (rd_ren xi a) 
 Proof.
   destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & H & _);
     apply H; [apply req_refl | intros s; apply req_refl].
-Qed.
-
-Corollary unglue_ren n xi a : req (rd_ren xi (vunglue n a)) (vunglue n (rd_ren xi a)).
-Proof.
-  destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H & _); apply H, req_refl.
 Qed.
 
 (** Readback of renamed values renames the normal form. *)
@@ -566,13 +546,5 @@ Corollary readback_ty_renv n A xi rho delta :
   readback_ty n A (renv xi rho) delta = option_map (ty_ren xi) (readback_ty n A rho delta).
 Proof.
   destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H & _);
-    apply H; [apply env_req_refl | apply seq_refl].
-Qed.
-
-Corollary readback_code_renv n l A xi rho delta :
-  readback_code n l A (renv xi rho) delta
-  = option_map (tm_ren xi) (readback_code n l A rho delta).
-Proof.
-  destruct (eval_rd_ren n) as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & H);
     apply H; [apply env_req_refl | apply seq_refl].
 Qed.

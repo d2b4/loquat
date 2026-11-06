@@ -123,10 +123,6 @@ Proof.
   exact (proj1 (cper_iff _ _ _ _ _ _ _ _ a a' GE GE (DA xi sigma)) P).
 Qed.
 
-Lemma csig_ne_com A B A0 B0 r r' a t b rho delta rho0 delta0 :
-  csig_ne A0 B0 rho0 delta0 (ceval (com (TSigma A B) r r' a t b) rho delta).
-Proof. intros xi sigma [| [| m]] A1 B1 rho1 delta1 e Hd; discriminate. Qed.
-
 (** Computations related at a Σ type that is equal to itself, from
     their components and the clauses of each side. *)
 Lemma cper_sigma_intro l A B rho0 delta0 c c' : cereg rho0 ->

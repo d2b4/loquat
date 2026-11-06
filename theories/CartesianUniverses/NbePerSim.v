@@ -27,9 +27,6 @@ From Loquat.CartesianUniverses Require Export NbePerMove NbeSimDir.
     computations similar, in either direction, to related ones. *)
 Definition csimx (R : crel) : Prop := dresp dsim R.
 
-Lemma csimx_releq R R' : releq R R' -> csimx R' -> csimx R.
-Proof. apply dresp_releq. Qed.
-
 Lemma csimx_iff R b c c' d d' : csimx R -> creg c -> creg c' -> creg d -> creg d' ->
   dsim b d c -> dsim b d' c' -> R c c' <-> R d d'.
 Proof. apply (dresp_iff dsim dsim_flip). Qed.

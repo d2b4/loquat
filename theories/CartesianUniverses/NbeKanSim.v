@@ -162,18 +162,3 @@ Proof.
   - exact (ckan_at_denv false _ _ _ _ _ _ _ _ GE G2 GE' G2 (denv_flip _ _ _ D) (D2 _) K).
   - exact (ckan_at_denv true _ _ _ _ _ _ _ _ GE' G2 GE G2 D (D2 _) K).
 Qed.
-
-(** The same, for the predicate over the derivations of [teq], as the
-    clause at the decodings states it. *)
-Corollary ckan_rel_abs_sim l A rho delta A' rho' delta' u v A2 rho2 :
-  creg u -> creg v -> cereg rho -> cereg rho' -> cereg rho2 -> cclo_sim A rho delta A' rho' delta' ->
-  ckan_rel (teq l) (ty_abs [] 2 (ty_dsubst delta A)) A2
-    (abs_env u v (ty_parts [] (ty_dsubst delta A)) rho) rho2 dvar <->
-  ckan_rel (teq l) (ty_abs [] 2 (ty_dsubst delta' A')) A2
-    (abs_env u v (ty_parts [] (ty_dsubst delta' A')) rho') rho2 dvar.
-Proof.
-  intros Ru Rv G G' G2 H.
-  rewrite <- (ckan_rel_iff _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G) G2),
-    <- (ckan_rel_iff _ _ _ _ _ _ (cereg_abs_env _ _ _ _ Ru Rv G') G2).
-  apply ckan_at_abs_sim; assumption.
-Qed.

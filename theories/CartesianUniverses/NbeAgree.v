@@ -72,13 +72,6 @@ Proof.
     | apply (proj2 (rrel_req _ _ (H m _ _ (seq_sym _ _ (dcomp_id_l sigma)))))].
 Qed.
 
-(** Cofinal computations read cofinally at each stage. *)
-Lemma ccof_rcof c d sigma : ccof c d -> rcof (fun m => c m sigma) (fun m => d m sigma).
-Proof.
-  intros (H1 & H2); split; intros m;
-    [destruct (H1 m) as (m' & H) | destruct (H2 m) as (m' & H)]; exists m'; apply H.
-Qed.
-
 (** * The shape of neutral readings and of codes *)
 
 (** A computation that reads a neutral at some fuel reads, at every

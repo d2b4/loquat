@@ -178,21 +178,6 @@ Qed.
 
 (** * Context conversion *)
 
-(** Types equal in [Γ] extended by [A] are equal in [Γ] extended by a
-    type equal to [A]. *)
-Lemma csem_ty_ctx_conv phi Gamma A A' B B' :
-  csem_ty_eq phi Gamma A A' -> csem_ty_eq phi (A :: Gamma) B B' ->
-  csem_ty_eq phi (A' :: Gamma) B B'.
-Proof.
-  intros HA (_ & lB & HB); pose proof (csem_ty_wf_r _ _ _ _ HA) as (HG & HA').
-  destruct HA as (_ & lA & HA).
-  split; [split; [exact HG | exact HA'] |].
-  exists lB; intros delta tau rho tau' rho' Hs G G' (E1 & E2).
-  apply HB; [exact Hs | exact G | exact G' | split; [exact E1 |]].
-  refine (proj2 (cper_teq _ _ _ _ _ _ _ _ _ G G (HA _ _ _ _ _ Hs G G _)) E2).
-  exact (csub_per_refl_l _ _ _ _ _ _ (csem_ctx_csctx _ _ _ HG Hs) G G' E1).
-Qed.
-
 (** * Absurd and split hypotheses *)
 
 Lemma csem_ty_absurd phi Gamma A B :

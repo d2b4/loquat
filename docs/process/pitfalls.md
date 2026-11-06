@@ -706,6 +706,12 @@ repository also goes into its standards.
   six files using a lemma about to be deleted; the build found them.
   Before deleting or renaming a declaration, list its uses with
   `git grep -lw NAME -- theories audit`.
+- 2026-11-05. `git ls-files ... | xargs command grep ... 2>/dev/null`
+  searches nothing and looks like "no matches": `command` is a shell
+  builtin, xargs cannot run it, and the redirect hides the error. A
+  check that a name is unused passed vacuously this way. Use
+  `git grep -lw NAME`, and try a search on a name known to occur before
+  trusting its silence.
 - 2026-10-21, in C1c's `NbeSemForm.v`. A lemma name already used in
   another file of the system (`sat_cbot`, in `ModelReduction.v`)
   fails `make verify`'s standards check; grep the system's directory

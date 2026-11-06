@@ -122,10 +122,6 @@ Lemma shape_of_dsubst1 r A :
   shape_of (ty_dsubst1 r A) = shape_dsubst (dscons r dvar) (shape_of A).
 Proof. apply shape_of_dsubst. Qed.
 
-Lemma code_shape_dsubst1 r a :
-  code_shape (tm_dsubst1 r a) = shape_dsubst (dscons r dvar) (code_shape a).
-Proof. apply code_shape_dsubst. Qed.
-
 (** * Systems all of whose branches are one constant *)
 
 Definition is_bool (c : tm) : Prop := c = ttrue \/ c = tfalse.

@@ -64,9 +64,6 @@ Proof. intros K zeta' l; exact (ckanv_inst _ _ l _ _ zeta' zeta K). Qed.
 Lemma ckanv_bool phi Gamma : ckanv phi Gamma TBool TBool.
 Proof. intros zeta l; exact (ckan_line_bool _ _ _). Qed.
 
-Lemma ckanv_s1 phi Gamma : ckanv phi Gamma TS1 TS1.
-Proof. intros zeta l; exact (ckan_line_s1 _ _ _). Qed.
-
 Lemma ckanv_pi phi Gamma A B A' B' : csv phi Gamma A A' -> ckanv phi Gamma A A' ->
   ckanv phi (A :: Gamma) B B' -> ckanv phi Gamma (TPi A B) (TPi A' B').
 Proof.

@@ -49,11 +49,6 @@ Proof. destruct b; apply csim_ren. Qed.
 Lemma dsim_capp b f f' x x' : dsim b f f' -> dsim b x x' -> dsim b (capp f x) (capp f' x').
 Proof. destruct b; apply csim_capp. Qed.
 
-(** Application of a function moved by a Kripke step, at one argument. *)
-Lemma dsim_app b xi sigma c d a : dsim b c d ->
-  dsim b (capp (cren xi (comp_shift sigma c)) a) (capp (cren xi (comp_shift sigma d)) a).
-Proof. intros H; apply dsim_capp; [apply dsim_ren, dsim_shift, H | apply dsim_refl]. Qed.
-
 Lemma dsim_fst b c d : dsim b c d -> dsim b (cfst c) (cfst d).
 Proof. destruct b; apply csim_fst. Qed.
 

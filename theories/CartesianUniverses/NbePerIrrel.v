@@ -55,11 +55,6 @@ Qed.
 Lemma creg_mono c : creg c -> cmono c.
 Proof. intros [H _]; exact H. Qed.
 
-(** [TEl t] is not at its head where [t] reads a code. *)
-Lemma lhead_el t rho delta A1 delta1 :
-  ccode (ceval t rho delta) dvar A1 delta1 -> ~ lhead (TEl t) rho delta.
-Proof. intros H H'; exact (H' _ _ H). Qed.
-
 (** [TEl t] is at its head where [t] reads a neutral code. *)
 Lemma lhead_ne t rho delta e :
   cenv_mono rho -> ccne (ceval t rho delta) dvar e -> lhead (TEl t) rho delta.

@@ -157,18 +157,3 @@ Proof.
   exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G')
            (ccof_sym _ _ (ccof_com_glue_on _ _ _ _ _ _ _ _ _ _ _ G' Hc)) P).
 Qed.
-
-(** Where the cofibration does not hold along the line, a Glue type is
-    related along it to no left side whose head is another type former,
-    nor to the decoding of a code, so such a pair is Kan vacuously. *)
-Lemma ckan_at_glue_off l A c T f B rho rho' delta :
-  match A with TGlue _ _ _ _ | TEl _ => False | _ => True end ->
-  decide [] (csubst delta (call c)) = false -> ckan_at l A (TGlue c T f B) rho rho' delta.
-Proof.
-  intros HA0 Hc r r1 r' r1' a a' t t' b b' Er Er' Ea HA; exfalso.
-  destruct (HA dshift (dvar 0)) as (R & D).
-  destruct (decide [] (csubst (dscons (dvar 0) (dcomp dshift delta)) c)) eqn:Hd.
-  - enough (E : decide [] (csubst delta (call c)) = true) by congruence.
-    apply decide_complete; cbn [csubst]; apply E_all_intro; exact (decide_sound _ _ Hd).
-  - destruct A; try contradiction; inversion D; subst; congruence.
-Qed.
