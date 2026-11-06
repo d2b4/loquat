@@ -185,6 +185,30 @@ Section Parts.
     intros s Hd; destruct (gglue_on_fun s Hd) as (He & Hf & Hn).
     exact (conj (proj2 (gglue_on_ty s Hd)) (conj He (conj Hf Hn))).
   Qed.
+
+  (** The type's clause at the substitution, from its base's judgment: the
+      parts' relations at each stage, the parts, and off the cofibration the
+      clause they make. *)
+  Lemma gglue_at_clause : gty l B rho delta Delta B' ->
+    (forall s, glu l B (cenv_shift s rho) (dcomp s delta) (gsta l B rho delta s) (gste l B rho delta s)) /\
+    (forall s, decide [] (csubst (dcomp s delta) a) = true ->
+       glu l T (cenv_shift s rho) (dcomp s delta) (gsta l T rho delta s) (gste l T rho delta s)) /\
+    (forall s, decide [] (csubst (dcomp s delta) a) = true ->
+       glu l (equiv T B) (cenv_shift s rho) (dcomp s delta) (gsta l (equiv T B) rho delta s) (gste l (equiv T B) rho delta s)) /\
+    gglue_parts a T f B rho delta (gsta l B rho delta) (gsta l T rho delta) (gste l (equiv T B) rho delta)
+      Delta (csubst delta a) T' f' B' /\
+    (decide [] (csubst delta a) = false ->
+     glu l (TGlue a T f B) rho delta
+       (gglue_ty a T f B rho delta (gsta l B rho delta) (gsta l T rho delta) (gste l (equiv T B) rho delta))
+       (gglue_tm a T f B rho delta (gsta l B rho delta) (gste l B rho delta) (gsta l T rho delta) (gste l (equiv T B) rho delta))).
+  Proof.
+    intros IB; pose proof (fun s => gty_stage l B rho delta Delta _ s Gr IB) as HB.
+    pose proof (fun s => proj1 (HB s)) as DB.
+    pose proof (fun s H => proj1 (gglue_on_ty s H)) as DT.
+    split; [exact DB | split; [exact DT | split; [exact gglue_on_equiv | split]]].
+    - exact (gglue_at_parts (fun s => proj2 (HB s))).
+    - intros Hd; exact (glu_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hd DB DT gglue_on_equiv (gty_same_refl _) (gtm_same_refl _)).
+  Qed.
 End Parts.
 
 (** What every rule of a Glue type reads of its parts' judgments: the

@@ -41,17 +41,13 @@ Proof.
     refine (proj1 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ Hp _).
     exact (TE_sym _ _ _ _ (TE_glue_face _ _ _ _ _ _ HX (decide_sound _ _ Hd))).
   - (* Off it, its parts' total relations. *)
-    pose proof (fun s => gty_stage l B rho delta Delta _ s Gr (Ib _ _ _ _ Hg)) as HB.
-    pose proof (gglue_at_parts _ _ _ _ _ _ _ Tf WF It' Ie' IF _ _ _ _ Hg (fun s => proj2 (HB s))) as Hp.
+    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It' Ie' IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & _ & Hp & Dg).
     eexists; eexists; split.
-    + exact (glu_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hd (fun s => proj1 (HB s))
-        (fun s H => proj1 (gglue_on_ty _ _ _ _ _ It' _ _ _ _ Hg s H))
-        (fun s H => gglue_on_equiv _ _ _ _ _ _ Ie' _ _ _ _ Hg s H) (gty_same_refl _) (gtm_same_refl _)).
+    + exact (Dg Hd).
     + split; [| do 4 eexists; split; [exact (TE_refl _ _ _ HX) | exact Hp]].
       destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ HT) Hg) as (k & C).
       destruct (cteq_crbty _ _ _ _ _ _ _ Gr Gr C) as (N & Rn & _).
-      destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hd (fun s => proj1 (HB s))
-        (fun s H => proj1 (gglue_on_ty _ _ _ _ _ It' _ _ _ _ Hg s H)) HX Rn Hp) as (S' & s & X & E & Ng).
+      destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hd DB DT HX Rn Hp) as (S' & s & X & E & Ng).
       subst N; eexists; split; [exact Rn | split; [exact (nt_glue _ _ _ _ _ _ _ _ _ Ng) |]].
       exact (gty_rel_nbety _ _ _ _ _ _ Gr HD (genv_ty_rel _ _ _ _ _ _ _ HT Hg) Rn).
 Qed.

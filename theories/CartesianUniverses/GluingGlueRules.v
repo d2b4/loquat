@@ -42,12 +42,9 @@ Proof.
   pose proof (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (IG _ _ _ _ Hg) Hu) as Hi.
   destruct (Hl (max k l0) (Nat.le_max_r _ _)) as (Ib & It & Ie).
   pose proof (gl_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l k l0) Hi) as Hi'.
-  pose proof (fun s => gty_stage (max k l0) B rho delta Delta _ s Gr (Ib _ _ _ _ Hg)) as HB.
-  pose proof (gglue_at_parts _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (fun s => proj2 (HB s))) as Pa.
+  destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & DF & Pa & _).
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX; cbn [ty_dsubst ty_subst] in HX, Hi', Pa |- *.
-  pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr (fun s => proj1 (HB s))
-    (fun s H => proj1 (gglue_on_ty _ _ _ _ _ It _ _ _ _ Hg s H))
-    (fun s H => gglue_on_equiv _ _ _ _ _ _ Ie _ _ _ _ Hg s H)
+  pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr DB DT DF
     (fun s H => gglue_on_cper _ _ _ _ _ _ Tf _ _ _ _ Hg s H)
     (genv_tm_cper _ _ _ _ _ _ _ _ Tg Hg) (TE_refl _ _ _ HX) Pa Hi'
     (genv_tm_tie _ _ _ _ _ _ _ _ Tg Hg)) as G.
@@ -97,12 +94,9 @@ Proof.
     exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rg D
       (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G (TE_sym _ _ _ _ EX) (E_sym _ _ _ _ _ Ee))).
   - (* Elsewhere, its [unglue] is its base, in the terms and in the model. *)
-    pose proof (fun s => gty_stage l B rho delta Delta _ s Gr (Ib _ _ _ _ Hg)) as HB.
-    pose proof (gglue_at_parts _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (fun s => proj2 (HB s))) as Pa.
+    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & _ & _ & Pa & Dg).
     eexists; eexists; split.
-    + exact (glu_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hd (fun s => proj1 (HB s))
-        (fun s H => proj1 (gglue_on_ty _ _ _ _ _ It _ _ _ _ Hg s H))
-        (fun s H => gglue_on_equiv _ _ _ _ _ _ Ie _ _ _ _ Hg s H) (gty_same_refl _) (gtm_same_refl _)).
+    + exact (Dg Hd).
     + destruct (gty_at _ _ _ _ _ _ Gr (IG _ _ _ _ Hg)) as (P0 & E0 & D0 & Hp0).
       split; [exact (conj Rg (conj Tg' (glu_tyof _ _ _ _ _ _ _ D0 Gr _ _ Hp0))) |].
       do 4 eexists; split; [exact (TE_refl _ _ _ HX) | split; [exact Pa |]].
@@ -114,8 +108,8 @@ Proof.
         (ccof_eval_unglue _ _ _ _ _ Gr) (cper_sym _ _ _ _ _ Gr (genv_tm_eq_cper _ _ _ _ _ _ _ _ _ Eb Hg))) as Pc.
       pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pc Hi) as G.
       pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G (TE_refl _ _ _ (genv_wf_ty _ _ _ _ _ _ Hg _ WB)) (E_sym _ _ _ _ _ Eb')) as G2.
-      pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (proj1 (HB dvar))) as DB.
-      exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rg) DB G2).
+      pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) (DB dvar)) as DB'.
+      exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rg) DB' G2).
 Qed.
 
 (** * Examples *)
