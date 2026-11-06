@@ -148,15 +148,6 @@ subst_term sigma_term s = subst_term tau_term s :=
   | cLift s0 => congr_cLift (ext_term sigma_term tau_term Eq_term s0)
   end.
 
-Lemma up_ren_ren_term_term (xi : nat -> nat) (zeta : nat -> nat)
-  (rho : nat -> nat) (Eq : forall x, funcomp zeta xi x = rho x) :
-  forall x,
-  funcomp (upRen_term_term zeta) (upRen_term_term xi) x =
-  upRen_term_term rho x.
-Proof.
-exact (up_ren_ren xi zeta rho Eq).
-Qed.
-
 Fixpoint compRenRen_term (xi_term : nat -> nat) (zeta_term : nat -> nat)
 (rho_term : nat -> nat)
 (Eq_term : forall x, funcomp zeta_term xi_term x = rho_term x) (s : term)

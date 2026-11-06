@@ -767,10 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Two declarations that nothing uses: `conv_id_r` in D2-W's
-  `TypingProperties/TypeInjectivity.v`, which D2's `WhClassification.v` uses from D2's copy
-  and D2-W's does not, and `up_ren_ren_term_term` in `AutoSubst/AstExt.v` of D1, D2, D2-W, D3
-  and D5. Fixing it gains less to read, and it is one fewer lemma to restate. Builds on it:
-  nothing. Fix, one batch: delete both from every copy that nothing uses, keep D2's
-  `conv_id_r`, and update `scripts/duplicate-exceptions.txt` if a group's files stop matching.

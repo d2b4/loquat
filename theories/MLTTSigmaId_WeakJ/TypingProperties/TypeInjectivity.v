@@ -271,17 +271,6 @@ Section TypeConstructors.
     all: eassumption.
   Qed.
 
-  Corollary conv_id_r Γ A x y T :
-    isType T ->
-    [Γ |- T ≅ tId A x y] ->
-    ∑ A' x' y', [× T = tId A' x' y', [Γ |- A' ≅ A], [Γ |- x' ≅ x : A] & [Γ |- y' ≅ y : A]].
-  Proof.
-    intros ? Hconv.
-    symmetry in Hconv.
-    eapply conv_id_l in Hconv as (?&?&?&[->]) ; eauto.
-    do 3 eexists ; now split.
-  Qed.
-
   Corollary red_compl_id_r Γ A x y T :
     [Γ |- T ≅ tId A x y] ->
     ∑ A' x' y', [× [Γ |- T ⤳* tId A' x' y'], [Γ |- A' ≅ A], [Γ |- x' ≅ x : A] & [Γ |- y' ≅ y : A]].
