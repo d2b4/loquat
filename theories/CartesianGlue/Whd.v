@@ -24,7 +24,7 @@ From Loquat.CartesianGlue Require NormalForms.
 From Loquat.CartesianGlue Require Import Injectivity Primes CofStability Restriction.
 Import ListNotations.
 
-Local Notation ty_size := NormalForms.ty_size.
+Local Notation ty_size := Shapes.ty_size.
 
 (** * Reading *)
 

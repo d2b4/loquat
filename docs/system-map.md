@@ -768,19 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- **Four C4 files over the line guideline split by subject** (review of
-  section 7, 2026-11-05). `NormalForms.v` (371 lines; shapes, normal forms,
-  their renaming, the side conditions of a neutral `com`), `ReadingLaws.v` (308;
-  the order, renaming, extensionality, equal readings and their inversion),
-  `Gluing.v` (284; the clauses, the family and its levels) and `GluingMove.v`
-  (267; readings, clauses between closures, inversion). Fixing it gains files
-  of one subject, and the cost of waiting grows, since (n4c) to (n4f) will
-  import the two gluing files. The siblings with the same seams are C3's
-  `NormalForms.v` (344) and `ReadingLaws.v` (279) and `CartesianGlue/`'s
-  `NormalForms.v` (313) and `ReadingLaws.v` (262). Fix, one batch: split the
-  eight along those sections, re-exporting so that importers do not change,
-  keeping the duplicate exceptions in step; statements unchanged.
-
 - **The plan's (n4) still gives the relation's earlier form** (review of
   section 7, 2026-11-05). `docs/plans/c4-norm.md` says the relation is "indexed
   by the type's reading, as C4-SNe's `Computability.v`", which the decision of

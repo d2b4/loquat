@@ -39,7 +39,7 @@ Qed.
 (** * Closure under reduction *)
 
 Lemma whsteps_bool_step t t1 c :
-  whstep t t1 -> NormalForms.is_bool c -> whsteps t c <-> whsteps t1 c.
+  whstep t t1 -> ConstSystems.is_bool c -> whsteps t c <-> whsteps t1 c.
 Proof.
   intros H Hc; split; [| eauto using whsteps].
   intros H'; apply (whsteps_step_inv _ _ _ H H').

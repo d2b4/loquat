@@ -26,7 +26,7 @@ From Loquat.CartesianCircle Require NormalForms.
 From Loquat.CartesianCircle Require Import Injectivity Primes CofStability Restriction.
 Import ListNotations.
 
-Local Notation ty_size := NormalForms.ty_size.
+Local Notation ty_size := Shapes.ty_size.
 
 (** * Reading *)
 

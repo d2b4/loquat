@@ -1,7 +1,8 @@
 (** Normal and neutral forms of C2, η-long at Π, Σ, path and Glue
     types, with the systems of normal forms that the tube of a neutral
-    Kan composition at [bool] carries, and the size of a type, which
-    bounds the fuel of the computability predicates.
+    Kan composition at [bool] carries. The size and the shape of a type
+    are in Shapes.v, and the side conditions of a neutral composition
+    in ConstSystems.v.
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2: the normal
@@ -12,8 +13,7 @@
     keeping its departures (neutral forms are raw terms stable at the
     stage where they are used, [com] is neutral only at [bool], with a
     system of normal forms as its tube, and normal forms are not
-    claimed unique), and C1c's Model.v, whose size of types this file
-    extends. Departures for Glue:
+    claimed unique). Departures for Glue:
     - The shape of a Glue type records its cofibration, so that the
       boundary of Sterling and Angiuli's [glue] and [englue], which
       says that where the cofibration holds a normal form of the type
@@ -34,112 +34,16 @@
     whose cofibration is entailed is equal to its [T].
 
     System: CartesianGlue. Layer: semantic metatheory.
-    Dependencies: CartesianGlue.Injectivity, CartesianInterval.Normal,
+    Dependencies: CartesianGlue.Shapes,
+    CartesianGlue.ConstSystems, CartesianGlue.Injectivity, CartesianInterval.Normal,
     CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Normal Semantics.
-From Loquat.CartesianGlue Require Export Injectivity.
+From Loquat.CartesianGlue Require Export Injectivity Shapes ConstSystems.
 Import ListNotations.
-
-(** * The size of a type *)
-
-Fixpoint ty_size (A : ty) : nat :=
-  match A with
-  | TBool => 1
-  | TPi A B | TSigma A B => S (ty_size A + ty_size B)
-  | TPath A _ _ => S (ty_size A)
-  | TGlue _ T _ B => S (ty_size T + ty_size B)
-  end.
-
-Lemma ty_size_pos A : 0 < ty_size A.
-Proof. destruct A; simpl; lia. Qed.
-
-Lemma ty_size_dsubst sigma A : ty_size (ty_dsubst sigma A) = ty_size A.
-Proof. revert sigma; induction A; intros sigma; simpl; auto. Qed.
-
-Lemma ty_size_subst tau A : ty_size (ty_subst tau A) = ty_size A.
-Proof. revert tau; induction A; intros tau; simpl; auto. Qed.
-
-Lemma ty_size_ren xi A : ty_size (ty_ren xi A) = ty_size A.
-Proof. revert xi; induction A; intros xi; simpl; auto. Qed.
-
-Lemma ty_size_dsubst1 r A : ty_size (ty_dsubst1 r A) = ty_size A.
-Proof. apply ty_size_dsubst. Qed.
-
-Lemma ty_size_subst1 u A : ty_size (ty_subst1 u A) = ty_size A.
-Proof. apply ty_size_subst. Qed.
-
-Lemma ty_size_ind (P : ty -> Prop) :
-  (forall A, (forall B, ty_size B < ty_size A -> P B) -> P A) ->
-  forall A, P A.
-Proof.
-  intros H A; remember (ty_size A) as n eqn:E; revert A E.
-  induction n as [n IH] using lt_wf_ind; intros A ->.
-  apply H; intros B HB; exact (IH _ HB B eq_refl).
-Qed.
-
-(** * Shapes *)
-
-(** The shape of a type: the nesting of its type formers, without the
-    terms it mentions, and with the cofibrations of its Glue types. *)
-Inductive shape : Type :=
-| SBool : shape
-| SPi : shape -> shape -> shape
-| SSigma : shape -> shape -> shape
-| SPath : shape -> shape
-| SGlue : cof -> shape -> shape -> shape.
-
-Fixpoint shape_of (A : ty) : shape :=
-  match A with
-  | TBool => SBool
-  | TPi A B => SPi (shape_of A) (shape_of B)
-  | TSigma A B => SSigma (shape_of A) (shape_of B)
-  | TPath A _ _ => SPath (shape_of A)
-  | TGlue a T _ B => SGlue a (shape_of T) (shape_of B)
-  end.
-
-(** A substitution of dimensions acting on a shape; the shape of a path
-    type's line is under a binder of a dimension. *)
-Fixpoint shape_dsubst (sigma : nat -> dim) (s : shape) : shape :=
-  match s with
-  | SBool => SBool
-  | SPi s1 s2 => SPi (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  | SSigma s1 s2 => SSigma (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  | SPath s => SPath (shape_dsubst (dup sigma) s)
-  | SGlue a s1 s2 => SGlue (csubst sigma a) (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  end.
-
-Lemma shape_of_dsubst sigma A :
-  shape_of (ty_dsubst sigma A) = shape_dsubst sigma (shape_of A).
-Proof. revert sigma; induction A; intros sigma; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_ren xi A : shape_of (ty_ren xi A) = shape_of A.
-Proof. revert xi; induction A; intros xi; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_subst tau A : shape_of (ty_subst tau A) = shape_of A.
-Proof. revert tau; induction A; intros tau; simpl; f_equal; auto. Qed.
-
-Lemma shape_of_subst1 u B : shape_of (ty_subst1 u B) = shape_of B.
-Proof. apply shape_of_subst. Qed.
-
-Lemma shape_of_dsubst1 r A :
-  shape_of (ty_dsubst1 r A) = shape_dsubst (dscons r dvar) (shape_of A).
-Proof. apply shape_of_dsubst. Qed.
-
-(** * Systems all of whose branches are one constant *)
-
-Definition is_bool (c : tm) : Prop := c = ttrue \/ c = tfalse.
-
-(** [sys_const c T]: each branch of the system [T] is [c], or [abort]. *)
-Fixpoint sys_const (c T : tm) : Prop :=
-  match T with
-  | abort => True
-  | tsplit _ n _ T' => (n = c \/ n = abort) /\ sys_const c T'
-  | _ => False
-  end.
 
 (** * Normal and neutral forms *)
 
@@ -202,20 +106,6 @@ Combined Scheme normal_mut from ne_mut, nf_mut, nfty_mut, nf_sys_mut.
 
 (** * Renaming *)
 
-Lemma is_bool_ren xi b : is_bool (tm_ren xi b) -> tm_ren xi b = b /\ is_bool b.
-Proof. destruct b; cbn; intros [H | H]; try discriminate; unfold is_bool; auto. Qed.
-
-Lemma sys_const_ren xi c T :
-  is_bool c -> sys_const c (tm_ren xi T) -> sys_const c T.
-Proof.
-  intros Hc; induction T; cbn; try easy.
-  intros [Hn HT]; split; [| auto].
-  match goal with |- ?n = c \/ _ => destruct Hn as [Hn | Hn]; [left | right] end.
-  - destruct Hc as [-> | ->]; match goal with |- ?n = _ => destruct n end;
-      cbn in Hn; congruence.
-  - match goal with |- ?n = _ => destruct n end; cbn in Hn; congruence.
-Qed.
-
 Theorem normal_ren :
   (forall e, ne e -> forall xi, ne (tm_ren xi e)) /\
   (forall s t, nf_tm s t -> forall xi, nf_tm s (tm_ren xi t)) /\
@@ -239,32 +129,6 @@ Proof. intros H; now apply normal_ren. Qed.
 
 Corollary nfty_ren xi A : nfty A -> nfty (ty_ren xi A).
 Proof. intros H; now apply normal_ren. Qed.
-
-(** * Deciding the side conditions of a neutral [com] *)
-
-Lemma sys_const_dec c T :
-  (forall n, {n = c} + {n <> c}) -> {sys_const c T} + {~ sys_const c T}.
-Proof.
-  intros Hc; induction T as [| | | | | | | | | | | | | a n _ b T' IHT | |]; cbn;
-    try (now left); try (now right).
-  destruct IHT as [H | H]; [| right; intros [_ H']; contradiction].
-  assert (Hn : {n = c \/ n = abort} + {~ (n = c \/ n = abort)}).
-  { destruct (Hc n) as [-> | Hnc]; [now left; left |].
-    destruct n; try (now left; right); right; intros [H' | H']; congruence. }
-  destruct Hn as [Hn | Hn]; [now left | right; intros [Hn' _]; contradiction].
-Qed.
-
-Lemma tm_eq_true_dec n : {n = ttrue} + {n <> ttrue}.
-Proof. destruct n; (now left) || (now right). Qed.
-
-Lemma tm_eq_false_dec n : {n = tfalse} + {n <> tfalse}.
-Proof. destruct n; (now left) || (now right). Qed.
-
-Lemma is_bool_dec c : {is_bool c} + {~ is_bool c}.
-Proof.
-  unfold is_bool; destruct c; try (now left; left); try (now left; right);
-    right; intros [H | H]; discriminate.
-Qed.
 
 (** * Examples *)
 

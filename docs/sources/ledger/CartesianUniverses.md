@@ -59,6 +59,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/CodeInversion.v` | written | C3's `TypingInversion.v`, the form of its inversions; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Presupposition.v` | written | C3's `Presupposition.v`, without its invariant on path abstractions; Angiuli et al., MSCS 2021, §§2.1–2.13 (pp. 435–451) |
 | `CartesianUniverses/NormalForms.v` | written | C3's `NormalForms.v`, with normal codes and the decodings of neutral codes |
+| `CartesianUniverses/Shapes.v` | written | C3's `Shapes.v`, with the shape of a decoding read off its code |
+| `CartesianUniverses/ConstSystems.v` | written | C3's `ConstSystems.v` |
 | `CartesianUniverses/Domain.v` | written | C3's `Domain.v`; C4-SNe's `Domain.v` for codes read as their decodings |
 | `CartesianUniverses/Abstraction.v` | written | C4's `vcom_el` (`Evaluation.v`), whose substitution of term variables by paths it replaces; C3 has no universes |
 | `CartesianUniverses/Evaluation.v` | written | C3's `Evaluation.v`; C4-SNe's `Evaluation.v` for codes; the universes' equations of C4's `Typing.v` (`TE_El_*`, `E_lift_*`, `E_com_U`), and `E_cglue_face` for the readback of Glue codes |
@@ -66,6 +68,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/FuelOrder.v` | written | C3's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/Fuel.v` | written | C3's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/ReadingLaws.v` | written | C3's `ReadingLaws.v` |
+| `CartesianUniverses/ReadingReq.v` | written | C3's `ReadingReq.v`, with codes |
 | `CartesianUniverses/RenLaws.v` | written | C3's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/EvalRen.v` | written | C3's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/StageLaws.v` | written | C3's `StageLaws.v` |
@@ -362,7 +365,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NfOfRen.v` | written | C3's `NfOfRen.v`, with the cases of C4's `NfOf.v` and the clauses' readings renamed by `NfOfNbe.v` |
 | `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, with one more reading in its pattern |
 | `CartesianUniverses/Gluing.v` | written | McTT `glu_univ_elem_core` at `2643df3` for carrying the relations as indices of an inductive family, C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, which neither is |
-| `CartesianUniverses/GluingMove.v` | written | new here: the clauses of the family between closures at equal environments and stages, and inversion of its derivations |
+| `CartesianUniverses/GluingClauses.v` | written | C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, as `Gluing.v` |
+| `CartesianUniverses/GluingMove.v` | written | new here: the clauses of the family between closures at equal environments and stages |
+| `CartesianUniverses/GluingInversion.v` | written | new here: inversion of the family's derivations |
 | `CartesianUniverses/GluingExt.v` | written | C4's `NbePerExt.v` and `NbePerIrrel.v` for the laws of the family, proved together; McTT `glu_univ_elem_per_univ_typ_iff` at `2643df3` for related closures having the same relations |
 | `CartesianUniverses/GluingFamilyMove.v` | written | C4's `NbePerExt.v`: moving a derivation of the family along equal environments and stages |
 | `CartesianUniverses/GluingLevels.v` | written | C4's `NbePerExt.v` and `NbePerLevels.v`: extensionality, substitution of dimensions and cumulativity of the family |

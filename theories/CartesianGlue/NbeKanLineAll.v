@@ -43,19 +43,19 @@ Qed.
 
 Theorem ckan_line_ckv A : forall phi Gamma A', ckv phi Gamma A A' -> ckan_line phi Gamma A A'.
 Proof.
-  induction A as [A IH] using NormalForms.ty_size_ind; intros phi Gamma A' HA.
+  induction A as [A IH] using Shapes.ty_size_ind; intros phi Gamma A' HA.
   destruct A as [| A B | A B | A a0 a1 | a T f B]; [apply ckan_line_bool | | | |].
   4: { apply (ckan_line_glue _ _ _ _ _ _ _ HA); intros zeta psi Delta X' H;
-         (apply IH; [rewrite NormalForms.ty_size_dsubst; simpl; lia | exact H]). }
+         (apply IH; [rewrite Shapes.ty_size_dsubst; simpl; lia | exact H]). }
   all: apply ckan_line_head_r; destruct HA as (_ & K); cbn [ckv] in K;
     destruct (ty_head_at phi A') as [| A1 B1 | A1 B1 | A1 a0' a1' | ? ? ? ?]; try contradiction.
   1, 2: destruct K as (KA & KB); pose proof (ckv_eq _ _ _ _ KA) as EA; pose proof (ckv_eq _ _ _ _ KB) as EB;
     pose proof (csem_ty_wf_l _ _ _ _ EB) as HB;
     pose proof (csem_ty_wf_r _ _ _ _ (csem_ty_ctx_conv _ _ _ _ _ _ EA EB)) as HB'.
   - apply ckan_line_pi; [| apply IH; [simpl; lia | exact KB] | exact HB | exact HB'].
-    apply IH; [simpl; rewrite NormalForms.ty_size_dsubst; lia | apply ckv_dsubst, KA].
+    apply IH; [simpl; rewrite Shapes.ty_size_dsubst; lia | apply ckv_dsubst, KA].
   - apply ckan_line_sigma; [apply IH; [simpl; lia | exact KA] | | apply IH; [simpl; lia | exact KB]
       | exact HB | exact HB'].
-    apply IH; [simpl; rewrite NormalForms.ty_size_dsubst; lia | apply ckv_dsubst, KA].
-  - apply ckan_line_path, IH; [simpl; rewrite NormalForms.ty_size_dsubst; lia | apply ckv_dsubst, K].
+    apply IH; [simpl; rewrite Shapes.ty_size_dsubst; lia | apply ckv_dsubst, KA].
+  - apply ckan_line_path, IH; [simpl; rewrite Shapes.ty_size_dsubst; lia | apply ckv_dsubst, K].
 Qed.

@@ -34,7 +34,9 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
 | `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed; its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
 | `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7); C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |
-| `CartesianGlue/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `NormalForms.v` and `Model.v` (the size of types) |
+| `CartesianGlue/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `NormalForms.v` |
+| `CartesianGlue/Shapes.v` | written | C1c's `Model.v` (the size of types) and `NormalForms.v` (shapes), with Glue |
+| `CartesianGlue/ConstSystems.v` | written | C1c's `NormalForms.v` (the side conditions of a neutral composition) |
 | `CartesianGlue/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8); C1c's `OpenComputability.v` |
 | `CartesianGlue/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-C (p. 7); C1c's `OpenTypes.v` |
 | `CartesianGlue/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1c's `OpenStability.v` |
@@ -96,6 +98,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/FuelOrder.v` | written | C1c's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/Fuel.v` | written | C1c's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/ReadingLaws.v` | written | C1c's `ReadingLaws.v`; C1b's `ReadingLaws.v` |
+| `CartesianGlue/ReadingReq.v` | written | C1c's `ReadingLaws.v`; C1b's `ReadingLaws.v` |
 | `CartesianGlue/RenLaws.v` | written | C1c's `RenLaws.v`; C1b's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/EvalRen.v` | written | C1c's `EvalRen.v`; C1b's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianGlue/StageLaws.v` | written | C1c's `StageLaws.v`; C1b's `StageLaws.v` |

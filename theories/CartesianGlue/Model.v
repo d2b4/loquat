@@ -152,7 +152,7 @@ Fixpoint stmn (n : nat) (A : ty) (t t' : tm) {struct n} : Prop :=
   | 0 => False
   | S n =>
       match A with
-      | TBool => exists c, NormalForms.is_bool c /\ whsteps t c /\ whsteps t' c
+      | TBool => exists c, ConstSystems.is_bool c /\ whsteps t c /\ whsteps t' c
       | TPi A B =>
           forall u u', (forall sigma, stmn n (ty_dsubst sigma A) (tm_dsubst sigma u) (tm_dsubst sigma u')) ->
             stmn n (ty_subst1 u B) (app t u) (app t' u')

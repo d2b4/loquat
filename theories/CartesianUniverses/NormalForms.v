@@ -1,9 +1,10 @@
 (** Normal and neutral forms of C4, η-long at Π, Σ, path and Glue
     types: C3's, with normal codes, the universes and the decodings of
     neutral codes as normal types, and the composition at such a
-    decoding as a neutral form; the systems of normal forms that a
-    neutral or normal composition carries as its tube; and the shapes
-    of types, now read off the codes they decode.
+    decoding as a neutral form; and the systems of normal forms that a
+    neutral or normal composition carries as its tube. Shapes of types,
+    now read off the codes they decode, are in Shapes.v, and the side
+    conditions of a neutral composition in ConstSystems.v.
 
     Source: Written here, following C3's NormalForms.v
     (CartesianCircle), whose forms and departures this file keeps, and
@@ -32,107 +33,16 @@
     than the code's type.
 
     System: CartesianUniverses. Layer: semantic metatheory.
-    Dependencies: CartesianUniverses.Presupposition,
+    Dependencies: CartesianUniverses.Shapes,
+    CartesianUniverses.ConstSystems, CartesianUniverses.Presupposition,
     CartesianInterval.Normal, CartesianInterval.Semantics, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Normal Semantics.
-From Loquat.CartesianUniverses Require Export Presupposition.
+From Loquat.CartesianUniverses Require Export Presupposition Shapes ConstSystems.
 Import ListNotations.
-
-(** * Shapes *)
-
-(** The shape of a type: the nesting of its type formers, without the
-    terms it mentions, and with the cofibrations of its Glue types;
-    [SU] is a universe's and [SEl] the decoding's of a code of no type
-    former. *)
-Inductive shape : Type :=
-| SBool : shape
-| SPi : shape -> shape -> shape
-| SSigma : shape -> shape -> shape
-| SPath : shape -> shape
-| SGlue : cof -> shape -> shape -> shape
-| SS1 : shape
-| SU : shape
-| SEl : shape.
-
-(** The shape of the type a code decodes to. *)
-Fixpoint code_shape (a : tm) : shape :=
-  match a with
-  | cbool _ => SBool
-  | cs1 _ => SS1
-  | cU _ _ => SU
-  | cpi a b => SPi (code_shape a) (code_shape b)
-  | csigma a b => SSigma (code_shape a) (code_shape b)
-  | cpath a _ _ => SPath (code_shape a)
-  | cglue c t _ b => SGlue c (code_shape t) (code_shape b)
-  | clift a => code_shape a
-  | _ => SEl
-  end.
-
-Fixpoint shape_of (A : ty) : shape :=
-  match A with
-  | TBool => SBool
-  | TPi A B => SPi (shape_of A) (shape_of B)
-  | TSigma A B => SSigma (shape_of A) (shape_of B)
-  | TPath A _ _ => SPath (shape_of A)
-  | TGlue a T _ B => SGlue a (shape_of T) (shape_of B)
-  | TS1 => SS1
-  | TU _ => SU
-  | TEl a => code_shape a
-  end.
-
-(** A substitution of dimensions acting on a shape; the shape of a path
-    type's line is under a binder of a dimension. *)
-Fixpoint shape_dsubst (sigma : nat -> dim) (s : shape) : shape :=
-  match s with
-  | SBool => SBool
-  | SPi s1 s2 => SPi (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  | SSigma s1 s2 => SSigma (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  | SPath s => SPath (shape_dsubst (dup sigma) s)
-  | SGlue a s1 s2 => SGlue (csubst sigma a) (shape_dsubst sigma s1) (shape_dsubst sigma s2)
-  | SS1 => SS1
-  | SU => SU
-  | SEl => SEl
-  end.
-
-Lemma code_shape_dsubst sigma a :
-  code_shape (tm_dsubst sigma a) = shape_dsubst sigma (code_shape a).
-Proof. revert sigma; induction a; intros sigma; simpl; first [now auto | f_equal; auto]. Qed.
-
-Lemma shape_of_dsubst sigma A :
-  shape_of (ty_dsubst sigma A) = shape_dsubst sigma (shape_of A).
-Proof.
-  revert sigma; induction A; intros sigma; simpl;
-    first [apply code_shape_dsubst | f_equal; auto].
-Qed.
-
-Lemma code_shape_ren xi a : code_shape (tm_ren xi a) = code_shape a.
-Proof. revert xi; induction a; intros xi; simpl; first [now auto | f_equal; auto]. Qed.
-
-Lemma shape_of_ren xi A : shape_of (ty_ren xi A) = shape_of A.
-Proof.
-  revert xi; induction A; intros xi; simpl;
-    first [apply code_shape_ren | f_equal; auto].
-Qed.
-
-Lemma shape_of_dsubst1 r A :
-  shape_of (ty_dsubst1 r A) = shape_dsubst (dscons r dvar) (shape_of A).
-Proof. apply shape_of_dsubst. Qed.
-
-(** * Systems all of whose branches are one constant *)
-
-Definition is_bool (c : tm) : Prop := c = ttrue \/ c = tfalse.
-
-(** [sys_const c T]: each branch of the system [T] is [c], or [abort]. *)
-Fixpoint sys_const (c T : tm) : Prop :=
-  match T with
-  | abort => True
-  | tsplit _ n _ T' => (n = c \/ n = abort) /\ sys_const c T'
-  | _ => False
-  end.
 
 (** * Normal and neutral forms *)
 
@@ -231,20 +141,6 @@ Combined Scheme normal_mut from ne_mut, nf_mut, nfty_mut, nf_sys_mut.
 
 (** * Renaming *)
 
-Lemma is_bool_ren xi b : is_bool (tm_ren xi b) -> tm_ren xi b = b /\ is_bool b.
-Proof. destruct b; cbn; intros [H | H]; try discriminate; unfold is_bool; auto. Qed.
-
-Lemma sys_const_ren xi c T :
-  is_bool c -> sys_const c (tm_ren xi T) -> sys_const c T.
-Proof.
-  intros Hc; induction T; cbn; try easy.
-  intros [Hn HT]; split; [| auto].
-  match goal with |- ?n = c \/ _ => destruct Hn as [Hn | Hn]; [left | right] end.
-  - destruct Hc as [-> | ->]; match goal with |- ?n = _ => destruct n end;
-      cbn in Hn; congruence.
-  - match goal with |- ?n = _ => destruct n end; cbn in Hn; congruence.
-Qed.
-
 Theorem normal_ren :
   (forall e, ne e -> forall xi, ne (tm_ren xi e)) /\
   (forall s t, nf_tm s t -> forall xi, nf_tm s (tm_ren xi t)) /\
@@ -271,32 +167,6 @@ Proof. intros H; now apply normal_ren. Qed.
 
 Corollary nfty_ren xi A : nfty A -> nfty (ty_ren xi A).
 Proof. intros H; now apply normal_ren. Qed.
-
-(** * Deciding the side conditions of a neutral [com] *)
-
-Lemma sys_const_dec c T :
-  (forall n, {n = c} + {n <> c}) -> {sys_const c T} + {~ sys_const c T}.
-Proof.
-  intros Hc; induction T as [| | | | | | | | | | | | | a n IHn b T' IHT | | | | | | | | | | | | |];
-    cbn; try (now left); try (now right).
-  destruct IHT as [H | H]; [| right; intros [_ H']; contradiction].
-  assert (Hn : {n = c \/ n = abort} + {~ (n = c \/ n = abort)}).
-  { destruct (Hc n) as [-> | Hnc]; [now left; left |].
-    destruct n; try (now left; right); right; intros [H' | H']; congruence. }
-  destruct Hn as [Hn | Hn]; [now left | right; intros [Hn' _]; contradiction].
-Qed.
-
-Lemma tm_eq_true_dec n : {n = ttrue} + {n <> ttrue}.
-Proof. destruct n; (now left) || (now right). Qed.
-
-Lemma tm_eq_false_dec n : {n = tfalse} + {n <> tfalse}.
-Proof. destruct n; (now left) || (now right). Qed.
-
-Lemma is_bool_dec c : {is_bool c} + {~ is_bool c}.
-Proof.
-  unfold is_bool; destruct c; try (now left; left); try (now left; right);
-    right; intros [H | H]; discriminate.
-Qed.
 
 (** * Examples *)
 

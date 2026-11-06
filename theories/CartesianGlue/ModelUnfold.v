@@ -144,7 +144,7 @@ Proof.
 Qed.
 
 Lemma sty_bool t t' :
-  sty TBool t t' <-> exists c, NormalForms.is_bool c /\ whsteps t c /\ whsteps t' c.
+  sty TBool t t' <-> exists c, ConstSystems.is_bool c /\ whsteps t c /\ whsteps t' c.
 Proof. reflexivity. Qed.
 
 Lemma sty_pi A B t t' :

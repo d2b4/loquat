@@ -45,7 +45,7 @@ From Loquat.CartesianCircle Require Import FaceDecision Equivalences Inversion
   TypingInversion Renaming ContextLaws SubstLaws CofStability DimStability Restriction Whd.
 Import ListNotations.
 
-Local Notation ty_size := NormalForms.ty_size.
+Local Notation ty_size := Shapes.ty_size.
 
 (** * Heads *)
 
@@ -88,7 +88,7 @@ Proof.
   { intros C HC; pose proof (face_solve phi C HC) as Hf; unfold face_ty.
     destruct (solve dvar C) as [theta |]; [| now left].
     refine (dec _ _ _ _ (wf_ty_inst _ _ _ _ HA (proj1 Hf)) (wf_ty_inst _ _ _ _ HB (proj1 Hf))).
-    abstract (now rewrite !NormalForms.ty_size_dsubst). }
+    abstract (now rewrite !Shapes.ty_size_dsubst). }
   destruct (Forall_in_dec _ _ D) as [E | E];
     [left | right]; rewrite (ty_eq_on_faces _ _ _ _ HA HB); exact E.
 Defined. (* computes: a decider, run by reduction *)
