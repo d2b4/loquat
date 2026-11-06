@@ -78,16 +78,20 @@ Proof.
   exact (proj1 judg_dsubst _ _ (has_ty_wf_ctx _ _ _ _ Hb0) s).
 Qed.
 
+(** The clause's closure and stage at a point of the line, as the context's. *)
+Lemma gs_env s x : ceenv (cenv_ren (fun n => n) (cenv_shift (dscons x s) Eg)) (Es s).
+Proof. exact (ceenv_trans _ _ _ (line_env rho G _ s x) (ceenv_shift _ _ _ (ceenv_ren_id_shift _ G))). Qed.
+
+Lemma gs_seq s x : seq (dcomp (dscons x s) Dg) (Dp s x).
+Proof. exact (fun i => eq_trans (line_seq delta s x i) (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_id_l delta)) i)). Qed.
+
 Lemma gs_line s x : gty_one l A1 (Es s) (Dp s x) (dctx s Delta) (ty_dsubst (dscons x s) L1).
 Proof.
   assert (Hr : ren_ok (fun n => n) (dctx (dscons x s) (dshift_ctx Delta)) (dctx s Delta))
     by (rewrite dctx_dscons_dshift; apply ren_ok_id).
   pose proof (proj1 (proj2 Hf _ _ _ Hr (gs_wf s))) as Hp; rewrite ty_ren_id in Hp.
-  refine (gty_one_ext _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ (cereg_shift _ _ G))) (GS s) _ _
+  exact (gty_one_ext _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ (cereg_shift _ _ G))) (GS s) (gs_env s x) (gs_seq s x)
     (ex_intro _ _ (ex_intro _ _ (conj (DA _ _) Hp)))).
-  - refine (ceenv_trans _ _ _ (line_env rho G _ s x) _).
-    exact (ceenv_shift _ _ _ (ceenv_ren_id_shift _ G)).
-  - refine (fun i => eq_trans (line_seq delta s x i) (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_id_l delta)) i)).
 Qed.
 
 Lemma gs_gty s x : gty l A1 (Es s) (Dp s x) (dctx s Delta) (ty_dsubst (dscons x s) L1).
