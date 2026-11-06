@@ -498,6 +498,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingContrTy.v` | written | here, following C3's `GluingContrAt.v`: a contractibility's instance read by the family |
 | `CartesianUniverses/GluingContrParts.v` | written | here, following C3's `GluingContrAt.v`: the projections and path application of glued terms at their own stage, and a glued contraction's centre and path |
 | `CartesianUniverses/GluingContrExtend.v` | written | here, following C3's `GluingContrAt.v` (`glued_contr_extend_eval`): `contr_extend` glued as a composition's premises |
+| `CartesianUniverses/GluingKanFiber.v` | written | here, following C3's `GluingContrAt.v` (`glued_com_at_hfiber`): the Kan predicate of gluing at a fiber's closure, from its base and its path line |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
