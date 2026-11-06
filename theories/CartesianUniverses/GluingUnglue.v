@@ -67,15 +67,6 @@ Definition greify (l : nat) (a : cof) (T : ty) (f : tm) (B : ty) (rho : cenv) (d
     crb (equiv T B) (cenv_shift s rho) (dcomp s delta) (ceval f (cenv_shift s rho) (dcomp s delta)) t ->
     nf_of Delta Y w t.
 
-Lemma crb_move A rho rho1 delta delta1 c c1 t : ceenv rho rho1 -> seq delta delta1 -> comp_eq c c1 ->
-  crb A rho delta c t -> crb A rho1 delta1 c1 t.
-Proof.
-  intros Er Sd Ec (m & H); exists m; rewrite <- H; apply readback_ext.
-  - intros k s; exact (req_sym _ _ (Er k m s)).
-  - exact (seq_sym _ _ Sd).
-  - intros s; exact (req_sym _ _ (Ec m s)).
-Qed.
-
 Lemma greify_stage l a T f B rho delta tau : cereg rho -> greify l a T f B rho delta ->
   greify l a T f B (cenv_shift tau rho) (dcomp tau delta).
 Proof.

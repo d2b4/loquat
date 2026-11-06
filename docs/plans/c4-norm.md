@@ -39,9 +39,6 @@ fragment, which has no Kan composition and no Glue types.
       `GluingReflectBase.v`) proved together by induction on a derivation,
       with a case at each type former as its own lemma given the laws at its
       parts, split:
-      - (n4c5b) the case at Π: the variable reflected at the domain, as
-        `gfam_parts` asks, `no_app`, and `nf_lam` by the readback of the
-        family at the variable, by `crb_unique` from the model's;
       - (n4c5c) the cases at Σ and paths: `no_fst`, `no_snd`, `nf_pair`,
         `no_papp` with the endpoints from `gpath_parts`, and `nf_plam`;
       - (n4c5d) the case at a Glue type off its cofibration, `gl_unglue`

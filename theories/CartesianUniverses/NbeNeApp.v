@@ -89,24 +89,17 @@ Lemma vapp_ne n A B rho delta e a : vapp (S n) (RNe (TPi A B) rho delta e) a =
   end.
 Proof. reflexivity. Qed.
 
-Section App.
-
-Variables (l : nat) (U : nat -> crel).
-
 (** An application of a computation that reads, at a stage, a neutral
-    function reads there the application of the neutral to the
-    argument's readback, at the family's instance at the argument. *)
-Lemma cneu_app B rho delta f x tau A1 B1 rho1 delta1 e u R1 :
+    function reads there the application of the neutral to the argument's
+    readback, reflected at the family's instance at the argument. *)
+Lemma rcof_capp_ne f x tau A1 B1 rho1 delta1 e u :
   creg f -> creg x -> cereg rho1 ->
   rcof (fun m => f m tau) (fun m => RNe (TPi A1 B1) (cat rho1 m) delta1 e) ->
   crb A1 rho1 delta1 (comp_shift tau x) u ->
-  teq_ l U B rho delta B1 (ccons (comp_shift tau x) rho1) delta1 R1 ->
-  cneu l U B rho delta (capp f x) tau (app e u).
+  rcof (fun m => capp f x m tau) (fun m => reflect m B1 (cat (ccons (comp_shift tau x) rho1) m) delta1 (app e u)).
 Proof.
-  intros (Mf & _) Rx G (H1 & H2) (k & E) T.
+  intros (Mf & _) Rx G (H1 & H2) (k & E).
   pose proof (cereg_mono _ G) as Mr. pose proof (proj1 Rx) as Mx.
-  exists B1, (ccons (comp_shift tau x) rho1), delta1, R1.
-  split; [apply cereg_ccons; [apply creg_shift, Rx | exact G] |]. split; [exact T |].
   split; intros m.
   - destruct (H1 m) as (m' & Hl). exists (S (Nat.max m (Nat.max m' k))).
     assert (L1 : m <= S (Nat.max m (Nat.max m' k))) by lia.
@@ -135,6 +128,24 @@ Proof.
     + apply reflect_le; [lia | | exact Hd].
       intros [| j]; [apply vle_shift, Mx; lia |].
       intros s; apply (rle_trans _ (rho1 j (Nat.max m k) s)); [apply Mr; lia | apply Hr].
+Qed.
+
+Section App.
+
+Variables (l : nat) (U : nat -> crel).
+
+(** The same as a neutral reading at a closure equal to the instance. *)
+Lemma cneu_app B rho delta f x tau A1 B1 rho1 delta1 e u R1 :
+  creg f -> creg x -> cereg rho1 ->
+  rcof (fun m => f m tau) (fun m => RNe (TPi A1 B1) (cat rho1 m) delta1 e) ->
+  crb A1 rho1 delta1 (comp_shift tau x) u ->
+  teq_ l U B rho delta B1 (ccons (comp_shift tau x) rho1) delta1 R1 ->
+  cneu l U B rho delta (capp f x) tau (app e u).
+Proof.
+  intros Rf Rx G H Hu T.
+  exists B1, (ccons (comp_shift tau x) rho1), delta1, R1.
+  split; [apply cereg_ccons; [apply creg_shift, Rx | exact G] |]. split; [exact T |].
+  exact (rcof_capp_ne _ _ _ _ _ _ _ _ _ Rf Rx G H Hu).
 Qed.
 
 Hypothesis U_creg : forall j, j < l -> forall c c', U j c c' -> creg c /\ creg c'.

@@ -431,4 +431,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeSemComGlue.v` | written | C3's `NbeSemComGlue.v`, `csem_com_glue`, at the largest level of the line and its parts |
 | `CartesianUniverses/GluingRenaming.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`, closure of the readings of C4's gluing family under renamings |
 | `CartesianUniverses/GluingReifyS1.v` | written | C3's `GluingReifyS1.v`, `gs1_reify` over a computation's readings |
-| `CartesianUniverses/GluingReflectBase.v` | written | C3's `GluingReflection.v`, statements at a closure's relations and the cases at `bool`, the circle and a Glue type on its cofibration; universes and neutral codes after C4-SNe's `ComputabilityLaws.v` |
+| `CartesianUniverses/GluingReflectBase.v` | written | C3's `GluingReflection.v`, statements at a closure's relations and the cases at `bool` and the circle; universes after C4-SNe's `ComputabilityLaws.v` |
+| `CartesianUniverses/GluingReflectEl.v` | written | C3's `GluingReflection.v` at a Glue type on its cofibration; neutral and decoded codes after C4-SNe's `ComputabilityLaws.v` |
+| `CartesianUniverses/GluingReflectVar.v` | written | C3's `GluingReflection.v`, the variable glued at a domain |
+| `CartesianUniverses/GluingReflectPi.v` | written | C3's `GluingReflection.v`, its cases at Π |

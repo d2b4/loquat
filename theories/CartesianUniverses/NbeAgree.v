@@ -155,6 +155,16 @@ Proof.
     [intros k; exact (G k _ _ L) | apply seq_refl | exact (Mc _ _ L) | exact H].
 Qed.
 
+(** Readback along pointwise equal closures and computations. *)
+Lemma crb_move A rho rho1 delta delta1 c c1 t : ceenv rho rho1 -> seq delta delta1 -> comp_eq c c1 ->
+  crb A rho delta c t -> crb A rho1 delta1 c1 t.
+Proof.
+  intros Er Sd Ec (m & H); exists m; rewrite <- H; apply readback_ext.
+  - intros k s; exact (req_sym _ _ (Er k m s)).
+  - exact (seq_sym _ _ Sd).
+  - intros s; exact (req_sym _ _ (Ec m s)).
+Qed.
+
 (** A regular computation reads back to one normal form at a closure
     of a regular environment. *)
 Lemma crb_unique A rho delta c t t' : cenv_mono rho -> cmono c ->
