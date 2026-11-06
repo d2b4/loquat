@@ -375,6 +375,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTotal.v` | written | new here: the family's relations up to sameness, and its total relations |
 | `CartesianUniverses/GluingPairRen.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`: the family's Π and Σ cases under renaming |
 | `CartesianUniverses/GluingFamilyRen.v` | written | C3's `GluingRenaming.v` and `GluingTypesRen.v`: closure of the family, `gl` and `gty` under renaming, with total relations for the parts of path and Glue types |
+| `CartesianUniverses/GluingTeq.v` | written | McTT `glu_univ_elem_core` at `2643df3` for the family's form: a derivation of the family from one of the completeness model |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |
