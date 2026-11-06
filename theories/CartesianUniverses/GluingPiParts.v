@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingSemantic.
-From Loquat.CartesianUniverses Require Import GluingReflect NbeRbSigma NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingReflect NbeSemComplete.
 Import ListNotations.
 
 (** * Readings and derivations *)
@@ -32,20 +32,32 @@ Proof.
     (comp_eq_eval_kripke _ _ _ _ _ G)).
 Qed.
 
+Lemma nbety_of_cteq k Gamma T C rho delta N : cereg rho ->
+  cteq k T (cenv_id Gamma) dvar C rho delta -> crbty C rho delta N -> nbety Gamma T N.
+Proof.
+  intros Gr D HN.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GE.
+  destruct (cteq_crbty _ _ _ _ _ _ _ GE Gr D) as (N' & (m & H1) & H2).
+  rewrite <- (crbty_unique _ _ _ _ _ Gr H2 HN); exists m; exact H1.
+Qed.
+
+Lemma gty_rel_id Gamma T C rho delta : cereg rho -> wf_ctx [] Gamma -> gty_rel Gamma T C rho delta ->
+  exists k, cteq k T (cenv_id Gamma) dvar C rho delta.
+Proof.
+  intros Gr Wd Rel.
+  destruct (Rel dvar (fun n => n) Gamma ltac:(rewrite dctx_id; apply ren_ok_id) Wd) as (k & C0); exists k.
+  rewrite ty_ren_id, ty_dsubst_id in C0.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GE.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as Gs.
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE Gs GE Gr (ceenv_refl _) (seq_refl _) (ceenv_ren_id_shift _ Gr) (dcomp_id_l _) C0).
+Qed.
+
 (** A type related to a closure reads as the closure does. *)
 Lemma gty_rel_nbety Gamma T C rho delta N : cereg rho -> wf_ctx [] Gamma ->
   gty_rel Gamma T C rho delta -> crbty C rho delta N -> nbety Gamma T N.
 Proof.
-  intros Gr HG H HN.
-  assert (Hi : ren_ok (fun k => k) (dctx dvar Gamma) Gamma).
-  { rewrite dctx_id; intros n A Hn; rewrite ty_ren_id; exact Hn. }
-  destruct (H dvar _ Gamma Hi HG) as (l & D).
-  rewrite ty_ren_id, ty_dsubst_id in D.
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GE.
-  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as Gs.
-  destruct (cteq_crbty _ _ _ _ _ _ _ GE Gs D) as (N' & (m & H1) & H2).
-  pose proof (crbty_ext _ _ _ _ _ _ (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)) (seq_sym _ _ (dcomp_id_l _)) HN) as HN'.
-  rewrite <- (crbty_unique _ _ _ _ _ Gs H2 HN'); exists m; exact H1.
+  intros Gr HG H HN; destruct (gty_rel_id _ _ _ _ _ Gr HG H) as (k & D).
+  exact (nbety_of_cteq _ _ _ _ _ _ _ Gr D HN).
 Qed.
 
 (** A type's instance at a glued substitution reads as its closure does. *)

@@ -767,10 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `GluingPiParts.v`'s `gty_rel_nbety` restates in one proof what `GluingFormTy.v` states as
-  `gty_rel_id` and `nbety_of_cteq`. A copy of `GluingPiParts.v` holding the two, with
-  `gty_rel_nbety` their composite, compiles with the same imports. Fixing it gains one statement of
-  each. Builds on it: the readers of `gty_rel_nbety` and of `GluingFormTy.v`, and (n4e5c3) to
-  (n4e5c5), not yet written. Fix, one batch: move both lemmas down to `GluingPiParts.v`, prove
-  `gty_rel_nbety` from them, and rebuild.

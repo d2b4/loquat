@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List Lia.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import NbeKanInst NbeRbSigma NbeRbPath NbeSemPath NbeSemComplete GluingReflect.
+From Loquat.CartesianUniverses Require Import GluingPiParts NbeKanInst NbeRbSigma NbeRbPath NbeSemPath NbeSemComplete GluingReflect.
 Import ListNotations.
 
 (** * Reading at a derivation *)
@@ -27,26 +27,6 @@ Lemma gty_one_read l A rho delta P E Gamma T : cereg rho -> glu l A rho delta P 
 Proof.
   intros Gr D (P' & E' & D' & Hp).
   exact (proj2 (proj1 (glu_irrel _ _ _ _ _ _ _ _ D D' Gr) _ _) Hp).
-Qed.
-
-Lemma nbety_of_cteq k Gamma T C rho delta N : cereg rho ->
-  cteq k T (cenv_id Gamma) dvar C rho delta -> crbty C rho delta N -> nbety Gamma T N.
-Proof.
-  intros Gr D HN.
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GE.
-  destruct (cteq_crbty _ _ _ _ _ _ _ GE Gr D) as (N' & (m & H1) & H2).
-  rewrite <- (crbty_unique _ _ _ _ _ Gr H2 HN); exists m; exact H1.
-Qed.
-
-Lemma gty_rel_id Gamma T C rho delta : cereg rho -> wf_ctx [] Gamma -> gty_rel Gamma T C rho delta ->
-  exists k, cteq k T (cenv_id Gamma) dvar C rho delta.
-Proof.
-  intros Gr Wd Rel.
-  destruct (Rel dvar (fun n => n) Gamma ltac:(rewrite dctx_id; apply ren_ok_id) Wd) as (k & C0); exists k.
-  rewrite ty_ren_id, ty_dsubst_id in C0.
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GE.
-  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as Gs.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE Gs GE Gr (ceenv_refl _) (seq_refl _) (ceenv_ren_id_shift _ Gr) (dcomp_id_l _) C0).
 Qed.
 
 (** * A path type *)

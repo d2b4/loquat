@@ -12,7 +12,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingFiberTy.
-From Loquat.CartesianUniverses Require Import GluingTeq NbeKanPiLaws NbeNeApp NbeSemComplete Presupposition.
+From Loquat.CartesianUniverses Require Import GluingPiParts GluingTeq NbeKanPiLaws NbeNeApp NbeSemComplete Presupposition.
 Import ListNotations.
 
 (** * The contractible's paths *)
