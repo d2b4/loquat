@@ -463,6 +463,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingBoolParts.v` | written | here, following C3's `GluingIf.v` and `GluingComBool.v`: normal forms at `bool`, and a glued substitution under the motive's binder |
 | `CartesianUniverses/GluingIf.v` | written | here, following C3's `GluingIf.v`: the semantic rule of `if` |
 | `CartesianUniverses/GluingS1Rules.v` | written | here, following C3's `GluingS1Rules.v`: the circle's formation, `base` and `loop` in the semantic judgments |
+| `CartesianUniverses/GluingComBase.v` | written | here, following C3's `GluingS1Rules.v`: composition at the circle in its clause's relation, stage by stage |
+| `CartesianUniverses/GluingComBool.v` | written | here, following C3's `GluingComBool.v`: composition at `bool` in its clause's relation, stage by stage |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
 | `CartesianUniverses/GluingCodeBind.v` | written | here, following C4's `NbeSemCodesPi.v` and C4-SNe's `CompCodes.v`: the semantic rules of the codes of Π and Σ |
 | `CartesianUniverses/GluingCodePath.v` | written | here, following C4's `NbeSemCodesPath.v` and C4-SNe's `CompCodes.v`: the semantic rule of the code of a path type |

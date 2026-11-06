@@ -32,10 +32,20 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4e) composition, after C3's `GluingCom*.v`, with the rule `T_com` at
-    the line `TS1`; then (n4d7b3) `s1ind` at a stuck composition and the rule
-    `T_s1ind`, after C3's `GluingS1ind*.v`, which reads composition at every
-    line;
+  - (n4e) composition, after C3's `GluingComAt*.v`, by induction on the
+    line's derivation in `glu_`, since a code's decoding has no bound in the
+    line's size. Split, each part may split further:
+    - (n4e2) the Kan predicate at one closure, its premises read at stages as
+      `GluingComBase.v` reads them, with its cases at `bool` and the circle;
+    - (n4e3) decodings: a neutral code by reflection at `no_com_el`, a code
+      through its abstraction, as `vcom_el` evaluates them;
+    - (n4e4) Π, Σ and path lines, after C3's `GluingComAtPi.v`,
+      `GluingComAtSigma.v` and `GluingComAtPath.v`;
+    - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
+    - (n4e6) universes, at `com_u`, which C3 has no case for;
+    - (n4e7) the induction, and the rule `T_com`;
+  - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
+    `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
     `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its
