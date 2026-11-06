@@ -20,6 +20,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Entailment Semantics.
+From Loquat.LibCubical Require KanConv.
 From Loquat.CartesianUniverses Require Export GluingComBool.
 From Loquat.CartesianUniverses Require Import NfOfUnique Presupposition.
 Import ListNotations.
@@ -74,21 +75,11 @@ Definition gkan (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
 
 (** * A composition along an equality of lines *)
 
-Lemma kan_ok_conv Delta A A2 r r' a t b :
-  kan_ok [] Delta A r r' a t b -> ty_eq [] (dshift_ctx Delta) A A2 -> kan_ok [] Delta A2 r r' a t b.
-Proof.
-  intros (HW & Ht & Hb & He) Q.
-  assert (Qr : ty_eq [] Delta (ty_dsubst1 r A) (ty_dsubst1 r A2)).
-  { pose proof (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ Q (dscons r dvar)) as H.
-    cbn [map] in H.
-    rewrite (proj2 (ctx_dsubst_shift1 (dscons r dvar) dvar [] Delta (fun _ => eq_refl))), dctx_id in H; exact H. }
-  assert (Qi : forall Gamma X Y phi, ty_eq [] Gamma X Y -> ty_eq phi Gamma X Y)
-    by (intros Gamma X Y phi H; exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H _ (cof_le_incl _ _ (incl_nil_l _)))).
-  split; [exact (proj2 (ty_eq_wf_ty _ _ _ _ Q)) | split; [| split]].
-  - exact (T_conv _ _ _ _ _ Ht (Qi _ _ _ _ Q)).
-  - exact (T_conv _ _ _ _ _ Hb Qr).
-  - exact (E_conv _ _ _ _ _ _ He (Qi _ _ _ _ Qr)).
-Qed.
+Definition kan_ok_conv := LibCubical.KanConv.kan_ok_conv dim cof ty tm cshift cshift_ctx
+  ty_dsubst1 tm_dsubst1 dshift_ctx wf_ty has_ty ty_eq tm_eq kan_ok eq_refl
+  (fun _ _ _ _ _ _ _ _ => eq_refl) T_conv E_conv ty_eq_wf_ty
+  (fun a _ _ _ H => proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H _ (cof_le_tl [] a))
+  ty_eq_dsubst1.
 
 Lemma kan_ok_com_eq Delta A A2 r r' a t b :
   kan_ok [] Delta A r r' a t b -> ty_eq [] (dshift_ctx Delta) A A2 ->

@@ -23,6 +23,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
+From Loquat.LibCubical Require KanConv.
 From Loquat.CartesianCircle Require Export GluingComGlueAt.
 From Loquat.CartesianCircle Require Import Presupposition DimStability CofStability.
 Import ListNotations.
@@ -31,17 +32,11 @@ Import ListNotations.
 
 (** The premises of a composition along a line hold along an equal
     line. *)
-Lemma kan_ok_conv Delta A A' r r' c t b :
-  kan_ok [] Delta A r r' c t b -> ty_eq [] (dshift_ctx Delta) A A' -> kan_ok [] Delta A' r r' c t b.
-Proof.
-  intros (HA & Ht & Hb & Htb) E.
-  assert (E1 : ty_eq [cshift c] (dshift_ctx Delta) A A')
-    by exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ E _ ltac:(apply cof_le_tl)).
-  split; [exact (proj2 (ty_eq_wf_ty _ _ _ _ E)) |].
-  split; [exact (T_conv _ _ _ _ _ Ht E1) |].
-  split; [exact (T_conv _ _ _ _ _ Hb (ty_eq_dsubst1 [] _ _ _ r E)) |].
-  exact (E_conv _ _ _ _ _ _ Htb (ty_eq_dsubst1 [c] _ _ _ r E1)).
-Qed.
+Definition kan_ok_conv := LibCubical.KanConv.kan_ok_conv dim cof ty tm cshift cshift_ctx
+  ty_dsubst1 tm_dsubst1 dshift_ctx wf_ty has_ty ty_eq tm_eq kan_ok eq_refl
+  (fun _ _ _ _ _ _ _ _ => eq_refl) T_conv E_conv ty_eq_wf_ty
+  (fun a _ _ _ H => proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H _ (cof_le_tl [] a))
+  ty_eq_dsubst1.
 
 (** * Glue lines *)
 

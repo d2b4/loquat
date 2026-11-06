@@ -23,6 +23,7 @@ No code is adapted.
 | `LibCubical/UnifierInst.v` | written | The judgments at an instance by a unifier of C1c's to C4's `CtxConv.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441) |
 | `LibCubical/KanSystems.v` | written | The typing of systems that join a path to its endpoints of C1b's to C4's `KanSystems.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `LibCubical/KanTyping.v` | written | The premises of the Kan operation and the typing of the tube of the Kan equation of path types of C1b's to C4's `KanTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
+| `LibCubical/KanConv.v` | written | The premises of the Kan operation along an equal line, of C3's `GluingComAtGlue.v` and C4's `GluingKan.v`, moved from them on 2026-11-06; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `LibCubical/FillTyping.v` | written | Filling and coercion of C1c's to C4's `FillTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (pp. 442 and 444) |
 | `LibCubical/ComPathTyping.v` | written | The typing of the right side of the Kan equation of path types of C1c's to C4's `ComPathTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `LibCubical/ComPiSigmaTyping.v` | written | The typing of the right sides of the Kan equations of Σ and Π types of C1c's to C4's `ComPiSigmaTyping.v`, moved from them on 2026-11-02; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446) |

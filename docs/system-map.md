@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `kan_ok_conv` is stated and proved in C3's `GluingComAtGlue.v` and in C4's `GluingKan.v`, with one
-  statement, and C4's proof inlines `ty_eq_dsubst1`, which C4 has. Fixing it gains one owner, in
-  `LibCubical`, before (n4e5) adapts C3's `GluingComAtGlue.v` and reads it. Builds on it: C3's Glue
-  line, C4's `gkan_bool` and `gkan_s1`. Fix, one batch: move it to a new file of `LibCubical` with
-  its own section, since `KanTyping.v`'s section takes every hypothesis at every lemma and five
-  rows instantiate it, and take it at C3 and C4.
 - `GluingKanEl.v` is 295 lines, over the guideline, and its section `Bound`, the boundary and tube of
   any line (`gcom_refl`, `gcom_tube`, `gcom_line`), is on another subject than its section `ElNe`,
   the neutral code. `gl_one_along` there and `gl_one_model` in `GluingKanCode.v` sit under one
