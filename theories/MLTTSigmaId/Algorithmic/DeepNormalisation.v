@@ -14,14 +14,11 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeepNormDefinition
-  PropertiesDefinition DeclarativeInstance Substitution TypeConstructors.
-From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
-  IntermediateInstance ConvCompleteness.
+  PropertiesDefinition DeclarativeInstance.
+From Loquat.MLTTSigmaId.Algorithmic Require Import ConvCompleteness.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData.
 

@@ -11,12 +11,10 @@
 
     License: MIT. *)
 
-From Stdlib Require Import ssreflect.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances Examples.
-From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties.
 Import DeclarativeTypingData.
 
 (** Substituting zero for the one variable of [ε ,, ℕ] is a well-typed

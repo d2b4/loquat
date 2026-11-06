@@ -23,12 +23,11 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssrbool List.
 From Equations Require Import Equations.
 From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
-From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Tactics.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
   SigIdLaws BaseFormerLaws ElimSuccLaws ElimLaws.

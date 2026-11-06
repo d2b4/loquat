@@ -21,11 +21,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericTyping.
-From Loquat.MLTTSigmaId.TypingProperties Require Import NormalisationDefinition
-  DeepNormDefinition.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeepNormDefinition.
 From Loquat.LibLogRel Require Export PropertiesDefinition.
 
 Section Properties.

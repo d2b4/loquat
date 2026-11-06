@@ -12,10 +12,8 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicJudgments
-  AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicInstances.
 
 (** ** Weakening *)
 

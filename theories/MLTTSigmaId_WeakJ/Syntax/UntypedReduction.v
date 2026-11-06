@@ -13,12 +13,10 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Tactics.
 From Loquat.MLTTSigmaId_WeakJ Require Import Notations.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
-From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Context NormalForms
-  NormalFormsCanonical Weakening WeakeningSimpl.
+From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import NormalForms.
 
 (** ** Reductions *)
 

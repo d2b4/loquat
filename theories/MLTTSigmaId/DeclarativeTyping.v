@@ -20,7 +20,6 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssreflect.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 
 Set Primitive Projections.

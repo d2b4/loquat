@@ -13,10 +13,10 @@
     License: MIT. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
-  AlgorithmicJudgments AlgorithmicInstances AlgorithmicExamples.
-From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
-  DeclarativeInstance Substitution TypeConstructors.
+From Loquat.MLTTSigmaId Require Import AlgorithmicJudgments AlgorithmicInstances
+  AlgorithmicExamples.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeInstance
+  Substitution TypeConstructors.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances ConvSoundness
   TypingSoundness.
 

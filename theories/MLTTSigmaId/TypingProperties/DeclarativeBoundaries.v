@@ -14,8 +14,7 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import DeclarativeTyping DeclarativeInstances
-  DeclarativeInduction.
+From Loquat.MLTTSigmaId Require Import DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties.
 
 Import DeclarativeTypingData.

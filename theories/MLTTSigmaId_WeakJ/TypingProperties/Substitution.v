@@ -17,15 +17,13 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances DeclarativeInduction LogicalRelation.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Irrelevance Induction.
-From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Definitions Fundamental.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Irrelevance Induction.
+From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Fundamental.
 
 Set Printing Primitive Projection Parameters.
 

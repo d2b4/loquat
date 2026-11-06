@@ -12,13 +12,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
-  DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import WeakDeclarativeInstance
-  PropertiesDefinition NormalisationDefinition ConvCtx SubjectReduction
-  WhClassification.
+  PropertiesDefinition ConvCtx SubjectReduction WhClassification.
 From Loquat.MLTTSigmaId.TypingProperties Require Substitution TypeConstructors
   Normalisation.
 

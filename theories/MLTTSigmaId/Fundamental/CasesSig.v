@@ -12,12 +12,10 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
+From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance IrrelevancePER Properties
-  Escape ValidityTactics.
+From Loquat.MLTTSigmaId.Validity Require Import Validity IrrelevancePER Escape ValidityTactics.
 From Loquat.LibLogRel Require HoistLetIn.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Sigma SigmaPair.
 From Loquat.MLTTSigmaId.Fundamental Require Import Definitions.

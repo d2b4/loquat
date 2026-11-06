@@ -14,8 +14,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import Setoid Morphisms Relation_Definitions.
-From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
 
 Inductive term : Type :=

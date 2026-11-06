@@ -16,8 +16,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
   DeclarativeInstance Substitution TypeConstructors.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances

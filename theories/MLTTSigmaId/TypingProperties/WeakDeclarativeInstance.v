@@ -10,11 +10,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericTyping GenericTypingProperties
-  GenericTypingBundle DeclarativeTyping DeclarativeInstances
-  DeclarativeInduction.
+  GenericTypingBundle DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries.
 

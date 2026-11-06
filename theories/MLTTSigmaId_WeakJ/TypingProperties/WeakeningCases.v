@@ -15,11 +15,8 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import GenericProperties SigIdGenericConsequences.
-From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeTyping
-  DeclarativeInstances.
+From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeInstances.
 
 Import DeclarativeTypingData.
 

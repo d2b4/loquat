@@ -14,12 +14,10 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances DeclarativeInduction LogicalRelation.
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance IrrelevancePER Escape.
+From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance Escape.
 From Loquat.MLTTSigmaId.Fundamental Require Import Definitions Cases CasesConv
   CasesSig CasesId.
 

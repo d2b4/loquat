@@ -135,6 +135,7 @@ also goes into its standards.
 
 ## Grep and tooling
 
+- `make`, `make: *** [Makefile:21: build] Error 1`, with no compiler error in the log, once after a script rewrote imports in about 90 files: run it again before looking for the cause. It passed the second time with one comment changed; the first failure's cause is not known. (2026-11-06)
 ### Grep and search
 
 - `make verify`, "standards: NAME is declared in more than one file of theories/X": the check goes by name, so a new helper trips it on a lemma of another statement. Run `Search "NAME"` over the system before naming a helper, and name it after its sibling (`ty_dsubst_dscons_shift`, `tm_dsubst_dscons_shift`). (2026-11-06)

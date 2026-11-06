@@ -13,10 +13,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import Setoid Morphisms Relation_Definitions.
+From Stdlib Require Import Morphisms.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
-From Loquat.MLTTSigmaId.AutoSubst Require Import Ast AstSubst AstExt AstComp
-  AstCompSubst.
+From Loquat.MLTTSigmaId.AutoSubst Require Import Ast AstSubst.
 
 Lemma rinstInst_up_term_term (xi : nat -> nat) (sigma : nat -> term)
   (Eq : forall x, funcomp (tRel) xi x = sigma x) :

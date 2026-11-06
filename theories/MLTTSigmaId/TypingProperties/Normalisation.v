@@ -14,13 +14,11 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances LogicalRelation.
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Escape.
-From Loquat.MLTTSigmaId.Fundamental Require Import Definitions Fundamental.
+From Loquat.MLTTSigmaId.Validity Require Import Escape.
+From Loquat.MLTTSigmaId.Fundamental Require Import Fundamental.
 From Loquat.MLTTSigmaId.TypingProperties Require Import NormalisationDefinition
   PropertiesDefinition NormalisationInstance.
 

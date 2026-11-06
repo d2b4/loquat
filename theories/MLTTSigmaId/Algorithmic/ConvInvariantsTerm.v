@@ -13,15 +13,11 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
-  DeclarativeInduction.
-From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition
-  SubstConsequences Stability Boundary ConvCtx TypeInjectivity
-  SubjectReduction NeutralConv NeutralConvPER DeclarativeInstance.
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
+  PropertiesDefinition Boundary ConvCtx SubjectReduction NeutralConv
+  NeutralConvPER DeclarativeInstance.
 
 Set Printing Primitive Projection Parameters.
 

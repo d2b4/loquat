@@ -14,9 +14,6 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssreflect Morphisms Setoid.
-From Loquat.LibLogRel Require Import Utils.
-From Loquat.LibLogRel.Syntax Require Import BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Export ContextAccess.
 

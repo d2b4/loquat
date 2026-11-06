@@ -15,7 +15,7 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import Setoid Morphisms Relation_Definitions.
+From Stdlib Require Import Morphisms.
 From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTSigmaId.AutoSubst Require Export Ast AstSubst AstExt AstComp
   AstCompSubst AstLaws.

@@ -20,13 +20,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import Lia ssrbool.
-From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId_WeakJ Require Import Notations.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
-From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Context NormalForms
-  NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl.
+From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Weakening WeakeningSimpl.
 From Loquat.LibLogRel.Syntax Require Export WellWeakeningLemmas.
 From Loquat.LibLogRel.Syntax Require Export WeakeningSubstLemmas.
 

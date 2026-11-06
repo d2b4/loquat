@@ -11,7 +11,6 @@
 
     License: MIT. *)
 
-From Stdlib Require Import ssreflect.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import DeclarativeTyping DeclarativeInstances.
 Import DeclarativeTypingData.

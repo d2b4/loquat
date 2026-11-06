@@ -12,8 +12,7 @@
     License: MIT. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicJudgments
-  AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import AlgorithmicJudgments AlgorithmicInstances.
 Import AlgorithmicTypingData AlgorithmicTypedConvData.
 
 (** * Conversion *)

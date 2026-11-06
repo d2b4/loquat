@@ -14,10 +14,8 @@
     License: MIT; follows LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicJudgments
-  AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeepNormDefinition
   DeepNormProperties.
 From Loquat.MLTTSigmaId.Algorithmic Require Import DeepNormalisation.

@@ -14,8 +14,7 @@
     License: MIT. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeTyping
-  DeclarativeInstances.
+From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import WeakeningCases.
 
 Import DeclarativeTypingData.

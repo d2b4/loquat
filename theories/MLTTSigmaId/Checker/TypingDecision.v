@@ -19,13 +19,11 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import PeanoNat.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
-  DeclarativeInduction
-  AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTSigmaId Require Import DeclarativeInduction AlgorithmicJudgments
+  AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
-  DeclarativeInstance Substitution TypeConstructors Normalisation NormalisationDefinition
+  DeclarativeInstance Substitution TypeConstructors Normalisation
   SubstConsequences Stability Boundary.
 From Loquat.MLTTSigmaId.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTTSigmaId.Checker Require Import DecisionBasics ConvDecisionClosed.

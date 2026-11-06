@@ -13,12 +13,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Equations Require Import Equations.
-From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
-From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTTSigmaId.Syntax Require Import Context NormalForms
-  NormalFormsCanonical.
+From Loquat.MLTTSigmaId.Syntax Require Import NormalForms NormalFormsCanonical.
 
 (** ** Normal and neutral forms are stable by renaming *)
 

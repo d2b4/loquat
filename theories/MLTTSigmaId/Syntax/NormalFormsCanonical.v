@@ -11,12 +11,9 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssrbool.
-From Equations Require Import Equations. (* for depelim *)
-From Loquat.LibLogRel Require Import Utils Tactics.
+From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
-From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTTSigmaId.Syntax Require Import Context NormalForms.
+From Loquat.MLTTSigmaId.Syntax Require Import NormalForms.
 
 (** ** Canonical forms *)
 

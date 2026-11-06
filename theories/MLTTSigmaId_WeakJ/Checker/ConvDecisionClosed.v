@@ -14,8 +14,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTSigmaId_WeakJ Require Import AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeInstance
   Substitution TypeConstructors.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import Soundness ConvCompleteness
