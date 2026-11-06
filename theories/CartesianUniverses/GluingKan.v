@@ -1,0 +1,198 @@
+(** The Kan predicate of C4's gluing family (Gluing.v) at one closure: [gkan l
+    A ρ δ] says that a composition in the line [A], evaluated under [ρ] and
+    [δ], is related at the line's target to a composition of the instance's
+    dimensions and cofibration, given the instance's line glued at each stage
+    of the closure, its tube where its cofibration holds and its base. Each is
+    read at one stage ([gty_one], [gl_one]), as GluingComBase.v reads them. Its
+    cases at [bool] and the circle, where the instance's line need only equal
+    the type. Part (n4e2) of C4's Norm (docs/plans/c4-norm.md).
+
+    Source: Written here, following C3's GluingComAtLine.v (CartesianCircle),
+    whose [glued_com_at] is this at a line's size, and the completeness model's
+    [ckan_rel] (NbeKanClause.v), which reads the line's closures so. Departure:
+    a line's instance is glued to its closure, not read from its shape, so at
+    [bool] and the circle it equals the type up to [ty_eq] ([kan_ok_conv]).
+
+    System: CartesianUniverses. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Entailment Semantics.
+From Loquat.CartesianUniverses Require Export GluingComBool.
+From Loquat.CartesianUniverses Require Import NfOfUnique Presupposition.
+Import ListNotations.
+
+(** * One stage of the relations *)
+
+(** [gty] and [gl] at one stage of the closure. *)
+Definition gty_one (l : nat) (A : ty) (rho : cenv) (delta : stage) (Gamma : list ty) (T : ty) : Prop :=
+  exists P E, glu l A rho delta P E /\ P Gamma T.
+
+Definition gl_one (l : nat) (A : ty) (rho : cenv) (delta : stage) (Gamma : list ty) (T : ty)
+    (u : tm) (c : comp) : Prop :=
+  exists P E, glu l A rho delta P E /\ E Gamma T u c.
+
+(** * The predicate *)
+
+(** The base is related at every stage of its closure, since a composition's
+    reading reads it at each. The tube is related where the cofibration holds, at
+    the stages [ctube] reads it. *)
+Definition gkan (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
+  forall Delta A' r r' a t b T B,
+  (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
+  kan_ok [] Delta A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b ->
+  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+     gl_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta)) (dctx sigma Delta)
+       (ty_dsubst (dscons x sigma) A') (tm_dsubst (dscons x sigma) t) (ctube T rho delta sigma x)) ->
+  gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta) ->
+  gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
+    (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
+    (ceval (com A r r' a T B) rho delta).
+
+(** * A composition along an equality of lines *)
+
+Lemma kan_ok_conv Delta A A2 r r' a t b :
+  kan_ok [] Delta A r r' a t b -> ty_eq [] (dshift_ctx Delta) A A2 -> kan_ok [] Delta A2 r r' a t b.
+Proof.
+  intros (HW & Ht & Hb & He) Q.
+  assert (Qr : ty_eq [] Delta (ty_dsubst1 r A) (ty_dsubst1 r A2)).
+  { pose proof (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ Q (dscons r dvar)) as H.
+    cbn [map] in H.
+    rewrite (proj2 (ctx_dsubst_shift1 (dscons r dvar) dvar [] Delta (fun _ => eq_refl))), dctx_id in H; exact H. }
+  assert (Qi : forall Gamma X Y phi, ty_eq [] Gamma X Y -> ty_eq phi Gamma X Y)
+    by (intros Gamma X Y phi H; exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ H _ (cof_le_incl _ _ (incl_nil_l _)))).
+  split; [exact (proj2 (ty_eq_wf_ty _ _ _ _ Q)) | split; [| split]].
+  - exact (T_conv _ _ _ _ _ Ht (Qi _ _ _ _ Q)).
+  - exact (T_conv _ _ _ _ _ Hb Qr).
+  - exact (E_conv _ _ _ _ _ _ He (Qi _ _ _ _ Qr)).
+Qed.
+
+Lemma kan_ok_com_eq Delta A A2 r r' a t b :
+  kan_ok [] Delta A r r' a t b -> ty_eq [] (dshift_ctx Delta) A A2 ->
+  tm_eq [] Delta (com A r r' a t b) (com A2 r r' a t b) (ty_dsubst1 r' A).
+Proof.
+  intros HK Q; pose proof HK as (_ & Ht & Hb & _).
+  assert (Hy : forall y, entails [y] y) by (intros y; apply Entailment.E_hyp; now left).
+  exact (E_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ (has_ty_kan _ _ _ _ _ _ _ _ HK) Q (Entailment.E_refl _ _) (Entailment.E_refl _ _) (Hy _) (Hy _)
+    (Typing.E_refl _ _ _ _ Ht) (Typing.E_refl _ _ _ _ Hb)).
+Qed.
+
+(** * The line at its generic and target stages *)
+
+Lemma ty_dsubst_line A' : ty_dsubst (dscons (dvar 0) dshift) A' = A'.
+Proof.
+  rewrite <- (ty_dsubst_id A') at 2; apply ty_dsubst_ext; intros [| i]; reflexivity.
+Qed.
+
+Lemma gty_one_end l A rho delta Delta A' x : cereg rho ->
+  gty_one l A (cenv_shift dvar rho) (dscons x (dcomp dvar delta)) (dctx dvar Delta) (ty_dsubst (dscons x dvar) A') ->
+  gty_one l A rho (dscons x delta) Delta (ty_dsubst1 x A').
+Proof.
+  intros G (P & E & D & Hp); rewrite dctx_id in Hp; exists P, E; split; [| exact Hp].
+  refine (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _ D).
+  intros [| i]; [reflexivity | exact (dcomp_id_l delta i)].
+Qed.
+
+(** * [bool] *)
+
+Lemma gty_one_tyof_bool l rho delta Gamma T : gty_one l TBool rho delta Gamma T -> tyof TBool rho delta Gamma T.
+Proof. intros (P & E & D & Hp); exact (proj1 (proj1 (glu_bool_inv _ _ _ _ _ _ D) _ _) Hp). Qed.
+
+Lemma gl_one_bool l rho delta Gamma T u c : gl_one l TBool rho delta Gamma T u c -> gnf Gamma TBool u c.
+Proof. intros (P & E & D & He); exact (proj2 (proj1 (proj2 (glu_bool_inv _ _ _ _ _ _ D) _ _ _ _) He)). Qed.
+
+Lemma tyof_eq_bool rho delta Gamma T : wf_ctx [] Gamma -> tyof TBool rho delta Gamma T -> ty_eq [] Gamma T TBool.
+Proof.
+  intros HD (N & ([| m] & Hm) & HN & _); cbn in Hm; try discriminate.
+  injection Hm as <-; exact (nfty_of_unique _ _ _ _ HN (nt_bool _ HD)).
+Qed.
+
+Theorem gkan_bool l rho delta : cereg rho -> gkan l TBool rho delta.
+Proof.
+  intros G Delta A' r r' a t b T B HL HK Ht Hb.
+  pose proof HK as (_ & _ & Hb0 & _).
+  pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
+  pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
+  assert (Q : ty_eq [] (dshift_ctx Delta) A' TBool).
+  { pose proof (tyof_eq_bool _ _ _ _ HDs (gty_one_tyof_bool _ _ _ _ _ (HL dshift (dvar 0)))) as Q.
+    rewrite ty_dsubst_line in Q; exact Q. }
+  pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK Q) as HK'.
+  pose proof (gty_one_tyof_bool _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
+  pose proof (creg_eval (com TBool r r' a T B) _ delta G) as Rc.
+  eexists; eexists; split; [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
+  split; [exact (conj Rc (conj (has_ty_kan _ _ _ _ _ _ _ _ HK) Ty)) |].
+  assert (Hb' : forall sigma, gnf (dctx sigma Delta) TBool (tm_dsubst sigma b) (comp_shift sigma (ceval B rho delta))).
+  { intros sigma; exact (gl_one_bool _ _ _ _ _ _ _ (Hb sigma)). }
+  pose proof (gnf_com Delta r r' a T B rho delta t b G HK' (fun sigma x Hs => gl_one_bool _ _ _ _ _ _ _ (Ht sigma x Hs)) Hb' dvar) as Gc.
+  rewrite dctx_id, tm_dsubst_id in Gc.
+  refine (gnf_tm_eq _ _ _ _ _ (gnf_ext _ _ _ _ _ (comp_eq_shift_dvar _ Rc) Gc) _).
+  - exact (W_bool _ _ HD).
+  - exact (kan_ok_com_eq _ _ _ _ _ _ _ _ HK' (TE_sym _ _ _ _ Q)).
+Qed.
+
+(** * The circle *)
+
+Lemma gty_one_tyof_s1 l rho delta Gamma T : gty_one l TS1 rho delta Gamma T -> tyof TS1 rho delta Gamma T.
+Proof. intros (P & E & D & Hp); exact (proj1 (proj1 (glu_s1_inv _ _ _ _ _ _ D) _ _) Hp). Qed.
+
+Lemma gl_one_s1 l rho delta Gamma T u c : gl_one l TS1 rho delta Gamma T u c -> gs1 Gamma u c.
+Proof. intros (P & E & D & He); exact (proj2 (proj1 (proj2 (glu_s1_inv _ _ _ _ _ _ D) _ _ _ _) He)). Qed.
+
+Lemma tyof_eq_s1 rho delta Gamma T : wf_ctx [] Gamma -> tyof TS1 rho delta Gamma T -> ty_eq [] Gamma T TS1.
+Proof.
+  intros HD (N & ([| m] & Hm) & HN & _); cbn in Hm; try discriminate.
+  injection Hm as <-; exact (nfty_of_unique _ _ _ _ HN (nt_s1 _ HD)).
+Qed.
+
+Theorem gkan_s1 l rho delta : cereg rho -> gkan l TS1 rho delta.
+Proof.
+  intros G Delta A' r r' a t b T B HL HK Ht Hb.
+  pose proof HK as (_ & _ & Hb0 & _).
+  pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
+  pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
+  assert (Q : ty_eq [] (dshift_ctx Delta) A' TS1).
+  { pose proof (tyof_eq_s1 _ _ _ _ HDs (gty_one_tyof_s1 _ _ _ _ _ (HL dshift (dvar 0)))) as Q.
+    rewrite ty_dsubst_line in Q; exact Q. }
+  pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK Q) as HK'.
+  pose proof (gty_one_tyof_s1 _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
+  pose proof (creg_eval (com TS1 r r' a T B) _ delta G) as Rc.
+  eexists; eexists; split; [apply glu_s1; [apply gty_same_refl | apply gtm_same_refl] |].
+  split; [exact (conj Rc (conj (has_ty_kan _ _ _ _ _ _ _ _ HK) Ty)) |].
+  assert (Hb' : forall sigma, gs1 (dctx sigma Delta) (tm_dsubst sigma b) (comp_shift sigma (ceval B rho delta))).
+  { intros sigma; exact (gl_one_s1 _ _ _ _ _ _ _ (Hb sigma)). }
+  pose proof (gs1_com Delta r r' a T B rho delta t b G HK' (fun sigma x Hs => gl_one_s1 _ _ _ _ _ _ _ (Ht sigma x Hs)) Hb' dvar) as Gc.
+  rewrite dctx_id, tm_dsubst_id in Gc.
+  refine (gs1_tm_eq _ _ _ _ (gs1_ext _ _ _ Gc _ (comp_eq_shift_dvar _ Rc)) _).
+  exact (kan_ok_com_eq _ _ _ _ _ _ _ _ HK' (TE_sym _ _ _ _ Q)).
+Qed.
+
+(** * Examples *)
+
+(** [true] between equal dimensions, under the empty tube, at the line [bool]. *)
+Example gkan_true l rho : cereg rho ->
+  gl_one l TBool rho (dscons d0 dvar) [] TBool (com TBool d0 d0 cbot abort ttrue)
+    (ceval (com TBool d0 d0 cbot abort ttrue) rho dvar).
+Proof.
+  intros G.
+  assert (Hc : entails [cbot] cbot) by (apply Entailment.E_hyp; now left).
+  assert (HT : has_ty [] [] ttrue TBool) by (apply T_true, C_nil).
+  assert (HK : kan_ok [] [] TBool d0 d0 cbot abort ttrue).
+  { split; [apply W_bool, (C_nil _) |]; split; [| split].
+    - apply T_abort; [exact Hc | apply W_bool, (C_nil _)].
+    - exact HT.
+    - apply E_sym, E_absurd; [exact Hc | apply T_true, (C_nil _)]. }
+  refine (gkan_bool l rho dvar G [] TBool d0 d0 cbot abort ttrue abort ttrue _ HK _ _).
+  - intros sigma x; eexists; eexists; split;
+      [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
+    exists TBool; split; [exists 1; reflexivity | split; [apply nt_bool, C_nil | exists 1; reflexivity]].
+  - intros sigma x Hs; cbn in Hs; first [discriminate | inversion Hs].
+  - intros sigma; eexists; eexists; split;
+      [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
+    split.
+    + split; [apply creg_shift, creg_eval, G | split; [exact HT |]].
+      exists TBool; split; [exists 1; reflexivity | split; [apply nt_bool, C_nil | exists 1; reflexivity]].
+    + intros [| m]; (split; [exact I | intros u Hu; cbn in Hu; try discriminate]).
+      injection Hu as <-; exact (nf_true _ _ (Typing.E_refl _ _ _ _ HT)).
+Qed.
